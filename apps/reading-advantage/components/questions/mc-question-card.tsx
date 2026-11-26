@@ -12,6 +12,7 @@ import { QuizContext, QuizContextProvider } from "@/contexts/quiz-context";
 import { Skeleton } from "../ui/skeleton";
 import { Badge } from "../ui/badge";
 import { useScopedI18n } from "@/locales/client";
+import QuestionUnavailable from "./question-unavailable";
 import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
 import {
@@ -244,6 +245,9 @@ export default function MCQuestionCard({
     case QuestionState.LOADING:
       return <QuestionCardLoading page={layoutPage} />;
     case QuestionState.INCOMPLETE:
+      if (!Array.isArray(data.results) || data.results.length === 0) {
+        return <QuestionUnavailable />;
+      }
       return (
         <QuestionCardIncomplete
           userId={userId}
