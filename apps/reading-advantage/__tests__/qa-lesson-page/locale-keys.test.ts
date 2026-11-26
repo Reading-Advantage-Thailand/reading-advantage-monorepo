@@ -27,15 +27,15 @@ const SEEDED_GENRES = [
 const SEEDED_SUBGENRES = ["Short Story", "Essay", "Novel Excerpt", "Article", "Report"];
 
 function topTypes(catalog: unknown): Record<string, string> {
-  return (catalog as Catalog).selectType?.types ?? {};
+  return (catalog as unknown as Catalog).selectType?.types ?? {};
 }
 
 describe("qa-lesson-page locale catalog keys (Red)", () => {
   it("holds Graceful-state keys under the correct parent in all five catalogs", () => {
     for (const [name, catalog] of Object.entries(CATALOGS)) {
-      const lessonPage = (catalog as Catalog).pages?.student?.lessonPage ?? {};
-      const articleContent = (catalog as Catalog).components?.articleContent ?? {};
-      const questions = (catalog as Catalog).components?.questions ?? {};
+      const lessonPage = (catalog as unknown as Catalog).pages?.student?.lessonPage ?? {};
+      const articleContent = (catalog as unknown as Catalog).components?.articleContent ?? {};
+      const questions = (catalog as unknown as Catalog).components?.questions ?? {};
       expect(typeof lessonPage["not available"] === "string" && lessonPage["not available"].length > 0).toBe(true);
       expect(typeof articleContent["audio unavailable"] === "string" && articleContent["audio unavailable"].length > 0).toBe(true);
       expect(typeof articleContent["translationUnavailable"] === "string" && articleContent["translationUnavailable"].length > 0).toBe(true);
