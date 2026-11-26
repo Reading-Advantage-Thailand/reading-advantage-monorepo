@@ -12,6 +12,7 @@ Let `T = measure/tracks/reading_standard_base_20261126`. All paths below use `T`
 - `check-types`: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'`
 - `lint`: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage lint'`
 - `build`: `HEAVY_MEMORY_MAX=8G /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage build'`
+- `games-test` (only when `packages/domain/**` or `packages/game-contracts/**` changes): `HEAVY_PRIORITY=p1 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter vocabulary-games test --runInBand'`. The app folder is `apps/advantage-games`, but its package name is `vocabulary-games` in `apps/advantage-games/package.json`; the filter uses the package name. Save the output at `measure/tracks/reading_standard_base_20261126/gates/games-test.log`.
 - Targeted tests replace the last argument with `--testPathPatterns="<pattern>"`.
 
 Capture each gate in three files under `measure/tracks/reading_standard_base_20261126/gates/`:
@@ -34,34 +35,39 @@ Red/Green grouping: Red creates the missing-document checks and proves each chec
 - [ ] Task: P1.2 Build the surface list and its check
   - Test-first note: write `checks/surface-check.py` first. Run it against the missing list; it must fail.
   - Verification: `python3 measure/tracks/reading_standard_base_20261126/checks/surface-check.py`
-  - Write `surface.tsv` with three tab-separated columns: path, decision, and reason. Use `keep`, `remove`, or `replace:N` with N from 2 to 8. The check compares every `page.tsx` and `route.ts` under `apps/reading-advantage/app` and every `*-controller.ts` under `apps/reading-advantage/server/controllers` with the first column. It fails on a missing path, a duplicate path, an extra row, or an unknown decision. Give Phase 2 the nine game controllers and the old game host. Give Phase 8 the report views and the admin generators. Retained rows are the source for P3.1.
+  - Write `surface.tsv` with three tab-separated columns: path, decision, and reason. Use `keep`, `remove`, or `replace:N` with N from 2 to 8. Retained means `keep` or `replace:N`; `remove` is excluded. The check compares every `page.tsx` and `route.ts` under `apps/reading-advantage/app` and every `*-controller.ts` under `apps/reading-advantage/server/controllers` with the first column. It fails on a missing path, a duplicate path, an extra row, or an unknown decision. Give Phase 2 the nine game controllers and the old game host. Give Phase 8 the report views and the admin generators. Retained rows are the source for P3.1.
 
 - [ ] Task: P1.3 Define gate completion, extraction, and subset comparison
   - Test-first note: write `checks/gate-status.py`, `checks/gate-failure-names.py`, and `checks/subset.py` before collecting a baseline. Assert that `gate-status.py` rejects exit codes 124 and 201 and that `subset.py` rejects a new name but accepts a missing one.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/gates/README.md && python3 measure/tracks/reading_standard_base_20261126/checks/gate-status.py --self-test && python3 measure/tracks/reading_standard_base_20261126/checks/subset.py --self-test`
   - `gates/README.md` states the exit-code rules, the wrapper log source, and the summary markers from the Gate commands section. `subset.py` exits 0 only when the final name set is a subset of the baseline set.
 
-- [ ] Task: P1.4 Capture the initial `test` gate
+- [ ] Task: P1.4 Install the workspace before any gate
+  - Test-first note: assert that the root `node_modules` directory is absent before the install; this fails in the worktree at task start.
+  - Verification: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm install --frozen-lockfile'` exits 0; then `test -d node_modules && grep -q 'install exit: 0' measure/tracks/reading_standard_base_20261126/baseline.md`
+  - Run from the worktree root. Add no dependency. Record the exit code in `baseline.md` as `install exit: <code>`. Every later gate needs this install.
+
+- [ ] Task: P1.5 Capture the initial `test` gate
   - Test-first note: run the gate before any code change. Keep the raw log, even when the wrapper reports a tool failure.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/gates/baseline-test.txt && grep -q 'test:' measure/tracks/reading_standard_base_20261126/baseline.md`
   - Capture the three gate files. Run `gate-status.py` and record `FINISHED` or `TOOL-FAILURE` with the reason in `baseline.md`. Extract `gates/baseline-test.txt`. List every failure name in `baseline.md`.
 
-- [ ] Task: P1.5 Capture the initial `check-types` gate
+- [ ] Task: P1.6 Capture the initial `check-types` gate
   - Test-first note: run the gate before any code change. Record an OOM line as a tool failure, not as a clean gate.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/gates/baseline-check-types.txt && grep -q 'check-types:' measure/tracks/reading_standard_base_20261126/baseline.md`
   - Use the same capture, status, and extraction steps. Do not hide an error with `ignoreBuildErrors`.
 
-- [ ] Task: P1.6 Capture the initial `lint` gate
+- [ ] Task: P1.7 Capture the initial `lint` gate
   - Test-first note: run the gate before any code change. A clean ESLint exit is a valid baseline.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/gates/baseline-lint.txt && grep -q 'lint:' measure/tracks/reading_standard_base_20261126/baseline.md`
   - Use the same capture, status, and extraction steps.
 
-- [ ] Task: P1.7 Capture the initial `build` gate with the resource remedy
+- [ ] Task: P1.8 Capture the initial `build` gate with the resource remedy
   - Test-first note: run the gate before any code change. A record from an unfinished run stays a tool failure.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/gates/baseline-build.txt && grep -q 'build:' measure/tracks/reading_standard_base_20261126/baseline.md`
   - Use `HEAVY_MEMORY_MAX=8G` because the app build asks for an 8192 MB heap and the wrapper default scope is 6G. If the first run still does not finish, record the reason, apply the remedy, and capture a fresh baseline. Compare final gates only against a finished baseline. Record the `ignoreBuildErrors: true` setting beside the baseline.
 
-- [ ] Task: P1.8 Measure - User Manual Verification 'Phase P1: Surface list, decisions, and four gate baselines' (Protocol in workflow.md)
+- [ ] Task: P1.9 Measure - User Manual Verification 'Phase P1: Surface list, decisions, and four gate baselines' (Protocol in workflow.md)
   - Test-first note: no Red phase. The owner checks the documents after the phase tasks.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/phase-p1-verification.md && grep -q 'Pass' measure/tracks/reading_standard_base_20261126/phase-p1-verification.md`
   - Ask the owner to review `decisions.md`, `surface.tsv`, and `baseline.md`. Record the answer and any comment.
@@ -78,7 +84,7 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 - [ ] Task: P2.2 Green build config, Dockerfile, standalone output, and media packaging
   - Test-first note: keep the P2.1 check unchanged. Make it pass with the smallest config and image edits.
   - Verification: `bash measure/tracks/reading_standard_base_20261126/checks/build-config.sh && git diff --check`
-  - Fix `apps/reading-advantage/cloudbuild.yaml`, add `apps/reading-advantage/cloudbuild-review.yaml`, rewrite `apps/reading-advantage/Dockerfile` on the Storytime and Primary pattern, copy `apps/reading-advantage/public` into the runner, and set `output: "standalone"` in `next.config.ts`. Do not submit a build.
+  - Fix `apps/reading-advantage/cloudbuild.yaml`, add `apps/reading-advantage/cloudbuild-review.yaml`, rewrite `apps/reading-advantage/Dockerfile` on the Storytime and Primary pattern, copy `apps/reading-advantage/public` into the runner, and set `output: "standalone"` in `next.config.ts`. Do not submit a build. This check proves text only. P2.3 and P2.4 are required Green evidence of a working image; a config check pass alone is not image proof.
 
 - [ ] Task: P2.3 Build the review image locally through heavy-run
   - Test-first note: no Red phase. The P2.1 check defines the expected image shape.
@@ -88,13 +94,14 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 - [ ] Task: P2.4 Start the local image and check that container's HTTP response
   - Test-first note: no Red phase. The Red evidence is the missing runner before P2.2.
   - Verification: run this foreground heavy-run command and require exit 0 with a transcript that names the container id, its running state, and HTTP 200.
-  - Command: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -e; cid=""; cleanup() { rc=$?; if [ -n "$cid" ]; then docker rm -f "$cid" >/dev/null || rc=1; fi; exit "$rc"; }; trap cleanup EXIT; cid=$(docker run -d -p 127.0.0.1:31877:8080 -e DATABASE_URL=postgresql://placeholder:placeholder@localhost:5432/placeholder reading-standard-base-review:local); test -n "$cid"; state=$(docker inspect -f "{{.State.Running}}" "$cid"); test "$state" = "true"; code=000; for i in $(seq 1 30); do code=$(curl -sL -o /dev/null -w "%{http_code}" http://127.0.0.1:31877/en/auth/signin || true); test "$code" = "200" && break; sleep 2; done; test "$code" = "200"; echo "container=$cid state=$state http=$code"'`
-  - Port 31877 is exclusive to this task. `curl -L` follows the redirect and checks the final 200 page. The trap removes the container and fails when cleanup fails. No push, no cloud tool, and no traffic change.
+  - Command: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -e; ! ss -ltn | grep -q ":31877 "; cid=""; cleanup() { rc=$?; if [ -n "$cid" ]; then docker rm -f "$cid" >/dev/null || rc=1; fi; exit "$rc"; }; trap cleanup EXIT; cid=$(docker run -d -p 127.0.0.1:31877:8080 -e DATABASE_URL=postgresql://placeholder:placeholder@localhost:5432/placeholder reading-standard-base-review:local); test -n "$cid"; state=$(docker inspect -f "{{.State.Running}}" "$cid"); test "$state" = "true"; code=000; for i in $(seq 1 30); do code=$(curl -sL -o /dev/null -w "%{http_code}" http://127.0.0.1:31877/en/auth/signin || true); test "$code" = "200" && break; sleep 2; done; test "$code" = "200"; curl -sL http://127.0.0.1:31877/en/auth/signin | grep -qi "Sign in"; echo "container=$cid state=$state http=$code marker=sign-in"'`
+  - Port 31877 is exclusive to this task. The preflight `ss -ltn` fails when the port is busy. `curl -L` follows the redirect and checks the final 200 page. The body must hold the sign-in form text `Sign in`, so a generic page cannot pass. The trap removes the container and fails when cleanup fails. No push, no cloud tool, and no traffic change.
 
 - [ ] Task: P2.5 Red tests for the lesson page defects
   - Test-first note: add tests for the five defects in spec FR-2 before the fixes. Confirm each test fails on an assertion.
   - Verification: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="qa-lesson-page"'` exits non-zero before P2.6.
   - Cover empty question arrays, stored translation, the activitylog payload, all five locale catalogs, and the three graceful states. Confirm the summary names the new test files; a missing test file is a setup failure.
+  - Probe step: start the built image on loopback port 31879 with the demo database, then POST each payload from `apps/reading-advantage/__tests__/qa-lesson-page/activitylog-payload.test.ts` to `/api/v1/users/<userId>/activitylog`. Record each status in `measure/tracks/reading_standard_base_20261126/activitylog-probe.md`. If every payload returns 200, restate that child defect as "reject `xpEarned`" only and update the child plan text before P2.11.
 
 - [ ] Task: P2.6 Green fixes for the lesson page defects
   - Test-first note: keep the P2.5 tests unchanged. Fix each diagnosed point with the smallest edit.
@@ -109,7 +116,7 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 - [ ] Task: P2.8 Green seed fixes and isolated database run
   - Test-first note: keep the P2.7 checks unchanged. Fix the `xp_logs` insert and generate deterministic content.
   - Verification: `bash measure/tracks/reading_standard_base_20261126/checks/seed-acceptance.sh` exits 0 after two seed runs; record both transcripts and the count table at `measure/tracks/reading_standard_base_20261126/seed-evidence.md`.
-  - Create the isolated database if absent, apply migrations, then run `pnpm --filter reading-advantage db:seed:demo` twice with the demo URL. Fix `scripts/seed/demo-seed.ts` and the same crash in `scripts/seed/seed.ts`. Keep word records in the `{ vocabulary, definition }` shape. Keep `audio_url` null and `timepoints` empty, as the child seed spec requires.
+  - Create the isolated database if absent, apply migrations, then run `pnpm --filter reading-advantage db:seed:demo` twice with the demo URL. The seed owner is `apps/reading-advantage/scripts/seed/demo-seed.ts`; it has no `insert(articles)` call today and reads public articles that `seed.ts` inserts. Add the content step there: update all 25 seeded articles with readable English passages of 150 to 300 words, plus summaries, image descriptions, questions, and Thai translations. Fix the same `xp_logs` crash in `scripts/seed/seed.ts`. Keep word records in the `{ vocabulary, definition }` shape. Keep `audio_url` null and `timepoints` empty, as the child seed spec requires.
 
 - [ ] Task: P2.9 Map approved media into the player and the image element
   - Test-first note: write a Jest test that fails while the player still builds only GCS URLs. The test uses `jest.mock`.
@@ -123,8 +130,8 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 
 - [ ] Task: P2.11 Record QA fixes and child browser evidence in the two child tracks
   - Test-first note: no Red phase. The checks in P2.5 and P2.7 are the persistence evidence.
-  - Verification: `test "$(grep -c '^- \[x\]' measure/tracks/reading_qa_lesson_page_20260918/plan.md)" -ge 6 && test "$(grep -c '^- \[x\]' measure/tracks/reading_qa_lesson_seed_20260918/plan.md)" -ge 5 && test -f measure/tracks/reading_standard_base_20261126/child-browser-evidence.md`
-  - Mark the code and data tasks `[x]` with the 7-character commit SHA. Record browser evidence for `/en/student/read` and the article detail page: no raw `selectType.types.*` keys and no console errors from the fixed endpoints. Leave each registry entry open until P4.8 passes.
+  - Verification: `python3 measure/tracks/reading_standard_base_20261126/checks/child-closeout.py && test -f measure/tracks/reading_standard_base_20261126/child-browser-evidence.md`
+  - Mark the exact defect tasks `[x]` with the 7-character commit SHA. `child-closeout.py` resolves each child plan archive-first, then requires the task text for FR-1 to FR-5 of the lesson page plan and for FR-1, FR-2, FR-3, and FR-5 of the seed plan. It rejects an unrelated task that happens to be `[x]`. Record browser evidence for `/en/student/read` and the article detail page: no raw `selectType.types.*` keys and no console errors from the fixed endpoints. Leave each registry entry open until P4.8 passes.
 
 - [ ] Task: P2.12 Measure - User Manual Verification 'Phase P2: Build path, local image, and QA closeouts' (Protocol in workflow.md)
   - Test-first note: no Red phase. The owner checks the config, image, and QA evidence after the phase tasks.
@@ -138,7 +145,7 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 - [ ] Task: P3.1 Derive the XP endpoint set from the surface list and map each to a test
   - Test-first note: write `checks/xp-coverage.py` first. It must fail while `xp-surface.md` is absent or a mapped test is missing.
   - Verification: `python3 measure/tracks/reading_standard_base_20261126/checks/xp-coverage.py`
-  - The check reads `surface.tsv` and derives the expected set from retained rows whose controller is one of the nine game controllers, `flashcard-controller.ts`, `question-controller.ts`, `stories-question-controller.ts`, or `user-controller.ts`. It rejects duplicate paths, a missing endpoint, an extra endpoint, and a row without a named behavioral test in the `xp-authority` test files. Write `xp-surface.md` with path, controller, browser field, test file, and test name for each endpoint.
+  - Retained means `keep` or `replace:N`; `remove` is excluded. The check reads `surface.tsv` and derives the expected set from retained rows whose controller is one of the nine game controllers, `flashcard-controller.ts`, `question-controller.ts`, `stories-question-controller.ts`, or `user-controller.ts`. It rejects duplicate paths, a missing endpoint, an extra endpoint, and a row without a named behavioral test in the `xp-authority` test files. Write `xp-surface.md` with path, controller, browser field, test file, and test name for each endpoint.
 
 - [ ] Task: P3.2 Red authority tests per controller family
   - Test-first note: write the tests first, then run them. Each test must fail on an assertion with the current handler before P3.3.
@@ -147,12 +154,14 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 
 - [ ] Task: P3.3 Green server-owned XP and client contract update
   - Test-first note: keep the P3.2 tests unchanged. Make them pass with the smallest server-side change.
-  - Verification: the `xp-authority` test command exits 0; then `python3 measure/tracks/reading_standard_base_20261126/checks/xp-coverage.py`; then `! grep -rn 'req\.body\.xp\|body\.xp' apps/reading-advantage/server/controllers/`
+  - Verification: the `xp-authority` test command exits 0; then `python3 measure/tracks/reading_standard_base_20261126/checks/xp-coverage.py`; then `bash measure/tracks/reading_standard_base_20261126/checks/xp-client-contract.sh`
+  - `xp-client-contract.sh` scans every controller for destructured `xp`, `totalScore`, and `correctAnswers` fields. It requires each remaining field to be listed as accepted raw evidence in `xp-surface.md`. The authority tests send `xp: 9999` to both `rpg-battle-controller.ts` and `dragon-rider-controller.ts`, which destructure `const { xp } = body` today, and assert HTTP 400 with 0 XP.
+  - When the diff changes `packages/domain/**` or `packages/game-contracts/**`, also run the `games-test` gate from Gate commands and save `gates/games-test.log`. The package filter is `vocabulary-games`.
   - Apply the four contracts in spec FR-3. Validate with `gameCompletionInputSchema`. Call `calculateGameXP` for game evidence and `xpForActivityType` for the other families. Reject a client XP amount with HTTP 400. Verify the activity log target. Use `createPostgresRateLimitStore` and `consumeRateLimit` with 5 credits in 15 minutes; return HTTP 429 with `Retry-After` on breach. Update the in-repo clients of the nine games so a legitimate game still works.
 
 - [ ] Task: P3.4 Independent security and correctness review of P3
   - Test-first note: no Red phase. Review the P3 diff after the authority tests pass.
-  - Verification: `test -f measure/tracks/reading_standard_base_20261126/security-review.md && grep -q 'High: 0' measure/tracks/reading_standard_base_20261126/security-review.md && grep -q 'Critical: 0' measure/tracks/reading_standard_base_20261126/security-review.md`
+  - Verification: `test -f measure/tracks/reading_standard_base_20261126/security-review.md && grep -qx 'High: 0' measure/tracks/reading_standard_base_20261126/security-review.md && grep -qx 'Critical: 0' measure/tracks/reading_standard_base_20261126/security-review.md`
   - One reviewer checks the XP trust boundary. A second reviewer checks callers, contract shape, and test meaning against the four families. Record findings with severity and the fix for each. Stop if High or Critical remains.
 
 - [ ] Task: P3.5 Measure - User Manual Verification 'Phase P3: Server-owned XP' (Protocol in workflow.md)
@@ -198,7 +207,8 @@ Red/Green grouping: Red writes the proxy behavior test through a stable entry po
 
 - [b] Task: P4.8 Deploy the FINAL revision to the review service and close the QA tracks deferred:pm
   - Test-first note: no Red phase. This is a human gate. The PM runs the deploy after P3 and P4 code is final; no agent calls `gcloud`.
-  - Verification: paste the deployed commit SHA, the review URL, the curl transcript, the browser transcript for image, audio, translation, and questions, and the production traffic check into `measure/tracks/reading_standard_base_20261126/phase-p4-review.md`. Then `test "$(grep -c '^- \[x\]' measure/tracks/reading_qa_lesson_page_20260918/plan.md)" -ge 6 && test "$(grep -c '^- \[x\]' measure/tracks/reading_qa_lesson_seed_20260918/plan.md)" -ge 5 && grep -q 'Pass' measure/tracks/reading_standard_base_20261126/phase-p4-review.md`
+  - Verification: paste the deployed commit SHA, the review URL, the curl transcript, the browser transcript for image, audio, translation, and questions, and the production traffic check into `measure/tracks/reading_standard_base_20261126/phase-p4-review.md`. Then `python3 measure/tracks/reading_standard_base_20261126/checks/child-closeout.py && grep -q 'Pass' measure/tracks/reading_standard_base_20261126/phase-p4-review.md`
+  - `child-closeout.py` uses archive-first path resolution for both child plans. The child registry entries stay open here until that check passes.
   - The deployed revision must include the final `proxy.ts`, the server-owned XP fixes, the seed fixes, and the media adapter. The team confirms that no production service revision or traffic changed. Only then mark the two QA tracks `[x]` in `measure/tracks.md`.
 
 - [ ] Task: P4.9 Measure - User Manual Verification 'Phase P4: Proxy, final gates, and the final review deploy' (Protocol in workflow.md)

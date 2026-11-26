@@ -18,11 +18,13 @@ This spec uses a classic FR list. Phase 1 is foundation work with five fixed acc
 
 Add `apps/reading-advantage/cloudbuild-review.yaml` on the Storytime pattern. It holds one build step and one push step. It holds no deploy step, no `gcloud` action, and no service runtime environment. `DOCKER_BUILDKIT=1` is a build-time flag on the build step; it is not a service runtime flag. Tag the review image `reading-advantage-review:$BUILD_ID` in the `primary-advantage-repo` registry. That tag differs from the production tag `web/reading-advantage-web`.
 
-Prove the image locally. Build it through `heavy-run.sh` with `docker build`, then start that exact image on an exclusive loopback port and check the HTTP response. Check the container id and its running state. Clean up in a trap and check the cleanup exit. The build and the start check are local. They push nothing and call no cloud tool.
+Prove the image locally. Build it through `heavy-run.sh` with `docker build`, then start that exact image on an exclusive loopback port and check the HTTP response. Preflight the port with `ss -ltn`. Check the container id and its running state. Require the response body to hold the sign-in form text `Sign in`. Clean up in a trap and check the cleanup exit. The config text check alone is not image proof; the build and the start check are required Green evidence. They push nothing and call no cloud tool.
 
 ### FR-2: Close the two open QA tracks and map demo media
 
-Close `reading_qa_lesson_page_20260918` and `reading_qa_lesson_seed_20260918` inside this track. Fix the lesson page defects: question endpoint 500s, translate 404, activitylog 400, missing `selectType.types.*` keys, and missing graceful states. Fix the demo seed: the `xp_logs` crash, idempotency, readable passages, image descriptions, questions, and Thai translations. Preserve all demo logins and stable user counts.
+Close `reading_qa_lesson_page_20260918` and `reading_qa_lesson_seed_20260918` inside this track. Fix the lesson page defects: question endpoint 500s, translate 404, the reported activitylog 400, missing `selectType.types.*` keys, and missing graceful states. A live probe posts every payload from the activitylog test to the built image. If all payloads return 200, restate that defect as "reject `xpEarned`" only. Fix the demo seed in `apps/reading-advantage/scripts/seed/demo-seed.ts`. That file has no `insert(articles)` call today and reads the 25 public articles inserted by `seed.ts`. Give each article a readable passage of 150 to 300 words, plus the other seed content. Preserve all demo logins and stable user counts.
+
+Child closeout uses `checks/child-closeout.py`. The script resolves each child plan archive-first and requires the exact defect tasks, not a count of `[x]` lines.
 
 The two child specs stay unchanged. The seed spec keeps `audio_url` null and permits empty `timepoints`. An image description is text, not an image file. `article-content.tsx` builds player URLs with `getGcsTtsAudioUrl` from `timepoints[].file` or from `<article.id>.mp3`; `lib/gcs-url.ts` points at the GCS bucket. Local media must reach the same player through a review-only adapter: when a timepoint file is listed in the demo media manifest, the adapter returns `/demo-lesson/<file>` from `public/demo-lesson/`; otherwise `getGcsTtsAudioUrl` stays unchanged. The lesson introduction renders the cover image from `public/demo-lesson/cover.webp`, with `image_description` as the alt text. Add the adapter, the manifest, the image element, and the runner copy. No agent buys or generates paid media.
 
@@ -44,7 +46,7 @@ No endpoint that stays accepts an XP amount from the browser. The server accepts
 
 Rate limit awards per user and activity type with `createPostgresRateLimitStore` and `consumeRateLimit` from `@reading-advantage/auth`. Use 5 credits in a 15-minute window from `DEFAULT_RATE_LIMIT_CONFIG`. On breach, return HTTP 429 with `Retry-After` and 0 XP. These numbers are conservative and owner-adjustable.
 
-Test cases per family: normal award returns HTTP 200 with the server XP; invalid evidence returns HTTP 400 with 0; a duplicate returns HTTP 200 with no second award; a sixth award in the window returns HTTP 429 with 0. Add one authority test per family. Update the in-repo clients so a legitimate game still works.
+Test cases per family: normal award returns HTTP 200 with the server XP; invalid evidence returns HTTP 400 with 0; a duplicate returns HTTP 200 with no second award; a sixth award in the window returns HTTP 429 with 0. Add one authority test per family. `rpg-battle-controller.ts` and `dragon-rider-controller.ts` destructure `const { xp } = body` today. The authority tests send `xp: 9999` to both and assert HTTP 400 with 0 XP. `checks/xp-client-contract.sh` scans every controller for destructured `xp`, `totalScore`, and `correctAnswers` fields and requires a listed reason for each field that stays. Update the in-repo clients so a legitimate game still works.
 
 ### FR-4: Proxy with a direct session check
 
@@ -64,11 +66,13 @@ Compare a final gate by subset: every failure name in the final file must occur 
 
 Every command in the plan runs from the worktree root. Check, gate, and artifact paths carry the full prefix `measure/tracks/reading_standard_base_20261126/`.
 
+When the diff changes `packages/domain/**` or `packages/game-contracts/**`, also run `HEAVY_PRIORITY=p1` with the `games-test` gate from `plan.md` and save its log. The workspace filter is `vocabulary-games`, the package name of `apps/advantage-games`.
+
 Run each heavy command through `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh`, in the foreground, one at a time.
 
 ### FR-6: Surface list
 
-List every page, route, and controller of `apps/reading-advantage`. Give each row one decision: `keep`, `remove`, or `replace:N` with N between 2 and 8. Store the list in the track folder. The check rejects duplicate paths, missing paths, and unknown decisions. The retained routes and controllers are the independent source for the XP endpoint inventory in FR-3. The list drives the later phases.
+List every page, route, and controller of `apps/reading-advantage`. Give each row one decision: `keep`, `remove`, or `replace:N` with N between 2 and 8. Retained means `keep` or `replace:N`; `remove` is excluded. Store the list in the track folder. The check rejects duplicate paths, missing paths, and unknown decisions. The retained routes and controllers are the independent source for the XP endpoint inventory in FR-3. The list drives the later phases.
 
 ### FR-7: Recorded decisions
 
@@ -87,6 +91,8 @@ Record the answers to D1 to D16 in `decisions.md` in the track folder. Take the 
 This track uses the light classic Measure lane for a single Reading lane (decision D14). P1, P2, and P4 use author work plus one reviewer check. Each phase keeps a Red task before the Green task.
 
 FR-3 is a security change. It uses the heavier gates: Red authority tests before the fix, a Green fix, and an independent security review of the P3 diff. An independent correctness review also checks callers, contract shape, and test meaning. P3 reaches phase acceptance only with zero High or Critical findings.
+
+Accepted deviation: this track runs in the named worktree `/home/daniebo/Desktop/rama-worktrees/reading-standard-base`. The catalog calls for one shared master tree. The PM accepted this worktree; do not create a second worktree.
 
 Gates chosen: spec review before Red; authority tests per controller family in P3; `test`, `check-types`, `lint`, and `build` after P4; final acceptance before closeout. The media ask in FR-2, the review deploy, the lesson page browser check, and the QA track closeout are human gates with `deferred:pm`. These gates are the lightest set that covers the XP trust boundary and leaves paid generation and deployment with the PM.
 
