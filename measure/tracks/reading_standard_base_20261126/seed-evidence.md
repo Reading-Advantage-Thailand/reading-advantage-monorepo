@@ -76,3 +76,24 @@ These are defects in the immutable Red check, not in the seed or the app. A
 Mid Red retry must buffer the body before grep, keep the jar until the
 endpoint checks, resolve a real seeded article id, and make cleanup use a
 shell-scoped variable.
+
+## Final live pass (e15ed673e)
+
+The isolated DB was recreated as Red did: container `reading-review-pg` with
+`-p 5432:5432`, database `reading_advantage_demo_review`, migrate rc=0,
+`db:seed:small` rc=0 (`Created 25 articles, 325 XP logs`) and two
+`db:seed:demo` runs rc=0 rc=0 (8 `Seeded credential logins for 8 demo users`
+each). Counts after the runs: 25 articles, 28 users, 8 Argon2id credential
+accounts, 75 MCQ, 50 SA and 25 LA.
+
+`HEAVY_PRIORITY=p1 heavy-run.sh -c 'bash
+measure/tracks/reading_standard_base_20261126/checks/seed-acceptance.sh'`
+exits 0 with `seed_checks_total=5 seed_pass=5 seed_fail=0`. The live section
+reports `seed_run1_exit=0 seed_run2_exit=0`,
+`seed_server_http=200 seed_server_marker=1`,
+`demo_logins_checked=8 demo_logins_ok=8`, `seed_jar_present=1`,
+`seed_detail_http=200 seed_mcq_http=200 seed_sa_http=200 seed_laq_http=200`,
+and all six static plus all six seeded-dataset observations passing. The full
+transcript is `measure/tracks/reading_standard_base_20261126/seed-acceptance.log`.
+No Red file was edited. Every container started here was removed with
+`docker rm -f` after the evidence was recorded.
