@@ -25,6 +25,8 @@ Run `python3 measure/tracks/reading_standard_base_20261126/checks/gate-status.py
 
 ## Phase P1: Surface list, decisions, and four gate baselines
 
+- Late finding F7: tech-debt (surface.tsv rows 126 and 292 reason wording only; the decisions are correct and no product file or consumer output is wrong, so the wrong-result exception does not apply; correct the wording before Phase 5)
+
 Red/Green grouping: Red creates the missing-document checks and proves each check rejects a bad fixture. Green writes the documents and captures all four initial gate results.
 
 - [x] Task: P1.1 Record decisions D1 to D16 and prove the check rejects a bad fixture (c8d963b)
