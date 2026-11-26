@@ -49,3 +49,15 @@ code. The command output holds 1335 `error TS` diagnostics, so the run is not a 
 holds 1335 names (`gates/baseline-check-types.txt`). The first names are `TS2307` in the advantage-games
 APK fixtures and e2e helpers. No OOM or hang line appears. No `ignoreBuildErrors` setting is used to hide
 these errors.
+
+## Lint baseline (P1.7)
+
+Command: `HEAVY_PRIORITY=p1 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage lint'`
+
+lint exit: 0
+
+lint: FINISHED exit=0 marker=1 reason=ok
+
+The wrapper log holds `job ended exit 0` for this job. The ESLint summary reads `2154 problems (0 errors,
+2154 warnings)`. A clean exit is a valid baseline. The extraction holds 0 names
+(`gates/baseline-lint.txt`); an empty name file is valid.
