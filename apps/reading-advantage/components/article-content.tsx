@@ -79,6 +79,7 @@ export default function ArticleContent({
   const [isTranslate, setIsTranslate] = React.useState(false);
   const [isTranslateOpen, setIsTranslateOpen] = React.useState(false);
   const [translationUnavailable, setTranslationUnavailable] = React.useState(false);
+  const [translationMessage, setTranslationMessage] = React.useState("");
   const locale = useCurrentLocale();
 
   // Use article.id as cache key to ensure consistency between server and client renders
@@ -299,8 +300,14 @@ export default function ArticleContent({
       string[]
     > | null;
 
-    if (translatedPassage && translatedPassage[targetLanguage]) {
-      setTranslate(translatedPassage[targetLanguage]);
+    const stored = Array.isArray(translatedPassage?.[targetLanguage])
+      ? (translatedPassage[targetLanguage] as unknown[])
+      : [];
+    const storedValid = stored.some(
+      (line) => typeof line === "string" && line.trim() !== "",
+    );
+    if (storedValid) {
+      setTranslate(stored as string[]);
       setIsTranslateOpen(!isTranslateOpen);
       setIsTranslate(true);
       setLoading(false);
@@ -322,6 +329,7 @@ export default function ArticleContent({
       setIsTranslate(false);
       setIsTranslateOpen(false);
       setTranslationUnavailable(true);
+      setTranslationMessage(String(response.message ?? ""));
       setLoading(false);
       toast({
         title: "Something went wrong.",
@@ -445,6 +453,7 @@ export default function ArticleContent({
       {translationUnavailable && (
         <p className="text-center text-sm text-muted-foreground">
           {t("translationUnavailable")}
+          {translationMessage ? <span> {translationMessage}</span> : null}
         </p>
       )}
 

@@ -78,10 +78,10 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
   const highlightModeRef = useRef(highlightMode);
 
   // Get data from article
-  const timepoints = useMemo(
-    () => ((article as any).timepoints as TimePoint[]) || [],
-    [article],
-  );
+  const timepoints = useMemo(() => {
+    const raw = (article as unknown as { timepoints?: unknown }).timepoints;
+    return Array.isArray(raw) ? (raw as TimePoint[]) : [];
+  }, [article]);
   const translatedPassage =
     ((article as any).translatedPassage as TranslatedPassage) || {};
   const audioUrl = (article as any).audio_url || "";
@@ -153,6 +153,13 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
     // Initialize audio with improved loading strategy
     const effectiveAudioUrl =
       audioUrl || timepoints[0]?.file || "";
+
+    if (!effectiveAudioUrl) {
+      setIsLoadingAudio(false);
+      setAudioLoadError(null);
+      setAudioLoadProgress(0);
+      return;
+    }
 
     if (effectiveAudioUrl) {
       setIsLoadingAudio(true);
@@ -359,6 +366,12 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
         </p>
       </div>
 
+      {!audioUrl && !timepoints.length && (
+        <p className="text-sm text-muted-foreground">
+          {t("audio unavailable")}
+        </p>
+      )}
+
       {/* Audio Loading Status */}
       {isLoadingAudio && !audioLoadError && (
         <div className="bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded-xl p-4">
@@ -426,9 +439,11 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
             )}
             {isPlaying
               ? "Pause Reading"
-              : isAudioLoaded
-                ? "Start Reading"
-                : "Loading Audio..."}
+              : !audioUrl && !timepoints.length
+                ? t("audio unavailable")
+                : isAudioLoaded
+                  ? "Start Reading"
+                  : "Loading Audio..."}
           </Button>
 
           {/* Reading Speed Control */}

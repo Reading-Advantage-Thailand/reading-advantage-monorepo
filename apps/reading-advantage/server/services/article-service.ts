@@ -123,7 +123,9 @@ export async function getArticleForReader(
       average_rating: article.rating || 0,
       audio_url: article.audioUrl,
       created_at: article.createdAt,
-      timepoints: article.sentences || {},
+      timepoints: Array.isArray(article.sentences)
+        ? article.sentences
+        : [],
       translatedPassage: article.translatedPassage,
       translatedSummary: article.translatedSummary,
       read_count: 0,
