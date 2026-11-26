@@ -4380,7 +4380,10 @@ export default {
       "World War II Resistance": "World War II Resistance",
       "Renaissance Adventure": "Renaissance Adventure",
     },
-  },
+    Health: "Health",
+  Technology: "Technology",
+  Poetry: "Poetry",
+},
 
   genreEngagement: {
     genres: {

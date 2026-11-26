@@ -4403,7 +4403,10 @@ export default {
       "World War II Resistance": "Kháng chiến Thế chiến II",
       "Renaissance Adventure": "Cuộc phiêu lưu thời Phục hưng",
     },
-  },
+    Health: "Health",
+  Technology: "Technology",
+  Poetry: "Poetry",
+},
 
   genreEngagement: {
     genres: {

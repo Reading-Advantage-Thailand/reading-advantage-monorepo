@@ -4253,6 +4253,9 @@ export default {
       "World War II Resistance": "二战抵抗",
       "Renaissance Adventure": "文艺复兴冒险",
     },
-  },
+    Health: "Health",
+  Technology: "Technology",
+  Poetry: "Poetry",
+},
 
 } as const;

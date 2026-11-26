@@ -4321,7 +4321,10 @@ export default {
       "World War II Resistance": "การต่อต้านในสงครามโลกครั้งที่สอง",
       "Renaissance Adventure": "การผจญภัยในยุคฟื้นฟูศิลปวิทยา",
     },
-  },
+    Health: "สุขภาพ",
+  Technology: "เทคโนโลยี",
+  Poetry: "กวีนิพนธ์",
+},
 
   genreEngagement: {
     genres: {

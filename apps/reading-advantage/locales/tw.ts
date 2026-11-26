@@ -4168,7 +4168,10 @@ export default {
       "World War II Resistance": "二戰抵抗",
       "Renaissance Adventure": "文藝復興冒險",
     },
-  },
+    Health: "Health",
+  Technology: "Technology",
+  Poetry: "Poetry",
+},
 
   genreEngagement: {
     genres: {
