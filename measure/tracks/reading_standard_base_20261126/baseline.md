@@ -15,3 +15,23 @@ install exit: 0
 The root `node_modules` directory exists after the run. The install adds no dependency. The wrapper log
 holds `job ended exit 0` for this job. Three `tutorial-check` bin warnings appear; they do not change the
 exit code.
+
+## Test baseline (P1.5)
+
+Command: `HEAVY_PRIORITY=p1 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand'`
+
+test exit: 1
+
+test: FINISHED exit=1 marker=1 reason=ok
+
+The wrapper log holds `job ended exit 1` for this job. The gate finishes; the suite holds failures. The
+Jest summary reads `Tests: 3 failed, 959 passed, 962 total` and `Test Suites: 11 failed, 141 passed, 152
+total`. The extraction script maps repeated suite failures to one name.
+
+Failure names (`gates/baseline-test.txt`, 5 names):
+
+- `Test suite failed to run`
+- `Console`
+- `PB-4 assignment status shared enum & lifecycle (Red) › packages/api check-types exits 0 (proves progress.ts:54 TS2322 fixed)`
+- `PB-8 FSRS scheduling after ratings (Red) › exports a server-side FSRS scheduler from @reading-advantage/domain`
+- `PB-8 FSRS scheduling after ratings (Red) › hard rating yields earlier due date than easy rating`
