@@ -1,7 +1,7 @@
 /**
  * @jest-environment jsdom
  */
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 
 jest.mock("next-intl", () => {
   const translate = (key: string) => key;
@@ -10,6 +10,10 @@ jest.mock("next-intl", () => {
     useLocale: () => "en",
   };
 });
+
+jest.mock("@/locales/server", () => ({
+  getScopedI18n: async () => (key: string) => key,
+}));
 
 jest.mock("@/locales/client", () => ({
   useScopedI18n: () => (key: string) => key,
@@ -43,6 +47,9 @@ jest.mock("@/hooks/use-audio", () => ({
 
 import LessonIntroduction from "@/components/lesson/lesson-introduction";
 import ArticleContent from "@/components/article-content";
+import ArticleCard from "@/components/article-card";
+import en from "@/locales/en";
+import th from "@/locales/th";
 import type { Article } from "@/components/models/article-model";
 
 const baseArticle = {
@@ -96,5 +103,47 @@ describe("qa-lesson-page graceful states (Red)", () => {
   it("disables the player with a label when the article has no audio", () => {
     render(<ArticleContent article={baseArticle} articleId="article-1" userId="user-1" />);
     expect(screen.getByText("audio unavailable")).toBeInTheDocument();
+  });
+
+  it("disables or hides the audio control when the article has no audio", () => {
+    const { container } = render(<ArticleContent article={baseArticle} articleId="article-1" userId="user-1" />);
+    const control = screen.queryByRole("button", { name: /openvoicebutton/i });
+    if (control === null) {
+      expect(container.querySelectorAll("audio")).toHaveLength(0);
+    } else {
+      expect(control as HTMLButtonElement).toBeDisabled();
+    }
+  });
+
+  it("shows a localized placeholder instead of a blank panel for an empty translation", async () => {
+    (global as unknown as { fetch?: unknown }).fetch = jest.fn(async () => ({
+      ok: false,
+      json: async () => ({ message: "error" }),
+    }));
+    const withAudio = {
+      ...baseArticle,
+      timepoints: [{ file: "demo-lesson.mp3", index: 0, markName: "", sentences: "Hi.", timeSeconds: 0 }],
+    } as unknown as Article;
+    render(<ArticleContent article={withAudio} articleId="article-1" userId="user-1" />);
+    fireEvent.click(screen.getByRole("button", { name: /translateButton/i }));
+    expect(await screen.findByText(/unavailable/i, {}, { timeout: 3000 })).toBeInTheDocument();
+  });
+
+  it("makes no image request when the article has no description", async () => {
+    const element = await ArticleCard({ article: baseArticle, articleId: "article-1", userId: "user-1" });
+    const { container } = render(element);
+    expect(container.querySelectorAll("img")).toHaveLength(0);
+  });
+
+  it("holds graceful label keys in the en and th catalogs", () => {
+    const lessonPage = (catalog: unknown) =>
+      (catalog as { pages: { student: { lessonPage: Record<string, string> } } }).pages.student.lessonPage;
+    const articleContent = (catalog: unknown) =>
+      (catalog as { components: { articleContent: Record<string, string> } }).components.articleContent;
+    for (const [name, catalog] of [["en", en], ["th", th]] as const) {
+      expect(typeof lessonPage(catalog)["not available"] === "string" && lessonPage(catalog)["not available"].length > 0).toBe(true);
+      expect(typeof articleContent(catalog)["audio unavailable"] === "string" && articleContent(catalog)["audio unavailable"].length > 0).toBe(true);
+      void name;
+    }
   });
 });
