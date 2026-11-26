@@ -7,3 +7,6 @@
 - `good/` holds fixed copies of the Green files at the remediation base:
   `cloudbuild.yaml`, `cloudbuild-review.yaml`, `Dockerfile`,
   `next.config.ts`.
+
+- `wrong-context/` holds the good review config with the build context
+  changed from `.` to `./wrong-context`. The parser must reject it.
