@@ -15,23 +15,7 @@ type LocaleProviderProps = {
 export async function LocaleProvider({ locale, children }: LocaleProviderProps) {
     const messages = await getMessages({ locale });
     return (
-        <NextIntlClientProvider
-            locale={locale}
-            messages={messages}
-            timeZone="Asia/Bangkok"
-            onError={(error) => {
-              // Genre labels come from content data; an unseen label falls
-              // back to its raw value without an error in the browser.
-              const key = (error as { key?: string }).key ?? "";
-              if (
-                (error.code as string) === "MISSING_MESSAGE" &&
-                key.startsWith("selectType.types.")
-              ) {
-                return;
-              }
-              console.error(error);
-            }}
-          >
+        <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Bangkok">
             {children}
         </NextIntlClientProvider>
     );
