@@ -2355,6 +2355,10 @@ export default {
   },
 
   components: {
+    questions: {
+      unavailable: "Question unavailable",
+      noQuestionBody: "There is no question to answer right now.",
+    },
     mainNav: {
       home: "Home",
       about: "About",

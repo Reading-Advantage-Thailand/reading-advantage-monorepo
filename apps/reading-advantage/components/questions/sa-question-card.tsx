@@ -13,6 +13,8 @@ import { QuizContext, QuizContextProvider } from "@/contexts/quiz-context";
 import { Skeleton } from "../ui/skeleton";
 import { Badge } from "../ui/badge";
 import { useScopedI18n } from "@/locales/client";
+import QuestionUnavailable from "./question-unavailable";
+import { normalizeQuestionState } from "@/lib/question-state";
 import { Button } from "../ui/button";
 import {
   QuestionState,
@@ -99,7 +101,7 @@ export default function SAQuestionCard({
       .then((res) => res.json())
       .then((data) => {
         setData(data);
-        setState(data.state);
+        setState(normalizeQuestionState(data.state));
         useQuestionStore.setState({ saQuestion: data });
       })
       .catch((error) => {
@@ -151,6 +153,9 @@ export default function SAQuestionCard({
     case QuestionState.LOADING:
       return <QuestionCardLoading page={layoutPage} />;
     case QuestionState.INCOMPLETE:
+      if (!data.result) {
+        return <QuestionUnavailable />;
+      }
       return (
         <QuestionCardIncomplete
           userId={userId}

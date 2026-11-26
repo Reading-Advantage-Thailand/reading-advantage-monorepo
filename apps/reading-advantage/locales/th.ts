@@ -2295,6 +2295,10 @@ export default {
     },
   },
   components: {
+    questions: {
+      unavailable: "คำถามไม่พร้อมใช้งาน",
+      noQuestionBody: "ขณะนี้ยังไม่มีคำถามสำหรับตอบ",
+    },
     mainNav: {
       home: "หน้าหลัก",
       about: "เกี่ยวกับ",
