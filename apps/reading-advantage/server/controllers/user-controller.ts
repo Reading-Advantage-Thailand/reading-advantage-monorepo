@@ -381,39 +381,52 @@ export async function postActivityLog(
       );
     }
 
+    // Validate the resolved target against stored content for every covered
+    // activity type. A payload with only targetId must not earn XP for an
+    // invented id. Synthetic caller ids keep their existing contract.
+    const contentTypes = [
+      ActivityType.ARTICLE_READ,
+      ActivityType.ARTICLE_RATING,
+      ActivityType.MC_QUESTION,
+      ActivityType.SA_QUESTION,
+      ActivityType.LA_QUESTION,
+      ActivityType.VOCABULARY_FLASHCARDS,
+      ActivityType.SENTENCE_FLASHCARDS,
+    ] as const;
+    const uuidShape =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+        finalTargetId,
+      );
+    const contentRow =
+      contentTypes.includes(activityType as (typeof contentTypes)[number]) &&
+      uuidShape
+        ? await db
+            .select({
+              type: articles.type,
+              genre: articles.genre,
+              subGenre: articles.subGenre,
+              title: articles.title,
+              cefrLevel: articles.cefrLevel,
+              raLevel: articles.raLevel,
+            })
+            .from(articles)
+            .where(eq(articles.id, finalTargetId))
+            .limit(1)
+        : [];
+    const article = contentRow[0];
+    if (uuidShape && contentTypes.includes(activityType as (typeof contentTypes)[number]) && !article) {
+      return NextResponse.json(
+        { message: "Unknown activity target" },
+        { status: 400 },
+      );
+    }
+
     let articleMetadata = {};
     if (
       data.articleId &&
       (activityType === ActivityType.ARTICLE_READ ||
         activityType === ActivityType.ARTICLE_RATING)
     ) {
-      const [article] = await db
-        .select({
-          type: articles.type,
-          genre: articles.genre,
-          subGenre: articles.subGenre,
-          title: articles.title,
-          cefrLevel: articles.cefrLevel,
-          raLevel: articles.raLevel,
-        })
-        .from(articles)
-        .where(eq(articles.id, data.articleId))
-        .limit(1);
-
-      // A stored-content id is a UUID. A pattern-valid UUID that is absent
-      // from the database must not earn XP; synthetic caller ids keep their
-      // existing caller contract.
-      const storedIdShape =
-        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-          data.articleId,
-        );
-      if (!article && storedIdShape) {
-        return NextResponse.json(
-          { message: "Unknown activity target" },
-          { status: 400 },
-        );
-      }
-
       if (article) {
         articleMetadata = {
           type: article.type,
