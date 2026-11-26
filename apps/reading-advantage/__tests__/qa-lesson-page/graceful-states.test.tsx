@@ -129,10 +129,11 @@ describe("qa-lesson-page graceful states (Red)", () => {
     expect(await screen.findByText(/unavailable/i, {}, { timeout: 3000 })).toBeInTheDocument();
   });
 
-  it("makes no image request when the article has no description", async () => {
+  it("shows an explicit placeholder instead of an image request when the article has no description", async () => {
     const element = await ArticleCard({ article: baseArticle, articleId: "article-1", userId: "user-1" });
     const { container } = render(element);
     expect(container.querySelectorAll("img")).toHaveLength(0);
+    expect(screen.getByText(/no image|not available|image unavailable|placeholder/i)).toBeInTheDocument();
   });
 
   it("holds graceful label keys in the en and th catalogs", () => {
