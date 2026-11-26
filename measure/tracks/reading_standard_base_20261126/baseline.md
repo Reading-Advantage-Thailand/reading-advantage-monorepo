@@ -61,3 +61,21 @@ lint: FINISHED exit=0 marker=1 reason=ok
 The wrapper log holds `job ended exit 0` for this job. The ESLint summary reads `2154 problems (0 errors,
 2154 warnings)`. A clean exit is a valid baseline. The extraction holds 0 names
 (`gates/baseline-lint.txt`); an empty name file is valid.
+
+## Build baseline (P1.8)
+
+Command: `HEAVY_MEMORY_MAX=8G HEAVY_PRIORITY=p1 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage build'`
+
+build exit: 1
+
+build: TOOL-FAILURE exit=1 marker=0 reason=no_summary_marker
+
+The wrapper log holds `job ended exit 1` for this job. The resource remedy `HEAVY_MEMORY_MAX=8G` was applied
+on this run. Turbopack wrote `Error: Turbopack build failed with 235 errors:`; the checker expects
+`Failed to compile` or `Compiled successfully`, so no summary marker exists. No OOM or hang line appears.
+The extraction holds 26 names (`gates/baseline-build.txt`). The first names are module-not-found errors for
+`@reading-advantage/auth`, `@reading-advantage/storage`, `@reading-advantage/advantage-play-kit`, and
+`@reading-advantage/api`.
+
+The config holds `typescript.ignoreBuildErrors: true` at `apps/reading-advantage/next.config.ts:46`. This
+baseline records that setting and does not change it.
