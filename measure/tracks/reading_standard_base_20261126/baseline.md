@@ -35,3 +35,17 @@ Failure names (`gates/baseline-test.txt`, 5 names):
 - `PB-4 assignment status shared enum & lifecycle (Red) › packages/api check-types exits 0 (proves progress.ts:54 TS2322 fixed)`
 - `PB-8 FSRS scheduling after ratings (Red) › exports a server-side FSRS scheduler from @reading-advantage/domain`
 - `PB-8 FSRS scheduling after ratings (Red) › hard rating yields earlier due date than easy rating`
+
+## Check-types baseline (P1.6)
+
+Command: `HEAVY_PRIORITY=p1 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'`
+
+check-types exit: 2
+
+check-types: TOOL-FAILURE exit=2 marker=0 reason=infrastructure_exit_2
+
+The wrapper log holds `job ended exit 2` for this job. The checker rejects exit 2 as an infrastructure
+code. The command output holds 1335 `error TS` diagnostics, so the run is not a clean gate. The extraction
+holds 1335 names (`gates/baseline-check-types.txt`). The first names are `TS2307` in the advantage-games
+APK fixtures and e2e helpers. No OOM or hang line appears. No `ignoreBuildErrors` setting is used to hide
+these errors.
