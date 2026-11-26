@@ -95,10 +95,11 @@ Red/Green grouping: Red creates the missing-document checks and proves each chec
 
 Red/Green grouping: Red writes the config check and the QA checks. Green fixes the config, the image, the lesson page, and the seed. The media ask and the final review deploy stay at human gates.
 
-- [ ] Task: P2.1 Red check for the build path, Dockerfile, and review config
+- [~] Task: P2.1 Red check for the build path, Dockerfile, and review config
   - Test-first note: write `checks/build-config.sh` before editing any config. Run it; it must fail on the `./web` context, the `npm ci` Dockerfile, and the missing review config.
   - Verification: `bash measure/tracks/reading_standard_base_20261126/checks/build-config.sh` exits 1 before P2.2 and 0 after P2.2.
   - The check asserts that `cloudbuild.yaml` uses `-f apps/reading-advantage/Dockerfile` and `.` as the context. It allows `DOCKER_BUILDKIT=1` only as a build-time flag. It rejects `gcloud`, `run deploy`, service runtime environment, and secrets in `cloudbuild-review.yaml`. It asserts the review tag differs from `web/reading-advantage-web`. It asserts the Dockerfile uses pnpm, copies `public`, and uses the standalone runner, and rejects `npm ci`, a `prisma/` copy, and the root build.
+  - Red evidence (mid-red HEAD): `bash measure/tracks/reading_standard_base_20261126/checks/build-config.sh` exits 1 with build_config_fail=1 (context_web=1 dockerfile_npm_ci=1 review_config_missing=1 prisma_copy=1 root_build=1 standalone=0 baked_secret=1). `bash measure/tracks/reading_standard_base_20261126/checks/build-config.sh --self-test` exits 0 with build_config_checks_total=2 build_config_pass=2 build_config_fail=0.
 
 - [ ] Task: P2.2 Green build config, Dockerfile, standalone output, and media packaging
   - Test-first note: keep the P2.1 check unchanged. Make it pass with the smallest config and image edits.
@@ -116,21 +117,23 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
   - Command: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -e; ! ss -ltn | grep -q ":31877 "; cid=""; cleanup() { rc=$?; if [ -n "$cid" ]; then docker rm -f "$cid" >/dev/null || rc=1; fi; exit "$rc"; }; trap cleanup EXIT; cid=$(docker run -d -p 127.0.0.1:31877:8080 -e DATABASE_URL=postgresql://placeholder:placeholder@localhost:5432/placeholder reading-standard-base-review:local); test -n "$cid"; state=$(docker inspect -f "{{.State.Running}}" "$cid"); test "$state" = "true"; code=000; for i in $(seq 1 30); do code=$(curl -sL -o /dev/null -w "%{http_code}" http://127.0.0.1:31877/en/auth/signin || true); test "$code" = "200" && break; sleep 2; done; test "$code" = "200"; curl -sL http://127.0.0.1:31877/en/auth/signin | grep -qi "Sign in"; echo "container=$cid state=$state http=$code marker=sign-in"'`
   - Port 31877 is exclusive to this task. The preflight `ss -ltn` fails when the port is busy. `curl -L` follows the redirect and checks the final 200 page. The body must hold the sign-in form text `Sign in`, so a generic page cannot pass. The trap removes the container and fails when cleanup fails. No push, no cloud tool, and no traffic change.
 
-- [ ] Task: P2.5 Red tests for the lesson page defects
+- [~] Task: P2.5 Red tests for the lesson page defects
   - Test-first note: add tests for the five defects in spec FR-2 before the fixes. Confirm each test fails on an assertion.
   - Verification: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="qa-lesson-page"'` exits non-zero before P2.6.
   - Cover empty question arrays, stored translation, the activitylog payload, all five locale catalogs, and the three graceful states. Confirm the summary names the new test files; a missing test file is a setup failure.
   - Probe step: start the built image on loopback port 31879 with the demo database, then POST each payload from `apps/reading-advantage/__tests__/qa-lesson-page/activitylog-payload.test.ts` to `/api/v1/users/<userId>/activitylog`. Record each status in `measure/tracks/reading_standard_base_20261126/activitylog-probe.md`. If every payload returns 200, restate that child defect as "reject `xpEarned`" only and update the child plan text before P2.11.
+  - Red evidence (mid-red HEAD): `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="qa-lesson-page"'` exits 1 with Test Suites: 5 failed, 5 total and Tests: 14 failed, 8 passed, 22 total. Each file fails on an assertion: questions-empty 3 failed (500 vs 200), translate-stored 1 failed (404 vs 200 unavailable), activitylog-payload 1 failed (unknown target 200 vs 400), select-type-keys 6 failed (missing Article/Art/Novel Excerpt/Essay/Biography/Report/Fiction/Short Story/Non-Fiction keys), graceful-states 3 failed (placeholder, alt, audio label). `check-types` exits 0 and `eslint` on the five files exits 0, so the failures are assertions, not setup.
 
 - [ ] Task: P2.6 Green fixes for the lesson page defects
   - Test-first note: keep the P2.5 tests unchanged. Fix each diagnosed point with the smallest edit.
   - Verification: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="qa-lesson-page"'` exits 0.
   - Fix `question-controller.ts`, `translation-controller.ts`, the activitylog payload, `selectType.types.*` in all five catalogs, and the missing-content states. Record each root cause in the QA lesson page plan.
 
-- [ ] Task: P2.7 Red checks for every child acceptance criterion with one server lifecycle
+- [~] Task: P2.7 Red checks for every child acceptance criterion with one server lifecycle
   - Test-first note: write `checks/seed-acceptance.sh` before the seed edit. It must fail on the current seed.
   - Verification: `bash measure/tracks/reading_standard_base_20261126/checks/seed-acceptance.sh` exits non-zero before P2.8.
   - The script starts the locally built image through one heavy-run job on exclusive port 31878 with `DATABASE_URL=postgresql://postgres:postgres@localhost:5432/reading_advantage_demo_review`. Check the container id and running state, use a cleanup trap that checks its exit, wait for the server, then POST to `/api/auth/login` as `demo-student-b1` with password `demo123` and a cookie jar. Request `/api/v1/articles/<id>` and the mcq, sa, and laq endpoints with that jar. Label each check with its child AC. Assert two seed runs exit 0 with stable article, user, and question counts; passages of 150 to 300 readable words; summary, `image_description`, and Thai translations; 3 to 5 MCQ plus 2 SA plus 1 LA question per article; live detail and non-empty question responses; the `{ vocabulary, definition }` word shape; and all demo logins returning 200.
+  - Red evidence (mid-red HEAD): `bash measure/tracks/reading_standard_base_20261126/checks/seed-acceptance.sh` exits 1 with seed_checks_total=7 seed_pass=0 seed_fail=7 articles_checked=0 passage_words_min=0 passage_words_max=0 translated_articles=0 mcq_articles_in_range=0 demo_logins_checked=8 demo_logins_ok=0 seed_run1_exit=1 seed_run2_exit=1. The failure is a data assertion (no insert(articles) in demo-seed.ts), not a setup error.
 
 - [ ] Task: P2.8 Green seed fixes and isolated database run
   - Test-first note: keep the P2.7 checks unchanged. Fix the `xp_logs` insert and generate deterministic content.
