@@ -41,6 +41,8 @@ RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 COPY --from=builder --chown=nextjs:nodejs /app/apps/reading-advantage/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/apps/reading-advantage/.next/static ./apps/reading-advantage/.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/apps/reading-advantage/public ./apps/reading-advantage/public
+COPY --from=builder --chown=nextjs:nodejs /app/apps/reading-advantage/docker-entrypoint.sh ./docker-entrypoint.sh
 USER nextjs
 EXPOSE 8080
+ENTRYPOINT ["/bin/sh", "./docker-entrypoint.sh"]
 CMD ["node", "apps/reading-advantage/server.js"]

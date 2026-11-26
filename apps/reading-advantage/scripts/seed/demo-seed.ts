@@ -5,6 +5,7 @@ import {
   licenses,
   licenseOnUsers,
   users,
+  accounts,
   classrooms,
   classroomStudents,
   classroomTeachers,
@@ -316,6 +317,42 @@ async function createDemoUsers(schoolId: string, licenseId: string) {
   const totalUsers = createdStudents.length + 2;
   console.log(`✅ Created ${totalUsers} demo users`);
   return { students: createdStudents, teacher, admin };
+}
+
+/**
+ * Gives every demo user the documented credential login.
+ * The child seed spec fixes the password at `demo123`; the hash must use the
+ * same Argon2id helper the login route verifies.
+ */
+async function seedDemoCredentials(users: UserRow[]): Promise<void> {
+  const { hashPassword } = await import("@reading-advantage/auth");
+  const passwordHash = await hashPassword("demo123");
+  for (const user of users) {
+    const [existing] = await db
+      .select({ id: accounts.id })
+      .from(accounts)
+      .where(
+        and(eq(accounts.userId, user.id), eq(accounts.providerId, "credential")),
+      )
+      .limit(1);
+    if (existing) {
+      await db
+        .update(accounts)
+        .set({ password: passwordHash })
+        .where(eq(accounts.id, existing.id));
+    } else {
+      await db
+        .insert(accounts)
+        .values({
+          id: randomUUID(),
+          userId: user.id,
+          providerId: "credential",
+          password: passwordHash,
+        })
+        .onConflictDoNothing();
+    }
+  }
+  console.log(`✅ Seeded credential logins for ${users.length} demo users`);
 }
 
 /**
@@ -895,6 +932,9 @@ async function main() {
       school.id,
       license.id,
     );
+
+    // Step 3.5: Restore the documented demo123 credential logins
+    await seedDemoCredentials([...students, teacher, admin]);
 
     // Step 4: Create demo classrooms
     await createDemoClassrooms(school.id, teacher.id, students);
