@@ -12,9 +12,9 @@ All file paths are relative to `apps/reading-advantage/` unless noted. Execute a
 
 ## Phase 2: Green
 
-- [ ] Task: Fix the `xp_logs` crash and make inserts idempotent (FR-1, FR-2) in `demo-seed.ts`; apply the same crash fix to `seed.ts`.
-- [ ] Task: Generate complete article content (FR-3): passages, summaries, image descriptions, MCQ/SA/LA questions, Thai translations.
-- [ ] Task: Preserve users and logins across the reseed (FR-5).
+- [x] Task: Fix the `xp_logs` crash and make inserts idempotent (FR-1, FR-2) in `demo-seed.ts`; apply the same crash fix to `seed.ts`. (cc22564)
+- [x] Task: Generate complete article content (FR-3): passages, summaries, image descriptions, MCQ/SA/LA questions, Thai translations. (cc22564)
+- [x] Task: Preserve users and logins across the reseed (FR-5). (cc22564)
 - [ ] Task: Run the seed twice with the corrected `DATABASE_URL`. Verify stable counts and AC-1..AC-4. Record both transcripts.
 - [ ] Task: Run the app Jest suite and `check-types` (known baselines: 2 failing suites, 8 tsc errors). Record the results.
 
