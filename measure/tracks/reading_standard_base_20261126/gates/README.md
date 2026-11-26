@@ -4,6 +4,20 @@ Track: `reading_standard_base_20261126`. This folder holds the four initial gate
 The app owns these gates: `test`, `check-types`, `lint`, and `build`. A baseline is a recorded run, not a
 claim that the gate is green. Keep every raw log, including a log from a tool failure.
 
+## Preparation
+
+Build the workspace dependencies before an app gate. `turbo.json` makes `build` depend on `^build` and
+`test` depend on `^build`. CI uses `--filter=<app>...` so dependencies build first. Earlier tracks use
+`--filter=<app>^...` before an app gate. From this worktree root, run the dependency build as its own heavy
+job: `HEAVY_PRIORITY=p1 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm turbo run build --filter=reading-advantage^...'`.
+Record its exit in `baseline.md`. Without this step a fresh worktree has no `packages/*/dist`, and the
+gates report module-not-found errors that are not Reading defects.
+
+CI writes the Next type references when the app commits none. Do the same before `check-types`: write
+`/// <reference types="next" />` and `/// <reference types="next/image-types/global" />` to the gitignored
+`apps/reading-advantage/next-env.d.ts`. This generated file prevents TS2307 errors for static assets.
+Do not change app code and do not set `ignoreBuildErrors` to hide an error.
+
 ## Capture files
 
 Capture three files for each gate under `measure/tracks/reading_standard_base_20261126/gates/`:
