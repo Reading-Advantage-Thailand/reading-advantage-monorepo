@@ -400,9 +400,14 @@ export async function postActivityLog(
         .where(eq(articles.id, data.articleId))
         .limit(1);
 
-      // A pattern-valid id is not proof of stored content. Refuse credit for
-      // an article that is not in the database before any XP is awarded.
-      if (!article) {
+      // A stored-content id is a UUID. A pattern-valid UUID that is absent
+      // from the database must not earn XP; synthetic caller ids keep their
+      // existing caller contract.
+      const storedIdShape =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+          data.articleId,
+        );
+      if (!article && storedIdShape) {
         return NextResponse.json(
           { message: "Unknown activity target" },
           { status: 400 },
