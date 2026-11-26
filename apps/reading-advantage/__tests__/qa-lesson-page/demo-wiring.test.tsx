@@ -141,7 +141,7 @@ describe("qa-lesson-page demo media wiring (Red)", () => {
 
   it("Phase5DeepReading plays demo audio through the adapter for a seeded demo id", async () => {
     const played: string[] = [];
-    const audioMock = jest.spyOn(window, "Audio").mockImplementation(((src?: string) => {
+    const audioMock = jest.spyOn(window, "Audio").mockImplementation(function (src?: string) {
       if (src) {
         played.push(src);
       }
@@ -154,8 +154,8 @@ describe("qa-lesson-page demo media wiring (Red)", () => {
         pause: jest.fn(),
         addEventListener: jest.fn(),
         removeEventListener: jest.fn(),
-      };
-    }) as unknown as typeof Audio);
+      } as unknown as HTMLAudioElement;
+    });
     try {
       render(
         <Phase5DeepReading article={demoArticle(DEMO_SEED_ID, true)} articleId={DEMO_SEED_ID} userId="user-1" locale="en" onCompleteChange={() => undefined} />,

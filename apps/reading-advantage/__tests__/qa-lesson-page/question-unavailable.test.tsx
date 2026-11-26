@@ -67,7 +67,7 @@ describe("qa-lesson-page empty question callers (Red)", () => {
     mockFetch({ state: "INCOMPLETE", result: null });
     render(
       <QuizContextProvider>
-        <LAQuestionCard {...shared} userLevel={1} userLicenseLevel={LicenseType.BASIC} page="lesson" />
+        <LAQuestionCard {...shared} userLevel={1} userLicenseLevel={LicenseType.BASIC} />
       </QuizContextProvider>,
     );
     const unavailable = await screen.findByText(/unavailable|not available|no questions/i, {}, { timeout: 3000 });
