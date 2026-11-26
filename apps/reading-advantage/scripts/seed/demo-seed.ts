@@ -24,6 +24,7 @@ import {
   inArray,
 } from "@reading-advantage/db";
 import { Role, ActivityType, LicenseType } from "@/lib/enums";
+import { isDemoSeedTargetAllowed } from "./demo-seed-guard";
 import {
   thaiDefinitions,
   thaiPassage,
@@ -973,20 +974,10 @@ async function refreshMaterializedViews() {
  * Main seed function
  */
 async function main() {
-  // A demo seed rewrites learner-visible content. Only a local database may
-  // be targeted unless an operator explicitly opts in. The isolated
-  // acceptance database is reading_advantage_demo_review on localhost.
-  let hostname = "";
-  try {
-    hostname = new URL(process.env.DATABASE_URL ?? "").hostname;
-  } catch {
-    hostname = "";
-  }
-  const localHosts = ["localhost", "127.0.0.1", "::1", "host.containers.internal"];
-  if (
-    !localHosts.includes(hostname) &&
-    process.env.ALLOW_DEMO_SEED_REMOTE !== "1"
-  ) {
+  // A demo seed rewrites learner-visible content. The guard also refuses a
+  // Cloud SQL socket URL whose host name is localhost but whose host query
+  // parameter points at a shared instance.
+  if (!isDemoSeedTargetAllowed(process.env.DATABASE_URL ?? "")) {
     throw new Error("Demo seed refuses a remote database target");
   }
 
