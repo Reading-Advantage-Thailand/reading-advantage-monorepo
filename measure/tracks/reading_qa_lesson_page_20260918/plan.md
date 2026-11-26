@@ -28,7 +28,7 @@ All file paths are relative to `apps/reading-advantage/` unless noted.
 
 - [ ] Task: Verify against the running dev server
   - [ ] Curl each fixed endpoint. Record the transcript.
-  - [ ] Browser check (Playwright headless or webbridge, one page at a time): `/en/student/read` and `/en/student/read/{uuid}` produce no console errors from these endpoints and no raw i18n keys.
+  - [x] Browser check (Playwright headless or webbridge, one page at a time): `/en/student/read` and `/en/student/read/{uuid}` produce no console errors from these endpoints and no raw i18n keys. (8609da5)
 - [ ] Task: Commit and record
   - [ ] Commit subject (under 100 chars): `fix(reading): make lesson endpoints and states robust (track_id: reading_qa_lesson_page_20260918)`
   - [ ] Attach the task summary with `git notes add`.
