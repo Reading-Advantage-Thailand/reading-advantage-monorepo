@@ -1,50 +1,209 @@
 [
   {
-    "id": "live-1",
-    "passage": "The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions.",
-    "summary": "A teacher reads while students listen.",
-    "image_description": "A classroom reading circle.",
-    "translatedPassage": { "en": ["A teacher reads."], "th": ["ครูอ่านเรื่อง"] },
-    "translatedSummary": { "en": "Reading circle.", "th": "วงอ่านหนังสือ" },
+    "id": "good-1",
+    "title": "River Valley Travel",
+    "passage": "The wide river winds through the green valley while morning travelers watch the sunrise. Clear water rushes over smooth stones as the valley echoes with birdsong and wind. Travelers follow the narrow riverside path past tall grass and ancient riverside trees. A small wooden boat drifts slowly down the river toward the distant valley bridge. Children skip flat stones across the river while travelers rest on the warm bank. The valley market sells fresh fruit to hungry travelers arriving from the river road. Evening light turns the river gold as valley shadows stretch across the meadow. Travelers share stories of the valley while the river murmurs softly beside them. A heron stands patiently in the shallow river waiting for fish near the valley reeds. The travel guide points out eagles circling high above the quiet river valley. Cool river mist rises at dawn while valley birds begin their morning chorus. Weary travelers pitch tents on the flat river bank before the valley grows dark.",
+    "summary": "Travelers spend a bright day beside the winding river valley.",
+    "image_description": "Travelers watching a river wind through a green valley.",
+    "translatedPassage": {
+      "en": [
+        "Travelers watch the river."
+      ],
+      "th": [
+        "แม่น้ำไหลผ่านหุบเขา",
+        "เด็กๆ เล่น"
+      ]
+    },
+    "translatedSummary": {
+      "en": "A day by the river.",
+      "th": "ตัวอย่าง"
+    },
     "questions": {
-      "mcq": [{ "id": "m1" }, { "id": "m2" }, { "id": "m3" }],
-      "sa": [{ "id": "s1" }, { "id": "s2" }],
-      "la": [{ "id": "l1" }]
+      "mcq": [
+        {
+          "id": "m1",
+          "question": "What flows through the valley?"
+        },
+        {
+          "id": "m2",
+          "question": "Where do travelers rest at noon?"
+        },
+        {
+          "id": "m3",
+          "question": "What drifts down the river?"
+        },
+        {
+          "id": "m4",
+          "question": "When does the river turn gold?"
+        },
+        {
+          "id": "m5",
+          "question": "Who waits beside the valley reeds?"
+        }
+      ],
+      "sa": [
+        {
+          "id": "s1",
+          "question": "Describe the river journey at sunrise."
+        },
+        {
+          "id": "s2",
+          "question": "What do travelers share by the river?"
+        }
+      ],
+      "la": [
+        {
+          "id": "l1",
+          "question": "Explain why travelers love the river valley."
+        }
+      ]
     },
     "words": [
-      { "vocabulary": "story", "definition": { "en": "a tale", "th": "เรื่อง" } }
+      {
+        "vocabulary": "river",
+        "definition": {
+          "en": "a stream",
+          "th": "แม่น้ำ"
+        }
+      }
     ]
   },
   {
-    "id": "live-2",
-    "passage": "The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions.",
-    "summary": "Students answer after listening.",
-    "image_description": "Raised hands after a story.",
-    "translatedPassage": { "en": ["Students listen."], "th": ["นักเรียนฟัง"] },
-    "translatedSummary": { "en": "Listening well.", "th": "ตั้งใจฟัง" },
+    "id": "good-2",
+    "title": "Night Market Mystery",
+    "passage": "The night market glows with lanterns while shoppers hunt for clues in every stall. A mysterious stranger sells old maps that promise a mystery beyond the market gate. Children chase each other between market stalls as the night deepens into mystery. The smell of grilled food drifts through the market under the cloudy night sky. A puzzle carved on a wooden box has baffled every detective at the night market. Shoppers whisper about the unsolved mystery hidden behind the spice market counter. The night guard patrols the quiet market aisles listening for any strange sound. Lantern light flickers across the market square where the mystery began last year. A clever child solves the market riddle and earns a prize before midnight strikes. The night baker pulls hot bread from the clay oven at the market corner. Stray cats prowl between market crates searching for scraps after the night rush. A musician plays a soft tune while night shoppers gather around the market fountain.",
+    "summary": "Shoppers explore a lantern-lit night market full of mystery.",
+    "image_description": "A night market glowing with lanterns and stalls.",
+    "translatedPassage": {
+      "en": [
+        "Shoppers hunt for clues."
+      ],
+      "th": [
+        "การฝึกฝนทำให้สมบูรณ์แบบ",
+        "ความรู้คืออำนาจ"
+      ]
+    },
+    "translatedSummary": {
+      "en": "A mysterious market night.",
+      "th": "การอ่าน"
+    },
     "questions": {
-      "mcq": [{ "id": "m1" }, { "id": "m2" }, { "id": "m3" }, { "id": "m4" }],
-      "sa": [{ "id": "s1" }, { "id": "s2" }],
-      "la": [{ "id": "l1" }]
+      "mcq": [
+        {
+          "id": "m1",
+          "question": "What glows above the night market?"
+        },
+        {
+          "id": "m2",
+          "question": "Who sells maps at the market?"
+        },
+        {
+          "id": "m3",
+          "question": "What has baffled every market detective?"
+        },
+        {
+          "id": "m4",
+          "question": "Where is the mystery hidden?"
+        },
+        {
+          "id": "m5",
+          "question": "Who solves the market riddle?"
+        }
+      ],
+      "sa": [
+        {
+          "id": "s1",
+          "question": "Describe the mystery behind the spice counter."
+        },
+        {
+          "id": "s2",
+          "question": "What happens at the night market at midnight?"
+        }
+      ],
+      "la": [
+        {
+          "id": "l1",
+          "question": "Explain how the night market mystery gets solved."
+        }
+      ]
     },
     "words": [
-      { "vocabulary": "listen", "definition": { "en": "to hear", "th": "ฟัง" } }
+      {
+        "vocabulary": "mystery",
+        "definition": {
+          "en": "a puzzle",
+          "th": "ความเข้าใจ"
+        }
+      }
     ]
   },
   {
-    "id": "live-3",
-    "passage": "The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions.",
-    "summary": "Questions close the lesson.",
-    "image_description": "A question card on a desk.",
-    "translatedPassage": { "en": ["Answer well."], "th": ["ตอบให้ดี"] },
-    "translatedSummary": { "en": "Good answers.", "th": "คำตอบที่ดี" },
+    "id": "good-3",
+    "title": "Forest Animals Adventure",
+    "passage": "Tall forest trees shelter rabbits, deer, and chattering monkeys on every adventure. The adventure trail winds past mossy logs where forest animals gather at dawn. A young elephant splashes in the forest stream during the afternoon adventure break. Colorful parrots call from high branches as forest hikers continue their long adventure. The forest floor smells of rain while small animals dart between fallen leaves. An owl watches the winding adventure path from a silent perch above the forest. Deer cross the misty forest clearing as the adventure group photographs the sunrise. The river at the forest edge gives tired animals cool water after the adventure. Fireflies rise over the darkening forest while the adventure team sets up camp. The adventure leader marks the forest map with every animal track they discover. Squirrels bury nuts under the tall forest oaks before the cold adventure months. A gentle rain patters on forest leaves as the adventure party shares warm tea.",
+    "summary": "Hikers share a forest adventure with wild animals.",
+    "image_description": "Wild animals gathering in a sunlit forest clearing.",
+    "translatedPassage": {
+      "en": [
+        "Hikers watch forest animals."
+      ],
+      "th": [
+        "นี่คือประโยคตัวอย่าง",
+        "อย่ายอมแพ้"
+      ]
+    },
+    "translatedSummary": {
+      "en": "An adventure with animals.",
+      "th": "ความรู้"
+    },
     "questions": {
-      "mcq": [{ "id": "m1" }, { "id": "m2" }, { "id": "m3" }, { "id": "m4" }, { "id": "m5" }],
-      "sa": [{ "id": "s1" }, { "id": "s2" }],
-      "la": [{ "id": "l1" }]
+      "mcq": [
+        {
+          "id": "m1",
+          "question": "Where do forest animals gather?"
+        },
+        {
+          "id": "m2",
+          "question": "What splashes in the forest stream?"
+        },
+        {
+          "id": "m3",
+          "question": "Who calls from the high branches?"
+        },
+        {
+          "id": "m4",
+          "question": "What crosses the misty forest clearing?"
+        },
+        {
+          "id": "m5",
+          "question": "When do fireflies rise over the forest?"
+        }
+      ],
+      "sa": [
+        {
+          "id": "s1",
+          "question": "Describe the forest adventure at dawn."
+        },
+        {
+          "id": "s2",
+          "question": "Which animals cross the forest clearing?"
+        }
+      ],
+      "la": [
+        {
+          "id": "l1",
+          "question": "Explain what makes this forest adventure memorable."
+        }
+      ]
     },
     "words": [
-      { "vocabulary": "answer", "definition": { "en": "a reply", "th": "คำตอบ" } }
+      {
+        "vocabulary": "forest",
+        "definition": {
+          "en": "woods",
+          "th": "ฝึกฝน"
+        }
+      }
     ]
   }
 ]
