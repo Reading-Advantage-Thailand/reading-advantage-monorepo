@@ -814,7 +814,8 @@ const EN_SCENES = {
         },
         translatedSummary: { th: thaiSummary(rawGenre, number) },
         words: wordRows,
-        audioUrl: null,
+        audioUrl:
+          index < 3 ? `demo-lesson-${index + 1}.mp3` : null,
       })
       .where(eq(articles.id, article.id));
 
