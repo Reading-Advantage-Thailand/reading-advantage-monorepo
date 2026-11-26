@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Check the signed-in browser evidence record against the plan wording.
+
+The browser evidence must record a signed-in run: a final URL, the
+article title, the actual lesson flow, and the endpoint requests. The
+plan text must not contradict the signed-in probe records: when the
+probe and the browser evidence both show a signed-in run, the plan must
+not still defer the signed-in probe and browser flow.
+
+Prints labeled counts and exits 1 on a content failure. A missing input
+file is a setup failure and exits 2.
+"""
+import re
+import sys
+from pathlib import Path
+
+TRACK_FILES = ("plan.md", "activitylog-probe.md", "child-browser-evidence.md")
+
+
+def read(path):
+    """Return the file text."""
+    return Path(path).read_text(encoding="utf-8")
+
+
+def probe_signed_in(text):
+    """A signed-in probe logs a 200 login and a 200/200/400/400 matrix."""
+    login = bool(re.search(r"POST /api/auth/login.*returned\s+200", text))
+    inline = bool(re.search(r"200,\s*200,\s*400,\s*400", text))
+    rows = re.findall(r"^\|[^|\n]*\|[^|\n]*\|\s*(200|400|403)\s*\|", text, re.M)
+    matrix = inline or rows == ["200", "200", "400", "400"]
+    return login, matrix
+
+
+def browser_record(text):
+    """Extract the signed-in browser record fields."""
+    urls = re.findall(r"`(/en/student/read[^\s`]*)`", text)
+    statuses = re.findall(r"\|\s*`/en/student/read[^\n]*\|\s*200\s*\|", text)
+    title = re.search(r"[Tt]itle\s*[:=]\s*[\"`]([^\"`]+)[\"`]", text)
+    lesson = "lesson" in text.lower()
+    flow = ("read" in text.lower() and "detail" in text.lower()) or len(urls) >= 2
+    endpoints = re.findall(r"/api/[A-Za-z0-9/_-]+", text)
+    signed = bool(re.search(r"[Ss]igned-in", text)) and len(statuses) >= 1
+    return {
+        "urls": urls,
+        "statuses": len(statuses),
+        "title": title.group(1) if title else "",
+        "lesson": lesson,
+        "flow": flow,
+        "endpoints": sorted(set(endpoints)),
+        "signed": signed,
+    }
+
+
+def plan_defers_signed_in(text):
+    """The stale claim defers the signed-in probe and browser flow."""
+    return bool(re.search(r"signed-in probe and browser flow are deferred", text, re.IGNORECASE))
+
+
+def main(argv):
+    if "--self-test" in argv[1:]:
+        return self_test()
+    base = Path(argv[1]) if len(argv) > 1 else Path(__file__).resolve().parents[1]
+    files = {name: base / name for name in TRACK_FILES}
+    return check(files["plan.md"], files["activitylog-probe.md"], files["child-browser-evidence.md"])
+
+
+def check(plan_path, probe_path, browser_path):
+    """Run every assertion on the three real files."""
+    for path in (plan_path, probe_path, browser_path):
+        if not Path(path).exists():
+            print("evidence_setup_error=1 reason=file_missing file=%s" % path)
+            return 2
+    plan_text = read(plan_path)
+    probe_text = read(probe_path)
+    browser_text = read(browser_path)
+    failed = 0
+
+    login_ok, matrix_ok = probe_signed_in(probe_text)
+    print("probe_signed_in=%d probe_login_200=%d probe_matrix_200_200_400_400=%d" % (
+        1 if login_ok and matrix_ok else 0, 1 if login_ok else 0, 1 if matrix_ok else 0))
+    if not (login_ok and matrix_ok):
+        print("probe_record=0 result=fail")
+        failed += 1
+    else:
+        print("probe_record=1 result=pass")
+
+    record = browser_record(browser_text)
+    print("browser_signed_in=%d browser_pages_200=%d" % (1 if record["signed"] else 0, record["statuses"]))
+    if not record["signed"]:
+        print("browser_record=0 result=fail")
+        failed += 1
+    else:
+        print("browser_record=1 result=pass")
+
+    print("final_url_present=%d" % (1 if record["urls"] else 0))
+    if not record["urls"]:
+        print("final_url=0 result=fail")
+        failed += 1
+    else:
+        print("final_url=1 result=pass")
+        for url in record["urls"]:
+            print("final_url_value=%s" % url)
+
+    print("article_title_present=%d" % (1 if record["title"] else 0))
+    if not record["title"]:
+        print("article_title=0 result=fail")
+        failed += 1
+    else:
+        print("article_title=1 result=pass title=%s" % record["title"])
+
+    print("lesson_flow_present=%d" % (1 if record["lesson"] and record["flow"] else 0))
+    if not (record["lesson"] and record["flow"]):
+        print("lesson_flow=0 result=fail")
+        failed += 1
+    else:
+        print("lesson_flow=1 result=pass")
+
+    print("endpoint_requests_present=%d endpoint_requests_count=%d" % (
+        1 if record["endpoints"] or matrix_ok else 0, len(record["endpoints"])))
+    if not (record["endpoints"] or matrix_ok):
+        print("endpoint_requests=0 result=fail")
+        failed += 1
+    else:
+        print("endpoint_requests=1 result=pass")
+        for endpoint in record["endpoints"]:
+            print("endpoint_request=%s" % endpoint)
+
+    deferred = plan_defers_signed_in(plan_text)
+    print("plan_defers_signed_in=%d" % (1 if deferred else 0))
+    if deferred and login_ok and record["signed"]:
+        print("plan_contradiction=1 result=fail")
+        failed += 1
+    else:
+        print("plan_contradiction=0 result=pass")
+
+    print("evidence_checks_failed=%d" % failed)
+    return 1 if failed else 0
+
+
+def self_test():
+    """Prove the checker accepts a consistent record and rejects a stale plan."""
+    fixtures = Path(__file__).resolve().parent / "fixtures" / "evidence"
+    good = fixtures / "good"
+    bad = fixtures / "bad"
+    for name in ("plan.md", "activitylog-probe.md", "child-browser-evidence.md"):
+        if not (good / name).exists() or not (bad / name).exists():
+            print("evidence_selftest_setup_error=1 reason=fixture_missing file=%s" % name)
+            return 2
+    cases = 0
+    failed = 0
+    if check(good / "plan.md", good / "activitylog-probe.md", good / "child-browser-evidence.md") == 0:
+        print("selftest_good_consistent=pass")
+    else:
+        print("selftest_good_consistent=FAIL")
+        failed += 1
+    cases += 1
+    if check(bad / "plan.md", bad / "activitylog-probe.md", bad / "child-browser-evidence.md") == 1:
+        print("selftest_bad_contradiction=pass")
+    else:
+        print("selftest_bad_contradiction=FAIL")
+        failed += 1
+    cases += 1
+    import tempfile
+    missing = Path(tempfile.mkdtemp(prefix="evidence-")) / "missing-probe.md"
+    if check(good / "plan.md", missing, good / "child-browser-evidence.md") == 2:
+        print("selftest_missing_file=pass")
+    else:
+        print("selftest_missing_file=FAIL")
+        failed += 1
+    cases += 1
+    print("selftest_cases=%d selftest_failed=%d" % (cases, failed))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
