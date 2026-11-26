@@ -24,9 +24,9 @@ type Props = {
 };
 
 async function fetchArticles(params: string) {
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/articles?${params}`
-  );
+  // A relative base works in the review image, where no public base URL is set.
+  const base = process.env.NEXT_PUBLIC_BASE_URL ?? "";
+  const response = await fetch(`${base}/api/v1/articles?${params}`);
 
   const data = await response.json();
   return data;
