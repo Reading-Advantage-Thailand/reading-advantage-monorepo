@@ -227,6 +227,39 @@ counts_snapshot() {
   return 0
 }
 
+# counts_validate rejects an empty snapshot, a missing key, or a
+# non-integer count, so a silent or partial count can never pass as
+# stable. Prints labeled integers and returns the failure count.
+counts_validate() {
+  local file="$1"
+  local label="$2"
+  python3 - "$file" "$label" <<'PY'
+import json, sys
+path, label = sys.argv[1], sys.argv[2]
+try:
+    rows = json.load(open(path, encoding="utf-8"))
+except Exception as exc:
+    print("label=%s counts_readable=0 reason=%s" % (label, exc))
+    sys.exit(2)
+failed = 0
+if not isinstance(rows, dict) or len(rows) == 0:
+    print("label=%s counts_nonempty=0 result=fail" % label)
+    sys.exit(1)
+print("label=%s counts_nonempty=1 result=pass" % label)
+for key in ("articles", "users", "mcq", "sa", "laq", "activity"):
+    value = rows.get(key, None)
+    ok = isinstance(value, int) and not isinstance(value, bool) and value >= 0
+    print("label=%s counts_%s_valid=%d" % (label, key, 1 if ok else 0))
+    if not ok:
+        failed += 1
+if failed == 0:
+    print("label=%s counts_valid=1 result=pass" % label)
+else:
+    print("label=%s counts_valid=0 result=fail" % label)
+sys.exit(failed)
+PY
+}
+
 # counts_compare asserts two seed runs left identical row counts, so a
 # repeat run neither duplicates nor drops activity rows. Prints every
 # count with a labeled integer and returns the failure count.
@@ -793,6 +826,42 @@ PY
     fail "self-test changed counts passed unexpectedly"
   fi
 
+  echo "=== self-test: valid counts pass validation ==="
+  rc=0
+  counts_validate "$FIXTURES/counts/run_valid.json" "selftest-counts-valid" || rc=$?
+  if [ "$rc" -eq 0 ]; then
+    pass "self-test valid counts pass"
+  else
+    fail "self-test valid counts fail with fail=$rc"
+  fi
+
+  echo "=== self-test: empty counts fail validation ==="
+  rc=0
+  counts_validate "$FIXTURES/counts/run_empty.json" "selftest-counts-empty" || rc=$?
+  if [ "$rc" -ge 1 ]; then
+    pass "self-test empty counts fail with fail=$rc"
+  else
+    fail "self-test empty counts passed unexpectedly"
+  fi
+
+  echo "=== self-test: missing keys fail validation ==="
+  rc=0
+  counts_validate "$FIXTURES/counts/run_missing.json" "selftest-counts-missing" || rc=$?
+  if [ "$rc" -ge 1 ]; then
+    pass "self-test missing keys fail with fail=$rc"
+  else
+    fail "self-test missing keys passed unexpectedly"
+  fi
+
+  echo "=== self-test: non-integer counts fail validation ==="
+  rc=0
+  counts_validate "$FIXTURES/counts/run_string.json" "selftest-counts-string" || rc=$?
+  if [ "$rc" -ge 1 ]; then
+    pass "self-test non-integer counts fail with fail=$rc"
+  else
+    fail "self-test non-integer counts passed unexpectedly"
+  fi
+
   echo "=== self-test: live question arrays pass ==="
   rc=0
   api_arrays "$api_mcq" "$api_sa" "$api_laq" "selftest-api" || rc=$?
@@ -915,6 +984,15 @@ run_live() {
     return 2
   fi
   cmp_rc=0
+  val_rc=0
+  counts_validate "$counts1" "seed-live-counts-run1" || val_rc=$?
+  counts_validate "$counts2" "seed-live-counts-run2" || val_rc=$?
+  if [ "$val_rc" -ne 0 ]; then
+    rm -f "$counts1" "$counts2"
+    fail "seed count snapshot invalid with fail=$val_rc"
+    return 1
+  fi
+  pass "seed count snapshots hold every integer count"
   counts_compare "$counts1" "$counts2" "seed-live-counts" || cmp_rc=$?
   articles_total=$(python3 - "$counts2" <<'PY' 2>/dev/null || echo "-1"
 import json, sys
@@ -932,6 +1010,23 @@ PY
     return 1
   fi
   pass "repeat seed runs keep identical row counts"
+
+  echo "=== seed live: dataset after both seed runs ==="
+  post_json="$(mktemp)"
+  post_rc=0
+  dump_live_dataset "$post_json" || post_rc=$?
+  if [ "$post_rc" -eq 2 ]; then
+    rm -f "$post_json"
+    echo "seed_setup_error=1 reason=postrun_db_unavailable db=$DB_NAME"
+    return 2
+  fi
+  dataset_eval "$post_json" "seed-postrun-data" || post_rc=$?
+  rm -f "$post_json"
+  if [ "$post_rc" -ne 0 ]; then
+    fail "post-run dataset misses the acceptance shape with fail=$post_rc"
+    return 1
+  fi
+  pass "all 25 seeded rows verify after both runs"
 
   echo "=== seed live: server lifecycle on loopback ${PORT} ==="
   local rc=1
