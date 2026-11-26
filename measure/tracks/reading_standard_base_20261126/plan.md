@@ -111,7 +111,7 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 - [x] Task: P2.3 Build the review image locally through heavy-run (f11e6f7)
   - Test-first note: no Red phase. The P2.1 check defines the expected image shape.
   - Verification: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'DOCKER_BUILDKIT=1 docker build -f apps/reading-advantage/Dockerfile -t reading-standard-base-review:local .'` exits 0 and the log shows the tagged image.
-  - Green evidence (`f11e6f7`): `HEAVY_PRIORITY=p1 HEAVY_MEMORY_MAX=off /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'DOCKER_BUILDKIT=1 docker build -f apps/reading-advantage/Dockerfile -t reading-standard-base-review:local .'` exits 0 with `Successfully tagged localhost/reading-standard-base-review:local` and image id `de3e4a7d7335`. The transcript is at `measure/tracks/reading_standard_base_20261126/image-build.log`. No push, gcloud, or cloud tool ran.
+  - Green evidence (`f11e6f7`): `HEAVY_PRIORITY=p1 HEAVY_MEMORY_MAX=off /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'DOCKER_BUILDKIT=1 docker build -f apps/reading-advantage/Dockerfile -t reading-standard-base-review:local .'` exits 0 with `Successfully tagged localhost/reading-standard-base-review:local` and image id `1ac5ec7975f3` (final remediation build). The transcript is at `measure/tracks/reading_standard_base_20261126/image-build.log`. No push, gcloud, or cloud tool ran.
   - Build only. Do not push the image and do not call a cloud tool. Save the log at `measure/tracks/reading_standard_base_20261126/image-build.log`.
 
 - [x] Task: P2.4 Start the local image and check that container's HTTP response (f11e6f7)
