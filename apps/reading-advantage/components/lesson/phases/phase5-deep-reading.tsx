@@ -366,12 +366,6 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
         </p>
       </div>
 
-      {!audioUrl && !timepoints.length && (
-        <p className="text-sm text-muted-foreground">
-          {t("audio unavailable")}
-        </p>
-      )}
-
       {/* Audio Loading Status */}
       {isLoadingAudio && !audioLoadError && (
         <div className="bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded-xl p-4">
