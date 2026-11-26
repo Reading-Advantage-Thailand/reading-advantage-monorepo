@@ -27,20 +27,23 @@ Run `python3 measure/tracks/reading_standard_base_20261126/checks/gate-status.py
 
 Red/Green grouping: Red creates the missing-document checks and proves each check rejects a bad fixture. Green writes the documents and captures all four initial gate results.
 
-- [ ] Task: P1.1 Record decisions D1 to D16 and prove the check rejects a bad fixture
+- [~] Task: P1.1 Record decisions D1 to D16 and prove the check rejects a bad fixture
   - Test-first note: write `checks/decisions-check.py` and `checks/decisions-reference.md` first. The check must fail while `decisions.md` is absent and must fail on the bad fixture.
   - Verification: `python3 measure/tracks/reading_standard_base_20261126/checks/decisions-check.py measure/tracks/reading_standard_base_20261126/decisions.md && ! python3 measure/tracks/reading_standard_base_20261126/checks/decisions-check.py measure/tracks/reading_standard_base_20261126/checks/bad-decisions-fixture.md`
   - The reference file holds the 16 approved answers. The check compares each answer as text, including the exact D3 and D9 wording. Build `bad-decisions-fixture.md` as a copy with one answer removed. Record both command results. Leave `decisions.md` unchanged; it already matches the approval.
+  - Red evidence (mid-red 3281fa0af): `decisions-check.py decisions.md` exits 0 with decisions_total=16 decisions_checked=16 decisions_failed=0. `decisions-check.py bad-decisions-fixture.md` exits 1 with decisions_failed=1 missing=D7. The full plan command exits 0.
 
-- [ ] Task: P1.2 Build the surface list and its check
+- [~] Task: P1.2 Build the surface list and its check
   - Test-first note: write `checks/surface-check.py` first. Run it against the missing list; it must fail.
   - Verification: `python3 measure/tracks/reading_standard_base_20261126/checks/surface-check.py`
   - Write `surface.tsv` with three tab-separated columns: path, decision, and reason. Use `keep`, `remove`, or `replace:N` with N from 2 to 8. Retained means `keep` or `replace:N`; `remove` is excluded. The check compares every `page.tsx` and `route.ts` under `apps/reading-advantage/app` and every `*-controller.ts` under `apps/reading-advantage/server/controllers` with the first column. It fails on a missing path, a duplicate path, an extra row, or an unknown decision. Give Phase 2 the nine game controllers and the old game host. Give Phase 8 the report views and the admin generators. Retained rows are the source for P3.1.
+  - Red evidence (mid-red 3281fa0af): `surface-check.py` exits 1 with surface_missing=1 surface_rows=0 page_files=60 route_files=218 controller_files=54. Each of the four fixtures exits 1: duplicates=1, missing=1, unknown=1, extra=1.
 
-- [ ] Task: P1.3 Define gate completion, extraction, and subset comparison
+- [~] Task: P1.3 Define gate completion, extraction, and subset comparison
   - Test-first note: write `checks/gate-status.py`, `checks/gate-failure-names.py`, and `checks/subset.py` before collecting a baseline. Assert that `gate-status.py` rejects exit codes 124 and 201 and that `subset.py` rejects a new name but accepts a missing one.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/gates/README.md && python3 measure/tracks/reading_standard_base_20261126/checks/gate-status.py --self-test && python3 measure/tracks/reading_standard_base_20261126/checks/subset.py --self-test`
   - `gates/README.md` states the exit-code rules, the wrapper log source, and the summary markers from the Gate commands section. `subset.py` exits 0 only when the final name set is a subset of the baseline set.
+  - Red evidence (mid-red 3281fa0af): `test -f gates/README.md` exits 1 (Green writes it). `gate-status.py --self-test` exits 0 with selftest_cases=9 selftest_failed=0. `subset.py --self-test` exits 0 with selftest_cases=4 selftest_failed=0. `gate-failure-names.py --self-test` exits 0 with selftest_cases=5 selftest_failed=0. Fixture triple test-exit-124 reports TOOL-FAILURE exit=124; subset rejects the new-name fixture with new_names=1.
 
 - [ ] Task: P1.4 Install the workspace before any gate
   - Test-first note: assert that the root `node_modules` directory is absent before the install; this fails in the worktree at task start.

@@ -1,0 +1,6 @@
+FAIL src/lesson.test.ts
+  ● Lesson page › shows image description
+    expect(received).toBe(expected)
+  ✕ Lesson page › shows image description
+  ✕ Lesson page › returns empty questions
+Tests:       2 failed, 3 passed, 5 total
