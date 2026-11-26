@@ -123,7 +123,7 @@ seed_verdict() {
 dump_live_dataset() {
   local out_file="$1"
   local container="reading-review-pg"
-  local sql="select coalesce(json_agg(t.row), '[]') from (select json_build_object('id', a.id, 'title', a.title, 'genre', a.genre, 'passage', a.passage, 'summary', a.summary, 'image_description', a.image_description, 'translatedPassage', a.translated_passage, 'translatedSummary', a.translated_summary, 'questions', json_build_object('mcq', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question, 'options', q.options, 'correctAnswer', q.correct_answer)), '[]'::json) from multiple_choice_questions q where q.article_id = a.id), 'sa', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question, 'options', q.options, 'correctAnswer', q.correct_answer)), '[]'::json) from short_answer_questions q where q.article_id = a.id), 'la', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question, 'options', q.options, 'correctAnswer', q.correct_answer)), '[]'::json) from long_answer_questions q where q.article_id = a.id)), 'words', a.words) as row from articles a where a.is_public = true) t;"
+  local sql="select coalesce(json_agg(t.row), '[]') from (select json_build_object('id', a.id, 'title', a.title, 'genre', a.genre, 'passage', a.passage, 'summary', a.summary, 'image_description', a.image_description, 'translatedPassage', a.translated_passage, 'translatedSummary', a.translated_summary, 'questions', json_build_object('mcq', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question, 'options', q.options, 'correctAnswer', q.correct_answer)), '[]'::json) from multiple_choice_questions q where q.article_id = a.id), 'sa', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question)), '[]'::json) from short_answer_questions q where q.article_id = a.id), 'la', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question)), '[]'::json) from long_answer_questions q where q.article_id = a.id)), 'words', a.words) as row from articles a where a.is_public = true) t;"
   local raw
   raw="$(mktemp)"
   if ! docker exec -i "$container" psql -U postgres -d "$DB_NAME" -tA -c "$sql" 2>/dev/null > "$raw"; then
@@ -333,6 +333,43 @@ for name, body in (("sa", sa), ("laq", laq)):
         failed += 1
     else:
         print("label=%s %s_api=1 result=pass" % (label, name))
+sys.exit(failed)
+PY
+}
+# sql_projection_check verifies every q.<column> selected from a question
+# table exists in the static per-table column fixture taken from
+# packages/db/src/schema/questions.ts. A wrong column fails the self-test.
+sql_projection_check() {
+  local script_file="$1"
+  local label="$2"
+  python3 - "$script_file" "$label" <<'PY'
+import re, sys
+path, label = sys.argv[1], sys.argv[2]
+text = open(path, encoding="utf-8").read()
+allowed = {
+  "multiple_choice_questions": {"id", "question", "options", "correct_answer"},
+  "short_answer_questions": {"id", "question"},
+  "long_answer_questions": {"id", "question"},
+}
+failed = 0
+checked = 0
+for m in re.finditer(r"\(select\s+coalesce\(json_agg\(json_build_object\((.*?)\)\s*,\s*'\[\]'::json\)\s*from\s+(multiple_choice_questions|short_answer_questions|long_answer_questions)\s+q\s+where", text, re.S):
+    proj, table = m.group(1), m.group(2)
+    cols = re.findall(r"q\.([a-z_]+)", proj)
+    for col in cols:
+        checked += 1
+        ok = col in allowed[table]
+        print("label=%s table=%s column=%s ok=%d" % (label, table, col, 1 if ok else 0))
+        if not ok:
+            failed += 1
+print("label=%s sql_columns_checked=%d" % (label, checked))
+if checked == 0:
+    print("label=%s sql_columns_found=0 result=fail" % label)
+    sys.exit(1)
+if failed == 0:
+    print("label=%s sql_projection=1 result=pass" % label)
+else:
+    print("label=%s sql_projection=0 result=fail" % label)
 sys.exit(failed)
 PY
 }
@@ -897,6 +934,15 @@ PY
   else
     fail "self-test empty question arrays passed unexpectedly"
   fi
+
+  echo "=== self-test: SQL projections select only existing columns ==="
+  rc=0
+  sql_projection_check "$0" "selftest-sql-columns" || rc=$?
+  if [ "$rc" -eq 0 ]; then
+    pass "self-test SQL projections select existing columns"
+  else
+    fail "self-test SQL projections select missing columns with fail=$rc"
+  fi
 }
 
 run_live() {
@@ -1211,7 +1257,7 @@ PY
   # parse the merged row with the same python assertions.
   data_rc=0
   live_db_json="$(mktemp)"
-  if ! docker exec -i reading-review-pg psql -U postgres -d "$DB_NAME" -tA -c "select json_build_object('mcq', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question, 'options', q.options, 'correctAnswer', q.correct_answer)), '[]'::json) from multiple_choice_questions q where q.article_id = '$article_id'), 'sa', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question, 'options', q.options, 'correctAnswer', q.correct_answer)), '[]'::json) from short_answer_questions q where q.article_id = '$article_id'), 'la', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question, 'options', q.options, 'correctAnswer', q.correct_answer)), '[]'::json) from long_answer_questions q where q.article_id = '$article_id'), 'words', (select a.words from articles a where a.id = '$article_id'));" 2>/dev/null > "$live_db_json"; then
+  if ! docker exec -i reading-review-pg psql -U postgres -d "$DB_NAME" -tA -c "select json_build_object('mcq', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question, 'options', q.options, 'correctAnswer', q.correct_answer)), '[]'::json) from multiple_choice_questions q where q.article_id = '$article_id'), 'sa', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question)), '[]'::json) from short_answer_questions q where q.article_id = '$article_id'), 'la', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question)), '[]'::json) from long_answer_questions q where q.article_id = '$article_id'), 'words', (select a.words from articles a where a.id = '$article_id'));" 2>/dev/null > "$live_db_json"; then
     rm -f "$detail" "$live_db_json"
     echo "seed_setup_error=1 reason=live_db_unreachable db=$DB_NAME"
     return 2
