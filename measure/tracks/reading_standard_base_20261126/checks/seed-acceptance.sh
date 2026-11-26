@@ -213,6 +213,94 @@ with open(detail_path, "w", encoding="utf-8") as fh:
 PY
 }
 
+# counts_snapshot writes per-table row counts from the isolated database
+# after one seed run. Read-only. Returns 2 when the database is
+# unavailable (setup), 0 with a JSON snapshot otherwise.
+counts_snapshot() {
+  local out_file="$1"
+  local sql="select json_build_object('articles', (select count(*) from articles where is_public = true), 'users', (select count(*) from users), 'mcq', (select count(*) from multiple_choice_questions), 'sa', (select count(*) from short_answer_questions), 'laq', (select count(*) from long_answer_questions), 'activity', (select count(*) from user_activity));"
+  if ! docker exec -i reading-review-pg psql -U postgres -d "$DB_NAME" -tA -c "$sql" 2>/dev/null > "$out_file"; then
+    echo "seed_counts_unavailable=1 db=$DB_NAME result=setup"
+    return 2
+  fi
+  return 0
+}
+
+# counts_compare asserts two seed runs left identical row counts, so a
+# repeat run neither duplicates nor drops activity rows. Prints every
+# count with a labeled integer and returns the failure count.
+counts_compare() {
+  local first="$1"
+  local second="$2"
+  local label="$3"
+  python3 - "$first" "$second" "$label" <<'PY'
+import json, sys
+first_path, second_path, label = sys.argv[1], sys.argv[2], sys.argv[3]
+try:
+    first = json.load(open(first_path, encoding="utf-8"))
+    second = json.load(open(second_path, encoding="utf-8"))
+except Exception as exc:
+    print("label=%s counts_readable=0 reason=%s" % (label, exc))
+    sys.exit(2)
+if not isinstance(first, dict) or not isinstance(second, dict):
+    print("label=%s counts_shape=0 result=fail" % label)
+    sys.exit(1)
+failed = 0
+for key in ("articles", "users", "mcq", "sa", "laq", "activity"):
+    one = first.get(key, -1)
+    two = second.get(key, -1)
+    print("label=%s %s_run1=%s %s_run2=%s" % (label, key, one, key, two))
+    if one != two:
+        failed += 1
+print("label=%s counts_stable=%d" % (label, 1 if failed == 0 else 0))
+if failed == 0:
+    print("label=%s counts_match=1 result=pass" % label)
+else:
+    print("label=%s counts_match=0 result=fail" % label)
+sys.exit(failed)
+PY
+}
+
+# api_arrays parses the saved mcq, sa, and laq endpoint bodies. It checks
+# the arrays themselves instead of discarding the responses. Returns the
+# failure count.
+api_arrays() {
+  local mcq_file="$1"
+  local sa_file="$2"
+  local laq_file="$3"
+  local label="$4"
+  python3 - "$mcq_file" "$sa_file" "$laq_file" "$label" <<'PY'
+import json, sys
+mcq_path, sa_path, laq_path, label = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+failed = 0
+try:
+    mcq = json.load(open(mcq_path, encoding="utf-8"))
+    sa = json.load(open(sa_path, encoding="utf-8"))
+    laq = json.load(open(laq_path, encoding="utf-8"))
+except Exception as exc:
+    print("label=%s api_readable=0 reason=%s" % (label, exc))
+    sys.exit(2)
+results = mcq.get("results") if isinstance(mcq, dict) else None
+mcq_ok = isinstance(results, list) and len(results) > 0 and all(
+    isinstance(q, dict) and isinstance(q.get("question"), str) and q["question"].strip() for q in results)
+print("label=%s mcq_api_n=%d mcq_api_ok=%d" % (label, len(results) if isinstance(results, list) else -1, 1 if mcq_ok else 0))
+if not mcq_ok:
+    print("label=%s mcq_api=0 result=fail" % label)
+    failed += 1
+else:
+    print("label=%s mcq_api=1 result=pass" % label)
+for name, body in (("sa", sa), ("laq", laq)):
+    result = body.get("result") if isinstance(body, dict) else None
+    ok = isinstance(result, dict) and isinstance(result.get("question"), str) and result["question"].strip() != ""
+    print("label=%s %s_api_ok=%d" % (label, name, 1 if ok else 0))
+    if not ok:
+        print("label=%s %s_api=0 result=fail" % (label, name))
+        failed += 1
+    else:
+        print("label=%s %s_api=1 result=pass" % (label, name))
+sys.exit(failed)
+PY
+}
 # dataset_eval prints real dataset observations for an articles JSON file
 # (an array of article objects) and returns the failure count. Thresholds
 # follow plan P2.7: 3 or more articles, 150 to 300 words, summary, image
@@ -401,9 +489,18 @@ run_self_test() {
   local bad_seed="$FIXTURES/bad/seed-stub.ts"
   local good_json="$FIXTURES/good/articles.json"
   local bad_json="$FIXTURES/bad/articles.json"
+  local counts_same1="$FIXTURES/counts/run1.json"
+  local counts_same2="$FIXTURES/counts/run2_same.json"
+  local counts_changed="$FIXTURES/counts/run2_changed.json"
+  local api_mcq="$FIXTURES/api/mcq.json"
+  local api_sa="$FIXTURES/api/sa.json"
+  local api_laq="$FIXTURES/api/laq.json"
+  local api_mcq_empty="$FIXTURES/api/mcq_empty.json"
+  local api_sa_empty="$FIXTURES/api/sa_empty.json"
+  local api_laq_empty="$FIXTURES/api/laq_empty.json"
   local rc=0
 
-  for path in "$good_seed" "$bad_seed" "$good_json" "$bad_json" "$FIXTURES/live/good.json" "$FIXTURES/live/short.json"; do
+  for path in "$good_seed" "$bad_seed" "$good_json" "$bad_json" "$FIXTURES/live/good.json" "$FIXTURES/live/short.json" "$FIXTURES/bad/repeated-content.json" "$counts_same1" "$counts_same2" "$counts_changed" "$api_mcq" "$api_sa" "$api_laq" "$api_mcq_empty" "$api_sa_empty" "$api_laq_empty"; do
     if [ ! -f "$path" ]; then
       echo "seed_selftest_setup_error=1 reason=fixture_missing file=$path"
       return 2
@@ -561,6 +658,42 @@ PY
     fail "self-test wrapped detail merge fails"
   fi
   rm -f "$merge_detail" "$merge_db"
+
+  echo "=== self-test: stable counts across two runs pass ==="
+  rc=0
+  counts_compare "$counts_same1" "$counts_same2" "selftest-counts-same" || rc=$?
+  if [ "$rc" -eq 0 ]; then
+    pass "self-test stable counts pass"
+  else
+    fail "self-test stable counts fail with fail=$rc"
+  fi
+
+  echo "=== self-test: changed counts across runs fail ==="
+  rc=0
+  counts_compare "$counts_same1" "$counts_changed" "selftest-counts-changed" || rc=$?
+  if [ "$rc" -ge 1 ]; then
+    pass "self-test changed counts fail with fail=$rc"
+  else
+    fail "self-test changed counts passed unexpectedly"
+  fi
+
+  echo "=== self-test: live question arrays pass ==="
+  rc=0
+  api_arrays "$api_mcq" "$api_sa" "$api_laq" "selftest-api" || rc=$?
+  if [ "$rc" -eq 0 ]; then
+    pass "self-test live question arrays pass"
+  else
+    fail "self-test live question arrays fail with fail=$rc"
+  fi
+
+  echo "=== self-test: empty question arrays fail ==="
+  rc=0
+  api_arrays "$api_mcq_empty" "$api_sa_empty" "$api_laq_empty" "selftest-api-empty" || rc=$?
+  if [ "$rc" -ge 1 ]; then
+    pass "self-test empty question arrays fail with fail=$rc"
+  else
+    fail "self-test empty question arrays passed unexpectedly"
+  fi
 }
 
 run_live() {
@@ -638,19 +771,51 @@ run_live() {
 
   echo "=== seed live: two isolated seed runs ==="
   local run1=1 run2=1
+  counts1="$(mktemp)"
+  counts2="$(mktemp)"
   set +e
   DATABASE_URL="$DB_URL" /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage db:seed:demo' >/tmp/seed-run1.log 2>&1
   run1=$?
+  snap1_rc=0
+  counts_snapshot "$counts1" >/dev/null 2>&1 || snap1_rc=$?
   DATABASE_URL="$DB_URL" /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage db:seed:demo' >/tmp/seed-run2.log 2>&1
   run2=$?
+  snap2_rc=0
+  counts_snapshot "$counts2" >/dev/null 2>&1 || snap2_rc=$?
   set -e
   echo "seed_run1_exit=$run1 seed_run2_exit=$run2 seed_runs_attempted=2"
   if [ "$run1" -eq 0 ] && [ "$run2" -eq 0 ]; then
     pass "two seed runs exit 0"
   else
     fail "seed runs exit run1=$run1 run2=$run2"
+    rm -f "$counts1" "$counts2"
     return 1
   fi
+
+  echo "=== seed live: row counts after each seed run ==="
+  if [ "$snap1_rc" -ne 0 ] || [ "$snap2_rc" -ne 0 ]; then
+    rm -f "$counts1" "$counts2"
+    echo "seed_setup_error=1 reason=counts_unavailable db=$DB_NAME"
+    return 2
+  fi
+  cmp_rc=0
+  counts_compare "$counts1" "$counts2" "seed-live-counts" || cmp_rc=$?
+  articles_total=$(python3 - "$counts2" <<'PY' 2>/dev/null || echo "-1"
+import json, sys
+print(json.load(open(sys.argv[1], encoding="utf-8")).get("articles", -1))
+PY
+)
+  rm -f "$counts1" "$counts2"
+  echo "seed_articles_total=$articles_total"
+  if [ "$cmp_rc" -ne 0 ]; then
+    fail "repeat seed run changed row counts with fail=$cmp_rc"
+    return 1
+  fi
+  if [ "$articles_total" -ne 25 ]; then
+    fail "seeded article total is $articles_total, expected 25"
+    return 1
+  fi
+  pass "repeat seed runs keep identical row counts"
 
   echo "=== seed live: server lifecycle on loopback ${PORT} ==="
   local rc=1
@@ -731,17 +896,28 @@ run_live() {
   fi
 
   echo "=== seed live: article and question endpoints ==="
-  # The jar must stay on disk until the endpoint checks finish. It is
-  # removed only after the last cookie request below.
-  if ! require_jar "$jar"; then
+  # An independent cookie jar logs in as demo-student-b1 again, so the
+  # article and question flow never depends on the last login-loop jar.
+  local b1_jar b1_http
+  b1_jar="$(mktemp)"
+  b1_http="$(curl -sL -o /dev/null -w "%{http_code}" --cookie-jar "$b1_jar" --cookie "$b1_jar" -X POST "http://127.0.0.1:${PORT}/api/auth/login" -H 'Content-Type: application/json' --data '{"username":"demo-student-b1","password":"demo123"}' || true)"
+  echo "seed_b1_login_http=$b1_http"
+  rm -f "$jar"
+  if [ "$b1_http" != "200" ]; then
+    rm -f "$b1_jar"
+    fail "demo-student-b1 login misses HTTP 200"
+    return 1
+  fi
+  if ! require_jar "$b1_jar"; then
+    rm -f "$b1_jar"
     fail "cookie jar missing before endpoint checks"
     return 1
   fi
-  local detail http_detail mcq saq laq mcq_http saq_http laq_http list_json list_http article_id
+  local detail http_detail list_json list_http article_id mcq_body saq_body laq_body mcq saq laq
   # Resolve a real seeded article id from the list endpoint. The demo
   # placeholder id is not a row in the seeded database.
   list_json="$(mktemp)"
-  list_http=$(curl -sL -o "$list_json" -w "%{http_code}" --cookie "$jar" "http://127.0.0.1:${PORT}/api/v1/articles" || true)
+  list_http=$(curl -sL -o "$list_json" -w "%{http_code}" --cookie "$b1_jar" "http://127.0.0.1:${PORT}/api/v1/articles" || true)
   echo "seed_list_http=$list_http"
   article_id="$(python3 - "$list_json" <<'PY' 2>/dev/null || true
 import json, sys
@@ -766,19 +942,31 @@ PY
   rm -f "$list_json"
   if [ -z "$article_id" ]; then
     echo "seed_article_id_missing=1 result=fail"
-    rm -f "$jar" "$list_json"
+    rm -f "$b1_jar"
     fail "no seeded article id from the list endpoint"
     return 1
   fi
   echo "seed_article_id=$article_id"
   detail="$(mktemp)"
-  http_detail=$(curl -sL -o "$detail" -w "%{http_code}" --cookie "$jar" "http://127.0.0.1:${PORT}/api/v1/articles/$article_id" || true)
-  mcq=$(curl -sL -o /dev/null -w "%{http_code}" --cookie "$jar" "http://127.0.0.1:${PORT}/api/v1/articles/$article_id/questions/mcq" || true)
-  saq=$(curl -sL -o /dev/null -w "%{http_code}" --cookie "$jar" "http://127.0.0.1:${PORT}/api/v1/articles/$article_id/questions/sa" || true)
-  laq=$(curl -sL -o /dev/null -w "%{http_code}" --cookie "$jar" "http://127.0.0.1:${PORT}/api/v1/articles/$article_id/questions/laq" || true)
+  mcq_body="$(mktemp)"
+  saq_body="$(mktemp)"
+  laq_body="$(mktemp)"
+  http_detail=$(curl -sL -o "$detail" -w "%{http_code}" --cookie "$b1_jar" "http://127.0.0.1:${PORT}/api/v1/articles/$article_id" || true)
+  mcq=$(curl -sL -o "$mcq_body" -w "%{http_code}" --cookie "$b1_jar" "http://127.0.0.1:${PORT}/api/v1/articles/$article_id/questions/mcq" || true)
+  saq=$(curl -sL -o "$saq_body" -w "%{http_code}" --cookie "$b1_jar" "http://127.0.0.1:${PORT}/api/v1/articles/$article_id/questions/sa" || true)
+  laq=$(curl -sL -o "$laq_body" -w "%{http_code}" --cookie "$b1_jar" "http://127.0.0.1:${PORT}/api/v1/articles/$article_id/questions/laq" || true)
   # The jar has served its last cookie request. Remove it only now.
-  rm -f "$jar"
+  rm -f "$b1_jar"
   echo "seed_detail_http=$http_detail seed_mcq_http=$mcq seed_sa_http=$saq seed_laq_http=$laq"
+  api_rc=0
+  api_arrays "$mcq_body" "$saq_body" "$laq_body" "seed-live-api" || api_rc=$?
+  rm -f "$mcq_body" "$saq_body" "$laq_body"
+  if [ "$api_rc" -ne 0 ]; then
+    rm -f "$detail"
+    fail "question endpoint arrays miss content with fail=$api_rc"
+    return 1
+  fi
+  pass "question endpoint arrays hold questions"
   if [ "$http_detail" != "200" ]; then
     rm -f "$detail"
     fail "article detail misses HTTP 200"
