@@ -1,0 +1,50 @@
+[
+  {
+    "id": "live-1",
+    "passage": "The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions.",
+    "summary": "A teacher reads while students listen.",
+    "image_description": "A classroom reading circle.",
+    "translatedPassage": { "en": ["A teacher reads."], "th": ["ครูอ่านเรื่อง"] },
+    "translatedSummary": { "en": "Reading circle.", "th": "วงอ่านหนังสือ" },
+    "questions": {
+      "mcq": [{ "id": "m1" }, { "id": "m2" }, { "id": "m3" }],
+      "sa": [{ "id": "s1" }, { "id": "s2" }],
+      "la": [{ "id": "l1" }]
+    },
+    "words": [
+      { "vocabulary": "story", "definition": { "en": "a tale", "th": "เรื่อง" } }
+    ]
+  },
+  {
+    "id": "live-2",
+    "passage": "The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions.",
+    "summary": "Students answer after listening.",
+    "image_description": "Raised hands after a story.",
+    "translatedPassage": { "en": ["Students listen."], "th": ["นักเรียนฟัง"] },
+    "translatedSummary": { "en": "Listening well.", "th": "ตั้งใจฟัง" },
+    "questions": {
+      "mcq": [{ "id": "m1" }, { "id": "m2" }, { "id": "m3" }, { "id": "m4" }],
+      "sa": [{ "id": "s1" }, { "id": "s2" }],
+      "la": [{ "id": "l1" }]
+    },
+    "words": [
+      { "vocabulary": "listen", "definition": { "en": "to hear", "th": "ฟัง" } }
+    ]
+  },
+  {
+    "id": "live-3",
+    "passage": "The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions. The teacher reads a story while students listen and answer questions.",
+    "summary": "Questions close the lesson.",
+    "image_description": "A question card on a desk.",
+    "translatedPassage": { "en": ["Answer well."], "th": ["ตอบให้ดี"] },
+    "translatedSummary": { "en": "Good answers.", "th": "คำตอบที่ดี" },
+    "questions": {
+      "mcq": [{ "id": "m1" }, { "id": "m2" }, { "id": "m3" }, { "id": "m4" }, { "id": "m5" }],
+      "sa": [{ "id": "s1" }, { "id": "s2" }],
+      "la": [{ "id": "l1" }]
+    },
+    "words": [
+      { "vocabulary": "answer", "definition": { "en": "a reply", "th": "คำตอบ" } }
+    ]
+  }
+]

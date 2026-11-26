@@ -109,6 +109,47 @@ seed_verdict() {
   return "$failed"
 }
 
+# dump_live_dataset writes the real seeded article rows from the isolated
+# database reading_advantage_demo_review into a dataset JSON file that
+# dataset_eval parses. It uses read-only SELECT statements through the
+# review postgres container. It returns 0 when rows were dumped (even an
+# empty table, which is a real observation), and 2 when the container,
+# database, or SQL layer is unavailable (setup, not a content verdict).
+dump_live_dataset() {
+  local out_file="$1"
+  local container="reading-review-pg"
+  local sql="select coalesce(json_agg(t.row), '[]') from (select json_build_object('id', a.id, 'passage', a.passage, 'summary', a.summary, 'image_description', a.image_description, 'translatedPassage', a.translated_passage, 'translatedSummary', a.translated_summary, 'questions', json_build_object('mcq', (select coalesce(json_agg(json_build_object('id', q.id)), '[]'::json) from multiple_choice_questions q where q.article_id = a.id), 'sa', (select coalesce(json_agg(json_build_object('id', q.id)), '[]'::json) from short_answer_questions q where q.article_id = a.id), 'la', (select coalesce(json_agg(json_build_object('id', q.id)), '[]'::json) from long_answer_questions q where q.article_id = a.id)), 'words', a.words) as row from articles a where a.is_public = true) t;"
+  local raw
+  raw="$(mktemp)"
+  if ! docker exec -i "$container" psql -U postgres -d "$DB_NAME" -tA -c "$sql" 2>/dev/null > "$raw"; then
+    rm -f "$raw"
+    echo "seed_db_unavailable=1 container=$container db=$DB_NAME result=setup"
+    return 2
+  fi
+  if ! python3 - "$raw" "$out_file" <<'PY'
+import json, sys
+raw_path, out_path = sys.argv[1], sys.argv[2]
+with open(raw_path, encoding="utf-8") as fh:
+    text = fh.read().strip()
+if not text:
+    rows = []
+else:
+    rows = json.loads(text)
+if rows is None:
+    rows = []
+if not isinstance(rows, list):
+    sys.exit(1)
+with open(out_path, "w", encoding="utf-8") as fh:
+    json.dump(rows, fh)
+PY
+  then
+    rm -f "$raw"
+    echo "seed_db_unavailable=1 container=$container db=$DB_NAME result=setup"
+    return 2
+  fi
+  rm -f "$raw"
+  return 0
+}
 # dataset_eval prints real dataset observations for an articles JSON file
 # (an array of article objects) and returns the failure count. Thresholds
 # follow plan P2.7: 3 or more articles, 150 to 300 words, summary, image
@@ -234,7 +275,7 @@ run_self_test() {
   local bad_json="$FIXTURES/bad/articles.json"
   local rc=0
 
-  for path in "$good_seed" "$bad_seed" "$good_json" "$bad_json"; do
+  for path in "$good_seed" "$bad_seed" "$good_json" "$bad_json" "$FIXTURES/live/good.json" "$FIXTURES/live/short.json"; do
     if [ ! -f "$path" ]; then
       echo "seed_selftest_setup_error=1 reason=fixture_missing file=$path"
       return 2
@@ -276,6 +317,24 @@ run_self_test() {
   else
     fail "self-test bad dataset passed unexpectedly"
   fi
+
+  echo "=== self-test: live-shaped dataset passes ==="
+  rc=0
+  dataset_eval "$FIXTURES/live/good.json" "selftest-live-good" || rc=$?
+  if [ "$rc" -eq 0 ]; then
+    pass "self-test live-shaped dataset passes"
+  else
+    fail "self-test live-shaped dataset fails with fail=$rc"
+  fi
+
+  echo "=== self-test: short seeded rows fail ==="
+  rc=0
+  dataset_eval "$FIXTURES/live/short.json" "selftest-live-short" || rc=$?
+  if [ "$rc" -ge 1 ]; then
+    pass "self-test short seeded rows fail with fail=$rc"
+  else
+    fail "self-test short seeded rows passed unexpectedly"
+  fi
 }
 
 run_live() {
@@ -306,17 +365,31 @@ run_live() {
 
   echo "=== seed live: current dataset observations ==="
   data_rc=0
-  # No article write exists in the source (proven above), so no seeded
-  # dataset exists yet. Evaluate the empty dataset explicitly rather than
-  # asserting zeros: the python parser genuinely computes each label.
-  empty_json="$(mktemp)"
-  echo '[]' > "$empty_json"
-  dataset_eval "$empty_json" "seed-current-data" || data_rc=$?
-  rm -f "$empty_json"
-  if [ "$data_rc" -ne 0 ]; then
-    fail "current dataset holds no seeded article content with fail=$data_rc"
+  # Dump the real seeded rows from the isolated database. The python
+  # parser then computes every label from those rows: an empty table, a
+  # short passage, or a missing translation fails here on a real defect.
+  live_json="$(mktemp)"
+  dump_rc=0
+  dump_live_dataset "$live_json" || dump_rc=$?
+  if [ "$dump_rc" -eq 2 ]; then
+    rm -f "$live_json"
+    if [ "$static_rc" -ne 0 ]; then
+      echo "seed_db_unavailable_during_red=1 result=info"
+      fail "static seed holds no article content step with fail=$static_rc"
+    else
+      echo "seed_setup_error=1 reason=db_unreachable db=$DB_NAME"
+      rm -f "$live_json"
+      return 2
+    fi
+    data_rc=1
   else
-    pass "current dataset holds the seeded article content"
+    dataset_eval "$live_json" "seed-current-data" || data_rc=$?
+    rm -f "$live_json"
+    if [ "$data_rc" -ne 0 ]; then
+      fail "current dataset holds no seeded article content with fail=$data_rc"
+    else
+      pass "current dataset holds the seeded article content"
+    fi
   fi
 
   if [ "$static_rc" -ne 0 ] || [ "$data_rc" -ne 0 ]; then

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "short-1",
+    "passage": "Dogs run fast every morning.",
+    "summary": "Dogs run.",
+    "image_description": "A running dog.",
+    "translatedPassage": { "en": ["Dogs run."], "th": ["หมาวิ่ง"] },
+    "translatedSummary": { "en": "Dogs run.", "th": "หมาวิ่ง" },
+    "questions": {
+      "mcq": [{ "id": "m1" }, { "id": "m2" }, { "id": "m3" }],
+      "sa": [{ "id": "s1" }, { "id": "s2" }],
+      "la": [{ "id": "l1" }]
+    },
+    "words": [
+      { "vocabulary": "run", "definition": { "en": "to move fast", "th": "วิ่ง" } }
+    ]
+  },
+  {
+    "id": "short-2",
+    "passage": "Cats sit still all afternoon.",
+    "summary": "Cats sit.",
+    "image_description": "A sitting cat.",
+    "translatedPassage": { "en": ["Cats sit."], "th": ["แมวนั่ง"] },
+    "translatedSummary": { "en": "Cats sit.", "th": "แมวนั่ง" },
+    "questions": {
+      "mcq": [{ "id": "m1" }, { "id": "m2" }, { "id": "m3" }, { "id": "m4" }],
+      "sa": [{ "id": "s1" }, { "id": "s2" }],
+      "la": [{ "id": "l1" }]
+    },
+    "words": [
+      { "vocabulary": "sit", "definition": { "en": "to rest", "th": "นั่ง" } }
+    ]
+  },
+  {
+    "id": "short-3",
+    "passage": "Birds sing sweet songs daily.",
+    "summary": "Birds sing.",
+    "image_description": "A singing bird.",
+    "translatedPassage": { "en": ["Birds sing."], "th": ["นกร้อง"] },
+    "translatedSummary": { "en": "Birds sing.", "th": "นกร้อง" },
+    "questions": {
+      "mcq": [{ "id": "m1" }, { "id": "m2" }, { "id": "m3" }],
+      "sa": [{ "id": "s1" }, { "id": "s2" }],
+      "la": [{ "id": "l1" }]
+    },
+    "words": [
+      { "vocabulary": "sing", "definition": { "en": "to make music", "th": "ร้องเพลง" } }
+    ]
+  }
+]
