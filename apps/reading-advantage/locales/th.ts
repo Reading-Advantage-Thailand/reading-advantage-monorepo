@@ -1271,6 +1271,7 @@ export default {
         },
       },
       lessonPage: {
+        "not available": "ไม่พร้อมใช้งาน",
         translatingContent: "กำลังแปลเนื้อหา...",
         translationError: "เกิดข้อผิดพลาดในการแปลเนื้อหา",
         retry: "ลองใหม่",
@@ -3142,6 +3143,8 @@ export default {
       started: "เริ่มแล้ว",
     },
     articleContent: {
+      "audio unavailable": "ไม่มีเสียง",
+      translationUnavailable: "ไม่สามารถแปลได้",
       voiceAssistant: "ผู้ช่วยเสียง",
       soundButton: {
         play: "เล่นเสียง",

@@ -1298,6 +1298,7 @@ export default {
         },
       },
       lessonPage: {
+        "not available": "Not available",
         translatingContent: "Translating content...",
         translationError: "Error translating content",
         retry: "Retry",
@@ -3192,6 +3193,8 @@ export default {
       started: "Started",
     },
     articleContent: {
+      "audio unavailable": "Audio unavailable",
+      translationUnavailable: "Translation unavailable",
       voiceAssistant: "Voice Assistant",
       soundButton: {
         play: "Play sound",

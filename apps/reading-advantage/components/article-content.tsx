@@ -78,6 +78,7 @@ export default function ArticleContent({
   const [translate, setTranslate] = React.useState<string[]>([]);
   const [isTranslate, setIsTranslate] = React.useState(false);
   const [isTranslateOpen, setIsTranslateOpen] = React.useState(false);
+  const [translationUnavailable, setTranslationUnavailable] = React.useState(false);
   const locale = useCurrentLocale();
 
   // Use article.id as cache key to ensure consistency between server and client renders
@@ -313,6 +314,7 @@ export default function ArticleContent({
     if (response.message === "error") {
       setIsTranslate(false);
       setIsTranslateOpen(false);
+      setTranslationUnavailable(true);
       setLoading(false);
       toast({
         title: "Something went wrong.",
@@ -354,6 +356,7 @@ export default function ArticleContent({
             variant="default"
             className="w-full"
             onClick={handleTogglePlayer}
+            disabled={!hasAudio}
           >
             {t("openvoicebutton")}
           </Button>
@@ -430,6 +433,12 @@ export default function ArticleContent({
             </div>
           </div>
         </div>
+      )}
+
+      {translationUnavailable && (
+        <p className="text-center text-sm text-muted-foreground">
+          {t("translationUnavailable")}
+        </p>
       )}
 
       {/* show ที่แปลภาษาทีละประโยค */}
