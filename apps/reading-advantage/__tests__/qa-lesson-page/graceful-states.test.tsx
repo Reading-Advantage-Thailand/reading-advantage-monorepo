@@ -117,8 +117,8 @@ describe("qa-lesson-page graceful states (Red)", () => {
 
   it("shows a localized placeholder instead of a blank panel for an empty translation", async () => {
     (global as unknown as { fetch?: unknown }).fetch = jest.fn(async () => ({
-      ok: false,
-      json: async () => ({ message: "error" }),
+      ok: true,
+      json: async () => ({ message: "Translation not available", translated_sentences: [] }),
     }));
     const withAudio = {
       ...baseArticle,
