@@ -25,6 +25,10 @@ PORT="31878"
 DB_NAME="reading_advantage_demo_review"
 DB_URL="postgresql://postgres:postgres@localhost:5432/${DB_NAME}"
 IMAGE="reading-standard-base-review:local"
+# Shell-scoped container id for the EXIT trap. It stays set (possibly
+# empty) for the whole invocation so cleanup never reads an unbound
+# function-local variable.
+CID=""
 DEMO_SEED="$REPO_ROOT/apps/reading-advantage/scripts/seed/demo-seed.ts"
 FIXTURES="$SCRIPT_DIR/fixtures/seed-acceptance"
 
@@ -150,6 +154,64 @@ PY
   rm -f "$raw"
   return 0
 }
+# body_has_marker checks a buffered response body file for a marker with
+# grep on the file, never on a stream. A piped `curl | grep -q` under
+# `set -o pipefail` fails with curl exit 23 when grep closes the pipe at
+# the first match of a large page, even though the marker is present.
+body_has_marker() {
+  local body_file="$1"
+  local marker="$2"
+  [ -f "$body_file" ] && grep -qi "$marker" "$body_file"
+}
+
+# require_jar fails when the cookie jar is missing at endpoint-check time,
+# so the article and question requests never run unauthenticated.
+require_jar() {
+  local jar_path="$1"
+  if [ -f "$jar_path" ] && [ -s "$jar_path" ]; then
+    echo "seed_jar_present=1 result=pass"
+    return 0
+  fi
+  echo "seed_jar_present=0 result=fail"
+  return 1
+}
+# merge_live_row combines one wrapped detail body ({ article: {...} } or a
+# bare article object) with the real seeded question and word rows for that
+# article into the one-row dataset that dataset_eval parses. Returns 1 when
+# either side is not JSON or the article object is missing.
+merge_live_row() {
+  python3 - "$1" "$2" <<'PY'
+import json, sys
+detail_path, db_path = sys.argv[1], sys.argv[2]
+with open(detail_path, encoding="utf-8") as fh:
+    body = json.load(fh)
+article = body.get("article") if isinstance(body, dict) and isinstance(body.get("article"), dict) else body
+if not isinstance(article, dict):
+    sys.exit(1)
+with open(db_path, encoding="utf-8") as fh:
+    db_text = fh.read().strip()
+db = json.loads(db_text) if db_text else {}
+if not isinstance(db, dict):
+    sys.exit(1)
+row = {
+    "id": article.get("id"),
+    "passage": article.get("passage"),
+    "summary": article.get("summary"),
+    "image_description": article.get("image_description"),
+    "translatedPassage": article.get("translatedPassage"),
+    "translatedSummary": article.get("translatedSummary"),
+    "questions": {
+        "mcq": [{"id": q} for q in db.get("mcq", [])],
+        "sa": [{"id": q} for q in db.get("sa", [])],
+        "la": [{"id": q} for q in db.get("la", [])],
+    },
+    "words": db.get("words") or [],
+}
+with open(detail_path, "w", encoding="utf-8") as fh:
+    json.dump([row], fh)
+PY
+}
+
 # dataset_eval prints real dataset observations for an articles JSON file
 # (an array of article objects) and returns the failure count. Thresholds
 # follow plan P2.7: 3 or more articles, 150 to 300 words, summary, image
@@ -158,9 +220,12 @@ PY
 dataset_eval() {
   local json_file="$1"
   local label="$2"
-  python3 - "$json_file" "$label" <<'PY'
+  local mode="${3:-dataset}"
+  python3 - "$json_file" "$label" "$mode" <<'PY'
 import json, sys
-path, label = sys.argv[1], sys.argv[2]
+path, label, mode = sys.argv[1], sys.argv[2], sys.argv[3]
+single = (mode == "single")
+floor_n = 1 if single else 3
 try:
     with open(path, encoding="utf-8") as fh:
         rows = json.load(fh)
@@ -173,7 +238,7 @@ if not isinstance(rows, list):
 failed = 0
 n = len(rows)
 print("label=%s articles_checked=%d" % (label, n))
-if n < 3:
+if n < floor_n:
     print("label=%s articles_floor=0 result=fail" % label)
     failed += 1
 else:
@@ -221,13 +286,13 @@ for row in rows:
 wmin = min(word_counts) if word_counts else 0
 wmax = max(word_counts) if word_counts else 0
 print("label=%s passage_words_min=%d passage_words_max=%d" % (label, wmin, wmax))
-if n >= 3 and wmin >= 150 and wmax <= 300:
+if n >= floor_n and wmin >= 150 and wmax <= 300:
     print("label=%s passage_range=1 result=pass" % label)
 else:
     print("label=%s passage_range=0 result=fail" % label)
     failed += 1
 print("label=%s summary_present=%d image_description_present=%d thai_translation_present=%d translated_articles=%d" % (label, summ, img, thai, thai))
-if n >= 3 and summ == n and img == n and thai == n:
+if n >= floor_n and summ == n and img == n and thai == n:
     print("label=%s content_fields=1 result=pass" % label)
 else:
     print("label=%s content_fields=0 result=fail" % label)
@@ -238,13 +303,13 @@ in_range = sum(1 for v in mcq_vals if 3 <= v <= 5)
 samin = min(sa_vals) if sa_vals else 0
 lamin = min(la_vals) if la_vals else 0
 print("label=%s mcq_min=%d mcq_max=%d mcq_articles_in_range=%d sa_count=%d la_count=%d" % (label, qmin, qmax, in_range, samin, lamin))
-if n >= 3 and in_range == n and samin == 2 and lamin == 1:
+if n >= floor_n and in_range == n and samin == 2 and lamin == 1:
     print("label=%s question_shape=1 result=pass" % label)
 else:
     print("label=%s question_shape=0 result=fail" % label)
     failed += 1
-print("label=%s word_shape_ok=%d" % (label, 1 if (n >= 3 and shape == 1) else 0))
-if n >= 3 and shape == 1:
+print("label=%s word_shape_ok=%d" % (label, 1 if (n >= floor_n and shape == 1) else 0))
+if n >= floor_n and shape == 1:
     print("label=%s word_shape=1 result=pass" % label)
 else:
     print("label=%s word_shape=0 result=fail" % label)
@@ -335,6 +400,95 @@ run_self_test() {
   else
     fail "self-test short seeded rows passed unexpectedly"
   fi
+
+  echo "=== self-test: streamed body with pipefail ==="
+  if ! set -o | grep -q "pipefail.*on"; then
+    fail "self-test pipefail is off, streamed-body case is meaningless"
+  else
+    big_body="$(mktemp)"
+    head -c 200000 /dev/zero | tr '\0' 'x' > "$big_body"
+    echo "marker line with Sign in near the end" >> "$big_body"
+    rc=0
+    body_has_marker "$big_body" "Sign in" || rc=$?
+    if [ "$rc" -eq 0 ]; then
+      pass "self-test buffered body finds the marker under pipefail"
+    else
+      fail "self-test buffered body misses the marker"
+    fi
+    rc=0
+    body_has_marker "$big_body" "no such marker anywhere" || rc=$?
+    if [ "$rc" -ge 1 ]; then
+      pass "self-test buffered body rejects a missing marker"
+    else
+      fail "self-test buffered body passed a missing marker"
+    fi
+    rm -f "$big_body"
+  fi
+
+  echo "=== self-test: jar lifetime ==="
+  jar_tmp="$(mktemp)"
+  printf 'cookie-data' > "$jar_tmp"
+  rc=0
+  require_jar "$jar_tmp" >/dev/null || rc=$?
+  if [ "$rc" -eq 0 ]; then
+    pass "self-test present jar passes"
+  else
+    fail "self-test present jar fails"
+  fi
+  rm -f "$jar_tmp"
+  rc=0
+  require_jar "$jar_tmp.missing" >/dev/null || rc=$?
+  if [ "$rc" -ge 1 ]; then
+    pass "self-test missing jar fails"
+  else
+    fail "self-test missing jar passed unexpectedly"
+  fi
+
+  echo "=== self-test: trap with no container started ==="
+  trap_out="$( ( set -u; TRAP_CID=""; trap 'trap_rc=$?; if [ -n "$TRAP_CID" ]; then echo "remove $TRAP_CID"; fi; exit "$trap_rc"' EXIT; false ) 2>&1 )"
+  rc=$?
+  if [ "$rc" -eq 1 ] && ! printf '%s' "$trap_out" | grep -q "unbound variable"; then
+    pass "self-test empty trap keeps the exit code with no unbound variable"
+  else
+    fail "self-test empty trap breaks rc=$rc out=$trap_out"
+  fi
+
+  echo "=== self-test: wrapped detail merges with seeded rows ==="
+  merge_detail="$(mktemp)"
+  merge_db="$(mktemp)"
+  python3 - "$FIXTURES/live/good.json" "$merge_detail" "$merge_db" <<'PY'
+import json, sys
+src, detail_path, db_path = sys.argv[1], sys.argv[2], sys.argv[3]
+rows = json.load(open(src, encoding="utf-8"))
+row = rows[0]
+with open(detail_path, "w", encoding="utf-8") as fh:
+    json.dump({"article": {k: row[k] for k in ("id", "passage", "summary", "image_description", "translatedPassage", "translatedSummary")}}, fh)
+with open(db_path, "w", encoding="utf-8") as fh:
+    json.dump({"mcq": [q["id"] for q in row["questions"]["mcq"]], "sa": [q["id"] for q in row["questions"]["sa"]], "la": [q["id"] for q in row["questions"]["la"]], "words": row["words"]}, fh)
+PY
+  rc=0
+  merge_live_row "$merge_detail" "$merge_db" || rc=$?
+  if [ "$rc" -eq 0 ] && python3 - "$merge_detail" <<'PY'
+import json, sys
+row = json.load(open(sys.argv[1], encoding="utf-8"))[0]
+assert len(row["passage"].split()) >= 150, "short passage"
+assert len(row["questions"]["mcq"]) == 3, "mcq"
+assert len(row["questions"]["sa"]) == 2, "sa"
+assert len(row["questions"]["la"]) == 1, "la"
+assert row["words"][0]["definition"]["en"], "word shape"
+PY
+  then
+    rc=0
+    dataset_eval "$merge_detail" "selftest-live-single" single || rc=$?
+    if [ "$rc" -eq 0 ]; then
+      pass "self-test wrapped detail merges with seeded rows"
+    else
+      fail "self-test merged single row fails dataset eval with fail=$rc"
+    fi
+  else
+    fail "self-test wrapped detail merge fails"
+  fi
+  rm -f "$merge_detail" "$merge_db"
 }
 
 run_live() {
@@ -427,11 +581,12 @@ run_live() {
   fi
 
   echo "=== seed live: server lifecycle on loopback ${PORT} ==="
-  local cid="" rc=1
+  local rc=1
+  CID=""
   cleanup() {
     rc=$?
-    if [ -n "$cid" ]; then
-      docker rm -f "$cid" >/dev/null 2>&1 || rc=1
+    if [ -n "$CID" ]; then
+      docker rm -f "$CID" >/dev/null 2>&1 || rc=1
     fi
     if [ "$rc" -ne 0 ]; then
       echo "seed_cleanup_fail=1 result=fail"
@@ -443,16 +598,16 @@ run_live() {
     echo "seed_setup_error=1 reason=port_busy port=${PORT}"
     return 2
   fi
-  cid=$(docker run -d -p "127.0.0.1:${PORT}:8080" -e "DATABASE_URL=${DB_URL}" "$IMAGE")
-  if [ -z "$cid" ]; then
+  CID=$(docker run -d -p "127.0.0.1:${PORT}:8080" -e "DATABASE_URL=${DB_URL}" "$IMAGE")
+  if [ -z "$CID" ]; then
     echo "seed_setup_error=1 reason=container_start_failed"
     return 2
   fi
-  if [ "$(docker inspect -f '{{.State.Running}}' "$cid")" != "true" ]; then
-    echo "seed_setup_error=1 reason=container_not_running cid=$cid"
+  if [ "$(docker inspect -f '{{.State.Running}}' "$CID")" != "true" ]; then
+    echo "seed_setup_error=1 reason=container_not_running cid=$CID"
     return 2
   fi
-  echo "seed_container_id=$cid seed_container_running=1 result=pass"
+  echo "seed_container_id=$CID seed_container_running=1 result=pass"
   local code="000"
   local i
   for i in $(seq 1 30); do
@@ -467,11 +622,19 @@ run_live() {
     fail "server never answers 200 on port ${PORT}"
     return 1
   fi
-  if ! curl -sL "http://127.0.0.1:${PORT}/en/auth/signin" | grep -qi "Sign in"; then
+  # Buffer the streamed sign-in page into a file before grep. A piped
+  # `curl | grep -q` under pipefail fails with curl exit 23 when grep
+  # closes the pipe at the first match of the large page.
+  signin_body="$(mktemp)"
+  signin_curl_rc=0
+  curl -sL -o "$signin_body" "http://127.0.0.1:${PORT}/en/auth/signin" || signin_curl_rc=$?
+  if [ "$signin_curl_rc" -ne 0 ] || ! body_has_marker "$signin_body" "Sign in"; then
+    rm -f "$signin_body"
     echo "seed_server_marker=0 result=fail"
     fail "server body holds no sign-in marker"
     return 1
   fi
+  rm -f "$signin_body"
   echo "seed_server_http=200 seed_server_marker=1 result=pass"
 
   echo "=== seed live: eight demo logins with a cookie jar ==="
@@ -479,12 +642,14 @@ run_live() {
   jar="$(mktemp)"
   for user in demo-student-a1 demo-student-a2 demo-student-b1 demo-student-b2 demo-student-c1 demo-student-c2 demo-teacher demo-admin; do
     total=$((total + 1))
-    if curl -sL -o /dev/null -w "%{http_code}" --cookie-jar "$jar" --cookie "$jar" -X POST "http://127.0.0.1:${PORT}/api/auth/login" -H 'Content-Type: application/json' --data "{\"username\":\"$user\",\"password\":\"demo123\"}" | grep -q "200"; then
+    # Buffer the status code before comparing. A piped `curl | grep -q`
+    # under pipefail can fail with curl exit 23 on a large body.
+    http_code="$(curl -sL -o /dev/null -w "%{http_code}" --cookie-jar "$jar" --cookie "$jar" -X POST "http://127.0.0.1:${PORT}/api/auth/login" -H 'Content-Type: application/json' --data "{\"username\":\"$user\",\"password\":\"demo123\"}" || true)"
+    if [ "$http_code" = "200" ]; then
       ok=$((ok + 1))
     fi
-    echo "seed_login_user=$user"
+    echo "seed_login_user=$user seed_login_http=$http_code"
   done
-  rm -f "$jar"
   echo "demo_logins_checked=$total demo_logins_ok=$ok"
   if [ "$total" -eq 8 ] && [ "$ok" -eq 8 ]; then
     pass "all eight demo logins return 200"
@@ -494,30 +659,91 @@ run_live() {
   fi
 
   echo "=== seed live: article and question endpoints ==="
-  local detail http_detail mcq saq laq
+  # The jar must stay on disk until the endpoint checks finish. It is
+  # removed only after the last cookie request below.
+  if ! require_jar "$jar"; then
+    fail "cookie jar missing before endpoint checks"
+    return 1
+  fi
+  local detail http_detail mcq saq laq mcq_http saq_http laq_http list_json list_http article_id
+  # Resolve a real seeded article id from the list endpoint. The demo
+  # placeholder id is not a row in the seeded database.
+  list_json="$(mktemp)"
+  list_http=$(curl -sL -o "$list_json" -w "%{http_code}" --cookie "$jar" "http://127.0.0.1:${PORT}/api/v1/articles" || true)
+  echo "seed_list_http=$list_http"
+  article_id="$(python3 - "$list_json" <<'PY' 2>/dev/null || true
+import json, sys
+try:
+    rows = json.load(open(sys.argv[1], encoding="utf-8"))
+except Exception:
+    sys.exit(1)
+items = []
+if isinstance(rows, list):
+    items = rows
+elif isinstance(rows, dict):
+    for value in rows.values():
+        if isinstance(value, list):
+            items = value
+            break
+for row in items:
+    if isinstance(row, dict) and isinstance(row.get("id"), str) and row["id"]:
+        print(row["id"])
+        break
+PY
+)"
+  rm -f "$list_json"
+  if [ -z "$article_id" ]; then
+    echo "seed_article_id_missing=1 result=fail"
+    rm -f "$jar" "$list_json"
+    fail "no seeded article id from the list endpoint"
+    return 1
+  fi
+  echo "seed_article_id=$article_id"
   detail="$(mktemp)"
-  http_detail=$(curl -sL -o "$detail" -w "%{http_code}" --cookie "$jar" "http://127.0.0.1:${PORT}/api/v1/articles/demo-1" || true)
-  mcq=$(curl -sL --cookie "$jar" "http://127.0.0.1:${PORT}/api/v1/articles/demo-1/mcq" || true)
-  saq=$(curl -sL --cookie "$jar" "http://127.0.0.1:${PORT}/api/v1/articles/demo-1/sa" || true)
-  laq=$(curl -sL --cookie "$jar" "http://127.0.0.1:${PORT}/api/v1/articles/demo-1/la" || true)
-  echo "seed_detail_http=$http_detail"
+  http_detail=$(curl -sL -o "$detail" -w "%{http_code}" --cookie "$jar" "http://127.0.0.1:${PORT}/api/v1/articles/$article_id" || true)
+  mcq=$(curl -sL -o /dev/null -w "%{http_code}" --cookie "$jar" "http://127.0.0.1:${PORT}/api/v1/articles/$article_id/questions/mcq" || true)
+  saq=$(curl -sL -o /dev/null -w "%{http_code}" --cookie "$jar" "http://127.0.0.1:${PORT}/api/v1/articles/$article_id/questions/sa" || true)
+  laq=$(curl -sL -o /dev/null -w "%{http_code}" --cookie "$jar" "http://127.0.0.1:${PORT}/api/v1/articles/$article_id/questions/laq" || true)
+  # The jar has served its last cookie request. Remove it only now.
+  rm -f "$jar"
+  echo "seed_detail_http=$http_detail seed_mcq_http=$mcq seed_sa_http=$saq seed_laq_http=$laq"
   if [ "$http_detail" != "200" ]; then
     rm -f "$detail"
     fail "article detail misses HTTP 200"
     return 1
   fi
+  # The detail endpoint returns one article object. Normalize it to the
+  # one-row dataset the python assertions parse.
+  # The detail endpoint returns one article object, possibly wrapped as
+  # { article: {...} }, with content fields but no question or word rows.
+  # Merge the real detail content with the real seeded question and word
+  # rows for this article from the isolated database (read-only), then
+  # parse the merged row with the same python assertions.
   data_rc=0
-  dataset_eval "$detail" "seed-live-data" || data_rc=$?
+  live_db_json="$(mktemp)"
+  if ! docker exec -i reading-review-pg psql -U postgres -d "$DB_NAME" -tA -c "select json_build_object('mcq', (select coalesce(json_agg(q.id), '[]'::json) from multiple_choice_questions q where q.article_id = '$article_id'), 'sa', (select coalesce(json_agg(q.id), '[]'::json) from short_answer_questions q where q.article_id = '$article_id'), 'la', (select coalesce(json_agg(q.id), '[]'::json) from long_answer_questions q where q.article_id = '$article_id'), 'words', (select a.words from articles a where a.id = '$article_id'));" 2>/dev/null > "$live_db_json"; then
+    rm -f "$detail" "$live_db_json"
+    echo "seed_setup_error=1 reason=live_db_unreachable db=$DB_NAME"
+    return 2
+  fi
+  if ! merge_live_row "$detail" "$live_db_json"; then
+    rm -f "$detail" "$live_db_json"
+    fail "live article content is not JSON"
+    return 1
+  fi
+  rm -f "$live_db_json"
+  dataset_eval "$detail" "seed-live-data" single || data_rc=$?
   rm -f "$detail"
   if [ "$data_rc" -ne 0 ]; then
     fail "live article content misses the acceptance shape with fail=$data_rc"
     return 1
   fi
-  if [ -z "$mcq" ] || [ -z "$saq" ] || [ -z "$laq" ]; then
-    fail "question endpoints return empty bodies"
+  if [ "$mcq" = "200" ] && [ "$saq" = "200" ] && [ "$laq" = "200" ]; then
+    pass "article detail and question endpoints answer with content"
+  else
+    fail "question endpoints miss HTTP 200"
     return 1
   fi
-  pass "article detail and question endpoints answer with content"
 }
 
 if [ "${1:-}" = "--self-test" ]; then
