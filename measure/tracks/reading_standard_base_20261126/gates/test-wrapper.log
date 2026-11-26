@@ -1,2 +1,2 @@
-2026-11-26T15:14:09 heavy-run[314405]: vitest workers: 1: CI=true pnpm --filter reading-advantage test --runInBand
-2026-11-26T15:14:35 heavy-run[314405]: job ended exit 0 after 26 s, job: CI=true pnpm --filter reading-advantage test --runInBand, caller: ses_de92097e8ffegRF2evztDxXe52
+2026-11-26T23:24:47 heavy-run[2525521]: vitest workers: 1: CI=true pnpm --filter reading-advantage test --runInBand
+2026-11-26T23:25:12 heavy-run[2525521]: job ended exit 0 after 25 s, job: CI=true pnpm --filter reading-advantage test --runInBand, caller: ses_de8d6a1acffe4UPPHdWH0leIU0

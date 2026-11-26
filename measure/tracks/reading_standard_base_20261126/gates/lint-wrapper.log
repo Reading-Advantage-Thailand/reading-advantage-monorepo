@@ -1,2 +1,4 @@
-2026-11-26T15:06:56 heavy-run[228484]: vitest workers: 1: pnpm --filter reading-advantage lint
-2026-11-26T15:07:08 heavy-run[228484]: job ended exit 0 after 12 s, job: pnpm --filter reading-advantage lint, caller: ses_de92097e8ffegRF2evztDxXe52
+2026-11-26T23:25:49 heavy-run[2529635]: vitest workers: 1: pnpm --filter reading-advantage lint
+2026-11-26T23:25:57 heavy-run[2530644]: light pass-through: cd harness && ./node_modules/.bin/vitest run tests/meta/opencode-executor.test.ts --configLoader native --maxWorkers=1
+2026-11-26T23:25:57 heavy-run[2530644]: vitest workers: command sets its own limit: cd harness && ./node_modules/.bin/vitest run tests/meta/opencode-executor.test.ts --configLoader native --maxWorkers=1
+2026-11-26T23:26:00 heavy-run[2529635]: job ended exit 0 after 11 s, job: pnpm --filter reading-advantage lint, caller: ses_de8d6a1acffe4UPPHdWH0leIU0

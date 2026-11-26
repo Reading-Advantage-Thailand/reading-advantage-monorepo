@@ -1,2 +1,4 @@
-2026-11-26T15:12:17 heavy-run[287579]: vitest workers: 1: NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types
-2026-11-26T15:12:43 heavy-run[287579]: job ended exit 0 after 26 s, job: NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types, caller: ses_de92097e8ffegRF2evztDxXe52
+2026-11-26T23:25:24 heavy-run[2527861]: vitest workers: 1: NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types
+2026-11-26T23:25:32 heavy-run[2528328]: light pass-through: cd harness && ./node_modules/.bin/vitest run tests/meta/preflight-model-api.test.ts --configLoader native --maxWorkers=1
+2026-11-26T23:25:32 heavy-run[2528328]: vitest workers: command sets its own limit: cd harness && ./node_modules/.bin/vitest run tests/meta/preflight-model-api.test.ts --configLoader native --maxWorkers=1
+2026-11-26T23:25:37 heavy-run[2527861]: job ended exit 0 after 13 s, job: NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types, caller: ses_de8d6a1acffe4UPPHdWH0leIU0

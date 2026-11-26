@@ -1256,13 +1256,13 @@ $ eslint .
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/components/article-content.tsx
     4:3   warning  'getGcsWordAudioUrl' is defined but never used. Allowed unused vars must match /^_/u                                                                       @typescript-eslint/no-unused-vars
-    6:17  warning  'useState' is defined but never used. Allowed unused vars must match /^_/u                                                                                 @typescript-eslint/no-unused-vars
-    6:38  warning  'useRef' is defined but never used. Allowed unused vars must match /^_/u                                                                                   @typescript-eslint/no-unused-vars
-   23:3   warning  'ResumeIcon' is defined but never used. Allowed unused vars must match /^_/u                                                                               @typescript-eslint/no-unused-vars
-   27:3   warning  'ChevronDownIcon' is defined but never used. Allowed unused vars must match /^_/u                                                                          @typescript-eslint/no-unused-vars
-   65:3   warning  'className' is assigned a value but never used. Allowed unused args must match /^_/u                                                                       @typescript-eslint/no-unused-vars
-  130:5   warning  'speed' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                           @typescript-eslint/no-unused-vars
-  344:6   warning  React Hook useEffect has missing dependencies: 'audioRef', 'setCurrentAudioIndex', and 'setIsPlaying'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+    7:17  warning  'useState' is defined but never used. Allowed unused vars must match /^_/u                                                                                 @typescript-eslint/no-unused-vars
+    7:38  warning  'useRef' is defined but never used. Allowed unused vars must match /^_/u                                                                                   @typescript-eslint/no-unused-vars
+   24:3   warning  'ResumeIcon' is defined but never used. Allowed unused vars must match /^_/u                                                                               @typescript-eslint/no-unused-vars
+   28:3   warning  'ChevronDownIcon' is defined but never used. Allowed unused vars must match /^_/u                                                                          @typescript-eslint/no-unused-vars
+   66:3   warning  'className' is assigned a value but never used. Allowed unused args must match /^_/u                                                                       @typescript-eslint/no-unused-vars
+  134:5   warning  'speed' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                           @typescript-eslint/no-unused-vars
+  349:6   warning  React Hook useEffect has missing dependencies: 'audioRef', 'setCurrentAudioIndex', and 'setIsPlaying'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/components/article-showcase-card.tsx
   19:15  warning  'userId' is defined but never used. Allowed unused args must match /^_/u                                                         @typescript-eslint/no-unused-vars
@@ -1775,8 +1775,8 @@ Prefer explicitly defining any function parameters and return type  @typescript-
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/components/lesson/lesson-introduction.tsx
    8:3  warning  'CardContent' is defined but never used. Allowed unused vars must match /^_/u                                                                                                                                                                    @typescript-eslint/no-unused-vars
-  29:3  warning  'userId' is defined but never used. Allowed unused args must match /^_/u                                                                                                                                                                         @typescript-eslint/no-unused-vars
-  37:6  warning  React Hook useEffect has a missing dependency: 'onCompleteChange'. Either include it or remove the dependency array. If 'onCompleteChange' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
+  30:3  warning  'userId' is defined but never used. Allowed unused args must match /^_/u                                                                                                                                                                         @typescript-eslint/no-unused-vars
+  38:6  warning  React Hook useEffect has a missing dependency: 'onCompleteChange'. Either include it or remove the dependency array. If 'onCompleteChange' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/components/lesson/lesson-language-question.tsx
     3:8   warning  'Image' is defined but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                @typescript-eslint/no-unused-vars
@@ -1920,7 +1920,8 @@ Prefer explicitly defining any function parameters and return type  @typescript-
   182:9   warning  'playAudioSegment' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                      @typescript-eslint/no-unused-vars
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/components/lesson/phases/phase1-introduction.tsx
-  26:3  warning  'userId' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  26:3  warning  'articleId' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  27:3  warning  'userId' is defined but never used. Allowed unused args must match /^_/u     @typescript-eslint/no-unused-vars
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/components/lesson/phases/phase10-vocabulary-matching.tsx
    45:9   warning  Unexpected any. Specify a different type                                                              @typescript-eslint/no-explicit-any
@@ -2001,12 +2002,12 @@ Prefer explicitly defining any function parameters and return type  @typescript-
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/components/lesson/phases/phase5-deep-reading.tsx
     5:3   warning  'getGcsWordAudioUrl' is defined but never used. Allowed unused vars must match /^_/u                           @typescript-eslint/no-unused-vars
-   54:3   warning  'userId' is defined but never used. Allowed unused args must match /^_/u                                       @typescript-eslint/no-unused-vars
-   67:10  warning  'translationError' is assigned a value but never used. Allowed unused vars must match /^_/u                    @typescript-eslint/no-unused-vars
-   81:24  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
-   85:18  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
-   86:32  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
-  270:6   warning  React Hook useEffect has a missing dependency: 'timepoints'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   55:3   warning  'userId' is defined but never used. Allowed unused args must match /^_/u                                       @typescript-eslint/no-unused-vars
+   68:10  warning  'translationError' is assigned a value but never used. Allowed unused vars must match /^_/u                    @typescript-eslint/no-unused-vars
+   82:24  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+   86:18  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+   87:32  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  272:6   warning  React Hook useEffect has a missing dependency: 'timepoints'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/components/lesson/phases/phase6-sentence-collection.tsx
    82:10  warning  'translationError' is assigned a value but never used. Allowed unused vars must match /^_/u                                @typescript-eslint/no-unused-vars
@@ -2039,12 +2040,12 @@ Prefer explicitly defining any function parameters and return type  @typescript-
   20:3  warning  'setShowVocabularyButton' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/components/lesson/practics/lesson-mcq.tsx
-   24:10  warning  'useQuestionStore' is defined but never used. Allowed unused vars must match /^_/u                                                                                                                                                               @typescript-eslint/no-unused-vars
-   63:3   warning  'userId' is defined but never used. Allowed unused args must match /^_/u                                                                                                                                                                         @typescript-eslint/no-unused-vars
-   64:3   warning  'articleTitle' is defined but never used. Allowed unused args must match /^_/u                                                                                                                                                                   @typescript-eslint/no-unused-vars
-   65:3   warning  'articleLevel' is defined but never used. Allowed unused args must match /^_/u                                                                                                                                                                   @typescript-eslint/no-unused-vars
-   85:9   warning  'router' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                @typescript-eslint/no-unused-vars
-  123:6   warning  React Hook useEffect has a missing dependency: 'onCompleteChange'. Either include it or remove the dependency array. If 'onCompleteChange' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
+   26:10  warning  'useQuestionStore' is defined but never used. Allowed unused vars must match /^_/u                                                                                                                                                               @typescript-eslint/no-unused-vars
+   65:3   warning  'userId' is defined but never used. Allowed unused args must match /^_/u                                                                                                                                                                         @typescript-eslint/no-unused-vars
+   66:3   warning  'articleTitle' is defined but never used. Allowed unused args must match /^_/u                                                                                                                                                                   @typescript-eslint/no-unused-vars
+   67:3   warning  'articleLevel' is defined but never used. Allowed unused args must match /^_/u                                                                                                                                                                   @typescript-eslint/no-unused-vars
+   87:9   warning  'router' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                @typescript-eslint/no-unused-vars
+  125:6   warning  React Hook useEffect has a missing dependency: 'onCompleteChange'. Either include it or remove the dependency array. If 'onCompleteChange' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/components/lesson/practics/lesson-saq.tsx
     7:3  warning  'CardDescription' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
@@ -2190,13 +2191,13 @@ Prefer explicitly defining any function parameters and return type  @typescript-
   161:5   warning  'listType' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/components/questions/laq-question-card.tsx
-   34:28  warning  'localeNames' is defined but never used. Allowed unused vars must match /^_/u    @typescript-eslint/no-unused-vars
-  203:33  warning  'resp' is defined but never used. Allowed unused args must match /^_/u           @typescript-eslint/no-unused-vars
-  303:3   warning  'userId' is defined but never used. Allowed unused args must match /^_/u         @typescript-eslint/no-unused-vars
-  306:3   warning  'articleId' is defined but never used. Allowed unused args must match /^_/u      @typescript-eslint/no-unused-vars
-  307:3   warning  'chapterNumber' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
-  310:3   warning  'articleTitle' is defined but never used. Allowed unused args must match /^_/u   @typescript-eslint/no-unused-vars
-  311:3   warning  'articleLevel' is defined but never used. Allowed unused args must match /^_/u   @typescript-eslint/no-unused-vars
+   36:28  warning  'localeNames' is defined but never used. Allowed unused vars must match /^_/u    @typescript-eslint/no-unused-vars
+  208:33  warning  'resp' is defined but never used. Allowed unused args must match /^_/u           @typescript-eslint/no-unused-vars
+  308:3   warning  'userId' is defined but never used. Allowed unused args must match /^_/u         @typescript-eslint/no-unused-vars
+  311:3   warning  'articleId' is defined but never used. Allowed unused args must match /^_/u      @typescript-eslint/no-unused-vars
+  312:3   warning  'chapterNumber' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  315:3   warning  'articleTitle' is defined but never used. Allowed unused args must match /^_/u   @typescript-eslint/no-unused-vars
+  316:3   warning  'articleLevel' is defined but never used. Allowed unused args must match /^_/u   @typescript-eslint/no-unused-vars
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/components/questions/mc-question-card.tsx
    128:6   warning  React Hook useEffect has missing dependencies: 'clear', 'isStory', and 'markStarted'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
@@ -2219,8 +2220,8 @@ Prefer explicitly defining any function parameters and return type  @typescript-
   4:3  warning  'Card' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/components/questions/sa-question-card.tsx
-  146:6  warning  React Hook useEffect has a missing dependency: 'isStory'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
-  445:9  warning  'currentLocale' is assigned a value but never used. Allowed unused vars must match /^_/u                    @typescript-eslint/no-unused-vars
+  148:6  warning  React Hook useEffect has a missing dependency: 'isStory'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  450:9  warning  'currentLocale' is assigned a value but never used. Allowed unused vars must match /^_/u                    @typescript-eslint/no-unused-vars
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/components/rating-popup.tsx
    37:3   warning  'disabled' is assigned a value but never used. Allowed unused args must match /^_/u                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
@@ -2986,18 +2987,18 @@ Prefer explicitly defining any function parameters and return type  @typescript-
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/server/controllers/question-controller.ts
     80:43  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
-   222:68  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
-   226:31  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
-   270:43  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
-   305:34  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
-   512:54  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
-   547:68  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
-   551:31  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
-   741:51  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
-   775:68  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
-   779:31  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
-   975:45  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
-  1263:25  warning  'question_id' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+   225:68  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
+   231:33  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
+   293:43  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
+   328:34  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
+   535:54  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
+   573:68  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
+   579:33  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
+   776:51  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
+   813:68  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
+   819:33  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
+  1022:45  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
+  1310:25  warning  'question_id' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/server/controllers/rpg-battle-controller.ts
    11:10  warning  'battleHeroes' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
@@ -3100,45 +3101,45 @@ Prefer explicitly defining any function parameters and return type  @typescript-
    56:16  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
   152:43  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
   153:23  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
-  220:35  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
-  237:7   warning  'translated' is defined but never used. Allowed unused vars must match /^_/u   @typescript-eslint/no-unused-vars
-  295:18  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
-  506:41  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
-  506:60  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
-  594:58  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
-  615:32  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
-  652:37  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
-  685:9   warning  'translated' is never reassigned. Use 'const' instead                          prefer-const
-  689:9   warning  'translatedSentences' is never reassigned. Use 'const' instead                 prefer-const
+  222:35  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
+  239:7   warning  'translated' is defined but never used. Allowed unused vars must match /^_/u   @typescript-eslint/no-unused-vars
+  297:18  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
+  508:41  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
+  508:60  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
+  596:58  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
+  617:32  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
+  654:37  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
+  687:9   warning  'translated' is never reassigned. Use 'const' instead                          prefer-const
+  691:9   warning  'translatedSentences' is never reassigned. Use 'const' instead                 prefer-const
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/server/controllers/user-controller.ts
     49:73  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
    183:24  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-   726:11  warning  'xpLogMap' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
-   770:44  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-   850:30  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-   886:20  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-   902:20  warning  'e' is defined but never used                                                        @typescript-eslint/no-unused-vars
-   914:61  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-   915:63  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-   918:40  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-   921:60  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-   924:40  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-   928:40  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-   929:40  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-   933:40  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-   934:40  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-   938:45  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-   939:46  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-   940:45  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-   998:35  warning  'req' is defined but never used. Allowed unused args must match /^_/u                @typescript-eslint/no-unused-vars
-  1147:11  warning  'xpLogMap' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
-  1191:44  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-  1419:36  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-  1419:62  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-  1440:36  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
-  1468:38  warning  'req' is defined but never used. Allowed unused args must match /^_/u                @typescript-eslint/no-unused-vars
-  1536:45  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+   768:11  warning  'xpLogMap' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+   812:44  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+   892:30  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+   928:20  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+   944:20  warning  'e' is defined but never used                                                        @typescript-eslint/no-unused-vars
+   956:61  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+   957:63  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+   960:40  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+   963:60  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+   966:40  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+   970:40  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+   971:40  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+   975:40  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+   976:40  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+   980:45  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+   981:46  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+   982:45  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+  1040:35  warning  'req' is defined but never used. Allowed unused args must match /^_/u                @typescript-eslint/no-unused-vars
+  1189:11  warning  'xpLogMap' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  1233:44  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+  1461:36  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+  1461:62  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+  1482:36  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+  1510:38  warning  'req' is defined but never used. Allowed unused args must match /^_/u                @typescript-eslint/no-unused-vars
+  1578:45  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/server/controllers/velocity-controller.ts
     8:10  warning  'NextRequest' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
@@ -3437,5 +3438,5 @@ Prefer explicitly defining any function parameters and return type  @typescript-
   58:34  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
   64:37  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
-✖ 2154 problems (0 errors, 2154 warnings)
+✖ 2155 problems (0 errors, 2155 warnings)
 
