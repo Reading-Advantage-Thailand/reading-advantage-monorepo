@@ -883,10 +883,10 @@ async function generateInitialActivities(students: UserRow[]) {
       for (let i = 0; i < activitiesPerDay; i++) {
         const article =
           articleList[(studentIndex * 7 + (6 - dayOffset) * 3 + i) % articleList.length];
+        // Reading and vocabulary history must not mark lesson questions as
+        // answered, or the review endpoints would return an empty result.
         const activityTypes = [
           ActivityType.ARTICLE_READ,
-          ActivityType.MC_QUESTION,
-          ActivityType.SA_QUESTION,
           ActivityType.VOCABULARY_FLASHCARDS,
         ];
         const activityType =
