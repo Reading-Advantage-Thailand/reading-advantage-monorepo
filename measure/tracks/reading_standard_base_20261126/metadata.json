@@ -9,7 +9,7 @@
   "phase": 1,
   "source_plan": "/home/daniebo/Desktop/handoff/2026-11-26-reading-app-upgrade-plan.md",
   "description": "Phase 1 of the approved Reading app upgrade: a working review build, safe server-owned XP, green gates, a surface list, and the recorded phase decisions.",
-  "estimated_tasks": 27,
+  "estimated_tasks": 33,
   "actual_tasks": null,
   "deviation_notes": ""
 }
