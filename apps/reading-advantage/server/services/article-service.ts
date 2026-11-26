@@ -27,6 +27,7 @@ export interface FormattedArticle {
   translatedPassage: any;
   translatedSummary: any;
   read_count: number;
+  topic?: string | null;
 }
 
 export type ArticleForReaderResult =
@@ -126,6 +127,7 @@ export async function getArticleForReader(
       translatedPassage: article.translatedPassage,
       translatedSummary: article.translatedSummary,
       read_count: 0,
+      topic: article.topic,
     };
 
     return { ok: true, article: formattedArticle };

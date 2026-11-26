@@ -152,7 +152,7 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
   useEffect(() => {
     // Initialize audio with improved loading strategy
     const effectiveAudioUrl =
-      audioUrl || timepoints[0]?.file || `${articleId}.mp3`;
+      audioUrl || timepoints[0]?.file || "";
 
     if (effectiveAudioUrl) {
       setIsLoadingAudio(true);
@@ -160,12 +160,10 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
       setAudioLoadProgress(0);
 
       const cacheKey = new Date().getTime();
-      let fullAudioUrl = resolveDemoMediaUrl(effectiveAudioUrl);
-
-      // A manifest path is local; any other file keeps its GCS URL.
-      if (!fullAudioUrl.startsWith("http") && !fullAudioUrl.startsWith("/")) {
-        fullAudioUrl = getGcsTtsAudioUrl(effectiveAudioUrl);
-      }
+      // An absolute URL from article data is used unchanged.
+      let fullAudioUrl = effectiveAudioUrl.startsWith("http")
+        ? effectiveAudioUrl
+        : resolveDemoMediaUrl(effectiveAudioUrl);
 
       // Add cache buster
       fullAudioUrl = `${fullAudioUrl}?v=${cacheKey}`;
