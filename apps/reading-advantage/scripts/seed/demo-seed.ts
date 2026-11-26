@@ -464,12 +464,7 @@ async function seedDemoArticleContent(): Promise<void> {
     const match = /^Article (\d+): (.+) Sample$/.exec(article.title || "");
     const number = match ? Number(match[1]) : index + 1;
     const rawGenre = match ? match[2] : "Fiction";
-    const topic =
-      rawGenre === "Art"
-        ? "Artwork"
-        : rawGenre === "Non-Fiction"
-          ? "Fiction"
-          : rawGenre;
+    const topic = rawGenre === "Art" ? "Artwork" : rawGenre;
     const lower = topic.toLowerCase();
 
     const sentences = [
@@ -522,7 +517,12 @@ async function seedDemoArticleContent(): Promise<void> {
       {
         articleId: article.id,
         question: `What is the main topic of this ${topic} passage?`,
-        options: [topic, "Cooking", "Sports", "Music"],
+        options:
+          topic === "Sports"
+            ? ["Sports", "Cooking", "Music", "Travel"]
+            : topic === "Music"
+              ? ["Music", "Cooking", "Sports", "Travel"]
+              : [topic, "Sports", "Music", "Travel"],
         correctAnswer: 0,
         answer: topic,
       },
