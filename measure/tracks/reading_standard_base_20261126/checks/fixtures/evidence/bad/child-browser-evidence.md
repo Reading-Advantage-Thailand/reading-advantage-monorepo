@@ -4,3 +4,5 @@ Signed-in browser run.
 Title: "River Valley Travel".
 The lesson flow opens the read page, then the article detail page.
 Endpoint requests: /api/auth/login, /api/v1/articles, /api/v1/articles/<id>/questions/mcq.
+Review image `reading-standard-base-review:local` (build `feedface1234`).
+The two pages rendered zero <img> and zero <audio> elements with no console errors.

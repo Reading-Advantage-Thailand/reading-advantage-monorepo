@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 TRACK_FILES = ("plan.md", "activitylog-probe.md", "child-browser-evidence.md")
+TRACK_LOG_FILES = ("live-evidence.log", "image-build.log")
 
 
 def read(path):
@@ -40,6 +41,12 @@ def browser_record(text):
     flow = ("read" in text.lower() and "detail" in text.lower()) or len(urls) >= 2
     endpoints = re.findall(r"/api/[A-Za-z0-9/_-]+", text)
     signed = bool(re.search(r"[Ss]igned-in", text)) and len(statuses) >= 1
+    table_rows = re.findall(r"^\|[^|\n]*\|[^|\n]*\|\s*(\d+)\s*\|\s*(\d+)\s*\|", text, re.M)
+    table_raw = [int(r[0]) for r in table_rows]
+    table_errors = [int(r[1]) for r in table_rows]
+    claims_no_raw = bool(table_rows) and all(v == 0 for v in table_raw)
+    claims_no_errors = bool(table_rows) and all(v == 0 for v in table_errors)
+    claims_no_media = bool(re.search(r"zero <img", text)) and bool(re.search(r"zero <audio", text))
     return {
         "urls": urls,
         "statuses": len(statuses),
@@ -48,6 +55,9 @@ def browser_record(text):
         "flow": flow,
         "endpoints": sorted(set(endpoints)),
         "signed": signed,
+        "claims_no_raw": claims_no_raw,
+        "claims_no_errors": claims_no_errors,
+        "claims_no_media": claims_no_media,
     }
 
 
@@ -56,15 +66,44 @@ def plan_defers_signed_in(text):
     return bool(re.search(r"signed-in probe and browser flow are deferred", text, re.IGNORECASE))
 
 
+def live_log_findings(text):
+    """Parse the retained live transcript for raw keys, errors, and media."""
+    raw_keys = sorted(set(re.findall(r"selectType\.types\.([A-Za-z]+)", text)))
+    missing = len(re.findall(r"MISSING_MESSAGE", text))
+    images = [int(v) for v in re.findall(r"browser_images\s*=\s*(\d+)", text)]
+    audios = [int(v) for v in re.findall(r"browser_audio\s*=\s*(\d+)", text)]
+    endpoint_errors = [int(v) for v in re.findall(r"browser_endpoint_console_errors\s*=\s*(\d+)", text)]
+    all_errors = [int(v) for v in re.findall(r"browser_all_console_errors\s*=\s*(\d+)", text)]
+    return {
+        "raw_keys": raw_keys,
+        "missing": missing,
+        "images": sum(images),
+        "audios": sum(audios),
+        "endpoint_errors": sum(endpoint_errors),
+        "all_errors": sum(all_errors),
+    }
+
+
+def image_ids(text, patterns):
+    """Collect candidate image/build ids matched with an explicit label."""
+    found = []
+    for pattern in patterns:
+        found += re.findall(pattern, text)
+    return found
+
+
 def main(argv):
     if "--self-test" in argv[1:]:
         return self_test()
     base = Path(argv[1]) if len(argv) > 1 else Path(__file__).resolve().parents[1]
     files = {name: base / name for name in TRACK_FILES}
-    return check(files["plan.md"], files["activitylog-probe.md"], files["child-browser-evidence.md"])
+    logs = {name: base / name for name in TRACK_LOG_FILES}
+    return check(files["plan.md"], files["activitylog-probe.md"],
+                 files["child-browser-evidence.md"],
+                 logs["live-evidence.log"], logs["image-build.log"])
 
 
-def check(plan_path, probe_path, browser_path):
+def check(plan_path, probe_path, browser_path, live_path=None, image_build_path=None):
     """Run every assertion on the three real files."""
     for path in (plan_path, probe_path, browser_path):
         if not Path(path).exists():
@@ -133,6 +172,49 @@ def check(plan_path, probe_path, browser_path):
     else:
         print("plan_contradiction=0 result=pass")
 
+    if live_path is not None and image_build_path is not None:
+        if not Path(live_path).exists() or not Path(image_build_path).exists():
+            print("evidence_setup_error=1 reason=log_file_missing")
+            return 2
+        live_text = read(live_path)
+        build_text = read(image_build_path)
+        findings = live_log_findings(live_text)
+        print("log_raw_keys=%d log_missing_messages=%d" % (
+            len(findings["raw_keys"]), findings["missing"]))
+        for key in findings["raw_keys"]:
+            print("log_raw_key=%s" % key)
+        print("log_media_images=%d log_media_audio=%d log_endpoint_errors=%d" % (
+            findings["images"], findings["audios"], findings["endpoint_errors"]))
+        claims_no_raw = record["claims_no_raw"]
+        claims_no_errors = record["claims_no_errors"]
+        claims_no_media = record["claims_no_media"]
+        log_dirty = bool(findings["raw_keys"] or findings["missing"])
+        log_media = findings["images"] > 0 or findings["audios"] > 0
+        if (claims_no_raw and log_dirty) or (claims_no_media and log_media) or (claims_no_errors and findings["endpoint_errors"] > 0):
+            print("log_vs_record=0 result=fail")
+            failed += 1
+        else:
+            print("log_vs_record=1 result=pass")
+
+        plan_ids = image_ids(plan_text, [r"image id `([0-9a-f]{12,64})`"])
+        record_ids = image_ids(browser_text, [r"\(build `([0-9a-f]{12,64})`\)"])
+        build_ids = []
+        build_lines = build_text.splitlines()
+        for i, line in enumerate(build_lines):
+            if "COMMIT" in line and i + 1 < len(build_lines):
+                match = re.match(r"^--> ([0-9a-f]{12})$", build_lines[i + 1].strip())
+                if match:
+                    build_ids.append(match.group(1))
+        print("plan_image_ids=%d record_image_ids=%d build_image_ids=%d" % (
+            len(plan_ids), len(record_ids), len(build_ids)))
+        for found_id in plan_ids + record_ids + build_ids:
+            print("image_id_value=%s" % found_id)
+        if len(plan_ids) == 1 and len(record_ids) == 1 and len(build_ids) >= 1 and len(set(plan_ids + record_ids + [build_ids[-1]])) == 1:
+            print("image_identity=1 result=pass")
+        else:
+            print("image_identity=0 result=fail")
+            failed += 1
+
     print("evidence_checks_failed=%d" % failed)
     return 1 if failed else 0
 
@@ -142,30 +224,40 @@ def self_test():
     fixtures = Path(__file__).resolve().parent / "fixtures" / "evidence"
     good = fixtures / "good"
     bad = fixtures / "bad"
-    for name in ("plan.md", "activitylog-probe.md", "child-browser-evidence.md"):
+    needed = ("plan.md", "activitylog-probe.md", "child-browser-evidence.md",
+              "live-evidence.log", "image-build.log")
+    for name in needed:
         if not (good / name).exists() or not (bad / name).exists():
             print("evidence_selftest_setup_error=1 reason=fixture_missing file=%s" % name)
             return 2
     cases = 0
     failed = 0
-    if check(good / "plan.md", good / "activitylog-probe.md", good / "child-browser-evidence.md") == 0:
+    if check(good / "plan.md", good / "activitylog-probe.md", good / "child-browser-evidence.md",
+            good / "live-evidence.log", good / "image-build.log") == 0:
         print("selftest_good_consistent=pass")
     else:
         print("selftest_good_consistent=FAIL")
         failed += 1
     cases += 1
-    if check(bad / "plan.md", bad / "activitylog-probe.md", bad / "child-browser-evidence.md") == 1:
+    if check(bad / "plan.md", bad / "activitylog-probe.md", bad / "child-browser-evidence.md",
+            bad / "live-evidence.log", bad / "image-build.log") == 1:
         print("selftest_bad_contradiction=pass")
     else:
         print("selftest_bad_contradiction=FAIL")
         failed += 1
     cases += 1
-    import tempfile
-    missing = Path(tempfile.mkdtemp(prefix="evidence-")) / "missing-probe.md"
-    if check(good / "plan.md", missing, good / "child-browser-evidence.md") == 2:
+    if check(good / "plan.md", good / "activitylog-probe.md", good / "child-browser-evidence.md",
+            good / "live-evidence.log", good / "missing-build.log") == 2:
         print("selftest_missing_file=pass")
     else:
         print("selftest_missing_file=FAIL")
+        failed += 1
+    cases += 1
+    if check(bad / "plan.md", bad / "activitylog-probe.md", bad / "child-browser-evidence.md",
+            good / "live-evidence.log", good / "image-build.log") == 1:
+        print("selftest_bad_plan_only=pass")
+    else:
+        print("selftest_bad_plan_only=FAIL")
         failed += 1
     cases += 1
     print("selftest_cases=%d selftest_failed=%d" % (cases, failed))
