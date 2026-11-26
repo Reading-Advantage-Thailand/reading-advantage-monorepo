@@ -867,15 +867,15 @@ async function generateInitialActivities(students: UserRow[]) {
 
       if (studentIndex < 2) {
         // Lazy students (A1, A2)
-        activitiesPerDay = Math.floor(Math.random() * 3) + 1; // 1-3 activities
+        activitiesPerDay = (dayOffset % 3) + 1; // deterministic 1-3 activities
         xpPerActivity = Math.floor(Math.random() * 20) + 20; // 20-40 XP
       } else if (studentIndex < 5) {
         // Average students (B1, B2, C1)
-        activitiesPerDay = Math.floor(Math.random() * 4) + 3; // 3-6 activities
+        activitiesPerDay = (dayOffset % 4) + 3; // deterministic 3-6 activities
         xpPerActivity = Math.floor(Math.random() * 40) + 40; // 40-80 XP
       } else {
         // Hardworking student (C2)
-        activitiesPerDay = Math.floor(Math.random() * 7) + 6; // 6-12 activities
+        activitiesPerDay = (dayOffset % 7) + 6; // deterministic 6-12 activities
         xpPerActivity = Math.floor(Math.random() * 70) + 80; // 80-150 XP
       }
 
