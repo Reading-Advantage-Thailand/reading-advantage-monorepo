@@ -37,7 +37,7 @@
 ### 1.3 Intentionally-red suites
 
 - The four new Jest files are red by design until their Green tasks: `qa-lesson-page` (P2.5), `demo-media` (P2.9), `xp-authority` (P3.2), and `proxy-session` (P4.1).
-- The aggregate `test` gate is captured once at P1.4. It is not a Green gate for P2 or P3. It runs once at P4.3, after every Red file is green.
+- The aggregate `test` gate is captured once at P1.5. It is not a Green gate for P2 or P3. It runs once at P4.3, after every Red file is green.
 - A Red file left in the suite at P4.3 adds a new failure name. The subset check blocks the phase. That is the intended behavior.
 - The baseline `test` gate may hold pre-existing failures. The subset rule allows a failure to disappear. A new failure blocks.
 - The `build` gate uses `ignoreBuildErrors: true` in `next.config.ts`. A Red test file with a type error does not break the build. It can still break `check-types` and `lint`. Every Red file must type-check and lint clean while its assertions fail.
@@ -110,11 +110,12 @@ Let `T = measure/tracks/reading_standard_base_20261126`.
 | P1.1 decisions | artifact (Python) | `checks/bad-decisions-fixture.md` (one answer removed) exits 1 with `decisions_failed=1 missing=<id>`. The real file exits 0. If the script crashes, it is a setup failure. | `decisions.md`, `checks/decisions-reference.md` (16 fixed answers), the bad fixture. No mocks. | `python3 T/checks/decisions-check.py T/decisions.md && ! python3 T/checks/decisions-check.py T/checks/bad-decisions-fixture.md` |
 | P1.2 surface | artifact (Python) | Four bad fixtures exit 1 with `duplicates=1`, `missing=1`, `unknown=1`, `extra=1`. The absent real file exits 1 with `surface_missing=1`. | `surface.tsv`; four fixture copies under `checks/fixtures/surface/`. No mocks. | `python3 T/checks/surface-check.py` |
 | P1.3 gate rules | artifact (Python + shell) | `gate-status.py --self-test` fails on exit 124, exit 201, an OOM line, a hang line, a wrapper/exit mismatch, and a missing summary marker. `subset.py --self-test` fails on a new name and on a non-subset. | Fixture wrapper logs and name sets under `checks/fixtures/gates/`. No mocks. | `test -f T/gates/README.md && python3 T/checks/gate-status.py --self-test && python3 T/checks/subset.py --self-test` |
-| P1.4 test baseline | recorded live run | **No Red.** The gate runs before any code change. `gate-status.py` prints `FINISHED` or `TOOL-FAILURE` with the reason. | The app test suite. The wrapper log. | `HEAVY_PRIORITY=p1 .../heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBand'` |
-| P1.5 check-types baseline | recorded live run | **No Red.** | `tsc`. | `HEAVY_PRIORITY=p1 .../heavy-run.sh -c 'cd ... && NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'` |
-| P1.6 lint baseline | recorded live run | **No Red.** | `eslint .`. | `HEAVY_PRIORITY=p1 .../heavy-run.sh -c 'cd ... && pnpm --filter reading-advantage lint'` |
-| P1.7 build baseline | recorded live run | **No Red.** | Next build. `HEAVY_MEMORY_MAX=8G`. | `HEAVY_MEMORY_MAX=8G HEAVY_PRIORITY=p1 .../heavy-run.sh -c 'cd ... && pnpm --filter reading-advantage build'` |
-| P1.8 owner check | none | **No Red.** | `phase-p1-verification.md`. | `test -f T/phase-p1-verification.md && grep -q 'Pass' T/phase-p1-verification.md` |
+| P1.4 install | recorded live run | **No Red.** The workspace installs before any gate. | Root `node_modules`. | `HEAVY_PRIORITY=p1 .../heavy-run.sh -c 'pnpm install --frozen-lockfile'` |
+| P1.5 test baseline | recorded live run | **No Red.** The gate runs before any code change. `gate-status.py` prints `FINISHED` or `TOOL-FAILURE` with the reason. | The app test suite. The wrapper log. | `HEAVY_PRIORITY=p1 .../heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBand'` |
+| P1.6 check-types baseline | recorded live run | **No Red.** | `tsc`. | `HEAVY_PRIORITY=p1 .../heavy-run.sh -c 'cd ... && NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'` |
+| P1.7 lint baseline | recorded live run | **No Red.** | `eslint .`. | `HEAVY_PRIORITY=p1 .../heavy-run.sh -c 'cd ... && pnpm --filter reading-advantage lint'` |
+| P1.8 build baseline | recorded live run | **No Red.** | Next build. `HEAVY_MEMORY_MAX=8G`. | `HEAVY_MEMORY_MAX=8G HEAVY_PRIORITY=p1 .../heavy-run.sh -c 'cd ... && pnpm --filter reading-advantage build'` |
+| P1.9 owner check | none | **No Red.** Human gate, deferred:pm. | `phase-p1-verification.md`. | `test -f T/phase-p1-verification.md && grep -q 'Pass' T/phase-p1-verification.md` |
 
 **Check contracts the Green must meet.**
 

@@ -117,14 +117,14 @@ apps/reading-advantage/app/api/v1/assignment-notifications/route.ts	replace:4	Ph
 apps/reading-advantage/app/api/v1/assignments/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
 apps/reading-advantage/app/api/v1/assistant/chatbot-question/route.ts	replace:5	D11 hides the AI coach chatbot question; Phase 5 decides after the new shell.
 apps/reading-advantage/app/api/v1/assistant/chatbot/route.ts	replace:5	D11 hides the AI coach chat endpoint; Phase 5 decides after the new shell.
-apps/reading-advantage/app/api/v1/assistant/stories-translate/[storyId]/[chapterNumber]/route.ts	replace:5	This route calls translateChapterContent; D11 hides AI translation and Phase 5 decides.
-apps/reading-advantage/app/api/v1/assistant/stories-translate/[storyId]/route.ts	replace:5	This route calls translateStorySummary; D11 hides AI translation and Phase 5 decides.
-apps/reading-advantage/app/api/v1/assistant/stories-wordlist/[storyId]/[chapterNumber]/route.ts	replace:5	This route calls getChapterWordlist; D11 hides AI wordlists and Phase 5 decides.
-apps/reading-advantage/app/api/v1/assistant/stories-wordlist/route.ts	replace:5	This story wordlist route uses AI assistance; D11 hides it and Phase 5 decides.
-apps/reading-advantage/app/api/v1/assistant/translate/[article_id]/route.ts	replace:5	This route calls translate for an article; D11 hides AI translation and Phase 5 decides.
-apps/reading-advantage/app/api/v1/assistant/translate/route.ts	replace:5	This route calls translateForPrint; D11 hides AI translation and Phase 5 decides.
-apps/reading-advantage/app/api/v1/assistant/ts-fsrs-test/flash-card/[id]/route.ts	replace:5	This route probes postFlashCard FSRS scheduling; Phase 5 retires the AI assistant probe.
-apps/reading-advantage/app/api/v1/assistant/wordlist/route.ts	replace:5	This route calls getWordlist; D11 hides AI wordlists and Phase 5 decides.
+apps/reading-advantage/app/api/v1/assistant/stories-translate/[storyId]/[chapterNumber]/route.ts	keep	S4 keeps story chapter translation; this route calls translateChapterContent from the retained translation-controller. D6 uses stored passages first.
+apps/reading-advantage/app/api/v1/assistant/stories-translate/[storyId]/route.ts	keep	S4 keeps story summary translation; this route calls translateStorySummary from the retained translation-controller. D6 uses stored passages first.
+apps/reading-advantage/app/api/v1/assistant/stories-wordlist/[storyId]/[chapterNumber]/route.ts	replace:4	D6 replaces live chapter wordlist generation with authored banks in Phase 4 book support; S10 keeps the review decks.
+apps/reading-advantage/app/api/v1/assistant/stories-wordlist/route.ts	replace:4	D6 moves live story wordlist generation to authored banks in Phase 4 book support; S10 keeps review decks.
+apps/reading-advantage/app/api/v1/assistant/translate/[article_id]/route.ts	keep	S4 keeps on-request article translation; this route calls translate from the retained translation-controller. D6 uses stored passages first.
+apps/reading-advantage/app/api/v1/assistant/translate/route.ts	keep	Teacher print keeps translation; this route calls translateForPrint from the retained translation-controller. D6 uses stored passages first.
+apps/reading-advantage/app/api/v1/assistant/ts-fsrs-test/flash-card/[id]/route.ts	replace:5	flash-card.tsx uses this route to write real FSRS review state, not a probe; Phase 5 mastery moves that state into the knowledge state.
+apps/reading-advantage/app/api/v1/assistant/wordlist/route.ts	replace:4	print-article.tsx uses this route; D6 replaces live wordlist generation with authored banks in Phase 4 book and print support.
 apps/reading-advantage/app/api/v1/classroom/[classroomId]/achived/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
 apps/reading-advantage/app/api/v1/classroom/[classroomId]/assignment-notifications/history/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
 apps/reading-advantage/app/api/v1/classroom/[classroomId]/assignment-notifications/send/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
@@ -289,7 +289,7 @@ apps/reading-advantage/server/controllers/assignment-classroom-controller.ts	rep
 apps/reading-advantage/server/controllers/assignment-controller.ts	replace:4	Phase 4 moves assignment CRUD into the shared assignments package.
 apps/reading-advantage/server/controllers/assignment-funnel-controller.ts	keep	D11 keeps the assignment funnel and its predictive metrics.
 apps/reading-advantage/server/controllers/assignment-notification-controller.ts	replace:4	Phase 4 moves assignment notifications with class books and assignments.
-apps/reading-advantage/server/controllers/assistant-controller.ts	replace:5	D11 hides the AI coach; Phase 5 decides on chat, wordlist, and FSRS helpers.
+apps/reading-advantage/server/controllers/assistant-controller.ts	replace:5	Phase 5 mastery moves postFlashCard review state; D11 hides only chatBot and lessonChatBotQuestion here.
 apps/reading-advantage/server/controllers/auth-controller.ts	keep	Session and role guards stay for cutover sign-in; this controller grants no XP.
 apps/reading-advantage/server/controllers/castle-defense-controller.ts	replace:2	Phase 2 retires the legacy castle-defense controller; lib/apk/legacy-game-redirect.ts redirects old URLs and Phase 1 still checks XP here.
 apps/reading-advantage/server/controllers/class-accuracy-controller.ts	replace:5	Phase 5 replaces classroom accuracy alignment metrics with skill views (D11).
@@ -319,7 +319,7 @@ apps/reading-advantage/server/controllers/rpg-battle-controller.ts	replace:2	Pha
 apps/reading-advantage/server/controllers/rune-match-controller.ts	replace:2	Phase 2 retires the legacy rune-match controller; lib/apk/legacy-game-redirect.ts redirects old URLs and Phase 1 still checks XP here.
 apps/reading-advantage/server/controllers/srs-health-controller.ts	replace:5	D11 replaces SRS health with Phase 5 skill views.
 apps/reading-advantage/server/controllers/srs-quick-actions-controller.ts	replace:5	D11 replaces SRS quick actions with Phase 5 skill views.
-apps/reading-advantage/server/controllers/stories-assistant-controller.ts	replace:5	D11 hides story AI feedback, wordlists, and chat; Phase 5 decides.
+apps/reading-advantage/server/controllers/stories-assistant-controller.ts	replace:4	D11 hides only story chatBot; D6 moves live wordlists and writing feedback to authored banks in Phase 4 books.
 apps/reading-advantage/server/controllers/stories-controller.ts	replace:2	Phase 2 replaces story reading with the read-along shell.
 apps/reading-advantage/server/controllers/stories-question-controller.ts	replace:6	Phase 6 replaces fixed story questions with the selector; Phase 1 still checks XP.
 apps/reading-advantage/server/controllers/student-dashboard-controller.ts	replace:2	Phase 2 replaces Today with getStudentHome.
@@ -328,7 +328,7 @@ apps/reading-advantage/server/controllers/system-controller.ts	replace:8	Phase 8
 apps/reading-advantage/server/controllers/system-dashboard-controller.ts	replace:8	Phase 8 rebuilds the system dashboard on the school standard.
 apps/reading-advantage/server/controllers/teacher-assignment-controller.ts	replace:4	Phase 4 moves teacher assignment CRUD into the shared package.
 apps/reading-advantage/server/controllers/teacher-dashboard-controller.ts	replace:2	Phase 2 replaces teacher home with getTeacherHome.
-apps/reading-advantage/server/controllers/translation-controller.ts	keep	Stored and print translation stay on the read surface.
+apps/reading-advantage/server/controllers/translation-controller.ts	keep	S4 keeps stored and print translation on the read surface; D6 uses authored banks and stored passages before live generation.
 apps/reading-advantage/server/controllers/user-controller.ts	keep	User records and the activity log stay; Phase 1 enforces server-owned XP on writes.
 apps/reading-advantage/server/controllers/validator-controller.ts	remove	Phase 8 removes this content generator from the school build.
 apps/reading-advantage/server/controllers/velocity-controller.ts	replace:5	Phase 5 replaces this view with skill evidence.

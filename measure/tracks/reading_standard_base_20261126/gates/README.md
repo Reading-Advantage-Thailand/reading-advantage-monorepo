@@ -64,9 +64,11 @@ Run `checks/gate-failure-names.py gates/<gate>.log > gates/baseline-<gate>.txt` 
 uses one anchored pattern per gate kind: Jest failure marks, `error TS` lines, ESLint error lines, or Next
 build error lines. An empty name file is a valid baseline.
 
-`checks/subset.py <final> <baseline>` exits 0 only when every name in the final file occurs in the
-baseline file. A disappeared failure is a pass. A new failure blocks the phase. Do not use `diff -u` for
-this comparison.
+`checks/subset.py <final> <baseline> --exit <code>` exits 0 only when every name in the final file occurs
+in the baseline file. `--exit` is required; pass the exit recorded in `gates/<gate>.exit`. A comparison
+without `--exit` exits 2 and is invalid. A disappeared failure is a pass. A new failure blocks the phase.
+A nonzero exit with an empty final file exits 1 with `empty_failure_list=1`. Do not use `diff -u` for this
+comparison.
 
 ## Gate commands
 
