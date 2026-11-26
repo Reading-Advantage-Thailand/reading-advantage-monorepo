@@ -3795,6 +3795,15 @@ export default {
 
   selectType: {
     types: {
+      Article: "Bài",
+      Art: "Nghệ thuật",
+      "Novel Excerpt": "Trích đoạn tiểu thuyết",
+      Essay: "Tiểu luận",
+      Biography: "Tiểu sử",
+      Report: "Báo cáo",
+      Fiction: "Tiểu thuyết",
+      "Short Story": "Truyện ngắn",
+      "Non-Fiction": "Phi tiểu thuyết",
       fiction: "Tiểu thuyết",
       "Children's Fiction": "Tiểu thuyết thiếu nhi",
       "Early Readers": "Sách cho trẻ nhỏ",

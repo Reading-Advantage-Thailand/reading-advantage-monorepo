@@ -3771,6 +3771,15 @@ export default {
 
   selectType: {
     types: {
+      Article: "Article",
+      Art: "Art",
+      "Novel Excerpt": "Novel Excerpt",
+      Essay: "Essay",
+      Biography: "Biography",
+      Report: "Report",
+      Fiction: "Fiction",
+      "Short Story": "Short Story",
+      "Non-Fiction": "Non-Fiction",
       fiction: "Fiction",
       "Children's Fiction": "Children's Fiction",
       "Early Readers": "Early Readers",

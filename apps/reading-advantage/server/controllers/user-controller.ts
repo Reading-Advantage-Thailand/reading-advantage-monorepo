@@ -205,6 +205,20 @@ function resolveActivityTarget(
   return directTarget;
 }
 
+// Lesson content targets use a seeded id prefix, a database cuid or UUID, or
+// a numeric id. Other namespaces are unknown targets and must not earn XP.
+const CONTENT_TARGET_PATTERN =
+  /^(?:article|demo|story|chapter)-[A-Za-z0-9_-]+$|^c[a-z0-9_]{10,}$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$|^\d+$/i;
+
+/**
+ * Checks that an activity target belongs to a known content-id namespace.
+ * @param target The resolved activity target identifier.
+ * @returns True when the target is a plausibly real content id.
+ */
+function isKnownActivityTarget(target: string): boolean {
+  return CONTENT_TARGET_PATTERN.test(target);
+}
+
 export async function getUser(req: ExtendedNextRequest, ctx: RequestContext) {
   try {
     const { id: routeId } = await ctx.params;
@@ -349,6 +363,20 @@ export async function postActivityLog(
     if (finalTargetId === LEVEL_TEST_PENDING_TARGET_ID) {
       return NextResponse.json(
         { message: "Reserved activity target" },
+        { status: 400 },
+      );
+    }
+
+    if (
+      (activityType === ActivityType.ARTICLE_READ ||
+        activityType === ActivityType.ARTICLE_RATING ||
+        activityType === ActivityType.MC_QUESTION ||
+        activityType === ActivityType.SA_QUESTION ||
+        activityType === ActivityType.LA_QUESTION) &&
+      !isKnownActivityTarget(finalTargetId)
+    ) {
+      return NextResponse.json(
+        { message: "Unknown activity target" },
         { status: 400 },
       );
     }

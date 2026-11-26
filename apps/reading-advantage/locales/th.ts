@@ -3708,6 +3708,15 @@ export default {
 
   selectType: {
     types: {
+      Article: "บทความ",
+      Art: "ศิลปะ",
+      "Novel Excerpt": "เนื้อหาจากนิยาย",
+      Essay: "เรียงความ",
+      Biography: "ชีวประวัติ",
+      Report: "รายงาน",
+      Fiction: "นิยาย",
+      "Short Story": "เรื่องสั้น",
+      "Non-Fiction": "สารคดี",
       fiction: "นิยาย",
       "Children's Fiction": "นิยายเด็ก",
       "Early Readers": "หนังสือสำหรับเด็กเล็ก",

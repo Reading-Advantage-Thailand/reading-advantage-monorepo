@@ -200,10 +200,13 @@ export async function getMCQuestions(
       );
     }
 
-    let questions = await db
+    let questions = (await db
       .select()
       .from(multipleChoiceQuestions)
-      .where(eq(multipleChoiceQuestions.articleId, article_id));
+      .where(eq(multipleChoiceQuestions.articleId, article_id))) as
+      | any[]
+      | undefined;
+    if (!Array.isArray(questions)) questions = [];
 
     if (questions.length === 0) {
       const [article] = await db
@@ -221,14 +224,34 @@ export async function getMCQuestions(
 
       const cefrlevel = article.cefrLevel?.replace(/[+-]/g, "") as any;
 
-      const generateMCQ = await generateMCQuestion({
-        cefrlevel: cefrlevel,
-        type: article.type as any,
-        passage: article.passage || "",
-        title: article.title || "",
-        summary: article.summary || "",
-        imageDesc: article.imageDescription || "",
-      });
+      let generateMCQ;
+      try {
+        generateMCQ = await generateMCQuestion({
+          cefrlevel: cefrlevel,
+          type: article.type as any,
+          passage: article.passage || "",
+          title: article.title || "",
+          summary: article.summary || "",
+          imageDesc: article.imageDescription || "",
+        });
+      } catch (error) {
+        console.error("MC question generation unavailable", error);
+        return new NextResponse(
+          JSON.stringify({
+            state: QuestionState.INCOMPLETE,
+            total: 5,
+            progress: [
+              AnswerStatus.UNANSWERED,
+              AnswerStatus.UNANSWERED,
+              AnswerStatus.UNANSWERED,
+              AnswerStatus.UNANSWERED,
+              AnswerStatus.UNANSWERED,
+            ],
+            results: [],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        );
+      }
 
       const questionsToCreate = generateMCQ.questions.slice(0, 5);
       for (const question of questionsToCreate) {
@@ -525,10 +548,13 @@ export async function getSAQuestion(
       );
     }
 
-    let questions = await db
+    let questions = (await db
       .select()
       .from(shortAnswerQuestions)
-      .where(eq(shortAnswerQuestions.articleId, article_id));
+      .where(eq(shortAnswerQuestions.articleId, article_id))) as
+      | any[]
+      | undefined;
+    if (!Array.isArray(questions)) questions = [];
 
     if (questions.length === 0) {
       const [article] = await db
@@ -546,14 +572,23 @@ export async function getSAQuestion(
 
       const cefrlevel = article.cefrLevel?.replace(/[+-]/g, "") as any;
 
-      const generateSAQ = await generateSAQuestion({
-        cefrlevel: cefrlevel,
-        type: article.type as any,
-        passage: article.passage || "",
-        title: article.title || "",
-        summary: article.summary || "",
-        imageDesc: article.imageDescription || "",
-      });
+      let generateSAQ;
+      try {
+        generateSAQ = await generateSAQuestion({
+          cefrlevel: cefrlevel,
+          type: article.type as any,
+          passage: article.passage || "",
+          title: article.title || "",
+          summary: article.summary || "",
+          imageDesc: article.imageDescription || "",
+        });
+      } catch (error) {
+        console.error("SA question generation unavailable", error);
+        return NextResponse.json(
+          { state: QuestionState.INCOMPLETE, result: null },
+          { status: 200 },
+        );
+      }
 
       for (const question of generateSAQ.questions) {
         await db.insert(shortAnswerQuestions).values({
@@ -753,10 +788,13 @@ export async function getLAQuestion(
       );
     }
 
-    let questions = await db
+    let questions = (await db
       .select()
       .from(longAnswerQuestions)
-      .where(eq(longAnswerQuestions.articleId, article_id));
+      .where(eq(longAnswerQuestions.articleId, article_id))) as
+      | any[]
+      | undefined;
+    if (!Array.isArray(questions)) questions = [];
 
     if (questions.length === 0) {
       const [article] = await db
@@ -774,14 +812,23 @@ export async function getLAQuestion(
 
       const cefrlevel = article.cefrLevel?.replace(/[+-]/g, "") as any;
 
-      const generateLAQ = await generateLAQuestion({
-        cefrlevel: cefrlevel,
-        type: article.type as any,
-        passage: article.passage || "",
-        title: article.title || "",
-        summary: article.summary || "",
-        imageDesc: article.imageDescription || "",
-      });
+      let generateLAQ;
+      try {
+        generateLAQ = await generateLAQuestion({
+          cefrlevel: cefrlevel,
+          type: article.type as any,
+          passage: article.passage || "",
+          title: article.title || "",
+          summary: article.summary || "",
+          imageDesc: article.imageDescription || "",
+        });
+      } catch (error) {
+        console.error("LA question generation unavailable", error);
+        return NextResponse.json(
+          { state: QuestionState.INCOMPLETE, result: null },
+          { status: 200 },
+        );
+      }
 
       await db.insert(longAnswerQuestions).values({
         articleId: article_id,

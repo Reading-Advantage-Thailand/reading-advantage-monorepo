@@ -66,6 +66,8 @@ export default function ArticleContent({
   userId,
 }: Props) {
   const t = useScopedI18n("components.articleContent");
+  const hasAudio =
+    Array.isArray(article.timepoints) && article.timepoints.length > 0;
   const sentences = useMemo(
     () => splitTextIntoSentences(article.passage, true),
     [article.passage],
@@ -354,6 +356,11 @@ export default function ArticleContent({
           >
             {t("openvoicebutton")}
           </Button>
+          {!hasAudio && (
+            <span className="ml-2 text-sm text-muted-foreground">
+              {t("audio unavailable")}
+            </span>
+          )}
         </div>
         <div id="onborda-translate">
           <Button

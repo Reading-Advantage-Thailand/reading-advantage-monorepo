@@ -170,10 +170,12 @@ export async function translate(request: NextRequest, ctx: RequestContext) {
     );
 
     if (sentences.length === 0) {
-      return NextResponse.json(
-        { message: "No sentences found in article" },
-        { status: 404 }
-      );
+      // A defined unavailable response keeps the lesson page usable when an
+      // article has neither a stored translation nor extractable sentences.
+      return NextResponse.json({
+        message: "Translation not available",
+        translated_sentences: [],
+      });
     }
 
     try {

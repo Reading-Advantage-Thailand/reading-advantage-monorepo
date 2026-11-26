@@ -3573,6 +3573,15 @@ export default {
 
   selectType: {
     types: {
+      Article: "文章",
+      Art: "藝術",
+      "Novel Excerpt": "小說節選",
+      Essay: "散文",
+      Biography: "傳記",
+      Report: "報告",
+      Fiction: "小說",
+      "Short Story": "短篇故事",
+      "Non-Fiction": "非小說",
       fiction: "小說",
       "Children's Fiction": "兒童小說",
       "Early Readers": "初級讀物",
