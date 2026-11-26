@@ -36,6 +36,7 @@ FAILED=0
 PASS_COUNT=0
 FAIL_COUNT=0
 RESULTS=()
+reached_seeds=0
 
 pass() {
   RESULTS+=("PASS: $1")
@@ -588,6 +589,7 @@ PY
 }
 
 run_self_test() {
+  reached_seeds=1
   local good_seed="$FIXTURES/good/seed-stub.ts"
   local bad_seed="$FIXTURES/bad/seed-stub.ts"
   local good_json="$FIXTURES/good/articles.json"
@@ -826,6 +828,22 @@ PY
     fail "self-test changed counts passed unexpectedly"
   fi
 
+  echo "=== self-test: setup failure exits nonzero with no pass counts ==="
+  rc=0
+  stubdir="$(mktemp -d)"
+  printf '#!/bin/sh\nexit 1\n' > "$stubdir/docker"
+  chmod +x "$stubdir/docker"
+  PATH="$stubdir:$PATH" bash "$0" > "$stubdir/out.log" 2>&1 || rc=$?
+  if [ "$rc" -ne 0 ] \
+    && grep -q "seed_fail=[1-9]" "$stubdir/out.log" \
+    && ! grep -q "seed_pass=[1-9]" "$stubdir/out.log" \
+    && grep -q "seed_runs_reached=0\|seed_live_skipped=1" "$stubdir/out.log"; then
+    pass "self-test setup failure exits $rc with seed_fail and no pass counts"
+  else
+    fail "self-test setup failure exited $rc without the nonzero fail contract"
+  fi
+  rm -rf "$stubdir"
+
   echo "=== self-test: valid counts pass validation ==="
   rc=0
   counts_validate "$FIXTURES/counts/run_valid.json" "selftest-counts-valid" || rc=$?
@@ -971,6 +989,7 @@ run_live() {
   echo "seed_run1_exit=$run1 seed_run2_exit=$run2 seed_runs_attempted=2"
   if [ "$run1" -eq 0 ] && [ "$run2" -eq 0 ]; then
     pass "two seed runs exit 0"
+    reached_seeds=1
   else
     fail "seed runs exit run1=$run1 run2=$run2"
     rm -f "$counts1" "$counts2"
@@ -1220,10 +1239,20 @@ PY
 if [ "${1:-}" = "--self-test" ]; then
   run_self_test
 else
-  run_live
+  live_rc=0
+  run_live || live_rc=$?
+  if [ "$live_rc" -ne 0 ] && [ "$FAILED" -eq 0 ]; then
+    fail "live run ended with code $live_rc"
+  fi
 fi
 
 total=$((PASS_COUNT + FAIL_COUNT))
-echo "=== Total: $total checks (PASS=$PASS_COUNT, FAIL=$FAIL_COUNT) ==="
-echo "seed_checks_total=$total seed_pass=$PASS_COUNT seed_fail=$FAIL_COUNT"
+if [ "${reached_seeds:-1}" -eq 1 ]; then
+  echo "=== Total: $total checks (PASS=$PASS_COUNT, FAIL=$FAIL_COUNT) ==="
+  echo "seed_checks_total=$total seed_pass=$PASS_COUNT seed_fail=$FAIL_COUNT"
+else
+  echo "seed_live_skipped=1 reason=setup_before_seeds"
+  echo "=== Total: $FAIL_COUNT checks (PASS=0, FAIL=$FAIL_COUNT) ==="
+  echo "seed_checks_total=$FAIL_COUNT seed_pass=0 seed_fail=$FAIL_COUNT seed_runs_reached=0"
+fi
 exit "$FAILED"
