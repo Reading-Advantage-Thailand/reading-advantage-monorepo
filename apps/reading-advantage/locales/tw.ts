@@ -1231,6 +1231,7 @@ export default {
         },
       },
       lessonPage: {
+        "image unavailable": "Image unavailable",
         "not available": "Not available",
         translatingContent: "翻譯中...",
         translationError: "翻譯內容時出錯。",
@@ -3006,6 +3007,7 @@ export default {
       printButton: "列印文章",
     },
     articleCard: {
+      "image unavailable": "Image unavailable",
       raLevel: "閱讀能力等級為 {raLevel}",
       cefrLevel: "CEFR 等級為 {cefrLevel}",
       articleCardDescription: "該文章涉及 {topic} 主題，屬於 {genre} 類別。",

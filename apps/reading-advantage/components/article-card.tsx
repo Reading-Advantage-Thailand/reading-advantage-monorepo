@@ -61,7 +61,11 @@ export default async function ArticleCard({
                 unoptimized
               />
             </div>
-          ) : null}
+          ) : (
+            <div className="flex justify-center text-sm text-muted-foreground">
+              {t("image unavailable")}
+            </div>
+          )}
           <ArticleContent
             article={article}
             articleId={articleId}

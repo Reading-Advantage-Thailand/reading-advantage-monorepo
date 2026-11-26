@@ -1271,6 +1271,7 @@ export default {
         },
       },
       lessonPage: {
+        "image unavailable": "ไม่มีภาพ",
         "not available": "ไม่พร้อมใช้งาน",
         translatingContent: "กำลังแปลเนื้อหา...",
         translationError: "เกิดข้อผิดพลาดในการแปลเนื้อหา",
@@ -3127,6 +3128,7 @@ export default {
       printButton: "พิมพ์บทความ",
     },
     articleCard: {
+      "image unavailable": "ไม่มีภาพ",
       raLevel: "ระดับการอ่านของบทความคือ {raLevel}",
       cefrLevel: "ระดับภาษาของบทความคือ {cefrLevel}",
       // The article pertains to the topic of A clever girl outsmarts an evil sorceress and saves her village from a curse., which falls within the tales and myths genre.

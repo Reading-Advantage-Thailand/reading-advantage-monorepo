@@ -311,7 +311,14 @@ export default function ArticleContent({
       targetLanguage,
       { body: { type: "passage" } },
     );
-    if (response.message === "error") {
+    const translated = Array.isArray(response.translated_sentences)
+      ? response.translated_sentences
+      : [];
+    if (
+      response.message === "error" ||
+      translated.length === 0 ||
+      translated.every((sentence) => !sentence || !String(sentence).trim())
+    ) {
       setIsTranslate(false);
       setIsTranslateOpen(false);
       setTranslationUnavailable(true);
@@ -323,7 +330,7 @@ export default function ArticleContent({
       });
       return;
     } else {
-      setTranslate(response.translated_sentences);
+      setTranslate(translated);
       setIsTranslateOpen(!isTranslateOpen);
       setIsTranslate(true);
       setLoading(false);

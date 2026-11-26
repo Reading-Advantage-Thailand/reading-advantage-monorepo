@@ -1229,6 +1229,7 @@ export default {
         },
       },
       lessonPage: {
+        "image unavailable": "Image unavailable",
         "not available": "Not available",
         translatingContent: "正在翻译内容",
         translationError: "翻译内容时出错",
@@ -3000,6 +3001,7 @@ export default {
         printButton: "打印文章",
       },
       articleCard: {
+      "image unavailable": "Image unavailable",
         raLevel: "阅读能力等级为 {raLevel}",
         cefrLevel: "CEFR 等级为 {cefrLevel}",
         articleCardDescription: "该文章涉及 {topic} 主题，属于 {genre} 类别。",

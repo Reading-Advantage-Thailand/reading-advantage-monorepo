@@ -1289,6 +1289,7 @@ export default {
         },
       },
       lessonPage: {
+        "image unavailable": "Image unavailable",
         "not available": "Not available",
         translatingContent: "Đang dịch nội dung...",
         translationError: "Đã xảy ra lỗi khi dịch nội dung.",
@@ -3204,6 +3205,7 @@ export default {
       printButton: "In bài viết",
     },
     articleCard: {
+      "image unavailable": "Image unavailable",
       raLevel: "Trình độ đọc là {raLevel}",
       cefrLevel: "Trình độ CEFR là {cefrLevel}",
       articleCardDescription:

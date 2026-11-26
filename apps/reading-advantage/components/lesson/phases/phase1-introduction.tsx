@@ -65,7 +65,11 @@ const Phase1Introduction: React.FC<Phase1IntroductionProps> = ({
               priority
               unoptimized
             />
-          ) : null}
+          ) : (
+            <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
+              {t("image unavailable")}
+            </div>
+          )}
           <div className="absolute inset-0 bg-black/10" />
         </div>
 
