@@ -20,9 +20,16 @@ import {
   longAnswerQuestions,
   eq,
   and,
+  ilike,
   inArray,
 } from "@reading-advantage/db";
 import { Role, ActivityType, LicenseType } from "@/lib/enums";
+import {
+  thaiDefinitions,
+  thaiPassage,
+  thaiSummary,
+  thaiTopic,
+} from "./demo-seed-th";
 
 type UserRow = typeof users.$inferSelect;
 type SchoolRow = typeof schools.$inferSelect;
@@ -417,8 +424,8 @@ async function createDemoClassrooms(
 }
 
 /**
- * Gives each public demo article readable content, translations, and questions.
- * The passage is deterministic so two seed runs keep the same word count.
+ * Gives each Lorem-seeded public article coherent content and questions.
+ * Sentences are distinct and topic-specific so two runs stay identical.
  */
 async function seedDemoArticleContent(): Promise<void> {
   console.log("📝 Seeding demo article content...");
@@ -426,44 +433,75 @@ async function seedDemoArticleContent(): Promise<void> {
   const articleList = await db
     .select()
     .from(articles)
-    .where(eq(articles.isPublic, true))
+    .where(
+      and(
+        eq(articles.isPublic, true),
+        ilike(articles.content, "Lorem ipsum dolor sit amet%"),
+      ),
+    )
+    .orderBy(articles.id)
     .limit(25);
 
   if (articleList.length === 0) {
-    console.log("⚠️  No public articles found. Skipping article content.");
+    console.log("⚠️  No Lorem-seeded public articles found. Skipping content.");
     return;
   }
 
-  for (const article of articleList) {
-    const title = article.title || "Demo reading";
-    const sentence = `${title} shows a simple example of everyday reading and careful observation. `;
-    let passage = "";
-    while (passage.trim().split(/\s+/).length < 200) {
-      passage += sentence;
-    }
+  const thaiWordDefs = thaiDefinitions();
+  const wordRows = [
+    ["passage", "a short piece of writing"],
+    ["learner", "a person who studies"],
+    ["teacher", "a person who teaches"],
+    ["meaning", "what a word expresses"],
+    ["answer", "a reply to a question"],
+  ].map(([vocabulary, en]) => ({
+    vocabulary,
+    definition: { en, th: thaiWordDefs[vocabulary] ?? thaiTopic("Fiction") },
+  }));
 
-    const summary = `${title} introduces short, readable English for demo learners.`;
-    const imageDescription = `A clear illustration of the topic of ${title}.`;
-    const translatedPassage = {
-      en: [passage.trim()],
-      th: ["นี่คือเนื้อหาตัวอย่างสำหรับการอ่าน"],
-    };
-    const translatedSummary = { th: "นี่คือสรุปตัวอย่าง" };
-    const words = [
-      { vocabulary: "example", definition: { en: "a sample case", th: "ตัวอย่าง" } },
-      { vocabulary: "reading", definition: { en: "the act of reading", th: "การอ่าน" } },
-      { vocabulary: "observation", definition: { en: "careful watching", th: "การสังเกต" } },
+  for (const [index, article] of articleList.entries()) {
+    const match = /^Article (\d+): (.+) Sample$/.exec(article.title || "");
+    const number = match ? Number(match[1]) : index + 1;
+    const rawGenre = match ? match[2] : "Fiction";
+    const topic =
+      rawGenre === "Art"
+        ? "Artwork"
+        : rawGenre === "Non-Fiction"
+          ? "Fiction"
+          : rawGenre;
+    const lower = topic.toLowerCase();
+
+    const sentences = [
+      `${topic} stories give young readers a chance to meet new ideas.`,
+      `A good ${lower} passage starts with a clear place and a calm mood.`,
+      `The writer describes one small event and lets the reader imagine the rest.`,
+      `In the first paragraph, a traveler walks along a quiet road at sunrise.`,
+      `The air is cool, and the light changes colour above the distant hills.`,
+      `A second paragraph introduces a person who asks a careful question.`,
+      `That question helps the class think about the meaning of the story.`,
+      `During the lesson, the teacher reads the passage aloud one more time.`,
+      `Every learner marks one sentence that explains the main idea clearly.`,
+      `${topic} writing often shows how an ordinary problem finds a simple answer.`,
+      `The group discusses the answer and compares it with their own ideas.`,
+      `After the discussion, each student writes a short personal response.`,
+      `These reading steps turn a short text into a useful and memorable lesson.`,
+      `The passage closes with a gentle invitation to read the story again.`,
     ];
+    const passage = sentences.join(" ");
 
     await db
       .update(articles)
       .set({
-        passage: passage.trim(),
-        summary,
-        imageDescription,
-        translatedPassage,
-        translatedSummary,
-        words,
+        title: `Article ${number}: ${topic} Sample`,
+        passage,
+        summary: `A short ${lower} lesson about careful reading and clear answers.`,
+        imageDescription: `A learner reading a ${lower} story beside a window.`,
+        translatedPassage: {
+          en: sentences,
+          th: thaiPassage(rawGenre, number),
+        },
+        translatedSummary: { th: thaiSummary(rawGenre, number) },
+        words: wordRows,
         audioUrl: null,
       })
       .where(eq(articles.id, article.id));
@@ -481,48 +519,62 @@ async function seedDemoArticleContent(): Promise<void> {
     await db.insert(multipleChoiceQuestions).values([
       {
         articleId: article.id,
-        question: `What is the main topic of ${title}?`,
-        options: ["Everyday reading", "Cooking", "Sports", "Music"],
+        question: `What is the main topic of this ${topic} passage?`,
+        options: [topic, "Cooking", "Sports", "Music"],
         correctAnswer: 0,
-        answer: "Everyday reading",
+        answer: topic,
       },
       {
         articleId: article.id,
-        question: `Which skill does ${title} practice?`,
-        options: ["Observation", "Running", "Painting", "Swimming"],
+        question: `Where does the traveler walk in the ${lower} story?`,
+        options: ["A quiet road", "A busy market", "A school hall", "A train"],
         correctAnswer: 0,
-        answer: "Observation",
+        answer: "A quiet road",
       },
       {
         articleId: article.id,
-        question: `How is the passage written?`,
-        options: ["Simply", "In verse", "As a letter", "In code"],
+        question: `Who reads the passage aloud in the ${lower} lesson?`,
+        options: ["The teacher", "A farmer", "A doctor", "A driver"],
         correctAnswer: 0,
-        answer: "Simply",
+        answer: "The teacher",
+      },
+      {
+        articleId: article.id,
+        question: `What does each learner mark during the ${lower} lesson?`,
+        options: ["One sentence", "A map", "A picture", "A song"],
+        correctAnswer: 0,
+        answer: "One sentence",
+      },
+      {
+        articleId: article.id,
+        question: `How does the ${lower} passage end?`,
+        options: ["With an invitation to reread", "With a quiet song", "With a test", "With a map"],
+        correctAnswer: 0,
+        answer: "With an invitation to reread",
       },
     ]);
 
     await db.insert(shortAnswerQuestions).values([
       {
         articleId: article.id,
-        question: `Name one idea from ${title}.`,
-        answer: "Everyday reading",
+        question: `Name one detail from the ${lower} passage about the road.`,
+        answer: "The road is quiet",
       },
       {
         articleId: article.id,
-        question: `What should a learner notice in ${title}?`,
-        answer: "Careful observation",
+        question: `What do students do after the ${lower} discussion?`,
+        answer: "They write a short response",
       },
     ]);
 
     await db.insert(longAnswerQuestions).values({
       articleId: article.id,
-      question: `Explain the topic of ${title} in your own words.`,
+      question: `Explain the topic of this ${topic} passage in your own words.`,
     });
   }
 
   console.log(
-    `✅ Seeded content and questions for ${articleList.length} demo articles`,
+    `✅ Seeded coherent content and questions for ${articleList.length} demo articles`,
   );
 }
 
@@ -828,7 +880,8 @@ async function generateInitialActivities(students: UserRow[]) {
 
       // Generate activities for this day
       for (let i = 0; i < activitiesPerDay; i++) {
-        const article = articleList[Math.floor(Math.random() * articleList.length)];
+        const article =
+          articleList[(studentIndex * 7 + (6 - dayOffset) * 3 + i) % articleList.length];
         const activityTypes = [
           ActivityType.ARTICLE_READ,
           ActivityType.MC_QUESTION,
@@ -836,7 +889,7 @@ async function generateInitialActivities(students: UserRow[]) {
           ActivityType.VOCABULARY_FLASHCARDS,
         ];
         const activityType =
-          activityTypes[Math.floor(Math.random() * activityTypes.length)];
+          activityTypes[(studentIndex + dayOffset + i) % activityTypes.length];
         const createdAt = new Date(activityDate.getTime() + i * 1000 * 60 * 15);
 
         // Create user activity (use upsert to avoid unique constraint error)
@@ -872,9 +925,9 @@ async function generateInitialActivities(students: UserRow[]) {
           activityType,
           // xp_logs has a unique (userId, activityId) key. A fresh id keeps
           // repeat demo runs from colliding on the same seven-day history.
-          activityId: randomUUID(),
+          activityId: `demo-xp-${student.id}-${dayOffset}-${i}`,
           createdAt: activity.createdAt,
-        });
+        }).onConflictDoNothing();
         totalXPLogs++;
       }
     }
@@ -918,6 +971,23 @@ async function refreshMaterializedViews() {
  * Main seed function
  */
 async function main() {
+  // A demo seed rewrites learner-visible content. Only a local database may
+  // be targeted unless an operator explicitly opts in. The isolated
+  // acceptance database is reading_advantage_demo_review on localhost.
+  let hostname = "";
+  try {
+    hostname = new URL(process.env.DATABASE_URL ?? "").hostname;
+  } catch {
+    hostname = "";
+  }
+  const localHosts = ["localhost", "127.0.0.1", "::1", "host.containers.internal"];
+  if (
+    !localHosts.includes(hostname) &&
+    process.env.ALLOW_DEMO_SEED_REMOTE !== "1"
+  ) {
+    throw new Error("Demo seed refuses a remote database target");
+  }
+
   console.log("\n🌱 Starting demo data seed process...\n");
 
   try {
