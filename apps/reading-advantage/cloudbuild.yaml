@@ -62,9 +62,11 @@ steps:
         "CLASSROOM_CLIENT_SECRET=$_CLASSROOM_CLIENT_SECRET",
         "--build-arg",
         "CLASSROOM_REDIRECT_URI=$_CLASSROOM_REDIRECT_URI",
+        "-f",
+        "apps/reading-advantage/Dockerfile",
         "-t",
         "asia-southeast1-docker.pkg.dev/$PROJECT_ID/web/reading-advantage-web",
-        "./web",
+        ".",
       ]
 
   # push the container images to Container Registry

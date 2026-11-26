@@ -3,6 +3,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
+  output: "standalone",
   transpilePackages: [
     "@reading-advantage/ai",
     "@reading-advantage/advantage-play-kit",
