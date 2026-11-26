@@ -1229,6 +1229,7 @@ export default {
         },
       },
       lessonPage: {
+        "not available": "Not available",
         translatingContent: "正在翻译内容",
         translationError: "翻译内容时出错",
         retry: "重试",
@@ -2212,6 +2213,9 @@ export default {
     },
   },
   components: {
+    questions: {
+      unavailable: "Question unavailable",
+    },
     mainNav: {
       home: "主页",
       about: "关于",
@@ -3006,6 +3010,8 @@ export default {
         completed: "完成",
       },
       articleContent: {
+      "audio unavailable": "Audio unavailable",
+      translationUnavailable: "Translation unavailable",
         voiceAssistant: "语音助手",
         soundButton: {
           play: "播放声音",
@@ -4252,7 +4258,10 @@ export default {
       "Alien Encounter": "外星人遭遇",
       "World War II Resistance": "二战抵抗",
       "Renaissance Adventure": "文艺复兴冒险",
-    },
+      Health: "Health",
+  Technology: "Technology",
+  Poetry: "Poetry",
+},
     Health: "Health",
   Technology: "Technology",
   Poetry: "Poetry",
