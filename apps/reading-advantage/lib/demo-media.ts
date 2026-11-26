@@ -8,7 +8,10 @@ const GCS_IMAGE_BASE =
 // Review-only manifest. P2.10 supplies the media files; this map contains no
 // bytes and generates no media. A file not listed here keeps its GCS URL.
 const DEMO_MEDIA_MANIFEST: Record<string, string> = {
-  "demo-lesson.mp3": "demo-lesson/demo-lesson.mp3",
+  "demo-lesson.mp3": "demo-lesson/demo-lesson-1.mp3",
+  "demo-lesson-1.mp3": "demo-lesson/demo-lesson-1.mp3",
+  "demo-lesson-2.mp3": "demo-lesson/demo-lesson-2.mp3",
+  "demo-lesson-3.mp3": "demo-lesson/demo-lesson-3.mp3",
 };
 
 // The seeded id recorded in the signed-in browser evidence, plus the
