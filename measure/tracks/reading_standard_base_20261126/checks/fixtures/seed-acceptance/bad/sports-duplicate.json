@@ -1,0 +1,128 @@
+[
+  {
+    "id": "sports-1",
+    "title": "Saturday Sports Special",
+    "genre": "Sports",
+    "passage": "The wide river winds through the valley while morning travelers watch the sunrise. Clear water rushes over smooth stones as the valley echoes with birdsong and wind. Travelers follow the narrow riverside path past tall grass and ancient riverside trees. A small wooden boat drifts slowly down the river toward the distant valley bridge. Children skip flat stones across the river while travelers rest on the warm bank. The valley market sells fresh fruit to hungry travelers arriving from the river road. Evening light turns the river gold as valley shadows stretch across the meadow. Travelers share stories of the valley while the river murmurs softly beside them. A heron stands patiently in the shallow river waiting for fish near the valley reeds. The travel guide points out eagles circling high above the quiet river valley. Cool river mist rises at dawn while valley birds begin their morning chorus. Weary travelers pitch tents on the flat river bank before the valley grows dark.",
+    "summary": "A calm river valley journey for new readers.",
+    "image_description": "Travelers watching a winding river.",
+    "translatedPassage": {
+      "en": [
+        "The wide river winds through the valley while morning travelers watch the sunrise.",
+        "Clear water rushes over smooth stones as the valley echoes with birdsong and wind.",
+        "Travelers follow the narrow riverside path past tall grass and ancient riverside trees.",
+        "A small wooden boat drifts slowly down the river toward the distant valley bridge.",
+        "Children skip flat stones across the river while travelers rest on the warm bank.",
+        "The valley market sells fresh fruit to hungry travelers arriving from the river road.",
+        "Evening light turns the river gold as valley shadows stretch across the meadow.",
+        "Travelers share stories of the valley while the river murmurs softly beside them.",
+        "A heron stands patiently in the shallow river waiting for fish near the valley reeds.",
+        "The travel guide points out eagles circling high above the quiet river valley.",
+        "Cool river mist rises at dawn while valley birds begin their morning chorus.",
+        "Weary travelers pitch tents on the flat river bank before the valley grows dark."
+      ],
+      "th": [
+        "แม่น้ำไหลผ่านหุบเขา",
+        "เด็กๆ เล่น",
+        "ตัวอย่าง",
+        "การอ่าน",
+        "ความเข้าใจ",
+        "ฝึกฝน",
+        "ความรู้",
+        "เข้าใจ",
+        "นี่คือประโยคตัวอย่าง",
+        "การเรียนรู้เป็นสิ่งสำคัญ",
+        "การฝึกฝนทำให้สมบูรณ์แบบ",
+        "ความรู้คืออำนาจ"
+      ]
+    },
+    "translatedSummary": {
+      "en": "A calm river valley journey for new readers.",
+      "th": "ตัวอย่างแม่น้ำ"
+    },
+    "questions": {
+      "mcq": [
+        {
+          "id": "m1",
+          "question": "Which sport is the main topic?",
+          "options": [
+            "Sports",
+            "Cooking",
+            "Sports",
+            "Music"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "id": "m2",
+          "question": "Where do travelers rest at noon?",
+          "options": [
+            "Opt2A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "id": "m3",
+          "question": "What drifts down the river?",
+          "options": [
+            "Opt3A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "id": "m4",
+          "question": "When does the river turn gold?",
+          "options": [
+            "Opt4A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "id": "m5",
+          "question": "Who waits beside the valley reeds?",
+          "options": [
+            "Opt5A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
+        }
+      ],
+      "sa": [
+        {
+          "id": "s1",
+          "question": "Describe the river journey at sunrise."
+        },
+        {
+          "id": "s2",
+          "question": "What do travelers share by the river?"
+        }
+      ],
+      "la": [
+        {
+          "id": "l1",
+          "question": "Explain why travelers love the river valley."
+        }
+      ]
+    },
+    "words": [
+      {
+        "vocabulary": "river",
+        "definition": {
+          "en": "a stream",
+          "th": "แม่น้ำ"
+        }
+      }
+    ]
+  }
+]

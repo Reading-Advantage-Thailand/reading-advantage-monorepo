@@ -2,43 +2,100 @@
   {
     "id": "good-1",
     "title": "River Valley Travel",
-    "passage": "The wide river winds through the green valley while morning travelers watch the sunrise. Clear water rushes over smooth stones as the valley echoes with birdsong and wind. Travelers follow the narrow riverside path past tall grass and ancient riverside trees. A small wooden boat drifts slowly down the river toward the distant valley bridge. Children skip flat stones across the river while travelers rest on the warm bank. The valley market sells fresh fruit to hungry travelers arriving from the river road. Evening light turns the river gold as valley shadows stretch across the meadow. Travelers share stories of the valley while the river murmurs softly beside them. A heron stands patiently in the shallow river waiting for fish near the valley reeds. The travel guide points out eagles circling high above the quiet river valley. Cool river mist rises at dawn while valley birds begin their morning chorus. Weary travelers pitch tents on the flat river bank before the valley grows dark.",
-    "summary": "Travelers spend a bright day beside the winding river valley.",
-    "image_description": "Travelers watching a river wind through a green valley.",
+    "genre": "Travel",
+    "passage": "The wide river winds through the valley while morning travelers watch the sunrise. Clear water rushes over smooth stones as the valley echoes with birdsong and wind. Travelers follow the narrow riverside path past tall grass and ancient riverside trees. A small wooden boat drifts slowly down the river toward the distant valley bridge. Children skip flat stones across the river while travelers rest on the warm bank. The valley market sells fresh fruit to hungry travelers arriving from the river road. Evening light turns the river gold as valley shadows stretch across the meadow. Travelers share stories of the valley while the river murmurs softly beside them. A heron stands patiently in the shallow river waiting for fish near the valley reeds. The travel guide points out eagles circling high above the quiet river valley. Cool river mist rises at dawn while valley birds begin their morning chorus. Weary travelers pitch tents on the flat river bank before the valley grows dark.",
+    "summary": "A calm river valley journey for new readers.",
+    "image_description": "Travelers watching a winding river.",
     "translatedPassage": {
       "en": [
-        "Travelers watch the river."
+        "The wide river winds through the valley while morning travelers watch the sunrise.",
+        "Clear water rushes over smooth stones as the valley echoes with birdsong and wind.",
+        "Travelers follow the narrow riverside path past tall grass and ancient riverside trees.",
+        "A small wooden boat drifts slowly down the river toward the distant valley bridge.",
+        "Children skip flat stones across the river while travelers rest on the warm bank.",
+        "The valley market sells fresh fruit to hungry travelers arriving from the river road.",
+        "Evening light turns the river gold as valley shadows stretch across the meadow.",
+        "Travelers share stories of the valley while the river murmurs softly beside them.",
+        "A heron stands patiently in the shallow river waiting for fish near the valley reeds.",
+        "The travel guide points out eagles circling high above the quiet river valley.",
+        "Cool river mist rises at dawn while valley birds begin their morning chorus.",
+        "Weary travelers pitch tents on the flat river bank before the valley grows dark."
       ],
       "th": [
         "แม่น้ำไหลผ่านหุบเขา",
-        "เด็กๆ เล่น"
+        "เด็กๆ เล่น",
+        "ตัวอย่าง",
+        "การอ่าน",
+        "ความเข้าใจ",
+        "ฝึกฝน",
+        "ความรู้",
+        "เข้าใจ",
+        "นี่คือประโยคตัวอย่าง",
+        "การเรียนรู้เป็นสิ่งสำคัญ",
+        "การฝึกฝนทำให้สมบูรณ์แบบ",
+        "ความรู้คืออำนาจ"
       ]
     },
     "translatedSummary": {
-      "en": "A day by the river.",
-      "th": "ตัวอย่าง"
+      "en": "A calm river valley journey for new readers.",
+      "th": "ตัวอย่างแม่น้ำ"
     },
     "questions": {
       "mcq": [
         {
           "id": "m1",
-          "question": "What flows through the valley?"
+          "question": "What flows through the valley?",
+          "options": [
+            "Opt1A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
         },
         {
           "id": "m2",
-          "question": "Where do travelers rest at noon?"
+          "question": "Where do travelers rest at noon?",
+          "options": [
+            "Opt2A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
         },
         {
           "id": "m3",
-          "question": "What drifts down the river?"
+          "question": "What drifts down the river?",
+          "options": [
+            "Opt3A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
         },
         {
           "id": "m4",
-          "question": "When does the river turn gold?"
+          "question": "When does the river turn gold?",
+          "options": [
+            "Opt4A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
         },
         {
           "id": "m5",
-          "question": "Who waits beside the valley reeds?"
+          "question": "Who waits beside the valley reeds?",
+          "options": [
+            "Opt5A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
         }
       ],
       "sa": [
@@ -71,43 +128,100 @@
   {
     "id": "good-2",
     "title": "Night Market Mystery",
-    "passage": "The night market glows with lanterns while shoppers hunt for clues in every stall. A mysterious stranger sells old maps that promise a mystery beyond the market gate. Children chase each other between market stalls as the night deepens into mystery. The smell of grilled food drifts through the market under the cloudy night sky. A puzzle carved on a wooden box has baffled every detective at the night market. Shoppers whisper about the unsolved mystery hidden behind the spice market counter. The night guard patrols the quiet market aisles listening for any strange sound. Lantern light flickers across the market square where the mystery began last year. A clever child solves the market riddle and earns a prize before midnight strikes. The night baker pulls hot bread from the clay oven at the market corner. Stray cats prowl between market crates searching for scraps after the night rush. A musician plays a soft tune while night shoppers gather around the market fountain.",
-    "summary": "Shoppers explore a lantern-lit night market full of mystery.",
-    "image_description": "A night market glowing with lanterns and stalls.",
+    "genre": "Mystery",
+    "passage": "The night market glows with lanterns while shoppers hunt for clues in every stall. A mysterious stranger sells old maps that promise a mystery beyond the market gate. Children chase each other between market stalls as the night deepens into mystery. The smell of grilled food drifts through the night market under the cloudy night sky. A puzzle carved on a wooden box has baffled every detective at the night market. Shoppers whisper about the unsolved mystery hidden behind the spice market counter. The night guard patrols the quiet market aisles listening for any strange sound. Lantern light flickers across the night market where the mystery began last year. A clever child solves the night market riddle and earns a prize before midnight strikes. The night baker pulls hot bread from the clay oven at the market corner. Stray cats prowl between market crates searching for scraps after the night rush. A musician plays a soft tune while night shoppers gather around the market fountain.",
+    "summary": "A lantern-lit market mystery for new readers.",
+    "image_description": "A night market glowing with lanterns.",
     "translatedPassage": {
       "en": [
-        "Shoppers hunt for clues."
+        "The night market glows with lanterns while shoppers hunt for clues in every stall.",
+        "A mysterious stranger sells old maps that promise a mystery beyond the market gate.",
+        "Children chase each other between market stalls as the night deepens into mystery.",
+        "The smell of grilled food drifts through the night market under the cloudy night sky.",
+        "A puzzle carved on a wooden box has baffled every detective at the night market.",
+        "Shoppers whisper about the unsolved mystery hidden behind the spice market counter.",
+        "The night guard patrols the quiet market aisles listening for any strange sound.",
+        "Lantern light flickers across the night market where the mystery began last year.",
+        "A clever child solves the night market riddle and earns a prize before midnight strikes.",
+        "The night baker pulls hot bread from the clay oven at the market corner.",
+        "Stray cats prowl between market crates searching for scraps after the night rush.",
+        "A musician plays a soft tune while night shoppers gather around the market fountain."
       ],
       "th": [
-        "การฝึกฝนทำให้สมบูรณ์แบบ",
-        "ความรู้คืออำนาจ"
+        "อย่ายอมแพ้",
+        "นี่คือเนื้อหาตัวอย่างสำหรับการอ่าน",
+        "การอ่าน",
+        "ฝึกฝน",
+        "ความรู้",
+        "ตัวอย่าง",
+        "เด็กๆ เล่น",
+        "แม่น้ำไหลผ่านหุบเขา",
+        "ความเข้าใจ",
+        "เข้าใจ",
+        "นี่คือประโยคตัวอย่าง",
+        "การเรียนรู้เป็นสิ่งสำคัญ"
       ]
     },
     "translatedSummary": {
-      "en": "A mysterious market night.",
-      "th": "การอ่าน"
+      "en": "A lantern-lit market mystery for new readers.",
+      "th": "ตัวอย่างตลาด"
     },
     "questions": {
       "mcq": [
         {
           "id": "m1",
-          "question": "What glows above the night market?"
+          "question": "What glows above the night market?",
+          "options": [
+            "Opt1A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
         },
         {
           "id": "m2",
-          "question": "Who sells maps at the market?"
+          "question": "Who sells maps at the market?",
+          "options": [
+            "Opt2A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
         },
         {
           "id": "m3",
-          "question": "What has baffled every market detective?"
+          "question": "What has baffled every market detective?",
+          "options": [
+            "Opt3A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
         },
         {
           "id": "m4",
-          "question": "Where is the mystery hidden?"
+          "question": "Where is the mystery hidden?",
+          "options": [
+            "Opt4A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
         },
         {
           "id": "m5",
-          "question": "Who solves the market riddle?"
+          "question": "Who solves the night market riddle?",
+          "options": [
+            "Opt5A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
         }
       ],
       "sa": [
@@ -140,43 +254,100 @@
   {
     "id": "good-3",
     "title": "Forest Animals Adventure",
-    "passage": "Tall forest trees shelter rabbits, deer, and chattering monkeys on every adventure. The adventure trail winds past mossy logs where forest animals gather at dawn. A young elephant splashes in the forest stream during the afternoon adventure break. Colorful parrots call from high branches as forest hikers continue their long adventure. The forest floor smells of rain while small animals dart between fallen leaves. An owl watches the winding adventure path from a silent perch above the forest. Deer cross the misty forest clearing as the adventure group photographs the sunrise. The river at the forest edge gives tired animals cool water after the adventure. Fireflies rise over the darkening forest while the adventure team sets up camp. The adventure leader marks the forest map with every animal track they discover. Squirrels bury nuts under the tall forest oaks before the cold adventure months. A gentle rain patters on forest leaves as the adventure party shares warm tea.",
-    "summary": "Hikers share a forest adventure with wild animals.",
-    "image_description": "Wild animals gathering in a sunlit forest clearing.",
+    "genre": "Adventure",
+    "passage": "Tall forest trees shelter rabbits, deer, and chattering monkeys on every adventure. The adventure trail winds past mossy logs where forest animals gather at dawn. A young elephant splashes in the forest stream during the afternoon adventure break. Colorful parrots call from high branches as forest hikers continue their long adventure. The forest floor smells of rain while small animals dart between fallen leaves. An owl watches the winding adventure path from a silent perch above the forest. Deer cross the misty forest clearing while the adventure group photographs the sunrise. The river at the forest edge gives cool water to tired animals after the adventure. Fireflies rise above the darkening forest while the adventure team sets up camp. The adventure leader marks the forest map with every animal track they discover. Squirrels bury nuts under the tall forest oaks before the cold adventure months. A gentle rain patters on forest leaves as the adventure team shares warm tea.",
+    "summary": "A forest adventure with wild animals.",
+    "image_description": "Wild animals gathering in a sunlit clearing.",
     "translatedPassage": {
       "en": [
-        "Hikers watch forest animals."
+        "Tall forest trees shelter rabbits, deer, and chattering monkeys on every adventure.",
+        "The adventure trail winds past mossy logs where forest animals gather at dawn.",
+        "A young elephant splashes in the forest stream during the afternoon adventure break.",
+        "Colorful parrots call from high branches as forest hikers continue their long adventure.",
+        "The forest floor smells of rain while small animals dart between fallen leaves.",
+        "An owl watches the winding adventure path from a silent perch above the forest.",
+        "Deer cross the misty forest clearing while the adventure group photographs the sunrise.",
+        "The river at the forest edge gives cool water to tired animals after the adventure.",
+        "Fireflies rise above the darkening forest while the adventure team sets up camp.",
+        "The adventure leader marks the forest map with every animal track they discover.",
+        "Squirrels bury nuts under the tall forest oaks before the cold adventure months.",
+        "A gentle rain patters on forest leaves as the adventure team shares warm tea."
       ],
       "th": [
-        "นี่คือประโยคตัวอย่าง",
-        "อย่ายอมแพ้"
+        "การฝึกฝนทำให้สมบูรณ์แบบ",
+        "ความรู้คืออำนาจ",
+        "อย่ายอมแพ้",
+        "นี่คือเนื้อหาตัวอย่างสำหรับการอ่าน",
+        "ตัวอย่าง",
+        "การอ่าน",
+        "ความรู้",
+        "แม่น้ำไหลผ่านหุบเขา",
+        "เด็กๆ เล่น",
+        "ความเข้าใจ",
+        "เข้าใจ",
+        "นี่คือประโยคตัวอย่าง"
       ]
     },
     "translatedSummary": {
-      "en": "An adventure with animals.",
-      "th": "ความรู้"
+      "en": "A forest adventure with wild animals.",
+      "th": "ตัวอย่างป่า"
     },
     "questions": {
       "mcq": [
         {
           "id": "m1",
-          "question": "Where do forest animals gather?"
+          "question": "Where do forest animals gather?",
+          "options": [
+            "Opt1A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
         },
         {
           "id": "m2",
-          "question": "What splashes in the forest stream?"
+          "question": "What splashes in the forest stream?",
+          "options": [
+            "Opt2A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
         },
         {
           "id": "m3",
-          "question": "Who calls from the high branches?"
+          "question": "Who calls from the high branches?",
+          "options": [
+            "Opt3A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
         },
         {
           "id": "m4",
-          "question": "What crosses the misty forest clearing?"
+          "question": "What crosses the misty forest clearing?",
+          "options": [
+            "Opt4A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
         },
         {
           "id": "m5",
-          "question": "When do fireflies rise over the forest?"
+          "question": "When do fireflies rise over the forest?",
+          "options": [
+            "Opt5A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
         }
       ],
       "sa": [

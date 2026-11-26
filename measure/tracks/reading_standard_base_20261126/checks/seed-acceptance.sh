@@ -122,7 +122,7 @@ seed_verdict() {
 dump_live_dataset() {
   local out_file="$1"
   local container="reading-review-pg"
-  local sql="select coalesce(json_agg(t.row), '[]') from (select json_build_object('id', a.id, 'title', a.title, 'passage', a.passage, 'summary', a.summary, 'image_description', a.image_description, 'translatedPassage', a.translated_passage, 'translatedSummary', a.translated_summary, 'questions', json_build_object('mcq', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question)), '[]'::json) from multiple_choice_questions q where q.article_id = a.id), 'sa', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question)), '[]'::json) from short_answer_questions q where q.article_id = a.id), 'la', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question)), '[]'::json) from long_answer_questions q where q.article_id = a.id)), 'words', a.words) as row from articles a where a.is_public = true) t;"
+  local sql="select coalesce(json_agg(t.row), '[]') from (select json_build_object('id', a.id, 'title', a.title, 'genre', a.genre, 'passage', a.passage, 'summary', a.summary, 'image_description', a.image_description, 'translatedPassage', a.translated_passage, 'translatedSummary', a.translated_summary, 'questions', json_build_object('mcq', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question, 'options', q.options, 'correctAnswer', q.correct_answer)), '[]'::json) from multiple_choice_questions q where q.article_id = a.id), 'sa', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question, 'options', q.options, 'correctAnswer', q.correct_answer)), '[]'::json) from short_answer_questions q where q.article_id = a.id), 'la', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question, 'options', q.options, 'correctAnswer', q.correct_answer)), '[]'::json) from long_answer_questions q where q.article_id = a.id)), 'words', a.words) as row from articles a where a.is_public = true) t;"
   local raw
   raw="$(mktemp)"
   if ! docker exec -i "$container" psql -U postgres -d "$DB_NAME" -tA -c "$sql" 2>/dev/null > "$raw"; then
@@ -196,15 +196,16 @@ if not isinstance(db, dict):
 row = {
     "id": article.get("id"),
     "title": article.get("title"),
+    "genre": article.get("genre"),
     "passage": article.get("passage"),
     "summary": article.get("summary"),
     "image_description": article.get("image_description"),
     "translatedPassage": article.get("translatedPassage"),
     "translatedSummary": article.get("translatedSummary"),
     "questions": {
-        "mcq": [{"id": q["id"], "question": q.get("question", "")} for q in db.get("mcq", [])],
-        "sa": [{"id": q["id"], "question": q.get("question", "")} for q in db.get("sa", [])],
-        "la": [{"id": q["id"], "question": q.get("question", "")} for q in db.get("la", [])],
+        "mcq": [{"id": q["id"], "question": q.get("question", ""), "options": q.get("options", []), "correctAnswer": q.get("correctAnswer", 0)} for q in db.get("mcq", [])],
+        "sa": [{"id": q["id"], "question": q.get("question", ""), "options": q.get("options", []), "correctAnswer": q.get("correctAnswer", 0)} for q in db.get("sa", [])],
+        "la": [{"id": q["id"], "question": q.get("question", ""), "options": q.get("options", []), "correctAnswer": q.get("correctAnswer", 0)} for q in db.get("la", [])],
     },
     "words": db.get("words") or [],
 }
@@ -345,6 +346,12 @@ distinct_ratios = []
 thai_script_ok = 1
 th_texts = []
 topic_ok = 0
+aligned_ok = 0
+genre_title_ok = 0
+summaries = []
+skeletons = []
+first_mcq_ok = 0
+GENERIC_SUMMARIES = {"\u0e19\u0e35\u0e48\u0e04\u0e37\u0e2d\u0e2a\u0e23\u0e38\u0e1b\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07"}
 for row in rows:
     if not isinstance(row, dict):
         shape = 0
@@ -363,8 +370,13 @@ for row in rows:
     tp = row.get("translatedPassage") or {}
     ts = row.get("translatedSummary") or {}
     th_strings = []
+    en_list = []
+    th_list = []
     if isinstance(tp, dict) and isinstance(tp.get("th"), list):
-        th_strings += [s for s in tp["th"] if isinstance(s, str) and s.strip()]
+        th_list = [s for s in tp["th"] if isinstance(s, str) and s.strip()]
+        th_strings += th_list
+    if isinstance(tp, dict) and isinstance(tp.get("en"), list):
+        en_list = [s for s in tp["en"] if isinstance(s, str)]
     if isinstance(ts, dict) and isinstance(ts.get("th"), str) and ts["th"].strip():
         th_strings.append(ts["th"])
     has_th = len(th_strings) > 0
@@ -394,6 +406,25 @@ for row in rows:
     passage_low = passage.lower()
     if title_words and any(w in passage_low and any(w in s.lower() for s in stems) for w in title_words):
         topic_ok += 1
+    genre = row.get("genre") or ""
+    if isinstance(genre, str) and genre and genre in title:
+        genre_title_ok += 1
+    if isinstance(en_list, list) and en_list and len(th_list) == len(en_list):
+        aligned_ok += 1
+    summary_text = row.get("summary") if isinstance(row.get("summary"), str) else ""
+    if summary_text.strip():
+        summaries.append(summary_text)
+    skeleton = _re.sub(r'\d+', '#', passage_low)
+    for w in title_words:
+        skeleton = skeleton.replace(w, '')
+    skeletons.append((genre if isinstance(genre, str) else "", skeleton))
+    first_mcq = mcq[0] if isinstance(mcq, list) and mcq else None
+    if isinstance(first_mcq, dict) and isinstance(first_mcq.get("options"), list):
+        options = first_mcq["options"]
+        correct = first_mcq.get("correctAnswer", first_mcq.get("correct_answer"))
+        if (len(options) > 0 and len(set(str(o) for o in options)) == len(options)
+                and isinstance(correct, int) and 0 <= correct < len(options)):
+            first_mcq_ok += 1
     words = row.get("words") or []
     if not isinstance(words, list):
         shape = 0
@@ -459,6 +490,45 @@ if n >= floor_n and exact_five == n and samax == 2 and lamax == 1:
 else:
     print("label=%s question_exact=0 result=fail" % label)
     failed += 1
+print("label=%s thai_en_aligned=%d" % (label, aligned_ok))
+if n >= floor_n and aligned_ok == n:
+    print("label=%s thai_aligned=1 result=pass" % label)
+else:
+    print("label=%s thai_aligned=0 result=fail" % label)
+    failed += 1
+generic_hit = sum(1 for s in summaries if s.strip() in GENERIC_SUMMARIES)
+print("label=%s summaries_distinct=%d summaries_generic=%d" % (label, len(set(summaries)) if summaries else 0, generic_hit))
+if n >= floor_n and len(summaries) == n and len(set(summaries)) == n and generic_hit == 0:
+    print("label=%s summary_specific=1 result=pass" % label)
+else:
+    print("label=%s summary_specific=0 result=fail" % label)
+    failed += 1
+print("label=%s genre_title_ok=%d" % (label, genre_title_ok))
+if n >= floor_n and genre_title_ok == n:
+    print("label=%s genre_title=1 result=pass" % label)
+else:
+    print("label=%s genre_title=0 result=fail" % label)
+    failed += 1
+print("label=%s first_mcq_single=%d" % (label, first_mcq_ok))
+if n >= floor_n and first_mcq_ok == n:
+    print("label=%s first_mcq_single=1 result=pass" % label)
+else:
+    print("label=%s first_mcq_single=0 result=fail" % label)
+    failed += 1
+if n >= 2:
+    cross_ok = True
+    for i in range(n):
+        for j in range(i + 1, n):
+            gi, si = skeletons[i]
+            gj, sj = skeletons[j]
+            if gi and gj and gi != gj and si == sj:
+                cross_ok = False
+    print("label=%s cross_genre_distinct=%d" % (label, 1 if cross_ok else 0))
+    if cross_ok:
+        print("label=%s cross_genre=1 result=pass" % label)
+    else:
+        print("label=%s cross_genre=0 result=fail" % label)
+        failed += 1
 print("label=%s word_shape_ok=%d" % (label, 1 if (n >= floor_n and shape == 1) else 0))
 if n >= floor_n and shape == 1:
     print("label=%s word_shape=1 result=pass" % label)
@@ -500,7 +570,7 @@ run_self_test() {
   local api_laq_empty="$FIXTURES/api/laq_empty.json"
   local rc=0
 
-  for path in "$good_seed" "$bad_seed" "$good_json" "$bad_json" "$FIXTURES/live/good.json" "$FIXTURES/live/short.json" "$FIXTURES/bad/repeated-content.json" "$counts_same1" "$counts_same2" "$counts_changed" "$api_mcq" "$api_sa" "$api_laq" "$api_mcq_empty" "$api_sa_empty" "$api_laq_empty"; do
+  for path in "$good_seed" "$bad_seed" "$good_json" "$bad_json" "$FIXTURES/live/good.json" "$FIXTURES/live/short.json" "$FIXTURES/bad/repeated-content.json" "$FIXTURES/bad/misaligned.json" "$FIXTURES/bad/generic-summary.json" "$FIXTURES/bad/sports-duplicate.json" "$FIXTURES/bad/remapped-genre.json" "$FIXTURES/bad/same-across-genres.json" "$counts_same1" "$counts_same2" "$counts_changed" "$api_mcq" "$api_sa" "$api_laq" "$api_mcq_empty" "$api_sa_empty" "$api_laq_empty"; do
     if [ ! -f "$path" ]; then
       echo "seed_selftest_setup_error=1 reason=fixture_missing file=$path"
       return 2
@@ -570,6 +640,51 @@ run_self_test() {
     fail "self-test repeated generic content passed unexpectedly"
   fi
 
+  echo "=== self-test: misaligned Thai fails ==="
+  rc=0
+  dataset_eval "$FIXTURES/bad/misaligned.json" "selftest-misaligned" || rc=$?
+  if [ "$rc" -ge 1 ]; then
+    pass "self-test misaligned Thai fails with fail=$rc"
+  else
+    fail "self-test misaligned Thai passed unexpectedly"
+  fi
+
+  echo "=== self-test: generic summaries fail ==="
+  rc=0
+  dataset_eval "$FIXTURES/bad/generic-summary.json" "selftest-generic" || rc=$?
+  if [ "$rc" -ge 1 ]; then
+    pass "self-test generic summaries fail with fail=$rc"
+  else
+    fail "self-test generic summaries passed unexpectedly"
+  fi
+
+  echo "=== self-test: duplicate first MCQ options fail ==="
+  rc=0
+  dataset_eval "$FIXTURES/bad/sports-duplicate.json" "selftest-sports" || rc=$?
+  if [ "$rc" -ge 1 ]; then
+    pass "self-test duplicate first MCQ fails with fail=$rc"
+  else
+    fail "self-test duplicate first MCQ passed unexpectedly"
+  fi
+
+  echo "=== self-test: remapped genre fails ==="
+  rc=0
+  dataset_eval "$FIXTURES/bad/remapped-genre.json" "selftest-remapped" || rc=$?
+  if [ "$rc" -ge 1 ]; then
+    pass "self-test remapped genre fails with fail=$rc"
+  else
+    fail "self-test remapped genre passed unexpectedly"
+  fi
+
+  echo "=== self-test: same passage across genres fails ==="
+  rc=0
+  dataset_eval "$FIXTURES/bad/same-across-genres.json" "selftest-same" || rc=$?
+  if [ "$rc" -ge 1 ]; then
+    pass "self-test same passage across genres fails with fail=$rc"
+  else
+    fail "self-test same passage across genres passed unexpectedly"
+  fi
+
   echo "=== self-test: streamed body with pipefail ==="
   if ! set -o | grep -q "pipefail.*on"; then
     fail "self-test pipefail is off, streamed-body case is meaningless"
@@ -631,9 +746,10 @@ src, detail_path, db_path = sys.argv[1], sys.argv[2], sys.argv[3]
 rows = json.load(open(src, encoding="utf-8"))
 row = rows[0]
 with open(detail_path, "w", encoding="utf-8") as fh:
-    json.dump({"article": {k: row[k] for k in ("id", "title", "passage", "summary", "image_description", "translatedPassage", "translatedSummary")}}, fh)
+    json.dump({"article": {k: row[k] for k in ("id", "title", "genre", "passage", "summary", "image_description", "translatedPassage", "translatedSummary")}}, fh)
 with open(db_path, "w", encoding="utf-8") as fh:
-    json.dump({"mcq": [{"id": q["id"], "question": q["question"]} for q in row["questions"]["mcq"]], "sa": [{"id": q["id"], "question": q["question"]} for q in row["questions"]["sa"]], "la": [{"id": q["id"], "question": q["question"]} for q in row["questions"]["la"]], "words": row["words"]}, fh)
+    dbq = row["questions"]
+    json.dump({"mcq": [{"id": q["id"], "question": q["question"], "options": q.get("options", ["A", "B", "C", "D"]), "correctAnswer": q.get("correctAnswer", 0)} for q in dbq["mcq"]], "sa": [{"id": q["id"], "question": q["question"]} for q in dbq["sa"]], "la": [{"id": q["id"], "question": q["question"]} for q in dbq["la"]], "words": row["words"]}, fh)
 PY
   rc=0
   merge_live_row "$merge_detail" "$merge_db" || rc=$?
@@ -981,7 +1097,7 @@ PY
   # parse the merged row with the same python assertions.
   data_rc=0
   live_db_json="$(mktemp)"
-  if ! docker exec -i reading-review-pg psql -U postgres -d "$DB_NAME" -tA -c "select json_build_object('mcq', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question)), '[]'::json) from multiple_choice_questions q where q.article_id = '$article_id'), 'sa', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question)), '[]'::json) from short_answer_questions q where q.article_id = '$article_id'), 'la', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question)), '[]'::json) from long_answer_questions q where q.article_id = '$article_id'), 'words', (select a.words from articles a where a.id = '$article_id'));" 2>/dev/null > "$live_db_json"; then
+  if ! docker exec -i reading-review-pg psql -U postgres -d "$DB_NAME" -tA -c "select json_build_object('mcq', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question, 'options', q.options, 'correctAnswer', q.correct_answer)), '[]'::json) from multiple_choice_questions q where q.article_id = '$article_id'), 'sa', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question, 'options', q.options, 'correctAnswer', q.correct_answer)), '[]'::json) from short_answer_questions q where q.article_id = '$article_id'), 'la', (select coalesce(json_agg(json_build_object('id', q.id, 'question', q.question, 'options', q.options, 'correctAnswer', q.correct_answer)), '[]'::json) from long_answer_questions q where q.article_id = '$article_id'), 'words', (select a.words from articles a where a.id = '$article_id'));" 2>/dev/null > "$live_db_json"; then
     rm -f "$detail" "$live_db_json"
     echo "seed_setup_error=1 reason=live_db_unreachable db=$DB_NAME"
     return 2
