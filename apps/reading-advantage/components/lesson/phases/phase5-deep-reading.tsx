@@ -4,6 +4,7 @@ import {
   getGcsTtsAudioUrl,
   getGcsWordAudioUrl,
 } from "@/lib/gcs-url";
+import { resolveDemoMediaUrl } from "@/lib/demo-media";
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { Article } from "../../models/article-model";
 import {
@@ -150,7 +151,8 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
 
   useEffect(() => {
     // Initialize audio with improved loading strategy
-    const effectiveAudioUrl = audioUrl || `${articleId}.mp3`;
+    const effectiveAudioUrl =
+      audioUrl || timepoints[0]?.file || `${articleId}.mp3`;
 
     if (effectiveAudioUrl) {
       setIsLoadingAudio(true);
@@ -158,10 +160,10 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
       setAudioLoadProgress(0);
 
       const cacheKey = new Date().getTime();
-      let fullAudioUrl = effectiveAudioUrl;
+      let fullAudioUrl = resolveDemoMediaUrl(effectiveAudioUrl);
 
-      // เพิ่มการตรวจสอบ URL format
-      if (!fullAudioUrl.startsWith("http")) {
+      // A manifest path is local; any other file keeps its GCS URL.
+      if (!fullAudioUrl.startsWith("http") && !fullAudioUrl.startsWith("/")) {
         fullAudioUrl = getGcsTtsAudioUrl(effectiveAudioUrl);
       }
 

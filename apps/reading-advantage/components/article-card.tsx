@@ -13,6 +13,7 @@ import { ArticleFooter } from "./article-footer";
 import RatingPopup from "./rating-popup";
 import { Article } from "./models/article-model";
 import { ArticleSummary } from "./article-summary";
+import { resolveDemoCoverUrl } from "@/lib/demo-media";
 
 type Props = {
   article: Article;
@@ -50,14 +51,17 @@ export default async function ArticleCard({
           <CardDescription>
             <ArticleSummary article={article} articleId={articleId} />
           </CardDescription>
-          <div className="flex justify-center">
-            <Image
-              src={`https://storage.googleapis.com/artifacts.reading-advantage.appspot.com/images/${articleId}.png`}
-              alt={article.image_description || article.title || "Article image"}
-              width={640}
-              height={640}
-            />
-          </div>
+          {article.image_description ? (
+            <div className="flex justify-center">
+              <Image
+                src={resolveDemoCoverUrl(article)}
+                alt={article.image_description}
+                width={640}
+                height={640}
+                unoptimized
+              />
+            </div>
+          ) : null}
           <ArticleContent
             article={article}
             articleId={articleId}

@@ -493,6 +493,7 @@ async function seedDemoArticleContent(): Promise<void> {
       .update(articles)
       .set({
         title: `Article ${number}: ${topic} Sample`,
+        topic: "demo-lesson",
         passage,
         summary: `A short ${lower} lesson about careful reading and clear answers.`,
         imageDescription: `A learner reading a ${lower} story beside a window.`,

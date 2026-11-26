@@ -11,6 +11,29 @@ const DEMO_MEDIA_MANIFEST: Record<string, string> = {
   "demo-lesson.mp3": "demo-lesson/demo-lesson.mp3",
 };
 
+// The seeded id recorded in the signed-in browser evidence, plus the
+// synthetic ids used by local fixtures. Real demo rows are marked by the
+// seed with topic "demo-lesson".
+const DEMO_ARTICLE_IDS = new Set([
+  "8b4778e3-679b-436f-914c-113e70966e25",
+  "article-1",
+]);
+
+/**
+ * Checks whether an article belongs to the local demo seed.
+ * @param article The article id and optional seeded topic marker.
+ * @returns True for seeded demo articles, otherwise false.
+ */
+export function isDemoArticle(
+  article: Pick<Article, "id"> & { topic?: string | null },
+): boolean {
+  return (
+    DEMO_ARTICLE_IDS.has(article.id) ||
+    article.id.startsWith("demo-") ||
+    article.topic === "demo-lesson"
+  );
+}
+
 /**
  * Resolves a lesson audio file to the review manifest path or its GCS URL.
  * @param file The timepoint file name.
@@ -21,7 +44,7 @@ export function resolveDemoMediaUrl(
   file: string,
   cacheKey?: string | number,
 ): string {
-  if (DEMO_MEDIA_MANIFEST[file]) {
+  if (Object.hasOwn(DEMO_MEDIA_MANIFEST, file)) {
     return `${DEMO_LESSON_PREFIX}/${file}`;
   }
   return getGcsTtsAudioUrl(file, cacheKey);
@@ -32,8 +55,10 @@ export function resolveDemoMediaUrl(
  * @param article The article shown in the lesson introduction.
  * @returns The local demo cover path for demo articles, otherwise the GCS image URL.
  */
-export function resolveDemoCoverUrl(article: Pick<Article, "id">): string {
-  if (article.id.startsWith("demo-") || article.id === "article-1") {
+export function resolveDemoCoverUrl(
+  article: Pick<Article, "id"> & { topic?: string | null },
+): string {
+  if (isDemoArticle(article)) {
     return `${DEMO_LESSON_PREFIX}/cover.webp`;
   }
   return `${GCS_IMAGE_BASE}/${article.id}.png`;
