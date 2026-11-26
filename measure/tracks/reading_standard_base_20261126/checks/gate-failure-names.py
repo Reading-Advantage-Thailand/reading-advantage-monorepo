@@ -2,21 +2,30 @@
 """Extract failure names from one gate log.
 
 The gate kind comes from the log file name: test, check-types,
-lint, or build. Each kind has its own anchored pattern:
-Jest failure marks, tsc error lines, ESLint error lines, or Next
-build error lines. The script prints one name per line and exits 0.
-An empty log prints no names, which is a valid baseline. An unknown
-gate kind is a setup failure and exits 2.
+lint, or build. Each kind has its own anchored pattern. The
+script prints one name per line and exits 0. An empty log prints
+no names, which is a valid baseline. An unknown gate kind is a
+setup failure and exits 2.
+
+Jest keeps every suite identity: each `FAIL <path>` line is one
+name, and each `✕` or `›` case line is one name. The generic
+`Test suite failed to run` line and `Console` noise are not
+names. ESLint names carry the scoped rule and the location.
+Next build names keep fatal lines after compilation.
 """
 import re
 import sys
 from pathlib import Path
 
+JEST_SUITE_RE = re.compile(r"^FAIL\s+(\S+)\s*$")
 JEST_FAIL_RE = re.compile(r"^\s*[✕●]\s+(.+?)\s*$")
+JEST_GENERIC = {"Test suite failed to run", "Console"}
 TSC_RE = re.compile(r"^(.+?\(\d+,\d+\)):\s*error\s*(TS\d+):")
 ESLINT_FILE_RE = re.compile(r"^[^\s].*\.(ts|tsx|js|jsx|mjs|cjs)$")
-ESLINT_ERROR_RE = re.compile(r"^\s*\d+:\d+\s+error\s+(.+?)\s+([\w-]+)\s*$")
-BUILD_RE = re.compile(r"(?i)^(.*(?:failed to compile|module not found.*|error(?::| -).*))\s*$")
+ESLINT_ERROR_RE = re.compile(r"^\s*(\d+:\d+)\s+error\s+(.+?)\s+(\S+)\s*$")
+BUILD_FAIL_RE = re.compile(r"(?i)^(.*(?:failed to compile|module not found.*))\s*$")
+BUILD_FATAL_RE = re.compile(r"^>\s*Build error occurred\s*$")
+BUILD_NEXT_ERROR_RE = re.compile(r"^Error\s+(.+?)\s*$")
 
 
 def gate_kind(name):
@@ -38,9 +47,16 @@ def extract(kind, text):
     names = []
     if kind == "test":
         for line in text.splitlines():
+            suite = JEST_SUITE_RE.match(line)
+            if suite:
+                names.append(suite.group(1))
+                continue
             match = JEST_FAIL_RE.match(line)
             if match:
-                names.append(match.group(1))
+                name = match.group(1)
+                if name in JEST_GENERIC or name.startswith("Console "):
+                    continue
+                names.append(name)
     elif kind == "check-types":
         for line in text.splitlines():
             match = TSC_RE.match(line)
@@ -54,10 +70,18 @@ def extract(kind, text):
                 continue
             match = ESLINT_ERROR_RE.match(line)
             if match and current is not None:
-                names.append("%s %s" % (match.group(2), current))
+                names.append("%s %s:%s" % (match.group(3), current, match.group(1)))
     elif kind == "build":
         for line in text.splitlines():
-            match = BUILD_RE.match(line)
+            fatal = BUILD_FATAL_RE.match(line)
+            if fatal:
+                names.append("Build error occurred")
+                continue
+            error = BUILD_NEXT_ERROR_RE.match(line)
+            if error:
+                names.append("Error %s" % error.group(1).strip()[:190])
+                continue
+            match = BUILD_FAIL_RE.match(line)
             if match:
                 names.append(match.group(1).strip()[:200])
     seen = set()
@@ -70,20 +94,32 @@ def extract(kind, text):
 
 
 def self_test():
-    """Prove each parser extracts names. Returns (cases, failed)."""
+    """Prove each parser keeps identities. Returns (cases, failed)."""
     cases = [
         ("jest", "sample-test.log",
          "FAIL src/a.test.ts\n● Suite › case one\n✕ Suite › case one\nTests: 1 failed\n",
-         ["Suite › case one"]),
+         ["src/a.test.ts", "Suite › case one"]),
+        ("jest-two-suites", "sample-test.log",
+         "FAIL src/a.test.ts\n  ● Test suite failed to run\nFAIL src/b.test.ts\n  ● Test suite failed to run\nTests: 2 failed\n",
+         ["src/a.test.ts", "src/b.test.ts"]),
+        ("jest-console-excluded", "sample-test.log",
+         "FAIL src/a.test.ts\n  ● Console\n    console.warn\n      message\n  ● Test suite failed to run\n",
+         ["src/a.test.ts"]),
         ("tsc", "baseline-check-types.log",
          "src/a.ts(3,5): error TS2322: Type bad.\nFound 1 error.\n",
          ["TS2322 src/a.ts(3,5)"]),
         ("eslint", "baseline-lint.log",
          "/repo/src/a.ts\n  3:5  error  Avoid foo  no-foo\n",
-         ["no-foo /repo/src/a.ts"]),
+         ["no-foo /repo/src/a.ts:3:5"]),
+        ("eslint-scoped", "sample-lint-scoped-error.log",
+         "/repo/src/flags.ts\n  12:4  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n",
+         ["@typescript-eslint/no-explicit-any /repo/src/flags.ts:12:4"]),
         ("build", "baseline-build.log",
          "Failed to compile\nModule not found: x\n",
          ["Failed to compile", "Module not found: x"]),
+        ("build-fatal", "sample-build-fatal.log",
+         "✓ Compiled successfully in 26.2s\n> Build error occurred\nError [SecurityFatalError]: Your version is bad.\n",
+         ["Build error occurred", "Error [SecurityFatalError]: Your version is bad."]),
         ("empty", "baseline-test.log", "", []),
     ]
     failed = 0

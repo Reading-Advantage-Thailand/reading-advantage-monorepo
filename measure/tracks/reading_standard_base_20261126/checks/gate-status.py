@@ -7,9 +7,13 @@ command output, <prefix>.exit holds the child exit code, and
 wrapper log carries the `job ended exit <code>` line. The check
 matches that line with the exit file, rejects infrastructure codes
 2, 64, 65, 70, 75, 76, 77, 78, 124, and 201, rejects OOM-kill and
-hang-kill lines, and verifies the summary marker for the gate:
-a Jest run summary, clean or counted tsc diagnostics, a clean or
-counted ESLint result, or Compiled/Failed-to-compile for Next build.
+hang-kill lines, and verifies the structured summary marker for the
+gate: a Jest run summary, clean or counted tsc diagnostics, an
+ESLint error line or error count for a nonzero lint exit (a zero
+lint exit needs a zero-error summary or no error line), or the
+Next compile marker for a zero build exit and a fatal marker
+(`Failed to compile`, `Build error occurred`, or an `Error`
+line) for a nonzero build exit. Unrelated prose never counts.
 It prints gate=<name> status=<FINISHED|TOOL-FAILURE> exit=<n>
 marker=<0|1> reason=<name> and exits 0 on FINISHED, 1 on
 TOOL-FAILURE, and 2 on a setup failure.
@@ -23,6 +27,9 @@ INFRA_CODES = {2, 64, 65, 70, 75, 76, 77, 78, 124, 201}
 WRAPPER_RE = re.compile(r"job ended exit (\d+)")
 OOM_RE = re.compile(r"(?i)(out of memory|javascript heap|oom-kill|oom kill)")
 HANG_RE = re.compile(r"(?i)(hang-kill|hang kill|deadline exceeded)")
+LINT_ERROR_LINE_RE = re.compile(r"^\s*\d+:\d+\s+error\s+\S+")
+LINT_SUMMARY_RE = re.compile(r"✖\s+(\d+)\s+problems?\s+\((\d+)\s+errors?,")
+BUILD_FATAL_RE = re.compile(r"(?m)^(Failed to compile|> Build error occurred|Error\s+)")
 
 
 def gate_kind(name):
@@ -40,7 +47,7 @@ def gate_kind(name):
 
 
 def has_marker(kind, log, exit_code):
-    """Verify the summary marker for the gate kind."""
+    """Verify the structured summary marker for the gate kind."""
     if kind == "test":
         return re.search(r"^Tests:\s+\d+", log, re.M) is not None
     if kind == "check-types":
@@ -48,9 +55,19 @@ def has_marker(kind, log, exit_code):
             return True
         return exit_code == 0 and re.search(r"error TS\d+", log) is None
     if kind == "lint":
-        return (" error " in log) or ("problem" in log) or exit_code == 0
+        if exit_code == 0:
+            summary = LINT_SUMMARY_RE.search(log)
+            if summary:
+                return int(summary.group(2)) == 0
+            return LINT_ERROR_LINE_RE.search(log) is None
+        summary = LINT_SUMMARY_RE.search(log)
+        if summary:
+            return int(summary.group(2)) > 0
+        return LINT_ERROR_LINE_RE.search(log) is not None
     if kind == "build":
-        return ("Compiled successfully" in log) or ("Failed to compile" in log)
+        if exit_code == 0:
+            return "Compiled successfully" in log
+        return BUILD_FATAL_RE.search(log) is not None
     return False
 
 
@@ -92,18 +109,20 @@ def self_test():
     """Prove the check rejects bad gates. Returns (cases, failed)."""
     cases = []
 
-    def triple(log, exit_code, wrapper):
+    def triple(log, exit_code, wrapper, kind="test"):
         tmp = Path(tempfile.mkdtemp(prefix="gate-status-"))
-        prefix = tmp / "test"
-        (tmp / "test.log").write_text(log, encoding="utf-8")
-        (tmp / "test.exit").write_text(str(exit_code), encoding="utf-8")
-        (tmp / "test-wrapper.log").write_text(wrapper, encoding="utf-8")
+        prefix = tmp / kind
+        (tmp / (kind + ".log")).write_text(log, encoding="utf-8")
+        (tmp / (kind + ".exit")).write_text(str(exit_code), encoding="utf-8")
+        (tmp / (kind + "-wrapper.log")).write_text(wrapper, encoding="utf-8")
         return str(prefix)
 
     jest_ok = (
         "PASS src/a.test.ts\nTests:       5 passed, 5 total\n"
     )
     wrap_ok = "job started test\njob ended exit 1\n"
+    lint_wrap = "job started lint\njob ended exit 1\n"
+    build_wrap = "job started build\njob ended exit 1\n"
     cases.append(("finished failing suite", triple(jest_ok, 1, wrap_ok), 0, "FINISHED"))
     cases.append(("infra 124", triple(jest_ok, 124, "job ended exit 124\n"), 1, "TOOL-FAILURE"))
     cases.append(("infra 201", triple(jest_ok, 201, "job ended exit 201\n"), 1, "TOOL-FAILURE"))
@@ -126,6 +145,23 @@ def self_test():
         "missing marker",
         triple("some output without a summary\n", 1, "job ended exit 1\n"),
         1, "TOOL-FAILURE",
+    ))
+    cases.append((
+        "lint prose rejected",
+        triple("We found a problem with the shared config.\n", 1, lint_wrap, "lint"),
+        1, "TOOL-FAILURE",
+    ))
+    cases.append((
+        "lint structured error finished",
+        triple("/repo/a.ts\n  1:1  error  Bad  no-bad\n✖ 1 problem (1 error, 0 warnings)\n",
+               1, lint_wrap, "lint"),
+        0, "FINISHED",
+    ))
+    cases.append((
+        "build fatal finished",
+        triple("✓ Compiled successfully in 26.2s\n> Build error occurred\nError [Fatal]: bad.\n",
+               1, build_wrap, "build"),
+        0, "FINISHED",
     ))
     failed = 0
     from subprocess import run as _run

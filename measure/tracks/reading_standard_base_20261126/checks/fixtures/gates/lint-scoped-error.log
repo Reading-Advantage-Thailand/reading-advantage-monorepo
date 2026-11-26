@@ -1,0 +1,10 @@
+$ eslint .
+
+/repo/apps/reading-advantage/src/flags.ts
+  12:4  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  20:1  warning  Missing return type on function  @typescript-eslint/explicit-module-boundary-types
+
+/repo/apps/reading-advantage/src/other.ts
+  3:3  warning  'x' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 3 problems (1 error, 2 warnings)

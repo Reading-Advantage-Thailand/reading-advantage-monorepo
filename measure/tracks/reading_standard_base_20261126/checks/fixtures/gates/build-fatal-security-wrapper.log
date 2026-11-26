@@ -1,0 +1,3 @@
+2026-11-26T15:12:51 heavy-run[292115]: next build detected: floor=3000 wait=3600 heap=2048: pnpm --filter reading-advantage build
+2026-11-26T15:12:52 heavy-run[292262]: vitest workers: 1: pnpm --filter reading-advantage build
+2026-11-26T15:13:32 heavy-run[292262]: job ended exit 1 after 40 s, job: pnpm --filter reading-advantage build, caller: ses_de92097e8ffegRF2evztDxXe52
