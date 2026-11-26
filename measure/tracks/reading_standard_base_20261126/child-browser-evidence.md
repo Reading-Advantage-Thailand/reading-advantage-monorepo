@@ -1,7 +1,7 @@
 # P2.11 child browser evidence — reading_standard_base_20261126
 
 Signed-in real browser run with Playwright headless Chromium against review
-image `reading-standard-base-review:local` (build `1ac5ec7975f3`) on loopback
+image `reading-standard-base-review:local` (build `503b397acfa2`) on loopback
 31879 with isolated DB `reading_advantage_demo_review`. The browser used the
 session cookie from `POST /api/auth/login` for `demo-student-b1` / `demo123`,
 which returned 200. Transcript:
