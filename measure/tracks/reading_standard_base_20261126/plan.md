@@ -172,6 +172,11 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/phase-p2-verification.md && grep -q 'Pass' measure/tracks/reading_standard_base_20261126/phase-p2-verification.md`
   - The media and final deploy checks stay deferred. Record the owner answer for the rest.
 
+## Remediation round 1 (Red, gap-closing): review A F1-F10, review B F1
+
+- Red evidence (mid-red HEAD): Jest `qa-lesson-page/(demo-wiring|question-unavailable|graceful-states|activitylog-target|seed-guard)` exits 1 with 5 failed suites, 16 failed and 8 passed of 24 tests. F2 fails 4 (seeded-UUID cover mapping, ArticleCard, Phase1Introduction, Phase5DeepReading GCS instead of `/demo-lesson/`). F3 fails 3 (SA/LA null-result crash, MCQ empty results). F4 fails 4 (audio control enabled, no blank-panel placeholder, `<img>` without description, `not available`/`audio unavailable` keys absent in en+th). F5 fails 1 (pattern-valid but unstored UUID returns 200, not 400). B-F1 fails 4 (no DATABASE_URL hostname guard, no ALLOW_DEMO_SEED_REMOTE, no error without URL, no Lorem/ilike/orderBy scope). `check-types` and `eslint` on the new files are clean, so the failures are assertions, not setup. F1+F6: `seed-acceptance.sh --self-test` exits 0 with 17 of 17; new dataset assertions fail on the repeated-content and changed-counts fixtures. F7: `build-config.sh --self-test` exits 0 (fixed bad fixture from 1682daf0b rejected, fixed good passes) and the real check exits 0. F8: `evidence-consistency.py --self-test` exits 0 with 3 of 3; the real check exits 1 on a missing article title and the stale `deferred:pm` plan claim. F9 is Green's. F10 is characterization: the demo-media test first appears with its implementation at `74a6fe4`, so no separate failing-first demo-media commit exists.
+- Live proof is left to Green: the seeded content at HEAD cannot satisfy the new assertions (3 MCQ, not 5; one repeated sentence; generic Thai labels).
+
 ## Phase P3: Server-owned XP
 
 Red/Green grouping: Red inventories the trust surface from `surface.tsv` and writes one authority test per family. Green derives XP on the server. An independent reviewer checks the diff.
