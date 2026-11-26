@@ -27,53 +27,62 @@ Run `python3 measure/tracks/reading_standard_base_20261126/checks/gate-status.py
 
 Red/Green grouping: Red creates the missing-document checks and proves each check rejects a bad fixture. Green writes the documents and captures all four initial gate results.
 
-- [~] Task: P1.1 Record decisions D1 to D16 and prove the check rejects a bad fixture
+- [x] Task: P1.1 Record decisions D1 to D16 and prove the check rejects a bad fixture
   - Test-first note: write `checks/decisions-check.py` and `checks/decisions-reference.md` first. The check must fail while `decisions.md` is absent and must fail on the bad fixture.
   - Verification: `python3 measure/tracks/reading_standard_base_20261126/checks/decisions-check.py measure/tracks/reading_standard_base_20261126/decisions.md && ! python3 measure/tracks/reading_standard_base_20261126/checks/decisions-check.py measure/tracks/reading_standard_base_20261126/checks/bad-decisions-fixture.md`
   - The reference file holds the 16 approved answers. The check compares each answer as text, including the exact D3 and D9 wording. Build `bad-decisions-fixture.md` as a copy with one answer removed. Record both command results. Leave `decisions.md` unchanged; it already matches the approval.
   - Red evidence (mid-red 3281fa0af): `decisions-check.py decisions.md` exits 0 with decisions_total=16 decisions_checked=16 decisions_failed=0. `decisions-check.py bad-decisions-fixture.md` exits 1 with decisions_failed=1 missing=D7. The full plan command exits 0.
+  - Green evidence (`7a2dfda3e`): `python3 measure/tracks/reading_standard_base_20261126/checks/decisions-check.py measure/tracks/reading_standard_base_20261126/decisions.md` exits 0 with decisions_total=16 decisions_checked=16 decisions_failed=0. The bad fixture exits 1 with decisions_failed=1 missing=D7. `decisions.md` stays unchanged from the approved commit.
 
-- [~] Task: P1.2 Build the surface list and its check
+- [x] Task: P1.2 Build the surface list and its check
   - Test-first note: write `checks/surface-check.py` first. Run it against the missing list; it must fail.
   - Verification: `python3 measure/tracks/reading_standard_base_20261126/checks/surface-check.py`
   - Write `surface.tsv` with three tab-separated columns: path, decision, and reason. Use `keep`, `remove`, or `replace:N` with N from 2 to 8. Retained means `keep` or `replace:N`; `remove` is excluded. The check compares every `page.tsx` and `route.ts` under `apps/reading-advantage/app` and every `*-controller.ts` under `apps/reading-advantage/server/controllers` with the first column. It fails on a missing path, a duplicate path, an extra row, or an unknown decision. Give Phase 2 the nine game controllers and the old game host. Give Phase 8 the report views and the admin generators. Retained rows are the source for P3.1.
   - Red evidence (mid-red 3281fa0af): `surface-check.py` exits 1 with surface_missing=1 surface_rows=0 page_files=60 route_files=218 controller_files=54. Each of the four fixtures exits 1: duplicates=1, missing=1, unknown=1, extra=1.
+  - Green evidence (`122e814`): `python3 measure/tracks/reading_standard_base_20261126/checks/surface-check.py` exits 0 with surface_rows=332 page_files=60 route_files=218 controller_files=54 duplicates=0 missing=0 unknown=0 extra=0 bad_lines=0.
 
-- [~] Task: P1.3 Define gate completion, extraction, and subset comparison
+- [x] Task: P1.3 Define gate completion, extraction, and subset comparison
   - Test-first note: write `checks/gate-status.py`, `checks/gate-failure-names.py`, and `checks/subset.py` before collecting a baseline. Assert that `gate-status.py` rejects exit codes 124 and 201 and that `subset.py` rejects a new name but accepts a missing one.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/gates/README.md && python3 measure/tracks/reading_standard_base_20261126/checks/gate-status.py --self-test && python3 measure/tracks/reading_standard_base_20261126/checks/subset.py --self-test`
   - `gates/README.md` states the exit-code rules, the wrapper log source, and the summary markers from the Gate commands section. `subset.py` exits 0 only when the final name set is a subset of the baseline set.
   - Red evidence (mid-red 3281fa0af): `test -f gates/README.md` exits 1 (Green writes it). `gate-status.py --self-test` exits 0 with selftest_cases=9 selftest_failed=0. `subset.py --self-test` exits 0 with selftest_cases=4 selftest_failed=0. `gate-failure-names.py --self-test` exits 0 with selftest_cases=5 selftest_failed=0. Fixture triple test-exit-124 reports TOOL-FAILURE exit=124; subset rejects the new-name fixture with new_names=1.
+  - Green evidence (`e5bb534`): `test -f measure/tracks/reading_standard_base_20261126/gates/README.md` exits 0. `python3 measure/tracks/reading_standard_base_20261126/checks/gate-status.py --self-test` exits 0 with selftest_cases=9 selftest_failed=0. `python3 measure/tracks/reading_standard_base_20261126/checks/subset.py --self-test` exits 0 with selftest_cases=4 selftest_failed=0. `python3 measure/tracks/reading_standard_base_20261126/checks/gate-failure-names.py --self-test` exits 0 with selftest_cases=5 selftest_failed=0.
 
-- [ ] Task: P1.4 Install the workspace before any gate
+- [x] Task: P1.4 Install the workspace before any gate
   - Test-first note: assert that the root `node_modules` directory is absent before the install; this fails in the worktree at task start.
   - Verification: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm install --frozen-lockfile'` exits 0; then `test -d node_modules && grep -q 'install exit: 0' measure/tracks/reading_standard_base_20261126/baseline.md`
+  - Green evidence (`759ce2a`): `HEAVY_PRIORITY=p1 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm install --frozen-lockfile'` exits 0. `test -d node_modules && grep -q 'install exit: 0' measure/tracks/reading_standard_base_20261126/baseline.md` exits 0. Three `tutorial-check` bin warnings do not change the exit.
   - Run from the worktree root. Add no dependency. Record the exit code in `baseline.md` as `install exit: <code>`. Every later gate needs this install.
 
-- [ ] Task: P1.5 Capture the initial `test` gate
+- [x] Task: P1.5 Capture the initial `test` gate
   - Test-first note: run the gate before any code change. Keep the raw log, even when the wrapper reports a tool failure.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/gates/baseline-test.txt && grep -q 'test:' measure/tracks/reading_standard_base_20261126/baseline.md`
+  - Green evidence (`3031a00`): the gate command exits 1. `python3 measure/tracks/reading_standard_base_20261126/checks/gate-status.py measure/tracks/reading_standard_base_20261126/gates/test` exits 0 with gate=test status=FINISHED exit=1 marker=1 reason=ok. Extraction writes 5 names. Jest reports Tests: 3 failed, 959 passed, 962 total and Test Suites: 11 failed, 141 passed, 152 total. The verification command exits 0.
   - Capture the three gate files. Run `gate-status.py` and record `FINISHED` or `TOOL-FAILURE` with the reason in `baseline.md`. Extract `gates/baseline-test.txt`. List every failure name in `baseline.md`.
 
-- [ ] Task: P1.6 Capture the initial `check-types` gate
+- [x] Task: P1.6 Capture the initial `check-types` gate
   - Test-first note: run the gate before any code change. Record an OOM line as a tool failure, not as a clean gate.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/gates/baseline-check-types.txt && grep -q 'check-types:' measure/tracks/reading_standard_base_20261126/baseline.md`
+  - Green evidence (`e7d002c`): the gate command exits 2. `python3 measure/tracks/reading_standard_base_20261126/checks/gate-status.py measure/tracks/reading_standard_base_20261126/gates/check-types` exits 1 with gate=check-types status=TOOL-FAILURE exit=2 marker=0 reason=infrastructure_exit_2. Extraction writes 1335 names. The log holds 1335 `error TS` diagnostics and no OOM or hang line. The verification command exits 0.
   - Use the same capture, status, and extraction steps. Do not hide an error with `ignoreBuildErrors`.
 
-- [ ] Task: P1.7 Capture the initial `lint` gate
+- [x] Task: P1.7 Capture the initial `lint` gate
   - Test-first note: run the gate before any code change. A clean ESLint exit is a valid baseline.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/gates/baseline-lint.txt && grep -q 'lint:' measure/tracks/reading_standard_base_20261126/baseline.md`
+  - Green evidence (`4dcdc08`): the gate command exits 0. `python3 measure/tracks/reading_standard_base_20261126/checks/gate-status.py measure/tracks/reading_standard_base_20261126/gates/lint` exits 0 with gate=lint status=FINISHED exit=0 marker=1 reason=ok. Extraction writes 0 names; an empty file is valid. ESLint reports 2154 problems (0 errors, 2154 warnings). The verification command exits 0.
   - Use the same capture, status, and extraction steps.
 
-- [ ] Task: P1.8 Capture the initial `build` gate with the resource remedy
+- [x] Task: P1.8 Capture the initial `build` gate with the resource remedy
   - Test-first note: run the gate before any code change. A record from an unfinished run stays a tool failure.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/gates/baseline-build.txt && grep -q 'build:' measure/tracks/reading_standard_base_20261126/baseline.md`
+  - Green evidence (`f4a650d`): the gate command with `HEAVY_MEMORY_MAX=8G` exits 1. `python3 measure/tracks/reading_standard_base_20261126/checks/gate-status.py measure/tracks/reading_standard_base_20261126/gates/build` exits 1 with gate=build status=TOOL-FAILURE exit=1 marker=0 reason=no_summary_marker. Extraction writes 26 names. The resource remedy was applied once. Turbopack reports 235 errors with no summary marker and no OOM or hang line. `baseline.md` records `ignoreBuildErrors: true`. The verification command exits 0.
   - Use `HEAVY_MEMORY_MAX=8G` because the app build asks for an 8192 MB heap and the wrapper default scope is 6G. If the first run still does not finish, record the reason, apply the remedy, and capture a fresh baseline. Compare final gates only against a finished baseline. Record the `ignoreBuildErrors: true` setting beside the baseline.
 
-- [ ] Task: P1.9 Measure - User Manual Verification 'Phase P1: Surface list, decisions, and four gate baselines' (Protocol in workflow.md)
+- [b] Task: P1.9 Measure - User Manual Verification 'Phase P1: Surface list, decisions, and four gate baselines' (Protocol in workflow.md) deferred:pm
   - Test-first note: no Red phase. The owner checks the documents after the phase tasks.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/phase-p1-verification.md && grep -q 'Pass' measure/tracks/reading_standard_base_20261126/phase-p1-verification.md`
   - Ask the owner to review `decisions.md`, `surface.tsv`, and `baseline.md`. Record the answer and any comment.
+  - Ask: PM: look at decisions.md, surface.tsv and the baseline files; reply Pass or comments
 
 ## Phase P2: Build path, local image, and QA closeouts
 
