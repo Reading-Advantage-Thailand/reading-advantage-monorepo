@@ -95,7 +95,7 @@ describe("qa-lesson-page activitylog target fixture (Red)", () => {
   it("rejects a pattern-valid but unstored target id with 400", async () => {
     mockArticleRows = [];
     const res = await postActivityLog(
-      req("user-1", { activityType: "ARTICLE_READ", targetId: UNKNOWN_ID, articleId: UNKNOWN_ID, completed: true }),
+      req("user-1", { activityType: "ARTICLE_READ", targetId: UNKNOWN_ID, completed: true }),
       ctx("user-1"),
     );
     expect(res.status).toBe(400);

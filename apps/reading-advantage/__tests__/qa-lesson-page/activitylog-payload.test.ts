@@ -3,28 +3,43 @@ import { NextRequest } from "next/server";
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
 
 export const ACTIVITYLOG_PAYLOADS = [
-  { name: "known-read", body: { activityType: "ARTICLE_READ", targetId: "article-1", completed: true } },
-  { name: "known-mcq", body: { activityType: "MC_QUESTION", targetId: "article-1", completed: true } },
+  { name: "known-read", body: { activityType: "ARTICLE_READ", targetId: "8b4778e3-679b-436f-914c-113e70966e25", articleId: "8b4778e3-679b-436f-914c-113e70966e25", completed: true } },
+  { name: "known-mcq", body: { activityType: "MC_QUESTION", targetId: "8b4778e3-679b-436f-914c-113e70966e25", articleId: "8b4778e3-679b-436f-914c-113e70966e25", completed: true } },
   { name: "unknown-target", body: { activityType: "ARTICLE_READ", targetId: "missing-article-9", completed: true } },
   { name: "reserved-target", body: { activityType: "ARTICLE_READ", targetId: "pending-level-test-assessment", completed: true } },
 ];
 
+const STORED_ROW = {
+  type: "Article",
+  genre: "Mystery",
+  subGenre: "Short Story",
+  title: "Night Market Mystery",
+  cefrLevel: "A1",
+  raLevel: 2,
+};
+
 jest.mock("@reading-advantage/db", () => {
   const actual = jest.requireActual("@reading-advantage/db");
-  function selectChain(rows: unknown[]) {
+  const schema = jest.requireActual("@reading-advantage/db/schema");
+  let currentTable: unknown = null;
+  function selectChain() {
     const c: Record<string, jest.Mock> = {};
-    c.from = jest.fn(() => c);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    c.from = jest.fn((table: any) => {
+      currentTable = table;
+      return c;
+    });
     c.where = jest.fn(() => c);
     c.innerJoin = jest.fn(() => c);
     c.leftJoin = jest.fn(() => c);
     c.orderBy = jest.fn(() => c);
-    c.limit = jest.fn(async () => rows);
+    c.limit = jest.fn(async () => (currentTable === schema.articles ? [STORED_ROW] : []));
     return c;
   }
   return {
     ...actual,
     db: {
-      select: jest.fn(() => selectChain([])),
+      select: jest.fn(() => selectChain()),
       insert: jest.fn(() => ({
         values: jest.fn(() => ({
           returning: async () => [{ id: "activity-1" }],
