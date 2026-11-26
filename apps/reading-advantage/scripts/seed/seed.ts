@@ -443,7 +443,9 @@ async function seedArticlesAndActivities(
         userId: student.id,
         xpEarned: Math.floor(Math.random() * 50) + 10,
         activityType: ActivityType.ARTICLE_READ,
-        activityId: String(article.id),
+        // xp_logs has a unique (userId, activityId) key. A bare article id
+        // collides when the seed picks the same article twice for one student.
+        activityId: `${article.id}-${daysAgo}-${i}`,
         createdAt: new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000),
       });
       totalXPLogs++;

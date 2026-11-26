@@ -14,6 +14,9 @@ import {
   userWordRecords,
   userSentenceRecords,
   lessonRecords,
+  multipleChoiceQuestions,
+  shortAnswerQuestions,
+  longAnswerQuestions,
   eq,
   and,
   inArray,
@@ -220,14 +223,8 @@ async function createDemoUsers(schoolId: string, licenseId: string) {
 
   const createdStudents: UserRow[] = [];
 
-  // Delete existing demo users first (to ensure fresh data)
-  await db.delete(users).where(
-    inArray(users.email, [
-      ...DEMO_CONFIG.students.map((s) => s.email),
-      DEMO_CONFIG.teacher.email,
-      DEMO_CONFIG.admin.email,
-    ]),
-  );
+  // Demo users are stable across runs. upsertDemoUser returns the existing
+  // row, so a second run must not delete users referenced by classrooms.
 
   // Create demo students
   for (const studentConfig of DEMO_CONFIG.students) {
@@ -380,6 +377,116 @@ async function createDemoClassrooms(
 
   console.log(`✅ Created ${created.length} demo classrooms`);
   return created;
+}
+
+/**
+ * Gives each public demo article readable content, translations, and questions.
+ * The passage is deterministic so two seed runs keep the same word count.
+ */
+async function seedDemoArticleContent(): Promise<void> {
+  console.log("📝 Seeding demo article content...");
+
+  const articleList = await db
+    .select()
+    .from(articles)
+    .where(eq(articles.isPublic, true))
+    .limit(25);
+
+  if (articleList.length === 0) {
+    console.log("⚠️  No public articles found. Skipping article content.");
+    return;
+  }
+
+  for (const article of articleList) {
+    const title = article.title || "Demo reading";
+    const sentence = `${title} shows a simple example of everyday reading and careful observation. `;
+    let passage = "";
+    while (passage.trim().split(/\s+/).length < 200) {
+      passage += sentence;
+    }
+
+    const summary = `${title} introduces short, readable English for demo learners.`;
+    const imageDescription = `A clear illustration of the topic of ${title}.`;
+    const translatedPassage = {
+      en: [passage.trim()],
+      th: ["นี่คือเนื้อหาตัวอย่างสำหรับการอ่าน"],
+    };
+    const translatedSummary = { th: "นี่คือสรุปตัวอย่าง" };
+    const words = [
+      { vocabulary: "example", definition: { en: "a sample case", th: "ตัวอย่าง" } },
+      { vocabulary: "reading", definition: { en: "the act of reading", th: "การอ่าน" } },
+      { vocabulary: "observation", definition: { en: "careful watching", th: "การสังเกต" } },
+    ];
+
+    await db
+      .update(articles)
+      .set({
+        passage: passage.trim(),
+        summary,
+        imageDescription,
+        translatedPassage,
+        translatedSummary,
+        words,
+        audioUrl: null,
+      })
+      .where(eq(articles.id, article.id));
+
+    await db
+      .delete(multipleChoiceQuestions)
+      .where(eq(multipleChoiceQuestions.articleId, article.id));
+    await db
+      .delete(shortAnswerQuestions)
+      .where(eq(shortAnswerQuestions.articleId, article.id));
+    await db
+      .delete(longAnswerQuestions)
+      .where(eq(longAnswerQuestions.articleId, article.id));
+
+    await db.insert(multipleChoiceQuestions).values([
+      {
+        articleId: article.id,
+        question: `What is the main topic of ${title}?`,
+        options: ["Everyday reading", "Cooking", "Sports", "Music"],
+        correctAnswer: 0,
+        answer: "Everyday reading",
+      },
+      {
+        articleId: article.id,
+        question: `Which skill does ${title} practice?`,
+        options: ["Observation", "Running", "Painting", "Swimming"],
+        correctAnswer: 0,
+        answer: "Observation",
+      },
+      {
+        articleId: article.id,
+        question: `How is the passage written?`,
+        options: ["Simply", "In verse", "As a letter", "In code"],
+        correctAnswer: 0,
+        answer: "Simply",
+      },
+    ]);
+
+    await db.insert(shortAnswerQuestions).values([
+      {
+        articleId: article.id,
+        question: `Name one idea from ${title}.`,
+        answer: "Everyday reading",
+      },
+      {
+        articleId: article.id,
+        question: `What should a learner notice in ${title}?`,
+        answer: "Careful observation",
+      },
+    ]);
+
+    await db.insert(longAnswerQuestions).values({
+      articleId: article.id,
+      question: `Explain the topic of ${title} in your own words.`,
+    });
+  }
+
+  console.log(
+    `✅ Seeded content and questions for ${articleList.length} demo articles`,
+  );
 }
 
 /**
@@ -726,7 +833,9 @@ async function generateInitialActivities(students: UserRow[]) {
           userId: student.id,
           xpEarned: xpPerActivity,
           activityType,
-          activityId: String(article.id),
+          // xp_logs has a unique (userId, activityId) key. A fresh id keeps
+          // repeat demo runs from colliding on the same seven-day history.
+          activityId: randomUUID(),
           createdAt: activity.createdAt,
         });
         totalXPLogs++;
@@ -789,6 +898,9 @@ async function main() {
 
     // Step 4: Create demo classrooms
     await createDemoClassrooms(school.id, teacher.id, students);
+
+    // Step 4.5: Give public articles deterministic demo content and questions
+    await seedDemoArticleContent();
 
     // Step 5: Generate SRS flashcards
     await generateSRSFlashcards(students);
