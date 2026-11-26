@@ -1,0 +1,13 @@
+Signed-in probe of ACTIVITYLOG_PAYLOADS.
+`POST /api/auth/login` returned 200.
+| Payload | Body | Status |
+| known-read | `ARTICLE_READ` | 200 |
+| known-mcq | `MC_QUESTION` | 200 |
+| unknown-target | `ARTICLE_READ` | 400 |
+| reserved-target | `ARTICLE_READ` | 400 |
+browser_page=http://127.0.0.1:31879/en/student/read/1a824c41-bffe-4210-88f6-a304f39b053e final_url=http://127.0.0.1:31879/en/student/read/1a824c41-bffe-4210-88f6-a304f39b053e status=200 raw_keys=0
+browser_images=0 browser_audio=0
+browser_endpoints=/api/auth/login, /api/v1/articles, /api/v1/articles/1a824c41-bffe-4210-88f6-a304f39b053e/questions/mcq
+browser_bad_responses=
+browser_endpoint_console_errors=0
+browser_all_console_errors=0

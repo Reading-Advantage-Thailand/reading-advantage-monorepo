@@ -1,0 +1,15 @@
+Signed-in probe of ACTIVITYLOG_PAYLOADS.
+`POST /api/auth/login` returned 200.
+| Payload | Body | Status |
+| known-read | `ARTICLE_READ` | 200 |
+| known-mcq | `MC_QUESTION` | 200 |
+| unknown-target | `ARTICLE_READ` | 400 |
+| reserved-target | `ARTICLE_READ` | 400 |
+selectType.types.Poetry
+browser_page=http://127.0.0.1:31879/en/student/read status=200 raw_keys=0
+browser_images=1 browser_audio=1
+browser_endpoints=/api/auth/login, /api/v1/articles
+browser_bad_responses=
+browser_endpoint_console_errors=2
+browser_all_console_errors=2
+browser_error=http://127.0.0.1:31879/en/student/read :: c: MISSING_MESSAGE: selectType.types.Poetry (en)

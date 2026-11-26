@@ -225,7 +225,7 @@ def self_test():
     good = fixtures / "good"
     bad = fixtures / "bad"
     needed = ("plan.md", "activitylog-probe.md", "child-browser-evidence.md",
-              "live-evidence.log", "image-build.log")
+              "live-evidence.txt", "image-build.txt")
     for name in needed:
         if not (good / name).exists() or not (bad / name).exists():
             print("evidence_selftest_setup_error=1 reason=fixture_missing file=%s" % name)
@@ -233,28 +233,28 @@ def self_test():
     cases = 0
     failed = 0
     if check(good / "plan.md", good / "activitylog-probe.md", good / "child-browser-evidence.md",
-            good / "live-evidence.log", good / "image-build.log") == 0:
+            good / "live-evidence.txt", good / "image-build.txt") == 0:
         print("selftest_good_consistent=pass")
     else:
         print("selftest_good_consistent=FAIL")
         failed += 1
     cases += 1
     if check(bad / "plan.md", bad / "activitylog-probe.md", bad / "child-browser-evidence.md",
-            bad / "live-evidence.log", bad / "image-build.log") == 1:
+            bad / "live-evidence.txt", bad / "image-build.txt") == 1:
         print("selftest_bad_contradiction=pass")
     else:
         print("selftest_bad_contradiction=FAIL")
         failed += 1
     cases += 1
     if check(good / "plan.md", good / "activitylog-probe.md", good / "child-browser-evidence.md",
-            good / "live-evidence.log", good / "missing-build.log") == 2:
+            good / "live-evidence.txt", good / "missing-build.txt") == 2:
         print("selftest_missing_file=pass")
     else:
         print("selftest_missing_file=FAIL")
         failed += 1
     cases += 1
     if check(bad / "plan.md", bad / "activitylog-probe.md", bad / "child-browser-evidence.md",
-            good / "live-evidence.log", good / "image-build.log") == 1:
+            good / "live-evidence.txt", good / "image-build.txt") == 1:
         print("selftest_bad_plan_only=pass")
     else:
         print("selftest_bad_plan_only=FAIL")
