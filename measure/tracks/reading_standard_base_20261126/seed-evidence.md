@@ -38,3 +38,41 @@ empty dataset at line 313 (`echo '[]' > "$empty_json"`), so
 `seed-current-data` always reports `articles_checked=0` and fails. No seed
 implementation can make that step pass. A Mid Red retry must replace the
 hard-coded `[]` with the seeded dataset before P2.8 can be marked complete.
+
+## Credential fix round (52c7a6766)
+
+`eba1569` adds `seedDemoCredentials` to `demo-seed.ts`: all eight demo users
+get a `credential` account whose password is the Argon2id hash of `demo123`,
+made with `@reading-advantage/auth` `hashPassword`, the same helper the login
+route verifies. Two demo runs exit 0 and report
+`Seeded credential logins for 8 demo users`; the isolated DB holds 8 credential
+accounts, all `$argon2id$`. `eba1569` also adds a review-image entrypoint that
+rewrites only a `localhost:5432` / `127.0.0.1:5432` DATABASE_URL to podman's
+`host.containers.internal`; a cloud URL passes through unchanged. Login on the
+local image now returns 200, and the signed-in activitylog probe returns
+200/200/400/400.
+
+## Red check status after the credential fix
+
+`bash checks/seed-acceptance.sh` still exits 1. With the fixed dataset path it
+now passes all six static observations, all six `seed-current-data`
+observations, both seed runs, all eight demo logins, and the image/DB presence
+step. Three defects in the committed check remain:
+
+1. Line 468: `curl -sL ... | grep -qi "Sign in"` under `set -uo pipefail`.
+   grep -q closes the pipe at the first match (byte 1639 of a streamed
+   187 KB page) and curl exits 23, so the pipeline fails although the body
+   contains the marker. A diagnostic copy with pipefail removed passes this
+   step (`seed_server_marker=1`).
+2. Line 414 deletes the cookie jar with `rm -f "$jar"`, then lines 426 to 429
+   use `--cookie "$jar"`. The article detail request returns 403; the
+   diagnostic copy reports `seed_detail_http=403`. The requested id `demo-1`
+   is also not an article id in the seeded DB.
+3. The `cleanup()` trap references the `local` variable `cid` after `return`,
+   so a failing run ends with `cid: unbound variable` instead of the normal
+   summary.
+
+These are defects in the immutable Red check, not in the seed or the app. A
+Mid Red retry must buffer the body before grep, keep the jar until the
+endpoint checks, resolve a real seeded article id, and make cleanup use a
+shell-scoped variable.
