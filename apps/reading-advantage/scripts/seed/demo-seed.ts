@@ -838,6 +838,7 @@ async function generateInitialActivities(students: UserRow[]) {
     .select()
     .from(articles)
     .where(eq(articles.isPublic, true))
+    .orderBy(articles.id)
     .limit(20);
 
   if (articleList.length === 0) {
