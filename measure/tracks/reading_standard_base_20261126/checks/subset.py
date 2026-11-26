@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Compare a final gate name set against its baseline by subset.
 
-The check exits 0 only when every name in the final file also
-occurs in the baseline file. A disappeared failure is a pass.
-A new failure blocks the phase. With --exit <code>, a nonzero
-exit also requires at least one name: a nonzero run with an
-empty failure list exits 1 with empty_failure_list=1, so it
-cannot pass as an empty subset against a clean baseline. An
-empty final set passes only with exit 0. It prints
-baseline_names=<n> final_names=<n> new_names=<n>
-missing_names=<n> and exits 1 on a new name.
+The recorded exit code is REQUIRED for every final comparison:
+invoke as `subset.py <final> <baseline> --exit <code>`. A call
+without --exit exits 2 with a clear message. The check exits 0
+only when every name in the final file also occurs in the
+baseline file. A disappeared failure is a pass. A new failure
+blocks the phase. A nonzero exit also requires at least one
+name: a nonzero run with an empty failure list exits 1 with
+empty_failure_list=1, so it cannot pass as an empty subset
+against a clean baseline. An empty final set passes only with
+exit 0. It prints baseline_names=<n> final_names=<n>
+new_names=<n> missing_names=<n> exit_code=<n> and exits 1 on a
+new name.
 """
 import sys
 import tempfile
@@ -36,32 +39,34 @@ def compare(final_names, baseline_names):
 
 
 def self_test():
-    """Prove subset accepts losses and rejects additions."""
+    """Prove the exit rule and the subset rule. Returns (cases, failed)."""
     from subprocess import run as _run
 
     cases = [
-        ("new name rejected", ["a", "b", "d"], ["a", "b", "c"], 1, []),
-        ("missing name accepted", ["a"], ["a", "b"], 0, []),
-        ("empty final accepted", [], ["a", "b"], 0, []),
-        ("non-subset rejected", ["a", "z"], ["a", "b"], 1, []),
-        ("nonzero exit with empty final rejected", [], ["a", "b"], 1, ["--exit", "1"]),
-        ("nonzero exit with subset names accepted", ["a"], ["a", "b"], 0, ["--exit", "1"]),
+        ("exit required", ["a"], ["a", "b"], None, 2, "exit_required"),
+        ("zero exit subset accepted", ["a"], ["a", "b"], "0", 0, "new_names=0"),
+        ("zero exit new name rejected", ["a", "d"], ["a", "b"], "0", 1, "new_name=d"),
+        ("zero exit empty final accepted", [], ["a", "b"], "0", 0, "final_names=0"),
+        ("nonzero exit with empty final rejected", [], ["a", "b"], "1", 1, "empty_failure_list=1"),
+        ("nonzero exit with subset names accepted", ["a"], ["a", "b"], "1", 0, "new_names=0"),
+        ("nonzero exit with new name rejected", ["a", "z"], ["a", "b"], "1", 1, "new_name=z"),
     ]
     failed = 0
-    for label, final, baseline, want_code, extra in cases:
+    for label, final, baseline, code, want_code, want_text in cases:
         tmp = Path(tempfile.mkdtemp(prefix="subset-"))
         final_path = tmp / "final.txt"
         baseline_path = tmp / "baseline.txt"
         final_path.write_text("\n".join(final) + ("\n" if final else ""), encoding="utf-8")
         baseline_path.write_text("\n".join(baseline) + ("\n" if baseline else ""), encoding="utf-8")
-        proc = _run(
-            [sys.executable, __file__, str(final_path), str(baseline_path)] + extra,
-            capture_output=True, text=True,
-        )
-        ok = proc.returncode == want_code
+        argv = [sys.executable, __file__, str(final_path), str(baseline_path)]
+        if code is not None:
+            argv += ["--exit", code]
+        proc = _run(argv, capture_output=True, text=True)
+        ok = proc.returncode == want_code and want_text in proc.stdout
         print("selftest_subset_%s=%s" % (label.replace(" ", "_"), "pass" if ok else "FAIL"))
         if not ok:
             failed += 1
+            print("selftest_subset_detail=%s rc=%d out=%s" % (label, proc.returncode, proc.stdout.strip()))
     return len(cases), failed
 
 
@@ -82,13 +87,16 @@ def main(argv):
             try:
                 exit_code = int(argv[1:][i + 1])
             except (ValueError, IndexError):
-                print("subset_usage_error=1 expected=<final> <baseline> [--exit <code>]")
+                print("subset_usage_error=1 expected=<final> <baseline> --exit <code>")
                 return 2
             skip_next = True
             continue
         rest.append(arg)
+    if exit_code is None:
+        print("subset_usage_error=1 detail=exit_required expected=<final> <baseline> --exit <code>")
+        return 2
     if len(rest) < 2:
-        print("subset_usage_error=1 expected=<final> <baseline> [--exit <code>]")
+        print("subset_usage_error=1 expected=<final> <baseline> --exit <code>")
         return 2
     final_path, baseline_path = Path(rest[0]), Path(rest[1])
     for path in (final_path, baseline_path):
@@ -98,12 +106,11 @@ def main(argv):
     final_names = read_names(final_path)
     baseline_names = read_names(baseline_path)
     new_names, missing_names = compare(final_names, baseline_names)
-    extra = " exit_code=%d" % exit_code if exit_code is not None else ""
     print(
-        "baseline_names=%d final_names=%d new_names=%d missing_names=%d%s"
-        % (len(set(baseline_names)), len(set(final_names)), len(new_names), len(missing_names), extra)
+        "baseline_names=%d final_names=%d new_names=%d missing_names=%d exit_code=%d"
+        % (len(set(baseline_names)), len(set(final_names)), len(new_names), len(missing_names), exit_code)
     )
-    if exit_code is not None and exit_code != 0 and not final_names:
+    if exit_code != 0 and not final_names:
         print("empty_failure_list=1 exit_code=%d" % exit_code)
         return 1
     for name in new_names:

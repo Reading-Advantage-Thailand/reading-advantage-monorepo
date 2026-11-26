@@ -12,8 +12,12 @@
 # docker, pnpm, curl, CI=true) carries the full prefix
 # measure/tracks/reading_standard_base_20261126/. Tokens with
 # <placeholders> or *globs* are patterns, not runnable paths.
-# Prose lines (test-first notes, evidence) may use short names.
-# Rule 2: the plan keeps the P1.4 install task and deferred P1.9.
+# A token counts only when it starts at the line start or after
+# whitespace or a quote, backtick, paren, or bracket: a longer
+# string such as wrong/measure/tracks/... fails. Prose lines
+# (test-first notes, evidence) may use short names.
+# Rule 2: the plan keeps real task headings, the P1.4 install
+# task, and deferred P1.9, and holds at least one checked path.
 # Usage: bash checks/plan-path-check.sh [plan.md]
 set -uo pipefail
 
@@ -43,17 +47,35 @@ N=0
 while IFS= read -r line; do
   N=$((N + 1))
   if [[ "$line" =~ $CMD_RE ]] || [[ "$line" == *"&&"* ]] || [[ "$line" == *"> "* ]]; then
-    while IFS= read -r token; do
+    while IFS= read -r hit; do
+      off="${hit%%:*}"
+      token="${hit#*:}"
       case "$token" in
         *[\<\*]*) continue ;;
       esac
-      case "$token" in
-        "$TRACK_PREFIX"/checks/*|"$TRACK_PREFIX"/gates/*) CHECKED=$((CHECKED + 1)) ;;
-        *) fail "line=$N token=$token" ;;
-      esac
-    done < <(grep -o -E "$TOKEN_RE" <<<"$line" || true)
+      if [[ "$token" != "$TRACK_PREFIX"/checks/* && "$token" != "$TRACK_PREFIX"/gates/* ]]; then
+        fail "line=$N token=$token"
+        continue
+      fi
+      CHECKED=$((CHECKED + 1))
+      if [ "$off" -gt 0 ]; then
+        prev="${line:$((off - 1)):1}"
+        case "$prev" in
+          [[:space:]]|\"|\'|\`|\(|\[) ;;
+          *) fail "line=$N wrong_prefix_token=$token" ;;
+        esac
+      fi
+    done < <(grep -o -b -E "$TOKEN_RE" <<<"$line" || true)
   fi
 done < "$PLAN"
+
+HEADINGS=$(grep -Ec '^[[:space:]]*- \[[ x~b]\] Task:' "$PLAN" || true)
+if [ "$HEADINGS" -eq 0 ]; then
+  fail "no_task_headings=1"
+fi
+if [ "$CHECKED" -eq 0 ]; then
+  fail "no_checked_paths=1"
+fi
 
 if ! grep -Eq 'P1\.4.*Install|Install.*P1\.4' "$PLAN"; then
   fail "missing_anchor=P1.4-install-task"

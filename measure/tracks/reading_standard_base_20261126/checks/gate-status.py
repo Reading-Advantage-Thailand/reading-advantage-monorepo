@@ -27,7 +27,7 @@ INFRA_CODES = {2, 64, 65, 70, 75, 76, 77, 78, 124, 201}
 WRAPPER_RE = re.compile(r"job ended exit (\d+)")
 OOM_RE = re.compile(r"(?i)(out of memory|javascript heap|oom-kill|oom kill)")
 HANG_RE = re.compile(r"(?i)(hang-kill|hang kill|deadline exceeded)")
-LINT_ERROR_LINE_RE = re.compile(r"^\s*\d+:\d+\s+error\s+\S+")
+LINT_ERROR_LINE_RE = re.compile(r"^\s*\d+:\d+\s+error\s+\S+", re.M)
 LINT_SUMMARY_RE = re.compile(r"✖\s+(\d+)\s+problems?\s+\((\d+)\s+errors?,")
 BUILD_FATAL_RE = re.compile(r"(?m)^(Failed to compile|> Build error occurred|Error\s+)")
 
@@ -161,6 +161,17 @@ def self_test():
         "build fatal finished",
         triple("✓ Compiled successfully in 26.2s\n> Build error occurred\nError [Fatal]: bad.\n",
                1, build_wrap, "build"),
+        0, "FINISHED",
+    ))
+    cases.append((
+        "passed summary with exit 1 stays finished",
+        triple("Test Suites: 5 passed, 5 total\nTests:       5 passed, 5 total\n",
+               1, "job ended exit 1\n"),
+        0, "FINISHED",
+    ))
+    cases.append((
+        "lint diagnostic without summary finished",
+        triple("/repo/a.ts\n  3:5  error  Bad  no-bad\n", 1, lint_wrap, "lint"),
         0, "FINISHED",
     ))
     failed = 0

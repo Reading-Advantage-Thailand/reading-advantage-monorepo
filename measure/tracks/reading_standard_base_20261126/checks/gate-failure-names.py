@@ -7,10 +7,12 @@ script prints one name per line and exits 0. An empty log prints
 no names, which is a valid baseline. An unknown gate kind is a
 setup failure and exits 2.
 
-Jest keeps every suite identity: each `FAIL <path>` line is one
-name, and each `✕` or `›` case line is one name. The generic
+Jest keeps every failed case with its suite: each `FAIL <path>`
+line is a suite-level name, and each `✕` or `›` case line becomes
+`<suite> :: <case>` under the most recent suite. The generic
 `Test suite failed to run` line and `Console` noise are not
-names. ESLint names carry the scoped rule and the location.
+names. A case with no suite above it keeps its bare name.
+ESLint names carry the scoped rule and the location.
 Next build names keep fatal lines after compilation.
 """
 import re
@@ -18,7 +20,7 @@ import sys
 from pathlib import Path
 
 JEST_SUITE_RE = re.compile(r"^FAIL\s+(\S+)\s*$")
-JEST_FAIL_RE = re.compile(r"^\s*[✕●]\s+(.+?)\s*$")
+JEST_CASE_RE = re.compile(r"^\s*[✕●]\s+(.+?)\s*$")
 JEST_GENERIC = {"Test suite failed to run", "Console"}
 TSC_RE = re.compile(r"^(.+?\(\d+,\d+\)):\s*error\s*(TS\d+):")
 ESLINT_FILE_RE = re.compile(r"^[^\s].*\.(ts|tsx|js|jsx|mjs|cjs)$")
@@ -46,17 +48,19 @@ def extract(kind, text):
     """Return the ordered unique failure names for the kind."""
     names = []
     if kind == "test":
+        suite = None
         for line in text.splitlines():
-            suite = JEST_SUITE_RE.match(line)
-            if suite:
-                names.append(suite.group(1))
+            suite_match = JEST_SUITE_RE.match(line)
+            if suite_match:
+                suite = suite_match.group(1)
+                names.append(suite)
                 continue
-            match = JEST_FAIL_RE.match(line)
+            match = JEST_CASE_RE.match(line)
             if match:
                 name = match.group(1)
                 if name in JEST_GENERIC or name.startswith("Console "):
                     continue
-                names.append(name)
+                names.append("%s :: %s" % (suite, name) if suite else name)
     elif kind == "check-types":
         for line in text.splitlines():
             match = TSC_RE.match(line)
@@ -98,13 +102,19 @@ def self_test():
     cases = [
         ("jest", "sample-test.log",
          "FAIL src/a.test.ts\n● Suite › case one\n✕ Suite › case one\nTests: 1 failed\n",
-         ["src/a.test.ts", "Suite › case one"]),
+         ["src/a.test.ts", "src/a.test.ts :: Suite › case one"]),
         ("jest-two-suites", "sample-test.log",
          "FAIL src/a.test.ts\n  ● Test suite failed to run\nFAIL src/b.test.ts\n  ● Test suite failed to run\nTests: 2 failed\n",
          ["src/a.test.ts", "src/b.test.ts"]),
         ("jest-console-excluded", "sample-test.log",
          "FAIL src/a.test.ts\n  ● Console\n    console.warn\n      message\n  ● Test suite failed to run\n",
          ["src/a.test.ts"]),
+        ("jest-setup-failure", "sample-test.log",
+         "FAIL src/c.test.ts\n  ● Test suite failed to run\n\n    Cannot find module 'x' from 'src/c.test.ts'\n",
+         ["src/c.test.ts"]),
+        ("jest-no-suite-fallback", "sample-test.log",
+         "● Suite › case one\nTests: 1 failed\n",
+         ["Suite › case one"]),
         ("tsc", "baseline-check-types.log",
          "src/a.ts(3,5): error TS2322: Type bad.\nFound 1 error.\n",
          ["TS2322 src/a.ts(3,5)"]),
@@ -130,7 +140,30 @@ def self_test():
         if not ok:
             failed += 1
             print("selftest_gate_names_detail=%s got=%s want=%s" % (label, got, want))
-    return len(cases), failed
+    swapped_cases, swapped_failed = self_test_swapped()
+    return len(cases) + swapped_cases, failed + swapped_failed
+
+
+def self_test_swapped():
+    """Prove a case swap between suites changes the name set.
+
+    Reads the swapped fixtures and asserts each set holds a name
+    the other lacks, so the subset comparison fails both ways.
+    Returns (cases, failed).
+    """
+    fixture_dir = Path(__file__).resolve().parent / "fixtures" / "gates"
+    names_a = extract("test", (fixture_dir / "test-swapped-a.log").read_text(encoding="utf-8"))
+    names_b = extract("test", (fixture_dir / "test-swapped-b.log").read_text(encoding="utf-8"))
+    only_a = sorted(set(names_a) - set(names_b))
+    only_b = sorted(set(names_b) - set(names_a))
+    ok = bool(only_a) and bool(only_b)
+    print("selftest_gate_names_swapped-subset-fails=%s" % ("pass" if ok else "FAIL"))
+    if not ok:
+        print("selftest_gate_names_detail=swap a=%s b=%s" % (names_a, names_b))
+        return 1, 1
+    print("selftest_gate_names_only-a=%s" % only_a[0])
+    print("selftest_gate_names_only-b=%s" % only_b[0])
+    return 1, 0
 
 
 def main(argv):
