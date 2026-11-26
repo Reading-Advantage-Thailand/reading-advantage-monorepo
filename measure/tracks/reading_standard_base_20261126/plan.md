@@ -183,6 +183,12 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 - Breakage proof: the 4909bf7a2 scripts pass the new negatives (old dataset_eval reports 0 fails on misaligned, generic-summary, sports-duplicate, remapped-genre and same-across-genres fixtures; old counts_compare accepts empty counts; old build-config exits 0 on the wrong-context fixture; old evidence check exits 0 on the current files); the new checks reject them.
 - Live proof is left to Green: no isolated database exists in this worktree and the current seed cannot satisfy the new content assertions.
 
+## Remediation round 3 (Red, gap-closing): review A F1, F4, F6
+
+- Red evidence (mid-red HEAD): Jest `seed-content-contract` exits 1 with 3 failed of 5 (Travel first-MCQ duplicate 3 vs 4 distinct, 20 vs 25 distinct passages/summaries, real dataset_eval exit 3 vs 0). Jest `reader-empty-states` exits 1 with 11 failed of 13 (stored empty-array blank panel, audio Loading stuck with no unavailable label, sentences non-array format). `seed-acceptance.sh --self-test` exits 0 with 28 of 28 after the SA/LA projection fix (new SQL column case initially failed 27/1 on 8 wrong q.options/q.correct_answer refs). Full live `seed-acceptance.sh` exits 1 with seed_fail=2 on summary_specific, first_mcq_single, cross_genre (25 rows, 168-171 words, Thai 25/25 aligned, summaries 20/25, first-MCQ single 24/25); no SQL or setup error.
+- Breakage proof: the 266a42bac script lacks sql_projection_check, reached_seeds and live_rc guards (grep 0 vs 11); its self-test exits 0 on the wrong SA/LA columns while the new check reports 8 column fails; old dataset_eval reports 0 fails on the misaligned, generic-summary, sports-duplicate, remapped-genre and same-across-genres fixtures.
+- Live proof runs here: isolated DB reading-review-pg holds reading_advantage_demo_review; image reading-standard-base-review:local id 1ac5ec7975f3; the live check reaches the product assertions and stops before the seed reruns.
+
 ## Phase P3: Server-owned XP
 
 Red/Green grouping: Red inventories the trust surface from `surface.tsv` and writes one authority test per family. Green derives XP on the server. An independent reviewer checks the diff.
