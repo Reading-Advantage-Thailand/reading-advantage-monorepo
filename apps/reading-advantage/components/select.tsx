@@ -176,7 +176,7 @@ export default function Select({ user }: Props) {
                       onClick={() => handleButtonClick(type)}
                       disabled={loading}
                     >
-                      {tf(type)}
+                      {tf(type, { defaultValue: type })}
                     </Button>
                   );
                 })}
