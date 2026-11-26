@@ -14,6 +14,7 @@ import { Badge } from "../ui/badge";
 import Image from "next/image";
 import CollapsibleNotice from "./lesson-collapsible-notice";
 import { ArticleSummary } from "../article-summary";
+import { resolveDemoCoverUrl } from "@/lib/demo-media";
 import { useEffect } from "react";
 
 interface Props {
@@ -58,7 +59,7 @@ export default function LessonIntroduction({
         <div className="flex justify-center h-[350px] overflow-hidden">
           {article.image_description ? (
             <Image
-              src={`https://storage.googleapis.com/artifacts.reading-advantage.appspot.com/images/${articleId}.png`}
+              src={resolveDemoCoverUrl(article)}
               alt={article.image_description}
               width={840}
               height={250}

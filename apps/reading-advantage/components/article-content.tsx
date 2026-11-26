@@ -3,6 +3,7 @@ import {
   getGcsTtsAudioUrl,
   getGcsWordAudioUrl,
 } from "@/lib/gcs-url";
+import { resolveDemoMediaUrl } from "@/lib/demo-media";
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { Article } from "./models/article-model";
 import { cn, splitTextIntoSentences } from "@/lib/utils";
@@ -93,7 +94,7 @@ export default function ArticleContent({
 
             // Generate the correct audio URL with cache busting
             const audioUrl = timepoint.file
-              ? getGcsTtsAudioUrl(timepoint.file, cacheKey)
+              ? resolveDemoMediaUrl(timepoint.file, cacheKey)
               : getGcsTtsAudioUrl(`${article.id}.mp3`, cacheKey);
 
             // Use timepoint.sentences if available (new format), otherwise use split sentences (old format)
