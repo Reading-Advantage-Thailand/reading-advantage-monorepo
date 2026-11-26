@@ -200,13 +200,13 @@ export async function getMCQuestions(
       );
     }
 
-    let questions = (await db
+    const loadedQuestions = await db
       .select()
       .from(multipleChoiceQuestions)
-      .where(eq(multipleChoiceQuestions.articleId, article_id))) as
-      | any[]
-      | undefined;
-    if (!Array.isArray(questions)) questions = [];
+      .where(eq(multipleChoiceQuestions.articleId, article_id));
+    let questions: typeof loadedQuestions = Array.isArray(loadedQuestions)
+      ? loadedQuestions
+      : [];
 
     if (questions.length === 0) {
       const [article] = await db
@@ -548,13 +548,13 @@ export async function getSAQuestion(
       );
     }
 
-    let questions = (await db
+    const loadedQuestions = await db
       .select()
       .from(shortAnswerQuestions)
-      .where(eq(shortAnswerQuestions.articleId, article_id))) as
-      | any[]
-      | undefined;
-    if (!Array.isArray(questions)) questions = [];
+      .where(eq(shortAnswerQuestions.articleId, article_id));
+    let questions: typeof loadedQuestions = Array.isArray(loadedQuestions)
+      ? loadedQuestions
+      : [];
 
     if (questions.length === 0) {
       const [article] = await db
@@ -788,13 +788,13 @@ export async function getLAQuestion(
       );
     }
 
-    let questions = (await db
+    const loadedQuestions = await db
       .select()
       .from(longAnswerQuestions)
-      .where(eq(longAnswerQuestions.articleId, article_id))) as
-      | any[]
-      | undefined;
-    if (!Array.isArray(questions)) questions = [];
+      .where(eq(longAnswerQuestions.articleId, article_id));
+    let questions: typeof loadedQuestions = Array.isArray(loadedQuestions)
+      ? loadedQuestions
+      : [];
 
     if (questions.length === 0) {
       const [article] = await db

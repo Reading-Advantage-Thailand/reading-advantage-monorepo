@@ -400,6 +400,15 @@ export async function postActivityLog(
         .where(eq(articles.id, data.articleId))
         .limit(1);
 
+      // A pattern-valid id is not proof of stored content. Refuse credit for
+      // an article that is not in the database before any XP is awarded.
+      if (!article) {
+        return NextResponse.json(
+          { message: "Unknown activity target" },
+          { status: 400 },
+        );
+      }
+
       if (article) {
         articleMetadata = {
           type: article.type,
