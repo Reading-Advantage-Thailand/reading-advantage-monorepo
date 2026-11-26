@@ -1,6 +1,5 @@
 import { ReactNode } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
-import { IntlErrorCode } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 
 type LocaleProviderProps = {
@@ -25,7 +24,7 @@ export async function LocaleProvider({ locale, children }: LocaleProviderProps) 
               // back to its raw value without an error in the browser.
               const key = (error as { key?: string }).key ?? "";
               if (
-                error.code === IntlErrorCode.MISSING_MESSAGE &&
+                (error.code as string) === "MISSING_MESSAGE" &&
                 key.startsWith("selectType.types.")
               ) {
                 return;
