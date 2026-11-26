@@ -1,0 +1,15 @@
+{
+  "track_id": "reading_standard_base_20261126",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-11-26T00:00:00Z",
+  "updated_at": "2026-11-26T00:00:00Z",
+  "program": "Reading Advantage",
+  "app": "apps/reading-advantage",
+  "phase": 1,
+  "source_plan": "/home/daniebo/Desktop/handoff/2026-11-26-reading-app-upgrade-plan.md",
+  "description": "Phase 1 of the approved Reading app upgrade: a working review build, safe server-owned XP, green gates, a surface list, and the recorded phase decisions.",
+  "estimated_tasks": 27,
+  "actual_tasks": null,
+  "deviation_notes": ""
+}

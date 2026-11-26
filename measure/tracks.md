@@ -44,6 +44,11 @@ This file tracks all major tracks for the project.
 
 ## Active Tracks (created 2026-09-19)
 
+- [ ] **Track: Reading Standard Base (Phase 1 of the Reading app upgrade)** — *created 2026-11-26*
+  *Link: [./tracks/reading_standard_base_20261126/](./tracks/reading_standard_base_20261126/)*
+  *Status: new, opened 2026-11-26 after Daniel approved all eight phases; P1 next (surface list, decisions, check baseline) | Owner: Monorepo orchestrator | Reading lane (D14). The two open reading QA lesson tracks close inside this track. Review deploy and browser check stay `deferred:pm`; no push, no gcloud, no production change.*
+  *Note: Source: `/home/daniebo/Desktop/handoff/2026-11-26-reading-app-upgrade-plan.md`, Phase 1. Scope: review build config, QA closeouts, server-owned XP, proxy.ts, gate baseline, surface list, D1 to D16.*
+
 - [~] **Track: www daily blog posts of PR** — *created 2026-11-15*
   *Link: [./tracks/www_daily_blog_posts_20261115/](./tracks/www_daily_blog_posts_20261115/)*
   *Status: active, light lane; post 2026-11-15 (`a-five-year-old-reads-by-herself`) live; one task per post; the track stays open for later daily posts | Owner: Monorepo orchestrator | PM task A-61 follow-up*
