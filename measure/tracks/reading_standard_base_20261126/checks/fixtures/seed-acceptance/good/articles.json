@@ -1,0 +1,51 @@
+[
+  {
+    "id": "demo-1",
+    "passage": "The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning.",
+    "summary": "Children play beside the river every morning.",
+    "image_description": "Children beside a river at sunrise.",
+    "translatedPassage": { "en": ["The river runs."], "th": ["แม่น้ำไหลผ่านหุบเขา"] },
+    "translatedSummary": { "en": "Children play.", "th": "เด็กๆ เล่น" },
+    "questions": {
+      "mcq": [{ "id": "m1" }, { "id": "m2" }, { "id": "m3" }, { "id": "m4" }],
+      "sa": [{ "id": "s1" }, { "id": "s2" }],
+      "la": [{ "id": "l1" }]
+    },
+    "words": [
+      { "vocabulary": "river", "definition": { "en": "a stream", "th": "แม่น้ำ" } },
+      { "vocabulary": "valley", "definition": { "en": "low land", "th": "หุบเขา" } }
+    ]
+  },
+  {
+    "id": "demo-2",
+    "passage": "The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning.",
+    "summary": "The valley is calm and bright.",
+    "image_description": "A calm valley at noon.",
+    "translatedPassage": { "en": ["Children play."], "th": ["เด็กๆ เล่น"] },
+    "translatedSummary": { "en": "Calm valley.", "th": "หุบเขาสงบ" },
+    "questions": {
+      "mcq": [{ "id": "m1" }, { "id": "m2" }, { "id": "m3" }],
+      "sa": [{ "id": "s1" }, { "id": "s2" }],
+      "la": [{ "id": "l1" }]
+    },
+    "words": [
+      { "vocabulary": "morning", "definition": { "en": "early day", "th": "ตอนเช้า" } }
+    ]
+  },
+  {
+    "id": "demo-3",
+    "passage": "The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning. The river runs through the valley while children play beside it every morning.",
+    "summary": "Morning games by the water.",
+    "image_description": "Games by the water.",
+    "translatedPassage": { "en": ["Morning games."], "th": ["เกมยามเช้า"] },
+    "translatedSummary": { "en": "Water games.", "th": "เกมริมน้ำ" },
+    "questions": {
+      "mcq": [{ "id": "m1" }, { "id": "m2" }, { "id": "m3" }, { "id": "m4" }, { "id": "m5" }],
+      "sa": [{ "id": "s1" }, { "id": "s2" }],
+      "la": [{ "id": "l1" }]
+    },
+    "words": [
+      { "vocabulary": "play", "definition": { "en": "to have fun", "th": "เล่น" } }
+    ]
+  }
+]
