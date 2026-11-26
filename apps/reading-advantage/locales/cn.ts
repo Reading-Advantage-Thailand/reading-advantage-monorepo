@@ -2213,6 +2213,10 @@ export default {
     },
   },
   components: {
+    articleContent: {
+      "audio unavailable": "暂无音频",
+      translationUnavailable: "无法翻译",
+    },
     questions: {
       unavailable: "Question unavailable",
     },
