@@ -3,10 +3,10 @@
 Signed-in probe of `ACTIVITYLOG_PAYLOADS` from
 `apps/reading-advantage/__tests__/qa-lesson-page/activitylog-payload.test.ts`
 against review image `reading-standard-base-review:local` (build
-`503b397acfa2`), loopback 31879, isolated DB `reading_advantage_demo_review`.
+`30f7e0893185`), loopback 31879, isolated DB `reading_advantage_demo_review`.
 `POST /api/auth/login` for `demo-student-b1` / `demo123` returned 200 and
 supplied the cookie jar. Known targets use the seeded article UUID
-`7a6ba408-ffe5-4ef4-af83-965c199261a7`, not the synthetic `article-1`.
+`0328fbe5-bdc6-48b2-a3da-b8005621d2f9`, not the synthetic `article-1`.
 Transcript: `measure/tracks/reading_standard_base_20261126/live-evidence.log`.
 
 | Payload | Body | Status |
