@@ -70,6 +70,12 @@ EOF
   else
     fail "body.totalScore listed must pass"
   fi
+  mkdir -p "$tmp/empty"
+  if bash "$0" "$tmp/empty" "$tmp/xp-surface.md" >/dev/null 2>&1; then
+    fail "empty controller scope must fail"
+  else
+    pass "empty controller scope fails"
+  fi
   echo "selftest_cases=$cases selftest_failed=$failed"
   [ "$failed" -eq 0 ]
 }
@@ -96,6 +102,16 @@ if [ -d "$CTRL_ARG" ]; then
   files=( "$CTRL_ARG"/*-controller.ts )
 else
   files=( "$CTRL_ARG" )
+fi
+
+# An empty scope proves nothing: fail instead of passing vacuously.
+matched=0
+for f in "${files[@]}"; do
+  [ -f "$f" ] && matched=$((matched+1))
+done
+if [ "$matched" -eq 0 ]; then
+  echo "controllers_checked=0 client_reads_checked=0 allowed_listed=0 violations=0 client_contract_empty_scope=1"
+  exit 1
 fi
 
 for f in "${files[@]}"; do

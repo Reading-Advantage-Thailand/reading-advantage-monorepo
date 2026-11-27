@@ -36,6 +36,20 @@ EXTRA_CONTROLLERS = [
 ]
 ALLOWED = set(GAME_CONTROLLERS + EXTRA_CONTROLLERS)
 
+# Route files that record XP call one of these server entry points.
+AWARD_ENTRY_RE = re.compile(
+    r"recordGameCompletion|recordHostProofGameCompletion|"
+    r"completeLegacyGame|awardXpOnce|recordFlashcardAward"
+)
+
+# Retained XP-mutation routes (Phase P3 remediation round 1). The review
+# found the inventory counted controller files only; these two routes call
+# the domain record functions directly and need named tests too.
+ROUTE_FILES = [
+    "apps/reading-advantage/app/api/v1/apk/complete/route.ts",
+    "apps/reading-advantage/app/api/host-proof/games/completions/route.ts",
+]
+
 
 def read_surface_rows(surface_path):
     rows = []
@@ -97,16 +111,52 @@ def parse_xp_surface(xp_path=XP_SURFACE):
     return rows
 
 
+def expected_routes(surface_path=SURFACE):
+    """Retained XP-mutation route.ts files from the surface list.
+
+    A retained surface row ending in route.ts counts when its file calls one
+    of the server award entry points. Both known routes stay in ROUTE_FILES
+    so a silent deletion from the surface list cannot drop them.
+    """
+    rows = read_surface_rows(str(surface_path))
+    found = []
+    for r in rows:
+        path = (r.get("# path") or r.get("path") or "").strip()
+        if not path.endswith("/route.ts"):
+            continue
+        if not decision_retained(r.get("decision", "")):
+            continue
+        text = ""
+        try:
+            text = Path(path).read_text(errors="replace")
+        except OSError:
+            pass
+        if AWARD_ENTRY_RE.search(text):
+            found.append(path)
+    for route in ROUTE_FILES:
+        if route not in found:
+            found.append(route)
+    return found
+
+
 def check(surface_path=SURFACE, xp_path=XP_SURFACE, test_dir=TEST_DIR):
     expected = expected_endpoints(surface_path)
+    routes = expected_routes(surface_path)
     if not Path(xp_path).exists():
         print(f"xp_coverage_missing_surface=1 expected_endpoints={len(expected)} mapped=0")
         return 1
     mapped = parse_xp_surface(xp_path)
+    if len(mapped) == 0:
+        print(f"xp_coverage_empty_scope=1 expected_endpoints={len(expected)} mapped=0")
+        return 1
     paths = [m["path"] for m in mapped]
+    route_paths = [m["path"] for m in mapped if m["path"].endswith("/route.ts")]
+    controller_paths = [p for p in paths if not p.endswith("/route.ts")]
     duplicates = len(paths) - len(set(paths))
     missing = [e for e in expected if e not in paths]
-    extra = [p for p in paths if p not in expected]
+    missing_routes = [e for e in routes if e not in paths]
+    extra = [p for p in controller_paths if p not in expected]
+    extra_routes = [p for p in route_paths if p not in routes]
     no_test = [m for m in mapped if not m["test_file"] or not m["test_name"]]
     absent_test = []
     for m in mapped:
@@ -131,12 +181,28 @@ def check(surface_path=SURFACE, xp_path=XP_SURFACE, test_dir=TEST_DIR):
         print("missing=" + ",".join(missing[:5]))
     if extra:
         print("extra=" + ",".join(extra[:5]))
+    print(
+        f"expected_endpoints={len(expected)} mapped={len(mapped)} "
+        f"duplicates={duplicates} missing={len(missing)} extra={len(extra)} "
+        f"missing_routes={len(missing_routes)} extra_routes={len(extra_routes)} "
+        f"no_test={len(no_test)} absent_test={len(absent_test)}"
+    )
+    if missing:
+        print("missing=" + ",".join(missing[:5]))
+    if missing_routes:
+        print("missing_routes=" + ",".join(missing_routes[:5]))
+    if extra:
+        print("extra=" + ",".join(extra[:5]))
+    if extra_routes:
+        print("extra_routes=" + ",".join(extra_routes[:5]))
     if absent_test:
         print("absent_test=" + ",".join(absent_test[:5]))
     failed = (
         duplicates > 0
         or len(missing) > 0
+        or len(missing_routes) > 0
         or len(extra) > 0
+        or len(extra_routes) > 0
         or len(no_test) > 0
         or len(absent_test) > 0
     )
@@ -183,13 +249,37 @@ def self_test():
         tfile.write_text("test('rpg awards server XP', () => {});")
         tfile2 = tdir / "user.test.ts"
         tfile2.write_text("test('activity log unknown target 400', () => {});")
+        tfile3 = tdir / "routes.test.ts"
+        tfile3.write_text(
+            "test('the APK completion route enforces the 5-in-15 credit window', () => {});\n"
+            "test('the host-proof completion route enforces the 5-in-15 credit window', () => {});\n"
+        )
         good_xp.write_text(
             "| path | controller | browser field | test file | test name |\n"
             "| --- | --- | --- | --- | --- |\n"
             f"| apps/reading-advantage/server/controllers/rpg-battle-controller.ts | rpg-battle-controller.ts | score | {tfile} | rpg awards server XP |\n"
             f"| apps/reading-advantage/server/controllers/user-controller.ts | user-controller.ts | activityType | {tfile2} | activity log unknown target 400 |\n"
+            f"| apps/reading-advantage/app/api/v1/apk/complete/route.ts | route.ts | game completion payload | {tfile3} | the APK completion route enforces the 5-in-15 credit window |\n"
+            f"| apps/reading-advantage/app/api/host-proof/games/completions/route.ts | route.ts | host-proof completion payload | {tfile3} | the host-proof completion route enforces the 5-in-15 credit window |\n"
         )
         report("good_fixture_passes", check(surf, good_xp, tdir) == 0)
+        noroute_xp = tmp / "noroute.md"
+        noroute_xp.write_text(
+            "| path | controller | browser field | test file | test name |\n"
+            "| --- | --- | --- | --- | --- |\n"
+            f"| apps/reading-advantage/server/controllers/rpg-battle-controller.ts | rpg-battle-controller.ts | score | {tfile} | rpg awards server XP |\n"
+            f"| apps/reading-advantage/server/controllers/user-controller.ts | user-controller.ts | activityType | {tfile2} | activity log unknown target 400 |\n"
+            f"| apps/reading-advantage/app/api/v1/apk/complete/route.ts | route.ts | game completion payload | {tfile3} | the APK completion route enforces the 5-in-15 credit window |\n"
+        )
+        report("unmapped_route_rejected", check(surf, noroute_xp, tdir) == 1)
+        empty_surf = tmp / "empty.tsv"
+        empty_surf.write_text("# path\tdecision\treason\n")
+        empty_xp = tmp / "empty.md"
+        empty_xp.write_text(
+            "| path | controller | browser field | test file | test name |\n"
+            "| --- | --- | --- | --- | --- |\n"
+        )
+        report("empty_scope_rejected", check(empty_surf, empty_xp, tdir) == 1)
         dup_xp = tmp / "dup.md"
         dup_xp.write_text(
             "| path | controller | browser field | test file | test name |\n"

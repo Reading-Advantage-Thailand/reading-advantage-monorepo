@@ -21,10 +21,19 @@ jest.mock("@/lib/session", () => ({
 }));
 
 const mockRecordGameCompletion = jest.fn();
+const mockRecordHostProofGameCompletion = jest.fn();
 jest.mock("@reading-advantage/domain/games", () => {
   const actual = jest.requireActual("@reading-advantage/domain/games");
-  return { ...actual, recordGameCompletion: (...args: unknown[]) => mockRecordGameCompletion(...args) };
+  return {
+    ...actual,
+    recordGameCompletion: (...args: unknown[]) => mockRecordGameCompletion(...args),
+    recordHostProofGameCompletion: (...args: unknown[]) => mockRecordHostProofGameCompletion(...args),
+  };
 });
+
+jest.mock("@/lib/host-proof-config", () => ({
+  isHostProofEnabled: () => true,
+}));
 
 jest.mock("@reading-advantage/domain", () => {
   const actual = jest.requireActual("@reading-advantage/domain");
@@ -32,6 +41,7 @@ jest.mock("@reading-advantage/domain", () => {
 });
 
 import { POST as apkComplete } from "@/app/api/v1/apk/complete/route";
+import { POST as hostProofComplete } from "@/app/api/host-proof/games/completions/route";
 import {
   answerMCQuestion,
   answerSAQuestion,
@@ -99,6 +109,12 @@ beforeEach(() => {
   resetStatefulDb();
   resetRateBuckets();
   mockRecordGameCompletion.mockResolvedValue({
+    xpEarned: 5,
+    activityId: "game:magic-defense:key",
+    duplicate: false,
+    status: 200,
+  });
+  mockRecordHostProofGameCompletion.mockResolvedValue({
     xpEarned: 5,
     activityId: "game:magic-defense:key",
     duplicate: false,
@@ -185,6 +201,21 @@ describe("C4 retained credit window", () => {
     expect(last!.status).toBe(429);
     expect(last!.headers.get("Retry-After")).not.toBeNull();
     expect(userXp(userId)).toBe(10);
+  });
+
+  test("the host-proof completion route enforces the 5-in-15 credit window", async () => {
+    const userId = "u-c4-hostproof";
+    seedUser(userId);
+    mockGetCurrentUser.mockResolvedValue(sessionUser(userId));
+    let last: Response | undefined;
+    for (let i = 0; i < 6; i += 1) {
+      last = await hostProofComplete(
+        apkReq(gameInput(`123e4567-e89b-42d3-a456-42661417${String(6420 + i).padStart(4, "0")}`)),
+      );
+      if (i < 5) expect(last.status).toBe(200);
+    }
+    expect(mockRecordHostProofGameCompletion).toHaveBeenCalledTimes(5);
+    expect(last!.status).toBe(429);
   });
 });
 
