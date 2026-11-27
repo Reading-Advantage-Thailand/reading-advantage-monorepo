@@ -20,7 +20,17 @@ import { generateMCQuestion } from "../utils/generators/mc-question-generator";
 import { ExtendedNextRequest } from "./auth-controller";
 import { generateSAQuestion } from "../utils/generators/sa-question-generator";
 import { UserXpEarned } from "@/components/models/user-activity-log-model";
-import { LicenseType } from "@/lib/enums";
+import { ActivityType, LicenseType } from "@/lib/enums";
+import { z } from "zod";
+import { xpForActivityType } from "@/server/controllers/user-controller";
+import {
+  awardXpOnce,
+  consumeXpRateLimit,
+  hasForbiddenXpField,
+  invalidXpEvidence,
+} from "@/server/xp-authority";
+
+const ratingSchema = z.object({ rating: z.number().int().min(1).max(5) }).strict();
 
 async function getUserLicenseLevel(userId: string): Promise<LicenseType> {
   try {
@@ -632,7 +642,9 @@ export async function answerSAQuestion(
 ) {
   try {
     const { article_id, question_id } = await ctx.params;
-    const { answer, timeRecorded } = await req.json();
+    const body = await req.json();
+    if (hasForbiddenXpField(body)) return invalidXpEvidence();
+    const { answer, timeRecorded } = body;
     const userId = req.session?.user.id as string;
 
     const [question] = await db
@@ -869,7 +881,9 @@ export async function answerMCQuestion(
 ) {
   try {
     const { article_id, question_id } = await ctx.params;
-    const { selectedAnswer, timeRecorded } = await req.json();
+    const body = await req.json();
+    if (hasForbiddenXpField(body)) return invalidXpEvidence();
+    const { selectedAnswer, timeRecorded } = body;
     const userId = req.session?.user.id as string;
 
     const [question] = await db
@@ -981,7 +995,7 @@ export async function answerMCQuestion(
       correct: isCorrect,
       correctAnswer: question.answer,
       textualEvidence: question.textualEvidence,
-      xpEarned: isCorrect ? 1 : 0,
+      xpEarned: isCorrect ? UserXpEarned.MC_Question : 0,
       userXp: req.session?.user.xp,
     };
 
@@ -1080,7 +1094,9 @@ export async function answerLAQuestion(
 ) {
   try {
     const { article_id, question_id } = await ctx.params;
-    const { answer, feedback, timeRecorded } = await req.json();
+    const body = await req.json();
+    if (hasForbiddenXpField(body)) return invalidXpEvidence();
+    const { answer, feedback, timeRecorded } = body;
     const userId = req.session?.user.id as string;
 
     const [question] = await db
@@ -1276,29 +1292,39 @@ export async function rateArticle(
 ) {
   const { article_id } = await ctx.params;
   try {
-    const { rating } = await req.json();
     const userId = req.session?.user.id as string;
-
+    if (!userId) {
+      return NextResponse.json({ message: "User not authenticated", xpEarned: 0 }, { status: 401 });
+    }
+    const parsed = ratingSchema.safeParse(await req.json());
+    if (!parsed.success) return invalidXpEvidence("Rating must be an integer from 1 to 5");
+    const limited = await consumeXpRateLimit(req, ActivityType.ARTICLE_RATING);
+    if (limited) return limited;
     await db.insert(userActivity).values({
-      userId: userId,
-      activityType: "ARTICLE_RATING",
+      userId,
+      activityType: ActivityType.ARTICLE_RATING,
       targetId: article_id,
       completed: true,
-      details: {
-        rating: rating,
-      },
+      details: { rating: parsed.data.rating },
+    }).onConflictDoUpdate({
+      target: [userActivity.userId, userActivity.activityType, userActivity.targetId],
+      set: { details: { rating: parsed.data.rating }, updatedAt: new Date() },
     });
-
-    return NextResponse.json(
-      { message: "Article rated successfully" },
-      { status: 200 }
-    );
+    const award = await awardXpOnce({
+      req,
+      userId,
+      activityType: ActivityType.ARTICLE_RATING,
+      targetId: article_id,
+      xpEarned: xpForActivityType(ActivityType.ARTICLE_RATING, true),
+    });
+    return NextResponse.json({
+      message: "Article rated successfully",
+      xpEarned: award.xpEarned,
+      duplicate: award.duplicate,
+    }, { status: 200 });
   } catch (error) {
-    console.error(error);
-    return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
-    );
+    console.error("Error rating article:", error);
+    return NextResponse.json({ message: "Internal server error", xpEarned: 0 }, { status: 500 });
   }
 }
 
@@ -1308,91 +1334,53 @@ export async function getLAQuestionXP(
 ) {
   try {
     const { article_id, question_id } = await ctx.params;
-    const { rating } = await req.json();
     const userId = req.session?.user.id as string;
-
-    const [user] = await db
-      .select()
-      .from(users)
-      .where(eq(users.id, userId))
-      .limit(1);
-
-    if (!user) {
-      return NextResponse.json({ message: "User not found" }, { status: 404 });
+    if (!userId) {
+      return NextResponse.json({ message: "User not authenticated", xpEarned: 0 }, { status: 401 });
     }
+    const parsed = ratingSchema.safeParse(await req.json());
+    if (!parsed.success) return invalidXpEvidence("Rating must be an integer from 1 to 5");
+    const limited = await consumeXpRateLimit(req, ActivityType.LA_QUESTION);
+    if (limited) return limited;
 
-    // Find the UserActivity for this LA_QUESTION
-    const [userActivityRow] = await db
-      .select()
-      .from(userActivity)
-      .where(
-        and(
-          eq(userActivity.userId, userId),
-          eq(userActivity.activityType, "LA_QUESTION"),
-          eq(userActivity.targetId, article_id)
-        )
-      )
-      .limit(1);
-
-    if (!userActivityRow) {
-      return NextResponse.json(
-        { message: "User activity not found" },
-        { status: 404 }
-      );
-    }
-
-    const [existingXPLog] = await db
-      .select()
-      .from(xpLogs)
-      .where(
-        and(
-          eq(xpLogs.userId, userId),
-          eq(xpLogs.activityId, userActivityRow.id),
-          eq(xpLogs.activityType, "LA_QUESTION")
-        )
-      )
-      .limit(1);
-
-    if (existingXPLog) {
-      return NextResponse.json(
-        { message: "XP already awarded for this question", xpEarned: 0 },
-        { status: 200 }
-      );
-    }
-
-    const xpEarned = Math.max(1, Math.floor(rating / 2));
-
-    const updatedXp = user.xp + xpEarned;
-    await db
-      .update(users)
-      .set({ xp: updatedXp })
-      .where(eq(users.id, userId));
-
-    await db.insert(xpLogs).values({
-      userId: userId,
-      xpEarned: xpEarned,
-      activityId: userActivityRow.id,
-      activityType: "LA_QUESTION",
-    });
-
-    if (req.session?.user) {
-      req.session.user.xp = updatedXp;
-    }
-
-    return NextResponse.json(
-      {
-        message: "XP awarded successfully",
-        xpEarned: xpEarned,
-        userXp: updatedXp,
+    await db.insert(userActivity).values({
+      userId,
+      activityType: ActivityType.LA_QUESTION,
+      targetId: article_id,
+      completed: true,
+      details: {
+        questionId: question_id,
+        articleId: article_id,
+        rating: parsed.data.rating,
       },
-      { status: 200 }
-    );
+    }).onConflictDoUpdate({
+      target: [userActivity.userId, userActivity.activityType, userActivity.targetId],
+      set: {
+        completed: true,
+        details: {
+          questionId: question_id,
+          articleId: article_id,
+          rating: parsed.data.rating,
+        },
+        updatedAt: new Date(),
+      },
+    });
+    const award = await awardXpOnce({
+      req,
+      userId,
+      activityType: ActivityType.LA_QUESTION,
+      targetId: article_id,
+      xpEarned: xpForActivityType(ActivityType.LA_QUESTION, true),
+    });
+    return NextResponse.json({
+      message: award.duplicate ? "XP already awarded for this question" : "XP awarded successfully",
+      xpEarned: award.xpEarned,
+      duplicate: award.duplicate,
+      userXp: award.userXp,
+    }, { status: 200 });
   } catch (error) {
     console.error("Error awarding LAQ XP:", error);
-    return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
-    );
+    return NextResponse.json({ message: "Internal server error", xpEarned: 0 }, { status: 500 });
   }
 }
 
@@ -1402,84 +1390,52 @@ export async function rateSAQuestion(
 ) {
   try {
     const { article_id, question_id } = await ctx.params;
-    const { rating } = await req.json();
     const userId = req.session?.user.id as string;
-
-    const [existingRating] = await db
-      .select()
-      .from(userActivity)
-      .where(
-        and(
-          eq(userActivity.userId, userId),
-          eq(userActivity.activityType, "ARTICLE_RATING"),
-          eq(userActivity.targetId, question_id),
-          eq(userActivity.completed, true),
-          sql`${userActivity.details}->>'questionId' = ${question_id}`
-        )
-      )
-      .limit(1);
-
-    if (existingRating) {
-      return NextResponse.json(
-        { message: "Rating already submitted", xpEarned: 0 },
-        { status: 200 }
-      );
+    if (!userId) {
+      return NextResponse.json({ message: "User not authenticated", xpEarned: 0 }, { status: 401 });
     }
-
-    const [activity] = await db
-      .insert(userActivity)
-      .values({
-        userId: userId,
-        activityType: "ARTICLE_RATING",
-        targetId: question_id,
-        completed: true,
+    const parsed = ratingSchema.safeParse(await req.json());
+    if (!parsed.success) return invalidXpEvidence("Rating must be an integer from 1 to 5");
+    const limited = await consumeXpRateLimit(req, ActivityType.ARTICLE_RATING);
+    if (limited) return limited;
+    await db.insert(userActivity).values({
+      userId,
+      activityType: ActivityType.ARTICLE_RATING,
+      targetId: question_id,
+      completed: true,
+      details: {
+        questionId: question_id,
+        articleId: article_id,
+        rating: parsed.data.rating,
+        type: "SA_QUESTION_RATING",
+      },
+    }).onConflictDoUpdate({
+      target: [userActivity.userId, userActivity.activityType, userActivity.targetId],
+      set: {
         details: {
           questionId: question_id,
           articleId: article_id,
-          rating: rating,
+          rating: parsed.data.rating,
           type: "SA_QUESTION_RATING",
         },
-      })
-      .returning();
-
-    const [user] = await db
-      .select()
-      .from(users)
-      .where(eq(users.id, userId))
-      .limit(1);
-
-    if (user) {
-      const updatedXp = user.xp + rating;
-      await db
-        .update(users)
-        .set({ xp: updatedXp })
-        .where(eq(users.id, userId));
-
-      await db.insert(xpLogs).values({
-        userId: userId,
-        xpEarned: rating,
-        activityId: activity.id,
-        activityType: "ARTICLE_RATING",
-      });
-
-      if (req.session?.user) {
-        req.session.user.xp = updatedXp;
-      }
-    }
-
-    return NextResponse.json(
-      {
-        message: "Rating submitted successfully",
-        xpEarned: rating,
-        userXp: req.session?.user.xp,
+        updatedAt: new Date(),
       },
-      { status: 200 }
-    );
+    });
+    const award = await awardXpOnce({
+      req,
+      userId,
+      activityType: ActivityType.ARTICLE_RATING,
+      targetId: question_id,
+      xpEarned: xpForActivityType(ActivityType.ARTICLE_RATING, true),
+    });
+    return NextResponse.json({
+      message: "Rating submitted successfully",
+      xpEarned: award.xpEarned,
+      duplicate: award.duplicate,
+      userXp: award.userXp,
+    }, { status: 200 });
   } catch (error) {
     console.error("Error submitting SAQ rating:", error);
-    return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
-    );
+    return NextResponse.json({ message: "Internal server error", xpEarned: 0 }, { status: 500 });
   }
 }
