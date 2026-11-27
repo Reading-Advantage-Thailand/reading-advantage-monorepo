@@ -47,8 +47,11 @@ export function resolveDemoMediaUrl(
   file: string,
   cacheKey?: string | number,
 ): string {
+  if (file.startsWith("/") || /^https?:\/\//.test(file)) {
+    return file;
+  }
   if (Object.hasOwn(DEMO_MEDIA_MANIFEST, file)) {
-    return `${DEMO_LESSON_PREFIX}/${file}`;
+    return `/${DEMO_MEDIA_MANIFEST[file]}`;
   }
   return getGcsTtsAudioUrl(file, cacheKey);
 }

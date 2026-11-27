@@ -84,7 +84,7 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
   }, [article]);
   const translatedPassage =
     ((article as any).translatedPassage as TranslatedPassage) || {};
-  const audioUrl = (article as any).audio_url || "";
+  const audioUrl = article.audio_url || "";
 
   // Extract sentences from timepoints
   const sentences = timepoints.map((tp: TimePoint) => tp.sentences);
@@ -262,6 +262,10 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
 
       // Start loading
       audio.load();
+      if (timepoints.length === 0) {
+        setIsAudioLoaded(true);
+        setIsLoadingAudio(false);
+      }
 
       return () => {
         audio.removeEventListener("progress", handleProgress);
@@ -274,7 +278,7 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
         audio.pause();
       };
     }
-  }, [audioUrl, articleId, retryCount]);
+  }, [audioUrl, articleId, retryCount, timepoints.length]);
 
   useEffect(() => {
     onCompleteChange(true);

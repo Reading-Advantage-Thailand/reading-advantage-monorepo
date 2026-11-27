@@ -1059,7 +1059,7 @@ const SCENE_QUESTIONS = {
         ilike(articles.content, "Lorem ipsum dolor sit amet%"),
       ),
     )
-    .orderBy(articles.id)
+    .orderBy(articles.title)
     .limit(25);
 
   if (articleList.length === 0) {
@@ -1068,6 +1068,11 @@ const SCENE_QUESTIONS = {
   }
 
   const thaiWordDefs = thaiDefinitions();
+  const audioByTopic = {
+    Fiction: "demo-lesson-1.mp3",
+    "Non-Fiction": "demo-lesson-2.mp3",
+    Fantasy: "demo-lesson-3.mp3",
+  };
   const wordRows = [
     ["passage", "a short piece of writing"],
     ["learner", "a person who studies"],
@@ -1096,7 +1101,7 @@ const SCENE_QUESTIONS = {
         topic: "demo-lesson",
         passage,
         summary: `Article ${number} studies ${lower} reading through a careful scene and clear answers.`,
-        imageDescription: `A learner reading a ${lower} story beside a window.`,
+        imageDescription: `Demo lesson title card`,
         translatedPassage: {
           en: sentences,
           th: thaiPassage(rawGenre, number, true),
@@ -1104,7 +1109,7 @@ const SCENE_QUESTIONS = {
         translatedSummary: { th: thaiSummary(rawGenre, number) },
         words: wordRows,
         audioUrl:
-          index < 3 ? `demo-lesson-${index + 1}.mp3` : null,
+          Object.entries(audioByTopic).find(([key]) => key === topic)?.[1] ?? null,
       })
       .where(eq(articles.id, article.id));
 
@@ -1118,8 +1123,9 @@ const SCENE_QUESTIONS = {
       .delete(longAnswerQuestions)
       .where(eq(longAnswerQuestions.articleId, article.id));
 
-    // @ts-ignore the Red contract evals this body as plain JavaScript.
-    const sceneQuestions = SCENE_QUESTIONS[topic] ?? SCENE_QUESTIONS.Fiction;
+    const sceneQuestions =
+      Object.entries(SCENE_QUESTIONS).find(([key]) => key === topic)?.[1] ??
+      SCENE_QUESTIONS.Fiction;
     await db.insert(multipleChoiceQuestions).values(
       sceneQuestions.mcq.map((item, questionIndex) => {
         const options = [item[1], item[2], item[3], item[4]];

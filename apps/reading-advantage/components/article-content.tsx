@@ -67,8 +67,10 @@ export default function ArticleContent({
   userId,
 }: Props) {
   const t = useScopedI18n("components.articleContent");
-  const hasAudio =
+  const hasTimepoints =
     Array.isArray(article.timepoints) && article.timepoints.length > 0;
+  const articleAudioUrl = article.audio_url;
+  const hasAudio = hasTimepoints || Boolean(articleAudioUrl);
   const sentences = useMemo(
     () => splitTextIntoSentences(article.passage, true),
     [article.passage],
@@ -87,7 +89,7 @@ export default function ArticleContent({
 
   const sentenceList: Sentence[] = useMemo(
     () =>
-      Array.isArray(article.timepoints) && article.timepoints.length > 0
+      hasTimepoints
         ? article.timepoints.map((timepoint, index) => {
             const endTime =
               index < article.timepoints!.length - 1
@@ -115,14 +117,11 @@ export default function ArticleContent({
             index,
             startTime: index * 2,
             endTime: (index + 1) * 2,
-            audioUrl: (article as unknown as { audio_url?: string | null }).audio_url
-              ? resolveDemoMediaUrl(
-                  (article as unknown as { audio_url: string }).audio_url,
-                  cacheKey,
-                )
+            audioUrl: articleAudioUrl
+              ? resolveDemoMediaUrl(articleAudioUrl, cacheKey)
               : getGcsTtsAudioUrl(`${article.id}.mp3`, cacheKey),
           })),
-    [article.timepoints, article.id, sentences, cacheKey],
+    [article.timepoints, article.id, sentences, cacheKey, hasTimepoints, articleAudioUrl],
   );
   const {
     handleAudioEnded,
@@ -143,8 +142,7 @@ export default function ArticleContent({
     setIsPlaying,
     setSelectedIndex,
   } = useAudio(sentenceList, {
-    hasTimepoints:
-      Array.isArray(article.timepoints) && article.timepoints.length > 0,
+    hasTimepoints,
   });
 
   const getHighlightedClass = (index: number) =>
@@ -358,6 +356,14 @@ export default function ArticleContent({
     }
   };
 
+  const handleAudioControl = () => {
+    const opening = !togglePlayer;
+    handleTogglePlayer();
+    if (opening) {
+      void handlePlayPause();
+    }
+  };
+
   // Reset audio player when article changes
   useEffect(() => {
     setIsPlaying(false);
@@ -375,7 +381,7 @@ export default function ArticleContent({
           <Button
             variant="default"
             className="w-full"
-            onClick={handleTogglePlayer}
+            onClick={handleAudioControl}
             disabled={!hasAudio}
           >
             {t("openvoicebutton")}
