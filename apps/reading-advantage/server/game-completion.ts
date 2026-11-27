@@ -100,30 +100,38 @@ export async function completeLegacyGame(
 
   try {
     const award = await runWrite(async (tx) => {
-      await tx
-        .insert(userActivity)
-        .values({
+      const gameAward = await awardXpOnce({
+        req,
         userId,
         activityType,
         targetId: activityId,
-        completed: true,
-        timer: input.duration,
-        details: {
-          gameType: input.gameType,
-          difficulty: input.difficulty,
-          score: input.score,
-          accuracy: input.accuracy,
-          correctAnswers: input.correctAnswers,
-          totalAttempts: input.totalAttempts,
-          duration: input.duration,
-          victory: input.victory,
-          idempotencyKey: input.idempotencyKey,
-          clientTimestamp: input.clientTimestamp,
-          ...(input.metadata ? { metadata: input.metadata } : {}),
-          xpEarned,
-          gameSession: activityId,
-        },
-      })
+        xpEarned,
+        tx,
+      });
+      await tx
+        .insert(userActivity)
+        .values({
+          userId,
+          activityType,
+          targetId: activityId,
+          completed: true,
+          timer: input.duration,
+          details: {
+            gameType: input.gameType,
+            difficulty: input.difficulty,
+            score: input.score,
+            accuracy: input.accuracy,
+            correctAnswers: input.correctAnswers,
+            totalAttempts: input.totalAttempts,
+            duration: input.duration,
+            victory: input.victory,
+            idempotencyKey: input.idempotencyKey,
+            clientTimestamp: input.clientTimestamp,
+            ...(input.metadata ? { metadata: input.metadata } : {}),
+            xpEarned,
+            gameSession: activityId,
+          },
+        })
         .onConflictDoNothing({
           target: [
             userActivity.userId,
@@ -133,14 +141,6 @@ export async function completeLegacyGame(
         })
         .returning({ id: userActivity.id });
 
-      const gameAward = await awardXpOnce({
-        req,
-        userId,
-        activityType,
-        targetId: activityId,
-        xpEarned,
-        tx,
-      });
       if (!gameAward.duplicate && xpEarned > 0) {
         const rankingDifficulty = rankingBucket(activityType, input);
         await tx
