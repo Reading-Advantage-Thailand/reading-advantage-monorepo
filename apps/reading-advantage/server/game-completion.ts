@@ -14,6 +14,15 @@ import {
 } from "@/server/xp-authority";
 
 /**
+ * Maps canonical game difficulty to the legacy ranking bucket.
+ * @param difficulty Canonical difficulty from the completion contract.
+ * @returns The difficulty name used by legacy ranking readers.
+ */
+function legacyRankingDifficulty(difficulty: string): string {
+  return difficulty === "medium" ? "normal" : difficulty;
+}
+
+/**
  * Validates and records one legacy game completion with server-owned XP.
  * @param req Request carrying the signed-in user and raw game evidence.
  * @param expectedGameType Controller-owned game identifier.
@@ -98,7 +107,7 @@ export async function completeLegacyGame(
         .values({
           userId,
           gameType: activityType,
-          difficulty: input.difficulty,
+          difficulty: legacyRankingDifficulty(input.difficulty),
           totalXp: xpEarned,
         })
         .onConflictDoUpdate({
@@ -131,4 +140,3 @@ export async function completeLegacyGame(
     );
   }
 }
-
