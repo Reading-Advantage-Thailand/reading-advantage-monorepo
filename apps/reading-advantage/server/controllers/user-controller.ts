@@ -477,7 +477,10 @@ export async function getActivityLog(
 
     const xpLogMap = new Map(allXpLogs.map((log) => [log.activityId, log]));
 
-    const articleIds = activities.map((activity) => activity.targetId).filter((id) => id) as string[];
+    const articleUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const articleIds = activities
+      .map((activity) => activity.targetId)
+      .filter((id): id is string => Boolean(id) && articleUuid.test(id!));
 
     const articleRows = articleIds.length > 0
       ? await db
@@ -513,7 +516,9 @@ export async function getActivityLog(
 
     const formattedResults = activities.map((activity) => {
       const article = articleMap.get(activity.targetId!);
-      const xpProgression = xpProgressionMap.get(activity.id);
+      const xpProgression =
+        xpProgressionMap.get(activity.id!) ??
+        xpProgressionMap.get(activity.targetId!);
 
       const xpEarned = xpProgression?.xpEarned || 0;
       const finalXp = xpProgression?.cumulativeXp || 0;
@@ -934,7 +939,9 @@ export async function getUserActivityData(
 
     const formattedResults = activities.map((activity) => {
       const article = articleMap.get(activity.targetId!);
-      const xpProgression = xpProgressionMap.get(activity.id);
+      const xpProgression =
+        xpProgressionMap.get(activity.id!) ??
+        xpProgressionMap.get(activity.targetId!);
 
       const xpEarned = xpProgression?.xpEarned || 0;
       const finalXp = xpProgression?.cumulativeXp || 0;

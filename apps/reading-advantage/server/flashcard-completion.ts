@@ -144,7 +144,7 @@ export async function recordFlashcardAward(
 ) {
   const targetId = flashcardTargetId(activityType, userId, input.results);
   const correct = input.results.filter((result) => result.correct).length;
-  await db
+  const [activity] = await db
     .insert(userActivity)
     .values({
       userId,
@@ -177,12 +177,13 @@ export async function recordFlashcardAward(
         },
         updatedAt: new Date(),
       },
-    });
+    })
+    .returning({ id: userActivity.id });
   return awardXpOnce({
     req,
     userId,
     activityType,
-    targetId,
+    targetId: activity?.id ?? targetId,
     xpEarned: xpForActivityType(activityType, true),
   });
 }

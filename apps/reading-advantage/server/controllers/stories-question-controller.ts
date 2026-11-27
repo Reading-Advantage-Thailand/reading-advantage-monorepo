@@ -1048,7 +1048,7 @@ export async function rateStory(
       target: [storyRecords.userId, storyRecords.storyId],
       set: { rated: parsed.data.rating, updatedAt: new Date() },
     });
-    await db.insert(userActivity).values({
+    const [activity] = await db.insert(userActivity).values({
       userId,
       activityType: ActivityType.CHAPTER_RATING,
       targetId,
@@ -1060,12 +1060,12 @@ export async function rateStory(
         details: { storyId, chapterNumber, rating: parsed.data.rating },
         updatedAt: new Date(),
       },
-    });
+    }).returning({ id: userActivity.id });
     const award = await awardXpOnce({
       req,
       userId,
       activityType: ActivityType.CHAPTER_RATING,
-      targetId,
+      targetId: activity?.id ?? targetId,
       xpEarned: xpForActivityType(ActivityType.CHAPTER_RATING, true),
     });
     return NextResponse.json({
