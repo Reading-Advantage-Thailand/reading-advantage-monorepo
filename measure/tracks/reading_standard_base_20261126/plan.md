@@ -193,6 +193,12 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 - Breakage proof: the 266a42bac script lacks sql_projection_check, reached_seeds and live_rc guards (grep 0 vs 11); its self-test exits 0 on the wrong SA/LA columns while the new check reports 8 column fails; old dataset_eval reports 0 fails on the misaligned, generic-summary, sports-duplicate, remapped-genre and same-across-genres fixtures.
 - Live proof runs here: isolated DB reading-review-pg holds reading_advantage_demo_review; image reading-standard-base-review:local id 30f7e0893185; the live check reaches the product assertions and stops before the seed reruns.
 
+## Remediation round 4 (Red, gap-closing): review A F1, F12
+
+- [~] Task: R4.1 Red scene-agreement test over the whole class (F1)
+- [~] Task: R4.2 Red audio-playback, demo-media, alt-text, and evidence-playback tests (F12)
+- Red evidence (mid-red HEAD): `test --testPathPatterns="seed-scene-agreement"` exits 1 with Tests 2 failed, 2 passed of 4. Fails: correct-answer support (a correct MCQ option shares no 4+ letter content word with its own passage) and Thai introduction (split=15 vs th=14, the article-number line untranslated). `test --testPathPatterns="audio-playback"` exits 1 with Tests 5 failed, 1 passed of 6. Fails: ArticleContent control disabled with empty timepoints, Phase5 play 0 calls, manifest `demo-lesson.mp3` resolves to the original filename not `demo-lesson-1.mp3`, seed imageDescription names a learner beside a window, audioUrl uses UUID-sorted index not title/topic. `evidence-consistency.py --self-test` exits 0 with selftest_cases=4 selftest_failed=0 (positive good carries `audio_play_result=pass`, negative bad fails playback). The real check exits 1 with the single fail `audio_playback=0`. eslint on both new files exits 0 with 0 errors.
+
 ## Phase P3: Server-owned XP
 
 Red/Green grouping: Red inventories the trust surface from `surface.tsv` and writes one authority test per family. Green derives XP on the server. An independent reviewer checks the diff.
