@@ -1519,7 +1519,8 @@ export async function answerStoryLAQuestion(
 
     const targetId = `${storyId}_${chapterNumber}`;
 
-    if (createActivity !== false) {
+    {
+      // The answer boundary always persists the row; the award is separate.
       // Check if there's an existing activity with old targetId format
       const oldTargetId = `${laQuestion.id}`;
       const [existingActivity] = await db
@@ -1591,7 +1592,7 @@ export async function answerStoryLAQuestion(
           .returning();
       }
 
-      if (activity) {
+      if (activity && createActivity !== false) {
         const limited = await consumeXpRateLimit(req, ActivityType.LA_QUESTION);
         if (limited) return limited;
         awardResult = await awardXpOnce({

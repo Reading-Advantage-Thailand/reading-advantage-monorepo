@@ -372,7 +372,7 @@ function LessonSAQForm({
 
       toast({
         title: tf("toast.success"),
-        description: t("congratulationsXpEarned", { xpEarned: result.xpEarned ?? 0 }),
+        description: t("congratulationsXpEarned", { rating: result.xpEarned ?? 0 }),
       });
 
       handleCompleted();
