@@ -309,6 +309,16 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 - D7 `xp-all-rankings` (9 failed): completions fail at the award step; wizard writes `WIZARD_ZOMBIE` but reads `WIZARD_VS_ZOMBIE`, and RPG stores canonical difficulty instead of the validated `metadata.enemyId` group.
 - D8 `xp-award-lock-order` (1 failed): the award rejects before logging any statement; expected `select users for update` before `insert xp_logs`.
 
+## Remediation round 3 (Red, gap-closing): review A F1 F3 F6 F7, review B F1
+
+- Red evidence (mid-red HEAD): `checks/xp-live-db.sh` (`--self-test` exits 0 with `selftest_cases=7 selftest_failed=0`) starts an isolated Postgres on loopback, migrates with the repo migrations, runs the five `xp-live` suites against the real driver, and removes the container (`xp_live_db_removed=1`). The live run exits non-zero on product assertions with `Test Suites: 5 failed, 5 total` and `Tests: 41 failed, 38 passed, 79 total`. Port 15433 was used because 15432 is held by the stranded audit container, which was never touched.
+- E1 `xp-live-game-completion` (2 failed): the ordinary completion returns `500` (`game_rankings` insert raises `42703` after the ledger row and `users.xp` commit); the retry returns `500` again, so no recoverable duplicate.
+- E2 `xp-live-history-filter` (1 failed): the completion returns `500` from the same F7 root, so the filtered history never resolves; unfiltered versus filtered equality cannot pass until the writer is atomic.
+- E3 `xp-live-mixed-history` (1 failed): chapter (posted), flashcard (saver), and seeded game rows all write; `getActivityLog` returns `200` with all three rows, but `getUserActivityData` returns HTTP `200` with error body status `500` (`22P02` on the mixed targets).
+- E4 `xp-live-story-canonical` (30 failed, 38 passed): MC chapter and question aliases return `200` and mint XP (16); `rateStory` returns `200` on 7 aliases (`0x1` misses chapter 0 and returns `400`); `getStoryLAQuestionXP` returns `200` with XP on 7 aliases against alias-seeded answer rows (`0x1` misses and returns `400`); the export scan passes; canonical chapters and DB-id question ids pass; SA/LA aliases already return `400` from round 2.
+- E5 `xp-live-rpg-bucket` (7 failed): prototype `enemyId` values (`constructor`, `toString`, `valueOf`, `hasOwnProperty`, `__proto__`) are stored raw and `getRanking` returns `500`; the 1 MB value is stored raw; a seeded `constructor` row returns `500`.
+- Live-hang note: the PM run sat idle 11 minutes after a users insert. The hang did not reproduce in two later full runs (both finished and removed the container). Mitigations committed in this round: every live suite closes its pools in `afterAll`, the check caps Jest at 10 minutes (`timeout 600`, exit 124 reported), and runs with `--detectOpenHandles --testTimeout=60000`.
+
 ## Phase P4: Proxy, final gates, and the final review deploy
 
 Red/Green grouping: Red writes the proxy behavior test through a stable entry point. Green renames the file and uses the auth adapter. Then run four gates in sequence and write the acceptance record. The deploy gate sits after all code is final.
