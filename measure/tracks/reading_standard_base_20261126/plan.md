@@ -253,6 +253,20 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/phase-p3-verification.md && grep -q 'Pass' measure/tracks/reading_standard_base_20261126/phase-p3-verification.md`
   - Show the four families, the client updates, and the review report. Record the owner answer.
 
+## Remediation round 1 (Red, gap-closing): review A F1-F11, review B F1-F3
+
+- Red evidence (mid-red HEAD): the stateful fake `__tests__/xp-authority/helpers/stateful-db.ts` keeps `xp_logs` UNIQUE `(user_id, activity_id)`, `user_activity` UNIQUE `(user_id, activity_type, target_id)`, rejects non-UUID text on UUID columns with `22P02`, supports transactions with rollback, and the faithful 5-in-15 bucket lives in `helpers/rate-bucket.ts`. Each class below fails now on the stated assertion and is passable by a correct fix.
+- C1 `xp-ledger-key` (4 failed): second completed type on one article returns `duplicate:true`; the ledger row keys on the raw target instead of the persisted activity row id; `getActivityLog` shows `0 XP`; a legacy row keyed on the activity id pays again.
+- C2 `xp-atomic-award` (3 failed, 1 passed): two concurrent distinct awards land `10` instead of `20`; a failed users update leaves the ledger row so the retry returns `duplicate:true`; level stays `1` with `4990+10 XP`; the duplicate-retry contract (`200 duplicate:true 0 XP`) holds.
+- C3 `xp-answer-replay` (4 failed): SAQ/MCQ/story-MCQ replays return `500` after raising `users.xp` again; the sixth rapid SAQ award returns `200` instead of `429` with `Retry-After`.
+- C4 `xp-retained-credit-window` (4 failed): the sixth APK, MCQ, story-MCQ, and host-proof award returns `200` instead of `429` (the routes record with no credit check; the record mock is called 6 times).
+- C5 `xp-activity-target` (3 failed, 2 passed): a composite chapter target, an invalid shape, and an unknown-story composite each return `500` (the UUID lookup runs before shape validation); a valid UUID pays and an unknown UUID returns `400`.
+- C6 `xp-answered-question-checks` (8 failed): unknown, mismatched, and unanswered rating ids return `200` with XP; the rating upsert erases the stored answer and feedback instead of merging.
+- C7 `xp-flashcard-family` (4 failed, 2 passed): word-family rows earn sentence-ordering, word-ordering, and cloze XP with `200`; a non-UUID sentence id returns `500`; a foreign sentence returns `400` and a valid card pays once with a recorded review.
+- C8 `xp-ranking-difficulty` (2 failed): a medium magic-defense and castle-defense completion is absent from the legacy `normal` ranking bucket.
+- C9 `xp-game-clients` (3 failed): order-sentences sends stale `timeTaken: 5` instead of `10000`; order-words maps correctness by index; cloze sends an empty payload instead of one row per sentence. `xp-rating-clients` (4 failed): the LAQ card posts `rating: 8`; both rating clients mark completion after a failed response and the SAQ toast shows the local rating instead of the returned XP.
+- Checks: `xp-coverage.py --self-test` exits 0 with `selftest_cases=11 selftest_failed=0`; the real run exits 0 with `expected_endpoints=13 mapped=15 missing_routes=0`. `xp-client-contract.sh --self-test` exits 0 with `selftest_cases=4 selftest_failed=0`; the real run exits 0 with `controllers_checked=54 violations=0`. Empty controller and coverage scopes now exit 1.
+
 ## Phase P4: Proxy, final gates, and the final review deploy
 
 Red/Green grouping: Red writes the proxy behavior test through a stable entry point. Green renames the file and uses the auth adapter. Then run four gates in sequence and write the acceptance record. The deploy gate sits after all code is final.
