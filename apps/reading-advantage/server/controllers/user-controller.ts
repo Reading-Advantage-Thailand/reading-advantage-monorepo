@@ -907,9 +907,10 @@ export async function getUserActivityData(
 
     const xpLogMap = new Map(allXpLogs.map((log) => [log.activityId, log]));
 
+    const articleUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     const articleIds = activities
       .map((activity) => activity.targetId)
-      .filter((id) => id) as string[];
+      .filter((id): id is string => Boolean(id) && articleUuid.test(id!));
 
     const articleRows = articleIds.length > 0
       ? await db
