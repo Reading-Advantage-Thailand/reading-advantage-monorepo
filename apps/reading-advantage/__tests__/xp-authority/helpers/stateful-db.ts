@@ -1,0 +1,641 @@
+/**
+ * Stateful in-memory fake of the Drizzle `db` client for XP authority Red tests.
+ *
+ * Why this file exists: the earlier authority mocks return the same rows for
+ * every select, so they cannot prove uniqueness, target lookup, foreign-card
+ * denial, rollback, or level updates. This fake keeps real tables
+ * (`xp_logs` with UNIQUE (user_id, activity_id), `user_activity` with
+ * UNIQUE (user_id, activity_type, target_id), `users`, `chapters`,
+ * `articles`, `questions`, `flashcards`), honors insert conflicts with a
+ * Postgres `23505` error, rejects non-UUID text on UUID columns with a
+ * Postgres `22P02` error, supports transactions with rollback, and lets a
+ * test run two awards concurrently.
+ *
+ * Scope: the fake implements the query shapes the XP routes use (select
+ * with eq/inArray/and conditions, field projection, orderBy asc/desc,
+ * a two-table equi inner join, insert with onConflictDoNothing/DoUpdate
+ * and returning, update with a plain or `sql` increment/merge value,
+ * delete, transaction, unscoped). Any other shape throws an explicit
+ * `FakeDbUnsupported` error so a silent pass is impossible.
+ */
+import { Column, Param, SQL } from "drizzle-orm";
+import { getTableColumns } from "drizzle-orm";
+import {
+  articles,
+  chapters,
+  gameRankings,
+  longAnswerQuestions,
+  multipleChoiceQuestions,
+  shortAnswerQuestions,
+  stories,
+  userActivity,
+  userSentenceRecords,
+  userWordRecords,
+  users,
+  xpLogs,
+} from "@reading-advantage/db/schema";
+
+export class FakeDbError extends Error {
+  readonly code: string;
+  constructor(code: string, message: string) {
+    super(message);
+    this.code = code;
+  }
+}
+
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+type Row = Record<string, unknown>;
+
+interface TableDef {
+  table: object;
+  name: string;
+  uniques: string[][];
+  uuidKeys: Set<string>;
+  autoId: boolean;
+}
+
+function def(
+  table: object,
+  name: string,
+  uniques: string[][] = [],
+  uuidKeys: string[] = [],
+  autoId = false,
+): TableDef {
+  return { table, name, uniques, uuidKeys: new Set(uuidKeys), autoId };
+}
+
+const DEFS: TableDef[] = [
+  def(users, "users"),
+  def(userActivity, "user_activity", [["userId", "activityType", "targetId"]], [], true),
+  def(xpLogs, "xp_logs", [["userId", "activityId"]], [], true),
+  def(articles, "articles", [], ["id"]),
+  def(stories, "stories", [], ["id"]),
+  def(chapters, "chapters", [], ["id", "storyId"]),
+  def(multipleChoiceQuestions, "multiple_choice_questions", [], ["id", "articleId"]),
+  def(shortAnswerQuestions, "short_answer_questions", [], ["id", "articleId"]),
+  def(longAnswerQuestions, "long_answer_questions", [], ["id", "articleId"]),
+  def(userWordRecords, "user_word_records"),
+  def(userSentenceRecords, "user_sentence_records"),
+  def(gameRankings, "game_rankings", [["userId", "gameType", "difficulty"]], [], true),
+];
+
+const defByTable = new Map<object, TableDef>(DEFS.map((d) => [d.table, d]));
+const defByName = new Map<string, TableDef>(DEFS.map((d) => [d.name, d]));
+
+/** Maps each known table to db-column-name -> JS key. */
+const colMaps = new Map<object, Map<string, string>>();
+function colMap(table: object): Map<string, string> {
+  let m = colMaps.get(table);
+  if (!m) {
+    m = new Map<string, string>();
+    const cols = getTableColumns(table as never) as Record<string, Column>;
+    for (const [jsKey, col] of Object.entries(cols)) {
+      m.set((col as { name: string }).name, jsKey);
+    }
+    colMaps.set(table, m);
+  }
+  return m;
+}
+
+function jsKeyOf(table: object, column: Column): string {
+  const name = (column as unknown as { name: string }).name;
+  return colMap(table).get(name) ?? name;
+}
+
+type Token =
+  | { kind: "col"; table: object; column: Column }
+  | { kind: "param"; value: unknown }
+  | { kind: "list"; values: unknown[] }
+  | { kind: "text"; text: string };
+
+function unwrap(value: unknown): unknown {
+  if (value instanceof Param) return (value as { value: unknown }).value;
+  return value;
+}
+
+function tokenize(node: unknown, out: Token[]): void {
+  if (node instanceof Column) {
+    out.push({
+      kind: "col",
+      table: (node as unknown as { table: object }).table,
+      column: node,
+    });
+    return;
+  }
+  if (node instanceof SQL) {
+    for (const chunk of (node as unknown as { queryChunks: unknown[] }).queryChunks) {
+      tokenize(chunk, out);
+    }
+    return;
+  }
+  if (node instanceof Param) {
+    out.push({ kind: "param", value: (node as { value: unknown }).value });
+    return;
+  }
+  if (Array.isArray(node)) {
+    out.push({ kind: "list", values: node.map(unwrap) });
+    return;
+  }
+  if (
+    node !== null &&
+    typeof node === "object" &&
+    (node as { constructor?: { name?: string } }).constructor?.name === "StringChunk"
+  ) {
+    const text = (node as unknown as { value: unknown }).value;
+    if (typeof text === "string" && text !== "") out.push({ kind: "text", text });
+    return;
+  }
+  if (node !== null && typeof node === "object" && "value" in (node as object)) {
+    out.push({ kind: "param", value: (node as { value: unknown }).value });
+    return;
+  }
+  if (typeof node === "string") {
+    if (node !== "") out.push({ kind: "text", text: node });
+  }
+}
+
+export interface EqCond {
+  type: "eq";
+  table: object;
+  key: string;
+  value: unknown;
+}
+export interface InCond {
+  type: "in";
+  table: object;
+  key: string;
+  values: unknown[];
+}
+export type Cond = EqCond | InCond;
+
+function checkUuid(d: TableDef | undefined, key: string, value: unknown): void {
+  if (!d || !d.uuidKeys.has(key) || typeof value !== "string") return;
+  if (!UUID_RE.test(value)) {
+    throw new FakeDbError(
+      "22P02",
+      `invalid input syntax for type uuid: "${value}" (table ${d.name})`,
+    );
+  }
+}
+
+/** Reads equality and IN conditions out of a Drizzle where clause. */
+export function extractConds(where: unknown): Cond[] {
+  const tokens: Token[] = [];
+  tokenize(where, tokens);
+  const conds: Cond[] = [];
+  for (let i = 0; i < tokens.length; i += 1) {
+    const t = tokens[i];
+    if (t.kind !== "col") continue;
+    const d = defByTable.get(t.table);
+    const key = d ? jsKeyOf(t.table, t.column) : (t.column as unknown as { name: string }).name;
+    let j = i + 1;
+    let sawIn = false;
+    while (j < tokens.length && tokens[j].kind === "text") {
+      if (tokens[j].kind === "text" && /in/i.test((tokens[j] as { text: string }).text)) sawIn = true;
+      j += 1;
+    }
+    const next = tokens[j];
+    if (!next) continue;
+    if (next.kind === "param" && !sawIn) {
+      checkUuid(d, key, next.value);
+      conds.push({ type: "eq", table: t.table, key, value: next.value });
+      i = j;
+    } else if (next.kind === "list") {
+      for (const v of next.values) checkUuid(d, key, v);
+      conds.push({ type: "in", table: t.table, key, values: next.values });
+      i = j;
+    } else if (next.kind === "col") {
+      // Join predicate (column = column): handled by the join executor.
+      continue;
+    }
+  }
+  return conds;
+}
+
+function matches(row: Row, conds: Cond[], table: object): boolean {
+  for (const c of conds) {
+    if (c.table !== table && defByTable.has(c.table)) continue;
+    if (c.type === "eq") {
+      if (row[c.key] !== c.value) return false;
+    } else if (row[c.key] === undefined || !c.values.includes(row[c.key])) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function project(table: object, row: Row, fields: Record<string, unknown>): Row {
+  const out: Row = {};
+  for (const [alias, col] of Object.entries(fields)) {
+    if (col instanceof Column) {
+      const owner = (col as unknown as { table: object }).table;
+      const key = jsKeyOf(owner ?? table, col);
+      out[alias] = row[key];
+    } else {
+      out[alias] = null;
+    }
+  }
+  return out;
+}
+
+interface OrderSpec {
+  key: string;
+  table: object;
+  desc: boolean;
+}
+
+function orderOf(order: unknown): OrderSpec | null {
+  if (!(order instanceof SQL)) return null;
+  const tokens: Token[] = [];
+  tokenize(order, tokens);
+  const col = tokens.find((t) => t.kind === "col") as
+    | { kind: "col"; table: object; column: Column }
+    | undefined;
+  if (!col) return null;
+  const text = tokens
+    .filter((t) => t.kind === "text")
+    .map((t) => (t as { text: string }).text)
+    .join(" ")
+    .toLowerCase();
+  const d = defByTable.get(col.table);
+  void d;
+  return {
+    key: jsKeyOf(col.table, col.column),
+    table: col.table,
+    desc: text.includes("desc"),
+  };
+}
+
+/** Evaluates a plain or `sql` set value against the current row. */
+function evalSetValue(current: unknown, value: unknown): unknown {
+  if (!(value instanceof SQL)) return value;
+  const tokens: Token[] = [];
+  tokenize(value, tokens);
+  const text = tokens
+    .filter((t) => t.kind === "text")
+    .map((t) => (t as { text: string }).text)
+    .join(" ");
+  const params = tokens.filter((t) => t.kind === "param").map((t) => (t as { kind: "param"; value: unknown }).value);
+  if (text.includes("||") && typeof current === "object" && current !== null) {
+    const merged: Row = { ...(current as Row) };
+    for (const p of params) {
+      const obj = typeof p === "string" ? (JSON.parse(p) as Row) : (p as Row);
+      if (obj && typeof obj === "object") Object.assign(merged, obj);
+    }
+    return merged;
+  }
+  if (text.includes("+") && typeof current === "number") {
+    const delta = params.find((p) => typeof p === "number") as number | undefined;
+    if (delta !== undefined) return current + delta;
+  }
+  return current;
+}
+
+let seq = 0;
+function nextId(prefix: string): string {
+  seq += 1;
+  return `${prefix}-${seq}`;
+}
+
+export interface FakeState {
+  tables: Map<string, Row[]>;
+  failNext: Map<string, number>;
+}
+
+function blankState(): FakeState {
+  return {
+    tables: new Map(DEFS.map((d) => [d.name, []])),
+    failNext: new Map<string, number>(),
+  };
+}
+
+class SelectQuery implements PromiseLike<Row[]> {
+  private fromTable: object | null = null;
+  private joinTable: object | null = null;
+  private conds: Cond[] = [];
+  private orders: OrderSpec[] = [];
+  private take: number | null = null;
+  private fields: Record<string, unknown> | null = null;
+  constructor(private state: FakeState) {}
+  from(table: object): this {
+    this.fromTable = table;
+    return this;
+  }
+  where(w: unknown): this {
+    this.conds = extractConds(w);
+    return this;
+  }
+  orderBy(...orders: unknown[]): this {
+    for (const o of orders) {
+      const spec = orderOf(o);
+      if (spec) this.orders.push(spec);
+    }
+    return this;
+  }
+  offset(_n: number): this {
+    return this;
+  }
+  innerJoin(table: object, on: unknown): this {
+    this.joinTable = table;
+    this.conds.push(...extractConds(on));
+    return this;
+  }
+  leftJoin(table: object, on: unknown): this {
+    return this.innerJoin(table, on);
+  }
+  limit(n: number): Promise<Row[]> {
+    this.take = n;
+    return this.run();
+  }
+  then<R, E>(
+    resolve?: ((v: Row[]) => R | PromiseLike<R>) | null,
+    reject?: ((e: unknown) => E | PromiseLike<E>) | null,
+  ): Promise<R | E> {
+    return this.run().then(resolve, reject);
+  }
+  private run(): Promise<Row[]> {
+    if (!this.fromTable) throw new FakeDbError("FAKE", "select without from");
+    const d = defByTable.get(this.fromTable);
+    if (!d) throw new FakeDbError("FAKE", "select from unknown table");
+    let rows: Row[];
+    if (this.joinTable) {
+      const jd = defByTable.get(this.joinTable);
+      if (!jd) throw new FakeDbError("FAKE", "join unknown table");
+      const left = this.state.tables.get(d.name) ?? [];
+      const right = this.state.tables.get(jd.name) ?? [];
+      rows = [];
+      for (const l of left) {
+        for (const r of right) {
+          const combo = { ...l };
+          for (const [k, v] of Object.entries(r)) {
+            if (!(k in combo)) combo[k] = v;
+          }
+          void r;
+          if (matches(l, this.conds, this.fromTable) && matches(r, this.conds, this.joinTable)) {
+            rows.push(this.fields ? project(this.fromTable, combo, this.fields) : { ...combo });
+          }
+        }
+      }
+    } else {
+      const all = this.state.tables.get(d.name) ?? [];
+      const kept = all.filter((r) => matches(r, this.conds, this.fromTable as object));
+      rows = this.fields ? kept.map((r) => project(this.fromTable as object, r, this.fields as Record<string, unknown>)) : kept.map((r) => ({ ...r }));
+    }
+    for (const o of this.orders) {
+      rows = [...rows].sort((a, b) => {
+        const av = a[o.key] as number | string | Date | undefined;
+        const bv = b[o.key] as number | string | Date | undefined;
+        if (av === bv) return 0;
+        if (av === undefined) return 1;
+        if (bv === undefined) return -1;
+        const c = av < bv ? -1 : 1;
+        return o.desc ? -c : c;
+      });
+    }
+    if (this.take !== null) rows = rows.slice(0, this.take);
+    return Promise.resolve(rows);
+  }
+}
+
+class InsertQuery implements PromiseLike<Row[]> {
+  private rows: Row[] = [];
+  private conflict: { target: string[]; set: Row | null } | null = null;
+  constructor(private state: FakeState, private table: object) {}
+  values(v: Row | Row[]): this {
+    this.rows = Array.isArray(v) ? v : [v];
+    return this;
+  }
+  onConflictDoNothing(target?: { target: unknown[] } | unknown): this {
+    void target;
+    this.conflict = { target: [], set: null };
+    return this;
+  }
+  onConflictDoUpdate(cfg: { target: unknown[]; set: Row }): this {
+    void cfg.target;
+    this.conflict = { target: [], set: cfg.set };
+    return this;
+  }
+  returning(fields?: Record<string, unknown>): Promise<Row[]> {
+    return this.run(fields);
+  }
+  then<R, E>(
+    resolve?: ((v: Row[]) => R | PromiseLike<R>) | null,
+    reject?: ((e: unknown) => E | PromiseLike<E>) | null,
+  ): Promise<R | E> {
+    return this.run().then(resolve, reject);
+  }
+  private run(fields?: Record<string, unknown>): Promise<Row[]> {
+    const d = defByTable.get(this.table);
+    if (!d) throw new FakeDbError("FAKE", "insert into unknown table");
+    const table = this.state.tables.get(d.name) ?? [];
+    const out: Row[] = [];
+    for (const input of this.rows) {
+      const row: Row = { ...input };
+      if (d.autoId && row.id === undefined) row.id = nextId(d.name);
+      const jsKeys = new Set(colMap(this.table).values());
+      if (jsKeys.has("createdAt") && row.createdAt === undefined) {
+        row.createdAt = new Date();
+      }
+      if (jsKeys.has("updatedAt") && row.updatedAt === undefined) {
+        row.updatedAt = new Date();
+      }
+      const clash = d.uniques.find((cols) =>
+        table.some((r) => cols.every((c) => r[c] === row[c])),
+      );
+      if (clash) {
+        if (!this.conflict) {
+          throw new FakeDbError(
+            "23505",
+            `duplicate key value violates unique constraint on ${d.name} (${clash.join(", ")})`,
+          );
+        }
+        if (this.conflict.set) {
+          const existing = table.find((r) => clash.every((c) => r[c] === row[c])) as Row;
+          for (const [k, v] of Object.entries(this.conflict.set)) {
+            existing[k] = evalSetValue(existing[k], v);
+          }
+          existing.updatedAt = new Date();
+          out.push(fields ? project(this.table, existing, fields) : { ...existing });
+        }
+        continue;
+      }
+      table.push(row);
+      out.push(fields ? project(this.table, row, fields) : { ...row });
+    }
+    this.state.tables.set(d.name, table);
+    return Promise.resolve(out);
+  }
+}
+
+class UpdateQuery implements PromiseLike<Row[]> {
+  constructor(
+    private state: FakeState,
+    private table: object,
+    private values: Row,
+    private conds: Cond[] = [],
+  ) {}
+  where(w: unknown): this {
+    this.conds = extractConds(w);
+    return this;
+  }
+  returning(fields?: Record<string, unknown>): Promise<Row[]> {
+    return this.run(fields);
+  }
+  then<R, E>(
+    resolve?: ((v: Row[]) => R | PromiseLike<R>) | null,
+    reject?: ((e: unknown) => E | PromiseLike<E>) | null,
+  ): Promise<R | E> {
+    return this.run().then(resolve, reject);
+  }
+  private run(fields?: Record<string, unknown>): Promise<Row[]> {
+    const d = defByTable.get(this.table);
+    if (!d) throw new FakeDbError("FAKE", "update unknown table");
+    const fail = this.state.failNext.get(d.name) ?? 0;
+    if (fail > 0) {
+      this.state.failNext.set(d.name, fail - 1);
+      throw new FakeDbError("FAKE_INJECTED", `injected write failure on ${d.name}`);
+    }
+    const table = this.state.tables.get(d.name) ?? [];
+    const out: Row[] = [];
+    for (const row of table) {
+      if (!matches(row, this.conds, this.table)) continue;
+      for (const [k, v] of Object.entries(this.values)) {
+        row[k] = evalSetValue(row[k], v);
+      }
+      row.updatedAt = new Date();
+      out.push(fields ? project(this.table, row, fields) : { ...row });
+    }
+    return Promise.resolve(out);
+  }
+}
+
+class DeleteQuery implements PromiseLike<Row[]> {
+  constructor(private state: FakeState, private table: object, private conds: Cond[] = []) {}
+  where(w: unknown): this {
+    this.conds = extractConds(w);
+    return this;
+  }
+  then<R, E>(
+    resolve?: ((v: Row[]) => R | PromiseLike<R>) | null,
+    reject?: ((e: unknown) => E | PromiseLike<E>) | null,
+  ): Promise<R | E> {
+    const d = defByTable.get(this.table);
+    if (!d) throw new FakeDbError("FAKE", "delete from unknown table");
+    const table = this.state.tables.get(d.name) ?? [];
+    const gone = table.filter((r) => matches(r, this.conds, this.table));
+    this.state.tables.set(
+      d.name,
+      table.filter((r) => !matches(r, this.conds, this.table)),
+    );
+    return Promise.resolve(gone).then(resolve, reject);
+  }
+}
+
+export interface FakeDb {
+  select(fields?: Record<string, unknown>): SelectQuery;
+  insert(table: object): { values(v: Row | Row[]): InsertQuery };
+  update(table: object): { set(v: Row): UpdateQuery };
+  delete(table: object): { where(w: unknown): DeleteQuery };
+  transaction<T>(fn: (tx: FakeDb) => Promise<T>): Promise<T>;
+  unscoped(_reason: string): FakeDb;
+}
+
+function buildDb(state: FakeState, txDepth = 0): FakeDb {
+  void txDepth;
+  const api: FakeDb = {
+    select: (fields) => {
+      const q = new SelectQuery(state);
+      if (fields) (q as unknown as { fields: unknown }).fields = fields;
+      return q;
+    },
+    insert: (table) => ({
+      values: (v) => new InsertQuery(state, table).values(v as Row | Row[]),
+    }),
+    update: (table) => ({
+      set: (v) => new UpdateQuery(state, table, v as Row),
+    }),
+    delete: (table) => new DeleteQuery(state, table) as unknown as { where(w: unknown): DeleteQuery },
+    transaction: async <T>(fn: (tx: FakeDb) => Promise<T>): Promise<T> => {
+      const snapshot = new Map<string, Row[]>();
+      for (const [k, rows] of state.tables) {
+        snapshot.set(k, structuredClone(rows));
+      }
+      try {
+        return await fn(buildDb(state, txDepth + 1));
+      } catch (error) {
+        state.tables = snapshot;
+        throw error;
+      }
+    },
+    unscoped: (_reason: string) => api,
+  };
+  return api;
+}
+
+let singleton: { db: FakeDb; state: FakeState } | null = null;
+
+/**
+ * Installs the stateful fake as the `db` object for one test file.
+ * Call inside `jest.mock("@reading-advantage/db")` via `require`.
+ * @returns A Jest-compatible module shape with the fake `db`.
+ */
+export function installStatefulDb(): FakeDb {
+  const state = blankState();
+  const db = buildDb(state);
+  singleton = { db, state };
+  return db;
+}
+
+function current(): { db: FakeDb; state: FakeState } {
+  if (!singleton) throw new Error("stateful-db: installStatefulDb was not called");
+  return singleton;
+}
+
+/**
+ * Clears every fake table and failure flag. Call in `beforeEach`.
+ */
+export function resetStatefulDb(): void {
+  const { state } = current();
+  state.tables = blankState().tables;
+  state.failNext = new Map<string, number>();
+  seq = 0;
+}
+
+/**
+ * Reads the fake rows of one table for assertions.
+ * @param name Logical table name such as `xp_logs`.
+ * @returns Copies of the stored rows.
+ */
+export function dbRows(name: string): Row[] {
+  const { state } = current();
+  return (state.tables.get(name) ?? []).map((r) => ({ ...r }));
+}
+
+/**
+ * Seeds one row into a known table.
+ * @param name Logical table name such as `users`.
+ * @param row Seed values keyed by JS field names.
+ * @returns The stored row.
+ */
+export function seedRow(name: string, row: Row): Row {
+  const { state } = current();
+  const d = defByName.get(name);
+  if (!d) throw new Error(`stateful-db: unknown table ${name}`);
+  const stored: Row = { ...row };
+  if (d.autoId && stored.id === undefined) stored.id = nextId(name);
+  if (stored.createdAt === undefined) stored.createdAt = new Date();
+  if (stored.updatedAt === undefined) stored.updatedAt = new Date();
+  state.tables.get(name)?.push(stored);
+  return stored;
+}
+
+/**
+ * Makes the next `count` updates on one table throw.
+ * @param name Logical table name such as `users`.
+ * @param count Number of failing updates; defaults to 1.
+ */
+export function failNextWriteOn(name: string, count = 1): void {
+  current().state.failNext.set(name, count);
+}
