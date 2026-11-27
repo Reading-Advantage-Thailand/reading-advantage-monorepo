@@ -995,6 +995,7 @@ export async function getUserActivityData(
 
     return NextResponse.json({
       results: formattedResults,
+      activityLogs: formattedResults,
       message: "success",
     });
   } catch (error) {
