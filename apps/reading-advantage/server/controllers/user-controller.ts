@@ -27,29 +27,34 @@ import {
   invalidXpEvidence,
 } from "@/server/xp-authority";
 
-function isUniqueViolation(error: unknown) {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    (error as { code?: unknown }).code === "23505"
-  );
-}
-
 async function writeActivityRecord(values: typeof userActivity.$inferInsert) {
-  try {
-    await db.insert(userActivity).values(values).returning();
-  } catch (error) {
-    if (!isUniqueViolation(error)) throw error;
-    await db
-      .update(userActivity)
-      .set({ ...values, updatedAt: new Date() })
-      .where(and(
-        eq(userActivity.userId, values.userId),
-        eq(userActivity.activityType, values.activityType),
-        eq(userActivity.targetId, values.targetId!),
-      ));
-  }
+  const conditions = [
+    eq(userActivity.userId, values.userId),
+    eq(userActivity.activityType, values.activityType),
+    eq(userActivity.targetId, values.targetId!),
+  ];
+  const [created] = await db
+    .insert(userActivity)
+    .values(values)
+    .onConflictDoNothing({
+      target: [
+        userActivity.userId,
+        userActivity.activityType,
+        userActivity.targetId,
+      ],
+    })
+    .returning({ id: userActivity.id });
+  if (created) return created.id;
+  await db
+    .update(userActivity)
+    .set({ ...values, updatedAt: new Date() })
+    .where(and(...conditions));
+  const [existing] = await db
+    .select({ id: userActivity.id })
+    .from(userActivity)
+    .where(and(...conditions))
+    .limit(1);
+  return existing?.id;
 }
 
 async function getUserLicenseLevel(userId: string): Promise<LicenseType> {
@@ -378,7 +383,7 @@ async function processActivityLog(
       const limited = await consumeXpRateLimit(req, activityType);
       if (limited) return limited;
     }
-    await writeActivityRecord({
+    const activityId = await writeActivityRecord({
       userId: id,
       activityType,
       targetId: finalTargetId,
@@ -390,7 +395,7 @@ async function processActivityLog(
       req,
       userId: id,
       activityType,
-      targetId: finalTargetId,
+      targetId: activityId ?? finalTargetId,
       xpEarned,
     });
     return NextResponse.json({

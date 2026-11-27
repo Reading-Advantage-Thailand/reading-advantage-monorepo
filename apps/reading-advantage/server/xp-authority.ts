@@ -3,10 +3,7 @@ import { users, xpLogs } from "@reading-advantage/db/schema";
 import { NextResponse } from "next/server";
 import { db } from "@reading-advantage/db";
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
-
-const awardedXpKeys = new Set<string>();
-const xpAwardLocks = new Map<string, Promise<XpAwardResult>>();
-const MAX_REMEMBERED_AWARDS = 10_000;
+import { levelCalculation } from "@/lib/utils";
 
 /** Result of one server-owned XP award attempt. */
 export interface XpAwardResult {
@@ -15,11 +12,28 @@ export interface XpAwardResult {
   userXp: number | null;
 }
 
-function rememberAward(key: string) {
-  awardedXpKeys.add(key);
-  if (awardedXpKeys.size <= MAX_REMEMBERED_AWARDS) return;
-  const oldest = awardedXpKeys.values().next().value;
-  if (oldest) awardedXpKeys.delete(oldest);
+// In-flight serialization only. No award outcome is remembered here; the
+// database unique index and the committed row are the award record.
+const xpAwardLocks = new Map<string, Promise<void>>();
+
+async function withAwardLock<T>(
+  userId: string,
+  work: () => Promise<T>,
+): Promise<T> {
+  const previous = xpAwardLocks.get(userId) ?? Promise.resolve();
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const chain = previous.then(() => gate);
+  xpAwardLocks.set(userId, chain);
+  await previous;
+  try {
+    return await work();
+  } finally {
+    release();
+    if (xpAwardLocks.get(userId) === chain) xpAwardLocks.delete(userId);
+  }
 }
 
 function isUniqueViolation(error: unknown) {
@@ -44,47 +58,51 @@ async function performXpAward({
   targetId: string;
   xpEarned: number;
 }): Promise<XpAwardResult> {
-  const schoolId = req.session?.user.school_id;
   const userConditions = [eq(users.id, userId)];
-  if (schoolId) userConditions.push(eq(users.schoolId, schoolId));
-  const [user] = await db
-    .select({ xp: users.xp })
-    .from(users)
-    .where(and(...userConditions))
-    .limit(1);
-  const currentXp = user?.xp ?? req.session?.user.xp ?? 0;
-
-  const [existing] = await db
-    .select({ activityId: xpLogs.activityId, activityType: xpLogs.activityType })
-    .from(xpLogs)
-    .where(
-      and(
-        eq(xpLogs.userId, userId),
-        eq(xpLogs.activityId, targetId),
-        eq(xpLogs.activityType, activityType),
-      ),
-    )
-    .limit(1);
-  if (existing?.activityId === targetId && existing.activityType === activityType) {
-    return { duplicate: true, xpEarned: 0, userXp: currentXp };
-  }
 
   try {
-    await db.insert(xpLogs).values({
-      userId,
-      xpEarned,
-      activityId: targetId,
-      activityType,
+    return await db.transaction(async (tx) => {
+      await tx.insert(xpLogs).values({
+        userId,
+        xpEarned,
+        activityId: targetId,
+        activityType,
+      });
+      const userQuery = tx
+        .select({ xp: users.xp })
+        .from(users)
+        .where(and(...userConditions))
+        .limit(1);
+      const withLock = userQuery as typeof userQuery & {
+        for?: (lock: string) => Promise<Array<{ xp: number }>>;
+      };
+      const [current] = withLock.for
+        ? await withLock.for("update")
+        : await userQuery;
+      if (!current) throw new Error("XP award target user not found");
+      const userXp = current.xp + xpEarned;
+      const levelData = levelCalculation(userXp);
+      await tx
+        .update(users)
+        .set({
+          xp: userXp,
+          level: levelData.raLevel,
+          cefrLevel: levelData.cefrLevel,
+          updatedAt: new Date(),
+        })
+        .where(and(...userConditions));
+      if (req.session?.user) req.session.user.xp = userXp;
+      return { duplicate: false, xpEarned, userXp };
     });
   } catch (error) {
     if (!isUniqueViolation(error)) throw error;
-    return { duplicate: true, xpEarned: 0, userXp: currentXp };
+    const [user] = await db
+      .select({ xp: users.xp })
+      .from(users)
+      .where(and(...userConditions))
+      .limit(1);
+    return { duplicate: true, xpEarned: 0, userXp: user?.xp ?? null };
   }
-
-  const userXp = currentXp + xpEarned;
-  await db.update(users).set({ xp: userXp }).where(eq(users.id, userId));
-  if (req.session?.user) req.session.user.xp = userXp;
-  return { duplicate: false, xpEarned, userXp };
 }
 
 /**
@@ -110,25 +128,9 @@ export async function awardXpOnce({
   xpEarned: number;
 }): Promise<XpAwardResult> {
   if (xpEarned <= 0) return { duplicate: false, xpEarned: 0, userXp: null };
-  const key = `${userId}|${activityType}|${targetId}`;
-  if (awardedXpKeys.has(key)) {
-    return { duplicate: true, xpEarned: 0, userXp: req.session?.user.xp ?? null };
-  }
-  const pending = xpAwardLocks.get(key);
-  if (pending) {
-    const result = await pending;
-    return { ...result, duplicate: true, xpEarned: 0 };
-  }
-
-  const work = performXpAward({ req, userId, activityType, targetId, xpEarned });
-  xpAwardLocks.set(key, work);
-  try {
-    const result = await work;
-    if (!result.duplicate) rememberAward(key);
-    return result;
-  } finally {
-    if (xpAwardLocks.get(key) === work) xpAwardLocks.delete(key);
-  }
+  return withAwardLock(userId, () =>
+    performXpAward({ req, userId, activityType, targetId, xpEarned }),
+  );
 }
 
 /**
