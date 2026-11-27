@@ -96,6 +96,9 @@ Red/Green grouping: Red creates the missing-document checks and proves each chec
 - Late finding F13: tech-debt (plan-path-check.sh self-test fixtures built from a [b] line; test tooling only; the real check exits 0)
 - Late finding F14: tech-debt (child-browser-evidence.md names a different article title than live-evidence.log; record drift; the media defect is F12)
 - Late finding F12: one-fix-round (the delivered cover alt text and the audio control give a learner a wrong result)
+- Late finding F1b: tech-debt (demo-seed.ts: Fiction articles 1 and 21 ask what students write after the discussion while the passage says before; Romance article 9 asks where the cafe opens but the passage gives only the time; demo-seed-th.ts introduction omits the English time and teacher clause. This is demo content for the local review database; the fourth round was the one fix round; fix before the review deploy P4.8 if time allows)
+- Late finding F12b: tech-debt (the three narration recordings map by topic to six articles; the narration source text is not recorded; the browser record proves article-detail playback, not Phase5 lesson playback; demo media for the local review image only; record the source text and a Phase5 playback run before any public demo)
+- Late finding F15: tech-debt (audio-playback.test.tsx:166-171 compares a title-derived function with itself; test tooling)
 
 Red/Green grouping: Red writes the config check and the QA checks. Green fixes the config, the image, the lesson page, and the seed. The media ask and the final review deploy stay at human gates.
 
