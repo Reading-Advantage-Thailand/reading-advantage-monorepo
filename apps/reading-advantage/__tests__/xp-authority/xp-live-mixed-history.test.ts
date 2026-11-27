@@ -141,11 +141,18 @@ liveDescribe("E3 live mixed history", () => {
     )) as unknown as Response;
     expect(log.status).toBe(200);
     const logBody = (await log.json()) as {
-      activityLogs: Array<{ xpEarned: number }>;
+      activityLogs: Array<{ activityType: string; xpEarned: number }>;
     };
     expect(logBody.activityLogs.length).toBe(3);
-    expect(
-      logBody.activityLogs.every((row) => row.xpEarned > 0),
-    ).toBe(true);
+    // Exact per-activity rewards: chapter reads pay nothing (the base
+    // rule), the rating pays 10, the game pays its computed 7 and the
+    // cloze saver pays 2. Never assert "every row pays".
+    const earned: Record<string, number | undefined> = {};
+    for (const row of logBody.activityLogs) {
+      earned[row.activityType] = row.xpEarned;
+    }
+    expect(earned.chapter_read).toBe(0);
+    expect(earned.sentence_cloze_test).toBe(2);
+    expect(earned.magic_defense).toBe(7);
   });
 });
