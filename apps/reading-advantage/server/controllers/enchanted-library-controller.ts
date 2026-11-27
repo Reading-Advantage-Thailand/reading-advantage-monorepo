@@ -1,168 +1,17 @@
-import { db, and, asc, count, desc, eq, sql } from "@reading-advantage/db";
+import { db, and, asc, count, desc, eq } from "@reading-advantage/db";
 import {
   gameRankings,
-  userActivity,
   users,
   userWordRecords,
-  xpLogs,
 } from "@reading-advantage/db/schema";
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
+import { completeLegacyGame } from "@/server/game-completion";
 import { NextResponse } from "next/server";
 import { ActivityType, GameType } from "@/lib/enums";
 
 export class EnchantedLibraryController {
   static async completeGame(req: ExtendedNextRequest) {
-    try {
-      const userId = req.session?.user?.id;
-
-      if (!userId) {
-        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-      }
-
-      const body = await req.json();
-      const {
-        score,
-        correctAnswers,
-        totalAttempts,
-        accuracy,
-        difficulty = "normal",
-        gameTime,
-      } = body;
-
-      // Validate required fields
-      if (
-        correctAnswers === undefined ||
-        totalAttempts === undefined ||
-        accuracy === undefined
-      ) {
-        return NextResponse.json(
-          {
-            error: "Missing required fields",
-            message: "correctAnswers, totalAttempts, and accuracy are required",
-          },
-          { status: 400 },
-        );
-      }
-
-      // Difficulty multipliers for XP calculation
-      const difficultyMultipliers: Record<string, number> = {
-        easy: 1.0,
-        normal: 1.5,
-        hard: 2.0,
-        extreme: 3.0,
-      };
-
-      const multiplier = difficultyMultipliers[difficulty] || 1.5;
-
-      // Calculate XP: correctAnswers * accuracy * difficulty multiplier
-      const xpEarned = Math.floor(correctAnswers * accuracy * multiplier);
-
-      // Create unique target ID for this game session
-      const uniqueTargetId = `enchanted-library-${userId}-${Date.now()}`;
-
-      try {
-        // Create user activity record
-        const [activity] = await db
-          .insert(userActivity)
-          .values({
-            userId,
-            activityType: ActivityType.ENCHANTED_LIBRARY,
-            targetId: uniqueTargetId,
-            completed: true,
-            timer: gameTime || 0,
-            details: {
-              score,
-              correctAnswers,
-              totalAttempts,
-              accuracy,
-              xpEarned,
-              difficulty,
-              gameSession: uniqueTargetId,
-            },
-          })
-          .returning();
-
-        // Create XP log entry if XP was earned
-        if (xpEarned > 0) {
-          await db.insert(xpLogs).values({
-            userId,
-            xpEarned,
-            activityId: activity.id,
-            activityType: ActivityType.ENCHANTED_LIBRARY,
-          });
-
-          // Update user's total XP
-          const [user] = await db
-            .select()
-            .from(users)
-            .where(eq(users.id, userId))
-            .limit(1);
-
-          if (user) {
-            const updatedXp = user.xp + xpEarned;
-            await db
-              .update(users)
-              .set({ xp: updatedXp })
-              .where(eq(users.id, userId));
-
-            // Update session if available
-            if (req.session?.user) {
-              req.session.user.xp = updatedXp;
-            }
-
-            // Update Game Ranking
-            try {
-              await db
-                .insert(gameRankings)
-                .values({
-                  userId,
-                  gameType: GameType.ENCHANTED_LIBRARY,
-                  difficulty,
-                  totalXp: xpEarned,
-                })
-                .onConflictDoUpdate({
-                  target: [gameRankings.userId, gameRankings.gameType, gameRankings.difficulty],
-                  set: {
-                    totalXp: sql`${gameRankings.totalXp} + ${xpEarned}`,
-                    updatedAt: new Date(),
-                  },
-                });
-            } catch (rankingError) {
-              console.warn(
-                "Failed to update ranking, but game activity saved.",
-                rankingError,
-              );
-              // Non-critical failure, continue
-            }
-          }
-        }
-
-        return NextResponse.json({
-          message: "Game completed successfully",
-          xpEarned,
-          activityId: activity.id,
-          status: 200,
-        });
-      } catch (error) {
-        console.error("Error logging enchanted library activity:", error);
-        return NextResponse.json(
-          {
-            error: "Failed to log activity",
-            message: error instanceof Error ? error.message : "Unknown error",
-          },
-          { status: 500 },
-        );
-      }
-    } catch (error) {
-      console.error("Error completing enchanted library game:", error);
-      return NextResponse.json(
-        {
-          error: "Internal server error",
-          message: error instanceof Error ? error.message : "Unknown error",
-        },
-        { status: 500 },
-      );
-    }
+    return completeLegacyGame(req, "enchanted-library", "ENCHANTED_LIBRARY");
   }
 
   static async getRanking(req: ExtendedNextRequest) {

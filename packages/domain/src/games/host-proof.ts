@@ -97,9 +97,27 @@ export class HostProofCompletionError extends Error {
  * `.strict()` so client-supplied `xp`, `schoolId`, or game-specific dead
  * fields are rejected before any persistence work.
  */
-export const hostProofCompletionRequestSchema = gameCompletionInputSchema
-  .extend({ gameType: existingCoreHostProofCartridgeIdSchema })
-  .strict();
+export const hostProofCompletionRequestSchema = z.unknown().transform(
+  (input, context) => {
+    const parsed = gameCompletionInputSchema.safeParse(input);
+    if (!parsed.success) {
+      parsed.error.issues.forEach((issue) => context.addIssue(issue));
+      return z.NEVER;
+    }
+    if (
+      !existingCoreHostProofCartridgeIdSchema.safeParse(parsed.data.gameType)
+        .success
+    ) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Unsupported host-proof game type",
+        path: ["gameType"],
+      });
+      return z.NEVER;
+    }
+    return parsed.data;
+  },
+);
 
 /** Inferred host-proof completion request type. */
 export type HostProofCompletionRequest = z.infer<

@@ -1,0 +1,134 @@
+import { db, eq, sql } from "@reading-advantage/db";
+import { gameRankings, userActivity } from "@reading-advantage/db/schema";
+import {
+  calculateGameXP,
+  gameCompletionInputSchema,
+  gameCompletionResultSchema,
+} from "@reading-advantage/domain/games";
+import { NextResponse } from "next/server";
+import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
+import {
+  awardXpOnce,
+  consumeXpRateLimit,
+  invalidXpEvidence,
+} from "@/server/xp-authority";
+
+/**
+ * Validates and records one legacy game completion with server-owned XP.
+ * @param req Request carrying the signed-in user and raw game evidence.
+ * @param expectedGameType Controller-owned game identifier.
+ * @param activityType Stored activity type for this game.
+ * @returns The canonical game completion result or an HTTP error.
+ */
+export async function completeLegacyGame(
+  req: ExtendedNextRequest,
+  expectedGameType: string,
+  activityType: string,
+) {
+  const userId = req.session?.user?.id;
+  if (!userId) {
+    return NextResponse.json(
+      { error: "Unauthorized", xpEarned: 0 },
+      { status: 401 },
+    );
+  }
+
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return invalidXpEvidence("Request body must be valid JSON");
+  }
+  const parsed = gameCompletionInputSchema.safeParse(body);
+  if (!parsed.success || parsed.data.gameType !== expectedGameType) {
+    return invalidXpEvidence("Game completion payload is invalid");
+  }
+
+  const limited = await consumeXpRateLimit(req, activityType);
+  if (limited) return limited;
+
+  const input = parsed.data;
+  const activityId = `game:${input.gameType}:${input.idempotencyKey}`;
+  const xpEarned = calculateGameXP(input);
+
+  try {
+    await db
+      .insert(userActivity)
+      .values({
+        userId,
+        activityType,
+        targetId: activityId,
+        completed: true,
+        timer: input.duration,
+        details: {
+          gameType: input.gameType,
+          difficulty: input.difficulty,
+          score: input.score,
+          accuracy: input.accuracy,
+          correctAnswers: input.correctAnswers,
+          totalAttempts: input.totalAttempts,
+          duration: input.duration,
+          victory: input.victory,
+          idempotencyKey: input.idempotencyKey,
+          clientTimestamp: input.clientTimestamp,
+          ...(input.metadata ? { metadata: input.metadata } : {}),
+          xpEarned,
+          gameSession: activityId,
+        },
+      })
+      .onConflictDoNothing({
+        target: [
+          userActivity.userId,
+          userActivity.activityType,
+          userActivity.targetId,
+        ],
+      })
+      .returning({ id: userActivity.id });
+
+    const award = await awardXpOnce({
+      req,
+      userId,
+      activityType,
+      targetId: activityId,
+      xpEarned,
+    });
+    if (!award.duplicate && xpEarned > 0) {
+      await db
+        .insert(gameRankings)
+        .values({
+          userId,
+          gameType: activityType,
+          difficulty: input.difficulty,
+          totalXp: xpEarned,
+        })
+        .onConflictDoUpdate({
+          target: [
+            gameRankings.userId,
+            gameRankings.gameType,
+            gameRankings.difficulty,
+          ],
+          set: {
+            totalXp: sql`${gameRankings.totalXp} + ${xpEarned}`,
+            updatedAt: new Date(),
+          },
+        });
+    }
+
+    return NextResponse.json(
+      gameCompletionResultSchema.parse({
+        xpEarned: award.xpEarned,
+        activityId,
+        duplicate: award.duplicate,
+        status: 200,
+      }),
+      { status: 200 },
+    );
+  } catch (error) {
+    console.error("Error recording legacy game completion:", error);
+    return NextResponse.json(
+      { error: "Failed to record game completion", xpEarned: 0 },
+      { status: 500 },
+    );
+  }
+}
+
