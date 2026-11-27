@@ -4,14 +4,18 @@ import { db, eq, and, asc, desc, sql } from "@reading-advantage/db";
 import {
   userWordRecords,
   userSentenceRecords,
-  userActivity,
-  xpLogs,
-  users,
 } from "@reading-advantage/db/schema";
 import { articles } from "@reading-advantage/db/schema";
 import { fsrs, generatorParameters, Rating, State } from "ts-fsrs";
 import { splitTextIntoSentences } from "@/lib/utils";
 import { generateTranslatedPassageFromSentences } from "@/server/utils/generators/translation-generator";
+import { ActivityType } from "@/lib/enums";
+import {
+  flashcardCompletionSchema,
+  recordFlashcardAward,
+  verifyFlashcardTargets,
+} from "@/server/flashcard-completion";
+import { consumeXpRateLimit, invalidXpEvidence } from "@/server/xp-authority";
 
 interface RequestContext {
   params: Promise<{
@@ -926,125 +930,63 @@ export async function getClozeTestSentences(
 export async function saveClozeTestResults(req: ExtendedNextRequest) {
   try {
     const userId = req.session?.user?.id;
-
     if (!userId) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "Unauthorized", xpEarned: 0 }, { status: 401 });
     }
+    const parsed = flashcardCompletionSchema.safeParse(await req.json());
+    if (!parsed.success) return invalidXpEvidence("Flashcard results are invalid");
+    if (!(await verifyFlashcardTargets(userId, parsed.data.results))) {
+      return invalidXpEvidence("Flashcard target does not belong to this user");
+    }
+    const limited = await consumeXpRateLimit(req, ActivityType.SENTENCE_CLOZE_TEST);
+    if (limited) return limited;
 
-    const body = await req.json();
-    const { results, totalScore, totalQuestions, timeTaken, difficulty } = body;
-
-    const xpEarned = Math.floor(totalScore * 2);
-
-    const updatePromises = results.map(async (result: any) => {
-      try {
-        const [sentence] = await db
-          .select()
-          .from(userSentenceRecords)
-          .where(
-            and(
-              eq(userSentenceRecords.id, result.sentenceId),
-              eq(userSentenceRecords.userId, userId)
-            )
-          )
-          .limit(1);
-
-        if (sentence) {
-          const rating = result.correct ? 3 : 1;
-          const now = new Date();
-
-          const newStability = result.correct
-            ? Math.min(sentence.stability * 1.3, 365)
-            : Math.max(sentence.stability * 0.8, 1);
-
-          const newDue = new Date(
-            now.getTime() + newStability * 24 * 60 * 60 * 1000
-          );
-          const newReps = sentence.reps + 1;
-          const newLapses = result.correct ? sentence.lapses : sentence.lapses + 1;
-
-          await db
-            .update(userSentenceRecords)
-            .set({
-              stability: newStability,
-              due: newDue,
-              reps: newReps,
-              lapses: newLapses,
-              state: result.correct ? 2 : 1,
-              updatedAt: now,
-            })
-            .where(eq(userSentenceRecords.id, result.sentenceId));
-        }
-      } catch (error) {
-        console.error(`Error updating sentence ${result.sentenceId}:`, error);
-      }
-    });
-
-    await Promise.all(updatePromises);
-
-    const uniqueTargetId = `cloze-test-${userId}-${Date.now()}`;
-
-    try {
-      const [activity] = await db
-        .insert(userActivity)
-        .values({
-          userId: userId,
-          activityType: "SENTENCE_CLOZE_TEST",
-          targetId: uniqueTargetId,
-          completed: true,
-          timer: timeTaken,
-          details: {
-            score: totalScore,
-            totalQuestions: totalQuestions,
-            accuracy: (totalScore / totalQuestions) * 100,
-            difficulty: difficulty,
-            timeTaken: timeTaken,
-            xpEarned: xpEarned,
-            gameSession: uniqueTargetId,
-          },
+    const now = new Date();
+    await Promise.all(parsed.data.results.map(async (result) => {
+      if (!result.sentenceId) return;
+      const [sentence] = await db
+        .select()
+        .from(userSentenceRecords)
+        .where(and(
+          eq(userSentenceRecords.id, result.sentenceId),
+          eq(userSentenceRecords.userId, userId),
+        ))
+        .limit(1);
+      if (!sentence) return;
+      const stability = result.correct
+        ? Math.min(sentence.stability * 1.3, 365)
+        : Math.max(sentence.stability * 0.8, 1);
+      await db
+        .update(userSentenceRecords)
+        .set({
+          stability,
+          due: new Date(now.getTime() + stability * 24 * 60 * 60 * 1000),
+          reps: sentence.reps + 1,
+          lapses: sentence.lapses + (result.correct ? 0 : 1),
+          state: result.correct ? 2 : 1,
+          updatedAt: now,
         })
-        .returning();
+        .where(and(
+          eq(userSentenceRecords.id, result.sentenceId),
+          eq(userSentenceRecords.userId, userId),
+        ));
+    }));
 
-      if (xpEarned > 0) {
-        await db.insert(xpLogs).values({
-          userId: userId,
-          xpEarned: xpEarned,
-          activityId: activity.id,
-          activityType: "SENTENCE_CLOZE_TEST",
-        });
-
-        const [user] = await db
-          .select({ xp: users.xp })
-          .from(users)
-          .where(eq(users.id, userId))
-          .limit(1);
-
-        if (user) {
-          await db
-            .update(users)
-            .set({ xp: (user.xp ?? 0) + xpEarned })
-            .where(eq(users.id, userId));
-
-          if (req.session?.user) {
-            req.session.user.xp = (user.xp ?? 0) + xpEarned;
-          }
-        }
-      }
-    } catch (error) {
-      console.error("Error logging activity:", error);
-    }
-
+    const award = await recordFlashcardAward(
+      req,
+      userId,
+      ActivityType.SENTENCE_CLOZE_TEST,
+      parsed.data,
+    );
     return NextResponse.json({
       message: "Cloze test results saved successfully",
-      xpEarned: xpEarned,
-      updatedSentences: results.length,
+      xpEarned: award.xpEarned,
+      duplicate: award.duplicate,
+      updatedSentences: parsed.data.results.length,
     });
   } catch (error) {
     console.error("Error saving cloze test results:", error);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Internal server error", xpEarned: 0 }, { status: 500 });
   }
 }
 
@@ -1311,413 +1253,143 @@ export async function getWordsForOrdering(
   }
 }
 
+async function updateSentenceReview(
+  sentenceId: string,
+  userId: string,
+  correct: boolean,
+) {
+  try {
+    const [sentence] = await db
+      .select()
+      .from(userSentenceRecords)
+      .where(and(
+        eq(userSentenceRecords.id, sentenceId),
+        eq(userSentenceRecords.userId, userId),
+      ))
+      .limit(1);
+    if (!sentence) return;
+    const now = new Date();
+    const scheduler = fsrs(generatorParameters());
+    const schedule = scheduler.repeat({
+      due: new Date(sentence.due),
+      stability: sentence.stability,
+      difficulty: sentence.difficulty,
+      elapsed_days: sentence.elapsedDays,
+      scheduled_days: sentence.scheduledDays,
+      reps: sentence.reps,
+      lapses: sentence.lapses,
+      learning_steps: 0,
+      state: sentence.state as State,
+      last_review: new Date(sentence.updatedAt),
+    }, now)[correct ? Rating.Good : Rating.Again];
+    const card = schedule.card;
+    const valid =
+      card.due instanceof Date &&
+      !isNaN(card.due.getTime()) &&
+      [card.stability, card.difficulty, card.elapsed_days, card.scheduled_days]
+        .every((value) => Number.isFinite(value));
+    const fallbackDue = new Date(now);
+    fallbackDue.setDate(fallbackDue.getDate() + (correct ? 3 : 1));
+    await db
+      .update(userSentenceRecords)
+      .set(valid ? {
+        due: card.due,
+        stability: card.stability,
+        difficulty: card.difficulty,
+        elapsedDays: card.elapsed_days,
+        scheduledDays: card.scheduled_days,
+        reps: card.reps,
+        lapses: card.lapses,
+        state: card.state,
+      } : {
+        due: fallbackDue,
+        stability: correct
+          ? Math.max(sentence.stability * 1.2, 1)
+          : Math.max(sentence.stability * 0.8, 0.1),
+        difficulty: Math.max(0.1, Math.min(
+          sentence.difficulty + (correct ? -0.1 : 0.2),
+          10,
+        )),
+        elapsedDays: Math.max(0, sentence.elapsedDays + 1),
+        scheduledDays: correct ? 3 : 1,
+        reps: sentence.reps + 1,
+        lapses: sentence.lapses + (correct ? 0 : 1),
+        state: correct ? 2 : 1,
+      })
+      .where(and(
+        eq(userSentenceRecords.id, sentenceId),
+        eq(userSentenceRecords.userId, userId),
+      ));
+  } catch (error) {
+    console.error(`Error updating sentence ${sentenceId}:`, error);
+  }
+}
+
 export async function saveSentenceOrderingResults(req: ExtendedNextRequest) {
   try {
     const userId = req.session?.user?.id;
-
     if (!userId) {
-      return NextResponse.json({
-        message: "Unauthorized",
-        status: 401,
-      });
+      return NextResponse.json({ error: "Unauthorized", xpEarned: 0 }, { status: 401 });
     }
-
-    const {
-      totalQuestions,
-      correctAnswers,
-      timeTaken,
-      difficulty = "medium",
-      gameSession,
-      sentenceResults = [],
-    } = await req.json();
-
-    if (!totalQuestions || correctAnswers === undefined || !timeTaken) {
-      return NextResponse.json({
-        message:
-          "Missing required fields: totalQuestions, correctAnswers, timeTaken",
-        status: 400,
-      });
+    const parsed = flashcardCompletionSchema.safeParse(await req.json());
+    if (!parsed.success) return invalidXpEvidence("Flashcard results are invalid");
+    if (!(await verifyFlashcardTargets(userId, parsed.data.results))) {
+      return invalidXpEvidence("Flashcard target does not belong to this user");
     }
-
-    const accuracy = (correctAnswers / totalQuestions) * 100;
-    const baseXp = 10;
-    const xpEarned = Math.floor(correctAnswers * baseXp);
-
-    if (sentenceResults.length > 0) {
-      const f = fsrs(generatorParameters());
-      const now = new Date();
-
-      const updatePromises = sentenceResults.map(async (result: any) => {
-        try {
-          const [sentence] = await db
-            .select()
-            .from(userSentenceRecords)
-            .where(eq(userSentenceRecords.id, result.sentenceId))
-            .limit(1);
-
-          if (!sentence || sentence.userId !== userId) return;
-
-          const cardObj = {
-            due: new Date(sentence.due),
-            stability: sentence.stability,
-            difficulty: sentence.difficulty,
-            elapsed_days: sentence.elapsedDays,
-            scheduled_days: sentence.scheduledDays,
-            reps: sentence.reps,
-            lapses: sentence.lapses,
-            learning_steps: 0,
-            state: sentence.state as State,
-            last_review: new Date(sentence.updatedAt),
-          };
-
-          const schedulingInfo = f.repeat(cardObj, now);
-          const rating = result.isCorrect ? Rating.Good : Rating.Again;
-          const selectedSchedule = schedulingInfo[rating];
-
-          const newDue = selectedSchedule.card.due;
-          const newStability = selectedSchedule.card.stability;
-          const newDifficulty = selectedSchedule.card.difficulty;
-          const newElapsedDays = selectedSchedule.card.elapsed_days;
-          const newScheduledDays = selectedSchedule.card.scheduled_days;
-          const newReps = selectedSchedule.card.reps;
-          const newLapses = selectedSchedule.card.lapses;
-          const newState = selectedSchedule.card.state;
-
-          const isValidDate = newDue instanceof Date && !isNaN(newDue.getTime());
-          const isValidStability = !isNaN(newStability) && isFinite(newStability);
-          const isValidDifficulty = !isNaN(newDifficulty) && isFinite(newDifficulty);
-          const isValidElapsedDays = !isNaN(newElapsedDays) && isFinite(newElapsedDays);
-          const isValidScheduledDays = !isNaN(newScheduledDays) && isFinite(newScheduledDays);
-
-          if (
-            !isValidDate ||
-            !isValidStability ||
-            !isValidDifficulty ||
-            !isValidElapsedDays ||
-            !isValidScheduledDays
-          ) {
-            const fallbackDue = new Date();
-            if (result.isCorrect) {
-              fallbackDue.setDate(fallbackDue.getDate() + 3);
-            } else {
-              fallbackDue.setDate(fallbackDue.getDate() + 1);
-            }
-
-            await db
-              .update(userSentenceRecords)
-              .set({
-                due: fallbackDue,
-                stability: result.isCorrect
-                  ? Math.max(sentence.stability * 1.2, 1)
-                  : Math.max(sentence.stability * 0.8, 0.1),
-                difficulty: Math.max(
-                  0.1,
-                  Math.min(
-                    sentence.difficulty + (result.isCorrect ? -0.1 : 0.2),
-                    10
-                  )
-                ),
-                elapsedDays: Math.max(0, sentence.elapsedDays + 1),
-                scheduledDays: result.isCorrect ? 3 : 1,
-                reps: sentence.reps + 1,
-                lapses: result.isCorrect ? sentence.lapses : sentence.lapses + 1,
-                state: result.isCorrect ? 2 : 1,
-              })
-              .where(eq(userSentenceRecords.id, result.sentenceId));
-          } else {
-            await db
-              .update(userSentenceRecords)
-              .set({
-                due: newDue,
-                stability: newStability,
-                difficulty: newDifficulty,
-                elapsedDays: newElapsedDays,
-                scheduledDays: newScheduledDays,
-                reps: newReps,
-                lapses: newLapses,
-                state: newState,
-              })
-              .where(eq(userSentenceRecords.id, result.sentenceId));
-          }
-        } catch (error) {
-          console.error(`Error updating sentence ${result.sentenceId}:`, error);
-        }
-      });
-
-      await Promise.all(updatePromises);
-    }
-
-    const uniqueTargetId =
-      gameSession || `sentence-ordering-${userId}-${Date.now()}`;
-
-    const [activity] = await db
-      .insert(userActivity)
-      .values({
-        userId: userId,
-        activityType: "SENTENCE_ORDERING",
-        targetId: uniqueTargetId,
-        completed: true,
-        timer: timeTaken,
-        details: {
-          totalQuestions: totalQuestions,
-          correctAnswers: correctAnswers,
-          accuracy: accuracy,
-          difficulty: difficulty,
-          xpEarned: xpEarned,
-          gameSession: uniqueTargetId,
-        },
-      })
-      .returning();
-
-    if (xpEarned > 0) {
-      await db.insert(xpLogs).values({
-        userId: userId,
-        xpEarned: xpEarned,
-        activityId: activity.id,
-        activityType: "SENTENCE_ORDERING",
-      });
-
-      const [currentUser] = await db
-        .select({ xp: users.xp, level: users.level, cefrLevel: users.cefrLevel })
-        .from(users)
-        .where(eq(users.id, userId))
-        .limit(1);
-
-      if (currentUser) {
-        const { levelCalculation } = await import("@/lib/utils");
-
-        const finalXp = (currentUser.xp || 0) + xpEarned;
-        const levelData = levelCalculation(finalXp);
-
-        await db
-          .update(users)
-          .set({
-            xp: finalXp,
-            level:
-              typeof levelData.raLevel === "number"
-                ? levelData.raLevel
-                : parseInt(String(levelData.raLevel)),
-            cefrLevel: levelData.cefrLevel,
-            updatedAt: new Date(),
-          })
-          .where(eq(users.id, userId));
-      }
-    }
-
+    const limited = await consumeXpRateLimit(req, ActivityType.SENTENCE_ORDERING);
+    if (limited) return limited;
+    await Promise.all(parsed.data.results.map((result) =>
+      updateSentenceReview(result.sentenceId!, userId, result.correct),
+    ));
+    const award = await recordFlashcardAward(
+      req,
+      userId,
+      ActivityType.SENTENCE_ORDERING,
+      parsed.data,
+    );
     return NextResponse.json({
       message: "Sentence ordering results saved successfully",
-      xpEarned: xpEarned,
-      accuracy: accuracy,
+      xpEarned: award.xpEarned,
+      duplicate: award.duplicate,
       status: 200,
     });
   } catch (error) {
-    console.error("Error saving sentence ordering results:", error);
-    return NextResponse.json({
-      message: "Internal server error",
-      error: error instanceof Error ? error.message : "Unknown error",
-      status: 500,
-    });
+    console.error("Error saving ordering results:", error);
+    return NextResponse.json({ error: "Internal server error", xpEarned: 0 }, { status: 500 });
   }
 }
 
 export async function saveWordOrderingResults(req: ExtendedNextRequest) {
   try {
     const userId = req.session?.user?.id;
-
     if (!userId) {
-      return NextResponse.json({
-        message: "Unauthorized",
-        status: 401,
-      });
+      return NextResponse.json({ error: "Unauthorized", xpEarned: 0 }, { status: 401 });
     }
-
-    const {
-      totalQuestions,
-      correctAnswers,
-      timeTaken,
-      difficulty = "medium",
-      gameSession,
-      sentenceResults = [],
-    } = await req.json();
-
-    if (!totalQuestions || correctAnswers === undefined || !timeTaken) {
-      return NextResponse.json({
-        message:
-          "Missing required fields: totalQuestions, correctAnswers, timeTaken",
-        status: 400,
-      });
+    const parsed = flashcardCompletionSchema.safeParse(await req.json());
+    if (!parsed.success) return invalidXpEvidence("Flashcard results are invalid");
+    if (!(await verifyFlashcardTargets(userId, parsed.data.results))) {
+      return invalidXpEvidence("Flashcard target does not belong to this user");
     }
-
-    const accuracy = (correctAnswers / totalQuestions) * 100;
-    const xpEarned = Math.floor(correctAnswers * 5);
-
-    if (sentenceResults.length > 0) {
-      const f = fsrs(generatorParameters());
-      const now = new Date();
-
-      const updatePromises = sentenceResults.map(async (result: any) => {
-        try {
-          const [sentence] = await db
-            .select()
-            .from(userSentenceRecords)
-            .where(eq(userSentenceRecords.id, result.sentenceId))
-            .limit(1);
-
-          if (!sentence || sentence.userId !== userId) return;
-
-          const card = {
-            due: new Date(sentence.due),
-            stability: sentence.stability,
-            difficulty: sentence.difficulty,
-            elapsed_days: sentence.elapsedDays,
-            scheduled_days: sentence.scheduledDays,
-            reps: sentence.reps,
-            lapses: sentence.lapses,
-            learning_steps: 0,
-            state: sentence.state as State,
-            last_review: sentence.updatedAt,
-          };
-
-          const rating = result.isCorrect ? Rating.Good : Rating.Again;
-          const recordLog = f.repeat(card, now)[rating];
-
-          const newDue = recordLog.card.due;
-          const newStability = recordLog.card.stability;
-          const newDifficulty = recordLog.card.difficulty;
-          const newElapsedDays = recordLog.card.elapsed_days;
-          const newScheduledDays = recordLog.card.scheduled_days;
-          const newReps = recordLog.card.reps;
-          const newLapses = recordLog.card.lapses;
-          const newState = recordLog.card.state;
-
-          const isValidDate = newDue instanceof Date && !isNaN(newDue.getTime());
-          const isValidStability = !isNaN(newStability) && isFinite(newStability);
-          const isValidDifficulty = !isNaN(newDifficulty) && isFinite(newDifficulty);
-          const isValidElapsedDays = !isNaN(newElapsedDays) && isFinite(newElapsedDays);
-          const isValidScheduledDays = !isNaN(newScheduledDays) && isFinite(newScheduledDays);
-
-          if (
-            !isValidDate ||
-            !isValidStability ||
-            !isValidDifficulty ||
-            !isValidElapsedDays ||
-            !isValidScheduledDays
-          ) {
-            const fallbackDue = new Date();
-            if (result.isCorrect) {
-              fallbackDue.setDate(fallbackDue.getDate() + 3);
-            } else {
-              fallbackDue.setDate(fallbackDue.getDate() + 1);
-            }
-
-            await db
-              .update(userSentenceRecords)
-              .set({
-                due: fallbackDue,
-                stability: result.isCorrect
-                  ? Math.max(sentence.stability * 1.2, 1)
-                  : Math.max(sentence.stability * 0.8, 0.1),
-                difficulty: Math.max(
-                  0.1,
-                  Math.min(
-                    sentence.difficulty + (result.isCorrect ? -0.1 : 0.2),
-                    10
-                  )
-                ),
-                elapsedDays: Math.max(0, sentence.elapsedDays + 1),
-                scheduledDays: result.isCorrect ? 3 : 1,
-                reps: sentence.reps + 1,
-                lapses: result.isCorrect ? sentence.lapses : sentence.lapses + 1,
-                state: result.isCorrect ? 2 : 1,
-              })
-              .where(eq(userSentenceRecords.id, result.sentenceId));
-          } else {
-            await db
-              .update(userSentenceRecords)
-              .set({
-                due: newDue,
-                stability: newStability,
-                difficulty: newDifficulty,
-                elapsedDays: newElapsedDays,
-                scheduledDays: newScheduledDays,
-                reps: newReps,
-                lapses: newLapses,
-                state: newState,
-              })
-              .where(eq(userSentenceRecords.id, result.sentenceId));
-          }
-        } catch (updateError) {
-          console.error(
-            `Error updating sentence ${result.sentenceId}:`,
-            updateError
-          );
-        }
-      });
-
-      await Promise.all(updatePromises);
-    }
-
-    const uniqueTargetId =
-      gameSession || `word-ordering-${userId}-${Date.now()}`;
-
-    const [activity] = await db
-      .insert(userActivity)
-      .values({
-        userId: userId,
-        activityType: "SENTENCE_WORD_ORDERING",
-        targetId: uniqueTargetId,
-        completed: true,
-        timer: timeTaken,
-        details: {
-          totalQuestions: totalQuestions,
-          correctAnswers: correctAnswers,
-          accuracy: accuracy,
-          difficulty: difficulty,
-          xpEarned: xpEarned,
-          gameSession: uniqueTargetId,
-        },
-      })
-      .returning();
-
-    if (xpEarned > 0) {
-      await db.insert(xpLogs).values({
-        userId: userId,
-        xpEarned: xpEarned,
-        activityId: activity.id,
-        activityType: "SENTENCE_WORD_ORDERING",
-      });
-
-      const [user] = await db
-        .select({ xp: users.xp })
-        .from(users)
-        .where(eq(users.id, userId))
-        .limit(1);
-
-      if (user) {
-        await db
-          .update(users)
-          .set({ xp: (user.xp ?? 0) + xpEarned })
-          .where(eq(users.id, userId));
-
-        if (req.session?.user) {
-          req.session.user.xp = (user.xp ?? 0) + xpEarned;
-        }
-      }
-    }
-
+    const limited = await consumeXpRateLimit(req, ActivityType.SENTENCE_WORD_ORDERING);
+    if (limited) return limited;
+    await Promise.all(parsed.data.results.map((result) =>
+      updateSentenceReview(result.sentenceId!, userId, result.correct),
+    ));
+    const award = await recordFlashcardAward(
+      req,
+      userId,
+      ActivityType.SENTENCE_WORD_ORDERING,
+      parsed.data,
+    );
     return NextResponse.json({
       message: "Word ordering results saved successfully",
-      xpEarned: xpEarned,
-      accuracy: accuracy,
+      xpEarned: award.xpEarned,
+      duplicate: award.duplicate,
       status: 200,
     });
   } catch (error) {
-    console.error("Error saving word ordering results:", error);
-    return NextResponse.json({
-      message: "Internal server error",
-      error: error instanceof Error ? error.message : "Unknown error",
-      status: 500,
-    });
+    console.error("Error saving ordering results:", error);
+    return NextResponse.json({ error: "Internal server error", xpEarned: 0 }, { status: 500 });
   }
 }
 
