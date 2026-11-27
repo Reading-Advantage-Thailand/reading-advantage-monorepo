@@ -557,17 +557,29 @@ function buildDb(state: FakeState, txDepth = 0): FakeDb {
       set: (v) => new UpdateQuery(state, table, v as Row),
     }),
     delete: (table) => new DeleteQuery(state, table) as unknown as { where(w: unknown): DeleteQuery },
-    transaction: async <T>(fn: (tx: FakeDb) => Promise<T>): Promise<T> => {
+    // Mirrors the real Drizzle PgDatabase method: it reads receiver state,
+    // so a detached call throws synchronously instead of running undefined.
+    transaction<T>(this: FakeDb, fn: (tx: FakeDb) => Promise<T>): Promise<T> {
+      if (
+        this === undefined ||
+        this === null ||
+        typeof (this as FakeDb).select !== "function"
+      ) {
+        throw new TypeError(
+          "Cannot read properties of undefined (reading 'tables')",
+        );
+      }
       const snapshot = new Map<string, Row[]>();
       for (const [k, rows] of state.tables) {
         snapshot.set(k, structuredClone(rows));
       }
-      try {
-        return await fn(buildDb(state, txDepth + 1));
-      } catch (error) {
-        state.tables = snapshot;
-        throw error;
-      }
+      return fn(buildDb(state, txDepth + 1)).then(
+        (result) => result,
+        (error: unknown) => {
+          state.tables = snapshot;
+          throw error;
+        },
+      );
     },
     unscoped: (_reason: string) => api,
   };
