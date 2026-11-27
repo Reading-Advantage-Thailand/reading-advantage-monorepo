@@ -278,10 +278,19 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 - [x] Task: R3.6 Green fixes for the live-check findings (classes E1 to E5) (d679b4c)
   - Green evidence (`d679b4c`): E1 to E5 are implemented. After the Red helper typing fix at `83277ba6`, the live DB check exits 0 on a freshly migrated isolated Postgres with 5 suites and 79 tests passed and the container removed (`xp_live_db_removed=1`). The xp-authority command exits 0 with 25 suites and 140 tests passed (5 live suites skipped without DATABASE_URL). `xp-coverage.py` and `xp-client-contract.sh` exit 0. The full `test` gate exits 0 with 195 suites and 1302 tests passed, `check-types` exits 0, `lint` exits 0, and `games-test` exits 0 with 193 suites and 1868 tests. Each final failure-name set is a subset of its baseline with `new_names=0`. Implementation commits: `a1f367ba`, `dcb3ede0`, `3e8d282e`, `0b068e65e`, `3e88b68e`, `a5087cc5`, and `d679b4c9`.
 
-- [~] Task: R3.7 Red tests for the third review findings (classes G1 to G6)
+- [x] Task: R3.7 Red tests for the third review findings (classes G1 to G6) (0c99659)
   - Live evidence so far: G1 `xp-live-history-attribution` 1 failed / 1 passed (reading row shows legacy 10 instead of 0). G2 `drizzle-meta.sh` real run exits 1 on the 0074/0075 snapshot collision. G3 `xp-live-chapter-read-xp` 3 failed (read awards 10 instead of 0; rating+read sums 20 instead of 10); E3 corrected to exact per-activity XP. G4 `xp-no-transaction-guard` 2 failed (200 instead of 500; plain tx resolves instead of throwing). G5 `xp-live-concurrent-award` 1 passed 1 failed on 2 lanes; the 8-lane same-user variant hangs (10 s watchdog, pool 3) — the live deadlock proof; the check container was removed by the trap. G6 guard tests pass as a cheap guard.
+  - Final Red retries: `a6916c3` fixes the mixed-history saver expectation. `0c99659` fixes the guard test environment typings. Both keep the production assertions.
 
-- [~] Task: R3.8 Green fixes for the third review findings (classes G1 to G6)
+- [x] Task: R3.8 Green fixes for the third review findings (classes G1 to G6) (738d3fb)
+  - Implementation commits: `dbf0cf17`, `f0dfb1aa`, `0c730271`, `0f8de56f`, `a8aebf33`, `9eb18ccd`, `239b0a83`, and `738d3fb4`.
+  - G5 takes the award lock and user row lock before activity and ranking writes. G4 requires transactions outside tests. G3 keeps chapter reads at zero XP.
+  - G1 resolves history by activity type and target. It preserves activity-row and game synthetic keys. G2 gives snapshot 0075 its own identity and links it to 0074. G6 needs no product change.
+  - Live gate: `xp-live-db.sh` exits 0 with 9 suites and 88 tests passed. The check removed its container.
+  - Drizzle gate: `drizzle-meta.sh` exits 0. Authority gate: 27 suites and 145 tests pass; 8 live suites skip.
+  - Coverage gate: 15 mappings and zero defects. Client gate: 54 controllers and zero violations.
+  - Full test gate: 197 suites and 1307 tests pass; 8 live suites skip. Check-types and lint exit 0.
+  - Games gate: 193 suites and 1868 tests pass. Test, check-types, lint, and games failure sets are baseline subsets with `new_names=0`.
 
 ## Remediation round 4 (Red, gap-closing): review A F1 F15 F16 F17, review B F1
 
