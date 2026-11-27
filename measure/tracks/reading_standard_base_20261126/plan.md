@@ -287,6 +287,18 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 - Checks: `xp-coverage.py --self-test` exits 0 with `selftest_cases=11 selftest_failed=0`; the real run exits 0 with `expected_endpoints=13 mapped=15 missing_routes=0`. `xp-client-contract.sh --self-test` exits 0 with `selftest_cases=4 selftest_failed=0`; the real run exits 0 with `controllers_checked=54 violations=0`. Empty controller and coverage scopes now exit 1.
 - R3.1 fix: the SAQ rate-limit test now asserts `200` only for the first five awards and `429` with `Retry-After` for the sixth; it fails at `9ea9690c1` with sixth-is-`200` and passes at Green HEAD.
 
+## Remediation round 2 (Red, gap-closing): review A F1-F7 + F2b, review B F1-F3
+
+- Red evidence (mid-red HEAD): the fake `transaction` is now receiver-sensitive (detached calls throw `TypeError`, mirroring real `PgDatabase.transaction`); unique violations throw the real `DrizzleQueryError` with SQLSTATE `23505` on `cause`; the fake parses `or`/`like` branches and logs every statement for lock-order checks. Full `xp-authority` pattern: 17 failed suites of 25, 52 failed tests of 140 (the D1 detach and D2 wrapped error also red the C-family award paths; all share the same production root causes). Each class below fails now and is passable by a correct fix.
+- D1 `xp-receiver-binding` (1 failed, 2 passed): `awardXpOnce` rejects with `TypeError` (production detaches `db.transaction`); the real `PgDatabase.transaction` and the fake both require their receiver.
+- D2 `xp-driver-error-shape` (2 failed, 1 passed): a duplicate award request and a duplicate after commit return `500` (the wrapped `23505` is not recognized as a duplicate); the driver shape (`outer code undefined`, `cause.code 23505`) is documented.
+- D3 `xp-history-ledger-keys` (3 failed): flashcard, chapter-rating, and game completions all fail before history (award `TypeError`; non-UUID targets would `500` the article lookup); expected `200` with each XP row attached to its activity.
+- D4 `xp-story-answer-award` (8 failed): sixth SAQ/LAQ awards return `200` (no limit); chapter aliases `01`/`001` and questionNumber alias `01` return `200` with minted XP (SA question alias returns `500` on the UUID lookup); SAQ replay returns `400`, LAQ replay returns `200` without `duplicate:true`.
+- D5 `xp-story-lesson-flow` (2 failed): the `createActivity:false` answer persists no row, so the rating returns `400`; expected one award then `duplicate:true`. `xp-saq-toast` (1 failed, 5 passed): the toast carries `{xpEarned:10}` instead of `{rating:10}`; all five catalogs keep the `{rating}` placeholder.
+- D6 `xp-client-clocks` (5 failed, 2 passed): one elapsed second renders `16:40` in all five clients instead of `00:01`; both lesson payloads already send milliseconds.
+- D7 `xp-all-rankings` (9 failed): completions fail at the award step; wizard writes `WIZARD_ZOMBIE` but reads `WIZARD_VS_ZOMBIE`, and RPG stores canonical difficulty instead of the validated `metadata.enemyId` group.
+- D8 `xp-award-lock-order` (1 failed): the award rejects before logging any statement; expected `select users for update` before `insert xp_logs`.
+
 ## Phase P4: Proxy, final gates, and the final review deploy
 
 Red/Green grouping: Red writes the proxy behavior test through a stable entry point. Green renames the file and uses the auth adapter. Then run four gates in sequence and write the acceptance record. The deploy gate sits after all code is final.
