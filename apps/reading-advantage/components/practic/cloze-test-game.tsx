@@ -344,7 +344,7 @@ export function ClozeTestGame({ deckId, sentences = [] }: ClozeTestGameProps) {
     let interval: NodeJS.Timeout;
     if (isPlaying && !gameComplete) {
       interval = setInterval(() => {
-        setTimer((prev) => prev + 1);
+        setTimer((prev) => prev + 1000);
       }, 1000);
     }
     return () => clearInterval(interval);
@@ -460,21 +460,15 @@ export function ClozeTestGame({ deckId, sentences = [] }: ClozeTestGameProps) {
     }
   }, [currentSentence, userAnswers]);
 
-  const saveGameResults = useCallback(async () => {
-    console.log("saveGameResults called with gameResults:", gameResults); // Debug
+  const saveGameResults = useCallback(async (
+    allResults: Array<{ sentenceId: string; correct: boolean }>,
+    elapsedMs: number,
+  ) => {
     try {
-      // Calculate final results from accumulated game results
-      const allResults = gameResults.flatMap((sentenceResult) =>
-        sentenceResult.results.map((result) => ({
-          sentenceId: sentenceResult.sentenceId,
-          correct: result.correct,
-        })),
-      );
-
       const finalGameResults = {
         results: allResults,
         totalQuestions: allResults.length,
-        timeTaken: timer,
+        timeTaken: elapsedMs,
         difficulty: selectedDifficulty,
       };
 
@@ -516,30 +510,36 @@ export function ClozeTestGame({ deckId, sentences = [] }: ClozeTestGameProps) {
         variant: "destructive",
       });
     }
-  }, [gameResults, timer, selectedDifficulty]);
+  }, [selectedDifficulty]);
 
   const handleNext = useCallback(async () => {
-    // Create stable references to avoid dependency issues
-    const currentSentenceRef = currentSentence;
-    const userAnswersRef = userAnswers;
-    const isCompletedRef = isCompleted;
-    const currentIndexRef = currentIndex;
-    const activeSentencesLengthRef = activeSentences.length;
-
-    // Save current sentence results before moving to next
-    if (currentSentenceRef && userAnswersRef.length > 0 && isCompletedRef) {
-      await saveSentenceResult();
+    const bySentence = new Map<string, boolean>();
+    gameResults.forEach((entry) => {
+      bySentence.set(entry.sentenceId, entry.results.every((result) => result.correct));
+    });
+    if (currentSentence && userAnswers.length > 0 && isCompleted) {
+      const correct = currentSentence.blanks.every(
+        (blank) => userAnswers.find((answer) => answer.blankId === blank.id)?.isCorrect === true,
+      );
+      bySentence.set(currentSentence.id, correct);
     }
+    const finalResults = [...bySentence].map(([sentenceId, correct]) => ({
+      sentenceId,
+      correct,
+    }));
 
-    if (currentIndexRef < activeSentencesLengthRef - 1) {
+    if (currentIndex < activeSentences.length - 1) {
       setCurrentIndex((prev) => prev + 1);
+      if (currentSentence && userAnswers.length > 0 && isCompleted) {
+        await saveSentenceResult();
+      }
     } else {
-      // Save final game results
-      await saveGameResults();
+      // Save the final per-sentence snapshot and the final timer.
+      await saveGameResults(finalResults, timer);
       setGameComplete(true);
       setIsPlaying(false);
     }
-  }, [saveSentenceResult, saveGameResults]);
+  }, [currentIndex, activeSentences.length, currentSentence, userAnswers, isCompleted, gameResults, timer, saveSentenceResult, saveGameResults]);
 
   const handleRestart = useCallback(() => {
     setUserAnswers([]);

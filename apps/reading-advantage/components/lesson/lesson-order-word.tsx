@@ -140,7 +140,7 @@ export default function LessonOrderWords({
     let interval: NodeJS.Timeout;
     if (!gameComplete && sentences.length > 0) {
       interval = setInterval(() => {
-        setTimer((prev) => prev + 1);
+        setTimer((prev) => prev + 1000);
       }, 1000);
     }
     return () => clearInterval(interval);

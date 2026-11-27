@@ -400,7 +400,7 @@ export default function LessonClozeTest({
     let interval: NodeJS.Timeout;
     if (isPlaying && !gameComplete) {
       interval = setInterval(() => {
-        setTimer((prev) => prev + 1);
+        setTimer((prev) => prev + 1000);
       }, 1000);
     }
     return () => clearInterval(interval);
@@ -593,14 +593,15 @@ export default function LessonClozeTest({
     const currentIndexRef = currentIndex;
     const activeSentencesLengthRef = activeSentences.length;
 
-    // Save current sentence results before moving to next
-    if (currentSentenceRef && userAnswersRef.length > 0 && isCompletedRef) {
-      await saveSentenceResult();
-    }
-
     if (currentIndexRef < activeSentencesLengthRef - 1) {
       setCurrentIndex((prev) => prev + 1);
+      if (currentSentenceRef && userAnswersRef.length > 0 && isCompletedRef) {
+        await saveSentenceResult();
+      }
     } else {
+      if (currentSentenceRef && userAnswersRef.length > 0 && isCompletedRef) {
+        await saveSentenceResult();
+      }
       // Save final game results
       await saveGameResults();
       setGameComplete(true);

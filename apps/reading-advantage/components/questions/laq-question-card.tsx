@@ -421,7 +421,10 @@ function LAQuestion({
           answer: finalFeedback.answer,
           result: finalFeedback.result,
         });
-        setRating(finalFeedback.sumScores);
+        const ratingValue = Number(finalFeedback.sumScores);
+        setRating(
+          Math.min(5, Math.max(1, Number.isFinite(ratingValue) ? Math.round(ratingValue) : 1)),
+        );
       }
       setIsLoading(false);
       setOpenModal(true);
@@ -447,6 +450,9 @@ function LAQuestion({
           }),
         }
       );
+      if (!response.ok) {
+        throw new Error("XP award request failed");
+      }
       const xpData = await response.json();
 
       if (xpData && xpData.xpEarned) {

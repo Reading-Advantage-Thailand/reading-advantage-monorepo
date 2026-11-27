@@ -114,6 +114,9 @@ export function OrderWordGame({ deckId, sentences = [] }: OrderWordGameProps) {
 
   const [activeSentences, setActiveSentences] =
     useState<OrderWordData[]>(sentences);
+  const [wordResults, setWordResults] = useState<
+    Array<{ sentenceId: string; isCorrect: boolean }>
+  >([]);
 
   useEffect(() => {
     if (deckId && sentences.length === 0) {
@@ -159,7 +162,7 @@ export function OrderWordGame({ deckId, sentences = [] }: OrderWordGameProps) {
     let interval: NodeJS.Timeout;
     if (isPlaying && !gameComplete) {
       interval = setInterval(() => {
-        setTimer((prev) => prev + 1);
+        setTimer((prev) => prev + 1000);
       }, 1000);
     }
     return () => clearInterval(interval);
@@ -202,6 +205,9 @@ export function OrderWordGame({ deckId, sentences = [] }: OrderWordGameProps) {
       setIsCompleted(false);
       setHasUserInteracted(false);
       setShowCorrectOrder(false);
+      setWordResults((prev) => prev.filter(
+        (result) => result.sentenceId !== currentSentence.id,
+      ));
     }
   }, [currentSentence?.id, shuffleWords]);
 
@@ -227,6 +233,10 @@ export function OrderWordGame({ deckId, sentences = [] }: OrderWordGameProps) {
         setIsCompleted(true);
         setShowResult(true);
         setScore((prev) => prev + 1);
+        setWordResults((prev) => [
+          ...prev,
+          { sentenceId: currentSentence.id, isCorrect: true },
+        ]);
         toast({
           title: "Success!",
           description: "Perfect! Correct word order! 🎉",
@@ -265,18 +275,20 @@ export function OrderWordGame({ deckId, sentences = [] }: OrderWordGameProps) {
   }, [selectedLanguage]);
 
   const handleNext = useCallback(async () => {
+    const results = isCompleted || !currentSentence
+      ? wordResults
+      : [...wordResults, { sentenceId: currentSentence.id, isCorrect: false }];
     if (currentIndex < activeSentences.length - 1) {
+      setWordResults(results);
       setCurrentIndex((prev) => prev + 1);
     } else {
-      // Game is complete, save results
+      // Game is complete, save the per-question outcomes.
       try {
-        const results = activeSentences.map((sentence, index) => ({
-          sentenceId: sentence.id,
-          correct: index < score,
-        }));
-
         const gameData = {
-          results,
+          results: results.map(({ sentenceId, isCorrect }) => ({
+            sentenceId,
+            correct: isCorrect,
+          })),
           totalQuestions: activeSentences.length,
           timeTaken: timer,
           difficulty: "medium",
@@ -320,7 +332,7 @@ export function OrderWordGame({ deckId, sentences = [] }: OrderWordGameProps) {
       setGameComplete(true);
       setIsPlaying(false);
     }
-  }, [currentIndex, activeSentences.length, score, timer]);
+  }, [currentIndex, activeSentences.length, isCompleted, currentSentence, wordResults, timer]);
 
   const handleRestart = useCallback(() => {
     if (currentSentence?.words) {
@@ -347,6 +359,10 @@ export function OrderWordGame({ deckId, sentences = [] }: OrderWordGameProps) {
     setIsCompleted(true);
     setShowResult(true);
     setHasUserInteracted(true);
+    setWordResults((prev) => [
+      ...prev.filter((result) => result.sentenceId !== currentSentence.id),
+      { sentenceId: currentSentence.id, isCorrect },
+    ]);
 
     if (isCorrect) {
       setScore((prev) => prev + 1);
@@ -361,7 +377,7 @@ export function OrderWordGame({ deckId, sentences = [] }: OrderWordGameProps) {
         variant: "destructive",
       });
     }
-  }, [selectedWords, currentSentence?.correctOrder]);
+  }, [selectedWords, currentSentence]);
 
   const handleRestartGame = useCallback(() => {
     setCurrentIndex(0);
@@ -370,6 +386,7 @@ export function OrderWordGame({ deckId, sentences = [] }: OrderWordGameProps) {
     setGameComplete(false);
     setIsPlaying(false);
     setHasUserInteracted(false);
+    setWordResults([]);
   }, []);
 
   const handleShowAnswer = useCallback(() => {

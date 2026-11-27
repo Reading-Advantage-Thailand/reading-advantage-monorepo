@@ -356,7 +356,7 @@ function LessonSAQForm({
     setIsLoading(true);
 
     try {
-      await fetch(
+      const response = await fetch(
         `/api/v1/articles/${articleId}/questions/sa/${resp.result.id}/rate`,
         {
           method: "POST",
@@ -365,10 +365,14 @@ function LessonSAQForm({
           }),
         },
       );
+      if (!response.ok) {
+        throw new Error("Rating request failed");
+      }
+      const result = await response.json();
 
       toast({
         title: tf("toast.success"),
-        description: t("congratulationsXpEarned", { rating }),
+        description: t("congratulationsXpEarned", { xpEarned: result.xpEarned ?? 0 }),
       });
 
       handleCompleted();
