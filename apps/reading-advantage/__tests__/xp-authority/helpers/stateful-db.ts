@@ -459,12 +459,15 @@ function nextId(prefix: string): string {
 export interface FakeState {
   tables: Map<string, Row[]>;
   failNext: Map<string, number>;
+  /** Append-only statement log for lock-order assertions. */
+  statements: string[];
 }
 
 function blankState(): FakeState {
   return {
     tables: new Map(DEFS.map((d) => [d.name, []])),
     failNext: new Map<string, number>(),
+    statements: [],
   };
 }
 
@@ -503,6 +506,19 @@ class SelectQuery implements PromiseLike<Row[]> {
   }
   leftJoin(table: object, on: unknown): this {
     return this.innerJoin(table, on);
+  }
+  /**
+   * Records a row-lock read. Production calls this as `for("update")`;
+   * the fake logs the statement so tests can assert lock order.
+   * @param lock The requested lock strength.
+   * @returns This query for chaining.
+   */
+  for(_lock: string): this {
+    if (!this.fromTable) throw new FakeDbError("FAKE", "for without from");
+    const d = defByTable.get(this.fromTable);
+    if (!d) throw new FakeDbError("FAKE", "for on unknown table");
+    this.state.statements.push(`select ${d.name} for update`);
+    return this;
   }
   limit(n: number): Promise<Row[]> {
     this.take = n;
@@ -588,6 +604,7 @@ class InsertQuery implements PromiseLike<Row[]> {
   private run(fields?: Record<string, unknown>): Promise<Row[]> {
     const d = defByTable.get(this.table);
     if (!d) throw new FakeDbError("FAKE", "insert into unknown table");
+    this.state.statements.push(`insert ${d.name}`);
     const table = this.state.tables.get(d.name) ?? [];
     const out: Row[] = [];
     for (const input of this.rows) {
@@ -662,6 +679,7 @@ class UpdateQuery implements PromiseLike<Row[]> {
       this.state.failNext.set(d.name, fail - 1);
       throw new FakeDbError("FAKE_INJECTED", `injected write failure on ${d.name}`);
     }
+    this.state.statements.push(`update ${d.name}`);
     const table = this.state.tables.get(d.name) ?? [];
     const out: Row[] = [];
     for (const row of table) {
@@ -777,7 +795,16 @@ export function resetStatefulDb(): void {
   const { state } = current();
   state.tables = blankState().tables;
   state.failNext = new Map<string, number>();
+  state.statements = [];
   seq = 0;
+}
+
+/**
+ * Reads the append-only fake statement log for lock-order assertions.
+ * @returns The recorded statements in execution order.
+ */
+export function dbStatements(): string[] {
+  return [...current().state.statements];
 }
 
 /**
