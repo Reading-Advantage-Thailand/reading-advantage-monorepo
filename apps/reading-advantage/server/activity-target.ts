@@ -12,7 +12,15 @@ import {
 } from "@reading-advantage/db/schema";
 import { ActivityType } from "@/lib/enums";
 
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isUuid(value: string): boolean {
+  return UUID_RE.test(value);
+}
+
 async function articleExists(targetId: string) {
+  if (!isUuid(targetId)) return false;
   const [row] = await db
     .select({ id: articles.id })
     .from(articles)
@@ -22,26 +30,28 @@ async function articleExists(targetId: string) {
 }
 
 async function chapterExists(targetId: string) {
+  const separator = targetId.lastIndexOf("_");
+  if (separator > 0) {
+    const storyId = targetId.slice(0, separator);
+    const chapterNumber = Number(targetId.slice(separator + 1));
+    if (!isUuid(storyId) || !Number.isInteger(chapterNumber)) return false;
+    const [chapter] = await db
+      .select({ id: chapters.id })
+      .from(chapters)
+      .where(and(
+        eq(chapters.storyId, storyId),
+        eq(chapters.chapterNumber, chapterNumber),
+      ))
+      .limit(1);
+    return Boolean(chapter);
+  }
+  if (!isUuid(targetId)) return false;
   const [row] = await db
     .select({ id: chapters.id })
     .from(chapters)
     .where(eq(chapters.id, targetId))
     .limit(1);
-  if (row) return true;
-  const separator = targetId.lastIndexOf("_");
-  if (separator <= 0) return false;
-  const storyId = targetId.slice(0, separator);
-  const chapterNumber = Number(targetId.slice(separator + 1));
-  if (!Number.isInteger(chapterNumber)) return false;
-  const [chapter] = await db
-    .select({ id: chapters.id })
-    .from(chapters)
-    .where(and(
-      eq(chapters.storyId, storyId),
-      eq(chapters.chapterNumber, chapterNumber),
-    ))
-    .limit(1);
-  return Boolean(chapter);
+  return Boolean(row);
 }
 
 /**
@@ -80,6 +90,7 @@ export async function verifyActivityTarget(
     if (await articleExists(targetId)) return true;
   }
   if (matches([ActivityType.STORIES_READ, ActivityType.STORIES_RATING])) {
+    if (!isUuid(targetId)) return false;
     const [row] = await db
       .select({ id: stories.id })
       .from(stories)
@@ -94,6 +105,7 @@ export async function verifyActivityTarget(
     ActivityType.VOCABULARY_FLASHCARDS,
     ActivityType.VOCABULARY_MATCHING,
   ])) {
+    if (!isUuid(targetId)) return false;
     const [row] = await db
       .select({ id: userWordRecords.id })
       .from(userWordRecords)
@@ -112,6 +124,7 @@ export async function verifyActivityTarget(
     ActivityType.SENTENCE_CLOZE_TEST,
     ActivityType.LESSON_SENTENCE_FLASHCARDS,
   ])) {
+    if (!isUuid(targetId)) return false;
     const [row] = await db
       .select({ id: userSentenceRecords.id })
       .from(userSentenceRecords)
@@ -123,6 +136,7 @@ export async function verifyActivityTarget(
     return Boolean(row);
   }
   if (activityType === ActivityType.MC_QUESTION) {
+    if (!isUuid(targetId)) return false;
     const [row] = await db
       .select({ id: multipleChoiceQuestions.id })
       .from(multipleChoiceQuestions)
@@ -131,6 +145,7 @@ export async function verifyActivityTarget(
     return Boolean(row);
   }
   if (activityType === ActivityType.SA_QUESTION) {
+    if (!isUuid(targetId)) return false;
     const [row] = await db
       .select({ id: shortAnswerQuestions.id })
       .from(shortAnswerQuestions)
@@ -139,6 +154,7 @@ export async function verifyActivityTarget(
     return Boolean(row);
   }
   if (activityType === ActivityType.LA_QUESTION) {
+    if (!isUuid(targetId)) return false;
     const [row] = await db
       .select({ id: longAnswerQuestions.id })
       .from(longAnswerQuestions)
