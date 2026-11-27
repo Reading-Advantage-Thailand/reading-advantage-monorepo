@@ -126,6 +126,7 @@ const ACTIVITY_XP: Partial<Record<ActivityType, number>> = {
   [ActivityType.LA_QUESTION]: UserXpEarned.LA_Question,
   [ActivityType.ARTICLE_RATING]: UserXpEarned.Article_Rating,
   [ActivityType.CHAPTER_RATING]: UserXpEarned.Chapter_Rating,
+  [ActivityType.CHAPTER_READ]: UserXpEarned.Chapter_Rating,
   [ActivityType.VOCABULARY_FLASHCARDS]: UserXpEarned.Vocabulary_Flashcards,
   [ActivityType.VOCABULARY_MATCHING]: UserXpEarned.Vocabulary_Matching,
   [ActivityType.SENTENCE_FLASHCARDS]: UserXpEarned.Sentence_Flashcards,
@@ -478,7 +479,6 @@ export async function getActivityLog(
       .from(xpLogs)
       .where(and(...xpWhereConditions))
       .orderBy(asc(xpLogs.createdAt));
-
     const xpLogMap = new Map(allXpLogs.map((log) => [log.activityId, log]));
 
     const articleUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
