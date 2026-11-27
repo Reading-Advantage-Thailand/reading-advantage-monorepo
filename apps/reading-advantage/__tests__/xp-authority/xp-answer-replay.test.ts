@@ -192,8 +192,8 @@ describe("C3 answer replay", () => {
         withSession(reqWith({ answer: "Because", timeRecorded: 1000 }), userId),
         articleCtx(articleId, questionId),
       )) as unknown as Response;
-      expect(last.status).toBe(200);
       if (i < 5) {
+        expect(last.status).toBe(200);
         expect(userXp(userId)).toBe(3 * (i + 1));
       }
     }

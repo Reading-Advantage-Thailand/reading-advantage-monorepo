@@ -275,6 +275,7 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 - C8 `xp-ranking-difficulty` (2 failed): a medium magic-defense and castle-defense completion is absent from the legacy `normal` ranking bucket.
 - C9 `xp-game-clients` (3 failed): order-sentences sends stale `timeTaken: 5` instead of `10000`; order-words maps correctness by index; cloze sends an empty payload instead of one row per sentence. `xp-rating-clients` (4 failed): the LAQ card posts `rating: 8`; both rating clients mark completion after a failed response and the SAQ toast shows the local rating instead of the returned XP.
 - Checks: `xp-coverage.py --self-test` exits 0 with `selftest_cases=11 selftest_failed=0`; the real run exits 0 with `expected_endpoints=13 mapped=15 missing_routes=0`. `xp-client-contract.sh --self-test` exits 0 with `selftest_cases=4 selftest_failed=0`; the real run exits 0 with `controllers_checked=54 violations=0`. Empty controller and coverage scopes now exit 1.
+- R3.1 fix: the SAQ rate-limit test now asserts `200` only for the first five awards and `429` with `Retry-After` for the sixth; it fails at `9ea9690c1` with sixth-is-`200` and passes at Green HEAD.
 
 ## Phase P4: Proxy, final gates, and the final review deploy
 
