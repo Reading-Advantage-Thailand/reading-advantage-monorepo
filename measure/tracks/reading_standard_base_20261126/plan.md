@@ -254,6 +254,14 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
   - Green evidence (`056993c`): C1 and C2 key `xp_logs` on the persisted activity row and award in one transaction; C3 and C4 rate-limit legacy answer and retained game credit paths; C5 validates targets before lookup; C6 checks stored answers and preserves them; C7 requires sentence UUIDs; C8 maps medium to the normal ranking bucket; C9 sends final client snapshots in milliseconds. Implementation commits: `45c1dc1`, `1052bbc`, `e9d1fa7`, `7accd10`, `be991eb`, `834936e`, `f84661e`, `d12c179`, `3e7bf18`, `214e774`, `94426bc`, and `056993c`.
   - Gate evidence: the `xp-authority` command exits 0 with 16 suites and 98 tests passed. `xp-coverage.py` exits 0 with `expected_endpoints=13 mapped=15 missing_routes=0`. `xp-client-contract.sh` exits 0 with `controllers_checked=54 violations=0`. Full `test` exits 0 with 186 suites and 1260 tests passed; `check-types` exits 0; `lint` exits 0 with 0 errors. Each final failure-name set is a subset of its baseline with `new_names=0`. No domain or game-contracts file changed, so the games-test gate is not required.
 
+- [~] Task: R3.3 Red tests for the P3 review findings round 2 (classes D1 to D8)
+  - Test-first note: extend the stateful fake (receiver check, wrapped driver error, or/like, statement log) and write one failing test per class first. Each test must fail on an assertion about the missing behavior before R3.4.
+  - Verification: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="xp-receiver-binding|xp-driver-error-shape|xp-history-ledger-keys|xp-story-answer-award|xp-story-lesson-flow|xp-client-clocks|xp-all-rankings|xp-award-lock-order"'` exits non-zero before R3.4.
+
+- [~] Task: R3.4 Green fixes for the P3 review findings round 2 (classes D1 to D8)
+  - Test-first note: keep the R3.3 tests unchanged. Make them pass with the smallest server-side change.
+  - Verification: the `xp-authority` Jest command exits 0; then `python3 measure/tracks/reading_standard_base_20261126/checks/xp-coverage.py`; then `bash measure/tracks/reading_standard_base_20261126/checks/xp-client-contract.sh`; then the full `test`, `check-types`, and `lint` gates with subset comparison against the baselines.
+
 - [ ] Task: P3.4 Independent security and correctness review of P3
   - Test-first note: no Red phase. Review the P3 diff after the authority tests pass.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/security-review.md && grep -qx 'High: 0' measure/tracks/reading_standard_base_20261126/security-review.md && grep -qx 'Critical: 0' measure/tracks/reading_standard_base_20261126/security-review.md`
