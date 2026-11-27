@@ -187,15 +187,13 @@ export function FlashcardGameInline({
       const payload = {
         activityType: activityType,
         activityStatus: ActivityStatus.Completed,
-        xpEarned: xpAmount,
         timeTaken: elapsedTime,
-        targetId: `flashcard-${deckType.toLowerCase()}-${Date.now()}`, // Add unique targetId
+        targetId: currentCard.articleId ?? currentCard.id,
         details: {
           deckId: deckId,
           deckName: deckName,
           deckType: deckType,
           totalCards: cards.length,
-          correctAnswers: sessionStats.correct,
           incorrectAnswers: sessionStats.incorrect,
           accuracy:
             sessionStats.correct + sessionStats.incorrect > 0
@@ -224,8 +222,9 @@ export function FlashcardGameInline({
       const responseData = await response.json();
 
       if (response.ok) {
-        setXpAwarded(xpAmount);
-        return xpAmount;
+        const awardedXp = responseData.xpEarned ?? 0;
+        setXpAwarded(awardedXp);
+        return awardedXp;
       } else {
         console.error("Failed to award XP:", responseData);
         toast({

@@ -537,7 +537,6 @@ function SAQuestion({
     setIsLoading(true);
 
     if (isStory) {
-      const xpToAward = 5;
       try {
         const res = await fetch(`/api/v1/users/${userId}/activitylog`, {
           method: "POST",
@@ -547,7 +546,6 @@ function SAQuestion({
             activityType: ActivityType.SA_Question,
             activityStatus: ActivityStatus.Completed,
             timeTaken: timer,
-            xpEarned: xpToAward,
             details: {
               answer: data?.answer ?? "",
               suggested_answer: data?.suggested_answer ?? "",
@@ -568,10 +566,11 @@ function SAQuestion({
           return;
         }
 
+        const result = await res.json();
         toast({
           title: tf("toast.success"),
           imgSrc: true,
-          description: `Congratulations!, You received ${xpToAward} XP for completing this activity.`,
+          description: `Congratulations!, You received ${result.xpEarned ?? 0} XP for completing this activity.`,
         });
 
         handleCompleted();
@@ -586,17 +585,18 @@ function SAQuestion({
     }
 
     try {
-      await fetch(`${endpointBase}/sa/${questionId}/rate`, {
+      const ratingResponse = await fetch(`${endpointBase}/sa/${questionId}/rate`, {
         method: "POST",
         body: JSON.stringify({
           rating,
         }),
       });
+      const ratingResult = await ratingResponse.json();
 
       toast({
         title: tf("toast.success"),
         imgSrc: true,
-        description: `Congratulations!, You received ${rating} XP for completing this activity.`,
+        description: `Congratulations!, You received ${ratingResult.xpEarned ?? 0} XP for completing this activity.`,
       });
 
       // Send the submitted result into handleCompleted instead of re-fetching.

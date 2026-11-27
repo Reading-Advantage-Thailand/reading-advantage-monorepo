@@ -534,12 +534,10 @@ export default function LessonClozeTest({
         body: JSON.stringify({
           activityType: ActivityType.SentenceClozeTest,
           activityStatus: ActivityStatus.Completed,
-          xpEarned: UserXpEarned.Sentence_Cloze_Test,
           articleId: articleId,
           details: {
             articleId: articleId,
             difficulty: selectedDifficulty,
-            totalScore: score,
             totalQuestions: activeSentences.length,
             timeTaken: timer,
             cefr_level: levelCalculation(UserXpEarned.Sentence_Cloze_Test)
@@ -549,12 +547,13 @@ export default function LessonClozeTest({
       });
 
       if (updateScore?.status === 200) {
+        const result = await updateScore.json();
         router.refresh();
         toast({
           title: t("toast.success"),
           imgSrc: true,
           description: tUpdateScore("yourXp", {
-            xp: UserXpEarned.Sentence_Cloze_Test,
+            xp: result.xpEarned ?? 0,
           }),
         });
         onCompleteChange(true);

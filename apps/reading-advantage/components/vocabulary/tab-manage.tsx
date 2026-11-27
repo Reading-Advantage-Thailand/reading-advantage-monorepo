@@ -137,7 +137,6 @@ export default function VocabularyManageTab({ userId }: Props) {
                     articleId: filterDataUpdateScore[i]?.articleId,
                     activityType: "vocabulary_flashcards",
                     activityStatus: "completed",
-                    xpEarned: UserXpEarned.Vocabulary_Flashcards,
                     details: {
                       ...filterDataUpdateScore[i],
                       cefr_level: levelCalculation(
@@ -147,11 +146,12 @@ export default function VocabularyManageTab({ userId }: Props) {
                   }),
                 }
               );
-              if (updateScrore?.status === 201) {
+              if (updateScrore?.ok) {
+                const result = await updateScrore.json();
                 toast({
                   title: t("toast.success"),
                   description: tUpdateScore("yourXp", {
-                    xp: UserXpEarned.Vocabulary_Flashcards,
+                    xp: result.xpEarned ?? 0,
                   }),
                 });
                 router.refresh();

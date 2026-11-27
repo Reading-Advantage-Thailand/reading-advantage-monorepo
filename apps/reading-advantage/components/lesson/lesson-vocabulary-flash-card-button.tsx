@@ -78,12 +78,11 @@ export default function LessonFlashCardVocabularyPracticeButton({
       setShowButton(false);
 
       // ส่ง XP ไปเก็บ log
-      await fetch(`/api/v1/users/${words[0].userId}/activitylog`, {
+      const response = await fetch(`/api/v1/users/${words[0].userId}/activitylog`, {
         method: "POST",
         body: JSON.stringify({
           activityType: ActivityType.VocabularyFlashcards,
           activityStatus: ActivityStatus.Completed,
-          xpEarned: UserXpEarned.Vocabulary_Flashcards,
           articleId: articleId, // Add articleId to activity log
           details: {
             articleId: articleId, // Also add to details
@@ -93,12 +92,12 @@ export default function LessonFlashCardVocabularyPracticeButton({
         }),
       });
 
-      // แสดง toast สำเร็จ
+      const result = await response.json();
       toast({
         title: t("toast.success"),
         imgSrc: true,
         description: tUpdateScore("yourXp", {
-          xp: UserXpEarned.Vocabulary_Flashcards,
+          xp: result.xpEarned ?? 0,
         }),
       });
     } else {

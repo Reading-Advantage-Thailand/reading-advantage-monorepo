@@ -172,29 +172,6 @@ export default function LessonVocabularyFlashcardGame({
     setIsTimerRunning(true);
   };
 
-  // API functions
-  const awardXpForCompletion = async (): Promise<number> => {
-    try {
-      const response = await fetch(`/api/v1/users/${userId}/award-xp`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          amount: 20,
-          source: "lesson_flashcard_completion",
-          articleId,
-        }),
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        return data.xpAwarded || 20;
-      }
-    } catch (error) {
-      console.warn("Failed to award XP:", error);
-    }
-    return 20;
-  };
-
   const checkExistingCompletion = async () => {
     try {
       const response = await fetch(
@@ -405,7 +382,7 @@ export default function LessonVocabularyFlashcardGame({
   const handleSessionComplete = async (finalStats?: typeof sessionStats) => {
     setIsTimerRunning(false);
     const totalElapsedTime = getTotalElapsedTime();
-    const awardedXp = await awardXpForCompletion();
+    let awardedXp = 0;
 
     // Use provided finalStats or current sessionStats as fallback
     const statsToUse = finalStats || sessionStats;
@@ -439,6 +416,7 @@ export default function LessonVocabularyFlashcardGame({
 
       if (response.ok) {
         const result = await response.json();
+        awardedXp = result.xpEarned ?? 0;
       } else {
         console.error("❌ Failed to log activity, response:", response.status);
       }

@@ -332,7 +332,6 @@ export default function LessonOrderWords({
                 articleId: articleId,
                 activityType: ActivityType.SentenceWordOrdering,
                 activityStatus: ActivityStatus.Completed,
-                xpEarned: UserXpEarned.Sentence_Word_Ordering,
                 details: {
                   cefr_level: levelCalculation(
                     UserXpEarned.Sentence_Word_Ordering
@@ -346,11 +345,12 @@ export default function LessonOrderWords({
           );
 
           if (updateScore?.status === 200) {
+            const result = await updateScore.json();
             router.refresh();
             toast({
               title: t("toast.success"),
               description: tUpdateScore("yourXp", {
-                xp: UserXpEarned.Sentence_Word_Ordering,
+                xp: result.xpEarned ?? 0,
               }),
             });
           }

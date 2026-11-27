@@ -175,7 +175,6 @@ export default function LessonSentenseFlashCard({
             articleId: articleId,
             activityType: ActivityType.SentenceFlashcards,
             activityStatus: ActivityStatus.Completed,
-            xpEarned: UserXpEarned.Sentence_Flashcards,
             details: {
               completedCards: sentences.length,
               cefr_level: levelCalculation(UserXpEarned.Sentence_Flashcards)
@@ -185,10 +184,11 @@ export default function LessonSentenseFlashCard({
         });
 
         if (res.status === 200) {
+          const result = await res.json();
           toast({
             title: t("toast.success"),
             description: tUpdateScore("yourXp", {
-              xp: UserXpEarned.Sentence_Flashcards,
+              xp: result.xpEarned ?? 0,
             }),
           });
           router.refresh();

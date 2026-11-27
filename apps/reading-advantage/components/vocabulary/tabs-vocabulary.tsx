@@ -6,10 +6,7 @@ import dynamic from "next/dynamic";
 import {
   fetchVocabularyMatchingWords,
 } from "@/components/matching";
-import {
-  ActivityType,
-  UserXpEarned,
-} from "../models/user-activity-log-model";
+import { ActivityType } from "../models/user-activity-log-model";
 
 type Props = {
   userId: string;
@@ -52,7 +49,6 @@ export default function TabsVocabulary({ userId }: Props) {
             description={tWordList("matching.description")}
             headerClassName="mt-5"
             activityType={ActivityType.VocabularyMatching}
-            xpEarned={UserXpEarned.Vocabulary_Matching}
             showAudio={false}
             showHeroImages={false}
           />

@@ -322,20 +322,19 @@ export function OrderSentenceGame({
 
   const saveGameResults = useCallback(async () => {
     try {
-      const gameSession = `sentence-ordering-${Date.now()}`;
-      
       const response = await fetch('/api/v1/flashcard/sentence-ordering', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
+          results: sentenceResults.map(({ sentenceId, isCorrect }) => ({
+            sentenceId,
+            correct: isCorrect,
+          })),
           totalQuestions: activeSentences.length,
-          correctAnswers: score,
           timeTaken: timer,
           difficulty: 'medium',
-          gameSession: gameSession,
-          sentenceResults: sentenceResults,
         }),
       });
 

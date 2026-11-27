@@ -56,10 +56,14 @@ export async function verifyActivityTarget(
   targetId: string,
   userId: string,
 ) {
-  if ([ActivityType.ARTICLE_READ, ActivityType.ARTICLE_RATING].includes(activityType)) {
+  const matches = (values: readonly string[]) => values.includes(activityType);
+  if (
+    matches([ActivityType.ARTICLE_READ, ActivityType.ARTICLE_RATING]) ||
+    (activityType as string) === "LESSON_READ"
+  ) {
     return articleExists(targetId);
   }
-  if ([
+  if (matches([
     ActivityType.MC_QUESTION,
     ActivityType.SA_QUESTION,
     ActivityType.LA_QUESTION,
@@ -72,10 +76,10 @@ export async function verifyActivityTarget(
     ActivityType.SENTENCE_CLOZE_TEST,
     ActivityType.LESSON_FLASHCARD,
     ActivityType.LESSON_SENTENCE_FLASHCARDS,
-  ].includes(activityType)) {
+  ])) {
     if (await articleExists(targetId)) return true;
   }
-  if ([ActivityType.STORIES_READ, ActivityType.STORIES_RATING].includes(activityType)) {
+  if (matches([ActivityType.STORIES_READ, ActivityType.STORIES_RATING])) {
     const [row] = await db
       .select({ id: stories.id })
       .from(stories)
@@ -83,10 +87,13 @@ export async function verifyActivityTarget(
       .limit(1);
     return Boolean(row);
   }
-  if ([ActivityType.CHAPTER_READ, ActivityType.CHAPTER_RATING].includes(activityType)) {
+  if (matches([ActivityType.CHAPTER_READ, ActivityType.CHAPTER_RATING])) {
     return chapterExists(targetId);
   }
-  if (activityType === ActivityType.VOCABULARY_FLASHCARDS) {
+  if (matches([
+    ActivityType.VOCABULARY_FLASHCARDS,
+    ActivityType.VOCABULARY_MATCHING,
+  ])) {
     const [row] = await db
       .select({ id: userWordRecords.id })
       .from(userWordRecords)
@@ -97,14 +104,14 @@ export async function verifyActivityTarget(
       .limit(1);
     return Boolean(row);
   }
-  if ([
+  if (matches([
     ActivityType.SENTENCE_FLASHCARDS,
     ActivityType.SENTENCE_MATCHING,
     ActivityType.SENTENCE_ORDERING,
     ActivityType.SENTENCE_WORD_ORDERING,
     ActivityType.SENTENCE_CLOZE_TEST,
     ActivityType.LESSON_SENTENCE_FLASHCARDS,
-  ].includes(activityType)) {
+  ])) {
     const [row] = await db
       .select({ id: userSentenceRecords.id })
       .from(userSentenceRecords)

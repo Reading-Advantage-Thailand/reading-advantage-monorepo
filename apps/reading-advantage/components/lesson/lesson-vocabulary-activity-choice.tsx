@@ -189,7 +189,6 @@ export default function LessonMatchingWords({
               body: JSON.stringify({
                 activityType: ActivityType.VocabularyMatching,
                 activityStatus: ActivityStatus.Completed,
-                xpEarned: UserXpEarned.Vocabulary_Matching,
                 articleId: articleId,
                 details: {
                   articleId: articleId,
@@ -200,12 +199,13 @@ export default function LessonMatchingWords({
             }
           );
           if (updateScrore?.status === 200) {
+            const result = await updateScrore.json();
             router.refresh();
             toast({
               title: t("toast.success"),
               imgSrc: true,
               description: tUpdateScore("yourXp", {
-                xp: UserXpEarned.Vocabulary_Matching,
+                xp: result.xpEarned ?? 0,
               }),
             });
           }

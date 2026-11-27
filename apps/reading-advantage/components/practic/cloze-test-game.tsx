@@ -464,21 +464,15 @@ export function ClozeTestGame({ deckId, sentences = [] }: ClozeTestGameProps) {
     console.log("saveGameResults called with gameResults:", gameResults); // Debug
     try {
       // Calculate final results from accumulated game results
-      const allResults = gameResults.flatMap((sentenceResult) => 
+      const allResults = gameResults.flatMap((sentenceResult) =>
         sentenceResult.results.map((result) => ({
           sentenceId: sentenceResult.sentenceId,
           correct: result.correct,
-          selectedAnswer: result.selectedAnswer,
-          correctAnswer: result.correctAnswer,
-          timeTaken: timer / Math.max(gameResults.length, 1), // Average time per sentence
-        }))
+        })),
       );
 
-      const totalCorrect = allResults.filter(r => r.correct).length;
-      
       const finalGameResults = {
         results: allResults,
-        totalScore: totalCorrect,
         totalQuestions: allResults.length,
         timeTaken: timer,
         difficulty: selectedDifficulty,

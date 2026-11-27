@@ -97,7 +97,6 @@ export default function LessonMatching({
               body: JSON.stringify({
                 activityType: ActivityType.SentenceMatching,
                 activityStatus: ActivityStatus.Completed,
-                xpEarned: UserXpEarned.Sentence_Matching,
                 articleId: articleId,
                 details: {
                   articleId: articleId,
@@ -108,12 +107,13 @@ export default function LessonMatching({
             }
           );
           if (updateScrore?.status === 200) {
+            const result = await updateScrore.json();
             router.refresh();
             toast({
               title: t("toast.success"),
               imgSrc: true,
               description: tUpdateScore("yourXp", {
-                xp: UserXpEarned.Sentence_Matching,
+                xp: result.xpEarned ?? 0,
               }),
             });
             setIsCompleted(true);

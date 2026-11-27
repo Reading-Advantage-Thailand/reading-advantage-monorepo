@@ -421,8 +421,6 @@ export default React.memo(function LessonOrderSentences({
 
   const saveGameResults = useCallback(async () => {
     try {
-      const gameSession = `lesson-sentence-ordering-${Date.now()}`;
-
       const response = await fetch(`/api/v1/users/${userId}/activitylog`, {
         method: "POST",
         headers: {
@@ -432,23 +430,20 @@ export default React.memo(function LessonOrderSentences({
           articleId: articleId,
           activityType: ActivityType.SentenceOrdering,
           activityStatus: ActivityStatus.Completed,
-          xpEarned: UserXpEarned.Sentence_Ordering,
           timeTaken: timerRef.current,
           details: {
             cefr_level: levelCalculation(UserXpEarned.Sentence_Ordering)
               .cefrLevel,
             totalQuestions: activeSentences.length,
-            correctAnswers: score,
-            gameSession: gameSession,
-            sentenceResults: sentenceResults,
           },
         }),
       });
 
       if (response.ok) {
+        const result = await response.json();
         toast({
           title: "Great Job!",
-          description: `You earned ${UserXpEarned.Sentence_Ordering} XP! 🎉`,
+          description: `You earned ${result.xpEarned ?? 0} XP! 🎉`,
         });
       } else {
         console.error("Failed to save game results");
@@ -460,8 +455,6 @@ export default React.memo(function LessonOrderSentences({
     userId,
     articleId,
     activeSentences.length,
-    score,
-    sentenceResults,
     toast,
   ]);
 

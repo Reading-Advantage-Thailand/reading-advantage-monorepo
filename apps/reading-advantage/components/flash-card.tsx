@@ -125,7 +125,6 @@ export default function FlashCard({
                     articleId: filterDataUpdateScore[i]?.articleId,
                     activityType: ActivityType.SentenceFlashcards,
                     activityStatus: ActivityStatus.Completed,
-                    xpEarned: UserXpEarned.Sentence_Flashcards,
                     details: {
                       ...filterDataUpdateScore[i],
                       cefr_level: levelCalculation(
@@ -137,11 +136,12 @@ export default function FlashCard({
               );
 
               if (updateScrore?.status === 200) {
+                const result = await updateScrore.json();
                 toast({
                   title: t("toast.success"),
                   imgSrc: true,
                   description: tUpdateScore("yourXp", {
-                    xp: UserXpEarned.Sentence_Flashcards,
+                    xp: result.xpEarned ?? 0,
                   }),
                 });
                 router.refresh();

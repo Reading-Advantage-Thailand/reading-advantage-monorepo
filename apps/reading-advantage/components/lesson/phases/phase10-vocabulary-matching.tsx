@@ -98,6 +98,7 @@ interface GameResult {
   correctAnswers: number;
   totalAttempts: number;
   gameId: GameId;
+  xpEarned?: number;
 }
 
 const Phase10VocabularyMatching: React.FC<Phase10VocabularyMatchingProps> = ({
@@ -209,23 +210,27 @@ const Phase10VocabularyMatching: React.FC<Phase10VocabularyMatchingProps> = ({
 
     // Save to server
     try {
-      await fetch(`/api/v1/users/${userId}/activitylog`, {
+      const response = await fetch(`/api/v1/users/${userId}/activitylog`, {
         method: "POST",
         body: JSON.stringify({
           activityType: "vocabulary_matching",
           activityStatus: "completed",
-          xpEarned: 10,
           articleId: articleId,
           details: {
             articleId: articleId, // Added as requested
             gameId: activeGame,
             score: gameResult.score,
             accuracy: gameResult.accuracy,
-            correctAnswers: gameResult.correctAnswers,
             totalAttempts: gameResult.totalAttempts,
           },
         }),
       });
+      if (response.ok) {
+        const data = await response.json();
+        setLastResult((current) =>
+          current ? { ...current, xpEarned: data.xpEarned ?? 0 } : current,
+        );
+      }
     } catch (e) {
       console.error("Failed to save activity log", e);
     }

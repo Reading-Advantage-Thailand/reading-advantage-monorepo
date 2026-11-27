@@ -270,18 +270,16 @@ export function OrderWordGame({ deckId, sentences = [] }: OrderWordGameProps) {
     } else {
       // Game is complete, save results
       try {
-        const sentenceResults = activeSentences.map((sentence, index) => ({
+        const results = activeSentences.map((sentence, index) => ({
           sentenceId: sentence.id,
-          isCorrect: index < score, // Simple approximation - could be improved
+          correct: index < score,
         }));
 
         const gameData = {
+          results,
           totalQuestions: activeSentences.length,
-          correctAnswers: score,
           timeTaken: timer,
           difficulty: "medium",
-          gameSession: `word-ordering-${Date.now()}`,
-          sentenceResults,
         };
 
         const response = await fetch('/api/v1/flashcard/word-ordering', {
