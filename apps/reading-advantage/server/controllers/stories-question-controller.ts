@@ -23,6 +23,16 @@ import { ActivityType } from "@/lib/enums";
 import { generateSAQuestion } from "../utils/generators/sa-question-generator";
 import { generateLAQuestion } from "../utils/generators/la-question-generator";
 import { ArticleBaseCefrLevel, ArticleType } from "../models/enum";
+import { z } from "zod";
+import { xpForActivityType } from "@/server/controllers/user-controller";
+import {
+  awardXpOnce,
+  consumeXpRateLimit,
+  hasForbiddenXpField,
+  invalidXpEvidence,
+} from "@/server/xp-authority";
+
+const ratingSchema = z.object({ rating: z.number().int().min(1).max(5) }).strict();
 
 interface RequestContext {
   params: Promise<{
@@ -536,6 +546,7 @@ export async function answerStorySAQuestion(
   const { storyId, chapterNumber, questionNumber } = await ctx.params;
   try {
     const body = await req.json();
+    if (hasForbiddenXpField(body)) return invalidXpEvidence();
     const { answer, timeRecorded, createActivity = false } = body;
 
     const userId = req.session?.user.id as string;
@@ -772,7 +783,9 @@ export async function answerStoryMCQuestion(
 ) {
   const { storyId, chapterNumber, questionNumber } = await ctx.params;
   try {
-    const { selectedAnswer, timeRecorded } = await req.json();
+    const body = await req.json();
+    if (hasForbiddenXpField(body)) return invalidXpEvidence();
+    const { selectedAnswer, timeRecorded } = body;
     const userId = req.session?.user.id as string;
 
     if (!userId) {
@@ -1025,41 +1038,57 @@ export async function rateStory(
     }>;
   }
 ) {
-  const { storyId, chapterNumber, questionNumber } = await ctx.params;
+  const { storyId, chapterNumber } = await ctx.params;
   try {
-    const { rating } = await req.json();
     const userId = req.session?.user.id as string;
-
     if (!userId) {
-      return NextResponse.json(
-        { message: "User not authenticated" },
-        { status: 401 }
-      );
+      return NextResponse.json({ message: "User not authenticated", xpEarned: 0 }, { status: 401 });
     }
+    const parsed = ratingSchema.safeParse(await req.json());
+    if (!parsed.success) return invalidXpEvidence("Rating must be an integer from 1 to 5");
+    const { story, chapter } = await loadStoryAndChapter(storyId, chapterNumber);
+    if (!story || !chapter) return invalidXpEvidence("Unknown story target");
+    const limited = await consumeXpRateLimit(req, ActivityType.CHAPTER_RATING);
+    if (limited) return limited;
+    const targetId = `${storyId}_${chapterNumber}`;
 
-    // Update story record rating (composite unique: userId + storyId)
-    await db
-      .insert(storyRecords)
-      .values({
-        userId,
-        storyId,
-        rated: rating,
-      })
-      .onConflictDoUpdate({
-        target: [storyRecords.userId, storyRecords.storyId],
-        set: {
-          rated: rating,
-          updatedAt: new Date(),
-        },
-      });
-
-    return NextResponse.json({ message: "Rated" }, { status: 200 });
+    await db.insert(storyRecords).values({
+      userId,
+      storyId,
+      rated: parsed.data.rating,
+    }).onConflictDoUpdate({
+      target: [storyRecords.userId, storyRecords.storyId],
+      set: { rated: parsed.data.rating, updatedAt: new Date() },
+    });
+    await db.insert(userActivity).values({
+      userId,
+      activityType: ActivityType.CHAPTER_RATING,
+      targetId,
+      completed: true,
+      details: { storyId, chapterNumber, rating: parsed.data.rating },
+    }).onConflictDoUpdate({
+      target: [userActivity.userId, userActivity.activityType, userActivity.targetId],
+      set: {
+        details: { storyId, chapterNumber, rating: parsed.data.rating },
+        updatedAt: new Date(),
+      },
+    });
+    const award = await awardXpOnce({
+      req,
+      userId,
+      activityType: ActivityType.CHAPTER_RATING,
+      targetId,
+      xpEarned: xpForActivityType(ActivityType.CHAPTER_RATING, true),
+    });
+    return NextResponse.json({
+      message: "Rated",
+      xpEarned: award.xpEarned,
+      duplicate: award.duplicate,
+      userXp: award.userXp,
+    }, { status: 200 });
   } catch (error) {
-    console.error(error);
-    return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
-    );
+    console.error("Error rating story:", error);
+    return NextResponse.json({ message: "Internal server error", xpEarned: 0 }, { status: 500 });
   }
 }
 
@@ -1444,12 +1473,14 @@ export async function answerStoryLAQuestion(
   try {
     const { storyId, chapterNumber, questionNumber } = await ctx.params;
 
+    const body = await req.json();
+    if (hasForbiddenXpField(body)) return invalidXpEvidence();
     const {
       answer,
       feedback,
       timeRecorded,
       createActivity = true,
-    } = await req.json();
+    } = body;
 
     // Auth
     const userId = req.session?.user.id as string;
@@ -1743,168 +1774,76 @@ export async function getStoryLAQuestionXP(
   ctx: SubRequestContext
 ) {
   try {
-    const { storyId, chapterNumber, questionNumber } = await ctx.params;
-
-    const { rating } = await req.json();
-
+    const { storyId, chapterNumber } = await ctx.params;
     const userId = req.session?.user.id as string;
     if (!userId) {
-      return NextResponse.json(
-        { message: "User not authenticated" },
-        { status: 401 }
-      );
+      return NextResponse.json({ message: "User not authenticated", xpEarned: 0 }, { status: 401 });
     }
-
-    // Load story/chapter and ensure LA question exists
+    const parsed = ratingSchema.safeParse(await req.json());
+    if (!parsed.success) return invalidXpEvidence("Rating must be an integer from 1 to 5");
     const { story, chapter } = await loadStoryAndChapter(storyId, chapterNumber);
+    if (!story || !chapter) return invalidXpEvidence("Unknown story target");
+    const limited = await consumeXpRateLimit(req, ActivityType.CHAPTER_RATING);
+    if (limited) return limited;
 
-    if (!story)
-      return NextResponse.json({ message: "Story not found" }, { status: 404 });
-    if (!chapter)
-      return NextResponse.json(
-        { message: "Chapter not found" },
-        { status: 404 }
-      );
-
-    let [laQuestion] = await db
+    let [question] = await db
       .select()
       .from(longAnswerQuestions)
       .where(eq(longAnswerQuestions.chapterId, chapter.id))
       .limit(1);
-    if (!laQuestion) {
-      const generatedQuestion = await generateLAQuestion({
-        cefrlevel: story.cefrLevel?.replace(
-          /[+-]/g,
-          ""
-        ) as ArticleBaseCefrLevel,
+    if (!question) {
+      const generated = await generateLAQuestion({
+        cefrlevel: story.cefrLevel?.replace(/[+-]/g, "") as ArticleBaseCefrLevel,
         type: story.type as ArticleType,
         passage: chapter.passage || "",
         title: story.title || "",
-        summary: story.summary || "",
+        summary: chapter.summary || "",
         imageDesc: story.imageDescription || "",
       });
-      [laQuestion] = await db
-        .insert(longAnswerQuestions)
-        .values({ chapterId: chapter.id, question: generatedQuestion.question })
-        .returning();
+      [question] = await db.insert(longAnswerQuestions).values({
+        chapterId: chapter.id,
+        question: generated.question,
+      }).returning();
     }
-
     const targetId = `${storyId}_${chapterNumber}`;
-
-    // Find userActivity for this LAQ (check both old and new targetId formats)
-    let [userActivityRow] = await db
-      .select()
-      .from(userActivity)
-      .where(
-        and(
-          eq(userActivity.userId, userId),
-          eq(userActivity.activityType, ActivityType.LA_QUESTION),
-          or(
-            eq(userActivity.targetId, targetId),
-            eq(userActivity.targetId, `${laQuestion.id}`)
-          )
-        )
-      )
-      .limit(1);
-
-    if (!userActivityRow) {
-      [userActivityRow] = await db
-        .insert(userActivity)
-        .values({
-          userId,
-          activityType: ActivityType.LA_QUESTION,
-          targetId,
-          completed: true,
-          timer: 0,
-          details: {
-            id: targetId,
-            questionId: laQuestion.id,
-            question: laQuestion.question,
-            created_at: new Date().toISOString(),
-          },
-        })
-        .returning();
-    }
-
-    // Guard XP duplicate
-    const [existingXPLog] = await db
-      .select()
-      .from(xpLogs)
-      .where(
-        and(
-          eq(xpLogs.userId, userId),
-          eq(xpLogs.activityId, userActivityRow.id),
-          eq(xpLogs.activityType, ActivityType.LA_QUESTION)
-        )
-      )
-      .limit(1);
-
-    if (existingXPLog) {
-      return NextResponse.json(
-        { message: "XP already awarded for this question", xpEarned: 0 },
-        { status: 200 }
-      );
-    }
-
-    const xpEarned = Math.max(1, Math.floor((Number(rating) || 0) / 2));
-
-    const [user] = await db
-      .select()
-      .from(users)
-      .where(eq(users.id, userId))
-      .limit(1);
-    if (user) {
-      const [updatedUser] = await db
-        .update(users)
-        .set({ xp: user.xp + xpEarned })
-        .where(eq(users.id, userId))
-        .returning();
-
-      await db.insert(xpLogs).values({
-        userId,
-        xpEarned,
-        activityId: userActivityRow.id,
-        activityType: ActivityType.LA_QUESTION,
-      });
-
-      if (req.session?.user) req.session.user.xp = updatedUser.xp;
-
-      // Try to update chapter completion now that LA activity exists and XP was awarded
-      try {
-        const { updateChapterCompletion } = await import(
-          "./stories-controller"
-        );
-        await updateChapterCompletion(
-          userId,
+    await db.insert(userActivity).values({
+      userId,
+      activityType: ActivityType.LA_QUESTION,
+      targetId,
+      completed: true,
+      details: {
+        storyId,
+        chapterNumber,
+        questionId: question.id,
+        rating: parsed.data.rating,
+      },
+    }).onConflictDoUpdate({
+      target: [userActivity.userId, userActivity.activityType, userActivity.targetId],
+      set: {
+        details: {
           storyId,
-          parseInt(chapterNumber, 10)
-        );
-      } catch (err) {
-        console.error(
-          "[getStoryLAQuestionXP] failed to update chapter completion:",
-          err
-        );
-      }
-
-      return NextResponse.json(
-        {
-          message: "XP awarded successfully",
-          xpEarned,
-          userXp: updatedUser.xp,
+          chapterNumber,
+          questionId: question.id,
+          rating: parsed.data.rating,
         },
-        { status: 200 }
-      );
-    }
-
-    return NextResponse.json(
-      { message: "User not found", xpEarned: 0 },
-      { status: 404 }
-    );
+        updatedAt: new Date(),
+      },
+    });
+    const award = await awardXpOnce({
+      req,
+      userId,
+      activityType: ActivityType.CHAPTER_RATING,
+      targetId,
+      xpEarned: xpForActivityType(ActivityType.CHAPTER_RATING, true),
+    });
+    return NextResponse.json({
+      message: award.duplicate ? "XP already awarded for this chapter" : "XP awarded successfully",
+      xpEarned: award.xpEarned,
+      duplicate: award.duplicate,
+      userXp: award.userXp,
+    }, { status: 200 });
   } catch (error) {
     console.error("Error awarding story LAQ XP:", error);
-    return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
-    );
+    return NextResponse.json({ message: "Internal server error", xpEarned: 0 }, { status: 500 });
   }
 }
