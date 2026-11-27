@@ -13,6 +13,7 @@ import {
   awardXpOnce,
   consumeXpRateLimit,
   invalidXpEvidence,
+  withAwardLock,
 } from "@/server/xp-authority";
 
 /**
@@ -90,84 +91,92 @@ export async function completeLegacyGame(
   const activityId = `game:${input.gameType}:${input.idempotencyKey}`;
   const xpEarned = calculateGameXP(input);
 
-  const runWrite = async <T>(work: (tx: typeof db) => Promise<T>): Promise<T> => {
-    if (typeof db.transaction === "function") {
-      return (db.transaction as unknown as (
-        fn: (tx: typeof db) => Promise<T>,
-      ) => Promise<T>)(work);
-    }
-    if (env.NODE_ENV !== "test") {
-      throw new Error("Game completion requires a transactional database");
-    }
-    return work(db);
-  };
-
   try {
-    const award = await runWrite(async (tx) => {
-      const gameAward = await awardXpOnce({
-        req,
-        userId,
-        activityType,
-        targetId: activityId,
-        xpEarned,
-        tx,
-      });
-      await tx
-        .insert(userActivity)
-        .values({
+    // The award lock is taken before the transaction reserves a connection.
+    // The award inside the transaction then takes the user row lock, so
+    // every award path takes the connection and the row lock in one order
+    // and no path waits for a JavaScript lock while holding a connection.
+    const award = await withAwardLock(userId, async () => {
+      const runWrite = async <T>(
+        work: (tx: typeof db) => Promise<T>,
+      ): Promise<T> => {
+        if (typeof db.transaction === "function") {
+          return (db.transaction as unknown as (
+            fn: (tx: typeof db) => Promise<T>,
+          ) => Promise<T>)(work);
+        }
+        if (env.NODE_ENV !== "test") {
+          throw new Error("Game completion requires a transactional database");
+        }
+        return work(db);
+      };
+
+      return runWrite(async (tx) => {
+        const gameAward = await awardXpOnce({
+          req,
           userId,
           activityType,
           targetId: activityId,
-          completed: true,
-          timer: input.duration,
-          details: {
-            gameType: input.gameType,
-            difficulty: input.difficulty,
-            score: input.score,
-            accuracy: input.accuracy,
-            correctAnswers: input.correctAnswers,
-            totalAttempts: input.totalAttempts,
-            duration: input.duration,
-            victory: input.victory,
-            idempotencyKey: input.idempotencyKey,
-            clientTimestamp: input.clientTimestamp,
-            ...(input.metadata ? { metadata: input.metadata } : {}),
-            xpEarned,
-            gameSession: activityId,
-          },
-        })
-        .onConflictDoNothing({
-          target: [
-            userActivity.userId,
-            userActivity.activityType,
-            userActivity.targetId,
-          ],
-        })
-        .returning({ id: userActivity.id });
-
-      if (!gameAward.duplicate && xpEarned > 0) {
-        const rankingDifficulty = rankingBucket(activityType, input);
+          xpEarned,
+          tx,
+        });
         await tx
-          .insert(gameRankings)
+          .insert(userActivity)
           .values({
             userId,
-            gameType: activityType,
-            difficulty: rankingDifficulty,
-            totalXp: xpEarned,
-          })
-          .onConflictDoUpdate({
-            target: [
-              gameRankings.userId,
-              gameRankings.gameType,
-              gameRankings.difficulty,
-            ],
-            set: {
-              totalXp: sql`${gameRankings.totalXp} + ${xpEarned}`,
-              updatedAt: new Date(),
+            activityType,
+            targetId: activityId,
+            completed: true,
+            timer: input.duration,
+            details: {
+              gameType: input.gameType,
+              difficulty: input.difficulty,
+              score: input.score,
+              accuracy: input.accuracy,
+              correctAnswers: input.correctAnswers,
+              totalAttempts: input.totalAttempts,
+              duration: input.duration,
+              victory: input.victory,
+              idempotencyKey: input.idempotencyKey,
+              clientTimestamp: input.clientTimestamp,
+              ...(input.metadata ? { metadata: input.metadata } : {}),
+              xpEarned,
+              gameSession: activityId,
             },
-          });
-      }
-      return gameAward;
+          })
+          .onConflictDoNothing({
+            target: [
+              userActivity.userId,
+              userActivity.activityType,
+              userActivity.targetId,
+            ],
+          })
+          .returning({ id: userActivity.id });
+
+        if (!gameAward.duplicate && xpEarned > 0) {
+          const rankingDifficulty = rankingBucket(activityType, input);
+          await tx
+            .insert(gameRankings)
+            .values({
+              userId,
+              gameType: activityType,
+              difficulty: rankingDifficulty,
+              totalXp: xpEarned,
+            })
+            .onConflictDoUpdate({
+              target: [
+                gameRankings.userId,
+                gameRankings.gameType,
+                gameRankings.difficulty,
+              ],
+              set: {
+                totalXp: sql`${gameRankings.totalXp} + ${xpEarned}`,
+                updatedAt: new Date(),
+              },
+            });
+        }
+        return gameAward;
+      });
     });
 
     return NextResponse.json(

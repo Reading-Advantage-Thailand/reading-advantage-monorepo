@@ -31,10 +31,38 @@ const xpAwardLocks = new Map<string, Promise<void>>();
 // only on the non-transactional mock path; production never uses it.
 const mockAwardedKeys = new Set<string>();
 
-async function withAwardLock<T>(
+/**
+ * Reports whether the database client can reserve a pooled connection.
+ * @returns True for a real driver, false for a test double.
+ */
+function hasPooledDriver(): boolean {
+  return typeof (db as { execute?: unknown }).execute === "function";
+}
+
+/**
+ * Reports whether awards need the in-process lock.
+ * @returns True when the database cannot serialize awards by itself.
+ */
+function usesInProcessAwardLock(): boolean {
+  // A plain mock has no transaction. A stateful fake has no pooled driver.
+  // Both are test doubles without the user row lock of a real database.
+  return isPlainMockDb() || !hasPooledDriver();
+}
+
+/**
+ * Serializes the awards of one user when the database cannot.
+ * A real database serializes awards of one user with the user row lock, so
+ * no in-process lock is taken there and no path waits for a JavaScript lock
+ * while holding a pooled connection.
+ * @param userId User that owns the award.
+ * @param work Award work to run.
+ * @returns The result of the award work.
+ */
+export async function withAwardLock<T>(
   userId: string,
   work: () => Promise<T>,
 ): Promise<T> {
+  if (!usesInProcessAwardLock()) return work();
   const previous = xpAwardLocks.get(userId) ?? Promise.resolve();
   let release!: () => void;
   const gate = new Promise<void>((resolve) => {
@@ -187,6 +215,7 @@ async function performXpAward({
  * @param activityType Server activity type.
  * @param targetId Stable activity identifier used by the XP ledger.
  * @param xpEarned Server-computed XP amount.
+ * @param tx Transaction that owns the award, when the caller holds one.
  * @returns The new award or a zero-XP duplicate result.
  */
 export async function awardXpOnce({
@@ -205,8 +234,13 @@ export async function awardXpOnce({
   tx?: typeof db;
 }): Promise<XpAwardResult> {
   if (xpEarned <= 0) return { duplicate: false, xpEarned: 0, userXp: null };
+  // A caller that owns the transaction already holds the connection and the
+  // row lock in the same order, so the award takes no second lock.
+  if (tx) {
+    return performXpAward({ req, userId, activityType, targetId, xpEarned, tx });
+  }
   return withAwardLock(userId, () =>
-    performXpAward({ req, userId, activityType, targetId, xpEarned, tx }),
+    performXpAward({ req, userId, activityType, targetId, xpEarned }),
   );
 }
 
