@@ -45,6 +45,22 @@ function isCanonicalQuestionNumber(value: string): boolean {
   return STORY_UUID_RE.test(value) || isCanonicalNumber(value);
 }
 
+/**
+ * Validates canonical story path identifiers at every award boundary.
+ * @param chapterNumber Chapter number from the request path.
+ * @param questionNumber Optional question identifier from the request path.
+ * @returns True when every supplied identifier is canonical.
+ */
+function hasCanonicalStoryParams(
+  chapterNumber: string,
+  questionNumber?: string,
+): boolean {
+  return (
+    isCanonicalNumber(chapterNumber) &&
+    (questionNumber === undefined || isCanonicalQuestionNumber(questionNumber))
+  );
+}
+
 interface RequestContext {
   params: Promise<{
     storyId: string;
@@ -572,8 +588,7 @@ export async function answerStorySAQuestion(
       !storyId ||
       !chapterNumber ||
       !questionNumber ||
-      !isCanonicalNumber(chapterNumber) ||
-      !isCanonicalQuestionNumber(questionNumber)
+      !hasCanonicalStoryParams(chapterNumber, questionNumber)
     ) {
       return NextResponse.json(
         { message: "Invalid parameters" },
@@ -783,7 +798,12 @@ export async function answerStoryMCQuestion(
       );
     }
 
-    if (!storyId || !chapterNumber || !questionNumber) {
+    if (
+      !storyId ||
+      !chapterNumber ||
+      !questionNumber ||
+      !hasCanonicalStoryParams(chapterNumber, questionNumber)
+    ) {
       return NextResponse.json(
         { message: "Invalid parameters" },
         { status: 400 }
@@ -1021,6 +1041,9 @@ export async function rateStory(
     }
     const parsed = ratingSchema.safeParse(await req.json());
     if (!parsed.success) return invalidXpEvidence("Rating must be an integer from 1 to 5");
+    if (!storyId || !chapterNumber || !hasCanonicalStoryParams(chapterNumber)) {
+      return invalidXpEvidence("Invalid story parameters");
+    }
     const { story, chapter } = await loadStoryAndChapter(storyId, chapterNumber);
     if (!story || !chapter) return invalidXpEvidence("Unknown story target");
     const limited = await consumeXpRateLimit(req, ActivityType.CHAPTER_RATING);
@@ -1476,8 +1499,7 @@ export async function answerStoryLAQuestion(
       !storyId ||
       !chapterNumber ||
       !questionNumber ||
-      !isCanonicalNumber(chapterNumber) ||
-      !isCanonicalQuestionNumber(questionNumber)
+      !hasCanonicalStoryParams(chapterNumber, questionNumber)
     ) {
       return NextResponse.json(
         { message: "Invalid parameters" },
@@ -1750,6 +1772,9 @@ export async function getStoryLAQuestionXP(
     }
     const parsed = ratingSchema.safeParse(await req.json());
     if (!parsed.success) return invalidXpEvidence("Rating must be an integer from 1 to 5");
+    if (!storyId || !chapterNumber || !hasCanonicalStoryParams(chapterNumber)) {
+      return invalidXpEvidence("Invalid story parameters");
+    }
     const { story, chapter } = await loadStoryAndChapter(storyId, chapterNumber);
     if (!story || !chapter) return invalidXpEvidence("Unknown story target");
     const limited = await consumeXpRateLimit(req, ActivityType.CHAPTER_RATING);
