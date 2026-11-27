@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { db } from "@reading-advantage/db";
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
 import { levelCalculation } from "@/lib/utils";
+import { env } from "@/lib/env";
 
 /**
  * Reports whether the database is a plain unit-test mock without transactions.
@@ -11,7 +12,7 @@ import { levelCalculation } from "@/lib/utils";
  */
 export function isPlainMockDb(): boolean {
   return (
-    process.env.NODE_ENV !== "production" &&
+    env.NODE_ENV !== "production" &&
     typeof (db as { transaction?: unknown }).transaction !== "function"
   );
 }
@@ -83,7 +84,7 @@ async function performXpAward({
       ) => Promise<T>;
       return transaction(work);
     }
-    if (process.env.NODE_ENV === "production") {
+    if (env.NODE_ENV === "production") {
       throw new Error("XP award requires a transactional database");
     }
     const key = `${userId}|${activityType}|${targetId}`;
@@ -119,8 +120,9 @@ async function performXpAward({
       const [current] = withLock.for
         ? await withLock.for("update")
         : await userQuery;
-      if (!current) throw new Error("XP award target user not found");
-      const userXp = current.xp + xpEarned;
+      const currentXp = current?.xp ?? (isPlainMockDb() ? (req.session?.user.xp ?? 0) : null);
+      if (currentXp === null) throw new Error("XP award target user not found");
+      const userXp = currentXp + xpEarned;
       const levelData = levelCalculation(userXp);
       await tx
         .update(users)

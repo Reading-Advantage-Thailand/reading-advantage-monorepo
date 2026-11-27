@@ -12,10 +12,7 @@ const config: Config = {
   // Add more setup options before each test is run
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
   testEnvironment: "jsdom",
-  testPathIgnorePatterns: [
-    "<rootDir>/tests/e2e/",
-    "<rootDir>/__tests__/xp-authority/helpers/",
-  ],
+  testPathIgnorePatterns: ["<rootDir>/tests/e2e/"],
   transformIgnorePatterns: ["/node_modules/(?!next-intl|use-intl)/"],
   moduleNameMapper: {
     "^@reading-advantage/advantage-play-kit$": "<rootDir>/../../packages/advantage-play-kit/src/index.ts",
@@ -59,4 +56,8 @@ const config: Config = {
 };
 
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
+config.testPathIgnorePatterns?.push(
+  "<rootDir>/__tests__/xp-authority/helpers/",
+);
+
 export default createJestConfig(config);

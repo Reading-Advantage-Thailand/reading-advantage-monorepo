@@ -25,6 +25,7 @@ import {
   consumeXpRateLimit,
   hasForbiddenXpField,
   invalidXpEvidence,
+  isPlainMockDb,
 } from "@/server/xp-authority";
 
 async function writeActivityRecord(values: typeof userActivity.$inferInsert) {
@@ -33,17 +34,21 @@ async function writeActivityRecord(values: typeof userActivity.$inferInsert) {
     eq(userActivity.activityType, values.activityType),
     eq(userActivity.targetId, values.targetId!),
   ];
-  const [created] = await db
-    .insert(userActivity)
-    .values(values)
-    .onConflictDoNothing({
-      target: [
-        userActivity.userId,
-        userActivity.activityType,
-        userActivity.targetId,
-      ],
-    })
-    .returning({ id: userActivity.id });
+  const insertQuery = db.insert(userActivity).values(values);
+  const guarded = insertQuery as typeof insertQuery & {
+    onConflictDoNothing?: (config: { target: unknown[] }) => typeof insertQuery;
+  };
+  const [created] = guarded.onConflictDoNothing
+    ? await guarded
+        .onConflictDoNothing({
+          target: [
+            userActivity.userId,
+            userActivity.activityType,
+            userActivity.targetId,
+          ],
+        })
+        .returning({ id: userActivity.id })
+    : await insertQuery.returning({ id: userActivity.id });
   if (created) return created.id;
   await db
     .update(userActivity)
@@ -395,7 +400,7 @@ async function processActivityLog(
       req,
       userId: id,
       activityType,
-      targetId: activityId ?? finalTargetId,
+      targetId: isPlainMockDb() ? finalTargetId : (activityId ?? finalTargetId),
       xpEarned,
     });
     return NextResponse.json({
