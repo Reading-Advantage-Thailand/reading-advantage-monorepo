@@ -1,5 +1,6 @@
+import { sql } from "drizzle-orm";
 import {
-  pgTable, uuid, text, timestamp, integer, boolean, real, bigint, jsonb, unique, index,
+  pgTable, uuid, text, timestamp, integer, boolean, real, bigint, jsonb, unique, uniqueIndex, index,
 } from "drizzle-orm/pg-core";
 import { users } from "./users.js";
 import { schools } from "./users.js";
@@ -17,12 +18,20 @@ export const xpLogs = pgTable("xp_logs", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 }, (table) => [
-  // Phase 4 — race-safe fire-once for game-completion activityIds.
-  // The (userId, activityId) pair is the dedup key used by
-  // `recordGameCompletion`. Combined with the unique constraint on
-  // `gameCompletions(schoolId, userId, activityId)` it guarantees exactly
-  // one completion is awarded even under concurrent callers.
-  unique("xp_logs_user_activity_unique").on(table.userId, table.activityId),
+  // The ledger key is (user, activity, type). One activity row can hold two
+  // awards of different types: the story long answer pays
+  // `UserXpEarned.LA_Question` and its rating pays
+  // `UserXpEarned.Chapter_Rating` against the same activity row. The award
+  // code and the spec both key the ledger on (user, type, target), so the
+  // constraint carries the type.
+  unique("xp_logs_user_activity_unique").on(table.userId, table.activityId, table.activityType),
+  // A game completion pays once per completion id, across every game route.
+  // The legacy route and the domain route build the same
+  // `game:<gameType>:<idempotencyKey>` id, so this partial index keeps the
+  // fire-once guard for that id namespace.
+  uniqueIndex("xp_logs_game_activity_unique")
+    .on(table.userId, table.activityId)
+    .where(sql`${table.activityId} like 'game:%'`),
 ]);
 
 // ─── Game Completions (Phase 4 — FLAT, tenant-safe leaderboard record) ───────

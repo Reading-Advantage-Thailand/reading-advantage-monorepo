@@ -478,8 +478,27 @@ export async function getActivityLog(
       .from(xpLogs)
       .where(and(...xpWhereConditions))
       .orderBy(asc(xpLogs.createdAt));
-    const xpLogMap = new Map(
-      allXpLogs.map((log) => [`${log.activityType}:${log.activityId}`, log]),
+
+    // A ledger row resolves to one activity row. A persisted activity row id
+    // is authoritative, so a rating award that names the row id of another
+    // activity type still attaches to that row. A raw target falls back to
+    // the activity type, so one type never takes another type's XP.
+    const activityById = new Map(
+      activities.map((activity) => [activity.id, activity]),
+    );
+    const ledgerByActivityId = new Map(
+      allXpLogs.map((log) => {
+        const rowIdActivity = activityById.get(log.activityId);
+        const matchingTarget = activities.find(
+          (activity) =>
+            activity.activityType === log.activityType &&
+            activity.targetId === log.activityId,
+        );
+        return [
+          log.activityId,
+          { log, activity: rowIdActivity ?? matchingTarget },
+        ];
+      }),
     );
 
     const articleUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -512,7 +531,8 @@ export async function getActivityLog(
         cumulativeXp += xpLog.xpEarned || 0;
       }
       if (xpLog.activityId) {
-        xpProgressionMap.set(`${xpLog.activityType}:${xpLog.activityId}`, {
+        xpProgressionMap.set(xpLog.activityId, {
+          activity: ledgerByActivityId.get(xpLog.activityId)?.activity,
           xpEarned: xpLog.xpEarned || 0,
           cumulativeXp: isFiltered ? 0 : cumulativeXp,
         });
@@ -521,9 +541,14 @@ export async function getActivityLog(
 
     const formattedResults = activities.map((activity) => {
       const article = articleMap.get(activity.targetId!);
+      const rowIdProgression = xpProgressionMap.get(activity.id!);
+      const targetProgression = xpProgressionMap.get(activity.targetId!);
       const xpProgression =
-        xpProgressionMap.get(`${activity.activityType}:${activity.targetId}`) ??
-        xpProgressionMap.get(`${activity.activityType}:${activity.id}`);
+        rowIdProgression?.activity?.id === activity.id
+          ? rowIdProgression
+          : targetProgression?.activity?.id === activity.id
+            ? targetProgression
+            : undefined;
 
       const xpEarned = xpProgression?.xpEarned || 0;
       const finalXp = xpProgression?.cumulativeXp || 0;
