@@ -115,7 +115,12 @@ export default function ArticleContent({
             index,
             startTime: index * 2,
             endTime: (index + 1) * 2,
-            audioUrl: getGcsTtsAudioUrl(`${article.id}.mp3`, cacheKey),
+            audioUrl: (article as unknown as { audio_url?: string | null }).audio_url
+              ? resolveDemoMediaUrl(
+                  (article as unknown as { audio_url: string }).audio_url,
+                  cacheKey,
+                )
+              : getGcsTtsAudioUrl(`${article.id}.mp3`, cacheKey),
           })),
     [article.timepoints, article.id, sentences, cacheKey],
   );
