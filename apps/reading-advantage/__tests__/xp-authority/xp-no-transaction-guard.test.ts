@@ -74,12 +74,12 @@ beforeEach(() => {
   jest.clearAllMocks();
   resetStatefulDb();
   resetRateBuckets();
-  process.env.NODE_ENV = "production";
+  (process.env as Record<string, string | undefined>).NODE_ENV = "production";
   seedRow("users", { id: USER_ID, xp: 0, level: 1, cefrLevel: "A1-" });
 });
 
 afterEach(() => {
-  process.env.NODE_ENV = OLD_NODE_ENV;
+  (process.env as Record<string, string | undefined>).NODE_ENV = OLD_NODE_ENV;
 });
 
 describe("G4 production transaction guard", () => {
