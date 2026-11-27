@@ -34,6 +34,16 @@ import {
 } from "@/server/xp-authority";
 
 const ratingSchema = z.object({ rating: z.number().int().min(1).max(5) }).strict();
+const STORY_UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isCanonicalNumber(value: string): boolean {
+  return String(parseInt(value, 10)) === value;
+}
+
+function isCanonicalQuestionNumber(value: string): boolean {
+  return STORY_UUID_RE.test(value) || isCanonicalNumber(value);
+}
 
 interface RequestContext {
   params: Promise<{
@@ -558,7 +568,13 @@ export async function answerStorySAQuestion(
       );
     }
 
-    if (!storyId || !chapterNumber || !questionNumber) {
+    if (
+      !storyId ||
+      !chapterNumber ||
+      !questionNumber ||
+      !isCanonicalNumber(chapterNumber) ||
+      !isCanonicalQuestionNumber(questionNumber)
+    ) {
       return NextResponse.json(
         { message: "Invalid parameters" },
         { status: 400 }
@@ -579,6 +595,7 @@ export async function answerStorySAQuestion(
 
     // Treat incoming questionNumber as the DB question id
     const questionId = questionNumber;
+    let awardResult: Awaited<ReturnType<typeof awardXpOnce>> | undefined;
 
     // Try to find the specific question by id first
     let [questionData] = await db
@@ -647,16 +664,6 @@ export async function answerStorySAQuestion(
         )
         .limit(1);
 
-      if (existingActivity) {
-        return NextResponse.json(
-          {
-            message: "User already answered SA question for this chapter",
-            results: [],
-          },
-          { status: 400 }
-        );
-      }
-
       // Upsert user activity for SA question (composite unique: userId+activityType+targetId)
       const detailsPayload = {
         storyId,
@@ -693,38 +700,15 @@ export async function answerStorySAQuestion(
         })
         .returning();
 
-      // Award XP once (guard against duplicate xpLog)
-      const [existingXpLog] = await db
-        .select()
-        .from(xpLogs)
-        .where(
-          and(
-            eq(xpLogs.activityId, activity.id),
-            eq(xpLogs.activityType, ActivityType.SA_QUESTION)
-          )
-        )
-        .limit(1);
-      if (!existingXpLog) {
-        const [user] = await db
-          .select()
-          .from(users)
-          .where(eq(users.id, userId))
-          .limit(1);
-        if (user) {
-          const [updatedUser] = await db
-            .update(users)
-            .set({ xp: user.xp + 3 })
-            .where(eq(users.id, userId))
-            .returning();
-          await db.insert(xpLogs).values({
-            userId,
-            xpEarned: 3,
-            activityId: activity.id,
-            activityType: ActivityType.SA_QUESTION,
-          });
-          if (req.session?.user) req.session.user.xp = updatedUser.xp;
-        }
-      }
+      const limited = await consumeXpRateLimit(req, ActivityType.SA_QUESTION);
+      if (limited) return limited;
+      awardResult = await awardXpOnce({
+        req,
+        userId,
+        activityType: ActivityType.SA_QUESTION,
+        targetId: activity.id,
+        xpEarned: UserXpEarned.SA_Question,
+      });
     }
 
     // Check if SA question is completed for this chapter
@@ -760,6 +744,9 @@ export async function answerStorySAQuestion(
         answer,
         suggested_answer: questionData.answer,
         completed: !!saQuestionCompleted,
+        xpEarned: awardResult?.xpEarned ?? 0,
+        duplicate: awardResult?.duplicate ?? false,
+        userXp: awardResult?.userXp ?? null,
       },
       { status: 200 }
     );
@@ -1479,12 +1466,19 @@ export async function answerStoryLAQuestion(
       );
     }
 
-    if (!storyId || !chapterNumber || !questionNumber) {
+    if (
+      !storyId ||
+      !chapterNumber ||
+      !questionNumber ||
+      !isCanonicalNumber(chapterNumber) ||
+      !isCanonicalQuestionNumber(questionNumber)
+    ) {
       return NextResponse.json(
         { message: "Invalid parameters" },
         { status: 400 }
       );
     }
+    let awardResult: Awaited<ReturnType<typeof awardXpOnce>> | undefined;
 
     // Load story and chapter; ensure LA question exists
     const { story, chapter } = await loadStoryAndChapter(storyId, chapterNumber);
@@ -1597,39 +1591,16 @@ export async function answerStoryLAQuestion(
           .returning();
       }
 
-      // Award XP once (guard)
       if (activity) {
-        const [existingXpLog] = await db
-          .select()
-          .from(xpLogs)
-          .where(
-            and(
-              eq(xpLogs.activityId, activity.id),
-              eq(xpLogs.activityType, ActivityType.LA_QUESTION)
-            )
-          )
-          .limit(1);
-        if (!existingXpLog) {
-          const [user] = await db
-            .select()
-            .from(users)
-            .where(eq(users.id, userId))
-            .limit(1);
-          if (user) {
-            const [updatedUser] = await db
-              .update(users)
-              .set({ xp: user.xp + 5 })
-              .where(eq(users.id, userId))
-              .returning();
-            await db.insert(xpLogs).values({
-              userId,
-              xpEarned: 5,
-              activityId: activity.id,
-              activityType: ActivityType.LA_QUESTION,
-            });
-            if (req.session?.user) req.session.user.xp = updatedUser.xp;
-          }
-        }
+        const limited = await consumeXpRateLimit(req, ActivityType.LA_QUESTION);
+        if (limited) return limited;
+        awardResult = await awardXpOnce({
+          req,
+          userId,
+          activityType: ActivityType.LA_QUESTION,
+          targetId: activity.id,
+          xpEarned: UserXpEarned.LA_Question,
+        });
       }
     }
 
@@ -1745,6 +1716,9 @@ export async function answerStoryLAQuestion(
         result: feedback,
         sumScores,
         completed: !!laQuestionCompleted,
+        xpEarned: awardResult?.xpEarned ?? 0,
+        duplicate: awardResult?.duplicate ?? false,
+        userXp: awardResult?.userXp ?? null,
       },
       { status: 200 }
     );
