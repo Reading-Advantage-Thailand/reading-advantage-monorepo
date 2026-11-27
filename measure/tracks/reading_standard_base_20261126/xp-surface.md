@@ -1,0 +1,22 @@
+# XP surface map (Phase P3)
+
+Retained means `keep` or `replace:N`; `remove` is excluded. Each row maps one
+retained controller endpoint to its accepted raw browser evidence and to the
+named behavioral test in the `xp-authority` files. `xp` and `totalScore` are
+never accepted raw evidence; `correctAnswers` is accepted only where listed.
+
+| path | controller | browser field | test file | test name |
+| --- | --- | --- | --- | --- |
+| apps/reading-advantage/server/controllers/magic-defense-controller.ts | magic-defense-controller.ts | gameType, difficulty, score, accuracy, correctAnswers, totalAttempts, duration, victory, idempotencyKey, clientTimestamp | apps/reading-advantage/__tests__/xp-authority/games-authority.test.ts | magic-defense awards server XP |
+| apps/reading-advantage/server/controllers/rpg-battle-controller.ts | rpg-battle-controller.ts | gameType, difficulty, score, accuracy, correctAnswers, totalAttempts, duration, victory, idempotencyKey, clientTimestamp | apps/reading-advantage/__tests__/xp-authority/games-authority.test.ts | rpg-battle rejects xp 9999 with 400 and 0 XP |
+| apps/reading-advantage/server/controllers/castle-defense-controller.ts | castle-defense-controller.ts | gameType, difficulty, score, accuracy, correctAnswers, totalAttempts, duration, victory, idempotencyKey, clientTimestamp | apps/reading-advantage/__tests__/xp-authority/games-authority.test.ts | castle-defense awards server XP |
+| apps/reading-advantage/server/controllers/dragon-flight-controller.ts | dragon-flight-controller.ts | gameType, difficulty, score, accuracy, correctAnswers, totalAttempts, duration, victory, idempotencyKey, clientTimestamp | apps/reading-advantage/__tests__/xp-authority/games-authority.test.ts | dragon-flight awards server XP |
+| apps/reading-advantage/server/controllers/wizard-zombie-controller.ts | wizard-zombie-controller.ts | gameType, difficulty, score, accuracy, correctAnswers, totalAttempts, duration, victory, idempotencyKey, clientTimestamp | apps/reading-advantage/__tests__/xp-authority/games-authority.test.ts | wizard-vs-zombie awards server XP |
+| apps/reading-advantage/server/controllers/rune-match-controller.ts | rune-match-controller.ts | gameType, difficulty, score, accuracy, correctAnswers, totalAttempts, duration, victory, idempotencyKey, clientTimestamp | apps/reading-advantage/__tests__/xp-authority/games-authority.test.ts | rune-match awards server XP |
+| apps/reading-advantage/server/controllers/enchanted-library-controller.ts | enchanted-library-controller.ts | gameType, difficulty, score, accuracy, correctAnswers, totalAttempts, duration, victory, idempotencyKey, clientTimestamp | apps/reading-advantage/__tests__/xp-authority/games-authority.test.ts | enchanted-library awards server XP |
+| apps/reading-advantage/server/controllers/potion-rush-controller.ts | potion-rush-controller.ts | gameType, difficulty, score, accuracy, correctAnswers, totalAttempts, duration, victory, idempotencyKey, clientTimestamp | apps/reading-advantage/__tests__/xp-authority/games-authority.test.ts | potion-rush awards server XP |
+| apps/reading-advantage/server/controllers/dragon-rider-controller.ts | dragon-rider-controller.ts | gameType, difficulty, score, accuracy, correctAnswers, totalAttempts, duration, victory, idempotencyKey, clientTimestamp | apps/reading-advantage/__tests__/xp-authority/games-authority.test.ts | dragon-rider rejects xp 9999 with 400 and 0 XP |
+| apps/reading-advantage/server/controllers/flashcard-controller.ts | flashcard-controller.ts | results, totalQuestions, timeTaken, difficulty | apps/reading-advantage/__tests__/xp-authority/flashcards-authority.test.ts | flashcard cloze awards server XP and rejects totalScore |
+| apps/reading-advantage/server/controllers/question-controller.ts | question-controller.ts | rating | apps/reading-advantage/__tests__/xp-authority/questions-authority.test.ts | question rating awards server XP and rejects out-of-range rating |
+| apps/reading-advantage/server/controllers/stories-question-controller.ts | stories-question-controller.ts | rating | apps/reading-advantage/__tests__/xp-authority/stories-questions-authority.test.ts | stories question rating awards server XP |
+| apps/reading-advantage/server/controllers/user-controller.ts | user-controller.ts | activityType, targetId, completed | apps/reading-advantage/__tests__/xp-authority/activity-log-authority.test.ts | activity log unknown target returns 400 with 0 XP |
