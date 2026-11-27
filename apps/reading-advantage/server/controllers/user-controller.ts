@@ -478,7 +478,9 @@ export async function getActivityLog(
       .from(xpLogs)
       .where(and(...xpWhereConditions))
       .orderBy(asc(xpLogs.createdAt));
-    const xpLogMap = new Map(allXpLogs.map((log) => [log.activityId, log]));
+    const xpLogMap = new Map(
+      allXpLogs.map((log) => [`${log.activityType}:${log.activityId}`, log]),
+    );
 
     const articleUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     const articleIds = activities
@@ -510,7 +512,7 @@ export async function getActivityLog(
         cumulativeXp += xpLog.xpEarned || 0;
       }
       if (xpLog.activityId) {
-        xpProgressionMap.set(xpLog.activityId, {
+        xpProgressionMap.set(`${xpLog.activityType}:${xpLog.activityId}`, {
           xpEarned: xpLog.xpEarned || 0,
           cumulativeXp: isFiltered ? 0 : cumulativeXp,
         });
@@ -519,9 +521,10 @@ export async function getActivityLog(
 
     const formattedResults = activities.map((activity) => {
       const article = articleMap.get(activity.targetId!);
+      const ledgerKey = `${activity.activityType}:${activity.targetId}`;
       const xpProgression =
-        xpProgressionMap.get(activity.id!) ??
-        xpProgressionMap.get(activity.targetId!);
+        xpProgressionMap.get(`${activity.activityType}:${activity.id}`) ??
+        xpProgressionMap.get(ledgerKey);
 
       const xpEarned = xpProgression?.xpEarned || 0;
       const finalXp = xpProgression?.cumulativeXp || 0;
@@ -904,7 +907,9 @@ export async function getUserActivityData(
       .where(eq(xpLogs.userId, id))
       .orderBy(asc(xpLogs.createdAt));
 
-    const xpLogMap = new Map(allXpLogs.map((log) => [log.activityId, log]));
+    const xpLogMap = new Map(
+      allXpLogs.map((log) => [`${log.activityType}:${log.activityId}`, log]),
+    );
 
     const articleUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     const articleIds = activities
@@ -934,7 +939,7 @@ export async function getUserActivityData(
     allXpLogs.forEach((xpLog) => {
       cumulativeXp += xpLog.xpEarned || 0;
       if (xpLog.activityId) {
-        xpProgressionMap.set(xpLog.activityId, {
+        xpProgressionMap.set(`${xpLog.activityType}:${xpLog.activityId}`, {
           xpEarned: xpLog.xpEarned || 0,
           cumulativeXp: cumulativeXp,
         });
@@ -943,9 +948,10 @@ export async function getUserActivityData(
 
     const formattedResults = activities.map((activity) => {
       const article = articleMap.get(activity.targetId!);
+      const ledgerKey = `${activity.activityType}:${activity.targetId}`;
       const xpProgression =
-        xpProgressionMap.get(activity.id!) ??
-        xpProgressionMap.get(activity.targetId!);
+        xpProgressionMap.get(`${activity.activityType}:${activity.id}`) ??
+        xpProgressionMap.get(ledgerKey);
 
       const xpEarned = xpProgression?.xpEarned || 0;
       const finalXp = xpProgression?.cumulativeXp || 0;
