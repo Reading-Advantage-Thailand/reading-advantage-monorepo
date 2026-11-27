@@ -107,10 +107,24 @@ const XP_TABLES = [
 ];
 
 /**
- * Empties every XP table so live tests do not see each other.
- * @param db The live drizzle client.
+ * Guards destructive fixtures: TRUNCATE runs only against the check's
+ * own isolated container database.
+ * @throws When the URL is not the script's marked isolated database.
  */
+function requireIsolatedDb(): void {
+  const url = process.env.DATABASE_URL ?? "";
+  const marker = process.env.XP_LIVE_DB === "1";
+  // Isolation markers: loopback host, xp_live_ database name, script marker.
+  const parsed = /^postgresql:\/\/[^@]+@(?:127\.0\.0\.1|localhost|::1)(?::\d+)?\/(.+?)(?:\?.*)?$/.exec(url);
+  const name = parsed?.[1] ?? "";
+  if (!marker || !name.startsWith("xp_live_")) {
+    throw new Error(
+      "xp-live: refusing to run destructive fixtures without the isolated database markers (XP_LIVE_DB=1, loopback host, xp_live_ database name)",
+    );
+  }
+}
 export async function truncateXpTables(db: LiveDb): Promise<void> {
+  requireIsolatedDb();
   await db.execute(
     sql.raw(`TRUNCATE TABLE ${XP_TABLES.join(", ")} RESTART IDENTITY CASCADE`),
   );

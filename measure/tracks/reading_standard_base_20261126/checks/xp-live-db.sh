@@ -9,7 +9,7 @@ TRACK="measure/tracks/reading_standard_base_20261126"
 IMAGE="postgres:16-alpine"
 PORT="${XP_LIVE_PORT:-15432}"
 NAME="${XP_LIVE_CONTAINER:-reading-xp-live-review}"
-DB_NAME="xp_review"
+DB_NAME="xp_live_review"
 DB_URL="postgresql://postgres:postgres@127.0.0.1:${PORT}/${DB_NAME}"
 CID=""
 
@@ -129,7 +129,7 @@ echo "xp_live_db_migrated=1"
 # the container.
 # Optional first arg scopes the Jest run (default: every xp-live suite).
 PATTERN="${1:-xp-live}"
-if ! timeout 600 env DATABASE_URL="$DB_URL" XP_LIVE_STRICT=1 CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="$PATTERN" --detectOpenHandles --testTimeout=60000; then
+if ! timeout 600 env DATABASE_URL="$DB_URL" XP_LIVE_DB=1 XP_LIVE_STRICT=1 CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="$PATTERN" --detectOpenHandles --testTimeout=60000; then
   rc=$?
   if [ "$rc" -eq 124 ]; then
     echo "xp_live_db_tests=timeout"
