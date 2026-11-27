@@ -30,7 +30,8 @@ export function liveDb(): LiveDb {
       "xp-live: DATABASE_URL is required (run checks/xp-live-db.sh)",
     );
   }
-  const client = postgres(url, { max: 5 });
+  // App default pool size: concurrent awards must not starve it.
+  const client = postgres(url, { max: 3 });
   rawClient = client as unknown as { end: () => Promise<void> };
   cached = drizzle(client, { schema });
   return cached;
