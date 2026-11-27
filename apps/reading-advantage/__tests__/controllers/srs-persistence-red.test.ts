@@ -167,6 +167,9 @@ describe("SRS persistence (Red)", () => {
       if (lastFrom === schema.users) {
         return [{ xp: 64192, level: 8, cefrLevel: "B1" }];
       }
+      if (lastFrom === schema.articles) {
+        return [{ id: "11111111-1111-4111-8111-111111111111" }];
+      }
       return [];
     });
     returningMock.mockImplementation(async () => {
@@ -180,15 +183,13 @@ describe("SRS persistence (Red)", () => {
       makeActivityRequest("user-1", {
         activityType: "vocabulary_flashcards",
         activityStatus: "completed",
-        xpEarned: 15,
         timeTaken: 60,
-        targetId: "flashcard-vocabulary-1758156000000",
+        targetId: "11111111-1111-4111-8111-111111111111",
         details: {
           deckId: "deck-1",
           deckName: "Vocabulary",
           deckType: "VOCABULARY",
           totalCards: 5,
-          correctAnswers: 5,
           incorrectAnswers: 0,
         },
       }),
@@ -198,7 +199,7 @@ describe("SRS persistence (Red)", () => {
     expect(res.status).toBe(200);
     expect(valuesMock).toHaveBeenCalledWith(
       expect.objectContaining({
-        targetId: "flashcard-vocabulary-1758156000000",
+        targetId: "11111111-1111-4111-8111-111111111111",
         activityType: "VOCABULARY_FLASHCARDS",
       }),
     );

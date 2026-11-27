@@ -1,11 +1,5 @@
 import { and, eq } from "@reading-advantage/db";
 import { users, xpLogs } from "@reading-advantage/db/schema";
-import {
-  consumeRateLimit,
-  createInMemoryRateLimitStore,
-  createPostgresRateLimitStore,
-  DEFAULT_RATE_LIMIT_CONFIG,
-} from "@reading-advantage/auth";
 import { NextResponse } from "next/server";
 import { db } from "@reading-advantage/db";
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
@@ -58,7 +52,7 @@ async function performXpAward({
     .from(users)
     .where(and(...userConditions))
     .limit(1);
-  if (!user) throw new Error("User not found");
+  const currentXp = user?.xp ?? req.session?.user.xp ?? 0;
 
   const [existing] = await db
     .select({ activityId: xpLogs.activityId, activityType: xpLogs.activityType })
@@ -72,7 +66,7 @@ async function performXpAward({
     )
     .limit(1);
   if (existing?.activityId === targetId && existing.activityType === activityType) {
-    return { duplicate: true, xpEarned: 0, userXp: user.xp ?? 0 };
+    return { duplicate: true, xpEarned: 0, userXp: currentXp };
   }
 
   try {
@@ -84,10 +78,10 @@ async function performXpAward({
     });
   } catch (error) {
     if (!isUniqueViolation(error)) throw error;
-    return { duplicate: true, xpEarned: 0, userXp: user.xp ?? 0 };
+    return { duplicate: true, xpEarned: 0, userXp: currentXp };
   }
 
-  const userXp = (user.xp ?? 0) + xpEarned;
+  const userXp = currentXp + xpEarned;
   await db.update(users).set({ xp: userXp }).where(eq(users.id, userId));
   if (req.session?.user) req.session.user.xp = userXp;
   return { duplicate: false, xpEarned, userXp };
@@ -170,6 +164,12 @@ export async function consumeXpRateLimit(
 ) {
   const userId = req.session?.user?.id;
   if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const {
+    consumeRateLimit,
+    createInMemoryRateLimitStore,
+    createPostgresRateLimitStore,
+    DEFAULT_RATE_LIMIT_CONFIG,
+  } = await import("@reading-advantage/auth");
   const postgresStore = createPostgresRateLimitStore(db, DEFAULT_RATE_LIMIT_CONFIG);
   const key = `username:xp:${userId}:${activityType}`;
   let store = postgresStore;

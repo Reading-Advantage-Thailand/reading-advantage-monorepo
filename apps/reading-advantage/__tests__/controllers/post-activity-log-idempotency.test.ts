@@ -116,8 +116,12 @@ describe("postActivityLog XP idempotency (Red)", () => {
     xpLogInsertCount = 0;
     insertedTables.length = 0;
 
-    // Simulate an empty database: no existing activity, no existing xp log.
-    limitMock.mockResolvedValue([]);
+    // Stored content exists; activity and XP ledger rows start empty.
+    limitMock.mockImplementation(async () => {
+      const schema = jest.requireActual("@reading-advantage/db/schema");
+      const lastFrom = fromMock.mock.calls[fromMock.mock.calls.length - 1]?.[0];
+      return lastFrom === schema.articles ? [{ id: "article-1" }] : [];
+    });
 
     mockedGetCurrentUser.mockResolvedValue({
       id: "user-1",
@@ -162,7 +166,6 @@ describe("postActivityLog XP idempotency (Red)", () => {
           activityType,
           articleId,
           completed: true,
-          xpEarned: 10,
         }),
         makeContext(userId)
       )
@@ -183,7 +186,7 @@ describe("postActivityLog XP idempotency (Red)", () => {
   it("reports the duplicate XP row count when idempotency is missing", async () => {
     const userId = "user-1";
     const activityType = "SENTENCE_MATCHING";
-    const articleId = "article-1";
+    const articleId = "article-2";
 
     await Promise.all([
       postActivityLog(
@@ -191,7 +194,6 @@ describe("postActivityLog XP idempotency (Red)", () => {
           activityType,
           articleId,
           completed: true,
-          xpEarned: 10,
         }),
         makeContext(userId)
       ),
@@ -200,7 +202,6 @@ describe("postActivityLog XP idempotency (Red)", () => {
           activityType,
           articleId,
           completed: true,
-          xpEarned: 10,
         }),
         makeContext(userId)
       ),
