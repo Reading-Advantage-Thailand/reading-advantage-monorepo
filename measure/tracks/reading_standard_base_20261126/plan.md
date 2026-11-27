@@ -93,6 +93,10 @@ Red/Green grouping: Red creates the missing-document checks and proves each chec
 
 ## Phase P2: Build path, local image, and QA closeouts
 
+- Late finding F13: tech-debt (plan-path-check.sh self-test fixtures built from a [b] line; test tooling only; the real check exits 0)
+- Late finding F14: tech-debt (child-browser-evidence.md names a different article title than live-evidence.log; record drift; the media defect is F12)
+- Late finding F12: one-fix-round (the delivered cover alt text and the audio control give a learner a wrong result)
+
 Red/Green grouping: Red writes the config check and the QA checks. Green fixes the config, the image, the lesson page, and the seed. The media ask and the final review deploy stay at human gates.
 
 - [x] Task: P2.1 Red check for the build path, Dockerfile, and review config (cf11681)

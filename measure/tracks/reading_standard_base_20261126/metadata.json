@@ -12,5 +12,5 @@
   "estimated_tasks": 35,
   "actual_tasks": null,
   "deviation_notes": "",
-  "escalation": "PM 2026-11-27: one bounded third round for F1, F4, F6"
+  "escalation": "PM 2026-11-27: one bounded third round for F1, F4, F6. Orchestrator default 2026-11-27: one bounded fourth round for F1 and F12 only (wrong-result exception); the PM can reverse"
 }
