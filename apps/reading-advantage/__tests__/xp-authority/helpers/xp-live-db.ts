@@ -130,11 +130,15 @@ export function liveReq(
   const { NextRequest } = jest.requireActual("next/server") as typeof import(
     "next/server"
   );
-  const init: RequestInit =
+  const NextRequestCtor = NextRequest as unknown as new (
+    input: string | URL,
+    init?: Record<string, unknown>,
+  ) => ExtendedNextRequest;
+  const init: Record<string, unknown> =
     body === undefined
       ? { method: "GET" }
       : { method: "POST", body: JSON.stringify(body) };
-  const req = new NextRequest(url, init) as unknown as ExtendedNextRequest;
+  const req = new NextRequestCtor(url, init);
   req.session = {
     user: { id: userId, role: "STUDENT", school_id: "school-a" },
   } as never;
