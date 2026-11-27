@@ -170,7 +170,19 @@ export interface InCond {
   key: string;
   values: unknown[];
 }
-export type Cond = EqCond | InCond;
+export interface LikeCond {
+  type: "like";
+  table: object;
+  key: string;
+  pattern: RegExp;
+}
+export type Cond = EqCond | InCond | LikeCond;
+
+/** A where clause: AND conditions plus top-level OR branches. */
+export interface WhereClause {
+  and: Cond[];
+  orBranches: Cond[][];
+}
 
 function checkUuid(d: TableDef | undefined, key: string, value: unknown): void {
   if (!d || !d.uuidKeys.has(key) || typeof value !== "string") return;
@@ -182,25 +194,68 @@ function checkUuid(d: TableDef | undefined, key: string, value: unknown): void {
   }
 }
 
-/** Reads equality and IN conditions out of a Drizzle where clause. */
-export function extractConds(where: unknown): Cond[] {
-  const tokens: Token[] = [];
-  tokenize(where, tokens);
-  const conds: Cond[] = [];
+function chunksOf(node: unknown): unknown[] {
+  if (node instanceof SQL) {
+    return (node as unknown as { queryChunks: unknown[] }).queryChunks;
+  }
+  return [node];
+}
+
+function chunkText(node: unknown): string {
+  if (
+    node !== null &&
+    typeof node === "object" &&
+    (node as { constructor?: { name?: string } }).constructor?.name ===
+      "StringChunk"
+  ) {
+    const value = (node as unknown as { value: unknown }).value;
+    return typeof value === "string" ? value : "";
+  }
+  if (typeof node === "string") return node;
+  return "";
+}
+
+/** True when raw SQL text uses JSON operators the fake does not evaluate. */
+function isOpaqueSql(node: unknown): boolean {
+  if (!(node instanceof SQL)) return false;
+  return chunksOf(node).some((chunk) => {
+    const text = chunkText(chunk);
+    return text.includes("->>") || text.includes("::");
+  });
+}
+
+function likeToRegExp(pattern: string): RegExp {
+  const escaped = pattern.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`^${escaped.replace(/%/g, ".*").replace(/_/g, ".")}$`);
+}
+
+function isOperatorText(text: string): boolean {
+  return /^\s*(\(|\)|and|or|not|=|<>|!=|<=|>=|<|>|\bin\b|\blike\b|\bis\b|\bnull\b|,)\s*$/i.test(
+    text,
+  );
+}
+
+function scanTokens(tokens: Token[], conds: Cond[]): void {
   for (let i = 0; i < tokens.length; i += 1) {
     const t = tokens[i];
     if (t.kind !== "col") continue;
     const d = defByTable.get(t.table);
     const key = d ? jsKeyOf(t.table, t.column) : (t.column as unknown as { name: string }).name;
     let j = i + 1;
-    let sawIn = false;
-    while (j < tokens.length && tokens[j].kind === "text") {
-      if (tokens[j].kind === "text" && /in/i.test((tokens[j] as { text: string }).text)) sawIn = true;
+    let opText = " ";
+    while (
+      j < tokens.length &&
+      tokens[j].kind === "text" &&
+      isOperatorText((tokens[j] as { text: string }).text)
+    ) {
+      opText += `${(tokens[j] as { text: string }).text} `;
       j += 1;
     }
     const next = tokens[j];
     if (!next) continue;
-    if (next.kind === "param" && !sawIn) {
+    const isIn = /[^a-z]in[^a-z]/i.test(opText);
+    const isLike = /like/i.test(opText);
+    if (next.kind === "param" && !isIn && !isLike) {
       checkUuid(d, key, next.value);
       conds.push({ type: "eq", table: t.table, key, value: next.value });
       i = j;
@@ -208,24 +263,124 @@ export function extractConds(where: unknown): Cond[] {
       for (const v of next.values) checkUuid(d, key, v);
       conds.push({ type: "in", table: t.table, key, values: next.values });
       i = j;
+    } else if (isLike && next.kind === "text" && next.text.trim() !== "") {
+      conds.push({
+        type: "like",
+        table: t.table,
+        key,
+        pattern: likeToRegExp(next.text),
+      });
+      i = j;
+    } else if (isLike && next.kind === "param" && typeof next.value === "string") {
+      conds.push({
+        type: "like",
+        table: t.table,
+        key,
+        pattern: likeToRegExp(next.value),
+      });
+      i = j;
     } else if (next.kind === "col") {
       // Join predicate (column = column): handled by the join executor.
       continue;
     }
   }
-  return conds;
 }
 
-function matches(row: Row, conds: Cond[], table: object): boolean {
-  for (const c of conds) {
-    if (c.table !== table && defByTable.has(c.table)) continue;
-    if (c.type === "eq") {
-      if (row[c.key] !== c.value) return false;
-    } else if (row[c.key] === undefined || !c.values.includes(row[c.key])) {
-      return false;
+function hasTopLevelOr(chunks: unknown[]): boolean {
+  return chunks.some(
+    (chunk) =>
+      chunk !== null &&
+      typeof chunk === "object" &&
+      (chunk as { constructor?: { name?: string } }).constructor?.name ===
+        "StringChunk" &&
+      /^\s*or\s*$/i.test(
+        (chunk as unknown as { value: unknown }).value as string,
+      ),
+  );
+}
+
+function splitTopOr(chunks: unknown[]): unknown[][] {
+  const parts: unknown[][] = [[]];
+  for (const chunk of chunks) {
+    const text =
+      chunk !== null &&
+      typeof chunk === "object" &&
+      (chunk as { constructor?: { name?: string } }).constructor?.name ===
+        "StringChunk"
+        ? ((chunk as unknown as { value: unknown }).value as string)
+        : "";
+    if (/^\s*or\s*$/i.test(text)) {
+      parts.push([]);
+      continue;
     }
+    parts[parts.length - 1].push(chunk);
   }
-  return true;
+  return parts;
+}
+
+interface Frag {
+  and: Cond[];
+  ors: Cond[][];
+}
+
+/** Parses a where fragment, hoisting nested OR groups. */
+function parseFrag(node: unknown): Frag {
+  if (node instanceof SQL && !isOpaqueSql(node) && hasTopLevelOr(chunksOf(node))) {
+    const frag: Frag = { and: [], ors: [] };
+    for (const part of splitTopOr(chunksOf(node))) {
+      const sub = parseFragList(part);
+      if (sub.and.length > 0) frag.ors.push(sub.and);
+      frag.ors.push(...sub.ors);
+    }
+    return frag;
+  }
+  return parseFragList(chunksOf(node));
+}
+
+function parseFragList(chunks: unknown[]): Frag {
+  const frag: Frag = { and: [], ors: [] };
+  const tokens: Token[] = [];
+  for (const chunk of chunks) {
+    if (chunk instanceof SQL && !isOpaqueSql(chunk)) {
+      const sub = parseFrag(chunk);
+      frag.and.push(...sub.and);
+      frag.ors.push(...sub.ors);
+      continue;
+    }
+    if (chunk instanceof SQL) continue; // Opaque SQL (JSON ops): skip.
+    tokenize(chunk, tokens);
+  }
+  scanTokens(tokens, frag.and);
+  return frag;
+}
+
+/** Reads a where clause with AND conditions and top-level OR branches. */
+export function extractWhere(where: unknown): WhereClause {
+  const frag = parseFrag(where);
+  return { and: frag.and, orBranches: frag.ors };
+}
+
+/** Reads equality and IN conditions out of a Drizzle where clause. */
+export function extractConds(where: unknown): Cond[] {
+  return extractWhere(where).and;
+}
+
+function matchCond(row: Row, c: Cond): boolean {
+  if (c.type === "eq") return row[c.key] === c.value;
+  if (c.type === "in") {
+    return row[c.key] !== undefined && c.values.includes(row[c.key]);
+  }
+  const value = row[c.key];
+  return typeof value === "string" && c.pattern.test(value);
+}
+
+function matches(row: Row, clause: WhereClause, table: object): boolean {
+  const own = (c: Cond) => c.table !== table && defByTable.has(c.table);
+  if (!clause.and.every((c) => own(c) || matchCond(row, c))) return false;
+  if (clause.orBranches.length === 0) return true;
+  return clause.orBranches.some((branch) =>
+    branch.every((c) => own(c) || matchCond(row, c)),
+  );
 }
 
 function project(table: object, row: Row, fields: Record<string, unknown>): Row {
@@ -316,7 +471,7 @@ function blankState(): FakeState {
 class SelectQuery implements PromiseLike<Row[]> {
   private fromTable: object | null = null;
   private joinTable: object | null = null;
-  private conds: Cond[] = [];
+  private clause: WhereClause = { and: [], orBranches: [] };
   private orders: OrderSpec[] = [];
   private take: number | null = null;
   private fields: Record<string, unknown> | null = null;
@@ -326,7 +481,7 @@ class SelectQuery implements PromiseLike<Row[]> {
     return this;
   }
   where(w: unknown): this {
-    this.conds = extractConds(w);
+    this.clause = extractWhere(w);
     return this;
   }
   orderBy(...orders: unknown[]): this {
@@ -341,7 +496,9 @@ class SelectQuery implements PromiseLike<Row[]> {
   }
   innerJoin(table: object, on: unknown): this {
     this.joinTable = table;
-    this.conds.push(...extractConds(on));
+    const joinClause = extractWhere(on);
+    this.clause.and.push(...joinClause.and);
+    this.clause.orBranches.push(...joinClause.orBranches);
     return this;
   }
   leftJoin(table: object, on: unknown): this {
@@ -375,14 +532,14 @@ class SelectQuery implements PromiseLike<Row[]> {
             if (!(k in combo)) combo[k] = v;
           }
           void r;
-          if (matches(l, this.conds, this.fromTable) && matches(r, this.conds, this.joinTable)) {
+          if (matches(l, this.clause, this.fromTable) && matches(r, this.clause, this.joinTable)) {
             rows.push(this.fields ? project(this.fromTable, combo, this.fields) : { ...combo });
           }
         }
       }
     } else {
       const all = this.state.tables.get(d.name) ?? [];
-      const kept = all.filter((r) => matches(r, this.conds, this.fromTable as object));
+      const kept = all.filter((r) => matches(r, this.clause, this.fromTable as object));
       rows = this.fields ? kept.map((r) => project(this.fromTable as object, r, this.fields as Record<string, unknown>)) : kept.map((r) => ({ ...r }));
     }
     for (const o of this.orders) {
@@ -482,10 +639,10 @@ class UpdateQuery implements PromiseLike<Row[]> {
     private state: FakeState,
     private table: object,
     private values: Row,
-    private conds: Cond[] = [],
+    private clause: WhereClause = { and: [], orBranches: [] },
   ) {}
   where(w: unknown): this {
-    this.conds = extractConds(w);
+    this.clause = extractWhere(w);
     return this;
   }
   returning(fields?: Record<string, unknown>): Promise<Row[]> {
@@ -508,7 +665,7 @@ class UpdateQuery implements PromiseLike<Row[]> {
     const table = this.state.tables.get(d.name) ?? [];
     const out: Row[] = [];
     for (const row of table) {
-      if (!matches(row, this.conds, this.table)) continue;
+      if (!matches(row, this.clause, this.table)) continue;
       for (const [k, v] of Object.entries(this.values)) {
         row[k] = evalSetValue(row[k], v);
       }
@@ -520,9 +677,9 @@ class UpdateQuery implements PromiseLike<Row[]> {
 }
 
 class DeleteQuery implements PromiseLike<Row[]> {
-  constructor(private state: FakeState, private table: object, private conds: Cond[] = []) {}
+  constructor(private state: FakeState, private table: object, private clause: WhereClause = { and: [], orBranches: [] }) {}
   where(w: unknown): this {
-    this.conds = extractConds(w);
+    this.clause = extractWhere(w);
     return this;
   }
   then<R, E>(
@@ -532,10 +689,10 @@ class DeleteQuery implements PromiseLike<Row[]> {
     const d = defByTable.get(this.table);
     if (!d) throw new FakeDbError("FAKE", "delete from unknown table");
     const table = this.state.tables.get(d.name) ?? [];
-    const gone = table.filter((r) => matches(r, this.conds, this.table));
+    const gone = table.filter((r) => matches(r, this.clause, this.table));
     this.state.tables.set(
       d.name,
-      table.filter((r) => !matches(r, this.conds, this.table)),
+      table.filter((r) => !matches(r, this.clause, this.table)),
     );
     return Promise.resolve(gone).then(resolve, reject);
   }
