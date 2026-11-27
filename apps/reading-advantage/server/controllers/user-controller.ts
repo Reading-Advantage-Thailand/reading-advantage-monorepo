@@ -521,10 +521,9 @@ export async function getActivityLog(
 
     const formattedResults = activities.map((activity) => {
       const article = articleMap.get(activity.targetId!);
-      const ledgerKey = `${activity.activityType}:${activity.targetId}`;
       const xpProgression =
-        xpProgressionMap.get(`${activity.activityType}:${activity.id}`) ??
-        xpProgressionMap.get(ledgerKey);
+        xpProgressionMap.get(`${activity.activityType}:${activity.targetId}`) ??
+        xpProgressionMap.get(`${activity.activityType}:${activity.id}`);
 
       const xpEarned = xpProgression?.xpEarned || 0;
       const finalXp = xpProgression?.cumulativeXp || 0;
