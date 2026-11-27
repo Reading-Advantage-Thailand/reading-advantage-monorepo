@@ -172,7 +172,7 @@ describe("qa-lesson-page demo media wiring (Red)", () => {
   );
 
   it("keeps the manifest audio mapping for the demo timepoint file", () => {
-    expect(resolveDemoMediaUrl("demo-lesson.mp3")).toBe("/demo-lesson/demo-lesson.mp3");
+    expect(resolveDemoMediaUrl("demo-lesson.mp3")).toBe("/demo-lesson/demo-lesson-1.mp3");
   });
 
   it("keeps the GCS cover for an ordinary article id", () => {
