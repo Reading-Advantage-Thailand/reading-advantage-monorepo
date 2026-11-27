@@ -62,7 +62,7 @@ export class RpgBattleController {
       };
 
       // Group rankings by enemy ID (stored in difficulty field)
-      const sortedRankings: Record<string, RankingEntry[]> = {};
+      const sortedRankings: Record<string, RankingEntry[]> = Object.create(null);
 
       rankingRows.forEach((rank) => {
         const enemyId = rank.difficulty; // difficulty field stores enemyId
