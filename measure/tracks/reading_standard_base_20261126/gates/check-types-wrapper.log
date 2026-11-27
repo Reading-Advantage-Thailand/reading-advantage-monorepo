@@ -1,3 +1,2 @@
-2026-11-27T07:19:52 heavy-run[767618]: job ended exit 1 after 14 s, job: npm run lint, caller: ses_de5d87706ffenou4EKpZP4WPU1
-2026-11-27T07:19:53 heavy-run[779091]: vitest workers: 1: NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types
-2026-11-27T07:20:10 heavy-run[779091]: job ended exit 0 after 17 s, job: NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types, caller: ses_de8d6a1acffe4UPPHdWH0leIU0
+2026-11-27T09:02:36 heavy-run[1865816]: vitest workers: 1: NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types
+2026-11-27T09:02:49 heavy-run[1865816]: job ended exit 0 after 13 s, job: NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types, caller: ses_de57fbf71ffePnmSoUOOM47lXp

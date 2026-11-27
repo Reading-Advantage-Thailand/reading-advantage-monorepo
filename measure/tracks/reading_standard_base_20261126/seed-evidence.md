@@ -97,3 +97,19 @@ and all six static plus all six seeded-dataset observations passing. The full
 transcript is `measure/tracks/reading_standard_base_20261126/seed-acceptance.log`.
 No Red file was edited. Every container started here was removed with
 `docker rm -f` after the evidence was recorded.
+
+## Round-4 live pass (7b672a7)
+
+The fresh run holds 25 articles, 28 users, 125 MCQ, 50 SA, and 25 LA rows.
+Every article has five MCQ, two SA, one LA, a 157 to 171-word passage, and
+aligned Thai text. Three articles have local narration. The other articles
+keep a null `audio_url`. All `timepoints` arrays stay empty.
+
+The unchanged live check exits 0 with `seed_checks_total=9 seed_pass=9
+seed_fail=0`. Both seed runs exit 0 and keep stable counts. All eight demo
+logins and all article question endpoints return 200. The transcript is
+`measure/tracks/reading_standard_base_20261126/seed-acceptance.log`.
+
+The isolated container listens on port 5432 and publishes host port 15432
+because a protected container holds host port 5432. No protected container
+was touched. Every started container was removed after the run.

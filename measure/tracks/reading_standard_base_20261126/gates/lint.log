@@ -214,6 +214,11 @@ $ eslint .
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/__tests__/qa-lesson-page/demo-wiring.test.tsx
   54:7  warning  'DEMO_ROWS' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
 
+/home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/__tests__/qa-lesson-page/seed-scene-agreement.test.ts
+   50:9   warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+  229:7   warning  'cursor' is never reassigned. Use 'const' instead                                                      prefer-const
+  401:17  warning  't' is assigned a value but never used. Allowed unused vars must match /^_/u                           @typescript-eslint/no-unused-vars
+
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/actions/flashcard.ts
    11:11  warning  'FlashcardStats' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
    19:11  warning  'VocabularyCard' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
@@ -1264,9 +1269,8 @@ $ eslint .
    24:3   warning  'ResumeIcon' is defined but never used. Allowed unused vars must match /^_/u                                                                               @typescript-eslint/no-unused-vars
    28:3   warning  'ChevronDownIcon' is defined but never used. Allowed unused vars must match /^_/u                                                                          @typescript-eslint/no-unused-vars
    66:3   warning  'className' is assigned a value but never used. Allowed unused args must match /^_/u                                                                       @typescript-eslint/no-unused-vars
-  125:5   warning  React Hook useMemo has a missing dependency: 'article'. Either include it or remove the dependency array                                                   react-hooks/exhaustive-deps
-  140:5   warning  'speed' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                           @typescript-eslint/no-unused-vars
-  369:6   warning  React Hook useEffect has missing dependencies: 'audioRef', 'setCurrentAudioIndex', and 'setIsPlaying'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  139:5   warning  'speed' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                           @typescript-eslint/no-unused-vars
+  375:6   warning  React Hook useEffect has missing dependencies: 'audioRef', 'setCurrentAudioIndex', and 'setIsPlaying'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/components/article-showcase-card.tsx
   19:15  warning  'userId' is defined but never used. Allowed unused args must match /^_/u                                                         @typescript-eslint/no-unused-vars
@@ -2010,8 +2014,7 @@ Prefer explicitly defining any function parameters and return type  @typescript-
    55:3   warning  'userId' is defined but never used. Allowed unused args must match /^_/u                                       @typescript-eslint/no-unused-vars
    68:10  warning  'translationError' is assigned a value but never used. Allowed unused vars must match /^_/u                    @typescript-eslint/no-unused-vars
    86:18  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
-   87:32  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
-  277:6   warning  React Hook useEffect has a missing dependency: 'timepoints'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  281:6   warning  React Hook useEffect has a missing dependency: 'timepoints'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/components/lesson/phases/phase6-sentence-collection.tsx
    82:10  warning  'translationError' is assigned a value but never used. Allowed unused vars must match /^_/u                                @typescript-eslint/no-unused-vars
@@ -2743,10 +2746,10 @@ Prefer explicitly defining any function parameters and return type  @typescript-
   72:11  warning  'hasAuthHelperImports' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/scripts/seed/demo-seed.ts
-  758:3  warning  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
-  759:3  warning  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
-  761:5  warning  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
-  763:5  warning  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  1043:3  warning  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  1044:3  warning  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  1046:5  warning  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  1048:5  warning  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
 
 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/server/controllers/activity-controller.ts
     15:10  warning  'smartPaginator' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
@@ -3448,5 +3451,6 @@ Prefer explicitly defining any function parameters and return type  @typescript-
   58:34  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
   64:37  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
-✖ 2161 problems (0 errors, 2161 warnings)
+✖ 2162 problems (0 errors, 2162 warnings)
+  0 errors and 2 warnings potentially fixable with the `--fix` option.
 

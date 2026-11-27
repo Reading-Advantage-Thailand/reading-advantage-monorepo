@@ -1,3 +1,2 @@
-2026-11-27T07:20:25 heavy-run[734415]: job ended exit 1 after 124 s, job: python3 /var/tmp/lexenr/green-r3/seed-probe.py, caller: ses_de5f88c37ffedV3MEfZk2gPfgf
-2026-11-27T07:20:26 heavy-run[795692]: vitest workers: 1: pnpm --filter reading-advantage lint
-2026-11-27T07:20:40 heavy-run[795692]: job ended exit 0 after 14 s, job: pnpm --filter reading-advantage lint, caller: ses_de8d6a1acffe4UPPHdWH0leIU0
+2026-11-27T09:02:59 heavy-run[1867545]: vitest workers: 1: pnpm --filter reading-advantage lint
+2026-11-27T09:03:10 heavy-run[1867545]: job ended exit 0 after 11 s, job: pnpm --filter reading-advantage lint, caller: ses_de57fbf71ffePnmSoUOOM47lXp

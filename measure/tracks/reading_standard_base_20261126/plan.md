@@ -115,7 +115,7 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 - [x] Task: P2.3 Build the review image locally through heavy-run (f11e6f7)
   - Test-first note: no Red phase. The P2.1 check defines the expected image shape.
   - Verification: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'DOCKER_BUILDKIT=1 docker build -f apps/reading-advantage/Dockerfile -t reading-standard-base-review:local .'` exits 0 and the log shows the tagged image.
-  - Green evidence (`f11e6f7`): `HEAVY_PRIORITY=p1 HEAVY_MEMORY_MAX=off /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'DOCKER_BUILDKIT=1 docker build -f apps/reading-advantage/Dockerfile -t reading-standard-base-review:local .'` exits 0 with `Successfully tagged localhost/reading-standard-base-review:local` and image id `30f7e0893185` (final remediation build). The transcript is at `measure/tracks/reading_standard_base_20261126/image-build.log`. No push, gcloud, or cloud tool ran.
+  - Round-4 rebuild evidence (`7b672a7`): `HEAVY_PRIORITY=p1 HEAVY_MEMORY_MAX=off /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'DOCKER_BUILDKIT=1 docker build -f apps/reading-advantage/Dockerfile -t reading-standard-base-review:local .'` exits 0 with `Successfully tagged localhost/reading-standard-base-review:local` and image id `7573d5284c3a` (round-4 rebuild). The transcript is at `measure/tracks/reading_standard_base_20261126/image-build.log`. No push, gcloud, or cloud tool ran.
   - Build only. Do not push the image and do not call a cloud tool. Save the log at `measure/tracks/reading_standard_base_20261126/image-build.log`.
 
 - [x] Task: P2.4 Start the local image and check that container's HTTP response (f11e6f7)
@@ -195,11 +195,18 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 
 ## Remediation round 4 (Red, gap-closing): review A F1, F12
 
-- [~] Task: R4.1 Red scene-agreement test over the whole class (F1)
-- [~] Task: R4.2 Red audio-playback, demo-media, alt-text, and evidence-playback tests (F12)
+- [x] Task: R4.1 Red scene-agreement test over the whole class (F1) (b976c40)
+- [x] Task: R4.2 Red audio-playback, demo-media, alt-text, and evidence-playback tests (F12) (7b672a7)
 - Red evidence (mid-red HEAD): `test --testPathPatterns="seed-scene-agreement"` exits 1 with Tests 2 failed, 2 passed of 4. Fails: correct-answer support (a correct MCQ option shares no 4+ letter content word with its own passage) and Thai introduction (split=15 vs th=14, the article-number line untranslated). `test --testPathPatterns="audio-playback"` exits 1 with Tests 5 failed, 1 passed of 6. Fails: ArticleContent control disabled with empty timepoints, Phase5 play 0 calls, manifest `demo-lesson.mp3` resolves to the original filename not `demo-lesson-1.mp3`, seed imageDescription names a learner beside a window, audioUrl uses UUID-sorted index not title/topic. `evidence-consistency.py --self-test` exits 0 with selftest_cases=4 selftest_failed=0 (positive good carries `audio_play_result=pass`, negative bad fails playback). The real check exits 1 with the single fail `audio_playback=0`. eslint on both new files exits 0 with 0 errors.
 - Reconcile (orchestrator option A 2026-11-27): demo-media-adapter now requires the mapped existing file `/demo-lesson/demo-lesson-1.mp3` for `demo-lesson.mp3` (F12 wins; `demo-lesson.mp3` is absent from public/demo-lesson); both files fail only on the mapped assertions against current code (adapter 2 failed 3 passed of 5; audio-playback 5 failed 1 passed of 6).
 - Sweep (orchestrator option A 2026-11-27): demo-wiring now requires `/demo-lesson/demo-lesson-1.mp3` for `demo-lesson.mp3`; media sweep exits 1 with Tests 8 failed, 109 passed of 117 and every other media suite green; the 8 fails are product-only (resolver, audio source, audio control, Phase5 play, narration mapping, alt text, manifest file, wiring mapping).
+
+- F1 Green evidence (`b976c40`): the targeted seed command exits 0 with 13 passed tests. Every article now has five MCQ, two SA, and one LA question from its own scene data. Every correct answer has a supporting passage word. The Thai article-number introduction is translated in `demo-seed-th.ts`. The full test gate later exits 0 with 1181 passed tests.
+- F12 Green evidence (`7b672a7`): `qa-lesson-page|demo-media` exits 0 with 117 passed tests. `ArticleContent` and `Phase5DeepReading` play a local source with empty timepoints. The resolver returns the mapped existing file. The seed maps narration by article topic and uses `Demo lesson title card` as the cover alt text.
+- F12 live evidence: the signed-in Chromium run on review image build `7573d5284c3a` records `audio_play_result=pass`, `audio_play_calls=1`, `audio_play_resolved=1`, and `audio_current_time=0.004226` for `Article 1: Fiction Sample`. The same title appears in `child-browser-evidence.md` and `live-evidence.log`. The fresh live seed check exits 0 with `seed_checks_total=9 seed_pass=9 seed_fail=0`; see `seed-acceptance.log`.
+- Live isolation note: `reading-review-pg` listened on container port 5432 and published host port 15432 because a protected container holds host port 5432. The unchanged seed check used a loopback connect shim and a container-network run shim. No protected container was touched. Every started container was removed.
+- Full gate evidence: `test`, `check-types`, and `lint` each exit 0. Each gate reports `FINISHED`, and each failure-name set is a subset of its baseline with `new_names=0`.
+- Measure doctor exits 1 because the V2 reconciliation manifest hash does not match current bytes. The documented P2 strategy gate passes.
 
 ## Phase P3: Server-owned XP
 
