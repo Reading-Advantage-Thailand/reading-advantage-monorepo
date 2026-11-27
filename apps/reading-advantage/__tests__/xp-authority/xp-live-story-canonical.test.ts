@@ -84,6 +84,7 @@ async function seedChapter(n: number): Promise<void> {
       chapterId: chapterId(n),
       question: `Story pick ${n}.${k}?`,
       options: ["a", "b"],
+      correctAnswer: 0,
       answer: "a",
     } as never);
   }

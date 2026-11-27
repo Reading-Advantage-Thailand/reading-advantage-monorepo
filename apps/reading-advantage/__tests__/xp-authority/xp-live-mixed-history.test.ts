@@ -73,7 +73,7 @@ liveDescribe("E3 live mixed history", () => {
     const db = liveDb();
     await truncateXpTables(db);
     await db.insert(users).values({ id: USER_ID, username: USER_ID, displayUsername: USER_ID, xp: 0 } as never);
-    await db.insert(articles).values({ id: ARTICLE_ID, title: "Mixed" } as never);
+    await db.insert(articles).values({ id: ARTICLE_ID, title: "Mixed", content: "Mixed passage." } as never);
     await db.insert(stories).values({ id: STORY_ID, title: "Mixed story" } as never);
     await db.insert(chapters).values({
       id: CHAPTER_ID,
