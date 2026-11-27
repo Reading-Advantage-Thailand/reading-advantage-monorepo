@@ -1,2 +1,5 @@
-2026-11-27T00:52:03 heavy-run[2868607]: vitest workers: 1: CI=true pnpm --filter reading-advantage test --runInBand
-2026-11-27T00:52:28 heavy-run[2868607]: job ended exit 0 after 25 s, job: CI=true pnpm --filter reading-advantage test --runInBand, caller: ses_de8d6a1acffe4UPPHdWH0leIU0
+2026-11-27T07:17:28 heavy-run[678702]: job ended exit 0 after 51 s, job: timeout -k 30 900 node --import tsx scripts/apk2d-bake.ts magic-defense && timeout -k 30 600 node --import tsx scripts/a, caller: ses_de61a6943ffe8IdjL60zvI5pvh
+2026-11-27T07:17:28 heavy-run[703439]: vitest workers: command sets its own limit: cd dashboard && CI=true npx vitest run --maxWorkers=1 __tests__/storytime-print-card-kit-match.test.ts __tests__/plan-de
+2026-11-27T07:17:40 heavy-run[703439]: job ended exit 0 after 12 s, job: cd dashboard && CI=true npx vitest run --maxWorkers=1 __tests__/storytime-print-card-kit-match.test.ts __tests__/plan-de, caller: ses_de5c2e2a4ffebrhVb451ybmpfL
+2026-11-27T07:17:40 heavy-run[709768]: vitest workers: 1: CI=true pnpm --filter reading-advantage test --runInBand
+2026-11-27T07:18:19 heavy-run[709768]: job ended exit 0 after 39 s, job: CI=true pnpm --filter reading-advantage test --runInBand, caller: ses_de8d6a1acffe4UPPHdWH0leIU0
