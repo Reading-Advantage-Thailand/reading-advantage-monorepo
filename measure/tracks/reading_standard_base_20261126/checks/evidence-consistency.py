@@ -47,6 +47,16 @@ def browser_record(text):
     claims_no_raw = bool(table_rows) and all(v == 0 for v in table_raw)
     claims_no_errors = bool(table_rows) and all(v == 0 for v in table_errors)
     claims_no_media = bool(re.search(r"zero <img", text)) and bool(re.search(r"zero <audio", text))
+    play_result = re.search(r"audio_play_result\s*=\s*(pass|fail)", text)
+    current_time = re.search(r"audio_current_time\s*=\s*([\d.]+)", text)
+    advanced = False
+    if current_time:
+        try:
+            advanced = float(current_time.group(1)) > 0
+        except ValueError:
+            advanced = False
+    playback = (play_result.group(1) == "pass") if play_result else False
+    playback = playback or advanced
     return {
         "urls": urls,
         "statuses": len(statuses),
@@ -58,6 +68,7 @@ def browser_record(text):
         "claims_no_raw": claims_no_raw,
         "claims_no_errors": claims_no_errors,
         "claims_no_media": claims_no_media,
+        "playback": playback,
     }
 
 
@@ -171,6 +182,13 @@ def check(plan_path, probe_path, browser_path, live_path=None, image_build_path=
         failed += 1
     else:
         print("plan_contradiction=0 result=pass")
+
+    print("browser_audio_playback=%d" % (1 if record["playback"] else 0))
+    if not record["playback"]:
+        print("audio_playback=0 result=fail")
+        failed += 1
+    else:
+        print("audio_playback=1 result=pass")
 
     if live_path is not None and image_build_path is not None:
         if not Path(live_path).exists() or not Path(image_build_path).exists():
