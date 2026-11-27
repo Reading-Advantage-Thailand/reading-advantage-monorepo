@@ -527,7 +527,7 @@ export async function getActivityLog(
         xpProgressionMap.get(ledgerKey);
 
       const xpEarned = xpProgression?.xpEarned || 0;
-      const finalXp = attributedXp?.cumulativeXp || 0;
+      const finalXp = xpProgression?.cumulativeXp || 0;
       const initialXp = finalXp - xpEarned;
 
       const details = (activity.details as any) || {};
