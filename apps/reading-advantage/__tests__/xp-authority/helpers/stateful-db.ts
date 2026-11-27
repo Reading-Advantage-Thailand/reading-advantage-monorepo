@@ -18,7 +18,7 @@
  * delete, transaction, unscoped). Any other shape throws an explicit
  * `FakeDbUnsupported` error so a silent pass is impossible.
  */
-import { Column, Param, SQL } from "drizzle-orm";
+import { Column, DrizzleQueryError, Param, SQL } from "drizzle-orm";
 import { getTableColumns } from "drizzle-orm";
 import {
   articles,
@@ -446,9 +446,15 @@ class InsertQuery implements PromiseLike<Row[]> {
       );
       if (clash) {
         if (!this.conflict) {
-          throw new FakeDbError(
-            "23505",
+          // Real Drizzle wraps the driver error: outer code is undefined,
+          // the SQLSTATE lives on cause (pg-core session).
+          throw new DrizzleQueryError(
             `duplicate key value violates unique constraint on ${d.name} (${clash.join(", ")})`,
+            [],
+            new FakeDbError(
+              "23505",
+              `duplicate key value violates unique constraint on ${d.name} (${clash.join(", ")})`,
+            ),
           );
         }
         if (this.conflict.set) {
