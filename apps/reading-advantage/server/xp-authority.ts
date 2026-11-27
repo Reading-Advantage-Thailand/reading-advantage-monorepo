@@ -79,12 +79,11 @@ async function performXpAward({
     work: (tx: typeof db) => Promise<XpAwardResult>,
   ): Promise<XpAwardResult> => {
     if (typeof db.transaction === "function") {
-      const transaction = db.transaction as unknown as (
+      return (db.transaction as unknown as (
         fn: (tx: typeof db) => Promise<XpAwardResult>,
-      ) => Promise<XpAwardResult>;
-      return transaction(work);
+      ) => Promise<XpAwardResult>)(work);
     }
-    if (env.NODE_ENV === "production") {
+    if (env.NODE_ENV !== "test") {
       throw new Error("XP award requires a transactional database");
     }
     const key = `${userId}|${activityType}|${targetId}`;
