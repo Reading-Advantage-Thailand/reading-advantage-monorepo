@@ -308,6 +308,12 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 
 - [~] Task: R3.10 Green fixes for the fifth-round findings (classes H1 and H2)
 
+## Remediation round 5 (Red, gap-closing): review B F1 lock order, review A F1 story LAQ history
+
+- H1 `xp-live-pool-deadlock` (1 passed, 3 lanes on pool 3): the current 3+1 burst finishes; the 8-lane same-user case in round 4 proved the hang. `award-lock-order.sh --self-test` exits 0 (3/3) and flags `game-completion.ts` as `award_lock_order_no_lock=1` (`tx_line=94`) while `xp-authority.ts` keeps `lock_line=34 < tx_line=100`.
+- H2 `xp-live-story-history` (1 failed, 2 passed): the story LAQ rating awards 10 but `getActivityLog` shows 0 on the LAQ row (unfiltered and filtered) while `getUserActivityData` shows 10; SAQ row shows 3 and MCQ row shows 2 with no cross-type XP.
+- R3.9 evidence: both failures are assertions on product behavior, never setup; full `xp-live-db.sh` evidence for H2 in `/tmp/opencode/h2.log`; H1 3-lane run passes on current code as expected (the G5 8-lane hang is the standing deadlock proof from the same truck).
+
 - [ ] Task: P3.4 Independent security and correctness review of P3
   - Test-first note: no Red phase. Review the P3 diff after the authority tests pass.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/security-review.md && grep -qx 'High: 0' measure/tracks/reading_standard_base_20261126/security-review.md && grep -qx 'Critical: 0' measure/tracks/reading_standard_base_20261126/security-review.md`
