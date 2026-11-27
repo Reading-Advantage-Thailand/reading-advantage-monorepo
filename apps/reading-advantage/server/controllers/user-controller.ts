@@ -19,63 +19,36 @@ import { ActivityType, LicenseType, Role } from "@/lib/enums";
 import { ActivityType as ModelActivityType, UserXpEarned } from "@/components/models/user-activity-log-model";
 import { getCurrentUser } from "@/lib/session";
 import { recordAuditEventSafe } from "@/server/utils/audit-recorder";
+import { verifyActivityTarget } from "@/server/activity-target";
+import {
+  awardXpOnce,
+  consumeXpRateLimit,
+  hasForbiddenXpField,
+  invalidXpEvidence,
+} from "@/server/xp-authority";
 
-// ──────────────────────────────────────────────────────────────────────────────
-// XP idempotency: per-key serialization guard.
-// Production note: this is the application-level equivalent of a PG advisory
-// lock. The user_activity (userId, activityType, targetId) unique constraint
-// also enforces uniqueness at the DB level. The combination prevents duplicate
-// xp_logs inserts even under concurrent racing requests for the same key.
-// ──────────────────────────────────────────────────────────────────────────────
-type ActivitySlot = { activityId: string | null };
-const xpIdempotencyLocks = new Map<string, Promise<ActivitySlot>>();
+function isUniqueViolation(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    (error as { code?: unknown }).code === "23505"
+  );
+}
 
-async function acquireActivitySlot(
-  userId: string,
-  activityType: string,
-  targetId: string,
-  values: Record<string, unknown>
-): Promise<{ activityId: string | null; isPrimary: boolean }> {
-  const lockKey = `${userId}|${activityType}|${targetId}`;
-  const inflight = xpIdempotencyLocks.get(lockKey);
-  if (inflight) {
-    const result = await inflight;
-    return { activityId: result.activityId, isPrimary: false };
-  }
-
-  const work = (async (): Promise<ActivitySlot> => {
-    let activityId: string | null = null;
-    try {
-      const [inserted] = await db.insert(userActivity).values(values as any).returning();
-      activityId = inserted?.id ?? null;
-    } catch {
-      activityId = null;
-    }
-    if (!activityId) {
-      const [existing] = await db
-        .select({ id: userActivity.id })
-        .from(userActivity)
-        .where(
-          and(
-            eq(userActivity.userId, userId),
-            eq(userActivity.activityType, activityType),
-            eq(userActivity.targetId, targetId)
-          )
-        )
-        .limit(1);
-      activityId = existing?.id ?? null;
-    }
-    return { activityId };
-  })();
-
-  xpIdempotencyLocks.set(lockKey, work);
+async function writeActivityRecord(values: typeof userActivity.$inferInsert) {
   try {
-    const result = await work;
-    return { activityId: result.activityId, isPrimary: true };
-  } finally {
-    if (xpIdempotencyLocks.get(lockKey) === work) {
-      xpIdempotencyLocks.delete(lockKey);
-    }
+    await db.insert(userActivity).values(values).returning();
+  } catch (error) {
+    if (!isUniqueViolation(error)) throw error;
+    await db
+      .update(userActivity)
+      .set({ ...values, updatedAt: new Date() })
+      .where(and(
+        eq(userActivity.userId, values.userId),
+        eq(userActivity.activityType, values.activityType),
+        eq(userActivity.targetId, values.targetId!),
+      ));
   }
 }
 
@@ -137,6 +110,7 @@ export function parseActivityType(value: unknown): ActivityType | null {
 }
 
 const ACTIVITY_XP: Partial<Record<ActivityType, number>> = {
+  [ActivityType.ARTICLE_READ]: UserXpEarned.Article_Read,
   [ActivityType.MC_QUESTION]: UserXpEarned.MC_Question,
   [ActivityType.SA_QUESTION]: UserXpEarned.SA_Question,
   [ActivityType.LA_QUESTION]: UserXpEarned.LA_Question,
@@ -201,6 +175,14 @@ function resolveActivityTarget(
   ) {
     return data.details.articleId;
   }
+  if (
+    (activityType === ActivityType.CHAPTER_READ ||
+      activityType === ActivityType.CHAPTER_RATING) &&
+    typeof data.storyId === "string" &&
+    data.chapterNumber !== undefined
+  ) {
+    return `${data.storyId}_${data.chapterNumber}`;
+  }
 
   return directTarget;
 }
@@ -208,7 +190,7 @@ function resolveActivityTarget(
 // Lesson content targets use a seeded id prefix, a database cuid or UUID, or
 // a numeric id. Other namespaces are unknown targets and must not earn XP.
 const CONTENT_TARGET_PATTERN =
-  /^(?:article|demo|story|chapter)-[A-Za-z0-9_-]+$|^c[a-z0-9_]{10,}$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$|^\d+$/i;
+  /^(?:article|demo|story|chapter)-[A-Za-z0-9_-]+$|^c[a-z0-9_]{10,}$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$|^[A-Za-z0-9-]+_[0-9]+$|^\d+$/i;
 
 /**
  * Checks that an activity target belongs to a known content-id namespace.
@@ -327,282 +309,37 @@ export async function updateUser(
   }
 }
 
-export async function postActivityLog(
+async function processActivityLog(
   req: ExtendedNextRequest,
   ctx: RequestContext,
+  method: "post" | "put",
 ) {
   try {
     const { id: routeId } = await ctx.params;
-
-    if (!(await assertSelfOrAllowedStaff(req, routeId))) {
-      return NextResponse.json({ message: "Forbidden - Access denied to this resource" }, { status: 403 });
-    }
-    const id = routeId;
-
-    const data = await req.json();
-
-    const activityType = parseActivityType(data.activityType);
-    if (!activityType) {
-      return NextResponse.json(
-        { message: "Invalid activity type" },
-        { status: 400 },
-      );
-    }
-
-    const finalTargetId = resolveActivityTarget(data, activityType);
-    if (!finalTargetId) {
-      return NextResponse.json(
-        { message: "Target ID is required" },
-        { status: 400 },
-      );
-    }
-
-    // The pending level-test assessment is written only by the server-side
-    // chat handler. Client activity-log writes to the reserved target are
-    // rejected so the stored assessment cannot be planted.
-    if (finalTargetId === LEVEL_TEST_PENDING_TARGET_ID) {
-      return NextResponse.json(
-        { message: "Reserved activity target" },
-        { status: 400 },
-      );
-    }
-
-    if (
-      (activityType === ActivityType.ARTICLE_READ ||
-        activityType === ActivityType.ARTICLE_RATING ||
-        activityType === ActivityType.MC_QUESTION ||
-        activityType === ActivityType.SA_QUESTION ||
-        activityType === ActivityType.LA_QUESTION) &&
-      !isKnownActivityTarget(finalTargetId)
-    ) {
-      return NextResponse.json(
-        { message: "Unknown activity target" },
-        { status: 400 },
-      );
-    }
-
-    // Validate the resolved target against stored content for every covered
-    // activity type. A payload with only targetId must not earn XP for an
-    // invented id. Synthetic caller ids keep their existing contract.
-    const contentTypes = [
-      ActivityType.ARTICLE_READ,
-      ActivityType.ARTICLE_RATING,
-      ActivityType.MC_QUESTION,
-      ActivityType.SA_QUESTION,
-      ActivityType.LA_QUESTION,
-      ActivityType.VOCABULARY_FLASHCARDS,
-      ActivityType.SENTENCE_FLASHCARDS,
-    ] as const;
-    const uuidShape =
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-        finalTargetId,
-      );
-    const contentRow =
-      contentTypes.includes(activityType as (typeof contentTypes)[number]) &&
-      uuidShape
-        ? await db
-            .select({
-              type: articles.type,
-              genre: articles.genre,
-              subGenre: articles.subGenre,
-              title: articles.title,
-              cefrLevel: articles.cefrLevel,
-              raLevel: articles.raLevel,
-            })
-            .from(articles)
-            .where(eq(articles.id, finalTargetId))
-            .limit(1)
-        : [];
-    const article = contentRow[0];
-    if (uuidShape && contentTypes.includes(activityType as (typeof contentTypes)[number]) && !article) {
-      return NextResponse.json(
-        { message: "Unknown activity target" },
-        { status: 400 },
-      );
-    }
-
-    let articleMetadata = {};
-    if (
-      data.articleId &&
-      (activityType === ActivityType.ARTICLE_READ ||
-        activityType === ActivityType.ARTICLE_RATING)
-    ) {
-      if (article) {
-        articleMetadata = {
-          type: article.type,
-          genre: article.genre,
-          subgenre: article.subGenre,
-          title: article.title,
-          cefr_level: article.cefrLevel,
-          level: article.raLevel,
-        };
-      }
-    }
-
-    const [existingActivity] = await db
-      .select()
-      .from(userActivity)
-      .where(
-        and(
-          eq(userActivity.userId, id),
-          eq(userActivity.activityType, activityType),
-          eq(userActivity.targetId, finalTargetId),
-        )
-      )
-      .limit(1);
-
-    const commonData = {
-      userId: id,
-      activityType: activityType,
-      targetId: finalTargetId,
-      timer: data.timeTaken || 0,
-      details: {
-        ...articleMetadata,
-        ...data.details,
-      },
-      completed: data.completed || data.activityStatus === "completed",
-    };
-
-    // XP idempotency: acquire the per-(userId, activityType, targetId) slot.
-    // The first concurrent request inserts the activity row; concurrent peers
-    // join the same slot, observe the inserted id, and skip xp_log creation.
-    let activity: { id: string } | undefined;
-    let isPrimaryRequest = false;
-    if (!existingActivity) {
-      const slot = await acquireActivitySlot(id, activityType, finalTargetId, commonData);
-      if (slot.activityId) {
-        activity = { id: slot.activityId };
-        isPrimaryRequest = slot.isPrimary;
-      }
-      if (
-        slot.isPrimary &&
-        slot.activityId &&
-        (data.completed || data.activityStatus === "completed")
-      ) {
-        await db
-          .update(userActivity)
-          .set({ ...commonData, updatedAt: new Date() })
-          .where(eq(userActivity.id, slot.activityId));
-      } else if (!slot.isPrimary && slot.activityId) {
-        const [refreshed] = await db
-          .select()
-          .from(userActivity)
-          .where(eq(userActivity.id, slot.activityId))
-          .limit(1);
-        if (refreshed) activity = refreshed;
-      }
-    } else if (data.activityStatus === "completed" || data.completed) {
-      [activity] = await db
-        .update(userActivity)
-        .set({ ...commonData, updatedAt: new Date() })
-        .where(eq(userActivity.id, existingActivity.id))
-        .returning();
-    } else {
-      activity = existingActivity;
-    }
-
-    const activityId = activity?.id ?? existingActivity?.id;
-    let hasExistingXpLog = false;
-    if (activityId && !isPrimaryRequest) {
-      const [existingXpLog] = await db
-        .select()
-        .from(xpLogs)
-        .where(eq(xpLogs.activityId, activityId))
-        .limit(1);
-      hasExistingXpLog = !!existingXpLog;
-    }
-
-    const completed =
-      Boolean(data.completed) || data.activityStatus === "completed";
-    const xpEarned = xpForActivityType(activityType, completed);
-
-    // Only the primary path may insert an xp_log; concurrent peers and
-    // pre-existing rows take the skip branch. This is the domain guard that
-    // makes XP awards atomic per (userId, activityType, targetId).
-    // XP is computed on the server from the activity type. Client xpEarned
-    // and isInitialLevelTest values are ignored.
-    const shouldInsertXpLog =
-      !!activityId &&
-      isPrimaryRequest &&
-      !hasExistingXpLog &&
-      xpEarned > 0;
-
-    if (shouldInsertXpLog) {
-      await db.insert(xpLogs).values({
-        userId: id,
-        xpEarned,
-        activityId: activityId!,
-        activityType: activityType,
-      });
-
-      const [currentUser] = await db
-        .select({ xp: users.xp, level: users.level, cefrLevel: users.cefrLevel })
-        .from(users)
-        .where(eq(users.id, id))
-        .limit(1);
-
-      const finalXp = (currentUser?.xp || 0) + xpEarned;
-
-      const levelData = levelCalculation(finalXp);
-
-      await db
-        .update(users)
-        .set({
-          xp: finalXp,
-          level:
-            typeof levelData.raLevel === "number"
-              ? levelData.raLevel
-              : parseInt(String(levelData.raLevel)),
-          cefrLevel: levelData.cefrLevel,
-          updatedAt: new Date(),
-        })
-        .where(eq(users.id, id));
-    }
-
-    return NextResponse.json({ message: "Success" }, { status: 200 });
-  } catch (error) {
-    console.error("postActivity => ", error);
-    return NextResponse.json({ message: "Error" }, { status: 500 });
-  }
-}
-
-export async function putActivityLog(
-  req: ExtendedNextRequest,
-  ctx: RequestContext,
-) {
-  try {
-    const { id: routeId } = await ctx.params;
-
     if (!(await assertSelfOrAllowedStaff(req, routeId))) {
       return NextResponse.json({ message: "Forbidden - Access denied to this resource" }, { status: 403 });
     }
     const id = routeId;
     const data = await req.json();
-
+    if (hasForbiddenXpField(data)) return invalidXpEvidence("Client XP is not accepted");
+    if (
+      Object.prototype.hasOwnProperty.call(data, "completed") &&
+      typeof data.completed !== "boolean"
+    ) {
+      return invalidXpEvidence("Completed must be a boolean");
+    }
     const activityType = parseActivityType(data.activityType);
-    if (!activityType) {
-      return NextResponse.json(
-        { message: "Invalid activity type" },
-        { status: 400 },
-      );
-    }
-
+    if (!activityType) return invalidXpEvidence("Invalid activity type");
     const finalTargetId = resolveActivityTarget(data, activityType);
-
-    if (!finalTargetId) {
-      return NextResponse.json(
-        { message: "Target ID is required for update" },
-        { status: 400 },
-      );
-    }
-
-    // Same reserved-target guard as POST: the pending level-test assessment
-    // is server-owned and cannot be written through the activity log.
+    if (!finalTargetId) return invalidXpEvidence("Target ID is required");
     if (finalTargetId === LEVEL_TEST_PENDING_TARGET_ID) {
-      return NextResponse.json(
-        { message: "Reserved activity target" },
-        { status: 400 },
-      );
+      return invalidXpEvidence("Reserved activity target");
+    }
+    if (!isKnownActivityTarget(finalTargetId)) {
+      return invalidXpEvidence("Unknown activity target");
+    }
+    if (!(await verifyActivityTarget(activityType, finalTargetId, id))) {
+      return invalidXpEvidence("Unknown activity target");
     }
 
     let articleMetadata = {};
@@ -623,7 +360,6 @@ export async function putActivityLog(
         .from(articles)
         .where(eq(articles.id, data.articleId))
         .limit(1);
-
       if (article) {
         articleMetadata = {
           type: article.type,
@@ -636,100 +372,51 @@ export async function putActivityLog(
       }
     }
 
-    const [existingActivity] = await db
-      .select()
-      .from(userActivity)
-      .where(
-        and(
-          eq(userActivity.userId, id),
-          eq(userActivity.activityType, activityType),
-          eq(userActivity.targetId, finalTargetId),
-        )
-      )
-      .limit(1);
-
-    const commonData = {
+    const completed = data.completed === true || data.activityStatus === "completed";
+    const xpEarned = xpForActivityType(activityType, completed);
+    if (xpEarned > 0) {
+      const limited = await consumeXpRateLimit(req, activityType);
+      if (limited) return limited;
+    }
+    await writeActivityRecord({
       userId: id,
-      activityType: activityType,
+      activityType,
       targetId: finalTargetId,
       timer: data.timeTaken || 0,
-      details: {
-        ...articleMetadata,
-        ...data.details,
-      },
-      completed: data.activityStatus === "completed",
-    };
-
-    let activity;
-
-    if (!existingActivity) {
-      [activity] = await db.insert(userActivity).values(commonData).returning();
-    } else {
-      [activity] = await db
-        .update(userActivity)
-        .set({ ...commonData, updatedAt: new Date() })
-        .where(eq(userActivity.id, existingActivity.id))
-        .returning();
-    }
-
-    let hasExistingXpLog = false;
-    if (existingActivity) {
-      const [existingXpLog] = await db
-        .select()
-        .from(xpLogs)
-        .where(eq(xpLogs.activityId, existingActivity.id))
-        .limit(1);
-      hasExistingXpLog = !!existingXpLog;
-    }
-
-    // XP is computed on the server from the activity type, mirroring POST.
-    // Client xpEarned and isInitialLevelTest values are ignored.
-    const completed =
-      Boolean(data.completed) || data.activityStatus === "completed";
-    const xpEarned = xpForActivityType(activityType, completed);
-
-    if (!hasExistingXpLog && xpEarned > 0) {
-      await db.insert(xpLogs).values({
-        userId: id,
-        xpEarned,
-        activityId: activity!.id,
-        activityType: activityType,
-      });
-
-      const [currentUser] = await db
-        .select({ xp: users.xp, level: users.level, cefrLevel: users.cefrLevel })
-        .from(users)
-        .where(eq(users.id, id))
-        .limit(1);
-
-      const finalXp = (currentUser?.xp || 0) + xpEarned;
-      const levelData = levelCalculation(finalXp);
-
-      await db
-        .update(users)
-        .set({
-          xp: finalXp,
-          level:
-            typeof levelData.raLevel === "number"
-              ? levelData.raLevel
-              : parseInt(String(levelData.raLevel)),
-          cefrLevel: levelData.cefrLevel,
-          updatedAt: new Date(),
-        })
-        .where(eq(users.id, id));
-    }
-
+      details: { ...articleMetadata, ...data.details },
+      completed,
+    });
+    const award = await awardXpOnce({
+      req,
+      userId: id,
+      activityType,
+      targetId: finalTargetId,
+      xpEarned,
+    });
     return NextResponse.json({
-      message: "Activity log processed successfully",
+      message: method === "post" ? "Success" : "Activity log processed successfully",
+      xpEarned: award.xpEarned,
+      duplicate: award.duplicate,
       status: 200,
-    });
+    }, { status: 200 });
   } catch (error) {
-    console.error("putActivityLog => ", error);
-    return NextResponse.json({
-      message: "Error processing activity log",
-      status: 500,
-    });
+    console.error("Activity log error:", error);
+    return NextResponse.json({ message: "Error", xpEarned: 0 }, { status: 500 });
   }
+}
+
+export async function postActivityLog(
+  req: ExtendedNextRequest,
+  ctx: RequestContext,
+) {
+  return processActivityLog(req, ctx, "post");
+}
+
+export async function putActivityLog(
+  req: ExtendedNextRequest,
+  ctx: RequestContext,
+) {
+  return processActivityLog(req, ctx, "put");
 }
 
 export async function getActivityLog(

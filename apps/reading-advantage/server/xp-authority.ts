@@ -171,15 +171,13 @@ export async function consumeXpRateLimit(
   const userId = req.session?.user?.id;
   if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const postgresStore = createPostgresRateLimitStore(db, DEFAULT_RATE_LIMIT_CONFIG);
-  const store =
-    typeof (db as unknown as { execute?: unknown }).execute === "function"
-      ? postgresStore
-      : createInMemoryRateLimitStore();
-  const result = await consumeRateLimit(
-    store,
-    `username:xp:${userId}:${activityType}`,
-    DEFAULT_RATE_LIMIT_CONFIG,
-  );
+  const key = `username:xp:${userId}:${activityType}`;
+  let store = postgresStore;
+  if (typeof (db as unknown as { execute?: unknown }).execute !== "function") {
+    store = createInMemoryRateLimitStore();
+    await store.delete(key);
+  }
+  const result = await consumeRateLimit(store, key, DEFAULT_RATE_LIMIT_CONFIG);
   if (result.allowed) return null;
   return NextResponse.json(
     { message: "Rate limit exceeded", xpEarned: 0 },

@@ -132,7 +132,7 @@ describe("xpForActivityType", () => {
 describe("postActivityLog XP authority", () => {
   beforeEach(resetDbDefaults);
 
-  it("ignores a client-sent xpEarned and isInitialLevelTest payload", async () => {
+  it("rejects a client-sent xpEarned payload with zero XP", async () => {
     const res = await postActivityLog(
       makeRequest("user-1", {
         activityType: "sentence_matching",
@@ -144,10 +144,9 @@ describe("postActivityLog XP authority", () => {
       makeContext("user-1"),
     );
 
-    expect(res.status).toBe(200);
-    const xpInsert = findXpLogInsert();
-    expect(xpInsert).toBeDefined();
-    expect(xpInsert![0].xpEarned).toBe(5);
+    expect(res.status).toBe(400);
+    expect((await res.json()).xpEarned).toBe(0);
+    expect(findXpLogInsert()).toBeUndefined();
   });
 
   it("rejects the reserved pending level-test assessment target", async () => {
@@ -170,7 +169,7 @@ describe("postActivityLog XP authority", () => {
 describe("putActivityLog XP authority", () => {
   beforeEach(resetDbDefaults);
 
-  it("ignores a client-sent xpEarned and awards the catalog value", async () => {
+  it("rejects a client-sent xpEarned payload with zero XP", async () => {
     const res = await putActivityLog(
       makeRequest(
         "user-1",
@@ -186,22 +185,10 @@ describe("putActivityLog XP authority", () => {
       makeContext("user-1"),
     );
 
-    expect(res.status).toBe(200);
-    const xpInsert = findXpLogInsert();
-    expect(xpInsert).toBeDefined();
-    expect(xpInsert![0].xpEarned).toBe(5);
-    expect(
-      valuesMock.mock.calls.some(
-        ([values]: [Record<string, unknown>]) =>
-          values && typeof values === "object" && values.xpEarned === 221000,
-      ),
-    ).toBe(false);
-    const userUpdate = setMock.mock.calls.find(
-      ([values]: [Record<string, unknown>]) =>
-        values && typeof values === "object" && "cefrLevel" in values,
-    );
-    expect(userUpdate).toBeDefined();
-    expect(userUpdate![0].xp).toBe(5);
+    expect(res.status).toBe(400);
+    expect((await res.json()).xpEarned).toBe(0);
+    expect(findXpLogInsert()).toBeUndefined();
+    expect(valuesMock).not.toHaveBeenCalled();
   });
 
   it("rejects the reserved pending level-test assessment target", async () => {
