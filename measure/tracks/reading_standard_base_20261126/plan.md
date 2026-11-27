@@ -224,6 +224,9 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 - Late finding RB4-F5: tech-debt (runWrite has no production guard)
 - Late finding RB5-F2: tech-debt (getUserActivityData matches ledger rows against all activities in O(n x m): use a Map)
 - Late finding RB5-F3: tech-debt (zero-XP activity types such as CHAPTER_READ have no write limit and an unbounded details object)
+- Late finding RB6-F1: tech-debt (submitRating server action in actions/rating.ts writes 10 XP for any articleId with no existence check and no rate limit: validate, rate-limit, award through awardXpOnce before any production deploy; outside the P3 diff)
+- Late finding RB6-F4: tech-debt (migration 0076 takes exclusive table locks while it builds the indexes; run it in a quiet window)
+- Open findings after round 6 (round limit reached): F1 history shows 10 XP for a 15 XP story LAQ; F21 two activity types sharing a raw article id lose an award in both readers; F22 cross-route game replay returns an error instead of HTTP 200 duplicate; domain test 5D.4 fails against migration 0076; the branch is not mergeable and goes to no deploy until these are fixed (after TypeScript and tooling upgrades, Daniel, 2026-11-27)
 
 Red/Green grouping: Red inventories the trust surface from `surface.tsv` and writes one authority test per family. Green derives XP on the server. An independent reviewer checks the diff.
 
@@ -320,6 +323,10 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 - H1 `xp-live-pool-deadlock` (1 passed, 3 lanes on pool 3): the current 3+1 burst finishes; the 8-lane same-user case in round 4 proved the hang. `award-lock-order.sh --self-test` exits 0 (3/3) and flags `game-completion.ts` as `award_lock_order_no_lock=1` (`tx_line=94`) while `xp-authority.ts` keeps `lock_line=34 < tx_line=100`.
 - H2 `xp-live-story-history` (1 failed, 2 passed): the story LAQ rating awards 10 but `getActivityLog` shows 0 on the LAQ row (unfiltered and filtered) while `getUserActivityData` shows 10; SAQ row shows 3 and MCQ row shows 2 with no cross-type XP.
 - R3.9 evidence: both failures are assertions on product behavior, never setup; full `xp-live-db.sh` evidence for H2 in `/tmp/opencode/h2.log`; H1 3-lane run passes on current code as expected (the G5 8-lane hang is the standing deadlock proof from the same truck).
+
+- [ ] Task: R3.11 Red tests for review-a-8aa05d6f8 F1, F21, F22 and the domain 5D.4 failure (classes I1 to I4)
+
+- [ ] Task: R3.12 Green fixes for review-a-8aa05d6f8 F1, F21, F22 and the domain 5D.4 failure (classes I1 to I4)
 
 - [ ] Task: P3.4 Independent security and correctness review of P3
   - Test-first note: no Red phase. Review the P3 diff after the authority tests pass.
