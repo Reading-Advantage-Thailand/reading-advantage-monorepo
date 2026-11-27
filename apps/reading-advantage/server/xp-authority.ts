@@ -104,25 +104,25 @@ async function performXpAward({
 
   try {
     return await runAward(async (tx) => {
+      const userQuery = tx
+        .select({ xp: users.xp })
+        .from(users)
+        .where(and(...userConditions));
+      const withLock = userQuery as typeof userQuery & {
+        for?: (lock: string) => typeof userQuery;
+      };
+      const lockedQuery = withLock.for
+        ? withLock.for("update")
+        : userQuery;
+      const [current] = await lockedQuery.limit(1);
+      const currentXp = current?.xp ?? (isPlainMockDb() ? (req.session?.user.xp ?? 0) : null);
+      if (currentXp === null) throw new Error("XP award target user not found");
       await tx.insert(xpLogs).values({
         userId,
         xpEarned,
         activityId: targetId,
         activityType,
       });
-      const userQuery = tx
-        .select({ xp: users.xp })
-        .from(users)
-        .where(and(...userConditions))
-        .limit(1);
-      const withLock = userQuery as typeof userQuery & {
-        for?: (lock: string) => Promise<Array<{ xp: number }>>;
-      };
-      const [current] = withLock.for
-        ? await withLock.for("update")
-        : await userQuery;
-      const currentXp = current?.xp ?? (isPlainMockDb() ? (req.session?.user.xp ?? 0) : null);
-      if (currentXp === null) throw new Error("XP award target user not found");
       const userXp = currentXp + xpEarned;
       const levelData = levelCalculation(userXp);
       await tx
