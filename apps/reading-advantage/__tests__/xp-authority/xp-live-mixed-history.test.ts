@@ -12,6 +12,7 @@ jest.mock("@reading-advantage/auth", () => {
 });
 
 import { eq } from "@reading-advantage/db";
+import { userActivity, xpLogs } from "@reading-advantage/db/schema";
 import {
   articles,
   chapters,
@@ -26,7 +27,6 @@ import {
   postActivityLog,
 } from "@/server/controllers/user-controller";
 import { saveSentenceOrderingResults } from "@/server/controllers/flashcard-controller";
-import { MagicDefenseController } from "@/server/controllers/magic-defense-controller";
 import {
   closeAllLiveClients,
   liveDb,
@@ -45,21 +45,6 @@ const SCHOOL_ID = "123e4567-e89b-42d3-a456-426614174229";
 
 function ctxWith() {
   return { params: Promise.resolve({ id: USER_ID }) } as never;
-}
-
-function gameInput() {
-  return {
-    gameType: "magic-defense",
-    difficulty: "medium",
-    score: 8,
-    accuracy: 0.8,
-    correctAnswers: 8,
-    totalAttempts: 10,
-    duration: 30000,
-    victory: true,
-    idempotencyKey: "123e4567-e89b-42d3-a456-426614174224",
-    clientTimestamp: Date.now(),
-  };
 }
 
 afterAll(async () => {
@@ -111,10 +96,6 @@ liveDescribe("E3 live mixed history", () => {
       ctxWith(),
     )) as unknown as Response;
     expect(chapter.status).toBe(200);
-    const game = (await MagicDefenseController.completeGame(
-      liveReq(USER_ID, "http://localhost.test/api/v1/games/complete", gameInput()) as unknown as ExtendedNextRequest,
-    )) as unknown as Response;
-    expect(game.status).toBe(200);
     const flash = (await saveSentenceOrderingResults(
       liveReq(USER_ID, "http://localhost.test/api/v1/flashcard/save", {
         results: [{ sentenceId: SENTENCE_ID, correct: true }],
@@ -124,6 +105,22 @@ liveDescribe("E3 live mixed history", () => {
       }) as unknown as ExtendedNextRequest,
     )) as unknown as Response;
     expect(flash.status).toBe(200);
+    // Seed the game rows directly: the writer path is E1's subject.
+    const db = liveDb();
+    const gameTarget = "game:magic-defense:123e4567-e89b-42d3-a456-426614174225";
+    await db.insert(userActivity).values({
+      userId: USER_ID,
+      activityType: "MAGIC_DEFENSE",
+      targetId: gameTarget,
+      completed: true,
+      timer: 30000,
+    } as never);
+    await db.insert(xpLogs).values({
+      userId: USER_ID,
+      xpEarned: 7,
+      activityId: gameTarget,
+      activityType: "MAGIC_DEFENSE",
+    } as never);
 
     const data = (await getUserActivityData(
       liveReq(USER_ID, `http://localhost.test/api/v1/users/${USER_ID}/activity-data`),

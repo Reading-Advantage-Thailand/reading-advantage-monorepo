@@ -18,6 +18,7 @@ import {
   multipleChoiceQuestions,
   shortAnswerQuestions,
   stories,
+  userActivity,
   users,
 } from "@reading-advantage/db/schema";
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
@@ -256,12 +257,58 @@ liveDescribe("E4 live story canonical boundary", () => {
     const userId = userFor("getxp", ALIASES.indexOf(alias));
     await seedUser(userId);
     await seedChapter(1);
+    const db = liveDb();
+    await db.insert(userActivity).values({
+      userId,
+      activityType: "LA_QUESTION",
+      targetId: `${STORY_ID}_${alias}`,
+      completed: true,
+      timer: 1000,
+      details: { answer: "story student words", questionId: laId(1) },
+    } as never);
     const res = (await getStoryLAQuestionXP(
       liveReq(userId, "http://localhost.test/api/v1/stories/getxp", { rating: 4 }) as unknown as ExtendedNextRequest,
       storyCtx(alias, "1"),
     )) as unknown as Response;
     expect(res.status).toBe(400);
     expect(await userXp(userId)).toBe(0);
+  });
+
+  test("getStoryLAQuestionXP awards once on a canonical chapter", async () => {
+    const userId = "u-e4-getxp-valid";
+    await seedUser(userId);
+    await seedChapter(1);
+    const db = liveDb();
+    await db.insert(userActivity).values({
+      userId,
+      activityType: "LA_QUESTION",
+      targetId: `${STORY_ID}_1`,
+      completed: true,
+      timer: 1000,
+      details: { answer: "story student words", questionId: laId(1) },
+    } as never);
+    const first = (await getStoryLAQuestionXP(
+      liveReq(userId, "http://localhost.test/api/v1/stories/getxp", { rating: 4 }) as unknown as ExtendedNextRequest,
+      storyCtx("1", "1"),
+    )) as unknown as Response;
+    expect(first.status).toBe(200);
+    const firstBody = (await first.json()) as { xpEarned: number };
+    expect(firstBody.xpEarned).toBe(10);
+    expect(await userXp(userId)).toBe(10);
+  });
+
+  test("rateStory awards once on a canonical chapter", async () => {
+    const userId = "u-e4-rate-valid";
+    await seedUser(userId);
+    await seedChapter(1);
+    const res = (await storiesCtrl.rateStory(
+      liveReq(userId, "http://localhost.test/api/v1/stories/rate", { rating: 4 }) as unknown as ExtendedNextRequest,
+      storyCtx("1", "1"),
+    )) as unknown as Response;
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { xpEarned: number };
+    expect(body.xpEarned).toBe(10);
+    expect(await userXp(userId)).toBe(10);
   });
 
   test("canonical chapter and question numbers still work", async () => {
