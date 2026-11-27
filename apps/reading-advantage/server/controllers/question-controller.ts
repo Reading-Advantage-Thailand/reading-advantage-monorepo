@@ -717,30 +717,16 @@ export async function answerSAQuestion(
       activity = created;
     }
 
-    const [user] = await db
-      .select()
-      .from(users)
-      .where(eq(users.id, userId))
-      .limit(1);
+    const limited = await consumeXpRateLimit(req, ActivityType.SA_QUESTION);
+    if (limited) return limited;
 
-    if (user) {
-      const updatedXp = user.xp + 3;
-      await db
-        .update(users)
-        .set({ xp: updatedXp })
-        .where(eq(users.id, userId));
-
-      await db.insert(xpLogs).values({
-        userId: userId,
-        xpEarned: 3,
-        activityId: activity.id,
-        activityType: "SA_QUESTION",
-      });
-
-      if (req.session?.user) {
-        req.session.user.xp = updatedXp;
-      }
-    }
+    const award = await awardXpOnce({
+      req,
+      userId,
+      activityType: ActivityType.SA_QUESTION,
+      targetId: activity?.id ?? article_id,
+      xpEarned: UserXpEarned.SA_Question,
+    });
 
     await checkAndUpdateArticleCompletion(userId, article_id);
 
@@ -749,8 +735,9 @@ export async function answerSAQuestion(
         state: QuestionState.COMPLETED,
         answer,
         suggested_answer: question.answer,
-        xpEarned: 3,
-        userXp: req.session?.user.xp,
+        xpEarned: award.xpEarned,
+        userXp: award.userXp,
+        duplicate: award.duplicate,
       },
       { status: 200 }
     );
@@ -962,31 +949,17 @@ export async function answerMCQuestion(
       activity = created;
     }
 
+    let award: Awaited<ReturnType<typeof awardXpOnce>> | undefined;
     if (isCorrect) {
-      const [user] = await db
-        .select()
-        .from(users)
-        .where(eq(users.id, userId))
-        .limit(1);
-
-      if (user) {
-        const updatedXp = user.xp + UserXpEarned.MC_Question;
-        await db
-          .update(users)
-          .set({ xp: updatedXp })
-          .where(eq(users.id, userId));
-
-        await db.insert(xpLogs).values({
-          userId: userId,
-          xpEarned: UserXpEarned.MC_Question,
-          activityId: activity.id,
-          activityType: "MC_QUESTION",
-        });
-
-        if (req.session?.user) {
-          req.session.user.xp = updatedXp;
-        }
-      }
+      const limited = await consumeXpRateLimit(req, ActivityType.MC_QUESTION);
+      if (limited) return limited;
+      award = await awardXpOnce({
+        req,
+        userId,
+        activityType: ActivityType.MC_QUESTION,
+        targetId: activity?.id ?? question_id,
+        xpEarned: UserXpEarned.MC_Question,
+      });
     }
 
     await checkAndUpdateArticleCompletion(userId, article_id);
@@ -995,18 +968,16 @@ export async function answerMCQuestion(
       correct: isCorrect,
       correctAnswer: question.answer,
       textualEvidence: question.textualEvidence,
-      xpEarned: isCorrect ? UserXpEarned.MC_Question : 0,
-      userXp: req.session?.user.xp,
+      xpEarned: award?.xpEarned ?? 0,
+      userXp: award?.userXp ?? null,
+      duplicate: award?.duplicate ?? false,
     };
 
     return NextResponse.json(responseData, { status: 200 });
   } catch (error) {
     console.error("Error in answerMCQuestion:", error);
     return NextResponse.json(
-      {
-        message: "Internal server error",
-        error: error instanceof Error ? error.message : String(error),
-      },
+      { message: "Internal server error", xpEarned: 0 },
       { status: 500 }
     );
   }

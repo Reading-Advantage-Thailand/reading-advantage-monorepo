@@ -915,31 +915,17 @@ export async function answerStoryMCQuestion(
       })
       .returning();
 
+    let award: Awaited<ReturnType<typeof awardXpOnce>> | undefined;
     if (isCorrect) {
-      const [user] = await db
-        .select()
-        .from(users)
-        .where(eq(users.id, userId))
-        .limit(1);
-
-      if (user) {
-        const [updatedUser] = await db
-          .update(users)
-          .set({ xp: user.xp + UserXpEarned.MC_Question })
-          .where(eq(users.id, userId))
-          .returning();
-
-        await db.insert(xpLogs).values({
-          userId: userId,
-          xpEarned: UserXpEarned.MC_Question,
-          activityId: activity.id,
-          activityType: ActivityType.MC_QUESTION,
-        });
-
-        if (req.session?.user) {
-          req.session.user.xp = updatedUser.xp;
-        }
-      }
+      const limited = await consumeXpRateLimit(req, ActivityType.MC_QUESTION);
+      if (limited) return limited;
+      award = await awardXpOnce({
+        req,
+        userId,
+        activityType: ActivityType.MC_QUESTION,
+        targetId: activity?.id ?? targetId,
+        xpEarned: UserXpEarned.MC_Question,
+      });
     }
 
     // Get all user activities for this chapter's MC questions (targetId or legacy fallback)
@@ -1014,8 +1000,9 @@ export async function answerStoryMCQuestion(
       correct: isCorrect,
       correctAnswer: correctAnswer,
       textualEvidence: questionData.textualEvidence,
-      xpEarned: isCorrect ? UserXpEarned.MC_Question : 0,
-      userXp: req.session?.user.xp,
+      xpEarned: award?.xpEarned ?? 0,
+      userXp: award?.userXp ?? null,
+      duplicate: award?.duplicate ?? false,
     };
 
     return NextResponse.json(responseData, { status: 200 });
