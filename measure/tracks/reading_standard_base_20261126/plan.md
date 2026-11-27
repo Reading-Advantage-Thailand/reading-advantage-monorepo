@@ -217,6 +217,11 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 - Late finding RA-F10: tech-debt (xp-coverage.py counts controller files not every retained mutation; test tooling)
 - Late finding RA-F11: tech-debt (the stateful fake does not model the migrated game_rankings columns; the live proof covers it in the third round)
 - Late finding RA-F13: tech-debt (isPlainMockDb predicate in development; the fallback is already test-only)
+- Late finding RA4-F18: tech-debt (xp-live-db.ts uses TRUNCATE CASCADE and runs on any DATABASE_URL; the review gates unset DATABASE_URL; add an isolated-database guard)
+- Late finding RB4-F2: tech-debt (storyId UUID spellings and leading-zero chapter targets in the activity log; the 5-in-15 limit bounds them)
+- Late finding RB4-F3: tech-debt (non-award story handlers still read the raw chapter number)
+- Late finding RB4-F4: tech-debt (the RPG enemy pattern accepts any 32-character lowercase slug; the closed list has four)
+- Late finding RB4-F5: tech-debt (runWrite has no production guard)
 
 Red/Green grouping: Red inventories the trust surface from `surface.tsv` and writes one authority test per family. Green derives XP on the server. An independent reviewer checks the diff.
 
@@ -272,6 +277,10 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 
 - [x] Task: R3.6 Green fixes for the live-check findings (classes E1 to E5) (d679b4c)
   - Green evidence (`d679b4c`): E1 to E5 are implemented. After the Red helper typing fix at `83277ba6`, the live DB check exits 0 on a freshly migrated isolated Postgres with 5 suites and 79 tests passed and the container removed (`xp_live_db_removed=1`). The xp-authority command exits 0 with 25 suites and 140 tests passed (5 live suites skipped without DATABASE_URL). `xp-coverage.py` and `xp-client-contract.sh` exit 0. The full `test` gate exits 0 with 195 suites and 1302 tests passed, `check-types` exits 0, `lint` exits 0, and `games-test` exits 0 with 193 suites and 1868 tests. Each final failure-name set is a subset of its baseline with `new_names=0`. Implementation commits: `a1f367ba`, `dcb3ede0`, `3e8d282e`, `0b068e65e`, `3e88b68e`, `a5087cc5`, and `d679b4c9`.
+
+- [~] Task: R3.7 Red tests for the third review findings (classes G1 to G6)
+
+- [~] Task: R3.8 Green fixes for the third review findings (classes G1 to G6)
 
 - [ ] Task: P3.4 Independent security and correctness review of P3
   - Test-first note: no Red phase. Review the P3 diff after the authority tests pass.
