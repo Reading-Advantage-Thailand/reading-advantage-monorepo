@@ -243,14 +243,16 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
   - Games gate: `vocabulary-games` exits 0 with 193 suites and 1868 tests passed. The transcript is `gates/games-test.log`.
   - Client bodies omit XP amounts and obsolete flashcard fields. Canonical game completion retains the required `correctAnswers` evidence. The APK host reads awarded XP from the response.
 
-- [~] Task: R3.1 Red tests for the P3 review findings (classes C1 to C9)
+- [x] Task: R3.1 Red tests for the P3 review findings (classes C1 to C9) (a81f101)
   - Test-first note: write the stateful DB fake and one failing test per class first. Each test must fail on an assertion about the missing behavior before R3.2.
   - Verification: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="xp-ledger-key|xp-atomic-award|xp-answer-replay|xp-retained-credit-window|xp-activity-target|xp-answered-question-checks|xp-flashcard-family|xp-ranking-difficulty|xp-game-clients|xp-rating-clients"'` exits non-zero before R3.2.
   - Red evidence (mid-red HEAD): the stateful fake keeps `xp_logs` UNIQUE `(user_id, activity_id)` and rejects non-UUID text with `22P02`; C1 second type duplicates, ledger keys on raw target, history shows 0 XP, legacy row double-pays; C2 lost update 10-vs-20, failed update blocks retry, level stuck; C3 replays 500, sixth award 200; C4 sixth award 200 on all four routes; C5 composite and invalid shapes 500; C6 invented ratings pay, answer erased; C7 wrong-family pays, bad shape 500s; C8 medium missing from normal bucket; C9 stale seconds, index mapping, empty cloze payload, rating 8, completion-on-failure. Full per-class counts live in the Remediation round 1 block below.
 
-- [~] Task: R3.2 Green fixes for the P3 review findings (classes C1 to C9)
+- [x] Task: R3.2 Green fixes for the P3 review findings (classes C1 to C9) (056993c)
   - Test-first note: keep the R3.1 tests unchanged. Make them pass with the smallest server-side change.
   - Verification: the `xp-authority` Jest command exits 0; then `python3 measure/tracks/reading_standard_base_20261126/checks/xp-coverage.py`; then `bash measure/tracks/reading_standard_base_20261126/checks/xp-client-contract.sh`; then the full `test`, `check-types`, and `lint` gates with subset comparison against the baselines.
+  - Green evidence (`056993c`): C1 and C2 key `xp_logs` on the persisted activity row and award in one transaction; C3 and C4 rate-limit legacy answer and retained game credit paths; C5 validates targets before lookup; C6 checks stored answers and preserves them; C7 requires sentence UUIDs; C8 maps medium to the normal ranking bucket; C9 sends final client snapshots in milliseconds. Implementation commits: `45c1dc1`, `1052bbc`, `e9d1fa7`, `7accd10`, `be991eb`, `834936e`, `f84661e`, `d12c179`, `3e7bf18`, `214e774`, `94426bc`, and `056993c`.
+  - Gate evidence: the `xp-authority` command exits 0 with 16 suites and 98 tests passed. `xp-coverage.py` exits 0 with `expected_endpoints=13 mapped=15 missing_routes=0`. `xp-client-contract.sh` exits 0 with `controllers_checked=54 violations=0`. Full `test` exits 0 with 186 suites and 1260 tests passed; `check-types` exits 0; `lint` exits 0 with 0 errors. Each final failure-name set is a subset of its baseline with `new_names=0`. No domain or game-contracts file changed, so the games-test gate is not required.
 
 - [ ] Task: P3.4 Independent security and correctness review of P3
   - Test-first note: no Red phase. Review the P3 diff after the authority tests pass.
