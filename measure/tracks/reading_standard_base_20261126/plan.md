@@ -279,8 +279,19 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
   - Green evidence (`d679b4c`): E1 to E5 are implemented. After the Red helper typing fix at `83277ba6`, the live DB check exits 0 on a freshly migrated isolated Postgres with 5 suites and 79 tests passed and the container removed (`xp_live_db_removed=1`). The xp-authority command exits 0 with 25 suites and 140 tests passed (5 live suites skipped without DATABASE_URL). `xp-coverage.py` and `xp-client-contract.sh` exit 0. The full `test` gate exits 0 with 195 suites and 1302 tests passed, `check-types` exits 0, `lint` exits 0, and `games-test` exits 0 with 193 suites and 1868 tests. Each final failure-name set is a subset of its baseline with `new_names=0`. Implementation commits: `a1f367ba`, `dcb3ede0`, `3e8d282e`, `0b068e65e`, `3e88b68e`, `a5087cc5`, and `d679b4c9`.
 
 - [~] Task: R3.7 Red tests for the third review findings (classes G1 to G6)
+  - Live evidence so far: G1 `xp-live-history-attribution` 1 failed / 1 passed (reading row shows legacy 10 instead of 0). G2 `drizzle-meta.sh` real run exits 1 on the 0074/0075 snapshot collision. G3 `xp-live-chapter-read-xp` 3 failed (read awards 10 instead of 0; rating+read sums 20 instead of 10); E3 corrected to exact per-activity XP. G4 `xp-no-transaction-guard` 2 failed (200 instead of 500; plain tx resolves instead of throwing). G5 `xp-live-concurrent-award` 1 passed 1 failed on 2 lanes; the 8-lane same-user variant hangs (10 s watchdog, pool 3) — the live deadlock proof; the check container was removed by the trap. G6 guard tests pass as a cheap guard.
 
 - [~] Task: R3.8 Green fixes for the third review findings (classes G1 to G6)
+
+## Remediation round 4 (Red, gap-closing): review A F1 F15 F16 F17, review B F1
+
+- Red evidence (mid-red HEAD): the live checks fail on the stated product assertions (never on setup or skips): the `xp-live-db.sh --self-test` exits 0, and the full live suites run against a freshly migrated isolated Postgres.
+- G1 `xp-live-history-attribution` (1 failed, 1 passed): filtered and unfiltered `getActivityLog` both show 10 XP on the incomplete ARTICLE_READ row instead of 0; the legacy ARTICLE_RATING ledger row (raw key) attaches to the wrong activity type. The second test (per-type ledger rows) passes.
+- G2 `drizzle-meta.sh` (real run exits 1): `drizzle-kit check` reports the 0074/0075 snapshot identity collision; `--self-test` exits 0.
+- G3 E3 correction plus `xp-live-chapter-read-xp` (3 failed): CHAPTER_READ awards 10 instead of 0; the rating+read flow sums 20 instead of 10. E3 now asserts the exact per-activity XP (rating 10, read 0, game 7, cloze 2). Reason recorded in the commit body: the base awards zero for CHAPTER_READ and the enum has no Chapter_Read value; the popup posts both records per rating so the extra award doubles the flow.
+- G4 `xp-no-transaction-guard` (2 failed): `completeLegacyGame` returns 200 without a transaction method instead of failing closed; `awardXpOnce` accepts a supplied plain tx outside test mode instead of throwing.
+- G5 `xp-live-concurrent-award` (2-lane pair 1 passed 1 failed; 8-lane same-user 2 failed by 10 s watchdog): the 8-lane variant hangs on pool 3 — the production deadlock proof; the trap still removed the container.
+- G6 `xp-live-db-guard` (3 passed, cheap guard): TRUNCATE aborts before any statement unless DATABASE_URL is marked loopback with an `xp_live_` name and `XP_LIVE_DB=1`.
 
 - [ ] Task: P3.4 Independent security and correctness review of P3
   - Test-first note: no Red phase. Review the P3 diff after the authority tests pass.
