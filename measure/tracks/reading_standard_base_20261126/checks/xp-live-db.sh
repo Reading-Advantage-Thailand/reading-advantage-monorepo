@@ -127,7 +127,9 @@ echo "xp_live_db_migrated=1"
 # Wall clock: a hang must never exceed 10 minutes. `timeout` returns 124
 # on breach so the failure is explicit, and the EXIT trap still removes
 # the container.
-if ! timeout 600 env DATABASE_URL="$DB_URL" XP_LIVE_STRICT=1 CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="xp-live" --detectOpenHandles --testTimeout=60000; then
+# Optional first arg scopes the Jest run (default: every xp-live suite).
+PATTERN="${1:-xp-live}"
+if ! timeout 600 env DATABASE_URL="$DB_URL" XP_LIVE_STRICT=1 CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="$PATTERN" --detectOpenHandles --testTimeout=60000; then
   rc=$?
   if [ "$rc" -eq 124 ]; then
     echo "xp_live_db_tests=timeout"
