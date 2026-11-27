@@ -71,7 +71,7 @@ const demoArticle = {
 describe("demo media adapter", () => {
   it("maps a manifest timepoint to the local demo path", () => {
     expect(resolveDemoMediaUrl("demo-lesson.mp3")).toBe(
-      "/demo-lesson/demo-lesson.mp3",
+      "/demo-lesson/demo-lesson-1.mp3",
     );
   });
 
@@ -87,7 +87,7 @@ describe("demo media adapter", () => {
     );
     const source = container.querySelector("source");
     expect(source).not.toBeNull();
-    expect(source?.getAttribute("src")).toContain("/demo-lesson/demo-lesson.mp3");
+    expect(source?.getAttribute("src")).toContain("/demo-lesson/demo-lesson-1.mp3");
   });
 
   it("renders the demo cover with the image description as alt text", () => {
