@@ -75,13 +75,13 @@ async function performXpAward({
 }): Promise<XpAwardResult> {
   const userConditions = [eq(users.id, userId)];
 
-  const runAward = async <T>(
-    work: (tx: typeof db) => Promise<T>,
-  ): Promise<T> => {
+  const runAward = async (
+    work: (tx: typeof db) => Promise<XpAwardResult>,
+  ): Promise<XpAwardResult> => {
     if (typeof db.transaction === "function") {
-      const transaction = db.transaction as (
-        fn: (tx: typeof db) => Promise<T>,
-      ) => Promise<T>;
+      const transaction = db.transaction as unknown as (
+        fn: (tx: typeof db) => Promise<XpAwardResult>,
+      ) => Promise<XpAwardResult>;
       return transaction(work);
     }
     if (env.NODE_ENV === "production") {
