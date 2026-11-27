@@ -222,6 +222,8 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 - Late finding RB4-F3: tech-debt (non-award story handlers still read the raw chapter number)
 - Late finding RB4-F4: tech-debt (the RPG enemy pattern accepts any 32-character lowercase slug; the closed list has four)
 - Late finding RB4-F5: tech-debt (runWrite has no production guard)
+- Late finding RB5-F2: tech-debt (getUserActivityData matches ledger rows against all activities in O(n x m): use a Map)
+- Late finding RB5-F3: tech-debt (zero-XP activity types such as CHAPTER_READ have no write limit and an unbounded details object)
 
 Red/Green grouping: Red inventories the trust surface from `surface.tsv` and writes one authority test per family. Green derives XP on the server. An independent reviewer checks the diff.
 
@@ -301,6 +303,10 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 - G4 `xp-no-transaction-guard` (2 failed): `completeLegacyGame` returns 200 without a transaction method instead of failing closed; `awardXpOnce` accepts a supplied plain tx outside test mode instead of throwing.
 - G5 `xp-live-concurrent-award` (2-lane pair 1 passed 1 failed; 8-lane same-user 2 failed by 10 s watchdog): the 8-lane variant hangs on pool 3 — the production deadlock proof; the trap still removed the container.
 - G6 `xp-live-db-guard` (3 passed, cheap guard): TRUNCATE aborts before any statement unless DATABASE_URL is marked loopback with an `xp_live_` name and `XP_LIVE_DB=1`.
+
+- [~] Task: R3.9 Red tests for the fifth-round findings (classes H1 and H2)
+
+- [~] Task: R3.10 Green fixes for the fifth-round findings (classes H1 and H2)
 
 - [ ] Task: P3.4 Independent security and correctness review of P3
   - Test-first note: no Red phase. Review the P3 diff after the authority tests pass.
