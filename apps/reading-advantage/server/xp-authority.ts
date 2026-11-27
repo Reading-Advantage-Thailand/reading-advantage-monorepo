@@ -68,18 +68,32 @@ async function performXpAward({
   activityType,
   targetId,
   xpEarned,
+  tx,
 }: {
   req: ExtendedNextRequest;
   userId: string;
   activityType: string;
   targetId: string;
   xpEarned: number;
+  tx?: typeof db;
 }): Promise<XpAwardResult> {
   const userConditions = [eq(users.id, userId)];
 
   const runAward = async (
     work: (tx: typeof db) => Promise<XpAwardResult>,
   ): Promise<XpAwardResult> => {
+    if (tx) {
+      if (isPlainMockDb() && tx === db) {
+        const key = `${userId}|${activityType}|${targetId}`;
+        if (mockAwardedKeys.has(key)) {
+          return { duplicate: true, xpEarned: 0, userXp: req.session?.user.xp ?? null };
+        }
+        const result = await work(tx);
+        if (!result.duplicate) mockAwardedKeys.add(key);
+        return result;
+      }
+      return work(tx);
+    }
     if (typeof db.transaction === "function") {
       return (db.transaction as unknown as (
         fn: (tx: typeof db) => Promise<XpAwardResult>,
@@ -117,6 +131,20 @@ async function performXpAward({
       const [current] = await lockedQuery.limit(1);
       const currentXp = current?.xp ?? (isPlainMockDb() ? (req.session?.user.xp ?? 0) : null);
       if (currentXp === null) throw new Error("XP award target user not found");
+      if (!isPlainMockDb()) {
+        const [existing] = await tx
+          .select({ activityId: xpLogs.activityId, activityType: xpLogs.activityType })
+          .from(xpLogs)
+          .where(and(
+            eq(xpLogs.userId, userId),
+            eq(xpLogs.activityId, targetId),
+            eq(xpLogs.activityType, activityType),
+          ))
+          .limit(1);
+        if (existing) {
+          return { duplicate: true, xpEarned: 0, userXp: currentXp };
+        }
+      }
       await tx.insert(xpLogs).values({
         userId,
         xpEarned,
@@ -138,6 +166,7 @@ async function performXpAward({
       return { duplicate: false, xpEarned, userXp };
     });
   } catch (error) {
+    if (tx) throw error;
     if (!isUniqueViolation(error)) throw error;
     const [user] = await db
       .select({ xp: users.xp })
@@ -163,16 +192,18 @@ export async function awardXpOnce({
   activityType,
   targetId,
   xpEarned,
+  tx,
 }: {
   req: ExtendedNextRequest;
   userId: string;
   activityType: string;
   targetId: string;
   xpEarned: number;
+  tx?: typeof db;
 }): Promise<XpAwardResult> {
   if (xpEarned <= 0) return { duplicate: false, xpEarned: 0, userXp: null };
   return withAwardLock(userId, () =>
-    performXpAward({ req, userId, activityType, targetId, xpEarned }),
+    performXpAward({ req, userId, activityType, targetId, xpEarned, tx }),
   );
 }
 

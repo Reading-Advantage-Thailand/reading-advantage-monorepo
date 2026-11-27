@@ -6,6 +6,7 @@ import {
   gameCompletionResultSchema,
 } from "@reading-advantage/domain/games";
 import { NextResponse } from "next/server";
+
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
 import {
   awardXpOnce,
@@ -20,6 +21,34 @@ import {
  */
 function legacyRankingDifficulty(difficulty: string): string {
   return difficulty === "medium" ? "normal" : difficulty;
+}
+
+const ENEMY_ID_RE = /^[a-z0-9][a-z0-9-]{0,31}$/;
+
+/**
+ * Resolves the validated ranking bucket for one game completion.
+ * @param activityType Server activity type for the game.
+ * @param input Validated completion evidence.
+ * @returns A validated enemy id or the canonical difficulty bucket.
+ */
+function rankingBucket(
+  activityType: string,
+  input: {
+    difficulty: string;
+    metadata?: Record<string, unknown> | undefined;
+  },
+): string {
+  if (activityType === "RPG_BATTLE") {
+    const enemyId = input.metadata?.enemyId;
+    if (
+      typeof enemyId === "string" &&
+      ENEMY_ID_RE.test(enemyId) &&
+      !Object.prototype.hasOwnProperty.call(Object.prototype, enemyId)
+    ) {
+      return enemyId;
+    }
+  }
+  return legacyRankingDifficulty(input.difficulty);
 }
 
 /**
@@ -60,10 +89,20 @@ export async function completeLegacyGame(
   const activityId = `game:${input.gameType}:${input.idempotencyKey}`;
   const xpEarned = calculateGameXP(input);
 
+  const runWrite = async <T>(work: (tx: typeof db) => Promise<T>): Promise<T> => {
+    if (typeof db.transaction === "function") {
+      return (db.transaction as unknown as (
+        fn: (tx: typeof db) => Promise<T>,
+      ) => Promise<T>)(work);
+    }
+    return work(db);
+  };
+
   try {
-    await db
-      .insert(userActivity)
-      .values({
+    const award = await runWrite(async (tx) => {
+      await tx
+        .insert(userActivity)
+        .values({
         userId,
         activityType,
         targetId: activityId,
@@ -85,48 +124,47 @@ export async function completeLegacyGame(
           gameSession: activityId,
         },
       })
-      .onConflictDoNothing({
-        target: [
-          userActivity.userId,
-          userActivity.activityType,
-          userActivity.targetId,
-        ],
-      })
-      .returning({ id: userActivity.id });
-
-    const award = await awardXpOnce({
-      req,
-      userId,
-      activityType,
-      targetId: activityId,
-      xpEarned,
-    });
-    if (!award.duplicate && xpEarned > 0) {
-      const enemyId = input.metadata?.enemyId;
-      const rankingDifficulty =
-        activityType === "RPG_BATTLE" && typeof enemyId === "string" && enemyId
-          ? enemyId
-          : legacyRankingDifficulty(input.difficulty);
-      await db
-        .insert(gameRankings)
-        .values({
-          userId,
-          gameType: activityType,
-          difficulty: rankingDifficulty,
-          totalXp: xpEarned,
-        })
-        .onConflictDoUpdate({
+        .onConflictDoNothing({
           target: [
-            gameRankings.userId,
-            gameRankings.gameType,
-            gameRankings.difficulty,
+            userActivity.userId,
+            userActivity.activityType,
+            userActivity.targetId,
           ],
-          set: {
-            totalXp: sql`${gameRankings.totalXp} + ${xpEarned}`,
-            updatedAt: new Date(),
-          },
-        });
-    }
+        })
+        .returning({ id: userActivity.id });
+
+      const gameAward = await awardXpOnce({
+        req,
+        userId,
+        activityType,
+        targetId: activityId,
+        xpEarned,
+        tx,
+      });
+      if (!gameAward.duplicate && xpEarned > 0) {
+        const rankingDifficulty = rankingBucket(activityType, input);
+        await tx
+          .insert(gameRankings)
+          .values({
+            userId,
+            gameType: activityType,
+            difficulty: rankingDifficulty,
+            totalXp: xpEarned,
+          })
+          .onConflictDoUpdate({
+            target: [
+              gameRankings.userId,
+              gameRankings.gameType,
+              gameRankings.difficulty,
+            ],
+            set: {
+              totalXp: sql`${gameRankings.totalXp} + ${xpEarned}`,
+              updatedAt: new Date(),
+            },
+          });
+      }
+      return gameAward;
+    });
 
     return NextResponse.json(
       gameCompletionResultSchema.parse({
