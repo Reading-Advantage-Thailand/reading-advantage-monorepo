@@ -28,6 +28,7 @@ import {
   multipleChoiceQuestions,
   shortAnswerQuestions,
   stories,
+  storyRecords,
   userActivity,
   userSentenceRecords,
   userWordRecords,
@@ -78,6 +79,7 @@ const DEFS: TableDef[] = [
   def(longAnswerQuestions, "long_answer_questions", [], ["id", "articleId"]),
   def(userWordRecords, "user_word_records", [], ["id"]),
   def(userSentenceRecords, "user_sentence_records", [], ["id"]),
+  def(storyRecords, "story_records", [["userId", "storyId"]], ["id", "storyId"], true),
   def(gameRankings, "game_rankings", [["userId", "gameType", "difficulty"]], [], true),
 ];
 
