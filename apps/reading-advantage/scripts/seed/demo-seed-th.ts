@@ -369,16 +369,29 @@ const SCENES: Record<string, string[]> = {
 };
 
 /**
- * Returns fourteen Thai sentences aligned with the English scene sentences.
+ * Returns Thai sentences aligned with the English scene sentences.
  * @param genre The seeded genre.
  * @param articleNumber The one-based article number.
+ * @param includeIntroduction Whether to include the translated article-number sentence.
  * @returns The Thai translation array.
  */
-export function thaiPassage(genre: string, articleNumber: number): string[] {
+export function thaiPassage(
+  genre: string,
+  articleNumber: number,
+  includeIntroduction = false,
+): string[] {
   const key = genre === "Art" ? "Art" : genre;
   const scene = SCENES[key] ?? SCENES.Fiction;
   const n = thaiNumber(articleNumber);
-  return [scene[0].replace("ร้านหนังสือ", `ร้านหนังสือที่ ${n}`), ...scene.slice(1)];
+  const sentences = [
+    scene[0].replace("ร้านหนังสือ", `ร้านหนังสือที่ ${n}`),
+    ...scene.slice(1),
+  ];
+  if (!includeIntroduction) {
+    return sentences;
+  }
+  const introduction = `นี่คือบทความอ่านที่ ${n} ซึ่งเริ่มต้นด้วยการอ่านเรื่อง${thaiTopic(genre)}อย่างตั้งใจสำหรับทุกคนในชั้นเรียน`;
+  return [introduction, ...sentences];
 }
 
 /** Builds a distinct, topic-specific Thai summary for one article. */

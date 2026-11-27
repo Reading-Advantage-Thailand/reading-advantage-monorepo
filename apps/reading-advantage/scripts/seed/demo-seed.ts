@@ -754,6 +754,291 @@ const EN_SCENES = {
   ],
 };
 
+// Every question and option comes from its own scene. The five MCQ rows use
+// one correct phrase and three other phrases from the same passage.
+const SCENE_QUESTIONS = {
+  Fiction: {
+    mcq: [
+      ["Which place opens at the start?", "A small bookshop", "The lower shelf", "A warm lamp", "A hill village"],
+      ["What does the girl pick up?", "An old novel", "A folded page", "A paper envelope", "A promise"],
+      ["What does the letter tell of?", "A promise forgotten long ago", "A name", "A lamp", "A hill"],
+      ["Who reads the passage to the class?", "The literature teacher", "The hero", "The girl", "Each student"],
+      ["What happens when the story ends?", "The hero returns home", "The shop turns off its light", "The girl sits under a lamp", "The class writes a description"],
+    ],
+    sa: [
+      ["Name the object that carries the forgotten promise in this fiction scene.", "A letter with no name on the envelope."],
+      ["What do students write after the fiction discussion?", "A short description of their own."],
+    ],
+    la: "Explain how the bookshop, the letter, and the class discussion shape this fiction scene.",
+  },
+  "Non-Fiction": {
+    mcq: [
+      ["Where does the exhibit open?", "The museum", "The storage room", "The lowlands", "A special cabinet"],
+      ["What does the researcher read?", "Real documents", "Old photographs", "Weather tables", "Primary sources"],
+      ["What do the old photographs show?", "A market and an early train", "Young visitors", "The harvest numbers", "A special cabinet"],
+      ["What does the teacher ask students to separate?", "Fact from opinion", "Weather from harvest", "Documents from photographs", "The writer from the elder"],
+      ["What closes the non-fiction article?", "A summary drawn from the evidence", "A question about society", "An elder's memory", "A return visit"],
+    ],
+    sa: [
+      ["What do students check in this non-fiction passage?", "The source of each sentence they read."],
+      ["Where does the non-fiction article say farmers work?", "In the lowlands."],
+    ],
+    la: "Explain how documents, photographs, weather tables, and memories support this non-fiction article.",
+  },
+  Fantasy: {
+    mcq: [
+      ["What appears in the forest at dawn?", "A great stone gate", "A glass bridge", "A silver branch", "A magic mirror"],
+      ["What does the girl carry below ground?", "A torch", "A map", "A mirror", "A door"],
+      ["What crosses the river that flows backwards?", "A glass bridge", "A stone gate", "A dragon's shadow", "A silver branch"],
+      ["Who gives the girl a magic mirror?", "An old man with a magic mirror", "A parrot", "A dragon", "The teacher"],
+      ["Where does the fantasy tale end?", "A second bridge of glass", "The last door", "The cave", "The imaginary kingdom"],
+    ],
+    sa: [
+      ["What does the parrot speak in this fantasy scene?", "An ancient language from a silver branch."],
+      ["What must the girl choose in the fantasy hall?", "Which door to open first."],
+    ],
+    la: "Explain how the stone gate, glass bridge, mirror, and doors shape this fantasy quest.",
+  },
+  "Science Fiction": {
+    mcq: [
+      ["What rests above the blue planet?", "A spacecraft", "A survey robot", "A solar panel", "A laboratory"],
+      ["What does the scientist read data from?", "A small survey robot", "A screen", "A solar panel", "A laboratory test"],
+      ["How much fuel remains for the journey home?", "Two days", "One day", "Three days", "Four days"],
+      ["What does the engineer offer to repair?", "The solar panel", "The survey robot", "The screen", "The spacecraft"],
+      ["What does the crew send back to Earth?", "A message", "A laboratory test", "A simulation", "A new signal"],
+    ],
+    sa: [
+      ["What does the laboratory test give in this science-fiction scene?", "An unexpected result."],
+      ["What does the teacher explain about the route?", "How gravity shapes the route."],
+    ],
+    la: "Explain why the fuel, solar panel, gravity, and new signal affect the crew's decision.",
+  },
+  Mystery: {
+    mcq: [
+      ["Where does the bus stop?", "An old house", "A wet garden path", "A mailbox", "A clock"],
+      ["What does the mailbox hold?", "An envelope with no sender's name", "A photograph", "A key", "A clock"],
+      ["What do the police examine?", "Footprints on the wet garden path", "The mailbox", "The sitting room clock", "The garden photograph"],
+      ["Where is the key found?", "Under a tile", "Beside the old house", "Inside the envelope", "On the garden path"],
+      ["What stops at three?", "The clock in the sitting room", "The bus", "The rain", "The mailbox"],
+    ],
+    sa: [
+      ["What do students use to order events in this mystery?", "The evidence."],
+      ["What happens to the owner of the house?", "The owner vanishes during the night."],
+    ],
+    la: "Explain how the envelope, photograph, footprints, clock, and key solve this mystery.",
+  },
+  Adventure: {
+    mcq: [
+      ["Where does the boat leave?", "The harbor", "The island", "The cave", "The cliff"],
+      ["What does the crew prepare on deck?", "Rope and a compass", "Water and bread", "A camera", "An old map"],
+      ["What rises out of the mist?", "An island missing from the map", "A waterfall", "A cave", "A safer route"],
+      ["What hides the cave?", "A waterfall", "A cliff", "A forest", "A photograph"],
+      ["What do the explorers share before moving on?", "Water and bread", "Rope and a compass", "A travel journal", "A new story"],
+    ],
+    sa: [
+      ["What does the guide point to in this adventure?", "A safer route around the cliff."],
+      ["What do the learners compare in the adventure lesson?", "The old map with the route actually walked."],
+    ],
+    la: "Explain how the map, compass, waterfall, cliff, and shared supplies affect this adventure.",
+  },
+  Biography: {
+    mcq: [
+      ["Where was she born?", "A small village beside a river", "The city", "The classroom", "The library table"],
+      ["What did her parents send her to?", "School early each morning", "The city", "The long journey", "Her birthplace"],
+      ["What did she love?", "Reading books and asking careful questions", "Taking photographs", "Writing letters", "Teaching children"],
+      ["Where did she decide to study further?", "The city", "The village", "The schoolyard", "The library"],
+      ["Where did she return to teach children?", "Her birthplace", "The city", "The classroom wall", "The library table"],
+    ],
+    sa: [
+      ["What does the classroom display in this biography?", "A picture of one teacher on the wall."],
+      ["What do students write in the biography lesson?", "Letters to the teacher who inspired them."],
+    ],
+    la: "Explain how reading, questions, study, travel, and teaching shape the teacher's life.",
+  },
+  History: {
+    mcq: [
+      ["What stood behind walls on four sides?", "An ancient city", "A distant town", "An army", "A museum"],
+      ["Where was the coin unearthed?", "Near the southern gate", "In the old market", "On the city wall", "Beside the treaty"],
+      ["What does the inscription describe?", "Trade with distant towns", "An army in the wet season", "A treaty on bark paper", "A repaired wall"],
+      ["What did the old market sell?", "Spices and silk", "A coin", "A treaty", "An inscription"],
+      ["What is displayed in the city museum?", "The ancient coin", "The city wall", "The old market", "The treaty"],
+    ],
+    sa: [
+      ["What holds the treaty in this history passage?", "Paper made from local bark."],
+      ["What do students compare in the history lesson?", "The old city with their own town."],
+    ],
+    la: "Explain how the walls, coin, inscription, market, army, and treaty show change in the ancient city.",
+  },
+  Romance: {
+    mcq: [
+      ["Where does the cafe open?", "A small cafe", "The roof", "The window", "The street"],
+      ["What does the young man order?", "Coffee", "An umbrella", "A book", "A conversation"],
+      ["What does the young woman carry?", "A wet umbrella", "A book", "Coffee", "A promise"],
+      ["What do they begin to talk about?", "Their favorite books", "The rain", "The street", "The cafe door"],
+      ["What does he give her when the rain stops?", "The same umbrella", "A book", "Coffee", "A conversation"],
+    ],
+    sa: [
+      ["What makes the cafe room feel calm in this romance?", "Rain on the roof."],
+      ["What does the romance say begins with listening?", "The affection in the story."],
+    ],
+    la: "Explain how the cafe, books, rain, street, and shared umbrella develop this romance.",
+  },
+  Thriller: {
+    mcq: [
+      ["What rings in the dark room at midnight?", "A telephone", "A car radio", "A siren", "The hallway light"],
+      ["What does the voice tell him to do?", "Leave at once", "Drive to the station", "Take his coat", "Stop the car"],
+      ["What happens to the hallway light?", "It flickers and goes out", "It brightens", "It stays on", "It moves beside the car"],
+      ["Where does he decide to drive?", "The police station", "The main road", "The dark room", "The lane"],
+      ["What reports that the main road is closed?", "The radio", "The telephone", "The siren", "The car keys"],
+    ],
+    sa: [
+      ["Who stands beside his car in this thriller?", "A still figure."],
+      ["What does the teacher ask the class to find?", "The tense moment."],
+    ],
+    la: "Explain how the call, hallway light, figure, closed road, and police station build tension.",
+  },
+  Horror: {
+    mcq: [
+      ["Where does the old house stand?", "In a garden left untended", "Under the roof", "Beside the stairs", "In the morning light"],
+      ["What passes through the window?", "Cold wind", "A whisper", "A portrait", "A flower"],
+      ["What rises from the room beneath the roof?", "A whisper", "A cold wind", "A portrait", "A boy"],
+      ["What does the boy carry upstairs?", "A torch", "A portrait", "A flower", "A door"],
+      ["What opens without anyone touching it?", "The attic door", "The window", "The floor boards", "The garden gate"],
+    ],
+    sa: [
+      ["What does the portrait do in this horror scene?", "It turns away each time the light returns."],
+      ["What do students explain in the horror lesson?", "Which moments create fear."],
+    ],
+    la: "Explain how the wind, floor boards, portrait, whisper, torch, and attic door create fear.",
+  },
+  Drama: {
+    mcq: [
+      ["What is lit before the performance?", "A small stage", "A sitting room", "A curtain", "A costume"],
+      ["What does the director explain?", "The mood of the opening scene", "The dialogue", "The music", "The applause"],
+      ["What must the main character choose?", "Between truth and calm", "Between costumes and music", "Between the stage and the audience", "Between the director and the crew"],
+      ["What tells the audience what is about to happen?", "Soft music", "The curtain", "The costumes", "The stage lights"],
+      ["What closes the performance?", "The curtain closes", "The stage lights go out", "The director thanks the crew", "The actors stop speaking"],
+    ],
+    sa: [
+      ["What do the actors do before the curtain closes?", "They stop speaking and look at one another."],
+      ["What do students write in the drama lesson?", "Their own scene from the same characters."],
+    ],
+    la: "Explain how the stage, costumes, music, dialogue, and final choice show the characters' feelings.",
+  },
+  Comedy: {
+    mcq: [
+      ["What does the man try to teach his dog?", "To sing", "To bark", "To laugh", "To read"],
+      ["What does the dog do instead?", "Barks instead of following the rhythm", "Sings on the beat", "Reads the joke", "Leaves the garden"],
+      ["What does the neighbor do?", "Opens a window and starts to laugh", "Reads the joke", "Trains the dog", "Eats snacks"],
+      ["Who reads the joke aloud?", "His sister", "The dog", "The neighbor", "The teacher"],
+      ["Where does the family eat snacks?", "A warm kitchen", "The garden", "The table", "The window"],
+    ],
+    sa: [
+      ["What does the teacher ask the class to find in this comedy?", "The comic moment."],
+      ["What do students write in the comedy lesson?", "A three-line story of their own."],
+    ],
+    la: "Explain how the dog, joke, sister, neighbor, and family create the comedy.",
+  },
+  Travel: {
+    mcq: [
+      ["What leaves the platform?", "The train", "A passenger", "A route map", "A stall"],
+      ["What does the passenger take from a bag?", "A route map", "A bottle", "Fruit", "Small gifts"],
+      ["What passes the window?", "Green fields and a winding river", "A red earth path", "A large tree", "A stall"],
+      ["Where does the traveler rest?", "Under a large tree", "Beside the river", "On the train", "At the market stall"],
+      ["What does the villager point toward?", "A waterfall", "A return train", "A route map", "A red earth path"],
+    ],
+    sa: [
+      ["What do learners compare in this travel lesson?", "The map with the path actually walked."],
+      ["What does the passenger tell a friend?", "About the day's discoveries."],
+    ],
+    la: "Explain how the train, map, fields, river, tree, and waterfall shape the traveler's day.",
+  },
+  Health: {
+    mcq: [
+      ["What is placed beside the bed?", "An exercise chart", "A drink of water", "A plate", "A garden"],
+      ["Who explains why sleep matters?", "A doctor", "The teacher", "The family", "A friend"],
+      ["What does the teacher show the class?", "How to breathe slowly", "How to eat dinner", "How to use a chart", "How to turn off the light"],
+      ["What is arranged on a plate?", "Fresh vegetables and fruit", "A walk", "A doctor's advice", "Warm tea"],
+      ["What does the doctor advise when a person feels tired?", "Rest", "Exercise", "Dinner", "A walk"],
+    ],
+    sa: [
+      ["What makes the body feel lighter in this health scene?", "A walk around the garden."],
+      ["What do students write in the health lesson?", "Advice for a friend of their own."],
+    ],
+    la: "Explain how water, sleep, breathing, food, exercise, and rest support daily health.",
+  },
+  Technology: {
+    mcq: [
+      ["What is on the laboratory table?", "Cables and circuit boards", "A magnifier", "A green light", "A notebook"],
+      ["What does the engineer wear?", "A magnifier", "A cable", "A program", "A sensor"],
+      ["What does the temperature sensor send?", "Readings into a table", "Text", "An error", "A small robot"],
+      ["Where does the error appear?", "On the third line of the code", "In the table", "On the circuit board", "In the notebook"],
+      ["What appears when the test passes?", "A green light", "An error", "A temperature reading", "A marked route"],
+    ],
+    sa: [
+      ["How does the team find the fault in this technology scene?", "They discuss it politely until they find it."],
+      ["What do students write in the technology lesson?", "The steps of a program of their own."],
+    ],
+    la: "Explain how cables, sensors, code, discussion, and testing solve the technology problem.",
+  },
+  Sports: {
+    mcq: [
+      ["What does the coach blow?", "A whistle", "The ball", "A hand", "A cheer"],
+      ["What is passed between teammates?", "The ball", "A whistle", "Water", "A cheer"],
+      ["What does the crowd do when the home team scores?", "Stands and cheers", "Stops the game", "Drinks water", "Shakes hands"],
+      ["What does the referee raise?", "A hand", "A whistle", "The ball", "A score"],
+      ["What do the athletes do after the match?", "Shake hands and leave the field smiling", "Stretch in a line", "Return for the second half", "Stand and cheer"],
+    ],
+    sa: [
+      ["What do students explain in this sports lesson?", "The scoring system in their own words."],
+      ["What does the coach do before the team returns?", "Encourages the team."],
+    ],
+    la: "Explain how the whistle, ball, referee, crowd, water, and coach support the sports team.",
+  },
+  Artwork: {
+    mcq: [
+      ["What enters the top-floor room?", "Light through a wide window", "A pale green mark", "A flower in a vase", "A small name"],
+      ["What does the painter place on a wooden stand?", "A blank canvas", "A brush", "Watercolour drops", "A flower"],
+      ["What does the brush leave on the canvas?", "A pale green mark", "A shadow", "A warm tone", "A small name"],
+      ["Why does the artist step back?", "To see the whole picture", "To mix colours", "To clean the brush", "To sign the canvas"],
+      ["What does the friend point to?", "A part that looks unfinished", "The lower corner", "A jar of clean water", "The evening tones"],
+    ],
+    sa: [
+      ["What falls across the table in this artwork?", "The shadow of a flower in a vase."],
+      ["What do students choose in the artwork lesson?", "Their own colours."],
+    ],
+    la: "Explain how light, canvas, colour, brush, shadow, and the friend's comment shape the artwork.",
+  },
+  Music: {
+    mcq: [
+      ["Where does the small band rehearse?", "A room with padded walls", "An old microphone", "The second part", "The corner"],
+      ["What rings through the old microphone?", "An acoustic guitar", "A song", "A drum", "A voice"],
+      ["What does the drummer count?", "The beat", "The lyrics", "The cables", "The Friday rehearsal"],
+      ["What happens when one player misses the beat?", "The players stop and begin again", "The song grows faster", "The voices join", "The microphone closes"],
+      ["What do students clap?", "The rhythm the teacher counts aloud", "The lyrics", "The guitar stand", "The padded walls"],
+    ],
+    sa: [
+      ["What does music teach the players in this scene?", "To listen and wait for other players."],
+      ["When does the band agree to practise again?", "On Friday."],
+    ],
+    la: "Explain how breath, guitar, drums, rhythm, lyrics, and listening support the band.",
+  },
+  Poetry: {
+    mcq: [
+      ["Where does the notebook rest?", "On the table by the window", "On the roof", "In the fourth line", "Beside the river"],
+      ["What becomes the rhythm of the poem?", "Rain on the roof", "A small boat", "Short words", "A friend"],
+      ["What does the poem tell of?", "A river passing through a village", "A notebook", "A pencil", "A window"],
+      ["What appears in the fourth line?", "An image of a small boat", "A crossed word", "A finished page", "A friend"],
+      ["What do students write?", "A four-line poem of their own", "A short story", "A map", "A description"],
+    ],
+    sa: [
+      ["How are short words chosen in this poetry scene?", "Carefully one at a time."],
+      ["What does the teacher ask students to underline?", "The words they like."],
+    ],
+    la: "Explain how the notebook, rain, river, boat, short words, and pencil shape the poem.",
+  },
+};
+
 
   // @ts-ignore the Red contract evals this body as plain JavaScript.
   // @ts-ignore
@@ -763,7 +1048,7 @@ const EN_SCENES = {
     // @ts-ignore
     const sc = EN_SCENES[key] ?? EN_SCENES.Fiction;
     const tp = genre === "Art" ? "Artwork" : genre;
-    return [`This is reading article number ${n} and it begins here with a careful look at ${tp} for every learner in the class today and tomorrow morning after the teacher has finished the opening explanation for everyone. ${sc[0]}`, ...sc.slice(1)];
+    return [`This is reading article number ${n} and it begins here with a careful look at ${tp} for every learner in the class today and tomorrow morning after the teacher has finished the opening explanation for everyone.`, sc[0], ...sc.slice(1)];
   };
   const articleList = await db
     .select()
@@ -814,7 +1099,7 @@ const EN_SCENES = {
         imageDescription: `A learner reading a ${lower} story beside a window.`,
         translatedPassage: {
           en: sentences,
-          th: thaiPassage(rawGenre, number),
+          th: thaiPassage(rawGenre, number, true),
         },
         translatedSummary: { th: thaiSummary(rawGenre, number) },
         words: wordRows,
@@ -833,65 +1118,36 @@ const EN_SCENES = {
       .delete(longAnswerQuestions)
       .where(eq(longAnswerQuestions.articleId, article.id));
 
-    await db.insert(multipleChoiceQuestions).values([
-      {
-        articleId: article.id,
-        question: `What topic does this ${lower} passage explore?`,
-        options: [
-          topic,
-          ...["Cooking", "Gardening", "Astronomy", "Knitting", "Baking", "Painting", "Sailing"]
-            .filter((candidate) => candidate.toLowerCase() !== topic.toLowerCase())
-            .slice(0, 3),
-        ],
-        correctAnswer: 0,
-        answer: topic,
-      },
-      {
-        articleId: article.id,
-        question: `Where does the ${lower} scene take the reader first?`,
-        options: ["A quiet road", "A busy market", "A school hall", "A train"],
-        correctAnswer: 0,
-        answer: "A quiet road",
-      },
-      {
-        articleId: article.id,
-        question: `Who reads the ${lower} passage aloud in class?`,
-        options: ["The teacher", "A farmer", "A doctor", "A driver"],
-        correctAnswer: 0,
-        answer: "The teacher",
-      },
-      {
-        articleId: article.id,
-        question: `What does each learner mark in the ${lower} lesson?`,
-        options: ["One sentence", "A map", "A picture", "A song"],
-        correctAnswer: 0,
-        answer: "One sentence",
-      },
-      {
-        articleId: article.id,
-        question: `How does this ${lower} passage end?`,
-        options: ["With an invitation to reread", "With a quiet song", "With a test", "With a map"],
-        correctAnswer: 0,
-        answer: "With an invitation to reread",
-      },
-    ]);
+    // @ts-ignore the Red contract evals this body as plain JavaScript.
+    const sceneQuestions = SCENE_QUESTIONS[topic] ?? SCENE_QUESTIONS.Fiction;
+    await db.insert(multipleChoiceQuestions).values(
+      sceneQuestions.mcq.map((item, questionIndex) => {
+        const options = [item[1], item[2], item[3], item[4]];
+        const correctAnswer = (questionIndex + number - 1) % options.length;
+        return {
+          articleId: article.id,
+          question: `${lower}: ${item[0]}`,
+          options: options.map(
+            (_option, optionIndex) =>
+              options[(optionIndex - correctAnswer + options.length) % options.length],
+          ),
+          correctAnswer,
+          answer: item[1],
+        };
+      }),
+    );
 
-    await db.insert(shortAnswerQuestions).values([
-      {
+    await db.insert(shortAnswerQuestions).values(
+      sceneQuestions.sa.map((item) => ({
         articleId: article.id,
-        question: `Name one ${lower} detail from the passage about the road.`,
-        answer: "The road is quiet",
-      },
-      {
-        articleId: article.id,
-        question: `What do students do after the ${lower} discussion?`,
-        answer: "They write a short response",
-      },
-    ]);
+        question: `${lower}: ${item[0]}`,
+        answer: item[1],
+      })),
+    );
 
     await db.insert(longAnswerQuestions).values({
       articleId: article.id,
-      question: `Explain the ${lower} topic of this passage in your own words.`,
+      question: `${lower}: ${sceneQuestions.la}`,
     });
   }
 
