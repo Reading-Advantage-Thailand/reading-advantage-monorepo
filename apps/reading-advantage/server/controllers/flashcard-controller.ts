@@ -11,8 +11,8 @@ import { splitTextIntoSentences } from "@/lib/utils";
 import { generateTranslatedPassageFromSentences } from "@/server/utils/generators/translation-generator";
 import { ActivityType } from "@/lib/enums";
 import {
-  flashcardCompletionSchema,
   recordFlashcardAward,
+  sentenceCompletionSchema,
   verifyFlashcardTargets,
 } from "@/server/flashcard-completion";
 import { consumeXpRateLimit, invalidXpEvidence } from "@/server/xp-authority";
@@ -933,7 +933,7 @@ export async function saveClozeTestResults(req: ExtendedNextRequest) {
     if (!userId) {
       return NextResponse.json({ error: "Unauthorized", xpEarned: 0 }, { status: 401 });
     }
-    const parsed = flashcardCompletionSchema.safeParse(await req.json());
+    const parsed = sentenceCompletionSchema.safeParse(await req.json());
     if (!parsed.success) return invalidXpEvidence("Flashcard results are invalid");
     if (!(await verifyFlashcardTargets(userId, parsed.data.results))) {
       return invalidXpEvidence("Flashcard target does not belong to this user");
@@ -1331,7 +1331,7 @@ export async function saveSentenceOrderingResults(req: ExtendedNextRequest) {
     if (!userId) {
       return NextResponse.json({ error: "Unauthorized", xpEarned: 0 }, { status: 401 });
     }
-    const parsed = flashcardCompletionSchema.safeParse(await req.json());
+    const parsed = sentenceCompletionSchema.safeParse(await req.json());
     if (!parsed.success) return invalidXpEvidence("Flashcard results are invalid");
     if (!(await verifyFlashcardTargets(userId, parsed.data.results))) {
       return invalidXpEvidence("Flashcard target does not belong to this user");
@@ -1365,7 +1365,7 @@ export async function saveWordOrderingResults(req: ExtendedNextRequest) {
     if (!userId) {
       return NextResponse.json({ error: "Unauthorized", xpEarned: 0 }, { status: 401 });
     }
-    const parsed = flashcardCompletionSchema.safeParse(await req.json());
+    const parsed = sentenceCompletionSchema.safeParse(await req.json());
     if (!parsed.success) return invalidXpEvidence("Flashcard results are invalid");
     if (!(await verifyFlashcardTargets(userId, parsed.data.results))) {
       return invalidXpEvidence("Flashcard target does not belong to this user");

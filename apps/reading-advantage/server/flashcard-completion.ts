@@ -24,6 +24,9 @@ const flashcardResultSchema = z
     { message: "Exactly one sentenceId or wordId is required" },
   );
 
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 /** Strict raw-evidence contract for flashcard completion savers. */
 export const flashcardCompletionSchema = z
   .object({
@@ -42,6 +45,23 @@ export const flashcardCompletionSchema = z
       });
     }
   });
+
+/**
+ * Validates the sentence-family contract of the three retained sentence savers.
+ */
+export const sentenceCompletionSchema = flashcardCompletionSchema.superRefine(
+  (input, context) => {
+    input.results.forEach((result, index) => {
+      if (!result.sentenceId || !UUID_RE.test(result.sentenceId)) {
+        context.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "A sentence UUID is required for this saver",
+          path: ["results", index, "sentenceId"],
+        });
+      }
+    });
+  },
+);
 
 /**
  * Verifies that every flashcard target belongs to the signed-in user.
