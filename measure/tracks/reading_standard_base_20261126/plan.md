@@ -213,6 +213,11 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 
 ## Phase P3: Server-owned XP
 
+- Late finding RA-F9: tech-debt (xp-client-contract.sh client scan reads zero client reads; test tooling; the empty-scope guard passes)
+- Late finding RA-F10: tech-debt (xp-coverage.py counts controller files not every retained mutation; test tooling)
+- Late finding RA-F11: tech-debt (the stateful fake does not model the migrated game_rankings columns; the live proof covers it in the third round)
+- Late finding RA-F13: tech-debt (isPlainMockDb predicate in development; the fallback is already test-only)
+
 Red/Green grouping: Red inventories the trust surface from `surface.tsv` and writes one authority test per family. Green derives XP on the server. An independent reviewer checks the diff.
 
 - [x] Task: P3.1 Derive the XP endpoint set from the surface list and map each to a test (6d9b684)
@@ -262,6 +267,10 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
   - Test-first note: keep the R3.3 tests unchanged. Make them pass with the smallest server-side change.
   - Verification: the `xp-authority` Jest command exits 0; then `python3 measure/tracks/reading_standard_base_20261126/checks/xp-coverage.py`; then `bash measure/tracks/reading_standard_base_20261126/checks/xp-client-contract.sh`; then the full `test`, `check-types`, and `lint` gates with subset comparison against the baselines.
   - Green evidence (`f0f2dbb`): D1 to D8 are implemented. After the Red typing fix at `7d8b0f89`, the `xp-authority` command exits 0 with 25 suites and 140 tests, `xp-coverage.py` exits 0 with `mapped=15`, and `xp-client-contract.sh` exits 0 with `violations=0`. The full `test` gate exits 0 with 195 suites and 1302 tests; `check-types` exits 0; `lint` exits 0 with 0 errors. Each final failure-name set is a subset of its baseline with `new_names=0`. Implementation commits: `3b796f51`, `40e648fc`, `33ce1b10`, `5944696b`, `f6681d27`, `faa31c5b1`, `6e174330`, `328cac2f6`, and `f0f2dbbc`. The Red D1 test exercises the real `PgDatabase` receiver contract and passes. No domain or game-contracts file changed, so the games-test gate is not required. Live Postgres proof skipped: it needs container setup, migrations, seeding, and cleanup beyond a few steps; the adapter-realistic D1 test covers the receiver contract.
+
+- [~] Task: R3.5 Red tests for the live-check findings (classes E1 to E5)
+
+- [~] Task: R3.6 Green fixes for the live-check findings (classes E1 to E5)
 
 - [ ] Task: P3.4 Independent security and correctness review of P3
   - Test-first note: no Red phase. Review the P3 diff after the authority tests pass.

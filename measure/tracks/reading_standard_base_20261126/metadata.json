@@ -12,5 +12,5 @@
   "estimated_tasks": 35,
   "actual_tasks": null,
   "deviation_notes": "",
-  "escalation": "PM 2026-11-27: one bounded third round for F1, F4, F6. Orchestrator default 2026-11-27: one bounded fourth round for F1 and F12 only (wrong-result exception); the PM can reverse"
+  "escalation": "PM 2026-11-27: one bounded third round for F1, F4, F6 (P2). Orchestrator default 2026-11-27: one bounded fourth round for F1 and F12 (P2, wrong-result exception). Orchestrator default 2026-11-27: one bounded third round for Phase P3 for the live-check and ranking-bucket Highs (review-a-511891cfb F1 F3 F6 F7 and review-b-511891cfb F1); the PM can reverse"
 }
