@@ -76,8 +76,8 @@ const DEFS: TableDef[] = [
   def(multipleChoiceQuestions, "multiple_choice_questions", [], ["id", "articleId"]),
   def(shortAnswerQuestions, "short_answer_questions", [], ["id", "articleId"]),
   def(longAnswerQuestions, "long_answer_questions", [], ["id", "articleId"]),
-  def(userWordRecords, "user_word_records"),
-  def(userSentenceRecords, "user_sentence_records"),
+  def(userWordRecords, "user_word_records", [], ["id"]),
+  def(userSentenceRecords, "user_sentence_records", [], ["id"]),
   def(gameRankings, "game_rankings", [["userId", "gameType", "difficulty"]], [], true),
 ];
 
