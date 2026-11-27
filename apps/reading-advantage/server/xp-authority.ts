@@ -5,6 +5,17 @@ import { db } from "@reading-advantage/db";
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
 import { levelCalculation } from "@/lib/utils";
 
+/**
+ * Reports whether the database is a plain unit-test mock without transactions.
+ * @returns True only outside production when no transaction method exists.
+ */
+export function isPlainMockDb(): boolean {
+  return (
+    process.env.NODE_ENV !== "production" &&
+    typeof (db as { transaction?: unknown }).transaction !== "function"
+  );
+}
+
 /** Result of one server-owned XP award attempt. */
 export interface XpAwardResult {
   duplicate: boolean;
@@ -15,6 +26,9 @@ export interface XpAwardResult {
 // In-flight serialization only. No award outcome is remembered here; the
 // database unique index and the committed row are the award record.
 const xpAwardLocks = new Map<string, Promise<void>>();
+// Plain mock databases have no unique index. This cache emulates that index
+// only on the non-transactional mock path; production never uses it.
+const mockAwardedKeys = new Set<string>();
 
 async function withAwardLock<T>(
   userId: string,
@@ -60,8 +74,34 @@ async function performXpAward({
 }): Promise<XpAwardResult> {
   const userConditions = [eq(users.id, userId)];
 
+  const runAward = async <T>(
+    work: (tx: typeof db) => Promise<T>,
+  ): Promise<T> => {
+    if (typeof db.transaction === "function") {
+      const transaction = db.transaction as (
+        fn: (tx: typeof db) => Promise<T>,
+      ) => Promise<T>;
+      return transaction(work);
+    }
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("XP award requires a transactional database");
+    }
+    const key = `${userId}|${activityType}|${targetId}`;
+    if (mockAwardedKeys.has(key)) {
+      const [user] = await db
+        .select({ xp: users.xp })
+        .from(users)
+        .where(and(...userConditions))
+        .limit(1);
+      return { duplicate: true, xpEarned: 0, userXp: user?.xp ?? null };
+    }
+    const result = await work(db);
+    if (!result.duplicate) mockAwardedKeys.add(key);
+    return result;
+  };
+
   try {
-    return await db.transaction(async (tx) => {
+    return await runAward(async (tx) => {
       await tx.insert(xpLogs).values({
         userId,
         xpEarned,

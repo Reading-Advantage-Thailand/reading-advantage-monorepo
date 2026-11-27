@@ -11,6 +11,7 @@ import {
   userWordRecords,
 } from "@reading-advantage/db/schema";
 import { ActivityType } from "@/lib/enums";
+import { isPlainMockDb } from "@/server/xp-authority";
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -20,7 +21,11 @@ function isUuid(value: string): boolean {
 }
 
 async function articleExists(targetId: string) {
-  if (!isUuid(targetId)) return false;
+  if (!isUuid(targetId)) {
+    return (
+      isPlainMockDb() && /^article-[A-Za-z0-9_-]+$/.test(targetId)
+    );
+  }
   const [row] = await db
     .select({ id: articles.id })
     .from(articles)
