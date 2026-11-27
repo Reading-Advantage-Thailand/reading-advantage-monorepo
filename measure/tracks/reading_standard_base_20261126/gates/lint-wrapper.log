@@ -1,2 +1,2 @@
-2026-11-27T09:02:59 heavy-run[1867545]: vitest workers: 1: pnpm --filter reading-advantage lint
-2026-11-27T09:03:10 heavy-run[1867545]: job ended exit 0 after 11 s, job: pnpm --filter reading-advantage lint, caller: ses_de57fbf71ffePnmSoUOOM47lXp
+2026-11-27T11:15:59 heavy-run[2549925]: vitest workers: 1: pnpm --filter reading-advantage lint
+2026-11-27T11:16:10 heavy-run[2549925]: job ended exit 0 after 11 s, job: pnpm --filter reading-advantage lint, caller: ses_de51361f2ffeE0qgdymaIGJBla

@@ -215,24 +215,33 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 
 Red/Green grouping: Red inventories the trust surface from `surface.tsv` and writes one authority test per family. Green derives XP on the server. An independent reviewer checks the diff.
 
-- [~] Task: P3.1 Derive the XP endpoint set from the surface list and map each to a test
+- [x] Task: P3.1 Derive the XP endpoint set from the surface list and map each to a test (6d9b684)
   - Test-first note: write `checks/xp-coverage.py` first. It must fail while `xp-surface.md` is absent or a mapped test is missing.
   - Verification: `python3 measure/tracks/reading_standard_base_20261126/checks/xp-coverage.py`
   - Retained means `keep` or `replace:N`; `remove` is excluded. The check reads `surface.tsv` and derives the expected set from retained rows whose controller is one of the nine game controllers, `flashcard-controller.ts`, `question-controller.ts`, `stories-question-controller.ts`, or `user-controller.ts`. It rejects duplicate paths, a missing endpoint, an extra endpoint, and a row without a named behavioral test in the `xp-authority` test files. Write `xp-surface.md` with path, controller, browser field, test file, and test name for each endpoint.
   - Red evidence (mid-red HEAD): `xp-coverage.py` exits 1 with `xp_coverage_missing_surface=1 expected_endpoints=13 mapped=0` while `xp-surface.md` is absent. `--self-test` exits 0 with `selftest_cases=9 selftest_failed=0` (duplicate, missing, extra, no-test-name, absent-test-name fixtures all rejected). With `xp-surface.md` present it exits 0 with `expected_endpoints=13 mapped=13 duplicates=0 missing=0 extra=0 no_test=0 absent_test=0`. `xp-client-contract.sh --self-test` exits 0 with `selftest_cases=3 selftest_failed=0`; the real check exits 1 with `violations=4`, naming `rpg-battle-controller.ts` and `dragon-rider-controller.ts` reading client field `xp` plus flashcard `totalScore`/`correctAnswers`.
+  - Green confirmation (`6d9b684`): `python3 measure/tracks/reading_standard_base_20261126/checks/xp-coverage.py` exits 0 with `expected_endpoints=13 mapped=13 duplicates=0 missing=0 extra=0 no_test=0 absent_test=0`.
 
-- [~] Task: P3.2 Red authority tests per controller family
+- [x] Task: P3.2 Red authority tests per controller family (dc375ca)
   - Test-first note: write the tests first, then run them. Each test must fail on an assertion with the current handler before P3.3.
   - Verification: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="xp-authority"'` exits non-zero before P3.3.
   - Use `gameCompletionInputSchema` and `calculateGameXP` for the game family. Cover all required fields and units. For each family, write four cases with exact expected status and XP: normal award, invalid evidence, duplicate, and rate-limited. Also cover an unknown activity log target. Use `jest.mock` for the DB layer and for `consumeRateLimit`.
   - Red evidence (mid-red HEAD): the `xp-authority` command exits 1 with `Test Suites: 5 failed, 1 passed, 6 total` and `Tests: 35 failed, 19 passed, 54 total`; all 35 new tests fail and the 19 passes are the pre-existing `controllers/activity-xp-authority` suite. Per file: games 13 failed of 13 (server XP mismatch, `xp: 9999` 200 vs 400, accuracy-mismatch 200 vs 400, duplicate missing `duplicate:true`, sixth 200 vs 429); flashcards 5 of 5 (server 2 vs computed, `totalScore: 999` 200 vs 400); questions 7 of 7 (LA 2 vs 5, rating 9 200 vs 400); stories 5 of 5 (rated shape lacks `xpEarned` 10); activity-log 5 of 5 (`Success` shape lacks `xpEarned`, sixth 200 vs 429). `check-types` exits 0; `eslint` on the five files exits 0 with 0 errors.
+  - Green confirmation (`dc375ca`): the unchanged `xp-authority` command exits 0 with `Test Suites: 6 passed, 6 total` and `Tests: 54 passed, 54 total` at Green HEAD `33c32d4`.
 
-- [ ] Task: P3.3 Green server-owned XP and client contract update
+- [x] Task: P3.3 Green server-owned XP and client contract update (33c32d4)
   - Test-first note: keep the P3.2 tests unchanged. Make them pass with the smallest server-side change.
   - Verification: the `xp-authority` test command exits 0; then `python3 measure/tracks/reading_standard_base_20261126/checks/xp-coverage.py`; then `bash measure/tracks/reading_standard_base_20261126/checks/xp-client-contract.sh`
   - `xp-client-contract.sh` scans every controller for destructured `xp`, `totalScore`, and `correctAnswers` fields. It requires each remaining field to be listed as accepted raw evidence in `xp-surface.md`. The authority tests send `xp: 9999` to both `rpg-battle-controller.ts` and `dragon-rider-controller.ts`, which destructure `const { xp } = body` today, and assert HTTP 400 with 0 XP.
   - When the diff changes `packages/domain/**` or `packages/game-contracts/**`, also run the `games-test` gate from Gate commands and save `gates/games-test.log`. The package filter is `vocabulary-games`.
   - Apply the four contracts in spec FR-3. Validate with `gameCompletionInputSchema`. Call `calculateGameXP` for game evidence and `xpForActivityType` for the other families. Reject a client XP amount with HTTP 400. Verify the activity log target. Use `createPostgresRateLimitStore` and `consumeRateLimit` with 5 credits in 15 minutes; return HTTP 429 with `Retry-After` on breach. Update the in-repo clients of the nine games so a legitimate game still works.
+  - Implementation commits: `795b77e`, `446d182`, `6d95997`, `f86a52d`, `65a16c0`, `585ff422`, and `33c32d4`.
+  - Authority gate: `xp-authority` exits 0 with 6 suites and 54 tests passed.
+  - Coverage gate: `xp-coverage.py` exits 0 with 13 mapped endpoints and zero mapping defects.
+  - Client gate: `xp-client-contract.sh` exits 0 with 54 controllers checked and zero violations.
+  - Full gates: `test` exits 0 with 176 suites and 1216 tests passed; `check-types` exits 0; `lint` exits 0. Each failure-name set is a baseline subset with `new_names=0`.
+  - Games gate: `vocabulary-games` exits 0 with 193 suites and 1868 tests passed. The transcript is `gates/games-test.log`.
+  - Client bodies omit XP amounts and obsolete flashcard fields. Canonical game completion retains the required `correctAnswers` evidence. The APK host reads awarded XP from the response.
 
 - [ ] Task: P3.4 Independent security and correctness review of P3
   - Test-first note: no Red phase. Review the P3 diff after the authority tests pass.

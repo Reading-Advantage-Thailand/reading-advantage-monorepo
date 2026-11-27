@@ -1,2 +1,2 @@
-2026-11-27T09:02:36 heavy-run[1865816]: vitest workers: 1: NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types
-2026-11-27T09:02:49 heavy-run[1865816]: job ended exit 0 after 13 s, job: NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types, caller: ses_de57fbf71ffePnmSoUOOM47lXp
+2026-11-27T11:15:25 heavy-run[2546999]: vitest workers: 1: NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types
+2026-11-27T11:15:36 heavy-run[2546999]: job ended exit 0 after 11 s, job: NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types, caller: ses_de51361f2ffeE0qgdymaIGJBla

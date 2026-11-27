@@ -1,7 +1,7 @@
 $ jest --runInBand
 
-Test Suites: 171 passed, 171 total
-Tests:       1181 passed, 1181 total
+Test Suites: 176 passed, 176 total
+Tests:       1216 passed, 1216 total
 Snapshots:   0 total
-Time:        39.041 s
+Time:        24.891 s
 Ran all test suites.
