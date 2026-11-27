@@ -83,6 +83,9 @@ async function performXpAward({
     work: (tx: typeof db) => Promise<XpAwardResult>,
   ): Promise<XpAwardResult> => {
     if (tx) {
+      if (env.NODE_ENV !== "test" && tx === db) {
+        throw new Error("XP award requires a transactional database");
+      }
       if (isPlainMockDb() && tx === db) {
         const key = `${userId}|${activityType}|${targetId}`;
         if (mockAwardedKeys.has(key)) {

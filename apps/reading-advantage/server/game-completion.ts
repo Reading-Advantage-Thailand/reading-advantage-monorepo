@@ -7,6 +7,7 @@ import {
 } from "@reading-advantage/domain/games";
 import { NextResponse } from "next/server";
 
+import { env } from "@/lib/env";
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
 import {
   awardXpOnce,
@@ -94,6 +95,9 @@ export async function completeLegacyGame(
       return (db.transaction as unknown as (
         fn: (tx: typeof db) => Promise<T>,
       ) => Promise<T>)(work);
+    }
+    if (env.NODE_ENV !== "test") {
+      throw new Error("Game completion requires a transactional database");
     }
     return work(db);
   };
