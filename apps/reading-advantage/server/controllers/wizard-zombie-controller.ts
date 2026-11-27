@@ -10,7 +10,7 @@ import { NextResponse } from "next/server";
 
 export class WizardZombieController {
   static async completeGame(req: ExtendedNextRequest) {
-    return completeLegacyGame(req, "wizard-vs-zombie", "WIZARD_ZOMBIE");
+    return completeLegacyGame(req, "wizard-vs-zombie", "WIZARD_VS_ZOMBIE");
   }
 
   static async getVocabulary(req: ExtendedNextRequest) {

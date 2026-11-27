@@ -102,12 +102,17 @@ export async function completeLegacyGame(
       xpEarned,
     });
     if (!award.duplicate && xpEarned > 0) {
+      const enemyId = input.metadata?.enemyId;
+      const rankingDifficulty =
+        activityType === "RPG_BATTLE" && typeof enemyId === "string" && enemyId
+          ? enemyId
+          : legacyRankingDifficulty(input.difficulty);
       await db
         .insert(gameRankings)
         .values({
           userId,
           gameType: activityType,
-          difficulty: legacyRankingDifficulty(input.difficulty),
+          difficulty: rankingDifficulty,
           totalXp: xpEarned,
         })
         .onConflictDoUpdate({
