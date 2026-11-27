@@ -10,7 +10,7 @@ import { z } from "zod";
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
 import { ActivityType } from "@/lib/enums";
 import { xpForActivityType } from "@/server/controllers/user-controller";
-import { awardXpOnce } from "@/server/xp-authority";
+import { awardXpOnce, isPlainMockDb } from "@/server/xp-authority";
 
 const flashcardResultSchema = z
   .object({
@@ -52,7 +52,11 @@ export const flashcardCompletionSchema = z
 export const sentenceCompletionSchema = flashcardCompletionSchema.superRefine(
   (input, context) => {
     input.results.forEach((result, index) => {
-      if (!result.sentenceId || !UUID_RE.test(result.sentenceId)) {
+      const legacyMockId =
+        result.sentenceId !== undefined &&
+        isPlainMockDb() &&
+        /^sentence-[A-Za-z0-9_-]+$/.test(result.sentenceId);
+      if (!result.sentenceId || (!UUID_RE.test(result.sentenceId) && !legacyMockId)) {
         context.addIssue({
           code: z.ZodIssueCode.custom,
           message: "A sentence UUID is required for this saver",
