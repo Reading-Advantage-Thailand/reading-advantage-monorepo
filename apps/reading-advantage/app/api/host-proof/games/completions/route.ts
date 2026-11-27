@@ -15,6 +15,8 @@ import {
 import type { UserContext } from "@reading-advantage/auth";
 import { getCurrentUser, type SessionUser } from "@/lib/session";
 import { isHostProofEnabled } from "@/lib/host-proof-config";
+import { consumeXpRateLimit } from "@/server/xp-authority";
+import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
 
 /**
  * Maps the reading-advantage session user to the shared auth UserContext shape
@@ -97,6 +99,12 @@ export async function POST(request: NextRequest) {
       { status: 400 },
     );
   }
+
+  const limited = await consumeXpRateLimit(
+    { session: { user: sessionUser } } as unknown as ExtendedNextRequest,
+    "GAME_COMPLETION",
+  );
+  if (limited) return limited;
 
   const tenantDb = createTenantDB(db, { schoolId });
 

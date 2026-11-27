@@ -9,6 +9,8 @@ import {
 
 import { toUserContext } from "@/lib/apk/to-user-context";
 import { getCurrentUser } from "@/lib/session";
+import { consumeXpRateLimit } from "@/server/xp-authority";
+import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -58,6 +60,12 @@ export async function POST(request: NextRequest) {
       { status: 400 },
     );
   }
+
+  const limited = await consumeXpRateLimit(
+    { session: { user: sessionUser } } as unknown as ExtendedNextRequest,
+    "GAME_COMPLETION",
+  );
+  if (limited) return limited;
 
   const result = await recordGameCompletion({
     db: createTenantDB(db, { schoolId: user.schoolId }),
