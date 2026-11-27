@@ -46,9 +46,9 @@ function realAdapter(): PgDatabase<never, never, never> {
   const session = {
     transaction: async <T>(fn: (tx: unknown) => Promise<T>): Promise<T> =>
       fn({}),
-  };
+  } as never;
   return new PgDatabase(
-    {},
+    {} as never,
     session,
     { schema: {}, fullSchema: {}, tableNamesMap: {} },
   ) as unknown as PgDatabase<never, never, never>;
@@ -67,7 +67,7 @@ describe("D1 receiver binding", () => {
     const detached = adapter.transaction as unknown as (
       fn: (tx: never) => Promise<never>,
     ) => Promise<never>;
-    expect(() => detached(async () => {})).toThrow(TypeError);
+    expect(() => detached(async () => undefined as never)).toThrow(TypeError);
     await expect(
       adapter.transaction(async () => "bound-ok"),
     ).resolves.toBe("bound-ok");
@@ -78,7 +78,7 @@ describe("D1 receiver binding", () => {
     const detached = db.transaction as unknown as (
       fn: (tx: never) => Promise<never>,
     ) => Promise<never>;
-    expect(() => detached(async () => {})).toThrow(TypeError);
+    expect(() => detached(async () => undefined as never)).toThrow(TypeError);
     await expect(db.transaction(async () => "bound-ok")).resolves.toBe(
       "bound-ok",
     );
