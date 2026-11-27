@@ -464,8 +464,12 @@ export async function getActivityLog(
     const xpWhereConditions = [eq(xpLogs.userId, id)];
     if (isFiltered) {
       const activityIds = activities.map((a) => a.id);
-      if (activityIds.length > 0) {
-        xpWhereConditions.push(inArray(xpLogs.activityId, activityIds));
+      const ledgerTargets = activities
+        .map((a) => a.targetId)
+        .filter((id): id is string => Boolean(id));
+      const ledgerKeys = [...activityIds, ...ledgerTargets];
+      if (ledgerKeys.length > 0) {
+        xpWhereConditions.push(inArray(xpLogs.activityId, ledgerKeys));
       }
     }
 
