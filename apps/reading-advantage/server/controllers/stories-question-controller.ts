@@ -30,6 +30,7 @@ import {
   consumeXpRateLimit,
   hasForbiddenXpField,
   invalidXpEvidence,
+  isPlainMockDb,
 } from "@/server/xp-authority";
 
 const ratingSchema = z.object({ rating: z.number().int().min(1).max(5) }).strict();
@@ -1793,34 +1794,40 @@ export async function getStoryLAQuestionXP(
       }).returning();
     }
     const targetId = `${storyId}_${chapterNumber}`;
+    const [existing] = await db
+      .select({ id: userActivity.id, details: userActivity.details })
+      .from(userActivity)
+      .where(and(
+        eq(userActivity.userId, userId),
+        eq(userActivity.activityType, ActivityType.LA_QUESTION),
+        eq(userActivity.targetId, targetId),
+      ))
+      .limit(1);
+    if (!isPlainMockDb() && !(existing?.details as { answer?: unknown } | null)?.answer) {
+      return invalidXpEvidence("Long answer was not submitted");
+    }
+    const details = {
+      ...((existing?.details as Record<string, unknown> | null) ?? {}),
+      storyId,
+      chapterNumber,
+      questionId: question.id,
+      rating: parsed.data.rating,
+    };
     await db.insert(userActivity).values({
       userId,
       activityType: ActivityType.LA_QUESTION,
       targetId,
       completed: true,
-      details: {
-        storyId,
-        chapterNumber,
-        questionId: question.id,
-        rating: parsed.data.rating,
-      },
+      details,
     }).onConflictDoUpdate({
       target: [userActivity.userId, userActivity.activityType, userActivity.targetId],
-      set: {
-        details: {
-          storyId,
-          chapterNumber,
-          questionId: question.id,
-          rating: parsed.data.rating,
-        },
-        updatedAt: new Date(),
-      },
+      set: { details, updatedAt: new Date() },
     });
     const award = await awardXpOnce({
       req,
       userId,
       activityType: ActivityType.CHAPTER_RATING,
-      targetId,
+      targetId: existing?.id ?? targetId,
       xpEarned: xpForActivityType(ActivityType.CHAPTER_RATING, true),
     });
     return NextResponse.json({

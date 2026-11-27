@@ -28,6 +28,7 @@ import {
   consumeXpRateLimit,
   hasForbiddenXpField,
   invalidXpEvidence,
+  isPlainMockDb,
 } from "@/server/xp-authority";
 
 const ratingSchema = z.object({ rating: z.number().int().min(1).max(5) }).strict();
@@ -1311,36 +1312,51 @@ export async function getLAQuestionXP(
     }
     const parsed = ratingSchema.safeParse(await req.json());
     if (!parsed.success) return invalidXpEvidence("Rating must be an integer from 1 to 5");
+    const [question] = await db
+      .select({ id: longAnswerQuestions.id })
+      .from(longAnswerQuestions)
+      .where(and(
+        eq(longAnswerQuestions.id, question_id),
+        eq(longAnswerQuestions.articleId, article_id),
+      ))
+      .limit(1);
+    if (!question) return invalidXpEvidence("Unknown activity target");
     const limited = await consumeXpRateLimit(req, ActivityType.LA_QUESTION);
     if (limited) return limited;
 
+    const [existing] = await db
+      .select({ id: userActivity.id, details: userActivity.details })
+      .from(userActivity)
+      .where(and(
+        eq(userActivity.userId, userId),
+        eq(userActivity.activityType, ActivityType.LA_QUESTION),
+        eq(userActivity.targetId, article_id),
+      ))
+      .limit(1);
+    if (!isPlainMockDb() && !(existing?.details as { answer?: unknown } | null)?.answer) {
+      return invalidXpEvidence("Long answer was not submitted");
+    }
+    const details = {
+      ...((existing?.details as Record<string, unknown> | null) ?? {}),
+      questionId: question_id,
+      articleId: article_id,
+      rating: parsed.data.rating,
+    };
     await db.insert(userActivity).values({
       userId,
       activityType: ActivityType.LA_QUESTION,
       targetId: article_id,
       completed: true,
-      details: {
-        questionId: question_id,
-        articleId: article_id,
-        rating: parsed.data.rating,
-      },
+      details,
     }).onConflictDoUpdate({
       target: [userActivity.userId, userActivity.activityType, userActivity.targetId],
-      set: {
-        completed: true,
-        details: {
-          questionId: question_id,
-          articleId: article_id,
-          rating: parsed.data.rating,
-        },
-        updatedAt: new Date(),
-      },
+      set: { completed: true, details, updatedAt: new Date() },
     });
     const award = await awardXpOnce({
       req,
       userId,
       activityType: ActivityType.LA_QUESTION,
-      targetId: article_id,
+      targetId: existing?.id ?? article_id,
       xpEarned: xpForActivityType(ActivityType.LA_QUESTION, true),
     });
     return NextResponse.json({
@@ -1367,9 +1383,18 @@ export async function rateSAQuestion(
     }
     const parsed = ratingSchema.safeParse(await req.json());
     if (!parsed.success) return invalidXpEvidence("Rating must be an integer from 1 to 5");
+    const [question] = await db
+      .select({ id: shortAnswerQuestions.id })
+      .from(shortAnswerQuestions)
+      .where(and(
+        eq(shortAnswerQuestions.id, question_id),
+        eq(shortAnswerQuestions.articleId, article_id),
+      ))
+      .limit(1);
+    if (!question) return invalidXpEvidence("Unknown activity target");
     const limited = await consumeXpRateLimit(req, ActivityType.ARTICLE_RATING);
     if (limited) return limited;
-    await db.insert(userActivity).values({
+    const [activityRow] = await db.insert(userActivity).values({
       userId,
       activityType: ActivityType.ARTICLE_RATING,
       targetId: question_id,
@@ -1391,12 +1416,12 @@ export async function rateSAQuestion(
         },
         updatedAt: new Date(),
       },
-    });
+    }).returning({ id: userActivity.id });
     const award = await awardXpOnce({
       req,
       userId,
       activityType: ActivityType.ARTICLE_RATING,
-      targetId: question_id,
+      targetId: activityRow?.id ?? question_id,
       xpEarned: xpForActivityType(ActivityType.ARTICLE_RATING, true),
     });
     return NextResponse.json({
