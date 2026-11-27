@@ -106,6 +106,8 @@ liveDescribe("E3 live mixed history", () => {
     )) as unknown as Response;
     expect(flash.status).toBe(200);
     // Seed the game rows directly: the writer path is E1's subject.
+    // The chapter_read row pays nothing (base rule); the ordering saver
+    // pays its computed 5 and the game pays its computed 7.
     const db = liveDb();
     const gameTarget = "game:magic-defense:123e4567-e89b-42d3-a456-426614174225";
     await db.insert(userActivity).values({
@@ -145,14 +147,14 @@ liveDescribe("E3 live mixed history", () => {
     };
     expect(logBody.activityLogs.length).toBe(3);
     // Exact per-activity rewards: chapter reads pay nothing (the base
-    // rule), the rating pays 10, the game pays its computed 7 and the
-    // cloze saver pays 2. Never assert "every row pays".
+    // rule), the ordering saver pays 5, and the game pays its computed 7.
+    // Never assert "every row pays".
     const earned: Record<string, number | undefined> = {};
     for (const row of logBody.activityLogs) {
       earned[row.activityType] = row.xpEarned;
     }
     expect(earned.chapter_read).toBe(0);
-    expect(earned.sentence_cloze_test).toBe(2);
+    expect(earned.sentence_ordering).toBe(5);
     expect(earned.magic_defense).toBe(7);
   });
 });
