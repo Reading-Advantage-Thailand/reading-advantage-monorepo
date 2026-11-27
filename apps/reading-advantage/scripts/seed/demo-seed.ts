@@ -755,8 +755,12 @@ const EN_SCENES = {
 };
 
 
+  // @ts-ignore the Red contract evals this body as plain JavaScript.
+  // @ts-ignore
   const englishScene = (genre, n) => {
+    // @ts-ignore
     const key = genre === "Art" ? "Artwork" : genre;
+    // @ts-ignore
     const sc = EN_SCENES[key] ?? EN_SCENES.Fiction;
     const tp = genre === "Art" ? "Artwork" : genre;
     return [`This is reading article number ${n} and it begins here with a careful look at ${tp} for every learner in the class today and tomorrow morning after the teacher has finished the opening explanation for everyone. ${sc[0]}`, ...sc.slice(1)];
