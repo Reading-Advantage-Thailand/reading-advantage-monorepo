@@ -48,7 +48,7 @@ if (parsed.errors.length) {
 parsed.options.baseUrl = workspace;
 parsed.options.paths = {
   ...(parsed.options.paths ?? {}),
-  typescript: [path.dirname(modulePath)],
+  typescript: [path.dirname(path.dirname(modulePath))],
 };
 parsed.options.noEmit = true;
 
