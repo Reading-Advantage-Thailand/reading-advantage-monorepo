@@ -1,0 +1,8 @@
+RECORD_TYPE=retrospective-shell-history
+RECORDED_ON=2026-11-29
+EXECUTED_ON=2026-11-28
+SOURCE=Green shell history in this session
+COMMAND=rm -f apps/sales-advantage/tsconfig.tsbuildinfo apps/science-advantage/tsconfig.tsbuildinfo
+PURPOSE=Remove stale incremental diagnostics before G1 B attempt 3.
+TRACKED_FILES_CHANGED=0
+RESULT=Both ignored tsconfig.tsbuildinfo files were absent before attempt 3.

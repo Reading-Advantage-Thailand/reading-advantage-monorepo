@@ -1,0 +1,25 @@
+WS=packages/db
+SIDE=B
+ATTEMPT=1
+TRIAL_HEAD=182f16a2f3aa8071c8c3dfe291a5b4554020b57f
+TSC_VERSION=Version 7.0.2
+TYPESCRIPT_PACKAGE=7.0.2
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=0.84
+MEMAVAIL_MB_START=18178
+SWAPFREE_KIB_START=2455420
+$ /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/db/../../node_modules/.bin/tsc -p tsconfig.build.json --noEmit
+SEGMENT=1
+SEGMENT_COMMAND=/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/db/../../node_modules/.bin/tsc -p tsconfig.build.json --noEmit
+SEG_EXIT=0
+SEGMENT_DIAGNOSTICS=0
+SCRIPT_EXIT=0
+DIAGNOSTICS=0
+WARNINGS=0
+PEAK_RSS_KIB=1028168
+ELAPSED_MS=1980
+LOAD1_END=0.84
+SWAP_GROWTH_KIB=0
+VALID=1
+TSCONFIG_CHANGED=0

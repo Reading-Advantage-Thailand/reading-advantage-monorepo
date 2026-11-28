@@ -198,6 +198,7 @@ def main() -> int:
     parser.add_argument("--side", choices=("B", "A"), required=True)
     parser.add_argument("--trial-commit", required=True)
     parser.add_argument("--attempt", type=int, default=1)
+    parser.add_argument("--round", default="")
     args = parser.parse_args()
     if os.environ.get("HEAVY_RUN_ACTIVE") != "1" or os.environ.get("HEAVY_PRIORITY") != "p2":
         raise ValueError("capture-tr5.py must run inside heavy-run at p2")
@@ -214,7 +215,8 @@ def main() -> int:
     version = subprocess.check_output([str(tsc), "--version"], text=True).strip()
     if version != f"Version {compiler}":
         raise ValueError(f"compiler version {version!r} differs from Version {compiler}")
-    gate = f"TR5-G1-{args.side}-{slug(args.workspace)}"
+    round_part = f"{args.round}-" if args.round else ""
+    gate = f"TR5-G1-{args.side}-{round_part}{slug(args.workspace)}"
     log_path = RAW_DIR / f"{gate}-attempt{args.attempt}.log"
     time_path = log_path.with_suffix(".time")
     row_path = log_path.with_suffix(".row.json")
@@ -276,6 +278,9 @@ def main() -> int:
         f"TSCONFIG_CHANGED_PATHS={','.join(commit_paths)}",
     ]
     log_path.write_text("\n".join(header) + "\n" + output + extra + "\n".join(footer) + "\n", encoding="utf-8")
+    run_label = f"tr5-g1-{args.side.lower()}"
+    if args.round:
+        run_label += f"-{args.round}"
     result = {
         **row,
         "command": command,
@@ -304,7 +309,7 @@ def main() -> int:
         "invalid_reason": "unparsed-failure" if invalid else "",
         "noisy": load_start > MAX_LOAD1,
         "attempt": args.attempt,
-        "run_label": f"tr5-g1-{args.side.lower()}",
+        "run_label": run_label,
         "start_epoch": start_epoch,
         "end_epoch": end_epoch,
         "tsconfig_changed": False,

@@ -1,0 +1,3 @@
+PATCH_COMMITS=62b3654b18503cc47c0544647e340fed38dc1869,182f16a2f3aa8071c8c3dfe291a5b4554020b57f
+PATCH_PATHS=apps/sales-advantage/tsconfig.json,apps/science-advantage/tsconfig.json,packages/advantage-play-kit-3d/tsconfig.json,packages/auth-client/tsconfig.json,packages/auth/tsconfig.json,packages/codecamp-knowledge/tsconfig.json,packages/db/tsconfig.json,packages/game-cartridges/tsconfig.json,packages/game-contracts/tsconfig.json,packages/integrations/github/tsconfig.json,packages/mastery-runtime-compat/tsconfig.json,packages/types/tsconfig.json,packages/webhooks/tsconfig.json,packages/db/tsconfig.build.json
+PATCH_APPLIES=1

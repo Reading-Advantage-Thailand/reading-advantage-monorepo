@@ -175,3 +175,24 @@ index c17da14a9..abf5b3840 100644
      "outDir": "./dist",
      "rootDir": "./src"
    },
+
+From 182f16a2f3aa8071c8c3dfe291a5b4554020b57f Mon Sep 17 00:00:00 2001
+From: Daniel Bo <bodangren@gmail.com>
+Date: Sun, 29 Nov 2026 00:10:32 +0700
+Subject: [PATCH] chore(trial): fix G1 db build config types
+
+---
+ packages/db/tsconfig.build.json | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/packages/db/tsconfig.build.json b/packages/db/tsconfig.build.json
+index d073119dd..07586853d 100644
+--- a/packages/db/tsconfig.build.json
++++ b/packages/db/tsconfig.build.json
+@@ -1,5 +1,6 @@
+ {
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src",
+     "target": "ES2022",
