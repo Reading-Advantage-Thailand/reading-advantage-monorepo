@@ -250,12 +250,28 @@ PM 2026-11-23: parked until after the 30 Nov launch.
   - Result: 47 workspaces, 27 pass rows, 20 fail rows, 27395 tests, 357 failed. Every row valid.
     Every load1_start at or below the PM ceiling 6. Green log: `measure/runs/typescript7_native_migration_20260710/green-p3t-tr3-5458d8d.log`.
   - Container `ts7-science-pg` (postgres:16-alpine on 127.0.0.1:5432, database `science_advantage_test`) stays up for the TR4 controls. TR4 removes it after the controls.
-- [~] Task: List the regressions.
+- [x] Task: List the regressions. [commit: 5604212]
   - What: separate new TypeScript 7 regressions from pre-existing failures. Name a cause class
     for each regression (for example `types` default, removed option, diagnostic change).
   - Files: `measure/tracks/typescript7_native_migration_20260710/evidence/` regression list.
   - Done when: every failing workspace is "pre-existing" (with the baseline entry) or
     "regression" (with a cause class); no entry is unclassified.
+  - Records: `evidence/phase3/trial/tests-control.json` holds 20 control rows.
+    `evidence/phase3/trial/regressions.json` holds 90 classified rows. Raw logs are under
+    `evidence/phase3/trial/raw-logs/TR4-*`.
+  - Result: 40 regressions (25 type checks, 15 tests), 5 pre-existing, 17 unchanged-pass,
+    28 invalid-measurement, 0 improved, 0 flaky. Verdict `regressions-found`.
+  - Cause counts: `baseurl-removed` 6, `types-default` 13, `js-api-consumer` 18,
+    `diagnostic-change` 3.
+  - The 20 controls used 5.9.3 and ran back to back with 20 reruns under 7.0.2. Each job
+    used heavy-run.sh at p2 with MAX_LOAD1 6 and a 60 s wait cap. All 42 gates exited 0.
+    The highest control load1_start was 5.94.
+  - Container `ts7-science-pg` was removed after the controls with `docker rm -f`. No other
+    container was touched.
+  - Trial state restored to Version 7.0.2. TR4-swap-B and TR4-snapshot exited 0; both
+    isolation snapshots were equal.
+  - Gate: `Ran 33 tests; OK` with the Green SHA 5604212.
+  - Green log: `measure/runs/typescript7_native_migration_20260710/green-p3t-tr4-d2ad67d.log`.
 - [ ] Task: Fix the regression list found by the trial.
   - What: fix each new regression inside this track. The PM decides any trade-off; the track does
     not stop for a report.
