@@ -1,0 +1,1 @@
+cd /home/daniebo/Desktop/rama-worktrees/ts7-trial && set -o pipefail; echo HEAVY_RUN_ACTIVE=$HEAVY_RUN_ACTIVE; echo HEAVY_PRIORITY=$HEAVY_PRIORITY; echo TSC_VERSION=$(pnpm exec tsc --version); echo TSC59_VERSION=$(/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --version); echo TRIAL_HEAD=$(git rev-parse HEAD); git status --porcelain
