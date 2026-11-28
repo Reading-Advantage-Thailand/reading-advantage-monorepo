@@ -223,7 +223,9 @@ def main() -> int:
         start, elapsed = meta(gate_id)
         command = (RAW / f"{gate_id}.hcmd").read_text(encoding="utf-8").strip()
         log_name = f"{gate_id}.log"
-        if gate_id.startswith("TR5-G2-B-") or gate_id.startswith("TR5-G2-A-"):
+        if gate_id.startswith("TR5-G2-B-"):
+            log_name = f"{gate_id}-attempt4.log"
+        elif gate_id.startswith("TR5-G2-A-"):
             log_name = f"{gate_id}-attempt5.log"
         gates.append(gate(gate_id, rel(RAW / log_name), True, command, start, elapsed))
     fixes["gates"] = [g for g in fixes["gates"] if not str(g.get("id", "")).startswith("TR5-G2-")] + gates
