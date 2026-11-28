@@ -509,7 +509,15 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - Post-commit Green command: exit 0, `Ran 102 tests`, and `OK`. The vinext module: exit 0, `Ran 29 tests`, and `OK (skipped=21)`.
 - Q3 reversed 2026-11-28: the whole `packages/architecture-enforcement` row stays in G4. Its tsconfig did not change.
 - Amended 2026-11-28: `packages/db/tsconfig.build.json` has no `extends` and joins the G1 fix (Review B finding F3).
-- Late findings (tech-debt, no fix in TR5): A-F4 light gate logs without producing commands; A-F5 stale `tsconfig.tsbuildinfo` replays old diagnostics under incremental builds; A-F7 `capture-tr5.py` hard-codes G1 gate ids; B-F1 `node` types visible to client-facing production sources; B-F2 `Buffer` use in `packages/types/src/contracts/sales.ts`; B-F4 unlogged `tsbuildinfo` delete before attempt 3.
+- Remediation role_base_sha: `f8e860400fc3c014478e270edd5d41420d8a9eca`.
+- Second trial commit: `182f16a2f3aa8071c8c3dfe291a5b4554020b57f`. It adds `types: ["node"]` to `packages/db/tsconfig.build.json` only.
+- `patches/G1.patch` now covers both G1 trial commits and applies to the trial base.
+- The db build-config check exited 0 with zero diagnostics on TypeScript 7.0.2 and TypeScript 5.9.3.
+- All 13 workspace reruns name the latest trial commit. Every B and A row exited 0 with zero diagnostics.
+- The prior `tsconfig.tsbuildinfo` delete is recorded in `raw-logs/TR5-G1-F4-tsbuildinfo-delete.log` from Green shell history.
+- Remediation records commit: `97a0452b98177265d2e89547a8c0aac12bd9631b`.
+- Remediation Green command: exit 0, `Ran 107 tests`, and `OK`. The vinext module: exit 0, `Ran 29 tests`, and `OK (skipped=21)`.
+- Late findings (tech-debt, no fix in TR5): A-F4 light gate logs without producing commands; A-F5 stale `tsconfig.tsbuildinfo` replays old diagnostics under incremental builds; A-F7 `capture-tr5.py` hard-codes G1 gate ids; B-F1 `node` types visible to client-facing production sources; B-F2 `Buffer` use in `packages/types/src/contracts/sales.ts`; B-F4 stale-cache risk remains after the delete record.
 - No install, manifest edit, lockfile edit, push, or deploy ran. Earlier blocked attempts remain in history.
 - TR5 stays `[~]`. G1 is ready for review R3. G2 remains next.
 
