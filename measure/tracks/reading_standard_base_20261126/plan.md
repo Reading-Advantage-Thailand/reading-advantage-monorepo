@@ -211,9 +211,9 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 - Full gate evidence: `test`, `check-types`, and `lint` each exit 0. Each gate reports `FINISHED`, and each failure-name set is a subset of its baseline with `new_names=0`.
 - Measure doctor exits 1 because the V2 reconciliation manifest hash does not match current bytes. The documented P2 strategy gate passes.
 
-## Phase P3: Server-owned XP
+## Phase P3: Server-owned XP [checkpoint: b91d07da5]
 
-- Waiver (orchestrator decision 2026-11-29, under the PM cap rule of 2026-11-28 09:35): Review C (UX/API) and the limited browser review are waived for P3: Review A covered the API contract including the F22 duplicate response; P3 changes no screen layout; the PM cap rule allows one review pass. Adversarial testing ran (adversarial-testing-6671f29.json, pass).
+- Waiver (orchestrator decision 2026-11-29, under the PM cap rule of 2026-11-28 09:35): Review C (UX/API) and the limited browser review are waived for P3: Review A covered the API contract including the F22 duplicate response; P3 changes client .tsx files for server-owned XP, but no browser check of a legitimate game ran in P3; a signed-in browser check of one game completion and one Start-then-answer on the review service is added to P4.8 (orchestrator decision 2026-11-29); the PM cap rule allows one review pass. Adversarial testing ran (adversarial-testing-6671f29.json, pass).
 - Late finding RA-F9: tech-debt (xp-client-contract.sh client scan reads zero client reads; test tooling; the empty-scope guard passes)
 - Late finding RA-F10: tech-debt (xp-coverage.py counts controller files not every retained mutation; test tooling)
 - Late finding RA-F11: tech-debt (the stateful fake does not model the migrated game_rankings columns; the live proof covers it in the third round)
@@ -246,6 +246,7 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 - Late finding B-N3: tech-debt (a rateArticle row with a game: target can suppress one user's zero-XP APK cosmetic and challenge writes)
 - Late finding N1: fixed by item 3; the stale round-6 line now records the R3.12 fixes and reviews at 20b6a5f5d
 - Late finding N2: tech-debt (submitRating is reachable from apps/reading-advantage/components/rating-popup.tsx:9; validate and rate-limit the target and use awardXpOnce before any production deploy)
+- Late finding N3: tech-debt (no committed test covers the negative-amount throw or the 15-type start-to-completion matrix; commit both after the tooling upgrades)
 - Tech-debt registry note: measure/tech-debt.md stays unchanged because it is over its cap.
 
 Red/Green grouping: Red inventories the trust surface from `surface.tsv` and writes one authority test per family. Green derives XP on the server. An independent reviewer checks the diff.
@@ -370,7 +371,7 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 
 - [x] Task: R3.15 Green fix for adversarial F3 (zero-XP cross-route retry) [commit: 8efaabbb5]
   - Green evidence (`8efaabbb5`): in `recordGameCompletion` (`packages/domain/src/games/mutations.ts`), when the attempt earns zero XP and no `gameCompletions` row holds the key, read the legacy `userActivity` completion row for the same game key through `db.unscoped` (`userActivity` is REFERENTIAL). A prior completed legacy row reports a duplicate with zero XP and writes nothing: no completion row, no ledger row. Paid attempts keep the existing ledger-owned duplicate path, so no paid behavior changes. The reverse order already holds: the domain path dual-writes the zero-XP ledger row, and the legacy `recordZero` check reads it.
-  - Claim correction (Review A N9): the implementation-owned test `apps/reading-advantage/__tests__/xp-authority/xp-live-start-answer-order.test.ts` now counts ledger rows instead of summing XP: a row count of 0 after each Start and 1 after each paid answer. No committed test was edited.
+  - Claim correction (Review A N9): the implementation-owned test `apps/reading-advantage/__tests__/xp-authority/xp-live-start-answer-order.test.ts` now counts ledger rows instead of summing XP: a row count of 0 after each Start and 1 after each paid answer. Commit 8efaabbb5 strengthened this Green-owned test; no Red or adversarial test changed.
   - Targeted Red rerun before Green: `bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh "xp-live-cross-route-replay"` exits 1 with 1 failed test of 5 at `xp-live-cross-route-replay.test.ts:199` (the APK retry returned `duplicate:false`). After Green the targeted command `xp-live-db.sh "xp-live-cross-route-replay|xp-live-game-completion|xp-live-chapter-read-xp|xp-live-start-answer-order"` exits 0 with 4 suites and 13 tests passed. Full `bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh` exits 0 with 15 suites and 107 tests passed, `xp_live_db_migrated=1`, and `xp_live_db_removed=1`.
   - Gate evidence: domain `games.test.ts` plus `games-live.test.ts` exit 0 with 51 passed. Domain `phase-4-adversarial.test.ts` exit 0 with 61 passed. Domain `check-types` exits 0. `xp-authority` exits 0 with 27 suites and 150 tests passed, 14 live suites skipped. Full `test` exits 0 with 197 suites and 1312 tests passed, 14 skipped. `check-types` exits 0. `lint` exits 0 with 0 errors and 2243 warnings. `games-test` exits 0 with 193 suites and 1868 tests passed. `award-lock-order.sh` exits 0 with `award_lock_order_ok=1`. `xp-coverage.py` exits 0 with zero defects. `xp-client-contract.sh` exits 0 with zero violations. Failure-name subsets of `test`, `check-types`, and `lint` report `new_names=0`. Log: `measure/runs/reading_standard_base_20261126/jr-green-dc2f419.log`.
   - Doctor note: `bash measure/doctor.sh` exits 1 at the architecture step with the same stale input snapshot hash recorded in RB6-F6. The documented live gate exits 0.
@@ -378,13 +379,13 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 - [x] Task: P3.4 Independent security and correctness review of P3 (2094b5b18)
   - Test-first note: no Red phase. Review the P3 diff after the authority tests pass.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/security-review.md && grep -qx 'High: 0' measure/tracks/reading_standard_base_20261126/security-review.md && grep -qx 'Critical: 0' measure/tracks/reading_standard_base_20261126/security-review.md`
-  - Review results: `measure/runs/reading_standard_base_20261126/review-a-20b6a5f5d.json`; `measure/runs/reading_standard_base_20261126/review-b-20b6a5f5d.json`. Both verdicts are PASS. The verification command exits 0.
+  - Review results: `measure/runs/reading_standard_base_20261126/review-a-20b6a5f5d.json`; `measure/runs/reading_standard_base_20261126/review-b-20b6a5f5d.json`. Both verdicts are PASS. Final pass at 6671f2965 (review-a-6671f29, review-b-6671f29, adversarial-testing-6671f29). The verification command exits 0.
   - One reviewer checks the XP trust boundary. A second reviewer checks callers, contract shape, and test meaning against the four families. Record findings with severity and the fix for each. Stop if High or Critical remains.
 
 - [x] Task: P3.5 Measure - User Manual Verification 'Phase P3: Server-owned XP' (Protocol in workflow.md) [commit: 9c415174a]
   - Test-first note: no Red phase. The owner checks the authority evidence after the review.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/phase-p3-verification.md && grep -q 'Pass' measure/tracks/reading_standard_base_20261126/phase-p3-verification.md` exits 0.
-  - PM 2026-11-29: pass on Review A/B at 20b6a5f5d
+  - PM 2026-11-29: pass on Review A/B at 20b6a5f5d; final pass at 6671f2965 (review-a-6671f29, review-b-6671f29, adversarial-testing-6671f29)
   - Verification record: `measure/tracks/reading_standard_base_20261126/phase-p3-verification.md`.
   - Show the four families, the client updates, and the review report. Record the owner answer.
 
@@ -467,6 +468,7 @@ Red/Green grouping: Red writes the proxy behavior test through a stable entry po
   - Verification: paste the deployed commit SHA, the review URL, the curl transcript, the browser transcript for image, audio, translation, and questions, and the production traffic check into `measure/tracks/reading_standard_base_20261126/phase-p4-review.md`. Then `python3 measure/tracks/reading_standard_base_20261126/checks/child-closeout.py && grep -q 'Pass' measure/tracks/reading_standard_base_20261126/phase-p4-review.md`
   - `child-closeout.py` uses archive-first path resolution for both child plans. The child registry entries stay open here until that check passes.
   - The deployed revision must include the final `proxy.ts`, the server-owned XP fixes, the seed fixes, and the media adapter. The team confirms that no production service revision or traffic changed. Only then mark the two QA tracks `[x]` in `measure/tracks.md`.
+  - Browser check (orchestrator decision 2026-11-29): record a signed-in completion of one legitimate game and one signed-in Start-then-answer flow on the review service in `measure/tracks/reading_standard_base_20261126/phase-p4-review.md`.
 
 - [ ] Task: P4.9 Measure - User Manual Verification 'Phase P4: Proxy, final gates, and the final review deploy' (Protocol in workflow.md)
   - Test-first note: no Red phase. The owner checks the gates and the acceptance record.
