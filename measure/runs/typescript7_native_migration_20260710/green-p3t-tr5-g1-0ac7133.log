@@ -35,7 +35,8 @@ Second blocking Red defect:
 - No truthful full check-types log can satisfy both the residual rule and the classification rule.
 
 Work state:
-- TR5-state started through heavy-run at p2 with MAX_LOAD1 6 and a 60 s load cap.
+- TR5-state exited 0 through heavy-run at p2 with MAX_LOAD1 6 and a 60 s load cap.
+- TR5-state reported TypeScript 7.0.2, TypeScript 5.9.3, and the unchanged trial HEAD.
 - Green stopped before any trial edit, trial commit, rerun, patch, or fixes.json write.
 - No install ran. No manifest, lockfile, or production source changed.
 
@@ -51,12 +52,12 @@ role_base_sha: 79936f041a51b06b7317ecc9dfc7d330a33f0085
 status: blocked
 resulting_head: 79936f041a51b06b7317ecc9dfc7d330a33f0085
 trial_commit: none
-records_commit: pending
-plan_commit: pending
+records_commit: 1ddf98b7ec89068142f4a31a3d6bea733d97b84d
+plan_commit: see the TR5 G1 Green evidence block in plan.md
 targeted_red_result: exit 1; Ran 49 tests; FAILED (failures=17); no errors part
 new_files: measure/runs/typescript7_native_migration_20260710/green-p3t-tr5-g1-0ac7133.log
 trial_changes: none
-heavy_gates: TR5-state started; no G1 reruns
+heavy_gates: TR5-state exit 0; no G1 reruns
 doctor: not run because the Red contract blocks implementation
 handoff: Request a Mid Red retry. Question: Should test_fix_results_recomputed classify the mixed architecture G1 entry by its node bucket instead of the whole workspace? Options: A) Exempt the mixed entry from the whole-workspace regression rejection and verify its residual against the before set (default). B) Move the mixed entry to G4 and remove its G1 fix requirement, then update the strategy and rerun Red. Green must not edit the committed Red test or hide js-api diagnostics.
 END_MEASURE_AGENT_RESULT
