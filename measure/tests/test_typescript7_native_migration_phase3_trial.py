@@ -1921,6 +1921,7 @@ NO_MATCHING_PHASE1 = "no matching entry"
 PHASE1_PRE_EXISTING_REL = "phase1-pre-existing-failures.json"
 ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 KNOWN_RUNNERS = ("vitest", "jest", "node-test")
+SUITE_FAILED_TO_RUN = "suite failed to run"
 
 
 def _strip_ansi(text: str) -> str:
@@ -2163,7 +2164,8 @@ def parse_test_failures(text: str, runner: str) -> list[list[str]]:
         runner: `vitest`, `jest`, or `node-test`.
 
     Returns:
-        One `[file, test name]` pair per failure line.
+        One `[file, test name]` pair per failure line. A title-less Vitest
+        FAIL line yields the fixed suite-failure name.
     """
     text = _strip_ansi(text)
     pairs: list[list[str]] = []
@@ -2178,6 +2180,8 @@ def parse_test_failures(text: str, runner: str) -> list[list[str]]:
                 title = title.lstrip("> ").strip()
                 if title:
                     pairs.append([current_file, title])
+            elif runner == "vitest":
+                pairs.append([current_file, SUITE_FAILED_TO_RUN])
             continue
         bullet = re.match(r"^[●]\s*(.+)$", stripped)
         if bullet is not None and current_file is not None:
@@ -2340,6 +2344,25 @@ class P3TrialTestRunParserTests(unittest.TestCase):
             parse_test_failures(jest, "jest"),
             [["tests/c.test.ts", "group › only test"], ["tests/d.test.ts", "another test"]],
         )
+
+    def test_parse_failures_keeps_collection_failure(self) -> None:
+        """A title-less Vitest FAIL line yields one suite-failure pair."""
+        sample = (
+            " FAIL  components/__tests__/component-deduplication-behavior.test.tsx [ components/__tests__/component-deduplication-behavior.test.tsx ]\n"
+            " FAIL  tests/a.test.ts > group > named test\n"
+        )
+        parsed = parse_test_failures(sample, "vitest")
+        self.assertEqual(
+            parsed,
+            [
+                [
+                    "components/__tests__/component-deduplication-behavior.test.tsx",
+                    "suite failed to run",
+                ],
+                ["tests/a.test.ts", "group > named test"],
+            ],
+        )
+        self.assertEqual(len(parsed), _failure_line_count(sample, "vitest"))
 
     def test_runner_from_script_maps_three_forms(self) -> None:
         """The runner follows the script text; a new form raises."""

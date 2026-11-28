@@ -1,0 +1,49 @@
+# Measure Mid Red report: Phase 3 TR3 parser fix
+
+- Role: Measure Mid Red. Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 3: TypeScript 7 trial (PM step 1)` (id P3). Scope: the TR3 failure-pair parser fix.
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase3`, branch `ts7/phase3`. No work in the main checkout and none in `ts7-trial`.
+- Status: complete. The parser now handles the reported Vitest output. No push. No deploy.
+- Dirty paths at start: Green's uncommitted TR3 files (`tests-ts7.json`, `capture-test-runs.py`, `assemble-tests-ts7.py`, `raw-logs/TR3-B-*`, and the Green run log). They are relevant work from another role. This role did not stage, commit, revert, delete, or cite them as evidence.
+
+## SHAs
+
+- `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (resolves).
+- `role_base_sha`: `5458d8db457b7a1eca1f1d3f6617de80bb029dff` (resolves; the pre-role HEAD).
+- `git merge-base --is-ancestor 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e 5458d8db457b7a1eca1f1d3f6617de80bb029dff` exits 0.
+- Evidence commit: this commit adds the parser fix and this log. The role reply names its exact SHA.
+
+## Work
+
+- Extended `parse_test_failures` in `measure/tests/test_typescript7_native_migration_phase3_trial.py`. A title-less Vitest FAIL line for a test or spec file now yields `[file, "suite failed to run"]`. A named-test pair keeps its title. Jest and `node --test` handling stays unchanged. `_failure_line_count` stays unchanged.
+- Added `P3TrialTestRunParserTests.test_parse_failures_keeps_collection_failure`. Its fixture uses the exact line shape from the cited raw log and one named-failure line. The test also compares the pair count with the failure-line count.
+- Old-parser proof: the HEAD copy of the module gives one pair for two failure lines on that fixture. The new parser gives two pairs. The new test fails on the old parser and passes on the new one.
+- Weakened no other assertion. The TR3 evidence contract stays as written in the prior Red commit.
+- Verified the Red state in a temporary clean checkout of HEAD. That checkout holds tracked files only, so the uncommitted evidence file is absent. No Green file was touched.
+
+## Test summaries
+
+- Exact command: `PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS='8e988bf24450fcc4312b4690cb8ff8428a51a972 d378857133b29f6d56a1f3d2d035f4fa1944790e c1242862e4eb9d30297327e45c12725e8aaaeeb9' python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialTestRunParserTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialTestRunTests` -> clean HEAD exit 1, `Ran 41 tests`, `FAILED (failures=12)`, no errors. All failures name the missing `tests-ts7.json` record.
+- `P3TrialTestRunParserTests` at the worktree: exit 0, `Ran 7 tests`, `OK`. The new collection-failure case passes.
+- TR1 and TR2 classes at clean HEAD: exit 0, `Ran 46 tests`, `OK`. The vinext module: exit 0, `Ran 29 tests`, `OK (skipped=21)`.
+- Failing TR3 tests at clean HEAD: `P3TrialTestRunTests.test_record_parses`, `test_run_set_equals_live_scan`, `test_command_matches_rule`, `test_counts_match_logs`, `test_failures_by_file_and_name`, `test_no_vacuous_pass`, `test_timeouts_are_sharded`, `test_failures_compared_with_phase1_file`, `test_no_playwright_rows`, `test_load_deviation_recorded`, `test_gate_entries_valid`, `test_no_deploy_or_push_in_logs`.
+- No import or syntax error occurred. No install, build, or workspace test ran in this role.
+
+## Handoff to Green
+
+- Green keeps ownership of TR3. Green commits `tests-ts7.json` and its raw logs, then reruns the TR3 GREEN_TEST_COMMAND. The named-test pairs and the suite-failure pairs both pass the recomputation.
+- Facts changed: none (test parser fix only; no company-facing claim changed).
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+baseline_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+commits: this commit adds the parser fix and this log on top of role_base 5458d8db457b7a1eca1f1d3f6617de80bb029dff; the role reply names the exact SHA
+tests_run: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS='8e988bf24450fcc4312b4690cb8ff8428a51a972 d378857133b29f6d56a1f3d2d035f4fa1944790e c1242862e4eb9d30297327e45c12725e8aaaeeb9' python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialTestRunParserTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialTestRunTests -> clean HEAD exit 1, Ran 41 tests, FAILED (failures=12), no errors, all on the missing tests-ts7.json record; P3TrialTestRunParserTests exit 0, Ran 7 tests, OK; TR1 and TR2 classes exit 0, Ran 46 tests, OK; vinext module exit 0, Ran 29 tests, OK (skipped=21)
+files_changed: measure/tests/test_typescript7_native_migration_phase3_trial.py (parse_test_failures extended and one parser guard added), measure/runs/typescript7_native_migration_20260710/mid-red-5458d8d.log (this log, added with git add -f)
+plan_updates: none; TR3 already carries [~] from the prior Red evidence commit
+known_failures: the twelve P3TrialTestRunTests fail at clean HEAD as intended on the missing uncommitted evidence record; no import or syntax error; stale Phase 2 failures are not regressions
+handoff: Green commits tests-ts7.json and its raw logs, then reruns the TR3 GREEN_TEST_COMMAND. Green's uncommitted files were left untouched. The new parser covers title-less Vitest FAIL lines without changing the counts or the named-test pairs. Facts changed: none.
+END_MEASURE_AGENT_RESULT
