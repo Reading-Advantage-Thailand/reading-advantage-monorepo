@@ -1,5 +1,5 @@
 import { and, eq } from "@reading-advantage/db";
-import { users, xpLogs } from "@reading-advantage/db/schema";
+import { users, userActivity, xpLogs } from "@reading-advantage/db/schema";
 import { NextResponse } from "next/server";
 import { db } from "@reading-advantage/db";
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
@@ -95,6 +95,64 @@ function isUniqueViolation(error: unknown): boolean {
     seen.add(current);
     if ((current as { code?: unknown }).code === "23505") return true;
     current = (current as { cause?: unknown }).cause;
+  }
+  return false;
+}
+
+/**
+ * Reports whether a prior award or completion already holds a game key.
+ * This check serves only the game route through the recordZero option: a
+ * zero-XP game completion writes no ledger row, so a retry is found by the
+ * completion row the controller writes after the award. The check only
+ * reads; it records nothing and consumes no key.
+ * @param userId User that owns the award.
+ * @param activityType Server activity type.
+ * @param targetId Stable activity identifier used by the XP ledger.
+ * @param tx Transaction that owns the award, when the caller holds one.
+ * @returns True when a ledger row or a completed game row holds the key.
+ */
+async function hasPriorAward(
+  userId: string,
+  activityType: string,
+  targetId: string,
+  tx?: typeof db,
+): Promise<boolean> {
+  const key = `${userId}|${activityType}|${targetId}`;
+  // The plain mock has no unique index. Its cache only answers here; a
+  // zero-XP event never consumes the key, so a later paid completion of
+  // the same key still awards.
+  if (isPlainMockDb()) return mockAwardedKeys.has(key);
+  const store = tx ?? db;
+  const ledgerConditions = [
+    eq(xpLogs.userId, userId),
+    eq(xpLogs.activityId, targetId),
+  ];
+  if (!isGameTarget(targetId)) {
+    ledgerConditions.push(eq(xpLogs.activityType, activityType));
+  }
+  const [ledger] = await store
+    .select({ activityId: xpLogs.activityId })
+    .from(xpLogs)
+    .where(and(...ledgerConditions))
+    .limit(1);
+  if (ledger) return true;
+  // A zero-XP game completion writes no ledger row. The game controller
+  // writes its completion row after the award, so a retry finds the prior
+  // attempt here. The game key ignores the activity type: the legacy and
+  // the domain route write different types on the same key.
+  if (isGameTarget(targetId)) {
+    const [completion] = await store
+      .select({ id: userActivity.id })
+      .from(userActivity)
+      .where(
+        and(
+          eq(userActivity.userId, userId),
+          eq(userActivity.targetId, targetId),
+          eq(userActivity.completed, true),
+        ),
+      )
+      .limit(1);
+    if (completion) return true;
   }
   return false;
 }
@@ -231,7 +289,12 @@ async function performXpAward({
  * @param targetId Stable activity identifier used by the XP ledger.
  * @param xpEarned Server-computed XP amount.
  * @param tx Transaction that owns the award, when the caller holds one.
+ * @param recordZero Game-only zero-XP key check. The game controller writes
+ * its completion row after the award, so a zero-XP game completion checks
+ * for that row and reports a retry as a duplicate. Every other caller
+ * leaves this false.
  * @returns The new award or a zero-XP duplicate result.
+ * @throws When xpEarned is negative. No caller passes a negative amount.
  */
 export async function awardXpOnce({
   req,
@@ -240,6 +303,7 @@ export async function awardXpOnce({
   targetId,
   xpEarned,
   tx,
+  recordZero = false,
 }: {
   req: ExtendedNextRequest;
   userId: string;
@@ -247,12 +311,21 @@ export async function awardXpOnce({
   targetId: string;
   xpEarned: number;
   tx?: typeof db;
+  recordZero?: boolean;
 }): Promise<XpAwardResult> {
-  // A zero-XP completion still records its key in the ledger below. The
-  // duplicate check then reports a retry of the same key as a duplicate.
-  // The user row keeps its XP; only the ledger row and updatedAt change.
+  if (xpEarned < 0) throw new Error("XP award amount must not be negative");
+  // A zero-XP event records nothing and consumes no key, so a later paid
+  // completion of the same key still awards. Only the game route checks a
+  // zero-XP key, against the completion row it writes after the award.
   // A caller that owns the transaction already holds the connection and the
   // row lock in the same order, so the award takes no second lock.
+  if (xpEarned === 0 && !recordZero) {
+    return { duplicate: false, xpEarned: 0, userXp: null };
+  }
+  if (xpEarned === 0) {
+    const duplicate = await hasPriorAward(userId, activityType, targetId, tx);
+    return { duplicate, xpEarned: 0, userXp: null };
+  }
   if (tx) {
     return performXpAward({ req, userId, activityType, targetId, xpEarned, tx });
   }

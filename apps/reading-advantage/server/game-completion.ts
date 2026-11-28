@@ -119,6 +119,10 @@ export async function completeLegacyGame(
           targetId: activityId,
           xpEarned,
           tx,
+          // A zero-XP game completion writes no ledger row. The completion
+          // row below records the key, so a retry of the same key reports
+          // a duplicate through this read-only check.
+          recordZero: true,
         });
         await tx
           .insert(userActivity)
