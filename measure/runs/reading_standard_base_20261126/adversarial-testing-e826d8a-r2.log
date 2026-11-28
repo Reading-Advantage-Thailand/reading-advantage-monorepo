@@ -1,0 +1,60 @@
+Adversarial · P4 · reading_standard_base · r2
+Reviewed HEAD: e826d8a64a235e5de0a9176dc8868b5f60998a90. Phase base: f90dd15b5745799a2bf1a32b99a60208fd8a1102.
+Route: claude-agent/sonnet#xhigh. The first pass made no commit.
+
+Method: scratch Jest suite through __tests__/proxy/proxy-entry.ts, real next-intl/middleware, token-keyed mock getSession.
+Final run exit 0, 120 passed. 3252 proxy responses, 2367 with a Location, 0 off origin, 0 starting //, /\ or \.
+Scratch files deleted. Copies: /tmp/adversarial-p4-r2/ (outside the repo).
+
+Family results
+- Path tricks: PASS. 331 probes. Every URL-normalized unauthenticated protected request redirects to /en/auth/signin. Prefix gaps in F3 and F4.
+- Cookie tricks: PASS. 22 malformed forms, duplicate cookies (last wins, same parser as cookies()), other-role cookies, 14 forged header sets, NEXT_LOCALE and Accept-Language.
+- Callback URL and open redirect: PASS for the proxy. 2367 Location headers, 0 off origin. The proxy never reads or echoes callbackUrl.
+- Role escalation: PASS for the five known roles (120-cell matrix, 95 escalation variants, 200 concurrent requests). Unknown roles fail open (F2).
+- Outside the proxy: the Classroom OAuth link and callback routes redirect off origin (F1, confirmed by probe).
+
+Mutation check: the committed proxy-session suite misses 6 of 9 mutants (F5). The scratch suite kills 5 of those 6.
+
+Findings (all nonblocking; the full text is in the JSON):
+F1 [Major] OAuth link/callback open redirect, outside P4. Route: tech-debt plus PM security notice.
+F2 [Nit] Unknown or non-listed role passes the proxy on every group (proxy.ts:104-193). Layouts block it.
+F3 [Nit] Skip-list and matcher prefix look-alikes (proxy.ts:66-71). Layouts and pages guard each group.
+F4 [Nit] startsWith prefix tests on /auth and the role groups (proxy.ts:198).
+F5 [Major] Committed suite misses six mutants, and the callback test is vacuous (proxy-session.test.ts:251-257).
+F6 [Nit] next-intl stub against test-strategy.md:303 (carried).
+F7 [Nit] No getSession deadline (proxy.ts:49, carried).
+
+Failing-test text for F1 (only if the orchestrator reclassifies it as a defect): /tmp/adversarial-p4-r2/adversarial-oauth-scratch.test.ts.
+Failing-test text for F2 (assert not pass-through for roles outside the five known): the UNKNOWN_ROLE_MATRIX block in /tmp/adversarial-p4-r2/adversarial-scratch.test.ts.
+
+Guard commit (orchestrator decision on F5): 48cdf80b50573759bef240cdd3d0cedf13a712ac
+test(reading): proxy adversarial regression guards (track_id: reading_standard_base_20261126)
+One file: apps/reading-advantage/__tests__/proxy/proxy-adversarial.test.ts, 97 tests. A second commit adds these record files.
+Gate: CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=proxy, through heavy-run, exit 0, 2 suites, 118 passed.
+check-types exit 0. eslint on the new file exit 0. git diff --exit-code apps/reading-advantage/proxy.ts exit 0.
+
+Mutant kill table (proxy-session = committed suite; proxy-adversarial = new suite)
+m1 student also reaches teacher, admin, system   proxy-session survives   proxy-adversarial KILLED (12 failed)
+m2 teacher also reaches admin, system            proxy-session survives   proxy-adversarial KILLED (7 failed)
+m3 admin also reaches system                     proxy-session survives   proxy-adversarial KILLED (6 failed)
+m4 isAuth needs only a token                     proxy-session killed     proxy-adversarial KILLED (19 failed)
+m5 unauth public prefix /auth widened to /a      proxy-session survives   proxy-adversarial KILLED (34 failed)
+m6 skip-list /api widened to /a                  proxy-session survives   proxy-adversarial KILLED (4 failed)
+m7 STUDENT branch removed                        proxy-session killed     proxy-adversarial KILLED (13 failed)
+m8 locale not kept in the role redirect          proxy-session killed     proxy-adversarial KILLED (12 failed)
+m9 unauth redirect echoes callbackUrl            proxy-session survives   proxy-adversarial KILLED (3 failed)
+Control: the unmutated proxy through the same scratch loader passes 97 of 97.
+Mutants lived in a scratch directory only, now deleted. No mutated product code was committed.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P4: Proxy, final gates, and the final review deploy
+commits: 48cdf80b5 (proxy-adversarial.test.ts, 97 tests); a second chore commit adds these record files
+tests_run: heavy-run Jest testPathPatterns=proxy exit 0 (2 suites, 118 passed, 0 failed); scratch adversarial suite exit 0 (120 passed, 3252 responses, 0 off origin); mutant kill run exit 1 by design (9 of 9 killed, control 97 of 97); check-types exit 0; eslint on the new file exit 0
+files_changed: apps/reading-advantage/__tests__/proxy/proxy-adversarial.test.ts (new); measure/runs/reading_standard_base_20261126/adversarial-testing-e826d8a-r2.json and .log (force-added)
+plan_updates: none
+known_failures: none in the proxy gate; nonblocking F1 to F7 listed in the JSON (F5 resolved by 48cdf80b5); real Next route resolution, locale validation at runtime and a permanent session-store hang were not run
+handoff: F5 is resolved. The new suite uses the next-intl stub because jest.config may not change, so F6 stays open. F1 goes to the PM as a security notice. F2, F3 and F4 stay in tech-debt, and their cases are not pinned either way. This commit adds a test file only, so the result at e826d8a stays valid. Scratch copies and mutants are in /tmp/adversarial-p4-r2/.
+END_MEASURE_AGENT_RESULT
