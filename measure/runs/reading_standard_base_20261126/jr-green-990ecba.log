@@ -1,0 +1,93 @@
+Green Jr run for P3 adversarial findings F1 and F2 (Review B design)
+Track: reading_standard_base_20261126
+Role base: 990ecba92 (F2 Red commit; HEAD at role start)
+Phase base: 8711c047fc206bd66fdd117c0e5074185773e9b2
+Green HEAD: c5eb7941165f507767d90392a7b5de404a899a13
+
+F1: a valid zero-XP legacy game completion returned duplicate:false on a
+normal retry (xp-live-game-completion.test.ts:147). FR-3 requires
+duplicate:true for a repeated key.
+F2 (regression from b753dd4f5): an article started incomplete earned 0 XP
+on completion, expected 10 XP (xp-live-chapter-read-xp.test.ts:96). The
+0-XP incomplete event wrote a ledger row keyed on the user_activity row
+id, so the later paid completion read as a duplicate.
+
+Choice (orchestrator decision, Review B High 1): keep the xpEarned <= 0
+early return in awardXpOnce as the default path. Only the game route
+records a zero-XP key, through the explicit recordZero option. Throw on
+xpEarned < 0 (Review A N7). The standard Start button sends
+completed:false logs for sa_question and la_question, so the activity-log
+route must write no ledger row for zero-XP events; a new live test pins
+the Start-then-answer order for both question types.
+
+Fix (c5eb79411):
+- awardXpOnce throws on xpEarned < 0. It returns duplicate:false with no
+  write when xpEarned is 0 and recordZero is false. Only recordZero:true
+  runs the read-only hasPriorAward check (ledger row, else the completed
+  game row the controller writes after the award).
+- game-completion.ts passes recordZero:true. The domain recordGameCompletion
+  path already records zero-XP keys through gameCompletions, so it needs
+  no change. The nonzero award path is unchanged, so the F21/F22 history
+  fixes and the cross-route game key hold.
+- New implementation-owned live test
+  apps/reading-advantage/__tests__/xp-authority/xp-live-start-answer-order.test.ts:
+  a completed:false Start log, then the answer, awards 3 XP (SA) and 5 XP
+  (LAQ) with duplicate:false; a retry of the answer returns duplicate:true
+  with 0 XP. It also asserts no ledger row exists after each Start.
+
+Targeted Red rerun before Green:
+  XP_LIVE_PORT=15472 XP_LIVE_CONTAINER=reading-xp-live-f2-red
+  bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh
+  "xp-live-chapter-read-xp"
+  Exit 1. Tests: 1 failed, 2 passed, 3 total. The failure is line 96:
+  the completion returned duplicate:true with xpEarned 0.
+
+Targeted runs after Green:
+  XP_LIVE_PORT=15473 XP_LIVE_CONTAINER=reading-xp-live-f1f2new
+  bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh
+  "xp-live-game-completion|xp-live-chapter-read-xp|xp-live-start-answer-order"
+  Exit 0. Test Suites: 3 passed, 3 total. Tests: 8 passed, 8 total.
+  xp_live_db_removed=1.
+
+Full live suite after Green:
+  bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh
+  Exit 0. Test Suites: 15 passed, 15 total. Tests: 106 passed, 106 total.
+  xp_live_db_migrated=1. xp_live_db_removed=1.
+
+Other gates after Green (each through heavy-run.sh, exit 0):
+  xp-authority pattern: 27 passed of 41 suites, 150 passed of 164 tests,
+    14 live suites skipped without a database.
+  Full reading-advantage test: 197 passed of 211 suites, 1312 passed of
+    1326 tests, 14 skipped.
+  check-types: clean tsc run.
+  lint: 0 errors, 2243 warnings (the 2 new warnings are the repo-standard
+    require() mock lines in the new live test; no new error).
+  games-test (vocabulary-games): 193 suites passed, 1868 tests passed.
+  award-lock-order.sh: award_lock_order_ok=1.
+  xp-coverage.py: 13 expected endpoints, 15 mappings, zero defects.
+  xp-client-contract.sh: 54 controllers checked, zero violations.
+  Failure-name subsets for test, check-types, and lint: new_names=0.
+
+Doctor: bash measure/doctor.sh exits 1 at the architecture step with the
+same stale input snapshot hash recorded as tech-debt RB6-F6. The
+documented live gate exits 0.
+
+New files: apps/reading-advantage/__tests__/xp-authority/xp-live-start-answer-order.test.ts
+  (implementation-owned regression test for the Start-then-answer order).
+Changed files: apps/reading-advantage/server/xp-authority.ts,
+  apps/reading-advantage/server/game-completion.ts.
+Not edited: the committed Red tests (xp-live-game-completion,
+  xp-live-chapter-read-xp) and the domain game path.
+Plan update: measure/tracks/reading_standard_base_20261126/plan.md task R3.14.
+
+MEASURE_AGENT_RESULT
+status: pass
+tasks: R3.14 done at c5eb79411; no [b] items
+red_rerun: xp-live-db.sh "xp-live-chapter-read-xp" exit 1 before fix (1 failed of 3 at line 96); exit 0 after fix as part of the 3-suite 8-test targeted run
+gates: xp-live-db exit 0 (15 suites, 106 tests); xp-authority exit 0 (150 passed); test exit 0 (1312 passed); check-types exit 0; lint exit 0 (0 errors); games-test exit 0 (1868 passed); award-lock-order exit 0; xp-coverage exit 0; xp-client-contract exit 0; subsets new_names=0
+files: apps/reading-advantage/server/xp-authority.ts; apps/reading-advantage/server/game-completion.ts; apps/reading-advantage/__tests__/xp-authority/xp-live-start-answer-order.test.ts (new, implementation-owned)
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+green_head: c5eb7941165f507767d90392a7b5de404a899a13
+handoff: F1 and F2 are fixed under Review B. The zero-XP early return is the default again. Only the game route checks a zero-XP key. Negatives throw. The SA/LAQ Start-then-answer order is pinned by a new live test. Review scope is two product files, one new test file, and the plan line. The architecture-step doctor failure is pre-existing tech-debt RB6-F6.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
