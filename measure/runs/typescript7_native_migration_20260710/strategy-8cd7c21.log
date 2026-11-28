@@ -1,0 +1,119 @@
+# Measure Strategy report: Phase 3 task TR5 addendum round (section 5c)
+
+- Role: Measure Strategy. Model: claude-code/claude-sonnet-5-5. Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 3: TypeScript 7 trial (PM step 1)` (id P3). Scope: task TR5, "Fix the regression list found by the trial".
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase3`, branch `ts7/phase3`. Role base: `8cd7c2169`.
+- Status: complete. No push. No deploy.
+- This role changed no product code, no test, no manifest, no lockfile, and made no install and no build.
+
+## Commits
+
+- `28742976da03bd8c677087996fe7bab828b3f2b1`: `test-strategy.md` section 5c (new), the header revision note, the
+  contents entry, the 5b.9 pointer, section 8 rows 21 to 29, and the `plan.md` TR5 pointer lines plus one evidence
+  block. This is the last commit that touches `test-strategy.md`.
+- The commit of this log is the next commit on the branch. It touches only this file (`git add -f`).
+
+## Base values and capture point
+
+- `P3_PHASE_BASE` is unchanged: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. The orchestrator never recomputes it
+  (5b.3 step 4). The TR1 to TR4 tests depend on it.
+- New value `P3_TR5_BASE`. After `28742976d` exists on `ts7/phase3`, the orchestrator runs
+  `git log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md`.
+  The output today is `28742976da03bd8c677087996fe7bab828b3f2b1`. The orchestrator stores it in its run log and in
+  the Mid Red prompt of round R1. It never recomputes the value.
+- Checks (all verified now): the value is not `8cd7c2169` and not `7f86c5203`. `git merge-base --is-ancestor
+  8cd7c2169 <value>` exits 0. `git show <value>:<this file>` holds `## 5c. TR5 addendum`. The tests fail when
+  `P3_TR5_BASE` is unset.
+
+## Read-only facts that shaped the addendum (recomputed by Red and Green)
+
+- `regressions.json`: 40 regression rows. Types: 13 `types-default`, 6 `baseurl-removed`, 6 `js-api-consumer`.
+  Tests: 12 `js-api-consumer`, 3 `diagnostic-change`.
+- One row mixes classes. The `packages/architecture-enforcement` type row holds 256 Node-type diagnostics and 250 JS
+  API diagnostics. The addendum splits it (G1 part and G4 part).
+- The six `baseurl-removed` rows may hide semantic diagnostics (option errors come first). `apps/accounts` and
+  `packages/codecamp-knowledge` run `tsc && tsc -p <file>`, so the second call never ran. This is an inference. G2
+  handles it with `masked`, `unmasked`, and `late_regressions`.
+- The three `diagnostic-change` test rows are mostly knock-ons. The `advantage-play-kit` test writes `baseUrl` into
+  a generated tsconfig (`scaffold-runtime.integration.test.ts:37`). The `mastery-runtime-compat` tests build
+  `packages/sales-knowledge` (G2) and their own package (G1). The `packages/ai` cause is unknown and needs a repro.
+- Five fixture tsconfig files under `test-fixtures/architecture-enforcement/**` hold `baseUrl` on purpose. A
+  repo-wide edit would break the alias analyzer tests. G2 denies those paths.
+- 13 tracked tsconfig files already use a narrow `types` list. `services/worker` is an example.
+- Four G1 workspaces do not declare `@types/node`. The hoisted install resolves it anyway. TR5 records a follow-up
+  for Phase 5 and edits no manifest.
+- `regressions.json` labels 27 passing test workspaces `invalid-measurement` (`missing-row`). Section 5b.8 says
+  `unchanged-pass`. If a recompute used that label, `verdict()` would return `incomplete` after TR5. GF applies the
+  5b.8 rule and leaves TR4 frozen.
+- `oxc-parser@0.148.0` is in `pnpm-lock.yaml`. `oxlint` and `tsgolint` are not.
+- `$WT` is on `b345d890f`, `tsc` 7.0.2, with `$WT/.ts59` (5.9.3) present and `.puppeteerrc.cjs` staged. A trial
+  commit must use explicit paths so the staged file stays out.
+
+## Round list
+
+Order: by the number of rows that can turn green, then by dependency. Each group has Red (light), Green (heavy in
+`$WT`, except G4), and a review.
+
+| Round | Group | Class | Step |
+| --- | --- | --- | --- |
+| R1 to R3 | G1 `types-default` | `P3TrialFixG1Tests` | Red, Green, Review A and security |
+| R4 to R6 | G2 `baseurl-removed` | `P3TrialFixG2Tests` | Red, Green, Review A |
+| R7 to R9 | G3 `diagnostic-change` | `P3TrialFixG3Tests` | Red, Green, Review A |
+| R10 to R12 | G4 `js-api-consumer` | `P3TrialFixG4Tests` | Red, Green (light), Review A |
+| R13 to R15 | GF final re-run | `P3TrialFixFinalTests` | Red, Green, Review A, security, adversarial, acceptance |
+
+Commands (the helper `T` and the list `L14` are defined in section 5c.5):
+
+```
+M=measure.tests.test_typescript7_native_migration_phase3_trial
+T() { PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e \
+      P3_TR5_BASE=<tr5_base> P3_GREEN_COMMITS="<shas>" python3 -m unittest -v "$@"; }
+L14="$M.P3TrialHelperTests $M.P3TrialScopeTests $M.P3TrialWorktreeTests $M.P3TrialTypecheckTests \
+     $M.P3TrialTestRunParserTests $M.P3TrialTestRunTests $M.P3TrialRegressionTests"
+RED_TEST_COMMAND G<n>:   T $M.P3TrialHelperTests $M.P3TrialScopeTests $M.P3TrialFixG<n>Tests
+GREEN_TEST_COMMAND G<n>: T $L14 $M.P3TrialFixG1Tests ... $M.P3TrialFixG<n>Tests     # then the heavy gates
+RED_TEST_COMMAND GF:     T $M.P3TrialHelperTests $M.P3TrialScopeTests $M.P3TrialFixFinalTests
+GREEN_TEST_COMMAND GF:   T $L14 $M.P3TrialFixG1Tests $M.P3TrialFixG2Tests $M.P3TrialFixG3Tests \
+                           $M.P3TrialFixG4Tests $M.P3TrialFixFinalTests              # then the heavy gates
+```
+
+Heavy gates (every one is one `HR` call: `HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "<cmd>"`; load ceiling 6, 60 s wait cap, vitest
+`--maxWorkers=1`; TR5 runs no install):
+
+- All Green rounds: `TR5-state` (7.0.2 and 5.9.3 side install), the light trial commit, `TR5-G<n>-B-<k>` (each
+  patched workspace on 7.0.2, each `tsc` segment), `TR5-G<n>-A-<k>` (the same on 5.9.3 through `$WT/.ts59`, so a fix
+  never breaks the current compiler), the light `TR5-G<n>-patch`.
+- G2 extras: `TR5-G2-pre-build-*`, `TR5-G2-build-*`, `TR5-G2-probe-fixture`, `TR5-G2-T-*` (build before and after,
+  runtime verify, test reruns).
+- G3 extras: `TR5-G3-ai-repro`, `TR5-G3-T-*`.
+- GF: `TR5-final-B-*`, `TR5-final-T-*` (full commands), and the light stack, snapshot, and worktree checks.
+- Rough heavy time from the TR2 and TR3 rows (an estimate, not a gate): G1 about 2 min, G2 about 5 min, G3 about
+  12 min (`mastery-runtime-compat` alone took 581 s), GF about 28 min. No job nears the 1800 s cap.
+
+## Findings and defaults
+
+1. G4 (`js-api-consumer`, 18 rows) has no code fix. TypeScript 7.0.2 exports no JavaScript compiler API. G4 records
+   decision JA-1 and changes no code. Rows stay red under 7.0.2 until Phase 5.
+2. The fix patches are config only. A `packages/ai` source edit becomes `pm-decision` (default: defer to Phase 5).
+   The one test-file literal edit in `advantage-play-kit` stays allowed, with an assertion-weakening guard.
+3. The existing `escape_added` helper misses `noImplicitAny: false`, an `exclude` widening, and `types: ["*"]`. The
+   addendum adds `config_scope_violations` and a JSON deep-diff test after applying each patch to the base content.
+4. The trial commit subject is `chore(trial): fix G<n> <cause> (...)`, because the repository hook validates
+   conventional-commit types. It replaces `trial-fix: G<n>` of 5b.9.
+5. TR8 needs a patch for the install commit `b345d890f` as well as the three TR5 commits.
+6. The TR7 consumer table covers only the tool matrix of `surface-inventory.json`. The TR7 strategy round must add a
+   block for the repository consumers listed in `pm-decisions/js-api-consumer.md`.
+
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+commits: 28742976da03bd8c677087996fe7bab828b3f2b1
+tests_run: none (read-only research only: rg, git grep, git show, git log, and read-only python reads of regressions.json, typecheck-ts7.json, tests-ts7.json, surface-inventory.json, the TR2 and TR3 raw logs, the manifests, and the tsconfig files; a read-only python table-shape and sentence-length check of the new section passed with 0 table problems and 0 sentences over 25 words); no install, no build, no heavy step, no unittest run
+files_changed: measure/tracks/typescript7_native_migration_20260710/test-strategy.md, measure/tracks/typescript7_native_migration_20260710/plan.md, measure/runs/typescript7_native_migration_20260710/strategy-8cd7c21.log
+plan_updates: TR5 task gets a strategy pointer and a planned-records line; one TR5 strategy evidence block with no test counts; the TR5 marker stays [ ] (the orchestrator sets [~] before R1, A8)
+known_failures: none for this role; the Phase 2 module keeps its 5 stale failures (names in test-strategy.md 5b.10); they are not regressions
+handoff: (1) CAPTURE: P3_PHASE_BASE stays 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e. After 28742976d exists on ts7/phase3 run git log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md (28742976da03bd8c677087996fe7bab828b3f2b1 now) and store it as P3_TR5_BASE in the run log and in the R1 Mid Red prompt; never recompute; checks are in test-strategy.md 5c.3. (2) ROUNDS by value: G1 types-default (13 type rows plus the types-default part of the architecture-enforcement row), G2 baseurl-removed (6), G3 diagnostic-change (3, knock-ons of G1 and G2 plus the packages/ai repro), G4 js-api-consumer (18 rows, PM decision), GF final re-run. RED_TEST_COMMAND and GREEN_TEST_COMMAND for each are in this log and test-strategy.md 5c.5. Reviews: Review A after each group; security for G1 and the final patch stack; adversarial once after GF; UX/API and browser skip with reasons (5c.12). (3) QUESTION 1 (PM, default A in force): TypeScript 7.0.2 exports no JavaScript compiler API, so the 18 js-api-consumer rows have no code fix; options A route to TR7 and Phase 5 (default; TR5 changes no code and adds no second compiler), B keep a private typescript@5.9.3 alias (second compiler; contradicts Daniel point 2), C replace each consumer with an AST-only parser in Phase 5 (oxc-parser@0.148.0 is in the lockfile), D use typescript/unstable (needs a TR7 probe); default text JA-1 is in test-strategy.md 5c.9. QUESTION 2 (default no manifest edit): four G1 workspaces do not declare @types/node; TR5 records a Phase 5 follow-up and edits no package.json or lockfile; the alternative needs a lockfile refresh and security review. QUESTION 3 (default split): the architecture-enforcement type row mixes types-default and js-api diagnostics; split into a G1 entry and a G4 entry. QUESTION 4 (default as written): the six baseurl-removed rows may hide diagnostics; G2 reruns and any new triple is fixed in the same group or becomes a late_regressions entry. QUESTION 5 (default yes): dual-green runs for each tsc segment of a && script, and the trial commit subject is chore(trial): fix G<n> <cause> (...) not trial-fix: G<n>. QUESTION 6 (default GF applies 5b.8): regressions.json labels 27 passing test workspaces invalid-measurement (missing-row) but 5b.8 says unchanged-pass; verdict() would read incomplete after TR5 if the label is reused; TR4 stays frozen. QUESTION 7 (default pm-decision, defer to Phase 5): a packages/ai source edit has no type-only proof gate in TR5. QUESTION 8 (default yes): P3_TR5_BASE is a second capture because P3_PHASE_BASE must not move. QUESTION 9 (default applies): the PM load ceiling 6 and 60 s cap apply to TR5; noisy rows stay valid because TR5 compares diagnostics and failing pairs. Facts changed: TR5 has four cause groups plus a final re-run; 18 js-api-consumer rows stay red under 7.0.2 by a recorded default decision until Phase 5; a new base value P3_TR5_BASE exists; TR8 also needs a patch for install commit b345d890f; the Phase 3 report target (2026-12-02) is unchanged by this role. Next marker: the orchestrator sets [~] on the TR5 task before R1 (Red G1: helper cases and P3TrialFixG1Tests).
+END_MEASURE_AGENT_RESULT
