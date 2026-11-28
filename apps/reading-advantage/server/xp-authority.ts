@@ -248,7 +248,9 @@ export async function awardXpOnce({
   xpEarned: number;
   tx?: typeof db;
 }): Promise<XpAwardResult> {
-  if (xpEarned <= 0) return { duplicate: false, xpEarned: 0, userXp: null };
+  // A zero-XP completion still records its key in the ledger below. The
+  // duplicate check then reports a retry of the same key as a duplicate.
+  // The user row keeps its XP; only the ledger row and updatedAt change.
   // A caller that owns the transaction already holds the connection and the
   // row lock in the same order, so the award takes no second lock.
   if (tx) {
