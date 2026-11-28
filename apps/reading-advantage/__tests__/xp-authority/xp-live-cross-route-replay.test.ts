@@ -177,4 +177,25 @@ liveDescribe("I3 live cross-route game replay on one completion key", () => {
     expect(await retried.json()).toMatchObject({ xpEarned: 0, duplicate: true });
     expect(await ledgerCount()).toBe(1);
   });
+
+  // Red at 2dc16d4: the APK retry returns duplicate:false.
+  test("a zero-XP completion keeps its duplicate status when the client retries through APK", async () => {
+    const input = {
+      ...gameInput(),
+      score: 0, correctAnswers: 0, totalAttempts: 0,
+      accuracy: 0, duration: 0, victory: false,
+    };
+    const first = await legacyRouteComplete(new NextRequest(
+      "http://localhost.test/api/v1/games/magic-defense/complete",
+      { method: "POST", body: JSON.stringify(input) },
+    ));
+    expect(first.status).toBe(200);
+    expect(await first.json()).toMatchObject({ xpEarned: 0, duplicate: false });
+    const retry = await apkComplete(new NextRequest(
+      "http://localhost.test/api/v1/apk/complete",
+      { method: "POST", body: JSON.stringify(input) },
+    ));
+    expect(retry.status).toBe(200);
+    expect(await retry.json()).toMatchObject({ xpEarned: 0, duplicate: true });
+  });
 });
