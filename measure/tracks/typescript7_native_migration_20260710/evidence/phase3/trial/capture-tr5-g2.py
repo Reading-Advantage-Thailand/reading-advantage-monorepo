@@ -20,6 +20,7 @@ TRIAL_ROOT = Path("/home/daniebo/Desktop/rama-worktrees/ts7-trial")
 RAW_DIR = TRACK_DIR / "evidence" / "phase3" / "trial" / "raw-logs"
 TYPECHECK = TRACK_DIR / "evidence" / "phase3" / "trial" / "typecheck-ts7.json"
 CONTROL_TSC = TRIAL_ROOT / ".ts59" / "node_modules" / ".bin" / "tsc"
+TS59_CHECK = TRACK_DIR / "evidence" / "phase3" / "trial" / "ts59-check.mjs"
 TRIAL_TSC = TRIAL_ROOT / "node_modules" / ".bin" / "tsc"
 DRIVER = str((TRACK_DIR / "evidence" / "phase3" / "trial" / "capture-tr5-g2.py").relative_to(ROLE_ROOT))
 MAX_LOAD1 = 6.0
@@ -151,14 +152,17 @@ def run_b(row: dict[str, Any], time_path: Path) -> tuple[int, str, list[dict[str
 
 
 def run_a(row: dict[str, Any], time_path: Path, temp: Path) -> tuple[int, str, list[dict[str, Any]], str]:
-    """Run every script segment with the side TypeScript 5.9.3 compiler."""
+    """Run every script segment with the single-process 5.9.3 checker."""
     parts = [part.strip() for part in row["script"].split(" && ")]
     commands: list[list[str]] = []
     for part in parts:
         tokens = shlex.split(part)
         if not tokens or tokens[0] != "tsc":
             raise ValueError(f"unsupported check-types segment: {part}")
-        commands.append([str(CONTROL_TSC), *tokens[1:]])
+        config = "tsconfig.json"
+        if "-p" in tokens:
+            config = tokens[tokens.index("-p") + 1]
+        commands.append(["node", str(TS59_CHECK), config])
     exit_path = temp / "segment-exits"
     script_lines = ["set +e"]
     outputs: list[Path] = []
