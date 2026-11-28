@@ -497,7 +497,7 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 
 - Role: Measure Junior Green. Model: HungerG Free. Round R2, group G1 `types-default`.
 - Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. `P3_TR5_BASE`: `28742976da03bd8c677087996fe7bab828b3f2b1`. Resumed `role_base_sha`: `79936f041a51b06b7317ecc9dfc7d330a33f0085`.
-- Records commits: `8bdc6208a0c3f3dc4105911648584ee069b142e6` finalizes `measure/runs/typescript7_native_migration_20260710/green-p3t-tr5-g1-0ac7133.log`. `8dffb80e66405ec28d2508f6f5c3bcf86b032db9` records `TR5-state`. Earlier blocked log commits remain in history.
+- Records commits: `aa5ba94bb0d27f58b4535b58acdee17d149ddb15` finalizes `measure/runs/typescript7_native_migration_20260710/green-p3t-tr5-g1-0ac7133.log`. `8dffb80e66405ec28d2508f6f5c3bcf86b032db9` records `TR5-state`. Earlier blocked log commits remain in history.
 - Targeted Red rerun after option A: exit 1, `Ran 49 tests`, `FAILED (failures=17)`, and no errors part. The new mixed-path guard passes.
 - Resolved defect: Red option A added `packages/architecture-enforcement/tsconfig.json` to the 15 allowed G1 paths.
 - Remaining defect: the mixed row keeps 250 `js-api` diagnostics after its node fix. `test_residual_buckets_clean` allows them, but `test_fix_results_recomputed` rejects the resulting whole-workspace `regression` class.
