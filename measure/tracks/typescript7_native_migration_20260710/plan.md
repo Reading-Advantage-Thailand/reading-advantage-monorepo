@@ -543,6 +543,21 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - Orchestrator retry-2 decisions in force (one line each): (a) new vitest-globals triples are late entries only with `cross_group: types-default` and the `G1-FU-marketing-test-types` reference; never for node or baseurl triples; no `jest` in G2 scope. (b) every G2 side-A log proves its compiler with a `TS_MODULE=<path> VERSION=5.9.3` line from the type-checking process; a log without it or with 7.x fails. G1 side-A logs carry no such line; that gap is a finding for the orchestrator, not a G1 failure.
 - TR5 stays `[~]`. Green R5 retry owns the `late_regressions` rows for the 28 accounts and the marketing triples, the G2 `fixes.json` entries and gates, and review R6. No install, build, type check, or heavy job ran. No production code, manifest, or lockfile changed.
 
+#### TR5 G2 Green evidence (Junior Green, 2026-11-29)
+
+- Role: Measure Junior Green. Model: opencode-go/hy4-flash-free#high. Round R5, group G2 `baseurl-removed`.
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. Final `role_base_sha`: `5b0fb1c009be0d6d698e3a4af186d575719ce50b`. `P3_TR5_BASE`: `28742976da03bd8c677087996fe7bab828b3f2b1`.
+- Implementation commit: `437840ccef267bae442fcdf2b47c0d92382db939`. It adds `fixes.json`, `patches/G2.patch`, the `TR5-G2-*` raw logs, and the run log. Plan evidence: the commit that adds this block.
+- Trial commit: `22f80cb65cc8573da9a491b95b68f8bf1e481df4`. It changes the six G2 tsconfigs only. The staged `.puppeteerrc.cjs` and the generated `next-env.d.ts` files stay out. `G2.patch` applies to the trial base and passes `config_scope_violations` on all six paths.
+- TypeScript 7.0.2: six B reruns. `apps/accounts` exits 1 with 28 late triples from the newly reached second segment. `apps/marketing` exits 1 with 503 late triples. The other four workspaces exit 0 with zero diagnostics.
+- TypeScript 5.9.3: six A reruns exit 0 with zero diagnostics. Each side-A log carries `TS_MODULE=<resolved .ts59 typescript> VERSION=5.9.3` printed by the type-checking process. The resolved path is the `.ts59` pnpm copy of TypeScript 5.9.3.
+- Late regressions: 28 accounts triples with JA-1; 503 marketing triples with JA-1. No `jest` entry is used in G2.
+- One new marketing test pair, the `phase-1-boot` alias assertion, is routed to G3 in `fixes.json` with reason "relative paths after baseUrl removal" and the expected G3 test-file assertion update.
+- Vinext builds: pre marketing 0 (168 new files), pre fixture 0 (70), post marketing 0 (168, HTTP 200 on `/` and HTTP 401 on `/api/campaigns`), post fixture 0 (70), fixture probe `HTTP_STATUS=200` with the marker.
+- Five 5c test reruns ran. Four match the TR3 pairs exactly. The boot pair is the routed G3 item.
+- GREEN_TEST_COMMAND: `Ran 66 tests`, `OK`. Earlier TR1 to TR4 plus G1 classes: `Ran 117 tests`, `OK`. Vinext module: `Ran 29 tests`, `OK (skipped=21)`.
+- `TR5` stays `[~]`. G2 is ready for review R6; G3 remains next.
+
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 
 - [ ] Task: Inventory the Node-only dependencies.
