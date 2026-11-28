@@ -64,6 +64,7 @@ import { EnchantedLibraryController } from "@/server/controllers/enchanted-libra
 import { PotionRushController } from "@/server/controllers/potion-rush-controller";
 import { DragonRiderController } from "@/server/controllers/dragon-rider-controller";
 import { gameCompletionInputSchema, calculateGameXP } from "@reading-advantage/domain/games";
+import { db } from "@reading-advantage/db";
 
 function reqWith(body: object): ExtendedNextRequest {
   const req = new NextRequest("http://localhost.test/api/v1/games/complete", {
@@ -205,6 +206,27 @@ describe("games authority", () => {
       const body = await res.json();
       expect([body.xpEarned ?? 0, entry.label]).toEqual([0, entry.label]);
     }
+    expect(db.insert).not.toHaveBeenCalled();
+    expect(db.update).not.toHaveBeenCalled();
+    expect(rateCalls).toBe(0);
+  });
+
+  test.each([
+    { key: "4100", correctAnswers: 0, totalAttempts: 0, accuracy: 0, duration: 0, victory: false, expected: 0 },
+    { key: "4101", correctAnswers: 3, totalAttempts: 4, accuracy: 0.75, duration: 59999, victory: false, expected: 4 },
+    { key: "4102", correctAnswers: 3, totalAttempts: 4, accuracy: 0.75, duration: 60000, victory: false, expected: 3 },
+    { key: "4103", correctAnswers: 10, totalAttempts: 10, accuracy: 1, duration: 30000, victory: true, expected: 10 },
+  ])("server XP follows the completion boundaries: $expected", async ({ key, expected, ...evidence }) => {
+    const response = await MagicDefenseController.completeGame(
+      reqWith({
+        ...validInput("magic-defense"),
+        ...evidence,
+        score: 42,
+        idempotencyKey: `123e4567-e89b-42d3-a456-42661417${key}`,
+      }),
+    );
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ xpEarned: expected, duplicate: false });
   });
 
   test("game invalid evidence returns 400 with 0 XP", async () => {

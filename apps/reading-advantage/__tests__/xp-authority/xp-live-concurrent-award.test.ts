@@ -12,7 +12,7 @@ jest.mock("@reading-advantage/auth", () => {
 });
 
 import { and, eq } from "@reading-advantage/db";
-import { users, xpLogs } from "@reading-advantage/db/schema";
+import { gameRankings, userActivity, users, xpLogs } from "@reading-advantage/db/schema";
 import { MagicDefenseController } from "@/server/controllers/magic-defense-controller";
 import { CastleDefenseController } from "@/server/controllers/castle-defense-controller";
 import { DragonFlightController } from "@/server/controllers/dragon-flight-controller";
@@ -159,6 +159,15 @@ liveDescribe("G5 live concurrent award", () => {
         .where(eq(users.id, USER_ID))
         .limit(1);
       expect(user.xp).toBe(paid[0].xpEarned);
+      expect(paid[0].xpEarned).toBe(10);
+      const logs = await db.select().from(xpLogs).where(eq(xpLogs.userId, USER_ID));
+      expect(logs).toHaveLength(1);
+      expect(logs[0].xpEarned).toBe(10);
+      const activities = await db.select().from(userActivity).where(eq(userActivity.userId, USER_ID));
+      expect(activities).toHaveLength(1);
+      const rankings = await db.select().from(gameRankings).where(eq(gameRankings.userId, USER_ID));
+      expect(rankings).toHaveLength(1);
+      expect(rankings[0].totalXp).toBe(10);
     },
     20000,
   );

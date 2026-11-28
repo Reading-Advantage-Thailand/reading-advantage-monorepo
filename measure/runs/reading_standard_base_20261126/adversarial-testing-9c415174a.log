@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: partial
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: validation Jest 4 suites and 48 tests passed; isolated Postgres 10 tests passed and 1 failed; check-types passed; XP check self-tests passed; A7 fixture rejected
+files_changed: eight XP test files and two audit records
+plan_updates: none; this role has no plan write scope
+known_failures: F1 zero-XP legacy completion returns duplicate:false instead of true on retry, with zero new XP
+handoff: Route F1 to jr-green as a wrong-output finding under FR-3. The failing test stays red. Rerun the adversarial gate after remediation. Paid retries, both route orders, concurrent duplicates, rejected invalid evidence, and own history for separate schools pass. Keep the gate logs uncommitted.
+END_MEASURE_AGENT_RESULT

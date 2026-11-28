@@ -131,4 +131,19 @@ liveDescribe("E1 live game completion", () => {
     expect(rankings.length).toBe(1);
     expect(rankings[0].totalXp).toBe(firstBody.xpEarned);
   });
+
+  // Red at 9c415174a: the retry returns duplicate:false.
+  test("zero-XP completion reports a duplicate on a normal retry", async () => {
+    const input = {
+      ...gameInput(),
+      score: 0, correctAnswers: 0, totalAttempts: 0,
+      accuracy: 0, duration: 0, victory: false,
+    };
+    const first = await ctxlessComplete(input);
+    expect(first.status).toBe(200);
+    expect(await first.json()).toMatchObject({ duplicate: false, xpEarned: 0 });
+    const retry = await ctxlessComplete(input);
+    expect(retry.status).toBe(200);
+    expect(await retry.json()).toMatchObject({ duplicate: true, xpEarned: 0 });
+  });
 });

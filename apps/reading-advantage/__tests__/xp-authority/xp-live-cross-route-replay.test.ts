@@ -11,12 +11,20 @@ jest.mock("@reading-advantage/auth", () => {
   return helpers.installFaithfulRateLimit();
 });
 
+const mockGetCurrentUser = jest.fn();
+jest.mock("@/lib/session", () => ({
+  getCurrentUser: () => mockGetCurrentUser(),
+}));
+
 import { eq } from "@reading-advantage/db";
-import { schools, users, xpLogs } from "@reading-advantage/db/schema";
+import { gameCompletions, gameRankings, schools, users, xpLogs } from "@reading-advantage/db/schema";
 import { createTenantDB } from "@reading-advantage/domain";
 import { recordGameCompletion } from "@reading-advantage/domain/games";
 import type { GameCompletionResult } from "@reading-advantage/domain/games";
 import { MagicDefenseController } from "@/server/controllers/magic-defense-controller";
+import { POST as apkComplete } from "@/app/api/v1/apk/complete/route";
+import { POST as legacyRouteComplete } from "@/app/api/v1/games/magic-defense/complete/route";
+import { NextRequest } from "next/server";
 import {
   closeAllLiveClients,
   liveDb,
@@ -98,6 +106,10 @@ liveDescribe("I3 live cross-route game replay on one completion key", () => {
   beforeEach(async () => {
     jest.clearAllMocks();
     resetRateBuckets();
+    mockGetCurrentUser.mockResolvedValue({
+      id: USER_ID, username: USER_ID, display_name: USER_ID,
+      role: "STUDENT", school_id: SCHOOL_ID, xp: 0, level: 1, cefr_level: "A1",
+    });
     const db = liveDb();
     await truncateXpTables(db);
     await db.insert(schools).values({ id: SCHOOL_ID, name: "Replay school" }).onConflictDoNothing();
@@ -126,6 +138,11 @@ liveDescribe("I3 live cross-route game replay on one completion key", () => {
     expect(second).toMatchObject({ duplicate: true, xpEarned: 0, status: 200 });
     expect(await ledgerCount()).toBe(1);
     expect(await storedUserXp()).toBe(firstBody.xpEarned);
+    const completions = await liveDb().select().from(gameCompletions).where(eq(gameCompletions.userId, USER_ID));
+    expect(completions).toHaveLength(0);
+    const rankings = await liveDb().select().from(gameRankings).where(eq(gameRankings.userId, USER_ID));
+    expect(rankings).toHaveLength(1);
+    expect(rankings[0].totalXp).toBe(firstBody.xpEarned);
   });
 
   test("domain first, then the legacy path returns HTTP 200 duplicate with zero new XP", async () => {
@@ -138,6 +155,26 @@ liveDescribe("I3 live cross-route game replay on one completion key", () => {
     const secondBody = (await second.json()) as { duplicate: boolean; xpEarned: number };
     expect(secondBody.duplicate).toBe(true);
     expect(secondBody.xpEarned).toBe(0);
+    expect(await ledgerCount()).toBe(1);
+  });
+
+  test.each(["legacy", "apk"])("a legitimate retry through both HTTP handlers: %s first", async (firstRoute) => {
+    const input = gameInput();
+    const legacy = () => legacyRouteComplete(new NextRequest(
+      "http://localhost.test/api/v1/games/magic-defense/complete",
+      { method: "POST", body: JSON.stringify(input) },
+    ));
+    const apk = () => apkComplete(new NextRequest(
+      "http://localhost.test/api/v1/apk/complete",
+      { method: "POST", body: JSON.stringify(input) },
+    ));
+    const [first, second] = firstRoute === "legacy" ? [legacy, apk] : [apk, legacy];
+    const completed = await first();
+    expect(completed.status).toBe(200);
+    expect(await completed.json()).toMatchObject({ xpEarned: 10, duplicate: false });
+    const retried = await second();
+    expect(retried.status).toBe(200);
+    expect(await retried.json()).toMatchObject({ xpEarned: 0, duplicate: true });
     expect(await ledgerCount()).toBe(1);
   });
 });

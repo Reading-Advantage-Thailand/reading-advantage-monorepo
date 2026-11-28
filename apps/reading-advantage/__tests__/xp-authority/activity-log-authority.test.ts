@@ -63,6 +63,7 @@ import {
   xpForActivityType,
 } from "@/server/controllers/user-controller";
 import { ActivityType } from "@/lib/enums";
+import { db } from "@reading-advantage/db";
 
 function reqWith(userId: string, body: object): ExtendedNextRequest {
   const req = new NextRequest(
@@ -113,6 +114,8 @@ describe("activity log authority", () => {
     expect(res.status).toBe(400);
     const body = await res.json();
     expect(body.xpEarned).toBe(0);
+    expect(db.insert).not.toHaveBeenCalled();
+    expect(db.update).not.toHaveBeenCalled();
   });
 
   test("activity log invalid evidence returns 400 with 0 XP", async () => {
@@ -128,6 +131,8 @@ describe("activity log authority", () => {
     expect(res.status).toBe(400);
     const body = await res.json();
     expect(body.xpEarned).toBe(0);
+    expect(db.insert).not.toHaveBeenCalled();
+    expect(db.update).not.toHaveBeenCalled();
   });
 
   test("activity log duplicate returns 200 with no second award", async () => {

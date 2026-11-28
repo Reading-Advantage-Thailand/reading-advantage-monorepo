@@ -70,6 +70,7 @@ import {
   updateUser,
   xpForActivityType,
 } from "@/server/controllers/user-controller";
+import { assertSelfOrAllowedStaff } from "@/server/controllers/auth-controller";
 import { ActivityType } from "@/lib/enums";
 
 interface SessionUser {
@@ -443,6 +444,13 @@ describe("student data staff scope", () => {
   };
 
   beforeEach(resetDbDefaults);
+
+  it("the student authorization policy permits only the session owner's records", async () => {
+    const request = makeRequest("student-1", {}, { method: "GET" });
+    await expect(assertSelfOrAllowedStaff(request, "student-1")).resolves.toBe(true);
+    await expect(assertSelfOrAllowedStaff(request, "student-2")).resolves.toBe(false);
+    expect(selectMock).not.toHaveBeenCalled();
+  });
 
   it("returns 403 for a cross-school teacher on getStudentData", async () => {
     const res = await getStudentData(

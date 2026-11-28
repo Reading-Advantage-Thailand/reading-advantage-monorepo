@@ -97,6 +97,9 @@ describe("C7 flashcard family", () => {
     expect(res.status).toBe(400);
     const body = await res.json();
     expect(body.xpEarned ?? 0).toBe(0);
+    expect(dbRows("xp_logs")).toHaveLength(0);
+    expect(dbRows("user_activity")).toHaveLength(0);
+    expect(dbRows("users")).toEqual([expect.objectContaining({ id: userId, xp: 0 })]);
   });
 
   test("word ordering rejects a word-family target with 400 and 0 XP", async () => {
@@ -135,6 +138,15 @@ describe("C7 flashcard family", () => {
     expect(res.status).toBe(400);
     const body = await res.json();
     expect(body.xpEarned ?? 0).toBe(0);
+    expect(dbRows("xp_logs")).toHaveLength(0);
+    expect(dbRows("user_activity")).toHaveLength(0);
+    expect(dbRows("users")).toEqual([
+      expect.objectContaining({ id: userId, xp: 0 }),
+      expect.objectContaining({ id: otherId, xp: 0 }),
+    ]);
+    expect(dbRows("user_sentence_records")).toEqual([
+      expect.objectContaining({ id: FOREIGN_SENTENCE_ID, userId: otherId, reps: 2 }),
+    ]);
   });
 
   test("a non-UUID sentence id returns 400 and never 500", async () => {
