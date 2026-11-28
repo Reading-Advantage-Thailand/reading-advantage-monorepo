@@ -1636,6 +1636,27 @@ class P3TrialHelperTests(unittest.TestCase):
         self.assertEqual(len(gate_problems), 1)
         self.assertIn(G2_TEST_TYPES_FOLLOW_UP_REF, gate_problems[0])
 
+    def test_g2_routed_pair_guard_cases(self) -> None:
+        """A listed pair passes; an unlisted pair fails."""
+        routed = [
+            {
+                "workspace": "apps/marketing",
+                "group": "G2",
+                "file": "app/__tests__/phase-1-boot.test.ts",
+                "test": "Phase 1: boot",
+                "reason": "asserts app/*; tsconfig now declares ./app/*; "
+                + G2_ROUTED_G3_REASON,
+                "expected_g3_change": G2_ROUTED_G3_CHANGE,
+            }
+        ]
+        pair = ("app/__tests__/phase-1-boot.test.ts", "Phase 1: boot")
+        self.assertTrue(_g2_routed_pair_ok(self, "apps/marketing", pair, routed))
+        self.assertFalse(
+            _g2_routed_pair_ok(
+                self, "apps/marketing", ("other/file.test.ts", "Other test"), routed
+            )
+        )
+
     def test_g2_full_record_positive_control(self) -> None:
         """A contract-exact record passes every G2 check function."""
         accounts_triples = [
@@ -1818,6 +1839,24 @@ class P3TrialHelperTests(unittest.TestCase):
                 _g2_rerun_problems_recomputed(clean_row, "DIAGNOSTICS=0\n", [0], [], entry),
                 [],
             )
+        boot_pair = (
+            "app/__tests__/phase-1-boot.test.ts",
+            "Phase 1: Vinext Scaffold + Monorepo Integration boot smoke > "
+            "Scaffold invariants (Phase 1 tasks 1-2) > "
+            "tsconfig.json declares the Vinext plugin and @/* → app/* alias",
+        )
+        routed = [
+            {
+                "workspace": "apps/marketing",
+                "group": "G2",
+                "file": boot_pair[0],
+                "test": boot_pair[1],
+                "reason": "asserts app/*; tsconfig now declares ./app/*; "
+                + G2_ROUTED_G3_REASON,
+                "expected_g3_change": G2_ROUTED_G3_CHANGE,
+            }
+        ]
+        self.assertTrue(_g2_routed_pair_ok(self, "apps/marketing", boot_pair, routed))
 
     def test_g2_full_record_negative_variants(self) -> None:
         """One broken rule per variant fails the G2 late gate."""
@@ -4740,6 +4779,11 @@ G2_VINEXT_WORKSPACES = ("apps/marketing", "apps/activity-vinext-fixture")
 G2_LATE_BUCKETS = ("js-api", "follow-on", "other")
 G2_LATE_DECISION_REFS = ("JA-1", "pm-decisions/js-api-consumer.md")
 G2_TEST_TYPES_FOLLOW_UP_REF = "G1-FU-marketing-test-types"
+G2_ROUTED_G3_REASON = "relative paths after baseUrl removal"
+G2_ROUTED_G3_CHANGE = (
+    "update the test-file assertion to the relative paths value "
+    "(G3 test-file literal edit)"
+)
 G2_G1_SIDE_PROOF_FINDING = (
     "TR5-G1 side-A logs hold TSC_VERSION=Version 5.9.3 only; they carry no "
     "`TS_MODULE=<path> VERSION=5.9.3` compiler-proof line. The G2 compiler-proof rule "
@@ -4799,6 +4843,58 @@ def _g2_late_triples(
                 return set()
             claimed.add(tuple(triple))
     return claimed
+
+
+def _g2_routed_pair_ok(
+    test: unittest.TestCase,
+    workspace: str,
+    pair: tuple[Any, ...],
+    routed: list[Any],
+) -> bool:
+    """Check whether a new failing pair is routed to G3 in fixes.json.
+
+    A new pair passes only when `fixes.json` lists it in a
+    `routed_to_g3` entry with the workspace, the file, the test name,
+    the reason (relative paths after baseUrl removal), and the
+    expected G3 change (the test-file assertion update). Any unlisted
+    new failure still fails.
+
+    Args:
+        test: The calling test case.
+        workspace: The workspace name from the gate log.
+        pair: The `(file, test name)` failing pair.
+        routed: The `routed_to_g3` list of the record.
+
+    Returns:
+        True when the pair is routed to G3.
+    """
+    name = pair[1] if len(pair) > 1 else ""
+    for item in routed:
+        if not isinstance(item, dict):
+            test.fail(f"TR5 routed_to_g3 item for {workspace} is not a mapping")
+            return False
+        if item.get("workspace") != workspace or item.get("group") != "G2":
+            continue
+        if item.get("file") != pair[0]:
+            continue
+        if item.get("test") not in (name, pair[1] if len(pair) > 1 else ""):
+            continue
+        reason = str(item.get("reason", ""))
+        change = str(item.get("expected_g3_change", ""))
+        if G2_ROUTED_G3_REASON not in reason:
+            test.fail(
+                f"TR5 routed_to_g3 pair for {workspace} names no "
+                f"{G2_ROUTED_G3_REASON} reason"
+            )
+            return False
+        if G2_ROUTED_G3_CHANGE not in change:
+            test.fail(
+                f"TR5 routed_to_g3 pair for {workspace} names no "
+                "G3 test-file assertion update"
+            )
+            return False
+        return True
+    return False
 
 
 def _g2_message_map(log_text: str) -> dict[tuple[Any, ...], str]:
@@ -7115,12 +7211,14 @@ class P3TrialFixG2Tests(unittest.TestCase):
                 tuple(p) for p in before_rows[workspace].get("failures", [])
             }
             new_pairs = after_pairs - before_pairs
-            if new_pairs:
-                self.fail(
-                    f"TR5 G2 test rerun for {workspace} adds a new failing pair: "
-                    f"{sorted(new_pairs)[0]}"
-                )
-                return
+            routed = _as_list(self, record.get("routed_to_g3", []), "routed_to_g3")
+            for pair in sorted(new_pairs):
+                if not _g2_routed_pair_ok(self, workspace, pair, routed):
+                    self.fail(
+                        f"TR5 G2 test rerun for {workspace} adds a new failing pair: "
+                        f"{sorted(new_pairs)[0]}"
+                    )
+                    return
         for workspace in workspaces:
             if workspace not in covered:
                 self.fail(f"TR5 gates hold no G2 test rerun for {workspace}")

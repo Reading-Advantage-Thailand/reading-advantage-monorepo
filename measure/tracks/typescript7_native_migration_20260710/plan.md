@@ -539,6 +539,7 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - The TR1 to TR4 classes plus G1 stay exit 0 with the nine-commit Green list (`Ran 112 tests`, `OK`). The vinext module stays exit 0 (`Ran 29 tests`, `OK (skipped=21)`).
 - Orchestrator decisions in force (one line each): Q4 routes masked G2 diagnostics to the same group or records late_regressions. Q5 runs dual-green per `&&` segment and commits trials as `chore(trial): fix G2 ... (track_id: typescript7_native_migration_20260710)`.
 - `measure/tech-debt.md` stays untouched in this round (over its cap).
+- G2 routes the marketing phase-1-boot paths assertion to G3 (orchestrator 2026-11-29). G3 Red must require that test-file edit.
 - Orchestrator retry-2 decisions in force (one line each): (a) new vitest-globals triples are late entries only with `cross_group: types-default` and the `G1-FU-marketing-test-types` reference; never for node or baseurl triples; no `jest` in G2 scope. (b) every G2 side-A log proves its compiler with a `TS_MODULE=<path> VERSION=5.9.3` line from the type-checking process; a log without it or with 7.x fails. G1 side-A logs carry no such line; that gap is a finding for the orchestrator, not a G1 failure.
 - TR5 stays `[~]`. Green R5 retry owns the `late_regressions` rows for the 28 accounts and the marketing triples, the G2 `fixes.json` entries and gates, and review R6. No install, build, type check, or heavy job ran. No production code, manifest, or lockfile changed.
 
