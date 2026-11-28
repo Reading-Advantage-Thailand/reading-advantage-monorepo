@@ -843,6 +843,18 @@ class P3TrialScopeTests(unittest.TestCase):
         bad_prefix = "+a row without the date pipe\n"
         self.assertFalse(_trial_tech_debt_diff_ok(bad_prefix))
 
+    def test_summary_invalid_key_counts_invalid_measurement_rows(self) -> None:
+        """The invalid summary key counts invalid-measurement rows."""
+        rows = [
+            {"class": "regression"},
+            {"class": "invalid-measurement"},
+            {"class": "invalid-measurement"},
+        ]
+        self.assertEqual(_tr4_summary_want(rows, "invalid"), 2)
+        self.assertEqual(_tr4_summary_want(rows, "regression"), 1)
+        old = sum(1 for r in rows if r.get("class") == "invalid")
+        self.assertEqual(old, 0)
+
     def test_green_commits_in_scope(self) -> None:
         """Every Green commit touches only the allowed trial paths."""
         commits = os.environ.get("P3_GREEN_COMMITS", "").split()
@@ -2956,6 +2968,21 @@ def _tr4_expected_class(
     return classify(kind, control_row, trial_row, flake, parity)
 
 
+def _tr4_summary_want(rows: list[dict[str, Any]], key: str) -> int:
+    """Count the rows behind one summary key.
+
+    Args:
+        rows: The classified regression rows.
+        key: One of `REGRESSION_SUMMARY_KEYS`.
+
+    Returns:
+        The row count. The `invalid` key counts rows of class
+        `invalid-measurement`, which is the only invalid class.
+    """
+    want_class = "invalid-measurement" if key == "invalid" else key
+    return sum(1 for r in rows if isinstance(r, dict) and r.get("class") == want_class)
+
+
 def _tr4_control_fails(row: dict[str, Any]) -> bool:
     """Decide whether a control row itself fails.
 
@@ -3333,7 +3360,7 @@ class P3TrialRegressionTests(unittest.TestCase):
             return
         assert isinstance(rows, list)
         for key in REGRESSION_SUMMARY_KEYS:
-            want = sum(1 for r in rows if isinstance(r, dict) and r.get("class") == key)
+            want = _tr4_summary_want(rows, key)
             if key == "invalid":
                 have = summary.get("invalid")
                 have_count = len(have) if isinstance(have, list) else -1
