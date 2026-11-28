@@ -1,0 +1,9 @@
+{
+  "id": "TR4-flake-B-apps-accounts-1",
+  "heavy": true,
+  "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/accounts --gate TR4-flake-B-apps-accounts-1 --expect-tsc 7.0.2\"",
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-apps-accounts-1.log",
+  "start_epoch": 1795872775,
+  "exit": 0,
+  "elapsed_s": 21
+}

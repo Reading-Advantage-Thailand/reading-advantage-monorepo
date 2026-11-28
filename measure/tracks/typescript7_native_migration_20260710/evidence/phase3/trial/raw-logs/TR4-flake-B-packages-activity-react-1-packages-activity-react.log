@@ -1,0 +1,59 @@
+WS=packages/activity-react
+RUNNER=vitest
+TEST_FILES_GIT=6
+SCRIPT=vitest run --maxWorkers=1
+CMD=pnpm --filter @reading-advantage/activity-react exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=3.38
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16515
+SWAPFREE_KIB_START=2871308
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/activity-react
+
+ ❯ src/__tests__/package-boundaries.test.ts (3 tests | 2 failed) 32ms
+     × keeps recursive production imports framework, server, database, and provider neutral 3ms
+     × documents every exported declaration at the package boundary 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/package-boundaries.test.ts > activity React package boundaries > keeps recursive production imports framework, server, database, and provider neutral
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ src/__tests__/package-boundaries.test.ts:25:94
+     23|     const forbidden = /(?:^next(?:\/|$)|vinext|drizzle|prisma|firebase…
+     24|     for (const path of await sourceFiles(sourceRoot)) {
+     25|       const source = ts.createSourceFile(path, await readFile(path, "u…
+       |                                                                                              ^
+     26|       const imports = source.statements
+     27|         .filter(ts.isImportDeclaration)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/package-boundaries.test.ts > activity React package boundaries > documents every exported declaration at the package boundary
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ src/__tests__/package-boundaries.test.ts:38:94
+     36|     const undocumented: string[] = [];
+     37|     for (const path of await sourceFiles(sourceRoot)) {
+     38|       const source = ts.createSourceFile(path, await readFile(path, "u…
+       |                                                                                              ^
+     39|       for (const statement of source.statements) {
+     40|         const modifiers = ts.canHaveModifiers(statement) ? ts.getModif…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 19 passed (21)
+   Start at  21:22:20
+   Duration  3.22s (transform 115ms, setup 475ms, import 131ms, tests 475ms, environment 1.70s)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/activity-react:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=256320
+ELAPSED_MS=11540
+LOAD1_START=3.38
+LOAD1_END=3.01
+SWAPFREE_KIB_END=2871320

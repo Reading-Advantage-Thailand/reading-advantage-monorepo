@@ -1,0 +1,51 @@
+GATE=TR4-A-tests-packages-codecamp-knowledge
+CMD=capture-test-runs.py --workspace packages/codecamp-knowledge --gate TR4-A-tests-packages-codecamp-knowledge
+START_EPOCH=1795876199
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=2.33
+MEMAVAIL_MB_START=16441
+SWAPFREE_KIB_START=2873808
+DISK_FREE_MB=494281
+TSC_VERSION=Version 5.9.3
+WS=packages/codecamp-knowledge
+RUNNER=vitest
+TEST_FILES_GIT=11
+TSC_VERSION=Version 5.9.3
+WS=packages/codecamp-knowledge
+RUNNER=vitest
+TEST_FILES_GIT=11
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/codecamp-knowledge exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 5.9.3
+LOAD1_START=2.33
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16441
+SWAPFREE_KIB_START=2873808
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/codecamp-knowledge
+
+
+ Test Files  10 passed (10)
+      Tests  90 passed (90)
+   Start at  21:30:12
+   Duration  7.16s (transform 393ms, setup 0ms, import 1.63s, tests 4.63s, environment 1ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=501748
+ELAPSED_MS=20300
+LOAD1_START=2.33
+LOAD1_END=4.54
+SWAPFREE_KIB_END=2874252
+WS_EXIT=0
+PEAK_RSS_KIB=501748
+ELAPSED_MS=20300
+LOAD1_START=2.33
+LOAD1_END=4.54
+SWAPFREE_KIB_END=2874252
+VALID=1
+SWAPFREE_KIB_END=2874252
+LOAD1_END=4.54
+EXIT=0
+ELAPSED_S=20

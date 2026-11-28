@@ -1,0 +1,44 @@
+WS=apps/accounts
+RUNNER=vitest
+TEST_FILES_GIT=27
+SCRIPT=vitest run
+CMD=pnpm --filter accounts exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 5.9.3
+LOAD1_START=5.94
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=14915
+SWAPFREE_KIB_START=2569764
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/accounts
+
+Demo identity verified: demo-sales-rep
+Demo identity verified: demo-marketing-user
+Demo identity verified: demo-no-role
+Demo identity verified: demo-sales-rep
+Demo identity verified: demo-marketing-user
+Demo identity verified: demo-no-role
+Demo identity ready: demo-sales-rep
+Demo identity ready: demo-marketing-user
+Demo identity ready: demo-no-role
+Demo identity ready: demo-sales-rep
+Demo identity ready: demo-marketing-user
+Demo identity ready: demo-no-role
+Demo identity verified: demo-sales-rep
+Demo identity verified: demo-marketing-user
+Demo identity verified: demo-no-role
+Demo identity ready: demo-sales-rep
+Demo identity ready: demo-marketing-user
+Demo identity ready: demo-no-role
+
+ Test Files  25 passed | 1 skipped (26)
+      Tests  161 passed | 1 skipped (162)
+   Start at  20:32:39
+   Duration  16.06s (transform 2.41s, setup 0ms, import 11.30s, tests 1.37s, environment 937ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=422656
+ELAPSED_MS=24480
+LOAD1_START=5.94
+LOAD1_END=5.38
+SWAPFREE_KIB_END=2572644

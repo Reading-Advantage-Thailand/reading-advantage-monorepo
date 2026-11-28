@@ -1,0 +1,26 @@
+WS=packages/activity-react
+RUNNER=vitest
+TEST_FILES_GIT=6
+SCRIPT=vitest run --maxWorkers=1
+CMD=pnpm --filter @reading-advantage/activity-react exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 5.9.3
+LOAD1_START=3.50
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16637
+SWAPFREE_KIB_START=2871308
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/activity-react
+
+
+ Test Files  5 passed (5)
+      Tests  21 passed (21)
+   Start at  21:22:08
+   Duration  3.52s (transform 205ms, setup 472ms, import 382ms, tests 523ms, environment 1.71s)
+
+WS_EXIT=0
+PEAK_RSS_KIB=252364
+ELAPSED_MS=6140
+LOAD1_START=3.50
+LOAD1_END=3.38
+SWAPFREE_KIB_END=2871308

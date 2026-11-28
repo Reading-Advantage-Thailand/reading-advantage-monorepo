@@ -232,6 +232,7 @@ def build_row(
     swap_start: int,
     start_epoch: int,
     extra_env: dict[str, str] | None = None,
+    tsc_version: str = EXPECTED_TSC,
 ) -> dict[str, Any]:
     """Run the workspace test command and build its evidence row.
 
@@ -247,6 +248,7 @@ def build_row(
         swap_start: SwapFree in KiB before the run.
         start_epoch: Epoch when the gate started.
         extra_env: Extra environment entries for the test process.
+        tsc_version: Labeled TypeScript version printed into the log and row.
 
     Returns:
         Complete evidence row with validity and resource fields.
@@ -272,7 +274,7 @@ def build_row(
         f"WS={workspace}\nRUNNER={runner}\nTEST_FILES_GIT={test_files_git}\n"
         f"SCRIPT={row_base['script']}\nCMD={command}\n"
         f"EXTRA_ENV={';'.join(f'{k}={v}' for k, v in (extra_env or {}).items()) or 'none'}\n"
-        f"TSC_VERSION={EXPECTED_TSC}\n"
+        f"TSC_VERSION={tsc_version}\n"
         f"LOAD1_START={observed_load:.2f}\nLOAD_WAIT_S={load_wait}\n"
         f"MEMAVAIL_MB_START={memavail}\nSWAPFREE_KIB_START={swap_start}\n"
     )
@@ -311,6 +313,7 @@ def build_row(
     row: dict[str, Any] = {
         **row_base,
         "runner": runner,
+        "compiler": tsc_version.removeprefix("Version "),
         "command": command,
         "extra_env": extra_env or {},
         "exit_status": exit_status,
@@ -338,7 +341,7 @@ def build_row(
     print(f"WS={workspace}")
     print(f"RUNNER={runner}")
     print(f"TEST_FILES_GIT={test_files_git}")
-    print(f"TSC_VERSION={EXPECTED_TSC}")
+    print(f"TSC_VERSION={tsc_version}")
     print(stored_text, end="" if stored_text.endswith("\n") else "\n")
     print(f"WS_EXIT={exit_status}")
     print(f"PEAK_RSS_KIB={parsed['peak_rss_kib']}")
@@ -434,6 +437,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--workspace", required=True)
     parser.add_argument("--gate", required=True)
+    parser.add_argument("--expect-tsc", default="", help="Bare TypeScript version expected in the run")
     parser.add_argument("--extra-env", action="append", default=[])
     args = parser.parse_args()
     RAW_DIR.mkdir(parents=True, exist_ok=True)
@@ -456,9 +460,13 @@ def main() -> int:
     print(f"MEMAVAIL_MB_START={gate_memavail}")
     print(f"SWAPFREE_KIB_START={gate_swap}")
     print(f"DISK_FREE_MB={gate_disk}")
-    version = subprocess.check_output(["pnpm", "exec", "tsc", "--version"], cwd=TRIAL_ROOT, text=True).strip()
-    if version != f"Version {compiler}":
-        raise ValueError(f"trial compiler {version!r} differs from {compiler!r}")
+    expected = args.expect_tsc or compiler
+    resolved = subprocess.check_output(
+        ["node", "-p", "require('typescript/package.json').version"], cwd=TRIAL_ROOT, text=True
+    ).strip()
+    version = f"Version {resolved}"
+    if version != f"Version {expected}":
+        raise ValueError(f"trial compiler {version!r} differs from Version {expected!r}")
     print(f"TSC_VERSION={version}")
     row_base = manifest_row(base_sha, args.workspace)
     runner = _runner_from_script(row_base["script"])
@@ -476,7 +484,7 @@ def main() -> int:
     row = build_row(
         row_base, runner, command, args.gate, test_files_git,
         observed_load, load_wait, memavail, swap_start, start_epoch,
-        extra_env,
+        extra_env, version,
     )
     swap_end = proc_value("SwapFree")
     elapsed = int(time.time()) - start_epoch

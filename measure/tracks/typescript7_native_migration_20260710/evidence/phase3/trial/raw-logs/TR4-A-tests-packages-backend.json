@@ -1,0 +1,51 @@
+{
+  "gate": "TR4-A-tests-packages-backend",
+  "row": {
+    "workspace": "packages/backend",
+    "package_name": "@reading-advantage/backend",
+    "script": "vitest run",
+    "runner": "vitest",
+    "compiler": "5.9.3",
+    "command": "pnpm --filter @reading-advantage/backend exec vitest run --maxWorkers=1",
+    "extra_env": {},
+    "exit_status": 1,
+    "files_total": 76,
+    "files_failed": 2,
+    "tests_total": 1209,
+    "tests_passed": 1152,
+    "tests_failed": 5,
+    "tests_skipped": 52,
+    "failures": [
+      [
+        "src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts",
+        "company-identity last-administrator and revocation safety > allows exactly one of two concurrent last-admin role removals"
+      ],
+      [
+        "src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts",
+        "company-identity last-administrator and revocation safety > allows exactly one of two concurrent last-admin suspensions"
+      ],
+      [
+        "src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts",
+        "company-identity last-administrator and revocation safety > increments auth versions and revokes central and child sessions for reset and suspension"
+      ],
+      [
+        "src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts",
+        "company-identity organization safety > denies list and mutation operations across organization boundaries"
+      ],
+      [
+        "src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts",
+        "company-identity organization safety > rejects a second active internal-company organization"
+      ]
+    ],
+    "shards": [],
+    "peak_rss_kib": 1270656,
+    "elapsed_ms": 30590,
+    "load1_start": 1.65,
+    "load_wait_s": 0,
+    "valid": true,
+    "invalid_reason": "",
+    "no_test_files": false,
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-backend-packages-backend.log",
+    "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-backend-packages-backend.time"
+  }
+}

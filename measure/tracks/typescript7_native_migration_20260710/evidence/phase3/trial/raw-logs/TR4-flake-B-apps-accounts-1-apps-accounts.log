@@ -1,0 +1,118 @@
+WS=apps/accounts
+RUNNER=vitest
+TEST_FILES_GIT=27
+SCRIPT=vitest run
+CMD=pnpm --filter accounts exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=5.38
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=15345
+SWAPFREE_KIB_START=2572660
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/accounts
+
+stderr | lib/server/company-identity-route-bindings.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ lib/server/company-identity-route-bindings.test.ts (8 tests | 4 failed) 10ms
+     × matches the backend-owned denominator to every actual route and framework method 4ms
+     × binds every source method to its exact named operation and capability 1ms
+     × rejects a paired operation and capability swap in the route source 1ms
+     × accounts for Next automatic HEAD and OPTIONS on function and const fixtures 1ms
+Demo identity verified: demo-sales-rep
+Demo identity verified: demo-marketing-user
+Demo identity verified: demo-no-role
+Demo identity verified: demo-sales-rep
+Demo identity verified: demo-marketing-user
+Demo identity ready: demo-sales-rep
+Demo identity ready: demo-marketing-user
+Demo identity ready: demo-no-role
+Demo identity ready: demo-sales-rep
+Demo identity ready: demo-marketing-user
+Demo identity ready: demo-no-role
+Demo identity verified: demo-no-role
+Demo identity verified: demo-sales-rep
+Demo identity verified: demo-marketing-user
+Demo identity ready: demo-sales-rep
+Demo identity ready: demo-marketing-user
+Demo identity ready: demo-no-role
+Demo identity verified: demo-no-role
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/server/company-identity-route-bindings.test.ts > Accounts company-identity route registry > matches the backend-owned denominator to every actual route and framework method
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ explicitRouteMethods lib/server/company-identity-route-bindings.test.ts:142:21
+    140|     filePath,
+    141|     source,
+    142|     ts.ScriptTarget.Latest,
+       |                     ^
+    143|     true,
+    144|     ts.ScriptKind.TS,
+ ❯ routeSources lib/server/company-identity-route-bindings.test.ts:186:16
+ ❯ routeSources lib/server/company-identity-route-bindings.test.ts:175:12
+ ❯ routeSources lib/server/company-identity-route-bindings.test.ts:175:12
+ ❯ lib/server/company-identity-route-bindings.test.ts:233:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  lib/server/company-identity-route-bindings.test.ts > Accounts company-identity route registry > binds every source method to its exact named operation and capability
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ explicitRouteMethods lib/server/company-identity-route-bindings.test.ts:142:21
+    140|     filePath,
+    141|     source,
+    142|     ts.ScriptTarget.Latest,
+       |                     ^
+    143|     true,
+    144|     ts.ScriptKind.TS,
+ ❯ routeSources lib/server/company-identity-route-bindings.test.ts:186:16
+ ❯ routeSources lib/server/company-identity-route-bindings.test.ts:175:12
+ ❯ routeSources lib/server/company-identity-route-bindings.test.ts:175:12
+ ❯ lib/server/company-identity-route-bindings.test.ts:266:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  lib/server/company-identity-route-bindings.test.ts > Accounts company-identity route registry > rejects a paired operation and capability swap in the route source
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ routeProvenance lib/server/company-identity-route-bindings.test.ts:93:76
+     91|   method: HttpMethod,
+     92| ): RouteProvenance[] {
+     93|   const sourceFile = ts.createSourceFile(filePath, source, ts.ScriptTa…
+       |                                                                            ^
+     94|   const results: RouteProvenance[] = [];
+     95|   const root = sourceFile.statements.find((statement) => {
+ ❯ lib/server/company-identity-route-bindings.test.ts:281:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  lib/server/company-identity-route-bindings.test.ts > Accounts company-identity route registry > accounts for Next automatic HEAD and OPTIONS on function and const fixtures
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ explicitRouteMethods lib/server/company-identity-route-bindings.test.ts:142:21
+    140|     filePath,
+    141|     source,
+    142|     ts.ScriptTarget.Latest,
+       |                     ^
+    143|     true,
+    144|     ts.ScriptKind.TS,
+ ❯ routeSources lib/server/company-identity-route-bindings.test.ts:186:16
+ ❯ routeSources lib/server/company-identity-route-bindings.test.ts:175:12
+ ❯ lib/server/company-identity-route-bindings.test.ts:288:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 24 passed | 1 skipped (26)
+      Tests  4 failed | 157 passed | 1 skipped (162)
+   Start at  20:32:59
+   Duration  16.91s (transform 2.67s, setup 0ms, import 12.04s, tests 1.37s, environment 966ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/accounts:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=437768
+ELAPSED_MS=20560
+LOAD1_START=5.38
+LOAD1_END=7.53
+SWAPFREE_KIB_END=2631788

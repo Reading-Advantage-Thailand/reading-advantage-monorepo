@@ -1,0 +1,9 @@
+{
+  "id": "TR4-A-tests-packages-mastery-runtime-compat",
+  "heavy": true,
+  "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/mastery-runtime-compat --gate TR4-A-tests-packages-mastery-runtime-compat --expect-tsc 5.9.3\"",
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-mastery-runtime-compat.log",
+  "start_epoch": 1795876695,
+  "exit": 0,
+  "elapsed_s": 170
+}

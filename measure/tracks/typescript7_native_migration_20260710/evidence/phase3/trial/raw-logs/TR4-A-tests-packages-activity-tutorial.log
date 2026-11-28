@@ -1,0 +1,51 @@
+GATE=TR4-A-tests-packages-activity-tutorial
+CMD=capture-test-runs.py --workspace packages/activity-tutorial --gate TR4-A-tests-packages-activity-tutorial
+START_EPOCH=1795875744
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=2.85
+MEMAVAIL_MB_START=16548
+SWAPFREE_KIB_START=2871320
+DISK_FREE_MB=495068
+TSC_VERSION=Version 5.9.3
+WS=packages/activity-tutorial
+RUNNER=vitest
+TEST_FILES_GIT=2
+TSC_VERSION=Version 5.9.3
+WS=packages/activity-tutorial
+RUNNER=vitest
+TEST_FILES_GIT=2
+SCRIPT=vitest run --maxWorkers=1
+CMD=pnpm --filter @reading-advantage/activity-tutorial exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 5.9.3
+LOAD1_START=2.85
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16532
+SWAPFREE_KIB_START=2871320
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/activity-tutorial
+
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  21:22:42
+   Duration  519ms (transform 159ms, setup 0ms, import 368ms, tests 59ms, environment 0ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=205952
+ELAPSED_MS=18560
+LOAD1_START=2.85
+LOAD1_END=2.88
+SWAPFREE_KIB_END=2871380
+WS_EXIT=0
+PEAK_RSS_KIB=205952
+ELAPSED_MS=18560
+LOAD1_START=2.85
+LOAD1_END=2.88
+SWAPFREE_KIB_END=2871380
+VALID=1
+SWAPFREE_KIB_END=2871380
+LOAD1_END=2.88
+EXIT=0
+ELAPSED_S=19

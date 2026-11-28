@@ -1,0 +1,178 @@
+heavy-run: load hold — load 12.69 over 6
+heavy-run: load hold — load 13.06 over 6
+heavy-run: load hold — load 13.72 over 6
+heavy-run: load hold — load 13.48 over 6
+heavy-run: load hold — load 13.45 over 6
+heavy-run: load hold — load 6.86 over 6
+GATE=TR4-flake-B-apps-www-reading-advantage-1
+CMD=capture-test-runs.py --workspace apps/www-reading-advantage --gate TR4-flake-B-apps-www-reading-advantage-1
+START_EPOCH=1795875621
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=5.96
+MEMAVAIL_MB_START=16740
+SWAPFREE_KIB_START=2871192
+DISK_FREE_MB=495111
+TSC_VERSION=Version 7.0.2
+WS=apps/www-reading-advantage
+RUNNER=vitest
+TEST_FILES_GIT=106
+TSC_VERSION=Version 7.0.2
+WS=apps/www-reading-advantage
+RUNNER=vitest
+TEST_FILES_GIT=106
+SCRIPT=vitest run
+CMD=pnpm --filter www-reading-advantage exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=5.96
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16725
+SWAPFREE_KIB_START=2871192
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/www-reading-advantage
+
+ ❯ src/lib/__tests__/primary-page-images.test.ts (9 tests | 1 failed) 327ms
+     × finds every fixture string in the brief and the image list 6ms
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+ ❯ src/__tests__/phase-3-group-b-types.test.ts (4 tests | 1 failed) 14ms
+     × rejects assertion and alias bypass fixtures with the AST guard 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/phase-3-group-b-types.test.ts > Phase 3 Group B locale contracts > rejects assertion and alias bypass fixtures with the AST guard
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ findUnsafeAssertions src/__tests__/phase-3-group-b-types.test.ts:125:21
+    123|     fileName,
+    124|     source,
+    125|     ts.ScriptTarget.Latest,
+       |                     ^
+    126|     true,
+    127|     fileName.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ src/__tests__/phase-3-group-b-types.test.ts:372:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/__tests__/primary-page-images.test.ts > drift guard > finds every fixture string in the brief and the image list
+AssertionError: fixture strings that are not a cell of the brief: expected [ …(2) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "Three series lead students from Pre-A1 to A2: Origins, Quest, and Adventure. Primary Advantage is CEFR-aligned. Primary Advantage Origins 3.2 and Primary Advantage Quest 4 reach schools in May 2027.",[39m
+[31m+   "หนังสือสามชุด ได้แก่ Origins, Quest และ Adventure พานักเรียนจากระดับ Pre-A1 ถึง A2 Primary Advantage สอดคล้องกับ CEFR Primary Advantage Origins 3.2 และ Primary Advantage Quest 4 จะถึงโรงเรียนในเดือนพฤษภาคม 2027",[39m
+[31m+ ][39m
+
+ ❯ src/lib/__tests__/primary-page-images.test.ts:321:80
+    319|     expect(strings.length, "brief strings: more than 60").toBeGreaterT…
+    320|     const missingInBrief = strings.filter((text) => !briefCells.has(te…
+    321|     expect(missingInBrief, "fixture strings that are not a cell of the…
+       |                                                                                ^
+    322|     const alts = IMAGES.flatMap(({ altEn, altTh }) => [altEn, altTh]);
+    323|     expect(alts.length, "alt texts: 32").toBe(32);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 97 passed (99)
+      Tests  2 failed | 1513 passed (1515)
+   Start at  21:20:24
+   Duration  100.47s (transform 1.74s, setup 4.48s, import 17.17s, tests 27.77s, environment 41.93s)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/www-reading-advantage:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=468040
+ELAPSED_MS=103580
+LOAD1_START=5.96
+LOAD1_END=3.50
+SWAPFREE_KIB_END=2871308
+WS_EXIT=1
+PEAK_RSS_KIB=468040
+ELAPSED_MS=103580
+LOAD1_START=5.96
+LOAD1_END=3.50
+SWAPFREE_KIB_END=2871308
+VALID=1
+SWAPFREE_KIB_END=2871308
+LOAD1_END=3.50
+EXIT=0
+ELAPSED_S=104

@@ -1,0 +1,79 @@
+GATE=TR4-flake-B-packages-ai-1
+CMD=capture-test-runs.py --workspace packages/ai --gate TR4-flake-B-packages-ai-1
+START_EPOCH=1795875965
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=3.31
+MEMAVAIL_MB_START=17024
+SWAPFREE_KIB_START=2871748
+DISK_FREE_MB=494282
+TSC_VERSION=Version 7.0.2
+WS=packages/ai
+RUNNER=vitest
+TEST_FILES_GIT=35
+TSC_VERSION=Version 7.0.2
+WS=packages/ai
+RUNNER=vitest
+TEST_FILES_GIT=35
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/ai exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=3.31
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=17024
+SWAPFREE_KIB_START=2871748
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/ai
+
+ ❯ src/__tests__/phase-0-setup.test.ts (9 tests | 1 failed) 154ms
+       × `pnpm -F @reading-advantage/ai build` succeeds with no tsc errors 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/phase-0-setup.test.ts > Phase 0: Setup invariants for @reading-advantage/ai > Task 4: Phase 0 build smoke (per test-strategy.md §1) > `pnpm -F @reading-advantage/ai build` succeeds with no tsc errors
+AssertionError: tsc exited 1; output:
+: expected 1 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+ ❯ src/__tests__/phase-0-setup.test.ts:116:9
+    114|         exitCode,
+    115|         `tsc exited ${exitCode}; output:\n${stderr}`
+    116|       ).toBe(0);
+       |         ^
+    117|     });
+    118|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 32 passed | 1 skipped (34)
+      Tests  1 failed | 263 passed | 3 skipped (267)
+   Start at  21:26:08
+   Duration  10.91s (transform 348ms, setup 0ms, import 1.46s, tests 6.50s, environment 3ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/ai:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=346064
+ELAPSED_MS=13720
+LOAD1_START=3.31
+LOAD1_END=3.03
+SWAPFREE_KIB_END=2871820
+WS_EXIT=1
+PEAK_RSS_KIB=346064
+ELAPSED_MS=13720
+LOAD1_START=3.31
+LOAD1_END=3.03
+SWAPFREE_KIB_END=2871820
+VALID=1
+SWAPFREE_KIB_END=2871820
+LOAD1_END=3.03
+EXIT=0
+ELAPSED_S=14

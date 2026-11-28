@@ -1,0 +1,61 @@
+WS=packages/config
+RUNNER=vitest
+TEST_FILES_GIT=4
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/config exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=3.92
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=15695
+SWAPFREE_KIB_START=2875084
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/config
+
+ ❯ src/__tests__/wave2-observability-provider-guard.test.ts (2 tests | 2 failed) 19ms
+     × counts real calls and ignores matching text in comments and strings 3ms
+     × regression-protects against new console.error in production paths and forbids direct Sentry capture outside the observability adapter 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/wave2-observability-provider-guard.test.ts > Wave 2 Phase 2 — observability provider guard > counts real calls and ignores matching text in comments and strings
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ findHits src/__tests__/wave2-observability-provider-guard.test.ts:241:21
+    239|     fileName,
+    240|     source,
+    241|     ts.ScriptTarget.Latest,
+       |                     ^
+    242|     true,
+    243|     fileName.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ src/__tests__/wave2-observability-provider-guard.test.ts:282:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/wave2-observability-provider-guard.test.ts > Wave 2 Phase 2 — observability provider guard > regression-protects against new console.error in production paths and forbids direct Sentry capture outside the observability adapter
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ findHits src/__tests__/wave2-observability-provider-guard.test.ts:241:21
+    239|     fileName,
+    240|     source,
+    241|     ts.ScriptTarget.Latest,
+       |                     ^
+    242|     true,
+    243|     fileName.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ src/__tests__/wave2-observability-provider-guard.test.ts:308:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 9 passed (11)
+   Start at  21:30:39
+   Duration  440ms (transform 34ms, setup 0ms, import 61ms, tests 35ms, environment 0ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/config:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=181300
+ELAPSED_MS=2920
+LOAD1_START=3.92
+LOAD1_END=3.92
+SWAPFREE_KIB_END=2875084

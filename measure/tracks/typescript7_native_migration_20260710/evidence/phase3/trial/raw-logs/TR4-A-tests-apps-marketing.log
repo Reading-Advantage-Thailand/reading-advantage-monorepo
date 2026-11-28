@@ -1,0 +1,53 @@
+heavy-run: load hold — load 7.21 over 6
+heavy-run: load hold — load 6.62 over 6
+GATE=TR4-A-tests-apps-marketing
+CMD=capture-test-runs.py --workspace apps/marketing --gate TR4-A-tests-apps-marketing
+START_EPOCH=1795873029
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=5.83
+MEMAVAIL_MB_START=15294
+SWAPFREE_KIB_START=2775324
+DISK_FREE_MB=496897
+TSC_VERSION=Version 5.9.3
+WS=apps/marketing
+RUNNER=vitest
+TEST_FILES_GIT=65
+TSC_VERSION=Version 5.9.3
+WS=apps/marketing
+RUNNER=vitest
+TEST_FILES_GIT=65
+SCRIPT=vitest run
+CMD=pnpm --filter marketing exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 5.9.3
+LOAD1_START=5.83
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=15288
+SWAPFREE_KIB_START=2775324
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/marketing
+
+
+ Test Files  65 passed (65)
+      Tests  573 passed (573)
+   Start at  20:37:19
+   Duration  60.40s (transform 4.67s, setup 0ms, import 20.18s, tests 26.54s, environment 7.11s)
+
+WS_EXIT=0
+PEAK_RSS_KIB=1289380
+ELAPSED_MS=70540
+LOAD1_START=5.83
+LOAD1_END=6.23
+SWAPFREE_KIB_END=2778840
+WS_EXIT=0
+PEAK_RSS_KIB=1289380
+ELAPSED_MS=70540
+LOAD1_START=5.83
+LOAD1_END=6.23
+SWAPFREE_KIB_END=2778840
+VALID=1
+SWAPFREE_KIB_END=2778840
+LOAD1_END=6.23
+EXIT=0
+ELAPSED_S=71

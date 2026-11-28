@@ -1,0 +1,26 @@
+WS=packages/codecamp-knowledge
+RUNNER=vitest
+TEST_FILES_GIT=11
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/codecamp-knowledge exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 5.9.3
+LOAD1_START=2.33
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16441
+SWAPFREE_KIB_START=2873808
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/codecamp-knowledge
+
+
+ Test Files  10 passed (10)
+      Tests  90 passed (90)
+   Start at  21:30:12
+   Duration  7.16s (transform 393ms, setup 0ms, import 1.63s, tests 4.63s, environment 1ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=501748
+ELAPSED_MS=20300
+LOAD1_START=2.33
+LOAD1_END=4.54
+SWAPFREE_KIB_END=2874252

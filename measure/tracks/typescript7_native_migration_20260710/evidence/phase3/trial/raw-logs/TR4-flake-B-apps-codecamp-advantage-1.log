@@ -1,0 +1,94 @@
+heavy-run: load hold — load 7.18 over 6
+GATE=TR4-flake-B-apps-codecamp-advantage-1
+CMD=capture-test-runs.py --workspace apps/codecamp-advantage --gate TR4-flake-B-apps-codecamp-advantage-1
+START_EPOCH=1795872894
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=5.85
+MEMAVAIL_MB_START=13798
+SWAPFREE_KIB_START=2747248
+DISK_FREE_MB=497079
+TSC_VERSION=Version 7.0.2
+WS=apps/codecamp-advantage
+RUNNER=vitest
+TEST_FILES_GIT=75
+TSC_VERSION=Version 7.0.2
+WS=apps/codecamp-advantage
+RUNNER=vitest
+TEST_FILES_GIT=75
+SCRIPT=vitest run
+CMD=pnpm --filter codecamp-advantage exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=5.85
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=13798
+SWAPFREE_KIB_START=2747248
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/codecamp-advantage
+
+ ❯ lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts (21 tests | 2 failed | 10 skipped) 22ms
+       × auth session schema pins the DB session lifetime to 7 days — source-contract detector for server-side expiry parity 8ms
+     × all Phase 10 P2 acceptance criteria are met (launch gate) 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts > Phase 10 — Long-running sessions (production) > Session-cookie attributes & expiry source contract > auth session schema pins the DB session lifetime to 7 days — source-contract detector for server-side expiry parity
+AssertionError: createSession must pin expiresAt to now + 7 days (7 * 24 * 60 * 60 * 1000 ms); mismatch with the login cookie maxAge would cause the 'session expired mid-use' symptom: expected null not to be null
+ ❯ lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts:506:13
+    504|         sevenDaysMatch,
+    505|         "createSession must pin expiresAt to now + 7 days (7 * 24 * 60…
+    506|       ).not.toBeNull();
+       |             ^
+    507|     });
+    508|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts > Phase 10 — P2 launch gate (single hard assertion) > all Phase 10 P2 acceptance criteria are met (launch gate)
+AssertionError: Phase 10 P2 launch gate — 1 critical source/artifact item(s) missing: createSession() expiresAt is not pinned to now + 7d — DB session lifetime diverges from cookie lifetime, causing 'session expired' errors mid-use: expected [ Array(1) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "createSession() expiresAt is not pinned to now + 7d — DB session lifetime diverges from cookie lifetime, causing 'session expired' errors mid-use",[39m
+[31m+ ][39m
+
+ ❯ lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts:927:7
+    925|       missing,
+    926|       `Phase 10 P2 launch gate — ${missing.length} critical source/art…
+    927|     ).toEqual([]);
+       |       ^
+    928|   });
+    929| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 68 passed | 1 skipped (70)
+      Tests  2 failed | 1115 passed | 200 skipped (1317)
+   Start at  20:35:02
+   Duration  54.26s (transform 2.34s, setup 3.38s, import 8.01s, tests 3.37s, environment 31.95s)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/codecamp-advantage:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=413712
+ELAPSED_MS=62300
+LOAD1_START=5.85
+LOAD1_END=6.96
+SWAPFREE_KIB_END=2751056
+WS_EXIT=1
+PEAK_RSS_KIB=413712
+ELAPSED_MS=62300
+LOAD1_START=5.85
+LOAD1_END=6.96
+SWAPFREE_KIB_END=2751056
+VALID=1
+SWAPFREE_KIB_END=2751056
+LOAD1_END=6.96
+EXIT=0
+ELAPSED_S=63

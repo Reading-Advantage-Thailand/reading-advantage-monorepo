@@ -1,0 +1,537 @@
+WS=apps/science-advantage
+RUNNER=vitest
+TEST_FILES_GIT=164
+SCRIPT=vitest run
+CMD=pnpm --filter science-advantage exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=4.48
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16211
+SWAPFREE_KIB_START=2842360
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/science-advantage
+
+[vitest.integration] Migrating test DB → postgresql://postgres:postgres@localhost:5432/science_advantage_test
+[migrate] DIRECT_DATABASE_URL is not set; falling back to DATABASE_URL.
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P06',
+  message: 'schema "drizzle" already exists, skipping',
+  file: 'schemacmds.c',
+  line: '132',
+  routine: 'CreateSchemaCommand'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P07',
+  message: 'relation "__drizzle_migrations" already exists, skipping',
+  file: 'parse_utilcmd.c',
+  line: '207',
+  routine: 'transformCreateStmt'
+}
+no such table: nodes
+no such table: nodes
+no such table: nodes
+no such table: nodes
+ ❯ lib/__tests__/audit-phase1-discovery.test.ts (38 tests | 4 failed) 986ms
+       × build-graph indexes at least one science-advantage file 218ms
+       × build-graph route count for science-advantage matches find (RED: known coverage gap, 0 of 27 routes indexed) 224ms
+       × build-graph indexes every app/**/route.ts file for science-advantage (GREEN today, pins contract) 213ms
+       × build-graph indexes current auth, AI, and instrumentation files 209ms
+ ❯ lib/__tests__/audit-phase2-static-analysis.test.ts (71 tests | 2 failed) 871ms
+       × §4 cross-validation — rg finds bcrypt in apps/science-advantage/; build-graph indexes 2 password.ts functions 228ms
+       × §11.6 — graph.db is non-empty and fresh (PASS per Phase 0 §14.1 + §14.2) 1ms
+no such table: nodes
+ ❯ lib/__tests__/audit-phase0-setup.test.ts (9 tests | 1 failed) 227ms
+       × build-graph stats reports Total files > 0 215ms
+
+Oops! Something went wrong! :(
+
+ESLint: 9.39.4
+
+TypeError: Cannot read properties of undefined (reading 'Cjs')
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+
+Oops! Something went wrong! :(
+
+ESLint: 9.39.4
+
+TypeError: Cannot read properties of undefined (reading 'Cjs')
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+
+Oops! Something went wrong! :(
+
+ESLint: 9.39.4
+
+TypeError: Cannot read properties of undefined (reading 'Cjs')
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+
+Oops! Something went wrong! :(
+
+ESLint: 9.39.4
+
+TypeError: Cannot read properties of undefined (reading 'Cjs')
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+ ❯ lib/observability/__tests__/eslint-no-console.adversarial.test.ts (4 tests | 3 failed) 710ms
+     × flags a known production-code `console.info` site (proves the main rule is active, not just the fixture override) 219ms
+     × reports severity=error (not warning) on the production-code site 166ms
+     × flags `console.log`, `console.info`, AND `console.debug` on a per-fixture variant (boundary coverage for spec FR-7) 165ms
+
+Oops! Something went wrong! :(
+
+ESLint: 9.39.4
+
+TypeError: Cannot read properties of undefined (reading 'Cjs')
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+
+Oops! Something went wrong! :(
+
+ESLint: 9.39.4
+
+TypeError: Cannot read properties of undefined (reading 'Cjs')
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+ ❯ lib/observability/__tests__/eslint-no-console.exclusions.test.ts (2 tests | 2 failed) 320ms
+     × scripts/** files are excluded from no-console (CLI tools use console.log) 159ms
+     × vitest.integration.global-setup.ts is excluded from no-console (test infrastructure) 160ms
+
+Oops! Something went wrong! :(
+
+ESLint: 9.39.4
+
+TypeError: Cannot read properties of undefined (reading 'Cjs')
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+
+Oops! Something went wrong! :(
+
+ESLint: 9.39.4
+
+TypeError: Cannot read properties of undefined (reading 'Cjs')
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+ ❯ lib/observability/__tests__/eslint-no-console.test.ts (2 tests | 1 failed) 307ms
+     × exits zero on good.ts (`logger.info` must NOT be flagged by the rule) 156ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/__tests__/audit-phase0-setup.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 0: Setup) > Protocol §14.1 — graph.db is populated > build-graph stats reports Total files > 0
+Error: Command failed: build-graph stats /home/daniebo/Desktop/rama-worktrees/ts7-trial/graph.db
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase0-setup.test.ts:50:10
+     48|
+     49| function runCaptured(command: string, args: string[]): string {
+     50|   return execFileSync(command, args, { cwd: MONOREPO_ROOT, encoding: '…
+       |          ^
+     51| }
+     52|
+ ❯ lib/__tests__/audit-phase0-setup.test.ts:61:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  lib/__tests__/audit-phase1-discovery.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph coverage of apps/science-advantage/ > build-graph indexes at least one science-advantage file
+Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-trial/graph.db SELECT COUNT(*) FROM nodes WHERE file_path LIKE '%science-advantage%' AND type = 'file'
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase1-discovery.test.ts:67:10
+     65|
+     66| function runCaptured(command: string, args: string[]): string {
+     67|   return execFileSync(command, args, {
+       |          ^
+     68|     cwd: MONOREPO_ROOT,
+     69|     encoding: 'utf-8',
+ ❯ lib/__tests__/audit-phase1-discovery.test.ts:284:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  lib/__tests__/audit-phase1-discovery.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph coverage of apps/science-advantage/ > build-graph route count for science-advantage matches find (RED: known coverage gap, 0 of 27 routes indexed)
+Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-trial/graph.db SELECT COUNT(DISTINCT file_path) FROM nodes WHERE type = 'route' AND file_path LIKE '%apps/science-advantage/app/api/%/route.ts'
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase1-discovery.test.ts:67:10
+     65|
+     66| function runCaptured(command: string, args: string[]): string {
+     67|   return execFileSync(command, args, {
+       |          ^
+     68|     cwd: MONOREPO_ROOT,
+     69|     encoding: 'utf-8',
+ ❯ lib/__tests__/audit-phase1-discovery.test.ts:302:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  lib/__tests__/audit-phase1-discovery.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph file coverage (extended) > build-graph indexes every app/**/route.ts file for science-advantage (GREEN today, pins contract)
+Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-trial/graph.db SELECT DISTINCT file_path FROM nodes WHERE type = 'file' AND file_path LIKE '%science-advantage%' AND file_path LIKE '%/route.ts' ORDER BY file_path
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase1-discovery.test.ts:67:10
+     65|
+     66| function runCaptured(command: string, args: string[]): string {
+     67|   return execFileSync(command, args, {
+       |          ^
+     68|     cwd: MONOREPO_ROOT,
+     69|     encoding: 'utf-8',
+ ❯ lib/__tests__/audit-phase1-discovery.test.ts:580:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  lib/__tests__/audit-phase1-discovery.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph file coverage (extended) > build-graph indexes current auth, AI, and instrumentation files
+Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-trial/graph.db SELECT DISTINCT file_path FROM nodes WHERE type = 'file' AND file_path LIKE '%science-advantage%' AND file_path NOT LIKE '%/route.ts' ORDER BY file_path
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase1-discovery.test.ts:67:10
+     65|
+     66| function runCaptured(command: string, args: string[]): string {
+     67|   return execFileSync(command, args, {
+       |          ^
+     68|     cwd: MONOREPO_ROOT,
+     69|     encoding: 'utf-8',
+ ❯ lib/__tests__/audit-phase1-discovery.test.ts:606:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  lib/__tests__/audit-phase2-static-analysis.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 2: Static Analysis) > Section 4: Auth (cross-validated with build-graph) > §4 cross-validation — rg finds bcrypt in apps/science-advantage/; build-graph indexes 2 password.ts functions
+Error: Command failed (4): build-graph search /home/daniebo/Desktop/rama-worktrees/ts7-trial/graph.db bcrypt
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase2-static-analysis.test.ts:103:11
+    101|   if (result.error) throw result.error;
+    102|   if (result.status !== 0 && result.status !== 1) {
+    103|     throw new Error(
+       |           ^
+    104|       `Command failed (${result.status}): ${command} ${args.join(' ')}…
+    105|     );
+ ❯ lib/__tests__/audit-phase2-static-analysis.test.ts:549:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  lib/__tests__/audit-phase2-static-analysis.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 2: Static Analysis) > Section 11: Documentation > §11.6 — graph.db is non-empty and fresh (PASS per Phase 0 §14.1 + §14.2)
+AssertionError: graph.db should be > 100 KB: expected 0 to be greater than 100000
+ ❯ lib/__tests__/audit-phase2-static-analysis.test.ts:955:56
+    953|       const stat = await fs.stat(GRAPH_DB);
+    954|       expect(stat.isFile()).toBe(true);
+    955|       expect(stat.size, 'graph.db should be > 100 KB').toBeGreaterThan…
+       |                                                        ^
+    956|       const ageMs = Date.now() - stat.mtime.getTime();
+    957|       expect(ageMs, 'graph.db should be < 24h old').toBeLessThan(24 * …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  lib/observability/__tests__/eslint-no-console.adversarial.test.ts > Adversarial: FR-7 ESLint `no-console` rule enforcement > flags a known production-code `console.info` site (proves the main rule is active, not just the fixture override)
+AssertionError: expected the main no-console rule to fire on a production source file
+to prove the rule is active globally, not just inside the per-fixture
+override. file: /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/science-advantage/lib/observability/.eslint-adversarial-canary.ts
+exit code: 2
+stdout: 
+stderr: 
+Oops! Something went wrong! :(
+
+ESLint: 9.39.4
+
+TypeError: Cannot read properties of undefined (reading 'Cjs')
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+: expected null not to be null
+ ❯ Object.<anonymous> ../../node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18
+ ❯ Object.<anonymous> ../../node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18
+ ❯ lib/observability/__tests__/eslint-no-console.adversarial.test.ts:211:11
+    209|         `stderr: ${result.stderr}`,
+    210|       ].join('\n'),
+    211|     ).not.toBeNull();
+       |           ^
+    212|   }, 60000);
+    213|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  lib/observability/__tests__/eslint-no-console.adversarial.test.ts > Adversarial: FR-7 ESLint `no-console` rule enforcement > reports severity=error (not warning) on the production-code site
+AssertionError: expected no-console to be reported with severity=error, not warning.
+a warn-level rule does not fail the lint gate (eslint exits 0 on warnings
+unless --max-warnings 0 is set), so the production code would be unprotected.
+file: /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/science-advantage/lib/observability/.eslint-adversarial-canary.ts
+stdout: 
+stderr: 
+Oops! Something went wrong! :(
+
+ESLint: 9.39.4
+
+TypeError: Cannot read properties of undefined (reading 'Cjs')
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+: expected null not to be null
+ ❯ Object.<anonymous> ../../node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18
+ ❯ Object.<anonymous> ../../node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18
+ ❯ lib/observability/__tests__/eslint-no-console.adversarial.test.ts:230:11
+    228|         `stderr: ${result.stderr}`,
+    229|       ].join('\n'),
+    230|     ).not.toBeNull();
+       |           ^
+    231|
+    232|     expect(msg!.severity).toBe('error');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  lib/observability/__tests__/eslint-no-console.adversarial.test.ts > Adversarial: FR-7 ESLint `no-console` rule enforcement > flags `console.log`, `console.info`, AND `console.debug` on a per-fixture variant (boundary coverage for spec FR-7)
+AssertionError: expected eslint to flag the boundary fixture on at least 3 lines
+(log + info + debug). actual no-console rule occurrences: 0
+stdout: 
+stderr: 
+Oops! Something went wrong! :(
+
+ESLint: 9.39.4
+
+TypeError: Cannot read properties of undefined (reading 'Cjs')
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+: expected 0 to be greater than or equal to 3
+ ❯ Object.<anonymous> ../../node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18
+ ❯ Object.<anonymous> ../../node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18
+ ❯ lib/observability/__tests__/eslint-no-console.adversarial.test.ts:292:9
+    290|           `stderr: ${result.stderr}`,
+    291|         ].join('\n'),
+    292|       ).toBeGreaterThanOrEqual(3);
+       |         ^
+    293|     } finally {
+    294|       try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  lib/observability/__tests__/eslint-no-console.exclusions.test.ts > FR-7 `no-console` exclusions for scripts/ and test infrastructure > scripts/** files are excluded from no-console (CLI tools use console.log)
+AssertionError: expected eslint to exit 0 on a scripts/ file containing console.log
+(the scripts/** config block must turn off no-console).
+exit code: 2
+stdout: 
+stderr: 
+Oops! Something went wrong! :(
+
+ESLint: 9.39.4
+
+TypeError: Cannot read properties of undefined (reading 'Cjs')
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+: expected 2 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 2[39m
+
+ ❯ Object.<anonymous> ../../node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18
+ ❯ Object.<anonymous> ../../node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18
+ ❯ lib/observability/__tests__/eslint-no-console.exclusions.test.ts:94:7
+     92|         `stderr: ${result.stderr}`,
+     93|       ].join('\n'),
+     94|     ).toBe(0);
+       |       ^
+     95|   });
+     96|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  lib/observability/__tests__/eslint-no-console.exclusions.test.ts > FR-7 `no-console` exclusions for scripts/ and test infrastructure > vitest.integration.global-setup.ts is excluded from no-console (test infrastructure)
+AssertionError: expected eslint to exit 0 on vitest.integration.global-setup.ts
+(test infrastructure file uses console.log for migration status).
+exit code: 2
+stdout: 
+stderr: 
+Oops! Something went wrong! :(
+
+ESLint: 9.39.4
+
+TypeError: Cannot read properties of undefined (reading 'Cjs')
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+: expected 2 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 2[39m
+
+ ❯ Object.<anonymous> ../../node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18
+ ❯ Object.<anonymous> ../../node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18
+ ❯ lib/observability/__tests__/eslint-no-console.exclusions.test.ts:111:7
+    109|         `stderr: ${result.stderr}`,
+    110|       ].join('\n'),
+    111|     ).toBe(0);
+       |       ^
+    112|   });
+    113| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  lib/observability/__tests__/eslint-no-console.test.ts > FR-7 ESLint `no-console` rule on micro-fixtures > exits zero on good.ts (`logger.info` must NOT be flagged by the rule)
+AssertionError: expected eslint to exit zero on good.ts (which uses logger.info, no console.*).
+exit code: 2
+stdout: 
+stderr: 
+Oops! Something went wrong! :(
+
+ESLint: 9.39.4
+
+TypeError: Cannot read properties of undefined (reading 'Cjs')
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> (/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+: expected 2 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 2[39m
+
+ ❯ Object.<anonymous> ../../node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18
+ ❯ Object.<anonymous> ../../node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18
+ ❯ lib/observability/__tests__/eslint-no-console.test.ts:155:7
+    153|         `stderr: ${result.stderr}`,
+    154|       ].join('\n'),
+    155|     ).toBe(0);
+       |       ^
+    156|   });
+    157| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  6 failed | 139 passed | 1 skipped (146)
+      Tests  13 failed | 1575 passed | 1 skipped (1589)
+   Start at  21:02:52
+   Duration  145.22s (transform 3.97s, setup 6.88s, import 24.67s, tests 31.25s, environment 67.58s)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/science-advantage:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=456756
+ELAPSED_MS=149060
+LOAD1_START=4.48
+LOAD1_END=6.46
+SWAPFREE_KIB_END=2844116

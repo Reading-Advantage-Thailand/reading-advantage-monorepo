@@ -1,0 +1,51 @@
+WS=packages/advantage-play-kit
+RUNNER=vitest
+TEST_FILES_GIT=79
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/advantage-play-kit exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=2.94
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16261
+SWAPFREE_KIB_START=2871428
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/advantage-play-kit
+
+ ❯ src/scaffolding/__tests__/scaffold-runtime.integration.test.ts (1 test | 1 failed) 206ms
+     × compiles, registers, launches, handles pointer and keyboard input, completes once, and cleans up 205ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/scaffolding/__tests__/scaffold-runtime.integration.test.ts > generated cartridge runtime > compiles, registers, launches, handles pointer and keyboard input, completes once, and cleans up
+Error: Generated cartridge type check failed:
+tsconfig.json(1,21): error TS5102: Option 'baseUrl' has been removed. Please remove it from your configuration.
+  Use '"paths": {"*": ["./../*"]}' instead.
+tsconfig.json(1,197): error TS5090: Non-relative paths are not allowed. Did you forget a leading './'?
+tsconfig.json(1,280): error TS5090: Non-relative paths are not allowed. Did you forget a leading './'?
+
+ ❯ src/scaffolding/__tests__/scaffold-runtime.integration.test.ts:152:15
+    150|       } catch (error) {
+    151|         const output = error as { readonly stdout?: string; readonly s…
+    152|         throw new Error(`Generated cartridge type check failed:\n${out…
+       |               ^
+    153|       }
+    154|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 78 passed (79)
+      Tests  1 failed | 754 passed (755)
+   Start at  21:24:32
+   Duration  76.35s (transform 1.45s, setup 0ms, import 5.18s, tests 27.92s, environment 35.74s)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/advantage-play-kit:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=1189092
+ELAPSED_MS=84550
+LOAD1_START=2.94
+LOAD1_END=3.85
+SWAPFREE_KIB_END=2871680
