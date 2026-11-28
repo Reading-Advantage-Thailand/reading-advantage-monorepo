@@ -12,9 +12,9 @@ jest.mock("@reading-advantage/auth", () => {
 });
 
 import { eq } from "@reading-advantage/db";
-import { articles, chapters, stories, users } from "@reading-advantage/db/schema";
+import { articles, chapters, stories, users, xpLogs } from "@reading-advantage/db/schema";
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
-import { postActivityLog } from "@/server/controllers/user-controller";
+import { postActivityLog, putActivityLog } from "@/server/controllers/user-controller";
 import { rateStory } from "@/server/controllers/stories-question-controller";
 import {
   closeAllLiveClients,
@@ -75,6 +75,30 @@ liveDescribe("G3 chapter read pays nothing", () => {
       .where(eq(users.id, USER_ID))
       .limit(1);
     expect(user.xp).toBe(0);
+  });
+
+  // Red at 4f748e4: completion of an existing in-progress activity pays zero XP.
+  test("an article started earlier still earns XP when the student completes it", async () => {
+    const url = `http://localhost.test/api/v1/users/${USER_ID}/activitylog`;
+    const activity = { activityType: "article_read", targetId: ARTICLE_ID };
+    const start = await postActivityLog(
+      liveReq(USER_ID, url, { ...activity, completed: false }),
+      ctxWith(),
+    );
+    expect(start.status).toBe(200);
+    expect(await start.json()).toMatchObject({ xpEarned: 0 });
+
+    const complete = await putActivityLog(
+      liveReq(USER_ID, url, { ...activity, completed: true }),
+      ctxWith(),
+    );
+    expect(complete.status).toBe(200);
+    expect(await complete.json()).toMatchObject({ duplicate: false, xpEarned: 10 });
+    const db = liveDb();
+    const [user] = await db.select({ xp: users.xp }).from(users).where(eq(users.id, USER_ID));
+    expect(user.xp).toBe(10);
+    const logs = await db.select().from(xpLogs).where(eq(xpLogs.userId, USER_ID));
+    expect(logs.reduce((total, row) => total + (row.xpEarned ?? 0), 0)).toBe(10);
   });
 
   test("one chapter rating plus read flow pays 10 XP total", async () => {
