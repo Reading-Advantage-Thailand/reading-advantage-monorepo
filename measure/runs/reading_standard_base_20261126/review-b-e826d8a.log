@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P4: Proxy, final gates, and the final review deploy
+commits: none
+tests_run: proxy-session through heavy-run: 1 suite passed, 21 tests passed; jest --listTests comparison through heavy-run: jest_listed=213 git_expected=212, the one difference was an untracked scratch test from another session; node -e in-memory probe of the real proxy.ts over about 90 request shapes (stubbed auth, db, next-intl; no file written); no push; no database touched
+files_changed: measure/runs/reading_standard_base_20261126/review-b-e826d8a.json and .log only
+plan_updates: none
+known_failures: none blocking; nonblocking: F1 Low carried role routing allows INTERN, SALES_REP, SALES_ADMIN, and unknown roles at the proxy (the admin, teacher, and system layouts block them with requireRole); F2 Low the lookup error is not logged; F3 Low the tests miss route-group isolation and two cases assert nothing about behavior; F4 Low carried the matcher skips dotted paths and unanchored api, static, and _next prefixes; F5 Low every request with a cookie costs one lookup and a stale cookie is not cleared
+handoff: No product decision is required. The proxy fails closed on a missing, empty, expired, or failing session lookup. Every redirect uses the request origin, a fixed path, and an allowlisted locale, so there is no open redirect and no session data in a header or Location. The build manifest shows runtime nodejs. The two jest.config.ts changes hide no tracked test. Two items for the orchestrator. First, adversarial-testing-e826d8a.log has status blocked because its crafted bypass, open redirect, and privilege escalation probes did not run; my probe covered those shapes with a stubbed next-intl and found no defect, and the real-next-intl locale headers are unverified by me. Second, the brief gave no role_base_sha; I used 6abd51fbc (the Green base in plan.md) and audited the whole phase delta f90dd15b5..e826d8a64. HEAD was e826d8a64a235e5de0a9176dc8868b5f60998a90 at entry and exit.
+END_MEASURE_AGENT_RESULT
+High: 0
+Critical: 0

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P4: Proxy, final gates, and the final review deploy",
+  "baseline_sha": "f90dd15b5745799a2bf1a32b99a60208fd8a1102",
+  "phase_base_sha": "f90dd15b5745799a2bf1a32b99a60208fd8a1102",
+  "role_base_sha": "e826d8a64a235e5de0a9176dc8868b5f60998a90",
+  "audited_head_sha": "e826d8a64a235e5de0a9176dc8868b5f60998a90",
+  "status": "inconclusive",
+  "summary": "The defensive checks pass. The required bypass and redirect exploit probes did not run, so this result cannot pass the adversarial gate.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] adversarial-testing: proxy-session.test.ts:37-58 substitutes next-intl with a stub. The strategy requires real routing. A temporary run with the real middleware passes the ordinary routes. Use real routing in the durable suite.",
+    "F2 [Nit] adversarial-testing: proxy-session.test.ts:252-257 accepts a response without a Location header. This assertion does not prove that the downstream sign-in flow validates a redirect destination.",
+    "F3 [Nit] adversarial-testing: proxy.ts:49 awaits the session store without an explicit request deadline. The controlled delayed-lookup test confirms that the proxy waits and then redirects on a null result. Review the request deadline for availability.",
+    "F4 [Nit] adversarial-testing: proxy-session.test.ts:223-226 checks a separate array rather than the parameters of the actual role test. The locale catalog test at lines 234-238 checks only Thai. The temporary tests exercise all five locales and all four role dashboards."
+  ],
+  "evidence": [
+    "Phase base f90dd15b5745799a2bf1a32b99a60208fd8a1102 comes from mid-red-f90dd15.log and is the P3 acceptance record commit immediately before P4.1. The entry and exit HEAD is e826d8a64a235e5de0a9176dc8868b5f60998a90.",
+    "The exact P4 diff changes the proxy rename, the Jest configuration, two proxy test files and Measure records. No production code outside proxy.ts changes in P4.",
+    "Temporary Jest suite proxy-defensive-scratch loaded proxy.ts through the committed proxy-entry helper, with real next-intl/middleware and a mock auth adapter and DB. The CLI override permits ESM transformation. The final run exits 0 with 17 tests passed.",
+    "Path family: ordinary locale root with trailing slash, normal API route, default locale redirect on /about, and public /about with each of en, th, cn, tw, vi pass. Crafted path bypass probes did not run.",
+    "Cookie family: absent, empty and stale session cases pass. The empty cookie makes no adapter call, and a stale token produces the exact same-origin sign-in location with reason=expired. Crafted malformed and duplicate cookie probes did not run.",
+    "Lookup family: null and thrown results return distinct exact same-origin sign-in locations. A controlled delayed lookup stays pending across an event-loop turn and returns a sign-in redirect after null resolution. A permanent hang did not run.",
+    "Redirect family: normal default-locale and dashboard redirects have exact same-origin Location headers. The callback destination attack probes did not run. The committed callback test uses a stub and does not check downstream consumption.",
+    "Role family: STUDENT, TEACHER, ADMIN and SYSTEM each reach its own Thai dashboard with a valid mock session. The normal role redirects and transition checks in the committed suite pass. Crafted privilege-escalation probes did not run.",
+    "The committed proxy-session suite exits 0 with 20 tests passed and one callback test excluded. The proxy exists, the legacy middleware file is absent and no runtime export exists. The server/middleware.ts diff is empty.",
+    "A4: no markers-consistent implementation occurs in the P4 diff or track checks. A7: no banned-term filter occurs in the P4 diff or track checks. The scan exits 1 with no match for these patterns. No framework fixture was changed.",
+    "A5: the P4 plan has no all-checks-pass or PASS=N/FAIL=0 pattern. The selected proxy suite and static checks exit 0. No full gate claim is made from this selected run.",
+    "The temporary suite was removed after testing. No source or test commit was made. The pre-existing untracked gate files were left intact. No graph scan, production call or deploy ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline b91d07da5..HEAD; git diff f90dd15b5..HEAD -- apps/reading-advantage; git diff --name-only f90dd15b5..HEAD",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=proxy-defensive-scratch --transformIgnorePatterns='/node_modules/(?!next-intl|use-intl|negotiator|@formatjs|intl-messageformat|@swc)'\" -> exit 0; 17 passed",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=proxy-session --testNamePattern='^(?!.*callback url).*'\" -> exit 0; 20 passed, 1 skipped",
+    "test -f apps/reading-advantage/proxy.ts && test ! -e apps/reading-advantage/middleware.ts && ! rg -n \"export const runtime\" apps/reading-advantage/proxy.ts -> exit 0",
+    "git diff --name-only f90dd15b5..HEAD -- apps/reading-advantage/server/middleware.ts -> no path",
+    "rg -n \"markers consistent|grep -v|rg -v\" measure/tracks/reading_standard_base_20261126/checks -> exit 1",
+    "git diff --check f90dd15b5..HEAD -> exit 2; trailing whitespace in proxy-entry.ts:28 and raw build log lines 11-13",
+    "git worktree list; git branch -a; git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/adversarial-testing-e826d8a.json",
+    "measure/runs/reading_standard_base_20261126/adversarial-testing-e826d8a.log"
+  ],
+  "test_strategy_violations": [
+    "The committed P4.1 test mocks next-intl/middleware despite the real-routing requirement in test-strategy.md:303.",
+    "The required adversarial bypass, open redirect and escalation coverage is incomplete."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "medium",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "17 ordinary and failure-path tests pass with real routing; adversarial bypass coverage is incomplete."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "proxy-session.test.ts:37-58 substitutes the routing implementation, but the temporary suite uses the real implementation."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff f90dd15b5..HEAD shows only the proxy, its test infrastructure and Measure records."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "Both selected Jest runs exit 0 and the static checks pass, but crafted security cases did not run."
+    }
+  ]
+}

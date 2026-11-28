@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P4: Proxy, final gates, and the final review deploy",
+  "baseline_sha": "f90dd15b5745799a2bf1a32b99a60208fd8a1102",
+  "phase_base_sha": "f90dd15b5745799a2bf1a32b99a60208fd8a1102",
+  "role_base_sha": "e826d8a64a235e5de0a9176dc8868b5f60998a90",
+  "audited_head_sha": "e826d8a64a235e5de0a9176dc8868b5f60998a90",
+  "status": "pass",
+  "summary": "The P4 diff f90dd15b5..e826d8a64 does what FR-4 and FR-5 ask. proxy.ts calls getSession(db, token), adds the expired and error redirect reasons, keeps the public list, the three API redirects, the locale prefix and the matcher, and holds no runtime export. middleware.ts is gone, server/middleware.ts is unchanged, and no caller imports the old file. The 21-case proxy suite passes at HEAD with the build output present; the Red log shows the four product assertions failing at base. The four final gates exit 0, report FINISHED, and compare against four finished empty baselines with new_names=0. acceptance.md holds five AC sections and 20 links that all resolve. No blocking finding. Eight nonblocking notes cover three weak test names, a stale strategy reference, a present-tense AC-1 sentence, gate evidence that predates the Jest config fix, a Next.js security notice, and file hygiene.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] test: apps/reading-advantage/__tests__/proxy/proxy-session.test.ts:213-216 (role redirect loop covers four roles) asserts that a local literal array has length 4. It cannot fail on product behavior. test-strategy.md:343 cites this test as the A4 defense. The test.each at lines 199-211 holds the real four-role coverage. Rationale: a test that proves nothing inflates the case count from 18 real to 21. Route to tech-debt (test tooling; no wrong result).",
+    "F2 [Nit] test: two test names claim more than the assertions check. proxy-session.test.ts:224-228 (locale catalog keeps five locales) checks one /th/ redirect and repeats the test at 218-222; five locales are never read. proxy-session.test.ts:251-257 (callback url cannot redirect off origin) passes on loc === null because /auth/signin is a public page and proxy.ts holds no callbackUrl handling. Rename both or add the missing assertion. Rationale: a false test name is an A5 risk for the next reader.",
+    "F3 [Nit] test-strategy: test-strategy.md:309 names checks/acceptance-links.py as the P4.7 command. That file does not exist in measure/tracks/reading_standard_base_20261126/checks/. plan.md P4.7 uses a heading count instead, so the plan claim of 20 resolving links has no committed command behind it. This audit resolved all 20 links by hand. Add the script or correct the strategy row. The same table says next-intl routing is real (line 303) and locale is preserved in each redirect (line 313); the test stubs next-intl/middleware and asserts one redirect.",
+    "F4 [Nit] acceptance record: measure/tracks/reading_standard_base_20261126/acceptance.md:9 states in present tense that the lesson page shows the image, audio, translation, and questions on the review service. child-browser-evidence.md covers the local image, records the cover image and the audio play, and lists the three question endpoints; it does not assert rendered translation. P4.8 is open. Reword the sentence before P4.9 and link phase-p4-review.md after P4.8.",
+    "F5 [Nit] evidence freshness: the check-types, lint, and build gate logs were captured before a7a37fd19 changed apps/reading-advantage/jest.config.ts. Only the test gate was refreshed (166e77a7e). At HEAD this audit ran eslint on jest.config.ts, proxy.ts, and the two test files (exit 0) and the check-types gate through heavy-run (exit 0). The 2243-warning count is from before that commit. jest.config.ts is outside the Next build. No blocker.",
+    "F6 [Major] security notice: measure/tracks/reading_standard_base_20261126/gates/build-before-retry-p4.log:419 reports SecurityFatalError: Next 16.4.1 is affected by a known security vulnerability. The retry exited 0 after the one-time nudge. NFR-2 forbids the upgrade in this track. Record the notice in measure/tech-debt.md and send the upgrade question to the owner before the P4.8 review deploy. The jr-green handoff already carries the question.",
+    "F7 [Nit] hygiene: git diff --check exits 2 on trailing whitespace at apps/reading-advantage/__tests__/proxy/proxy-entry.ts:28 (line 29 also holds two statements) and in gates/build-before-retry-p4.log. Seven P3 files stay untracked in gates/ (xp-authority.exit, xp-client-contract.exit, xp-coverage.exit, xp-live-db.exit, drizzle-meta.exit, games-test.exit, games-test.txt). Commit or remove them.",
+    "F8 [Nit] design notes: proxy.ts:47-58 runs getSession before the public-page and /api, _next skip at lines 66-73, so a request with a session cookie costs one to three database queries on a public page. The base file had the same order with a self-fetch. The suite does not pin the proxy.ts filename: the helper falls back to middleware.ts and the test at line 136 accepts both names. The P4.2 static command pins the name outside the suite. Both are acceptable for this phase."
+  ],
+  "evidence": [
+    "Entry and exit HEAD equal e826d8a64a235e5de0a9176dc8868b5f60998a90. The diff f90dd15b5..HEAD holds 21 files. All 13 commits carry the track id. The only product files are the rename middleware.ts to proxy.ts and jest.config.ts; the rest are measure records.",
+    "proxy.ts:4-5 imports getSession from @reading-advantage/auth and db from @reading-advantage/db. proxy.ts:49 calls getSession(db, sessionToken). proxy.ts:53 and :56 set expired and error; proxy.ts:199-203 adds the reason parameter. The fetch call to /api/auth/session is gone. proxy.ts:213-215 keeps the matcher; no runtime export exists.",
+    "packages/auth/src/server.ts:15-23: getSession returns null for an empty token and validateSession otherwise. packages/auth/src/session.ts:184-254: validateSession hashes the token, deletes an expired or idle session, and returns user role, level, and xp. packages/auth/src/server.ts:76 names the cookie session_token, the cookie proxy.ts:43 reads. packages/api/src/routes/auth/session.ts:14-54 shows the old endpoint used the same validateSession call, so the user shape for the proxy is unchanged.",
+    "The Next 16.4.1 docs at node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/proxy.md:35 place proxy.ts at the project root beside app; line 255 states the Node.js runtime default and that a runtime export throws; line 56 keeps the matcher config. apps/reading-advantage has no src directory.",
+    "grep for imports of middleware or proxy across apps/reading-advantage and packages finds only @/server/middleware imports (logRequest) and the test helper. git diff f90dd15b5..HEAD on apps/reading-advantage/server/ and next.config.ts is empty. No file names middleware.ts outside server/middleware.",
+    "Red: measure/runs/reading_standard_base_20261126/mid-red-f90dd15.log shows red_exit=1 with labeled counts tests_failed=4 tests_passed=17 tests_total=21. The four failures are the expired reason, the error reason, the getSession call, and the self-fetch. Each fails on an assertion.",
+    "Green at HEAD: HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=proxy-session' exits 0 with Test Suites: 1 passed, Tests: 21 passed, 21 total. apps/reading-advantage/.next/standalone/apps/advantage-games/src/__mocks__/next/server.ts was present during the run.",
+    "Root-cause fixture for the Jest fix: the same command with --modulePathIgnorePatterns=zz_no_match_zz exits 1 with Tests: 19 failed, 2 passed, 21 total. Each failure is TypeError: Cannot read properties of undefined (reading 'pathname') at proxy.ts:63, and Jest prints one Haste module naming collision: reading-advantage. The committed modulePathIgnorePatterns entry removes both effects.",
+    "The P4.2 static check exits 0 at HEAD: proxy.ts exists, middleware.ts is absent, no export const runtime. The P4.7 check exits 0: acceptance.md holds five lines that start with ## AC. 20 links counted; all 20 resolve from the track folder.",
+    "Gates: gates/test.exit, check-types.exit, lint.exit, and build.exit each hold 0. gate-status.py reports FINISHED exit=0 marker=1 reason=ok for the four gates and FINISHED exit=1 for build-before-retry-p4. gate-failure-names.py prints 0 names for each log and each .txt file is empty. baseline.md:45,58,71,83 record the four baselines as FINISHED exit=0; the four baseline name files are empty. subset.py reports new_names=0 missing_names=0 exit_code=0 for each gate with --exit 0. Because both sides are empty, the exit codes and the summary markers carry the proof: test.log holds Tests: 1333 passed, 1347 total and 14 skipped; check-types.log holds tsc --noEmit with no diagnostic; lint.log holds 2243 problems (0 errors, 2243 warnings); build.log:8 holds Compiled successfully and build.log:414 holds Proxy (Middleware). gates/test.log holds no Haste line.",
+    "Missing-deliverable fixture (A4): gate-status.py on gates/does-not-exist exits 2 with status=SETUP-FAILURE reason=unknown_gate. The P4.2 and P4.7 checks test file presence directly and fail when the file is absent.",
+    "Plan claims match the logs: P4.2 counts (27 suites, 150 tests, 14 skipped) equal jr-green-6abd51f.log; P4.3 refreshed counts equal gates/test.log; P4.5 warning count equals lint.log; P4.6 first exit 1 and retry exit 0 equal the two build .exit files; P4.7 link count equals 20.",
+    "No A1-A11 hit in this diff. Counts are labeled integers. No filter removes hits. The phase changed no orchestration script, contract test, or registry, so the framework-wide checks do not apply.",
+    "eslint on jest.config.ts, proxy.ts, proxy-entry.ts, and proxy-session.test.ts exits 0 at HEAD. check-types through heavy-run exits 0 at HEAD.",
+    "Git status at exit shows only the seven untracked P3 files under gates/. This audit committed nothing and changed no product, test, plan, or registry file."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline f90dd15b5..HEAD; git diff --stat f90dd15b5..HEAD",
+    "git diff f90dd15b5..HEAD -- apps/reading-advantage/proxy.ts apps/reading-advantage/middleware.ts apps/reading-advantage/jest.config.ts; git diff --stat f90dd15b5..HEAD -- apps/reading-advantage/server/ apps/reading-advantage/next.config.ts",
+    "grep for imports of middleware and proxy in apps/reading-advantage and packages; grep getSession in packages/auth/src; sed packages/auth/src/server.ts and session.ts; cat apps/reading-advantage/app/api/auth/session/route.ts; cat packages/api/src/routes/auth/session.ts",
+    "grep proxy.ts, runtime, matcher in node_modules/next/dist/docs/01-app (16-proxy.md, 03-file-conventions/proxy.md, 02-project-structure.md); grep PROXY_FILENAME in node_modules/next/dist/lib/constants.js",
+    "cat measure/runs/reading_standard_base_20261126/mid-red-f90dd15.log, jr-green-6abd51f.log, jr-green-4bc3a5d.log, jr-green-fd0858e.log",
+    "test -f apps/reading-advantage/proxy.ts && test ! -e apps/reading-advantage/middleware.ts && ! grep -q 'export const runtime' apps/reading-advantage/proxy.ts",
+    "test -f acceptance.md && test \"$(grep -c '^## AC' acceptance.md)\" -eq 5; loop over the 20 links with test -e",
+    "python3 checks/gate-status.py gates/{test,check-types,lint,build,build-before-retry-p4,does-not-exist}",
+    "python3 checks/gate-failure-names.py gates/<gate>.log; python3 checks/subset.py gates/<gate>.txt gates/baseline-<gate>.txt --exit $(cat gates/<gate>.exit) for the four gates",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=proxy-session' (exit 0, 21 passed)",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=proxy-session --modulePathIgnorePatterns=zz_no_match_zz' (exit 1, 19 failed at proxy.ts:63)",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types' (exit 0)",
+    "pnpm exec eslint jest.config.ts proxy.ts __tests__/proxy/proxy-entry.ts __tests__/proxy/proxy-session.test.ts (exit 0)",
+    "git diff --check f90dd15b5..HEAD (exit 2 on trailing whitespace only)"
+  ],
+  "changed_files": [
+    "apps/reading-advantage/proxy.ts (renamed from middleware.ts)",
+    "apps/reading-advantage/__tests__/proxy/proxy-entry.ts",
+    "apps/reading-advantage/__tests__/proxy/proxy-session.test.ts",
+    "apps/reading-advantage/jest.config.ts",
+    "measure/tracks/reading_standard_base_20261126/plan.md",
+    "measure/tracks/reading_standard_base_20261126/acceptance.md",
+    "measure/tracks/reading_standard_base_20261126/gates/{test,check-types,lint,build}.{log,exit,txt}, gates/*-wrapper.log, gates/build-before-retry-p4.{log,exit}, gates/build.txt",
+    "measure/runs/reading_standard_base_20261126/{mid-red-f90dd15,jr-green-6abd51f,jr-green-4bc3a5d,jr-green-fd0858e}.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "proxy.ts:49 calls getSession(db, token) and :199-203 adds the redirect reason; proxy-session exits 0 with 21 of 21 at HEAD, while the level 0 and xp 0 branches and the live Node runtime stay untested until P4.8."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "mid-red-f90dd15.log shows four assertions failing at base, but proxy-session.test.ts:213-216 and :251-257 cannot fail on product behavior and next-intl/middleware is a stub."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The diff f90dd15b5..HEAD holds one product rename, two test files, and jest.config.ts; both jest.config.ts edits are recorded deviations in plan.md P4.1 and P4.2."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "gate-status.py and subset.py reproduce FINISHED exit=0 and new_names=0 for the four gates, and the neutralized modulePathIgnorePatterns run reproduces the 19 failures; the 20-link claim has no committed command (test-strategy.md:309)."
+    }
+  ]
+}

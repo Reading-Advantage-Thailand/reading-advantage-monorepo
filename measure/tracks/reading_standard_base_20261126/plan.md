@@ -430,6 +430,34 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 
 Red/Green grouping: Red writes the proxy behavior test through a stable entry point. Green renames the file and uses the auth adapter. Then run four gates in sequence and write the acceptance record. The deploy gate sits after all code is final.
 
+- Orchestrator decision (2026-11-29): Review C F1 non-blocking: the sign-in page shows no message for reason=expired/error; the base sent no reason, so this is not a regression; a localized message needs new Thai text (Daniel's gate). Follow-up task added.
+- [b] Task: Show a localized, accessible sign-in message for reason=expired and reason=error — deferred:thai Task P4-FU1
+- Orchestrator decision (2026-11-29): Adversarial run 1 (openai) ran defensive cases only; run 2 (claude) completed the crafted families and passed; guards 48cdf80b5 added.
+- Orchestrator decision (2026-11-29): Review A F6 (Major): the P4.6 build log flags Next.js 16.4.1 for a known security advisory; NFR-2 forbids the upgrade here; a separate Next.js upgrade track must land before any production deploy of Reading; the P4.8 review deploy (not production) may proceed.
+- Orchestrator decision (2026-11-29): Adversarial r2 F1 (Major, outside P4): Classroom OAuth link/callback routes redirect to an unchecked `redirect` value (off-origin 307); sent to the PM as a security notice with a proposed one-off fix; not part of P4.
+- Late finding P4-A-F1: tech-debt (the role redirect loop test checks a local array length; the test.each table holds the real four-role coverage)
+- Late finding P4-A-F2: tech-debt (two test names overstate the locale and callback assertions; rename them or add the missing checks)
+- Late finding P4-A-F3: tech-debt (test-strategy.md names the absent checks/acceptance-links.py and overstates real routing and locale coverage)
+- Late finding P4-A-F4: tech-debt (acceptance.md states the review-service lesson state before P4.8 and does not prove rendered translation)
+- Late finding P4-A-F5: tech-debt (check-types, lint, and build logs predate the Jest config fix; refresh them after the final test-only change)
+- Late finding P4-A-F7: tech-debt (proxy-entry.ts and the raw build log hold trailing whitespace; seven P3 gate files stay untracked)
+- Late finding P4-A-F8: tech-debt (getSession runs before the public and API skips; the suite does not pin the proxy.ts filename)
+- Late finding P4-B-F1: tech-debt (unlisted roles pass the proxy; the admin, teacher, and system layouts still enforce requireRole)
+- Late finding P4-B-F2: tech-debt (the session lookup catch drops the error without a structured log or metric)
+- Late finding P4-B-F3: tech-debt (the proxy tests miss path-by-role route-group isolation and retain two non-behavioral assertions)
+- Late finding P4-B-F4: tech-debt (the matcher skips dotted paths and unanchored api, static, and _next prefixes)
+- Late finding P4-B-F5: tech-debt (every request with a session cookie performs a lookup, including public pages, and a stale cookie is not cleared)
+- Late finding P4-C-F2: tech-debt (the callback URL round trip does not exist and predates P4; the callback test does not cover a successful login)
+- Late finding P4-C-F3: tech-debt (the preserved /csrf and /signout aliases target missing route handlers)
+- Late finding P4-C-F4: tech-debt (the existing sign-in error panel has no alert role or live region)
+- Late finding P4-C-F5: tech-debt (the tests stub next-intl, cover only English and Thai, and omit matcher and sign-in consumer checks)
+- Late finding P4-ADV-F2: tech-debt (unknown or unlisted roles pass the proxy; layouts block protected groups and new users start at level zero)
+- Late finding P4-ADV-F3: tech-debt (skip-list and matcher look-alikes pass the proxy; protected layouts and pages still guard the routes)
+- Late finding P4-ADV-F4: tech-debt (startsWith checks accept auth and role prefix look-alikes; use segment-exact matching and reject encoded separators)
+- Late finding P4-ADV-F6: tech-debt (the durable proxy suites still stub next-intl; the real-routing probe found no divergence across 3252 responses)
+- Late finding P4-ADV-F7: tech-debt (getSession has no request deadline; a stalled session store stalls protected requests)
+- Tech-debt registry note: measure/tech-debt.md stays unchanged because it is over its cap.
+
 - [x] Task: P4.1 Red proxy behavior test through a stable entry point (d62c4ad80)
   - Test-first note: write `apps/reading-advantage/__tests__/proxy/proxy-entry.ts` and the test before the rename. The helper loads `../../proxy` and falls back to `../../middleware`, so Red fails on the session assertion, not on an import error.
   - Verification: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="proxy-session"'` exits non-zero before P4.2.

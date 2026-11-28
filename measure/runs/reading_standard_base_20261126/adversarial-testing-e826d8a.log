@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: blocked
+track: reading_standard_base_20261126
+phase: Phase P4: Proxy, final gates, and the final review deploy
+commits: none
+tests_run: heavy-run Jest proxy-defensive-scratch with real next-intl (17 pass); selected proxy-session (20 pass, 1 skipped); static checks pass
+files_changed: measure/runs/reading_standard_base_20261126/adversarial-testing-e826d8a.json and .log only; temporary test removed
+plan_updates: none
+known_failures: required crafted bypass, open redirect and privilege escalation probes did not run; committed routing test uses a stub
+handoff: Do not treat this result as phase acceptance. No bypass or redirect defect was established. Obtain an independent authorized security review for the incomplete cases. Preserve the ordinary real-routing test coverage and consider the four nonblocking findings. No Green commit is requested.
+END_MEASURE_AGENT_RESULT

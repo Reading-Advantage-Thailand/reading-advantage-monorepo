@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-c-ux-api",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P4: Proxy, final gates, and the final review deploy",
+  "baseline_sha": "e826d8a64a235e5de0a9176dc8868b5f60998a90",
+  "phase_base_sha": "f90dd15b5745799a2bf1a32b99a60208fd8a1102",
+  "role_base_sha": "e826d8a64a235e5de0a9176dc8868b5f60998a90",
+  "audited_head_sha": "e826d8a64a235e5de0a9176dc8868b5f60998a90",
+  "head_at_entry": "e826d8a64a235e5de0a9176dc8868b5f60998a90",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The proxy passes the session tests and preserves the prior role and locale redirects. The sign-in page ignores both new session failure reasons.",
+  "blocking_findings": [
+    "F1 [Blocker] review-c: proxy.ts:199-203 sends reason=expired or reason=error, but components/signin-error-handler.tsx:12-20 reads only error and renders null. Users in all five locales get no explanation after a session failure. The new reason contract stops at the redirect. Green must connect both reason values to clear localized messages, expose the message to assistive technology, and test the sign-in consumer."
+  ],
+  "nonblocking_findings": [
+    "F2 [Nit] review-c: The callback URL round trip does not exist. proxy.ts:199-203 drops the requested path and query; components/user-signin-form.tsx:23-29 always navigates to the locale root. Both behaviors predate P4. FR-4 does not require deep-link restoration. The callback test at __tests__/proxy/proxy-session.test.ts:251-257 does not test a successful login.",
+    "F3 [Nit] review-c: The preserved /csrf and /signout aliases redirect to /api/auth/csrf and /api/auth/signout, which have no route handlers. The app has /api/auth/logout instead. These targets predate P4 and FR-4 requires alias parity, so this is existing debt rather than a rename regression.",
+    "F4 [Nit] review-c: The existing sign-in error panel at components/signin-error-handler.tsx:39-60 has no alert role or live region. The new reason message must not inherit this accessibility gap (F1).",
+    "F5 [Nit] review-c: The tests mock next-intl/middleware at __tests__/proxy/proxy-session.test.ts:40-58 despite strategy \u00a77.1 naming real routing. They cover English and Thai only, do not assert the matcher exclusions, and do not cover the sign-in consumer. The code and build matcher support the other locales and exclusions. The PM owns the live browser check."
+  ],
+  "evidence": [
+    "HEAD at entry and exit equals e826d8a64a235e5de0a9176dc8868b5f60998a90. The role base is the entry HEAD. The phase base is f90dd15b5745799a2bf1a32b99a60208fd8a1102, the parent of P4.1 Red d62c4ad80.",
+    "Strategy \u00a77 marks UX/API review limited and the brief marks it applicable. git diff --name-status f90dd15b..HEAD contains one product rename, middleware.ts to proxy.ts, two proxy test files, Jest config, and Measure records. The app routes, sign-in components, locales, auth API package, and server/middleware.ts are unchanged.",
+    "proxy.ts:42-60 calls getSession(db, token) and distinguishes a null session from an exception. packages/auth/src/server.ts:15-23 delegates to validateSession. packages/auth/src/session.ts:220-253 returns role, level, and XP. packages/api/src/routes/auth/session.ts:41-55 supplies the same fields from the prior API path, with zero defaults for absent level and XP. The proxy treats zero and null equivalently.",
+    "configs/locale-config.ts:4-8 and i18n/routing.ts:6-10 define en, th, cn, tw, vi, default en, and localePrefix always. proxy.ts:75-91 selects the explicit locale or en. It uses that locale in every protected-page redirect. Without a cookie, the protected-page target is /{locale}/auth/signin with no reason. With a null session the target adds reason=expired; on lookup exception it adds reason=error. All use NextResponse.redirect (307).",
+    "proxy.ts:105-193 preserves the signed-in branches from the base middleware byte-for-byte. For each supported locale a USER goes to /role-selection. A non-USER with missing or zero level or XP goes to /level. With level and XP, root redirects to /teacher/my-classes, /admin/dashboard, /system/dashboard, or /student/read for TEACHER, ADMIN, SYSTEM, or STUDENT. All target pages exist. These redirects use 307. Existing allowed route prefixes and transition pages still use next-intl.",
+    "proxy.ts:25-40,195-208 preserves the public page list and delegates public routes to next-intl. The matcher at lines 213-215 and early pass-through at 65-73 exclude ordinary unlocalized API and static requests. The existing compiled .next/server/functions-config-manifest.json reports runtime nodejs and the same matcher. Its regex excludes /api/auth/session, /api/auth/login, /_next/static/chunks/test.js, /static/file, /favicon.ico and /demo-lesson/cover.webp. It includes the tested localized page paths in all five locales.",
+    "proxy.ts:93-102 preserves the three 307 auth alias targets. app/api/auth/session/route.ts exports GET handleSession, whose implementation returns HTTP 200 {session:null} for no or invalid session. app/api/auth/login/route.ts exports POST handleLogin. Both adapters remain unchanged. The missing legacy alias targets are not new (F3).",
+    "app/[locale]/(auth)/auth/signin/page.tsx:39-42 includes SignInErrorHandler and UserSignInForm. SignInErrorHandler:12-20 reads only the error query parameter; a reason-only redirect has no message. Its existing six components.signInError translation keys are present in all catalogs: en.ts:2370, th.ts:2310, cn.ts:2230, tw.ts:2230, vi.ts:2387. No reason-specific message is wired.",
+    "SignInErrorHandler:38-60 renders an asynchronously populated error panel without a live region. UserSignInForm:75-78 does use role=alert for login errors. Its success path at lines 27-29 always routes to /, as it did at the phase base.",
+    "CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=proxy-session exits 0: 1 suite, 21 tests passed. These tests assert the new reason fields, not their presentation. No browser run, consistent with the brief.",
+    "git diff --check f90dd15b..HEAD -- apps/reading-advantage flags trailing whitespace in proxy-entry.ts:28 only. No tracked work was edited in this audit."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and exit, same as audited HEAD)",
+    "git show -s --format=%H\\ %P d62c4ad80; git diff --name-status f90dd15b..HEAD; git diff --find-renames f90dd15b..HEAD -- apps/reading-advantage",
+    "git diff --name-only f90dd15b..HEAD -- apps/reading-advantage/server/middleware.ts apps/reading-advantage/app apps/reading-advantage/components apps/reading-advantage/locales packages/auth packages/api (empty)",
+    "CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=proxy-session (exit 0, 21 passed)",
+    "Node regex check of apps/reading-advantage/.next/server/functions-config-manifest.json (six excluded paths and five included localized paths)",
+    "git diff --check f90dd15b..HEAD -- apps/reading-advantage (trailing whitespace in proxy-entry.ts:28)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-c-e826d8a.json",
+    "measure/runs/reading_standard_base_20261126/review-c-e826d8a.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "F1: The new reason query parameter has no user-facing consumer in SignInErrorHandler."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "head_at_exit": "e826d8a64a235e5de0a9176dc8868b5f60998a90",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "proxy.ts:199-203 sets a valid reason but signin-error-handler.tsx:12-20 ignores it."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "proxy-session passes all 21 tests but does not test the sign-in consumer or the matcher."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-status f90dd15b..HEAD shows one product rename, two test files, Jest config and Measure records."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The proxy test run, source comparison and built matcher check support the findings; browser verification remains with P4.8."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P4: Proxy, final gates, and the final review deploy
+commits: none
+tests_run: CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=proxy-session (PASS, 21 tests); compiled matcher check (PASS)
+files_changed: measure/runs/reading_standard_base_20261126/review-c-e826d8a.json, measure/runs/reading_standard_base_20261126/review-c-e826d8a.log
+plan_updates: none (report-only)
+known_failures: F1: sign-in page ignores both new reason values in all five locales. Callback restoration and two legacy API aliases are existing debt.
+handoff: Audit FAIL. Route F1 to Green for localized, accessible session messages and a consumer test. Existing callback and alias gaps are nonblocking under FR-4. P4.8 owns live browser verification. HEAD unchanged.
+END_MEASURE_AGENT_RESULT
