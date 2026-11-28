@@ -1,0 +1,30 @@
+WS=apps/activity-vinext-fixture
+SIDE=B
+ATTEMPT=3
+TRIAL_HEAD=1d8728e06d14b7099990543d1b378a5fc412805a
+TSC_VERSION=Version 7.0.2
+TYPESCRIPT_PACKAGE=7.0.2
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-g2.py
+DIRTY=0
+PROBE=0
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=4.77
+MEMAVAIL_MB_START=19632
+SWAPFREE_KIB_START=2214076
+$ pnpm --filter activity-vinext-fixture run check-types
+$ tsc --noEmit
+SEGMENT=1
+SEGMENT_COMMAND=pnpm --filter activity-vinext-fixture exec tsc --noEmit
+SEG_EXIT=0
+SEGMENT_DIAGNOSTICS=0
+SCRIPT_EXIT=0
+DIAGNOSTICS=0
+WARNINGS=0
+PEAK_RSS_KIB=186088
+ELAPSED_MS=2180
+LOAD1_END=4.78
+SWAP_GROWTH_KIB=28
+VALID=1
+TSCONFIG_CHANGED=0
+TSCONFIG_CHANGED_PATHS=apps/accounts/tsconfig.json,apps/activity-vinext-fixture/tsconfig.json,apps/marketing/tsconfig.json,apps/workbooks/tsconfig.json,packages/sales-knowledge/tsconfig.json,services/worker/tsconfig.json

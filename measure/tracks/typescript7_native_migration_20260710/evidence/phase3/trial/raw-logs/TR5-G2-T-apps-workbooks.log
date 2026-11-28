@@ -1,0 +1,19 @@
+WS=apps/workbooks
+START_EPOCH=1795902011
+TRIAL_HEAD=22f80cb65cc8573da9a491b95b68f8bf1e481df4
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g2.py
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+$ CI=1 timeout 1500 pnpm --filter workbooks exec vitest run --maxWorkers=1
+TEST_EXIT=0
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/workbooks
+
+
+ Test Files  30 passed (30)
+      Tests  266 passed (266)
+   Start at  04:40:16
+   Duration  25.89s (transform 2.80s, setup 0ms, import 13.48s, tests 2.48s, environment 6.96s)
+
+
+END_EPOCH=1795902042

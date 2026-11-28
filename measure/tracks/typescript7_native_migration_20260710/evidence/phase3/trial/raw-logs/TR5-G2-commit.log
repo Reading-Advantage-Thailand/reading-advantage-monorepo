@@ -1,0 +1,4 @@
+TRIAL_COMMIT=1d8728e06d14b7099990543d1b378a5fc412805a
+TRIAL_COMMIT_EPOCH=1795898598
+TRIAL_COMMIT_PATHS=apps/accounts/tsconfig.json,apps/activity-vinext-fixture/tsconfig.json,apps/marketing/tsconfig.json,apps/workbooks/tsconfig.json,packages/sales-knowledge/tsconfig.json,services/worker/tsconfig.json
+HEAVY_RUN_ACTIVE=0

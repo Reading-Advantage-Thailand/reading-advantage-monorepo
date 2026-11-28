@@ -1,0 +1,8 @@
+WS=packages/sales-knowledge
+SIDE=A
+TRIAL_HEAD=22f80cb65cc8573da9a491b95b68f8bf1e481df4
+TSC_VERSION=Version 5.9.3
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-g2.py
+SCRIPT_EXIT=0
+DIAGNOSTICS=0
+ROW=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-A-packages-sales-knowledge-attempt5.row.json

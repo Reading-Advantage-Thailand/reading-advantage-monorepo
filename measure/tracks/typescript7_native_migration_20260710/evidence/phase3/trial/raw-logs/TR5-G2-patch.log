@@ -1,0 +1,4 @@
+PATCH_APPLIES=1
+PATCH=evidence/phase3/trial/patches/G2.patch
+TRIAL_HEAD=10b452e90a2c7a08e7677c92e6228ee1a91801b9
+NOTE=Subject header unfolded to keep track id contiguous; diff hunks unchanged
