@@ -17,6 +17,11 @@ The strategy role started from `41307a208` (origin/master). That value is not th
 (section 5b.3). Section 5b is new: the full section for the eight remaining Phase 3 tasks. Sections
 5 and 8 changed. Section 5b wins on any conflict with the section 5 outline (5b.0).
 
+Revision 2026-11-28, round 3 (Phase 3, task TR5). Author model: claude-code/claude-sonnet-5-5. The strategy
+role started from `8cd7c2169`. That value is not `P3_PHASE_BASE` and not `P3_TR5_BASE` (section 5c.3).
+Section 5c is new: the TR5 addendum that section 5b.9 required. `P3_PHASE_BASE` is unchanged. Section 8 has
+new rows 21 to 29. Section 5c wins on any conflict with section 5b.9.
+
 ## Contents
 
 - [Superseded history](#superseded-history-2026-11-05)
@@ -27,6 +32,7 @@ The strategy role started from `41307a208` (origin/master). That value is not th
 - [5. Phase 3 outline](#5-phase-3-outline-typescript-7-trial)
 - [5a. Phase 3 Task 1: vinext 1.4.6 (full section)](#5a-phase-3-task-1-bump-vinext-to-146)
 - [5b. Phase 3 trial tasks TR1 to TR8 (full section)](#5b-phase-3-tasks-tr1-to-tr8-the-typescript-7-trial)
+- [5c. TR5 addendum: fix the regression list (full section)](#5c-tr5-addendum-fix-the-regression-list-rounds-by-cause-class)
 - [6. Phase 4 outline](#6-phase-4-outline-cloudflare-preparation)
 - [7. Phase 5 note](#7-phase-5-note-gated-rollout)
 - [8. Open questions and defaults](#8-open-questions-and-defaults)
@@ -1563,7 +1569,7 @@ TR5 runs only after TR4 closes. If `regressions.json` has no `regression` row (t
 recomputed), TR5 closes as a record. One test, `test_no_open_regressions`, proves the empty list. No
 Red or Green round follows (A4: the proof is the recount, not the word "none").
 
-If regressions exist, the strategy role writes an addendum (section 5b.9a) before any Red. The addendum
+If regressions exist, the strategy role writes an addendum (section 5c holds it) before any Red. The addendum
 reads `regressions.json`. It groups the `regression` rows by `cause_class` and by owning workspace family. A
 group has at most one cause class. It names, for each group: `fix_paths` (the paths the fix may touch), the
 risk, the review roles, and the class name `P3TrialFixG<n>Tests`.
@@ -1658,6 +1664,465 @@ The role gate uses the TR2 gate command for one small workspace (`packages/types
 | A14 | Every `rg` detector treats exit 2 as a failure. Exit 1 with no output means 0 hits. |
 | A16 | The worktree exception is recorded (section 8, question 2). `$WT` lives outside the main checkout and dies in TR8. |
 
+## 5c. TR5 addendum: fix the regression list (rounds by cause class)
+
+Revision 2026-11-28, round 3 (Phase 3, task TR5). Section 5b.9 required this addendum before any TR5 Red.
+It reads the frozen TR4 record `evidence/phase3/trial/regressions.json` and the TR2 and TR3 raw logs. It does
+not change 5b.1 to 5b.8. It extends 5b.8 (TR5) and 5b.9 where the text says so. Evidence class: automated.
+
+### 5c.1 Facts observed at strategy time (2026-11-28, read-only)
+
+Red and Green recompute each fact. A recomputed value wins over this table (A5).
+
+| Fact | Value | Source |
+| --- | --- | --- |
+| TR4 result | 40 `regression` rows: 25 type checks and 15 tests. Also 5 `pre-existing`, 17 `unchanged-pass`, and 28 `invalid-measurement`. | `regressions.json` |
+| Cause classes | `types-default` 13 (types). `baseurl-removed` 6 (types). `js-api-consumer` 6 (types) and 12 (tests). `diagnostic-change` 3 (tests). | `regressions.json` |
+| Mixed row | The `packages/architecture-enforcement` type row has class `js-api-consumer`. Its B log holds 256 Node-type diagnostics and 250 JS API diagnostics. | B log, bucket script |
+| Follow-on codes | `TS7006` and `TS7031` follow unresolved names in the same file. They vanish when the names resolve. | B logs |
+| Masked checks | `tsc` may skip the semantic pass when it reports option errors (`TS5102`, `TS5090`). The six `baseurl-removed` rows may hide more diagnostics. This is an inference (A5). | the TR2 rows |
+| Compound scripts | `apps/accounts` and `packages/codecamp-knowledge` run `tsc && tsc -p <file>`. The second call never ran under 7.0.2. | `check-types` scripts |
+| Narrow `types` precedent | 13 tracked tsconfig files already set `types`. Example: `services/worker` sets `["node", "vitest/globals"]`. | `git grep` |
+| Hoisted types | `@types/node` and `vitest/globals.d.ts` exist in the root `node_modules` of `$WT`. Four G1 workspaces do not declare `@types/node`: `packages/advantage-play-kit-3d`, `packages/game-cartridges`, `packages/game-contracts`, and `packages/types`. | manifests |
+| Test globals | `apps/sales-advantage` and `apps/science-advantage` use vitest `globals: true`. Their diagnostics need `vitest/globals` and no `node`. | vitest configs |
+| Fixture configs | Five tsconfig files under `test-fixtures/architecture-enforcement/**` set `baseUrl` on purpose. They are test data for the alias analyzer. | `git grep` |
+| Generated tsconfig | `packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts:37` writes `baseUrl: REPO_ROOT` into a generated tsconfig. The test fails with `TS5102` and `TS5090`. | TR3 log |
+| Knock-on tests | `packages/mastery-runtime-compat` tests run `tsc -p packages/sales-knowledge/tsconfig.json` and a `tsc` build of their own package. `packages/codecamp-knowledge` and `packages/domain` tests spawn `tsc` too. | TR3 logs |
+| Unknown cause | The `packages/ai` test `pnpm -F @reading-advantage/ai build` exits 1 with empty stderr. The type check of `packages/ai` passes. The cause needs a repro. | TR3 log |
+| JS API consumers | Direct `import ts from "typescript"` sites exist in 9 of the 12 `js-api-consumer` workspaces. The other 3 reach the API through `@typescript-eslint/typescript-estree` or a workspace package. `oxc-parser@0.148.0` is in `pnpm-lock.yaml`. `oxlint` and `tsgolint` are not. | `rg` over the base tree, TR3 logs |
+| Missing-row labels | `regressions.json` labels 27 passing test workspaces `invalid-measurement` with reason `missing-row`. Section 5b.8 says `unchanged-pass`. The TR4 notes give Q3 as the cause. | `regressions.json` |
+| Trial state | `$WT` is on `b345d890f` with `tsc` 7.0.2. `$WT/.ts59` holds `typescript` 5.9.3. `.puppeteerrc.cjs` is staged in `$WT`. No `patches/` folder exists. | read of `$WT` |
+
+### 5c.2 Groups and round order
+
+The order follows the number of rows that can turn green, then the dependency. A group has one cause class.
+A mixed row splits into one entry for each cause class (Q23).
+
+| Group | Cause class | Rows | Can turn green | Reason for the order |
+| --- | --- | --- | --- | --- |
+| G1 | `types-default` | 13 type rows, plus the `types-default` part of the `packages/architecture-enforcement` type row | 13 | The largest group. Configuration only. |
+| G2 | `baseurl-removed` | 6 type rows | 6 | Configuration only. It unmasks hidden checks. G3 needs it. |
+| G3 | `diagnostic-change` | 3 test rows | 3 | Two rows are knock-ons of G1 and G2. G3 runs after both. |
+| G4 | `js-api-consumer` | 6 type rows and 12 test rows | 0 | No code fix exists. The PM decides (5c.9). |
+| GF | all | the 40 rows and any late regression | n/a | The final re-run of 5b.9 invariant 5. |
+
+| Round | Group | Step | Starts after |
+| --- | --- | --- | --- |
+| R1 | G1 | Red (light): helper cases and `P3TrialFixG1Tests` | the addendum commit and the `P3_TR5_BASE` capture (5c.3) |
+| R2 | G1 | Green (heavy, in `$WT`) | R1 |
+| R3 | G1 | Review A and security | R2 |
+| R4 | G2 | Red (light): `P3TrialFixG2Tests` | R3 |
+| R5 | G2 | Green (heavy, in `$WT`) | R4 |
+| R6 | G2 | Review A | R5 |
+| R7 | G3 | Red (light): `P3TrialFixG3Tests` | R6 |
+| R8 | G3 | Green (heavy, in `$WT`) | R7 |
+| R9 | G3 | Review A | R8 |
+| R10 | G4 | Red (light): `P3TrialFixG4Tests` | R9 |
+| R11 | G4 | Green (light): the decision file | R10 |
+| R12 | G4 | Review A | R11 |
+| R13 | GF | Red (light): `P3TrialFixFinalTests` | R12 |
+| R14 | GF | Green (heavy, in `$WT`): `regressions-after.json` | R13 |
+| R15 | GF | Review A, security on the patch stack, adversarial testing, phase acceptance | R14 |
+
+Each Red round reads the real logs of the earlier Green round (5b.7). Red G3 starts after Green G2 because
+G3 needs the G1 and G2 commits in `$WT`. The orchestrator sets the TR5 marker to `[~]` before R1 (Q5, A8).
+
+### 5c.3 phase_base_sha and the TR5 base
+
+`P3_PHASE_BASE` stays `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. The orchestrator never recomputes it
+(5b.3, step 4). The TR1 to TR4 tests depend on it. This addendum edits the same file, so the
+`git log -1 --format=%H -- <this file>` output moves. Do not use that output as `P3_PHASE_BASE`.
+
+The orchestrator captures a second value, `P3_TR5_BASE`, in this order:
+
+1. The last commit of this strategy round exists on `ts7/phase3`. It is the commit that holds this section
+   or a later commit of the same round that changes this file.
+2. The orchestrator runs
+   `git log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md`.
+3. The output is `P3_TR5_BASE`. The orchestrator writes it in its run log and in the Mid Red prompt of R1.
+   It never recomputes the value.
+
+Three checks refute a wrong capture. The value is not `8cd7c2169` (the role base of this round) and not
+`7f86c5203`. `git merge-base --is-ancestor 8cd7c2169 <value>` exits 0. `git show <value>:<this file>` holds the
+heading `## 5c. TR5 addendum`. The tests fail when `P3_TR5_BASE` is unset or empty (A4).
+
+### 5c.4 Evidence files, schema, and helpers
+
+Every file is new and sits in `evidence/phase3/trial/`. The TR2, TR3, and TR4 records stay frozen. No key is a
+hash. A git commit id is repository identity and is allowed. The `index` lines of a `git format-patch` file are
+git's own patch format and are not an evidence field.
+
+| File | Round | Content |
+| --- | --- | --- |
+| `fixes.json` | R2, R5, R8, R11, R14 | Groups, entries, late regressions, gates, summary. |
+| `patches/G1.patch`, `G2.patch`, `G3.patch` | R2, R5, R8 | One `git format-patch -1 --stdout` file for each trial commit. |
+| `pm-decisions/js-api-consumer.md` | R11 | The question, the options, the default, and one row for each G4 entry. |
+| `regressions-after.json` | R14 | One classified row for each regression row, plus late regressions. |
+| `raw-logs/TR5-*` | all Green rounds | The logs, `.time`, `.hcmd`, and `.exit` files, as in TR3. |
+| `capture-tr5.py` (optional) | Green | The driver script. It sits beside the TR2 to TR4 scripts. |
+
+**`fixes.json` keys.** `schema_version`, `phase_base_sha`, `tr5_base_sha`, `trial_base_sha`,
+`trial_install_commit`, `trial_compiler`, `control_compiler`, `load_policy` (`max_load1` 6, `wait_cap_s` 60),
+`groups`, `entries`, `late_regressions`, `gates`, `summary`, `notes`.
+
+- A group has `id`, `cause_class`, `order`, `patch`, `trial_commit`, `trial_commit_epoch`, `trial_commit_paths`,
+  `attempts`, and `status` (`done` or `pm-decision`).
+- An entry has `workspace`, `kind`, `group`, `bucket`, `status` (`fixed`, `pm-decision`, or `open`),
+  `root_cause` (one log line that holds a diagnostic code), `evidence_log`, `fix_paths`, `masked`, `unmasked`,
+  `rerun_b`, `rerun_a`, `dual_green` (`true`, `false`, or `not-checked`), `dual_green_reason`, `residual`,
+  `follow_up`, `decision_file`, and `depends_on`.
+- `rerun_b` and `rerun_a` are rows of the TR2 or TR3 shape (5b.6). A row for a `&&` script also holds
+  `segments`: the list of `{index, command, exit_status, diagnostic_count}`.
+- `summary` holds the labeled integers `fixed`, `pm-decision`, `open`, and `late`. Red recomputes each one.
+
+**Helpers.** The first TR5 Red round adds these pure helpers to the test module. Each has synthetic cases in
+`P3TrialHelperTests`. The cases pass at base (green guards). Later groups reuse the helpers.
+
+| Helper | Rule |
+| --- | --- |
+| `diag_bucket(code, message)` | Returns one bucket of the table below. It uses anchored patterns on the code and the message. It returns `other` for any line that no rule matches. |
+| `config_scope_violations(before, after, group)` | Deep-diffs two parsed tsconfig objects. It returns each changed JSON path that the group does not allow (5c.6 to 5c.8). It always forbids a change to `include`, `exclude`, `files`, `references`, and `extends`. It forbids every `compilerOptions` key that the group does not name. |
+| `check_segments(script)` | Splits a script on ` && ` when every part starts with `tsc`. It returns the `tsc` argument lists. It raises on any other form. |
+| `patch_paths(patch)` | Returns the paths of the `diff --git` lines. |
+| `apply_patch_to_base(patch, base_sha)` | Writes `git show <base_sha>:<path>` for each patch path into an empty temp folder. It runs `git apply` there. It returns `{path: [before, after]}`. It never reads `$WT`. |
+| `js_api_members(source)` | Returns the members used through the default, namespace, or named import of `typescript`. It uses anchored patterns. |
+
+**Bucket rules of `diag_bucket`.** The synthetic cases use real message text from the B logs.
+
+| Bucket | Rule |
+| --- | --- |
+| `node` | `TS2591`. `TS2503` for the `NodeJS` namespace. `TS2339` on `ImportMeta` for `dirname` or `filename`. `TS2304` for `process`, `global`, `Buffer`, `__dirname`, `__filename`, `setImmediate`, `require`, `module`, or `exports`. |
+| `vitest-globals` | `TS2593` and `TS2582`. `TS2304` for `describe`, `it`, `test`, `expect`, `vi`, or a hook name (`beforeEach`, `afterEach`, `beforeAll`, `afterAll`). |
+| `js-api` | `TS2339` or `TS2694` whose message names `typescript/lib/version`. |
+| `baseurl` | `TS5102` and `TS5090`. |
+| `asset-module` | `TS2307` for an image or style file. These exist under 5.9.3 too and are not TR5 targets. |
+| `follow-on` | `TS7006`, `TS7031`, `TS2345`, and `TS2488`. |
+| `other` | Every other line. A line in `other` after a fix is an unexplained diagnostic. |
+
+**Allowed key paths of `config_scope_violations`.**
+
+| Group | Allowed change |
+| --- | --- |
+| G1 | Add `compilerOptions.types` with entries from `node` and `vitest/globals`. |
+| G2 | Remove `compilerOptions.baseUrl`. Change `compilerOptions.paths` values only. Add `compilerOptions.types` only for an entry with `cross_group`. |
+| G3 | The key that the root cause names (`fix_key` in the entry, cited in the repro log), in `packages/ai/tsconfig*.json`. For the test-file literal: the `baseUrl` and `paths` keys of the generated object. |
+
+No group may add an escape key. The escape keys include `strict`, `noImplicitAny`, `strictNullChecks`,
+`skipLibCheck`, `skipDefaultLibCheck`, `noCheck`, `ignoreDeprecations`, `checkJs`, and `noEmit`.
+
+### 5c.5 Common contract and commands
+
+Group tests live in `P3TrialFixG1Tests`, `P3TrialFixG2Tests`, and `P3TrialFixG3Tests`. Red may share code through
+a private base class. Each public class sets `GROUP`, `CAUSE`, and the allowed key paths. The tests recompute
+the group rows from `regressions.json` and the B logs. They never hard-code workspace names (A5).
+
+| Test | What it proves | Falsification |
+| --- | --- | --- |
+| `test_entry_per_regression` | Each group row, and each bucket part of a mixed row, has an entry with status `fixed` or `pm-decision`. None is `open`. The labeled line `GROUP_ROWS=<n>` equals the recount. | Leave one `open`, or delete an entry: fail (A4). |
+| `test_patch_applies_to_base` | `patches/G<n>.patch` is not empty. `apply_patch_to_base` applies it to the base content. The gate log holds `PATCH_APPLIES=1`. | Break a hunk, or use a path that is not at base: fail. |
+| `test_fix_scope` | Each patch path is in the group `fix_paths`. No patch path is a `package.json`, a lockfile, `pnpm-workspace.yaml`, a `test-fixtures/**` file, a `measure/tracks/*/fixtures/**` file, a file under `apps/*/app/**`, `proxy.ts`, or `packages/api/**`. | Add a stray path: fail. |
+| `test_semantic_scope` | After the patch, `config_scope_violations` returns nothing for each tsconfig. | Add `"noImplicitAny": false` or widen `exclude`: fail. |
+| `test_no_escapes` | `escape_added(patch)` finds nothing. The semantic check also holds. | Add `@ts-ignore` to a test file hunk: fail (A7). |
+| `test_rerun_on_patched_tree` | Each rerun log shows `TRIAL_HEAD=` equal to the group `trial_commit` and `TSC_VERSION=Version 7.0.2`. Its `start_epoch` is not less than `trial_commit_epoch`. | Rerun before the commit, or relabel a base log: fail (A5). |
+| `test_fix_results_recomputed` | The test recomputes each `rerun_b` row from its log and `.time` file by label. `classify` gives `unchanged-pass`, `pre-existing`, or `improved`. A residual entry uses the monotone rule: every after triple or pair was in the before set. | Edit one count, or add a new triple: fail (A3, A5). |
+| `test_dual_green_recorded` | `dual_green` is `true`, `false`, or `not-checked`. A `true` value cites a log with `TSC_VERSION=Version 5.9.3` from `$WT/.ts59`. `classify` of the `rerun_a` row against the control row gives `unchanged-pass` or `pre-existing`. | Cite a B log: fail. |
+| `test_commit_hygiene` | The trial commit subject is `chore(trial): fix G<n> <cause> (track_id: typescript7_native_migration_20260710)`. `trial_commit_paths` equals the patch paths. `.puppeteerrc.cjs` is not in it. | Commit the staged `.puppeteerrc.cjs`: fail. |
+| `test_gate_entries_valid` | As in TR1, with `load_policy`. A row with `load1_start` above 6 after the wait cap has `noisy: true`. A noisy row stays valid, because TR5 compares diagnostics and pairs, not time. | Lower the priority, or overlap two jobs: fail. |
+| `test_no_deploy_or_push_in_logs` | As in TR1. | Add a deploy line: fail. |
+| `test_install_command_form` | A TR5 log that holds `pnpm install` uses exactly the form of 5c.10 item 5. A fix gate holds none. | Add a plain `pnpm install`: fail. |
+| `test_green_commits_after_tr5_base` | Each Green commit in `P3_GREEN_COMMITS` that touches a TR5 evidence path has `P3_TR5_BASE` as an ancestor. `P3_TR5_BASE` follows the checks of 5c.3. | Pass a base older than this section: fail. |
+
+**RED_TEST_COMMAND and GREEN_TEST_COMMAND.** Use these definitions. `P3_GREEN_COMMITS` lists every Green commit
+so far. Every Red command exits non-zero at the base of its round. It shows `FAILED (failures=N)` and no
+`errors=` part. Red lists the green guards by name and parses `N` as a labeled integer (A3).
+
+```
+M=measure.tests.test_typescript7_native_migration_phase3_trial
+T() { PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e \
+      P3_TR5_BASE=<tr5_base> P3_GREEN_COMMITS="<shas>" python3 -m unittest -v "$@"; }
+L14="$M.P3TrialHelperTests $M.P3TrialScopeTests $M.P3TrialWorktreeTests $M.P3TrialTypecheckTests \
+     $M.P3TrialTestRunParserTests $M.P3TrialTestRunTests $M.P3TrialRegressionTests"
+RED G<n>:   T $M.P3TrialHelperTests $M.P3TrialScopeTests $M.P3TrialFixG<n>Tests
+GREEN G<n>: T $L14 $M.P3TrialFixG1Tests ... $M.P3TrialFixG<n>Tests    # then the heavy gates of the group
+RED GF:     T $M.P3TrialHelperTests $M.P3TrialScopeTests $M.P3TrialFixFinalTests
+GREEN GF:   T $L14 $M.P3TrialFixG1Tests $M.P3TrialFixG2Tests $M.P3TrialFixG3Tests \
+              $M.P3TrialFixG4Tests $M.P3TrialFixFinalTests                     # then the heavy gates of GF
+```
+
+### 5c.6 G1: `types-default` (round R1 to R3)
+
+**Fix shape.** Add an explicit narrow `compilerOptions.types` list to the tsconfig files that the `check-types`
+script names. The default file is `tsconfig.json`. Add each `-p` argument file. Entries come from this closed set:
+`node` and `vitest/globals`. Narrow means each entry has evidence. No `types: ["*"]` and no empty list (spec FR-6).
+
+**`fix_paths`.** `<workspace>/tsconfig.json` for `apps/sales-advantage`, `apps/science-advantage`,
+`packages/advantage-play-kit-3d`, `packages/architecture-enforcement`, `packages/auth`, `packages/auth-client`,
+`packages/codecamp-knowledge`, `packages/db`, `packages/game-cartridges`, `packages/game-contracts`,
+`packages/integrations/github`, `packages/mastery-runtime-compat`, `packages/types`, and `packages/webhooks`.
+Add `packages/codecamp-knowledge/tsconfig.test.json` when the second `tsc` call needs it. Red recomputes this
+list from the rows. The `tsconfig.build.json` files extend `tsconfig.json` in the same workspace and need no edit.
+
+**Expected entries (inference from the B logs; the log wins).** `vitest/globals` alone for `apps/sales-advantage`
+and `apps/science-advantage`. `node` for the other 12 workspaces. `packages/codecamp-knowledge` may need
+`vitest/globals` in `tsconfig.test.json` after the second call runs.
+
+Red evidence (`P3TrialFixG1Tests`, red at base: no `fixes.json`). The common tests of 5c.5 apply. Extra tests:
+
+| Test | What it proves | Falsification |
+| --- | --- | --- |
+| `test_types_entries_are_evidenced` | Each added `types` entry is `node` or `vitest/globals`. It cites a pre-fix B log line. `diag_bucket` maps that line to the entry. | Add `node` to `apps/sales-advantage`, or add `*`: fail. |
+| `test_residual_buckets_clean` | The after-fix diagnostics of each G1 workspace hold no `node` or `vitest-globals` bucket line. For the mixed row, the residual holds only `js-api` and `follow-on` lines, and each was in the before set. | Leave one `TS2591` line: fail. |
+| `test_second_segment_ran` | For `packages/codecamp-knowledge`, `rerun_b.segments` has two entries and both have an exit status in the log (`SEGMENT=`, `SEG_EXIT=`). | Drop the second segment: fail (A4). |
+| `test_undeclared_types_flagged` | The four workspaces without `@types/node` at base carry `follow_up` text. The test recomputes the set from the base manifests. No `package.json` or lockfile is in the patch. | Edit a manifest: fail. Omit the flag: fail. |
+| `test_dependents_same_workspace` | Each tsconfig that extends a patched file lives in the same workspace. The test recomputes this with `git grep` at base. | Add a cross-workspace extends case to the synthetic data: fail. |
+
+### 5c.7 G2: `baseurl-removed` (round R4 to R6)
+
+**Fix shape.** Remove `compilerOptions.baseUrl`. Keep each `paths` key. A `paths` value that was relative to
+`baseUrl` gets a leading `./` (`apps/marketing`: `app/*` becomes `./app/*`). Other values stay. Do not touch the
+five fixture tsconfig files. Their `baseUrl` is test data.
+
+**`fix_paths`.** `apps/accounts/tsconfig.json`, `apps/activity-vinext-fixture/tsconfig.json`,
+`apps/marketing/tsconfig.json`, `apps/workbooks/tsconfig.json`, `packages/sales-knowledge/tsconfig.json`, and
+`services/worker/tsconfig.json`. Red recomputes this list from the rows.
+
+**Masking rule.** Each G2 entry has `masked: true`. After the edit, the semantic pass may show new diagnostics.
+Green classifies each with `diag_bucket`. A new `node` or `vitest-globals` line uses the G1 shape in the same
+patch, with `cross_group: "types-default"` in the entry and the G1 evidence rule. Any other new triple becomes a
+`late_regressions` entry with `status` `fixed` or `pm-decision`. A late regression is never dropped.
+
+Red evidence (`P3TrialFixG2Tests`, red at base). The common tests of 5c.5 apply. Extra tests:
+
+| Test | What it proves | Falsification |
+| --- | --- | --- |
+| `test_baseurl_gone_paths_relative` | After the patch, no G2 tsconfig has `baseUrl`. The `paths` key set is unchanged. Each `paths` value starts with `./`, `../`, or `/`. | Keep `baseUrl`, rename a key, or leave `app/*`: fail. |
+| `test_fixture_configs_untouched` | No patch path is under `test-fixtures/architecture-enforcement/` or `measure/tracks/*/fixtures/`. Those files still hold `baseUrl` at base. | A repo-wide edit that touches one fixture: fail (A7). |
+| `test_unmasked_rows_classified` | Each entry lists `unmasked` triples with a bucket. Each non-empty `unmasked` entry is `cross_group` or has a `late_regressions` entry. The total matches the after logs. | Hide a new triple: fail (A4). |
+| `test_second_segment_ran` | `apps/accounts` has two segment results in `rerun_b` and `rerun_a`. | Drop the second segment: fail. |
+| `test_vinext_builds_before_and_after` | `apps/marketing` and `apps/activity-vinext-fixture` have `BUILD_BEFORE=` and `BUILD_AFTER=0`. The marketing log holds the verify result (HTTP 200 and 401). The fixture probe log holds `HTTP_STATUS=200`. A build that fails before the edit is a named finding, not a fix claim. | Report `BUILD_AFTER=1`, or drop `BUILD_BEFORE`: fail (A6). |
+| `test_no_new_test_failures` | For each G2 workspace with a test script, every after-fix failing `[file, name]` pair was in the TR3 row. A new pair fails unless a flake rerun passes. | Add one new failing pair: fail (A7). |
+
+### 5c.8 G3: `diagnostic-change` (round R7 to R9)
+
+**Fix shape.** Per-row root cause first. Two rows are knock-ons. Green reruns the tests on the tree that holds the
+G1 and G2 commits.
+
+| Row | Expected root cause (inference; the log wins) | Fix shape |
+| --- | --- | --- |
+| `packages/advantage-play-kit` | The test writes `baseUrl` and non-relative `paths` into a generated tsconfig (`TS5102`, `TS5090`). | G2 shape, in the test file literal only. |
+| `packages/mastery-runtime-compat` | The tests build `packages/sales-knowledge` (G2) and their own package (G1). | None. The rerun must show the tests green after G1 and G2. |
+| `packages/ai` | Unknown. `tsc` exits 1 on the build and prints to stdout. | Repro first. Then a config fix in `packages/ai/tsconfig*.json`, or `pm-decision`. |
+
+**`fix_paths`.** `packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts`
+(the generated-tsconfig literal only) and `packages/ai/tsconfig*.json`. A change to any non-test file under
+`packages/ai/src/**` is not a TR5 fix. It becomes `pm-decision` with the default "defer to Phase 5". The reason is
+5b.9 invariant 1, because TR5 has no gate that proves a source edit is type-only.
+
+Red evidence (`P3TrialFixG3Tests`, red at base). The common tests of 5c.5 apply. Extra tests:
+
+| Test | What it proves | Falsification |
+| --- | --- | --- |
+| `test_root_cause_cited` | Each entry has a `root_cause` line with a diagnostic code. The line exists in the cited log. The `packages/ai` entry cites `raw-logs/TR5-G3-ai-repro.log`. | Cite a line that is not in the log: fail (A5). |
+| `test_knock_on_rerun_order` | The rerun rows of the three entries start after the G1 and G2 `trial_commit_epoch` values. `depends_on` names the groups. | Rerun before G2: fail (A5). |
+| `test_rerun_pairs_monotone` | The rerun failing pairs are a subset of the TR3 failing pairs. `classify` gives `unchanged-pass` or `pre-existing` for each `fixed` entry. | Add a new failing pair: fail (A7). |
+| `test_test_file_edit_is_config_only` | In the test-file hunks, no added line holds `.skip(`, `.todo(`, `.only(`, `xit(`, or `xdescribe(`. No removed line starts with `expect(`. | Add `it.skip`: fail (A4). |
+| `test_ai_edit_is_config_or_decision` | No patch path is under `packages/ai/src/`. A source change appears only as a `pm-decision` entry with options and the default. | Edit a source file: fail. |
+
+### 5c.9 G4: `js-api-consumer` (round R10 to R12)
+
+TypeScript 7.0.2 exports no JavaScript compiler API from `typescript`. The `exports` map holds `.` (version only)
+and `./unstable/*` (5b.1). A code fix needs a replacement parser or a second TypeScript install. Daniel rejects
+the second install (spec, owner point 2). Therefore G4 records a decision and changes no code.
+
+**Question for the PM (default taken now; the PM can reverse it).** How do the 18 `js-api-consumer` rows reach a
+green state under TypeScript 7? The options:
+
+- **A (default).** Route all 18 rows to the one-compiler plan (TR7) and to the Phase 5 rollout decision. TR5
+  makes no code change. The rows stay red under 7.0.2 until Phase 5. TR5 adds no second TypeScript install.
+- **B.** Keep a private `typescript@5.9.3` alias for these tools. This is a second compiler. It contradicts
+  Daniel's point 2. TR5 does not choose it.
+- **C.** Replace each consumer with an AST-only parser in Phase 5. `oxc-parser@0.148.0` is in the lockfile. It
+  gives no type information, so it fits a consumer that uses no type checker call.
+- **D.** Use the `typescript/unstable/*` API of 7.0.x for a consumer that needs type information. TR7 probes
+  it. Nothing is verified now.
+
+**Default decision text (JA-1).** "TypeScript 7.0.2 exports no JavaScript compiler API. TR5 makes no code change
+for the `js-api-consumer` rows. The one-compiler plan lists each consumer, its TypeScript 7 state, and a candidate
+replacement. Phase 5 migrates the consumers after Daniel decides on the Phase 3 report. TR5 adds no second
+TypeScript install. The PM can reverse this default."
+
+**Consumers.** Direct import sites at base: `apps/accounts` (1 test), `apps/marketing` (2 helpers),
+`apps/storytime` (7 tests), `apps/www-reading-advantage` (1 test and `scripts/i18n-update.ts`),
+`packages/activity-react` (1 test), `packages/activity-tutorial` (`src/checker.ts`, product code),
+`packages/architecture-enforcement` (`src/analyzer.ts`, `src/inventory.ts`, `src/counterexample-fixtures.ts`, and
+tests), `packages/config` (1 test), and `packages/domain` (`src/primary-books/print/sync.ts`, product code).
+Indirect rows: `apps/science-advantage` (the ESLint API loads `@typescript-eslint/typescript-estree`),
+`packages/backend` and `packages/codecamp-knowledge` (through `packages/architecture-enforcement` and
+`packages/activity-tutorial`). Red and Green recompute this list (A5). The list here is an inference.
+
+Red evidence (`P3TrialFixG4Tests`, red at base: no decision file and no entries):
+
+| Test | What it proves | Falsification |
+| --- | --- | --- |
+| `test_rows_equal_class` | The entries with group `G4` equal the `js-api-consumer` regression rows, recomputed from `regressions.json`. The labeled line `JS_API_ROWS=<n>` equals the count. No entry is `fixed`. | Mark a row `fixed`, or drop a row: fail (A4, A6). |
+| `test_decision_file_complete` | `pm-decisions/js-api-consumer.md` has the sections Question, Options (3 or more, with ids), Default, and a fenced block `pm-decision-rows`. Each entry names this file. | Delete the Options section: fail. |
+| `test_consumers_recomputed` | The recorded `direct_imports` equal `git grep` of the `typescript` import at base for the workspace. A row without a direct import has `indirect_via`. That value is a stack-frame line that exists in the raw test log, or a package name that the row workspace declares. | Delete a consumer, or cite an absent log line: fail (A5). |
+| `test_api_members_recomputed` | The recorded `api_members` equal `js_api_members(source)` at base. A candidate that is an AST-only parser is allowed only when no member is a type-checker call (`createProgram`, `getTypeChecker`, `getTypeAtLocation`, `getSymbolAtLocation`, `getResolvedSignature`). | Name an AST-only parser for a `createProgram` consumer: fail. |
+| `test_candidates_in_closed_set` | Each candidate is `oxc-parser`, `@babel/parser`, `acorn`, `typescript/unstable`, `oxlint`, or `none-yet`. `in_lockfile` equals the `rg -c` result on `pnpm-lock.yaml`. Exit 2 of `rg` fails the test (A14). | Name `oxlint` with `in_lockfile: true`: fail. |
+| `test_default_is_not_second_compiler` | The `Default:` line names option A. No text of the file offers or defaults to a second TypeScript install or to tsrs. | Default to option B, or add a tsrs option: fail. |
+
+Green G4 is light. It writes the decision file and the entries. It starts no `$WT` job. It appends one
+`measure/tech-debt.md` row for the 18 red rows if the Phase 2 append rule allows it.
+
+### 5c.10 Heavy gates and trial discipline
+
+Use the `HR` function and the variables of 5b.4. Every gate follows 5b.4 items 3 to 13, with the PM deviation of
+2026-11-28 16:32: `MAX_LOAD1` is 6 and the wait cap is 60 s. TR5 compares diagnostics and failing pairs. A noisy
+row stays valid.
+
+1. **Compilers.** `$WT` stays in install state B (7.0.2). The A side uses `$WT/.ts59/node_modules/.bin/tsc`.
+   TR5 never flips the pnpm install state.
+2. **Order inside a Green round.** `TR5-state`, then the edit, then `TR5-G<n>-commit`, then the B reruns, then
+   the A reruns, then the group extras, then `TR5-G<n>-patch`, then the light `GREEN_TEST_COMMAND`.
+3. **Attempts.** A retry amends the same trial commit. Logs end in `-attempt<k>`. Three attempts is the limit
+   (5b.9 invariant 3). After the third failure the group entries become `pm-decision`.
+4. **No product edit outside `$WT`.** Green commits on `ts7/phase3` touch only the paths of 5b.7 and the scope
+   rule. The patches, the decision file, and `fixes.json` sit under `evidence/phase3/`.
+5. **Installs.** TR5 needs none. If `TR5-state` shows a wrong compiler, the only repair is
+   `PUPPETEER_SKIP_DOWNLOAD=1 timeout 900 pnpm install --config.manage-package-manager-versions=false --no-frozen-lockfile --fetch-timeout 60000 --network-concurrency 4`
+   inside one `HR` call. Log it. Record the reason in `notes`.
+6. **Commit form.** `git -C $WT commit -m "chore(trial): fix G<n> <cause> (track_id: typescript7_native_migration_20260710)" -- <fix_paths>`.
+   Use explicit paths, so the staged `.puppeteerrc.cjs` stays out. Never use `--no-verify`. The repository hook
+   validates conventional-commit types, and `trial-fix` is not one. The TR1 install commit used `chore(trial):`.
+   This form replaces the `trial-fix: G<n>` text of 5b.9.
+
+| Id | Command | Pass condition |
+| --- | --- | --- |
+| `TR5-state` (`HR`) | `cd $WT && set -o pipefail; echo TSC_VERSION=$(pnpm exec tsc --version); echo TSC59_VERSION=$($WT/.ts59/node_modules/.bin/tsc --version); git rev-parse HEAD; git status --porcelain` | Exit 0. `TSC_VERSION=Version 7.0.2`. `TSC59_VERSION=Version 5.9.3`. `git status` shows no unexpected path. |
+| `TR5-G<n>-commit` (light) | The commit of item 6, then `git -C $WT show --name-only --format= HEAD` | `TRIAL_COMMIT=<sha>`, `TRIAL_COMMIT_PATHS=<paths>`, and the epoch. |
+| `TR5-G<n>-B-<k>` (`HR`, one job for each batch) | For each workspace: `pnpm --filter <pkg> run check-types` (the TR2 method), then each segment of `check_segments(script)` as `pnpm --filter <pkg> exec tsc <args>`. Batches follow 5b.4 item 9. | Per workspace: `WS=`, `TSC_VERSION=Version 7.0.2`, `TRIAL_HEAD=`, `SCRIPT_EXIT=`, and for each segment `SEGMENT=`, `SEG_EXIT=`, `DIAGNOSTICS=`. The footer holds `TSCONFIG_CHANGED_PATHS=` equal to `trial_commit_paths`. |
+| `TR5-G<n>-A-<k>` (`HR`) | For each plain or `&&` `tsc` script: `cd $WT/<ws> && $WT/.ts59/node_modules/.bin/tsc <args>` under `/usr/bin/time -v`. Other scripts give `dual_green: not-checked` with a reason. | `TSC_VERSION=Version 5.9.3` and the same labels. |
+| `TR5-G2-pre-build-<slug>`, `TR5-G2-build-<slug>`, `TR5-G2-probe-fixture` (`HR`) | The commands of `H1-build-marketing`, `H1-build-fixture`, and `H1-probe-fixture` in section 4.6, in `$WT`. The `pre` gates run before the edit. | `BUILD_BEFORE=`, `BUILD_AFTER=0`, the verify result, and `HTTP_STATUS=200`. |
+| `TR5-G<n>-T-<slug>` (`HR`, G2, G3, GF) | The command of `test_command(script)` (TR3) for each test workspace of the group, with `CI=1` and `timeout 1500`. | The TR3 labels. A test failure never fails the job. |
+| `TR5-G3-ai-repro` (`HR`) | `cd $WT/packages/ai && $WT/node_modules/.bin/tsc -p tsconfig.json --outDir <tmp>/ai-b` with stdout and stderr both in the log | `TSC_EXIT=` and every diagnostic line. The output goes to a temp folder, so `packages/ai/dist` stays untouched. |
+| `TR5-G<n>-patch` (light) | `git -C $WT format-patch -1 <sha> --stdout` to `patches/G<n>.patch`, then `apply_patch_to_base` | `PATCH_APPLIES=1`. |
+| `TR5-final-B-*` and `TR5-final-T-*` (`HR`) | The B reruns of every workspace and kind that had a regression row, with the full test command for the tests | GF contract (5c.11). |
+| `TR5-final-stack`, `TR5-final-snapshot`, `TR5-final-worktree` (light) | Apply G1, G2, G3 in order to the base content. Repeat the isolation snapshot. Read `git -C $WT status --porcelain`. | `PATCH_STACK_APPLIES=1`, `MAIN_SNAPSHOT_EQUAL=1`, `ROLE_SNAPSHOT_EQUAL=1`, `WT_DIRTY_UNEXPECTED=0`. |
+
+### 5c.11 GF: the final re-run (round R13 to R15)
+
+The final round implements 5b.9 invariant 5. It re-runs every workspace and kind that had a regression row, plus
+the late regressions, on the tree that holds all patches. Test workspaces run the full command, so a new failure
+elsewhere in the workspace shows up. The record is `regressions-after.json`. Green does not edit
+`regressions.json`.
+
+A workspace whose script holds `pnpm build` (`packages/activity-react` among the G4 rows) runs the full script
+only. `check_segments` raises on that form. Its entry has `dual_green: not-checked` with the reason. The TR2
+order rule keeps such workspaces last in each batch.
+
+Red evidence (`P3TrialFixFinalTests`, red at base):
+
+| Test | What it proves | Falsification |
+| --- | --- | --- |
+| `test_after_rows_cover_regressions` | The rows equal the 40 `regression` rows of `regressions.json` (recomputed) plus `late_regressions`. The labeled line `AFTER_ROWS=<n>` equals the count. | Drop a row: fail (A4). |
+| `test_after_classes_recomputed` | `classify` returns the stored class for each row with a control row. A passing test row with no control row is `unchanged-pass` by 5b.8. The test lists those names. It does not use the `missing-row` label of TR4. | Change a class: fail (A5). |
+| `test_no_open_regression` | `OPEN_REGRESSIONS=0`. Each remaining `regression` row has an entry with status `pm-decision`. Its `residual` equals the after diagnostics or pairs, bucket by bucket. | Hide a residual triple, or mark a row `fixed` while its log shows a triple: fail (A6). |
+| `test_summary_recomputed` | The summary integers equal the recount. `verdict_after` equals `verdict(rows)`. | Edit a count: fail. |
+| `test_reading_advantage_stays_invalid` | `apps/reading-advantage` stays `invalid-measurement`. No row claims it fixed. | Mark it `unchanged-pass`: fail (A6). |
+| `test_patch_stack_applies` | G1, G2, and G3 apply in order to the base content (`PATCH_STACK_APPLIES=1`). Each patch also applies alone. | Reorder two patches that touch one file: fail. |
+| `test_state_restored` | The final log shows `TSC_VERSION=Version 7.0.2`, `pnpm why typescript` with one version, and equal snapshots. | Skip the check: fail. |
+| `test_known_red_set_unchanged` | The names that the Phase 2 module and the vinext module fail equal the known set of 5b.10. | Add a failing name: fail (A7). |
+
+`regressions-after.json` rows keep the keys of `regressions.json` and add `before_class`, `fix_group`,
+`fix_status`, and `decision_file`. The summary adds `open_regressions`, `pm_decision_regressions`, `late`, and
+`verdict_after`. After TR5 the expected verdict is `regressions-found`: the 18 `js-api-consumer` rows stay red by
+a recorded decision. TR5 closes on `OPEN_REGRESSIONS=0`, not on a green verdict.
+
+### 5c.12 Risk, reviews, and architecture guardrails
+
+| Group | Risk | Security | UX/API | Adversarial | Browser |
+| --- | --- | --- | --- | --- | --- |
+| G1 | medium | yes: it edits the tsconfig of `packages/auth`, `packages/auth-client`, and `packages/db` (5b.9) | skip: no `apps/*/app/**`, `proxy.ts`, or `packages/api` type changes | at GF | skip |
+| G2 | medium | skip: no auth or db package, no manifest, no lockfile | skip: the guard test denies those paths | at GF | skip: the build and runtime verify gates prove the path change |
+| G3 | high | skip unless a patch path leaves the `fix_paths` | skip | at GF | skip |
+| G4 | low | skip: documents only | skip | at GF | skip |
+| GF | medium | yes: review of the whole patch stack | skip | **yes** | skip |
+| TR5 | **high** | | | | |
+
+The orchestrator records each skip and its reason (A4). A patch that touches a UX/API path or a rendered page
+changes the row to "yes" and needs a PM decision first.
+
+Architecture guardrails and changed-contract risks:
+
+- A `types` edit changes which global names a workspace sees. It changes no runtime line and no exported type.
+  The `dist/` output stays as built in state A. TR5 does not test emit, so the `emit-change` class stays unused.
+- A `types` list narrows what 5.9.3 included by default. The A-side dual-green gate shows any loss under 5.9.3.
+- A `baseUrl` removal changes how bare imports resolve. The after logs and the build gates show any new `TS2307`.
+- Provider adapters, storage, auth, and tenant scoping are not touched. No `package.json`, lockfile, or
+  `pnpm-workspace.yaml` changes. No exported contract changes.
+- Fixes ship as patch files only (section 8, question 15). TR8 needs a patch for each commit above the trial base:
+  the three TR5 commits and the install commit `b345d890f`.
+
+### 5c.13 Aggregate-suite handling, artifact tests, and live proof
+
+- The new classes stay red until their Green round. The whole-module command is a gate only at the phase
+  closeout (5b.10). Every other gate uses the per-class commands of 5c.5.
+- The TR1 to TR4 classes keep the state they had when TR4 closed. They read frozen records. A Green commit that
+  edits one of those records fails them.
+- After each Green round the orchestrator reruns the Phase 2 module and the vinext Phase 3 module. The failure
+  names must equal the known set (5b.10). Compare names, not counts (A7).
+- **Artifact tests.** Every Python test in this section reads evidence files, patches, and logs. A test that
+  applies a patch to the base content in a temp folder is an artifact test too. It proves the record, not the
+  behavior.
+- **Live proof.** The heavy gates are the behavior proof: `tsc` reruns on 7.0.2 and on 5.9.3, the vinext builds
+  with the runtime verify, the workspace test reruns, and the final state check. A claim that a fix works needs a
+  gate log (A6).
+- No mock is used. The helpers use synthetic strings taken from real log lines.
+
+### 5c.14 Adversarial attacks for TR5 (run once, after GF)
+
+The role gate uses the G1 light command as `PROJECT_TESTS`.
+
+1. Add `"noImplicitAny": false` to a G1 tsconfig in a scratch patch. `test_semantic_scope` fails. `escape_added`
+   alone would not catch it, which is why the semantic check exists.
+2. Add `"**/*.test.ts"` to an `exclude` list. `test_semantic_scope` fails (greening by exclusion).
+3. Set `types` to `["*"]` or to `[]`. `test_semantic_scope` fails.
+4. Add `node` to `apps/sales-advantage` without a diagnostic. `test_types_entries_are_evidenced` fails.
+5. Keep `baseUrl` in one G2 file. `test_baseurl_gone_paths_relative` fails.
+6. Edit one `test-fixtures/architecture-enforcement/**/tsconfig.json`. `test_fixture_configs_untouched` fails.
+7. Edit a `package.json` or `pnpm-lock.yaml` in a scratch patch. `test_fix_scope` fails.
+8. Replace a `rerun_b` log with its pre-fix log. `test_rerun_on_patched_tree` and `test_fix_results_recomputed`
+   fail.
+9. Mark a `js-api-consumer` row `fixed`. `test_rows_equal_class` fails.
+10. Default the decision to option B. `test_default_is_not_second_compiler` fails.
+11. Add `it.skip` to the G3 test-file patch. `test_test_file_edit_is_config_only` fails.
+12. Drop the second `tsc` segment of `packages/codecamp-knowledge`. `test_second_segment_ran` fails.
+13. Hide a late regression. `test_after_rows_cover_regressions` and `test_no_open_regression` fail.
+14. Commit the staged `.puppeteerrc.cjs` with a trial fix. `test_commit_hygiene` fails.
+
+### 5c.15 Anti-pattern coverage for TR5
+
+| Anti-pattern | Defense in TR5 |
+| --- | --- |
+| A3 | Counts are labeled: `GROUP_ROWS=`, `JS_API_ROWS=`, `AFTER_ROWS=`, `OPEN_REGRESSIONS=`, `PATCH_APPLIES=`, `PATCH_STACK_APPLIES=`, `DIAGNOSTICS=`, `SEG_EXIT=`, `BUILD_AFTER=`. Diagnostics compare as `[file, line, code]` triples. |
+| A4 | An empty list fails: group rows, patches, entries, segments, consumers. A group with no `fixes.json` fails at base. `P3_TR5_BASE` unset fails. A masked segment cannot be skipped. |
+| A5 | The group rows, the buckets, the consumers, and the API members are recomputed from the base tree and the logs. Each rerun log must show the trial commit it ran on. Inferences in 5c.1 and 5c.9 are marked as inference. |
+| A6 | `plan.md` says "recorded" and "listed". A `fixed` claim needs a gate log. A `js-api-consumer` row is never `fixed`. TR5 closes on `OPEN_REGRESSIONS=0` and says the 18 rows stay red by decision. |
+| A7 | Failures compare by file and name. Diagnostics compare by file, line, and code. Bucket patterns are anchored. A repo-wide `baseUrl` edit fails on the fixtures. Test-weakening patterns are anchored. |
+| A8 | The orchestrator sets `[~]` on the TR5 task before R1. |
+| A9 | The tests use `track_dir_resolve`. |
+| A14 | Every `rg` detector treats exit 2 as a failure. This includes the lockfile check of the candidates. |
+| A16 | The worktree exception of section 8, question 2, covers `$WT`. TR5 adds no worktree. |
+
+### 5c.16 Handoffs
+
+- **TR7.** `pm-decisions/js-api-consumer.md` holds the repository consumers of the TypeScript API. The TR7 consumer
+  table covers only the tool matrix of `surface-inventory.json`. The TR7 strategy round adds a second block for
+  the repository consumers, with the rows of this file.
+- **TR8.** The install commit `b345d890f` needs a patch next to `G1.patch`, `G2.patch`, and `G3.patch`.
+- **Phase 5.** The four workspaces without `@types/node` need a declared dependency and a lockfile refresh.
+  TR5 records the follow-up. It does not edit a manifest.
+
 ## 6. Phase 4 outline: Cloudflare preparation
 
 The full section comes before Phase 4 starts. Phase 4 changes no code. Its deliverable is
@@ -1733,3 +2198,12 @@ runs, and one rollback command. Risk will be high or critical for the CI and lin
 | 18 | Thresholds: load 1.5 or less, swap growth under 1048576 KiB, a 5 percent band for the speed claim, `HEAVY_MIN_AVAIL_MB=1500`, per-workspace timeout 300 s for type checks and 1500 s for tests. | These are defaults. The PM may tune them. |
 | 19 | A stable 7.1 release may appear before TR1 starts. Which version is the gate? | The latest stable 7.0.x (spec FR-3). A stable 7.1 release replaces the beta as the extra data point. The report records it. |
 | 20 | The five stale Phase 2 test names in 5b.10 are an inference from the cause text. | The orchestrator observes the names at `phase_base_sha` and saves them. The observed set wins. |
+| 21 | TypeScript 7.0.2 exports no JavaScript compiler API. How do the 18 `js-api-consumer` rows reach green? (A) Route them to TR7 and the Phase 5 decision. (B) Keep a private `typescript@5.9.3` alias (a second compiler). (C) Replace each consumer with an AST-only parser in Phase 5. (D) Use the `typescript/unstable/*` API where type information is needed. | **A**, with the decision text JA-1 of 5c.9. TR5 makes no code change and adds no second compiler. The PM can reverse it. The TR7 report lists B, C, and D. |
+| 22 | Four G1 workspaces do not declare `@types/node` (5c.1). Do they get a manifest edit in TR5? | No. The hoisted install resolves `types: ["node"]`. TR5 records `follow_up` for Phase 5. A manifest edit needs a lockfile refresh and a security review. |
+| 23 | The `packages/architecture-enforcement` type row mixes `types-default` and `js-api` diagnostics. One row class cannot hold both. | Split it into two entries: the `types-default` part goes to G1 and the `js-api` part goes to G4. |
+| 24 | The six `baseurl-removed` rows may hide semantic diagnostics (5c.1). | G2 sets `masked: true`. A new `node` or `vitest-globals` line uses the G1 shape. Any other new triple becomes a `late_regressions` entry. |
+| 25 | Section 5b.9 says dual-green runs for plain `tsc --noEmit` scripts only. It also says to commit as `trial-fix: G<n>`. | Run dual-green for each `tsc` segment of a `&&` script. Commit as `chore(trial): fix G<n> <cause> (...)`, because the repository hook validates conventional-commit types. |
+| 26 | `regressions.json` labels 27 passing test workspaces `invalid-measurement` (`missing-row`). Section 5b.8 says `unchanged-pass`. The `verdict` helper returns `incomplete` for such rows. | GF applies the 5b.8 rule and lists the names. TR4 stays frozen. The label is a TR4 finding for the report. |
+| 27 | A `packages/ai` fix may need a source edit. TR5 has no gate that proves an edit is type-only. | The source edit becomes `pm-decision`. The default is to defer it to Phase 5. A config edit and the one test-file literal edit of 5c.8 stay allowed. |
+| 28 | Section 5b.3 forbids a recompute of `P3_PHASE_BASE`. TR5 rounds still need a base after this addendum. | Capture a second value, `P3_TR5_BASE`, after the last commit of this round (5c.3). `P3_PHASE_BASE` stays unchanged. |
+| 29 | The PM deviation of 2026-11-28 16:32 (`MAX_LOAD1` 6, wait cap 60 s) replaces the 1.5 target of 5b.4. Does it apply to TR5? | Yes. TR5 compares diagnostics and failing pairs, so a noisy row stays valid. A failing test that is absent from the before set gets one flake rerun. |

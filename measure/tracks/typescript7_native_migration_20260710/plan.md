@@ -277,6 +277,8 @@ PM 2026-11-23: parked until after the 30 Nov launch.
     not stop for a report.
   - Files: the paths named in the Phase 3 regression list.
   - Done when: each regression has a fix and a gate result, or a PM decision recorded in this track.
+  - Strategy: `test-strategy.md` section 5c. Rounds by cause class: G1 `types-default`, G2 `baseurl-removed`, G3 `diagnostic-change`, G4 `js-api-consumer`, then the final re-run GF.
+  - Planned records: `evidence/phase3/trial/fixes.json`, `patches/G<n>.patch`, `pm-decisions/js-api-consumer.md`, and `regressions-after.json`.
 - [ ] Task: Run the 7.1 beta as one extra data point.
   - What: in the same worktree, repeat the type check on `packages/types`, `packages/domain`,
     and `apps/primary-advantage` with the 7.1 beta. Label the result "extra data point".
@@ -462,6 +464,20 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - Stale Phase 2 module failures are not regressions: `test_repo_values_are_cited`, `test_green_commits_in_scope`, `test_lock_diff_in_scope`, `test_gate_results_complete`, `test_probe_logs_hold_status`.
 - No install, build, type check, or heavy job ran. No production code, manifest, or lockfile changed. No push and no deploy ran.
 - TR4 stays `[~]`. Green writes the TR4 records; this role does not.
+
+#### TR5 strategy evidence (Measure Strategy, 2026-11-28, round 3)
+
+- Role: Measure Strategy. Model: claude-code/claude-sonnet-5-5. Task: TR5 only (fix the regression list).
+- Role base: `8cd7c2169`. This value is not `P3_PHASE_BASE`. `P3_PHASE_BASE` stays `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (never recomputed). The orchestrator captures a second value, `P3_TR5_BASE`, after the last commit of this round. The rule is in `test-strategy.md` section 5c.3.
+- Strategy: `test-strategy.md` section 5c (new). It splits TR5 into groups by cause class, in the order of rows that can turn green: G1 `types-default`, G2 `baseurl-removed`, G3 `diagnostic-change`, G4 `js-api-consumer`, then the final re-run GF. Each group has one Red round, one Green round, and one review.
+- Fix shapes: G1 adds explicit narrow `types` lists to tsconfig files. G2 removes `baseUrl` and keeps `paths`. G3 finds the root cause first and reruns the knock-on tests after G1 and G2. G4 changes no code and records a PM decision.
+- Risk: G1 medium, G2 medium, G3 high, G4 low, GF medium. TR5 is high. Reviews: security for G1 and for the final patch stack; adversarial once after GF; UX/API and browser skip, with the reasons in section 5c.12.
+- Default in force (decision JA-1, `test-strategy.md` section 5c.9): TypeScript 7.0.2 exports no JavaScript compiler API. TR5 makes no code change for the `js-api-consumer` rows. The one-compiler plan (TR7) lists each consumer and a candidate replacement. Phase 5 migrates the consumers after Daniel decides on the Phase 3 report. TR5 adds no second TypeScript install. The PM can reverse this default.
+- Findings (read-only, `test-strategy.md` section 5c.1): one type row mixes two cause classes. Option errors may hide more diagnostics in the `baseurl-removed` rows. A test file writes a generated tsconfig with `baseUrl`. Five fixture tsconfig files hold `baseUrl` on purpose and stay untouched. Four workspaces do not declare `@types/node`. The TR4 record labels passing test workspaces `missing-row`, which section 5b.8 does not.
+- RED_TEST_COMMAND and GREEN_TEST_COMMAND for each round: `test-strategy.md` section 5c.5. Every heavy step runs through `heavy-run.sh` at p2 with the load ceiling 6 and the 60 s wait cap, one job at a time, and vitest uses `--maxWorkers=1`. TR5 runs no install.
+- Hashing policy: no new hash field. `compiler-baseline.json` and the Phase 1 JSON files stay unchanged. The TR2, TR3, and TR4 records stay frozen.
+- The TR5 marker stays `[ ]`. The orchestrator sets `[~]` before the first Red round (A8).
+- This role changed no product code, no test, no manifest, and no lockfile.
 
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 
