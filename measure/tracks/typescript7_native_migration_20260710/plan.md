@@ -504,6 +504,7 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - The frozen 5.9.3 control has zero diagnostics for that workspace. A helper probe with one residual `js-api` triple returned `regression`.
 - Trial commit: none. No tsconfig, manifest, lockfile, or production source changed. `TR5-state` exited 0. No G1 rerun, install, build, or type check ran.
 - TR5 stays `[~]`. The next step is a Mid Red retry. Green did not edit the committed Red test.
+- Q3 reversed 2026-11-28 (orchestrator): architecture-enforcement row moves whole to G4; no G1 entry.
 
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 

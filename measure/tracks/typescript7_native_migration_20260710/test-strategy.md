@@ -1862,6 +1862,8 @@ script names. The default file is `tsconfig.json`. Add each `-p` argument file. 
 Add `packages/codecamp-knowledge/tsconfig.test.json` when the second `tsc` call needs it. Red recomputes this
 list from the rows. The `tsconfig.build.json` files extend `tsconfig.json` in the same workspace and need no edit.
 
+Amended 2026-11-28 by orchestrator decision (Q3 reversed): the whole `packages/architecture-enforcement` type row moves to G4 as one `js-api-consumer` decision row; G1 has no entry and no fix for it.
+
 **Expected entries (inference from the B logs; the log wins).** `vitest/globals` alone for `apps/sales-advantage`
 and `apps/science-advantage`. `node` for the other 12 workspaces. `packages/codecamp-knowledge` may need
 `vitest/globals` in `tsconfig.test.json` after the second call runs.

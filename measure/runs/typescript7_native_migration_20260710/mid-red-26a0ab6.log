@@ -1,0 +1,71 @@
+Mid Red fix log: TR5 round R1 second retry (group G1, option B, Q3 reversed).
+Role: Measure Mid Red. Model: muse-spark-1.3-contributor.
+Track: typescript7_native_migration_20260710. Phase 3 task TR5 stays [~].
+Date: 2026-11-28. Worktree branch: ts7/phase3. Pre-role HEAD: 26a0ab630d012c88259a28e6f04d8902f1ddd113.
+Green's R2 records commits sit on top of 79936f041a and are kept untouched.
+
+Bases (unchanged): phase_base_sha 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e,
+P3_TR5_BASE 28742976da03bd8c677087996fe7bab828b3f2b1 (both resolve).
+No test derives P3_TR5_BASE from the last-touch commit of test-strategy.md:
+`_tr5_base_sha` reads the value only from the `P3_TR5_BASE` environment
+variable and checks ancestry plus file content at that commit (verified by
+searching the test module for `git log -1 --format`: no hit). Editing
+test-strategy.md does not move P3_TR5_BASE.
+
+Orchestrator decision (option B, reverses Q3): the whole
+packages/architecture-enforcement type row goes to G4 as one
+`js-api-consumer` decision row with no file change; it has no G1 entry and no
+G1 fix. Reason: the row stays red under 7.0.2 regardless, and the split adds
+special-case logic.
+
+Changes (four files, no other assertion weakened):
+- Test module: `_g1_expected_fix_paths` drops the mixed tsconfig (back to the
+  13 row workspaces plus the codecamp-knowledge segment config); the
+  `_g1_mixed_node_triples` helper is removed (zero remaining callers);
+  `test_entry_per_regression` expects GROUP_ROWS=13 and fails on any G1
+  entry for the architecture row; the guard
+  `test_g1_expected_paths_include_mixed_tsconfig` is replaced by
+  `test_g1_expected_paths_exclude_mixed_tsconfig`, which pins the mixed
+  tsconfig as absent from the G1 set and pins the whole architecture row as
+  the single `js-api-consumer` regression row (the G4 input). The residual
+  mixed branch in `test_residual_buckets_clean` stays as harmless defense;
+  it fires only if a G1 architecture entry ever appears.
+- plan.md: one reversal line appended to the TR5 evidence block.
+- test-strategy.md section 5c.6: one amendment line marked "Amended
+  2026-11-28 by orchestrator decision (Q3 reversed)". The 5c.6 `fix_paths`
+  list and table rows are otherwise untouched; the note governs them.
+- this log file.
+
+Dirty-tree check: only the four listed files changed. No production source,
+manifest, lockfile, or Green record changed. No install or heavy job ran.
+
+RED_TEST_COMMAND (expanded, as run):
+PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8cd7c2169d8030f6b3b1d397ecf8055354d46b1a" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG1Tests
+
+Red result: exit non-zero. Ran 49 tests. FAILED (failures=17). No errors part.
+The 17 failures are the same G1 test names as R1 and cite only the missing G1
+evidence (`fixes.json`, `patches/G1.patch`), which Green R2 has not yet
+committed to this branch. The new exclusion guard passes. All helper and
+scope cases pass.
+
+Earlier gates stay exit 0 with the same environment:
+- TR1 to TR4 classes: Ran 84 tests, OK.
+- Vinext module: Ran 29 tests, OK (skipped=21).
+- No G4 test class exists yet, so there is no G4 gate to hold.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 Fix the regression list found by the trial
+round: R1 second retry group G1 option B Q3-reversed
+baseline_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: 26a0ab630d012c88259a28e6f04d8902f1ddd113
+resulting_head: this R1 second-retry evidence commit (first line of git log on ts7/phase3)
+changed_files: test module, plan.md, test-strategy.md, and this log only
+red_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="<five TR1-TR4 Green SHAs>" python3 -m unittest -v <Helper Scope FixG1 classes>
+red_result: exit non-zero, Ran 49 tests, FAILED (failures=17), no errors part, failures cite only the missing G1 evidence
+earlier_classes: TR1-TR4 exit 0 (84 tests); vinext exit 0 (29 tests, 21 skipped); no G4 class exists yet
+remaining_failures: the same 17 G1 test names as R1; fixes.json, patches/G1.patch, and all G1 rerun logs unwritten on this branch
+handoff: Green R2 retries with the whole architecture row as one G4 decision row; G1 covers 13 rows with no mixed entry
+END_MEASURE_AGENT_RESULT
