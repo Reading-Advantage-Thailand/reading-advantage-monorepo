@@ -240,6 +240,27 @@ def main() -> int:
         for item in fixes.get("late_regressions", [])
         if item.get("group") != "G2"
     ] + late_entries
+    fixes["routed_to_g3"] = [
+        item
+        for item in fixes.get("routed_to_g3", [])
+        if item.get("group") != "G2"
+    ] + [
+        {
+            "workspace": "apps/marketing",
+            "group": "G2",
+            "file": "app/__tests__/phase-1-boot.test.ts",
+            "test": (
+                "Phase 1: Vinext Scaffold + Monorepo Integration boot smoke > "
+                "Scaffold invariants (Phase 1 tasks 1-2) > tsconfig.json declares "
+                "the Vinext plugin and @/* → app/* alias"
+            ),
+            "reason": "relative paths after baseUrl removal",
+            "expected_g3_change": (
+                "update the test-file assertion to the relative paths value "
+                "(G3 test-file literal edit)"
+            ),
+        }
+    ]
     notes = fixes.setdefault("notes", [])
     for note in (
         "G2 removes compilerOptions.baseUrl in six tsconfig files and keeps paths relative.",
