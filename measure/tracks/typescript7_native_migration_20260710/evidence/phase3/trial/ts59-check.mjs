@@ -43,16 +43,27 @@ if (parsed.errors.length) {
   process.exit(2);
 }
 
-// The control compiler must resolve `import ts from "typescript"` to its own
-// package, not to the TypeScript 7 stub in the trial root.
-parsed.options.baseUrl = workspace;
-parsed.options.paths = {
-  ...(parsed.options.paths ?? {}),
-  typescript: [path.dirname(path.dirname(modulePath))],
+// The committed tsconfig program is used unchanged: no injected baseUrl and
+// no injected typescript path mapping. The only adjustment is process module
+// resolution for `import ts from "typescript"`, done through the compiler
+// host so the TypeScript 5.9.3 package supplies its own declarations.
+console.log("CONTROL_CONFIG=committed");
+const declaration = path.join(path.dirname(modulePath), "typescript.d.ts");
+const compilerHost = ts.createCompilerHost(parsed.options, true);
+const originalResolve = compilerHost.resolveModuleName;
+compilerHost.resolveModuleName = (moduleName, containingFile, options, resolutionHost) => {
+  if (moduleName === "typescript") {
+    return {
+      resolvedModule: {
+        resolvedFileName: declaration,
+        isExternalLibraryImport: true,
+      },
+    };
+  }
+  return originalResolve(moduleName, containingFile, options, resolutionHost);
 };
-parsed.options.noEmit = true;
 
-const program = ts.createProgram(parsed.fileNames, parsed.options);
+const program = ts.createProgram(parsed.fileNames, parsed.options, compilerHost);
 const diagnostics = ts.getPreEmitDiagnostics(program);
 const host = {
   getCanonicalFileName: (name) => name,

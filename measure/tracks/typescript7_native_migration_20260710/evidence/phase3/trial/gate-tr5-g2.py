@@ -21,6 +21,14 @@ RAW_DIR = TRACK_DIR / "evidence" / "phase3" / "trial" / "raw-logs"
 TESTS = TRACK_DIR / "evidence" / "phase3" / "trial" / "tests-ts7.json"
 DRIVER = str((TRACK_DIR / "evidence" / "phase3" / "trial" / "gate-tr5-g2.py").relative_to(ROLE_ROOT))
 MARKER = "Verify the shared package renders under Vinext."
+G2_PATHS = (
+    "apps/accounts/tsconfig.json",
+    "apps/activity-vinext-fixture/tsconfig.json",
+    "apps/marketing/tsconfig.json",
+    "apps/workbooks/tsconfig.json",
+    "packages/sales-knowledge/tsconfig.json",
+    "services/worker/tsconfig.json",
+)
 
 
 def git(*args: str) -> str:
@@ -51,10 +59,13 @@ def run(cmd: str, cwd: Path, timeout: int = 1500) -> tuple[int, str]:
 
 def header(args: argparse.Namespace) -> list[str]:
     """Build the common labeled header lines for one gate log."""
+    dirty = git("status", "--porcelain", "--", *G2_PATHS).strip()
     return [
         f"WS={args.workspace}",
-        f"START_EPOCH={int(time.time())}",
         f"TRIAL_HEAD={git('rev-parse', 'HEAD').strip()}",
+        f"DIRTY={int(bool(dirty))}",
+        "PROBE=0",
+        f"START_EPOCH={int(time.time())}",
         f"DRIVER={DRIVER}",
         f"HEAVY_RUN_ACTIVE={os.environ.get('HEAVY_RUN_ACTIVE')}",
         f"HEAVY_PRIORITY={os.environ.get('HEAVY_PRIORITY')}",
