@@ -324,7 +324,7 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 - H2 `xp-live-story-history` (1 failed, 2 passed): the story LAQ rating awards 10 but `getActivityLog` shows 0 on the LAQ row (unfiltered and filtered) while `getUserActivityData` shows 10; SAQ row shows 3 and MCQ row shows 2 with no cross-type XP.
 - R3.9 evidence: both failures are assertions on product behavior, never setup; full `xp-live-db.sh` evidence for H2 in `/tmp/opencode/h2.log`; H1 3-lane run passes on current code as expected (the G5 8-lane hang is the standing deadlock proof from the same truck).
 
-- [~] Task: R3.11 Red tests for review-a-8aa05d6f8 F1, F21, F22 and the domain 5D.4 failure (classes I1 to I4) (mid-red 8aa05d6f8)
+- [x] Task: R3.11 Red tests for review-a-8aa05d6f8 F1, F21, F22 and the domain 5D.4 failure (classes I1 to I4) (3b8474f8b)
   - Red evidence (mid-red HEAD; labeled counts live in measure/runs/reading_standard_base_20261126/mid-red-8aa05d6f8.log): the live command `bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh "xp-live-story-laq-sum|xp-live-typed-raw-target|xp-live-cross-route-replay"` exits 1. The failing tests are the I1 paid-sum test (LAQ 10, not 15), the two I2 reader tests (article_rating 0, not 10), and both I3 replay tests (the domain path throws 23505; the legacy path answers 500). Each fails on a product assertion, never on setup. The I1 zero-XP variant, the I2 seeded-pair guard, and the rewritten domain 5D.4 (`pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/phase-4-adversarial.test.ts -t "5D.4"` exits 0) pass and are recorded as characterization, not Red.
 
 - [ ] Task: R3.12 Green fixes for review-a-8aa05d6f8 F1, F21, F22 and the domain 5D.4 failure (classes I1 to I4)

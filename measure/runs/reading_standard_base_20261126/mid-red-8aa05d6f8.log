@@ -55,8 +55,8 @@ track: reading_standard_base_20261126
 phase: Phase P3: Server-owned XP
 baseline_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
 role_base_sha: 8aa05d6f8
-head_sha: TBD-at-commit
-commits: TBD-at-commit
+head_sha: 3b8474f8bfaf789a9bd4d3a07ab4835463958e09
+commits: 3b8474f8b
 tests_run: xp-live-db.sh pattern xp-live-story-laq-sum|xp-live-typed-raw-target|xp-live-cross-route-replay exit 1 with suites_failed=3 suites_total=3 tests_failed=5 tests_passed=2 tests_total=7; domain vitest -t 5D.4 exit 0 with tests_passed=1
 files_changed: apps/reading-advantage/__tests__/xp-authority/xp-live-story-laq-sum.test.ts; apps/reading-advantage/__tests__/xp-authority/xp-live-typed-raw-target.test.ts; apps/reading-advantage/__tests__/xp-authority/xp-live-cross-route-replay.test.ts; packages/domain/src/__tests__/phase-4-adversarial.test.ts; measure/tracks/reading_standard_base_20261126/plan.md; measure/tracks.md; measure/runs/reading_standard_base_20261126/mid-red-8aa05d6f8.log
 plan_updates: R3.11 Red evidence with failing names, both RED_TEST_COMMAND values, and the characterization notes
