@@ -745,23 +745,49 @@ describe("Phase 4 adversarial: schema-level guards (live-DB)", () => {
     ).rejects.toThrow(/unique|duplicate/i);
   });
 
-  it("5D.4: xp_logs has unique constraint on (user_id, activity_id)", async () => {
+  it("5D.4: xp_logs has unique constraint on (user_id, activity_id, activity_type) with a partial game key", async () => {
     await seedSchoolAndUser(harness, SCHOOL_A_ID, USER_A_ID);
 
-    // First insert succeeds.
+    // Two non-game awards on one target with different types both persist.
     await harness.db.insert(xpLogs).values({
       userId: USER_A_ID,
       xpEarned: 1,
       activityId: `unique-xp-test`,
       activityType: "LESSON_COMPLETE",
     });
-
-    // Second insert with the same (user, activity) must fail.
     await expect(
       harness.db.insert(xpLogs).values({
         userId: USER_A_ID,
         xpEarned: 999,
         activityId: `unique-xp-test`,
+        activityType: "GAME_COMPLETION",
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      } as any),
+    ).resolves.toBeDefined();
+
+    // The same user, target, and type still rejects.
+    await expect(
+      harness.db.insert(xpLogs).values({
+        userId: USER_A_ID,
+        xpEarned: 999,
+        activityId: `unique-xp-test`,
+        activityType: "GAME_COMPLETION",
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      } as any),
+    ).rejects.toThrow(/unique|duplicate/i);
+
+    // A second game row across types rejects through the partial game key.
+    await harness.db.insert(xpLogs).values({
+      userId: USER_A_ID,
+      xpEarned: 7,
+      activityId: `game:haunted-library:unique-test`,
+      activityType: "MAGIC_DEFENSE",
+    });
+    await expect(
+      harness.db.insert(xpLogs).values({
+        userId: USER_A_ID,
+        xpEarned: 7,
+        activityId: `game:haunted-library:unique-test`,
         activityType: "GAME_COMPLETION",
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } as any),
