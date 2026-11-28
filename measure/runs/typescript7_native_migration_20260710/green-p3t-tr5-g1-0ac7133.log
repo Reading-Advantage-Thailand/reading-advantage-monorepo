@@ -1,4 +1,4 @@
-Green run log: TR5 round R2 (group G1 types-default).
+Green run log: TR5 round R2 (group G1 types-default), resumed after Red option A.
 Role: Measure Junior Green. Model: HungerG Free.
 Track: typescript7_native_migration_20260710.
 Phase: Phase 3: TypeScript 7 trial (PM step 1), task TR5.
@@ -9,8 +9,8 @@ Trial worktree: /home/daniebo/Desktop/rama-worktrees/ts7-trial.
 Bases:
 - phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
 - P3_TR5_BASE: 28742976da03bd8c677087996fe7bab828b3f2b1
-- role_base_sha: 0ac71336939d40820ac2f552bbb6541893e9a244
-- Red commit 0ac71336939d40820ac2f552bbb6541893e9a244 is inside P3_TR5_BASE..HEAD.
+- role_base_sha: 79936f041a51b06b7317ecc9dfc7d330a33f0085
+- Red commit 79936f041a51b06b7317ecc9dfc7d330a33f0085 is inside P3_TR5_BASE..HEAD.
 
 Initial status:
 - Records worktree was clean.
@@ -18,19 +18,26 @@ Initial status:
 - No unrelated work was changed.
 
 Targeted Red rerun:
-PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8cd7c2169d8030f6b3b1d397ecf8055354d46b1a" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG1Tests
 - Exit: 1.
-- Result: Ran 48 tests. FAILED (failures=17). No errors part.
-- The failures name the missing fixes.json and patches/G1.patch.
+- Result: Ran 49 tests. FAILED (failures=17). No errors part.
+- The new mixed-path guard passes. The 17 failures cite missing fixes.json and patches/G1.patch.
 
-Blocking Red defect:
-- Strategy section 5c.6 requires packages/architecture-enforcement/tsconfig.json in the G1 fix paths.
-- The mixed row has 252 node-bucket triples and needs a separate G1 entry.
-- _g1_expected_fix_paths returns 14 paths but excludes packages/architecture-enforcement/tsconfig.json.
-- test_fix_scope rejects that required path.
-- test_types_entries_are_evidenced requires every G1 entry to add a types entry in the patch.
-- No truthful patch can satisfy both tests.
-- Green stopped before any trial edit, heavy gate, or implementation commit.
+Second blocking Red defect:
+- Strategy section 5c.6 fixes the node half of the mixed architecture row.
+- Strategy section 5c.5 allows js-api and follow-on residuals for that mixed row.
+- The frozen 5.9.3 control for packages/architecture-enforcement has zero diagnostics.
+- The 7.0.2 log has 250 js-api diagnostics before the fix.
+- Adding node types removes node diagnostics but leaves those js-api diagnostics.
+- test_fix_results_recomputed still calls classify for the mixed G1 entry.
+- classify returns regression for any remaining js-api diagnostic against the empty control.
+- The same test rejects regression for every G1 entry.
+- A direct helper probe returned MIXED_RESIDUAL_CLASS=regression.
+- No truthful full check-types log can satisfy both the residual rule and the classification rule.
+
+Work state:
+- TR5-state started through heavy-run at p2 with MAX_LOAD1 6 and a 60 s load cap.
+- Green stopped before any trial edit, trial commit, rerun, patch, or fixes.json write.
+- No install ran. No manifest, lockfile, or production source changed.
 
 MEASURE_AGENT_RESULT
 role: measure-jr-green
@@ -40,18 +47,16 @@ task: TR5 Fix the regression list found by the trial
 round: R2 group G1 types-default
 phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
 tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
-role_base_sha: 0ac71336939d40820ac2f552bbb6541893e9a244
+role_base_sha: 79936f041a51b06b7317ecc9dfc7d330a33f0085
 status: blocked
-resulting_head: reported in the final handoff
+resulting_head: 79936f041a51b06b7317ecc9dfc7d330a33f0085
 trial_commit: none
-records_commit: 847acb8258df6f93f9c73b2fdce2f748dfaf26a7
-plan_commit: see the TR5 G1 Green evidence block in plan.md
-targeted_red_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="<five earlier Green SHAs>" python3 -m unittest -v <Helper Scope FixG1 classes>
-targeted_red_result: exit 1; Ran 48 tests; FAILED (failures=17); no errors part
-scope_validation: exit 0; Ran 30 tests; OK
+records_commit: pending
+plan_commit: pending
+targeted_red_result: exit 1; Ran 49 tests; FAILED (failures=17); no errors part
 new_files: measure/runs/typescript7_native_migration_20260710/green-p3t-tr5-g1-0ac7133.log
 trial_changes: none
-heavy_gates: none
+heavy_gates: TR5-state started; no G1 reruns
 doctor: not run because the Red contract blocks implementation
-handoff: Request a Mid Red retry. Question: Should _g1_expected_fix_paths include packages/architecture-enforcement/tsconfig.json for the mixed G1 entry? Options: A) Correct the Red helper and rerun R1 (default). B) Change strategy section 5c.6 to remove the mixed G1 fix, then rerun Red. Green must not edit the committed Red test.
+handoff: Request a Mid Red retry. Question: Should test_fix_results_recomputed classify the mixed architecture G1 entry by its node bucket instead of the whole workspace? Options: A) Exempt the mixed entry from the whole-workspace regression rejection and verify its residual against the before set (default). B) Move the mixed entry to G4 and remove its G1 fix requirement, then update the strategy and rerun Red. Green must not edit the committed Red test or hide js-api diagnostics.
 END_MEASURE_AGENT_RESULT
