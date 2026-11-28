@@ -117,6 +117,7 @@ def main() -> int:
     }
     fixes["groups"] = [g for g in fixes["groups"] if g.get("id") != "G2"] + [group]
 
+    late_entries: list[dict[str, Any]] = []
     entries: list[dict[str, Any]] = []
     for workspace in WORKSPACES:
         key = slug(workspace)
@@ -126,6 +127,23 @@ def main() -> int:
         before_set = {tuple(t) for t in before[workspace].get("diagnostics", [])}
         unmasked = [list(t) for t in sorted(after_set - before_set)]
         residual = [list(t) for t in sorted(after_set & before_set)]
+        if unmasked:
+            late_entries.append(
+                {
+                    "workspace": workspace,
+                    "group": "G2",
+                    "kind": "types",
+                    "status": "pm-decision",
+                    "decision_ref": "JA-1",
+                    "decision_file": "pm-decisions/js-api-consumer.md",
+                    "reason": (
+                        "TypeScript 7.0.2 exports no JavaScript compiler API. "
+                        "Decision JA-1 defers these consumers to Phase 5."
+                    ),
+                    "evidence_log": rerun_b["log"],
+                    "triples": unmasked,
+                }
+            )
         reg = reg_rows[workspace]
         evidence_log = reg["trial_ref"]
         log_text = (TRACK_DIR.parents[2] / evidence_log).read_text(encoding="utf-8")
@@ -151,8 +169,10 @@ def main() -> int:
                 "dual_green": True,
                 "dual_green_reason": "",
                 "residual": residual,
-                "follow_up": "",
-                "decision_file": "",
+                "follow_up": "Defer the TypeScript JS API consumer to Phase 5 (JA-1)."
+                if unmasked
+                else "",
+                "decision_file": "pm-decisions/js-api-consumer.md" if unmasked else "",
                 "depends_on": [],
                 "cross_group": "",
             }
@@ -186,8 +206,11 @@ def main() -> int:
         gates.append(gate(gate_id, rel(RAW / log_name), True, command, start, elapsed))
     fixes["gates"] = [g for g in fixes["gates"] if not str(g.get("id", "")).startswith("TR5-G2-")] + gates
 
-    if not any(item.get("group") == "G2" for item in fixes.get("late_regressions", [])):
-        fixes.setdefault("late_regressions", [])
+    fixes["late_regressions"] = [
+        item
+        for item in fixes.get("late_regressions", [])
+        if item.get("group") != "G2"
+    ] + late_entries
     notes = fixes.setdefault("notes", [])
     for note in (
         "G2 removes compilerOptions.baseUrl in six tsconfig files and keeps paths relative.",
