@@ -49,3 +49,22 @@
 - `measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/tests-ts7.json` (new).
 - `measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-*` (new: gate logs, time files, per-gate JSON, `.exit` and `.hcmd` sidecars).
 - `measure/runs/typescript7_native_migration_20260710/green-p3t-tr3-5458d8d.log` (this file).
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR3
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: d6a79720d
+red_commits: 28925051b 5458d8db4 d6a79720d
+green_commits: 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 b670eb682cbd959a65951adf14859d2f68c86ac6
+tasks: TR3 flipped to [x] with [commit: 578e8feac] and Record evidence/phase3/trial/tests-ts7.json; no task flipped to [b]
+targeted_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS="578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 b670eb682cbd959a65951adf14859d2f68c86ac6" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialTestRunParserTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialTestRunTests
+targeted_result: exit 0, Ran 41 tests, OK
+gates: 47 heavy gates TR3-B-<slug> all exit 0 through heavy-run.sh at p2, each under 1800 s, intervals non-overlapping; earlier TR1/TR2 classes OK (46 tests); vinext module OK (skipped=21). No push and no deploy ran.
+head: b670eb682cbd959a65951adf14859d2f68c86ac6
+external_state: container ts7-science-pg (postgres:16-alpine on 127.0.0.1:5432, database science_advantage_test) stays up for the TR4 controls; TR4 removes it after. Trial worktree ts7/trial-p3 unchanged except test side effects.
+handoff: TR3 done. Every failing row carries phase1_ref "no matching entry" (the Phase 1 file holds no test-type entry); TR4 runs the 5.9.3 controls for the 20 failing workspaces and classifies. Watch items for TR4: primary-advantage has 2 suite-collection failures from the sales-knowledge /@fs/ ENOENT (deterministic, pre-existing product quirk); marketing has 149 failures; node-tap env and science-db and reading-load notes are in the log body above.
+END_MEASURE_AGENT_RESULT
