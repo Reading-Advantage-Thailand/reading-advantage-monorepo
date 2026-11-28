@@ -496,12 +496,13 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 #### TR5 G1 Green evidence (Junior Green, blocked, 2026-11-28)
 
 - Role: Measure Junior Green. Model: HungerG Free. Round R2, group G1 `types-default`.
-- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. `P3_TR5_BASE`: `28742976da03bd8c677087996fe7bab828b3f2b1`. `role_base_sha`: `0ac71336939d40820ac2f552bbb6541893e9a244`.
-- Records commit: `cdbc2682070389c8b46ccdaeb7ff8aa921d8f162`. It finalizes `measure/runs/typescript7_native_migration_20260710/green-p3t-tr5-g1-0ac7133.log`. The initial log commit is `847acb8258df6f93f9c73b2fdce2f748dfaf26a7`.
-- Targeted Red rerun: exit 1, `Ran 48 tests`, `FAILED (failures=17)`, and no errors part.
-- Blocking defect: strategy section 5c.6 requires `packages/architecture-enforcement/tsconfig.json` in the G1 patch. The Red helper `_g1_expected_fix_paths` excludes it. `test_fix_scope` therefore rejects the required mixed-row fix.
-- The same Red class requires every G1 entry to add a `types` entry in the patch. No truthful patch can satisfy both assertions.
-- Trial commit: none. No tsconfig, manifest, lockfile, or production source changed. No heavy gate, install, build, or type check ran.
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. `P3_TR5_BASE`: `28742976da03bd8c677087996fe7bab828b3f2b1`. Resumed `role_base_sha`: `79936f041a51b06b7317ecc9dfc7d330a33f0085`.
+- Records commits: `8bdc6208a0c3f3dc4105911648584ee069b142e6` finalizes `measure/runs/typescript7_native_migration_20260710/green-p3t-tr5-g1-0ac7133.log`. `8dffb80e66405ec28d2508f6f5c3bcf86b032db9` records `TR5-state`. Earlier blocked log commits remain in history.
+- Targeted Red rerun after option A: exit 1, `Ran 49 tests`, `FAILED (failures=17)`, and no errors part. The new mixed-path guard passes.
+- Resolved defect: Red option A added `packages/architecture-enforcement/tsconfig.json` to the 15 allowed G1 paths.
+- Remaining defect: the mixed row keeps 250 `js-api` diagnostics after its node fix. `test_residual_buckets_clean` allows them, but `test_fix_results_recomputed` rejects the resulting whole-workspace `regression` class.
+- The frozen 5.9.3 control has zero diagnostics for that workspace. A helper probe with one residual `js-api` triple returned `regression`.
+- Trial commit: none. No tsconfig, manifest, lockfile, or production source changed. `TR5-state` exited 0. No G1 rerun, install, build, or type check ran.
 - TR5 stays `[~]`. The next step is a Mid Red retry. Green did not edit the committed Red test.
 
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
