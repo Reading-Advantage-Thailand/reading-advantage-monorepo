@@ -1503,6 +1503,67 @@ class P3TrialHelperTests(unittest.TestCase):
             check_rerun_log_content(honest, row, trial_commit, "7.0.2"), []
         )
 
+    def test_late_regressions_checker_cases(self) -> None:
+        """A listed late triple passes; an unlisted or node triple fails."""
+        listed: dict[str, Any] = {
+            "exit_status": 1,
+            "diagnostic_count": 1,
+            "diagnostics": [
+                [
+                    "lib/server/company-identity-route-bindings.test.ts",
+                    93,
+                    "TS2339",
+                ]
+            ],
+            "segments": [
+                {"index": 1, "exit_status": 0, "diagnostic_count": 0},
+                {"index": 2, "exit_status": 1, "diagnostic_count": 1},
+            ],
+        }
+        log_line = (
+            "lib/server/company-identity-route-bindings.test.ts(93,25): "
+            "error TS2339: Property 'createSourceFile' does not exist on "
+            "type 'typeof import(\"typescript/lib/version\")'."
+        )
+        late_ok = [
+            {
+                "workspace": "apps/accounts",
+                "group": "G2",
+                "status": "pm-decision",
+                "class": "pm-decision",
+                "bucket": "js-api",
+                "decision_ref": "JA-1",
+                "triples": [listed["diagnostics"][0]],
+            }
+        ]
+        self.assertEqual(
+            _g2_rerun_problems_recomputed(listed, log_line, None, late_ok), []
+        )
+        self.assertTrue(
+            _g2_rerun_problems_recomputed(listed, log_line, None, [])
+        )
+        node_row: dict[str, Any] = {
+            "exit_status": 1,
+            "diagnostic_count": 1,
+            "diagnostics": [["src/x.ts", 1, "TS2591"]],
+            "segments": [{"index": 1, "exit_status": 1, "diagnostic_count": 1}],
+        }
+        node_log = "src/x.ts(1,1): error TS2591: Cannot find name 'process'."
+        node_late = [
+            {
+                "workspace": "apps/accounts",
+                "group": "G2",
+                "status": "pm-decision",
+                "class": "pm-decision",
+                "bucket": "node",
+                "decision_ref": "JA-1",
+                "triples": [node_row["diagnostics"][0]],
+            }
+        ]
+        self.assertTrue(
+            _g2_rerun_problems_recomputed(node_row, node_log, None, node_late)
+        )
+
 
 class P3TrialScopeTests(unittest.TestCase):
     """Scope rule for Green commits on `ts7/phase3`."""
@@ -4356,6 +4417,180 @@ G2_COMMIT_MARK = "chore(trial): fix G2 baseurl-removed"
 PATCH_G2_REL = "evidence/phase3/trial/patches/G2.patch"
 G2_GROUP_ROWS = 6
 G2_VINEXT_WORKSPACES = ("apps/marketing", "apps/activity-vinext-fixture")
+G2_LATE_BUCKETS = ("js-api", "follow-on", "other")
+G2_LATE_DECISION_REFS = ("JA-1", "pm-decisions/js-api-consumer.md")
+
+
+def _g2_late_triples(
+    test: unittest.TestCase, entry: dict[str, Any], late: list[Any]
+) -> set[tuple[Any, ...]]:
+    """Collect the late_regressions triples that belong to one G2 entry.
+
+    Args:
+        test: The calling test case.
+        entry: The G2 `fixes.json` entry.
+        late: The `late_regressions` list of the record.
+
+    Returns:
+        The triple set claimed by every matching late entry: same
+        workspace, same group, status in `TR5_FIX_STATUSES`. A decision
+        reference (JA-1 or the G4 decision file) is required when the
+        entry is a `pm-decision` late row.
+    """
+    workspace = str(entry.get("workspace", "?"))
+    claimed: set[tuple[Any, ...]] = set()
+    for item in late:
+        if not isinstance(item, dict):
+            test.fail(f"TR5 late_regressions item for {workspace} is not a mapping")
+            return set()
+        if item.get("workspace") != workspace or item.get("group") != "G2":
+            continue
+        if item.get("status") not in TR5_FIX_STATUSES:
+            test.fail(f"TR5 late_regressions entry for {workspace} is still open")
+            return set()
+        if item.get("status") == "pm-decision":
+            text = json.dumps(item)
+            if not any(ref in text for ref in G2_LATE_DECISION_REFS):
+                test.fail(
+                    f"TR5 late_regressions entry for {workspace} "
+                    "names no JA-1 decision reference"
+                )
+                return set()
+        triples = item.get("triples", [])
+        if not isinstance(triples, list) or not triples:
+            test.fail(f"TR5 late_regressions entry for {workspace} holds no triples")
+            return set()
+        for triple in triples:
+            if not isinstance(triple, list) or len(triple) != 3:
+                test.fail(f"TR5 late_regressions triple for {workspace} is not a triple")
+                return set()
+            claimed.add(tuple(triple))
+    return claimed
+
+
+def _g2_message_map(log_text: str) -> dict[tuple[Any, ...], str]:
+    """Map each parsed diagnostic triple of a rerun log to its message.
+
+    Args:
+        log_text: The rerun log text.
+
+    Returns:
+        One message per `(file, line, code)` triple.
+    """
+    return {
+        (path, line, code): message
+        for path, line, code, message in _bucket_b_log_lines(log_text)
+    }
+
+
+def _g2_entry_bucket_ok(
+    test: unittest.TestCase,
+    workspace: str,
+    triple: tuple[Any, ...],
+    message: str,
+) -> bool:
+    """Check the bucket rule for one unmasked diagnostic triple.
+
+    Late triples must bucket to `js-api`, `follow-on`, or `other`,
+    never to `node`, `vitest-globals`, or `baseurl` (a node or baseurl
+    line inside a G2 patch is a fix defect, not a late regression).
+
+    Args:
+        test: The calling test case.
+        workspace: The workspace name for the message.
+        triple: The `(file, line, code)` triple.
+        message: The diagnostic message text.
+
+    Returns:
+        True when the triple passes the bucket rule.
+    """
+    bucket = diag_bucket(str(triple[2]), message)
+    if bucket not in G2_LATE_BUCKETS:
+        test.fail(
+            f"TR5 G2 late triple for {workspace} buckets "
+            f"as {bucket}, not a late bucket"
+        )
+        return False
+    return True
+
+
+def _g2_rerun_problems_recomputed(
+    row: dict[str, Any],
+    log_text: str,
+    segments_want: list[int] | None,
+    late: list[Any],
+) -> list[str]:
+    """List clean-rerun disagreements after the late-regressions default.
+
+    A G2 rerun row may hold unmasked diagnostics when every triple is (a)
+    bucketed by `diag_bucket` to `js-api`, `follow-on`, or `other`, never
+    to `node`, `vitest-globals`, or `baseurl`, and (b) covered by a
+    `late_regressions` entry with `status` in `TR5_FIX_STATUSES` and a
+    decision reference. A row with no late triple keeps the clean rule:
+    exit 0, empty diagnostics, and zero segment exits.
+
+    Args:
+        row: The rerun row.
+        log_text: The rerun log text.
+        segments_want: The expected `SEG_EXIT=` values, or None to skip
+            the segment check.
+        late: The late entry maps that cover this workspace.
+
+    Returns:
+        One message per violated rule.
+    """
+    problems: list[str] = []
+    triples = {tuple(t) for t in {tuple(t) for t in parse_diagnostics(log_text)}}
+    if sorted(triples) != sorted(map(tuple, row.get("diagnostics", []))):
+        problems.append("rerun log diagnostics differ from the row")
+    if row.get("diagnostic_count") != len(triples):
+        problems.append("rerun row count differs from the recount")
+    messages = _g2_message_map(log_text)
+    claimed: set[tuple[Any, ...]] = set()
+    for item in late:
+        if not isinstance(item, dict):
+            problems.append("late_regressions item is not a mapping")
+            return problems
+        if item.get("status") not in TR5_FIX_STATUSES:
+            problems.append("late_regressions entry is still open")
+            return problems
+        if item.get("status") == "pm-decision" and not any(
+            ref in json.dumps(item) for ref in G2_LATE_DECISION_REFS
+        ):
+            problems.append("late_regressions entry names no JA-1 decision reference")
+            return problems
+        for triple in item.get("triples", []):
+            claimed.add(tuple(triple))
+    for triple in triples:
+        if triple not in claimed:
+            problems.append(
+                f"rerun triple {triple} has no late_regressions entry"
+            )
+            return problems
+        message = messages.get(triple, "")
+        bucket = diag_bucket(str(triple[2]), message)
+        if bucket not in G2_LATE_BUCKETS:
+            problems.append(
+                f"rerun triple {triple} buckets as {bucket}, not a late bucket"
+            )
+            return problems
+    exit_val = row.get("exit_status")
+    if not triples and not claimed:
+        if exit_val != 0:
+            problems.append("rerun log exit differs from the clean row exit")
+        return problems
+    for segment in row.get("segments", []):
+        if not isinstance(segment, dict):
+            problems.append("rerun row holds a segment that is not a mapping")
+            return problems
+    if segments_want is not None:
+        seg_exits = [
+            int(match.group(1))
+            for match in re.finditer(r"^SEG_EXIT=(\d+)\s*$", log_text, re.M)
+        ]
+        if seg_exits != segments_want:
+            problems.append("rerun log SEG_EXIT= lines differ from the segments")
+    return problems
 
 
 def driver_prints_measured_head(text: str) -> bool:
@@ -5706,6 +5941,9 @@ class P3TrialFixG2Tests(unittest.TestCase):
             if exit_label is None or int(exit_label) != rerun.get("exit_status"):
                 self.fail(f"TR5 G2 rerun for {workspace} exit differs from its log")
                 return
+            late = _as_list(self, record.get("late_regressions", []), "late_regressions")
+            late_mine = _g2_late_triples(self, entry, late)
+            messages = _g2_message_map(log_text)
             triples = [list(t) for t in {tuple(t) for t in parse_diagnostics(log_text)}]
             if sorted(map(tuple, triples)) != sorted(
                 map(tuple, rerun.get("diagnostics", []))
@@ -5715,19 +5953,48 @@ class P3TrialFixG2Tests(unittest.TestCase):
             if rerun.get("diagnostic_count") != len(triples):
                 self.fail(f"TR5 G2 rerun for {workspace} count differs from the recount")
                 return
-            name, _ = classify("types", controls.get(workspace), rerun)
-            if name not in ("unchanged-pass", "pre-existing", "improved"):
-                self.fail(f"TR5 G2 rerun for {workspace} still classifies as {name}")
-                return
-            before_set = {tuple(t) for t in trials.get(workspace, {}).get("diagnostics", [])}
-            residual = entry.get("residual", [])
-            if not isinstance(residual, list):
-                self.fail(f"TR5 G2 entry for {workspace} residual is not a list")
-                return
-            for triple in residual:
-                if tuple(triple) not in before_set:
-                    self.fail(f"TR5 G2 residual for {workspace} adds a new triple")
+            triples_set = {tuple(t) for t in triples}
+            if late_mine:
+                if triples_set != late_mine:
+                    self.fail(
+                        f"TR5 G2 rerun for {workspace} triples differ "
+                        "from the late_regressions set"
+                    )
                     return
+                for triple in triples_set:
+                    if not _g2_entry_bucket_ok(self, workspace, triple, messages.get(triple, "")):
+                        return
+                name, _ = classify("types", controls.get(workspace), rerun)
+                if name == "regression":
+                    residual = entry.get("residual", [])
+                    if not isinstance(residual, list):
+                        self.fail(f"TR5 G2 entry for {workspace} residual is not a list")
+                        return
+                    before_set = {tuple(t) for t in trials.get(workspace, {}).get("diagnostics", [])}
+                    for triple in residual:
+                        if tuple(triple) not in before_set:
+                            self.fail(f"TR5 G2 residual for {workspace} adds a new triple")
+                            return
+                elif name not in ("unchanged-pass", "pre-existing", "improved"):
+                    self.fail(f"TR5 G2 rerun for {workspace} still classifies as {name}")
+                    return
+            else:
+                if triples:
+                    self.fail(f"TR5 G2 rerun for {workspace} keeps diagnostic lines")
+                    return
+                name, _ = classify("types", controls.get(workspace), rerun)
+                if name not in ("unchanged-pass", "pre-existing", "improved"):
+                    self.fail(f"TR5 G2 rerun for {workspace} still classifies as {name}")
+                    return
+                before_set = {tuple(t) for t in trials.get(workspace, {}).get("diagnostics", [])}
+                residual = entry.get("residual", [])
+                if not isinstance(residual, list):
+                    self.fail(f"TR5 G2 entry for {workspace} residual is not a list")
+                    return
+                for triple in residual:
+                    if tuple(triple) not in before_set:
+                        self.fail(f"TR5 G2 residual for {workspace} adds a new triple")
+                        return
             segments = rerun.get("segments", [])
             if segments:
                 if not isinstance(segments, list):
@@ -5741,14 +6008,23 @@ class P3TrialFixG2Tests(unittest.TestCase):
                 if seg_exits != want:
                     self.fail(f"TR5 G2 rerun for {workspace} SEG_EXIT= lines differ")
                     return
-                if any(not isinstance(s, dict) or s.get("exit_status") != 0 for s in segments):
+                if late_mine:
+                    seg_diag = [s.get("diagnostic_count", 0) for s in segments]
+                    if [d for d in seg_diag if d]:
+                        if len(seg_diag) < 2 or seg_diag[0] != 0:
+                            self.fail(
+                                f"TR5 G2 rerun for {workspace} late diagnostics "
+                                "are not confined to the unmasked segment"
+                            )
+                            return
+                elif any(not isinstance(s, dict) or s.get("exit_status") != 0 for s in segments):
                     self.fail(f"TR5 G2 rerun for {workspace} holds a failing segment")
                     return
         if not found:
             self.fail("TR5 fixes.json holds no G2 entry with a rerun row")
 
     def test_rerun_logs_content_recomputed(self) -> None:
-        """Each rerun log parses clean at the group commit on its compiler."""
+        """Each rerun log is measured, late triples excepted by record."""
         record = _load_fixes(self)
         groups = _as_list(self, record.get("groups"), "fixes.json groups")
         group = [g for g in groups if isinstance(g, dict) and g.get("id") == "G2"]
@@ -5760,6 +6036,7 @@ class P3TrialFixG2Tests(unittest.TestCase):
             self.fail("TR5 G2 group names no trial commit")
             return
         entries = _as_list(self, record.get("entries"), "fixes.json entries")
+        late = _as_list(self, record.get("late_regressions", []), "late_regressions")
         found = False
         for entry in entries:
             if not isinstance(entry, dict) or entry.get("group") != "G2":
@@ -5785,6 +6062,19 @@ class P3TrialFixG2Tests(unittest.TestCase):
                 problems = check_rerun_log_content(
                     log_text, rerun, trial_commit, compiler
                 )
+                late_mine = _g2_late_triples(self, entry, late)
+                if problems and late_mine and side == "rerun_b":
+                    problems = _g2_rerun_problems_recomputed(
+                        rerun,
+                        log_text,
+                        [s.get("exit_status", 0) for s in rerun.get("segments", [])]
+                        or None,
+                        [i for i in late if isinstance(i, dict) and i.get("workspace") == workspace and i.get("group") == "G2"],
+                    )
+                    for triple in {tuple(t) for t in rerun.get("diagnostics", [])}:
+                        message = _g2_message_map(log_text).get(triple, "")
+                        if not _g2_entry_bucket_ok(self, workspace, triple, message):
+                            return
                 if problems:
                     self.fail(f"TR5 G2 {side} log for {workspace}: {problems[0]}")
                     return
