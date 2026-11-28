@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: reading_standard_base_20261126
+phase: P4 (Proxy, final gates, and the final review deploy)
+task: post-build proxy-session regression, P4.2 and P4.3 evidence update
+role_base_sha: fd0858e34bb67be7e10aa0c4094f01b7c8bb1ec1
+jest_fix_commit: a7a37fd19caa0ea2a5b326b04e2b8a721077f8b0
+p43_rerun_commit: 166e77a7edd0cf9feaff3a5c4ba745dc4ab834aa
+cause: the standalone build copies apps/advantage-games/src/__mocks__/next/server.ts into apps/reading-advantage/.next/standalone; Jest registers that file as a manual mock for next/server; its NextRequest class has no nextUrl, so 19 handler cases fail at proxy.ts:63
+proof_with_build: before the fix the targeted command exits 1 with 19 failed and 2 passed of 21; a temporary probe showed NextRequest with _json, _url, headers, cookies and no nextUrl, plus a haste module naming collision on reading-advantage
+proof_without_build: moving only apps/reading-advantage/.next aside makes the same command exit 0 with 21 passed of 21
+fix: add modulePathIgnorePatterns with <rootDir>/.next/ to apps/reading-advantage/jest.config.ts; no production code changed and no Red test or helper changed
+final_state_with_build: proxy-session exits 0 with 21 passed of 21 while .next is present
+final_state_clean_tree: proxy-session exits 0 with 21 passed of 21 with .next moved aside; .next was restored afterwards
+p43_rerun: the full test gate exits 0 with the build output present and FINISHED exit=0 marker=1 reason=ok; Jest reports 198 passed suites, 14 skipped, and 1333 passed tests, 14 skipped; gates/test.txt holds 0 names; subset.py reports new_names=0 missing_names=0 exit_code=0 with --exit 0; the log holds no haste naming collision
+plan_updates: P4.2 holds the post-build cause, the fix, and a test-infrastructure deviation; P4.3 points to the refreshed gate commit and keeps the earlier gate commit in the evidence
+new_files_added: this log only
+handoff: none. The proxy implementation stays unchanged because proxy.ts is correct for a real NextRequest.
+END_MEASURE_AGENT_RESULT
