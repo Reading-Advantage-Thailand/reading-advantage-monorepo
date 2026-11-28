@@ -1,9 +1,17 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import createMiddleware from "next-intl/middleware";
+import { getSession } from "@reading-advantage/auth";
+import { db } from "@reading-advantage/db";
 import { routing } from "./i18n/routing";
 
-// Define Roles locally to avoid pulling backend enum modules into Edge Middleware
+interface ProxyUser {
+  role: string;
+  level?: number | null;
+  xp?: number | null;
+}
+
+// Define Roles locally to avoid pulling backend enum modules into Proxy
 const ROLES = {
   USER: "USER",
   STUDENT: "STUDENT",
@@ -34,18 +42,18 @@ function isPublicPage(normalizedPath: string): boolean {
 async function middleware(req: NextRequest) {
   const sessionToken = req.cookies.get("session_token")?.value;
 
-  let userData: Record<string, unknown> | null = null;
+  let userData: ProxyUser | null = null;
+  let sessionFailure: "expired" | "error" | null = null;
   if (sessionToken) {
     try {
-      const res = await fetch(new URL("/api/auth/session", req.url), {
-        headers: { cookie: req.headers.get("cookie") ?? "" },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        userData = data?.session?.user ?? null;
+      const session = await getSession(db, sessionToken);
+      if (session) {
+        userData = session.user;
+      } else {
+        sessionFailure = "expired";
       }
     } catch {
-      // Session endpoint unavailable — treat as unauthenticated
+      sessionFailure = "error";
     }
   }
 
@@ -188,9 +196,11 @@ async function middleware(req: NextRequest) {
   if (!isAuth) {
     if (!isPublicPage(normalizedPath)) {
       if (!normalizedPath.startsWith("/auth")) {
-        return NextResponse.redirect(
-          new URL(`/${currentLocale}/auth/signin`, req.url),
-        );
+        const signinUrl = new URL(`/${currentLocale}/auth/signin`, req.url);
+        if (sessionFailure !== null) {
+          signinUrl.searchParams.set("reason", sessionFailure);
+        }
+        return NextResponse.redirect(signinUrl);
       }
     }
   }
