@@ -58,6 +58,7 @@ const config: Config = {
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
 config.testPathIgnorePatterns?.push(
   "<rootDir>/__tests__/xp-authority/helpers/",
+  "<rootDir>/__tests__/proxy/proxy-entry.ts",
 );
 
 export default createJestConfig(config);

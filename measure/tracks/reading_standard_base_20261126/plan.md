@@ -430,12 +430,13 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 
 Red/Green grouping: Red writes the proxy behavior test through a stable entry point. Green renames the file and uses the auth adapter. Then run four gates in sequence and write the acceptance record. The deploy gate sits after all code is final.
 
-- [ ] Task: P4.1 Red proxy behavior test through a stable entry point
+- [x] Task: P4.1 Red proxy behavior test through a stable entry point (Red commit recorded below)
   - Test-first note: write `apps/reading-advantage/__tests__/proxy/proxy-entry.ts` and the test before the rename. The helper loads `../../proxy` and falls back to `../../middleware`, so Red fails on the session assertion, not on an import error.
   - Verification: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="proxy-session"'` exits non-zero before P4.2.
   - Mock `@reading-advantage/auth` with `jest.mock`; do not use `vi.hoisted`. Cover no cookie, expired session, lookup failure, role `USER`, missing level or XP, each role redirect, locale preserved in redirects, and public routes. Assert that `getSession(db, token)` is used and that no request fetches `/api/auth/session`.
+  - Red evidence (mid-red HEAD): the verification command exits non-zero. The four product assertions fail at base: the `getSession` call, the expired redirect reason, the lookup-failure redirect reason, and the no-self-fetch check. The remaining cases guard current behavior. Full transcript and labeled counts: `measure/runs/reading_standard_base_20261126/mid-red-f90dd15.log`. `eslint` on the new files exits 0 with 0 errors. No production file changed.
 
-- [ ] Task: P4.2 Green proxy with a direct session check
+- [~] Task: P4.2 Green proxy with a direct session check
   - Test-first note: keep the P4.1 test and helper unchanged. Rename the file and make the test pass.
   - Verification: the `proxy-session` test command exits 0. Then `test -f apps/reading-advantage/proxy.ts && test ! -e apps/reading-advantage/middleware.ts && ! grep -q 'export const runtime' apps/reading-advantage/proxy.ts`
   - Call `getSession(db, token)` from `@reading-advantage/auth`. Keep next-intl routing, the public page list, and the `/session`, `/csrf`, and `/signout` redirects. Preserve the session failure behavior covered in P4.1.
