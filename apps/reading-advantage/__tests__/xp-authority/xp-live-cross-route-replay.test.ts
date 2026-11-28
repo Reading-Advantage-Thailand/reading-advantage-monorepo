@@ -32,8 +32,8 @@ const IDEMPOTENCY_KEY = "123e4567-e89b-42d3-a456-426614174701";
 
 function gameInput() {
   return {
-    gameType: "magic-defense",
-    difficulty: "medium",
+    gameType: "magic-defense" as const,
+    difficulty: "medium" as const,
     score: 8,
     accuracy: 0.8,
     correctAnswers: 8,

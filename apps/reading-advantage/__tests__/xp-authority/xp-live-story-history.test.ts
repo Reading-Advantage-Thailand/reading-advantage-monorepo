@@ -131,7 +131,7 @@ liveDescribe("H2 live story history attribution", () => {
     await db.insert(stories).values({ id: STORY_ID, title: "History story" } as never);
   });
 
-  test("story LAQ rating shows 10 XP on the LAQ row in both readers", async () => {
+  test("story LAQ answer and rating sum to 15 XP on the LAQ row in both readers", async () => {
     const userId = userFor("laq");
     await seedUser(userId);
     await seedChapter(1);
@@ -159,20 +159,20 @@ liveDescribe("H2 live story history attribution", () => {
     const plain = (await unfiltered.json()) as {
       activityLogs: Array<{ activityType: string; xpEarned: number }>;
     };
-    expect(xpOf(plain, "la_question")).toBe(10);
+    expect(xpOf(plain, "la_question")).toBe(15);
     expect(otherTypes(plain, "la_question")).toEqual([]);
     const filtered = (await getActivityLog(
       liveReq(userId, `http://localhost.test/api/v1/users/${userId}/activitylog?activityType=la_question`) as unknown as ExtendedNextRequest,
       { params: Promise.resolve({ id: userId }) } as never,
     )) as unknown as Response;
     expect(filtered.status).toBe(200);
-    expect(xpOf(await filtered.json(), "la_question")).toBe(10);
+    expect(xpOf(await filtered.json(), "la_question")).toBe(15);
     const data = (await getUserActivityData(
       liveReq(userId, `http://localhost.test/api/v1/users/${userId}/activity-data`) as unknown as ExtendedNextRequest,
       { params: Promise.resolve({ id: userId }) } as never,
     )) as unknown as Response;
     expect(data.status).toBe(200);
-    expect(xpOf(await data.json(), "la_question")).toBe(10);
+    expect(xpOf(await data.json(), "la_question")).toBe(15);
   });
 
   test("story SAQ shows its XP only on the SAQ row in the history", async () => {

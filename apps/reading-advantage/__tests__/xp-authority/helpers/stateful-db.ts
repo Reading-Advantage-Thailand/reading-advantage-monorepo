@@ -4,7 +4,8 @@
  * Why this file exists: the earlier authority mocks return the same rows for
  * every select, so they cannot prove uniqueness, target lookup, foreign-card
  * denial, rollback, or level updates. This fake keeps real tables
- * (`xp_logs` with UNIQUE (user_id, activity_id), `user_activity` with
+ * (`xp_logs` with UNIQUE (user_id, activity_id, activity_type) and a partial
+ * game key on (user_id, activity_id), `user_activity` with
  * UNIQUE (user_id, activity_type, target_id), `users`, `chapters`,
  * `articles`, `questions`, `flashcards`), honors insert conflicts with a
  * Postgres `23505` error, rejects non-UUID text on UUID columns with a
@@ -49,10 +50,16 @@ const UUID_RE =
 
 type Row = Record<string, unknown>;
 
+interface PartialUnique {
+  columns: string[];
+  applies: (row: Row) => boolean;
+}
+
 interface TableDef {
   table: object;
   name: string;
   uniques: string[][];
+  partialUniques: PartialUnique[];
   uuidKeys: Set<string>;
   autoId: boolean;
 }
@@ -63,14 +70,24 @@ function def(
   uniques: string[][] = [],
   uuidKeys: string[] = [],
   autoId = false,
+  partialUniques: PartialUnique[] = [],
 ): TableDef {
-  return { table, name, uniques, uuidKeys: new Set(uuidKeys), autoId };
+  return { table, name, uniques, partialUniques, uuidKeys: new Set(uuidKeys), autoId };
 }
+
+const GAME_KEY_PREFIX = "game:";
 
 const DEFS: TableDef[] = [
   def(users, "users"),
   def(userActivity, "user_activity", [["userId", "activityType", "targetId"]], [], true),
-  def(xpLogs, "xp_logs", [["userId", "activityId"]], [], true),
+  def(xpLogs, "xp_logs", [["userId", "activityId", "activityType"]], [], true, [
+    {
+      columns: ["userId", "activityId"],
+      applies: (row) =>
+        typeof row.activityId === "string" &&
+        row.activityId.startsWith(GAME_KEY_PREFIX),
+    },
+  ]),
   def(articles, "articles", [], ["id"]),
   def(stories, "stories", [], ["id"]),
   def(chapters, "chapters", [], ["id", "storyId"]),
@@ -617,9 +634,17 @@ class InsertQuery implements PromiseLike<Row[]> {
       if (jsKeys.has("updatedAt") && row.updatedAt === undefined) {
         row.updatedAt = new Date();
       }
-      const clash = d.uniques.find((cols) =>
+      let clash = d.uniques.find((cols) =>
         table.some((r) => cols.every((c) => r[c] === row[c])),
       );
+      if (!clash) {
+        const partial = d.partialUniques.find(
+          (u) =>
+            u.applies(row) &&
+            table.some((r) => u.columns.every((c) => r[c] === row[c])),
+        );
+        clash = partial?.columns;
+      }
       if (clash) {
         if (!this.conflict) {
           // Real Drizzle wraps the driver error: outer code is undefined,

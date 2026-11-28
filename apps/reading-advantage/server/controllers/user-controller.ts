@@ -482,24 +482,37 @@ export async function getActivityLog(
     // A ledger row resolves to one activity row. A persisted activity row id
     // is authoritative, so a rating award that names the row id of another
     // activity type still attaches to that row. A raw target falls back to
-    // the activity type, so one type never takes another type's XP.
+    // the activity type, so one type never takes another type's XP. Several
+    // awards can resolve to one row, so the reader sums them per row.
     const activityById = new Map(
       activities.map((activity) => [activity.id, activity]),
     );
-    const ledgerByActivityId = new Map(
-      allXpLogs.map((log) => {
-        const rowIdActivity = activityById.get(log.activityId);
-        const matchingTarget = activities.find(
+    const awardsByActivityId = new Map<
+      string,
+      { xpEarned: number; cumulativeXp: number }
+    >();
+    let cumulativeXp = 0;
+    allXpLogs.forEach((xpLog) => {
+      if (!isFiltered) cumulativeXp += xpLog.xpEarned || 0;
+      const resolved =
+        activityById.get(xpLog.activityId) ??
+        activities.find(
           (activity) =>
-            activity.activityType === log.activityType &&
-            activity.targetId === log.activityId,
+            activity.activityType === xpLog.activityType &&
+            activity.targetId === xpLog.activityId,
         );
-        return [
-          log.activityId,
-          { log, activity: rowIdActivity ?? matchingTarget },
-        ];
-      }),
-    );
+      if (!resolved) return;
+      const award = awardsByActivityId.get(resolved.id);
+      if (award) {
+        award.xpEarned += xpLog.xpEarned || 0;
+        award.cumulativeXp = isFiltered ? 0 : cumulativeXp;
+      } else {
+        awardsByActivityId.set(resolved.id, {
+          xpEarned: xpLog.xpEarned || 0,
+          cumulativeXp: isFiltered ? 0 : cumulativeXp,
+        });
+      }
+    });
 
     const articleUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     const articleIds = activities
@@ -523,32 +536,9 @@ export async function getActivityLog(
 
     const articleMap = new Map(articleRows.map((article) => [article.id, article]));
 
-    let cumulativeXp = 0;
-    const xpProgressionMap = new Map();
-
-    allXpLogs.forEach((xpLog) => {
-      if (!isFiltered) {
-        cumulativeXp += xpLog.xpEarned || 0;
-      }
-      if (xpLog.activityId) {
-        xpProgressionMap.set(xpLog.activityId, {
-          activity: ledgerByActivityId.get(xpLog.activityId)?.activity,
-          xpEarned: xpLog.xpEarned || 0,
-          cumulativeXp: isFiltered ? 0 : cumulativeXp,
-        });
-      }
-    });
-
     const formattedResults = activities.map((activity) => {
       const article = articleMap.get(activity.targetId!);
-      const rowIdProgression = xpProgressionMap.get(activity.id!);
-      const targetProgression = xpProgressionMap.get(activity.targetId!);
-      const xpProgression =
-        rowIdProgression?.activity?.id === activity.id
-          ? rowIdProgression
-          : targetProgression?.activity?.id === activity.id
-            ? targetProgression
-            : undefined;
+      const xpProgression = awardsByActivityId.get(activity.id!);
 
       const xpEarned = xpProgression?.xpEarned || 0;
       const finalXp = xpProgression?.cumulativeXp || 0;
@@ -931,20 +921,14 @@ export async function getUserActivityData(
       .where(eq(xpLogs.userId, id))
       .orderBy(asc(xpLogs.createdAt));
 
+    // Each ledger row resolves on its own. A persisted activity row id wins;
+    // a raw target falls back to the activity type. Awards that resolve to
+    // one activity row are summed, so a paid answer and its rating both show.
     const activityById = new Map(activities.map((activity) => [activity.id, activity]));
-    const xpLogMap = new Map(
-      allXpLogs.map((log) => {
-        const rowIdActivity = activityById.get(log.activityId);
-        const matchingTarget = activities.find(
-          (activity) =>
-            activity.id === log.activityId ||
-            (activity.activityType === log.activityType &&
-              activity.targetId === log.activityId),
-        );
-        const activity = rowIdActivity ?? matchingTarget;
-        return [log.activityId, { log, activity }];
-      }),
-    );
+    const awardsByActivityId = new Map<
+      string,
+      { xpEarned: number; cumulativeXp: number }
+    >();
 
     const articleUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     const articleIds = activities
@@ -969,30 +953,28 @@ export async function getUserActivityData(
     const articleMap = new Map(articleRows.map((article) => [article.id, article]));
 
     let cumulativeXp = 0;
-    const xpProgressionMap = new Map(
-      allXpLogs.map((xpLog) => {
-        cumulativeXp += xpLog.xpEarned || 0;
-        return [
-          xpLog.activityId,
-          {
-            activity: xpLogMap.get(xpLog.activityId)?.activity,
-            xpEarned: xpLog.xpEarned || 0,
-            cumulativeXp,
-          },
-        ];
-      }),
-    );
+    allXpLogs.forEach((xpLog) => {
+      cumulativeXp += xpLog.xpEarned || 0;
+      const resolved =
+        activityById.get(xpLog.activityId) ??
+        activities.find(
+          (activity) =>
+            activity.activityType === xpLog.activityType &&
+            activity.targetId === xpLog.activityId,
+        );
+      if (!resolved) return;
+      const award = awardsByActivityId.get(resolved.id) ?? {
+        xpEarned: 0,
+        cumulativeXp,
+      };
+      award.xpEarned += xpLog.xpEarned || 0;
+      award.cumulativeXp = cumulativeXp;
+      awardsByActivityId.set(resolved.id, award);
+    });
 
     const formattedResults = activities.map((activity) => {
       const article = articleMap.get(activity.targetId!);
-      const rowIdProgression = xpProgressionMap.get(activity.id!);
-      const targetProgression = xpProgressionMap.get(activity.targetId!);
-      const attributedXp =
-        rowIdProgression?.activity?.id === activity.id
-          ? rowIdProgression
-          : targetProgression?.activity?.id === activity.id
-            ? targetProgression
-            : undefined;
+      const attributedXp = awardsByActivityId.get(activity.id!);
 
       const xpEarned = attributedXp?.xpEarned || 0;
       const finalXp = attributedXp?.cumulativeXp || 0;

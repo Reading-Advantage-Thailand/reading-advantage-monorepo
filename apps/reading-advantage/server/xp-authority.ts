@@ -79,6 +79,15 @@ export async function withAwardLock<T>(
   }
 }
 
+/**
+ * Reports whether a ledger target is a game completion key.
+ * @param targetId Stable target stored in the XP ledger.
+ * @returns True for the shared partial game key namespace.
+ */
+function isGameTarget(targetId: string): boolean {
+  return targetId.startsWith("game:");
+}
+
 function isUniqueViolation(error: unknown): boolean {
   let current = error;
   const seen = new Set<unknown>();
@@ -163,14 +172,20 @@ async function performXpAward({
       const currentXp = current?.xp ?? (isPlainMockDb() ? (req.session?.user.xp ?? 0) : null);
       if (currentXp === null) throw new Error("XP award target user not found");
       if (!isPlainMockDb()) {
+        // A game target is owned by the partial game index, not by the
+        // activity type. The legacy and the domain route write different
+        // types on the same key, so both must see one another as duplicates.
+        const existingConditions = [
+          eq(xpLogs.userId, userId),
+          eq(xpLogs.activityId, targetId),
+        ];
+        if (!isGameTarget(targetId)) {
+          existingConditions.push(eq(xpLogs.activityType, activityType));
+        }
         const [existing] = await tx
           .select({ activityId: xpLogs.activityId, activityType: xpLogs.activityType })
           .from(xpLogs)
-          .where(and(
-            eq(xpLogs.userId, userId),
-            eq(xpLogs.activityId, targetId),
-            eq(xpLogs.activityType, activityType),
-          ))
+          .where(and(...existingConditions))
           .limit(1);
         if (existing) {
           return { duplicate: true, xpEarned: 0, userXp: currentXp };
