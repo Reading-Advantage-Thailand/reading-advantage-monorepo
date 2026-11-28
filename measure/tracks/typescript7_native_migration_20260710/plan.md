@@ -493,18 +493,23 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - Orchestrator decisions in force (one line each): Q1 routes the `js-api-consumer` rows to TR7 and Phase 5 with decision text JA-1 of 5c.9 and no second compiler. Q2 makes no manifest edit for `@types/node` and records a Phase 5 follow-up. Q3 splits the architecture-enforcement row into a G1 and a G4 entry. Q4 fixes masked diagnostics in G2 or records late regressions. Q5 runs dual-green per `&&` segment and commits trials as `chore(trial): fix G<n> ...`. Q6 applies 5b.8 labels at GF and keeps TR4 frozen. Q7 records the `packages/ai` source edit as pm-decision and defers it to Phase 5.
 - TR5 stays `[~]`. Green R2 owns the G1 patch, the reruns, `fixes.json`, and review R3. No install, build, type check, or heavy job ran. No production code, manifest, or lockfile changed.
 
-#### TR5 G1 Green evidence (Junior Green, blocked, 2026-11-28)
+#### TR5 G1 Green evidence (Junior Green, 2026-11-28)
 
 - Role: Measure Junior Green. Model: HungerG Free. Round R2, group G1 `types-default`.
-- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. `P3_TR5_BASE`: `28742976da03bd8c677087996fe7bab828b3f2b1`. Resumed `role_base_sha`: `79936f041a51b06b7317ecc9dfc7d330a33f0085`.
-- Records commits: `aa5ba94bb0d27f58b4535b58acdee17d149ddb15` finalizes `measure/runs/typescript7_native_migration_20260710/green-p3t-tr5-g1-0ac7133.log`. `8dffb80e66405ec28d2508f6f5c3bcf86b032db9` records `TR5-state`. Earlier blocked log commits remain in history.
-- Targeted Red rerun after option A: exit 1, `Ran 49 tests`, `FAILED (failures=17)`, and no errors part. The new mixed-path guard passes.
-- Resolved defect: Red option A added `packages/architecture-enforcement/tsconfig.json` to the 15 allowed G1 paths.
-- Remaining defect: the mixed row keeps 250 `js-api` diagnostics after its node fix. `test_residual_buckets_clean` allows them, but `test_fix_results_recomputed` rejects the resulting whole-workspace `regression` class.
-- The frozen 5.9.3 control has zero diagnostics for that workspace. A helper probe with one residual `js-api` triple returned `regression`.
-- Trial commit: none. No tsconfig, manifest, lockfile, or production source changed. `TR5-state` exited 0. No G1 rerun, install, build, or type check ran.
-- TR5 stays `[~]`. The next step is a Mid Red retry. Green did not edit the committed Red test.
-- Q3 reversed 2026-11-28 (orchestrator): architecture-enforcement row moves whole to G4; no G1 entry.
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. `P3_TR5_BASE`: `28742976da03bd8c677087996fe7bab828b3f2b1`. `role_base_sha`: `59de39c9549e5bd0d2b23135b1238d2a020e25dd`.
+- Implementation commit: `8dd9804721a5771bf2b4982a77ff437032ce522d`. It adds `fixes.json`, `patches/G1.patch`, `capture-tr5.py`, the TR5 G1 raw records, and the Green log.
+- Trial commit: `62b3654b18503cc47c0544647e340fed38dc1869`. It changes 13 tsconfig files only. The staged `.puppeteerrc.cjs` stayed out.
+- Targeted Red rerun: exit 1, `Ran 49 tests`, `FAILED (failures=17)`, and no errors part.
+- TypeScript 7.0.2: all 13 G1 rows exited 0 with zero diagnostics.
+- TypeScript 5.9.3: all 13 G1 rows exited 0 with zero diagnostics.
+- `packages/codecamp-knowledge` ran both `tsc` segments on both compilers. Every segment exited 0.
+- Residual diagnostics: 0. `fixes.json` holds 13 fixed entries and 29 passing gates.
+- Sales and science attempt 2 reused stale incremental diagnostics. Green removed ignored `tsconfig.tsbuildinfo` files. Attempt 3 passed.
+- Phase 5 follow-up: `packages/advantage-play-kit-3d`, `packages/game-cartridges`, `packages/game-contracts`, and `packages/types` must declare `@types/node`.
+- Post-commit Green command: exit 0, `Ran 102 tests`, and `OK`. The vinext module: exit 0, `Ran 29 tests`, and `OK (skipped=21)`.
+- Q3 reversed 2026-11-28: the whole `packages/architecture-enforcement` row stays in G4. Its tsconfig did not change.
+- No install, manifest edit, lockfile edit, push, or deploy ran. Earlier blocked attempts remain in history.
+- TR5 stays `[~]`. G1 is ready for review R3. G2 remains next.
 
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 
