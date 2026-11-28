@@ -443,28 +443,33 @@ Red/Green grouping: Red writes the proxy behavior test through a stable entry po
   - Call `getSession(db, token)` from `@reading-advantage/auth`. Keep next-intl routing, the public page list, and the `/session`, `/csrf`, and `/signout` redirects. Preserve the session failure behavior covered in P4.1.
   - Green evidence (`353d2f66a`): the unchanged `proxy-session` command exits 0 with `Test Suites: 1 passed, 1 total` and `Tests: 21 passed, 21 total`. The P4.2 static checks exit 0: `proxy.ts` exists, `middleware.ts` is absent, `proxy.ts` has no `export const runtime`, and `server/middleware.ts` is unchanged. A temporary loader probe reported `LOADED_PATH=.../apps/reading-advantage/proxy.ts`; the probe was removed before commit. The `xp-authority` pattern exits 0 with 27 suites and 150 tests passed, 14 skipped. `check-types` exits 0. `bash measure/doctor.sh` exits 1 on the architecture V2 input-snapshot pin drift owned by `architecture_ci_input_pin_20261110`; the same command exits 1 at base commit `6abd51fbc`, and all three structural guard steps pass. The strategy Green gate in `test-strategy.md` section 7.2 exits 0. No test or helper from P4.1 changed.
 
-- [~] Task: P4.3 Run the final `test` gate and compare subsets
+- [x] Task: P4.3 Run the final `test` gate and compare subsets [commit: 9419ab456194250a60333a293e75492a46db878e]
   - Test-first note: no Red phase. The Red evidence is `gates/baseline-test.txt`.
   - Verification: the `test` gate finishes; then `python3 measure/tracks/reading_standard_base_20261126/checks/gate-failure-names.py measure/tracks/reading_standard_base_20261126/gates/test.log > measure/tracks/reading_standard_base_20261126/gates/test.txt && python3 measure/tracks/reading_standard_base_20261126/checks/subset.py measure/tracks/reading_standard_base_20261126/gates/test.txt measure/tracks/reading_standard_base_20261126/gates/baseline-test.txt --exit "$(cat measure/tracks/reading_standard_base_20261126/gates/test.exit)"`
   - If the baseline did not finish, capture a fresh finished baseline first and compare against it. A new failure name blocks the phase.
   - A final comparison without `--exit <code>` is invalid. Pass the exit recorded in `gates/<gate>.exit` for that gate.
+  - Final gate evidence (`9419ab45`): the `test` gate exits 0. `gate-status.py` reports `FINISHED exit=0 marker=1 reason=ok`. Jest reports 14 skipped suites, 198 passed of 212 total, and 14 skipped tests, 1333 passed of 1347 total. `gates/test.txt` holds 0 names. `subset.py` reports `new_names=0 missing_names=0 exit_code=0` with `--exit 0`. The baseline finished and needed no recapture.
 
-- [ ] Task: P4.4 Run the final `check-types` gate and compare subsets
+- [x] Task: P4.4 Run the final `check-types` gate and compare subsets [commit: 898db817583dd16748190ed364b1c2eaec85c443]
   - Test-first note: no Red phase. The Red evidence is `gates/baseline-check-types.txt`.
   - Verification: the `check-types` gate finishes; then `python3 measure/tracks/reading_standard_base_20261126/checks/gate-failure-names.py measure/tracks/reading_standard_base_20261126/gates/check-types.log > measure/tracks/reading_standard_base_20261126/gates/check-types.txt && python3 measure/tracks/reading_standard_base_20261126/checks/subset.py measure/tracks/reading_standard_base_20261126/gates/check-types.txt measure/tracks/reading_standard_base_20261126/gates/baseline-check-types.txt --exit "$(cat measure/tracks/reading_standard_base_20261126/gates/check-types.exit)"`
+  - Final gate evidence (`898db817`): the `check-types` gate exits 0. `gate-status.py` reports `FINISHED exit=0 marker=1 reason=ok`. `tsc --noEmit` emits no diagnostic. `gates/check-types.txt` holds 0 names. `subset.py` reports `new_names=0 missing_names=0 exit_code=0` with `--exit 0`.
 
-- [ ] Task: P4.5 Run the final `lint` gate and compare subsets
+- [x] Task: P4.5 Run the final `lint` gate and compare subsets [commit: e3f51d44008b6bfdc5a93680536cfccd553a863b]
   - Test-first note: no Red phase. The Red evidence is `gates/baseline-lint.txt`.
   - Verification: the `lint` gate finishes; then `python3 measure/tracks/reading_standard_base_20261126/checks/gate-failure-names.py measure/tracks/reading_standard_base_20261126/gates/lint.log > measure/tracks/reading_standard_base_20261126/gates/lint.txt && python3 measure/tracks/reading_standard_base_20261126/checks/subset.py measure/tracks/reading_standard_base_20261126/gates/lint.txt measure/tracks/reading_standard_base_20261126/gates/baseline-lint.txt --exit "$(cat measure/tracks/reading_standard_base_20261126/gates/lint.exit)"`
+  - Final gate evidence (`e3f51d44`): the `lint` gate exits 0. `gate-status.py` reports `FINISHED exit=0 marker=1 reason=ok`. ESLint reports 2243 problems with 0 errors and 2243 warnings. `gates/lint.txt` holds 0 names. `subset.py` reports `new_names=0 missing_names=0 exit_code=0` with `--exit 0`.
 
-- [ ] Task: P4.6 Run the final `build` gate with `HEAVY_MEMORY_MAX=8G` and compare subsets
+- [x] Task: P4.6 Run the final `build` gate with `HEAVY_MEMORY_MAX=8G` and compare subsets [commit: 33d2b0a90c0ef41c6cf956f729075423b7385c0a]
   - Test-first note: no Red phase. The Red evidence is `gates/baseline-build.txt`.
   - Verification: the `build` gate finishes; then `python3 measure/tracks/reading_standard_base_20261126/checks/gate-failure-names.py measure/tracks/reading_standard_base_20261126/gates/build.log > measure/tracks/reading_standard_base_20261126/gates/build.txt && python3 measure/tracks/reading_standard_base_20261126/checks/subset.py measure/tracks/reading_standard_base_20261126/gates/build.txt measure/tracks/reading_standard_base_20261126/gates/baseline-build.txt --exit "$(cat measure/tracks/reading_standard_base_20261126/gates/build.exit)"`
+  - Final gate evidence (`33d2b0a9`): the first build run exits 1 on a one-time Next.js security-upgrade notice. That transcript is `gates/build-before-retry-p4.log`. The retry exits 0. `gate-status.py` reports `FINISHED exit=0 marker=1 reason=ok`. The log holds `Compiled successfully` and `Proxy (Middleware)`. `gates/build.txt` holds 0 names. `subset.py` reports `new_names=0 missing_names=0 exit_code=0` with `--exit 0`.
 
-- [ ] Task: P4.7 Write the final acceptance record
+- [x] Task: P4.7 Write the final acceptance record [commit: a520da193d3f030777bc46422b8ae2652718e2f1]
   - Test-first note: no Red phase. The record gathers the evidence for the five plan criteria.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/acceptance.md && test "$(grep -c '^## AC' measure/tracks/reading_standard_base_20261126/acceptance.md)" -eq 5`
   - For AC-1, link to `checks/seed-acceptance.sh`, `child-browser-evidence.md`, and P2.10. For AC-2, link to the four authority families. For AC-3, link to `gates/`. For AC-4, link to `surface.tsv`. For AC-5, link to P4.8. State that the record is not complete until P4.8 passes.
+  - Final acceptance evidence (`a520da19`): `acceptance.md` holds five `## AC` headings. It holds 20 relative links, and all links resolve. The verification command exits 0. The record states that it is not complete until P4.8 passes.
 
 - [ ] Task: P4.8 Deploy the FINAL revision to the review service and close the QA tracks (PM approved 2026-11-27: the review-service deploy is not production; do it when phase P4 passes)
   - Test-first note: no Red phase. This is a human gate. The PM runs the deploy after P3 and P4 code is final; no agent calls `gcloud`.
