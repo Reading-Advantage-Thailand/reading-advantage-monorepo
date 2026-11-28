@@ -66,3 +66,19 @@ red_kind: gap_closing
 gaps: I1 story LAQ sum on one row; I2 typed raw-target sharing; I3 cross-route game replay; I4 domain 5D.4 contract
 breakage_proof: I1 paid-sum fails at HEAD with LAQ 10 not 15; I2 fails at HEAD with article_rating 0 not 10; I3 fails at HEAD with a 23505 throw and a 500 replay; the I4 rewrite pins the 0076 contract that the old 5D.4 violated at 8aa05d6f8
 END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+baseline_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: 8aa05d6f8
+head_sha: 00c28a2e80a82fa8059fc160a143c5e7bc852c4c
+commits: 3b8474f8b
+tests_run: RED_TEST_COMMAND is the live xp-live-db.sh pattern xp-live-story-laq-sum|xp-live-typed-raw-target|xp-live-cross-route-replay, exit 1 with suites_failed=3 suites_total=3 tests_failed=5 tests_passed=2 tests_total=7; I4 and the two guards are characterization and pass; domain vitest -t 5D.4 exit 0 with tests_passed=1
+files_changed: apps/reading-advantage/__tests__/xp-authority/xp-live-story-laq-sum.test.ts; apps/reading-advantage/__tests__/xp-authority/xp-live-typed-raw-target.test.ts; apps/reading-advantage/__tests__/xp-authority/xp-live-cross-route-replay.test.ts; packages/domain/src/__tests__/phase-4-adversarial.test.ts; measure/tracks/reading_standard_base_20261126/plan.md; measure/tracks.md; measure/runs/reading_standard_base_20261126/mid-red-8aa05d6f8.log
+plan_updates: R3.11 [x] with the Red commit SHA; R3.12 set [~] for Green; R3.11 Red evidence with failing names, both RED_TEST_COMMAND values, and the characterization notes
+known_failures: I1 paid-sum shows LAQ 10 not 15; I2 readers show article_rating 0 not 10; I3 replay throws 23505 one way and answers 500 the other
+handoff: Green R3.12 sums both ledger awards per resolved activity row in both readers, preserves the type in the raw-target lookup, coordinates both game paths through the partial game key without a second award, and updates the stateful fake to the typed key; review-a F24 wants one fixture that sums both awards plus both readers for every question family
+END_MEASURE_AGENT_RESULT

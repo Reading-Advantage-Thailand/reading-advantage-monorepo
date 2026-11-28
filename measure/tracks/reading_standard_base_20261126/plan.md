@@ -327,7 +327,7 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 - [x] Task: R3.11 Red tests for review-a-8aa05d6f8 F1, F21, F22 and the domain 5D.4 failure (classes I1 to I4) (3b8474f8b)
   - Red evidence (mid-red HEAD; labeled counts live in measure/runs/reading_standard_base_20261126/mid-red-8aa05d6f8.log): the live command `bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh "xp-live-story-laq-sum|xp-live-typed-raw-target|xp-live-cross-route-replay"` exits 1. The failing tests are the I1 paid-sum test (LAQ 10, not 15), the two I2 reader tests (article_rating 0, not 10), and both I3 replay tests (the domain path throws 23505; the legacy path answers 500). Each fails on a product assertion, never on setup. The I1 zero-XP variant, the I2 seeded-pair guard, and the rewritten domain 5D.4 (`pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/phase-4-adversarial.test.ts -t "5D.4"` exits 0) pass and are recorded as characterization, not Red.
 
-- [ ] Task: R3.12 Green fixes for review-a-8aa05d6f8 F1, F21, F22 and the domain 5D.4 failure (classes I1 to I4)
+- [~] Task: R3.12 Green fixes for review-a-8aa05d6f8 F1, F21, F22 and the domain 5D.4 failure (classes I1 to I4)
 
 - [ ] Task: P3.4 Independent security and correctness review of P3
   - Test-first note: no Red phase. Review the P3 diff after the authority tests pass.
