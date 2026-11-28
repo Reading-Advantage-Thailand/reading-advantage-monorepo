@@ -1,0 +1,32 @@
+WS=apps/science-advantage
+SIDE=B
+ATTEMPT=2
+TRIAL_HEAD=62b3654b18503cc47c0544647e340fed38dc1869
+TSC_VERSION=Version 7.0.2
+TYPESCRIPT_PACKAGE=7.0.2
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=2.34
+MEMAVAIL_MB_START=15980
+SWAPFREE_KIB_START=2458060
+$ pnpm --filter science-advantage run check-types
+$ tsc --noEmit
+lib/gamification/gamification-tenant-isolation.test.ts(101,3): error TS2593: Cannot find name 'beforeEach'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig.
+lib/services/services-tenant-isolation.test.ts(59,3): error TS2593: Cannot find name 'beforeEach'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig.
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/science-advantage:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] science-advantage@0.1.0 check-types: `tsc --noEmit`
+Exit status 1
+SEGMENT=1
+SEGMENT_COMMAND=pnpm --filter science-advantage exec tsc --noEmit
+SEG_EXIT=1
+SEGMENT_DIAGNOSTICS=2
+SCRIPT_EXIT=1
+DIAGNOSTICS=2
+WARNINGS=0
+PEAK_RSS_KIB=499092
+ELAPSED_MS=2790
+LOAD1_END=2.15
+SWAP_GROWTH_KIB=4
+VALID=1
+TSCONFIG_CHANGED=0
+TSCONFIG_CHANGED_PATHS=apps/sales-advantage/tsconfig.json,apps/science-advantage/tsconfig.json,packages/advantage-play-kit-3d/tsconfig.json,packages/auth-client/tsconfig.json,packages/auth/tsconfig.json,packages/codecamp-knowledge/tsconfig.json,packages/db/tsconfig.json,packages/game-cartridges/tsconfig.json,packages/game-contracts/tsconfig.json,packages/integrations/github/tsconfig.json,packages/mastery-runtime-compat/tsconfig.json,packages/types/tsconfig.json,packages/webhooks/tsconfig.json

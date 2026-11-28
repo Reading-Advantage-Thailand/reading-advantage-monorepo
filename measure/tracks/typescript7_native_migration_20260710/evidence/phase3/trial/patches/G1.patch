@@ -1,0 +1,177 @@
+From 62b3654b18503cc47c0544647e340fed38dc1869 Mon Sep 17 00:00:00 2001
+From: Daniel Bo <bodangren@gmail.com>
+Date: Sat, 28 Nov 2026 23:09:54 +0700
+Subject: [PATCH] chore(trial): fix G1 types-default (track_id: typescript7_native_migration_20260710)
+
+---
+ apps/sales-advantage/tsconfig.json            | 1 +
+ apps/science-advantage/tsconfig.json          | 1 +
+ packages/advantage-play-kit-3d/tsconfig.json  | 1 +
+ packages/auth-client/tsconfig.json            | 1 +
+ packages/auth/tsconfig.json                   | 1 +
+ packages/codecamp-knowledge/tsconfig.json     | 1 +
+ packages/db/tsconfig.json                     | 1 +
+ packages/game-cartridges/tsconfig.json        | 1 +
+ packages/game-contracts/tsconfig.json         | 1 +
+ packages/integrations/github/tsconfig.json    | 1 +
+ packages/mastery-runtime-compat/tsconfig.json | 1 +
+ packages/types/tsconfig.json                  | 1 +
+ packages/webhooks/tsconfig.json               | 1 +
+ 13 files changed, 13 insertions(+)
+
+diff --git a/apps/sales-advantage/tsconfig.json b/apps/sales-advantage/tsconfig.json
+index 7505bf404..ef1164f82 100644
+--- a/apps/sales-advantage/tsconfig.json
++++ b/apps/sales-advantage/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["vitest/globals"],
+     "noEmit": true,
+     "incremental": true,
+     "plugins": [{ "name": "next" }],
+diff --git a/apps/science-advantage/tsconfig.json b/apps/science-advantage/tsconfig.json
+index b3d1433e4..651a2e42c 100644
+--- a/apps/science-advantage/tsconfig.json
++++ b/apps/science-advantage/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["vitest/globals"],
+     "noEmit": true,
+     "incremental": true,
+     "plugins": [{ "name": "next" }],
+diff --git a/packages/advantage-play-kit-3d/tsconfig.json b/packages/advantage-play-kit-3d/tsconfig.json
+index a98518f7c..98ddbb37f 100644
+--- a/packages/advantage-play-kit-3d/tsconfig.json
++++ b/packages/advantage-play-kit-3d/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src",
+     "target": "ES2023",
+diff --git a/packages/auth-client/tsconfig.json b/packages/auth-client/tsconfig.json
+index 5c9a4860d..d13f106a5 100644
+--- a/packages/auth-client/tsconfig.json
++++ b/packages/auth-client/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src",
+     "jsx": "react-jsx"
+diff --git a/packages/auth/tsconfig.json b/packages/auth/tsconfig.json
+index c17da14a9..abf5b3840 100644
+--- a/packages/auth/tsconfig.json
++++ b/packages/auth/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/codecamp-knowledge/tsconfig.json b/packages/codecamp-knowledge/tsconfig.json
+index 200580bf8..0a567769e 100644
+--- a/packages/codecamp-knowledge/tsconfig.json
++++ b/packages/codecamp-knowledge/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "../config/tsconfig/base.json",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/db/tsconfig.json b/packages/db/tsconfig.json
+index d4e78a4c6..18ad5fa82 100644
+--- a/packages/db/tsconfig.json
++++ b/packages/db/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/game-cartridges/tsconfig.json b/packages/game-cartridges/tsconfig.json
+index d2e0d930b..27424490b 100644
+--- a/packages/game-cartridges/tsconfig.json
++++ b/packages/game-cartridges/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/game-contracts/tsconfig.json b/packages/game-contracts/tsconfig.json
+index a12a27a90..fe33012fd 100644
+--- a/packages/game-contracts/tsconfig.json
++++ b/packages/game-contracts/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "../config/tsconfig/base.json",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/integrations/github/tsconfig.json b/packages/integrations/github/tsconfig.json
+index c17da14a9..abf5b3840 100644
+--- a/packages/integrations/github/tsconfig.json
++++ b/packages/integrations/github/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/mastery-runtime-compat/tsconfig.json b/packages/mastery-runtime-compat/tsconfig.json
+index a34530faf..f5d5a8f0f 100644
+--- a/packages/mastery-runtime-compat/tsconfig.json
++++ b/packages/mastery-runtime-compat/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "../config/tsconfig/base.json",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/types/tsconfig.json b/packages/types/tsconfig.json
+index c17da14a9..abf5b3840 100644
+--- a/packages/types/tsconfig.json
++++ b/packages/types/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/webhooks/tsconfig.json b/packages/webhooks/tsconfig.json
+index c17da14a9..abf5b3840 100644
+--- a/packages/webhooks/tsconfig.json
++++ b/packages/webhooks/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },

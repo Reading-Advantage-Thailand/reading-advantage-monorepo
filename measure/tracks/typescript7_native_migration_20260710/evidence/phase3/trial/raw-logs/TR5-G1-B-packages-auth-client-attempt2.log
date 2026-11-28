@@ -1,0 +1,27 @@
+WS=packages/auth-client
+SIDE=B
+ATTEMPT=2
+TRIAL_HEAD=62b3654b18503cc47c0544647e340fed38dc1869
+TSC_VERSION=Version 7.0.2
+TYPESCRIPT_PACKAGE=7.0.2
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=1.90
+MEMAVAIL_MB_START=16819
+SWAPFREE_KIB_START=2458092
+$ pnpm --filter @reading-advantage/auth-client run check-types
+$ tsc --noEmit
+SEGMENT=1
+SEGMENT_COMMAND=pnpm --filter @reading-advantage/auth-client exec tsc --noEmit
+SEG_EXIT=0
+SEGMENT_DIAGNOSTICS=0
+SCRIPT_EXIT=0
+DIAGNOSTICS=0
+WARNINGS=0
+PEAK_RSS_KIB=181776
+ELAPSED_MS=2540
+LOAD1_END=1.90
+SWAP_GROWTH_KIB=4
+VALID=1
+TSCONFIG_CHANGED=0
+TSCONFIG_CHANGED_PATHS=apps/sales-advantage/tsconfig.json,apps/science-advantage/tsconfig.json,packages/advantage-play-kit-3d/tsconfig.json,packages/auth-client/tsconfig.json,packages/auth/tsconfig.json,packages/codecamp-knowledge/tsconfig.json,packages/db/tsconfig.json,packages/game-cartridges/tsconfig.json,packages/game-contracts/tsconfig.json,packages/integrations/github/tsconfig.json,packages/mastery-runtime-compat/tsconfig.json,packages/types/tsconfig.json,packages/webhooks/tsconfig.json
