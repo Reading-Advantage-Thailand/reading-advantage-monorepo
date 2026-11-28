@@ -520,8 +520,14 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - Late finding A-F4: tech-debt (light gate logs lack producing commands).
 - Late finding A-F7: tech-debt (`capture-tr5.py` hard-codes G1 gate ids).
 - Late finding A-N2: tech-debt (`rerun_a` rows skip the `.time` file check).
+- Late finding A-N5: tech-debt (G2 group records `attempts: 1` but logs run B attempts 1-4 and A attempts 3-5).
+- Late finding A-N6: tech-debt (late SEG_EXIT values come from the row; TS_MODULE path outside .ts59 passes).
+- Late finding A-N7: tech-debt (G2 decision_file cites missing pm-decisions file; cross-group types lack evidence logs).
 - Late finding B-F1: tech-debt (`node` types leak into client production files).
 - Late finding B-F2: tech-debt (`Buffer` in `packages/types` sales contract).
+- Late finding B-F3: tech-debt (vinext binds 0.0.0.0; pass `--hostname 127.0.0.1`).
+- Late finding B-F4: tech-debt (process-stop record is self-reported only).
+- Late finding B-F5: tech-debt (vinext-regenerated tracked next-env.d.ts files differ from committed).
 - Late finding B-F6: tech-debt (routing not durable; tech-debt rows missing).
 - No install, manifest edit, lockfile edit, push, or deploy ran. Earlier blocked attempts remain in history.
 - TR5 stays `[~]`. G1 is ready for review R3. G2 remains next.
@@ -557,6 +563,26 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - Five 5c test reruns ran. Four match the TR3 pairs exactly. The boot pair is the routed G3 item.
 - GREEN_TEST_COMMAND: `Ran 66 tests`, `OK`. Earlier TR1 to TR4 plus G1 classes: `Ran 117 tests`, `OK`. Vinext module: `Ran 29 tests`, `OK (skipped=21)`.
 - `TR5` stays `[~]`. G2 is ready for review R6; G3 remains next.
+
+#### TR5 G2 remediation Red evidence (Mid Red, 2026-11-29, round R7)
+
+- Role: Measure Mid Red. Model: muse-spark-1.3-contributor. Round R7 (G2 remediation 1 for reviews A/B on `9273170df`).
+- phase_base_sha: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (resolves; never recomputed). role_base_sha: `9273170dfa55fa51d4df0ed28f124a3bcd21a5f8` (resolves; the pre-role HEAD with the prior round's uncommitted edits kept). P3_TR5_BASE: `28742976da03bd8c677087996fe7bab828b3f2b1` (resolves).
+- New rules in `measure/tests/test_typescript7_native_migration_phase3_trial.py` (no earlier assertion weakened):
+  - A-F1: `test_vinext_builds_before_and_after` reads `HTTP_ROOT=200`, `HTTP_CAMPAIGNS=401`, and `HTTP_STATUS=200` through `_labeled_line_value`; a log with bare `200 401` digits but no labels fails (helper guard).
+  - A-N1: an `other`-bucket triple passes as JA-1 only when its file imports `typescript` (`_g2_file_imports_typescript`); a `TS2307` alias failure under JA-1 fails (helper guard); the three known consumer files are asserted to import `typescript`.
+  - A-N3: build, probe, and test gate logs (`TR5-G2-build-`, `-B-`, `-A-`, `-probe-`, `-T-`) must carry `TRIAL_HEAD=<G2 trial commit>`, `DIRTY=0`, and `PROBE=0`; pre-build baselines name the base commit by design and are skipped.
+  - B-F2/A-N4: each side-A log must carry `CONTROL_CONFIG=committed` (the committed tsconfig program, no injected `baseUrl` or `typescript` mapping); checked in `test_rerun_logs_content_recomputed` and `test_dual_green_recorded`.
+  - The positive control covers all four rules (HTTP and DIRTY/PROBE labeled reads, the other-bucket pass in a consumer file, the alias fail, the `CONTROL_CONFIG` pass/fail).
+- Red command: `PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 437840ccef267bae442fcdf2b47c0d92382db939 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG2Tests`.
+- Red result: exit non-zero, `Ran 67 tests`, `FAILED (failures=3)`, with no `errors=` part. Full log: `measure/runs/typescript7_native_migration_20260710/mid-red-9273170.log`.
+- Failing tests (all on the new rules, all on current evidence): `test_rerun_logs_content_recomputed` (B-F2: no side-A log carries `CONTROL_CONFIG=committed`), `test_dual_green_recorded` (same B-F2 line), `test_gate_entries_valid` (A-N3: `DIRTY=0`/`PROBE=0` missing).
+- Current logs per rule: all six side-A attempt-5 logs lack `CONTROL_CONFIG=committed` (B-F2 fails on each). `TRIAL_HEAD=22f80cb65` is present on all build, probe, and T gate logs (that label passes). `DIRTY=0`/`PROBE=0` are missing on `TR5-G2-build-marketing`, `TR5-G2-build-fixture`, `TR5-G2-probe-fixture`, and all five `TR5-G2-T-*` logs (A-N3 fails on each). `HTTP_ROOT=200`/`HTTP_CAMPAIGNS=401` hold on the after-build marketing log and `HTTP_STATUS=200` on the fixture probe (A-F1 passes on current evidence; it guards regressions). No `other` triple sits in the record (A-N1 passes on current evidence; both directions are guarded synthetically).
+- Earlier classes (Helper, Scope, Worktree, Typecheck, TestRunParser, TestRun, Regression, FixG1) stay exit 0 (`Ran 118 tests`, `OK`). The vinext module stays exit 0 (`Ran 29 tests`, `OK (skipped=21)`).
+- Tech-debt lines: the nine per-finding lines (A-N2, A-N5, A-N6, A-N7, B-F1, B-F3, B-F4, B-F5, B-F6) are present above in the exact `- Late finding <id>: tech-debt (...)` form; this round adds none.
+- `measure/tech-debt.md` stays untouched in this round (over its cap).
+- No install, build, type check, or heavy job ran. No production code, manifest, or lockfile changed. No push and no deploy ran.
+- TR5 stays `[~]`. Green owns the `CONTROL_CONFIG=committed` driver line with rerun A logs, the `DIRTY=0`/`PROBE=0` labels on the build, probe, and T gate logs, and review R8.
 
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 

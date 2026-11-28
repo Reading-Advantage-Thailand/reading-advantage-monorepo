@@ -1857,6 +1857,109 @@ class P3TrialHelperTests(unittest.TestCase):
             }
         ]
         self.assertTrue(_g2_routed_pair_ok(self, "apps/marketing", boot_pair, routed))
+        self.assertTrue(_g2_control_config_ok("CONTROL_CONFIG=committed\n"))
+        self.assertFalse(_g2_control_config_ok("TSC_VERSION=Version 5.9.3\n"))
+        alias_code = "TS2307"
+        alias_message = "Cannot find module '@/lib/server/x' or its type declarations."
+        alias_triple = ("apps/other/app/x.ts", 1, alias_code)
+        alias_late = [
+            {
+                "workspace": "apps/other",
+                "group": "G2",
+                "status": "pm-decision",
+                "class": "pm-decision",
+                "bucket": "other",
+                "decision_ref": "JA-1",
+                "triples": [list(alias_triple)],
+            }
+        ]
+        alias_case = unittest.TestCase()
+        alias_holder: list[str] = []
+        alias_orig = alias_case.fail
+        alias_case.fail = alias_holder.append  # type: ignore[method-assign]
+        try:
+            alias_ok = _g2_entry_late_ok(
+                alias_case,
+                {"workspace": "apps/other", "group": "G2", "cross_group": ""},
+                alias_triple,
+                alias_message,
+                alias_late,
+            )
+        finally:
+            alias_case.fail = alias_orig  # type: ignore[method-assign]
+        self.assertFalse(alias_ok)
+        self.assertTrue(alias_holder)
+        self.assertIn("consumer files", alias_holder[0])
+        other_triple = (
+            "lib/server/company-identity-route-bindings.test.ts",
+            7,
+            "TS9999",
+        )
+        other_message = "Some odd diagnostic text."
+        other_late = [
+            {
+                "workspace": "apps/accounts",
+                "group": "G2",
+                "status": "pm-decision",
+                "class": "pm-decision",
+                "bucket": "other",
+                "decision_ref": "JA-1",
+                "triples": [list(other_triple)],
+            }
+        ]
+        self.assertTrue(
+            _g2_entry_late_ok(
+                self,
+                {"workspace": "apps/accounts", "group": "G2", "cross_group": ""},
+                other_triple,
+                other_message,
+                other_late,
+            )
+        )
+        gate_log_without_labels = (
+            "TRIAL_HEAD=abc\nbuilt 200 modules in 401 ms\n"
+            "SCRIPT_EXIT=0\nDIAGNOSTICS=0\n"
+        )
+        self.assertEqual(_labeled_line_value(gate_log_without_labels, "HTTP_ROOT="), None)
+        self.assertNotEqual(_labeled_line_value(gate_log_without_labels, "HTTP_ROOT="), "200")
+        verify_log = (
+            "TRIAL_HEAD=abc\nBUILD_AFTER=0\nHTTP_ROOT=200\nHTTP_CAMPAIGNS=401\n"
+        )
+        self.assertEqual(_labeled_line_value(verify_log, "HTTP_ROOT="), "200")
+        self.assertEqual(_labeled_line_value(verify_log, "HTTP_CAMPAIGNS="), "401")
+        self.assertEqual(
+            _labeled_line_value("TRIAL_HEAD=abc\nHTTP_STATUS=200\n", "HTTP_STATUS="),
+            "200",
+        )
+        gated = (
+            "TRIAL_HEAD=abc\nDIRTY=0\nPROBE=0\nSCRIPT_EXIT=0\nDIAGNOSTICS=0\n"
+        )
+        self.assertEqual(_labeled_line_value(gated, "DIRTY="), "0")
+        self.assertEqual(_labeled_line_value(gated, "PROBE="), "0")
+        self.assertNotEqual(_labeled_line_value(gated, "DIRTY="), "1")
+
+    def test_g2_consumer_files_import_typescript(self) -> None:
+        """Each known consumer file exists and imports typescript."""
+        for workspace, rel in (
+            (
+                "apps/accounts",
+                "lib/server/company-identity-route-bindings.test.ts",
+            ),
+            (
+                "apps/marketing",
+                "app/__tests__/helpers/route-handler-inventory.ts",
+            ),
+            (
+                "apps/marketing",
+                "app/__tests__/helpers/phase-7-i18n-contract.ts",
+            ),
+        ):
+            self.assertTrue(
+                _g2_file_imports_typescript(workspace, rel), rel
+            )
+        self.assertFalse(
+            _g2_file_imports_typescript("apps/other", "app/x.ts")
+        )
 
     def test_g2_full_record_negative_variants(self) -> None:
         """One broken rule per variant fails the G2 late gate."""
@@ -4776,9 +4879,59 @@ G2_COMMIT_MARK = "chore(trial): fix G2 baseurl-removed"
 PATCH_G2_REL = "evidence/phase3/trial/patches/G2.patch"
 G2_GROUP_ROWS = 6
 G2_VINEXT_WORKSPACES = ("apps/marketing", "apps/activity-vinext-fixture")
-G2_LATE_BUCKETS = ("js-api", "follow-on", "other")
+G2_LATE_BUCKETS = ("js-api", "follow-on")
 G2_LATE_DECISION_REFS = ("JA-1", "pm-decisions/js-api-consumer.md")
 G2_TEST_TYPES_FOLLOW_UP_REF = "G1-FU-marketing-test-types"
+G2_JS_API_CONSUMER_FILES = (
+    "apps/accounts/lib/server/company-identity-route-bindings.test.ts",
+    "lib/server/company-identity-route-bindings.test.ts",
+    "apps/marketing/app/__tests__/helpers/route-handler-inventory.ts",
+    "app/__tests__/helpers/route-handler-inventory.ts",
+    "apps/marketing/app/__tests__/helpers/phase-7-i18n-contract.ts",
+    "app/__tests__/helpers/phase-7-i18n-contract.ts",
+)
+# An `import`, `from`-import, dynamic `import()`, or `require()` of the
+# `typescript` package, read outside `//` line comments. Review-a evidence
+# shows the JA-1 late triples sit in files that import `typescript`.
+G2_TYPESCRIPT_IMPORT_RE = re.compile(
+    r"(?:import\s+[^;\n]*?['\"]typescript['\"]"
+    r"|import\s*\(\s*['\"]typescript['\"]\s*\)"
+    r"|require\s*\(\s*['\"]typescript['\"]\s*\)"
+    r"|from\s+['\"]typescript['\"])"
+)
+
+
+def _g2_file_imports_typescript(workspace: str, triple_path: str) -> bool:
+    """Decide whether a triple file imports the TypeScript JS API.
+
+    Decision JA-1 covers only the TypeScript-API consumer files, so an
+    `other`-bucket triple passes as a JA-1 late regression only when its
+    file imports `typescript`. The check reads the file from this
+    checkout and matches an import, from-import, dynamic import, or
+    require of the `typescript` package outside `//` line comments.
+
+    Args:
+        workspace: The workspace that owns the triple.
+        triple_path: The triple file path, workspace-relative or rooted.
+
+    Returns:
+        True when the file exists and imports `typescript`.
+    """
+    if triple_path.startswith(workspace + "/"):
+        candidates = [REPO_ROOT / triple_path]
+    else:
+        candidates = [REPO_ROOT / workspace / triple_path, REPO_ROOT / triple_path]
+    for path in candidates:
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (FileNotFoundError, NotADirectoryError, UnicodeDecodeError, OSError):
+            continue
+        for line in text.splitlines():
+            code = line.split("//", 1)[0]
+            if G2_TYPESCRIPT_IMPORT_RE.search(code) is not None:
+                return True
+        return False
+    return False
 G2_ROUTED_G3_REASON = "relative paths after baseUrl removal"
 G2_ROUTED_G3_CHANGE = (
     "update the test-file assertion to the relative paths value "
@@ -4938,7 +5091,17 @@ def _g2_entry_bucket_ok(
         True when the triple passes the bucket rule.
     """
     bucket = diag_bucket(str(triple[2]), message)
-    if bucket not in G2_LATE_BUCKETS:
+    if bucket == "other":
+        if not _g2_file_imports_typescript(
+            workspace, str(triple[0]) if len(triple) > 0 else ""
+        ):
+            test.fail(
+                f"TR5 G2 other-bucket triple for {workspace} is outside "
+                "the TypeScript-API consumer files (its file imports no typescript)"
+            )
+            return False
+        return True
+    if bucket not in G2_LATE_BUCKETS and bucket != "vitest-globals":
         test.fail(
             f"TR5 G2 late triple for {workspace} buckets "
             f"as {bucket}, not a late bucket"
@@ -4970,6 +5133,28 @@ def _g2_compiler_proof(log_text: str) -> str | None:
     return None
 
 
+G2_CONTROL_CONFIG_LABEL = "CONTROL_CONFIG=committed"
+
+
+def _g2_control_config_ok(log_text: str) -> bool:
+    """Decide whether a side-A log checks the committed tsconfig program.
+
+    The driver must print `CONTROL_CONFIG=committed`, which means it
+    checked the committed tsconfig files without injected `baseUrl` or
+    `typescript` path mappings. A log without the line uses an
+    adjusted program, not the committed one.
+
+    Args:
+        log_text: The rerun log text.
+
+    Returns:
+        True when the committed-config line is present.
+    """
+    return any(
+        line.strip() == G2_CONTROL_CONFIG_LABEL for line in log_text.splitlines()
+    )
+
+
 def _g2_entry_late_ok(
     test: unittest.TestCase,
     entry: dict[str, Any],
@@ -4983,9 +5168,11 @@ def _g2_entry_late_ok(
     bucket: a `vitest-globals` triple passes only when the entry
     carries `cross_group: types-default` and a `late_regressions` row
     for the workspace cites `G2_TEST_TYPES_FOLLOW_UP_REF` (never JA-1
-    alone). A `node` or `baseurl` triple never passes. A `js-api`,
-    `follow-on`, or `other` triple passes only when it sits in a
-    recorded late row that cites JA-1 (or the G4 decision file).
+    alone). A `node` or `baseurl` triple never passes. A `js-api` or
+    `follow-on` triple passes only when it sits in a recorded late row
+    that cites JA-1 (or the G4 decision file). An `other` triple passes
+    only when its file imports `typescript` and it sits in a recorded
+    late row that cites JA-1; a `TS2307` alias failure under JA-1 fails.
 
     Args:
         test: The calling test case.
@@ -4999,6 +5186,15 @@ def _g2_entry_late_ok(
     """
     workspace = str(entry.get("workspace", "?"))
     bucket = diag_bucket(str(triple[2]), message)
+    triple_path = str(triple[0]) if len(triple) > 0 else ""
+    if bucket == "other" and not _g2_file_imports_typescript(
+        workspace, triple_path
+    ):
+        test.fail(
+            f"TR5 G2 other-bucket triple for {workspace} is outside "
+            "the TypeScript-API consumer files (its file imports no typescript)"
+        )
+        return False
     if bucket in ("node", "baseurl"):
         test.fail(
             f"TR5 G2 late triple for {workspace} buckets "
@@ -5101,8 +5297,9 @@ def _g2_rerun_problems_recomputed(
     Every late triple is checked through the single gate
     `_g2_entry_late_ok`: `vitest-globals` passes only with
     `cross_group: types-default` and a `G2_TEST_TYPES_FOLLOW_UP_REF`
-    row; `node` and `baseurl` never pass; `js-api`, `follow-on`, and
-    `other` need a recorded late row with a JA-1 reference. A row with
+    row; `node` and `baseurl` never pass; `js-api` and `follow-on`
+    need a recorded late row with a JA-1 reference, and `other` needs
+    the same row plus a `typescript` import in its file. A row with
     no late triple keeps the clean rule: exit 0, empty diagnostics,
     and zero segment exits. `entry` is the `fixes.json` entry for the
     late gate; without it no late triple can pass.
@@ -6641,6 +6838,12 @@ class P3TrialFixG2Tests(unittest.TestCase):
                             "compiler-proof line (TS_MODULE=<path> VERSION=5.9.3)"
                         )
                         return
+                    if not _g2_control_config_ok(log_text):
+                        self.fail(
+                            f"TR5 G2 {side} log for {workspace} holds no "
+                            "committed-config line (CONTROL_CONFIG=committed)"
+                        )
+                        return
                 late_mine = _g2_late_triples(self, entry, late)
                 if problems and late_mine and side == "rerun_b":
                     problems = _g2_rerun_problems_recomputed(
@@ -6707,6 +6910,12 @@ class P3TrialFixG2Tests(unittest.TestCase):
                         "compiler-proof line (TS_MODULE=<path> VERSION=5.9.3)"
                     )
                     return
+                if not _g2_control_config_ok(log_text):
+                    self.fail(
+                        f"TR5 G2 A log for {workspace} holds no "
+                        "committed-config line (CONTROL_CONFIG=committed)"
+                    )
+                    return
                 problems = check_rerun_log_content(
                     log_text, rerun_a, trial_commit, "5.9.3"
                 )
@@ -6763,6 +6972,15 @@ class P3TrialFixG2Tests(unittest.TestCase):
         ):
             self.fail("TR5 fixes.json load_policy differs from the PM ceiling and cap")
             return
+        groups = _as_list(self, record.get("groups"), "fixes.json groups")
+        group = [g for g in groups if isinstance(g, dict) and g.get("id") == "G2"]
+        if len(group) != 1:
+            self.fail("TR5 fixes.json holds no single G2 group")
+            return
+        trial_commit = group[0].get("trial_commit")
+        if not isinstance(trial_commit, str) or not trial_commit:
+            self.fail("TR5 G2 group names no trial commit")
+            return
         gates = [
             g
             for g in _as_list(self, record.get("gates"), "fixes.json gates")
@@ -6799,6 +7017,31 @@ class P3TrialFixG2Tests(unittest.TestCase):
                     return
                 if not re.search(r"^HEAVY_PRIORITY=p2\s*$", log_text, re.M):
                     self.fail(f"TR5 gate {gate.get('id')} log misses the p2 mark")
+                    return
+            gate_id = str(gate.get("id", "?"))
+            if gate_id in ("TR5-G2-patch", "TR5-G2-commit"):
+                continue
+            if gate_id.startswith("TR5-G2-pre-build-"):
+                # Before-edit baselines run at the base commit by design;
+                # they must not name the G2 trial commit.
+                continue
+            if gate_id.startswith(
+                (
+                    "TR5-G2-build-",
+                    "TR5-G2-B-",
+                    "TR5-G2-A-",
+                    "TR5-G2-probe-",
+                    "TR5-G2-T-",
+                )
+            ):
+                if _labeled_line_value(log_text, "TRIAL_HEAD=") != trial_commit:
+                    self.fail(f"TR5 gate {gate_id} log names no G2 trial commit")
+                    return
+                if _labeled_line_value(log_text, "DIRTY=") != "0":
+                    self.fail(f"TR5 gate {gate_id} log misses DIRTY=0")
+                    return
+                if _labeled_line_value(log_text, "PROBE=") != "0":
+                    self.fail(f"TR5 gate {gate_id} log misses PROBE=0")
                     return
             if gate.get("exit") != 0:
                 self.fail(f"TR5 gate {gate.get('id')} exit is not 0")
@@ -7149,8 +7392,14 @@ class P3TrialFixG2Tests(unittest.TestCase):
             return
         assert isinstance(marketing[0], dict)
         marketing_log = _read_text(REPO_ROOT / str(marketing[0].get("log")))
-        if marketing_log is None or "200" not in marketing_log or "401" not in marketing_log:
-            self.fail("TR5 G2 marketing build log misses the 200 and 401 verify result")
+        if marketing_log is None:
+            self.fail("TR5 G2 marketing build log is missing")
+            return
+        if _labeled_line_value(marketing_log, "HTTP_ROOT=") != "200":
+            self.fail("TR5 G2 marketing build log misses HTTP_ROOT=200")
+            return
+        if _labeled_line_value(marketing_log, "HTTP_CAMPAIGNS=") != "401":
+            self.fail("TR5 G2 marketing build log misses HTTP_CAMPAIGNS=401")
             return
         probe = by_id.get("TR5-G2-probe-fixture")
         if not isinstance(probe, dict):

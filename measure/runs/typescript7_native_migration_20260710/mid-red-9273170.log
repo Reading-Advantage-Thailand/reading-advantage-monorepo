@@ -1,0 +1,56 @@
+Mid Red remediation-1 log: TR5 round R7 (group G2 baseurl-removed, reviews A/B on 9273170df).
+Role: Measure Mid Red. Model: muse-spark-1.3-contributor.
+Track: typescript7_native_migration_20260710. Phase: Phase 3: TypeScript 7 trial (PM step 1), task TR5.
+Date: 2026-11-29. Worktree branch: ts7/phase3. Repo root: /home/daniebo/Desktop/rama-worktrees/ts7-phase3.
+Prior round: a Red session for this round ended on a provider error with uncommitted edits to the test module and plan.md. This session read `git diff` first, kept the correct parts (labeled HTTP reads, CONTROL_CONFIG helper and its two A-log checks, gate TRIAL_HEAD/DIRTY/PROBE checks, consumer-file allowlist, positive-control additions, six new tech-debt lines), and finished the rest.
+
+Bases (immutable, supplied by the orchestrator):
+- phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e (resolves; never recomputed).
+- role_base_sha: 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 (pre-role HEAD on ts7/phase3).
+- P3_TR5_BASE: 28742976da03bd8c677087996fe7bab828b3f2b1 (resolves).
+
+Finished work (this role only):
+- A-N1 is now a file-content rule: `_g2_file_imports_typescript` reads the triple file and requires an import/from-import/dynamic-import/require of `typescript` outside `//` comments. Both `_g2_entry_late_ok` and `_g2_entry_bucket_ok` use it. The G2_JS_API_CONSUMER_FILES list documents the three known files, and `test_g2_consumer_files_import_typescript` proves each imports `typescript` (a nonexistent file fails).
+- A-N3 gate block rewritten without duplication: `TR5-G2-build-`, `-B-`, `-A-`, `-probe-`, `-T-` logs must carry `TRIAL_HEAD=<G2 trial commit>`, `DIRTY=0`, `PROBE=0`. Pre-build baselines (base commit by design), patch, and commit gates are skipped.
+- Positive control extended with all four rules: HTTP_ROOT/HTTP_CAMPAIGNS/HTTP_STATUS labeled passes plus the no-label mutation guard, the other-bucket pass in a consumer file, the TS2307 alias fail, CONTROL_CONFIG pass/fail, and DIRTY/PROBE reads.
+- plan.md: verified the nine per-finding tech-debt lines (A-N2, A-N5, A-N6, A-N7, B-F1, B-F3, B-F4, B-F5, B-F6); added the R7 Red evidence block. No other plan change.
+
+Dirty-tree check: `git status --short` shows only the test module and plan.md. No tracked Green commit was changed. No production source, manifest, or lockfile changed. No install, build, type check, or heavy job ran.
+
+RED_TEST_COMMAND (expanded, as run):
+PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 437840ccef267bae442fcdf2b47c0d92382db939 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG2Tests
+
+Red result: exit non-zero. Ran 67 tests. FAILED (failures=3). The run has no errors part. All three failures are on the new rules and cite current evidence, never an import or syntax error.
+
+Failing tests (all in P3TrialFixG2Tests):
+- test_rerun_logs_content_recomputed: TR5 G2 rerun_a log for apps/accounts holds no committed-config line (CONTROL_CONFIG=committed).
+- test_dual_green_recorded: TR5 G2 A log holds no committed-config line (CONTROL_CONFIG=committed).
+- test_gate_entries_valid: TR5 gate TR5-G2-build-marketing log misses DIRTY=0.
+
+Current logs per rule:
+- B-F2: all six side-A attempt-5 logs (accounts, activity-vinext-fixture, marketing, workbooks, sales-knowledge, worker) lack CONTROL_CONFIG=committed.
+- A-N3: TRIAL_HEAD=22f80cb65... holds on every build, probe, and T gate log. DIRTY=0 and PROBE=0 hold on the twelve B/A rerun logs but are missing on TR5-G2-build-marketing, TR5-G2-build-fixture, TR5-G2-probe-fixture, and all five TR5-G2-T-* logs.
+- A-F1: passes on current evidence (after-build marketing log: HTTP_ROOT=200, HTTP_CAMPAIGNS=401; probe-fixture: HTTP_STATUS=200). It guards regressions.
+- A-N1: passes on current evidence (the record holds no `other` triple). Both directions are guarded synthetically (consumer-file pass, alias fail).
+
+Earlier gates stay exit 0 with the full seven-commit Green list:
+- TR1-TR4 plus G1 (Helper, Scope, Worktree, Typecheck, TestRunParser, TestRun, Regression, FixG1): Ran 118 tests, OK.
+- Vinext module test_typescript7_native_migration_phase3_vinext: Ran 29 tests, OK (skipped=21).
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 Fix the regression list found by the trial
+round: R7 group G2 baseurl-removed remediation 1 (reviews A/B on 9273170df)
+baseline_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8
+tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
+resulting_head: the role commit on ts7/phase3 that ships this log (pre-commit HEAD 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8)
+new_tests: _g2_file_imports_typescript with import/require matching; A-N1 file-content rule in _g2_entry_late_ok and _g2_entry_bucket_ok; test_g2_consumer_files_import_typescript; A-N3 build/probe/test label block in test_gate_entries_valid (pre-builds skipped); four-rule positive-control additions (HTTP labeled passes, other-bucket pass, CONTROL_CONFIG, DIRTY/PROBE reads)
+red_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 437840ccef267bae442fcdf2b47c0d92382db939 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG2Tests
+red_result: exit non-zero, Ran 67 tests, FAILED (failures=3), no errors part; every failure cites a new rule on current evidence
+earlier_classes: TR1-TR4 plus G1 exit 0 (118 tests); vinext exit 0 (29 tests, 21 skipped)
+remaining_failures: test_rerun_logs_content_recomputed (B-F2 CONTROL_CONFIG on six side-A logs); test_dual_green_recorded (same); test_gate_entries_valid (A-N3 DIRTY/PROBE on build-marketing, build-fixture, probe-fixture, five T logs)
+handoff: Green R8 owns the CONTROL_CONFIG=committed driver line with six rerun A logs, the DIRTY=0 and PROBE=0 labels on the two after-build, one probe-fixture, and five T gate logs (driver plus reruns), and review R8; G3 Red still must require the routed phase-1-boot test-file edit
+END_MEASURE_AGENT_RESULT
