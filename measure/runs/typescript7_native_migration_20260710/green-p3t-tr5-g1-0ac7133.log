@@ -42,12 +42,13 @@ phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
 tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
 role_base_sha: 0ac71336939d40820ac2f552bbb6541893e9a244
 status: blocked
-resulting_head: 0ac71336939d40820ac2f552bbb6541893e9a244
+resulting_head: reported in the final handoff
 trial_commit: none
 records_commit: 847acb8258df6f93f9c73b2fdce2f748dfaf26a7
 plan_commit: see the TR5 G1 Green evidence block in plan.md
 targeted_red_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="<five earlier Green SHAs>" python3 -m unittest -v <Helper Scope FixG1 classes>
 targeted_red_result: exit 1; Ran 48 tests; FAILED (failures=17); no errors part
+scope_validation: exit 0; Ran 30 tests; OK
 new_files: measure/runs/typescript7_native_migration_20260710/green-p3t-tr5-g1-0ac7133.log
 trial_changes: none
 heavy_gates: none
