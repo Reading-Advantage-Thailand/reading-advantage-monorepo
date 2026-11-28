@@ -13,6 +13,9 @@ const config: Config = {
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
   testEnvironment: "jsdom",
   testPathIgnorePatterns: ["<rootDir>/tests/e2e/"],
+  // The standalone build copies another app's manual next/server mock under
+  // .next. Keep that build output out of the haste map so Jest loads the real module.
+  modulePathIgnorePatterns: ["<rootDir>/.next/"],
   transformIgnorePatterns: ["/node_modules/(?!next-intl|use-intl)/"],
   moduleNameMapper: {
     "^@reading-advantage/advantage-play-kit$": "<rootDir>/../../packages/advantage-play-kit/src/index.ts",
