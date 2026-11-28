@@ -121,8 +121,8 @@ def main() -> int:
     entries: list[dict[str, Any]] = []
     for workspace in WORKSPACES:
         key = slug(workspace)
-        rerun_b = read_json(RAW / f"TR5-G2-B-{key}-attempt1.row.json")
-        rerun_a = read_json(RAW / f"TR5-G2-A-{key}-attempt1.row.json")
+        rerun_b = read_json(RAW / f"TR5-G2-B-{key}-attempt2.row.json")
+        rerun_a = read_json(RAW / f"TR5-G2-A-{key}-attempt2.row.json")
         after_set = {tuple(t) for t in rerun_b["diagnostics"]}
         before_set = {tuple(t) for t in before[workspace].get("diagnostics", [])}
         unmasked = [list(t) for t in sorted(after_set - before_set)]
@@ -174,7 +174,9 @@ def main() -> int:
                 else "",
                 "decision_file": "pm-decisions/js-api-consumer.md" if unmasked else "",
                 "depends_on": [],
-                "cross_group": "",
+                "cross_group": "types-default"
+                if workspace in ("apps/marketing", "packages/sales-knowledge")
+                else "",
             }
         )
     fixes["entries"] = [e for e in fixes["entries"] if e.get("group") != "G2"] + entries
@@ -202,7 +204,7 @@ def main() -> int:
         command = (RAW / f"{gate_id}.hcmd").read_text(encoding="utf-8").strip()
         log_name = f"{gate_id}.log"
         if gate_id.startswith("TR5-G2-B-") or gate_id.startswith("TR5-G2-A-"):
-            log_name = f"{gate_id}-attempt1.log"
+            log_name = f"{gate_id}-attempt2.log"
         gates.append(gate(gate_id, rel(RAW / log_name), True, command, start, elapsed))
     fixes["gates"] = [g for g in fixes["gates"] if not str(g.get("id", "")).startswith("TR5-G2-")] + gates
 
