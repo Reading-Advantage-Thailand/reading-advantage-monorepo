@@ -7,7 +7,7 @@ import {
 } from "@reading-advantage/auth";
 import { getReadToSelectAudioCompletionCounts } from "@reading-advantage/game-contracts";
 import type { TenantDB } from "../db-contract.js";
-import { gameCompletions, users, xpLogs } from "@reading-advantage/db/schema";
+import { gameCompletions, userActivity, users, xpLogs } from "@reading-advantage/db/schema";
 import { gameCompletionInputSchema } from "./schema.js";
 import { calculateGameXP } from "./xp.js";
 import { grantCompletionCosmetics } from "../rpg/mutations.js";
@@ -135,6 +135,31 @@ export async function recordGameCompletion({
 
   if (existing.length > 0) {
     return { xpEarned: 0, activityId, duplicate: true, status: 200 };
+  }
+
+  // A legacy zero-XP completion writes its user_activity row but no ledger
+  // row. When the same game key arrives here with zero XP and no
+  // gameCompletions row, that legacy row marks a retry, so report a
+  // duplicate without writing anything. Paid attempts keep the existing
+  // ledger-owned duplicate path below, so no paid behavior changes.
+  if (xpEarned === 0) {
+    const raw = db.unscoped(
+      "userActivity is REFERENTIAL; the legacy game route owns completion rows on the shared game key",
+    );
+    const [legacyCompletion] = await raw
+      .select({ id: userActivity.id })
+      .from(userActivity)
+      .where(
+        and(
+          eq(userActivity.userId, user.id),
+          eq(userActivity.targetId, activityId),
+          eq(userActivity.completed, true),
+        ),
+      )
+      .limit(1);
+    if (legacyCompletion) {
+      return { xpEarned: 0, activityId, duplicate: true, status: 200 };
+    }
   }
 
   // Dual-write in a single transaction. Either both rows commit, or neither

@@ -49,12 +49,12 @@ function questionCtx(questionId: string) {
   } as never;
 }
 
-async function ledgerSum(): Promise<number> {
+async function ledgerCount(): Promise<number> {
   const rows = await liveDb()
     .select()
     .from(xpLogs)
     .where(eq(xpLogs.userId, USER_ID));
-  return rows.reduce((total, row) => total + (row.xpEarned ?? 0), 0);
+  return rows.length;
 }
 
 async function storedUserXp(): Promise<number> {
@@ -90,7 +90,7 @@ liveDescribe("G4 Start-then-answer order keeps the answer award", () => {
     )) as unknown as Response;
     expect(start.status).toBe(200);
     expect(await start.json()).toMatchObject({ xpEarned: 0 });
-    expect(await ledgerSum()).toBe(0);
+    expect(await ledgerCount()).toBe(0);
 
     const answer = (await answerSAQuestion(
       liveReq(USER_ID, url, { answer: "Because.", timeRecorded: 5000 }),
@@ -99,7 +99,7 @@ liveDescribe("G4 Start-then-answer order keeps the answer award", () => {
     expect(answer.status).toBe(200);
     expect(await answer.json()).toMatchObject({ duplicate: false, xpEarned: 3 });
     expect(await storedUserXp()).toBe(3);
-    expect(await ledgerSum()).toBe(3);
+    expect(await ledgerCount()).toBe(1);
 
     const retry = (await answerSAQuestion(
       liveReq(USER_ID, url, { answer: "Because.", timeRecorded: 5000 }),
@@ -108,7 +108,7 @@ liveDescribe("G4 Start-then-answer order keeps the answer award", () => {
     expect(retry.status).toBe(200);
     expect(await retry.json()).toMatchObject({ duplicate: true, xpEarned: 0 });
     expect(await storedUserXp()).toBe(3);
-    expect(await ledgerSum()).toBe(3);
+    expect(await ledgerCount()).toBe(1);
   });
 
   test("a started long answer still earns 5 XP with duplicate:false", async () => {
@@ -119,7 +119,7 @@ liveDescribe("G4 Start-then-answer order keeps the answer award", () => {
     )) as unknown as Response;
     expect(start.status).toBe(200);
     expect(await start.json()).toMatchObject({ xpEarned: 0 });
-    expect(await ledgerSum()).toBe(0);
+    expect(await ledgerCount()).toBe(0);
 
     const submitted = (await answerLAQuestion(
       liveReq(USER_ID, url, { answer: "A long answer.", timeRecorded: 9000 }),
@@ -134,7 +134,7 @@ liveDescribe("G4 Start-then-answer order keeps the answer award", () => {
     expect(rated.status).toBe(200);
     expect(await rated.json()).toMatchObject({ duplicate: false, xpEarned: 5 });
     expect(await storedUserXp()).toBe(5);
-    expect(await ledgerSum()).toBe(5);
+    expect(await ledgerCount()).toBe(1);
 
     const retry = (await getLAQuestionXP(
       liveReq(USER_ID, url, { rating: 4 }),
@@ -143,6 +143,6 @@ liveDescribe("G4 Start-then-answer order keeps the answer award", () => {
     expect(retry.status).toBe(200);
     expect(await retry.json()).toMatchObject({ duplicate: true, xpEarned: 0 });
     expect(await storedUserXp()).toBe(5);
-    expect(await ledgerSum()).toBe(5);
+    expect(await ledgerCount()).toBe(1);
   });
 });
