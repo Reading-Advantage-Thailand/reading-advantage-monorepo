@@ -128,22 +128,42 @@ def main() -> int:
         unmasked = [list(t) for t in sorted(after_set - before_set)]
         residual = [list(t) for t in sorted(after_set & before_set)]
         if unmasked:
-            late_entries.append(
-                {
-                    "workspace": workspace,
-                    "group": "G2",
-                    "kind": "types",
-                    "status": "pm-decision",
-                    "decision_ref": "JA-1",
-                    "decision_file": "pm-decisions/js-api-consumer.md",
-                    "reason": (
-                        "TypeScript 7.0.2 exports no JavaScript compiler API. "
-                        "Decision JA-1 defers these consumers to Phase 5."
-                    ),
-                    "evidence_log": rerun_b["log"],
-                    "triples": unmasked,
-                }
-            )
+            vitest_triples = [t for t in unmasked if t[2] == "TS2593"]
+            other_triples = [t for t in unmasked if t[2] != "TS2593"]
+            if other_triples:
+                late_entries.append(
+                    {
+                        "workspace": workspace,
+                        "group": "G2",
+                        "kind": "types",
+                        "status": "pm-decision",
+                        "decision_ref": "JA-1",
+                        "decision_file": "pm-decisions/js-api-consumer.md",
+                        "reason": (
+                            "TypeScript 7.0.2 exports no JavaScript compiler API. "
+                            "Decision JA-1 defers these consumers to Phase 5."
+                        ),
+                        "evidence_log": rerun_b["log"],
+                        "triples": other_triples,
+                    }
+                )
+            if vitest_triples:
+                late_entries.append(
+                    {
+                        "workspace": workspace,
+                        "group": "G2",
+                        "kind": "types",
+                        "status": "pm-decision",
+                        "bucket": "vitest-globals",
+                        "decision_ref": "G1-FU-marketing-test-types",
+                        "reason": (
+                            "A TS2593 beforeEach line is a G1 types-default "
+                            "follow-up, tracked as G1-FU-marketing-test-types."
+                        ),
+                        "evidence_log": rerun_b["log"],
+                        "triples": vitest_triples,
+                    }
+                )
         reg = reg_rows[workspace]
         evidence_log = reg["trial_ref"]
         log_text = (TRACK_DIR.parents[2] / evidence_log).read_text(encoding="utf-8")
