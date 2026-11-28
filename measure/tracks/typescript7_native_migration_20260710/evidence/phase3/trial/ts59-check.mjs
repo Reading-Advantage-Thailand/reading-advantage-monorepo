@@ -1,7 +1,8 @@
-// Type-check one tsconfig with the TypeScript 5.9.3 compiler in .ts59.
-// One process prints the compiler proof and runs the type-check.
+// Type-check one committed tsconfig with the TypeScript 5.9.3 compiler.
+// One process prints the compiler proof and runs the type-check. The committed
+// program is unchanged: no injected baseUrl and no injected paths mapping.
 
-import { createRequire } from "node:module";
+import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 
@@ -13,65 +14,63 @@ if (!configArg) {
   process.exit(64);
 }
 
-const requireFrom59 = createRequire(path.join(TS59, "package.json"));
-const modulePath = requireFrom59.resolve("typescript");
-const ts = requireFrom59("typescript");
-console.log(`TS_MODULE=${modulePath} VERSION=${ts.version}`);
-if (ts.version !== "5.9.3") {
-  console.error(`ts59-check.mjs: unexpected compiler ${ts.version}`);
-  process.exit(65);
-}
-
 const configPath = path.resolve(process.cwd(), configArg);
 const workspace = path.dirname(configPath);
-const configFile = ts.readConfigFile(configPath, ts.sys.readFile);
-if (configFile.error) {
-  console.error(ts.flattenDiagnosticMessageText(configFile.error.messageText, "\n"));
-  process.exit(2);
-}
-const parsed = ts.parseJsonConfigFileContent(
-  configFile.config,
-  ts.sys,
-  workspace,
-  undefined,
-  configPath,
-);
-if (parsed.errors.length) {
-  for (const d of parsed.errors) {
-    console.error(ts.flattenDiagnosticMessageText(d.messageText, "\n"));
-  }
-  process.exit(2);
+const localDir = path.join(workspace, "node_modules");
+const localLink = path.join(localDir, "typescript");
+const ts59Package = path.join(TS59, "node_modules", "typescript");
+const createdLink = !fs.existsSync(localLink);
+if (createdLink) {
+  fs.mkdirSync(localDir, { recursive: true });
+  fs.symlinkSync(ts59Package, localLink, "dir");
 }
 
-// The committed tsconfig program is used unchanged: no injected baseUrl and
-// no injected typescript path mapping. The only adjustment is process module
-// resolution for `import ts from "typescript"`, done through the compiler
-// host so the TypeScript 5.9.3 package supplies its own declarations.
-console.log("CONTROL_CONFIG=committed");
-const declaration = path.join(path.dirname(modulePath), "typescript.d.ts");
-const compilerHost = ts.createCompilerHost(parsed.options, true);
-const originalResolve = compilerHost.resolveModuleName;
-compilerHost.resolveModuleName = (moduleName, containingFile, options, resolutionHost) => {
-  if (moduleName === "typescript") {
-    return {
-      resolvedModule: {
-        resolvedFileName: declaration,
-        isExternalLibraryImport: true,
-      },
-    };
+let exitCode = 0;
+try {
+  const { createRequire } = await import("node:module");
+  const requireFrom59 = createRequire(path.join(TS59, "package.json"));
+  const modulePath = requireFrom59.resolve("typescript");
+  const ts = requireFrom59("typescript");
+  console.log(`TS_MODULE=${modulePath} VERSION=${ts.version}`);
+  if (ts.version !== "5.9.3") {
+    console.error(`ts59-check.mjs: unexpected compiler ${ts.version}`);
+    process.exit(65);
   }
-  return originalResolve(moduleName, containingFile, options, resolutionHost);
-};
+  console.log("CONTROL_CONFIG=committed");
 
-const program = ts.createProgram(parsed.fileNames, parsed.options, compilerHost);
-const diagnostics = ts.getPreEmitDiagnostics(program);
-const host = {
-  getCanonicalFileName: (name) => name,
-  getCurrentDirectory: () => workspace,
-  getNewLine: () => "\n",
-};
-if (diagnostics.length) {
-  console.log(ts.formatDiagnostics(diagnostics, host));
-  process.exit(1);
+  const configFile = ts.readConfigFile(configPath, ts.sys.readFile);
+  if (configFile.error) {
+    console.error(ts.flattenDiagnosticMessageText(configFile.error.messageText, "\n"));
+    process.exit(2);
+  }
+  const parsed = ts.parseJsonConfigFileContent(
+    configFile.config,
+    ts.sys,
+    workspace,
+    undefined,
+    configPath,
+  );
+  if (parsed.errors.length) {
+    for (const d of parsed.errors) {
+      console.error(ts.flattenDiagnosticMessageText(d.messageText, "\n"));
+    }
+    process.exit(2);
+  }
+
+  const program = ts.createProgram(parsed.fileNames, parsed.options);
+  const diagnostics = ts.getPreEmitDiagnostics(program);
+  const host = {
+    getCanonicalFileName: (name) => name,
+    getCurrentDirectory: () => workspace,
+    getNewLine: () => "\n",
+  };
+  if (diagnostics.length) {
+    console.log(ts.formatDiagnostics(diagnostics, host));
+    exitCode = 1;
+  }
+} finally {
+  if (createdLink) {
+    fs.rmSync(localLink, { force: true });
+  }
 }
-process.exit(0);
+process.exit(exitCode);
