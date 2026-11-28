@@ -1254,6 +1254,16 @@ class P3TrialHelperTests(unittest.TestCase):
         )
         self.assertEqual(js_api_members("const x = 1;\n"), [])
 
+    def test_g1_expected_paths_include_mixed_tsconfig(self) -> None:
+        """The G1 path set holds the mixed row tsconfig for its G1 half."""
+        paths = _g1_expected_fix_paths(self)
+        self.assertIn(f"{G1_MIXED_WORKSPACE}/tsconfig.json", paths)
+        self.assertEqual(len(paths), len(set(paths)))
+        for path in paths:
+            self.assertTrue(path.endswith(".json"))
+            self.assertNotIn("test-fixtures", path)
+            self.assertNotIn("package.json", path)
+
 
 class P3TrialScopeTests(unittest.TestCase):
     """Scope rule for Green commits on `ts7/phase3`."""
@@ -4094,7 +4104,9 @@ def _g1_expected_fix_paths(test: unittest.TestCase) -> list[str]:
         test: The calling test case.
 
     Returns:
-        The sorted tsconfig paths the G1 patch may touch.
+        The sorted tsconfig paths the G1 patch may touch: one per
+        types-default row, plus the mixed architecture tsconfig for its
+        G1 half (strategy Q23). The G4 half changes no file.
     """
     base_sha = _trial_base_from_typecheck(test)
     record = _load_typecheck_record(test, TYPECHECK_EVIDENCE_REL)
@@ -4121,6 +4133,13 @@ def _g1_expected_fix_paths(test: unittest.TestCase) -> list[str]:
                     test.fail(f"G1 segment config {extra} misses the base")
                     return []
                 expected.add(extra)
+    if _g1_mixed_node_triples(test):
+        mixed_path = f"{G1_MIXED_WORKSPACE}/tsconfig.json"
+        code, _ = _run_git(["cat-file", "-t", f"{base_sha}:{mixed_path}"])
+        if code != 0:
+            test.fail(f"G1 mixed workspace {G1_MIXED_WORKSPACE} has no tsconfig.json at base")
+            return []
+        expected.add(mixed_path)
     if not expected:
         test.fail("G1 expected fix path set is empty")
     return sorted(expected)
@@ -4205,8 +4224,8 @@ class P3TrialFixG1Tests(unittest.TestCase):
                 self.fail(f"TR5 G1 entry for {workspace} is still open")
                 return
         mixed = [e for e in mine if e.get("workspace") == G1_MIXED_WORKSPACE]
-        if len(mixed) < 2:
-            self.fail("TR5 G1 holds no bucket entry for the mixed row")
+        if len(mixed) != 1:
+            self.fail("TR5 G1 holds no single bucket entry for the mixed row")
             return
         for entry in mine:
             if entry.get("status") == "open":
