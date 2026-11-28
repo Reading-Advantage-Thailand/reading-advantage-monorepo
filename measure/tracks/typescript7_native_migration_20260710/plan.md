@@ -239,13 +239,17 @@ PM 2026-11-23: parked until after the 30 Nov launch.
     wall time; `apps/reading-advantage` is marked "no valid 5.9.3 baseline"; the data covers
     every workspace that has a `check-types` script at the trial base. That set includes the 31
     workspaces of the Phase 1 baseline (strategy 5b.1, question 13).
-- [~] Task: Run the tests on the trial install.
+- [x] Task: Run the tests on the trial install. [commit: 578e8feac]
+  - Record: `evidence/phase3/trial/tests-ts7.json`; raw logs in `evidence/phase3/trial/raw-logs/`.
   - What: run the tests of every workspace with a test script under `heavy-run.sh`, one at a
     time, with vitest `--maxWorkers=1`. Default reading of Daniel's point 4: tests run on the
     trial install.
   - Files: trial evidence (same folder).
   - Done when: each test workspace has an exit status and a pass and fail count, and each
     failure is compared with `phase1-pre-existing-failures.json`.
+  - Result: 47 workspaces, 27 pass rows, 20 fail rows, 27395 tests, 357 failed. Every row valid.
+    Every load1_start at or below the PM ceiling 6. Green log: `measure/runs/typescript7_native_migration_20260710/green-p3t-tr3-5458d8d.log`.
+  - Container `ts7-science-pg` (postgres:16-alpine on 127.0.0.1:5432, database `science_advantage_test`) stays up for the TR4 controls. TR4 removes it after the controls.
 - [ ] Task: List the regressions.
   - What: separate new TypeScript 7 regressions from pre-existing failures. Name a cause class
     for each regression (for example `types` default, removed option, diagnostic change).
