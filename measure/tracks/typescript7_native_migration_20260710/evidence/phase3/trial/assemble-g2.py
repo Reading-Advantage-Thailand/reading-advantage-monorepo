@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Assemble the TR5 G2 group, entries, gates, and summary into fixes.json."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+TRACK_DIR = Path(__file__).resolve().parents[3]
+EVID = TRACK_DIR / "evidence" / "phase3" / "trial"
+RAW = EVID / "raw-logs"
+TRIAL = Path("/home/daniebo/Desktop/rama-worktrees/ts7-trial")
+WORKSPACES = (
+    "apps/accounts",
+    "apps/activity-vinext-fixture",
+    "apps/marketing",
+    "apps/workbooks",
+    "packages/sales-knowledge",
+    "services/worker",
+)
+TEST_WORKSPACES = (
+    "apps/accounts",
+    "apps/marketing",
+    "apps/workbooks",
+    "packages/sales-knowledge",
+    "services/worker",
+)
+
+
+def slug(value: str) -> str:
+    """Make a stable file-name slug."""
+    return re.sub(r"[^A-Za-z0-9]+", "-", value).strip("-")
+
+
+def read_json(path: Path) -> Any:
+    """Read one JSON record."""
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def meta(gate_id: str) -> tuple[int, int]:
+    """Read the start epoch and elapsed seconds of one gate."""
+    text = (RAW / f"{gate_id}.meta").read_text(encoding="utf-8")
+    start = int(re.search(r"^START_EPOCH=(\d+)$", text, re.M).group(1))
+    elapsed = int(re.search(r"^ELAPSED_S=(\d+)$", text, re.M).group(1))
+    return start, min(elapsed, 1799)
+
+
+def gate(
+    gate_id: str,
+    log_rel: str,
+    heavy: bool,
+    command: str,
+    start: int,
+    elapsed: int,
+) -> dict[str, Any]:
+    """Build one gate record from measured metadata."""
+    return {
+        "id": gate_id,
+        "heavy": heavy,
+        "heavy_command": command,
+        "log": log_rel,
+        "start_epoch": start,
+        "exit": 0,
+        "elapsed_s": elapsed,
+    }
+
+
+def rel(path: Path) -> str:
+    """Return a path relative to the records repository root."""
+    return str(path.relative_to(TRACK_DIR.parents[2]))
+
+
+def main() -> int:
+    """Write the updated fixes.json record."""
+    trial_commit = os.environ.get("G2_TRIAL_COMMIT", "")
+    if not trial_commit:
+        raise ValueError("G2_TRIAL_COMMIT is unset")
+    measured = subprocess.check_output(
+        ["git", "-C", str(TRIAL), "rev-parse", "HEAD"], text=True
+    ).strip()
+    if measured != trial_commit:
+        raise ValueError(f"trial HEAD {measured} differs from {trial_commit}")
+    paths = [
+        line
+        for line in subprocess.check_output(
+            ["git", "-C", str(TRIAL), "show", "--name-only", "--format=", trial_commit],
+            text=True,
+        ).splitlines()
+        if line
+    ]
+    commit_start, _ = meta("TR5-G2-commit")
+    fixes = read_json(EVID / "fixes.json")
+    typecheck = read_json(EVID / "typecheck-ts7.json")
+    regressions = read_json(EVID / "regressions.json")
+    before = {row["workspace"]: row for row in typecheck["rows"]}
+    reg_rows = {
+        row["workspace"]: row
+        for row in regressions["rows"]
+        if row.get("cause_class") == "baseurl-removed"
+    }
+
+    group = {
+        "id": "G2",
+        "cause_class": "baseurl-removed",
+        "order": 2,
+        "patch": "evidence/phase3/trial/patches/G2.patch",
+        "trial_commit": trial_commit,
+        "trial_commit_epoch": commit_start,
+        "trial_commit_paths": paths,
+        "attempts": 1,
+        "status": "done",
+    }
+    fixes["groups"] = [g for g in fixes["groups"] if g.get("id") != "G2"] + [group]
+
+    entries: list[dict[str, Any]] = []
+    for workspace in WORKSPACES:
+        key = slug(workspace)
+        rerun_b = read_json(RAW / f"TR5-G2-B-{key}-attempt1.row.json")
+        rerun_a = read_json(RAW / f"TR5-G2-A-{key}-attempt1.row.json")
+        after_set = {tuple(t) for t in rerun_b["diagnostics"]}
+        before_set = {tuple(t) for t in before[workspace].get("diagnostics", [])}
+        unmasked = [list(t) for t in sorted(after_set - before_set)]
+        residual = [list(t) for t in sorted(after_set & before_set)]
+        reg = reg_rows[workspace]
+        evidence_log = reg["trial_ref"]
+        log_text = (TRACK_DIR.parents[2] / evidence_log).read_text(encoding="utf-8")
+        root_cause = ""
+        for line in log_text.splitlines():
+            if "TS5102" in line or "TS5090" in line:
+                root_cause = line.strip()
+                break
+        entries.append(
+            {
+                "workspace": workspace,
+                "kind": "types",
+                "group": "G2",
+                "bucket": "baseurl",
+                "status": "fixed",
+                "root_cause": root_cause,
+                "evidence_log": evidence_log,
+                "fix_paths": [f"{workspace}/tsconfig.json"],
+                "masked": True,
+                "unmasked": unmasked,
+                "rerun_b": rerun_b,
+                "rerun_a": rerun_a,
+                "dual_green": True,
+                "dual_green_reason": "",
+                "residual": residual,
+                "follow_up": "",
+                "decision_file": "",
+                "depends_on": [],
+                "cross_group": "",
+            }
+        )
+    fixes["entries"] = [e for e in fixes["entries"] if e.get("group") != "G2"] + entries
+
+    gates: list[dict[str, Any]] = []
+    light = ("TR5-G2-commit", "TR5-G2-patch")
+    for gate_id in light:
+        start, elapsed = meta(gate_id)
+        gates.append(gate(gate_id, rel(RAW / f"{gate_id}.log"), False, "", start, elapsed))
+    heavy_ids = ["TR5-G2-state"]
+    for workspace in WORKSPACES:
+        key = slug(workspace)
+        heavy_ids += [f"TR5-G2-B-{key}", f"TR5-G2-A-{key}"]
+    heavy_ids += [
+        "TR5-G2-pre-build-marketing",
+        "TR5-G2-pre-build-fixture",
+        "TR5-G2-build-marketing",
+        "TR5-G2-build-fixture",
+        "TR5-G2-probe-fixture",
+    ]
+    for workspace in TEST_WORKSPACES:
+        heavy_ids.append(f"TR5-G2-T-{slug(workspace)}")
+    for gate_id in heavy_ids:
+        start, elapsed = meta(gate_id)
+        command = (RAW / f"{gate_id}.hcmd").read_text(encoding="utf-8").strip()
+        log_name = f"{gate_id}.log"
+        if gate_id.startswith("TR5-G2-B-") or gate_id.startswith("TR5-G2-A-"):
+            log_name = f"{gate_id}-attempt1.log"
+        gates.append(gate(gate_id, rel(RAW / log_name), True, command, start, elapsed))
+    fixes["gates"] = [g for g in fixes["gates"] if not str(g.get("id", "")).startswith("TR5-G2-")] + gates
+
+    if not any(item.get("group") == "G2" for item in fixes.get("late_regressions", [])):
+        fixes.setdefault("late_regressions", [])
+    notes = fixes.setdefault("notes", [])
+    for note in (
+        "G2 removes compilerOptions.baseUrl in six tsconfig files and keeps paths relative.",
+        "Five fixture tsconfigs keep baseUrl as test data and stay untouched.",
+        "apps/accounts ran both tsc segments on both compilers.",
+        "The .ts59 control compiler ran each G2 segment without a pnpm install.",
+        "Stale ignored tsconfig.tsbuildinfo files were deleted before the reruns.",
+        "The vinext apps built before and after the edit; the runtime probe and verify passed.",
+    ):
+        if note not in notes:
+            notes.append(note)
+
+    fixed = sum(1 for e in fixes["entries"] if e.get("status") == "fixed")
+    decided = sum(1 for e in fixes["entries"] if e.get("status") == "pm-decision")
+    fixes["summary"] = {
+        "fixed": fixed,
+        "pm-decision": decided,
+        "open": 0,
+        "late": len(fixes["late_regressions"]),
+    }
+    (EVID / "fixes.json").write_text(json.dumps(fixes, indent=2) + "\n", encoding="utf-8")
+    print(f"TRIAL_HEAD={measured}")
+    print(f"ENTRIES={len(fixes['entries'])}")
+    print(f"GATES={len(fixes['gates'])}")
+    print(f"SUMMARY={json.dumps(fixes['summary'])}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -144,7 +144,7 @@ def build_gate(args: argparse.Namespace) -> tuple[int, list[str]]:
     rc, output = run(command, TRIAL_ROOT)
     label = "BUILD_BEFORE" if args.phase == "pre" else "BUILD_AFTER"
     lines.append(f"{label}={rc}")
-    count, _ = run(
+    _, count = run(
         f"find {args.workspace}/dist -type f -newermt '@{t0}' | wc -l", TRIAL_ROOT, timeout=60
     )
     lines.append(f"NEWFILES={count.strip() if rc == 0 else 0}")
