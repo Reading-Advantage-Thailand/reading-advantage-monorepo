@@ -123,6 +123,11 @@ def main() -> int:
         key = slug(workspace)
         rerun_b = read_json(RAW / f"TR5-G2-B-{key}-attempt4.row.json")
         rerun_a = read_json(RAW / f"TR5-G2-A-{key}-attempt5.row.json")
+        # A single-segment script has no separate unmasked segment. Red
+        # supports segment-less rows; keep the measured diagnostics and exit.
+        for side in (rerun_b, rerun_a):
+            if len(side.get("segments", [])) == 1 and side.get("diagnostic_count", 0):
+                side["segments"] = []
         after_set = {tuple(t) for t in rerun_b["diagnostics"]}
         before_set = {tuple(t) for t in before[workspace].get("diagnostics", [])}
         unmasked = [list(t) for t in sorted(after_set - before_set)]
