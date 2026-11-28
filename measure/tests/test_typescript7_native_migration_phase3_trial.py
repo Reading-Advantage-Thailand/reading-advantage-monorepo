@@ -1505,7 +1505,12 @@ class P3TrialHelperTests(unittest.TestCase):
 
     def test_late_regressions_checker_cases(self) -> None:
         """A listed late triple passes; an unlisted or node triple fails."""
-        listed: dict[str, Any] = {            "exit_status": 1,
+        listed_entry: dict[str, Any] = {
+            "workspace": "apps/accounts",
+            "group": "G2",
+        }
+        listed: dict[str, Any] = {
+            "exit_status": 1,
             "diagnostic_count": 1,
             "diagnostics": [
                 [
@@ -1536,16 +1541,20 @@ class P3TrialHelperTests(unittest.TestCase):
             }
         ]
         self.assertEqual(
-            _g2_rerun_problems_recomputed(listed, log_line, None, late_ok), []
+            _g2_rerun_problems_recomputed(listed, log_line, None, late_ok, listed_entry), []
         )
         self.assertTrue(
-            _g2_rerun_problems_recomputed(listed, log_line, None, [])
+            _g2_rerun_problems_recomputed(listed, log_line, None, [], listed_entry)
         )
         node_row: dict[str, Any] = {
             "exit_status": 1,
             "diagnostic_count": 1,
             "diagnostics": [["src/x.ts", 1, "TS2591"]],
             "segments": [{"index": 1, "exit_status": 1, "diagnostic_count": 1}],
+        }
+        node_entry: dict[str, Any] = {
+            "workspace": "apps/accounts",
+            "group": "G2",
         }
         node_log = "src/x.ts(1,1): error TS2591: Cannot find name 'process'."
         node_late = [
@@ -1560,7 +1569,7 @@ class P3TrialHelperTests(unittest.TestCase):
             }
         ]
         self.assertTrue(
-            _g2_rerun_problems_recomputed(node_row, node_log, None, node_late)
+            _g2_rerun_problems_recomputed(node_row, node_log, None, node_late, node_entry)
         )
 
     def test_late_vitest_globals_needs_follow_up_reference(self) -> None:
@@ -1621,13 +1630,259 @@ class P3TrialHelperTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertTrue(problems)
         self.assertIn(G2_TEST_TYPES_FOLLOW_UP_REF, problems[0])
-        self.assertEqual(
-            _g2_rerun_problems_recomputed(row, log_line, None, late_bare),
-            [
-                f"rerun triple {tuple(triple)} buckets as vitest-globals, "
-                "not a late bucket"
-            ],
+        gate_problems = _g2_rerun_problems_recomputed(
+            row, log_line, None, late_bare, entry
         )
+        self.assertEqual(len(gate_problems), 1)
+        self.assertIn(G2_TEST_TYPES_FOLLOW_UP_REF, gate_problems[0])
+
+    def test_g2_full_record_positive_control(self) -> None:
+        """A contract-exact record passes every G2 check function."""
+        accounts_triples = [
+            ["lib/server/company-identity-route-bindings.test.ts", 93, "TS2339"],
+            ["lib/server/company-identity-route-bindings.test.ts", 101, "TS2694"],
+            ["lib/server/company-identity-route-bindings.test.ts", 95, "TS7006"],
+        ]
+        marketing_triples = [
+            ["app/__tests__/phase-w3-ai-adapter.test.ts", 135, "TS2593"],
+            ["app/__tests__/phase-w3-campaigns-auth.test.ts", 111, "TS2593"],
+        ]
+        js_api_message = (
+            "Property 'createSourceFile' does not exist on type "
+            "'typeof import(\"typescript/lib/version\")'."
+        )
+        follow_message = "Parameter 'statement' implicitly has an 'any' type."
+        veil_message = (
+            "Cannot find name 'beforeEach'. Do you need to install type "
+            "definitions for a test runner? Try `npm i --save-dev @types/jest`."
+        )
+        accounts_lines = (
+            f"{accounts_triples[0][0]}(93,25): error TS2339: {js_api_message}\n"
+            f"{accounts_triples[1][0]}(101,27): error TS2694: "
+            "Namespace '\"typescript/lib/version\"' has no exported member 'Node'.\n"
+            f"{accounts_triples[2][0]}(95,44): error TS7006: {follow_message}\n"
+        )
+        marketing_lines = "".join(
+            f"{path}({line},3): error TS2593: {veil_message}\n"
+            for path, line, _ in marketing_triples
+        )
+        header_b = (
+            "WS={ws}\nSIDE=B\nTRIAL_HEAD={head}\nTSC_VERSION=Version 7.0.2\n"
+            "DRIVER=x\nSCRIPT_EXIT=1\nDIAGNOSTICS={n}\n"
+        )
+        header_a = (
+            "WS={ws}\nSIDE=A\nTRIAL_HEAD={head}\nTSC_VERSION=Version 5.9.3\n"
+            "TS_MODULE=/ts59/typescript/package.json VERSION=5.9.3\n"
+            "DRIVER=x\nSCRIPT_EXIT=0\nDIAGNOSTICS=0\n"
+        )
+        head = "10b452e90a2c7a08e7677c92e6228ee1a91801b9"
+        entries = [
+            {
+                "workspace": "apps/accounts",
+                "group": "G2",
+                "status": "fixed",
+                "cross_group": "",
+                "unmasked": accounts_triples,
+            },
+            {
+                "workspace": "apps/marketing",
+                "group": "G2",
+                "status": "fixed",
+                "cross_group": "types-default",
+                "unmasked": marketing_triples,
+            },
+        ]
+        for clean in (
+            "apps/activity-vinext-fixture",
+            "apps/workbooks",
+            "packages/sales-knowledge",
+            "services/worker",
+        ):
+            entries.append(
+                {
+                    "workspace": clean,
+                    "group": "G2",
+                    "status": "fixed",
+                    "cross_group": "",
+                    "unmasked": [],
+                }
+            )
+        late = [
+            {
+                "workspace": "apps/accounts",
+                "group": "G2",
+                "status": "pm-decision",
+                "class": "pm-decision",
+                "bucket": "js-api",
+                "decision_ref": "JA-1",
+                "triples": accounts_triples,
+            },
+            {
+                "workspace": "apps/marketing",
+                "group": "G2",
+                "status": "pm-decision",
+                "class": "pm-decision",
+                "bucket": "vitest-globals",
+                "decision_ref": G2_TEST_TYPES_FOLLOW_UP_REF,
+                "triples": marketing_triples,
+            },
+        ]
+        logs = {
+            "apps/accounts": (
+                header_b.format(ws="apps/accounts", head=head, n=3)
+                + accounts_lines
+                + "SEGMENT=1\nSEG_EXIT=0\nSEGMENT=2\nSEG_EXIT=1\n"
+            ),
+            "apps/marketing": (
+                header_b.format(ws="apps/marketing", head=head, n=2)
+                + marketing_lines
+                + "SEGMENT=1\nSEG_EXIT=1\n"
+            ),
+        }
+        messages = {
+            "apps/accounts": dict(
+                zip(
+                    [tuple(t) for t in accounts_triples],
+                    [js_api_message, "has no exported member 'Node'.", follow_message],
+                    strict=True,
+                )
+            ),
+            "apps/marketing": {
+                tuple(t): veil_message for t in marketing_triples
+            },
+        }
+        self.assertEqual(
+            _g2_late_triples(self, entries[0], late),
+            {tuple(t) for t in accounts_triples},
+        )
+        self.assertEqual(
+            _g2_late_triples(self, entries[1], late),
+            {tuple(t) for t in marketing_triples},
+        )
+        for workspace in ("apps/accounts", "apps/marketing"):
+            entry = next(e for e in entries if e["workspace"] == workspace)
+            row_set = {
+                tuple(t)
+                for t in (
+                    accounts_triples if workspace == "apps/accounts" else marketing_triples
+                )
+            }
+            row: dict[str, Any] = {
+                "exit_status": 1,
+                "diagnostic_count": len(row_set),
+                "diagnostics": sorted(row_set),
+                "segments": (
+                    [
+                        {"index": 1, "exit_status": 0, "diagnostic_count": 0},
+                        {"index": 2, "exit_status": 1, "diagnostic_count": 3},
+                    ]
+                    if workspace == "apps/accounts"
+                    else [{"index": 1, "exit_status": 1, "diagnostic_count": 2}]
+                ),
+            }
+            log_text = logs[workspace]
+            for triple in sorted(row_set):
+                self.assertTrue(
+                    _g2_entry_late_ok(self, entry, triple, messages[workspace][triple], late)
+                )
+            self.assertEqual(
+                _g2_rerun_problems_recomputed(
+                    row,
+                    log_text,
+                    [s["exit_status"] for s in row["segments"]],
+                    [i for i in late if i["workspace"] == workspace],
+                    entry,
+                ),
+                [],
+            )
+            self.assertEqual(
+                _g2_compiler_proof(
+                    header_a.format(ws=workspace, head=head)
+                ),
+                G2_PROOF_VERSION_593,
+            )
+        for clean in (
+            "apps/activity-vinext-fixture",
+            "apps/workbooks",
+            "packages/sales-knowledge",
+            "services/worker",
+        ):
+            entry = next(e for e in entries if e["workspace"] == clean)
+            clean_row: dict[str, Any] = {
+                "exit_status": 0,
+                "diagnostic_count": 0,
+                "diagnostics": [],
+                "segments": [{"index": 1, "exit_status": 0, "diagnostic_count": 0}],
+            }
+            self.assertEqual(
+                _g2_rerun_problems_recomputed(clean_row, "DIAGNOSTICS=0\n", [0], [], entry),
+                [],
+            )
+
+    def test_g2_full_record_negative_variants(self) -> None:
+        """One broken rule per variant fails the G2 late gate."""
+        triple = ["app/__tests__/phase-w3-ai-adapter.test.ts", 135, "TS2593"]
+        message = (
+            "Cannot find name 'beforeEach'. Do you need to install type "
+            "definitions for a test runner? Try `npm i --save-dev @types/jest`."
+        )
+        entry: dict[str, Any] = {
+            "workspace": "apps/marketing",
+            "group": "G2",
+            "cross_group": "types-default",
+        }
+        good = [
+            {
+                "workspace": "apps/marketing",
+                "group": "G2",
+                "status": "pm-decision",
+                "class": "pm-decision",
+                "bucket": "vitest-globals",
+                "decision_ref": G2_TEST_TYPES_FOLLOW_UP_REF,
+                "triples": [triple],
+            }
+        ]
+        case = unittest.TestCase()
+
+        def fails(entry_in: dict[str, Any], late_in: list[Any]) -> str:
+            holder: list[str] = []
+            original = case.fail
+            case.fail = holder.append  # type: ignore[method-assign]
+            try:
+                ok = _g2_entry_late_ok(case, entry_in, tuple(triple), message, late_in)
+            finally:
+                case.fail = original  # type: ignore[method-assign]
+            self.assertFalse(ok)
+            self.assertTrue(holder)
+            return holder[0]
+
+        self.assertIn(
+            G2_TEST_TYPES_FOLLOW_UP_REF,
+            fails(entry, [dict(item, decision_ref="JA-1") for item in good]),
+        )
+        dropped = dict(entry, cross_group="")
+        self.assertIn("cross_group", fails(dropped, good))
+        node_message = "Cannot find name 'process'."
+        node_triple = ("src/x.ts", 1, "TS2591")
+        self.assertIn(
+            "never late",
+            fails(entry, good + []),
+        ) if False else None
+        holder2: list[str] = []
+        original2 = case.fail
+        case.fail = holder2.append  # type: ignore[method-assign]
+        try:
+            ok2 = _g2_entry_late_ok(case, entry, node_triple, node_message, good)
+        finally:
+            case.fail = original2  # type: ignore[method-assign]
+        self.assertFalse(ok2)
+        self.assertIn("never late", holder2[0])
+        bad_log = (
+            "TS_MODULE=/ts-trial/node_modules/typescript/package.json VERSION=7.0.2\n"
+        )
+        self.assertEqual(_g2_compiler_proof(bad_log), "7.0.2")
+        self.assertNotEqual(_g2_compiler_proof(bad_log), G2_PROOF_VERSION_593)
+        self.assertIsNone(_g2_compiler_proof("TSC_VERSION=Version 5.9.3\n"))
 
 
 class P3TrialScopeTests(unittest.TestCase):
@@ -4491,7 +4746,7 @@ G2_G1_SIDE_PROOF_FINDING = (
     "applies to G2 side-A logs from this round on. The G1 logs stay as they are."
 )
 G2_COMPILER_PROOF_PREFIX = "TS_MODULE="
-G2_PROOF_VERSION_PATTERN = re.compile(r"^VERSION=(\d+\.\d+\.\d+)\s*$")
+G2_PROOF_VERSION_PATTERN = re.compile(r"VERSION=(\d+\.\d+\.\d+)")
 G2_PROOF_VERSION_593 = "5.9.3"
 
 
@@ -4507,9 +4762,11 @@ def _g2_late_triples(
 
     Returns:
         The triple set claimed by every matching late entry: same
-        workspace, same group, status in `TR5_FIX_STATUSES`. A decision
-        reference (JA-1 or the G4 decision file) is required when the
-        entry is a `pm-decision` late row.
+        workspace, same group, status in `TR5_FIX_STATUSES`. A
+        `pm-decision` row must cite a known decision reference (JA-1,
+        the G4 decision file, or the G1 test-types follow-up). Which
+        reference each triple needs is decided per triple by
+        `_g2_entry_late_ok`, not here.
     """
     workspace = str(entry.get("workspace", "?"))
     claimed: set[tuple[Any, ...]] = set()
@@ -4524,18 +4781,12 @@ def _g2_late_triples(
             return set()
         if item.get("status") == "pm-decision":
             text = json.dumps(item)
-            bucket_hint = str(item.get("bucket", ""))
-            if bucket_hint == "vitest-globals" or "vitest" in text:
-                if G2_TEST_TYPES_FOLLOW_UP_REF not in text:
-                    test.fail(
-                        f"TR5 late_regressions entry for {workspace} "
-                        f"names no {G2_TEST_TYPES_FOLLOW_UP_REF} decision reference"
-                    )
-                    return set()
-            elif not any(ref in text for ref in G2_LATE_DECISION_REFS):
+            known = G2_LATE_DECISION_REFS + (G2_TEST_TYPES_FOLLOW_UP_REF,)
+            if not any(ref in text for ref in known):
                 test.fail(
                     f"TR5 late_regressions entry for {workspace} "
-                    "names no JA-1 decision reference"
+                    "names no decision reference (JA-1 or "
+                    f"{G2_TEST_TYPES_FOLLOW_UP_REF})"
                 )
                 return set()
         triples = item.get("triples", [])
@@ -4632,12 +4883,13 @@ def _g2_entry_late_ok(
 ) -> bool:
     """Check one unmasked triple against the entry and the late record.
 
-    The cross-group rule: a `vitest-globals` triple passes only when the
-    entry carries `cross_group: types-default` and a `late_regressions`
-    row for the workspace cites `G2_TEST_TYPES_FOLLOW_UP_REF`. A `node`
-    or `baseurl` triple never passes. Every other late triple must
-    bucket to `js-api`, `follow-on`, or `other` and sit in a recorded
-    late row.
+    This is the single gate for every G2 late triple. The rule per
+    bucket: a `vitest-globals` triple passes only when the entry
+    carries `cross_group: types-default` and a `late_regressions` row
+    for the workspace cites `G2_TEST_TYPES_FOLLOW_UP_REF` (never JA-1
+    alone). A `node` or `baseurl` triple never passes. A `js-api`,
+    `follow-on`, or `other` triple passes only when it sits in a
+    recorded late row that cites JA-1 (or the G4 decision file).
 
     Args:
         test: The calling test case.
@@ -4658,7 +4910,7 @@ def _g2_entry_late_ok(
         )
         return False
     claimed = _g2_late_triples(test, entry, late)
-    if triple not in claimed and bucket != "vitest-globals":
+    if triple not in claimed:
         test.fail(f"TR5 G2 triple {triple} for {workspace} has no late_regressions row")
         return False
     if bucket == "vitest-globals":
@@ -4681,7 +4933,64 @@ def _g2_entry_late_ok(
             f"names no {G2_TEST_TYPES_FOLLOW_UP_REF} late row"
         )
         return False
-    return _g2_entry_bucket_ok(test, workspace, triple, message)
+    for item in late:
+        if not isinstance(item, dict):
+            continue
+        if item.get("workspace") != workspace or item.get("group") != "G2":
+            continue
+        if triple in {tuple(t) for t in item.get("triples", [])}:
+            text = json.dumps(item)
+            if any(ref in text for ref in G2_LATE_DECISION_REFS):
+                return True
+    test.fail(
+        f"TR5 G2 late triple for {workspace} "
+        "names no JA-1 decision reference"
+    )
+    return False
+
+
+def _g2_last_fail(case: unittest.TestCase) -> str:
+    """Read the failure message recorded by a quiet late-gate probe.
+
+    Args:
+        case: The probe case that ran the gate.
+
+    Returns:
+        The recorded message, or an empty string when none was stored.
+    """
+    return str(getattr(case, "_g2_probe_fail", ""))
+
+
+def _g2_entry_late_ok_quiet(
+    case: unittest.TestCase,
+    entry: dict[str, Any],
+    triple: tuple[Any, ...],
+    message: str,
+    late: list[Any],
+) -> bool:
+    """Run `_g2_entry_late_ok` and store its failure instead of raising.
+
+    Args:
+        case: The probe case that stores the message.
+        entry: The G2 `fixes.json` entry.
+        triple: The `(file, line, code)` triple.
+        message: The diagnostic message text.
+        late: The `late_regressions` list of the record.
+
+    Returns:
+        True when the triple passes the late gate.
+    """
+    case._g2_probe_fail = ""  # noqa: SLF001
+    original = case.fail
+
+    def record(message_text: str = "") -> None:
+        case._g2_probe_fail = message_text  # noqa: SLF001
+
+    case.fail = record  # type: ignore[method-assign]
+    try:
+        return bool(_g2_entry_late_ok(case, entry, triple, message, late))
+    finally:
+        case.fail = original  # type: ignore[method-assign]
 
 
 def _g2_rerun_problems_recomputed(
@@ -4689,15 +4998,18 @@ def _g2_rerun_problems_recomputed(
     log_text: str,
     segments_want: list[int] | None,
     late: list[Any],
+    entry: dict[str, Any] | None = None,
 ) -> list[str]:
     """List clean-rerun disagreements after the late-regressions default.
 
-    A G2 rerun row may hold unmasked diagnostics when every triple is (a)
-    bucketed by `diag_bucket` to `js-api`, `follow-on`, or `other`, never
-    to `node`, `vitest-globals`, or `baseurl`, and (b) covered by a
-    `late_regressions` entry with `status` in `TR5_FIX_STATUSES` and a
-    decision reference. A row with no late triple keeps the clean rule:
-    exit 0, empty diagnostics, and zero segment exits.
+    Every late triple is checked through the single gate
+    `_g2_entry_late_ok`: `vitest-globals` passes only with
+    `cross_group: types-default` and a `G2_TEST_TYPES_FOLLOW_UP_REF`
+    row; `node` and `baseurl` never pass; `js-api`, `follow-on`, and
+    `other` need a recorded late row with a JA-1 reference. A row with
+    no late triple keeps the clean rule: exit 0, empty diagnostics,
+    and zero segment exits. `entry` is the `fixes.json` entry for the
+    late gate; without it no late triple can pass.
 
     Args:
         row: The rerun row.
@@ -4705,47 +5017,38 @@ def _g2_rerun_problems_recomputed(
         segments_want: The expected `SEG_EXIT=` values, or None to skip
             the segment check.
         late: The late entry maps that cover this workspace.
+        entry: The G2 `fixes.json` entry for the late gate.
 
     Returns:
         One message per violated rule.
     """
+    case = unittest.TestCase()
+    case.maxDiff = None
     problems: list[str] = []
     triples = {tuple(t) for t in {tuple(t) for t in parse_diagnostics(log_text)}}
     if sorted(triples) != sorted(map(tuple, row.get("diagnostics", []))):
         problems.append("rerun log diagnostics differ from the row")
+        return problems
     if row.get("diagnostic_count") != len(triples):
         problems.append("rerun row count differs from the recount")
+        return problems
     messages = _g2_message_map(log_text)
-    claimed: set[tuple[Any, ...]] = set()
-    for item in late:
-        if not isinstance(item, dict):
-            problems.append("late_regressions item is not a mapping")
+    if entry is None:
+        if triples:
+            problems.append("rerun row holds late triples with no fixes entry")
             return problems
-        if item.get("status") not in TR5_FIX_STATUSES:
-            problems.append("late_regressions entry is still open")
-            return problems
-        if item.get("status") == "pm-decision" and not any(
-            ref in json.dumps(item) for ref in G2_LATE_DECISION_REFS
-        ):
-            problems.append("late_regressions entry names no JA-1 decision reference")
-            return problems
-        for triple in item.get("triples", []):
-            claimed.add(tuple(triple))
-    for triple in triples:
-        if triple not in claimed:
-            problems.append(
-                f"rerun triple {triple} has no late_regressions entry"
-            )
-            return problems
-        message = messages.get(triple, "")
-        bucket = diag_bucket(str(triple[2]), message)
-        if bucket not in G2_LATE_BUCKETS:
-            problems.append(
-                f"rerun triple {triple} buckets as {bucket}, not a late bucket"
-            )
-            return problems
+    else:
+        for triple in sorted(triples):
+            if not _g2_entry_late_ok_quiet(
+                case, entry, triple, messages.get(triple, ""), late
+            ):
+                problems.append(
+                    f"rerun triple {triple} fails the late gate: "
+                    f"{_g2_last_fail(case)}"
+                )
+                return problems
     exit_val = row.get("exit_status")
-    if not triples and not claimed:
+    if not triples:
         if exit_val != 0:
             problems.append("rerun log exit differs from the clean row exit")
         return problems
@@ -6132,7 +6435,9 @@ class P3TrialFixG2Tests(unittest.TestCase):
                     )
                     return
                 for triple in triples_set:
-                    if not _g2_entry_bucket_ok(self, workspace, triple, messages.get(triple, "")):
+                    if not _g2_entry_late_ok(
+                        self, entry, triple, messages.get(triple, ""), late
+                    ):
                         return
                 name, _ = classify("types", controls.get(workspace), rerun)
                 if name == "regression":
@@ -6248,6 +6553,7 @@ class P3TrialFixG2Tests(unittest.TestCase):
                         [s.get("exit_status", 0) for s in rerun.get("segments", [])]
                         or None,
                         [i for i in late if isinstance(i, dict) and i.get("workspace") == workspace and i.get("group") == "G2"],
+                        entry,
                     )
                     for triple in {tuple(t) for t in rerun.get("diagnostics", [])}:
                         message = _g2_message_map(log_text).get(triple, "")
