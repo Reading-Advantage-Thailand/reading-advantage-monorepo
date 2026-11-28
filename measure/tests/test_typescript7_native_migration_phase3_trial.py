@@ -1505,8 +1505,7 @@ class P3TrialHelperTests(unittest.TestCase):
 
     def test_late_regressions_checker_cases(self) -> None:
         """A listed late triple passes; an unlisted or node triple fails."""
-        listed: dict[str, Any] = {
-            "exit_status": 1,
+        listed: dict[str, Any] = {            "exit_status": 1,
             "diagnostic_count": 1,
             "diagnostics": [
                 [
@@ -1562,6 +1561,72 @@ class P3TrialHelperTests(unittest.TestCase):
         ]
         self.assertTrue(
             _g2_rerun_problems_recomputed(node_row, node_log, None, node_late)
+        )
+
+    def test_late_vitest_globals_needs_follow_up_reference(self) -> None:
+        """A listed vitest-globals triple passes only with the reference."""
+        triple = ["app/__tests__/phase-w3-ai-adapter.test.ts", 135, "TS2593"]
+        message = (
+            "Cannot find name 'beforeEach'. Do you need to install type "
+            "definitions for a test runner? Try `npm i --save-dev @types/jest`."
+        )
+        log_line = f"{triple[0]}({triple[1]},3): error TS2593: {message}"
+        row: dict[str, Any] = {
+            "exit_status": 1,
+            "diagnostic_count": 1,
+            "diagnostics": [triple],
+            "segments": [{"index": 1, "exit_status": 1, "diagnostic_count": 1}],
+        }
+        entry: dict[str, Any] = {
+            "workspace": "apps/marketing",
+            "group": "G2",
+            "cross_group": "types-default",
+        }
+        late_ok = [
+            {
+                "workspace": "apps/marketing",
+                "group": "G2",
+                "status": "pm-decision",
+                "class": "pm-decision",
+                "bucket": "vitest-globals",
+                "decision_ref": G2_TEST_TYPES_FOLLOW_UP_REF,
+                "triples": [triple],
+            }
+        ]
+        self.assertTrue(_g2_entry_late_ok(self, entry, tuple(triple), message, late_ok))
+        late_bare = [
+            {
+                "workspace": "apps/marketing",
+                "group": "G2",
+                "status": "pm-decision",
+                "class": "pm-decision",
+                "bucket": "vitest-globals",
+                "decision_ref": "JA-1",
+                "triples": [triple],
+            }
+        ]
+        case = unittest.TestCase()
+        case.maxDiff = None
+        problems: list[str] = []
+        original_fail = case.fail
+
+        def record_fail(msg: str = "") -> None:
+            problems.append(msg)
+
+        case.fail = record_fail  # type: ignore[method-assign]
+        try:
+            ok = _g2_entry_late_ok(case, entry, tuple(triple), message, late_bare)
+        finally:
+            case.fail = original_fail  # type: ignore[method-assign]
+        self.assertFalse(ok)
+        self.assertTrue(problems)
+        self.assertIn(G2_TEST_TYPES_FOLLOW_UP_REF, problems[0])
+        self.assertEqual(
+            _g2_rerun_problems_recomputed(row, log_line, None, late_bare),
+            [
+                f"rerun triple {tuple(triple)} buckets as vitest-globals, "
+                "not a late bucket"
+            ],
         )
 
 
@@ -4419,6 +4484,15 @@ G2_GROUP_ROWS = 6
 G2_VINEXT_WORKSPACES = ("apps/marketing", "apps/activity-vinext-fixture")
 G2_LATE_BUCKETS = ("js-api", "follow-on", "other")
 G2_LATE_DECISION_REFS = ("JA-1", "pm-decisions/js-api-consumer.md")
+G2_TEST_TYPES_FOLLOW_UP_REF = "G1-FU-marketing-test-types"
+G2_G1_SIDE_PROOF_FINDING = (
+    "TR5-G1 side-A logs hold TSC_VERSION=Version 5.9.3 only; they carry no "
+    "`TS_MODULE=<path> VERSION=5.9.3` compiler-proof line. The G2 compiler-proof rule "
+    "applies to G2 side-A logs from this round on. The G1 logs stay as they are."
+)
+G2_COMPILER_PROOF_PREFIX = "TS_MODULE="
+G2_PROOF_VERSION_PATTERN = re.compile(r"^VERSION=(\d+\.\d+\.\d+)\s*$")
+G2_PROOF_VERSION_593 = "5.9.3"
 
 
 def _g2_late_triples(
@@ -4450,7 +4524,15 @@ def _g2_late_triples(
             return set()
         if item.get("status") == "pm-decision":
             text = json.dumps(item)
-            if not any(ref in text for ref in G2_LATE_DECISION_REFS):
+            bucket_hint = str(item.get("bucket", ""))
+            if bucket_hint == "vitest-globals" or "vitest" in text:
+                if G2_TEST_TYPES_FOLLOW_UP_REF not in text:
+                    test.fail(
+                        f"TR5 late_regressions entry for {workspace} "
+                        f"names no {G2_TEST_TYPES_FOLLOW_UP_REF} decision reference"
+                    )
+                    return set()
+            elif not any(ref in text for ref in G2_LATE_DECISION_REFS):
                 test.fail(
                     f"TR5 late_regressions entry for {workspace} "
                     "names no JA-1 decision reference"
@@ -4491,9 +4573,13 @@ def _g2_entry_bucket_ok(
 ) -> bool:
     """Check the bucket rule for one unmasked diagnostic triple.
 
-    Late triples must bucket to `js-api`, `follow-on`, or `other`,
-    never to `node`, `vitest-globals`, or `baseurl` (a node or baseurl
-    line inside a G2 patch is a fix defect, not a late regression).
+    Late triples bucket to `js-api`, `follow-on`, or `other`,
+    never to `node` or `baseurl` (a node or baseurl line inside a G2
+    patch is a fix defect, not a late regression). A `vitest-globals`
+    line is a late triple only with `cross_group: types-default` on
+    the entry and a `late_regressions` row that cites the recorded
+    G1 follow-up reference; the plain late path rejects it here and
+    `_g2_entry_late_ok` applies the cross-group rule.
 
     Args:
         test: The calling test case.
@@ -4512,6 +4598,90 @@ def _g2_entry_bucket_ok(
         )
         return False
     return True
+
+
+def _g2_compiler_proof(log_text: str) -> str | None:
+    """Read the 5.9.3 compiler-proof line of a side-A rerun log.
+
+    The driver prints `TS_MODULE=<resolved typescript package path>
+    VERSION=<version>` from the same process or command that type-checks,
+    so the label proves which compiler produced the row.
+
+    Args:
+        log_text: The rerun log text.
+
+    Returns:
+        The version string after `VERSION=`, or None when the log has
+        no proof line.
+    """
+    for line in log_text.splitlines():
+        if not line.startswith(G2_COMPILER_PROOF_PREFIX):
+            continue
+        match = G2_PROOF_VERSION_PATTERN.search(line[len(G2_COMPILER_PROOF_PREFIX):])
+        if match is not None:
+            return match.group(1)
+    return None
+
+
+def _g2_entry_late_ok(
+    test: unittest.TestCase,
+    entry: dict[str, Any],
+    triple: tuple[Any, ...],
+    message: str,
+    late: list[Any],
+) -> bool:
+    """Check one unmasked triple against the entry and the late record.
+
+    The cross-group rule: a `vitest-globals` triple passes only when the
+    entry carries `cross_group: types-default` and a `late_regressions`
+    row for the workspace cites `G2_TEST_TYPES_FOLLOW_UP_REF`. A `node`
+    or `baseurl` triple never passes. Every other late triple must
+    bucket to `js-api`, `follow-on`, or `other` and sit in a recorded
+    late row.
+
+    Args:
+        test: The calling test case.
+        entry: The G2 `fixes.json` entry.
+        triple: The `(file, line, code)` triple.
+        message: The diagnostic message text.
+        late: The `late_regressions` list of the record.
+
+    Returns:
+        True when the triple passes the late rule.
+    """
+    workspace = str(entry.get("workspace", "?"))
+    bucket = diag_bucket(str(triple[2]), message)
+    if bucket in ("node", "baseurl"):
+        test.fail(
+            f"TR5 G2 late triple for {workspace} buckets "
+            f"as {bucket}; node and baseurl lines are never late"
+        )
+        return False
+    claimed = _g2_late_triples(test, entry, late)
+    if triple not in claimed and bucket != "vitest-globals":
+        test.fail(f"TR5 G2 triple {triple} for {workspace} has no late_regressions row")
+        return False
+    if bucket == "vitest-globals":
+        if entry.get("cross_group") != "types-default":
+            test.fail(
+                f"TR5 G2 vitest-globals triple for {workspace} "
+                "needs cross_group types-default"
+            )
+            return False
+        for item in late:
+            if not isinstance(item, dict):
+                continue
+            if item.get("workspace") != workspace or item.get("group") != "G2":
+                continue
+            if triple in {tuple(t) for t in item.get("triples", [])}:
+                if G2_TEST_TYPES_FOLLOW_UP_REF in json.dumps(item):
+                    return True
+        test.fail(
+            f"TR5 G2 vitest-globals triple for {workspace} "
+            f"names no {G2_TEST_TYPES_FOLLOW_UP_REF} late row"
+        )
+        return False
+    return _g2_entry_bucket_ok(test, workspace, triple, message)
 
 
 def _g2_rerun_problems_recomputed(
@@ -6062,6 +6232,14 @@ class P3TrialFixG2Tests(unittest.TestCase):
                 problems = check_rerun_log_content(
                     log_text, rerun, trial_commit, compiler
                 )
+                if side == "rerun_a":
+                    proof = _g2_compiler_proof(log_text)
+                    if proof != G2_PROOF_VERSION_593:
+                        self.fail(
+                            f"TR5 G2 {side} log for {workspace} holds no 5.9.3 "
+                            "compiler-proof line (TS_MODULE=<path> VERSION=5.9.3)"
+                        )
+                        return
                 late_mine = _g2_late_triples(self, entry, late)
                 if problems and late_mine and side == "rerun_b":
                     problems = _g2_rerun_problems_recomputed(
@@ -6073,7 +6251,7 @@ class P3TrialFixG2Tests(unittest.TestCase):
                     )
                     for triple in {tuple(t) for t in rerun.get("diagnostics", [])}:
                         message = _g2_message_map(log_text).get(triple, "")
-                        if not _g2_entry_bucket_ok(self, workspace, triple, message):
+                        if not _g2_entry_late_ok(self, entry, triple, message, late):
                             return
                 if problems:
                     self.fail(f"TR5 G2 {side} log for {workspace}: {problems[0]}")
@@ -6119,6 +6297,13 @@ class P3TrialFixG2Tests(unittest.TestCase):
                 log_text = _read_text(REPO_ROOT / log_rel)
                 if log_text is None:
                     self.fail(f"TR5 G2 A log for {workspace} is missing")
+                    return
+                proof = _g2_compiler_proof(log_text)
+                if proof != G2_PROOF_VERSION_593:
+                    self.fail(
+                        f"TR5 G2 A log for {workspace} holds no 5.9.3 "
+                        "compiler-proof line (TS_MODULE=<path> VERSION=5.9.3)"
+                    )
                     return
                 problems = check_rerun_log_content(
                     log_text, rerun_a, trial_commit, "5.9.3"
@@ -6458,28 +6643,8 @@ class P3TrialFixG2Tests(unittest.TestCase):
                 if key not in messages:
                     self.fail(f"TR5 G2 unmasked triple for {workspace} misses its log line")
                     return
-                bucket = diag_bucket(key[2], messages[key])
-                if bucket in ("node", "vitest-globals"):
-                    if entry.get("cross_group") != "types-default":
-                        self.fail(
-                            f"TR5 G2 unmasked {key[2]} line for {workspace} "
-                            "needs cross_group types-default"
-                        )
-                        return
-                else:
-                    match = [
-                        item
-                        for item in late
-                        if isinstance(item, dict)
-                        and item.get("workspace") == workspace
-                        and item.get("status") in TR5_FIX_STATUSES
-                    ]
-                    if not match:
-                        self.fail(
-                            f"TR5 G2 unmasked {key[2]} line for {workspace} "
-                            "has no late_regressions entry"
-                        )
-                        return
+                if not _g2_entry_late_ok(self, entry, key, messages[key], late):
+                    return
         if not found:
             self.fail("TR5 fixes.json holds no G2 entry with an unmasked list")
 
