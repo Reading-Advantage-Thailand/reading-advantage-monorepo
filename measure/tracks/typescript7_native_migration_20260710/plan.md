@@ -517,9 +517,29 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - The prior `tsconfig.tsbuildinfo` delete is recorded in `raw-logs/TR5-G1-F4-tsbuildinfo-delete.log` from Green shell history.
 - Remediation records commit: `97a0452b98177265d2e89547a8c0aac12bd9631b`.
 - Remediation Green command: exit 0, `Ran 107 tests`, and `OK`. The vinext module: exit 0, `Ran 29 tests`, and `OK (skipped=21)`.
-- Late findings (tech-debt, no fix in TR5): A-F4 light gate logs without producing commands; A-F5 stale `tsconfig.tsbuildinfo` replays old diagnostics under incremental builds; A-F7 `capture-tr5.py` hard-codes G1 gate ids; B-F1 `node` types visible to client-facing production sources; B-F2 `Buffer` use in `packages/types/src/contracts/sales.ts`; B-F4 stale-cache risk remains after the delete record.
+- Late finding A-F4: tech-debt (light gate logs lack producing commands).
+- Late finding A-F7: tech-debt (`capture-tr5.py` hard-codes G1 gate ids).
+- Late finding A-N2: tech-debt (`rerun_a` rows skip the `.time` file check).
+- Late finding B-F1: tech-debt (`node` types leak into client production files).
+- Late finding B-F2: tech-debt (`Buffer` in `packages/types` sales contract).
+- Late finding B-F6: tech-debt (routing not durable; tech-debt rows missing).
 - No install, manifest edit, lockfile edit, push, or deploy ran. Earlier blocked attempts remain in history.
 - TR5 stays `[~]`. G1 is ready for review R3. G2 remains next.
+
+#### TR5 R4 Red evidence (Mid Red, 2026-11-28)
+
+- Role: Measure Mid Red. Model: muse-spark-1.3-contributor. Round R4 (group G2 `baseurl-removed`).
+- phase_base_sha: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (resolves; never recomputed). role_base_sha: `dd1671fd2` (resolves; the pre-role HEAD).
+- P3_TR5_BASE: `28742976da03bd8c677087996fe7bab828b3f2b1` (resolves; passes the three checks of test-strategy.md 5c.3).
+- New code in `measure/tests/test_typescript7_native_migration_phase3_trial.py`: the G2 constants and helpers (`driver_prints_measured_head`, `_g2_row_workspaces`, `_g2_expected_fix_paths`, `_g2_baseurl_fixture_paths`), five new guard cases in `P3TrialHelperTests`, and the class `P3TrialFixG2Tests` with 21 tests. No earlier assertion changed. G2 reuses the G1 helpers: `diag_bucket` (baseurl bucket), `config_scope_violations` (G2 key scope), `check_segments` (accounts `&&` script), and `check_rerun_log_content` (commit, compiler, exit, diagnostics, and segments per log).
+- Red command: `PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG2Tests`.
+- Red result: exit non-zero, `Ran 61 tests`, `FAILED (failures=21)`, with no `errors=` part. Every failure cites the missing G2 evidence (`patches/G2.patch`, the G2 group, its entries, its gates, or its driver). No test fails on an import or syntax error. Full log: `measure/runs/typescript7_native_migration_20260710/mid-red-dd1671f.log`.
+- Tests that fail at base (21, all in `P3TrialFixG2Tests`): `test_entry_per_regression`, `test_patch_applies_to_base`, `test_fix_scope`, `test_semantic_scope`, `test_no_escapes`, `test_rerun_on_patched_tree`, `test_fix_results_recomputed`, `test_rerun_logs_content_recomputed`, `test_dual_green_recorded`, `test_commit_hygiene`, `test_gate_entries_valid`, `test_no_deploy_or_push_in_logs`, `test_install_command_form`, `test_baseurl_gone_paths_relative`, `test_fixture_configs_untouched`, `test_unmasked_rows_classified`, `test_second_segment_ran`, `test_vinext_builds_before_and_after`, `test_no_new_test_failures`, `test_gate_driver_scripts_committed`, `test_rerun_logs_name_committed_driver`.
+- Tests that pass at base (guards): all `P3TrialHelperTests` cases (with the five new G2 guards), all `P3TrialScopeTests` cases, and `test_green_commits_after_tr5_base` (it validates the 5c.3 base capture; the listed commits that touch TR5 evidence paths descend from it). They guard the helpers, the scope rule, and the driver-head rule before the G2 record exists.
+- The TR1 to TR4 classes plus G1 stay exit 0 with the nine-commit Green list (`Ran 112 tests`, `OK`). The vinext module stays exit 0 (`Ran 29 tests`, `OK (skipped=21)`).
+- Orchestrator decisions in force (one line each): Q4 routes masked G2 diagnostics to the same group or records late_regressions. Q5 runs dual-green per `&&` segment and commits trials as `chore(trial): fix G2 ... (track_id: typescript7_native_migration_20260710)`.
+- `measure/tech-debt.md` stays untouched in this round (over its cap).
+- TR5 stays `[~]`. Green R5 owns the G2 patch, the reruns, the build and probe gates, `fixes.json`, and review R6. No install, build, type check, or heavy job ran. No production code, manifest, or lockfile changed.
 
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 
