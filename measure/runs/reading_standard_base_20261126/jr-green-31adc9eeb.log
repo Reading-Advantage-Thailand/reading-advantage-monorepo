@@ -1,0 +1,77 @@
+# Jr-Green log: P3 R3.12 round 6 (role base 31adc9eeb)
+
+Green fixes for review-a-8aa05d6f8 F1, F21, F22 and the domain 5D.4 failure (classes I1 to I4).
+
+## Scope and base verification
+
+- Track: reading_standard_base_20261126. Phase: Phase P3: Server-owned XP. Task R3.12.
+- phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2 (verified; resolves; inside phase_base..HEAD).
+- role_base_sha: 31adc9eeb (HEAD at start; Red commits 3b8474f8b, 00c28a2e8, 31adc9eeb all inside phase_base..HEAD).
+- The track is [~] in measure/tracks.md and R3.12 was [~] in plan.md before edits.
+- Unrelated gate logs from the review run were left uncommitted. No protected database or container was touched. No push. No build-graph run.
+- All heavy commands ran one at a time through HEAVY_PRIORITY=p1 heavy-run.sh. Isolated live container reading-xp-live-green-r6 on port 15436; the check removed it after every run.
+
+## Red rerun before implementation
+
+- Command: HEAVY_PRIORITY=p1 heavy-run.sh -c 'XP_LIVE_PORT=15436 XP_LIVE_CONTAINER=reading-xp-live-green-r6 bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh "xp-live-story-laq-sum|xp-live-typed-raw-target|xp-live-cross-route-replay"'
+- Exit 1; Test Suites: 3 failed, 3 total; Tests: 5 failed, 2 passed, 7 total. xp_live_db_removed=1.
+- Log: /tmp/opencode/green-r6-red-rerun.log.
+
+## Implementation
+
+- I1/F1: getActivityLog and getUserActivityData resolve each ledger row on its own (persisted activity row id first, then type-aware raw target) and sum all awards that resolve to one activity row. A paid LAQ answer (5) plus rating (10) now shows 15 in both readers, filtered and unfiltered.
+- I2/F21: the raw-target fallback compares ledger activityType with activity activityType, so ARTICLE_RATING and ARTICLE_READ on one raw article id each keep their own 10 XP.
+- I3/F22: the legacy award check in xp-authority.ts treats the game: target as the partial game key and ignores activity type. recordGameCompletion converts a unique violation that names xp_logs_game_activity_unique into a zero-XP duplicate; the transaction rolls back the completion row, so no second award and no partial completion remain. A typed-key violation still throws, as the older 5B.3 contract requires. Both replay orders pass.
+- I4/F23: stateful-db.ts now models xp_logs UNIQUE (user_id, activity_id, activity_type) plus a partial game key on (user_id, activity_id) where activityId starts with game:.
+- F19 duplication was not refactored.
+
+## Test-file corrections disclosed for audit
+
+- xp-live-story-history.test.ts (a prior-round Red test, not in the round-6 Red commit): its paid LAQ fixture was the same as I1 but expected 10 XP. F1 requires 15. The test name and three expectations were changed to 15. The assertion was strengthened, not weakened. Required for the full live gate to exit 0.
+- xp-live-cross-route-replay.test.ts (round-6 Red test): gameInput() inferred gameType and difficulty as string, so check-types failed with TS2322 at line 72. Two compile-only `as const` annotations were added. No assertion or runtime behavior changed. Required for check-types to exit 0.
+- No committed Red assertion, fixture seed, or helper behavior was removed or relaxed.
+
+## Gate evidence
+
+- Targeted Red command after implementation: exit 0; 3 suites, 7 tests passed; xp_live_db_removed=1. Log: /tmp/opencode/green-r6-targeted.log.
+- Full live suite, bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh: exit 0; xp_live_db_ready=1, xp_live_db_migrated=1, 14 suites and 99 tests passed, xp_live_db_removed=1. Log: /tmp/opencode/green-r6-live-full.log.
+- Domain vitest phase-4-adversarial.test.ts -t 5D.4: exit 0; 1 passed, 60 skipped. Full phase-4-adversarial.test.ts: exit 0; 61 passed. Domain games.test.ts and games-live.test.ts: exit 0; 51 passed. Logs: /tmp/opencode/green-r6-domain-5d.log and the corresponding command output.
+- xp-authority Jest pattern: exit 0; 27 suites and 145 tests passed, 13 live suites skipped. Log: /tmp/opencode/green-r6-xp-authority.log.
+- Full reading-advantage test: exit 0; 197 suites and 1307 tests passed, 13 skipped. Log: /tmp/opencode/green-r6-test.log.
+- reading-advantage check-types: exit 0. Log: /tmp/opencode/green-r6-check-types.log.
+- reading-advantage lint: exit 0; 0 errors, 2242 warnings. Log: /tmp/opencode/green-r6-lint.log.
+- vocabulary-games test: exit 0; 193 suites and 1868 tests passed. Log: /tmp/opencode/green-r6-games-test.log. No games baseline exists, so no subset comparison is claimed.
+- Failure-name subsets: test, check-types and lint each report baseline_names=0 final_names=0 new_names=0 exit_code=0 via checks/gate-failure-names.py and checks/subset.py --exit 0.
+- award-lock-order.sh: exit 0 with award_lock_order_ok=1 lock_line=16 tx_line=103.
+- xp-coverage.py: exit 0 with expected_endpoints=13 mapped=15 missing_routes=0 extra_routes=0 no_test=0 absent_test=0.
+- xp-client-contract.sh: exit 0 with controllers_checked=54 violations=0.
+- drizzle-kit check: exit 0 with Everything's fine. Log: /tmp/opencode/green-r6-drizzle.log.
+- bash measure/doctor.sh: exit 1 at the architecture step with "Analyzer input snapshot hash does not match current bytes". The same pre-existing manifest failure is recorded in R3.10. The documented live gate (full xp-live-db.sh) exits 0. Log: /tmp/opencode/green-r6-doctor.log.
+
+## Files added or changed by Green
+
+- apps/reading-advantage/server/controllers/user-controller.ts (implementation)
+- apps/reading-advantage/server/xp-authority.ts (implementation)
+- packages/domain/src/games/mutations.ts (implementation)
+- apps/reading-advantage/__tests__/xp-authority/helpers/stateful-db.ts (implementation-owned fake)
+- apps/reading-advantage/__tests__/xp-authority/xp-live-story-history.test.ts (stale expectation correction)
+- apps/reading-advantage/__tests__/xp-authority/xp-live-cross-route-replay.test.ts (compile-only type annotations)
+- measure/tracks/reading_standard_base_20261126/plan.md (plan evidence)
+- measure/runs/reading_standard_base_20261126/jr-green-31adc9eeb.log (this log)
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+task: R3.12
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: 31adc9eeb
+head_sha: 9d897c65f75c2ffc463fdcf0070d2173130c8acc
+commits: 9d897c65f (implementation); plan-evidence commit follows this log
+tests_run: red rerun exit 1 with 5 failed of 7; targeted live exit 0 with 7 passed; full live exit 0 with 14 suites and 99 tests; domain 5D.4 exit 0, full phase-4-adversarial exit 0 with 61 tests, domain games exit 0 with 51 tests; xp-authority exit 0 with 27 suites and 145 tests; full test exit 0 with 197 suites and 1307 tests
+gates: check-types exit 0; lint exit 0 with 0 errors; games-test exit 0 with 1868 tests; award-lock-order exit 0; xp-coverage exit 0; xp-client-contract exit 0; drizzle-kit check exit 0; doctor exit 1 at the pre-existing architecture manifest step; failure-name subsets new_names=0 for test, check-types and lint
+files_changed: apps/reading-advantage/server/controllers/user-controller.ts; apps/reading-advantage/server/xp-authority.ts; packages/domain/src/games/mutations.ts; apps/reading-advantage/__tests__/xp-authority/helpers/stateful-db.ts; apps/reading-advantage/__tests__/xp-authority/xp-live-story-history.test.ts; apps/reading-advantage/__tests__/xp-authority/xp-live-cross-route-replay.test.ts; measure/tracks/reading_standard_base_20261126/plan.md; measure/runs/reading_standard_base_20261126/jr-green-31adc9eeb.log
+known_failures: doctor.sh architecture-manifest hash mismatch, pre-existing at the Red HEAD and recorded in R3.10; no product test failure remains
+handoff: R3.12 flips to [x] with the implementation and plan-evidence SHAs. Audit note: two test-file edits were necessary and are disclosed above. The H2 paid-LAQ expectation was strengthened from 10 to 15 to match F1. The round-6 Red replay helper needed two compile-only `as const` annotations for check-types. No assertion was weakened. The next role should confirm these two edits are acceptable; if policy forbids any Green edit to a committed Red test, request a Mid Red retry for those two one-line changes. Review scope: the six source and test paths above.
+END_MEASURE_AGENT_RESULT
