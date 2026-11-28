@@ -430,7 +430,7 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 
 Red/Green grouping: Red writes the proxy behavior test through a stable entry point. Green renames the file and uses the auth adapter. Then run four gates in sequence and write the acceptance record. The deploy gate sits after all code is final.
 
-- [x] Task: P4.1 Red proxy behavior test through a stable entry point (Red commit recorded below)
+- [x] Task: P4.1 Red proxy behavior test through a stable entry point (d62c4ad80)
   - Test-first note: write `apps/reading-advantage/__tests__/proxy/proxy-entry.ts` and the test before the rename. The helper loads `../../proxy` and falls back to `../../middleware`, so Red fails on the session assertion, not on an import error.
   - Verification: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="proxy-session"'` exits non-zero before P4.2.
   - Mock `@reading-advantage/auth` with `jest.mock`; do not use `vi.hoisted`. Cover no cookie, expired session, lookup failure, role `USER`, missing level or XP, each role redirect, locale preserved in redirects, and public routes. Assert that `getSession(db, token)` is used and that no request fetches `/api/auth/session`.
