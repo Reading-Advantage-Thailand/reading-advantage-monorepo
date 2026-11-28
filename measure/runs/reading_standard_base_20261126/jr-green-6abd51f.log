@@ -1,0 +1,35 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: reading_standard_base_20261126
+phase: P4 (Proxy, final gates, and the final review deploy)
+task: P4.2 Green proxy with a direct session check
+phase_base_sha: f90dd15b5745799a2bf1a32b99a60208fd8a1102
+role_base_sha: 6abd51fbc579ea59d3054db7cd1fc9b3bcfa4e27
+red_commit: d62c4ad801ed892e9ca18876dd51f0bb285a0d90
+red_commit_inside_phase_range: yes
+implementation_commit: 353d2f66aac448026d03a19b68ced996cc555610
+red_command: HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="proxy-session"'
+red_rerun_exit: 1
+red_rerun_counts: Test Suites 1 failed 1 total; Tests 4 failed 17 passed 21 total
+red_rerun_failing: expired reason, error reason, getSession call, no self-fetch
+green_command_exit: 0
+green_counts: Test Suites 1 passed 1 total; Tests 21 passed 21 total
+static_checks_exit: 0
+static_checks: proxy.ts exists; middleware.ts absent; proxy.ts has no export const runtime; server/middleware.ts unchanged
+loaded_path_probe: LOADED_PATH=/home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage/proxy.ts
+loaded_path_probe_note: temporary probe removed before commit; no test file changed
+xp_authority_exit: 0
+xp_authority_counts: 27 suites passed and 14 skipped; 150 tests passed and 14 skipped
+check_types_exit: 0
+doctor_exit: 1
+doctor_detail: three structural guard steps pass; the architecture step reports the pre-existing V2 input-snapshot pin drift owned by architecture_ci_input_pin_20261110; the same step fails at base commit 6abd51fbc
+strategy_green_gate: section 7.2 of test-strategy.md exits 0
+tasks_flipped_to_x: P4.2 at implementation commit 353d2f66a with evidence in plan.md
+tasks_flipped_to_b: none
+new_files_added: none committed; the temporary loader probe was removed
+renamed_file: apps/reading-advantage/middleware.ts to apps/reading-advantage/proxy.ts
+immutable_red_tests: unchanged
+plan: P4.2 marked done with the implementation SHA; P4.3 set in progress; P4.1 deviation line recorded
+final_green_head: reported in the MEASURE_AGENT_RESULT handoff; this log travels in the plan-evidence commit
+handoff: none. P4.3 owns the final test gate comparison.
+END_MEASURE_AGENT_RESULT
