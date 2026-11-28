@@ -48,8 +48,6 @@ This file tracks all major tracks for the project.
   *Note: Daniel 2026-11-27: "Typescript and tooling upgrades should be completed before we start any new apps." First card by the PM's order.*
   *Note: Daniel 2026-11-27: for every platform change, Reading Advantage first, then Storytime, then the back office apps (accounting, workbooks, marketing, accounts), and Primary Advantage last, after the same change runs clean on the others.*
 
-- [~] **Track: Storytime L2 unit 2 app packages (light card)** — *created 2026-11-29* *Link: [./tracks/storytime_l2u2_packages_20261129/](./tracks/storytime_l2u2_packages_20261129/)*
-  *PM decision 2026-11-29: the 8 pinned tests are updated to the new receipt in the content commit. Test failure set equals the clean origin/master baseline; lint 0 errors. Worktree `/home/daniebo/Desktop/rama-worktrees/storytime-l2u2`.*
 - [ ] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
   *Description: Reading Phase 1 (light card) — created 2026-11-27*
 
@@ -807,6 +805,8 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 
 ## Archived Tracks
 
+- [x] **Track: Storytime L2 unit 2 app packages (light card)** — *created 2026-11-29, archived 2026-11-29* *Link: [./archive/storytime_l2u2_packages_20261129/](./archive/storytime_l2u2_packages_20261129/)*
+  Received weeks 9 to 16 at Workbooks commit 46ccf50c, updated the 8 pinned tests to the new receipt, and moved Storytime App traffic to revision `storytime-app-00048-xel`. Content commit `42b7711942b83a01efe2900caba398b32d888397`.
 - [x] **Track: Remove the void Storytime code from Primary** — *created 2026-11-07, archived 2026-11-27*
   *Link: [./archive/primary_storytime_removal_20261107/](./archive/primary_storytime_removal_20261107/)*
   *Description: Remove the void Storytime code from apps/primary-advantage (code part of task 7.1 of storytime_app_rebuild_20261025), so that Storytime lives only in apps/storytime. The route leaves production at the next Primary deploy by the team.*
