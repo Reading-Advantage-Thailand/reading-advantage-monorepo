@@ -2748,5 +2748,668 @@ class P3TrialTestRunTests(unittest.TestCase):
                     return
 
 
+# ---------------------------------------------------------------------------
+# Round B, TR4: list the regressions (test-strategy.md section 5b.8, TR4).
+#
+# The PM deviation of 2026-11-28 16:32 moved the 5.9.3 type-check control from
+# TR4 into TR2: each control row already runs immediately before its 7.0.2 row
+# and `typecheck-ts7.json` holds them in `control_rows`. No separate
+# `typecheck-control.json` exists. The TR4 tests read the type-check controls
+# from that key and say so. The test controls stay in TR4: `tests-control.json`
+# holds one 5.9.3 row for each workspace that fails under 7.0.2 (orchestrator
+# decision Q3), back to back with its 7.0.2 rerun. `regressions.json`
+# classifies every failing workspace from both B files.
+#
+# A `pre-existing` row cites the Phase 1 `compiler-baseline.json` failure entry
+# or the value `control-only` with a failing control row. A `regression` row
+# cites new `[file, line, code]` triples (types) or new `[file, test name]`
+# pairs (tests), never a bare count. `apps/reading-advantage` stays
+# `invalid-measurement` for type checks: its control has no valid 5.9.3 row.
+# ---------------------------------------------------------------------------
+
+TR4_MAX_LOAD1 = 6
+TR4_LOAD_WAIT_CAP_S = 60
+TESTS_CONTROL_REL = "evidence/phase3/trial/tests-control.json"
+REGRESSIONS_REL = "evidence/phase3/trial/regressions.json"
+CAUSE_CLASSES = (
+    "types-default",
+    "baseurl-removed",
+    "removed-option",
+    "diagnostic-change",
+    "js-api-consumer",
+    "peer-range",
+    "emit-change",
+    "memory",
+    "other",
+    "asset-declarations",
+)
+REGRESSION_ROW_CLASSES = (
+    "regression",
+    "pre-existing",
+    "unchanged-pass",
+    "improved",
+    "flaky",
+    "invalid-measurement",
+)
+REGRESSION_SUMMARY_KEYS = (
+    "regression",
+    "pre-existing",
+    "improved",
+    "unchanged-pass",
+    "flaky",
+    "invalid",
+)
+REGRESSION_ROW_KEYS = (
+    "workspace",
+    "kind",
+    "class",
+    "trial_compiler",
+    "control_ref",
+    "trial_ref",
+    "baseline_ref",
+    "diff",
+    "reason",
+)
+
+
+def _load_tr4_json(test: unittest.TestCase, rel: str, what: str) -> dict[str, Any]:
+    """Load a TR4 evidence record, or fail the calling test.
+
+    Args:
+        test: The calling test case.
+        rel: The track-relative evidence path.
+        what: The short file name for messages.
+
+    Returns:
+        The parsed record.
+    """
+    path = TRACK_DIR / rel
+    text = _read_text(path)
+    if text is None:
+        test.fail(f"TR4 record is missing: {path}")
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        test.fail(f"TR4 record does not parse ({what}): {exc}")
+    assert isinstance(data, dict)
+    return data
+
+
+def _tr4_typecheck_maps(
+    test: unittest.TestCase,
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Read the 7.0.2 rows and the 5.9.3 control rows of the type checks.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        The trial map and the control map, each keyed by workspace.
+    """
+    record = _load_typecheck_record(test, TYPECHECK_EVIDENCE_REL)
+    rows = record.get("rows")
+    controls = record.get("control_rows")
+    if not isinstance(rows, list) or not rows:
+        test.fail("TR4 type-check rows list is empty")
+    if not isinstance(controls, list) or not controls:
+        test.fail("TR4 type-check control rows are missing from typecheck-ts7.json")
+    assert isinstance(rows, list) and isinstance(controls, list)
+    trial = {r["workspace"]: r for r in rows if isinstance(r, dict) and r.get("workspace")}
+    control = {
+        r["workspace"]: r for r in controls if isinstance(r, dict) and r.get("workspace")
+    }
+    if not trial or not control:
+        test.fail("TR4 type-check maps name no workspace")
+    _no_forbidden_keys(test, record, "typecheck-ts7.json")
+    return trial, control
+
+
+def _tr4_test_maps(test: unittest.TestCase) -> dict[str, dict[str, Any]]:
+    """Read the 7.0.2 test rows, keyed by workspace.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        The trial test map.
+    """
+    record = _load_test_run_record(test)
+    rows = record.get("rows")
+    if not isinstance(rows, list) or not rows:
+        test.fail("TR4 test rows list is empty")
+    assert isinstance(rows, list)
+    trial = {r["workspace"]: r for r in rows if isinstance(r, dict) and r.get("workspace")}
+    if not trial:
+        test.fail("TR4 test map names no workspace")
+    return trial
+
+
+def _tr4_failing_test_workspaces(trial: dict[str, dict[str, Any]]) -> set[str]:
+    """Return the workspaces whose 7.0.2 test row fails.
+
+    Args:
+        trial: The trial test map.
+
+    Returns:
+        The workspaces with a non-zero exit or a failed test.
+    """
+    return {
+        workspace
+        for workspace, row in trial.items()
+        if row.get("exit_status") != 0 or (row.get("tests_failed") or 0) > 0
+    }
+
+
+def _tr4_baseline_failure_workspaces(test: unittest.TestCase) -> set[str]:
+    """Read the Phase 1 baseline workspaces that already fail type checks.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        The workspace names of the baseline `failures` list.
+    """
+    path = TRACK_DIR / "compiler-baseline.json"
+    text = _read_text(path)
+    if text is None:
+        test.fail(f"TR4 baseline file is missing: {path}")
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        test.fail(f"TR4 baseline file does not parse: {exc}")
+    assert isinstance(data, dict)
+    failures = data.get("ts59_workspace_baseline", {}).get("failures", [])
+    if not isinstance(failures, list) or not failures:
+        test.fail("TR4 baseline holds no failures list")
+    return {str(f.get("workspace")) for f in failures if isinstance(f, dict)}
+
+
+def _tr4_expected_class(
+    kind: str,
+    control_row: dict[str, Any] | None,
+    trial_row: dict[str, Any] | None,
+    flake: str | None = None,
+    parity: bool = False,
+) -> tuple[str, str]:
+    """Classify one workspace and kind with the TR4 validity rule.
+
+    Args:
+        kind: `types` or `tests`.
+        control_row: The 5.9.3 control row, or None.
+        trial_row: The 7.0.2 trial row, or None.
+        flake: The flake rerun result (`pass`, `fail`, or None).
+        parity: Whether the `--listFilesOnly` outputs match.
+
+    Returns:
+        The class and the cause or reason. A row with `valid: false`
+        (for example the reading-advantage control with no valid 5.9.3
+        baseline) is `invalid-measurement` before `classify` runs.
+    """
+    if not isinstance(control_row, dict) or not control_row:
+        return "invalid-measurement", "missing-row"
+    if control_row.get("valid") is False:
+        return "invalid-measurement", str(control_row.get("invalid_reason") or "invalid")
+    if not isinstance(trial_row, dict) or not trial_row:
+        return "invalid-measurement", "missing-row"
+    if trial_row.get("valid") is False:
+        return "invalid-measurement", str(trial_row.get("invalid_reason") or "invalid")
+    return classify(kind, control_row, trial_row, flake, parity)
+
+
+def _tr4_control_fails(row: dict[str, Any]) -> bool:
+    """Decide whether a control row itself fails.
+
+    Args:
+        row: The 5.9.3 control row.
+
+    Returns:
+        True when the control exits non-zero or reports diagnostics.
+    """
+    if row.get("exit_status") != 0:
+        return True
+    if row.get("diagnostics"):
+        return True
+    return bool(row.get("failures"))
+
+
+class P3TrialRegressionTests(unittest.TestCase):
+    """TR4 record: every failing workspace is classified, none is open."""
+
+    def test_control_rows_exist(self) -> None:
+        """5.9.3 controls cover the run list; test controls cover B failures."""
+        trial, control = _tr4_typecheck_maps(self)
+        base_sha = _trial_base_sha(self)
+        run_list, _ = _live_run_list(self, base_sha)
+        if sorted(control) != sorted(run_list):
+            self.fail("TR4 type-check control rows differ from the run list")
+        for workspace in run_list:
+            row = control[workspace]
+            if row.get("compiler") != "5.9.3":
+                self.fail(f"TR4 control row {workspace} names no 5.9.3 compiler")
+            text = _read_text(REPO_ROOT / str(row.get("log")))
+            if text is None:
+                self.fail(f"TR4 control row {workspace} log is missing")
+            if _labeled_line_value(text, "TSC_VERSION=") != "Version 5.9.3":
+                self.fail(f"TR4 control row {workspace} log names no 5.9.3 label")
+        test_trial = _tr4_test_maps(self)
+        want = _tr4_failing_test_workspaces(test_trial)
+        if not want:
+            self.fail("TR4 B test run names no failing workspace")
+            return
+        controls = _load_tr4_json(self, TESTS_CONTROL_REL, "tests-control.json")
+        rows = controls.get("rows")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR4 tests-control.json holds no rows")
+            return
+        assert isinstance(rows, list)
+        got = {r.get("workspace") for r in rows if isinstance(r, dict)}
+        if got != want:
+            self.fail("TR4 tests-control.json rows differ from the B failing set")
+        for row in rows:
+            if not isinstance(row, dict):
+                self.fail("TR4 tests-control.json holds a row that is not a mapping")
+                return
+            workspace = str(row.get("workspace", "?"))
+            if row.get("compiler") != "5.9.3":
+                self.fail(f"TR4 test control row {workspace} names no 5.9.3 compiler")
+                return
+            text = _read_text(REPO_ROOT / str(row.get("log")))
+            if text is None:
+                self.fail(f"TR4 test control row {workspace} log is missing")
+                return
+            if _labeled_line_value(text, "TSC_VERSION=") != "Version 5.9.3":
+                self.fail(f"TR4 test control row {workspace} log names no 5.9.3 label")
+                return
+            load1 = row.get("load1_start")
+            if (
+                not isinstance(load1, (int, float))
+                or isinstance(load1, bool)
+                or load1 > TR4_MAX_LOAD1
+            ):
+                self.fail(f"TR4 test control row {workspace} load1_start is over the ceiling")
+                return
+            wait = row.get("load_wait_s")
+            if (
+                not isinstance(wait, (int, float))
+                or isinstance(wait, bool)
+                or not 0 <= wait <= TR4_LOAD_WAIT_CAP_S
+            ):
+                self.fail(f"TR4 test control row {workspace} load_wait_s is over the cap")
+                return
+            logged = _labeled_line_value(text, "LOAD1_START=")
+            if logged is None:
+                self.fail(f"TR4 test control row {workspace} log misses LOAD1_START=")
+                return
+            try:
+                seen = float(logged.strip())
+            except ValueError:
+                self.fail(f"TR4 test control row {workspace} LOAD1_START is not a number")
+                return
+            if abs(seen - float(load1)) > 0.01:
+                self.fail(f"TR4 test control row {workspace} LOAD1_START differs from the row")
+
+    def test_every_row_classified(self) -> None:
+        """One row per workspace and kind, each with a class and no opening."""
+        trial_types, _ = _tr4_typecheck_maps(self)
+        test_trial = _tr4_test_maps(self)
+        record = _load_tr4_json(self, REGRESSIONS_REL, "regressions.json")
+        rows = record.get("rows")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR4 regressions.json holds no rows")
+            return
+        assert isinstance(rows, list)
+        want = {(w, "types") for w in trial_types} | {(w, "tests") for w in test_trial}
+        got = set()
+        for row in rows:
+            if not isinstance(row, dict):
+                self.fail("TR4 regressions.json holds a row that is not a mapping")
+                return
+            for key in REGRESSION_ROW_KEYS:
+                if key not in row:
+                    self.fail(f"TR4 row misses key: {key}")
+                    return
+            kind = row.get("kind")
+            if kind not in ("types", "tests"):
+                self.fail(f"TR4 row names an unknown kind: {kind!r}")
+                return
+            workspace = str(row.get("workspace", "?"))
+            got.add((workspace, kind))
+            if row.get("class") not in REGRESSION_ROW_CLASSES:
+                self.fail(f"TR4 row {workspace}/{kind} names an unknown class")
+                return
+            compiler = str(row.get("trial_compiler", ""))
+            if not TRIAL_COMPILER_PATTERN.match(compiler):
+                self.fail(f"TR4 row {workspace}/{kind} names no stable 7.0.x compiler")
+                return
+        if got != want:
+            self.fail("TR4 regressions.json rows differ from the B workspace set")
+        summary = record.get("summary")
+        if not isinstance(summary, dict):
+            self.fail("TR4 regressions.json holds no summary")
+            return
+        if summary.get("rows") != len(rows):
+            self.fail("TR4 summary rows differ from the row list")
+            return
+        _no_forbidden_keys(self, record, "regressions.json")
+
+    def test_classes_recomputed(self) -> None:
+        """The stored class equals the classifier output on the row pair."""
+        trial_types, control_types = _tr4_typecheck_maps(self)
+        test_trial = _tr4_test_maps(self)
+        controls = _load_tr4_json(self, TESTS_CONTROL_REL, "tests-control.json")
+        control_tests = {
+            r["workspace"]: r
+            for r in controls.get("rows", [])
+            if isinstance(r, dict) and r.get("workspace")
+        }
+        record = _load_tr4_json(self, REGRESSIONS_REL, "regressions.json")
+        rows = record.get("rows")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR4 regressions.json holds no rows")
+            return
+        assert isinstance(rows, list)
+        for row in rows:
+            if not isinstance(row, dict):
+                self.fail("TR4 regressions.json holds a row that is not a mapping")
+                return
+            workspace = str(row.get("workspace", "?"))
+            kind = row.get("kind")
+            if kind == "types":
+                control_row: dict[str, Any] | None = control_types.get(workspace)
+                trial_row: dict[str, Any] | None = trial_types.get(workspace)
+            elif kind == "tests":
+                control_row = control_tests.get(workspace)
+                trial_row = test_trial.get(workspace)
+            else:
+                self.fail(f"TR4 row {workspace} names an unknown kind")
+                return
+            want, cause = _tr4_expected_class(
+                str(kind),
+                control_row,
+                trial_row,
+                row.get("flake"),
+                bool(row.get("parity", False)),
+            )
+            if row.get("class") != want:
+                self.fail(f"TR4 row {workspace}/{kind} class differs from the recompute")
+                return
+            if cause == "memory" and row.get("cause_class") != "memory":
+                self.fail(f"TR4 row {workspace}/{kind} misses the memory cause")
+                return
+
+    def test_regression_rows_have_cause(self) -> None:
+        """Each regression row cites a cause class and new triples or pairs."""
+        trial_types, control_types = _tr4_typecheck_maps(self)
+        test_trial = _tr4_test_maps(self)
+        controls = _load_tr4_json(self, TESTS_CONTROL_REL, "tests-control.json")
+        control_tests = {
+            r["workspace"]: r
+            for r in controls.get("rows", [])
+            if isinstance(r, dict) and r.get("workspace")
+        }
+        record = _load_tr4_json(self, REGRESSIONS_REL, "regressions.json")
+        rows = record.get("rows")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR4 regressions.json holds no rows")
+            return
+        assert isinstance(rows, list)
+        found = False
+        for row in rows:
+            if not isinstance(row, dict) or row.get("class") != "regression":
+                continue
+            found = True
+            workspace = str(row.get("workspace", "?"))
+            kind = row.get("kind")
+            if row.get("cause_class") not in CAUSE_CLASSES:
+                self.fail(f"TR4 regression {workspace}/{kind} names an unknown cause")
+                return
+            diff = row.get("diff")
+            if not isinstance(diff, list) or not diff:
+                self.fail(f"TR4 regression {workspace}/{kind} holds no diff")
+                return
+            reason = row.get("reason")
+            if not isinstance(reason, str) or not reason.strip():
+                self.fail(f"TR4 regression {workspace}/{kind} holds no reason")
+                return
+            if kind == "types":
+                trial_set = _triple_set(trial_types.get(workspace))
+                control_set = _triple_set(control_types.get(workspace))
+                for entry in diff:
+                    if not isinstance(entry, list) or len(entry) != 3:
+                        self.fail(f"TR4 regression {workspace} diff holds no triple")
+                        return
+                    if tuple(entry) not in trial_set - control_set:
+                        self.fail(f"TR4 regression {workspace} diff cites no new triple")
+                        return
+            elif kind == "tests":
+                trial_set = _pair_set(test_trial.get(workspace))
+                control_set = _pair_set(control_tests.get(workspace))
+                for entry in diff:
+                    if not isinstance(entry, list) or len(entry) != 2:
+                        self.fail(f"TR4 regression {workspace} diff holds no pair")
+                        return
+                    if tuple(entry) not in trial_set - control_set:
+                        self.fail(f"TR4 regression {workspace} diff cites no new pair")
+                        return
+            else:
+                self.fail(f"TR4 regression {workspace} names an unknown kind")
+                return
+        if not found:
+            self.fail("TR4 regressions.json names no regression row to check")
+
+    def test_pre_existing_cites_reference(self) -> None:
+        """Each pre-existing row proves equal sets and cites its reference."""
+        trial_types, control_types = _tr4_typecheck_maps(self)
+        test_trial = _tr4_test_maps(self)
+        controls = _load_tr4_json(self, TESTS_CONTROL_REL, "tests-control.json")
+        control_tests = {
+            r["workspace"]: r
+            for r in controls.get("rows", [])
+            if isinstance(r, dict) and r.get("workspace")
+        }
+        baseline_workspaces = _tr4_baseline_failure_workspaces(self)
+        record = _load_tr4_json(self, REGRESSIONS_REL, "regressions.json")
+        rows = record.get("rows")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR4 regressions.json holds no rows")
+            return
+        assert isinstance(rows, list)
+        found = False
+        for row in rows:
+            if not isinstance(row, dict) or row.get("class") != "pre-existing":
+                continue
+            found = True
+            workspace = str(row.get("workspace", "?"))
+            kind = row.get("kind")
+            if kind == "types":
+                if _triple_set(trial_types.get(workspace)) != _triple_set(
+                    control_types.get(workspace)
+                ):
+                    self.fail(f"TR4 pre-existing {workspace} triples differ from control")
+                    return
+                control_row = control_types.get(workspace, {})
+            elif kind == "tests":
+                if _pair_set(test_trial.get(workspace)) != _pair_set(
+                    control_tests.get(workspace)
+                ):
+                    self.fail(f"TR4 pre-existing {workspace} pairs differ from control")
+                    return
+                control_row = control_tests.get(workspace, {})
+            else:
+                self.fail(f"TR4 pre-existing {workspace} names an unknown kind")
+                return
+            baseline_ref = row.get("baseline_ref")
+            if workspace in baseline_workspaces:
+                if not isinstance(baseline_ref, str) or workspace not in baseline_ref:
+                    self.fail(f"TR4 pre-existing {workspace} cites no baseline entry")
+                    return
+            else:
+                if baseline_ref != "control-only":
+                    self.fail(f"TR4 pre-existing {workspace} needs the control-only value")
+                    return
+                if not _tr4_control_fails(control_row):
+                    self.fail(f"TR4 pre-existing {workspace} control shows no failure")
+                    return
+        if not found:
+            self.fail("TR4 regressions.json names no pre-existing row to check")
+
+    def test_flake_rule(self) -> None:
+        """Regression test rows fail the rerun; flaky rows pass it."""
+        record = _load_tr4_json(self, REGRESSIONS_REL, "regressions.json")
+        rows = record.get("rows")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR4 regressions.json holds no rows")
+            return
+        assert isinstance(rows, list)
+        found = False
+        for row in rows:
+            if not isinstance(row, dict) or row.get("kind") != "tests":
+                continue
+            if row.get("class") not in ("regression", "flaky"):
+                continue
+            found = True
+            workspace = str(row.get("workspace", "?"))
+            want = "fail" if row.get("class") == "regression" else "pass"
+            if row.get("flake") != want:
+                self.fail(f"TR4 test row {workspace} flake is not {want}")
+                return
+            rerun = row.get("rerun_log")
+            if not isinstance(rerun, str) or not rerun:
+                self.fail(f"TR4 test row {workspace} names no rerun log")
+                return
+            text = _read_text(REPO_ROOT / rerun)
+            if text is None or not text.strip():
+                self.fail(f"TR4 test row {workspace} rerun log is missing or empty")
+                return
+        if not found:
+            self.fail("TR4 regressions.json names no test row with a flake result")
+
+    def test_invalid_rows_listed(self) -> None:
+        """Each invalid-measurement row appears in the summary with a reason."""
+        record = _load_tr4_json(self, REGRESSIONS_REL, "regressions.json")
+        rows = record.get("rows")
+        summary = record.get("summary")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR4 regressions.json holds no rows")
+            return
+        if not isinstance(summary, dict):
+            self.fail("TR4 regressions.json holds no summary")
+            return
+        assert isinstance(rows, list)
+        invalid = summary.get("invalid")
+        if not isinstance(invalid, list) or not invalid:
+            self.fail("TR4 summary holds no invalid list")
+            return
+        listed = {
+            (str(e.get("workspace")), str(e.get("kind")))
+            for e in invalid
+            if isinstance(e, dict)
+        }
+        for row in rows:
+            if not isinstance(row, dict) or row.get("class") != "invalid-measurement":
+                continue
+            key = (str(row.get("workspace")), str(row.get("kind")))
+            if key not in listed:
+                self.fail(f"TR4 invalid row {key[0]}/{key[1]} misses the summary list")
+                return
+        for entry in invalid:
+            if not isinstance(entry, dict):
+                self.fail("TR4 summary invalid list holds a row that is not a mapping")
+                return
+            if not str(entry.get("reason", "")).strip():
+                self.fail("TR4 summary invalid entry holds no reason")
+                return
+
+    def test_summary_recomputed(self) -> None:
+        """Summary integers equal the recount and the verdict follows."""
+        record = _load_tr4_json(self, REGRESSIONS_REL, "regressions.json")
+        rows = record.get("rows")
+        summary = record.get("summary")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR4 regressions.json holds no rows")
+            return
+        if not isinstance(summary, dict):
+            self.fail("TR4 regressions.json holds no summary")
+            return
+        assert isinstance(rows, list)
+        for key in REGRESSION_SUMMARY_KEYS:
+            want = sum(1 for r in rows if isinstance(r, dict) and r.get("class") == key)
+            if key == "invalid":
+                have = summary.get("invalid")
+                have_count = len(have) if isinstance(have, list) else -1
+            else:
+                have_count = summary.get(key)
+            if have_count != want:
+                self.fail(f"TR4 summary {key} differs from the recount")
+                return
+        try:
+            want_verdict = verdict(rows)
+        except ValueError:
+            self.fail("TR4 verdict raises on a non-7.0.x trial compiler")
+            return
+        if summary.get("verdict") != want_verdict:
+            self.fail("TR4 summary verdict differs from the recompute")
+
+    def test_state_restored(self) -> None:
+        """The 7.0.2 restore ran and the isolation snapshots match again."""
+        trial_types, _ = _tr4_typecheck_maps(self)
+        compilers = {r.get("compiler") for r in trial_types.values()}
+        if len(compilers) != 1:
+            self.fail("TR4 trial rows name more than one compiler")
+            return
+        compiler = compilers.pop()
+        record = _load_tr4_json(self, REGRESSIONS_REL, "regressions.json")
+        gates = record.get("gates")
+        if not isinstance(gates, list) or not gates:
+            self.fail("TR4 regressions.json holds no gates")
+            return
+        by_id = {g.get("id"): g for g in gates if isinstance(g, dict)}
+        swap = by_id.get("TR4-swap-B")
+        if not isinstance(swap, dict) or swap.get("exit") != 0:
+            self.fail("TR4 gates hold no passing TR4-swap-B entry")
+            return
+        text = _read_text(REPO_ROOT / str(swap.get("log")))
+        if text is None:
+            self.fail("TR4 TR4-swap-B log is missing")
+            return
+        if _labeled_line_value(text, "TSC_VERSION=") != f"Version {compiler}":
+            self.fail("TR4 TR4-swap-B log names no 7.0.x restore label")
+            return
+        snapshot = by_id.get("TR4-snapshot")
+        if not isinstance(snapshot, dict) or snapshot.get("exit") != 0:
+            self.fail("TR4 gates hold no passing TR4-snapshot entry")
+            return
+        snap_text = _read_text(REPO_ROOT / str(snapshot.get("log")))
+        if snap_text is None:
+            self.fail("TR4 TR4-snapshot log is missing")
+            return
+        if _labeled_line_value(snap_text, "MAIN_SNAPSHOT_EQUAL=") != "1":
+            self.fail("TR4 snapshot misses the main equality label")
+            return
+        if _labeled_line_value(snap_text, "ROLE_SNAPSHOT_EQUAL=") != "1":
+            self.fail("TR4 snapshot misses the role equality label")
+
+    def test_reading_advantage_invalid_measurement(self) -> None:
+        """Reading keeps no valid 5.9.3 type-check baseline, so it is listed."""
+        record = _load_tr4_json(self, REGRESSIONS_REL, "regressions.json")
+        rows = record.get("rows")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR4 regressions.json holds no rows")
+            return
+        assert isinstance(rows, list)
+        matches = [
+            r
+            for r in rows
+            if isinstance(r, dict)
+            and r.get("workspace") == "apps/reading-advantage"
+            and r.get("kind") == "types"
+        ]
+        if len(matches) != 1:
+            self.fail("TR4 regressions.json holds no single reading types row")
+            return
+        if matches[0].get("class") != "invalid-measurement":
+            self.fail("TR4 reading types row is not invalid-measurement")
+
+
 if __name__ == "__main__":
     unittest.main()

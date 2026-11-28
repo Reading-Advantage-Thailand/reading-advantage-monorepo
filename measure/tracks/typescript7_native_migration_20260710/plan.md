@@ -250,7 +250,7 @@ PM 2026-11-23: parked until after the 30 Nov launch.
   - Result: 47 workspaces, 27 pass rows, 20 fail rows, 27395 tests, 357 failed. Every row valid.
     Every load1_start at or below the PM ceiling 6. Green log: `measure/runs/typescript7_native_migration_20260710/green-p3t-tr3-5458d8d.log`.
   - Container `ts7-science-pg` (postgres:16-alpine on 127.0.0.1:5432, database `science_advantage_test`) stays up for the TR4 controls. TR4 removes it after the controls.
-- [ ] Task: List the regressions.
+- [~] Task: List the regressions.
   - What: separate new TypeScript 7 regressions from pre-existing failures. Name a cause class
     for each regression (for example `types` default, removed option, diagnostic change).
   - Files: `measure/tracks/typescript7_native_migration_20260710/evidence/` regression list.
@@ -429,6 +429,23 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - Stale Phase 2 module failures are not regressions: `test_repo_values_are_cited`, `test_green_commits_in_scope`, `test_lock_diff_in_scope`, `test_gate_results_complete`, `test_probe_logs_hold_status`.
 - No install, build, or workspace test ran. No production code, manifest, or lockfile changed. No push and no deploy ran.
 - TR3 stays `[~]`. Green writes the record; this role does not.
+
+#### TR4 Red evidence (Mid Red, 2026-11-28)
+
+- Role: Measure Mid Red. Task TR4 only (list the regressions).
+- phase_base_sha: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (resolves). role_base_sha: `01b66dbe3` (resolves; the pre-role HEAD).
+- New class in `measure/tests/test_typescript7_native_migration_phase3_trial.py`: `P3TrialRegressionTests` (the TR4 falsification contract of test-strategy.md section 5b.8). No TR1, TR2, or TR3 assertion changed.
+- Red command: `PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS='578e8feac b670eb682 01b66dbe3' python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialRegressionTests`.
+- Red result: exit non-zero with assertion failures only and no errors part. Full log: `measure/runs/typescript7_native_migration_20260710/mid-red-01b66db.log`.
+- Each failure names the missing TR4 evidence (`evidence/phase3/trial/tests-control.json` or `evidence/phase3/trial/regressions.json`). No test fails on an import or a syntax error.
+- Tests that fail at base: `P3TrialRegressionTests.test_control_rows_exist`, `P3TrialRegressionTests.test_every_row_classified`, `P3TrialRegressionTests.test_classes_recomputed`, `P3TrialRegressionTests.test_regression_rows_have_cause`, `P3TrialRegressionTests.test_pre_existing_cites_reference`, `P3TrialRegressionTests.test_flake_rule`, `P3TrialRegressionTests.test_invalid_rows_listed`, `P3TrialRegressionTests.test_summary_recomputed`, `P3TrialRegressionTests.test_state_restored`, `P3TrialRegressionTests.test_reading_advantage_invalid_measurement`.
+- Tests that pass at base (guards): the `P3TrialHelperTests` cases and the five `P3TrialScopeTests` cases. They guard the helpers and the scope rule before the TR4 records exist.
+- PM deviation (2026-11-28 16:32): the 5.9.3 type-check controls already live in `typecheck-ts7.json` under `control_rows`. The TR4 tests read them there and require `tests-control.json` only for the test controls. No separate `typecheck-control.json` exists.
+- Orchestrator decision Q3 holds: `tests-control.json` covers exactly the workspaces that fail under 7.0.2 (recomputed from `tests-ts7.json`), back to back with their 7.0.2 rerun, with the PM load ceiling and wait cap recorded per row.
+- The TR1, TR2, and TR3 classes stay exit 0 with the phase base and the three TR3 Green commits. The vinext module stays exit 0.
+- Stale Phase 2 module failures are not regressions: `test_repo_values_are_cited`, `test_green_commits_in_scope`, `test_lock_diff_in_scope`, `test_gate_results_complete`, `test_probe_logs_hold_status`.
+- No install, build, type check, or heavy job ran. No production code, manifest, or lockfile changed. No push and no deploy ran.
+- TR4 stays `[~]`. Green writes the TR4 records; this role does not.
 
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 
