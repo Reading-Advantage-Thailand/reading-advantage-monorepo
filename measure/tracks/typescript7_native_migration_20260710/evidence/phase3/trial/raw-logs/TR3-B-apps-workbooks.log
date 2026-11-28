@@ -1,0 +1,52 @@
+heavy-run: lock wait over 600 s — priority p2 — holder PID 3743223: flock -n -E 201 /home/daniebo/Desktop/primary-parity-progress/heavy.lock.1 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --locked -c timeout -k 30 1200 node_modules/.bin/vitest run tests/apk3d tests/games tests/old-browser tests/host --maxWorkers=1 
+GATE=TR3-B-apps-workbooks
+CMD=capture-test-runs.py --workspace apps/workbooks --gate TR3-B-apps-workbooks
+START_EPOCH=1795864238
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=4.08
+MEMAVAIL_MB_START=15377
+SWAPFREE_KIB_START=5110436
+DISK_FREE_MB=537739
+TSC_VERSION=Version 7.0.2
+WS=apps/workbooks
+RUNNER=vitest
+TEST_FILES_GIT=30
+TSC_VERSION=Version 7.0.2
+WS=apps/workbooks
+RUNNER=vitest
+TEST_FILES_GIT=30
+SCRIPT=vitest run
+CMD=pnpm --filter workbooks exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=4.08
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=15373
+SWAPFREE_KIB_START=5110436
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/workbooks
+
+
+ Test Files  30 passed (30)
+      Tests  266 passed (266)
+   Start at  18:10:54
+   Duration  26.70s (transform 3.44s, setup 0ms, import 14.07s, tests 2.62s, environment 7.04s)
+
+WS_EXIT=0
+PEAK_RSS_KIB=431472
+ELAPSED_MS=42550
+LOAD1_START=4.08
+LOAD1_END=4.12
+SWAPFREE_KIB_END=5110552
+WS_EXIT=0
+PEAK_RSS_KIB=431472
+ELAPSED_MS=42550
+LOAD1_START=4.08
+LOAD1_END=4.12
+SWAPFREE_KIB_END=5110552
+VALID=1
+SWAPFREE_KIB_END=5110552
+LOAD1_END=4.12
+EXIT=0
+ELAPSED_S=43

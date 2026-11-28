@@ -1,0 +1,58 @@
+WS=packages/reading-advantage-scripts
+RUNNER=node-test
+TEST_FILES_GIT=1
+SCRIPT=node --test generateArticle.test.js
+CMD=pnpm --filter @reading-advantage/scripts exec node --test generateArticle.test.js
+EXTRA_ENV=NODE_OPTIONS=--test-reporter=tap
+TSC_VERSION=Version 7.0.2
+LOAD1_START=2.46
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16238
+SWAPFREE_KIB_START=5456720
+TAP version 13
+# ◇ injected env (0) from config.env // tip: ◈ secrets for agents [www.dotenvx.com]
+# prompt: Please write non-fiction article of about 920 words. Try to make the average sentence length 11 words and try to make the text somewhat predictable in the genre of Science and subgenre of Biology. The topic of the article is Cells Write it to a 4th grade reading level.
+# is fiction: false
+# modified: {
+#   title: 'A Test Article',
+#   content: 'First line. Second line.',
+#   grade: 4
+# }
+# Error generating article: provider unavailable
+# Error generating article: provider unavailable
+# Error generating article: provider unavailable
+# prompt: Please write non-fiction article of about 920 words. Try to make the average sentence length 11 words and try to make the text somewhat predictable in the genre of Science and subgenre of Biology. The topic of the article is Cells Write it to a 4th grade reading level.
+# is fiction: false
+# Subtest: loads and returns one structured article through the installed client interface
+ok 1 - loads and returns one structured article through the installed client interface
+  ---
+  duration_ms: 1.426719
+  type: 'test'
+  ...
+# Subtest: bounds retries and surfaces provider failure
+ok 2 - bounds retries and surfaces provider failure
+  ---
+  duration_ms: 0.602795
+  type: 'test'
+  ...
+# Subtest: rejects a malformed structured response
+ok 3 - rejects a malformed structured response
+  ---
+  duration_ms: 0.250928
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 124.552342
+WS_EXIT=0
+PEAK_RSS_KIB=181584
+ELAPSED_MS=2490
+LOAD1_START=2.46
+LOAD1_END=2.35
+SWAPFREE_KIB_END=5456736

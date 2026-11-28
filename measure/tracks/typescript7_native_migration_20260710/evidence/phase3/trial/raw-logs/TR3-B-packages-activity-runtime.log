@@ -1,0 +1,51 @@
+GATE=TR3-B-packages-activity-runtime
+CMD=capture-test-runs.py --workspace packages/activity-runtime --gate TR3-B-packages-activity-runtime
+START_EPOCH=1795864418
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=4.18
+MEMAVAIL_MB_START=15514
+SWAPFREE_KIB_START=5115932
+DISK_FREE_MB=538328
+TSC_VERSION=Version 7.0.2
+WS=packages/activity-runtime
+RUNNER=vitest
+TEST_FILES_GIT=13
+TSC_VERSION=Version 7.0.2
+WS=packages/activity-runtime
+RUNNER=vitest
+TEST_FILES_GIT=13
+SCRIPT=vitest run --maxWorkers=1
+CMD=pnpm --filter @reading-advantage/activity-runtime exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=4.18
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=15440
+SWAPFREE_KIB_START=5115932
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/activity-runtime
+
+
+ Test Files  12 passed (12)
+      Tests  66 passed (66)
+   Start at  18:13:42
+   Duration  2.30s (transform 349ms, setup 0ms, import 1.03s, tests 158ms, environment 1ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=180908
+ELAPSED_MS=6300
+LOAD1_START=4.18
+LOAD1_END=4.09
+SWAPFREE_KIB_END=5116000
+WS_EXIT=0
+PEAK_RSS_KIB=180908
+ELAPSED_MS=6300
+LOAD1_START=4.18
+LOAD1_END=4.09
+SWAPFREE_KIB_END=5116000
+VALID=1
+SWAPFREE_KIB_END=5116000
+LOAD1_END=4.09
+EXIT=0
+ELAPSED_S=7

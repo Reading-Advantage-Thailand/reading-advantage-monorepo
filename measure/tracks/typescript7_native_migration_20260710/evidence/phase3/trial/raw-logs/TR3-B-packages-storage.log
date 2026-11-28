@@ -1,0 +1,51 @@
+GATE=TR3-B-packages-storage
+CMD=capture-test-runs.py --workspace packages/storage --gate TR3-B-packages-storage
+START_EPOCH=1795867352
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=2.44
+MEMAVAIL_MB_START=15485
+SWAPFREE_KIB_START=5456796
+DISK_FREE_MB=526051
+TSC_VERSION=Version 7.0.2
+WS=packages/storage
+RUNNER=vitest
+TEST_FILES_GIT=8
+TSC_VERSION=Version 7.0.2
+WS=packages/storage
+RUNNER=vitest
+TEST_FILES_GIT=8
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/storage exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=2.44
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=15915
+SWAPFREE_KIB_START=5456796
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/storage
+
+
+ Test Files  8 passed (8)
+      Tests  82 passed (82)
+   Start at  19:02:35
+   Duration  1.73s (transform 147ms, setup 0ms, import 560ms, tests 376ms, environment 1ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=185812
+ELAPSED_MS=5190
+LOAD1_START=2.44
+LOAD1_END=2.56
+SWAPFREE_KIB_END=5456812
+WS_EXIT=0
+PEAK_RSS_KIB=185812
+ELAPSED_MS=5190
+LOAD1_START=2.44
+LOAD1_END=2.56
+SWAPFREE_KIB_END=5456812
+VALID=1
+SWAPFREE_KIB_END=5456812
+LOAD1_END=2.56
+EXIT=0
+ELAPSED_S=5

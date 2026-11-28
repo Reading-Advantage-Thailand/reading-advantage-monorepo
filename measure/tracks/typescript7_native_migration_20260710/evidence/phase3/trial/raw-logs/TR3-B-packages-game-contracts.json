@@ -1,0 +1,29 @@
+{
+  "gate": "TR3-B-packages-game-contracts",
+  "row": {
+    "workspace": "packages/game-contracts",
+    "package_name": "@reading-advantage/game-contracts",
+    "script": "vitest run",
+    "runner": "vitest",
+    "command": "pnpm --filter @reading-advantage/game-contracts exec vitest run --maxWorkers=1",
+    "extra_env": {},
+    "exit_status": 0,
+    "files_total": 14,
+    "files_failed": 0,
+    "tests_total": 290,
+    "tests_passed": 290,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "failures": [],
+    "shards": [],
+    "peak_rss_kib": 192272,
+    "elapsed_ms": 7420,
+    "load1_start": 3.81,
+    "load_wait_s": 0,
+    "valid": true,
+    "invalid_reason": "",
+    "no_test_files": false,
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-packages-game-contracts-packages-game-contracts.log",
+    "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-packages-game-contracts-packages-game-contracts.time"
+  }
+}

@@ -1,0 +1,86 @@
+GATE=TR3-B-packages-config
+CMD=capture-test-runs.py --workspace packages/config --gate TR3-B-packages-config
+START_EPOCH=1795864780
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=5.15
+MEMAVAIL_MB_START=17409
+SWAPFREE_KIB_START=5172984
+DISK_FREE_MB=538312
+TSC_VERSION=Version 7.0.2
+WS=packages/config
+RUNNER=vitest
+TEST_FILES_GIT=4
+TSC_VERSION=Version 7.0.2
+WS=packages/config
+RUNNER=vitest
+TEST_FILES_GIT=4
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/config exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=5.15
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=17298
+SWAPFREE_KIB_START=5172984
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/config
+
+ ❯ src/__tests__/wave2-observability-provider-guard.test.ts (2 tests | 2 failed) 72ms
+     × counts real calls and ignores matching text in comments and strings 3ms
+     × regression-protects against new console.error in production paths and forbids direct Sentry capture outside the observability adapter 67ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/wave2-observability-provider-guard.test.ts > Wave 2 Phase 2 — observability provider guard > counts real calls and ignores matching text in comments and strings
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ findHits src/__tests__/wave2-observability-provider-guard.test.ts:241:21
+    239|     fileName,
+    240|     source,
+    241|     ts.ScriptTarget.Latest,
+       |                     ^
+    242|     true,
+    243|     fileName.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ src/__tests__/wave2-observability-provider-guard.test.ts:282:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/wave2-observability-provider-guard.test.ts > Wave 2 Phase 2 — observability provider guard > regression-protects against new console.error in production paths and forbids direct Sentry capture outside the observability adapter
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ findHits src/__tests__/wave2-observability-provider-guard.test.ts:241:21
+    239|     fileName,
+    240|     source,
+    241|     ts.ScriptTarget.Latest,
+       |                     ^
+    242|     true,
+    243|     fileName.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ src/__tests__/wave2-observability-provider-guard.test.ts:308:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 9 passed (11)
+   Start at  18:19:48
+   Duration  586ms (transform 92ms, setup 0ms, import 123ms, tests 89ms, environment 0ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/config:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=181240
+ELAPSED_MS=8680
+LOAD1_START=5.15
+LOAD1_END=6.14
+SWAPFREE_KIB_END=5172988
+WS_EXIT=1
+PEAK_RSS_KIB=181240
+ELAPSED_MS=8680
+LOAD1_START=5.15
+LOAD1_END=6.14
+SWAPFREE_KIB_END=5172988
+VALID=1
+SWAPFREE_KIB_END=5172988
+LOAD1_END=6.14
+EXIT=0
+ELAPSED_S=9

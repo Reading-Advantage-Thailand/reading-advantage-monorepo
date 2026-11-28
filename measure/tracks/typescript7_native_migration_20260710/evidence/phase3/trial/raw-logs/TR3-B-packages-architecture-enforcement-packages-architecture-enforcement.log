@@ -1,0 +1,1544 @@
+WS=packages/architecture-enforcement
+RUNNER=vitest
+TEST_FILES_GIT=38
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/architecture-enforcement exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=5.06
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16802
+SWAPFREE_KIB_START=5171632
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/architecture-enforcement
+
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts (30 tests | 21 failed) 1918ms
+     × resume_fixture_positive_control 133ms
+     × ac9_step_lines_for_every_step 1ms
+     × ac9_batch_lines_count_up_to_total 1ms
+     × ac10_store_written_after_partial_run 1ms
+     × ac10_store_holds_no_hash_key 1ms
+     × ac11_store_from_another_head_is_discarded 134ms
+     × ac11_changed_candidate_root_bypasses_store 1ms
+     × ac12_run_stops_at_budget_with_exit_3 0ms
+     × ac12_partial_run_writes_no_manifest_with_acknowledge 0ms
+     × ac13_resume_analyzes_only_missing_modules 1ms
+     × ac13_last_run_writes_manifest_and_deletes_store 0ms
+     × ac13_complete_store_makes_no_analyzer_call 0ms
+     × ac14_split_manifest_equals_full_manifest_field_by_field 0ms
+     × ac14_key_set_equals_v2_manifest_keys 116ms
+     × ac15_projections_equal_run_count 0ms
+     × ac15_each_module_analyzed_once_per_pass 0ms
+     × ac15_unsplit_refresh_keeps_fr7_counts 0ms
+     × ac15_validation_adds_no_projection_or_analyzer_call 0ms
+     × ac16_store_holds_a_record_for_each_pass 0ms
+     × ac16_pass_two_starts_after_pass_one_completes 0ms
+     × ac16_changed_pass_two_finding_exits_2 0ms
+ ❯ src/__tests__/architecture-v2-route-adversarial.test.ts (73 tests | 4 failed) 1956ms
+     × v2_check_fails_a_new_production_finding 210ms
+     × v2_check_stays_clean_for_reviewed_baselined_debt 163ms
+     × v2_check_fails_a_second_new_finding_besides_baselined_debt 146ms
+     × v2_check_ignores_a_manifest_that_stages_the_new_finding 128ms
+ ❯ src/__tests__/architecture-v2-route-14d.test.ts (12 tests | 1 failed) 3159ms
+     × preview_stages_current_delta_and_rebinds_four_files 459ms
+ ❯ src/__tests__/architecture-ci-input-pin.test.ts (20 tests | 20 skipped) 196ms
+ ❯ src/__tests__/architecture-analyzer-cost.test.ts (8 tests | 8 skipped) 253ms
+ ❯ src/__tests__/analyzer-scale-resolution.test.ts (15 tests | 15 failed) 495ms
+     × uses the nearest tsconfig, maps emitted .js to TypeScript, and ignores asset misses 12ms
+     × resolves path aliases inherited from an extended tsconfig 3ms
+     × resolves tracked package tsconfig aliases without node_modules bytes 3ms
+     × remains fail-closed for missing extensionless and emitted-code imports 2ms
+     × preserves logical package build targets in normal and tracked modes 5ms
+     × treats tracked node_modules path mappings as external dependencies 5ms
+     × fails closed for unsafe and cyclic tracked tsconfig extends 2ms
+     × reports missing tracked internal aliases as module resolution errors 2ms
+     × processes a shared-config source batch deterministically within a bounded interval 36ms
+     × propagates policy origins through cyclic barrels independent of source order 92ms
+     × keeps same-name client bindings isolated across lexical scopes 84ms
+     × keeps ordinary matching-name symbols clean 65ms
+     × keeps direct database table bindings detected 54ms
+     × keeps true database re-exports detected 70ms
+     × does not infer table resources from runtime contracts with matching names 61ms
+ ❯ src/__tests__/baseline-validation.test.ts (11 tests | 5 failed) 3963ms
+     × wires tracked inventory through both expected domain baseline files 205ms
+     × fails closed before baseline reads when tracked source cannot parse 84ms
+     × fails closed when an exact test exception has not been reviewed 75ms
+     × validates analyzer-complete provenance and fails closed on live checker drift 213ms
+     × keeps production evidence stable for unrelated dirt and sensitive to Coding bytes 131ms
+ ❯ src/__tests__/baseline-update.test.ts (16 tests | 7 failed) 482ms
+     × previews live debt without writing either configured baseline 103ms
+     × writes both live baselines only after acknowledged reviewed additions 64ms
+     × rejects acknowledged writes that target a protected v1 baseline 64ms
+     × preserves a baseline changed after analysis instead of overwriting it 50ms
+     × requires owner and rationale before an acknowledged live addition 68ms
+     × fails closed without writes for parser and invalid-config failures 42ms
+     × restores both original files when the second replacement fails 54ms
+ ❯ src/__tests__/policy-selection-v2.red.test.ts (3 tests | 2 failed) 463ms
+     × preserves the Gate 1 v1 findings, diagnostics, ordering, counts, and bytes 107ms
+     × detects hardened analyzer cases under explicit v2 selection 63ms
+ ❯ src/__tests__/inventory.test.ts (19 tests | 7 failed) 117ms
+     × extracts structured import, re-export, dynamic, require, environment, and query facts 7ms
+     × serializes byte-identically regardless of tracked-file order 2ms
+     × ignores exact generated roots but scans tracked production nested below build-like names 2ms
+     × reports malformed sources without source bodies or absolute paths 1ms
+     × projects direct policy matches into reviewed, owner-specific candidates 2ms
+     × derives accountable owners across package, integration, service, and fallback roots 2ms
+     × ac18_inventory_scans_only_the_control 2ms
+ ❯ src/__tests__/architecture-reconciliation-cli.test.ts (6 tests | 1 failed) 376ms
+     × exercises repository discovery and the production default boundaries 8ms
+ ❯ src/__tests__/analyzer-resolution.test.ts (6 tests | 6 failed) 64ms
+     × resolves exact workspace package exports to repository source files 56ms
+     × resolves tsconfig aliases and the aliased source re-export 1ms
+     × resolves local barrels and static-string dynamic imports 1ms
+     × records namespace imports and CommonJS requires without source bodies 2ms
+     × fails closed for malformed source, resolver config, and internal modules 2ms
+     × emits byte-identical results for reversed input order 1ms
+ ❯ src/__tests__/architecture-check.test.ts (3 tests | 1 failed) 222ms
+     × checks a live repository read-only and fails closed for parser and config errors 216ms
+ ❯ src/__tests__/analyzer-hardening.test.ts (2 tests | 2 failed) 172ms
+     × preserves distinct module and resource origins selected by one rule 98ms
+     × enforces durable access forms outside the adapter and allows adapter SQL 72ms
+ ❯ src/__tests__/architecture-check-coverage.test.ts (3 tests | 2 failed) 402ms
+     × uses default policy, tracked-source selection, and workspace discovery 192ms
+     × passes resolver config and stably sorts multiple analyzer errors 129ms
+ ❯ src/__tests__/analyzer-counterexamples.red.test.ts (21 tests | 21 failed) 1676ms
+     × 'database-alias-import' produces its named ownership result 113ms
+     × 'database-approved-postgres-job-adapter' produces its named ownership result 98ms
+     × 'database-barrel-import' produces its named ownership result 102ms
+     × 'database-direct-import' produces its named ownership result 90ms
+     × 'database-dynamic-import' produces its named ownership result 82ms
+     × 'database-raw-client-route' produces its named ownership result 67ms
+     × 'database-webhook-job-table' produces its named ownership result 70ms
+     × 'database-worker-job-port' produces its named ownership result 69ms
+     × 'database-worker-job-table' produces its named ownership result 73ms
+     × 'provider-ai-adapter' produces its named ownership result 73ms
+     × 'provider-ai-alias-import' produces its named ownership result 71ms
+     × 'provider-ai-client-construction' produces its named ownership result 68ms
+     × 'provider-ai-credential-read' produces its named ownership result 88ms
+     × 'provider-ai-direct-import' produces its named ownership result 95ms
+     × 'provider-ai-internal-interface' produces its named ownership result 92ms
+     × 'provider-exact-test-exception' produces its named ownership result 65ms
+     × 'provider-integration-adapter' produces its named ownership result 73ms
+     × 'provider-integration-dynamic-import' produces its named ownership result 74ms
+     × 'provider-storage-adapter' produces its named ownership result 70ms
+     × 'provider-storage-barrel-import' produces its named ownership result 76ms
+     × 'provider-storage-internal-interface' produces its named ownership result 67ms
+ ❯ src/__tests__/database-counterexamples.test.ts (2 tests | 1 failed) 16ms
+     × keeps every exact fixture readable and TypeScript-parseable 10ms
+ ❯ src/__tests__/provider-counterexamples.test.ts (2 tests | 1 failed) 14ms
+     × keeps every exact provider fixture readable and TypeScript-parseable 10ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/architecture-analyzer-cost.test.ts > architecture analyzer refresh cost
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:555:132
+    557|     const candidate = extendsValue.endsWith(".json")
+    558|       ? extendsValue
+    559|       : `${extendsValue}.json`;
+       |                ^
+    560|     const resolved = trackedResolverPath(
+    561|       repoRoot,
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:629:3
+ ❯ analyzeArchitectureSources src/analyzer.ts:1514:17
+ ❯ Module.computeAnalyzerReportSha256 src/v2-manifest-validation.ts:1287:41
+ ❯ createBaseFixture src/__tests__/architecture-analyzer-cost.test.ts:249:22
+ ❯ src/__tests__/architecture-analyzer-cost.test.ts:405:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/99]⎯
+
+ FAIL  src/__tests__/architecture-ci-input-pin.test.ts > architecture CI input pin contract
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ computeAnalyzerReportSha256 src/v2-manifest-validation.ts:1287:41
+ ❯ createBaseFixture src/__tests__/architecture-ci-input-pin.test.ts:167:22
+ ❯ src/__tests__/architecture-ci-input-pin.test.ts:284:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/99]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 97 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'database-alias-import' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'database-approved-postgres-job-adapter' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'database-barrel-import' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'database-direct-import' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'database-dynamic-import' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'database-raw-client-route' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'database-webhook-job-table' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'database-worker-job-table' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-ai-adapter' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-ai-client-construction' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-ai-credential-read' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-ai-direct-import' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-ai-internal-interface' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-exact-test-exception' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-integration-adapter' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-integration-dynamic-import' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-storage-adapter' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-storage-barrel-import' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-storage-internal-interface' produces its named ownership result
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ src/__tests__/analyzer-counterexamples.red.test.ts:29:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/99]⎯
+
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'database-worker-job-port' produces its named ownership result
+ FAIL  src/__tests__/analyzer-counterexamples.red.test.ts > architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-ai-alias-import' produces its named ownership result
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ src/__tests__/analyzer-counterexamples.red.test.ts:29:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/99]⎯
+
+ FAIL  src/__tests__/analyzer-hardening.test.ts > architecture analyzer evidence hardening > preserves distinct module and resource origins selected by one rule
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ src/__tests__/analyzer-hardening.test.ts:69:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/99]⎯
+
+ FAIL  src/__tests__/analyzer-hardening.test.ts > architecture analyzer evidence hardening > enforces durable access forms outside the adapter and allows adapter SQL
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ src/__tests__/analyzer-hardening.test.ts:116:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/99]⎯
+
+ FAIL  src/__tests__/analyzer-resolution.test.ts > architecture source loading and module resolution > resolves exact workspace package exports to repository source files
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ loadArchitectureSources src/analyzer.ts:1188:19
+ ❯ src/__tests__/analyzer-resolution.test.ts:33:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/99]⎯
+
+ FAIL  src/__tests__/analyzer-resolution.test.ts > architecture source loading and module resolution > resolves tsconfig aliases and the aliased source re-export
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ loadArchitectureSources src/analyzer.ts:1188:19
+ ❯ src/__tests__/analyzer-resolution.test.ts:54:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/99]⎯
+
+ FAIL  src/__tests__/analyzer-resolution.test.ts > architecture source loading and module resolution > resolves local barrels and static-string dynamic imports
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ loadArchitectureSources src/analyzer.ts:1188:19
+ ❯ src/__tests__/analyzer-resolution.test.ts:88:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/99]⎯
+
+ FAIL  src/__tests__/analyzer-resolution.test.ts > architecture source loading and module resolution > records namespace imports and CommonJS requires without source bodies
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ loadArchitectureSources src/analyzer.ts:1188:19
+ ❯ src/__tests__/analyzer-resolution.test.ts:141:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/99]⎯
+
+ FAIL  src/__tests__/analyzer-resolution.test.ts > architecture source loading and module resolution > fails closed for malformed source, resolver config, and internal modules
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ loadArchitectureSources src/analyzer.ts:1188:19
+ ❯ src/__tests__/analyzer-resolution.test.ts:167:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/99]⎯
+
+ FAIL  src/__tests__/analyzer-resolution.test.ts > architecture source loading and module resolution > emits byte-identical results for reversed input order
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ loadArchitectureSources src/analyzer.ts:1188:19
+ ❯ src/__tests__/analyzer-resolution.test.ts:205:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/99]⎯
+
+ FAIL  src/__tests__/analyzer-scale-resolution.test.ts > architecture source loading at repository scale > uses the nearest tsconfig, maps emitted .js to TypeScript, and ignores asset misses
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ loadArchitectureSources src/analyzer.ts:1188:19
+ ❯ src/__tests__/analyzer-scale-resolution.test.ts:65:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/99]⎯
+
+ FAIL  src/__tests__/analyzer-scale-resolution.test.ts > architecture source loading at repository scale > resolves path aliases inherited from an extended tsconfig
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ loadArchitectureSources src/analyzer.ts:1188:19
+ ❯ src/__tests__/analyzer-scale-resolution.test.ts:119:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/99]⎯
+
+ FAIL  src/__tests__/analyzer-scale-resolution.test.ts > architecture source loading at repository scale > resolves tracked package tsconfig aliases without node_modules bytes
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ loadArchitectureSources src/analyzer.ts:1188:19
+ ❯ src/__tests__/analyzer-scale-resolution.test.ts:166:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/99]⎯
+
+ FAIL  src/__tests__/analyzer-scale-resolution.test.ts > architecture source loading at repository scale > remains fail-closed for missing extensionless and emitted-code imports
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ loadArchitectureSources src/analyzer.ts:1188:19
+ ❯ src/__tests__/analyzer-scale-resolution.test.ts:189:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/99]⎯
+
+ FAIL  src/__tests__/analyzer-scale-resolution.test.ts > architecture source loading at repository scale > preserves logical package build targets in normal and tracked modes
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ loadArchitectureSources src/analyzer.ts:1188:19
+ ❯ src/__tests__/analyzer-scale-resolution.test.ts:228:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/99]⎯
+
+ FAIL  src/__tests__/analyzer-scale-resolution.test.ts > architecture source loading at repository scale > treats tracked node_modules path mappings as external dependencies
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ loadArchitectureSources src/analyzer.ts:1188:19
+ ❯ src/__tests__/analyzer-scale-resolution.test.ts:281:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/99]⎯
+
+ FAIL  src/__tests__/analyzer-scale-resolution.test.ts > architecture source loading at repository scale > fails closed for unsafe and cyclic tracked tsconfig extends
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ loadArchitectureSources src/analyzer.ts:1188:19
+ ❯ src/__tests__/analyzer-scale-resolution.test.ts:307:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/99]⎯
+
+ FAIL  src/__tests__/analyzer-scale-resolution.test.ts > architecture source loading at repository scale > reports missing tracked internal aliases as module resolution errors
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ loadArchitectureSources src/analyzer.ts:1188:19
+ ❯ src/__tests__/analyzer-scale-resolution.test.ts:355:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/99]⎯
+
+ FAIL  src/__tests__/analyzer-scale-resolution.test.ts > architecture source loading at repository scale > processes a shared-config source batch deterministically within a bounded interval
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ loadArchitectureSources src/analyzer.ts:1188:19
+ ❯ src/__tests__/analyzer-scale-resolution.test.ts:395:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/99]⎯
+
+ FAIL  src/__tests__/analyzer-scale-resolution.test.ts > architecture source loading at repository scale > propagates policy origins through cyclic barrels independent of source order
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ src/__tests__/analyzer-scale-resolution.test.ts:443:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/99]⎯
+
+ FAIL  src/__tests__/analyzer-scale-resolution.test.ts > architecture source loading at repository scale > keeps same-name client bindings isolated across lexical scopes
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ src/__tests__/analyzer-scale-resolution.test.ts:485:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/99]⎯
+
+ FAIL  src/__tests__/analyzer-scale-resolution.test.ts > architecture source loading at repository scale > keeps ordinary matching-name symbols clean
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ src/__tests__/analyzer-scale-resolution.test.ts:514:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/99]⎯
+
+ FAIL  src/__tests__/analyzer-scale-resolution.test.ts > architecture source loading at repository scale > keeps direct database table bindings detected
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ src/__tests__/analyzer-scale-resolution.test.ts:548:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/99]⎯
+
+ FAIL  src/__tests__/analyzer-scale-resolution.test.ts > architecture source loading at repository scale > keeps true database re-exports detected
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ src/__tests__/analyzer-scale-resolution.test.ts:593:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/99]⎯
+
+ FAIL  src/__tests__/analyzer-scale-resolution.test.ts > architecture source loading at repository scale > does not infer table resources from runtime contracts with matching names
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ src/__tests__/analyzer-scale-resolution.test.ts:637:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/99]⎯
+
+ FAIL  src/__tests__/architecture-check-coverage.test.ts > architecture checker branch coverage > uses default policy, tracked-source selection, and workspace discovery
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ checkArchitectureRepository src/architecture-check.ts:210:20
+ ❯ src/__tests__/architecture-check-coverage.test.ts:61:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/99]⎯
+
+ FAIL  src/__tests__/architecture-check-coverage.test.ts > architecture checker branch coverage > passes resolver config and stably sorts multiple analyzer errors
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ checkArchitectureRepository src/architecture-check.ts:210:20
+ ❯ src/__tests__/architecture-check-coverage.test.ts:107:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/99]⎯
+
+ FAIL  src/__tests__/architecture-check.test.ts > architecture checker reports > checks a live repository read-only and fails closed for parser and config errors
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ checkArchitectureRepository src/architecture-check.ts:210:20
+ ❯ src/__tests__/architecture-check.test.ts:192:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > resume_fixture_positive_control
+AssertionError: expected 2 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 2[39m
+
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:650:35
+    648|       expect(staleValidation.errors?.join(" ") ?? "").toContain(PIN_ER…
+    649|       expect(controlRun.error).toBeNull();
+    650|       expect(controlRun.exitCode).toBe(0);
+       |                                   ^
+    651|       const writtenValidation = validateAnalyzerReconciliationManifest…
+    652|         repoRoot: controlRoot,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac9_step_lines_for_every_step
+AssertionError: step_lines=2 missing_step=combine: expected 0 to be greater than or equal to 1
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:699:11
+    697|           stepNames.filter((value) => value === name).length,
+    698|           `step_lines=${stepNames.length} missing_step=${name}`,
+    699|         ).toBeGreaterThanOrEqual(1);
+       |           ^
+    700|       }
+    701|       const preludePassFirst =
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac9_batch_lines_count_up_to_total
+AssertionError: batch_lines_pass1=0: expected 0 to be greater than or equal to 1
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:737:9
+    735|         passOne.length,
+    736|         `batch_lines_pass1=${passOne.length}`,
+    737|       ).toBeGreaterThanOrEqual(1);
+       |         ^
+    738|       expect(
+    739|         passTwo.length,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac10_store_written_after_partial_run
+AssertionError: exit_code=2: expected 2 to be 3 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 3[39m
+[31m+ 2[39m
+
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:767:9
+    765|         partialRun.exitCode,
+    766|         `exit_code=${partialRun.exitCode}`,
+    767|       ).toBe(3);
+       |         ^
+    768|       expect(partialStore).not.toBeNull();
+    769|       const store = partialStore as CheckpointStore;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac10_store_holds_no_hash_key
+AssertionError: expected null not to be null
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:794:32
+    792|     "ac10_store_holds_no_hash_key",
+    793|     async () => {
+    794|       expect(partialStore).not.toBeNull();
+       |                                ^
+    795|       const store = partialStore as CheckpointStore;
+    796|       const keys = structuralKeys(store);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac11_store_from_another_head_is_discarded
+AssertionError: pass1_events=0 fixture_modules=39: expected +0 to be 39 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 39[39m
+[31m+ 0[39m
+
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:861:9
+    859|         passOneEvents.length,
+    860|         `pass1_events=${passOneEvents.length} fixture_modules=${fixtur…
+    861|       ).toBe(fixtureModules);
+       |         ^
+    862|       const manifest = await readManifest(root);
+    863|       expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac11_changed_candidate_root_bypasses_store
+AssertionError: expected 2 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 2[39m
+
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:935:35
+    933|     async () => {
+    934|       expect(overlayRun.error).toBeNull();
+    935|       expect(overlayRun.exitCode).toBe(0);
+       |                                   ^
+    936|       const overlayStore = await readStore(overlayRoot);
+    937|       expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac12_run_stops_at_budget_with_exit_3
+AssertionError: exit_code=2: expected 2 to be 3 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 3[39m
+[31m+ 2[39m
+
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:963:9
+    961|         partialRun.exitCode,
+    962|         `exit_code=${partialRun.exitCode}`,
+    963|       ).toBe(3);
+       |         ^
+    964|       expect(partialRun.stdout).toMatch(
+    965|         /^architecture pin refresh: partial pass=[12] modules_done=\d+…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac12_partial_run_writes_no_manifest_with_acknowledge
+AssertionError: exit_code=2: expected 2 to be 3 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 3[39m
+[31m+ 2[39m
+
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:994:9
+    992|         partialRun.exitCode,
+    993|         `exit_code=${partialRun.exitCode}`,
+    994|       ).toBe(3);
+       |         ^
+    995|       const bytesAfter = await readFile(
+    996|         resolve(partialRoot, V2_MANIFEST_PATH),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac13_resume_analyzes_only_missing_modules
+AssertionError: analyzed_pass1=0 fixture_modules=39: expected +0 to be 39 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 39[39m
+[31m+ 0[39m
+
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:1075:9
+    1073|         passOne.length,
+    1074|         `analyzed_pass1=${passOne.length} fixture_modules=${fixtureMod…
+    1075|       ).toBe(fixtureModules);
+       |         ^
+    1076|       expect(
+    1077|         passTwo.length,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac13_last_run_writes_manifest_and_deletes_store
+AssertionError: exit_codes=2: expected 2 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 2[39m
+
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:1095:9
+    1093|         series.exitCodes[series.exitCodes.length - 1],
+    1094|         `exit_codes=${series.exitCodes.join(",")}`,
+    1095|       ).toBe(0);
+       |         ^
+    1096|       expect(series.manifest).not.toBeNull();
+    1097|       expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac13_complete_store_makes_no_analyzer_call
+AssertionError: the_series_produced_no_store_snapshot: expected null not to be null
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:1114:13
+    1112|         completeStore,
+    1113|         "the_series_produced_no_store_snapshot",
+    1114|       ).not.toBeNull();
+       |             ^
+    1115|       const root = await cloneFixture(base.root, "complete-store");
+    1116|       await writeStore(root, completeStore as CheckpointStore);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac14_split_manifest_equals_full_manifest_field_by_field
+AssertionError: runs=1: expected 1 to be greater than or equal to 3
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:1138:9
+    1136|         series.runs,
+    1137|         `runs=${series.runs}`,
+    1138|       ).toBeGreaterThanOrEqual(3);
+       |         ^
+    1139|       const splitManifest = series.manifest as Record<string, unknown>;
+    1140|       const fullManifest = controlManifest;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac14_key_set_equals_v2_manifest_keys
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:1166:32
+    1164|         manifest: controlManifest,
+    1165|       });
+    1166|       expect(validation.valid).toBe(true);
+       |                                ^
+    1167|     },
+    1168|     FIXTURE_TIMEOUT_MS,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac15_projections_equal_run_count
+AssertionError: runs=1: expected 1 to be greater than or equal to 3
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:1178:9
+    1176|         series.runs,
+    1177|         `runs=${series.runs}`,
+    1178|       ).toBeGreaterThanOrEqual(3);
+       |         ^
+    1179|       expect(
+    1180|         series.archiveCalls,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac15_each_module_analyzed_once_per_pass
+AssertionError: module_events=0 fixture_modules=39: expected +0 to be 78 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 78[39m
+[31m+ 0[39m
+
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:1195:9
+    1193|         moduleEvents,
+    1194|         `module_events=${moduleEvents} fixture_modules=${fixtureModule…
+    1195|       ).toBe(2 * fixtureModules);
+       |         ^
+    1196|       const perModulePass = new Map<string, number>();
+    1197|       for (const event of series.events) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac15_unsplit_refresh_keeps_fr7_counts
+AssertionError: analyzer_calls=1: expected 1 to be 2 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 1[39m
+
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:1221:9
+    1219|         controlAnalyzerCalls,
+    1220|         `analyzer_calls=${controlAnalyzerCalls}`,
+    1221|       ).toBe(2);
+       |         ^
+    1222|     },
+    1223|     FIXTURE_TIMEOUT_MS,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac15_validation_adds_no_projection_or_analyzer_call
+AssertionError: the_run_printed_no_validate_step_line: expected null not to be null
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:1233:13
+    1231|         stepValidateCounters,
+    1232|         "the_run_printed_no_validate_step_line",
+    1233|       ).not.toBeNull();
+       |             ^
+    1234|       const counters = stepValidateCounters as {
+    1235|         analyzerCalls: number;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac16_store_holds_a_record_for_each_pass
+AssertionError: expected null not to be null
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:1253:32
+    1251|     "ac16_store_holds_a_record_for_each_pass",
+    1252|     async () => {
+    1253|       expect(partialStore).not.toBeNull();
+       |                                ^
+    1254|       const store = partialStore as CheckpointStore;
+    1255|       expect(store.passes.length, `passes=${store.passes.length}`).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac16_pass_two_starts_after_pass_one_completes
+AssertionError: first_pass_two_event=-1: expected -1 to be greater than -1
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:1275:68
+    1273|         -1,
+    1274|       );
+    1275|       expect(firstPassTwo, `first_pass_two_event=${firstPassTwo}`).toB…
+       |                                                                    ^
+    1276|         lastPassOne,
+    1277|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/99]⎯
+
+ FAIL  src/__tests__/architecture-pin-refresh-resume.test.ts > architecture pin refresh resume > ac16_changed_pass_two_finding_exits_2
+AssertionError: the_series_produced_no_store_snapshot: expected null not to be null
+ ❯ src/__tests__/architecture-pin-refresh-resume.test.ts:1306:13
+    1304|         completeStore,
+    1305|         "the_series_produced_no_store_snapshot",
+    1306|       ).not.toBeNull();
+       |             ^
+    1307|       const store = completeStore as CheckpointStore;
+    1308|       const changedPath = Object.keys(store.passes[1].modules)[0];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/99]⎯
+
+ FAIL  src/__tests__/architecture-reconciliation-cli.test.ts > architecture reconciliation CLI > exercises repository discovery and the production default boundaries
+AssertionError: expected '/home/daniebo/Desktop/rama-worktrees/…' to match /reading-advantage-monorepo$/
+
+[32m- Expected:[39m
+/reading-advantage-monorepo$/
+
+[31m+ Received:[39m
+"/home/daniebo/Desktop/rama-worktrees/ts7-trial"
+
+ ❯ src/__tests__/architecture-reconciliation-cli.test.ts:225:7
+    223|     expect(
+    224|       parseArchitectureReconciliationArguments([], packageRoot).repoRo…
+    225|     ).toMatch(/reading-advantage-monorepo$/);
+       |       ^
+    226|
+    227|     const stdout = vi
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/99]⎯
+
+ FAIL  src/__tests__/architecture-v2-route-14d.test.ts > v2 four-file reconcile route (41e320d9d) > preview_stages_current_delta_and_rebinds_four_files
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ checkArchitectureRepository src/architecture-check.ts:210:20
+ ❯ previewV2ArchitectureReconciliation src/architecture-reconciliation.ts:786:18
+ ❯ src/__tests__/architecture-v2-route-14d.test.ts:444:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/99]⎯
+
+ FAIL  src/__tests__/architecture-v2-route-adversarial.test.ts > v2 ratchet: a new production finding still fails (target 2) > v2_check_fails_a_new_production_finding
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ checkArchitectureRepository src/architecture-check.ts:210:20
+ ❯ src/__tests__/architecture-v2-route-adversarial.test.ts:703:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/99]⎯
+
+ FAIL  src/__tests__/architecture-v2-route-adversarial.test.ts > v2 ratchet: a new production finding still fails (target 2) > v2_check_stays_clean_for_reviewed_baselined_debt
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ checkArchitectureRepository src/architecture-check.ts:210:20
+ ❯ src/__tests__/architecture-v2-route-adversarial.test.ts:736:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/99]⎯
+
+ FAIL  src/__tests__/architecture-v2-route-adversarial.test.ts > v2 ratchet: a new production finding still fails (target 2) > v2_check_fails_a_second_new_finding_besides_baselined_debt
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ checkArchitectureRepository src/architecture-check.ts:210:20
+ ❯ src/__tests__/architecture-v2-route-adversarial.test.ts:784:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/99]⎯
+
+ FAIL  src/__tests__/architecture-v2-route-adversarial.test.ts > v2 ratchet: a new production finding still fails (target 2) > v2_check_ignores_a_manifest_that_stages_the_new_finding
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ checkArchitectureRepository src/architecture-check.ts:210:20
+ ❯ src/__tests__/architecture-v2-route-adversarial.test.ts:834:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/99]⎯
+
+ FAIL  src/__tests__/baseline-update.test.ts > explicit architecture baseline updates > previews live debt without writing either configured baseline
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ checkArchitectureRepository src/architecture-check.ts:210:20
+ ❯ updateArchitectureBaselines src/baseline-update.ts:331:18
+ ❯ src/__tests__/baseline-update.test.ts:312:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/99]⎯
+
+ FAIL  src/__tests__/baseline-update.test.ts > explicit architecture baseline updates > writes both live baselines only after acknowledged reviewed additions
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ checkArchitectureRepository src/architecture-check.ts:210:20
+ ❯ updateArchitectureBaselines src/baseline-update.ts:331:18
+ ❯ src/__tests__/baseline-update.test.ts:330:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/99]⎯
+
+ FAIL  src/__tests__/baseline-update.test.ts > explicit architecture baseline updates > rejects acknowledged writes that target a protected v1 baseline
+AssertionError: expected [Function] to throw error matching /protected v1 artifacts/i but got 'Cannot read properties of undefined (…'
+
+[32m- Expected:[39m
+/protected v1 artifacts/i
+
+[31m+ Received:[39m
+"Cannot read properties of undefined (reading 'Latest')"
+
+ ❯ src/__tests__/baseline-update.test.ts:379:6
+    377|         },
+    378|       }),
+    379|     ).rejects.toThrow(/protected v1 artifacts/i);
+       |      ^
+    380|   });
+    381|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/99]⎯
+
+ FAIL  src/__tests__/baseline-update.test.ts > explicit architecture baseline updates > preserves a baseline changed after analysis instead of overwriting it
+AssertionError: expected [Function] to throw error matching /baseline changed after analysis/i but got 'Cannot read properties of undefined (…'
+
+[32m- Expected:[39m
+/baseline changed after analysis/i
+
+[31m+ Received:[39m
+"Cannot read properties of undefined (reading 'Latest')"
+
+ ❯ src/__tests__/baseline-update.test.ts:516:6
+    514|         fileOperations,
+    515|       }),
+    516|     ).rejects.toThrow(/baseline changed after analysis/i);
+       |      ^
+    517|     expect(injected).toBe(true);
+    518|     await expect(readFile(fixture.databaseBaselinePath, "utf8")).resol…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/99]⎯
+
+ FAIL  src/__tests__/baseline-update.test.ts > explicit architecture baseline updates > requires owner and rationale before an acknowledged live addition
+AssertionError: expected [Function] to throw error matching /requires --owner and --rationale/ but got 'Cannot read properties of undefined (…'
+
+[32m- Expected:[39m
+/requires --owner and --rationale/
+
+[31m+ Received:[39m
+"Cannot read properties of undefined (reading 'Latest')"
+
+ ❯ src/__tests__/baseline-update.test.ts:537:6
+    535|         acknowledge: true,
+    536|       }),
+    537|     ).rejects.toThrow(/requires --owner and --rationale/);
+       |      ^
+    538|     await expect(readFile(fixture.databaseBaselinePath, "utf8")).resol…
+    539|       fixture.databaseOriginal,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/99]⎯
+
+ FAIL  src/__tests__/baseline-update.test.ts > explicit architecture baseline updates > fails closed without writes for parser and invalid-config failures
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ checkArchitectureRepository src/architecture-check.ts:210:20
+ ❯ updateArchitectureBaselines src/baseline-update.ts:331:18
+ ❯ src/__tests__/baseline-update.test.ts:549:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/99]⎯
+
+ FAIL  src/__tests__/baseline-update.test.ts > explicit architecture baseline updates > restores both original files when the second replacement fails
+AssertionError: expected TypeError: Cannot read properties of unde… to be an instance of RepositoryFileTransactionFailure
+ ❯ src/__tests__/baseline-update.test.ts:588:19
+    586|       fileOperations: secondReplacementFailureOperations(),
+    587|     }).catch((caught: unknown) => caught);
+    588|     expect(error).toBeInstanceOf(RepositoryFileTransactionFailure);
+       |                   ^
+    589|     expect(
+    590|       (error as RepositoryFileTransactionFailure).primaryError,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/99]⎯
+
+ FAIL  src/__tests__/baseline-validation.test.ts > committed architecture baseline validation > wires tracked inventory through both expected domain baseline files
+AssertionError: promise rejected "TypeError: Cannot read properties of unde…" instead of resolving
+ ❯ src/__tests__/baseline-validation.test.ts:225:51
+    223|     ]);
+    224|
+    225|     await expect(validateCommittedBaselines(root)).resolves.toMatchObj…
+       |                                                   ^
+    226|       schemaVersion: 1,
+    227|       mode: "historical-direct",
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ inventoryRepository src/inventory.ts:603:23
+ ❯ validateCommittedBaselines src/baseline-validation.ts:411:21
+ ❯ src/__tests__/baseline-validation.test.ts:225:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/99]⎯
+
+ FAIL  src/__tests__/baseline-validation.test.ts > committed architecture baseline validation > fails closed before baseline reads when tracked source cannot parse
+AssertionError: expected [Function] to throw error matching /parse errors/i but got 'Cannot read properties of undefined (…'
+
+[32m- Expected:[39m
+/parse errors/i
+
+[31m+ Received:[39m
+"Cannot read properties of undefined (reading 'Latest')"
+
+ ❯ src/__tests__/baseline-validation.test.ts:254:51
+    252|     );
+    253|
+    254|     await expect(validateCommittedBaselines(root)).rejects.toThrow(
+       |                                                   ^
+    255|       /parse errors/i,
+    256|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/99]⎯
+
+ FAIL  src/__tests__/baseline-validation.test.ts > committed architecture baseline validation > fails closed when an exact test exception has not been reviewed
+AssertionError: expected [Function] to throw error matching /exact test or fixture exceptions rem…/i but got 'Cannot read properties of undefined (…'
+
+[32m- Expected:[39m
+/exact test or fixture exceptions remain unreviewed/i
+
+[31m+ Received:[39m
+"Cannot read properties of undefined (reading 'Latest')"
+
+ ❯ src/__tests__/baseline-validation.test.ts:265:51
+    263|     );
+    264|
+    265|     await expect(validateCommittedBaselines(root)).rejects.toThrow(
+       |                                                   ^
+    266|       /exact test or fixture exceptions remain unreviewed/i,
+    267|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/99]⎯
+
+ FAIL  src/__tests__/baseline-validation.test.ts > committed architecture baseline validation > validates analyzer-complete provenance and fails closed on live checker drift
+AssertionError: expected [Function] to throw error matching /checker is not clean/i but got 'Cannot read properties of undefined (…'
+
+[32m- Expected:[39m
+/checker is not clean/i
+
+[31m+ Received:[39m
+"Cannot read properties of undefined (reading 'Latest')"
+
+ ❯ src/__tests__/baseline-validation.test.ts:394:6
+    392|     await expect(
+    393|       validateCommittedBaselines(root, withoutChecker),
+    394|     ).rejects.toThrow(/checker is not clean/i);
+       |      ^
+    395|
+    396|     dependencies.checkRepository = async () => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/99]⎯
+
+ FAIL  src/__tests__/baseline-validation.test.ts > committed architecture baseline validation > keeps production evidence stable for unrelated dirt and sensitive to Coding bytes
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ computeAnalyzerReportSha256 src/v2-manifest-validation.ts:1287:41
+ ❯ src/__tests__/baseline-validation.test.ts:483:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/99]⎯
+
+ FAIL  src/__tests__/database-counterexamples.test.ts > database architecture counterexample fixtures > keeps every exact fixture readable and TypeScript-parseable
+AssertionError: expected { filesChecked: 12, …(1) } to deeply equal { filesChecked: 12, parseErrors: [] }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "filesChecked": 12,[22m
+[32m-   "parseErrors": [],[39m
+[31m+   "parseErrors": [[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/database/alias/apps/sales/src/alias-import.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/database/alias/packages/db-alias/src/index.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/database/approved-adapter/packages/backend/src/jobs/adapters/postgres/claim.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/database/barrel/apps/marketing/src/db-barrel.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/database/barrel/apps/marketing/src/report.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/database/direct/apps/marketing/src/direct.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/database/dynamic/apps/sales/src/load-database.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/database/raw-client/apps/marketing/app/api/report/route.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/database/webhook-job-table/packages/webhooks/src/claim-review-job.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/database/worker-job-port/packages/backend/src/jobs/index.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/database/worker-job-port/services/worker/src/poll.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/database/worker-job-table/services/worker/src/poll.ts",[39m
+[31m+     },[39m
+[31m+   ],[39m
+[2m  }[22m
+
+ ❯ src/__tests__/database-counterexamples.test.ts:46:20
+     44|     );
+     45|
+     46|     expect(result).toEqual({ filesChecked: 12, parseErrors: [] });
+       |                    ^
+     47|   });
+     48| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/99]⎯
+
+ FAIL  src/__tests__/inventory.test.ts > deterministic architecture inventory > extracts structured import, re-export, dynamic, require, environment, and query facts
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ inventoryRepository src/inventory.ts:603:23
+    601|       sourcePath,
+    602|       source,
+    603|       ts.ScriptTarget.Latest,
+       |                       ^
+    604|       true,
+    605|       scriptKindFor(sourcePath),
+ ❯ src/__tests__/inventory.test.ts:49:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[71/99]⎯
+
+ FAIL  src/__tests__/inventory.test.ts > deterministic architecture inventory > serializes byte-identically regardless of tracked-file order
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ inventoryRepository src/inventory.ts:603:23
+    601|       sourcePath,
+    602|       source,
+    603|       ts.ScriptTarget.Latest,
+       |                       ^
+    604|       true,
+    605|       scriptKindFor(sourcePath),
+ ❯ src/__tests__/inventory.test.ts:133:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[72/99]⎯
+
+ FAIL  src/__tests__/inventory.test.ts > deterministic architecture inventory > ignores exact generated roots but scans tracked production nested below build-like names
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ inventoryRepository src/inventory.ts:603:23
+    601|       sourcePath,
+    602|       source,
+    603|       ts.ScriptTarget.Latest,
+       |                       ^
+    604|       true,
+    605|       scriptKindFor(sourcePath),
+ ❯ src/__tests__/inventory.test.ts:165:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[73/99]⎯
+
+ FAIL  src/__tests__/inventory.test.ts > deterministic architecture inventory > reports malformed sources without source bodies or absolute paths
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ inventoryRepository src/inventory.ts:603:23
+    601|       sourcePath,
+    602|       source,
+    603|       ts.ScriptTarget.Latest,
+       |                       ^
+    604|       true,
+    605|       scriptKindFor(sourcePath),
+ ❯ src/__tests__/inventory.test.ts:191:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[74/99]⎯
+
+ FAIL  src/__tests__/inventory.test.ts > deterministic architecture inventory > projects direct policy matches into reviewed, owner-specific candidates
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ inventoryRepository src/inventory.ts:603:23
+    601|       sourcePath,
+    602|       source,
+    603|       ts.ScriptTarget.Latest,
+       |                       ^
+    604|       true,
+    605|       scriptKindFor(sourcePath),
+ ❯ src/__tests__/inventory.test.ts:237:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[75/99]⎯
+
+ FAIL  src/__tests__/inventory.test.ts > deterministic architecture inventory > derives accountable owners across package, integration, service, and fallback roots
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ inventoryRepository src/inventory.ts:603:23
+    601|       sourcePath,
+    602|       source,
+    603|       ts.ScriptTarget.Latest,
+       |                       ^
+    604|       true,
+    605|       scriptKindFor(sourcePath),
+ ❯ src/__tests__/inventory.test.ts:296:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[76/99]⎯
+
+ FAIL  src/__tests__/inventory.test.ts > static public assets (AC-18 to AC-21) > ac18_inventory_scans_only_the_control
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ inventoryRepository src/inventory.ts:603:23
+    601|       sourcePath,
+    602|       source,
+    603|       ts.ScriptTarget.Latest,
+       |                       ^
+    604|       true,
+    605|       scriptKindFor(sourcePath),
+ ❯ src/__tests__/inventory.test.ts:443:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[77/99]⎯
+
+ FAIL  src/__tests__/policy-selection-v2.red.test.ts > architecture analyzer policy selection v2 (expected Red) > preserves the Gate 1 v1 findings, diagnostics, ordering, counts, and bytes
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ Module.analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ src/__tests__/policy-selection-v2.red.test.ts:386:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[78/99]⎯
+
+ FAIL  src/__tests__/policy-selection-v2.red.test.ts > architecture analyzer policy selection v2 (expected Red) > detects hardened analyzer cases under explicit v2 selection
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails src/analyzer.ts:1149:5
+ ❯ Module.analyzeArchitectureSources src/analyzer.ts:2546:18
+ ❯ src/__tests__/policy-selection-v2.red.test.ts:407:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[79/99]⎯
+
+ FAIL  src/__tests__/provider-counterexamples.test.ts > provider architecture counterexample fixtures > keeps every exact provider fixture readable and TypeScript-parseable
+AssertionError: expected { filesChecked: 16, …(1) } to deeply equal { filesChecked: 16, parseErrors: [] }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "filesChecked": 16,[22m
+[32m-   "parseErrors": [],[39m
+[31m+   "parseErrors": [[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/provider/ai-adapter/packages/ai/src/providers/openai.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/provider/ai-alias/apps/marketing/src/generate-copy.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/provider/ai-alias/packages/ai-alias/src/index.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/provider/ai-client/apps/sales/src/provider-client.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/provider/ai-credential/apps/marketing/src/provider-environment.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/provider/ai-direct/apps/marketing/src/provider-sdk.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/provider/ai-internal-interface/apps/marketing/src/generate-copy.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/provider/ai-internal-interface/packages/ai/src/index.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/provider/exact-test-exception/packages/storage/src/__tests__/s3-driver.test.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/provider/integration-adapter/packages/integrations/github/src/drivers/client.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/provider/integration-dynamic/apps/sales/src/load-stripe.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/provider/storage-adapter/packages/storage/src/drivers/gcs.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/provider/storage-barrel/apps/marketing/src/assets.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/provider/storage-barrel/apps/marketing/src/storage-barrel.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/provider/storage-internal-interface/apps/marketing/src/assets.ts",[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "code": "FILE_READ_ERROR",[39m
+[31m+       "sourcePath": "test-fixtures/architecture-enforcement/provider/storage-internal-interface/packages/storage/src/index.ts",[39m
+[31m+     },[39m
+[31m+   ],[39m
+[2m  }[22m
+
+ ❯ src/__tests__/provider-counterexamples.test.ts:40:20
+     38|     );
+     39|
+     40|     expect(result).toEqual({ filesChecked: 16, parseErrors: [] });
+       |                    ^
+     41|   });
+     42| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[80/99]⎯
+
+
+ Test Files  18 failed | 20 passed (38)
+      Tests  97 failed | 290 passed | 28 skipped (415)
+   Start at  18:16:50
+   Duration  28.66s (transform 860ms, setup 0ms, import 2.19s, tests 22.73s, environment 3ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/architecture-enforcement:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=433724
+ELAPSED_MS=31430
+LOAD1_START=5.06
+LOAD1_END=5.43
+SWAPFREE_KIB_END=5172292

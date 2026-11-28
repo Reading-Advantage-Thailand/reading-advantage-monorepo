@@ -1,0 +1,135 @@
+WS=packages/backend
+RUNNER=vitest
+TEST_FILES_GIT=77
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/backend exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=4.45
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16605
+SWAPFREE_KIB_START=5172128
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/backend
+
+ ❯ src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts (3 tests | 3 failed) 14ms
+     × allows exactly one of two concurrent last-admin role removals 12ms
+     × allows exactly one of two concurrent last-admin suspensions 1ms
+     × increments auth versions and revokes central and child sessions for reset and suspension 1ms
+stderr | src/jobs/__tests__/durable-job-architecture.red.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ src/jobs/__tests__/durable-job-architecture.red.test.ts (2 tests | 1 failed) 279ms
+     × keeps durable table ownership in approved roots with reviewed exceptions 255ms
+real_db_skipped=1
+ ❯ src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts (2 tests | 2 failed) 7ms
+     × denies list and mutation operations across organization boundaries 5ms
+     × rejects a second active internal-company organization 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/jobs/__tests__/durable-job-architecture.red.test.ts > durable-job architecture Red contract > keeps durable table ownership in approved roots with reviewed exceptions
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource ../architecture-enforcement/src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails ../architecture-enforcement/src/analyzer.ts:1149:5
+ ❯ Module.analyzeArchitectureSources ../architecture-enforcement/src/analyzer.ts:2546:18
+ ❯ src/jobs/__tests__/durable-job-architecture.red.test.ts:191:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts > company-identity last-administrator and revocation safety > allows exactly one of two concurrent last-admin role removals
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl ../db/src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ Module.withCompanyIdentityScratchDatabase ../db/src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ withScratchDatabase src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:36:17
+ ❯ src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:208:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts > company-identity last-administrator and revocation safety > allows exactly one of two concurrent last-admin suspensions
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl ../db/src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ Module.withCompanyIdentityScratchDatabase ../db/src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ withScratchDatabase src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:36:17
+ ❯ src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:290:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts > company-identity last-administrator and revocation safety > increments auth versions and revokes central and child sessions for reset and suspension
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl ../db/src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ Module.withCompanyIdentityScratchDatabase ../db/src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ withScratchDatabase src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:36:17
+ ❯ src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:372:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts > company-identity organization safety > denies list and mutation operations across organization boundaries
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl ../db/src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ Module.withCompanyIdentityScratchDatabase ../db/src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ withScratchDatabase src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts:36:17
+ ❯ src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts:121:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts > company-identity organization safety > rejects a second active internal-company organization
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl ../db/src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ Module.withCompanyIdentityScratchDatabase ../db/src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ withScratchDatabase src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts:36:17
+ ❯ src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts:186:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed | 65 passed | 8 skipped (76)
+      Tests  6 failed | 1151 passed | 52 skipped (1209)
+   Start at  18:18:17
+   Duration  23.42s (transform 2.06s, setup 0ms, import 7.14s, tests 8.98s, environment 7ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/backend:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=1224888
+ELAPSED_MS=26170
+LOAD1_START=4.45
+LOAD1_END=4.36
+SWAPFREE_KIB_END=5172704

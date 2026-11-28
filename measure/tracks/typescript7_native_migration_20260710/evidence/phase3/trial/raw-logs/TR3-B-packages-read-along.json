@@ -1,0 +1,29 @@
+{
+  "gate": "TR3-B-packages-read-along",
+  "row": {
+    "workspace": "packages/read-along",
+    "package_name": "@reading-advantage/read-along",
+    "script": "vitest run",
+    "runner": "vitest",
+    "command": "pnpm --filter @reading-advantage/read-along exec vitest run --maxWorkers=1",
+    "extra_env": {},
+    "exit_status": 0,
+    "files_total": 11,
+    "files_failed": 0,
+    "tests_total": 122,
+    "tests_passed": 122,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "failures": [],
+    "shards": [],
+    "peak_rss_kib": 249020,
+    "elapsed_ms": 7680,
+    "load1_start": 2.11,
+    "load_wait_s": 0,
+    "valid": true,
+    "invalid_reason": "",
+    "no_test_files": false,
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-packages-read-along-packages-read-along.log",
+    "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-packages-read-along-packages-read-along.time"
+  }
+}

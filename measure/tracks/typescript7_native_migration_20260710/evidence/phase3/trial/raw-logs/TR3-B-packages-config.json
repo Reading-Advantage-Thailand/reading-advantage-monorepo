@@ -1,0 +1,38 @@
+{
+  "gate": "TR3-B-packages-config",
+  "row": {
+    "workspace": "packages/config",
+    "package_name": "@reading-advantage/config",
+    "script": "vitest run",
+    "runner": "vitest",
+    "command": "pnpm --filter @reading-advantage/config exec vitest run --maxWorkers=1",
+    "extra_env": {},
+    "exit_status": 1,
+    "files_total": 4,
+    "files_failed": 1,
+    "tests_total": 11,
+    "tests_passed": 9,
+    "tests_failed": 2,
+    "tests_skipped": 0,
+    "failures": [
+      [
+        "src/__tests__/wave2-observability-provider-guard.test.ts",
+        "Wave 2 Phase 2 \u2014 observability provider guard > counts real calls and ignores matching text in comments and strings"
+      ],
+      [
+        "src/__tests__/wave2-observability-provider-guard.test.ts",
+        "Wave 2 Phase 2 \u2014 observability provider guard > regression-protects against new console.error in production paths and forbids direct Sentry capture outside the observability adapter"
+      ]
+    ],
+    "shards": [],
+    "peak_rss_kib": 181240,
+    "elapsed_ms": 8680,
+    "load1_start": 5.15,
+    "load_wait_s": 0,
+    "valid": true,
+    "invalid_reason": "",
+    "no_test_files": false,
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-packages-config-packages-config.log",
+    "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-packages-config-packages-config.time"
+  }
+}

@@ -1,0 +1,26 @@
+WS=packages/webhooks
+RUNNER=vitest
+TEST_FILES_GIT=32
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/webhooks exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=2.68
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=15102
+SWAPFREE_KIB_START=5456868
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/webhooks
+
+
+ Test Files  31 passed | 1 skipped (32)
+      Tests  240 passed | 3 skipped (243)
+   Start at  19:03:27
+   Duration  31.97s (transform 2.40s, setup 0ms, import 28.26s, tests 573ms, environment 3ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=361356
+ELAPSED_MS=39920
+LOAD1_START=2.68
+LOAD1_END=3.49
+SWAPFREE_KIB_END=5456900

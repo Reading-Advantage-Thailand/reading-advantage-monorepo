@@ -1,0 +1,26 @@
+WS=packages/avatar-kit
+RUNNER=vitest
+TEST_FILES_GIT=3
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/avatar-kit exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=4.62
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16885
+SWAPFREE_KIB_START=5172116
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/avatar-kit
+
+
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+   Start at  18:18:09
+   Duration  481ms (transform 118ms, setup 0ms, import 161ms, tests 29ms, environment 0ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=180064
+ELAPSED_MS=3910
+LOAD1_START=4.62
+LOAD1_END=4.49
+SWAPFREE_KIB_END=5172116

@@ -1,0 +1,1 @@
+HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/workbooks --gate TR3-B-apps-workbooks"

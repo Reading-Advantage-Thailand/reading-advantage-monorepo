@@ -1,0 +1,29 @@
+{
+  "gate": "TR3-B-packages-auth",
+  "row": {
+    "workspace": "packages/auth",
+    "package_name": "@reading-advantage/auth",
+    "script": "vitest run",
+    "runner": "vitest",
+    "command": "pnpm --filter @reading-advantage/auth exec vitest run --maxWorkers=1",
+    "extra_env": {},
+    "exit_status": 0,
+    "files_total": 38,
+    "files_failed": 0,
+    "tests_total": 363,
+    "tests_passed": 354,
+    "tests_failed": 0,
+    "tests_skipped": 9,
+    "failures": [],
+    "shards": [],
+    "peak_rss_kib": 307676,
+    "elapsed_ms": 26010,
+    "load1_start": 4.89,
+    "load_wait_s": 0,
+    "valid": true,
+    "invalid_reason": "",
+    "no_test_files": false,
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-packages-auth-packages-auth.log",
+    "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-packages-auth-packages-auth.time"
+  }
+}

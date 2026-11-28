@@ -1,0 +1,724 @@
+GATE=TR3-B-apps-storytime
+CMD=capture-test-runs.py --workspace apps/storytime --gate TR3-B-apps-storytime
+START_EPOCH=1795863263
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=2.93
+MEMAVAIL_MB_START=16737
+SWAPFREE_KIB_START=5103048
+DISK_FREE_MB=538327
+TSC_VERSION=Version 7.0.2
+WS=apps/storytime
+RUNNER=vitest
+TEST_FILES_GIT=172
+TSC_VERSION=Version 7.0.2
+WS=apps/storytime
+RUNNER=vitest
+TEST_FILES_GIT=172
+SCRIPT=vitest run
+CMD=pnpm --filter storytime exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=2.93
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16701
+SWAPFREE_KIB_START=5103048
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/storytime
+
+ ❯ __tests__/look-brand-chrome.test.ts (22 tests | 3 failed) 70ms
+     × S8 the screen files hold no blue Tailwind chrome class 4ms
+     × S9 the screen files hold no neutral chrome class outside the inputs 1ms
+     × S12 the checks reject the broken copies (self-test) 1ms
+ ❯ __tests__/phase5-adversarial.test.ts (36 tests | 3 failed) 3201ms
+     × names the hand-off package, the week file, and the media list document 8ms
+     × holds no duplicated file row in the media list 1ms
+     × kills a media list that duplicates a file row (mutant document) 0ms
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's play() method
+ ❯ __tests__/phase5-media-list.test.ts (8 tests | 7 failed) 13ms
+     × holds the media list document 4ms
+     × counts every media file of the receiver output once 4ms
+     × counts the audio, the picture, and the video files of the list 1ms
+     × gives every media row its kind, its rule, its size, and its type 1ms
+     × names the six label items that hold no file 1ms
+     × shows the bitrate deviation of the received phoneme bank 1ms
+     × holds every media file that sits under 192 kbps 1ms
+Not implemented: HTMLMediaElement's pause() method
+ ❯ __tests__/look-frame.test.tsx (8 tests | 1 failed) 54ms
+     × F5 page.tsx renders Frame with both variants and sets data-place from placeFor 2ms
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's play() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's play() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's play() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+ ❯ __tests__/phase2-shared-package.test.ts (8 tests | 2 failed) 18ms
+     × holds source files and imports nothing from an app 3ms
+     × keeps the app sources free of a relative path into the shared package 2ms
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+ ❯ __tests__/look-reduced-motion.test.ts (9 tests | 2 failed) 12ms
+     × frame.tsx and layout.tsx hold no unguarded animate or transition class and no motion library 2ms
+     × the source check flags animate and transition classes and the motion library (self-test) 0ms
+ ❯ __tests__/look-2d-sound.test.ts (4 tests | 2 failed) 15ms
+     × no source file imports a 3D engine, opens WebGL, makes a synthetic tone, or speaks 3ms
+     × the detector flags real code and ignores comments (self-test) 0ms
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+ ❯ __tests__/phase1-boundary.test.ts (3 tests | 3 failed) 5ms
+     × detects each import form without treating comments as imports 3ms
+     × detects bare and subpath app package names 0ms
+     × has real app sources and no cross-app imports in either direction 1ms
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+ ❯ __tests__/phase2-program.test.ts (1 test | 1 failed) 4ms
+     × lists the program names of the enum 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  __tests__/look-2d-sound.test.ts > 2D and recorded sound only (AC-2.3) > no source file imports a 3D engine, opens WebGL, makes a synthetic tone, or speaks
+TypeError: Cannot read properties of undefined (reading 'TSX')
+ ❯ scanSource __tests__/look-2d-sound.test.ts:46:58
+     44|  */
+     45| function scanSource(fileName: string, text: string): string[] {
+     46|   const kind = fileName.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.Scri…
+       |                                                          ^
+     47|   const source = ts.createSourceFile(fileName, text, ts.ScriptTarget.L…
+     48|   const hits: string[] = [];
+ ❯ __tests__/look-2d-sound.test.ts:112:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  __tests__/look-2d-sound.test.ts > 2D and recorded sound only (AC-2.3) > the detector flags real code and ignores comments (self-test)
+TypeError: Cannot read properties of undefined (reading 'TS')
+ ❯ scanSource __tests__/look-2d-sound.test.ts:46:78
+     44|  */
+     45| function scanSource(fileName: string, text: string): string[] {
+     46|   const kind = fileName.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.Scri…
+       |                                                                              ^
+     47|   const source = ts.createSourceFile(fileName, text, ts.ScriptTarget.L…
+     48|   const hits: string[] = [];
+ ❯ __tests__/look-2d-sound.test.ts:133:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  __tests__/look-brand-chrome.test.ts > the brand chrome of the source files (AC-4.4, AC-4.5, AC-4.7) > S8 the screen files hold no blue Tailwind chrome class
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ classSitesOf __tests__/look-brand-chrome.test.ts:100:66
+     98|  */
+     99| function classSitesOf(file: string, source: string): ClassSite[] {
+    100|   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Lates…
+       |                                                                  ^
+    101|   const constants = new Map<string, string>();
+    102|   const collect = (node: ts.Node): void => {
+ ❯ scanScreenClasses __tests__/look-brand-chrome.test.ts:155:50
+ ❯ __tests__/look-brand-chrome.test.ts:860:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  __tests__/look-brand-chrome.test.ts > the brand chrome of the source files (AC-4.4, AC-4.5, AC-4.7) > S9 the screen files hold no neutral chrome class outside the inputs
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ classSitesOf __tests__/look-brand-chrome.test.ts:100:66
+     98|  */
+     99| function classSitesOf(file: string, source: string): ClassSite[] {
+    100|   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Lates…
+       |                                                                  ^
+    101|   const constants = new Map<string, string>();
+    102|   const collect = (node: ts.Node): void => {
+ ❯ scanScreenClasses __tests__/look-brand-chrome.test.ts:155:50
+ ❯ __tests__/look-brand-chrome.test.ts:876:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+ FAIL  __tests__/look-brand-chrome.test.ts > the brand chrome of the source files (AC-4.4, AC-4.5, AC-4.7) > S12 the checks reject the broken copies (self-test)
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ classSitesOf __tests__/look-brand-chrome.test.ts:100:66
+     98|  */
+     99| function classSitesOf(file: string, source: string): ClassSite[] {
+    100|   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Lates…
+       |                                                                  ^
+    101|   const constants = new Map<string, string>();
+    102|   const collect = (node: ts.Node): void => {
+ ❯ __tests__/look-brand-chrome.test.ts:1374:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/24]⎯
+
+ FAIL  __tests__/look-frame.test.tsx > the frame of the look (AC-2.2) > F5 page.tsx renders Frame with both variants and sets data-place from placeFor
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ __tests__/look-frame.test.tsx:208:72
+    206|     expect(existsSync(pagePath), "Missing the week page.tsx").toBe(tru…
+    207|     const text = readFileSync(pagePath, "utf8");
+    208|     const file = ts.createSourceFile("page.tsx", text, ts.ScriptTarget…
+       |                                                                        ^
+    209|     let frameUses = 0;
+    210|     let withVariant = 0;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/24]⎯
+
+ FAIL  __tests__/look-reduced-motion.test.ts > look.css motion rules (AC-2.3) > frame.tsx and layout.tsx hold no unguarded animate or transition class and no motion library
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ checkSourceMotion __tests__/look-reduced-motion.test.ts:63:74
+     61| function checkSourceMotion(source: string): string[] {
+     62|   const violations: string[] = [];
+     63|   const file = ts.createSourceFile("source.tsx", source, ts.ScriptTarg…
+       |                                                                          ^
+     64|   const visit = (node: ts.Node): void => {
+     65|     if (ts.isImportDeclaration(node) && ts.isStringLiteralLike(node.mo…
+ ❯ __tests__/look-reduced-motion.test.ts:119:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/24]⎯
+
+ FAIL  __tests__/look-reduced-motion.test.ts > look.css motion rules (AC-2.3) > the source check flags animate and transition classes and the motion library (self-test)
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ checkSourceMotion __tests__/look-reduced-motion.test.ts:63:74
+     61| function checkSourceMotion(source: string): string[] {
+     62|   const violations: string[] = [];
+     63|   const file = ts.createSourceFile("source.tsx", source, ts.ScriptTarg…
+       |                                                                          ^
+     64|   const visit = (node: ts.Node): void => {
+     65|     if (ts.isImportDeclaration(node) && ts.isStringLiteralLike(node.mo…
+ ❯ __tests__/look-reduced-motion.test.ts:159:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/24]⎯
+
+ FAIL  __tests__/phase1-boundary.test.ts > AC-1.3 bidirectional app boundary > detects each import form without treating comments as imports
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ imports __tests__/phase1-boundary.test.ts:31:65
+     29| function imports(source: string, file = "source.ts"): string[] {
+     30|   const result: string[] = [];
+     31|   const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest…
+       |                                                                 ^
+     32|   const visit = (node: ts.Node): void => {
+     33|     if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node))…
+ ❯ __tests__/phase1-boundary.test.ts:78:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/24]⎯
+
+ FAIL  __tests__/phase1-boundary.test.ts > AC-1.3 bidirectional app boundary > detects bare and subpath app package names
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ imports __tests__/phase1-boundary.test.ts:31:65
+     29| function imports(source: string, file = "source.ts"): string[] {
+     30|   const result: string[] = [];
+     31|   const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest…
+       |                                                                 ^
+     32|   const visit = (node: ts.Node): void => {
+     33|     if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node))…
+ ❯ __tests__/phase1-boundary.test.ts:91:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/24]⎯
+
+ FAIL  __tests__/phase1-boundary.test.ts > AC-1.3 bidirectional app boundary > has real app sources and no cross-app imports in either direction
+TypeError: Cannot read properties of undefined (reading 'readFile')
+ ❯ __tests__/phase1-boundary.test.ts:126:59
+    124|       const configPath = resolve(directory, "tsconfig.json");
+    125|       expect(existsSync(configPath), `Missing ${from} tsconfig`).toBe(…
+    126|       const config = ts.readConfigFile(configPath, ts.sys.readFile);
+       |                                                           ^
+    127|       expect(config.error).toBeUndefined();
+    128|       const { options } = ts.parseJsonConfigFileContent(config.config,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/24]⎯
+
+ FAIL  __tests__/phase2-program.test.ts > the shared program schema keeps storytime > lists the program names of the enum
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ programNames __tests__/phase2-program.test.ts:20:88
+     18|   const path = resolve(root, "packages/types/src/index.ts");
+     19|   expect(existsSync(path), `Missing program schema source: ${relative(…
+     20|   const source = ts.createSourceFile(path, readFileSync(path, "utf8"),…
+       |                                                                                        ^
+     21|   const names: string[] = [];
+     22|   const visit = (node: ts.Node): void => {
+ ❯ __tests__/phase2-program.test.ts:43:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/24]⎯
+
+ FAIL  __tests__/phase2-shared-package.test.ts > the shared read-along package keeps the app boundary > holds source files and imports nothing from an app
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ imports __tests__/phase2-shared-package.test.ts:93:65
+     91| function imports(source: string, file = "source.ts"): string[] {
+     92|   const result: string[] = [];
+     93|   const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest…
+       |                                                                 ^
+     94|   const visit = (node: ts.Node): void => {
+     95|     if (
+ ❯ __tests__/phase2-shared-package.test.ts:253:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/24]⎯
+
+ FAIL  __tests__/phase2-shared-package.test.ts > the shared read-along package keeps the app boundary > keeps the app sources free of a relative path into the shared package
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ imports __tests__/phase2-shared-package.test.ts:93:65
+     91| function imports(source: string, file = "source.ts"): string[] {
+     92|   const result: string[] = [];
+     93|   const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest…
+       |                                                                 ^
+     94|   const visit = (node: ts.Node): void => {
+     95|     if (
+ ❯ __tests__/phase2-shared-package.test.ts:273:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/24]⎯
+
+ FAIL  __tests__/phase5-adversarial.test.ts > Phase 5 adversarial preconditions (A4) > names the hand-off package, the week file, and the media list document
+AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-trial/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ __tests__/phase5-adversarial.test.ts:683:59
+    681|     expect(existsSync(MEDIA_ROOT), `Missing the hand-off package ${MED…
+    682|     expect(existsSync(WEEK_PATH), `Missing ${WEEK_PATH}`).toBe(true);
+    683|     expect(existsSync(LIST_PATH), `Missing ${LIST_PATH}`).toBe(true);
+       |                                                           ^
+    684|   });
+    685| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/24]⎯
+
+ FAIL  __tests__/phase5-adversarial.test.ts > Phase 5 adversarial media list and week contract > holds no duplicated file row in the media list
+Error: ENOENT: no such file or directory, open '/home/daniebo/Desktop/rama-worktrees/ts7-trial/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md'
+ ❯ __tests__/phase5-adversarial.test.ts:874:39
+    872| describe("Phase 5 adversarial media list and week contract", () => {
+    873|   it("holds no duplicated file row in the media list", () => {
+    874|     const violations = listViolations(readFileSync(LIST_PATH, "utf8"));
+       |                                       ^
+    875|     expect(violations, `the media list fails its check: ${violations.j…
+    876|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/24]⎯
+
+ FAIL  __tests__/phase5-adversarial.test.ts > Phase 5 adversarial media list and week contract > kills a media list that duplicates a file row (mutant document)
+Error: ENOENT: no such file or directory, open '/home/daniebo/Desktop/rama-worktrees/ts7-trial/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md'
+ ❯ __tests__/phase5-adversarial.test.ts:879:18
+    877|
+    878|   it("kills a media list that duplicates a file row (mutant document)"…
+    879|     const text = readFileSync(LIST_PATH, "utf8");
+       |                  ^
+    880|     const lines = text.split("\n");
+    881|     const tableLines = lines.filter((line) => line.trim().startsWith("…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/24]⎯
+
+ FAIL  __tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > holds the media list document
+AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-trial/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ __tests__/phase5-media-list.test.ts:199:59
+    197|
+    198|   it("holds the media list document", () => {
+    199|     expect(existsSync(LIST_PATH), `Missing ${LIST_PATH}`).toBe(true);
+       |                                                           ^
+    200|   });
+    201|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/24]⎯
+
+ FAIL  __tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > counts every media file of the receiver output once
+AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-trial/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ readList __tests__/phase5-media-list.test.ts:156:57
+    154|   counts: Map<string, number>;
+    155| } {
+    156|   expect(existsSync(LIST_PATH), `Missing ${LIST_PATH}`).toBe(true);
+       |                                                         ^
+    157|   const text = readFileSync(LIST_PATH, "utf8");
+    158|   const counts = new Map<string, number>();
+ ❯ __tests__/phase5-media-list.test.ts:205:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/24]⎯
+
+ FAIL  __tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > counts the audio, the picture, and the video files of the list
+AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-trial/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ readList __tests__/phase5-media-list.test.ts:156:57
+    154|   counts: Map<string, number>;
+    155| } {
+    156|   expect(existsSync(LIST_PATH), `Missing ${LIST_PATH}`).toBe(true);
+       |                                                         ^
+    157|   const text = readFileSync(LIST_PATH, "utf8");
+    158|   const counts = new Map<string, number>();
+ ❯ __tests__/phase5-media-list.test.ts:217:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/24]⎯
+
+ FAIL  __tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > gives every media row its kind, its rule, its size, and its type
+AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-trial/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ readList __tests__/phase5-media-list.test.ts:156:57
+    154|   counts: Map<string, number>;
+    155| } {
+    156|   expect(existsSync(LIST_PATH), `Missing ${LIST_PATH}`).toBe(true);
+       |                                                         ^
+    157|   const text = readFileSync(LIST_PATH, "utf8");
+    158|   const counts = new Map<string, number>();
+ ❯ __tests__/phase5-media-list.test.ts:231:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/24]⎯
+
+ FAIL  __tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > names the six label items that hold no file
+AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-trial/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ readList __tests__/phase5-media-list.test.ts:156:57
+    154|   counts: Map<string, number>;
+    155| } {
+    156|   expect(existsSync(LIST_PATH), `Missing ${LIST_PATH}`).toBe(true);
+       |                                                         ^
+    157|   const text = readFileSync(LIST_PATH, "utf8");
+    158|   const counts = new Map<string, number>();
+ ❯ __tests__/phase5-media-list.test.ts:269:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/24]⎯
+
+ FAIL  __tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > shows the bitrate deviation of the received phoneme bank
+AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-trial/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ readList __tests__/phase5-media-list.test.ts:156:57
+    154|   counts: Map<string, number>;
+    155| } {
+    156|   expect(existsSync(LIST_PATH), `Missing ${LIST_PATH}`).toBe(true);
+       |                                                         ^
+    157|   const text = readFileSync(LIST_PATH, "utf8");
+    158|   const counts = new Map<string, number>();
+ ❯ __tests__/phase5-media-list.test.ts:288:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/24]⎯
+
+ FAIL  __tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > holds every media file that sits under 192 kbps
+AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-trial/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ readList __tests__/phase5-media-list.test.ts:156:57
+    154|   counts: Map<string, number>;
+    155| } {
+    156|   expect(existsSync(LIST_PATH), `Missing ${LIST_PATH}`).toBe(true);
+       |                                                         ^
+    157|   const text = readFileSync(LIST_PATH, "utf8");
+    158|   const counts = new Map<string, number>();
+ ❯ __tests__/phase5-media-list.test.ts:318:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/24]⎯
+
+
+ Test Files  9 failed | 162 passed (171)
+      Tests  24 failed | 2002 passed | 4 expected fail (2030)
+   Start at  17:54:26
+   Duration  169.81s (transform 5.11s, setup 0ms, import 13.53s, tests 111.48s, environment 29.04s)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/storytime:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=555428
+ELAPSED_MS=172500
+LOAD1_START=2.93
+LOAD1_END=3.94
+SWAPFREE_KIB_END=5110672
+WS_EXIT=1
+PEAK_RSS_KIB=555428
+ELAPSED_MS=172500
+LOAD1_START=2.93
+LOAD1_END=3.94
+SWAPFREE_KIB_END=5110672
+VALID=1
+SWAPFREE_KIB_END=5110672
+LOAD1_END=3.94
+EXIT=0
+ELAPSED_S=173

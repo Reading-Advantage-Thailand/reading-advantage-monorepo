@@ -1,0 +1,79 @@
+GATE=TR3-B-packages-ai
+CMD=capture-test-runs.py --workspace packages/ai --gate TR3-B-packages-ai
+START_EPOCH=1795864551
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=5.70
+MEMAVAIL_MB_START=17145
+SWAPFREE_KIB_START=5136644
+DISK_FREE_MB=538321
+TSC_VERSION=Version 7.0.2
+WS=packages/ai
+RUNNER=vitest
+TEST_FILES_GIT=35
+TSC_VERSION=Version 7.0.2
+WS=packages/ai
+RUNNER=vitest
+TEST_FILES_GIT=35
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/ai exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=5.70
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=17103
+SWAPFREE_KIB_START=5136644
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/ai
+
+ ❯ src/__tests__/phase-0-setup.test.ts (9 tests | 1 failed) 128ms
+       × `pnpm -F @reading-advantage/ai build` succeeds with no tsc errors 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/phase-0-setup.test.ts > Phase 0: Setup invariants for @reading-advantage/ai > Task 4: Phase 0 build smoke (per test-strategy.md §1) > `pnpm -F @reading-advantage/ai build` succeeds with no tsc errors
+AssertionError: tsc exited 1; output:
+: expected 1 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+ ❯ src/__tests__/phase-0-setup.test.ts:116:9
+    114|         exitCode,
+    115|         `tsc exited ${exitCode}; output:\n${stderr}`
+    116|       ).toBe(0);
+       |         ^
+    117|     });
+    118|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 32 passed | 1 skipped (34)
+      Tests  1 failed | 263 passed | 3 skipped (267)
+   Start at  18:15:54
+   Duration  12.53s (transform 458ms, setup 0ms, import 1.76s, tests 7.51s, environment 3ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/ai:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=409316
+ELAPSED_MS=15230
+LOAD1_START=5.70
+LOAD1_END=5.27
+SWAPFREE_KIB_END=5136676
+WS_EXIT=1
+PEAK_RSS_KIB=409316
+ELAPSED_MS=15230
+LOAD1_START=5.70
+LOAD1_END=5.27
+SWAPFREE_KIB_END=5136676
+VALID=1
+SWAPFREE_KIB_END=5136676
+LOAD1_END=5.27
+EXIT=0
+ELAPSED_S=15

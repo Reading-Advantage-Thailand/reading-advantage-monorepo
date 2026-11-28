@@ -1,0 +1,1578 @@
+WS=apps/marketing
+RUNNER=vitest
+TEST_FILES_GIT=65
+SCRIPT=vitest run
+CMD=pnpm --filter marketing exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=3.04
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=14817
+SWAPFREE_KIB_START=5123376
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/marketing
+
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx (145 tests | 144 failed) 47ms
+     × matches html lang to the explicit locale or current visible-language witness 6ms
+     × requires real message data and used accessor output for every client page 1ms
+     × removes visible copy from the full transitive client graph 0ms
+     × finds object-property and zero-argument function copy in imported clients 0ms
+     × accepts a real dictionary/accessor result and rejects an unused import 0ms
+     × rejects hardcoded home and login copy when both routes are entries 0ms
+     × supports a default-exported accessor without prescribing its name 0ms
+     × supports an accessor called through a namespace import 0ms
+     × supports a destructured hook accessor 0ms
+     × still scans inline JSX in a module that owns the dictionary 0ms
+     × does not count unused module-level JSX or aliases 0ms
+     × counts a returned module-level JSX alias 0ms
+     × does not count evaluation without render flow: module preview used only for ignored/logging evaluation 0ms
+     × does not count evaluation without render flow: local preview not returned 0ms
+     × does not count evaluation without render flow: discarded createElement 0ms
+     × does not count evaluation without render flow: discarded map expression 0ms
+     × does not count evaluation without render flow: unused mapped local 0ms
+     × does not treat discarded returned call arguments as rendered: discard wrapper 0ms
+     × does not treat discarded returned call arguments as rendered: Boolean coercion 0ms
+     × does not treat discarded returned call arguments as rendered: nested identity then discard 0ms
+     × does not treat discarded returned call arguments as rendered: array inside Boolean coercion 0ms
+     × does not treat discarded returned call arguments as rendered: array inside discard wrapper 0ms
+     × does not treat discarded returned call arguments as rendered: String coercion of JSX 0ms
+     × counts values that flow into the render root: returned local preview 0ms
+     × counts values that flow into the render root: returned map callback 0ms
+     × counts values that flow into the render root: returned createElement 0ms
+     × counts values that flow into the render root: returned identity wrapper 0ms
+     × counts values that flow into the render root: rendered child component 0ms
+     × counts nested wrappers and composite render roots: nested identity wrapper 0ms
+     × counts nested wrappers and composite render roots: nested arrow identity wrapper 0ms
+     × counts nested wrappers and composite render roots: logical render root 0ms
+     × counts nested wrappers and composite render roots: array render root 0ms
+     × counts nested wrappers and composite render roots: array spread render root 0ms
+     × counts nested wrappers and composite render roots: nullish logical render root 2ms
+     × counts nested wrappers and composite render roots: false-or message root 0ms
+     × counts nested wrappers and composite render roots: message-or fallback ReactNode 0ms
+     × scans copy in composite render roots: logical hardcoded copy 0ms
+     × scans copy in composite render roots: array hardcoded copy 0ms
+     × does not count control-only logical provenance: message used as and-condition 0ms
+     × does not count control-only logical provenance: message condition with hardcoded branch 0ms
+     × does not count control-only logical provenance: message used as ternary condition 0ms
+     × counts message text through a pure transform: template text 0ms
+     × counts message text through a pure transform: uppercase text transform 0ms
+     × counts message text through a pure transform: String text coercion 0ms
+     × counts accessor-backed scalar React roots: direct String message root 0ms
+     × counts accessor-backed scalar React roots: direct message ReactNode root 0ms
+     × counts accessor-backed scalar React roots: template message root 0ms
+     × resolves imported plain constants instead of treating them as messages 0ms
+     × catches a forbidden server package through the contract graph 0ms
+     × rejects forbidden server package subpath @reading-advantage/db/client 0ms
+     × rejects forbidden server package subpath @reading-advantage/backend/secrets 0ms
+     × allows the browser-safe Marketing constants export 0ms
+     × traverses a static local require into the client safety graph 0ms
+     × rejects dynamic require in reachable client code 0ms
+     × rejects aliased unshadowed require and follows its static module 0ms
+     × does not treat a locally shadowed require as a module edge 0ms
+     × closes unshadowed CommonJS variant: as-cast alias 0ms
+     × closes unshadowed CommonJS variant: mutable alias 0ms
+     × closes unshadowed CommonJS variant: bound alias 0ms
+     × closes unshadowed CommonJS variant: comma require 0ms
+     × closes unshadowed CommonJS variant: module require 0ms
+     × keeps a local require shadow separate from a real global require 0ms
+     × rejects unsupported reachable dynamic import: import("@reading-advantage/db/client"); 0ms
+     × rejects unsupported reachable dynamic import: const p="@reading-advantage/db/client"; import(p); 0ms
+     × rejects unsupported reachable dynamic import: const p=getSpecifier(); import(p); 0ms
+     × traverses a safe statically resolvable local dynamic import 0ms
+     × rejects reachable non-public environment access: dot property 0ms
+     × rejects reachable non-public environment access: quoted environment property 0ms
+     × rejects reachable non-public environment access: quoted process property 0ms
+     × rejects reachable non-public environment access: dynamic environment property 0ms
+     × rejects reachable non-public environment access: dynamic process property 2ms
+     × rejects aliased non-public environment access: env alias 0ms
+     × rejects aliased non-public environment access: destructured env alias 0ms
+     × rejects aliased non-public environment access: process alias 0ms
+     × rejects aliased non-public environment access: globalThis process 0ms
+     × rejects aliased non-public environment access: globalThis bracket process 0ms
+     × rejects a non-public environment read in a transitive dictionary module 0ms
+     × rejects aliased non-public environment access in a transitive module 0ms
+     × allows only public environment aliases: env alias 0ms
+     × allows only public environment aliases: destructured env alias 0ms
+     × allows only public environment aliases: process alias 0ms
+     × allows only public environment aliases: globalThis process 0ms
+     × ignores locally shadowed process, globalThis, and env objects 0ms
+     × fails closed for unsupported environment provenance: mutable env alias 0ms
+     × fails closed for unsupported environment provenance: env reassignment 0ms
+     × fails closed for unsupported environment provenance: dynamic env alias 0ms
+     × fails closed for unsupported environment provenance: dynamic process alias 0ms
+     × fails closed for unsupported environment provenance: unsupported process key 0ms
+     × rejects global/process provenance bypasses: globalThis destructured process 0ms
+     × rejects global/process provenance bypasses: globalThis object alias 0ms
+     × rejects global/process provenance bypasses: computed globalThis process alias 0ms
+     × rejects global/process provenance bypasses: function-return process alias 0ms
+     × allows safe public call-return environment access: conditional process public dot 0ms
+     × allows safe public call-return environment access: conditional process public bracket 0ms
+     × allows safe public call-return environment access: globalThis return public 0ms
+     × still rejects private call-return access: conditional process private 0ms
+     × still rejects private call-return access: globalThis process private 0ms
+     × still rejects private call-return access: globalThis environment object 0ms
+     × allows public globalThis aliases and function-return process 0ms
+     × does not treat shadowed globalThis destructuring as process 0ms
+     × rejects environment escape: destructured secret 0ms
+     × rejects environment escape: nested process env destructuring 0ms
+     × rejects environment escape: spread environment copy 0ms
+     × rejects environment escape: environment call escape 0ms
+     × rejects environment escape: conditional process return 0ms
+     × rejects environment escape: identity process escape 0ms
+     × rejects exported environment escape: exported env object 0ms
+     × rejects exported environment escape: exported process object 0ms
+     × allows public environment destructuring: public env destructuring 0ms
+     × allows public environment destructuring: public nested process destructuring 0ms
+     × allows public environment destructuring: public nested globalThis destructuring 0ms
+     × does not crash on direct recursion 0ms
+     × does not crash on mutual recursion 0ms
+     × allows public environment values and ignores ordinary text or unreachable server files 0ms
+     × preserves ordinary browser globals and local server-named modules 0ms
+     × checks safety across the page-to-accessor graph 0ms
+     × finds visible custom-component props without flagging technical props 0ms
+     × only treats user-facing ARIA text as visible copy 0ms
+     × resolves a layout locale imported from the message module 0ms
+     × follows nested locale-keyed dictionary access to accessor output 0ms
+     × ignores dictionary references in unused nested functions 0ms
+     × ignores type-only witnesses and follows rendered array.map values 0ms
+     × does not flag technical arrays or maps that never render 0ms
+     × treats custom value copy as visible but keeps intrinsic input value technical 0ms
+     × catches bare Node builtin imports in the runtime contract graph 0ms
+     × surfaces hardcoded dangerouslySetInnerHTML copy as an unsafe sink 0ms
+     × fails closed for a JSX spread carrying dangerouslySetInnerHTML 0ms
+     × finds hardcoded React.createElement children 0ms
+     × finds visible React.createElement props but preserves technical props 0ms
+     × recognizes destructured React.createElement aliases 0ms
+     × surfaces dangerous React.createElement HTML props 0ms
+     × finds aliased React.createElement children: imported alias 0ms
+     × finds aliased React.createElement children: namespace alias 0ms
+     × finds visible submit input labels but not ordinary input state 0ms
+     × resolves expression-valued intrinsic input types 0ms
+     × resolves conditional and object-derived visible input types 0ms
+     × accepts safe JSX spreads and rejects unresolved spreads 0ms
+     × treats hardcoded metadata title and description as visible copy 0ms
+     × finds quoted, nested, template, and generated metadata copy 0ms
+     × finds aliased and indirect metadata objects 0ms
+     × does not count unused JSX helper as rendered accessor output 0ms
+     × does not count unused setter helper as rendered accessor output 0ms
+     × does not count a side-effect imported translated component 0ms
+     × resolves a namespace imported locale property 0ms
+stderr | app/__tests__/company-identity-permissions.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ app/__tests__/company-identity-permissions.test.ts (14 tests | 1 failed) 39ms
+     × maps every recursively discovered handler to the exact public or protected inventory 3ms
+ ❯ app/__tests__/route-handler-inventory.test.ts (4 tests | 4 failed) 8ms
+     × recognizes every supported Next and vinext route export form 3ms
+     × recognizes named aliases and named re-exports by their exported method 0ms
+     × fails closed when a route module uses a wildcard re-export 2ms
+     × recursively discovers named and aliased handlers and fails the gate when they are unprotected 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 149 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  app/__tests__/company-identity-permissions.test.ts > Marketing protected-route permission inventory > maps every recursively discovered handler to the exact public or protected inventory
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ extractExportedRouteMethods app/__tests__/helpers/route-handler-inventory.ts:63:21
+     61|     "route.ts",
+     62|     source,
+     63|     ts.ScriptTarget.Latest,
+       |                     ^
+     64|     true,
+     65|     ts.ScriptKind.TS,
+ ❯ Module.discoverRouteHandlers app/__tests__/helpers/route-handler-inventory.ts:137:26
+ ❯ app/__tests__/company-identity-permissions.test.ts:173:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: Marketing language contract > matches html lang to the explicit locale or current visible-language witness
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:391:11
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildMarketingGraph app/__tests__/helpers/phase-7-i18n-contract.ts:387:10
+ ❯ getProductionAnalysis app/__tests__/phase-7-i18n-lang.red.test.tsx:53:17
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:75:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: Marketing language contract > requires real message data and used accessor output for every client page
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:391:11
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildMarketingGraph app/__tests__/helpers/phase-7-i18n-contract.ts:387:10
+ ❯ getProductionAnalysis app/__tests__/phase-7-i18n-lang.red.test.tsx:53:17
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:81:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: Marketing language contract > removes visible copy from the full transitive client graph
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:391:11
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildMarketingGraph app/__tests__/helpers/phase-7-i18n-contract.ts:387:10
+ ❯ getProductionAnalysis app/__tests__/phase-7-i18n-lang.red.test.tsx:53:17
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:88:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > finds object-property and zero-argument function copy in imported clients
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:101:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > accepts a real dictionary/accessor result and rejects an unused import
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:129:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects hardcoded home and login copy when both routes are entries
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:155:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > supports a default-exported accessor without prescribing its name
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:173:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > supports an accessor called through a namespace import
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:187:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > supports a destructured hook accessor
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:201:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > still scans inline JSX in a module that owns the dictionary
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:215:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not count unused module-level JSX or aliases
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:230:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts a returned module-level JSX alias
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:245:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not count evaluation without render flow: module preview used only for ignored/logging evaluation
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not count evaluation without render flow: local preview not returned
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not count evaluation without render flow: discarded createElement
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not count evaluation without render flow: discarded map expression
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not count evaluation without render flow: unused mapped local
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:281:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not treat discarded returned call arguments as rendered: discard wrapper
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not treat discarded returned call arguments as rendered: Boolean coercion
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not treat discarded returned call arguments as rendered: nested identity then discard
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not treat discarded returned call arguments as rendered: array inside Boolean coercion
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not treat discarded returned call arguments as rendered: array inside discard wrapper
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not treat discarded returned call arguments as rendered: String coercion of JSX
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:322:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts values that flow into the render root: returned local preview
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts values that flow into the render root: returned map callback
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts values that flow into the render root: returned createElement
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts values that flow into the render root: returned identity wrapper
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts values that flow into the render root: rendered child component
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:369:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts nested wrappers and composite render roots: nested identity wrapper
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts nested wrappers and composite render roots: nested arrow identity wrapper
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts nested wrappers and composite render roots: logical render root
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts nested wrappers and composite render roots: array render root
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts nested wrappers and composite render roots: array spread render root
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts nested wrappers and composite render roots: nullish logical render root
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts nested wrappers and composite render roots: false-or message root
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts nested wrappers and composite render roots: message-or fallback ReactNode
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:417:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > scans copy in composite render roots: logical hardcoded copy
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > scans copy in composite render roots: array hardcoded copy
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:443:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not count control-only logical provenance: message used as and-condition
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not count control-only logical provenance: message condition with hardcoded branch
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not count control-only logical provenance: message used as ternary condition
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:468:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts message text through a pure transform: template text
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts message text through a pure transform: uppercase text transform
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts message text through a pure transform: String text coercion
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:497:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts accessor-backed scalar React roots: direct String message root
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts accessor-backed scalar React roots: direct message ReactNode root
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > counts accessor-backed scalar React roots: template message root
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:525:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > resolves imported plain constants instead of treating them as messages
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:540:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > catches a forbidden server package through the contract graph
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:553:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects forbidden server package subpath @reading-advantage/db/client
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects forbidden server package subpath @reading-advantage/backend/secrets
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:571:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > allows the browser-safe Marketing constants export
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:585:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > traverses a static local require into the client safety graph
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:599:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects dynamic require in reachable client code
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ analyzeEnvironmentFixture app/__tests__/phase-7-i18n-lang.red.test.tsx:63:5
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:614:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects aliased unshadowed require and follows its static module
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:622:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not treat a locally shadowed require as a module edge
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ analyzeEnvironmentFixture app/__tests__/phase-7-i18n-lang.red.test.tsx:63:5
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:637:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > closes unshadowed CommonJS variant: as-cast alias
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > closes unshadowed CommonJS variant: mutable alias
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > closes unshadowed CommonJS variant: bound alias
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > closes unshadowed CommonJS variant: comma require
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > closes unshadowed CommonJS variant: module require
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:658:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > keeps a local require shadow separate from a real global require
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:674:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects unsupported reachable dynamic import: import("@reading-advantage/db/client");
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects unsupported reachable dynamic import: const p="@reading-advantage/db/client"; import(p);
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects unsupported reachable dynamic import: const p=getSpecifier(); import(p);
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ analyzeEnvironmentFixture app/__tests__/phase-7-i18n-lang.red.test.tsx:63:5
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:694:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > traverses a safe statically resolvable local dynamic import
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:700:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects reachable non-public environment access: dot property
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects reachable non-public environment access: quoted environment property
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects reachable non-public environment access: quoted process property
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects reachable non-public environment access: dynamic environment property
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects reachable non-public environment access: dynamic process property
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:728:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects aliased non-public environment access: env alias
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects aliased non-public environment access: destructured env alias
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects aliased non-public environment access: process alias
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects aliased non-public environment access: globalThis process
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects aliased non-public environment access: globalThis bracket process
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ analyzeEnvironmentFixture app/__tests__/phase-7-i18n-lang.red.test.tsx:63:5
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:753:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects a non-public environment read in a transitive dictionary module
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:759:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects aliased non-public environment access in a transitive module
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:774:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > allows only public environment aliases: env alias
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > allows only public environment aliases: destructured env alias
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > allows only public environment aliases: process alias
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > allows only public environment aliases: globalThis process
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ analyzeEnvironmentFixture app/__tests__/phase-7-i18n-lang.red.test.tsx:63:5
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:805:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > ignores locally shadowed process, globalThis, and env objects
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ analyzeEnvironmentFixture app/__tests__/phase-7-i18n-lang.red.test.tsx:63:5
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:815:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > fails closed for unsupported environment provenance: mutable env alias
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > fails closed for unsupported environment provenance: env reassignment
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > fails closed for unsupported environment provenance: dynamic env alias
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > fails closed for unsupported environment provenance: dynamic process alias
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > fails closed for unsupported environment provenance: unsupported process key
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ analyzeEnvironmentFixture app/__tests__/phase-7-i18n-lang.red.test.tsx:63:5
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:841:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects global/process provenance bypasses: globalThis destructured process
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects global/process provenance bypasses: globalThis object alias
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects global/process provenance bypasses: computed globalThis process alias
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects global/process provenance bypasses: function-return process alias
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ analyzeEnvironmentFixture app/__tests__/phase-7-i18n-lang.red.test.tsx:63:5
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:864:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > allows safe public call-return environment access: conditional process public dot
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > allows safe public call-return environment access: conditional process public bracket
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > allows safe public call-return environment access: globalThis return public
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ analyzeEnvironmentFixture app/__tests__/phase-7-i18n-lang.red.test.tsx:63:5
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:882:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > still rejects private call-return access: conditional process private
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > still rejects private call-return access: globalThis process private
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > still rejects private call-return access: globalThis environment object
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ analyzeEnvironmentFixture app/__tests__/phase-7-i18n-lang.red.test.tsx:63:5
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:900:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > allows public globalThis aliases and function-return process
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ analyzeEnvironmentFixture app/__tests__/phase-7-i18n-lang.red.test.tsx:63:5
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:905:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not treat shadowed globalThis destructuring as process
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ analyzeEnvironmentFixture app/__tests__/phase-7-i18n-lang.red.test.tsx:63:5
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:912:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects environment escape: destructured secret
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects environment escape: nested process env destructuring
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects environment escape: spread environment copy
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects environment escape: environment call escape
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects environment escape: conditional process return
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects environment escape: identity process escape
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ analyzeEnvironmentFixture app/__tests__/phase-7-i18n-lang.red.test.tsx:63:5
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:932:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects exported environment escape: exported env object
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > rejects exported environment escape: exported process object
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ analyzeEnvironmentFixture app/__tests__/phase-7-i18n-lang.red.test.tsx:63:5
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:940:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > allows public environment destructuring: public env destructuring
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > allows public environment destructuring: public nested process destructuring
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > allows public environment destructuring: public nested globalThis destructuring
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ analyzeEnvironmentFixture app/__tests__/phase-7-i18n-lang.red.test.tsx:63:5
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:955:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not crash on direct recursion
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not crash on mutual recursion
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ analyzeEnvironmentFixture app/__tests__/phase-7-i18n-lang.red.test.tsx:63:5
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:966:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > allows public environment values and ignores ordinary text or unreachable server files
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:972:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > preserves ordinary browser globals and local server-named modules
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:999:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > checks safety across the page-to-accessor graph
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1015:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > finds visible custom-component props without flagging technical props
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1032:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > only treats user-facing ARIA text as visible copy
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1056:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > resolves a layout locale imported from the message module
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1086:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > follows nested locale-keyed dictionary access to accessor output
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1104:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > ignores dictionary references in unused nested functions
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1119:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > ignores type-only witnesses and follows rendered array.map values
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1133:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not flag technical arrays or maps that never render
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1151:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > treats custom value copy as visible but keeps intrinsic input value technical
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1173:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > catches bare Node builtin imports in the runtime contract graph
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1196:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > surfaces hardcoded dangerouslySetInnerHTML copy as an unsafe sink
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1210:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > fails closed for a JSX spread carrying dangerouslySetInnerHTML
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1224:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > finds hardcoded React.createElement children
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1237:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > finds visible React.createElement props but preserves technical props
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1251:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > recognizes destructured React.createElement aliases
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1278:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > surfaces dangerous React.createElement HTML props
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1293:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > finds aliased React.createElement children: imported alias
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > finds aliased React.createElement children: namespace alias
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1317:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > finds visible submit input labels but not ordinary input state
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1326:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > resolves expression-valued intrinsic input types
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1348:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > resolves conditional and object-derived visible input types
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1360:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[71/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > accepts safe JSX spreads and rejects unresolved spreads
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1372:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[72/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > treats hardcoded metadata title and description as visible copy
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1394:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[73/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > finds quoted, nested, template, and generated metadata copy
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1414:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[74/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > finds aliased and indirect metadata objects
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1434:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[75/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not count unused JSX helper as rendered accessor output
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not count unused setter helper as rendered accessor output
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1477:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[76/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > does not count a side-effect imported translated component
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1491:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[77/149]⎯
+
+ FAIL  app/__tests__/phase-7-i18n-lang.red.test.tsx > Phase 7.4: analyzer counterexamples > resolves a namespace imported locale property
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ parse app/__tests__/helpers/phase-7-i18n-contract.ts:152:21
+    150|     path,
+    151|     text,
+    152|     ts.ScriptTarget.Latest,
+       |                     ^
+    153|     true,
+    154|     path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ app/__tests__/helpers/phase-7-i18n-contract.ts:410:28
+ ❯ expand app/__tests__/helpers/phase-7-i18n-contract.ts:365:20
+ ❯ buildFixtureGraph app/__tests__/helpers/phase-7-i18n-contract.ts:408:10
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx:1506:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[78/149]⎯
+
+ FAIL  app/__tests__/route-handler-inventory.test.ts > Marketing route-handler inventory discovery > recognizes every supported Next and vinext route export form
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ extractExportedRouteMethods app/__tests__/helpers/route-handler-inventory.ts:63:21
+     61|     "route.ts",
+     62|     source,
+     63|     ts.ScriptTarget.Latest,
+       |                     ^
+     64|     true,
+     65|     ts.ScriptKind.TS,
+ ❯ app/__tests__/route-handler-inventory.test.ts:34:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[79/149]⎯
+
+ FAIL  app/__tests__/route-handler-inventory.test.ts > Marketing route-handler inventory discovery > recognizes named aliases and named re-exports by their exported method
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ extractExportedRouteMethods app/__tests__/helpers/route-handler-inventory.ts:63:21
+     61|     "route.ts",
+     62|     source,
+     63|     ts.ScriptTarget.Latest,
+       |                     ^
+     64|     true,
+     65|     ts.ScriptKind.TS,
+ ❯ app/__tests__/route-handler-inventory.test.ts:47:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[80/149]⎯
+
+ FAIL  app/__tests__/route-handler-inventory.test.ts > Marketing route-handler inventory discovery > fails closed when a route module uses a wildcard re-export
+AssertionError: expected [Function] to throw error matching /wildcard route re-exports are not in…/i but got 'Cannot read properties of undefined (…'
+
+[32m- Expected:[39m
+/wildcard route re-exports are not inventory-safe/i
+
+[31m+ Received:[39m
+"Cannot read properties of undefined (reading 'Latest')"
+
+ ❯ app/__tests__/route-handler-inventory.test.ts:55:7
+     53|     expect(() =>
+     54|       extractExportedRouteMethods('export * from "./handlers";'),
+     55|     ).toThrow(/wildcard route re-exports are not inventory-safe/i);
+       |       ^
+     56|   });
+     57|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[81/149]⎯
+
+ FAIL  app/__tests__/route-handler-inventory.test.ts > Marketing route-handler inventory discovery > recursively discovers named and aliased handlers and fails the gate when they are unprotected
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ extractExportedRouteMethods app/__tests__/helpers/route-handler-inventory.ts:63:21
+     61|     "route.ts",
+     62|     source,
+     63|     ts.ScriptTarget.Latest,
+       |                     ^
+     64|     true,
+     65|     ts.ScriptKind.TS,
+ ❯ discoverRouteHandlers app/__tests__/helpers/route-handler-inventory.ts:137:26
+ ❯ app/__tests__/route-handler-inventory.test.ts:77:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[82/149]⎯
+
+
+ Test Files  3 failed | 62 passed (65)
+      Tests  149 failed | 424 passed (573)
+   Start at  17:31:13
+   Duration  45.92s (transform 1.07s, setup 0ms, import 14.19s, tests 18.65s, environment 6.85s)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/marketing:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=1266376
+ELAPSED_MS=48530
+LOAD1_START=3.04
+LOAD1_END=2.37
+SWAPFREE_KIB_END=5126496
