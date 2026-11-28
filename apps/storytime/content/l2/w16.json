@@ -1,0 +1,2749 @@
+{
+  "approval": {
+    "text": {
+      "status": "approved",
+      "date": "2026-11-07",
+      "words": "Approved",
+      "source": "Daniel, Google Tasks, 2026-11-07 05:04 ICT, reply to 'Your English check: Storytime unit 2 (weeks 9-16), by 11-18', relayed by the PM session on 2026-11-07. Approved text file ~/Desktop/handoff/storytime-l2u2-english-2026-11-07-r2/Storytime-Advantage-L2-U2-weeks-9-16-English-text-r2.pdf, SHA-256 0c97aec152262ec2f8d1cb26cd74f666c8fe9daec49f302c6f0bd9f1d0a20d25. All 6 defaults of the PM note accepted: week 13 'I can ___.'; week 14 'It is ___.'; 'goes' in week 14; the unit 1 read-along question form; the week 16 test shape with 8 of 12 and 10 of 12; unit 1 card pictures for repeated words; the 'on Dad' / 'on Mom' twists. Cover go (approval.cover, recorded here like the Level 2 Unit 1 cover go in w08): Daniel gave the Level 2 Unit 2 cover go on 2026-11-27 through the PM session; the PM words, word for word: \"Daniel gives the cover go for Storytime level 2 unit 2 (Daniel, 2026-11-27, through the PM). Make the unit 2 covers now.\""
+    },
+    "thai": {
+      "status": "approved",
+      "date": "2026-11-28",
+      "words": "\"Ok\" (2026-11-25; the unit 2 Thai check and its change list); \"Ok\" (2026-11-28; the 29 lines of the Thai fix check)",
+      "source": "Daniel, Google Tasks, 2026-11-25 12:26 UTC (19:26 ICT), reply to the Task dVJTeTd4amN6cjZ6VnFFcA 'Thai check: Storytime unit 2 (weeks 9-16), by 11-28', relayed by the orchestrator session. Drive folder https://drive.google.com/drive/folders/1A4TBifRIlbwUNJ1ypcLoD08Q9SXQDQXY: the Thai teacher book draft PDF (SHA-256 42e0114a27551d7091f9f11b0435754dd0efb48c0a295274b67b6e2e25a9a7a5), home-card-lines.md, thai-new-terms.md, share-captions-sheet.md, the hand-off MANIFEST.txt (SHA-256 82e8ed31c109a9c367e6ff1a3593b820a7cb4361426840e718501fab712bc09a), and the sound stage change list (measure/runs/storytime_l2_unit2_20261106/sound-stage-change-list.md, commit 7193a137). The approval includes the change list, applied word for word in Task 3.6 part 2. Second approval: Daniel, Google Tasks, 2026-11-28 (PM relay 07:45 ICT), reply RGVvLWptcjQ4YXV6Q3k0Ug to the Task UndWcmJBM0FlRnV2QUtnTA, folder ~/Desktop/handoff/storytime-l2u2-thai-fix-check-2026-11-27/ (MANIFEST sha256 6d51dd5e7f1ea2e39a1ab13d19f1773786d3ed855447dcd99330971eb71fc41d): the 29 lines of the Thai fix check (content commit 3720fa79) stand as written; no text change."
+    },
+    "images": {
+      "status": "approved",
+      "date": "2026-11-11",
+      "words": "Hat-pip image passes, but the w10 put on your t shirt image doesn't pass.",
+      "source": "Daniel, Google Tasks, 2026-11-11 06:27 ICT, reply to the look note 'Look: Storytime Level 2 unit 2 pictures, 228 of 229 ready', relayed by the PM session on 2026-11-11. Look package ~/Desktop/handoff/storytime-l2u2-picture-look-2026-11-11/, MANIFEST.txt SHA-256 2da72ee1e528133a057e9e45a49456e2542ccca20a9471bd4b90c3e6f516d94b. The pictures of this record are the week 16 rows of rows.tsv (SHA-256 a62a67d88f78d85d3cfbcf571e01bf58efee2822f09a5b84fa1f3ab250e671f6): the color file and the line file of each row. PM reading: Daniel named no row of week 16, so every row of the week passes. The unit 1 pictures that this week uses again keep their unit 1 approval."
+    },
+    "audio": {
+      "status": "draft"
+    },
+    "song": {
+      "status": "draft"
+    },
+    "scripts": {
+      "status": "draft"
+    },
+    "print": {
+      "status": "draft"
+    },
+    "loops": {
+      "status": "draft"
+    }
+  },
+  "version": 1,
+  "meta": {
+    "program": "storytime",
+    "shape": "storytime-week",
+    "level": 2,
+    "week": 16,
+    "unit": 2,
+    "key": "st2/16",
+    "kind": "review",
+    "periodMinutes": 30,
+    "openingMinutes": 6,
+    "title": "Unit 2 Review",
+    "band": "Sprout",
+    "status": "draft"
+  },
+  "focus": {
+    "paSkill": {
+      "en": "the mixed sound game over the seven sounds of unit 2: first sounds and blends by ear",
+      "th": "เกมเสียงแบบคละครบทั้ง 7 เสียงของหน่วยที่ 2: เสียงแรก และฟังแล้วผสมเสียงเป็นคำ"
+    },
+    "paStage": {
+      "stage": 2,
+      "positions": [
+        "first",
+        "last"
+      ]
+    },
+    "trickyWords": [],
+    "frame": "I like ___. Yum! / Put on your ___. / Where is ___? In/On/Under. / Open your book. / I can ___. / It is ___. / Look, a ___!",
+    "family": {
+      "name": {
+        "en": "The words of unit 2",
+        "th": "คำของหน่วยที่ 2"
+      },
+      "words": [
+        {
+          "word": "dad"
+        },
+        {
+          "word": "sad"
+        },
+        {
+          "word": "nod"
+        },
+        {
+          "word": "dot"
+        },
+        {
+          "word": "tan"
+        },
+        {
+          "word": "mad"
+        },
+        {
+          "word": "pad"
+        },
+        {
+          "word": "ten"
+        },
+        {
+          "word": "pen"
+        },
+        {
+          "word": "net"
+        },
+        {
+          "word": "set"
+        },
+        {
+          "word": "den"
+        },
+        {
+          "word": "men"
+        },
+        {
+          "word": "hat"
+        },
+        {
+          "word": "hot"
+        },
+        {
+          "word": "hen"
+        },
+        {
+          "word": "hop"
+        },
+        {
+          "word": "ham"
+        },
+        {
+          "word": "had"
+        },
+        {
+          "word": "not"
+        },
+        {
+          "word": "mop"
+        },
+        {
+          "word": "pop"
+        },
+        {
+          "word": "fan"
+        },
+        {
+          "word": "fat"
+        },
+        {
+          "word": "fed"
+        },
+        {
+          "word": "dog"
+        },
+        {
+          "word": "fog"
+        },
+        {
+          "word": "got"
+        },
+        {
+          "word": "tag"
+        },
+        {
+          "word": "gap"
+        },
+        {
+          "word": "peg"
+        }
+      ]
+    },
+    "wordWall": [
+      "an",
+      "Nan",
+      "pan",
+      "nap",
+      "am",
+      "man",
+      "map",
+      "Pam",
+      "Sam",
+      "sat",
+      "mat",
+      "tap",
+      "Pat",
+      "on",
+      "top",
+      "pot",
+      "Tom",
+      "Mom",
+      "dad",
+      "sad",
+      "nod",
+      "dot",
+      "tan",
+      "mad",
+      "pad",
+      "ten",
+      "pen",
+      "net",
+      "set",
+      "den",
+      "men",
+      "hat",
+      "hot",
+      "hen",
+      "hop",
+      "ham",
+      "had",
+      "not",
+      "mop",
+      "pop",
+      "fan",
+      "fat",
+      "fed",
+      "dog",
+      "fog",
+      "got",
+      "tag",
+      "gap",
+      "peg"
+    ]
+  },
+  "opening": {
+    "pa": [
+      {
+        "en": "\"Listen: duck. What is the first sound? /d/! Listen: /d/ - /o/ - /t/. What is the word? Dot!\"",
+        "th": "\"ฟัง: duck เสียงแรกคือเสียงอะไร? /d/! ฟัง: /d/ - /o/ - /t/ คำนี้คือคำอะไร? Dot!\""
+      },
+      {
+        "en": "\"Listen: egg. What is the first sound? /e/! Listen: /t/ - /e/ - nnn. What is the word? Ten!\"",
+        "th": "\"ฟัง: egg เสียงแรกคือเสียงอะไร? /e/! ฟัง: /t/ - /e/ - nnn คำนี้คือคำอะไร? Ten!\""
+      },
+      {
+        "en": "\"Listen: bed. What is the last sound? /d/! Listen: /h/ - /e/ - nnn. What is the word? Hen!\"",
+        "th": "\"ฟัง: bed เสียงสุดท้ายคือเสียงอะไร? /d/! ฟัง: /h/ - /e/ - nnn คำนี้คือคำอะไร? Hen!\""
+      },
+      {
+        "en": "\"Listen: fish. What is the first sound? Fff! Listen: fff - /a/ - nnn. What is the word? Fan!\"",
+        "th": "\"ฟัง: fish เสียงแรกคือเสียงอะไร? Fff! ฟัง: fff - /a/ - nnn คำนี้คือคำอะไร? Fan!\""
+      },
+      {
+        "en": "\"Listen: dog. What is the last sound? /g/! Listen: /h/ - /o/ - /p/. What is the word? Hop!\"",
+        "th": "\"ฟัง: dog เสียงสุดท้ายคือเสียงอะไร? /g/! ฟัง: /h/ - /o/ - /p/ คำนี้คือคำอะไร? Hop!\""
+      }
+    ],
+    "audio": [
+      [
+        "phonemes/daniel/06-d.mp3",
+        "phonemes/daniel/06-d.mp3",
+        "phonemes/daniel/29-o-short.mp3",
+        "phonemes/daniel/02-t.mp3"
+      ],
+      [
+        "phonemes/daniel/27-e-short.mp3",
+        "phonemes/daniel/02-t.mp3",
+        "phonemes/daniel/27-e-short.mp3",
+        "phonemes/daniel/04-n.mp3"
+      ],
+      [
+        "phonemes/daniel/06-d.mp3",
+        "phonemes/daniel/10-h.mp3",
+        "phonemes/daniel/27-e-short.mp3",
+        "phonemes/daniel/04-n.mp3"
+      ],
+      [
+        "phonemes/daniel/12-f.mp3",
+        "phonemes/daniel/12-f.mp3",
+        "phonemes/daniel/26-a-short.mp3",
+        "phonemes/daniel/04-n.mp3"
+      ],
+      [
+        "phonemes/daniel/07-g.mp3",
+        "phonemes/daniel/10-h.mp3",
+        "phonemes/daniel/29-o-short.mp3",
+        "phonemes/daniel/03-p.mp3"
+      ]
+    ]
+  },
+  "books": [],
+  "scripts": [
+    {
+      "share": {
+        "shots": [
+          { "step": "A2", "media": "video" }
+        ],
+        "caption": {
+          "en": "Your child reads Yum! and Dress Up! with a partner at the big book center.",
+          "th": "ลูกจับคู่กับเพื่อนอ่านหนังสือ Yum! และ Dress Up! ที่มุมหนังสือเล่มใหญ่ค่ะ"
+        }
+      },
+      "id": "A",
+      "day": 1,
+      "title": {
+        "en": "Benchmark and Centers",
+        "th": "การประเมินและมุมกิจกรรม"
+      },
+      "prep": [
+        {
+          "en": "Print the class record sheet and one reading record form for each child. Choose the book for each child from the seven decodables of weeks 9 to 15.",
+          "th": "พิมพ์แบบบันทึกผลทั้งชั้น และแบบบันทึกการอ่านสำหรับเด็กคนละ 1 แผ่น เลือกหนังสือให้เด็กแต่ละคนจากหนังสือฝึกสะกดอ่าน 7 เล่มของสัปดาห์ที่ 9 ถึง 15"
+        },
+        {
+          "en": "Put the letter strip, the twelve sound cards, and the forms at the check table.",
+          "th": "วางแถบตัวอักษร บัตรเสียงทั้ง 12 ใบ และแบบบันทึกการอ่านไว้ที่โต๊ะประเมิน"
+        },
+        {
+          "en": "Write the order of the children on the record sheet list: three on day 1, then six a day. Children after number 27 on the list and any absent child go to the week 17 Script E slot.",
+          "th": "เขียนลำดับของเด็กในรายชื่อของแบบบันทึกผล: วันที่ 1 จำนวน 3 คน จากนั้นวันละ 6 คน เด็กที่อยู่หลังลำดับที่ 27 ในรายชื่อและเด็กที่ขาดเรียนรับการประเมินในช่วงบทสอน E ของสัปดาห์ที่ 17"
+        },
+        {
+          "en": "Put the books and the cards of the day plan in the four centers.",
+          "th": "วางหนังสือและบัตรตามแผนรายวันไว้ที่มุมกิจกรรมทั้ง 4 มุม"
+        }
+      ],
+      "steps": [
+        {
+          "id": "A1",
+          "title": {
+            "en": "Benchmark: paper part",
+            "th": "การประเมิน: แบบทดสอบบนกระดาษ"
+          },
+          "minutes": 10,
+          "en": {
+            "teacherActions": [
+              "Children open the student book at the Benchmark 2 page. Each child works alone.",
+              "Rows 1 to 4: say the three pictures of the row two times, then the sound. Children circle the picture that starts with the sound.",
+              "Rows 5 to 8: say the three pictures of the row two times, then the sound. Children circle the picture that starts with the sound.",
+              "Boxes 9 to 20: say each sound two times. Children write its letter in the box. Say the sound, not the letter name.",
+              "Collect the books. After the lesson, mark the page and write the two scores in the class record sheet."
+            ],
+            "teacherLanguage": [
+              "\"Row 1: doll, sun, cup. Which one starts with /d/? Circle it.\"",
+              "\"Row 5: goat, cup, sun. Which one starts with /g/? Circle it.\"",
+              "\"Box 9. Listen: /d/, /d/. Write the letter for /d/.\"",
+              "\"Pencils down. Close your books.\""
+            ],
+            "studentActions": [
+              "Children circle one picture in each row and write one letter in each box."
+            ],
+            "watchFor": [
+              "Children who copy from a friend: move them to a seat alone, and say the row again.",
+              "Children who stop at a box: point to the box and say the sound one more time.",
+              "Do not help with the answers: this page shows what each child can do alone."
+            ]
+          },
+          "easier": {
+            "en": "Point to each picture while you say it.",
+            "th": "ชี้ที่ภาพแต่ละภาพขณะพูดชื่อภาพ"
+          },
+          "harder": {
+            "en": "Children who finish early color the pictures of the page.",
+            "th": "เด็กที่ทำเสร็จเร็วระบายสีภาพในหน้านั้น"
+          },
+          "group": {
+            "en": "Alone.",
+            "th": "ทำคนเดียว"
+          },
+          "materials": [
+            "student book: Benchmark 2 page",
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "เด็ก ๆ เปิดหนังสือนักเรียนที่หน้าการประเมินครั้งที่ 2 เด็กแต่ละคนทำคนเดียว",
+              "แถว 1 ถึง 4: พูดชื่อภาพทั้ง 3 ภาพของแถวนั้น 2 ครั้ง แล้วพูดเสียง เด็ก ๆ วงกลมภาพที่ขึ้นต้นด้วยเสียงนั้น",
+              "แถว 5 ถึง 8: พูดชื่อภาพทั้ง 3 ภาพของแถวนั้น 2 ครั้ง แล้วพูดเสียง เด็ก ๆ วงกลมภาพที่ขึ้นต้นด้วยเสียงนั้น",
+              "ช่อง 9 ถึง 20: ออกเสียงแต่ละเสียง 2 ครั้ง เด็ก ๆ เขียนตัวอักษรของเสียงนั้นในช่อง ให้ออกเสียง ไม่ใช่พูดชื่อตัวอักษร",
+              "เก็บหนังสือ แล้วหลังเลิกคาบ ให้ตรวจหน้านั้นและเขียนคะแนนทั้ง 2 ส่วนลงในแบบบันทึกผลทั้งชั้น"
+            ],
+            "teacherLanguage": [
+              "\"แถว 1: doll, sun, cup คำไหนขึ้นต้นด้วย /d/? วงกลมไว้\"",
+              "\"แถว 5: goat, cup, sun คำไหนขึ้นต้นด้วย /g/? วงกลมไว้\"",
+              "\"ช่อง 9 ฟัง: /d/, /d/ เขียนตัวอักษรของเสียง /d/\"",
+              "\"วางดินสอ ปิดหนังสือ\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ วงกลมภาพแถวละ 1 ภาพ และเขียนตัวอักษรช่องละ 1 ตัว"
+            ],
+            "watchFor": [
+              "เด็กที่ลอกคำตอบของเพื่อน: ย้ายเด็กไปนั่งคนเดียว แล้วพูดชื่อภาพในแถวนั้นอีกครั้ง",
+              "เด็กที่หยุดอยู่ที่ช่องใดช่องหนึ่ง: ชี้ที่ช่องนั้น แล้วออกเสียงอีก 1 ครั้ง",
+              "ไม่ช่วยบอกคำตอบ: หน้านี้แสดงสิ่งที่เด็กแต่ละคนทำได้ด้วยตัวเอง"
+            ]
+          }
+        },
+        {
+          "id": "A2",
+          "title": {
+            "en": "Centers",
+            "th": "มุมกิจกรรม"
+          },
+          "minutes": 10,
+          "en": {
+            "teacherActions": [
+              "Groups go to their center: group 1 to the big book center, group 2 to the decodables, group 3 to the workmats, and group 4 to the paper center. Today there is no rotation.",
+              "Big book: pairs echo read \"Yum!\" and \"Dress Up!\" on the class tablet from the QR page.",
+              "Decodables: pairs read \"Dad and the Mop\" and \"The Tan Man\", with a finger under the words.",
+              "Workmat: build and read the word cards dad, sad, nod, dot, tan, mad, pad with the letter cards.",
+              "Paper: review page 1 in the student book.",
+              "Sit at the check table with the next three children on the record sheet list: 3 minutes each (see Benchmark 2 in this book)."
+            ],
+            "teacherLanguage": [
+              "\"Group 1, the big book. Group 2, the decodables.\"",
+              "\"Group 3, the workmats. Group 4, the paper center.\"",
+              "\"Read the book to me. Finger under the words.\""
+            ],
+            "studentActions": [
+              "Children work at the center.",
+              "Three children come to the check table, one at a time."
+            ],
+            "watchFor": [
+              "Groups that finish early read the word wall words to each other.",
+              "Note on the record sheet the children who need help at a center."
+            ]
+          },
+          "easier": {
+            "en": "At the decodables, a pair reads one book two times.",
+            "th": "ที่มุมหนังสือฝึกสะกดอ่าน ให้เด็กอ่านหนังสือคู่ละ 1 เล่ม 2 ครั้ง"
+          },
+          "harder": {
+            "en": "At the workmat, the child builds a word, then covers the word card and reads the word.",
+            "th": "ที่มุมแผ่นรองกิจกรรม เด็กต่อคำ แล้วปิดบัตรคำและอ่านคำนั้น"
+          },
+          "group": {
+            "en": "Four groups; the teacher with one child at a time.",
+            "th": "4 กลุ่ม ครูอยู่กับเด็กทีละคน"
+          },
+          "materials": [
+            "books (one for each pair): \"Yum!\", \"Dress Up!\", \"Dad and the Mop\", \"The Tan Man\"",
+            "class tablet",
+            "workmats (class set)",
+            "letter cards (class set): n, a, p, m, s, t, o, d",
+            "word cards: dad, sad, nod, dot, tan, mad, pad",
+            "student book: review page 1",
+            "record sheet",
+            "letter strip",
+            "sound cards: n, a, p, m, s, t, o, d, e, h, f, g",
+            "reading record forms"
+          ],
+          "th": {
+            "teacherActions": [
+              "แต่ละกลุ่มไปที่มุมกิจกรรมของกลุ่ม: กลุ่ม 1 ไปมุมหนังสือเล่มใหญ่ กลุ่ม 2 ไปมุมหนังสือฝึกสะกดอ่าน กลุ่ม 3 ไปมุมแผ่นรองกิจกรรม และกลุ่ม 4 ไปมุมใบงาน วันนี้ไม่มีการเปลี่ยนมุม",
+              "มุมหนังสือเล่มใหญ่: เด็กจับคู่กันอ่านตามหนังสือ \"Yum!\" และ \"Dress Up!\" บนแท็บเล็ตของห้อง โดยเปิดหน้าเว็บจากคิวอาร์โค้ด",
+              "มุมหนังสือฝึกสะกดอ่าน: เด็กจับคู่กันอ่าน \"Dad and the Mop\" และ \"The Tan Man\" โดยวางนิ้วใต้คำ",
+              "มุมแผ่นรองกิจกรรม: ใช้บัตรตัวอักษรต่อคำตามบัตรคำ dad, sad, nod, dot, tan, mad, pad แล้วอ่านคำ",
+              "มุมใบงาน: ทำหน้าทบทวน 1 ในหนังสือนักเรียน",
+              "นั่งที่โต๊ะประเมินกับเด็ก 3 คนถัดไปในรายชื่อของแบบบันทึกผล: คนละ 3 นาที (ดูการประเมินครั้งที่ 2 ในคู่มือครูเล่มนี้)"
+            ],
+            "teacherLanguage": [
+              "\"กลุ่ม 1 ไปมุมหนังสือเล่มใหญ่ กลุ่ม 2 ไปมุมหนังสือฝึกสะกดอ่าน\"",
+              "\"กลุ่ม 3 ไปมุมแผ่นรองกิจกรรม กลุ่ม 4 ไปมุมใบงาน\"",
+              "\"อ่านหนังสือให้ครูฟัง วางนิ้วใต้คำ\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ทำกิจกรรมที่มุมกิจกรรม",
+              "เด็ก 3 คนมาที่โต๊ะประเมินทีละคน"
+            ],
+            "watchFor": [
+              "กลุ่มที่ทำเสร็จเร็วอ่านคำบนผนังคำศัพท์ให้กันและกันฟัง",
+              "จดชื่อเด็กที่ต้องการความช่วยเหลือที่มุมกิจกรรมไว้ในแบบบันทึกผล"
+            ]
+          }
+        },
+        {
+          "id": "A3",
+          "title": {
+            "en": "Close",
+            "th": "ปิดคาบ"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Stop the centers. The groups tidy their center (2 min).",
+              "Chant of the day (2 min): the class says the sounds of weeks 9 and 10 with their actions, then the frames \"I like ___. Yum!\" and \"Put on your ___.\"."
+            ],
+            "teacherLanguage": [
+              "\"Tidy up! Books in the basket, cards in the box.\"",
+              "\"Say it and do it: /d/! -an, -ad!\""
+            ],
+            "studentActions": [
+              "Children tidy the center.",
+              "Children say the sounds with the actions and say the frames."
+            ],
+            "watchFor": [
+              "Groups that tidy slowly: count down from ten."
+            ]
+          },
+          "easier": {
+            "en": "Say the chant with the class, one line at a time.",
+            "th": "พูดบทท่องประจำวันพร้อมทั้งชั้นทีละบรรทัด"
+          },
+          "harder": {
+            "en": "A child leads the chant.",
+            "th": "เด็กคนหนึ่งเป็นผู้นำพูดบทท่องประจำวัน"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "sound cards: d, a"
+          ],
+          "th": {
+            "teacherActions": [
+              "หยุดกิจกรรมที่มุม แต่ละกลุ่มเก็บของที่มุมของตัวเอง (2 นาที)",
+              "บทท่องประจำวัน (2 นาที): ทั้งชั้นออกเสียงประจำสัปดาห์ที่ 9 และ 10 พร้อมทำท่าประจำเสียง แล้วพูดกรอบประโยค \"I like ___. Yum!\" และ \"Put on your ___.\""
+            ],
+            "teacherLanguage": [
+              "\"เก็บของ! หนังสือใส่ตะกร้า บัตรใส่กล่อง\"",
+              "\"ออกเสียงและทำท่า: /d/! -an, -ad!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ เก็บของที่มุมกิจกรรม",
+              "เด็ก ๆ ออกเสียงพร้อมทำท่าประจำเสียง และพูดกรอบประโยค"
+            ],
+            "watchFor": [
+              "กลุ่มที่เก็บของช้า: นับถอยหลังจาก 10"
+            ]
+          }
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "d",
+            "week": 9,
+            "audio": "phonemes/daniel/06-d.mp3"
+          },
+          {
+            "kind": "word",
+            "text": "man",
+            "week": 10
+          },
+          {
+            "kind": "tricky",
+            "text": "are",
+            "week": 9
+          },
+          {
+            "kind": "tricky",
+            "text": "they",
+            "week": 10
+          },
+          {
+            "kind": "frame",
+            "text": "I like ___. Yum!",
+            "week": 9
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    },
+    {
+      "share": {
+        "shots": [
+          { "step": "B1", "media": "video" }
+        ],
+        "caption": {
+          "en": "Your child reads Where Is Pip? and Open Your Book! with a partner at the big book center.",
+          "th": "ลูกจับคู่กับเพื่อนอ่านหนังสือ Where Is Pip? และ Open Your Book! ที่มุมหนังสือเล่มใหญ่ค่ะ"
+        }
+      },
+      "id": "B",
+      "day": 2,
+      "title": {
+        "en": "Review Centers",
+        "th": "มุมกิจกรรมทบทวน"
+      },
+      "prep": [
+        {
+          "en": "Put the books and the cards of the day plan in the four centers.",
+          "th": "วางหนังสือและบัตรตามแผนรายวันไว้ที่มุมกิจกรรมทั้ง 4 มุม"
+        }
+      ],
+      "steps": [
+        {
+          "id": "B1",
+          "title": {
+            "en": "Centers, rotation 1",
+            "th": "มุมกิจกรรม รอบที่ 1"
+          },
+          "minutes": 10,
+          "en": {
+            "teacherActions": [
+              "Groups go to their first center: group 1 to the decodables, group 2 to the workmats, group 3 to the paper center, and group 4 to the big book center.",
+              "Big book: pairs echo read \"Where Is Pip?\" and \"Open Your Book!\" on the class tablet from the QR page.",
+              "Decodables: pairs read \"The Den\" and \"The Hen and the Hat\", with a finger under the words.",
+              "Workmat: build and read the word cards ten, pen, net, set, den, men, hat, hot, hen, hop, ham, had with the letter cards.",
+              "Paper: review page 2 in the student book, then one earlier review page that the child has not done.",
+              "Sit at the check table with the next three children on the record sheet list: 3 minutes each (see Benchmark 2 in this book)."
+            ],
+            "teacherLanguage": [
+              "\"Group 1, the decodables. Group 2, the workmats.\"",
+              "\"Group 3, the paper center. Group 4, the big book.\"",
+              "\"Read the book to me. Finger under the words.\""
+            ],
+            "studentActions": [
+              "Children work at the center.",
+              "Three children come to the check table, one at a time."
+            ],
+            "watchFor": [
+              "Groups that finish early read the word wall words to each other.",
+              "Note on the record sheet the children who need help at a center."
+            ]
+          },
+          "easier": {
+            "en": "At the decodables, a pair reads one book two times.",
+            "th": "ที่มุมหนังสือฝึกสะกดอ่าน ให้เด็กอ่านหนังสือคู่ละ 1 เล่ม 2 ครั้ง"
+          },
+          "harder": {
+            "en": "At the workmat, the child changes one letter card, then reads the new word.",
+            "th": "ที่มุมแผ่นรองกิจกรรม เด็กเปลี่ยนบัตรตัวอักษร 1 ใบ แล้วอ่านคำใหม่"
+          },
+          "group": {
+            "en": "Four groups; the teacher with one child at a time.",
+            "th": "4 กลุ่ม ครูอยู่กับเด็กทีละคน"
+          },
+          "materials": [
+            "books (one for each pair): \"Where Is Pip?\", \"Open Your Book!\", \"The Den\", \"The Hen and the Hat\"",
+            "class tablet",
+            "workmats (class set)",
+            "letter cards (class set): n, a, p, m, s, t, o, d, e, h",
+            "word cards: ten, pen, net, set, den, men, hat, hot, hen, hop, ham, had",
+            "student book: review page 2",
+            "record sheet",
+            "letter strip",
+            "sound cards: n, a, p, m, s, t, o, d, e, h, f, g",
+            "reading record forms"
+          ],
+          "th": {
+            "teacherActions": [
+              "แต่ละกลุ่มไปที่มุมกิจกรรมแรกของกลุ่ม: กลุ่ม 1 ไปมุมหนังสือฝึกสะกดอ่าน กลุ่ม 2 ไปมุมแผ่นรองกิจกรรม กลุ่ม 3 ไปมุมใบงาน และกลุ่ม 4 ไปมุมหนังสือเล่มใหญ่",
+              "มุมหนังสือเล่มใหญ่: เด็กจับคู่กันอ่านตามหนังสือ \"Where Is Pip?\" และ \"Open Your Book!\" บนแท็บเล็ตของห้อง โดยเปิดหน้าเว็บจากคิวอาร์โค้ด",
+              "มุมหนังสือฝึกสะกดอ่าน: เด็กจับคู่กันอ่าน \"The Den\" และ \"The Hen and the Hat\" โดยวางนิ้วใต้คำ",
+              "มุมแผ่นรองกิจกรรม: ใช้บัตรตัวอักษรต่อคำตามบัตรคำ ten, pen, net, set, den, men, hat, hot, hen, hop, ham, had แล้วอ่านคำ",
+              "มุมใบงาน: ทำหน้าทบทวน 2 ในหนังสือนักเรียน แล้วทำหน้าทบทวนของวันก่อน ๆ ที่เด็กยังไม่ได้ทำอีก 1 หน้า",
+              "นั่งที่โต๊ะประเมินกับเด็ก 3 คนถัดไปในรายชื่อของแบบบันทึกผล: คนละ 3 นาที (ดูการประเมินครั้งที่ 2 ในคู่มือครูเล่มนี้)"
+            ],
+            "teacherLanguage": [
+              "\"กลุ่ม 1 ไปมุมหนังสือฝึกสะกดอ่าน กลุ่ม 2 ไปมุมแผ่นรองกิจกรรม\"",
+              "\"กลุ่ม 3 ไปมุมใบงาน กลุ่ม 4 ไปมุมหนังสือเล่มใหญ่\"",
+              "\"อ่านหนังสือให้ครูฟัง วางนิ้วใต้คำ\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ทำกิจกรรมที่มุมกิจกรรม",
+              "เด็ก 3 คนมาที่โต๊ะประเมินทีละคน"
+            ],
+            "watchFor": [
+              "กลุ่มที่ทำเสร็จเร็วอ่านคำบนผนังคำศัพท์ให้กันและกันฟัง",
+              "จดชื่อเด็กที่ต้องการความช่วยเหลือที่มุมกิจกรรมไว้ในแบบบันทึกผล"
+            ]
+          }
+        },
+        {
+          "id": "B2",
+          "title": {
+            "en": "Centers, rotation 2",
+            "th": "มุมกิจกรรม รอบที่ 2"
+          },
+          "minutes": 10,
+          "en": {
+            "teacherActions": [
+              "Groups change: group 1 to the workmats, group 2 to the paper center, group 3 to the big book center, and group 4 to the decodables.",
+              "Paper: each child of the new group does review page 2, then one earlier review page that the child has not done.",
+              "Sit at the check table with the next three children on the record sheet list: 3 minutes each (see Benchmark 2 in this book)."
+            ],
+            "teacherLanguage": [
+              "\"Change! Group 1, the workmats. Group 2, the paper center.\"",
+              "\"Group 3, the big book. Group 4, the decodables.\"",
+              "\"Read the book to me. Finger under the words.\""
+            ],
+            "studentActions": [
+              "Children work at the center.",
+              "Three children come to the check table, one at a time."
+            ],
+            "watchFor": [
+              "Groups that finish early read the word wall words to each other.",
+              "Note on the record sheet the children who need help at a center."
+            ]
+          },
+          "easier": {
+            "en": "At the decodables, a pair reads one book two times.",
+            "th": "ที่มุมหนังสือฝึกสะกดอ่าน ให้เด็กอ่านหนังสือคู่ละ 1 เล่ม 2 ครั้ง"
+          },
+          "harder": {
+            "en": "At the workmat, the child changes one letter card, then reads the new word.",
+            "th": "ที่มุมแผ่นรองกิจกรรม เด็กเปลี่ยนบัตรตัวอักษร 1 ใบ แล้วอ่านคำใหม่"
+          },
+          "group": {
+            "en": "Four groups; the teacher with one child at a time.",
+            "th": "4 กลุ่ม ครูอยู่กับเด็กทีละคน"
+          },
+          "materials": [
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "กลุ่มเปลี่ยนมุม: กลุ่ม 1 ไปมุมแผ่นรองกิจกรรม กลุ่ม 2 ไปมุมใบงาน กลุ่ม 3 ไปมุมหนังสือเล่มใหญ่ และกลุ่ม 4 ไปมุมหนังสือฝึกสะกดอ่าน",
+              "มุมใบงาน: เด็กแต่ละคนในกลุ่มใหม่ทำหน้าทบทวน 2 ในหนังสือนักเรียน แล้วทำหน้าทบทวนของวันก่อน ๆ ที่เด็กยังไม่ได้ทำอีก 1 หน้า",
+              "นั่งที่โต๊ะประเมินกับเด็ก 3 คนถัดไปในรายชื่อของแบบบันทึกผล: คนละ 3 นาที (ดูการประเมินครั้งที่ 2 ในคู่มือครูเล่มนี้)"
+            ],
+            "teacherLanguage": [
+              "\"เปลี่ยนมุม! กลุ่ม 1 ไปมุมแผ่นรองกิจกรรม กลุ่ม 2 ไปมุมใบงาน\"",
+              "\"กลุ่ม 3 ไปมุมหนังสือเล่มใหญ่ กลุ่ม 4 ไปมุมหนังสือฝึกสะกดอ่าน\"",
+              "\"อ่านหนังสือให้ครูฟัง วางนิ้วใต้คำ\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ทำกิจกรรมที่มุมกิจกรรม",
+              "เด็ก 3 คนมาที่โต๊ะประเมินทีละคน"
+            ],
+            "watchFor": [
+              "กลุ่มที่ทำเสร็จเร็วอ่านคำบนผนังคำศัพท์ให้กันและกันฟัง",
+              "จดชื่อเด็กที่ต้องการความช่วยเหลือที่มุมกิจกรรมไว้ในแบบบันทึกผล"
+            ]
+          }
+        },
+        {
+          "id": "B3",
+          "title": {
+            "en": "Close",
+            "th": "ปิดคาบ"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Stop the centers. The groups tidy their center (2 min).",
+              "Chant of the day (2 min): the class says the sounds of weeks 11 and 12 with their actions, then the frames \"Where is ___? In/On/Under.\" and \"Open your book.\"."
+            ],
+            "teacherLanguage": [
+              "\"Tidy up! Books in the basket, cards in the box.\"",
+              "\"Say it and do it: /e/, /h/!\""
+            ],
+            "studentActions": [
+              "Children tidy the center.",
+              "Children say the sounds with the actions and say the frames."
+            ],
+            "watchFor": [
+              "Groups that tidy slowly: count down from ten."
+            ]
+          },
+          "easier": {
+            "en": "Say the chant with the class, one line at a time.",
+            "th": "พูดบทท่องประจำวันพร้อมทั้งชั้นทีละบรรทัด"
+          },
+          "harder": {
+            "en": "A child leads the chant.",
+            "th": "เด็กคนหนึ่งเป็นผู้นำพูดบทท่องประจำวัน"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "sound cards: e, h"
+          ],
+          "th": {
+            "teacherActions": [
+              "หยุดกิจกรรมที่มุม แต่ละกลุ่มเก็บของที่มุมของตัวเอง (2 นาที)",
+              "บทท่องประจำวัน (2 นาที): ทั้งชั้นออกเสียงประจำสัปดาห์ที่ 11 และ 12 พร้อมทำท่าประจำเสียง แล้วพูดกรอบประโยค \"Where is ___? In/On/Under.\" และ \"Open your book.\""
+            ],
+            "teacherLanguage": [
+              "\"เก็บของ! หนังสือใส่ตะกร้า บัตรใส่กล่อง\"",
+              "\"ออกเสียงและทำท่า: /e/, /h/!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ เก็บของที่มุมกิจกรรม",
+              "เด็ก ๆ ออกเสียงพร้อมทำท่าประจำเสียง และพูดกรอบประโยค"
+            ],
+            "watchFor": [
+              "กลุ่มที่เก็บของช้า: นับถอยหลังจาก 10"
+            ]
+          }
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "e",
+            "week": 11,
+            "audio": "phonemes/daniel/27-e-short.mp3"
+          },
+          {
+            "kind": "sound",
+            "text": "h",
+            "week": 12,
+            "audio": "phonemes/daniel/10-h.mp3"
+          },
+          {
+            "kind": "tricky",
+            "text": "me",
+            "week": 11
+          },
+          {
+            "kind": "tricky",
+            "text": "it",
+            "week": 12
+          },
+          {
+            "kind": "frame",
+            "text": "Open your book.",
+            "week": 12
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    },
+    {
+      "share": {
+        "shots": [
+          { "step": "C1", "media": "video" }
+        ],
+        "caption": {
+          "en": "Your child reads Look at Me! and Hot and Cold with a partner at the big book center.",
+          "th": "ลูกจับคู่กับเพื่อนอ่านหนังสือ Look at Me! และ Hot and Cold ที่มุมหนังสือเล่มใหญ่ค่ะ"
+        }
+      },
+      "id": "C",
+      "day": 3,
+      "title": {
+        "en": "Review Centers",
+        "th": "มุมกิจกรรมทบทวน"
+      },
+      "prep": [
+        {
+          "en": "Put the books and the cards of the day plan in the four centers.",
+          "th": "วางหนังสือและบัตรตามแผนรายวันไว้ที่มุมกิจกรรมทั้ง 4 มุม"
+        }
+      ],
+      "steps": [
+        {
+          "id": "C1",
+          "title": {
+            "en": "Centers, rotation 1",
+            "th": "มุมกิจกรรม รอบที่ 1"
+          },
+          "minutes": 10,
+          "en": {
+            "teacherActions": [
+              "Groups go to their first center: group 1 to the paper center, group 2 to the big book center, group 3 to the decodables, and group 4 to the workmats.",
+              "Big book: pairs echo read \"Look at Me!\" and \"Hot and Cold\" on the class tablet from the QR page.",
+              "Decodables: pairs read \"Hop on Top!\" and \"On Goes the Fan!\", with a finger under the words.",
+              "Workmat: build and read the word cards not, mop, pop, fan, fat, fed with the letter cards.",
+              "Paper: review page 3 in the student book, then one earlier review page that the child has not done.",
+              "Sit at the check table with the next three children on the record sheet list: 3 minutes each (see Benchmark 2 in this book)."
+            ],
+            "teacherLanguage": [
+              "\"Group 1, the paper center. Group 2, the big book.\"",
+              "\"Group 3, the decodables. Group 4, the workmats.\"",
+              "\"Read the book to me. Finger under the words.\""
+            ],
+            "studentActions": [
+              "Children work at the center.",
+              "Three children come to the check table, one at a time."
+            ],
+            "watchFor": [
+              "Groups that finish early read the word wall words to each other.",
+              "Note on the record sheet the children who need help at a center."
+            ]
+          },
+          "easier": {
+            "en": "At the decodables, a pair reads one book two times.",
+            "th": "ที่มุมหนังสือฝึกสะกดอ่าน ให้เด็กอ่านหนังสือคู่ละ 1 เล่ม 2 ครั้ง"
+          },
+          "harder": {
+            "en": "At the workmat, the child changes one letter card, then reads the new word.",
+            "th": "ที่มุมแผ่นรองกิจกรรม เด็กเปลี่ยนบัตรตัวอักษร 1 ใบ แล้วอ่านคำใหม่"
+          },
+          "group": {
+            "en": "Four groups; the teacher with one child at a time.",
+            "th": "4 กลุ่ม ครูอยู่กับเด็กทีละคน"
+          },
+          "materials": [
+            "books (one for each pair): \"Look at Me!\", \"Hot and Cold\", \"Hop on Top!\", \"On Goes the Fan!\"",
+            "class tablet",
+            "workmats (class set)",
+            "letter cards (class set): n, a, p, m, s, t, o, d, e, h, f",
+            "word cards: not, mop, pop, fan, fat, fed",
+            "student book: review page 3",
+            "record sheet",
+            "letter strip",
+            "sound cards: n, a, p, m, s, t, o, d, e, h, f, g",
+            "reading record forms"
+          ],
+          "th": {
+            "teacherActions": [
+              "แต่ละกลุ่มไปที่มุมกิจกรรมแรกของกลุ่ม: กลุ่ม 1 ไปมุมใบงาน กลุ่ม 2 ไปมุมหนังสือเล่มใหญ่ กลุ่ม 3 ไปมุมหนังสือฝึกสะกดอ่าน และกลุ่ม 4 ไปมุมแผ่นรองกิจกรรม",
+              "มุมหนังสือเล่มใหญ่: เด็กจับคู่กันอ่านตามหนังสือ \"Look at Me!\" และ \"Hot and Cold\" บนแท็บเล็ตของห้อง โดยเปิดหน้าเว็บจากคิวอาร์โค้ด",
+              "มุมหนังสือฝึกสะกดอ่าน: เด็กจับคู่กันอ่าน \"Hop on Top!\" และ \"On Goes the Fan!\" โดยวางนิ้วใต้คำ",
+              "มุมแผ่นรองกิจกรรม: ใช้บัตรตัวอักษรต่อคำตามบัตรคำ not, mop, pop, fan, fat, fed แล้วอ่านคำ",
+              "มุมใบงาน: ทำหน้าทบทวน 3 ในหนังสือนักเรียน แล้วทำหน้าทบทวนของวันก่อน ๆ ที่เด็กยังไม่ได้ทำอีก 1 หน้า",
+              "นั่งที่โต๊ะประเมินกับเด็ก 3 คนถัดไปในรายชื่อของแบบบันทึกผล: คนละ 3 นาที (ดูการประเมินครั้งที่ 2 ในคู่มือครูเล่มนี้)"
+            ],
+            "teacherLanguage": [
+              "\"กลุ่ม 1 ไปมุมใบงาน กลุ่ม 2 ไปมุมหนังสือเล่มใหญ่\"",
+              "\"กลุ่ม 3 ไปมุมหนังสือฝึกสะกดอ่าน กลุ่ม 4 ไปมุมแผ่นรองกิจกรรม\"",
+              "\"อ่านหนังสือให้ครูฟัง วางนิ้วใต้คำ\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ทำกิจกรรมที่มุมกิจกรรม",
+              "เด็ก 3 คนมาที่โต๊ะประเมินทีละคน"
+            ],
+            "watchFor": [
+              "กลุ่มที่ทำเสร็จเร็วอ่านคำบนผนังคำศัพท์ให้กันและกันฟัง",
+              "จดชื่อเด็กที่ต้องการความช่วยเหลือที่มุมกิจกรรมไว้ในแบบบันทึกผล"
+            ]
+          }
+        },
+        {
+          "id": "C2",
+          "title": {
+            "en": "Centers, rotation 2",
+            "th": "มุมกิจกรรม รอบที่ 2"
+          },
+          "minutes": 10,
+          "en": {
+            "teacherActions": [
+              "Groups change: group 1 to the big book center, group 2 to the decodables, group 3 to the workmats, and group 4 to the paper center.",
+              "Paper: each child of the new group does review page 3, then one earlier review page that the child has not done.",
+              "Sit at the check table with the next three children on the record sheet list: 3 minutes each (see Benchmark 2 in this book)."
+            ],
+            "teacherLanguage": [
+              "\"Change! Group 1, the big book. Group 2, the decodables.\"",
+              "\"Group 3, the workmats. Group 4, the paper center.\"",
+              "\"Read the book to me. Finger under the words.\""
+            ],
+            "studentActions": [
+              "Children work at the center.",
+              "Three children come to the check table, one at a time."
+            ],
+            "watchFor": [
+              "Groups that finish early read the word wall words to each other.",
+              "Note on the record sheet the children who need help at a center."
+            ]
+          },
+          "easier": {
+            "en": "At the decodables, a pair reads one book two times.",
+            "th": "ที่มุมหนังสือฝึกสะกดอ่าน ให้เด็กอ่านหนังสือคู่ละ 1 เล่ม 2 ครั้ง"
+          },
+          "harder": {
+            "en": "At the workmat, the child changes one letter card, then reads the new word.",
+            "th": "ที่มุมแผ่นรองกิจกรรม เด็กเปลี่ยนบัตรตัวอักษร 1 ใบ แล้วอ่านคำใหม่"
+          },
+          "group": {
+            "en": "Four groups; the teacher with one child at a time.",
+            "th": "4 กลุ่ม ครูอยู่กับเด็กทีละคน"
+          },
+          "materials": [
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "กลุ่มเปลี่ยนมุม: กลุ่ม 1 ไปมุมหนังสือเล่มใหญ่ กลุ่ม 2 ไปมุมหนังสือฝึกสะกดอ่าน กลุ่ม 3 ไปมุมแผ่นรองกิจกรรม และกลุ่ม 4 ไปมุมใบงาน",
+              "มุมใบงาน: เด็กแต่ละคนในกลุ่มใหม่ทำหน้าทบทวน 3 ในหนังสือนักเรียน แล้วทำหน้าทบทวนของวันก่อน ๆ ที่เด็กยังไม่ได้ทำอีก 1 หน้า",
+              "นั่งที่โต๊ะประเมินกับเด็ก 3 คนถัดไปในรายชื่อของแบบบันทึกผล: คนละ 3 นาที (ดูการประเมินครั้งที่ 2 ในคู่มือครูเล่มนี้)"
+            ],
+            "teacherLanguage": [
+              "\"เปลี่ยนมุม! กลุ่ม 1 ไปมุมหนังสือเล่มใหญ่ กลุ่ม 2 ไปมุมหนังสือฝึกสะกดอ่าน\"",
+              "\"กลุ่ม 3 ไปมุมแผ่นรองกิจกรรม กลุ่ม 4 ไปมุมใบงาน\"",
+              "\"อ่านหนังสือให้ครูฟัง วางนิ้วใต้คำ\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ทำกิจกรรมที่มุมกิจกรรม",
+              "เด็ก 3 คนมาที่โต๊ะประเมินทีละคน"
+            ],
+            "watchFor": [
+              "กลุ่มที่ทำเสร็จเร็วอ่านคำบนผนังคำศัพท์ให้กันและกันฟัง",
+              "จดชื่อเด็กที่ต้องการความช่วยเหลือที่มุมกิจกรรมไว้ในแบบบันทึกผล"
+            ]
+          }
+        },
+        {
+          "id": "C3",
+          "title": {
+            "en": "Close",
+            "th": "ปิดคาบ"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Stop the centers. The groups tidy their center (2 min).",
+              "Chant of the day (2 min): the class says the sounds of weeks 13 and 14 with their actions, then the frames \"I can ___.\" and \"It is ___.\"."
+            ],
+            "teacherLanguage": [
+              "\"Tidy up! Books in the basket, cards in the box.\"",
+              "\"Say it and do it: -ot, -op! Fff!\""
+            ],
+            "studentActions": [
+              "Children tidy the center.",
+              "Children say the sounds with the actions and say the frames."
+            ],
+            "watchFor": [
+              "Groups that tidy slowly: count down from ten."
+            ]
+          },
+          "easier": {
+            "en": "Say the chant with the class, one line at a time.",
+            "th": "พูดบทท่องประจำวันพร้อมทั้งชั้นทีละบรรทัด"
+          },
+          "harder": {
+            "en": "A child leads the chant.",
+            "th": "เด็กคนหนึ่งเป็นผู้นำพูดบทท่องประจำวัน"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "sound cards: o, f"
+          ],
+          "th": {
+            "teacherActions": [
+              "หยุดกิจกรรมที่มุม แต่ละกลุ่มเก็บของที่มุมของตัวเอง (2 นาที)",
+              "บทท่องประจำวัน (2 นาที): ทั้งชั้นออกเสียงประจำสัปดาห์ที่ 13 และ 14 พร้อมทำท่าประจำเสียง แล้วพูดกรอบประโยค \"I can ___.\" และ \"It is ___.\""
+            ],
+            "teacherLanguage": [
+              "\"เก็บของ! หนังสือใส่ตะกร้า บัตรใส่กล่อง\"",
+              "\"ออกเสียงและทำท่า: -ot, -op! Fff!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ เก็บของที่มุมกิจกรรม",
+              "เด็ก ๆ ออกเสียงพร้อมทำท่าประจำเสียง และพูดกรอบประโยค"
+            ],
+            "watchFor": [
+              "กลุ่มที่เก็บของช้า: นับถอยหลังจาก 10"
+            ]
+          }
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "word",
+            "text": "pot",
+            "week": 13
+          },
+          {
+            "kind": "sound",
+            "text": "f",
+            "week": 14,
+            "audio": "phonemes/daniel/12-f.mp3"
+          },
+          {
+            "kind": "tricky",
+            "text": "do",
+            "week": 13
+          },
+          {
+            "kind": "tricky",
+            "text": "you",
+            "week": 14
+          },
+          {
+            "kind": "frame",
+            "text": "I can ___.",
+            "week": 13
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    },
+    {
+      "share": {
+        "shots": [
+          { "step": "D1", "media": "video" }
+        ],
+        "caption": {
+          "en": "Your child reads Look, a Bus! and one more book from this unit with a partner at the big book center.",
+          "th": "ลูกจับคู่กับเพื่อนอ่านหนังสือ Look, a Bus! และหนังสือของหน่วยนี้อีกเล่มหนึ่ง ที่มุมหนังสือเล่มใหญ่ค่ะ"
+        }
+      },
+      "id": "D",
+      "day": 4,
+      "title": {
+        "en": "Review Centers",
+        "th": "มุมกิจกรรมทบทวน"
+      },
+      "prep": [
+        {
+          "en": "Find the weakest week of the class in the Friday checks. Put its read-along, its decodable, and its word cards in the centers, with the books of week 15.",
+          "th": "ดูผลการตรวจสอบวันศุกร์ แล้วหาสัปดาห์ที่ทั้งชั้นทำคะแนนได้ต่ำที่สุด นำหนังสืออ่านตาม หนังสือฝึกสะกดอ่าน และบัตรคำของสัปดาห์นั้นไปวางที่มุมกิจกรรม พร้อมกับหนังสือของสัปดาห์ที่ 15"
+        }
+      ],
+      "steps": [
+        {
+          "id": "D1",
+          "title": {
+            "en": "Centers, rotation 1",
+            "th": "มุมกิจกรรม รอบที่ 1"
+          },
+          "minutes": 10,
+          "en": {
+            "teacherActions": [
+              "Groups go to their first center: group 1 to the decodables, group 2 to the workmats, group 3 to the paper center, and group 4 to the big book center.",
+              "Big book: pairs echo read \"Look, a Bus!\" and the read-along of the weakest week (from the Friday checks) on the class tablet from the QR page.",
+              "Decodables: pairs read \"The Tag\" and the decodable of the weakest week, with a finger under the words.",
+              "Workmat: build and read the word cards dog, fog, got, tag, gap, peg, and the word cards of the weakest week, with the letter cards.",
+              "Paper: review page 4 in the student book, then one earlier review page that the child has not done.",
+              "Sit at the check table with the next three children on the record sheet list: 3 minutes each (see Benchmark 2 in this book)."
+            ],
+            "teacherLanguage": [
+              "\"Group 1, the decodables. Group 2, the workmats.\"",
+              "\"Group 3, the paper center. Group 4, the big book.\"",
+              "\"Read the book to me. Finger under the words.\""
+            ],
+            "studentActions": [
+              "Children work at the center.",
+              "Three children come to the check table, one at a time."
+            ],
+            "watchFor": [
+              "Groups that finish early read the word wall words to each other.",
+              "Note on the record sheet the children who need help at a center."
+            ]
+          },
+          "easier": {
+            "en": "At the decodables, a pair reads one book two times.",
+            "th": "ที่มุมหนังสือฝึกสะกดอ่าน ให้เด็กอ่านหนังสือคู่ละ 1 เล่ม 2 ครั้ง"
+          },
+          "harder": {
+            "en": "At the workmat, the child changes one letter card, then reads the new word.",
+            "th": "ที่มุมแผ่นรองกิจกรรม เด็กเปลี่ยนบัตรตัวอักษร 1 ใบ แล้วอ่านคำใหม่"
+          },
+          "group": {
+            "en": "Four groups; the teacher with one child at a time.",
+            "th": "4 กลุ่ม ครูอยู่กับเด็กทีละคน"
+          },
+          "materials": [
+            "books (one for each pair): \"Look, a Bus!\", \"The Tag\"",
+            "class tablet",
+            "workmats (class set)",
+            "letter cards (class set): n, a, p, m, s, t, o, d, e, h, f, g",
+            "word cards: dog, fog, got, tag, gap, peg",
+            "student book: review page 4",
+            "record sheet",
+            "letter strip",
+            "sound cards: n, a, p, m, s, t, o, d, e, h, f, g",
+            "reading record forms",
+            "books of the weakest week",
+            "word cards of the weakest week"
+          ],
+          "th": {
+            "teacherActions": [
+              "แต่ละกลุ่มไปที่มุมกิจกรรมแรกของกลุ่ม: กลุ่ม 1 ไปมุมหนังสือฝึกสะกดอ่าน กลุ่ม 2 ไปมุมแผ่นรองกิจกรรม กลุ่ม 3 ไปมุมใบงาน และกลุ่ม 4 ไปมุมหนังสือเล่มใหญ่",
+              "มุมหนังสือเล่มใหญ่: เด็กจับคู่กันอ่านตามหนังสือ \"Look, a Bus!\" และหนังสืออ่านตามของสัปดาห์ที่ทั้งชั้นทำคะแนนได้ต่ำที่สุด (จากการตรวจสอบวันศุกร์) บนแท็บเล็ตของห้อง โดยเปิดหน้าเว็บจากคิวอาร์โค้ด",
+              "มุมหนังสือฝึกสะกดอ่าน: เด็กจับคู่กันอ่าน \"The Tag\" และหนังสือฝึกสะกดอ่านของสัปดาห์ที่ทั้งชั้นทำคะแนนได้ต่ำที่สุด โดยวางนิ้วใต้คำ",
+              "มุมแผ่นรองกิจกรรม: ใช้บัตรตัวอักษรต่อคำตามบัตรคำ dog, fog, got, tag, gap, peg และบัตรคำของสัปดาห์ที่ทั้งชั้นทำคะแนนได้ต่ำที่สุด แล้วอ่านคำ",
+              "มุมใบงาน: ทำหน้าทบทวน 4 ในหนังสือนักเรียน แล้วทำหน้าทบทวนของวันก่อน ๆ ที่เด็กยังไม่ได้ทำอีก 1 หน้า",
+              "นั่งที่โต๊ะประเมินกับเด็ก 3 คนถัดไปในรายชื่อของแบบบันทึกผล: คนละ 3 นาที (ดูการประเมินครั้งที่ 2 ในคู่มือครูเล่มนี้)"
+            ],
+            "teacherLanguage": [
+              "\"กลุ่ม 1 ไปมุมหนังสือฝึกสะกดอ่าน กลุ่ม 2 ไปมุมแผ่นรองกิจกรรม\"",
+              "\"กลุ่ม 3 ไปมุมใบงาน กลุ่ม 4 ไปมุมหนังสือเล่มใหญ่\"",
+              "\"อ่านหนังสือให้ครูฟัง วางนิ้วใต้คำ\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ทำกิจกรรมที่มุมกิจกรรม",
+              "เด็ก 3 คนมาที่โต๊ะประเมินทีละคน"
+            ],
+            "watchFor": [
+              "กลุ่มที่ทำเสร็จเร็วอ่านคำบนผนังคำศัพท์ให้กันและกันฟัง",
+              "จดชื่อเด็กที่ต้องการความช่วยเหลือที่มุมกิจกรรมไว้ในแบบบันทึกผล"
+            ]
+          }
+        },
+        {
+          "id": "D2",
+          "title": {
+            "en": "Centers, rotation 2",
+            "th": "มุมกิจกรรม รอบที่ 2"
+          },
+          "minutes": 10,
+          "en": {
+            "teacherActions": [
+              "Groups change: group 1 to the workmats, group 2 to the paper center, group 3 to the big book center, and group 4 to the decodables.",
+              "Paper: each child of the new group does review page 4, then one earlier review page that the child has not done.",
+              "Sit at the check table with the next three children on the record sheet list: 3 minutes each (see Benchmark 2 in this book)."
+            ],
+            "teacherLanguage": [
+              "\"Change! Group 1, the workmats. Group 2, the paper center.\"",
+              "\"Group 3, the big book. Group 4, the decodables.\"",
+              "\"Read the book to me. Finger under the words.\""
+            ],
+            "studentActions": [
+              "Children work at the center.",
+              "Three children come to the check table, one at a time."
+            ],
+            "watchFor": [
+              "Groups that finish early read the word wall words to each other.",
+              "Note on the record sheet the children who need help at a center."
+            ]
+          },
+          "easier": {
+            "en": "At the decodables, a pair reads one book two times.",
+            "th": "ที่มุมหนังสือฝึกสะกดอ่าน ให้เด็กอ่านหนังสือคู่ละ 1 เล่ม 2 ครั้ง"
+          },
+          "harder": {
+            "en": "At the workmat, the child changes one letter card, then reads the new word.",
+            "th": "ที่มุมแผ่นรองกิจกรรม เด็กเปลี่ยนบัตรตัวอักษร 1 ใบ แล้วอ่านคำใหม่"
+          },
+          "group": {
+            "en": "Four groups; the teacher with one child at a time.",
+            "th": "4 กลุ่ม ครูอยู่กับเด็กทีละคน"
+          },
+          "materials": [
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "กลุ่มเปลี่ยนมุม: กลุ่ม 1 ไปมุมแผ่นรองกิจกรรม กลุ่ม 2 ไปมุมใบงาน กลุ่ม 3 ไปมุมหนังสือเล่มใหญ่ และกลุ่ม 4 ไปมุมหนังสือฝึกสะกดอ่าน",
+              "มุมใบงาน: เด็กแต่ละคนในกลุ่มใหม่ทำหน้าทบทวน 4 ในหนังสือนักเรียน แล้วทำหน้าทบทวนของวันก่อน ๆ ที่เด็กยังไม่ได้ทำอีก 1 หน้า",
+              "นั่งที่โต๊ะประเมินกับเด็ก 3 คนถัดไปในรายชื่อของแบบบันทึกผล: คนละ 3 นาที (ดูการประเมินครั้งที่ 2 ในคู่มือครูเล่มนี้)"
+            ],
+            "teacherLanguage": [
+              "\"เปลี่ยนมุม! กลุ่ม 1 ไปมุมแผ่นรองกิจกรรม กลุ่ม 2 ไปมุมใบงาน\"",
+              "\"กลุ่ม 3 ไปมุมหนังสือเล่มใหญ่ กลุ่ม 4 ไปมุมหนังสือฝึกสะกดอ่าน\"",
+              "\"อ่านหนังสือให้ครูฟัง วางนิ้วใต้คำ\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ทำกิจกรรมที่มุมกิจกรรม",
+              "เด็ก 3 คนมาที่โต๊ะประเมินทีละคน"
+            ],
+            "watchFor": [
+              "กลุ่มที่ทำเสร็จเร็วอ่านคำบนผนังคำศัพท์ให้กันและกันฟัง",
+              "จดชื่อเด็กที่ต้องการความช่วยเหลือที่มุมกิจกรรมไว้ในแบบบันทึกผล"
+            ]
+          }
+        },
+        {
+          "id": "D3",
+          "title": {
+            "en": "Close",
+            "th": "ปิดคาบ"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Stop the centers. The groups tidy their center (2 min).",
+              "Chant of the day (2 min): the class says the sound of week 15 with its action, then the frame \"Look, a ___!\"."
+            ],
+            "teacherLanguage": [
+              "\"Tidy up! Books in the basket, cards in the box.\"",
+              "\"Say it and do it: /g/!\""
+            ],
+            "studentActions": [
+              "Children tidy the center.",
+              "Children say the sound with the action and say the frame."
+            ],
+            "watchFor": [
+              "Groups that tidy slowly: count down from ten."
+            ]
+          },
+          "easier": {
+            "en": "Say the chant with the class, one line at a time.",
+            "th": "พูดบทท่องประจำวันพร้อมทั้งชั้นทีละบรรทัด"
+          },
+          "harder": {
+            "en": "A child leads the chant.",
+            "th": "เด็กคนหนึ่งเป็นผู้นำพูดบทท่องประจำวัน"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "sound cards: g"
+          ],
+          "th": {
+            "teacherActions": [
+              "หยุดกิจกรรมที่มุม แต่ละกลุ่มเก็บของที่มุมของตัวเอง (2 นาที)",
+              "บทท่องประจำวัน (2 นาที): ทั้งชั้นออกเสียงประจำสัปดาห์ที่ 15 พร้อมทำท่าประจำเสียง แล้วพูดกรอบประโยค \"Look, a ___!\""
+            ],
+            "teacherLanguage": [
+              "\"เก็บของ! หนังสือใส่ตะกร้า บัตรใส่กล่อง\"",
+              "\"ออกเสียงและทำท่า: /g/!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ เก็บของที่มุมกิจกรรม",
+              "เด็ก ๆ ออกเสียงพร้อมทำท่าประจำเสียง และพูดกรอบประโยค"
+            ],
+            "watchFor": [
+              "กลุ่มที่เก็บของช้า: นับถอยหลังจาก 10"
+            ]
+          }
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "e",
+            "week": 11,
+            "audio": "phonemes/daniel/27-e-short.mp3"
+          },
+          {
+            "kind": "sound",
+            "text": "f",
+            "week": 14,
+            "audio": "phonemes/daniel/12-f.mp3"
+          },
+          {
+            "kind": "tricky",
+            "text": "his",
+            "week": 15
+          },
+          {
+            "kind": "tricky",
+            "text": "no",
+            "week": 15
+          },
+          {
+            "kind": "frame",
+            "text": "Look, a ___!",
+            "week": 15
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    },
+    {
+      "share": {
+        "shots": [
+          { "step": "E3", "media": "video" }
+        ],
+        "caption": {
+          "en": "The class votes for a unit 2 song, sings it at the song show, and your child gets the unit 2 sticker.",
+          "th": "ชั้นเรียนโหวตเลือกเพลงของหน่วยที่ 2 แล้วร้องเพลงนั้นในโชว์เพลง และลูกได้รับสติกเกอร์หน่วยที่ 2 ค่ะ"
+        }
+      },
+      "id": "E",
+      "day": 5,
+      "title": {
+        "en": "Check Table and Song Show",
+        "th": "โต๊ะประเมินและการแสดงร้องเพลง"
+      },
+      "prep": [
+        {
+          "en": "Put all the books and cards of unit 2 in the centers. At the start of E3, the class votes for the song of the song show.",
+          "th": "วางหนังสือและบัตรทั้งหมดของหน่วยที่ 2 ไว้ที่มุมกิจกรรม ตอนเริ่ม E3 ทั้งชั้นโหวตเลือกเพลงสำหรับการแสดงร้องเพลง"
+        },
+        {
+          "en": "Put the unit 2 stickers on your table.",
+          "th": "วางสติกเกอร์หน่วยที่ 2 ไว้บนโต๊ะครู"
+        }
+      ],
+      "steps": [
+        {
+          "id": "E1",
+          "title": {
+            "en": "Centers, rotation 1",
+            "th": "มุมกิจกรรม รอบที่ 1"
+          },
+          "minutes": 10,
+          "en": {
+            "teacherActions": [
+              "Groups go to their first center: group 1 to the paper center, group 2 to the big book center, group 3 to the decodables, and group 4 to the workmats.",
+              "Big book: each pair chooses two read-alongs of unit 2 and echo reads them on the class tablet from the QR page.",
+              "Decodables: each pair chooses two decodables of unit 2 and reads them, with a finger under the words.",
+              "Workmat: build and read the word cards of unit 2 with the twelve letter cards.",
+              "Paper: review page 5 in the student book, then one earlier review page that the child has not done.",
+              "Sit at the check table with the next three children on the record sheet list: 3 minutes each (see Benchmark 2 in this book)."
+            ],
+            "teacherLanguage": [
+              "\"Group 1, the paper center. Group 2, the big book.\"",
+              "\"Group 3, the decodables. Group 4, the workmats.\"",
+              "\"Read the book to me. Finger under the words.\""
+            ],
+            "studentActions": [
+              "Children work at the center.",
+              "Three children come to the check table, one at a time."
+            ],
+            "watchFor": [
+              "Groups that finish early read the word wall words to each other.",
+              "Note on the record sheet the children who need help at a center."
+            ]
+          },
+          "easier": {
+            "en": "At the decodables, a pair reads one book two times.",
+            "th": "ที่มุมหนังสือฝึกสะกดอ่าน ให้เด็กอ่านหนังสือคู่ละ 1 เล่ม 2 ครั้ง"
+          },
+          "harder": {
+            "en": "At the workmat, the child changes one letter card, then reads the new word.",
+            "th": "ที่มุมแผ่นรองกิจกรรม เด็กเปลี่ยนบัตรตัวอักษร 1 ใบ แล้วอ่านคำใหม่"
+          },
+          "group": {
+            "en": "Four groups; the teacher with one child at a time.",
+            "th": "4 กลุ่ม ครูอยู่กับเด็กทีละคน"
+          },
+          "materials": [
+            "books (one for each pair): \"Yum!\", \"Dress Up!\", \"Where Is Pip?\", \"Open Your Book!\", \"Look at Me!\", \"Hot and Cold\", \"Look, a Bus!\", \"Dad and the Mop\", \"The Tan Man\", \"The Den\", \"The Hen and the Hat\", \"Hop on Top!\", \"On Goes the Fan!\", \"The Tag\"",
+            "class tablet",
+            "workmats (class set)",
+            "letter cards (class set): n, a, p, m, s, t, o, d, e, h, f, g",
+            "word cards: dad, sad, nod, dot, tan, mad, pad, ten, pen, net, set, den, men, hat, hot, hen, hop, ham, had, not, mop, pop, fan, fat, fed, dog, fog, got, tag, gap, peg",
+            "student book: review page 5",
+            "record sheet",
+            "letter strip",
+            "sound cards: n, a, p, m, s, t, o, d, e, h, f, g",
+            "reading record forms"
+          ],
+          "th": {
+            "teacherActions": [
+              "แต่ละกลุ่มไปที่มุมกิจกรรมแรกของกลุ่ม: กลุ่ม 1 ไปมุมใบงาน กลุ่ม 2 ไปมุมหนังสือเล่มใหญ่ กลุ่ม 3 ไปมุมหนังสือฝึกสะกดอ่าน และกลุ่ม 4 ไปมุมแผ่นรองกิจกรรม",
+              "มุมหนังสือเล่มใหญ่: แต่ละคู่เลือกหนังสืออ่านตาม 2 เล่มของหน่วยที่ 2 แล้วอ่านตามบนแท็บเล็ตของห้อง โดยเปิดหน้าเว็บจากคิวอาร์โค้ด",
+              "มุมหนังสือฝึกสะกดอ่าน: แต่ละคู่เลือกหนังสือฝึกสะกดอ่าน 2 เล่มของหน่วยที่ 2 แล้วอ่าน โดยวางนิ้วใต้คำ",
+              "มุมแผ่นรองกิจกรรม: ใช้บัตรตัวอักษรทั้ง 12 ใบต่อคำตามบัตรคำของหน่วยที่ 2 แล้วอ่านคำ",
+              "มุมใบงาน: ทำหน้าทบทวน 5 ในหนังสือนักเรียน แล้วทำหน้าทบทวนของวันก่อน ๆ ที่เด็กยังไม่ได้ทำอีก 1 หน้า",
+              "นั่งที่โต๊ะประเมินกับเด็ก 3 คนถัดไปในรายชื่อของแบบบันทึกผล: คนละ 3 นาที (ดูการประเมินครั้งที่ 2 ในคู่มือครูเล่มนี้)"
+            ],
+            "teacherLanguage": [
+              "\"กลุ่ม 1 ไปมุมใบงาน กลุ่ม 2 ไปมุมหนังสือเล่มใหญ่\"",
+              "\"กลุ่ม 3 ไปมุมหนังสือฝึกสะกดอ่าน กลุ่ม 4 ไปมุมแผ่นรองกิจกรรม\"",
+              "\"อ่านหนังสือให้ครูฟัง วางนิ้วใต้คำ\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ทำกิจกรรมที่มุมกิจกรรม",
+              "เด็ก 3 คนมาที่โต๊ะประเมินทีละคน"
+            ],
+            "watchFor": [
+              "กลุ่มที่ทำเสร็จเร็วอ่านคำบนผนังคำศัพท์ให้กันและกันฟัง",
+              "จดชื่อเด็กที่ต้องการความช่วยเหลือที่มุมกิจกรรมไว้ในแบบบันทึกผล"
+            ]
+          }
+        },
+        {
+          "id": "E2",
+          "title": {
+            "en": "Centers, rotation 2",
+            "th": "มุมกิจกรรม รอบที่ 2"
+          },
+          "minutes": 10,
+          "en": {
+            "teacherActions": [
+              "Groups change: group 1 to the big book center, group 2 to the decodables, group 3 to the workmats, and group 4 to the paper center.",
+              "Paper: each child of the new group does review page 5, then one earlier review page that the child has not done.",
+              "Sit at the check table with the next three children on the record sheet list: 3 minutes each (see Benchmark 2 in this book).",
+              "At the end, the groups put the books in the basket and the cards in the box."
+            ],
+            "teacherLanguage": [
+              "\"Change! Group 1, the big book. Group 2, the decodables.\"",
+              "\"Group 3, the workmats. Group 4, the paper center.\"",
+              "\"Read the book to me. Finger under the words.\""
+            ],
+            "studentActions": [
+              "Children work at the center.",
+              "Three children come to the check table, one at a time."
+            ],
+            "watchFor": [
+              "Groups that finish early read the word wall words to each other.",
+              "Note on the record sheet the children who need help at a center."
+            ]
+          },
+          "easier": {
+            "en": "At the decodables, a pair reads one book two times.",
+            "th": "ที่มุมหนังสือฝึกสะกดอ่าน ให้เด็กอ่านหนังสือคู่ละ 1 เล่ม 2 ครั้ง"
+          },
+          "harder": {
+            "en": "At the workmat, the child changes one letter card, then reads the new word.",
+            "th": "ที่มุมแผ่นรองกิจกรรม เด็กเปลี่ยนบัตรตัวอักษร 1 ใบ แล้วอ่านคำใหม่"
+          },
+          "group": {
+            "en": "Four groups; the teacher with one child at a time.",
+            "th": "4 กลุ่ม ครูอยู่กับเด็กทีละคน"
+          },
+          "materials": [
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "กลุ่มเปลี่ยนมุม: กลุ่ม 1 ไปมุมหนังสือเล่มใหญ่ กลุ่ม 2 ไปมุมหนังสือฝึกสะกดอ่าน กลุ่ม 3 ไปมุมแผ่นรองกิจกรรม และกลุ่ม 4 ไปมุมใบงาน",
+              "มุมใบงาน: เด็กแต่ละคนในกลุ่มใหม่ทำหน้าทบทวน 5 ในหนังสือนักเรียน แล้วทำหน้าทบทวนของวันก่อน ๆ ที่เด็กยังไม่ได้ทำอีก 1 หน้า",
+              "นั่งที่โต๊ะประเมินกับเด็ก 3 คนถัดไปในรายชื่อของแบบบันทึกผล: คนละ 3 นาที (ดูการประเมินครั้งที่ 2 ในคู่มือครูเล่มนี้)",
+              "ตอนท้าย แต่ละกลุ่มเก็บหนังสือใส่ตะกร้า และเก็บบัตรใส่กล่อง"
+            ],
+            "teacherLanguage": [
+              "\"เปลี่ยนมุม! กลุ่ม 1 ไปมุมหนังสือเล่มใหญ่ กลุ่ม 2 ไปมุมหนังสือฝึกสะกดอ่าน\"",
+              "\"กลุ่ม 3 ไปมุมแผ่นรองกิจกรรม กลุ่ม 4 ไปมุมใบงาน\"",
+              "\"อ่านหนังสือให้ครูฟัง วางนิ้วใต้คำ\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ทำกิจกรรมที่มุมกิจกรรม",
+              "เด็ก 3 คนมาที่โต๊ะประเมินทีละคน"
+            ],
+            "watchFor": [
+              "กลุ่มที่ทำเสร็จเร็วอ่านคำบนผนังคำศัพท์ให้กันและกันฟัง",
+              "จดชื่อเด็กที่ต้องการความช่วยเหลือที่มุมกิจกรรมไว้ในแบบบันทึกผล"
+            ]
+          }
+        },
+        {
+          "id": "E3",
+          "title": {
+            "en": "Song show and unit sticker",
+            "th": "การแสดงร้องเพลงและสติกเกอร์หน่วยที่ 2"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Stop the centers. The class votes for one song of unit 2 (30 seconds): say each title, and the children put up their hands.",
+              "The class sings the song that it chose, with all the gestures. If the school allows it, film the song on the class tablet.",
+              "Give each child the unit 2 sticker. Children put it on the book map, after number 7."
+            ],
+            "teacherLanguage": [
+              "\"Which song? Hands up for ... !\"",
+              "\"Show time! Sing it with all the gestures!\"",
+              "\"Unit 2 is done! Here is your sticker.\""
+            ],
+            "studentActions": [
+              "Children sing with the gestures.",
+              "Children put the unit sticker on the book map."
+            ],
+            "watchFor": [
+              "Children who are shy on the film: they can stand in the back row."
+            ]
+          },
+          "easier": {
+            "en": "Sing only the chorus with the gestures.",
+            "th": "ร้องเฉพาะท่อนฮุก (chorus) พร้อมท่าประกอบเพลง"
+          },
+          "harder": {
+            "en": "One table leads the song.",
+            "th": "โต๊ะหนึ่งเป็นผู้นำร้องเพลง"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "karaoke videos: the song that the class chose",
+            "class tablet",
+            "stickers: unit 2",
+            "student book: book map"
+          ],
+          "th": {
+            "teacherActions": [
+              "หยุดกิจกรรมที่มุม ทั้งชั้นโหวตเลือกเพลง 1 เพลงของหน่วยที่ 2 (30 วินาที): พูดชื่อเพลงทีละเพลง แล้วเด็ก ๆ ยกมือเลือก",
+              "ทั้งชั้นร้องเพลงที่เลือกไว้ พร้อมทำท่าประกอบเพลงทุกท่า ถ้าโรงเรียนอนุญาต ให้ถ่ายวิดีโอการร้องเพลงด้วยแท็บเล็ตของห้อง",
+              "แจกสติกเกอร์หน่วยที่ 2 ให้เด็กแต่ละคน เด็ก ๆ ติดสติกเกอร์บนแผนที่หนังสือ ต่อจากหมายเลข 7"
+            ],
+            "teacherLanguage": [
+              "\"เพลงไหนดี? ใครเลือกเพลง ... ยกมือขึ้น!\"",
+              "\"ถึงเวลาแสดงแล้ว! ร้องพร้อมทำท่าประกอบเพลงทุกท่า!\"",
+              "\"หน่วยที่ 2 จบแล้ว! นี่คือสติกเกอร์ของหนู\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ร้องเพลงพร้อมทำท่าประกอบเพลง",
+              "เด็ก ๆ ติดสติกเกอร์หน่วยที่ 2 บนแผนที่หนังสือ"
+            ],
+            "watchFor": [
+              "เด็กที่อายกล้อง: ให้ยืนแถวหลังได้"
+            ]
+          }
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "f",
+            "week": 14,
+            "audio": "phonemes/daniel/12-f.mp3"
+          },
+          {
+            "kind": "sound",
+            "text": "g",
+            "week": 15,
+            "audio": "phonemes/daniel/07-g.mp3"
+          },
+          {
+            "kind": "frame",
+            "text": "It is ___.",
+            "week": 14
+          },
+          {
+            "kind": "sound",
+            "text": "d",
+            "week": 9,
+            "audio": "phonemes/daniel/06-d.mp3"
+          },
+          {
+            "kind": "sound",
+            "text": "h",
+            "week": 12,
+            "audio": "phonemes/daniel/10-h.mp3"
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    }
+  ],
+  "review": [
+    {
+      "day": 1,
+      "cards": [
+        {
+          "kind": "sound",
+          "text": "d",
+          "week": 9,
+          "audio": "phonemes/daniel/06-d.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "are",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "has",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "cannot",
+          "week": 9
+        },
+        {
+          "kind": "word",
+          "text": "man",
+          "week": 10
+        },
+        {
+          "kind": "tricky",
+          "text": "they",
+          "week": 10
+        },
+        {
+          "kind": "tricky",
+          "text": "too",
+          "week": 10
+        },
+        {
+          "kind": "tricky",
+          "text": "were",
+          "week": 10
+        },
+        {
+          "kind": "frame",
+          "text": "I like ___. Yum!",
+          "week": 9
+        },
+        {
+          "kind": "frame",
+          "text": "Put on your ___.",
+          "week": 10
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "cards": [
+        {
+          "kind": "sound",
+          "text": "e",
+          "week": 11,
+          "audio": "phonemes/daniel/27-e-short.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "me",
+          "week": 11
+        },
+        {
+          "kind": "tricky",
+          "text": "of",
+          "week": 11
+        },
+        {
+          "kind": "sound",
+          "text": "h",
+          "week": 12,
+          "audio": "phonemes/daniel/10-h.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "it",
+          "week": 12
+        },
+        {
+          "kind": "tricky",
+          "text": "said",
+          "week": 12
+        },
+        {
+          "kind": "tricky",
+          "text": "that",
+          "week": 12
+        },
+        {
+          "kind": "frame",
+          "text": "Where is ___? In/On/Under.",
+          "week": 11
+        },
+        {
+          "kind": "frame",
+          "text": "Open your book.",
+          "week": 12
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "cards": [
+        {
+          "kind": "word",
+          "text": "pot",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "do",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "for",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "like",
+          "week": 13
+        },
+        {
+          "kind": "sound",
+          "text": "f",
+          "week": 14,
+          "audio": "phonemes/daniel/12-f.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "you",
+          "week": 14
+        },
+        {
+          "kind": "tricky",
+          "text": "goes",
+          "week": 14
+        },
+        {
+          "kind": "frame",
+          "text": "I can ___.",
+          "week": 13
+        },
+        {
+          "kind": "frame",
+          "text": "It is ___.",
+          "week": 14
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "cards": [
+        {
+          "kind": "sound",
+          "text": "d",
+          "week": 9,
+          "audio": "phonemes/daniel/06-d.mp3"
+        },
+        {
+          "kind": "word",
+          "text": "man",
+          "week": 10
+        },
+        {
+          "kind": "sound",
+          "text": "e",
+          "week": 11,
+          "audio": "phonemes/daniel/27-e-short.mp3"
+        },
+        {
+          "kind": "sound",
+          "text": "h",
+          "week": 12,
+          "audio": "phonemes/daniel/10-h.mp3"
+        },
+        {
+          "kind": "word",
+          "text": "pot",
+          "week": 13
+        },
+        {
+          "kind": "sound",
+          "text": "f",
+          "week": 14,
+          "audio": "phonemes/daniel/12-f.mp3"
+        },
+        {
+          "kind": "sound",
+          "text": "g",
+          "week": 15,
+          "audio": "phonemes/daniel/07-g.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "his",
+          "week": 15
+        },
+        {
+          "kind": "tricky",
+          "text": "no",
+          "week": 15
+        },
+        {
+          "kind": "tricky",
+          "text": "my",
+          "week": 15
+        },
+        {
+          "kind": "frame",
+          "text": "Look, a ___!",
+          "week": 15
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "cards": [
+        {
+          "kind": "sound",
+          "text": "d",
+          "week": 9,
+          "audio": "phonemes/daniel/06-d.mp3"
+        },
+        {
+          "kind": "word",
+          "text": "man",
+          "week": 10
+        },
+        {
+          "kind": "sound",
+          "text": "e",
+          "week": 11,
+          "audio": "phonemes/daniel/27-e-short.mp3"
+        },
+        {
+          "kind": "sound",
+          "text": "h",
+          "week": 12,
+          "audio": "phonemes/daniel/10-h.mp3"
+        },
+        {
+          "kind": "word",
+          "text": "pot",
+          "week": 13
+        },
+        {
+          "kind": "sound",
+          "text": "f",
+          "week": 14,
+          "audio": "phonemes/daniel/12-f.mp3"
+        },
+        {
+          "kind": "sound",
+          "text": "g",
+          "week": 15,
+          "audio": "phonemes/daniel/07-g.mp3"
+        },
+        {
+          "kind": "frame",
+          "text": "I like ___. Yum!",
+          "week": 9
+        },
+        {
+          "kind": "frame",
+          "text": "Put on your ___.",
+          "week": 10
+        },
+        {
+          "kind": "frame",
+          "text": "Where is ___? In/On/Under.",
+          "week": 11
+        },
+        {
+          "kind": "frame",
+          "text": "Open your book.",
+          "week": 12
+        },
+        {
+          "kind": "frame",
+          "text": "I can ___.",
+          "week": 13
+        },
+        {
+          "kind": "frame",
+          "text": "It is ___.",
+          "week": 14
+        },
+        {
+          "kind": "frame",
+          "text": "Look, a ___!",
+          "week": 15
+        }
+      ]
+    }
+  ],
+  "block": {
+    "weeks": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "days": [
+      {
+        "day": 1,
+        "weeks": [
+          9,
+          10
+        ],
+        "medley": [
+          "Yum, Yum, Yum!",
+          "Put On Your Hat!"
+        ],
+        "paper": [
+          {
+            "kind": "circle-word",
+            "words": [
+              "dad",
+              "sad",
+              "dot"
+            ],
+            "answer": "dad"
+          },
+          {
+            "kind": "circle-word",
+            "words": [
+              "tan",
+              "mad",
+              "pad"
+            ],
+            "answer": "mad"
+          },
+          {
+            "kind": "circle-word",
+            "words": [
+              "are",
+              "they",
+              "were"
+            ],
+            "answer": "they"
+          },
+          {
+            "kind": "picture-sort",
+            "groups": [
+              {
+                "sound": "/d/",
+                "pictures": [
+                  "dog",
+                  "duck",
+                  "doll"
+                ]
+              },
+              {
+                "sound": "/n/",
+                "pictures": [
+                  "nest",
+                  "nose",
+                  "net"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "weeks": [
+          11,
+          12
+        ],
+        "medley": [
+          "Where Is the Ball?",
+          "Open Your Book and Read!"
+        ],
+        "paper": [
+          {
+            "kind": "circle-word",
+            "words": [
+              "ten",
+              "pen",
+              "net"
+            ],
+            "answer": "net"
+          },
+          {
+            "kind": "circle-word",
+            "words": [
+              "hat",
+              "hen",
+              "hop"
+            ],
+            "answer": "hen"
+          },
+          {
+            "kind": "circle-word",
+            "words": [
+              "it",
+              "said",
+              "that"
+            ],
+            "answer": "said"
+          },
+          {
+            "kind": "picture-sort",
+            "position": "first",
+            "groups": [
+              {
+                "sound": "/a/",
+                "pictures": [
+                  "apple",
+                  "ant"
+                ]
+              },
+              {
+                "sound": "/e/",
+                "pictures": [
+                  "egg",
+                  "elephant"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "weeks": [
+          13,
+          14
+        ],
+        "medley": [
+          "I Can Run and Jump!",
+          "It Is Sunny!"
+        ],
+        "paper": [
+          {
+            "kind": "circle-word",
+            "words": [
+              "pot",
+              "not",
+              "hot"
+            ],
+            "answer": "not"
+          },
+          {
+            "kind": "circle-word",
+            "words": [
+              "fan",
+              "fat",
+              "fed"
+            ],
+            "answer": "fat"
+          },
+          {
+            "kind": "circle-word",
+            "words": [
+              "do",
+              "for",
+              "you"
+            ],
+            "answer": "for"
+          },
+          {
+            "kind": "picture-sort",
+            "groups": [
+              {
+                "sound": "/f/",
+                "pictures": [
+                  "fish",
+                  "foot",
+                  "fan"
+                ]
+              },
+              {
+                "sound": "/o/",
+                "pictures": [
+                  "octopus",
+                  "ox",
+                  "ostrich"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "day": 4,
+        "weeks": [
+          15
+        ],
+        "note": {
+          "en": "and the weakest week from the Friday checks",
+          "th": "และสัปดาห์ที่ทั้งชั้นทำคะแนนได้ต่ำที่สุดจากการตรวจสอบวันศุกร์"
+        },
+        "medley": [
+          "Look, Look, Look!",
+          "Where Is the Ball?"
+        ],
+        "paper": [
+          {
+            "kind": "circle-word",
+            "words": [
+              "dog",
+              "fog",
+              "got"
+            ],
+            "answer": "dog"
+          },
+          {
+            "kind": "circle-word",
+            "words": [
+              "tag",
+              "gap",
+              "peg"
+            ],
+            "answer": "peg"
+          },
+          {
+            "kind": "circle-word",
+            "words": [
+              "his",
+              "no",
+              "my"
+            ],
+            "answer": "no"
+          },
+          {
+            "kind": "picture-sort",
+            "groups": [
+              {
+                "sound": "/g/",
+                "pictures": [
+                  "goat",
+                  "girl",
+                  "guitar"
+                ]
+              },
+              {
+                "sound": "/h/",
+                "pictures": [
+                  "hat",
+                  "horse",
+                  "house"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "day": 5,
+        "note": {
+          "en": "the child's choice",
+          "th": "เด็กเลือกเอง"
+        },
+        "medley": [
+          "Yum, Yum, Yum!",
+          "Look, Look, Look!"
+        ],
+        "paper": [
+          {
+            "kind": "circle-word",
+            "words": [
+              "hen",
+              "den",
+              "men"
+            ],
+            "answer": "den"
+          },
+          {
+            "kind": "circle-word",
+            "words": [
+              "hot",
+              "hat",
+              "hop"
+            ],
+            "answer": "hop"
+          },
+          {
+            "kind": "circle-word",
+            "words": [
+              "fed",
+              "fog",
+              "fat"
+            ],
+            "answer": "fog"
+          },
+          {
+            "kind": "picture-sort",
+            "groups": [
+              {
+                "sound": "/d/",
+                "pictures": [
+                  "dog"
+                ]
+              },
+              {
+                "sound": "/a/",
+                "pictures": [
+                  "apple"
+                ]
+              },
+              {
+                "sound": "/e/",
+                "pictures": [
+                  "egg"
+                ]
+              },
+              {
+                "sound": "/h/",
+                "pictures": [
+                  "hat"
+                ]
+              },
+              {
+                "sound": "/o/",
+                "pictures": [
+                  "octopus"
+                ]
+              },
+              {
+                "sound": "/f/",
+                "pictures": [
+                  "fish"
+                ]
+              },
+              {
+                "sound": "/g/",
+                "pictures": [
+                  "goat"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "benchmark": {
+    "title": {
+      "en": "Benchmark 2: sounds and letters",
+      "th": "การประเมินครั้งที่ 2: เสียงและตัวอักษร"
+    },
+    "paper": {
+      "minutes": 10,
+      "items": [
+        {
+          "kind": "circle-picture",
+          "sound": "/d/",
+          "pictures": [
+            "doll",
+            "sun",
+            "cup"
+          ],
+          "answer": "doll"
+        },
+        {
+          "kind": "circle-picture",
+          "sound": "/e/",
+          "pictures": [
+            "cat",
+            "egg",
+            "bus"
+          ],
+          "answer": "egg"
+        },
+        {
+          "kind": "circle-picture",
+          "sound": "/h/",
+          "pictures": [
+            "pen",
+            "fish",
+            "horse"
+          ],
+          "answer": "horse"
+        },
+        {
+          "kind": "circle-picture",
+          "sound": "/f/",
+          "pictures": [
+            "dog",
+            "sun",
+            "foot"
+          ],
+          "answer": "foot"
+        },
+        {
+          "kind": "circle-picture",
+          "sound": "/g/",
+          "pictures": [
+            "goat",
+            "cup",
+            "sun"
+          ],
+          "answer": "goat",
+          "position": "first"
+        },
+        {
+          "kind": "circle-picture",
+          "sound": "/f/",
+          "pictures": [
+            "cat",
+            "bed",
+            "fish"
+          ],
+          "answer": "fish",
+          "position": "first"
+        },
+        {
+          "kind": "circle-picture",
+          "sound": "/p/",
+          "pictures": [
+            "sun",
+            "cup",
+            "pot"
+          ],
+          "answer": "pot",
+          "position": "first"
+        },
+        {
+          "kind": "circle-picture",
+          "sound": "/d/",
+          "pictures": [
+            "fan",
+            "dog",
+            "cup"
+          ],
+          "answer": "dog",
+          "position": "first"
+        },
+        {
+          "kind": "write-letter",
+          "letter": "d",
+          "sound": "/d/"
+        },
+        {
+          "kind": "write-letter",
+          "letter": "m",
+          "sound": "mmm"
+        },
+        {
+          "kind": "write-letter",
+          "letter": "e",
+          "sound": "/e/"
+        },
+        {
+          "kind": "write-letter",
+          "letter": "g",
+          "sound": "/g/"
+        },
+        {
+          "kind": "write-letter",
+          "letter": "a",
+          "sound": "/a/"
+        },
+        {
+          "kind": "write-letter",
+          "letter": "h",
+          "sound": "/h/"
+        },
+        {
+          "kind": "write-letter",
+          "letter": "t",
+          "sound": "/t/"
+        },
+        {
+          "kind": "write-letter",
+          "letter": "f",
+          "sound": "fff"
+        },
+        {
+          "kind": "write-letter",
+          "letter": "o",
+          "sound": "/o/"
+        },
+        {
+          "kind": "write-letter",
+          "letter": "s",
+          "sound": "sss"
+        },
+        {
+          "kind": "write-letter",
+          "letter": "p",
+          "sound": "/p/"
+        },
+        {
+          "kind": "write-letter",
+          "letter": "n",
+          "sound": "nnn"
+        }
+      ],
+      "pass": {
+        "en": "6 of 8 pictures and 8 of 12 letters",
+        "th": "ภาพถูก 6 จาก 8 ภาพ และตัวอักษรถูก 8 จาก 12 ตัว"
+      }
+    },
+    "oneToOne": {
+      "minutes": 2,
+      "letters": [
+        "m",
+        "s",
+        "a",
+        "t",
+        "d",
+        "n",
+        "o",
+        "b",
+        "p",
+        "g",
+        "c",
+        "e",
+        "i",
+        "r",
+        "h",
+        "f",
+        "l",
+        "u",
+        "k",
+        "w",
+        "y",
+        "j",
+        "v",
+        "x",
+        "q",
+        "z"
+      ],
+      "letterPass": 20,
+      "sounds": [
+        "g",
+        "t",
+        "e",
+        "m",
+        "d",
+        "o",
+        "h",
+        "s",
+        "a",
+        "f",
+        "p",
+        "n"
+      ],
+      "soundPass": 10,
+      "blend": [
+        {
+          "sounds": "/d/ - /o/ - /g/",
+          "word": "dog",
+          "audio": [
+            "phonemes/daniel/06-d.mp3",
+            "phonemes/daniel/29-o-short.mp3",
+            "phonemes/daniel/07-g.mp3"
+          ]
+        },
+        {
+          "sounds": "/h/ - /e/ - nnn",
+          "word": "hen",
+          "audio": [
+            "phonemes/daniel/10-h.mp3",
+            "phonemes/daniel/27-e-short.mp3",
+            "phonemes/daniel/04-n.mp3"
+          ]
+        },
+        {
+          "sounds": "fff - /e/ - /d/",
+          "word": "fed",
+          "audio": [
+            "phonemes/daniel/12-f.mp3",
+            "phonemes/daniel/27-e-short.mp3",
+            "phonemes/daniel/06-d.mp3"
+          ]
+        },
+        {
+          "sounds": "/h/ - /a/ - /t/",
+          "word": "hat",
+          "audio": [
+            "phonemes/daniel/10-h.mp3",
+            "phonemes/daniel/26-a-short.mp3",
+            "phonemes/daniel/02-t.mp3"
+          ]
+        }
+      ],
+      "blendPass": 3,
+      "en": {
+        "teacherActions": [
+          "Sit at the check table with the class record sheet, the letter strip, the twelve sound cards, and the reading record forms. One sitting is 3 minutes: 2 minutes one to one, then the 1-minute reading record.",
+          "Letter strip (1 min): point to each letter in order. The child says the letter name. Mark each letter that the child does not know. Stop after 1 minute.",
+          "Sound cards and blend (1 min): show the twelve cards one at a time. The child says the sound of the letter.",
+          "Then blend: say the sounds of each word with a short stop between them. The child says the word. Show no picture.",
+          "Reading record (1 min): the child reads one decodable of the unit from page 1. Mark the form under each word. Stop after 1 minute.",
+          "Write the scores in the child's row of the class record sheet."
+        ],
+        "teacherLanguage": [
+          "\"Look at the letters. What is this letter? And this one?\"",
+          "\"What sound does this letter make?\"",
+          "\"Listen: /d/ - /o/ - /g/. What is the word?\"",
+          "\"Read the book to me. Finger under the words.\"",
+          "\"Thank you! Good reading!\""
+        ],
+        "studentActions": [
+          "The child says the name of each letter on the strip.",
+          "The child says the sound of each card.",
+          "The child says the word after the sounds.",
+          "The child reads the book with a finger under the words."
+        ],
+        "watchFor": [
+          "Children who say the sound for a letter name on the strip (sss for \"ess\"): the answer is wrong on the strip. Write the sound on the record sheet.",
+          "Children who say the letter name for a sound card: say \"What sound?\" one time, then go on.",
+          "Children who stop for a long time: after 3 seconds, say \"Next one\" and go on.",
+          "Children who read from the pictures: point under the word, and count only what the child reads.",
+          "A child who is absent: write \"absent\" in the row. The child does the sitting in the week 17 Script E slot."
+        ]
+      },
+      "th": {
+        "teacherActions": [
+          "นั่งที่โต๊ะประเมิน พร้อมแบบบันทึกผลทั้งชั้น แถบตัวอักษร บัตรเสียงทั้ง 12 ใบ และแบบบันทึกการอ่าน การประเมินเด็ก 1 คนใช้เวลา 3 นาที: ประเมินรายบุคคล 2 นาที แล้วบันทึกการอ่าน 1 นาที",
+          "แถบตัวอักษร (1 นาที): ชี้ตัวอักษรทีละตัวตามลำดับ เด็กบอกชื่อตัวอักษร ทำเครื่องหมายตัวอักษรที่เด็กไม่รู้ หยุดเมื่อครบ 1 นาที",
+          "บัตรเสียงและผสมเสียง (1 นาที): ชูบัตรทั้ง 12 ใบทีละใบ เด็กออกเสียงของตัวอักษรนั้น",
+          "จากนั้นผสมเสียง: พูดเสียงของแต่ละคำ โดยหยุดสั้น ๆ ระหว่างเสียง เด็กบอกคำ ไม่ให้ดูภาพ",
+          "บันทึกการอ่าน (1 นาที): เด็กอ่านหนังสือฝึกสะกดอ่าน 1 เล่มของหน่วยนี้ เริ่มจากหน้า 1 ทำเครื่องหมายในแบบบันทึกการอ่านใต้แต่ละคำ หยุดเมื่อครบ 1 นาที",
+          "เขียนคะแนนลงในแถวของเด็กคนนั้นในแบบบันทึกผลทั้งชั้น"
+        ],
+        "teacherLanguage": [
+          "\"ดูตัวอักษร ตัวนี้คือตัวอักษรอะไร? แล้วตัวนี้ล่ะ?\"",
+          "\"ตัวอักษรนี้ออกเสียงว่าอะไร?\"",
+          "\"ฟัง: /d/ - /o/ - /g/ คำนี้คือคำอะไร?\"",
+          "\"อ่านหนังสือให้ครูฟัง วางนิ้วใต้คำ\"",
+          "\"ขอบคุณ! อ่านเก่งมาก!\""
+        ],
+        "studentActions": [
+          "เด็กบอกชื่อตัวอักษรแต่ละตัวบนแถบ",
+          "เด็กออกเสียงของบัตรแต่ละใบ",
+          "เด็กบอกคำหลังจากฟังเสียง",
+          "เด็กอ่านหนังสือ โดยวางนิ้วใต้คำ"
+        ],
+        "watchFor": [
+          "เด็กที่ออกเสียงแทนชื่อตัวอักษรบนแถบ (sss แทน \"ess\"): คำตอบนั้นผิดสำหรับแถบตัวอักษร เขียนเสียงที่เด็กพูดไว้ในแบบบันทึกผล",
+          "เด็กที่บอกชื่อตัวอักษรเมื่อเห็นบัตรเสียง: ถามว่า \"เสียงอะไร?\" 1 ครั้ง แล้วทำต่อ",
+          "เด็กที่หยุดนาน: เมื่อครบ 3 วินาที พูดว่า \"ต่อไป\" แล้วทำต่อ",
+          "เด็กที่อ่านจากภาพ: ชี้ใต้คำ และนับเฉพาะคำที่เด็กอ่านจากตัวอักษร",
+          "เด็กที่ขาดเรียน: เขียน \"ขาดเรียน\" ในแถวของเด็กคนนั้น เด็กรับการประเมินในช่วงบทสอน E ของสัปดาห์ที่ 17"
+        ]
+      },
+      "soundAudio": [
+        "phonemes/daniel/07-g.mp3",
+        "phonemes/daniel/02-t.mp3",
+        "phonemes/daniel/27-e-short.mp3",
+        "phonemes/daniel/05-m.mp3",
+        "phonemes/daniel/06-d.mp3",
+        "phonemes/daniel/29-o-short.mp3",
+        "phonemes/daniel/10-h.mp3",
+        "phonemes/daniel/01-s.mp3",
+        "phonemes/daniel/26-a-short.mp3",
+        "phonemes/daniel/12-f.mp3",
+        "phonemes/daniel/03-p.mp3",
+        "phonemes/daniel/04-n.mp3"
+      ]
+    },
+    "readingRecord": {
+      "minutes": 1,
+      "pass": 90,
+      "books": [
+        {
+          "title": "Dad and the Mop",
+          "week": 9,
+          "pages": [
+            "Dad has a mop.",
+            "Dad can mop the mat.",
+            "Dad sat on the mat.",
+            "Dad cannot see the mop!",
+            "Dad is sad.",
+            "Tom can see the mop.",
+            "Pip has the mop!",
+            "Pip can mop!"
+          ]
+        },
+        {
+          "title": "The Tan Man",
+          "week": 10,
+          "pages": [
+            "Dad has a pan.",
+            "A tan man!",
+            "Run, man, run!",
+            "Tom and Dad run.",
+            "They were sad.",
+            "A man on a mat!",
+            "Tom and Dad sat.",
+            "The man sat, too!"
+          ]
+        },
+        {
+          "title": "The Den",
+          "week": 11,
+          "pages": [
+            "Tom set up a den.",
+            "Ten men in the den!",
+            "See me, Mom!",
+            "Mom is in, too.",
+            "Dad is in, too.",
+            "Pip sat on top.",
+            "Pip, get off!",
+            "The den is on Dad!"
+          ]
+        },
+        {
+          "title": "The Hen and the Hat",
+          "week": 12,
+          "pages": [
+            "Dad has a hat.",
+            "Dad is hot.",
+            "It is on the mat.",
+            "A hen can hop.",
+            "Hop, hop, hop!",
+            "The hen sat in it.",
+            "Dad said, \"Get off!\"",
+            "That hen has the hat!"
+          ]
+        },
+        {
+          "title": "Hop on Top!",
+          "week": 13,
+          "pages": [
+            "Tom has a pot.",
+            "A pot for Pip!",
+            "Hop on top, Pip!",
+            "He is on top!",
+            "I like it!",
+            "Mom is on a mat.",
+            "Do not hop on Mom!",
+            "Pip is on Mom!"
+          ]
+        },
+        {
+          "title": "On Goes the Fan!",
+          "week": 14,
+          "pages": [
+            "Dad is hot.",
+            "Mom has a fan.",
+            "On goes the fan!",
+            "Dad is not hot.",
+            "Pip is hot.",
+            "Pip sat on the mat.",
+            "Dad is hot!",
+            "A fan for you, Pip!"
+          ]
+        },
+        {
+          "title": "The Tag",
+          "week": 15,
+          "pages": [
+            "Pip has a tag.",
+            "Pip has no tag!",
+            "Is it on the mat?",
+            "No, it is not.",
+            "Is it in the pot?",
+            "No, it is not.",
+            "It is on a peg!",
+            "Pip got his tag!"
+          ]
+        }
+      ]
+    }
+  },
+  "home": {
+    "words": [],
+    "line": {
+      "en": "Unit 2 is done. Sing the seven songs and read the seven read-alongs with the QR code.",
+      "th": "บุตรหลานเรียนหน่วยที่ 2 จบแล้ว ใช้คิวอาร์โค้ดเพื่อร้องเพลงทั้ง 7 เพลง และอ่านหนังสืออ่านตามทั้ง 7 เล่มกับบุตรหลาน"
+    },
+    "activity": {
+      "en": "Sing one song of unit 2 with your child, with the gestures. Then your child reads one book to you.",
+      "th": "ร้องเพลง 1 เพลงของหน่วยที่ 2 กับบุตรหลาน พร้อมทำท่าประกอบเพลง จากนั้นให้บุตรหลานอ่านหนังสือ 1 เล่มให้ฟัง"
+    },
+    "songUrl": "/th/st/2/16",
+    "readAlongUrl": "/th/st/2/16"
+  },
+  "tags": {
+    "graphVersion": "phonics-v1",
+    "taught": [],
+    "reviewed": [
+      "english.phonics.gpc.d.d",
+      "english.phonics.phoneme.d",
+      "english.phonics.letter.d.sound",
+      "english.phonics.letter.d.name",
+      "english.phonics.letter.d.form-lower",
+      "english.phonics.tricky.are",
+      "english.phonics.tricky.has",
+      "english.phonics.tricky.cannot",
+      "english.phonics.pattern.rime-an",
+      "english.phonics.pattern.rime-ad",
+      "english.phonics.pa.onset-rime.word-family",
+      "english.phonics.tricky.they",
+      "english.phonics.tricky.too",
+      "english.phonics.tricky.were",
+      "english.phonics.gpc.e.short-e",
+      "english.phonics.phoneme.short-e",
+      "english.phonics.letter.e.sound",
+      "english.phonics.letter.e.name",
+      "english.phonics.letter.e.form-lower",
+      "english.phonics.pattern.cvc-short-e",
+      "english.phonics.tricky.me",
+      "english.phonics.tricky.of",
+      "english.phonics.gpc.h.h",
+      "english.phonics.phoneme.h",
+      "english.phonics.letter.h.sound",
+      "english.phonics.letter.h.name",
+      "english.phonics.letter.h.form-lower",
+      "english.phonics.tricky.it",
+      "english.phonics.tricky.said",
+      "english.phonics.tricky.that",
+      "english.phonics.pattern.rime-ot",
+      "english.phonics.pattern.rime-op",
+      "english.phonics.tricky.do",
+      "english.phonics.tricky.for",
+      "english.phonics.tricky.like",
+      "english.phonics.gpc.f.f",
+      "english.phonics.phoneme.f",
+      "english.phonics.letter.f.sound",
+      "english.phonics.letter.f.name",
+      "english.phonics.letter.f.form-lower",
+      "english.phonics.tricky.you",
+      "english.phonics.tricky.goes",
+      "english.phonics.gpc.g.g",
+      "english.phonics.phoneme.g",
+      "english.phonics.letter.g.sound",
+      "english.phonics.letter.g.name",
+      "english.phonics.letter.g.form-lower",
+      "english.phonics.tricky.his",
+      "english.phonics.tricky.no",
+      "english.phonics.tricky.my",
+      "english.phonics.pa.initial-sound.identify",
+      "english.phonics.pa.final-sound.identify",
+      "english.phonics.pa.phoneme.blend-2-3"
+    ]
+  }
+}

@@ -3,9 +3,9 @@
  * The published pin of the at-home release (plan task 3.0b, after task 2.1).
  *
  * The file reads the shipped week files of the app and the source record. The pin of the task is
- * the Workbooks commit `1c5385a6`, whose week files hold `approval.loops` `approved` in every
+ * the Workbooks commit `46ccf50c`, whose week files hold `approval.loops` `approved` in every
  * week. Daniel approved audio, song, and scripts for weeks 2 to 7 (PM, 2026-11-18 05:36: "1. Ok"),
- * so w01 to w07 are `published` and w08 stays `draft`.
+ * so w01 to w07 are `published` and w08 to w16 stay `draft`.
  *
  * A broken copy is a deep clone of a shipped week with one change, made inside the test. No week
  * fixture file sits under `__tests__`.
@@ -26,7 +26,7 @@ const contentDirectory = resolve(app, "content");
 const weekDirectory = resolve(contentDirectory, "l2");
 
 /** The published pin that the source record must name. */
-const PIN = "1c5385a6e8a7243eaa102a3774cce7f2f0d80d8c";
+const PIN = "46ccf50c56bc1ead751f6be7c463b9895a450b76";
 
 /** The date of the loops approval of the pin. */
 const LOOPS_DATE = "2026-11-15";
@@ -147,7 +147,7 @@ describe("P5 the source record names the published pin", () => {
     console.log(`pin=${record.commit} full_pin=${full ? 1 : 0}`);
     expect(full, "the source record holds a full commit id").toBe(true);
     expect(record.commit, "the source record names the published pin").toBe(PIN);
-    expect(record.files?.length, "the source record lists eight week files").toBe(8);
+    expect(record.files?.length, "the source record lists sixteen week files").toBe(16);
   });
 });
 

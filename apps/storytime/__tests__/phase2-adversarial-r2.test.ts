@@ -372,9 +372,9 @@ describe("r2 a rejected receiver run changes nothing", () => {
 
   it("moves the source record after a full run at a new commit", () => {
     const root = freshRoot("full-new-commit");
-    expect(run(root, baseCommit)).toBe(0);
+    expect(run(root, baseCommit, "--weeks", "1-16")).toBe(0);
     const next = commitWeeks({ "w02.json": hostileText("w02.json", (week) => { week.meta.title = "new title"; }) });
-    expect(run(root, next)).toBe(0);
+    expect(run(root, next, "--weeks", "1-16")).toBe(0);
     const record = JSON.parse(snapshot(root).get("/source.json")!);
     expect(record.commit).toBe(next);
     expect(record.files).toHaveLength(WEEK_FILES.length);

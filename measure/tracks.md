@@ -48,6 +48,8 @@ This file tracks all major tracks for the project.
   *Note: Daniel 2026-11-27: "Typescript and tooling upgrades should be completed before we start any new apps." First card by the PM's order.*
   *Note: Daniel 2026-11-27: for every platform change, Reading Advantage first, then Storytime, then the back office apps (accounting, workbooks, marketing, accounts), and Primary Advantage last, after the same change runs clean on the others.*
 
+- [~] **Track: Storytime L2 unit 2 app packages (light card)** — *created 2026-11-29* *Link: [./tracks/storytime_l2u2_packages_20261129/](./tracks/storytime_l2u2_packages_20261129/)*
+  *PM decision 2026-11-29: the 8 pinned tests are updated to the new receipt in the content commit. Test failure set equals the clean origin/master baseline; lint 0 errors. Worktree `/home/daniebo/Desktop/rama-worktrees/storytime-l2u2`.*
 - [ ] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
   *Description: Reading Phase 1 (light card) — created 2026-11-27*
 
