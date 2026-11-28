@@ -213,6 +213,7 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 
 ## Phase P3: Server-owned XP
 
+- Waiver (orchestrator decision 2026-11-29, under the PM cap rule of 2026-11-28 09:35): Review C (UX/API) and the limited browser review are waived for P3: Review A covered the API contract including the F22 duplicate response; P3 changes no screen layout; the PM cap rule allows one review pass. Adversarial testing ran (adversarial-testing-6671f29.json, pass).
 - Late finding RA-F9: tech-debt (xp-client-contract.sh client scan reads zero client reads; test tooling; the empty-scope guard passes)
 - Late finding RA-F10: tech-debt (xp-coverage.py counts controller files not every retained mutation; test tooling)
 - Late finding RA-F11: tech-debt (the stateful fake does not model the migrated game_rankings columns; the live proof covers it in the third round)
@@ -233,7 +234,19 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 - Late finding B-F3: tech-debt (skip the user_activity insert when a duplicate legacy replay carries unpaid details.xpEarned)
 - Late finding RB6-F4: tech-debt (migration 0076 takes exclusive table locks while it builds the indexes; run it in a quiet window)
 - Late finding RB6-F6: tech-debt (`bash measure/doctor.sh` still exits 1 at the architecture step with a stale input snapshot hash; the manifest refresh stays at merge; the full live gate exits 0)
-- Open findings after round 6 (round limit reached): F1 history shows 10 XP for a 15 XP story LAQ; F21 two activity types sharing a raw article id lose an award in both readers; F22 cross-route game replay returns an error instead of HTTP 200 duplicate; domain test 5D.4 fails against migration 0076; the branch is not mergeable and goes to no deploy until these are fixed (after TypeScript and tooling upgrades, Daniel, 2026-11-27)
+- Round-6 findings fixed: F1, F21, F22, and domain test 5D.4 are fixed (R3.12 9d897c65f; reviews at 20b6a5f5d). Adversarial F1, F2, and F3 are fixed (R3.13 b753dd4f5, R3.14 c5eb79411, R3.15 8efaabbb5).
+- Late finding A-N10: tech-debt (two concurrent zero-XP legacy completions on one key can both return duplicate:false; no second paid award occurs)
+- Late finding A-N11: tech-debt (a zero-XP legacy completion does not consume its key for a later paid completion; each key still pays at most once)
+- Late finding A-N14: tech-debt (the zero-XP cross-route test asserts the duplicate response but not the no-write row counts)
+- Late finding A-N15: tech-debt (no test covers a zero-XP first completion through the domain route)
+- Late finding A-N16: tech-debt (no domain-level test covers the new legacy completion read; the app live test covers it end to end)
+- Late finding A-N17: tech-debt (the Green record lists no full domain suite run; Review A ran seven domain files with 191 tests)
+- Late finding B-N1: tech-debt (no committed test covers another user's legacy row on the same zero-XP game key)
+- Late finding B-N2: tech-debt (the new read runs outside the write transaction; concurrent zero-XP routes can both return duplicate:false)
+- Late finding B-N3: tech-debt (a rateArticle row with a game: target can suppress one user's zero-XP APK cosmetic and challenge writes)
+- Late finding N1: fixed by item 3; the stale round-6 line now records the R3.12 fixes and reviews at 20b6a5f5d
+- Late finding N2: tech-debt (submitRating is reachable from apps/reading-advantage/components/rating-popup.tsx:9; validate and rate-limit the target and use awardXpOnce before any production deploy)
+- Tech-debt registry note: measure/tech-debt.md stays unchanged because it is over its cap.
 
 Red/Green grouping: Red inventories the trust surface from `surface.tsv` and writes one authority test per family. Green derives XP on the server. An independent reviewer checks the diff.
 
@@ -350,7 +363,7 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 
 - [x] Task: R3.14 Green fix for adversarial F2 (incomplete article then completion) (c5eb79411)
   - Green evidence (`c5eb79411`): Review B design. `awardXpOnce` keeps the `xpEarned <= 0` early return as the default: a zero-XP event records nothing and consumes no key. Only the game route passes the explicit `recordZero: true` option (`apps/reading-advantage/server/game-completion.ts`), which runs the read-only prior-award check, so the F1 zero-XP game retry still reports `duplicate:true`. `awardXpOnce` throws on `xpEarned < 0` (Review A N7). The domain `recordGameCompletion` path already records zero-XP keys through `gameCompletions` and needs no change. The nonzero award path is unchanged.
-  - New implementation-owned live test `apps/reading-advantage/__tests__/xp-authority/xp-live-start-answer-order.test.ts`: a `completed:false` Start log, then the answer, awards 3 XP (SA) and 5 XP (LAQ) with `duplicate:false`; a retry of the answer returns `duplicate:true` with 0 XP. It also asserts no ledger row exists after each Start.
+  - New implementation-owned live test `apps/reading-advantage/__tests__/xp-authority/xp-live-start-answer-order.test.ts`: a `completed:false` Start log, then the answer, awards 3 XP (SA) and 5 XP (LAQ) with `duplicate:false`; a retry of the answer returns `duplicate:true` with 0 XP. R3.14 summed XP in its helper; R3.15 changed the test to count ledger rows: 0 after each Start and 1 after each paid answer.
   - Targeted Red rerun before Green: `bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh "xp-live-chapter-read-xp"` exits 1 with 1 failed test of 3 at `xp-live-chapter-read-xp.test.ts:96` (the completion returned `duplicate:true` with 0 XP). After Green the targeted command `xp-live-db.sh "xp-live-game-completion|xp-live-chapter-read-xp|xp-live-start-answer-order"` exits 0 with 3 suites and 8 tests passed. Full `bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh` exits 0 with 15 suites and 106 tests passed, `xp_live_db_migrated=1`, and `xp_live_db_removed=1`.
   - Gate evidence: `xp-authority` exits 0 with 27 suites and 150 tests passed, 14 live suites skipped. Full `test` exits 0 with 197 suites and 1312 tests passed, 14 skipped. `check-types` exits 0. `lint` exits 0 with 0 errors and 2243 warnings. `games-test` exits 0 with 193 suites and 1868 tests passed. `award-lock-order.sh` exits 0 with `award_lock_order_ok=1`. `xp-coverage.py` exits 0 with zero defects. `xp-client-contract.sh` exits 0 with zero violations. Failure-name subsets of `test`, `check-types`, and `lint` report `new_names=0`. Log: `measure/runs/reading_standard_base_20261126/jr-green-990ecba.log`.
   - Doctor note: `bash measure/doctor.sh` exits 1 at the architecture step with the same stale input snapshot hash recorded in RB6-F6. The documented live gate exits 0.
@@ -368,7 +381,7 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
   - Review results: `measure/runs/reading_standard_base_20261126/review-a-20b6a5f5d.json`; `measure/runs/reading_standard_base_20261126/review-b-20b6a5f5d.json`. Both verdicts are PASS. The verification command exits 0.
   - One reviewer checks the XP trust boundary. A second reviewer checks callers, contract shape, and test meaning against the four families. Record findings with severity and the fix for each. Stop if High or Critical remains.
 
-- [x] Task: P3.5 Measure - User Manual Verification 'Phase P3: Server-owned XP' (Protocol in workflow.md)
+- [x] Task: P3.5 Measure - User Manual Verification 'Phase P3: Server-owned XP' (Protocol in workflow.md) [commit: 9c415174a]
   - Test-first note: no Red phase. The owner checks the authority evidence after the review.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/phase-p3-verification.md && grep -q 'Pass' measure/tracks/reading_standard_base_20261126/phase-p3-verification.md` exits 0.
   - PM 2026-11-29: pass on Review A/B at 20b6a5f5d

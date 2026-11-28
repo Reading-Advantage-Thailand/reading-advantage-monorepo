@@ -1,0 +1,21 @@
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: 990ecba925bb9ee2a70a5ab566d3afa9f3d16b88
+audited_head_sha: 2dc16d47d674e5d75bfe3208f57b5d9d4e9e3021
+head_at_entry: 2dc16d47d674e5d75bfe3208f57b5d9d4e9e3021
+head_at_exit: 2dc16d47d674e5d75bfe3208f57b5d9d4e9e3021
+verdict: pass
+tests_run: live xp-live-db.sh on game-completion, chapter-read-xp, start-answer-order, cross-route-replay, concurrent-award, history-filter exits 0 (6 suites, 16 tests); non-live xp-authority pattern exits 0 (27 suites, 150 tests passed); check-types exits 0; award-lock-order, xp-coverage, xp-client-contract, git diff --check exit 0; not run: full test, lint, games-test, full live suite
+files_changed: measure/runs/reading_standard_base_20261126/review-a-2dc16d4.json and review-a-2dc16d4.log only
+plan_updates: none; this role has no plan write scope
+blocking_findings: none. No wrong output in 4f748e4..2dc16d47d.
+nonblocking_findings: A-N9 the new live test asserts ledgerSum() equals 0, which cannot detect a 0-XP ledger row, and the plan and Green log claim it asserts that no ledger row exists; A-N10 two concurrent zero-XP legacy completions on one key can both return duplicate:false, with no second row and no XP effect; A-N11 zero-XP then paid on one key differs between the legacy and the domain route, with no double award; A-N13 parallel roles hold uncommitted test files in the working tree, outside the audited range.
+resolved_notes: A-N4 resolved (zero-XP non-game calls write nothing); A-N5 resolved (history readers unchanged); A-N7 resolved (negative amount throws); A-N6 partly resolved (the zero-XP game test still asserts response flags only).
+verified_claims: F1 zero-XP game retry returns duplicate:true; F2 an incomplete article then completion awards 10 XP; SA and LAQ Start then answer award 3 and 5 XP and the retry returns duplicate:true; no zero-XP non-game call writes a ledger row; cross-route game key, lock order and the F1/F21/F22 history fixes are unchanged; only game-completion.ts passes recordZero; R3.14 gate claims for xp-authority, check-types, award-lock-order, xp-coverage and xp-client-contract match this audit
+handoff: Pass with no blocker. Default: accept the fix. In a later round, replace ledgerSum() with a row count of 0 in xp-live-start-answer-order.test.ts and correct the R3.14 claim text. A-N10 and A-N11 are route-parity notes for tech-debt, not wrong XP. The full test, lint, games-test and full live suite claims were not rerun here.
+END_MEASURE_AGENT_RESULT

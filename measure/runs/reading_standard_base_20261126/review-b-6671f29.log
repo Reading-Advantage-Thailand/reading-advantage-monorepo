@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: xp-live-db.sh through heavy-run on xp-live-cross-route-replay|xp-live-game-completion|xp-live-start-answer-order|xp-live-chapter-read-xp|xp-live-concurrent-award|xp-live-history-filter, port 15479: 6 suites passed, 17 tests passed, isolated container removed; domain vitest through heavy-run on games.test.ts, games-live.test.ts, phase-4-adversarial.test.ts, games-host-proof-live.test.ts: 4 files passed, 121 tests passed (in-memory PGlite); no push; no protected database touched
+files_changed: measure/runs/reading_standard_base_20261126/review-b-6671f29.json and .log only
+plan_updates: none
+known_failures: none blocking; nonblocking: F1 Low no committed test covers the user scope of the new read; F2 Low the read runs outside the transaction with no lock, so parallel zero-XP legacy and APK requests can both report duplicate false (no XP moves); F3 Low carried rateArticle can plant a game: target that marks the same user's own zero-XP APK completion as duplicate; F4 Medium carried RB6-F1 submitRating (known tech-debt, outside this delta)
+handoff: none. The new unscoped read in recordGameCompletion filters by the caller's user id (taken from the server session in every caller) and by a server-built game key from the strict schema. user_activity has no school column and user ids are global, so the read cannot show the completion state of another user or school, and no client value steers it. The reason string is present and true (userActivity is REFERENTIAL at tenant-registry.ts:427). The block is a SELECT only, runs for a zero-XP attempt only, and returns before the transaction. No write, XP or paid path changed. HEAD was 6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f at entry and exit. Optional follow-up item: add a live test for another user's key (F1). No product decision is required.
+END_MEASURE_AGENT_RESULT
+High: 0
+Critical: 0

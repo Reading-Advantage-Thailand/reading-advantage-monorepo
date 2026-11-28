@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: xp-live-db.sh through heavy-run on the pattern xp-live-start-answer-order|xp-live-chapter-read-xp|xp-live-game-completion|xp-live-cross-route-replay|xp-live-concurrent-award|xp-live-story-laq-sum|xp-live-typed-raw-target, port 15478: 7 suites passed, 19 tests passed, isolated container removed; no other test run; no push; no protected database touched
+files_changed: measure/runs/reading_standard_base_20261126/review-b-2dc16d4.json and .log only
+plan_updates: none
+known_failures: none blocking; nonblocking: F1 Low the negative throw has no test; F2 Low the Start step asserts a ledger sum, not a row count; F3 Low parallel zero-XP game retries can both report duplicate false (no XP moves); F4 Low a zero-XP completion no longer consumes the key (same as before b753dd4f5, no double pay); F5 Low carried rateArticle raw game: target can mark the same user's own later zero-XP game completion as duplicate; F6 Medium carried RB6-F1 submitRating (known tech-debt, outside this delta)
+handoff: none. My earlier High F1 is resolved: a zero-XP event on a non-game path writes no ledger row and consumes no key, and the live Start-then-answer tests award 3 XP (short answer) and 5 XP (long answer) with duplicate false. F2 is resolved: a negative amount throws before any lock or write. The recordZero option has one caller, a literal true at game-completion.ts:125, and no client value reaches it. hasPriorAward only reads and filters by userId. I found no cross-user, cross-tenant or injection effect. HEAD was 2dc16d47d674e5d75bfe3208f57b5d9d4e9e3021 at entry and exit. The parallel adversarial session left uncommitted test edits in the worktree (xp-live-cross-route-replay.test.ts and xp-live-zero-boundary-probe.test.ts); I made none of them. Optional follow-up items: add a unit test for the negative throw (F1) and a row-count assertion after Start (F2). No product decision is required.
+END_MEASURE_AGENT_RESULT
+High: 0
+Critical: 0

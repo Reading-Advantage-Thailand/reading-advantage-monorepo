@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P3: Server-owned XP",
+  "review_kind": "final P3 pass, delta after the F3 remediation (8efaabbb5)",
+  "phase_base_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "role_base_sha": "dc2f41938857ddc27dc5c7ea21368fbd170e99dc",
+  "audited_head_sha": "6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f",
+  "head_at_entry": "6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f",
+  "head_at_exit": "6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f",
+  "previous_review": "measure/runs/reading_standard_base_20261126/review-a-2dc16d4.json",
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "The fix 8efaabbb5 resolves F3 and changes no paid path. A zero-XP domain completion with no game_completions row now reads the legacy user_activity row for the same game key and reports a duplicate with no write. No blocking finding. Six non-blocking notes, three new and two carried.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A-N14: untested no-write claim. The F3 test (xp-live-cross-route-replay.test.ts:182-200) asserts only the response: duplicate:false then duplicate:true, both with 0 XP. The plan states that the duplicate writes no completion row and no ledger row. That is true by code: the return at mutations.ts:160 is before the transaction at mutations.ts:168. The paid cross-route test asserts the row counts; this one does not.",
+    "A-N15: no test covers a zero-XP first completion through the domain route. That path takes the new branch, finds no legacy row, and continues to the transaction. No domain test and no live test sends totalAttempts 0 through recordGameCompletion. The paid domain first path is covered and is not changed.",
+    "A-N16: no domain-level test covers the new branch. The branch is covered end to end by the app live test through the APK route and a real Postgres. The domain games, phase-3, phase-4, rpg and tenant-coverage tests pass and stay meaningful: the paid duplicate tests still exercise the ledger unique index, and tenant-coverage still requires unscoped for REFERENTIAL tables.",
+    "A-N10 (carried): two concurrent zero-XP legacy completions on one key can both return duplicate:false. The same race exists between a concurrent legacy zero-XP completion and a domain zero-XP completion, because the new read at mutations.ts:146-159 runs before the transaction and takes no lock. No second paid award and no XP effect.",
+    "A-N11 (carried): a zero-XP legacy completion does not consume its key for a later paid completion. Legacy zero then legacy paid awards. Legacy zero then domain paid also awards, because the paid path is not changed. Domain zero then domain paid returns duplicate:true with 0 XP. Each key pays at most once. This is route parity on the duplicate flag, not wrong XP.",
+    "A-N17: the Green log and the plan list no full domain suite run. This audit ran 7 domain files (191 tests), including tenant-coverage. The other domain files were not run."
+  ],
+  "resolved_from_previous_review": [
+    "A-N9 resolved: ledgerSum is now ledgerCount (xp-live-start-answer-order.test.ts:52-58). The tests assert 0 rows after each Start and 1 row after each paid answer.",
+    "A-N13 resolved: the working tree holds no parallel test changes at entry or at exit."
+  ],
+  "evidence": [
+    "HEAD at entry and at exit is 6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f and equals audited_head_sha.",
+    "The diff 2dc16d47d..6671f2965 changes 5 files. One product file: packages/domain/src/games/mutations.ts (27 lines added, 1 import line changed). Two test files. Two measure records.",
+    "The mutations.ts diff has 2 hunks: the import and one new block at lines 140-162. The block runs only when xpEarned is 0 and the gameCompletions fast path found no row. The paid path and the transaction are not in the diff.",
+    "F3 order 1, legacy zero-XP then domain (APK) retry: the new read finds the legacy user_activity row (user id, game key, completed true) and returns duplicate:true with 0 XP before any write. The live test passes.",
+    "F3 order 2, domain zero-XP then legacy retry: the domain path writes a 0-XP ledger row (mutations.ts:225-231). The legacy recordZero check reads the ledger for the game key (xp-authority.ts:128-136). This order is unchanged from 2dc16d47d and holds by code. No live test sends this order with zero XP.",
+    "F1 at HEAD: the zero-XP legacy retry returns duplicate:true. The live test passes.",
+    "F2 at HEAD: an incomplete article then completion awards 10 XP. The live test passes.",
+    "Start then answer at HEAD: SA awards 3 XP and LAQ 5 XP with duplicate:false; the retry returns duplicate:true. The ledger row count is 0, then 1, then 1. The live test passes.",
+    "Paid cross-route key: performXpAward, the partial game index use and the ledger-owned duplicate path in mutations.ts are not in the diff. Both paid cross-route orders pass live.",
+    "Tenant safety: db is typed TenantDB (mutations.ts:91-101) and exposes unscoped (db-contract.ts:44). userActivity is REFERENTIAL (tenant-registry.ts:427), so unscoped is the required path. The read filters on the authenticated user id and runs after assertCan. The reason string names the table and the owner.",
+    "Live rerun: xp-live-db.sh 'xp-live-(game-completion|chapter-read-xp|start-answer-order|cross-route-replay|concurrent-award|history-filter)' exits 0. 6 suites passed, 17 tests passed. xp_live_db_migrated=1, xp_live_db_removed=1.",
+    "Domain rerun: vitest run on games, games-live, phase-3-adversarial, phase-4-adversarial, tenant-coverage, rpg and rpg-live exits 0. 7 files passed, 191 tests passed.",
+    "Non-live rerun: jest on the xp-authority, activity, games and flashcard suites exits 0. 27 suites passed, 150 tests passed, 14 live suites skipped. This matches the plan.",
+    "check-types for @reading-advantage/domain and for reading-advantage both exit 0.",
+    "award-lock-order.sh exits 0 with award_lock_order_ok=1. xp-coverage.py exits 0 with 13 endpoints, 15 mappings, zero defects. xp-client-contract.sh exits 0 with 54 controllers, zero violations. git diff --check 2dc16d47d..6671f2965 exits 0.",
+    "A4 check on the corrected test: a fixture with one 0-XP ledger row gives ledgerCount 1, so lines 93 and 122 now fail on that fixture. The no-ledger-row claim is proven.",
+    "A5 check: the R3.15 gate claims for the domain games tests, xp-authority, check-types, award-lock-order, xp-coverage and xp-client-contract match this audit. The full app test, lint, games-test and full live suite claims were not rerun.",
+    "Not run: the full app test gate, lint, games-test, the full live suite, the full domain suite, and the F3 reverse order with zero XP.",
+    "No test or product file was changed by this audit. No commit was made."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and exit 6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f)",
+    "git diff --stat 2dc16d47d..6671f2965; git diff 2dc16d47d..6671f2965 -- packages/ apps/reading-advantage/__tests__/ measure/tracks/reading_standard_base_20261126/plan.md",
+    "HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'cd <repo> && env -u DATABASE_URL -u DIRECT_DATABASE_URL XP_LIVE_PORT=15484 XP_LIVE_CONTAINER=reading-review-a-6671f29 bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh \"xp-live-(game-completion|chapter-read-xp|start-answer-order|cross-route-replay|concurrent-award|history-filter)\"' (exit 0; 6 suites, 17 tests passed)",
+    "HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'cd <repo> && env -u DATABASE_URL -u DIRECT_DATABASE_URL CI=true pnpm --filter @reading-advantage/domain test --run src/__tests__/games.test.ts src/__tests__/games-live.test.ts src/__tests__/phase-3-adversarial.test.ts src/__tests__/phase-4-adversarial.test.ts src/__tests__/tenant-coverage.test.ts src/__tests__/rpg.test.ts src/__tests__/rpg-live.test.ts' (exit 0; 7 files, 191 tests passed)",
+    "HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'cd <repo> && env -u DATABASE_URL -u DIRECT_DATABASE_URL -u XP_LIVE_STRICT -u XP_LIVE_DB CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"(activity-xp-authority|games-authority|activity-log-authority|xp-flashcard-family|xp-authority|xp-ledger-key|xp-award-lock-order|xp-receiver-binding|xp-driver-error-shape|xp-no-transaction-guard)\"' (exit 0; 27 suites, 150 tests passed)",
+    "HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'cd <repo> && NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter @reading-advantage/domain check-types && NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types' (exit 0)",
+    "bash measure/tracks/reading_standard_base_20261126/checks/award-lock-order.sh (exit 0); python3 .../checks/xp-coverage.py (exit 0); bash .../checks/xp-client-contract.sh (exit 0); git diff --check 2dc16d47d..6671f2965 (exit 0)",
+    "rg -n 'register\\(userActivity,' packages/domain/src/tenant-registry.ts; rg -n unscoped packages/domain/src/db-contract.ts; rg -n 'totalAttempts: 0' packages/domain/src --glob '*.test.ts'"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-a-6671f29.json",
+    "measure/runs/reading_standard_base_20261126/review-a-6671f29.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "F3 passes live at xp-live-cross-route-replay.test.ts:199 and the paid path is outside the diff; the zero-then-paid route difference stays open (A-N11) with at most one paid award per key."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The F3 test fails on the 2dc16d47d code at line 199 and the Start-then-answer test now counts rows, but no test covers a zero-XP first completion through the domain route (A-N15)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 2dc16d47d..6671f2965 lists one product file with 2 hunks, the F3 Red test, the owned row-count fix, and two measure records."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim has a command result: the live rerun exits 0 on 17 tests, the domain rerun exits 0 on 191 tests, and both check-types exit 0."
+    }
+  ]
+}

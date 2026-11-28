@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: partial
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: dc2f41938
+tests_run: Jest 150 passed; isolated Postgres 122 passed and 1 failed; check-types passed
+files_changed: xp-live-cross-route-replay.test.ts and two uncommitted audit records
+plan_updates: none
+known_failures: F3 zero-XP cross-route retry returns duplicate:false instead of true
+handoff: F1 and F2 are fixed. All 15 activity lifecycle cases and the negative award probe pass. Route F3 to jr-green. Apply the round limit before remediation. Only the failing test is committed. The orchestrator owns the audit record commit.
+END_MEASURE_AGENT_RESULT

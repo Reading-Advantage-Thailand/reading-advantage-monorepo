@@ -1,0 +1,35 @@
+Phase acceptance log: reading_standard_base_20261126, Phase P3: Server-owned XP
+Audited HEAD: 9c415174ab73d66398dfdafebdb5dcf069bce233 (immutable; checked at entry, after the checks, after each gate, at exit)
+Phase base: 8711c047fc206bd66fdd117c0e5074185773e9b2 (P2 acceptance)
+Implementation HEAD of the reviews: 20b6a5f5d146fe3d9381c4534defecd68747350b. The diff 20b6a5f5d..9c415174a holds 5 paths, all under measure/.
+
+Task markers: the P3 section holds 17 [x] tasks and no [ ], [~], or [b] task. Each task SHA resolves to a commit with a matching subject.
+  P3.5 has the PM decision and the verification path but no SHA (N3).
+Reviews: review-a-20b6a5f5d.json and review-b-20b6a5f5d.json both pass at 20b6a5f5d with no blocking finding. Both role-gates print PASS.
+Checks at HEAD: award-lock-order 0 (lock_line=16 tx_line=103); xp-coverage 0 (13 expected, 15 mapped, 0 defects);
+  xp-client-contract 0 (controllers_checked=54 violations=0; client_reads_checked=0, carried F9); the self-tests exit 0; git diff --check 0.
+Live gate at HEAD (heavy-run, p1, own container on port 15461): xp-live-db.sh exits 0 with 14 suites and 99 tests passed;
+  xp_live_db_migrated=1 and xp_live_db_removed=1. The protected containers were not touched.
+xp-authority Jest at HEAD: 27 suites and 145 tests passed, 13 live suites skipped.
+Full gates at HEAD (heavy-run, p1, one at a time): test 197 suites and 1307 tests passed (13 skipped); check-types clean; lint 0 errors and 2242 warnings;
+  games-test 193 suites and 1868 tests passed. Wrapper exit 0 for each. Failure-name sets are empty, so new_names=0.
+Domain gate: phase-4-adversarial 61 passed (5D.4 alone 1 passed); games and games-live 51 passed; five-file run 157 passed.
+A5: every R3.12 claim in the plan reproduces at HEAD. The plan has no "PASS=N" or "FAIL=0" claim text.
+Anti-patterns A1 to A16: checked; see the result JSON evidence. No product defect found.
+
+Verdict: FAIL, on one process gate (F1). test-strategy.md marks adversarial testing "yes, required" for P3, UX/API review "yes", and browser review "limited".
+No adversarial, review-c, or ux-browser-review result exists for any P3 HEAD. spec.md Lane names only Review A and Review B as P3 gates, and no plan line records a waiver.
+Nonblocking: N1 stale plan.md:236 open-findings line; N2 carried submitRating farm path (live, outside the P3 diff); N3 to N11 record nits.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: fail
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none (gate-only role; audited HEAD 9c415174ab73d66398dfdafebdb5dcf069bce233)
+tests_run: xp-live-db.sh exit 0 (14 suites, 99 tests, container removed); xp-authority Jest exit 0 (27 suites, 145 tests, 13 skipped); full test exit 0 (197 suites, 1307 tests, 13 skipped); check-types exit 0; lint exit 0 (0 errors, 2242 warnings); games-test exit 0 (193 suites, 1868 tests); domain vitest exit 0 (phase-4-adversarial 61, games and games-live 51, five-file 157); award-lock-order, xp-coverage, xp-client-contract and their self-tests exit 0; drizzle-meta --self-test exit 0; git diff --check exit 0; P3.4 and P3.5 verification commands exit 0; review-a and review-b role-gates PASS
+files_changed: measure/runs/reading_standard_base_20261126/phase-acceptance-9c415174a.json, measure/runs/reading_standard_base_20261126/phase-acceptance-9c415174a.log
+plan_updates: none (gate-only role); F1 needs a plan.md waiver line or new audit results; N1, N3, N4, N7 name lines to reconcile at the next plan edit
+known_failures: F1 required adversarial testing (and Review C and the limited browser check) did not run for P3 and no waiver exists; carried tech-debt RB6-F1 (submitRating mints 10 XP per fake articleId, live path, outside the P3 diff) must be fixed before any production deploy; N1 plan.md:236 still says the four round 6 findings are open
+handoff: The implementation passes at 9c415174a and I found no product defect. Resolve F1 in one of two ways, then rerun phase acceptance on the new HEAD. Default: run measure-adversarial-testing on 9c415174a (its findings are round 3 or later, so they go to tech-debt unless they show a wrong output), and add one plan.md line under the P3 heading that waives Review C and the limited browser check, citing spec.md Lane and the PM. Alternative: the PM adds a waiver line for all three roles. In the same record commit, mark plan.md:236 resolved at 9d897c65f and name 9c415174a on the P3.5 line. A test-only adversarial commit is allowed; the reviews at 20b6a5f5d still apply if only test files or measure/runs/ change. Before any production deploy, fix RB6-F1 (validate the article, rate-limit, award through awardXpOnce). The owner removes the stranded container with docker rm -f reading-review-a-p3-511891c. Facts changed: none.
+END_MEASURE_AGENT_RESULT

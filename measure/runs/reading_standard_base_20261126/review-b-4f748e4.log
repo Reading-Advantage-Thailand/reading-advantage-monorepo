@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: superseded
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: xp-live-db.sh through heavy-run on the pattern xp-live-chapter-read-xp, port 15477: 1 failed, 2 passed (the failure is the Red test 'an article started earlier still earns XP when the student completes it', received duplicate true and xpEarned 0, expected duplicate false and xpEarned 10); isolated container removed; no other test run; no push; no protected database touched
+files_changed: measure/runs/reading_standard_base_20261126/review-b-4f748e4.json and .log only
+plan_updates: none
+known_failures: blocking F1 High: awardXpOnce (xp-authority.ts:251-255) now writes a zero-XP ledger row, and the activity-log route sends xpEarned 0 whenever the client sends completed false. That row blocks the later paid award on the same (user, type, row id) key. The Start button of the SA and LAQ question cards triggers it in the standard UI (question-header.tsx:53-61), so answerSAQuestion (3 XP) and getLAQuestionXP (5 XP) return a zero-XP duplicate. Live proof for article_read; SA and LAQ from code reading only. Nonblocking: F2 Low negative xpEarned is no longer rejected (no caller passes one); F3 Low zero-XP activity logs are not rate limited and now write a ledger row (bounded by content items); F4 Medium carried RB6-F1 submitRating (known tech-debt, outside this delta)
+handoff: Superseded at the user's request after adversarial testing found the same regression. HEAD was 4f748e4852f5e735b0ac70f85dc2d4f3ab2b0f49 at entry and 990ecba925bb9ee2a70a5ab566d3afa9f3d16b88 at exit; the only difference is the test file xp-live-chapter-read-xp.test.ts, so the audited product code is unchanged. Trust boundary result so far: the zero-XP path writes ledger rows only for the signed-in user's own keys, with a server-chosen amount of 0. It does not give a cross-user or cross-tenant effect, a forged amount, or an injection. It does deny a legitimate award for the same user (F1). Suggested fix for Green: keep the xpEarned <= 0 early return in awardXpOnce by default, and let only the game completion callers record a zero-XP key through an explicit option; keep a throw for xpEarned < 0; add a live test for the SA and LAQ Start-then-answer order. Review B needs a new run after the new Green fix. No product decision is required.
+END_MEASURE_AGENT_RESULT
+High: 1
+Critical: 0

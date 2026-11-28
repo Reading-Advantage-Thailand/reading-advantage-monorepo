@@ -1,0 +1,69 @@
+Green Jr record-only run for the P3 final pass
+Track: reading_standard_base_20261126
+Phase: Phase P3: Server-owned XP
+Phase base: 8711c047fc206bd66fdd117c0e5074185773e9b2
+Role base: 6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f
+Audited Green HEAD: 6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f
+
+Scope: record-only. No product code, test, check, registry, metadata, or audit artifact was edited.
+The uncommitted gate logs under measure/tracks/reading_standard_base_20261126/gates/ stay uncommitted and unchanged.
+
+Red integrity: committed Red change dc2f41938857ddc27dc5c7ea21368fbd170e99dc is inside phase_base_sha..HEAD.
+Recorded targeted Red output, not rerun in this record-only role:
+  bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh "xp-live-cross-route-replay"
+  Exit 1 before 8efaabbb5: 1 failed, 4 passed, 5 total at xp-live-cross-route-replay.test.ts:199.
+Recorded targeted Green output at 8efaabbb5:
+  The four-suite targeted command exited 0 with 13 tests passed.
+  The full live command exited 0 with 15 suites and 107 tests passed.
+
+Final pass evidence at the role base:
+  review-a-6671f29.json: pass, no blocking finding.
+  review-b-6671f29.json: pass, High 0, Critical 0.
+  adversarial-testing-6671f29.json: pass, F1/F2/F3 fixed, no blocking finding.
+  The adversarial full live run exited 0 with 16 suites and 123 tests passed, including temporary boundary probes.
+
+Plan record changes:
+  Add the P3 Review C and limited-browser waiver.
+  Append commit 9c415174a to P3.5.
+  Replace the stale round-6 open-findings line with the fixed status and SHAs.
+  Correct the R3.14 ledger claim to name the R3.15 row-count change.
+  Record A-N10, A-N11, A-N14, A-N15, A-N16, A-N17, B-N1, B-N2, B-N3, N1, and N2.
+  Leave measure/tech-debt.md unchanged because it is over its cap.
+
+Run records in scope (20 force-added; adversarial-testing-9c415174a.json and .log were already tracked):
+  measure/runs/reading_standard_base_20261126/review-a-4f748e4.json
+  measure/runs/reading_standard_base_20261126/review-a-4f748e4.log
+  measure/runs/reading_standard_base_20261126/review-b-4f748e4.json
+  measure/runs/reading_standard_base_20261126/review-b-4f748e4.log
+  measure/runs/reading_standard_base_20261126/review-a-2dc16d4.json
+  measure/runs/reading_standard_base_20261126/review-a-2dc16d4.log
+  measure/runs/reading_standard_base_20261126/review-b-2dc16d4.json
+  measure/runs/reading_standard_base_20261126/review-b-2dc16d4.log
+  measure/runs/reading_standard_base_20261126/review-a-6671f29.json
+  measure/runs/reading_standard_base_20261126/review-a-6671f29.log
+  measure/runs/reading_standard_base_20261126/review-b-6671f29.json
+  measure/runs/reading_standard_base_20261126/review-b-6671f29.log
+  measure/runs/reading_standard_base_20261126/adversarial-testing-9c415174a.json
+  measure/runs/reading_standard_base_20261126/adversarial-testing-9c415174a.log
+  measure/runs/reading_standard_base_20261126/adversarial-testing-4f748e4.json
+  measure/runs/reading_standard_base_20261126/adversarial-testing-4f748e4.log
+  measure/runs/reading_standard_base_20261126/adversarial-testing-2dc16d4.json
+  measure/runs/reading_standard_base_20261126/adversarial-testing-2dc16d4.log
+  measure/runs/reading_standard_base_20261126/adversarial-testing-6671f29.json
+  measure/runs/reading_standard_base_20261126/adversarial-testing-6671f29.log
+  measure/runs/reading_standard_base_20261126/phase-acceptance-9c415174a.json
+  measure/runs/reading_standard_base_20261126/phase-acceptance-9c415174a.log
+  measure/runs/reading_standard_base_20261126/jr-green-6671f29.log
+
+MEASURE_AGENT_RESULT
+status: pass
+tasks: no new [x] or [b] flips; P3.5 keeps [x] and now cites 9c415174a
+red_rerun: not rerun in this record-only role; recorded Red exit 1 with 1 failed of 5, then targeted Green exit 0 with 13 passed
+gates: final Review A pass; final Review B pass with High 0 and Critical 0; final adversarial pass; no gate rerun in this record-only role
+files: measure/tracks/reading_standard_base_20261126/plan.md; measure/runs/reading_standard_base_20261126/jr-green-6671f29.log; 20 new result files; 2 named result files already tracked
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: 6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f
+green_head: 6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f
+handoff: Review scope is the P3 plan record, this log, and the 22 named result files. The waiver follows the orchestrator decision and PM cap rule. The stale findings are fixed. The final non-blocking items stay tech-debt. The record commit SHA is returned after commit because a commit cannot contain its own SHA. Gate logs remain uncommitted.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
