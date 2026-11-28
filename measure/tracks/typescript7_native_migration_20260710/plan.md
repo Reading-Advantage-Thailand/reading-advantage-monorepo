@@ -272,7 +272,7 @@ PM 2026-11-23: parked until after the 30 Nov launch.
     isolation snapshots were equal.
   - Gate: `Ran 33 tests; OK` with the Green SHA 5604212.
   - Green log: `measure/runs/typescript7_native_migration_20260710/green-p3t-tr4-d2ad67d.log`.
-- [ ] Task: Fix the regression list found by the trial.
+- [~] Task: Fix the regression list found by the trial.
   - What: fix each new regression inside this track. The PM decides any trade-off; the track does
     not stop for a report.
   - Files: the paths named in the Phase 3 regression list.
@@ -478,6 +478,20 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - Hashing policy: no new hash field. `compiler-baseline.json` and the Phase 1 JSON files stay unchanged. The TR2, TR3, and TR4 records stay frozen.
 - The TR5 marker stays `[ ]`. The orchestrator sets `[~]` before the first Red round (A8).
 - This role changed no product code, no test, no manifest, and no lockfile.
+
+#### TR5 R1 Red evidence (Mid Red, 2026-11-28)
+
+- Role: Measure Mid Red. Model: muse-spark-1.3-contributor. Round R1 (group G1 `types-default`).
+- phase_base_sha: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (resolves; never recomputed). role_base_sha: `5b6dc9dbf` (resolves; the pre-role HEAD).
+- P3_TR5_BASE: `28742976da03bd8c677087996fe7bab828b3f2b1` (resolves; passes all three checks of test-strategy.md 5c.3). Note: the brief string ended in `8283b1` and did not resolve; the strategy-round commit ends in `828b3f2b1` and does resolve. The run uses the resolving commit, which the Red test validates. The brief TR4 string `56042129748562599c98459fb2e832d8a3a4` likewise did not resolve; the run uses `56042129748565599c98459bf579b2e432d8a3a4`.
+- New code in `measure/tests/test_typescript7_native_migration_phase3_trial.py`: six helpers (`diag_bucket`, `config_scope_violations`, `check_segments`, `patch_paths`, `apply_patch_to_base`, `js_api_members`), eight guard cases in `P3TrialHelperTests`, and the class `P3TrialFixG1Tests` with 18 tests. No earlier assertion changed.
+- Red command: `PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8cd7c2169d8030f6b3b1d397ecf8055354d46b1a" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG1Tests`.
+- Red result: exit non-zero, `Ran 48 tests`, `FAILED (failures=17)`, with no `errors=` part. Every failure cites the missing G1 evidence (`fixes.json` or `patches/G1.patch`). No test fails on an import or syntax error. Full log: `measure/runs/typescript7_native_migration_20260710/mid-red-5b6dc9d.log`.
+- Tests that fail at base: `test_entry_per_regression`, `test_patch_applies_to_base`, `test_fix_scope`, `test_semantic_scope`, `test_no_escapes`, `test_rerun_on_patched_tree`, `test_fix_results_recomputed`, `test_dual_green_recorded`, `test_commit_hygiene`, `test_gate_entries_valid`, `test_no_deploy_or_push_in_logs`, `test_install_command_form`, `test_types_entries_are_evidenced`, `test_residual_buckets_clean`, `test_second_segment_ran`, `test_undeclared_types_flagged`, `test_dependents_same_workspace`.
+- Test that passes at base (guard): `test_green_commits_after_tr5_base`. It validates the 5c.3 base capture; no listed commit touches TR5 evidence paths yet. All `P3TrialHelperTests` cases and all `P3TrialScopeTests` cases pass.
+- The TR1 to TR4 classes stay exit 0 with the phase base and the five Green commits above (`Ran 83 tests`, `OK`). The vinext module stays exit 0 (`Ran 29 tests`, `OK (skipped=21)`).
+- Orchestrator decisions in force (one line each): Q1 routes the `js-api-consumer` rows to TR7 and Phase 5 with decision text JA-1 of 5c.9 and no second compiler. Q2 makes no manifest edit for `@types/node` and records a Phase 5 follow-up. Q3 splits the architecture-enforcement row into a G1 and a G4 entry. Q4 fixes masked diagnostics in G2 or records late regressions. Q5 runs dual-green per `&&` segment and commits trials as `chore(trial): fix G<n> ...`. Q6 applies 5b.8 labels at GF and keeps TR4 frozen. Q7 records the `packages/ai` source edit as pm-decision and defers it to Phase 5.
+- TR5 stays `[~]`. Green R2 owns the G1 patch, the reruns, `fixes.json`, and review R3. No install, build, type check, or heavy job ran. No production code, manifest, or lockfile changed.
 
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 
