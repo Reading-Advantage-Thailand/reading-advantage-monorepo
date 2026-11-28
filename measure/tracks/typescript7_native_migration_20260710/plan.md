@@ -493,6 +493,17 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - Orchestrator decisions in force (one line each): Q1 routes the `js-api-consumer` rows to TR7 and Phase 5 with decision text JA-1 of 5c.9 and no second compiler. Q2 makes no manifest edit for `@types/node` and records a Phase 5 follow-up. Q3 splits the architecture-enforcement row into a G1 and a G4 entry. Q4 fixes masked diagnostics in G2 or records late regressions. Q5 runs dual-green per `&&` segment and commits trials as `chore(trial): fix G<n> ...`. Q6 applies 5b.8 labels at GF and keeps TR4 frozen. Q7 records the `packages/ai` source edit as pm-decision and defers it to Phase 5.
 - TR5 stays `[~]`. Green R2 owns the G1 patch, the reruns, `fixes.json`, and review R3. No install, build, type check, or heavy job ran. No production code, manifest, or lockfile changed.
 
+#### TR5 G1 Green evidence (Junior Green, blocked, 2026-11-28)
+
+- Role: Measure Junior Green. Model: HungerG Free. Round R2, group G1 `types-default`.
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. `P3_TR5_BASE`: `28742976da03bd8c677087996fe7bab828b3f2b1`. `role_base_sha`: `0ac71336939d40820ac2f552bbb6541893e9a244`.
+- Records commit: `cdbc2682070389c8b46ccdaeb7ff8aa921d8f162`. It finalizes `measure/runs/typescript7_native_migration_20260710/green-p3t-tr5-g1-0ac7133.log`. The initial log commit is `847acb8258df6f93f9c73b2fdce2f748dfaf26a7`.
+- Targeted Red rerun: exit 1, `Ran 48 tests`, `FAILED (failures=17)`, and no errors part.
+- Blocking defect: strategy section 5c.6 requires `packages/architecture-enforcement/tsconfig.json` in the G1 patch. The Red helper `_g1_expected_fix_paths` excludes it. `test_fix_scope` therefore rejects the required mixed-row fix.
+- The same Red class requires every G1 entry to add a `types` entry in the patch. No truthful patch can satisfy both assertions.
+- Trial commit: none. No tsconfig, manifest, lockfile, or production source changed. No heavy gate, install, build, or type check ran.
+- TR5 stays `[~]`. The next step is a Mid Red retry. Green did not edit the committed Red test.
+
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 
 - [ ] Task: Inventory the Node-only dependencies.
