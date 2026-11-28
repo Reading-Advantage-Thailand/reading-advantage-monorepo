@@ -50,9 +50,10 @@ phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
 tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
 role_base_sha: 79936f041a51b06b7317ecc9dfc7d330a33f0085
 status: blocked
-resulting_head: 79936f041a51b06b7317ecc9dfc7d330a33f0085
+resulting_head: reported in the final handoff
 trial_commit: none
-records_commit: 1ddf98b7ec89068142f4a31a3d6bea733d97b84d
+records_commit: 8bdc6208a0c3f3dc4105911648584ee069b142e6
+state_evidence_commit: 8dffb80e66405ec28d2508f6f5c3bcf86b032db9
 plan_commit: see the TR5 G1 Green evidence block in plan.md
 targeted_red_result: exit 1; Ran 49 tests; FAILED (failures=17); no errors part
 new_files: measure/runs/typescript7_native_migration_20260710/green-p3t-tr5-g1-0ac7133.log
