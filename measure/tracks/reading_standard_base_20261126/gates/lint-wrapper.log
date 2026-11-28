@@ -1,2 +1,2 @@
-2026-11-27T11:15:59 heavy-run[2549925]: vitest workers: 1: pnpm --filter reading-advantage lint
-2026-11-27T11:16:10 heavy-run[2549925]: job ended exit 0 after 11 s, job: pnpm --filter reading-advantage lint, caller: ses_de51361f2ffeE0qgdymaIGJBla
+2026-11-29T05:02:24 heavy-run[2051383]: vitest workers: 1: cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && pnpm --filter reading-advantage lint
+2026-11-29T05:02:42 heavy-run[2051383]: job ended exit 0 after 18 s, job: cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && pnpm --filter reading-advantage lint, caller: ses_ddbe072c1ffe0wKyR3AsgYbuO6
