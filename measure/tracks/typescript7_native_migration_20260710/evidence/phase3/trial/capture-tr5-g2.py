@@ -201,6 +201,7 @@ def main() -> int:
     parser.add_argument("--trial-commit", required=True)
     parser.add_argument("--attempt", type=int, default=1)
     parser.add_argument("--round", default="")
+    parser.add_argument("--probe", action="store_true")
     args = parser.parse_args()
     if os.environ.get("HEAVY_RUN_ACTIVE") != "1" or os.environ.get("HEAVY_PRIORITY") != "p2":
         raise ValueError("capture-tr5-g2.py must run inside heavy-run at p2")
@@ -212,6 +213,24 @@ def main() -> int:
     head = git("rev-parse", "HEAD").strip()
     if head != args.trial_commit:
         raise ValueError(f"trial HEAD {head} differs from {args.trial_commit}")
+    # A gate run must use the committed tree. Tracked edits to the six G2
+    # tsconfigs make a run a probe, not gate evidence (orchestrator rule).
+    paths = [
+        "apps/accounts/tsconfig.json",
+        "apps/activity-vinext-fixture/tsconfig.json",
+        "apps/marketing/tsconfig.json",
+        "apps/workbooks/tsconfig.json",
+        "packages/sales-knowledge/tsconfig.json",
+        "services/worker/tsconfig.json",
+    ]
+    dirty = [
+        line
+        for line in git("status", "--porcelain", "--", *paths).splitlines()
+        if line.strip()
+    ]
+    if dirty and not args.probe:
+        raise ValueError(f"trial fix paths are dirty; gate refused: {dirty}")
+    dirty_mark = 1 if dirty else 0
     compiler = "7.0.2" if args.side == "B" else "5.9.3"
     tsc = TRIAL_TSC if args.side == "B" else CONTROL_TSC
     version = subprocess.check_output([str(tsc), "--version"], text=True).strip()
@@ -219,10 +238,16 @@ def main() -> int:
         raise ValueError(f"compiler version {version!r} differs from Version {compiler}")
     prefix = args.group.upper()
     round_part = f"{args.round}-" if args.round else ""
-    gate = f"TR5-{prefix}-{args.side}-{round_part}{slug(args.workspace)}"
-    log_path = RAW_DIR / f"{gate}-attempt{args.attempt}.log"
+    if args.probe:
+        gate = f"TR5-{prefix}-probe-{slug(args.workspace)}"
+        suffix = f"-probe{args.attempt}"
+    else:
+        gate = f"TR5-{prefix}-{args.side}-{round_part}{slug(args.workspace)}"
+        suffix = f"-attempt{args.attempt}"
+    log_path = RAW_DIR / f"{gate}{suffix}.log"
     time_path = log_path.with_suffix(".time")
     row_path = log_path.with_suffix(".row.json")
+    assert log_path.name.endswith(".log")
     commit_paths = [line for line in git("show", "--name-only", "--format=", args.trial_commit).splitlines() if line]
     start_epoch = int(time.time())
     load_start = load1()
@@ -261,6 +286,8 @@ def main() -> int:
         f"TSC_VERSION={version}",
         f"TYPESCRIPT_PACKAGE={compiler}",
         f"DRIVER={DRIVER}",
+        f"DIRTY={dirty_mark}",
+        f"PROBE={int(args.probe)}",
         f"HEAVY_RUN_ACTIVE={os.environ.get('HEAVY_RUN_ACTIVE')}",
         f"HEAVY_PRIORITY={os.environ.get('HEAVY_PRIORITY')}",
         f"LOAD1_START={load_start:.2f}",
