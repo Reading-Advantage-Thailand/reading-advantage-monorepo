@@ -1,0 +1,101 @@
+Mid Red remediation log: TR5 G1 remediation round 1 (reviews of records HEAD 724e2881e).
+Role: Measure Mid Red. Model: muse-spark-1.3-contributor.
+Track: typescript7_native_migration_20260710. Phase 3 task TR5 stays [~].
+Date: 2026-11-29. Worktree branch: ts7/phase3. Pre-role HEAD: 724e2881ed68af78340ea55d9b7b708dee9d531b.
+Read: measure/runs/typescript7_native_migration_20260710/review-a-724e288.json (FAIL, one blocking finding)
+and review-b-724e288.json (pass with Major F3). Current HEAD equals the reviewed HEAD.
+
+Bases (unchanged): phase_base_sha 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e,
+P3_TR5_BASE 28742976da03bd8c677087996fe7bab828b3f2b1 (both resolve).
+No test derives P3_TR5_BASE from the last-touch commit of test-strategy.md:
+`_tr5_base_sha` reads the value only from the `P3_TR5_BASE` environment
+variable and checks ancestry plus file content at that commit (search of the
+test module finds no `git log -1 --format` derivation).
+
+SHA correction: the TR4 Green SHA used since R1
+(`56042129748565599c98459fb2e832d8a3a4`) no longer resolves in this checkout
+(the object is gone; `git rev-parse 5604212` now gives the in-history commit
+`56042129748565599c98459bf579b2e432d8a3a4`, "feat(measure): p3 tr4 control
+evidence"). All Red runs below use the resolving SHA. Green rounds must use
+it too; earlier Green logs that cite the stale string need the same swap.
+
+Changes (test module):
+- A-F1: new `check_rerun_log_content` helper. It parses one rerun log and
+  its row: `TRIAL_HEAD=` equals the trial commit, `TSC_VERSION=` names the
+  compiler, `SCRIPT_EXIT=` (or `WS_EXIT=`) reads 0 and equals the row exit,
+  recomputed diagnostics equal the row and are empty, and each `SEG_EXIT=`
+  line equals its segment exit with every segment exit 0 (segment-less rows
+  compare each `SEG_EXIT=` line with the row exit). New G1 test
+  `test_rerun_logs_content_recomputed` applies it to every G1 `rerun_b`
+  (7.0.2) and every dual-green `rerun_a` (5.9.3) row. Synthetic guard
+  `test_rerun_log_content_checker_rejects_mutated_a_log` feeds the exact
+  Review A mutation (in-memory packages/db A log with the base commit,
+  `SCRIPT_EXIT=1`, and a `TS2591` node line): the checker rejects it, and an
+  honest-shaped log passes.
+- A-F2: `diag_bucket` matches `TS2339` on `ImportMeta` for `dirname` or
+  `filename` regardless of word order (the real message names the prop first).
+  Synthetic guard with the real `Property 'dirname' does not exist on type
+  'ImportMeta'.` line plus the `filename` form; the `typescript/lib/version`
+  member still maps to `js-api`.
+- A-F3: new `_g1_types_violation` (called from the G1 branch and after the
+  leaf loop, so the no-leaf `types: []` case is covered). An empty list, a
+  removed list, a non-list, an off-list entry, and the removal of an existing
+  entry all violate; a pure narrow addition passes. `test_semantic_scope`
+  delegates to it, so a `[]` or narrowed tsconfig fails that test.
+  Synthetic guard `test_config_scope_g1_rejects_empty_and_narrowed_types`
+  covers `[]`, narrowing, full removal, and the valid add.
+- B-F3: `_g1_expected_fix_paths` adds `packages/db/tsconfig.build.json`,
+  verified at the trial base with no `extends` key (the test fails if that
+  premise changes). New G1 test `test_db_build_config_reran`: the db G1
+  entry must list the build config in `fix_paths` and must hold
+  `build_rerun_b`/`build_rerun_a` rows whose command names the build config
+  and whose log and `.time` files recompute clean on 7.0.2 and 5.9.3.
+- A-F6: removed the stale mixed-row sentence (5c.2), the G1 table plus-clause
+  (5c.2), and the residual mixed-row clause (5c.6 table), each marked amended;
+  removed the dead mixed-row branch in `test_residual_buckets_clean` and its
+  docstring clause. The `G1_MIXED_WORKSPACE` constant stays for the live
+  no-G1-entry and path-exclusion checks.
+
+Changes (test-strategy.md): 5c.6 one-line db build-config amendment; A-F6
+three-spot stale-text removal with amendment marks; existing Q3-reversal line
+kept. No other section touched.
+
+Changes (plan.md): one db amendment line; one late-findings line for A-F4,
+A-F5, A-F7, B-F1, B-F2, B-F4 as tech-debt with no TR5 fix.
+
+Dirty-tree check: only the four listed files changed. No production source,
+manifest, lockfile, or Green record changed. No install or heavy job ran.
+
+RED_TEST_COMMAND (expanded, as run, with the resolving TR4 SHA):
+PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8cd7c2169d8030f6b3b1d397ecf8055354d46b1a" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG1Tests
+
+Red result: exit non-zero. Ran 54 tests. FAILED (failures=1). No errors part.
+The single failure is `test_db_build_config_reran`: the honest db entry has
+no `tsconfig.build.json` in `fix_paths` and no build rerun rows, which is the
+new B-F3 requirement Green has not recorded yet. Every other G1 test passes
+on the honest evidence, including the new `test_rerun_logs_content_recomputed`
+(all 13 B rows and all 13 A rows recompute clean) — no honest evidence fails
+a new content check, so nothing further to report.
+
+Earlier gates stay exit 0 with the same environment:
+- TR1 to TR4 plus G1 classes: Ran 107 tests, FAILED (failures=1: the db test above).
+- TR1 to TR4 classes alone: Ran 84 tests, OK.
+- Vinext module: Ran 29 tests, OK (skipped=21).
+- No G4 test class exists yet, so no G4 gate to hold.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 Fix the regression list found by the trial
+round: TR5 G1 remediation round 1 (reviews of 724e2881e)
+baseline_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: 724e2881ed68af78340ea55d9b7b708dee9d531b
+resulting_head: this remediation evidence commit (first line of git log on ts7/phase3)
+changed_files: test module, plan.md, test-strategy.md, and this log only
+red_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="<five TR1-TR4 Green SHAs, TR4 56042129748565599c98459bf579b2e432d8a3a4>" python3 -m unittest -v <Helper Scope FixG1 classes>
+red_result: exit non-zero, Ran 54 tests, FAILED (failures=1: test_db_build_config_reran), no errors part
+earlier_classes: TR1-TR4 exit 0 (84 tests); full module with G1: 107 tests, 1 failure (the db test); vinext exit 0 (29 tests, 21 skipped); no G4 class exists yet
+remaining_failures: test_db_build_config_reran (missing db build-config entry and rerun records); A-F4, A-F5, A-F7, B-F1, B-F2, B-F4 recorded in plan as tech-debt late findings, no fix
+handoff: Green records the db build-config fix, its B/A reruns, and the fixes.json entry; rerun the G1 Red command for green
+END_MEASURE_AGENT_RESULT

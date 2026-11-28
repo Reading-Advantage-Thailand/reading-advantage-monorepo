@@ -1696,11 +1696,11 @@ Red and Green recompute each fact. A recomputed value wins over this table (A5).
 ### 5c.2 Groups and round order
 
 The order follows the number of rows that can turn green, then the dependency. A group has one cause class.
-A mixed row splits into one entry for each cause class (Q23).
+Amended 2026-11-28 (Q3 reversed): no row splits across groups; the whole architecture-enforcement type row stays in G4.
 
 | Group | Cause class | Rows | Can turn green | Reason for the order |
 | --- | --- | --- | --- | --- |
-| G1 | `types-default` | 13 type rows, plus the `types-default` part of the `packages/architecture-enforcement` type row | 13 | The largest group. Configuration only. |
+| G1 | `types-default` | 13 type rows | 13 | The largest group. Configuration only (amended 2026-11-28, Q3 reversed). |
 | G2 | `baseurl-removed` | 6 type rows | 6 | Configuration only. It unmasks hidden checks. G3 needs it. |
 | G3 | `diagnostic-change` | 3 test rows | 3 | Two rows are knock-ons of G1 and G2. G3 runs after both. |
 | G4 | `js-api-consumer` | 6 type rows and 12 test rows | 0 | No code fix exists. The PM decides (5c.9). |
@@ -1864,6 +1864,8 @@ list from the rows. The `tsconfig.build.json` files extend `tsconfig.json` in th
 
 Amended 2026-11-28 by orchestrator decision (Q3 reversed): the whole `packages/architecture-enforcement` type row moves to G4 as one `js-api-consumer` decision row; G1 has no entry and no fix for it.
 
+Amended 2026-11-28: `packages/db/tsconfig.build.json` has no `extends` and is in G1.
+
 **Expected entries (inference from the B logs; the log wins).** `vitest/globals` alone for `apps/sales-advantage`
 and `apps/science-advantage`. `node` for the other 12 workspaces. `packages/codecamp-knowledge` may need
 `vitest/globals` in `tsconfig.test.json` after the second call runs.
@@ -1873,7 +1875,7 @@ Red evidence (`P3TrialFixG1Tests`, red at base: no `fixes.json`). The common tes
 | Test | What it proves | Falsification |
 | --- | --- | --- |
 | `test_types_entries_are_evidenced` | Each added `types` entry is `node` or `vitest/globals`. It cites a pre-fix B log line. `diag_bucket` maps that line to the entry. | Add `node` to `apps/sales-advantage`, or add `*`: fail. |
-| `test_residual_buckets_clean` | The after-fix diagnostics of each G1 workspace hold no `node` or `vitest-globals` bucket line. For the mixed row, the residual holds only `js-api` and `follow-on` lines, and each was in the before set. | Leave one `TS2591` line: fail. |
+| `test_residual_buckets_clean` | The after-fix diagnostics of each G1 workspace hold no `node` or `vitest-globals` bucket line. | Leave one `TS2591` line: fail (amended 2026-11-28, Q3 reversed). |
 | `test_second_segment_ran` | For `packages/codecamp-knowledge`, `rerun_b.segments` has two entries and both have an exit status in the log (`SEGMENT=`, `SEG_EXIT=`). | Drop the second segment: fail (A4). |
 | `test_undeclared_types_flagged` | The four workspaces without `@types/node` at base carry `follow_up` text. The test recomputes the set from the base manifests. No `package.json` or lockfile is in the patch. | Edit a manifest: fail. Omit the flag: fail. |
 | `test_dependents_same_workspace` | Each tsconfig that extends a patched file lives in the same workspace. The test recomputes this with `git grep` at base. | Add a cross-workspace extends case to the synthetic data: fail. |

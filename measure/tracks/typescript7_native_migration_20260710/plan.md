@@ -508,6 +508,8 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - Phase 5 follow-up: `packages/advantage-play-kit-3d`, `packages/game-cartridges`, `packages/game-contracts`, and `packages/types` must declare `@types/node`.
 - Post-commit Green command: exit 0, `Ran 102 tests`, and `OK`. The vinext module: exit 0, `Ran 29 tests`, and `OK (skipped=21)`.
 - Q3 reversed 2026-11-28: the whole `packages/architecture-enforcement` row stays in G4. Its tsconfig did not change.
+- Amended 2026-11-28: `packages/db/tsconfig.build.json` has no `extends` and joins the G1 fix (Review B finding F3).
+- Late findings (tech-debt, no fix in TR5): A-F4 light gate logs without producing commands; A-F5 stale `tsconfig.tsbuildinfo` replays old diagnostics under incremental builds; A-F7 `capture-tr5.py` hard-codes G1 gate ids; B-F1 `node` types visible to client-facing production sources; B-F2 `Buffer` use in `packages/types/src/contracts/sales.ts`; B-F4 unlogged `tsbuildinfo` delete before attempt 3.
 - No install, manifest edit, lockfile edit, push, or deploy ran. Earlier blocked attempts remain in history.
 - TR5 stays `[~]`. G1 is ready for review R3. G2 remains next.
 

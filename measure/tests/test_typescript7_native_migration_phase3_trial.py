@@ -447,8 +447,8 @@ def diag_bucket(code: str, message: str) -> str:
         return "node"
     if code == "TS2503" and "NodeJS" in message:
         return "node"
-    if code == "TS2339" and re.search(
-        r"ImportMeta.*\b(dirname|filename)\b", message
+    if code == "TS2339" and "ImportMeta" in message and re.search(
+        r"\b(dirname|filename)\b", message
     ):
         return "node"
     if code == "TS2304" and re.search(
@@ -503,11 +503,13 @@ def config_scope_violations(before: Any, after: Any, group: str) -> list[str]:
 
     Returns:
         Changed dotted paths outside the group scope. G1 allows only
-        a non-empty closed-set `compilerOptions.types` list without `*`.
-        G2 allows only the `baseUrl` removal, `paths` value changes, and
-        closed-set `types` additions for masked rows. G3 allows only
-        `baseUrl` and `paths` changes. Every group forbids `include`, `exclude`,
-        `files`, `references`, `extends`, escape keys, and any other
+        a non-empty closed-set `compilerOptions.types` list without `*`,
+        only by adding entries: an empty list, a removed list, and the
+        removal of an existing entry are violations. G2 allows only the
+        `baseUrl` removal, `paths` value changes, and closed-set `types`
+        additions for masked rows. G3 allows only `baseUrl` and `paths`
+        changes. Every group forbids `include`, `exclude`, `files`,
+        `references`, `extends`, escape keys, and any other
         `compilerOptions` key.
     """
     if group not in ("G1", "G2", "G3"):
@@ -550,17 +552,9 @@ def config_scope_violations(before: Any, after: Any, group: str) -> list[str]:
             if key != "types":
                 violations.append(path)
                 continue
-            types_after = after.get("compilerOptions", {}).get("types")
-            if not isinstance(types_after, list) or not types_after:
-                violations.append(path)
-            elif any(
-                not isinstance(entry, str)
-                or entry.strip() != entry
-                or "*" in entry
-                or entry not in TR5_NODE_TYPES_ENTRIES
-                for entry in types_after
-            ):
-                violations.append(path)
+            flag = _g1_types_violation(before, after)
+            if flag is not None and flag not in violations:
+                violations.append(flag)
         elif group == "G2":
             if key == "baseUrl":
                 continue
@@ -579,7 +573,52 @@ def config_scope_violations(before: Any, after: Any, group: str) -> list[str]:
             if key in ("baseUrl", "paths"):
                 continue
             violations.append(path)
-    return violations
+    if group == "G1":
+        flag = _g1_types_violation(before, after)
+        if flag is not None and flag not in violations:
+            violations.append(flag)
+    return sorted(violations)
+
+
+def _g1_types_violation(before: Any, after: Any) -> str | None:
+    """Decide whether a G1 `types` change adds a valid narrow list.
+
+    Args:
+        before: The parsed tsconfig at the trial base.
+        after: The parsed tsconfig after the group patch.
+
+    Returns:
+        The violated path, or None when the change only adds a non-empty
+        closed-set `types` list. An empty list, a removed list, a non-list,
+        an off-list entry, and the removal of an existing entry all violate.
+    """
+    before_opts = before.get("compilerOptions", {})
+    after_opts = after.get("compilerOptions", {})
+    if before_opts == after_opts:
+        return None
+    if not isinstance(before_opts, dict) or not isinstance(after_opts, dict):
+        return "compilerOptions.types"
+    before_types = before_opts.get("types", TR5_BASE_MISSING_ATTRS)
+    after_types = after_opts.get("types", TR5_BASE_MISSING_ATTRS)
+    if before_types == after_types:
+        return None
+    if (
+        not isinstance(after_types, list)
+        or not after_types
+        or any(
+            not isinstance(entry, str)
+            or entry.strip() != entry
+            or "*" in entry
+            or entry not in TR5_NODE_TYPES_ENTRIES
+            for entry in after_types
+        )
+    ):
+        return "compilerOptions.types"
+    if isinstance(before_types, list) and any(
+        entry not in after_types for entry in before_types
+    ):
+        return "compilerOptions.types"
+    return None
 
 
 def check_segments(script: str) -> list[list[str]]:
@@ -1278,6 +1317,86 @@ class P3TrialHelperTests(unittest.TestCase):
             and row.get("cause_class") == "js-api-consumer"
         ]
         self.assertEqual(len(whole), 1)
+
+    def test_diag_bucket_maps_importmeta_dirname_to_node(self) -> None:
+        """Real `ImportMeta` node-prop lines map to the node bucket."""
+        self.assertEqual(
+            diag_bucket(
+                "TS2339",
+                "Property 'dirname' does not exist on type 'ImportMeta'.",
+            ),
+            "node",
+        )
+        self.assertEqual(
+            diag_bucket(
+                "TS2339",
+                "Property 'filename' does not exist on type 'ImportMeta'.",
+            ),
+            "node",
+        )
+        self.assertEqual(
+            diag_bucket(
+                "TS2339",
+                "Property 'version' does not exist on type 'typeof import(\"typescript/lib/version\")'.",
+            ),
+            "js-api",
+        )
+
+    def test_config_scope_g1_rejects_empty_and_narrowed_types(self) -> None:
+        """An empty list, a removed list, and a narrowed list all violate."""
+        self.assertNotEqual(
+            config_scope_violations(
+                {"compilerOptions": {}}, {"compilerOptions": {"types": []}}, "G1"
+            ),
+            [],
+        )
+        self.assertNotEqual(
+            config_scope_violations(
+                {"compilerOptions": {"types": ["node", "react", "jest"]}},
+                {"compilerOptions": {"types": ["node"]}},
+                "G1",
+            ),
+            [],
+        )
+        self.assertNotEqual(
+            config_scope_violations(
+                {"compilerOptions": {"types": ["node"]}}, {"compilerOptions": {}}, "G1"
+            ),
+            [],
+        )
+        self.assertEqual(
+            config_scope_violations(
+                {"compilerOptions": {}}, {"compilerOptions": {"types": ["node"]}}, "G1"
+            ),
+            [],
+        )
+
+    def test_rerun_log_content_checker_rejects_mutated_a_log(self) -> None:
+        """A failing A log from the wrong commit fails the content check."""
+        trial_commit = "62b3654b18503cc47c0544647e340fed38dc1869"
+        row: dict[str, Any] = {
+            "exit_status": 0,
+            "diagnostic_count": 0,
+            "diagnostics": [],
+        }
+        mutated = (
+            "TRIAL_HEAD=b345d890fe8dea7309685202824639cc4c8623c8\n"
+            "TSC_VERSION=Version 5.9.3\n"
+            "SCRIPT_EXIT=1\n"
+            "DIAGNOSTICS=1\n"
+            "packages/db/src/accounting/doctor.ts(3,15): error TS2591: "
+            "Cannot find name 'process'.\n"
+        )
+        self.assertTrue(check_rerun_log_content(mutated, row, trial_commit, "5.9.3"))
+        honest = (
+            "TRIAL_HEAD=62b3654b18503cc47c0544647e340fed38dc1869\n"
+            "TSC_VERSION=Version 5.9.3\n"
+            "SCRIPT_EXIT=0\n"
+            "DIAGNOSTICS=0\n"
+        )
+        self.assertEqual(
+            check_rerun_log_content(honest, row, trial_commit, "5.9.3"), []
+        )
 
 
 class P3TrialScopeTests(unittest.TestCase):
@@ -4071,8 +4190,12 @@ def _g1_expected_fix_paths(test: unittest.TestCase) -> list[str]:
 
     Returns:
         The sorted tsconfig paths the G1 patch may touch: one per
-        types-default row. The mixed architecture row stays whole in G4
-        (Q3 reversed 2026-11-28) and contributes no G1 path.
+        types-default row, plus the segment config when a second `tsc`
+        call needs it, plus `packages/db/tsconfig.build.json`, which has
+        no `extends` and is not reached through `packages/db/tsconfig.json`
+        (amended 2026-11-28, Review B finding F3). The mixed architecture
+        row stays whole in G4 (Q3 reversed 2026-11-28) and contributes no
+        G1 path.
     """
     base_sha = _trial_base_from_typecheck(test)
     record = _load_typecheck_record(test, TYPECHECK_EVIDENCE_REL)
@@ -4101,6 +4224,24 @@ def _g1_expected_fix_paths(test: unittest.TestCase) -> list[str]:
                 expected.add(extra)
     if not expected:
         test.fail("G1 expected fix path set is empty")
+    db_build = "packages/db/tsconfig.build.json"
+    code, out = _run_git(["cat-file", "-t", f"{base_sha}:{db_build}"])
+    if code != 0:
+        test.fail(f"G1 build config {db_build} misses the base")
+        return []
+    code, out = _run_git(["show", f"{base_sha}:{db_build}"])
+    if code != 0:
+        test.fail(f"G1 build config {db_build} is unreadable at base")
+        return []
+    try:
+        build_config = json.loads(out)
+    except json.JSONDecodeError:
+        test.fail(f"G1 build config {db_build} does not parse at base")
+        return []
+    if "extends" in build_config:
+        test.fail(f"G1 build config {db_build} gained extends; the F3 premise changed")
+        return []
+    expected.add(db_build)
     return sorted(expected)
 
 
@@ -4144,6 +4285,73 @@ def _g1_read_gate_log(    test: unittest.TestCase, gates: list[dict[str, Any]], 
         return {}, ""
     assert text is not None
     return match[0], text
+
+
+def check_rerun_log_content(
+    log_text: str, row: dict[str, Any], trial_commit: str, compiler: str
+) -> list[str]:
+    """List disagreements between a rerun log and its record row.
+
+    Args:
+        log_text: The rerun log text.
+        row: The fixes record rerun row (`rerun_b`, `rerun_a`,
+            `build_rerun_b`, or `build_rerun_a`).
+        trial_commit: The G1 trial commit the rerun must show.
+        compiler: The compiler label the rerun must show (`7.0.2` or `5.9.3`).
+
+    Returns:
+        One message per violated content rule: the `TRIAL_HEAD=` line must
+        equal the trial commit; `TSC_VERSION=` must name the compiler;
+        `SCRIPT_EXIT=` (or `WS_EXIT=`) must read 0 and equal the row exit;
+        the recomputed diagnostics must equal the row and be empty; each
+        `SEG_EXIT=` line must equal its segment exit, and every segment
+        exit must be 0 (segment-less rows compare each `SEG_EXIT=` line
+        with the row exit).
+    """
+    problems: list[str] = []
+    if _labeled_line_value(log_text, "TRIAL_HEAD=") != trial_commit:
+        problems.append("rerun log TRIAL_HEAD differs from the trial commit")
+    if _labeled_line_value(log_text, "TSC_VERSION=") != f"Version {compiler}":
+        problems.append(f"rerun log names no {compiler} label")
+    exit_label = _labeled_line_value(log_text, "SCRIPT_EXIT=")
+    if exit_label is None:
+        exit_label = _labeled_line_value(log_text, "WS_EXIT=")
+    try:
+        exit_seen = int(exit_label) if exit_label is not None else None
+    except ValueError:
+        exit_seen = None
+    if exit_seen != 0 or exit_seen != row.get("exit_status"):
+        problems.append("rerun log exit differs from the clean row exit")
+    triples = [list(t) for t in {tuple(t) for t in parse_diagnostics(log_text)}]
+    if sorted(map(tuple, triples)) != sorted(
+        map(tuple, row.get("diagnostics", []))
+    ):
+        problems.append("rerun log diagnostics differ from the row")
+    if row.get("diagnostic_count") != len(triples):
+        problems.append("rerun row count differs from the recount")
+    if triples:
+        problems.append("rerun log keeps diagnostic lines")
+    segments = row.get("segments", [])
+    if not isinstance(segments, list):
+        problems.append("rerun row segments is not a list")
+        return problems
+    seg_exits: list[int] = []
+    for line in log_text.splitlines():
+        match = re.match(r"^SEG_EXIT=(\d+)\s*$", line)
+        if match is not None:
+            seg_exits.append(int(match.group(1)))
+    seg_starts = len(re.findall(r"^SEGMENT=", log_text, re.M))
+    if segments:
+        if seg_starts != len(segments):
+            problems.append("rerun log SEGMENT= count differs from the segments")
+        want = [s.get("exit_status") for s in segments]
+        if seg_exits != want:
+            problems.append("rerun log SEG_EXIT= lines differ from the segments")
+        if any(not isinstance(s, dict) or s.get("exit_status") != 0 for s in segments):
+            problems.append("rerun row holds a segment with a non-zero exit")
+    elif seg_exits and any(e != row.get("exit_status") for e in seg_exits):
+        problems.append("rerun log SEG_EXIT= lines differ from the row exit")
+    return problems
 
 
 class P3TrialFixG1Tests(unittest.TestCase):
@@ -4433,6 +4641,119 @@ class P3TrialFixG1Tests(unittest.TestCase):
                         return
         if not found:
             self.fail("TR5 fixes.json holds no G1 entry with a rerun row")
+
+    def test_rerun_logs_content_recomputed(self) -> None:
+        """Each rerun log shows the trial commit, a clean exit, and no diagnostics."""
+        record = _load_fixes(self)
+        groups = _as_list(self, record.get("groups"), "fixes.json groups")
+        group = [g for g in groups if isinstance(g, dict) and g.get("id") == "G1"]
+        if len(group) != 1:
+            self.fail("TR5 fixes.json holds no single G1 group")
+            return
+        trial_commit = group[0].get("trial_commit")
+        if not isinstance(trial_commit, str) or not trial_commit:
+            self.fail("TR5 G1 group names no trial commit")
+            return
+        entries = _as_list(self, record.get("entries"), "fixes.json entries")
+        found = False
+        for entry in entries:
+            if not isinstance(entry, dict) or entry.get("group") != "G1":
+                continue
+            workspace = str(entry.get("workspace", "?"))
+            found = True
+            pairs = [("rerun_b", "7.0.2")]
+            if entry.get("dual_green") is True:
+                pairs.append(("rerun_a", "5.9.3"))
+            for side, compiler in pairs:
+                rerun = entry.get(side)
+                if not isinstance(rerun, dict):
+                    self.fail(f"TR5 G1 entry for {workspace} holds no {side} row")
+                    return
+                log_rel = rerun.get("log")
+                if not isinstance(log_rel, str) or not log_rel:
+                    self.fail(f"TR5 G1 entry for {workspace} names no {side} log")
+                    return
+                log_text = _read_text(REPO_ROOT / log_rel)
+                if log_text is None:
+                    self.fail(f"TR5 G1 {side} log for {workspace} is missing")
+                    return
+                problems = check_rerun_log_content(
+                    log_text, rerun, trial_commit, compiler
+                )
+                if problems:
+                    self.fail(f"TR5 G1 {side} log for {workspace}: {problems[0]}")
+                    return
+        if not found:
+            self.fail("TR5 fixes.json holds no G1 entry with a rerun row")
+
+    def test_db_build_config_reran(self) -> None:
+        """The db build config has a fix entry and clean reruns on both compilers."""
+        record = _load_fixes(self)
+        groups = _as_list(self, record.get("groups"), "fixes.json groups")
+        group = [g for g in groups if isinstance(g, dict) and g.get("id") == "G1"]
+        if len(group) != 1:
+            self.fail("TR5 fixes.json holds no single G1 group")
+            return
+        trial_commit = group[0].get("trial_commit")
+        if not isinstance(trial_commit, str) or not trial_commit:
+            self.fail("TR5 G1 group names no trial commit")
+            return
+        if "packages/db/tsconfig.build.json" not in _g1_expected_fix_paths(self):
+            self.fail("TR5 G1 expected paths miss packages/db/tsconfig.build.json")
+            return
+        entries = _as_list(self, record.get("entries"), "fixes.json entries")
+        match = [
+            e
+            for e in entries
+            if isinstance(e, dict)
+            and e.get("group") == "G1"
+            and e.get("workspace") == "packages/db"
+        ]
+        if len(match) != 1:
+            self.fail("TR5 fixes.json holds no single G1 db entry")
+            return
+        entry = match[0]
+        fix_paths = entry.get("fix_paths")
+        if not isinstance(fix_paths, list) or "packages/db/tsconfig.build.json" not in fix_paths:
+            self.fail("TR5 G1 db entry fix_paths miss tsconfig.build.json")
+            return
+        assert isinstance(entry, dict)
+        for side, compiler in (("build_rerun_b", "7.0.2"), ("build_rerun_a", "5.9.3")):
+            rerun = entry.get(side)
+            if not isinstance(rerun, dict):
+                self.fail(f"TR5 G1 db entry holds no {side} row")
+                return
+            command = rerun.get("command")
+            if not isinstance(command, str) or "tsconfig.build.json" not in command:
+                self.fail(f"TR5 G1 db {side} command names no build config")
+                return
+            log_rel = rerun.get("log")
+            time_rel = rerun.get("time_file")
+            if not isinstance(log_rel, str) or not isinstance(time_rel, str):
+                self.fail(f"TR5 G1 db {side} names no log or time file")
+                return
+            log_text = _read_text(REPO_ROOT / log_rel)
+            time_text = _read_text(REPO_ROOT / time_rel)
+            if log_text is None or time_text is None:
+                self.fail(f"TR5 G1 db {side} files are missing")
+                return
+            problems = check_rerun_log_content(
+                log_text, rerun, trial_commit, compiler
+            )
+            if problems:
+                self.fail(f"TR5 G1 db {side} log: {problems[0]}")
+                return
+            try:
+                timed = parse_time_v(time_text)
+            except ValueError:
+                self.fail(f"TR5 G1 db {side} time file misses a labeled line")
+                return
+            if rerun.get("peak_rss_kib") != timed["peak_rss_kib"]:
+                self.fail(f"TR5 G1 db {side} peak RSS differs from the time file")
+                return
+            if rerun.get("elapsed_ms") != timed["elapsed_ms"]:
+                self.fail(f"TR5 G1 db {side} wall time differs from the time file")
+                return
 
     def test_dual_green_recorded(self) -> None:
         """Each dual-green claim cites a 5.9.3 side log or a reason."""
@@ -4749,14 +5070,8 @@ class P3TrialFixG1Tests(unittest.TestCase):
                         return
 
     def test_residual_buckets_clean(self) -> None:
-        """After-fix logs hold no node lines; the mixed rest stays in set."""
+        """After-fix logs hold no node lines in any G1 workspace."""
         record = _load_fixes(self)
-        typecheck = _load_typecheck_record(self, TYPECHECK_EVIDENCE_REL)
-        trials = {
-            str(row.get("workspace")): row
-            for row in typecheck.get("rows", [])
-            if isinstance(row, dict) and row.get("workspace")
-        }
         entries = _as_list(self, record.get("entries"), "fixes.json entries")
         found = False
         for entry in entries:
@@ -4780,19 +5095,6 @@ class P3TrialFixG1Tests(unittest.TestCase):
                 if diag_bucket(code, message) in ("node", "vitest-globals"):
                     self.fail(f"TR5 G1 rerun for {workspace} keeps a {code} line")
                     return
-            if workspace == G1_MIXED_WORKSPACE:
-                before_set = {
-                    tuple(t)
-                    for t in trials.get(workspace, {}).get("diagnostics", [])
-                }
-                residual = entry.get("residual", [])
-                if not isinstance(residual, list):
-                    self.fail(f"TR5 G1 entry for {workspace} residual is not a list")
-                    return
-                for triple in residual:
-                    if tuple(triple) not in before_set:
-                        self.fail("TR5 G1 mixed residual adds a triple outside the before set")
-                        return
         if not found:
             self.fail("TR5 fixes.json holds no G1 entry with a rerun row")
 
