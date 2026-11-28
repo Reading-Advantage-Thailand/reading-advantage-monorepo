@@ -225,6 +225,12 @@ Red/Green grouping: Red writes the config check and the QA checks. Green fixes t
 - Late finding RB5-F2: tech-debt (getUserActivityData matches ledger rows against all activities in O(n x m): use a Map)
 - Late finding RB5-F3: tech-debt (zero-XP activity types such as CHAPTER_READ have no write limit and an unbounded details object)
 - Late finding RB6-F1: tech-debt (submitRating server action in actions/rating.ts writes 10 XP for any articleId with no existence check and no rate limit: validate, rate-limit, award through awardXpOnce before any production deploy; outside the P3 diff)
+- Late finding A-N1: tech-debt (read the driver constraint property before the error-message fallback; restore the transaction callback indentation)
+- Late finding A-N2: tech-debt (assert zero game_completions rows and an unchanged game_rankings total after a rolled-back cross-route replay)
+- Late finding A-N3: tech-debt (filtered history can return finalXp 0 and a negative initialXp; base behavior, not a P3 regression)
+- Late finding B-F1: tech-debt (test the Postgres constraint_name field in the cause chain before the error-message fallback)
+- Late finding B-F2: tech-debt (a parallel legacy and APK replay can return a fail-closed 500 on the legacy path; a retry returns the duplicate)
+- Late finding B-F3: tech-debt (skip the user_activity insert when a duplicate legacy replay carries unpaid details.xpEarned)
 - Late finding RB6-F4: tech-debt (migration 0076 takes exclusive table locks while it builds the indexes; run it in a quiet window)
 - Late finding RB6-F6: tech-debt (`bash measure/doctor.sh` still exits 1 at the architecture step with a stale input snapshot hash; the manifest refresh stays at merge; the full live gate exits 0)
 - Open findings after round 6 (round limit reached): F1 history shows 10 XP for a 15 XP story LAQ; F21 two activity types sharing a raw article id lose an award in both readers; F22 cross-route game replay returns an error instead of HTTP 200 duplicate; domain test 5D.4 fails against migration 0076; the branch is not mergeable and goes to no deploy until these are fixed (after TypeScript and tooling upgrades, Daniel, 2026-11-27)
@@ -336,9 +342,10 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
   - Audit note: two test-file corrections were required. The prior-round H2 paid-LAQ expectation was strengthened from 10 to 15 to match F1. The round-6 Red replay helper needed two compile-only `as const` annotations for `check-types`. No assertion was weakened and no fixture seed changed.
   - Doctor note: `bash measure/doctor.sh` exits 1 at the architecture step with the same stale input snapshot hash recorded in R3.10. The documented live gate exits 0.
 
-- [ ] Task: P3.4 Independent security and correctness review of P3
+- [x] Task: P3.4 Independent security and correctness review of P3 (2094b5b18)
   - Test-first note: no Red phase. Review the P3 diff after the authority tests pass.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/security-review.md && grep -qx 'High: 0' measure/tracks/reading_standard_base_20261126/security-review.md && grep -qx 'Critical: 0' measure/tracks/reading_standard_base_20261126/security-review.md`
+  - Review results: `measure/runs/reading_standard_base_20261126/review-a-20b6a5f5d.json`; `measure/runs/reading_standard_base_20261126/review-b-20b6a5f5d.json`. Both verdicts are PASS. The verification command exits 0.
   - One reviewer checks the XP trust boundary. A second reviewer checks callers, contract shape, and test meaning against the four families. Record findings with severity and the fix for each. Stop if High or Critical remains.
 
 - [ ] Task: P3.5 Measure - User Manual Verification 'Phase P3: Server-owned XP' (Protocol in workflow.md)
