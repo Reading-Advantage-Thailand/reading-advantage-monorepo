@@ -348,9 +348,11 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
   - Review results: `measure/runs/reading_standard_base_20261126/review-a-20b6a5f5d.json`; `measure/runs/reading_standard_base_20261126/review-b-20b6a5f5d.json`. Both verdicts are PASS. The verification command exits 0.
   - One reviewer checks the XP trust boundary. A second reviewer checks callers, contract shape, and test meaning against the four families. Record findings with severity and the fix for each. Stop if High or Critical remains.
 
-- [ ] Task: P3.5 Measure - User Manual Verification 'Phase P3: Server-owned XP' (Protocol in workflow.md)
+- [x] Task: P3.5 Measure - User Manual Verification 'Phase P3: Server-owned XP' (Protocol in workflow.md)
   - Test-first note: no Red phase. The owner checks the authority evidence after the review.
-  - Verification: `test -f measure/tracks/reading_standard_base_20261126/phase-p3-verification.md && grep -q 'Pass' measure/tracks/reading_standard_base_20261126/phase-p3-verification.md`
+  - Verification: `test -f measure/tracks/reading_standard_base_20261126/phase-p3-verification.md && grep -q 'Pass' measure/tracks/reading_standard_base_20261126/phase-p3-verification.md` exits 0.
+  - PM 2026-11-29: pass on Review A/B at 20b6a5f5d
+  - Verification record: `measure/tracks/reading_standard_base_20261126/phase-p3-verification.md`.
   - Show the four families, the client updates, and the review report. Record the owner answer.
 
 ## Remediation round 1 (Red, gap-closing): review A F1-F11, review B F1-F3
