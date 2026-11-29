@@ -67,3 +67,24 @@ TestRun, Regression, FixG1, FixG2, FixG3 (Ran 125 tests, OK). The vinext module 
 exit 0 (OK, skipped=21). The Phase 2 module shows only the known stale set of 5b.10
 (test_repo_values_are_cited, test_green_commits_in_scope, test_lock_diff_in_scope,
 test_gate_results_complete, test_probe_logs_hold_status), unchanged by this round.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 Fix the regression list found by the trial (round R10, group G4 js-api-consumer)
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: 1e37a176580da15c2722460eeb70c15c94b54a0e
+result_head: 81fc133c7f7203f642fa9bea7863034273431e71
+commits: 81fc133c7 (test(measure): tr5 R10 G4 js-api-consumer red)
+tests: P3TrialFixG4Tests in measure/tests/test_typescript7_native_migration_phase3_trial.py (11 tests: 8 red, 3 guards green)
+files: measure/tests/test_typescript7_native_migration_phase3_trial.py, measure/tracks/typescript7_native_migration_20260710/plan.md, measure/runs/typescript7_native_migration_20260710/mid-red-1e37a17.log
+red_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 56042129748565599c98459bf579b2e432d8a3a4 437840ccef267bae442fcdf2b47c0d92382db939 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 b8e7af09e9fa69702a4da92f49abc4bfa20cfc2e 1f4434dacf7b9f6f82cb53414fe3f4b78eef4268 481d9050e3d2d7bfd1fbc83bbcf975e076d82a2f 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 2cee602d16dab7db99b0da452fadc8848eb0023a 1e27e6b0b1589f4abe30b343b9b79bbd4e089694 e553b475eaf6ec893a0f7a5b36ff0177d2a9797b 1e37a176580da15c2722460eeb70c15c94b54a0e" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG4Tests
+red_result: exit non-zero, Ran 56 tests, FAILED (failures=8), no errors part
+failing: test_rows_equal_class, test_late_sets_covered, test_decision_file_complete, test_consumers_recomputed, test_api_members_recomputed, test_candidates_in_closed_set, test_default_is_not_second_compiler, test_no_code_change (each cites the missing G4 entries in fixes.json and the missing decision file; no import or syntax error)
+guards_passing: test_positive_control, test_negative_variants, test_green_commits_after_tr5_base, all P3TrialHelperTests cases, all P3TrialScopeTests cases
+earlier_classes: Worktree, Typecheck, TestRunParser, TestRun, Regression, FixG1, FixG2, FixG3 exit 0 with the same env (Ran 125 tests, OK); vinext module exit 0; Phase 2 module shows only the known stale 5b.10 set, unchanged by this round
+remaining_failures: the 8 G4 tests above — expected Red state; Green R11 writes pm-decisions/js-api-consumer.md and the fixes.json G4 entries
+handoff: defaults taken, orchestrator can reverse — (1) three brief SHA strings did not resolve; used resolving full SHAs aed8f7d2997a276dce29214edd9c9924df8b1f0a, 2cee602d16dab7db99b0da452fadc8848eb0023a, e553b475eaf6ec893a0f7a5b36ff0177d2a9797b from short prefixes; (2) decision file read order is evidence/phase3/trial/pm-decisions/js-api-consumer.md then evidence/phase3/pm-decisions/js-api-consumer.md, entries cite the short suffix; (3) the 18th Green SHA is the role_base HEAD, harmless to the vacuous scope filter; rerun with 18 SHAs gives the identical 8 failures; (4) TR5 stays [~]; Green R11 owns the decision file, G4 entries, and review R12. No user question needed.
+status: complete
+END_MEASURE_AGENT_RESULT
