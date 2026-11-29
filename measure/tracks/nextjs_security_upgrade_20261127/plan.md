@@ -45,7 +45,7 @@ Add or reuse the exact files below. Do not introduce a testing framework.
 
 Run the guards and record the failing pin guard and the behavior-guard baseline. Red edits only guard files.
 
-- [ ] P1.1 Guards (Red): add or reuse the files in the tables above; pin guard fails on 16.4.1; behavior baseline recorded; no source, manifest, or lockfile edit.
+- [~] P1.1 Guards (Red): add or reuse the files in the tables above; pin guard fails on 16.4.1; behavior baseline recorded; no source, manifest, or lockfile edit. Strategy: `test-strategy.md`; role record: `measure/runs/nextjs_security_upgrade_20261127/strategy-5036274.log`.
 
 ### P1.2 Implementation (Green)
 

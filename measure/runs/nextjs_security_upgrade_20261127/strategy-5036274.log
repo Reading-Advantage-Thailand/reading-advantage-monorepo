@@ -1,0 +1,10 @@
+Measure strategy role record
+track: nextjs_security_upgrade_20261127
+phase: Phase 1: Next.js security patch and verification
+role_base_sha: 5036274b50c4071934f1ec66ac1360da76aad452
+status: complete
+scope: strategy only; dependency patch and ordinary-behavior verification
+result: authored test-strategy.md with phase gates, runner expectations, risk and review applicability, anti-pattern defenses A1-A11, falsification conditions, and post-commit phase_base_sha capture point
+tests_run: none (strategy authoring; no source or dependency checks)
+files_changed: measure/tracks/nextjs_security_upgrade_20261127/test-strategy.md; measure/tracks/nextjs_security_upgrade_20261127/plan.md; measure/runs/nextjs_security_upgrade_20261127/strategy-5036274.log
+handoff: Orchestrator captures immutable phase_base_sha immediately after committing the strategy and role record, before Red.
