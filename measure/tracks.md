@@ -51,8 +51,6 @@ This file tracks all major tracks for the project.
 - [ ] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
   *Description: Reading Phase 1 (light card) — created 2026-11-27*
 
-- [~] **Track: GCP cost settings (light card)** — *created 2026-11-29* *Link: [./tracks/gcp_cost_settings_20261129/](./tracks/gcp_cost_settings_20261129/)*
-
 - [ ] **Track: Vitest 5.1 upgrade (light card)** — *created 2026-11-29; starts after the TypeScript 7 card* *Link: [./tracks/vitest_5_1_upgrade_20261129/](./tracks/vitest_5_1_upgrade_20261129/)*
 - [ ] **Track: Explicit state machines** — *created 2026-11-29; starts after the In progress tracks and the Vitest card* *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
 
@@ -808,6 +806,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: GCP cost settings (light card)** — *created 2026-11-29, archived 2026-11-30* *Link: [./archive/gcp_cost_settings_20261129/](./archive/gcp_cost_settings_20261129/)*
+  Closed with evidence commit `474bd846b`. Realized saving about USD 142.24 (THB 4,830) per month. 1,807 stale revisions deleted; four `_cloudbuild` buckets emptied with a 30-day lifecycle; ten Artifact Registry cleanup policies applied. www retry failed its p95 gate and stayed on `www-reading-advantage-00274-pp5`. One wait: Decision D, legacy GCR bucket not deleted because it holds live content (`deferred:pm`).
 
 - [x] **Track: Storytime L2 unit 2 app packages (light card)** — *created 2026-11-29, archived 2026-11-29* *Link: [./archive/storytime_l2u2_packages_20261129/](./archive/storytime_l2u2_packages_20261129/)*
   Received weeks 9 to 16 at Workbooks commit 46ccf50c, updated the 8 pinned tests to the new receipt, and moved Storytime App traffic to revision `storytime-app-00048-xel`. Content commit `42b7711942b83a01efe2900caba398b32d888397`.
