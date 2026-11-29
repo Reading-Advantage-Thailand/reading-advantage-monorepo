@@ -15,6 +15,34 @@ Routes (PM 2026-11-27): Claude, Codex (stops at 85% weekly), MiniMax or free rou
 
 PM 2026-11-23: parked until after the 30 Nov launch.
 
+## Decision note — 2026-11-30 05:40 (Daniel, via PM Task Mm1QOFRrbDFZc01fZXJqdQ)
+
+> This is a dated owner decision, not a mechanical phase acceptance. It does not change any
+> phase marker, spec, test, or implementation file. It supersedes the PM stay-5.9.3 / product
+> decision of 2026-11-30 04:50 and the Shelved status recorded that day.
+
+Daniel's words, verbatim from PM Task Mm1QOFRrbDFZc01fZXJqdQ:
+
+> "Move to ts7 anyway as long as there are no blockers. Once we are on ts7, we can investigate rust and go implementations, which are faster."
+
+Scope and ordering:
+
+- The track is unshelved to Active, queued `[ ]`. Next.js security upgrade (16.4.6) finishes
+  its in-progress slot first; TypeScript 7 then takes the In progress slot.
+- Reading Phase 1 and Next.js security upgrade keep the two `[~]` slots. TypeScript 7 stays
+  `[ ]` until that handoff.
+- Resolve only actual blockers before one TypeScript 7 pin and CI change.
+- Run app checks sequentially; Primary Advantage last.
+- Add no second compiler except a named, unavoidable blocker.
+- No deploy without the PM's word.
+- After TypeScript 7 is live, queue a separate Rust and Go tools evaluation light card. Do not
+  create that card now.
+
+Historical evidence stays intact and non-authoritative for rollout: the failed Phase 3 audit
+(`79dea1486`, Review A `fail`, test-meaning defect F2), the `DO NOT USE FOR ROLLOUT` note in
+`phase-3-verification.md`, and the Phase 3 trial report. This note records intent only; the
+actual rollout plan is written when the track is picked up.
+
 ## Phase 1: Contract & Schema Definition [checkpoint: 476835906]
 
 > Checkpoint note (Mid Red, 2026-11-05). The measure-guard blocks a Phase 2 start
