@@ -1,0 +1,25 @@
+[
+  {
+    "createTime": "2025-07-01T18:47:00.228052856Z",
+    "description": "Build and deploy to Cloud Run service primary-advantage on push to \"^main$\"",
+    "disabled": true,
+    "filename": "cloudbuild.yaml",
+    "github": {
+      "name": "primary-advantage",
+      "owner": "Reading-Advantage-Thailand",
+      "push": {
+        "branch": "^main$"
+      }
+    },
+    "id": "abe643e0-7aec-41cc-997f-6bbbb258ee3e",
+    "includeBuildLogs": "INCLUDE_BUILD_LOGS_WITH_STATUS",
+    "name": "primary-advantege-prod",
+    "resourceName": "projects/primary-advantage/locations/global/triggers/abe643e0-7aec-41cc-997f-6bbbb258ee3e",
+    "serviceAccount": "projects/primary-advantage/serviceAccounts/1064299189080-compute@developer.gserviceaccount.com",
+    "tags": [
+      "gcp-cloud-build-deploy-cloud-run",
+      "gcp-cloud-build-deploy-cloud-run-managed",
+      "primary-advantage"
+    ]
+  }
+]

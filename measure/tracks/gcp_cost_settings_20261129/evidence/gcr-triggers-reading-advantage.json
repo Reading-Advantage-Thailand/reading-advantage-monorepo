@@ -1,0 +1,73 @@
+[
+  {
+    "createTime": "2023-07-31T08:25:27.079385638Z",
+    "description": "Deployment testing",
+    "disabled": true,
+    "filename": "web/cloudbuild.yaml",
+    "github": {
+      "name": "reading-advantage",
+      "owner": "Reading-Advantage-Thailand",
+      "push": {
+        "branch": "^dev$"
+      }
+    },
+    "id": "97521b3e-81f2-4dc9-81e3-90b4762ee0b0",
+    "includeBuildLogs": "INCLUDE_BUILD_LOGS_WITH_STATUS",
+    "name": "deploy-test",
+    "resourceName": "projects/reading-advantage/locations/global/triggers/97521b3e-81f2-4dc9-81e3-90b4762ee0b0",
+    "serviceAccount": "projects/-/serviceAccounts/docker-service-account@reading-advantage.iam.gserviceaccount.com",
+    "substitutions": {
+      "_CLASSROOM_CLIENT_ID": "1090865515742-net4c109nvbkc1861uubp58sskkoa6jv.apps.googleusercontent.com",
+      "_CLASSROOM_REDIRECT_URI": "https://app.reading-advantage.com/api/v1/classroom/oauth2/callback",
+      "_CLOUD_SQL_CONNECTION_NAME": "reading-advantage:asia-southeast1:cloud-sql",
+      "_FIREBASE_CLIENT_EMAIL": "firebase-adminsdk-anp0u@reading-advantage.iam.gserviceaccount.com",
+      "_FIREBASE_PROJECT_ID": "reading-advantage",
+      "_GOOGLE_CLIENT_ID": "1090865515742-d2lrvva9vp3n75jo1d2aetgiieuu9dpj.apps.googleusercontent.com",
+      "_NEXTAUTH_URL": "https://reading-advantage-web-1090865515742.asia-southeast1.run.app",
+      "_NEXT_PUBLIC_BASE_URL": "https://reading-advantage-web-1090865515742.asia-southeast1.run.app",
+      "_NEXT_PUBLIC_FIREBASE_API_KEY": "AIzaSyB-Qynp5NkPLk4Q71DWASC8_Qa6Azov5iE",
+      "_NEXT_PUBLIC_FIREBASE_APP_ID": "1:1090865515742:web:b0b2ee948ea46c5b27c64f",
+      "_NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN": "reading-advantage.firebaseapp.com",
+      "_NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID": "G-GYF8Q8F8FN",
+      "_NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID": "1090865515742",
+      "_NEXT_PUBLIC_FIREBASE_PROJECT_ID": "reading-advantage",
+      "_NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET": "reading-advantage.appspot.com",
+      "_VERTEX_CLIENT_EMAIL": "vertex-ai@reading-advantage.iam.gserviceaccount.com"
+    }
+  },
+  {
+    "createTime": "2023-07-28T01:54:06.931001553Z",
+    "description": "Create build after push to main",
+    "filename": "web/cloudbuild.yaml",
+    "github": {
+      "name": "reading-advantage",
+      "owner": "Reading-Advantage-Thailand",
+      "push": {
+        "branch": "^main$"
+      }
+    },
+    "id": "b567d207-35e5-4f56-aea4-e2f481a9baa8",
+    "includeBuildLogs": "INCLUDE_BUILD_LOGS_WITH_STATUS",
+    "name": "Main",
+    "resourceName": "projects/reading-advantage/locations/global/triggers/b567d207-35e5-4f56-aea4-e2f481a9baa8",
+    "serviceAccount": "projects/-/serviceAccounts/docker-service-account@reading-advantage.iam.gserviceaccount.com",
+    "substitutions": {
+      "_CLASSROOM_CLIENT_ID": "1090865515742-net4c109nvbkc1861uubp58sskkoa6jv.apps.googleusercontent.com",
+      "_CLASSROOM_REDIRECT_URI": "https://app.reading-advantage.com/api/v1/classroom/oauth2/callback",
+      "_CLOUD_SQL_CONNECTION_NAME": "reading-advantage:asia-southeast1:cloud-sql",
+      "_FIREBASE_CLIENT_EMAIL": "firebase-adminsdk-anp0u@reading-advantage.iam.gserviceaccount.com",
+      "_FIREBASE_PROJECT_ID": "reading-advantage",
+      "_GOOGLE_CLIENT_ID": "1090865515742-d2lrvva9vp3n75jo1d2aetgiieuu9dpj.apps.googleusercontent.com",
+      "_NEXTAUTH_URL": "https://app.reading-advantage.com",
+      "_NEXT_PUBLIC_BASE_URL": "https://app.reading-advantage.com",
+      "_NEXT_PUBLIC_FIREBASE_API_KEY": "AIzaSyB-Qynp5NkPLk4Q71DWASC8_Qa6Azov5iE",
+      "_NEXT_PUBLIC_FIREBASE_APP_ID": "1:1090865515742:web:b0b2ee948ea46c5b27c64f",
+      "_NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN": "reading-advantage.firebaseapp.com",
+      "_NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID": "G-GYF8Q8F8FN",
+      "_NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID": "1090865515742",
+      "_NEXT_PUBLIC_FIREBASE_PROJECT_ID": "reading-advantage",
+      "_NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET": "reading-advantage.appspot.com",
+      "_VERTEX_CLIENT_EMAIL": "vertex-ai@reading-advantage.iam.gserviceaccount.com"
+    }
+  }
+]

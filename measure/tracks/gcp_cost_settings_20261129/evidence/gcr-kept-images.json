@@ -1,0 +1,226 @@
+[
+  {
+    "project": "www-reading-advantage",
+    "service": "www-reading-advantage",
+    "revision": "www-reading-advantage-00274-pp5",
+    "image": "asia-southeast1-docker.pkg.dev/www-reading-advantage/web/www-reading-advantage@sha256:4b839f59dfadf75d8f58664ac527bc411ebbc58a6b55f6ceb577f5a4d02ea9a2",
+    "exit": 0
+  },
+  {
+    "project": "www-reading-advantage",
+    "service": "www-reading-advantage",
+    "revision": "www-reading-advantage-costfix",
+    "image": "asia-southeast1-docker.pkg.dev/www-reading-advantage/web/www-reading-advantage@sha256:4b839f59dfadf75d8f58664ac527bc411ebbc58a6b55f6ceb577f5a4d02ea9a2",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "accounting",
+    "revision": "accounting-min0a",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/accounting/accounting@sha256:47eaa8af562fb6c93f07e28e9cb3e64712da7f6b2bde93c65d34710c122cb932",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "accounting",
+    "revision": "accounting-00014-qrq",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/accounting/accounting@sha256:47eaa8af562fb6c93f07e28e9cb3e64712da7f6b2bde93c65d34710c122cb932",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "accounts",
+    "revision": "accounts-00021-qox",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/accounts/accounts@sha256:c37f85d330dde20f2c606ae30ddb67a5d8f4982eda8c15521f6fd70bce1317b7",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "accounts",
+    "revision": "accounts-00020-kab",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/accounts/accounts@sha256:12c3865e00eacb3552191e2f5a9675b7d7cd15b44ef05d0450bac08544992c2a",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "admin-console",
+    "revision": "admin-console-00056-dpb",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/tutor-advantage/admin-console@sha256:2659e9c0e18f1e374402bd728581e4c19a80c19328e76bff3918e5d07b997bee",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "admin-console",
+    "revision": "admin-console-00055-c2n",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/tutor-advantage/admin-console@sha256:6462d4ea70d93b6be579b4d24717d152f610be848a32177b1b1509f1fb58538b",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "codecamp-advantage",
+    "revision": "codecamp-advantage-min0c",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/codecamp/codecamp-advantage@sha256:7e0a85f1e892161c5365e33b21ee6cd3322e8ad231366f821b9cec40bd3d997a",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "codecamp-advantage",
+    "revision": "codecamp-advantage-00019-lt4",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/codecamp/codecamp-advantage@sha256:7e0a85f1e892161c5365e33b21ee6cd3322e8ad231366f821b9cec40bd3d997a",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "finance-mlm-service",
+    "revision": "finance-mlm-service-00069-22g",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/tutor-advantage/finance-mlm-service@sha256:f5af5b316189453c8ad4e2e7ec251151a9ef445e9c77ac2323eb9a63ec7fc358",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "finance-mlm-service",
+    "revision": "finance-mlm-service-00068-2ff",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/tutor-advantage/finance-mlm-service@sha256:39f0af42219db1e5fd557c179f9bae205768a004a33f072c9e50aa78efde0e48",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "identity-service",
+    "revision": "identity-service-00066-flg",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/tutor-advantage/identity-service@sha256:9fd75337f481a38341991dcb9e6165b8e822b26a8028c340eb643c6c0fb86362",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "identity-service",
+    "revision": "identity-service-00065-wr8",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/tutor-advantage/identity-service@sha256:d521192c7107406d34676cb533f2edc36b97b13712e8bdd53b67f0aef5e2720a",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "learning-service",
+    "revision": "learning-service-00091-r9q",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/tutor-advantage/learning-service@sha256:79c99e7fb053a2dc1c587ae2ffeddc7a47530233919cc38642e3ad85a23f8a77",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "learning-service",
+    "revision": "learning-service-00090-nbj",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/tutor-advantage/learning-service@sha256:07dc9a018945f7d0a2f19b16f92e1c0f4e19aef8f8fd2037aabdfe28dfa3ec9f",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "marketing",
+    "revision": "marketing-00030-siz",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/marketing/marketing@sha256:7a29c564302bc77ff3d05f54c26ef3ea451f1b00558013c7002ec7d4020e149b",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "marketing",
+    "revision": "marketing-00027-wit",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/marketing/marketing@sha256:abe322c6132fd562f1cae812dee38afac227efbae1c60c60d7c7050800285897",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "reading-advantage-web",
+    "revision": "reading-advantage-web-00794-sdj",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/web/reading-advantage-web@sha256:053c061f004f3000cd3a285e91ce5219dcf05cb2a01d5b0e6ca6399aa05bd211",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "reading-advantage-web",
+    "revision": "reading-advantage-web-00793-qfr",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/web/reading-advantage-web@sha256:f0af9eeecd31ffd66ca8660a6104e9bc06de752301f4e62dd29d02a4577764fb",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "sales-advantage",
+    "revision": "sales-advantage-00019-zir",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/sales-advantage/sales-advantage@sha256:f9d9f7646fc3d7ead9858edc2ef46d8d15cd05cc6f5f804d2b8673807b7f57aa",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "sales-advantage",
+    "revision": "sales-advantage-00018-giv",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/sales-advantage/sales-advantage@sha256:f9d9f7646fc3d7ead9858edc2ef46d8d15cd05cc6f5f804d2b8673807b7f57aa",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "student-liff",
+    "revision": "student-liff-00089-hvp",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/tutor-advantage/student-liff@sha256:5f30237f4391a37ed7a562842952905467e0cd48b3e16319858363a70be33b75",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "student-liff",
+    "revision": "student-liff-00088-6sk",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/tutor-advantage/student-liff@sha256:f6c08c6e3ec9fd568c1906d1306e3e1628185e1a59f0d7dfd0ed2c1137dbe80b",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "tutor-pwa",
+    "revision": "tutor-pwa-00094-vbc",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/tutor-advantage/tutor-pwa@sha256:48edcaaf374432f352ada5047c0922f3c76634f00648afbbefdbe10ca706b183",
+    "exit": 0
+  },
+  {
+    "project": "reading-advantage",
+    "service": "tutor-pwa",
+    "revision": "tutor-pwa-00093-54w",
+    "image": "asia-southeast1-docker.pkg.dev/reading-advantage/tutor-advantage/tutor-pwa@sha256:b40ec3706b73d2edc9611dc77029e40304f6679493af71f86293e9a14a9ea1ca",
+    "exit": 0
+  },
+  {
+    "project": "codecamp-advantage",
+    "service": "codecamp-advantage",
+    "revision": "codecamp-advantage-00031-yip",
+    "image": "asia-southeast1-docker.pkg.dev/codecamp-advantage/codecamp/codecamp-advantage@sha256:28e167b047beed96452fe4860349281faaaf6e4f98ad9cf5d8475b25429f8080",
+    "exit": 0
+  },
+  {
+    "project": "codecamp-advantage",
+    "service": "codecamp-advantage",
+    "revision": "codecamp-advantage-00033-zum",
+    "image": "asia-southeast1-docker.pkg.dev/codecamp-advantage/codecamp/codecamp-advantage@sha256:a2a3f49d64a6a7a2af2798d01aa15dc4ef0ed79766a63002283e4cb16194cc78",
+    "exit": 0
+  },
+  {
+    "project": "primary-advantage",
+    "service": "primary-advantage-app",
+    "revision": "primary-advantage-app-00141-q2d",
+    "image": "asia-southeast1-docker.pkg.dev/primary-advantage/primary-advantage-repo/primary-advantage-app@sha256:089632021f04a69df2656ef1819383a87d4906d43aa6a34a1b785acd21f1b5d6",
+    "exit": 0
+  },
+  {
+    "project": "primary-advantage",
+    "service": "primary-advantage-app",
+    "revision": "primary-advantage-app-00155-xah",
+    "image": "asia-southeast1-docker.pkg.dev/primary-advantage/primary-advantage-repo/primary-advantage-app@sha256:a736734ba1c9f03fdb43ced96392bcda09dc5808109e02b303a85ed80d5ba0fb",
+    "exit": 0
+  },
+  {
+    "project": "primary-advantage",
+    "service": "storytime-app",
+    "revision": "storytime-app-00048-xel",
+    "image": "asia-southeast1-docker.pkg.dev/primary-advantage/primary-advantage-repo/storytime-app@sha256:0c5dd27addd4bc1617dcd492cccd3a1cb380403ca26b1ac91d4ab4d928ff04eb",
+    "exit": 0
+  },
+  {
+    "project": "primary-advantage",
+    "service": "storytime-app",
+    "revision": "storytime-app-00045-jeg",
+    "image": "asia-southeast1-docker.pkg.dev/primary-advantage/primary-advantage-repo/storytime-app@sha256:1b32b98420b1a077d4864b01e78b9427585af5f2767ebb23d7990cf7b2f6b8f3",
+    "exit": 0
+  }
+]

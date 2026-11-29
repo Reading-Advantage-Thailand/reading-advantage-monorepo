@@ -1,0 +1,8 @@
+gs://artifacts.reading-advantage.appspot.com/article-images/
+gs://artifacts.reading-advantage.appspot.com/audios-words/
+gs://artifacts.reading-advantage.appspot.com/audios/
+gs://artifacts.reading-advantage.appspot.com/containers/
+gs://artifacts.reading-advantage.appspot.com/images/
+gs://artifacts.reading-advantage.appspot.com/test-audios/
+gs://artifacts.reading-advantage.appspot.com/training-data/
+gs://artifacts.reading-advantage.appspot.com/tts/

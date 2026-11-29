@@ -1,0 +1,98 @@
+./docs/deployment/gcp-cloud-run-monorepo-deployment.md:282:  "- name: gcr.io/cloud-builders/docker" \
+./scripts/ci/__tests__/sales-traffic-source-binding.test.mjs:1159:    if (step.name !== "gcr.io/cloud-builders/git" || String(step.name).includes("@")) {
+./scripts/ci/__tests__/traffic-source-binding-phase2.test.mjs:849:      if (name !== "gcr.io/cloud-builders/git" || name.includes("@")) {
+./scripts/ci/__tests__/cloudbuild-files.test.mjs:681:          '  - id: a\n    name: gcr.io/cloud-builders/gcloud\n    args: ["scheduler", "jobs", "update", "http", "j"]\n',
+./scripts/ci/__tests__/cloudbuild-files.test.mjs:700:          '  - id: a\n    entrypoint: bash\n    args: ["-c", "./x/clean.sh"]\n  - id: b\n    name: gcr.io/cloud-builders/docker\n    args: ["push", "img"]\n',
+./measure/audit-reports/codecamp-advantage_20260626/line-review/cc-batch-02.md:172:- Single-quoted scalars (`name: 'gcr.io/...'`) — the `name` regex (line 45) strips only double quotes; single-quoted names keep the quote.
+./measure/tracks/gcp_cost_settings_20261129/plan.md:22:- [ ] 1.7 Decision D: legacy Container Registry bucket `gs://artifacts.reading-advantage.appspot.com`. Record kept-revision images, Cloud Build triggers and image targets, `rg -n "gcr\.io"` over the worktree, Cloud Run job images, and before size. Migrate any needed gcr.io image or keep only those paths. Then delete and record after. Evidence: `evidence/gcr-*.md`, `evidence/gcr-*.json`, `evidence/gcr-size-*.txt`.
+./measure/tracks/master_push_readiness_20261112/test-strategy.md:80:| M6 | `stepText` joins `entrypoint`, `args`, and `env`. It does not join `name` or `secretEnv`. A step on the image `gcr.io/cloud-builders/gcloud` with `args: [scheduler, ...]` calls `gcloud scheduler`, and its text holds no literal `gcloud scheduler`. | `plan.mjs:203-226` |
+./measure/tracks/master_push_readiness_20261112/test-strategy.md:215:| X3 | a step with `name: gcr.io/cloud-builders/gcloud`, `args: ["scheduler", "jobs", "update", "http", "j"]` | 1 item |
+./apps/primary-advantage/cloudbuild-traffic.yaml:12:  - name: "gcr.io/cloud-builders/git"
+./apps/primary-advantage/cloudbuild-traffic.yaml:58:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/codecamp-advantage/cloudbuild-traffic.yaml:12:  - name: "gcr.io/cloud-builders/git"
+./apps/codecamp-advantage/cloudbuild-traffic.yaml:47:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/codecamp-advantage/cloudbuild-traffic.yaml:59:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/codecamp-advantage/cloudbuild.yaml:7:  - name: "gcr.io/cloud-builders/docker"
+./apps/codecamp-advantage/cloudbuild.yaml:17:  - name: "gcr.io/cloud-builders/docker"
+./apps/codecamp-advantage/cloudbuild.yaml:23:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/codecamp-advantage/cloudbuild.yaml:43:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/primary-advantage/cloudbuild.yaml:3:  - name: "gcr.io/cloud-builders/docker"
+./apps/primary-advantage/cloudbuild.yaml:15:  - name: "gcr.io/cloud-builders/docker"
+./apps/primary-advantage/cloudbuild.yaml:27:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/primary-advantage/cloudbuild-catalogue.yaml:35:  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk:slim"
+./apps/codecamp-advantage/lib/__tests__/_helpers/cloudbuild-parser.ts:16:  /** The step's `name` field (e.g. `"gcr.io/cloud-builders/gcloud"`). */
+./apps/codecamp-advantage/lib/__tests__/_helpers/cloudbuild-parser.test.ts:46:      '  - name: "gcr.io/cloud-builders/gcloud"',
+./apps/codecamp-advantage/lib/__tests__/_helpers/cloudbuild-parser.test.ts:58:    expect(steps[0]!.name).toBe("gcr.io/cloud-builders/gcloud");
+./apps/codecamp-advantage/lib/__tests__/_helpers/cloudbuild-parser.test.ts:65:      '  - name: "gcr.io/cloud-builders/docker"',
+./apps/codecamp-advantage/lib/__tests__/_helpers/cloudbuild-parser.test.ts:68:      '  - name: "gcr.io/cloud-builders/docker"',
+./apps/codecamp-advantage/lib/__tests__/_helpers/cloudbuild-parser.test.ts:71:      '  - name: "gcr.io/cloud-builders/gcloud"',
+./apps/codecamp-advantage/lib/__tests__/_helpers/cloudbuild-parser.test.ts:118:      '  - name: "gcr.io/cloud-builders/gcloud"',
+./measure/archive/sales_traffic_source_binding_20261108/plan.md:51:- [x] 1.2 Green: create `scripts/ci/verify-traffic-source.sh`. Add the step `bind-release-source` as the first step of `apps/sales-advantage/cloudbuild-traffic.yaml`, with the exact block of spec section 3a-1: `name: "gcr.io/cloud-builders/git"` (quoted tag, no digest), `id: "bind-release-source"`, `entrypoint: "bash"`, and `args` of `scripts/ci/verify-traffic-source.sh`, `"$_RELEASE_COMMIT_SHA"`, the GitHub URL, and `"."`. Add `_RELEASE_COMMIT_SHA` to the substitutions if absent. The script batches blob ids with `xargs -0 -n 500 git hash-object --no-filters` (Q17; the Green may pick another size). The script follows the two-way, NUL-separated method of spec section 3 and the table of section 3c, so the step installs nothing. Update the order comment in that file. Add the line `measure/` to the root `.gcloudignore` (spec FR-14, criterion 21; PM decision Q19, `deferred:pm`, resolved here), then run `gcloud meta list-files-for-upload .` (local, no API call) and confirm that no `measure/` file stays in the list. Run the same vitest command and record the passing result. Evidence class: automated. Commit: 794f2d22f.
+./measure/archive/sales_traffic_source_binding_20261108/test-strategy.md:200:| S-28 | 4, FR-11 | The parsed sales traffic file. | `ids[0]` is `bind-release-source`. Its index is below `verify-curriculum-backup` and `migrate-db`. `name` is `gcr.io/cloud-builders/git` with no `@`. `entrypoint` is `bash`. `args` deep-equals the 4 items of spec section 3a-1. The step has no `secretEnv` and no `env`. The substitution default is `REQUIRED_RELEASE_COMMIT_SHA`. | Step 0 is `verify-curriculum-backup`. |
+./measure/archive/sales_traffic_source_binding_20261108/test-strategy.md:385:| T-06 | 13 | The bind step text of each of the five files, and the parsed step. | No match of the words of criterion 6, case-insensitive. `name` is `gcr.io/cloud-builders/git` with no `@`. `entrypoint` is `bash`. No `apt-get` and no `gcloud` in the step. | The step is absent. |
+./measure/archive/sales_traffic_source_binding_20261108/spec.md:81:The step `bind-release-source` uses this exact block. The image is written as the other steps write theirs: a quoted tag and no digest (`name: "node:22-slim"`, `name: "gcr.io/cloud-builders/gcloud"`; no `@sha256:` appears in any `cloudbuild-traffic.yaml`). The `bash` entrypoint runs the script directly with the four `args`; there is no `-c` string, so no `$$` escape and no shell quoting is needed. Cloud Build replaces `$_RELEASE_COMMIT_SHA` before the step starts. The step reads no environment variable and no secret. The arguments are, in order: the release commit, the repository URL, and the uploaded root.
+./measure/archive/sales_traffic_source_binding_20261108/spec.md:84:  - name: "gcr.io/cloud-builders/git"
+./measure/archive/sales_traffic_source_binding_20261108/spec.md:96:Reason: the builder image holds `git`, so the step needs no `apt-get` install; `node:22-slim` has no `git`. Base image: the Dockerfile of the builder is `FROM gcr.io/cloud-builders/gcloud-slim`, with `ENTRYPOINT ["/usr/bin/notice.sh"]`, a `/bin/sh` script that runs `git "$@"` (source: https://raw.githubusercontent.com/GoogleCloudPlatform/cloud-builders/master/git/Dockerfile and `notice.sh` in the same folder). The Dockerfile does not state `bash`. The `entrypoint: "bash"` replaces the builder entrypoint. The gcloud-slim base is a Debian image, and bash is a Debian base package; the existing `gcr.io/cloud-builders/gcloud` steps of the sales file already use `entrypoint: "bash"`. The step uses `git init`, `git fetch`, and `git hash-object` only.
+./measure/archive/sales_traffic_source_binding_20261108/spec.md:116:- **FR-11.** The step `bind-release-source` of each file has the block of section 3a-1 (`name: "gcr.io/cloud-builders/git"`, `id: "bind-release-source"`, `entrypoint: "bash"`, and the four `args`) and installs nothing. The step prints the two version lines first and fails closed on a missing tool (section 3a-1).
+./measure/archive/sales_traffic_source_binding_20261108/spec.md:135:15. Given the sales step, when a test reads it, then its image is `gcr.io/cloud-builders/git`, its entrypoint is `bash`, and its command holds no `apt-get`. Given `.gcloudignore`, when a test reads it, then no pattern excludes `scripts/` or `scripts/ci`, and the file `scripts/ci/verify-traffic-source.sh` exists (task 1.1).
+./apps/reading-advantage/cloudbuild.yaml:3:  - name: "gcr.io/cloud-builders/docker"
+./apps/reading-advantage/cloudbuild.yaml:71:  - name: "gcr.io/cloud-builders/docker"
+./apps/reading-advantage/cloudbuild.yaml:75:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/reading-advantage/cloudbuild.yaml:96:  # - name: "gcr.io/cloud-builders/curl"
+./apps/accounting/cloudbuild-traffic.yaml:12:  - name: "gcr.io/cloud-builders/git"
+./apps/accounting/cloudbuild-traffic.yaml:51:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/accounting/cloudbuild-intake-job.yaml:15:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/accounting/cloudbuild-intake-job.yaml:58:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/accounting/cloudbuild-intake-job.yaml:75:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/accounting/cloudbuild.yaml:6:  - name: "gcr.io/cloud-builders/docker"
+./apps/accounting/cloudbuild.yaml:16:  - name: "gcr.io/cloud-builders/docker"
+./apps/accounting/cloudbuild.yaml:22:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/accounting/cloudbuild.yaml:48:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/accounting/cloudbuild.yaml:59:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/accounting/cloudbuild.yaml:68:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/sales-advantage/cloudbuild-traffic.yaml:13:  - name: "gcr.io/cloud-builders/git"
+./apps/sales-advantage/cloudbuild-traffic.yaml:84:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/sales-advantage/cloudbuild-traffic.yaml:105:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/sales-advantage/cloudbuild-traffic.yaml:116:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/storytime/cloudbuild-review.yaml:8:  - name: "gcr.io/cloud-builders/docker"
+./apps/storytime/cloudbuild-review.yaml:22:  - name: "gcr.io/cloud-builders/docker"
+./apps/sales-advantage/cloudbuild.yaml:13:  - name: "gcr.io/cloud-builders/docker"
+./apps/sales-advantage/cloudbuild.yaml:23:  - name: "gcr.io/cloud-builders/docker"
+./apps/sales-advantage/cloudbuild.yaml:29:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/sales-advantage/cloudbuild.yaml:46:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/sales-advantage/cloudbuild.yaml:66:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/sales-advantage/cloudbuild.yaml:77:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/sales-advantage/cloudbuild.yaml:93:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/sales-advantage/cloudbuild.continue-f5063222.yaml:9:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/sales-advantage/cloudbuild.continue-f5063222.yaml:76:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/sales-advantage/cloudbuild.continue-f5063222.yaml:92:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/sales-advantage/cloudbuild.continue-f5063222.yaml:111:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/sales-advantage/cloudbuild.continue-f5063222.yaml:123:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/sales-advantage/cloudbuild.continue-f5063222.yaml:134:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/sales-advantage/cloudbuild.continue-f5063222.yaml:176:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/sales-advantage/cloudbuild.continue-f5063222.yaml:192:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/sales-advantage/cloudbuild.continue-f5063222.yaml:199:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/marketing/cloudbuild-traffic.yaml:13:  - name: "gcr.io/cloud-builders/git"
+./apps/marketing/cloudbuild-traffic.yaml:61:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/marketing/cloudbuild.yaml:14:  - name: "gcr.io/cloud-builders/docker"
+./apps/marketing/cloudbuild.yaml:25:  - name: "gcr.io/cloud-builders/docker"
+./apps/marketing/cloudbuild.yaml:33:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/marketing/cloudbuild.yaml:42:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/marketing/cloudbuild.yaml:49:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/marketing/cloudbuild.yaml:60:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/accounts/cloudbuild-traffic.yaml:12:  - name: "gcr.io/cloud-builders/git"
+./apps/accounts/cloudbuild-traffic.yaml:71:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/storytime/cloudbuild.yaml:11:  - name: "gcr.io/cloud-builders/docker"
+./apps/storytime/cloudbuild.yaml:25:  - name: "gcr.io/cloud-builders/docker"
+./apps/storytime/cloudbuild.yaml:35:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/accounts/cloudbuild.yaml:2:  - name: "gcr.io/cloud-builders/docker"
+./apps/accounts/cloudbuild.yaml:6:  - name: "gcr.io/cloud-builders/docker"
+./apps/accounts/cloudbuild.yaml:12:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/accounts/cloudbuild.yaml:36:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/workbooks/cloudbuild.yaml:14:  - name: "gcr.io/cloud-builders/docker"
+./apps/workbooks/cloudbuild.yaml:24:  - name: "gcr.io/cloud-builders/docker"
+./apps/workbooks/cloudbuild.yaml:32:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/www-reading-advantage/cloudbuild.yaml:2:  - name: "gcr.io/cloud-builders/docker"
+./apps/www-reading-advantage/cloudbuild.yaml:14:  - name: "gcr.io/cloud-builders/docker"
+./apps/www-reading-advantage/cloudbuild.yaml:20:  - name: "gcr.io/cloud-builders/gcloud"
+./apps/www-reading-advantage/cloudbuild.yaml:40:  - name: "gcr.io/cloud-builders/gcloud"
