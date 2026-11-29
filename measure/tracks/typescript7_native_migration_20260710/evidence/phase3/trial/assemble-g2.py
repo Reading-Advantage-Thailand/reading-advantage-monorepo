@@ -122,7 +122,7 @@ def main() -> int:
     for workspace in WORKSPACES:
         key = slug(workspace)
         rerun_b = read_json(RAW / f"TR5-G2-B-{key}-attempt4.row.json")
-        rerun_a = read_json(RAW / f"TR5-G2-A-{key}-attempt5.row.json")
+        rerun_a = read_json(RAW / f"TR5-G2-A-{key}-attempt7.row.json")
         # A single-segment script has no separate unmasked segment. Red
         # supports segment-less rows; keep the measured diagnostics and exit.
         for side in (rerun_b, rerun_a):
@@ -231,7 +231,7 @@ def main() -> int:
         if gate_id.startswith("TR5-G2-B-"):
             log_name = f"{gate_id}-attempt4.log"
         elif gate_id.startswith("TR5-G2-A-"):
-            log_name = f"{gate_id}-attempt5.log"
+            log_name = f"{gate_id}-attempt7.log"
         gates.append(gate(gate_id, rel(RAW / log_name), True, command, start, elapsed))
     fixes["gates"] = [g for g in fixes["gates"] if not str(g.get("id", "")).startswith("TR5-G2-")] + gates
 
