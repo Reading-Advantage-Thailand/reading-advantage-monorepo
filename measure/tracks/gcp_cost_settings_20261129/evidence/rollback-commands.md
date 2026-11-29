@@ -31,8 +31,8 @@ The CD file change reverts with `git revert 316ccaf24079a8726192ec69611db8b5b7c1
 First attempt with `--min=0` removed the service annotation only. The revision kept `minScale=1` and an idle instance stayed for 15 minutes (`evidence/min0-attempt-note.txt`). Fix: a new revision with `--revision-suffix` and min 0, then a traffic move.
 
 ```bash
-gcloud run services update-traffic accounting --project reading-advantage --region asia-southeast1 --to-revisions=accounting-00017-qov=100
-gcloud run services update-traffic codecamp-advantage --project reading-advantage --region asia-southeast1 --to-revisions=codecamp-advantage-00010-ts6=100
+gcloud run services update-traffic accounting --project reading-advantage --region asia-southeast1 --to-revisions=accounting-00014-qrq=100
+gcloud run services update-traffic codecamp-advantage --project reading-advantage --region asia-southeast1 --to-revisions=codecamp-advantage-00019-lt4=100
 ```
 
 ## Decision B — www retry

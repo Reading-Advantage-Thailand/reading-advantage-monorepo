@@ -41,7 +41,7 @@ def main():
                           "--project", project, "--region", REGION, "--format=json")
             revs = gcloud("run", "revisions", "list", "--service", service,
                           "--project", project, "--region", REGION,
-                          "--format=json", "--limit=500")
+                          "--format=json", "--limit=2000")
             (HERE / f"describe-{label}-{project}-{service}.json").write_text(
                 json.dumps(desc, indent=2) + "\n"
             )
