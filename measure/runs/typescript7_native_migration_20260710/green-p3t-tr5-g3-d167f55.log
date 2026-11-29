@@ -41,3 +41,28 @@ new_files_added:
 
 handoff: G3 is ready for review R9. The records implementation commit is 3018355fba62b3a1c3723e3bdbf6cc797b291fc0. The trial commit is f08a0339ad25c80ceaf014afa93c82dfae9f1884. The immutable phase_base_sha is 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e. TR5 stays [~]. No task is [x] or [b]. Review must note the doctor tool failure as pre-existing and outside the G3 scope. G4 `js-api-consumer` remains next; the packages/ai Q7 decision is recorded there.
 END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 round R7 G3 remediation round 1 Green (Review A on records HEAD 2cee602d1)
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: 60e54b6b89dde5097712cdabfb4e82b524091bb8
+p3_tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
+status: pass
+implementation_commit: 1e27e6b0b1589f4abe30b343b9b79bbd4e089694
+trial_commit: f08a0339ad25c80ceaf014afa93c82dfae9f1884
+final_green_head: see plan evidence commit after this block
+tr5_marker: stays [~]; no task flipped to [x]; no task flipped to [b]
+red_result: exit 1; Ran 75 tests; FAILED (failures=4); exactly test_wrapper_records_match_sources, test_entry_class_matches_control, test_side_a_rows_are_type_checks, test_routed_boot_closure_evidence
+green_test_result: exit 0; Ran 75 tests; OK
+earlier_classes_result: exit 0; 170 tests; OK
+vinext_result: exit 0; 29 tests; 21 skips
+f1_fix: nine g3-*.wrap sources committed under evidence/phase3/trial/raw-logs/; nine G3 gates name their wrapper source; wrapper_start_epoch, wall_total_s and retries match the sources; elapsed_s stays the job interval; APK 1230 s and 1 retry; AI 2034 s and 8 retries
+f2_fix: packages/ai entry class is regression by classify against the TR4 control and the new B log; status stays pm-decision with the Q7 residual
+f4_fix: all four side-A rows are type checks under ts59-check.mjs with runner tsc and kind types; APK and marketing dual_green is not-checked with a reason; no control test rerun was invented
+f3_fix: marketing boot row tests_total=14, tests_passed=14, tests_failed=0 from TR5-G3-T-marketing-attempt1.log
+new_files_added: nine g3-*.wrap wrapper source records
+handoff: G3 remediation round 1 is ready for review R10. No trial source changed and no heavy rerun ran. The immutable phase_base_sha is 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e. TR5 stays [~].
+END_MEASURE_AGENT_RESULT

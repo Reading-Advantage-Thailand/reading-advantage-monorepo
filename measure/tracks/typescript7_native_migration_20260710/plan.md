@@ -636,6 +636,17 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - `GREEN_TEST_COMMAND` exits 0 with 69 tests. All earlier Phase 3 classes exit 0 with 164 tests. The vinext module exits 0 with 29 tests. `measure/doctor.sh` exits 1 on a pre-existing architecture-enforcement snapshot hash mismatch; the strategy's documented live gate is the test command and the heavy reruns, which pass.
 - `TR5` stays `[~]`. G3 is ready for review R9.
 
+#### TR5 G3 remediation round 1 Green evidence (Junior Green, 2026-11-29)
+
+- Role base: `60e54b6b89dde5097712cdabfb4e82b524091bb8`. The Red commit adds four tests for wrapper sources, entry class, side-A row shape, and boot closure counts. The Red command exits 1 with exactly those four failures.
+- Implementation commit: `1e27e6b0b1589f4abe30b343b9b79bbd4e089694`. No trial source changed. No heavy rerun ran.
+- F1: nine `g3-*.wrap` sources are committed under `evidence/phase3/trial/raw-logs/` with their original names. Nine G3 gates name their wrapper source. `wrapper_start_epoch`, `wall_total_s`, and `retries` now match the sources. `elapsed_s` stays the measured job interval. APK holds 1230 s and one retry. AI holds 2034 s and eight retries.
+- F2: the `packages/ai` entry class is `regression`, recomputed with `classify` against the TR4 control and the new B log. Status stays `pm-decision` with the Q7 residual.
+- F4: all four side-A rows are type checks under `ts59-check.mjs`, with runner `tsc` and kind `types`. APK and marketing now have `dual_green: not-checked` with a reason. No matching control test rerun was invented.
+- F3: the marketing boot rerun row holds `tests_total=14`, `tests_passed=14`, and `tests_failed=0`, recomputed from the Vitest output.
+- `GREEN_TEST_COMMAND` exits 0 with 75 tests. All earlier Phase 3 classes exit 0 with 170 tests. Vinext exits 0 with 29 tests and 21 skips.
+- `TR5` stays `[~]`. G3 remediation is ready for review R10.
+
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 
 - [ ] Task: Inventory the Node-only dependencies.
