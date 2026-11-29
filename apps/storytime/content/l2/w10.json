@@ -1,0 +1,5316 @@
+{
+  "approval": {
+    "text": {
+      "status": "approved",
+      "date": "2026-11-07",
+      "words": "Approved",
+      "source": "Daniel, Google Tasks, 2026-11-07 05:04 ICT, reply to 'Your English check: Storytime unit 2 (weeks 9-16), by 11-18', relayed by the PM session on 2026-11-07. Approved text file ~/Desktop/handoff/storytime-l2u2-english-2026-11-07-r2/Storytime-Advantage-L2-U2-weeks-9-16-English-text-r2.pdf, SHA-256 0c97aec152262ec2f8d1cb26cd74f666c8fe9daec49f302c6f0bd9f1d0a20d25. All 6 defaults of the PM note accepted: week 13 'I can ___.'; week 14 'It is ___.'; 'goes' in week 14; the unit 1 read-along question form; the week 16 test shape with 8 of 12 and 10 of 12; unit 1 card pictures for repeated words; the 'on Dad' / 'on Mom' twists."
+    },
+    "thai": {
+      "status": "approved",
+      "date": "2026-11-28",
+      "words": "\"Ok\" (2026-11-25; the unit 2 Thai check and its change list); \"Ok\" (2026-11-28; the 29 lines of the Thai fix check)",
+      "source": "Daniel, Google Tasks, 2026-11-25 12:26 UTC (19:26 ICT), reply to the Task dVJTeTd4amN6cjZ6VnFFcA 'Thai check: Storytime unit 2 (weeks 9-16), by 11-28', relayed by the orchestrator session. Drive folder https://drive.google.com/drive/folders/1A4TBifRIlbwUNJ1ypcLoD08Q9SXQDQXY: the Thai teacher book draft PDF (SHA-256 42e0114a27551d7091f9f11b0435754dd0efb48c0a295274b67b6e2e25a9a7a5), home-card-lines.md, thai-new-terms.md, share-captions-sheet.md, the hand-off MANIFEST.txt (SHA-256 82e8ed31c109a9c367e6ff1a3593b820a7cb4361426840e718501fab712bc09a), and the sound stage change list (measure/runs/storytime_l2_unit2_20261106/sound-stage-change-list.md, commit 7193a137). The approval includes the change list, applied word for word in Task 3.6 part 2. Second approval: Daniel, Google Tasks, 2026-11-28 (PM relay 07:45 ICT), reply RGVvLWptcjQ4YXV6Q3k0Ug to the Task UndWcmJBM0FlRnV2QUtnTA, folder ~/Desktop/handoff/storytime-l2u2-thai-fix-check-2026-11-27/ (MANIFEST sha256 6d51dd5e7f1ea2e39a1ab13d19f1773786d3ed855447dcd99330971eb71fc41d): the 29 lines of the Thai fix check (content commit 3720fa79) stand as written; no text change."
+    },
+    "images": {
+      "status": "approved",
+      "date": "2026-11-11",
+      "words": "\"Hat-pip image passes, but the w10 put on your t shirt image doesn't pass.\" (2026-11-11 06:27 ICT); \"Ok\" (2026-11-11, the T-shirt redo)",
+      "source": "Daniel, Google Tasks, 2026-11-11 06:27 ICT, reply to the look note 'Look: Storytime Level 2 unit 2 pictures, 228 of 229 ready', and Tasks bjBWYkQ5 under YUZvREFs, 2026-11-11, his look at the T-shirt redo; relayed by the PM session on 2026-11-11. Look package ~/Desktop/handoff/storytime-l2u2-picture-look-2026-11-11/, MANIFEST.txt SHA-256 2da72ee1e528133a057e9e45a49456e2542ccca20a9471bd4b90c3e6f516d94b: the week 10 rows of rows.tsv (SHA-256 a62a67d88f78d85d3cfbcf571e01bf58efee2822f09a5b84fa1f3ab250e671f6), the color file and the line file of each row, except l2-w10-story-page-put-on-your-t-shirt. That row and l2-w10-story-page-put-on-your-hat-pip are the 2 pairs of ~/Desktop/handoff/storytime-l2u2-book-pictures-look1/ (MANIFEST.txt SHA-256 6ae4e14f0f37914eb542596a5d756c5a41a2de6abfc728f176bbd0d09aa6c077): the T-shirt redo, color 8e1baee103a536b26071781754118ff757072a75a5a13837ada6439c2dc406b2 and line 675a7ef4d25dcc22f7533c1caf0296c9fdd5abf1773972b5531a4c8403f514d7 (they replace 9e207c3c72db52d323fd8ef64c9565588f853460ec7abcfa0fda5a053bd925e4 and 71e2ba056c09ad66a1beecb565941616becfdecf4fccd107e86bbbe0b9e1ca7e); the hat-pip pair, color 6db86851b359760ea88e9feb67cf2bc784720ac4466abc5419af6f1dfff6bdff (m3) and line 1474680276aa160dd972cd78b8559039a765032e703323cdb1ff41f0583aa9e1 (line try 3). The unit 1 pictures that this week uses again keep their unit 1 approval."
+    },
+    "audio": {
+      "status": "approved",
+      "date": "2026-11-27",
+      "words": "PM decision, 2026-11-27, word for word: \"Audio listen check: run a transcription check of each clip against its text, and fix each mismatch. That replaces the manual listen.\" and \"Storytime unit 2 word and sentence clips: go. They cost 0 USD on the MiniMax plan, so this is not a money gate.\"",
+      "source": "PM session decision of 2026-11-27 (the transcription check replaces Daniel's manual listen check of the book audio, the word clips, and the sentence clips of weeks 9 to 15); local faster-whisper small recognizer; evidence in measure/runs/storytime_l2_unit2_20261106/ (t62b-*, t62c-*, p6-audio-audit.py) and plan Task 6.2"
+    },
+    "song": {
+      "status": "approved",
+      "date": "2026-11-09",
+      "words": "Week 10 c2",
+      "source": "Owner answer relayed by the PM session, 2026-11-09 (Tasks item QmhmVTBTRGxsRzlvOENqVQ): the pick of the take l2-w10-song-c2.mp3 of the candidate folder storytime-l2u2-song-candidates-2026-11-09 (Lyria 3 Pro)."
+    },
+    "scripts": {
+      "status": "draft"
+    },
+    "print": {
+      "status": "draft"
+    },
+    "loops": {
+      "status": "draft"
+    }
+  },
+  "version": 1,
+  "meta": {
+    "program": "storytime",
+    "shape": "storytime-week",
+    "level": 2,
+    "week": 10,
+    "unit": 2,
+    "key": "st2/10",
+    "kind": "teach",
+    "periodMinutes": 30,
+    "openingMinutes": 6,
+    "title": "Dress Up!",
+    "band": "Sprout",
+    "status": "draft"
+  },
+  "focus": {
+    "element": {
+      "id": "english.phonics.pattern.rime-an",
+      "graphemes": [
+        "a"
+      ],
+      "sound": "/a/",
+      "action": {
+        "en": "Hold up one hand for -an and the other hand for -ad. Clap a sound in front: mmm ... -an, man! /d/ ... -ad, dad!",
+        "th": "ชูมือข้างหนึ่งแทน -an และอีกข้างหนึ่งแทน -ad แล้วตบมือใส่เสียงข้างหน้า: mmm ... -an, man! /d/ ... -ad, dad!"
+      },
+      "audio": "phonemes/daniel/26-a-short.mp3"
+    },
+    "paSkill": {
+      "en": "the word families -an and -ad: hear the same end, and change the first sound; blend three sounds by ear",
+      "th": "ตระกูลคำ -an และ -ad: ฟังท้ายคำที่เหมือนกัน และเปลี่ยนเสียงแรก และฟังแล้วผสม 3 เสียงเป็นคำ"
+    },
+    "paStage": {
+      "stage": 2,
+      "positions": [
+        "first",
+        "last"
+      ]
+    },
+    "trickyWords": [
+      "they",
+      "too",
+      "were"
+    ],
+    "frame": "Put on your ___.",
+    "family": {
+      "name": {
+        "en": "Clothes",
+        "th": "เสื้อผ้า"
+      },
+      "words": [
+        {
+          "word": "dress",
+          "image": {
+            "prompt": "One small blue dress. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "dress"
+          }
+        },
+        {
+          "word": "skirt",
+          "image": {
+            "prompt": "One small red skirt. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "skirt"
+          }
+        },
+        {
+          "word": "T-shirt",
+          "image": {
+            "prompt": "One small yellow T-shirt. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "T-shirt"
+          }
+        },
+        {
+          "word": "trousers",
+          "image": {
+            "prompt": "One pair of small green trousers. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "trousers"
+          }
+        },
+        {
+          "word": "socks",
+          "image": {
+            "prompt": "One pair of small white socks with red stripes. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "socks"
+          }
+        },
+        {
+          "word": "shoes",
+          "image": {
+            "prompt": "One pair of small red shoes. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "shoes"
+          }
+        },
+        {
+          "word": "jacket",
+          "image": {
+            "prompt": "One small orange jacket. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "jacket"
+          }
+        },
+        {
+          "word": "hat",
+          "image": {
+            "prompt": "One small purple hat. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "hat"
+          }
+        }
+      ],
+      "wordClips": {
+        "dress": "l2/media/w10/words/wa-dress.mp3",
+        "hat": "l2/media/w10/words/wa-hat.mp3",
+        "jacket": "l2/media/w10/words/wa-jacket.mp3",
+        "shoes": "l2/media/w10/words/wa-shoes.mp3",
+        "skirt": "l2/media/w10/words/wa-skirt.mp3",
+        "socks": "l2/media/w10/words/wa-socks.mp3",
+        "t-shirt": "l2/media/w10/words/wa-t-shirt.mp3",
+        "trousers": "l2/media/w10/words/wa-trousers.mp3"
+      }
+    },
+    "wordWall": [
+      "an",
+      "Nan",
+      "pan",
+      "nap",
+      "am",
+      "man",
+      "map",
+      "Pam",
+      "Sam",
+      "sat",
+      "mat",
+      "tap",
+      "Pat",
+      "on",
+      "top",
+      "pot",
+      "Tom",
+      "Mom",
+      "dad",
+      "sad",
+      "nod",
+      "dot",
+      "tan",
+      "mad",
+      "pad"
+    ],
+    "trickyWordClips": {
+      "they": "l2/media/w10/words/wa-they.mp3",
+      "too": "l2/media/w10/words/wa-too.mp3",
+      "were": "l2/media/w10/words/wa-were.mp3"
+    }
+  },
+  "opening": {
+    "pa": [
+      {
+        "en": "\"Listen: man. What is the first sound? Mmm! Listen: pan. What is the first sound? /p/! Man, pan: the end is the same: -an!\"",
+        "th": "\"ฟัง: man เสียงแรกคือเสียงอะไร? Mmm! ฟัง: pan เสียงแรกคือเสียงอะไร? /p/! man, pan: ท้ายคำเหมือนกัน: -an!\""
+      },
+      {
+        "en": "\"Listen: dad. What is the first sound? /d/! Listen: sad. What is the first sound? Sss! Dad, sad: the end is the same: -ad!\"",
+        "th": "\"ฟัง: dad เสียงแรกคือเสียงอะไร? /d/! ฟัง: sad เสียงแรกคือเสียงอะไร? Sss! dad, sad: ท้ายคำเหมือนกัน: -ad!\""
+      },
+      {
+        "en": "\"Listen: mmm - /a/ - nnn. What is the word? Man! Listen: /t/ - /a/ - nnn. What is the word? Tan!\"",
+        "th": "\"ฟัง: mmm - /a/ - nnn คำนี้คือคำอะไร? Man! ฟัง: /t/ - /a/ - nnn คำนี้คือคำอะไร? Tan!\""
+      },
+      {
+        "en": "\"Listen: /p/ - /a/ - /d/. What is the word? Pad! Listen: /d/ - /a/ - /d/. What is the word? Dad!\"",
+        "th": "\"ฟัง: /p/ - /a/ - /d/ คำนี้คือคำอะไร? Pad! ฟัง: /d/ - /a/ - /d/ คำนี้คือคำอะไร? Dad!\""
+      },
+      {
+        "en": "\"Listen: sss - /a/ - /d/. What is the word? Sad! Listen: /p/ - /a/ - nnn. What is the word? Pan!\"",
+        "th": "\"ฟัง: sss - /a/ - /d/ คำนี้คือคำอะไร? Sad! ฟัง: /p/ - /a/ - nnn คำนี้คือคำอะไร? Pan!\""
+      }
+    ],
+    "audio": [
+      [
+        "phonemes/daniel/05-m.mp3",
+        "phonemes/daniel/03-p.mp3"
+      ],
+      [
+        "phonemes/daniel/06-d.mp3",
+        "phonemes/daniel/01-s.mp3"
+      ],
+      [
+        "phonemes/daniel/05-m.mp3",
+        "phonemes/daniel/26-a-short.mp3",
+        "phonemes/daniel/04-n.mp3",
+        "phonemes/daniel/02-t.mp3",
+        "phonemes/daniel/26-a-short.mp3",
+        "phonemes/daniel/04-n.mp3"
+      ],
+      [
+        "phonemes/daniel/03-p.mp3",
+        "phonemes/daniel/26-a-short.mp3",
+        "phonemes/daniel/06-d.mp3",
+        "phonemes/daniel/06-d.mp3",
+        "phonemes/daniel/26-a-short.mp3",
+        "phonemes/daniel/06-d.mp3"
+      ],
+      [
+        "phonemes/daniel/01-s.mp3",
+        "phonemes/daniel/26-a-short.mp3",
+        "phonemes/daniel/06-d.mp3",
+        "phonemes/daniel/03-p.mp3",
+        "phonemes/daniel/26-a-short.mp3",
+        "phonemes/daniel/04-n.mp3"
+      ]
+    ],
+    "wordClips": {
+      "dad": "l2/media/w10/words/wa-dad.mp3",
+      "man": "l2/media/w10/words/wa-man.mp3",
+      "pad": "l2/media/w10/words/wa-pad.mp3",
+      "pan": "l2/media/w10/words/wa-pan.mp3",
+      "sad": "l2/media/w10/words/wa-sad.mp3",
+      "tan": "l2/media/w10/words/wa-tan.mp3"
+    }
+  },
+  "books": [
+    {
+      "kind": "readalong",
+      "title": "Dress Up!",
+      "cover": {
+        "prompt": "Teacher Kim holds up the lid of the big open dress-up box in the dress-up corner of a bright kindergarten classroom with a big open dress-up box and a long mirror; Sam, May, Ben, Mia, Pat, and Lily (drawn young, about five years old) and Nan look into the box with big smiles. Behind the box, a floppy ear with a dark tip sticks out. Nan: Nan, a five-year-old girl with large dark-brown eyes, short black hair in two small bunches, an orange T-shirt with a white star, red shorts, and white sneakers. No letters, words, or numbers anywhere.",
+        "characters": [
+          "Teacher Kim",
+          "Sam",
+          "May",
+          "Ben",
+          "Mia",
+          "Pat",
+          "Lily",
+          "Nan"
+        ],
+        "caption": "Dress Up!",
+        "file": "l2/media/w10/books/1-dress-up/cover.jpg"
+      },
+      "pages": [
+        {
+          "text": "Put on your dress.",
+          "image": {
+            "prompt": "May (drawn young, about five years old) puts a big blue dress on over her clothes in front of the long mirror in the dress-up corner of a bright kindergarten classroom with a big open dress-up box and a long mirror, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "May"
+            ],
+            "caption": "",
+            "file": "l2/media/w10/books/1-dress-up/p01.jpg"
+          }
+        },
+        {
+          "text": "Put on your skirt.",
+          "image": {
+            "prompt": "Mia (drawn young, about five years old) puts a big red skirt on over her clothes in front of the same long mirror, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Mia"
+            ],
+            "caption": "",
+            "file": "l2/media/w10/books/1-dress-up/p02.jpg"
+          }
+        },
+        {
+          "text": "Put on your T-shirt.",
+          "image": {
+            "prompt": "Ben (drawn young, about five years old) pulls a big yellow T-shirt on over his clothes next to the same dress-up box, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Ben"
+            ],
+            "caption": "",
+            "file": "l2/media/w10/books/1-dress-up/p03.jpg"
+          }
+        },
+        {
+          "text": "Put on your trousers.",
+          "image": {
+            "prompt": "Pat (drawn young, about five years old) pulls a pair of big green trousers on over his clothes next to the same dress-up box, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Pat"
+            ],
+            "caption": "",
+            "file": "l2/media/w10/books/1-dress-up/p04.jpg"
+          }
+        },
+        {
+          "text": "Put on your socks.",
+          "image": {
+            "prompt": "Lily (drawn young, about five years old) sits on the floor next to the same dress-up box and pulls a pair of big white socks with red stripes over her feet, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Lily"
+            ],
+            "caption": "",
+            "file": "l2/media/w10/books/1-dress-up/p05.jpg"
+          }
+        },
+        {
+          "text": "Put on your shoes.",
+          "image": {
+            "prompt": "Sam (drawn young, about five years old) stands in a pair of big red shoes next to the same dress-up box and looks down at them, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Sam"
+            ],
+            "caption": "",
+            "file": "l2/media/w10/books/1-dress-up/p06.jpg"
+          }
+        },
+        {
+          "text": "Put on your jacket.",
+          "image": {
+            "prompt": "Nan puts a big orange jacket on over her clothes in front of the same long mirror. Behind her, Teacher Kim holds a small purple hat and looks at the same dress-up box: its lid is up a little, and a black nose sticks out. Nan: Nan, a five-year-old girl with large dark-brown eyes, short black hair in two small bunches, an orange T-shirt with a white star, red shorts, and white sneakers. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Nan",
+              "Teacher Kim"
+            ],
+            "caption": "",
+            "file": "l2/media/w10/books/1-dress-up/p07.jpg"
+          }
+        },
+        {
+          "text": "Put on your hat, Pip!",
+          "image": {
+            "prompt": "Pip the puppy sits in the same big open dress-up box with a small purple hat on his head and wags his tail; Sam, May, Ben, Mia, Pat, and Lily (drawn young, about five years old) and Nan stand around the box in their big dress-up clothes and laugh, and Teacher Kim smiles. Nan: Nan, a five-year-old girl with large dark-brown eyes, short black hair in two small bunches, an orange T-shirt with a white star, red shorts, and white sneakers. Pip: a small puppy with golden-brown fur, a cream chest, a cream muzzle, a cream stripe on his forehead, floppy ears with darker tips, large dark-brown eyes, a black nose, a fluffy tail, and a red collar with a small round gold tag. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Pip",
+              "Sam",
+              "May",
+              "Ben",
+              "Mia",
+              "Pat",
+              "Lily",
+              "Nan",
+              "Teacher Kim"
+            ],
+            "caption": "",
+            "file": "l2/media/w10/books/1-dress-up/p08.jpg"
+          }
+        }
+      ],
+      "backWords": [
+        "put",
+        "on",
+        "your",
+        "dress",
+        "skirt",
+        "T-shirt",
+        "trousers",
+        "socks",
+        "shoes",
+        "jacket",
+        "hat",
+        "Pip"
+      ],
+      "questions": [
+        {
+          "kind": "who",
+          "ask": {
+            "en": "Who has a hat on the last page? Point to the picture.",
+            "th": "ในหน้าสุดท้าย ใครใส่หมวก? ให้ชี้ที่ภาพ"
+          },
+          "answer": {
+            "page": 8,
+            "word": "Pip"
+          }
+        },
+        {
+          "kind": "what",
+          "ask": {
+            "en": "What is the first thing? Point to the picture.",
+            "th": "สิ่งแรกคืออะไร? ให้ชี้ที่ภาพ"
+          },
+          "answer": {
+            "page": 1,
+            "word": "dress"
+          }
+        },
+        {
+          "kind": "where",
+          "ask": {
+            "en": "Where are the shoes? Point to the picture.",
+            "th": "รองเท้าอยู่ที่ไหน? ให้ชี้ที่ภาพ"
+          },
+          "answer": {
+            "page": 6,
+            "word": "shoes"
+          }
+        }
+      ],
+      "audio": {
+        "voice": "English_captivating_female1",
+        "file": "l2/media/w10/books/1-dress-up.mp3",
+        "sentences": [
+          {
+            "sentence": "Put on your dress.",
+            "startTime": 0,
+            "endTime": 1.018,
+            "words": [
+              {
+                "word": "Put",
+                "start": 0,
+                "end": 0.14
+              },
+              {
+                "word": "on",
+                "start": 0.14,
+                "end": 0.3
+              },
+              {
+                "word": "your",
+                "start": 0.3,
+                "end": 0.44
+              },
+              {
+                "word": "dress",
+                "start": 0.44,
+                "end": 1.018
+              }
+            ],
+            "page": 1
+          },
+          {
+            "sentence": "Put on your skirt.",
+            "startTime": 2.218,
+            "endTime": 3.377,
+            "words": [
+              {
+                "word": "Put",
+                "start": 2.218,
+                "end": 2.378
+              },
+              {
+                "word": "on",
+                "start": 2.378,
+                "end": 2.538
+              },
+              {
+                "word": "your",
+                "start": 2.538,
+                "end": 2.638
+              },
+              {
+                "word": "skirt",
+                "start": 2.638,
+                "end": 3.377
+              }
+            ],
+            "page": 2
+          },
+          {
+            "sentence": "Put on your T-shirt.",
+            "startTime": 4.577,
+            "endTime": 5.71,
+            "words": [
+              {
+                "word": "Put",
+                "start": 4.577,
+                "end": 4.804
+              },
+              {
+                "word": "on",
+                "start": 4.804,
+                "end": 4.974
+              },
+              {
+                "word": "your",
+                "start": 4.974,
+                "end": 5.257
+              },
+              {
+                "word": "T-shirt",
+                "start": 5.257,
+                "end": 5.71
+              }
+            ],
+            "page": 3
+          },
+          {
+            "sentence": "Put on your trousers.",
+            "startTime": 6.91,
+            "endTime": 8.307,
+            "words": [
+              {
+                "word": "Put",
+                "start": 6.91,
+                "end": 7.05
+              },
+              {
+                "word": "on",
+                "start": 7.05,
+                "end": 7.23
+              },
+              {
+                "word": "your",
+                "start": 7.23,
+                "end": 7.37
+              },
+              {
+                "word": "trousers",
+                "start": 7.37,
+                "end": 8.307
+              }
+            ],
+            "page": 4
+          },
+          {
+            "sentence": "Put on your socks.",
+            "startTime": 9.507,
+            "endTime": 11.015,
+            "words": [
+              {
+                "word": "Put",
+                "start": 9.507,
+                "end": 9.687
+              },
+              {
+                "word": "on",
+                "start": 9.687,
+                "end": 9.907
+              },
+              {
+                "word": "your",
+                "start": 9.907,
+                "end": 10.087
+              },
+              {
+                "word": "socks",
+                "start": 10.087,
+                "end": 11.015
+              }
+            ],
+            "page": 5
+          },
+          {
+            "sentence": "Put on your shoes.",
+            "startTime": 12.215,
+            "endTime": 13.433,
+            "words": [
+              {
+                "word": "Put",
+                "start": 12.215,
+                "end": 12.355
+              },
+              {
+                "word": "on",
+                "start": 12.355,
+                "end": 12.515
+              },
+              {
+                "word": "your",
+                "start": 12.515,
+                "end": 12.655
+              },
+              {
+                "word": "shoes",
+                "start": 12.655,
+                "end": 13.433
+              }
+            ],
+            "page": 6
+          },
+          {
+            "sentence": "Put on your jacket.",
+            "startTime": 14.633,
+            "endTime": 15.811,
+            "words": [
+              {
+                "word": "Put",
+                "start": 14.633,
+                "end": 14.773
+              },
+              {
+                "word": "on",
+                "start": 14.773,
+                "end": 14.913
+              },
+              {
+                "word": "your",
+                "start": 14.913,
+                "end": 15.053
+              },
+              {
+                "word": "jacket",
+                "start": 15.053,
+                "end": 15.811
+              }
+            ],
+            "page": 7
+          },
+          {
+            "sentence": "Put on your hat, Pip!",
+            "startTime": 17.011,
+            "endTime": 18.267,
+            "words": [
+              {
+                "word": "Put",
+                "start": 17.011,
+                "end": 17.151
+              },
+              {
+                "word": "on",
+                "start": 17.151,
+                "end": 17.311
+              },
+              {
+                "word": "your",
+                "start": 17.311,
+                "end": 17.451
+              },
+              {
+                "word": "hat",
+                "start": 17.451,
+                "end": 17.691
+              },
+              {
+                "word": "Pip",
+                "start": 17.771,
+                "end": 18.267
+              }
+            ],
+            "page": 8
+          }
+        ],
+        "slowFile": "l2/media/w10/books/1-dress-up-slow.mp3",
+        "slowSentences": [
+          {
+            "sentence": "Put on your dress.",
+            "startTime": 0,
+            "endTime": 1.658,
+            "words": [
+              {
+                "word": "Put",
+                "start": 0,
+                "end": 0.22
+              },
+              {
+                "word": "on",
+                "start": 0.22,
+                "end": 0.42
+              },
+              {
+                "word": "your",
+                "start": 0.42,
+                "end": 0.58
+              },
+              {
+                "word": "dress",
+                "start": 0.58,
+                "end": 1.658
+              }
+            ],
+            "page": 1
+          },
+          {
+            "sentence": "Put on your skirt.",
+            "startTime": 2.858,
+            "endTime": 4.453,
+            "words": [
+              {
+                "word": "Put",
+                "start": 2.858,
+                "end": 3.058
+              },
+              {
+                "word": "on",
+                "start": 3.058,
+                "end": 3.278
+              },
+              {
+                "word": "your",
+                "start": 3.278,
+                "end": 3.458
+              },
+              {
+                "word": "skirt",
+                "start": 3.458,
+                "end": 4.453
+              }
+            ],
+            "page": 2
+          },
+          {
+            "sentence": "Put on your T-shirt.",
+            "startTime": 5.653,
+            "endTime": 7.279,
+            "words": [
+              {
+                "word": "Put",
+                "start": 5.653,
+                "end": 5.978
+              },
+              {
+                "word": "on",
+                "start": 5.978,
+                "end": 6.222
+              },
+              {
+                "word": "your",
+                "start": 6.222,
+                "end": 6.629
+              },
+              {
+                "word": "T-shirt",
+                "start": 6.629,
+                "end": 7.279
+              }
+            ],
+            "page": 3
+          },
+          {
+            "sentence": "Put on your trousers.",
+            "startTime": 8.479,
+            "endTime": 10.209,
+            "words": [
+              {
+                "word": "Put",
+                "start": 8.479,
+                "end": 8.659
+              },
+              {
+                "word": "on",
+                "start": 8.659,
+                "end": 8.879
+              },
+              {
+                "word": "your",
+                "start": 8.879,
+                "end": 9.039
+              },
+              {
+                "word": "trousers",
+                "start": 9.039,
+                "end": 10.209
+              }
+            ],
+            "page": 4
+          },
+          {
+            "sentence": "Put on your socks.",
+            "startTime": 11.409,
+            "endTime": 12.795,
+            "words": [
+              {
+                "word": "Put",
+                "start": 11.409,
+                "end": 11.589
+              },
+              {
+                "word": "on",
+                "start": 11.589,
+                "end": 11.789
+              },
+              {
+                "word": "your",
+                "start": 11.789,
+                "end": 11.969
+              },
+              {
+                "word": "socks",
+                "start": 11.969,
+                "end": 12.795
+              }
+            ],
+            "page": 5
+          },
+          {
+            "sentence": "Put on your shoes.",
+            "startTime": 13.995,
+            "endTime": 15.521,
+            "words": [
+              {
+                "word": "Put",
+                "start": 13.995,
+                "end": 14.215
+              },
+              {
+                "word": "on",
+                "start": 14.215,
+                "end": 14.435
+              },
+              {
+                "word": "your",
+                "start": 14.435,
+                "end": 14.615
+              },
+              {
+                "word": "shoes",
+                "start": 14.615,
+                "end": 15.521
+              }
+            ],
+            "page": 6
+          },
+          {
+            "sentence": "Put on your jacket.",
+            "startTime": 16.721,
+            "endTime": 18.51,
+            "words": [
+              {
+                "word": "Put",
+                "start": 16.721,
+                "end": 16.921
+              },
+              {
+                "word": "on",
+                "start": 16.921,
+                "end": 17.161
+              },
+              {
+                "word": "your",
+                "start": 17.161,
+                "end": 17.341
+              },
+              {
+                "word": "jacket",
+                "start": 17.341,
+                "end": 18.51
+              }
+            ],
+            "page": 7
+          },
+          {
+            "sentence": "Put on your hat, Pip!",
+            "startTime": 19.71,
+            "endTime": 21.561,
+            "words": [
+              {
+                "word": "Put",
+                "start": 19.71,
+                "end": 19.97
+              },
+              {
+                "word": "on",
+                "start": 19.97,
+                "end": 20.15
+              },
+              {
+                "word": "your",
+                "start": 20.15,
+                "end": 20.29
+              },
+              {
+                "word": "hat",
+                "start": 20.29,
+                "end": 20.63
+              },
+              {
+                "word": "Pip",
+                "start": 20.69,
+                "end": 21.561
+              }
+            ],
+            "page": 8
+          }
+        ],
+        "wordClips": {
+          "dress": "l2/media/w10/words/wa-dress.mp3",
+          "hat": "l2/media/w10/words/wa-hat.mp3",
+          "jacket": "l2/media/w10/words/wa-jacket.mp3",
+          "on": "l2/media/w10/words/wa-on.mp3",
+          "pip": "l2/media/w10/words/wa-pip.mp3",
+          "put": "l2/media/w10/words/wa-put.mp3",
+          "shoes": "l2/media/w10/words/wa-shoes.mp3",
+          "skirt": "l2/media/w10/words/wa-skirt.mp3",
+          "socks": "l2/media/w10/words/wa-socks.mp3",
+          "t-shirt": "l2/media/w10/words/wa-t-shirt.mp3",
+          "trousers": "l2/media/w10/words/wa-trousers.mp3",
+          "your": "l2/media/w10/words/wa-your.mp3"
+        },
+        "sentenceClips": [
+          {
+            "sentence": "Put on your dress.",
+            "file": "l2/media/w10/sentences/b0-s01.mp3"
+          },
+          {
+            "sentence": "Put on your skirt.",
+            "file": "l2/media/w10/sentences/b0-s02.mp3"
+          },
+          {
+            "sentence": "Put on your T-shirt.",
+            "file": "l2/media/w10/sentences/b0-s03.mp3"
+          },
+          {
+            "sentence": "Put on your trousers.",
+            "file": "l2/media/w10/sentences/b0-s04.mp3"
+          },
+          {
+            "sentence": "Put on your socks.",
+            "file": "l2/media/w10/sentences/b0-s05.mp3"
+          },
+          {
+            "sentence": "Put on your shoes.",
+            "file": "l2/media/w10/sentences/b0-s06.mp3"
+          },
+          {
+            "sentence": "Put on your jacket.",
+            "file": "l2/media/w10/sentences/b0-s07.mp3"
+          },
+          {
+            "sentence": "Put on your hat, Pip!",
+            "file": "l2/media/w10/sentences/b0-s08.mp3"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decodable",
+      "title": "The Tan Man",
+      "cover": {
+        "prompt": "Dad holds a baking pan with one small tan gingerbread man with white icing eyes and a big icing smile on it in the bright kitchen of Tom's home, and Tom (drawn young, about eight years old) smiles at it. The bright kitchen of Tom's home has a low wooden table, a door, and a soft round green mat by the door. No letters, words, or numbers anywhere.",
+        "characters": [
+          "Dad",
+          "Tom"
+        ],
+        "caption": "The Tan Man",
+        "file": "l2/media/w10/books/2-the-tan-man/cover.jpg"
+      },
+      "pages": [
+        {
+          "text": "Dad has a pan.",
+          "image": {
+            "prompt": "Dad holds a baking pan in the bright kitchen of Tom's home; Tom (drawn young, about eight years old) stands next to him and looks at the pan. The bright kitchen of Tom's home has a low wooden table, a door, and a soft round green mat by the door. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Dad",
+              "Tom"
+            ],
+            "caption": "",
+            "file": "l2/media/w10/books/2-the-tan-man/p01.jpg"
+          }
+        },
+        {
+          "text": "A tan man!",
+          "image": {
+            "prompt": "On the baking pan on the low wooden table in the same kitchen lies one small tan gingerbread man with white icing eyes and a big icing smile; Tom (drawn young, about eight years old) points at it. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom"
+            ],
+            "caption": "",
+            "file": "l2/media/w10/books/2-the-tan-man/p02.jpg"
+          }
+        },
+        {
+          "text": "Run, man, run!",
+          "image": {
+            "prompt": "The small tan gingerbread man with white icing eyes jumps off the baking pan and runs across the floor of the same kitchen with a big icing smile. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "",
+            "file": "l2/media/w10/books/2-the-tan-man/p03.jpg"
+          }
+        },
+        {
+          "text": "Tom and Dad run.",
+          "image": {
+            "prompt": "Tom (drawn young, about eight years old) and Dad run across the same kitchen after the small tan gingerbread man; he runs ahead of them toward the door. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom",
+              "Dad"
+            ],
+            "caption": "",
+            "file": "l2/media/w10/books/2-the-tan-man/p04.jpg"
+          }
+        },
+        {
+          "text": "They were sad.",
+          "image": {
+            "prompt": "Tom (drawn young, about eight years old) and Dad stand by the door of the same kitchen with sad faces and look around; there is no gingerbread man on the floor. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom",
+              "Dad"
+            ],
+            "caption": "",
+            "file": "l2/media/w10/books/2-the-tan-man/p05.jpg"
+          }
+        },
+        {
+          "text": "A man on a mat!",
+          "image": {
+            "prompt": "The small tan gingerbread man with white icing eyes sits on the soft round green mat by the door of the same kitchen and waves. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "",
+            "file": "l2/media/w10/books/2-the-tan-man/p06.jpg"
+          }
+        },
+        {
+          "text": "Tom and Dad sat.",
+          "image": {
+            "prompt": "Tom (drawn young, about eight years old) and Dad sit down on the floor next to the soft round green mat in the same kitchen and smile at the small tan gingerbread man. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom",
+              "Dad"
+            ],
+            "caption": "",
+            "file": "l2/media/w10/books/2-the-tan-man/p07.jpg"
+          }
+        },
+        {
+          "text": "The man sat, too!",
+          "image": {
+            "prompt": "The small tan gingerbread man with white icing eyes sits between Tom (drawn young, about eight years old) and Dad on the soft round green mat in the same kitchen, and all three smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom",
+              "Dad"
+            ],
+            "caption": "",
+            "file": "l2/media/w10/books/2-the-tan-man/p08.jpg"
+          }
+        }
+      ],
+      "soundsPage": {
+        "element": "an, ad",
+        "words": [
+          "tan",
+          "man",
+          "pan",
+          "Dad",
+          "sad"
+        ],
+        "tricky": [
+          "they",
+          "were",
+          "too"
+        ]
+      },
+      "backWords": [
+        "tan",
+        "man",
+        "pan",
+        "Tom",
+        "Dad",
+        "sad",
+        "mat",
+        "sat",
+        "they",
+        "were",
+        "too"
+      ],
+      "names": [],
+      "audio": {
+        "voice": "English_captivating_female1",
+        "file": "l2/media/w10/books/2-the-tan-man.mp3",
+        "sentences": [
+          {
+            "sentence": "Dad has a pan.",
+            "startTime": 0,
+            "endTime": 1.379,
+            "words": [
+              {
+                "word": "Dad",
+                "start": 0,
+                "end": 0.28
+              },
+              {
+                "word": "has",
+                "start": 0.28,
+                "end": 0.62
+              },
+              {
+                "word": "a",
+                "start": 0.62,
+                "end": 0.78
+              },
+              {
+                "word": "pan",
+                "start": 0.78,
+                "end": 1.379
+              }
+            ],
+            "page": 1
+          },
+          {
+            "sentence": "A tan man!",
+            "startTime": 2.579,
+            "endTime": 3.637,
+            "words": [
+              {
+                "word": "A",
+                "start": 2.579,
+                "end": 2.719
+              },
+              {
+                "word": "tan",
+                "start": 2.719,
+                "end": 3.079
+              },
+              {
+                "word": "man",
+                "start": 3.079,
+                "end": 3.637
+              }
+            ],
+            "page": 2
+          },
+          {
+            "sentence": "Run, man, run!",
+            "startTime": 4.837,
+            "endTime": 6.692,
+            "words": [
+              {
+                "word": "Run",
+                "start": 4.837,
+                "end": 5.157
+              },
+              {
+                "word": "man",
+                "start": 5.297,
+                "end": 5.517
+              },
+              {
+                "word": "run",
+                "start": 5.897,
+                "end": 6.692
+              }
+            ],
+            "page": 3
+          },
+          {
+            "sentence": "Tom and Dad run.",
+            "startTime": 7.892,
+            "endTime": 8.947,
+            "words": [
+              {
+                "word": "Tom",
+                "start": 7.892,
+                "end": 8.172
+              },
+              {
+                "word": "and",
+                "start": 8.172,
+                "end": 8.332
+              },
+              {
+                "word": "Dad",
+                "start": 8.332,
+                "end": 8.492
+              },
+              {
+                "word": "run",
+                "start": 8.492,
+                "end": 8.947
+              }
+            ],
+            "page": 4
+          },
+          {
+            "sentence": "They were sad.",
+            "startTime": 10.147,
+            "endTime": 11.131,
+            "words": [
+              {
+                "word": "They",
+                "start": 10.147,
+                "end": 10.307
+              },
+              {
+                "word": "were",
+                "start": 10.307,
+                "end": 10.447
+              },
+              {
+                "word": "sad",
+                "start": 10.447,
+                "end": 11.131
+              }
+            ],
+            "page": 5
+          },
+          {
+            "sentence": "A man on a mat!",
+            "startTime": 12.331,
+            "endTime": 13.61,
+            "words": [
+              {
+                "word": "A",
+                "start": 12.331,
+                "end": 12.471
+              },
+              {
+                "word": "man",
+                "start": 12.471,
+                "end": 12.771
+              },
+              {
+                "word": "on",
+                "start": 12.771,
+                "end": 12.971
+              },
+              {
+                "word": "a",
+                "start": 12.971,
+                "end": 13.071
+              },
+              {
+                "word": "mat",
+                "start": 13.071,
+                "end": 13.61
+              }
+            ],
+            "page": 6
+          },
+          {
+            "sentence": "Tom and Dad sat.",
+            "startTime": 14.81,
+            "endTime": 16.323,
+            "words": [
+              {
+                "word": "Tom",
+                "start": 14.81,
+                "end": 15.11
+              },
+              {
+                "word": "and",
+                "start": 15.11,
+                "end": 15.29
+              },
+              {
+                "word": "Dad",
+                "start": 15.29,
+                "end": 15.51
+              },
+              {
+                "word": "sat",
+                "start": 15.51,
+                "end": 16.323
+              }
+            ],
+            "page": 7
+          },
+          {
+            "sentence": "The man sat, too!",
+            "startTime": 17.523,
+            "endTime": 18.816,
+            "words": [
+              {
+                "word": "The",
+                "start": 17.523,
+                "end": 17.683
+              },
+              {
+                "word": "man",
+                "start": 17.683,
+                "end": 17.903
+              },
+              {
+                "word": "sat",
+                "start": 17.903,
+                "end": 18.163
+              },
+              {
+                "word": "too",
+                "start": 18.163,
+                "end": 18.816
+              }
+            ],
+            "page": 8
+          }
+        ],
+        "slowFile": "l2/media/w10/books/2-the-tan-man-slow.mp3",
+        "slowSentences": [
+          {
+            "sentence": "Dad has a pan.",
+            "startTime": 0,
+            "endTime": 1.537,
+            "words": [
+              {
+                "word": "Dad",
+                "start": 0,
+                "end": 0.24
+              },
+              {
+                "word": "has",
+                "start": 0.24,
+                "end": 0.52
+              },
+              {
+                "word": "a",
+                "start": 0.52,
+                "end": 0.66
+              },
+              {
+                "word": "pan",
+                "start": 0.66,
+                "end": 1.537
+              }
+            ],
+            "page": 1
+          },
+          {
+            "sentence": "A tan man!",
+            "startTime": 2.737,
+            "endTime": 4.064,
+            "words": [
+              {
+                "word": "A",
+                "start": 2.737,
+                "end": 2.937
+              },
+              {
+                "word": "tan",
+                "start": 2.937,
+                "end": 3.357
+              },
+              {
+                "word": "man",
+                "start": 3.357,
+                "end": 4.064
+              }
+            ],
+            "page": 2
+          },
+          {
+            "sentence": "Run, man, run!",
+            "startTime": 5.264,
+            "endTime": 7.315,
+            "words": [
+              {
+                "word": "Run",
+                "start": 5.264,
+                "end": 5.624
+              },
+              {
+                "word": "man",
+                "start": 5.764,
+                "end": 6.044
+              },
+              {
+                "word": "run",
+                "start": 6.404,
+                "end": 7.315
+              }
+            ],
+            "page": 3
+          },
+          {
+            "sentence": "Tom and Dad run.",
+            "startTime": 8.515,
+            "endTime": 10.127,
+            "words": [
+              {
+                "word": "Tom",
+                "start": 8.515,
+                "end": 8.895
+              },
+              {
+                "word": "and",
+                "start": 8.895,
+                "end": 9.175
+              },
+              {
+                "word": "Dad",
+                "start": 9.175,
+                "end": 9.455
+              },
+              {
+                "word": "run",
+                "start": 9.455,
+                "end": 10.127
+              }
+            ],
+            "page": 4
+          },
+          {
+            "sentence": "They were sad.",
+            "startTime": 11.327,
+            "endTime": 12.873,
+            "words": [
+              {
+                "word": "They",
+                "start": 11.327,
+                "end": 11.547
+              },
+              {
+                "word": "were",
+                "start": 11.547,
+                "end": 11.747
+              },
+              {
+                "word": "sad",
+                "start": 11.747,
+                "end": 12.873
+              }
+            ],
+            "page": 5
+          },
+          {
+            "sentence": "A man on a mat!",
+            "startTime": 14.073,
+            "endTime": 16.154,
+            "words": [
+              {
+                "word": "A",
+                "start": 14.073,
+                "end": 14.233
+              },
+              {
+                "word": "man",
+                "start": 14.233,
+                "end": 14.613
+              },
+              {
+                "word": "on",
+                "start": 14.613,
+                "end": 15.013
+              },
+              {
+                "word": "a",
+                "start": 15.013,
+                "end": 15.133
+              },
+              {
+                "word": "mat",
+                "start": 15.133,
+                "end": 16.154
+              }
+            ],
+            "page": 6
+          },
+          {
+            "sentence": "Tom and Dad sat.",
+            "startTime": 17.355,
+            "endTime": 18.923,
+            "words": [
+              {
+                "word": "Tom",
+                "start": 17.355,
+                "end": 17.715
+              },
+              {
+                "word": "and",
+                "start": 17.715,
+                "end": 17.915
+              },
+              {
+                "word": "Dad",
+                "start": 17.915,
+                "end": 18.175
+              },
+              {
+                "word": "sat",
+                "start": 18.175,
+                "end": 18.923
+              }
+            ],
+            "page": 7
+          },
+          {
+            "sentence": "The man sat, too!",
+            "startTime": 20.123,
+            "endTime": 21.655,
+            "words": [
+              {
+                "word": "The",
+                "start": 20.123,
+                "end": 20.263
+              },
+              {
+                "word": "man",
+                "start": 20.263,
+                "end": 20.483
+              },
+              {
+                "word": "sat",
+                "start": 20.483,
+                "end": 20.883
+              },
+              {
+                "word": "too",
+                "start": 20.883,
+                "end": 21.655
+              }
+            ],
+            "page": 8
+          }
+        ],
+        "wordClips": {
+          "a": "l2/media/w10/words/wa-a.mp3",
+          "and": "l2/media/w10/words/wa-and.mp3",
+          "dad": "l2/media/w10/words/wa-dad.mp3",
+          "has": "l2/media/w10/words/wa-has.mp3",
+          "man": "l2/media/w10/words/wa-man.mp3",
+          "mat": "l2/media/w10/words/wa-mat.mp3",
+          "on": "l2/media/w10/words/wa-on.mp3",
+          "pan": "l2/media/w10/words/wa-pan.mp3",
+          "run": "l2/media/w10/words/wa-run.mp3",
+          "sad": "l2/media/w10/words/wa-sad.mp3",
+          "sat": "l2/media/w10/words/wa-sat.mp3",
+          "tan": "l2/media/w10/words/wa-tan.mp3",
+          "the": "l2/media/w10/words/wa-the.mp3",
+          "they": "l2/media/w10/words/wa-they.mp3",
+          "tom": "l2/media/w10/words/wa-tom.mp3",
+          "too": "l2/media/w10/words/wa-too.mp3",
+          "were": "l2/media/w10/words/wa-were.mp3"
+        },
+        "sentenceClips": [
+          {
+            "sentence": "Dad has a pan.",
+            "file": "l2/media/w10/sentences/b1-s01.mp3"
+          },
+          {
+            "sentence": "A tan man!",
+            "file": "l2/media/w10/sentences/b1-s02.mp3"
+          },
+          {
+            "sentence": "Run, man, run!",
+            "file": "l2/media/w10/sentences/b1-s03.mp3"
+          },
+          {
+            "sentence": "Tom and Dad run.",
+            "file": "l2/media/w10/sentences/b1-s04.mp3"
+          },
+          {
+            "sentence": "They were sad.",
+            "file": "l2/media/w10/sentences/b1-s05.mp3"
+          },
+          {
+            "sentence": "A man on a mat!",
+            "file": "l2/media/w10/sentences/b1-s06.mp3"
+          },
+          {
+            "sentence": "Tom and Dad sat.",
+            "file": "l2/media/w10/sentences/b1-s07.mp3"
+          },
+          {
+            "sentence": "The man sat, too!",
+            "file": "l2/media/w10/sentences/b1-s08.mp3"
+          }
+        ]
+      }
+    }
+  ],
+  "song": {
+    "title": "Put On Your Hat!",
+    "styleBrief": "Bouncy getting-dressed song for a kindergarten English class, 104 bpm, D major, the melody between D4 and D5, one warm clear female lead with an American accent sings each \"Put on your\" line, every word slowly and clearly sung, a small group of young singers sings the short answer after it, ukulele, hand claps, glockenspiel, soft upright bass, dry and uncluttered. Every line uses the same short melody: \"Put on your\" and one clothes word, then a three-word answer on three strong beats. The singing starts after a short instrumental intro. The song is about 75 seconds long.",
+    "bpm": 104,
+    "lyricSheet": "[Chorus]\nPut on your hat! Hat, hat, hat!\nPut on your shoes! Stamp, stamp, stamp!\n\n[Verse]\nPut on your socks! Socks, socks, socks!\nPut on your T-shirt! Up, up, up!\n\n[Chorus]\nPut on your hat! Hat, hat, hat!\nPut on your shoes! Stamp, stamp, stamp!\n\n[Verse]\nPut on your trousers! Hop, hop, hop!\nPut on your jacket! Zip it up!\n\n[Chorus]\nPut on your hat! Hat, hat, hat!\nPut on your shoes! Stamp, stamp, stamp!\n\n[Verse]\nPut on your dress! Turn, turn, turn!\nPut on your skirt! Sway, sway, sway!",
+    "lines": [
+      {
+        "text": "Put on your hat! Hat, hat, hat!",
+        "part": "chorus",
+        "gesture": "hands on head",
+        "image": {
+          "prompt": "Sam (drawn young, about five years old) holds a small purple hat over his head with both hands in the dress-up corner of a bright kindergarten classroom with a big open dress-up box. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Sam"
+          ],
+          "caption": ""
+        },
+        "note": {
+          "en": "Put both hands on your head for the hat, as if you put the hat on.",
+          "th": "วางมือ 2 ข้างบนหัวเหมือนใส่หมวก"
+        }
+      },
+      {
+        "text": "Put on your shoes! Stamp, stamp, stamp!",
+        "part": "chorus",
+        "gesture": "stamp",
+        "image": {
+          "prompt": "Mia (drawn young, about five years old) holds up a pair of big red shoes in the dress-up corner of a bright kindergarten classroom with a big open dress-up box and stamps one foot. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Mia"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "Put on your socks! Socks, socks, socks!",
+        "part": "verse",
+        "gesture": "crouch",
+        "image": {
+          "prompt": "Pat (drawn young, about five years old) crouches next to the big open dress-up box in the dress-up corner of a bright kindergarten classroom with a big open dress-up box and holds up a pair of white socks with red stripes. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Pat"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "Put on your T-shirt! Up, up, up!",
+        "part": "verse",
+        "gesture": "stretch up",
+        "image": {
+          "prompt": "May (drawn young, about five years old) holds a big yellow T-shirt high above her head in the dress-up corner of a bright kindergarten classroom with a big open dress-up box. No letters, words, or numbers anywhere.",
+          "characters": [
+            "May"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "Put on your hat! Hat, hat, hat!",
+        "part": "chorus",
+        "gesture": "hands on head",
+        "imageOf": 0
+      },
+      {
+        "text": "Put on your shoes! Stamp, stamp, stamp!",
+        "part": "chorus",
+        "gesture": "stamp",
+        "imageOf": 1
+      },
+      {
+        "text": "Put on your trousers! Hop, hop, hop!",
+        "part": "verse",
+        "gesture": "hop",
+        "image": {
+          "prompt": "Ben (drawn young, about five years old) hops on one foot in the dress-up corner of a bright kindergarten classroom with a big open dress-up box and holds up a pair of big green trousers. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Ben"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "Put on your jacket! Zip it up!",
+        "part": "verse",
+        "gesture": "reach",
+        "image": {
+          "prompt": "Lily (drawn young, about five years old) reaches into the big open dress-up box in the dress-up corner of a bright kindergarten classroom with a big open dress-up box and takes out an orange jacket. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Lily"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "Put on your hat! Hat, hat, hat!",
+        "part": "chorus",
+        "gesture": "hands on head",
+        "imageOf": 0
+      },
+      {
+        "text": "Put on your shoes! Stamp, stamp, stamp!",
+        "part": "chorus",
+        "gesture": "stamp",
+        "imageOf": 1
+      },
+      {
+        "text": "Put on your dress! Turn, turn, turn!",
+        "part": "verse",
+        "gesture": "turn",
+        "image": {
+          "prompt": "Nan turns around in the dress-up corner of a bright kindergarten classroom with a big open dress-up box and holds up a long blue dress in front of her. Nan: Nan, a five-year-old girl with large dark-brown eyes, short black hair in two small bunches, an orange T-shirt with a white star, red shorts, and white sneakers. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Nan"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "Put on your skirt! Sway, sway, sway!",
+        "part": "verse",
+        "gesture": "sway",
+        "image": {
+          "prompt": "Sam, May, Ben, Mia, Pat, and Lily (drawn young, about five years old) and Nan sway in the dress-up corner of a bright kindergarten classroom with a big open dress-up box; May holds up a small red skirt, and Teacher Kim smiles behind them. Nan: Nan, a five-year-old girl with large dark-brown eyes, short black hair in two small bunches, an orange T-shirt with a white star, red shorts, and white sneakers. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Sam",
+            "May",
+            "Ben",
+            "Mia",
+            "Pat",
+            "Lily",
+            "Nan",
+            "Teacher Kim"
+          ],
+          "caption": ""
+        }
+      }
+    ],
+    "choreography": {
+      "outro": {
+        "en": "After the last line, the class claps two times and says \"man, pan, dad, sad!\" (the two word families of the week).",
+        "th": "หลังบรรทัดสุดท้าย ทั้งชั้นตบมือ 2 ครั้ง แล้วพูดว่า \"man, pan, dad, sad!\" (ตระกูลคำ 2 ตระกูลของสัปดาห์นี้)"
+      }
+    },
+    "times": [
+      {
+        "sentence": "Put on your hat! Hat, hat, hat!",
+        "startTime": 10.96,
+        "endTime": 15.6,
+        "words": [
+          {
+            "word": "Put",
+            "start": 10.96,
+            "end": 11.72
+          },
+          {
+            "word": "on",
+            "start": 11.72,
+            "end": 12.08
+          },
+          {
+            "word": "your",
+            "start": 12.08,
+            "end": 12.28
+          },
+          {
+            "word": "hat!",
+            "start": 12.28,
+            "end": 12.84
+          },
+          {
+            "word": "Hat,",
+            "start": 13.2,
+            "end": 14.12
+          },
+          {
+            "word": "hat,",
+            "start": 14.3,
+            "end": 14.88
+          },
+          {
+            "word": "hat!",
+            "start": 14.88,
+            "end": 15.6
+          }
+        ]
+      },
+      {
+        "sentence": "Put on your shoes! Stamp, stamp, stamp!",
+        "startTime": 15.6,
+        "endTime": 19.74,
+        "words": [
+          {
+            "word": "Put",
+            "start": 15.6,
+            "end": 16.28
+          },
+          {
+            "word": "on",
+            "start": 16.28,
+            "end": 16.66
+          },
+          {
+            "word": "your",
+            "start": 16.66,
+            "end": 16.82
+          },
+          {
+            "word": "shoes!",
+            "start": 16.82,
+            "end": 17.56
+          },
+          {
+            "word": "Stamp,",
+            "start": 18.46,
+            "end": 18.6
+          },
+          {
+            "word": "stamp,",
+            "start": 18.88,
+            "end": 19.2
+          },
+          {
+            "word": "stamp!",
+            "start": 19.28,
+            "end": 19.74
+          }
+        ]
+      },
+      {
+        "sentence": "Put on your socks! Socks, socks, socks!",
+        "startTime": 19.74,
+        "endTime": 24.56,
+        "words": [
+          {
+            "word": "Put",
+            "start": 19.74,
+            "end": 20.9
+          },
+          {
+            "word": "on",
+            "start": 20.9,
+            "end": 21.22
+          },
+          {
+            "word": "your",
+            "start": 21.22,
+            "end": 21.36
+          },
+          {
+            "word": "socks!",
+            "start": 21.36,
+            "end": 21.98
+          },
+          {
+            "word": "Socks,",
+            "start": 22.34,
+            "end": 23.12
+          },
+          {
+            "word": "socks,",
+            "start": 23.38,
+            "end": 23.88
+          },
+          {
+            "word": "socks!",
+            "start": 23.88,
+            "end": 24.56
+          }
+        ]
+      },
+      {
+        "sentence": "Put on your T-shirt! Up, up, up!",
+        "startTime": 24.56,
+        "endTime": 29.24,
+        "words": [
+          {
+            "word": "Put",
+            "start": 24.56,
+            "end": 25.42
+          },
+          {
+            "word": "on",
+            "start": 25.42,
+            "end": 25.8
+          },
+          {
+            "word": "your",
+            "start": 25.8,
+            "end": 25.94
+          },
+          {
+            "word": "T-shirt!",
+            "start": 25.94,
+            "end": 26.92
+          },
+          {
+            "word": "Up,",
+            "start": 27.4,
+            "end": 27.82
+          },
+          {
+            "word": "up,",
+            "start": 28.02,
+            "end": 28.44
+          },
+          {
+            "word": "up!",
+            "start": 28.44,
+            "end": 29.24
+          }
+        ]
+      },
+      {
+        "sentence": "Put on your hat! Hat, hat, hat!",
+        "startTime": 29.24,
+        "endTime": 33.06,
+        "words": [
+          {
+            "word": "Put",
+            "start": 29.24,
+            "end": 30.04
+          },
+          {
+            "word": "on",
+            "start": 30.04,
+            "end": 30.36
+          },
+          {
+            "word": "your",
+            "start": 30.36,
+            "end": 30.56
+          },
+          {
+            "word": "hat!",
+            "start": 30.56,
+            "end": 31.32
+          },
+          {
+            "word": "Hat,",
+            "start": 31.84,
+            "end": 32.42
+          },
+          {
+            "word": "hat,",
+            "start": 32.58,
+            "end": 33.06
+          },
+          {
+            "word": "hat!",
+            "start": 32.96,
+            "end": 33.06
+          }
+        ]
+      },
+      {
+        "sentence": "Put on your shoes! Stamp, stamp, stamp!",
+        "startTime": 33.06,
+        "endTime": 37.98,
+        "words": [
+          {
+            "word": "Put",
+            "start": 33.06,
+            "end": 34.42
+          },
+          {
+            "word": "on",
+            "start": 34.42,
+            "end": 34.94
+          },
+          {
+            "word": "your",
+            "start": 34.94,
+            "end": 35.1
+          },
+          {
+            "word": "shoes!",
+            "start": 35.1,
+            "end": 35.86
+          },
+          {
+            "word": "Stamp,",
+            "start": 36.36,
+            "end": 36.9
+          },
+          {
+            "word": "stamp,",
+            "start": 37.16,
+            "end": 37.52
+          },
+          {
+            "word": "stamp!",
+            "start": 37.56,
+            "end": 37.98
+          }
+        ]
+      },
+      {
+        "sentence": "Put on your trousers! Hop, hop, hop!",
+        "startTime": 37.98,
+        "endTime": 42.74,
+        "words": [
+          {
+            "word": "Put",
+            "start": 37.98,
+            "end": 39.14
+          },
+          {
+            "word": "on",
+            "start": 39.14,
+            "end": 39.5
+          },
+          {
+            "word": "your",
+            "start": 39.5,
+            "end": 39.68
+          },
+          {
+            "word": "trousers!",
+            "start": 39.68,
+            "end": 40.48
+          },
+          {
+            "word": "Hop,",
+            "start": 41.18,
+            "end": 41.5
+          },
+          {
+            "word": "hop,",
+            "start": 41.8,
+            "end": 42.1
+          },
+          {
+            "word": "hop!",
+            "start": 42.26,
+            "end": 42.74
+          }
+        ]
+      },
+      {
+        "sentence": "Put on your jacket! Zip it up!",
+        "startTime": 42.74,
+        "endTime": 47.48,
+        "words": [
+          {
+            "word": "Put",
+            "start": 42.74,
+            "end": 43.72
+          },
+          {
+            "word": "on",
+            "start": 43.72,
+            "end": 44.08
+          },
+          {
+            "word": "your",
+            "start": 44.08,
+            "end": 44.24
+          },
+          {
+            "word": "jacket!",
+            "start": 44.24,
+            "end": 45.02
+          },
+          {
+            "word": "Zip",
+            "start": 45.74,
+            "end": 46.0
+          },
+          {
+            "word": "it",
+            "start": 46.0,
+            "end": 46.9
+          },
+          {
+            "word": "up!",
+            "start": 46.9,
+            "end": 47.48
+          }
+        ]
+      },
+      {
+        "sentence": "Put on your hat! Hat, hat, hat!",
+        "startTime": 47.48,
+        "endTime": 52.04,
+        "words": [
+          {
+            "word": "Put",
+            "start": 47.48,
+            "end": 48.34
+          },
+          {
+            "word": "on",
+            "start": 48.34,
+            "end": 48.64
+          },
+          {
+            "word": "your",
+            "start": 48.64,
+            "end": 48.84
+          },
+          {
+            "word": "hat!",
+            "start": 48.84,
+            "end": 49.56
+          },
+          {
+            "word": "Hat,",
+            "start": 50.02,
+            "end": 50.74
+          },
+          {
+            "word": "hat,",
+            "start": 51.04,
+            "end": 51.3
+          },
+          {
+            "word": "hat!",
+            "start": 51.42,
+            "end": 52.04
+          }
+        ]
+      },
+      {
+        "sentence": "Put on your shoes! Stamp, stamp, stamp!",
+        "startTime": 52.04,
+        "endTime": 56.32,
+        "words": [
+          {
+            "word": "Put",
+            "start": 52.04,
+            "end": 52.86
+          },
+          {
+            "word": "on",
+            "start": 52.86,
+            "end": 53.22
+          },
+          {
+            "word": "your",
+            "start": 53.22,
+            "end": 53.38
+          },
+          {
+            "word": "shoes!",
+            "start": 53.38,
+            "end": 54.14
+          },
+          {
+            "word": "Stamp,",
+            "start": 54.6,
+            "end": 55.16
+          },
+          {
+            "word": "stamp,",
+            "start": 55.46,
+            "end": 55.76
+          },
+          {
+            "word": "stamp!",
+            "start": 55.96,
+            "end": 56.32
+          }
+        ]
+      },
+      {
+        "sentence": "Put on your dress! Turn, turn, turn!",
+        "startTime": 56.32,
+        "endTime": 61.04,
+        "words": [
+          {
+            "word": "Put",
+            "start": 56.32,
+            "end": 57.4
+          },
+          {
+            "word": "on",
+            "start": 57.4,
+            "end": 57.78
+          },
+          {
+            "word": "your",
+            "start": 57.78,
+            "end": 57.96
+          },
+          {
+            "word": "dress!",
+            "start": 57.96,
+            "end": 58.76
+          },
+          {
+            "word": "Turn,",
+            "start": 59.44,
+            "end": 59.8
+          },
+          {
+            "word": "turn,",
+            "start": 60.06,
+            "end": 60.4
+          },
+          {
+            "word": "turn!",
+            "start": 60.56,
+            "end": 61.04
+          }
+        ]
+      },
+      {
+        "sentence": "Put on your skirt! Sway, sway, sway!",
+        "startTime": 61.04,
+        "endTime": 65.54,
+        "words": [
+          {
+            "word": "Put",
+            "start": 61.04,
+            "end": 61.94
+          },
+          {
+            "word": "on",
+            "start": 61.94,
+            "end": 62.36
+          },
+          {
+            "word": "your",
+            "start": 62.36,
+            "end": 62.52
+          },
+          {
+            "word": "skirt!",
+            "start": 62.52,
+            "end": 63.24
+          },
+          {
+            "word": "Sway,",
+            "start": 64.02,
+            "end": 64.2
+          },
+          {
+            "word": "sway,",
+            "start": 64.56,
+            "end": 64.86
+          },
+          {
+            "word": "sway!",
+            "start": 65.08,
+            "end": 65.54
+          }
+        ]
+      }
+    ],
+    "audio": "l2/media/w10/song.mp3"
+  },
+  "scripts": [
+    {
+      "share": {
+        "shots": [
+          {
+            "step": "A3",
+            "media": "video"
+          }
+        ],
+        "caption": {
+          "en": "Your child writes the letter a and the endings -an and -ad, and says the words for each stroke out loud.",
+          "th": "ลูกเขียนตัวอักษร a และท้ายคำ -an กับ -ad พร้อมพูดคำบอกวิธีเขียนทีละเส้นดัง ๆ ค่ะ"
+        }
+      },
+      "id": "A",
+      "day": 1,
+      "title": {
+        "en": "Sound Lesson",
+        "th": "บทเรียนเสียง"
+      },
+      "prep": [
+        {
+          "en": "Put the picture cards in order on your table: man, pan, fan, van, dad, sad, pad and the other cards for A1, then man, pan, and dad for A4. Put the two family cards -an and -ad next to the word wall (A5).",
+          "th": "เรียงบัตรภาพไว้บนโต๊ะครูตามลำดับ: man, pan, fan, van, dad, sad, pad และบัตรภาพอื่นสำหรับ A1 แล้วตามด้วยบัตรภาพ man, pan และ dad สำหรับ A4 วางบัตรตระกูลคำ -an และ -ad ไว้ข้างผนังคำศัพท์ (A5)"
+        }
+      ],
+      "steps": [
+        {
+          "id": "A1",
+          "title": {
+            "en": "Hear it",
+            "th": "ฟังเสียง"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "This week has no new letter. The class hears and reads two word families: words that end with \"an\" (man, pan, fan) and words that end with \"ad\" (dad, sad, pad).",
+              "Say the end of a word as one short part: \"an\" with a short /a/, as in \"apple\", then nnn. It is not a long \"aan\".",
+              "Hold up one picture card at a time and say the word slowly.",
+              "Say the end two times: man, -an, -an. Then say the whole word again.",
+              "Mix the -an words with other words. Then do the same with -ad: dad, sad, pad."
+            ],
+            "teacherLanguage": [
+              "\"Listen. Man. The end is -an. Man, -an.\"",
+              "\"Does pan end with -an? Thumbs up or thumbs down?\"",
+              "\"Yes! Pan ends with -an. Man, pan, fan!\"",
+              "\"Listen. Dog. Does dog end with -an? No!\"",
+              "\"Now listen: dad, sad, pad. They end with -ad!\""
+            ],
+            "studentActions": [
+              "Children say each word after the teacher.",
+              "Children show thumbs up for an -an word or an -ad word and thumbs down for other words."
+            ],
+            "watchFor": [
+              "Children who listen to the first sound only: say the word again and point to your chin for the end part.",
+              "Children who say a long \"aan\": keep the /a/ short, as in \"apple\".",
+              "Children who copy a friend's thumbs: ask them alone with one more card."
+            ]
+          },
+          "easier": {
+            "en": "Use only four cards (man, pan, dog, sun) and say the end two times.",
+            "th": "ใช้บัตรเพียง 4 ใบ (man, pan, dog, sun) และพูดท้ายคำ 2 ครั้ง"
+          },
+          "harder": {
+            "en": "Say a sound and the end: \"/p/ ... -an?\" Children say the word: \"Pan!\"",
+            "th": "พูดเสียง 1 เสียงและท้ายคำ: \"/p/ ... -an?\" เด็ก ๆ พูดคำนั้น: \"Pan!\""
+          },
+          "group": {
+            "en": "Pairs: you hold up a card; partner A says the word, and partner B shows the thumbs.",
+            "th": "ทำเป็นคู่: ครูชูบัตร 1 ใบ คู่คนที่ 1 พูดคำ และคู่คนที่ 2 ยกนิ้วโป้งขึ้นหรือคว่ำนิ้วโป้งลง"
+          },
+          "materials": [
+            "picture cards: man, pan, fan, van",
+            "picture cards: dad, sad, pad",
+            "picture cards: dog, sun, cup"
+          ],
+          "th": {
+            "teacherActions": [
+              "สัปดาห์นี้ไม่มีตัวอักษรใหม่ ทั้งชั้นฟังและอ่านคำ 2 ตระกูล: คำที่ลงท้ายด้วย \"an\" (man, pan, fan) และคำที่ลงท้ายด้วย \"ad\" (dad, sad, pad)",
+              "พูดท้ายคำเป็นส่วนสั้น ๆ ส่วนเดียว: \"an\" ใช้เสียง /a/ สั้น ๆ แบบใน \"apple\" ตามด้วย nnn ไม่ใช่ \"aan\" (แอน) ที่ยาว",
+              "ชูบัตรภาพทีละใบ แล้วพูดคำช้า ๆ",
+              "พูดท้ายคำ 2 ครั้ง: man, -an, -an แล้วพูดทั้งคำอีกครั้ง",
+              "คละคำที่ลงท้ายด้วย -an กับคำอื่น จากนั้นทำแบบเดียวกันกับ -ad: dad, sad, pad"
+            ],
+            "teacherLanguage": [
+              "\"ฟัง man (ผู้ชาย) ท้ายคำคือ -an: man, -an\"",
+              "\"pan ลงท้ายด้วย -an ไหม? ยกนิ้วโป้งขึ้นหรือคว่ำนิ้วโป้งลง?\"",
+              "\"ใช่! pan ลงท้ายด้วย -an: man, pan, fan!\"",
+              "\"ฟัง dog คำว่า dog ลงท้ายด้วย -an ไหม? ไม่ใช่!\"",
+              "\"ทีนี้ฟัง: dad, sad, pad คำเหล่านี้ลงท้ายด้วย -ad!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ พูดแต่ละคำตามครู",
+              "เด็ก ๆ ยกนิ้วโป้งขึ้นสำหรับคำที่ลงท้ายด้วย -an หรือ -ad และคว่ำนิ้วโป้งลงสำหรับคำอื่น"
+            ],
+            "watchFor": [
+              "เด็กที่ฟังเฉพาะเสียงแรก: พูดคำนั้นอีกครั้ง และชี้ที่คางตอนพูดส่วนท้ายคำ",
+              "เด็กที่ออกเสียง \"aan\" (แอน) ยาว: ให้ออกเสียง /a/ สั้น ๆ แบบใน \"apple\"",
+              "เด็กที่ทำนิ้วโป้งตามเพื่อน: ให้เด็กคนนั้นตอบคนเดียวด้วยบัตรอีก 1 ใบ"
+            ]
+          },
+          "soundLoop": {
+            "correct": {
+              "en": "\"Listen again: man, -an. Man ends with -an.\"",
+              "th": "\"ฟังอีกครั้ง: man, -an คำว่า man ลงท้ายด้วย -an\""
+            },
+            "practise": {
+              "en": "\"Say it with me: -an, -an, man.\"",
+              "th": "\"พูดพร้อมครู: -an, -an, man\""
+            },
+            "retest": {
+              "en": "\"Thumbs up if it ends with -an. Listen: pan, dog, fan.\"",
+              "th": "\"ยกนิ้วโป้งขึ้นถ้าคำลงท้ายด้วย -an: pan, dog, fan\""
+            }
+          },
+          "loopMinutes": 5
+        },
+        {
+          "id": "A2",
+          "title": {
+            "en": "See it",
+            "th": "ดูตัวอักษร"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Show the sound cards for the letters a and n side by side, and point to each letter: /a/, nnn. Slide your finger under them: -an.",
+              "Show the sound cards for the letters a and d side by side: /a/, /d/. Slide your finger under them: -ad.",
+              "Do the action of the week: hold up one hand for -an and the other hand for -ad. Clap a sound in front: mmm ... -an, man! /d/ ... -ad, dad!"
+            ],
+            "teacherLanguage": [
+              "\"Look. The letters a and n. /a/, nnn: -an.\"",
+              "\"Look. The letters a and d. /a/, /d/: -ad.\"",
+              "\"Watch me: mmm ... -an. Man! /d/ ... -ad. Dad!\"",
+              "\"Your turn. Say it and do it. Three times.\""
+            ],
+            "studentActions": [
+              "Children say -an and -ad and do the action, three times.",
+              "Children point to the letters a and n, then to the letters a and d."
+            ],
+            "watchFor": [
+              "A short /a/, as in \"apple\", in both families: not a long \"aa\".",
+              "Every child does the action, not only the front rows."
+            ]
+          },
+          "easier": {
+            "en": "Children say /a/ and nnn with the teacher first, then -an.",
+            "th": "เด็ก ๆ พูด /a/ และ nnn พร้อมครูก่อน แล้วจึงพูด -an"
+          },
+          "harder": {
+            "en": "Show the eight sound cards in a mixed order. Children say the sound of the card.",
+            "th": "ชูบัตรเสียงทั้ง 8 ใบแบบสลับลำดับ เด็ก ๆ บอกเสียงของบัตรนั้น"
+          },
+          "group": {
+            "en": "Two halves: one half says -an, and the other half says -ad. Then the halves change.",
+            "th": "แบ่งชั้นเป็น 2 ฝั่ง: ฝั่งหนึ่งพูด -an อีกฝั่งหนึ่งพูด -ad แล้วสลับกัน"
+          },
+          "materials": [
+            "sound cards: d, o, t, s, m, p, a, n"
+          ],
+          "th": {
+            "teacherActions": [
+              "ชูบัตรเสียง a และ n เคียงกัน และชี้ที่ตัวอักษรทีละตัว: /a/, nnn แล้วลากนิ้วผ่านใต้ตัวอักษรทั้ง 2 ตัว: -an",
+              "ชูบัตรเสียง a และ d เคียงกัน: /a/, /d/ แล้วลากนิ้วผ่านใต้ตัวอักษรทั้ง 2 ตัว: -ad",
+              "ทำท่าประจำสัปดาห์: ชูมือข้างหนึ่งแทน -an และอีกข้างหนึ่งแทน -ad แล้วตบมือใส่เสียงข้างหน้า: mmm ... -an, man! /d/ ... -ad, dad!"
+            ],
+            "teacherLanguage": [
+              "\"ดู ตัวอักษร a และ n: /a/, nnn: -an\"",
+              "\"ดู ตัวอักษร a และ d: /a/, /d/: -ad\"",
+              "\"ดูครู: mmm ... -an, Man! /d/ ... -ad, Dad!\"",
+              "\"ถึงตาเด็ก ๆ แล้ว ออกเสียงและทำท่า 3 ครั้ง\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ พูด -an และ -ad และทำท่า 3 ครั้ง",
+              "เด็ก ๆ ชี้ที่ตัวอักษร a และ n แล้วชี้ที่ตัวอักษร a และ d"
+            ],
+            "watchFor": [
+              "เสียง /a/ สั้น ๆ แบบใน \"apple\" ทั้ง 2 ตระกูลคำ ไม่ใช่ \"aa\" (แอ) ที่ยาว",
+              "เด็กทุกคนทำท่า ไม่ใช่เฉพาะแถวหน้า"
+            ]
+          },
+          "soundLoop": {
+            "correct": {
+              "en": "\"Look and listen: /a/, nnn: -an. /a/, /d/: -ad.\"",
+              "th": "\"ดูและฟัง: /a/, nnn: -an และ /a/, /d/: -ad\""
+            },
+            "practise": {
+              "en": "\"Point to the letters. Say -an and -ad with me, three times.\"",
+              "th": "\"ชี้ที่ตัวอักษร พูด -an และ -ad พร้อมครู 3 ครั้ง\""
+            },
+            "retest": {
+              "en": "\"Point to the letters a and d. What do they say? -ad!\"",
+              "th": "\"ชี้ที่ตัวอักษร a และ d ออกเสียงว่าอะไร? -ad!\""
+            }
+          },
+          "loopMinutes": 5
+        },
+        {
+          "id": "A3",
+          "title": {
+            "en": "Form it",
+            "th": "เขียนตัวอักษร"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Write the lower-case letter a large on the board, and say the formation words while you write. Then write the letter n after it (an), and the letter d after a new letter a (ad).",
+              "Write the letter a in the air with your back to the class, so your hand moves the same way as theirs.",
+              "Children write the letter a in the air, then trace it in the book three times."
+            ],
+            "teacherLanguage": [
+              "\"Start at the dot. Round to the left. Up to the top. Down.\"",
+              "\"Fingers up. Write the letter a in the air with me. Now the letter n after it: an!\"",
+              "\"Open your book. Find the letter a. Trace it three times. Start at the dot.\""
+            ],
+            "studentActions": [
+              "Children write the letter a in the air with one finger and say the formation words.",
+              "Children trace the letter a three times in the book, from the dot."
+            ],
+            "watchFor": [
+              "Children who draw the letter a as a circle and a line apart: keep the pencil on the paper, and go up and down in one stroke.",
+              "Children who make the letter n taller than the letter a: both letters sit on the line and have the same height.",
+              "Children who start at the bottom: take their hand and start at the dot."
+            ]
+          },
+          "easier": {
+            "en": "Children trace the letter a in the book with a finger first. Then they trace it with the pencil.",
+            "th": "เด็ก ๆ ใช้นิ้วลากเส้นตามตัวอักษร a ในหนังสือก่อน แล้วจึงใช้ดินสอลากเส้นตาม"
+          },
+          "harder": {
+            "en": "Write \"an\" and \"ad\" two times on the empty line, with no dots.",
+            "th": "เขียน \"an\" และ \"ad\" อย่างละ 2 ครั้งบนบรรทัดว่าง โดยไม่มีจุดนำ"
+          },
+          "group": {
+            "en": "Pairs: one child writes the letter a on the partner's back with a finger; the partner says /a/.",
+            "th": "ทำเป็นคู่: คู่คนที่ 1 ใช้นิ้วเขียนตัวอักษร a บนหลังของคู่คนที่ 2 คู่คนที่ 2 พูด /a/"
+          },
+          "materials": [
+            "board",
+            "student book: letter box a"
+          ],
+          "th": {
+            "teacherActions": [
+              "เขียนตัวอักษร a ตัวพิมพ์เล็กขนาดใหญ่บนกระดาน และพูดคำบอกวิธีเขียนขณะเขียน จากนั้นเขียนตัวอักษร n ต่อท้าย (an) และเขียนตัวอักษร d ต่อท้ายตัวอักษร a อีกตัวหนึ่ง (ad)",
+              "เขียนตัวอักษร a กลางอากาศโดยหันหลังให้เด็ก ๆ เพื่อให้มือของครูเคลื่อนไปทางเดียวกับมือของเด็ก ๆ",
+              "เด็ก ๆ เขียนตัวอักษร a กลางอากาศ แล้วลากเส้นตามตัวอักษร a ในหนังสือ 3 ครั้ง"
+            ],
+            "teacherLanguage": [
+              "\"เริ่มที่จุด วนไปทางซ้าย ขึ้นไปด้านบน ลง\"",
+              "\"ยกนิ้วขึ้น เขียนตัวอักษร a กลางอากาศพร้อมครู ทีนี้เขียนตัวอักษร n ต่อท้าย: an!\"",
+              "\"เปิดหนังสือ หาตัวอักษร a ลากเส้นตาม 3 ครั้ง เริ่มที่จุด\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ใช้นิ้ว 1 นิ้วเขียนตัวอักษร a กลางอากาศ และพูดคำบอกวิธีเขียน",
+              "เด็ก ๆ ลากเส้นตามตัวอักษร a ในหนังสือ 3 ครั้ง โดยเริ่มที่จุด"
+            ],
+            "watchFor": [
+              "เด็กที่เขียนตัวอักษร a เป็นวงกลมกับเส้นแยกกัน: ให้ดินสอแตะกระดาษตลอด แล้วลากขึ้นและลงในเส้นเดียว",
+              "เด็กที่เขียนตัวอักษร n สูงกว่าตัวอักษร a: ตัวอักษรทั้ง 2 ตัววางบนเส้นบรรทัดและสูงเท่ากัน",
+              "เด็กที่เริ่มเขียนจากด้านล่าง: จับมือเด็กแล้วเริ่มที่จุด"
+            ]
+          },
+          "soundLoop": {
+            "correct": {
+              "en": "\"Watch my hand again: round to the left, up to the top, and down. It says /a/.\"",
+              "th": "\"ดูมือครูอีกครั้ง: วนไปทางซ้าย ขึ้นไปด้านบน แล้วลง ตัวอักษรนี้ออกเสียง /a/\""
+            },
+            "practise": {
+              "en": "\"Write it in the air with me. Say /a/ as you write.\"",
+              "th": "\"เขียนกลางอากาศพร้อมครู และพูด /a/ ขณะเขียน\""
+            },
+            "retest": {
+              "en": "\"Write the letter a in your book. Say its sound: /a/.\"",
+              "th": "\"เขียนตัวอักษร a ในหนังสือ แล้วพูดเสียงของมัน: /a/\""
+            }
+          },
+          "loopMinutes": 4
+        },
+        {
+          "id": "A4",
+          "title": {
+            "en": "Blend it",
+            "th": "ผสมเสียง"
+          },
+          "minutes": 6,
+          "en": {
+            "teacherActions": [
+              "First by ear: keep the picture cards man, pan, and dad face down.",
+              "Say the three sounds with a short stop between them, then say them fast. Show the picture after the class says the word.",
+              "Then with letters: show the word cards \"man\", \"pan\", and \"tan\". Cover the first letter: the end is the same, -an. Show the first letter and read the word.",
+              "Show the word cards \"dad\", \"sad\", and \"pad\": the end of these words is -ad.",
+              "Put the word cards in two rows on the board: the -an family and the -ad family.",
+              "Say the sounds, not the letter names: /p/, /t/, and /d/ with no \"uh\" after them."
+            ],
+            "teacherLanguage": [
+              "\"Listen. Mmm - /a/ - nnn. What is the word? Man!\"",
+              "\"Next one. /p/ - /a/ - nnn. Pan! /d/ - /a/ - /d/. Dad!\"",
+              "\"Look at this word. Cover the m: -an. Mmm ... -an. Man! Now the letter p: /p/ ... -an. Pan!\"",
+              "\"/t/ ... -an. Tan! Now the -ad family: /d/ ... -ad. Dad! Sss ... -ad. Sad!\"",
+              "\"/p/ ... -ad. Pad! Pan, pad: the end is new!\""
+            ],
+            "studentActions": [
+              "Children listen to the three sounds and say the word.",
+              "Children read the words of the -an row and the -ad row with the teacher, then alone."
+            ],
+            "watchFor": [
+              "Children who read \"pan\" as \"pad\": point to the last letter and ask for its sound.",
+              "Children who guess the word from the first letter: cover the first letter, read the end, then show the first letter."
+            ]
+          },
+          "easier": {
+            "en": "Read only \"man\" and \"dad\" with the class, two times each.",
+            "th": "อ่านเฉพาะ \"man\" และ \"dad\" พร้อมทั้งชั้น คำละ 2 ครั้ง"
+          },
+          "harder": {
+            "en": "Say an end; children say a word of the family: \"-an!\" \"Man! Pan! Tan!\"",
+            "th": "พูดท้ายคำ เด็ก ๆ พูดคำในตระกูลนั้น: \"-an!\" \"Man! Pan! Tan!\""
+          },
+          "group": {
+            "en": "Pairs: partner A points under the letters, partner B reads the word.",
+            "th": "ทำเป็นคู่: คู่คนที่ 1 ชี้ใต้ตัวอักษร คู่คนที่ 2 อ่านคำ"
+          },
+          "materials": [
+            "picture cards: man, pan, dad",
+            "word cards: man, pan, tan, dad, sad, pad"
+          ],
+          "th": {
+            "teacherActions": [
+              "ขั้นแรกฝึกด้วยการฟัง: คว่ำบัตรภาพ man, pan และ dad ไว้",
+              "พูด 3 เสียงโดยหยุดสั้น ๆ ระหว่างเสียง แล้วพูดเร็ว ๆ เปิดให้ดูภาพหลังจากทั้งชั้นพูดคำ",
+              "จากนั้นฝึกด้วยตัวอักษร: ชูบัตรคำ \"man\", \"pan\" และ \"tan\" ปิดตัวอักษรตัวแรกไว้: ท้ายคำเหมือนกัน คือ -an แล้วเปิดตัวอักษรตัวแรกและอ่านคำ",
+              "ชูบัตรคำ \"dad\", \"sad\" และ \"pad\": ท้ายคำของคำเหล่านี้คือ -ad",
+              "ติดบัตรคำบนกระดานเป็น 2 แถว: ตระกูล -an และตระกูล -ad",
+              "ออกเสียงของตัวอักษร ไม่ใช่ชื่อตัวอักษร: /p/, /t/ และ /d/ ไม่มี \"uh\" (เออะ) ตามหลัง"
+            ],
+            "teacherLanguage": [
+              "\"ฟัง Mmm - /a/ - nnn คำนี้คือคำอะไร? Man! (ผู้ชาย)\"",
+              "\"คำต่อไป /p/ - /a/ - nnn Pan! (กระทะ) /d/ - /a/ - /d/ Dad! (พ่อ)\"",
+              "\"ดูคำนี้ ปิดตัวอักษร m: -an, Mmm ... -an, Man! ทีนี้ตัวอักษร p: /p/ ... -an, Pan!\"",
+              "\"/t/ ... -an, Tan! (สีน้ำตาลอ่อน) ทีนี้ตระกูล -ad: /d/ ... -ad, Dad! Sss ... -ad, Sad!\"",
+              "\"/p/ ... -ad, Pad! (สมุดฉีก) Pan, pad: ท้ายคำเปลี่ยนไป!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ฟัง 3 เสียง แล้วพูดคำ",
+              "เด็ก ๆ อ่านคำในแถว -an และแถว -ad พร้อมครู แล้วอ่านด้วยตัวเอง"
+            ],
+            "watchFor": [
+              "เด็กที่อ่าน \"pan\" เป็น \"pad\": ชี้ที่ตัวอักษรตัวสุดท้าย แล้วถามว่าออกเสียงอะไร",
+              "เด็กที่เดาคำจากตัวอักษรตัวแรก: ปิดตัวอักษรตัวแรก อ่านท้ายคำ แล้วเปิดตัวอักษรตัวแรก"
+            ]
+          },
+          "blendDrill": {
+            "words": [
+              {
+                "word": "man",
+                "sounds": [
+                  "/m/",
+                  "/a/",
+                  "/n/"
+                ],
+                "audio": [
+                  "phonemes/daniel/05-m.mp3",
+                  "phonemes/daniel/26-a-short.mp3",
+                  "phonemes/daniel/04-n.mp3"
+                ]
+              },
+              {
+                "word": "pan",
+                "sounds": [
+                  "/p/",
+                  "/a/",
+                  "/n/"
+                ],
+                "audio": [
+                  "phonemes/daniel/03-p.mp3",
+                  "phonemes/daniel/26-a-short.mp3",
+                  "phonemes/daniel/04-n.mp3"
+                ]
+              },
+              {
+                "word": "tan",
+                "sounds": [
+                  "/t/",
+                  "/a/",
+                  "/n/"
+                ],
+                "audio": [
+                  "phonemes/daniel/02-t.mp3",
+                  "phonemes/daniel/26-a-short.mp3",
+                  "phonemes/daniel/04-n.mp3"
+                ]
+              },
+              {
+                "word": "dad",
+                "sounds": [
+                  "/d/",
+                  "/a/",
+                  "/d/"
+                ],
+                "audio": [
+                  "phonemes/daniel/06-d.mp3",
+                  "phonemes/daniel/26-a-short.mp3",
+                  "phonemes/daniel/06-d.mp3"
+                ]
+              },
+              {
+                "word": "pad",
+                "sounds": [
+                  "/p/",
+                  "/a/",
+                  "/d/"
+                ],
+                "audio": [
+                  "phonemes/daniel/03-p.mp3",
+                  "phonemes/daniel/26-a-short.mp3",
+                  "phonemes/daniel/06-d.mp3"
+                ]
+              }
+            ],
+            "model": {
+              "en": "\"Listen. I say the sounds, then the word: /m/ - /a/ - /n/. Man!\"",
+              "th": "\"ฟัง ครูพูดทีละเสียง แล้วพูดเป็นคำ: /m/ - /a/ - /n/ Man!\""
+            },
+            "lead": {
+              "en": "\"Say it with me, three times: /m/ - /a/ - /n/. Man!\"",
+              "th": "\"พูดตามครู 3 รอบ: /m/ - /a/ - /n/ Man!\""
+            },
+            "test": {
+              "en": "\"Your turn. Say the sounds, then the word.\"",
+              "th": "\"ถึงตาเด็ก ๆ พูดทีละเสียง แล้วพูดเป็นคำ\""
+            },
+            "repeats": 3,
+            "correction": {
+              "en": "\"Stop. Listen again: /m/ - /a/ - /n/. Say the sounds with me, then the word.\"",
+              "th": "\"หยุดก่อน ฟังอีกครั้ง: /m/ - /a/ - /n/ พูดทีละเสียงพร้อมครู แล้วพูดเป็นคำ\""
+            }
+          },
+          "loopMinutes": 5
+        },
+        {
+          "id": "A5",
+          "title": {
+            "en": "Word wall",
+            "th": "ผนังคำศัพท์"
+          },
+          "minutes": 2,
+          "en": {
+            "teacherActions": [
+              "Put the family cards -an and -ad on the word wall, next to the 8 sound cards.",
+              "Put the new words on the wall: \"tan\", \"mad\", and \"pad\". The class reads the new words, then all the words on the wall."
+            ],
+            "teacherLanguage": [
+              "\"Here are the word families -an and -ad. Man, pan, tan. Dad, sad, pad.\"",
+              "\"Our new words! Read them with me: Tan. Mad. Pad.\"",
+              "\"Now read all the words: an, Nan, pan, nap, am, man, map, Pam, Sam, sat, mat, tap, Pat, on, top, pot, Tom, Mom, dad, sad, nod, dot, tan, mad, pad.\""
+            ],
+            "studentActions": [
+              "Children say the sounds and read the words at the wall."
+            ],
+            "watchFor": [
+              "Children who read \"mad\" as \"man\": point to the last letter and ask for its sound."
+            ]
+          },
+          "easier": {
+            "en": "Read only the 3 new words with the class, two times.",
+            "th": "อ่านเฉพาะคำใหม่ 3 คำพร้อมทั้งชั้น 2 ครั้ง"
+          },
+          "harder": {
+            "en": "A child reads one word on the wall alone, then says its first sound.",
+            "th": "เด็กคนหนึ่งอ่านคำ 1 คำบนผนังคำศัพท์ด้วยตัวเอง แล้วบอกเสียงแรกของคำนั้น"
+          },
+          "group": {
+            "en": "Whole class: one child points, and the class reads.",
+            "th": "ทั้งชั้น: เด็กคนหนึ่งชี้ และทั้งชั้นอ่าน"
+          },
+          "materials": [
+            "word wall",
+            "family cards: -an, -ad",
+            "word cards: tan, mad, pad"
+          ],
+          "th": {
+            "teacherActions": [
+              "ติดบัตรตระกูลคำ -an และ -ad บนผนังคำศัพท์ ข้างบัตรเสียงทั้ง 8 ใบ",
+              "ติดคำใหม่บนผนังคำศัพท์: \"tan\", \"mad\" และ \"pad\" ทั้งชั้นอ่านคำใหม่ แล้วอ่านทุกคำบนผนังคำศัพท์"
+            ],
+            "teacherLanguage": [
+              "\"นี่คือตระกูลคำ -an และ -ad: man, pan, tan และ dad, sad, pad\"",
+              "\"คำใหม่ของเรา! อ่านพร้อมครู: tan, mad, pad\"",
+              "\"ทีนี้อ่านทุกคำ: an, Nan, pan, nap, am, man, map, Pam, Sam, sat, mat, tap, Pat, on, top, pot, Tom, Mom, dad, sad, nod, dot, tan, mad, pad\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ออกเสียงและอ่านคำที่ผนังคำศัพท์"
+            ],
+            "watchFor": [
+              "เด็กที่อ่าน \"mad\" เป็น \"man\": ชี้ที่ตัวอักษรตัวสุดท้าย แล้วถามว่าออกเสียงอะไร"
+            ]
+          }
+        },
+        {
+          "id": "A6",
+          "title": {
+            "en": "New tricky words",
+            "th": "คำที่ต้องจำชุดใหม่"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Show the tricky word cards \"they\", \"too\", and \"were\". Show one card at a time.",
+              "Read the word. Show the letters that the class can sound out: the letter t in \"too\". \"They\" starts like \"the\", a tricky word that the class knows.",
+              "The other letters are tricky. In \"they\", the letters e and y say \"ay\". In \"too\", the two letters o say \"oo\". In \"were\", the letters say \"wer\", and the last letter e makes no sound.",
+              "Spell each word with letter names, then write it in the air."
+            ],
+            "teacherLanguage": [
+              "\"Look at this card. Read it with me: they. They are friends!\"",
+              "\"Next card. Read it with me: too. I like cake, too!\"",
+              "\"Next card. Read it with me: were. They were sad.\"",
+              "\"This is a tricky word. We remember it. Say it with me.\""
+            ],
+            "studentActions": [
+              "Children read each card three times: loud, quiet, loud.",
+              "Children point to two friends and say \"They are friends!\"; they rub their tummies and say \"I like cake, too!\""
+            ],
+            "watchFor": [
+              "Children who read \"they\" as \"the\": point to the letters e and y at the end: \"ay\".",
+              "Children who read \"too\" with the /o/ of \"octopus\": say \"too\" again; the two letters o say \"oo\"."
+            ]
+          },
+          "easier": {
+            "en": "Teach \"they\" and \"too\" today; \"were\" comes on the review strip tomorrow.",
+            "th": "สอน \"they\" และ \"too\" วันนี้ ส่วน \"were\" จะอยู่บนแถบทบทวนพรุ่งนี้"
+          },
+          "harder": {
+            "en": "Children say a sentence with a tricky word: \"They were sad.\" or \"I like cake, too!\"",
+            "th": "เด็ก ๆ พูดประโยคที่มีคำที่ต้องจำ: \"They were sad.\" (พวกเขาเสียใจ) หรือ \"I like cake, too!\" (หนูก็ชอบเค้กด้วย!)"
+          },
+          "group": {
+            "en": "Pairs: you show a card; partner A reads it to partner B. Then the partners change.",
+            "th": "ทำเป็นคู่: ครูชูบัตร 1 ใบ คู่คนที่ 1 อ่านให้คู่คนที่ 2 ฟัง แล้วสลับกัน"
+          },
+          "materials": [
+            "tricky word cards: they, too, were"
+          ],
+          "th": {
+            "teacherActions": [
+              "ชูบัตรคำที่ต้องจำ \"they\", \"too\" และ \"were\" ทีละใบ",
+              "อ่านคำนั้น ชี้ให้ดูตัวอักษรที่ทั้งชั้นสะกดออกเสียงได้: ตัวอักษร t ในคำ \"too\" คำว่า \"they\" ขึ้นต้นเหมือนคำว่า \"the\" ซึ่งเป็นคำที่ต้องจำที่ทั้งชั้นรู้จักแล้ว",
+              "ตัวอักษรอื่นเป็นส่วนที่ต้องจำ ในคำ \"they\" ตัวอักษร e และ y ออกเสียง \"ay\" (เอ) ในคำ \"too\" ตัวอักษร o 2 ตัวออกเสียง \"oo\" (อู) ในคำ \"were\" ตัวอักษรออกเสียง \"wer\" (เวอร์) และตัวอักษร e ตัวสุดท้ายไม่ออกเสียง",
+              "สะกดแต่ละคำด้วยชื่อตัวอักษร แล้วเขียนคำนั้นกลางอากาศ"
+            ],
+            "teacherLanguage": [
+              "\"ดูบัตรใบนี้ อ่านพร้อมครู: they (พวกเขา) เช่น They are friends! (พวกเขาเป็นเพื่อนกัน!)\"",
+              "\"บัตรใบต่อไป อ่านพร้อมครู: too (ด้วย) เช่น I like cake, too! (หนูก็ชอบเค้กด้วย!)\"",
+              "\"บัตรใบต่อไป อ่านพร้อมครู: were เช่น They were sad. (พวกเขาเสียใจ)\"",
+              "\"นี่คือคำที่ต้องจำ เราจำคำนี้ไว้ พูดพร้อมครู\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่านบัตรแต่ละใบ 3 ครั้ง: ดัง เบา ดัง",
+              "เด็ก ๆ ชี้ที่เพื่อน 2 คนแล้วพูด \"They are friends!\" (พวกเขาเป็นเพื่อนกัน!) และลูบท้องแล้วพูด \"I like cake, too!\" (หนูก็ชอบเค้กด้วย!)"
+            ],
+            "watchFor": [
+              "เด็กที่อ่าน \"they\" เป็น \"the\": ชี้ที่ตัวอักษร e และ y ท้ายคำ: \"ay\" (เอ)",
+              "เด็กที่อ่าน \"too\" โดยใช้เสียง /o/ แบบในคำ \"octopus\": พูดคำ \"too\" อีกครั้ง ตัวอักษร o 2 ตัวออกเสียง \"oo\" (อู)"
+            ]
+          },
+          "sightWords": {
+            "words": [
+              "they",
+              "too",
+              "were"
+            ],
+            "slide": {
+              "en": "Slide a finger under the word. Say: \"Read it the fast way.\"",
+              "th": "ลากนิ้วใต้คำ แล้วพูดว่า \"Read it the fast way.\" (อ่านแบบเร็ว)"
+            },
+            "check": {
+              "en": "Show one word. The class reads it in 3 seconds.",
+              "th": "ชูคำทีละคำ ให้ทั้งชั้นอ่านภายใน 3 วินาที"
+            },
+            "seconds": 3
+          },
+          "loopMinutes": 3
+        },
+        {
+          "id": "A7",
+          "title": {
+            "en": "Read it",
+            "th": "อ่าน"
+          },
+          "minutes": 1,
+          "en": {
+            "teacherActions": [
+              "Open the practice sheet in the book and point to each line once."
+            ],
+            "teacherLanguage": [
+              "\"Read the sounds with me: /a/, nnn, /d/, /o/, /t/, sss, mmm, /p/.\"",
+              "\"Read the words: Man. Pan. Tan. Dad. Sad. Pad.\"",
+              "\"Read the sentences: Dad has a pan. They were sad.\""
+            ],
+            "studentActions": [
+              "Children read the lines and point to the tricky words \"has\" and \"they\" and \"were\"."
+            ],
+            "watchFor": [
+              "Children who look at the wrong line: show the picture at the start of the line."
+            ]
+          },
+          "easier": {
+            "en": "Read only the line of sounds.",
+            "th": "อ่านเฉพาะบรรทัดของเสียง"
+          },
+          "harder": {
+            "en": "Children read \"Dad has a pan.\" alone.",
+            "th": "เด็ก ๆ อ่าน \"Dad has a pan.\" ด้วยตัวเอง"
+          },
+          "group": {
+            "en": "Pairs point to the lines for each other.",
+            "th": "ทำเป็นคู่: ชี้บรรทัดให้กันและกัน"
+          },
+          "materials": [
+            "student book: practice sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "เปิดหน้าฝึกอ่านในหนังสือ และชี้แต่ละบรรทัด 1 ครั้ง"
+            ],
+            "teacherLanguage": [
+              "\"อ่านเสียงพร้อมครู: /a/, nnn, /d/, /o/, /t/, sss, mmm, /p/\"",
+              "\"อ่านคำ: man, pan, tan, dad, sad, pad\"",
+              "\"อ่านประโยค: Dad has a pan. (พ่อมีกระทะ) They were sad. (พวกเขาเสียใจ)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่านแต่ละบรรทัด และชี้ที่คำที่ต้องจำ \"has\" และ \"they\" และ \"were\""
+            ],
+            "watchFor": [
+              "เด็กที่ดูผิดบรรทัด: ชี้ภาพที่ต้นบรรทัดให้ดู"
+            ]
+          },
+          "moved": "next-opening"
+        },
+        {
+          "id": "A8",
+          "title": {
+            "en": "Home card",
+            "th": "บัตรกิจกรรมที่บ้าน"
+          },
+          "minutes": 0,
+          "en": {
+            "teacherActions": [
+              "Read the Thai line on the home card to the class.",
+              "After class on day 1: tear the week 10 home card out of each student book, and put one card in each child's bag."
+            ],
+            "teacherLanguage": [
+              "\"Your home card is in your bag. Show it to your family.\"",
+              "\"Play a clothes game with your family. Put on your hat! Put on your shoes!\""
+            ],
+            "studentActions": [
+              "Children find the home card in their bag."
+            ],
+            "watchFor": [
+              "A child with no card: give the child a card at home time on day 2."
+            ]
+          },
+          "easier": {
+            "en": "Show the card to the child.",
+            "th": "ชูบัตรให้เด็กดู"
+          },
+          "harder": {
+            "en": "A child shows the card to a friend and says: \"Man, pan, tan! Put on your hat!\"",
+            "th": "เด็กคนหนึ่งเอาบัตรให้เพื่อนดูและพูดว่า: \"Man, pan, tan! Put on your hat!\" (ใส่หมวก!)"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "student book: home card"
+          ],
+          "th": {
+            "teacherActions": [
+              "อ่านข้อความภาษาไทยบนบัตรกิจกรรมที่บ้านให้ทั้งชั้นฟัง",
+              "หลังเลิกเรียนวันที่ 1: ฉีกบัตรกิจกรรมที่บ้านของสัปดาห์ที่ 10 ออกจากหนังสือนักเรียนของเด็กแต่ละคน แล้วใส่บัตรในกระเป๋าของเด็กคนละ 1 ใบ"
+            ],
+            "teacherLanguage": [
+              "\"บัตรกิจกรรมที่บ้านอยู่ในกระเป๋าของหนู ๆ แล้ว เอาให้ครอบครัวดูนะ\"",
+              "\"เล่นเกมแต่งตัวกับครอบครัว Put on your hat! (ใส่หมวก!) Put on your shoes! (ใส่รองเท้า!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ หาบัตรกิจกรรมที่บ้านในกระเป๋าของตัวเอง"
+            ],
+            "watchFor": [
+              "เด็กที่ไม่มีบัตร: ให้บัตรแก่เด็กตอนกลับบ้านในวันที่ 2"
+            ]
+          },
+          "moved": "next-opening"
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "d",
+            "week": 9,
+            "audio": "phonemes/daniel/06-d.mp3"
+          },
+          {
+            "kind": "sound",
+            "text": "o",
+            "week": 7,
+            "audio": "phonemes/daniel/29-o-short.mp3"
+          },
+          {
+            "kind": "tricky",
+            "text": "are",
+            "week": 9
+          },
+          {
+            "kind": "tricky",
+            "text": "has",
+            "week": 9
+          },
+          {
+            "kind": "frame",
+            "text": "I like ___. Yum!",
+            "week": 9
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    },
+    {
+      "share": {
+        "shots": [
+          {
+            "step": "B5",
+            "media": "video"
+          }
+        ],
+        "caption": {
+          "en": "Your child acts the story Dress Up! and says Put on your hat at the front of the class.",
+          "th": "ลูกแสดงเรื่อง Dress Up! และพูดประโยค Put on your hat หน้าชั้นค่ะ"
+        }
+      },
+      "id": "B",
+      "day": 2,
+      "title": {
+        "en": "Story Lesson",
+        "th": "บทเรียนนิทาน"
+      },
+      "prep": [
+        {
+          "en": "Get the book audio of \"Dress Up!\" ready on the tablet, or print its QR code (B3).",
+          "th": "เตรียมเสียงอ่านของหนังสือ \"Dress Up!\" บนแท็บเล็ต หรือพิมพ์คิวอาร์โค้ดของหนังสือไว้ (B3)"
+        }
+      ],
+      "steps": [
+        {
+          "id": "B1",
+          "title": {
+            "en": "Family words",
+            "th": "คำศัพท์ประจำหมวด"
+          },
+          "minutes": 5,
+          "en": {
+            "teacherActions": [
+              "Show each family picture card and say the word two times.",
+              "Put the cards on the board. Say a word; the class says it and acts putting it on (pull up the trousers, put on the hat, zip up the jacket).",
+              "Point to a card; the class says the word."
+            ],
+            "teacherLanguage": [
+              "\"Look. A hat. Say it: hat. Put on your hat!\"",
+              "\"Point to the card with the shoes! Stamp your feet!\"",
+              "\"What is this? A jacket! Zip it up!\""
+            ],
+            "studentActions": [
+              "Children say each word two times after the teacher.",
+              "Children point to the card and act putting it on."
+            ],
+            "watchFor": [
+              "Children who mix up \"dress\" and \"skirt\": show the two cards side by side and say both words again.",
+              "Children who say the Thai word: say the English; the child says it after you."
+            ]
+          },
+          "easier": {
+            "en": "Use four cards: hat, shoes, socks, T-shirt.",
+            "th": "ใช้บัตร 4 ใบ: hat, shoes, socks, T-shirt"
+          },
+          "harder": {
+            "en": "A child acts putting on one thing; the class says the word.",
+            "th": "เด็กคนหนึ่งทำท่าสวมใส่ของ 1 อย่าง ทั้งชั้นพูดคำนั้น"
+          },
+          "group": {
+            "en": "Pairs: partner A points to a card, partner B says the word and acts putting it on.",
+            "th": "ทำเป็นคู่: คู่คนที่ 1 ชี้ที่บัตร คู่คนที่ 2 พูดคำนั้นและทำท่าสวมใส่"
+          },
+          "materials": [
+            "family picture cards: dress, skirt, T-shirt, trousers, socks, shoes, jacket, hat"
+          ],
+          "th": {
+            "teacherActions": [
+              "ชูบัตรภาพคำศัพท์แต่ละใบ แล้วพูดคำนั้น 2 ครั้ง",
+              "ติดบัตรบนกระดาน ครูพูดคำ 1 คำ ทั้งชั้นพูดคำนั้นและทำท่าสวมใส่ (ดึงกางเกงขึ้น ใส่หมวก รูดซิปเสื้อแจ็กเก็ต)",
+              "ชี้ที่บัตร 1 ใบ ทั้งชั้นพูดคำนั้น"
+            ],
+            "teacherLanguage": [
+              "\"ดู A hat. (หมวก) พูดตาม: hat. Put on your hat! (ใส่หมวก!)\"",
+              "\"Point to the card with the shoes! (ชี้ที่บัตรรูปรองเท้า) Stamp your feet! (กระทืบเท้า!)\"",
+              "\"What is this? (นี่คืออะไร) A jacket! (เสื้อแจ็กเก็ต) Zip it up! (รูดซิปขึ้น!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ พูดแต่ละคำตามครู 2 ครั้ง",
+              "เด็ก ๆ ชี้ที่บัตร และทำท่าสวมใส่"
+            ],
+            "watchFor": [
+              "เด็กที่สับสนระหว่าง \"dress\" (ชุดกระโปรง) กับ \"skirt\" (กระโปรง): วางบัตร 2 ใบเคียงกันให้ดู แล้วพูดทั้ง 2 คำอีกครั้ง",
+              "เด็กที่พูดคำภาษาไทย: พูดเป็นภาษาอังกฤษ แล้วให้เด็กพูดตาม"
+            ]
+          }
+        },
+        {
+          "id": "B2",
+          "title": {
+            "en": "Picture walk",
+            "th": "ดูภาพก่อนอ่าน"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Show the cover and pages 1 to 7 of \"Dress Up!\". Cover the words with your hand. Keep page 8 for later.",
+              "On each page, point to the new thing on the child and ask \"What is this?\" The class says the word.",
+              "On page 7, point to the black nose in the dress-up box and ask who it is."
+            ],
+            "teacherLanguage": [
+              "\"Look at the cover. Who is this? It is Teacher Kim! And this is Nan.\"",
+              "\"Look at May. What is this? A dress!\"",
+              "\"Look in the box. What is this? Who is it?\""
+            ],
+            "studentActions": [
+              "Children say what they can see, in Thai or English.",
+              "Children say the clothes word on each page."
+            ],
+            "watchFor": [
+              "Children who answer in Thai: say the English; the child says it after you.",
+              "Do not open page 8 yet: keep the surprise for the reading."
+            ]
+          },
+          "easier": {
+            "en": "Say the clothes word with the class on every page.",
+            "th": "พูดคำศัพท์ชื่อเสื้อผ้าพร้อมทั้งชั้นในทุกหน้า"
+          },
+          "harder": {
+            "en": "Before you turn the page, ask: \"What is next?\"",
+            "th": "ก่อนพลิกหน้า ถามว่า: \"What is next?\" (หน้าต่อไปเป็นอะไร)"
+          },
+          "group": {
+            "en": "Whole class: quiet children tell a partner first, then the class.",
+            "th": "ทั้งชั้น: เด็กที่ไม่ค่อยกล้าพูดบอกคู่ก่อน แล้วจึงบอกทั้งชั้น"
+          },
+          "materials": [
+            "big book or screen: \"Dress Up!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "ให้ดูปกและหน้า 1 ถึง 7 ของ \"Dress Up!\" ใช้มือปิดคำไว้ เก็บหน้า 8 ไว้เปิดทีหลัง",
+              "ในแต่ละหน้า ชี้ที่เสื้อผ้าชิ้นใหม่บนตัวเด็กในภาพ แล้วถามว่า \"What is this?\" (นี่คืออะไร) ทั้งชั้นพูดคำนั้น",
+              "ที่หน้า 7 ชี้ที่จมูกสีดำในกล่องแต่งตัว แล้วถามว่าเป็นของใคร"
+            ],
+            "teacherLanguage": [
+              "\"ดูที่ปก นี่คือใคร? It is Teacher Kim! (นี่คือครู Kim) And this is Nan. (และนี่คือ Nan)\"",
+              "\"ดูที่ May What is this? (นี่คืออะไร) A dress! (ชุดกระโปรง)\"",
+              "\"ดูในกล่อง นี่คืออะไร? เป็นใคร?\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ บอกสิ่งที่เห็น เป็นภาษาไทยหรือภาษาอังกฤษ",
+              "เด็ก ๆ พูดคำศัพท์ชื่อเสื้อผ้าในแต่ละหน้า"
+            ],
+            "watchFor": [
+              "เด็กที่ตอบเป็นภาษาไทย: พูดเป็นภาษาอังกฤษ แล้วให้เด็กพูดตาม",
+              "ยังไม่เปิดหน้า 8: เก็บเซอร์ไพรส์ไว้ตอนอ่าน"
+            ]
+          }
+        },
+        {
+          "id": "B3",
+          "title": {
+            "en": "Listen",
+            "th": "ฟัง"
+          },
+          "minutes": 2,
+          "en": {
+            "teacherActions": [
+              "Play the audio of \"Dress Up!\" once, at 1.0 speed.",
+              "Point to the picture while the audio reads the page; turn the page with the audio."
+            ],
+            "teacherLanguage": [
+              "\"Now listen to the book. Eyes on the pictures.\"",
+              "\"Put on the clothes with the children in the book: pull, pull!\""
+            ],
+            "studentActions": [
+              "Children listen and look at the pictures.",
+              "Children act putting on the clothes on each page."
+            ],
+            "watchFor": [
+              "Children who do not look: hold the book closer to them."
+            ]
+          },
+          "easier": {
+            "en": "Play the audio at 0.75 speed.",
+            "th": "เปิดเสียงที่ความเร็ว 0.75"
+          },
+          "harder": {
+            "en": "Stop the audio before the clothes word on a page; the class says the word.",
+            "th": "หยุดเสียงก่อนถึงคำศัพท์ชื่อเสื้อผ้าในหน้านั้น ทั้งชั้นพูดคำนั้น"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "book audio, on the tablet or by the QR code: \"Dress Up!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "เปิดเสียงอ่าน \"Dress Up!\" 1 รอบ ที่ความเร็ว 1.0",
+              "ชี้ที่ภาพขณะเสียงอ่านหน้านั้น และพลิกหน้าไปพร้อมกับเสียง"
+            ],
+            "teacherLanguage": [
+              "\"ทีนี้ฟังหนังสือ ตาดูที่ภาพ\"",
+              "\"สวมเสื้อผ้าไปพร้อมกับเด็ก ๆ ในหนังสือ: ดึง ดึง!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ฟังและดูภาพ",
+              "เด็ก ๆ ทำท่าสวมเสื้อผ้าในแต่ละหน้า"
+            ],
+            "watchFor": [
+              "เด็กที่ไม่ดูภาพ: ถือหนังสือให้ใกล้เด็กมากขึ้น"
+            ]
+          }
+        },
+        {
+          "id": "B4",
+          "title": {
+            "en": "Read with me",
+            "th": "อ่านกับครู"
+          },
+          "minutes": 6,
+          "en": {
+            "teacherActions": [
+              "First reading: read each page and point under each word. The class says the page after you.",
+              "Second reading: read \"Put on your\" and stop. The class says the clothes word and acts putting it on.",
+              "Point to \"Put on your\" on pages 1 to 7: it is the frame of the week. On page 8, show the change: \"Put on your hat, Pip!\" Teacher Kim says it to Pip, so his name comes at the end."
+            ],
+            "teacherLanguage": [
+              "\"My turn: Put on your dress. Your turn!\"",
+              "\"Look at the words. Put on your ...\"",
+              "\"Read the last page with me: Put on your hat, Pip!\""
+            ],
+            "studentActions": [
+              "Children say each page after the teacher and point in the air.",
+              "Children say the clothes word on each page and act putting it on."
+            ],
+            "watchFor": [
+              "Children who say \"Put your\" with no \"on\": say the frame again slowly and tap the table for each word.",
+              "On the last page, let the children laugh, then read it again together."
+            ]
+          },
+          "easier": {
+            "en": "Read pages 1 to 4 and page 8 only.",
+            "th": "อ่านเฉพาะหน้า 1 ถึง 4 และหน้า 8"
+          },
+          "harder": {
+            "en": "Children read \"Put on your\" alone; you say only the clothes words.",
+            "th": "เด็ก ๆ อ่าน \"Put on your\" ด้วยตัวเอง ส่วนครูพูดเฉพาะคำศัพท์ชื่อเสื้อผ้า"
+          },
+          "group": {
+            "en": "Half the class reads \"Put on your\" (Teacher Kim), and the other half says the clothes word.",
+            "th": "ครึ่งชั้นอ่าน \"Put on your\" (ครู Kim) อีกครึ่งชั้นพูดคำศัพท์ชื่อเสื้อผ้า"
+          },
+          "materials": [
+            "big book or screen: \"Dress Up!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "อ่านรอบแรก: อ่านแต่ละหน้าและชี้ใต้แต่ละคำ ทั้งชั้นพูดหน้านั้นตาม",
+              "อ่านรอบที่สอง: อ่าน \"Put on your\" แล้วหยุด ทั้งชั้นพูดคำศัพท์ชื่อเสื้อผ้า และทำท่าสวมใส่",
+              "ชี้ที่ \"Put on your\" ในหน้า 1 ถึง 7: นี่คือกรอบประโยคของสัปดาห์ ที่หน้า 8 ชี้ให้ดูว่าประโยคเปลี่ยน: \"Put on your hat, Pip!\" (ใส่หมวกสิ Pip!) ครู Kim พูดกับ Pip ชื่อของ Pip จึงอยู่ท้ายประโยค"
+            ],
+            "teacherLanguage": [
+              "\"ตาครู: Put on your dress. (ใส่ชุดกระโปรง) ถึงตาเด็ก ๆ!\"",
+              "\"ดูที่คำ Put on your ... (ใส่ ...)\"",
+              "\"อ่านหน้าสุดท้ายพร้อมครู: Put on your hat, Pip! (ใส่หมวกสิ Pip!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ พูดแต่ละหน้าตามครู และชี้ในอากาศ",
+              "เด็ก ๆ พูดคำศัพท์ชื่อเสื้อผ้าในแต่ละหน้า และทำท่าสวมใส่"
+            ],
+            "watchFor": [
+              "เด็กที่พูด \"Put your\" โดยไม่มีคำว่า \"on\": พูดกรอบประโยคอีกครั้งช้า ๆ และเคาะโต๊ะ 1 ครั้งต่อ 1 คำ",
+              "ที่หน้าสุดท้าย ปล่อยให้เด็ก ๆ หัวเราะ แล้วอ่านอีกครั้งพร้อมกัน"
+            ]
+          }
+        },
+        {
+          "id": "B5",
+          "title": {
+            "en": "Frame practice",
+            "th": "ฝึกกรอบประโยค"
+          },
+          "minutes": 7,
+          "en": {
+            "teacherActions": [
+              "Write \"Put on your ___.\" on the board and point to each word. Show the big letter P at the start and the full stop at the end.",
+              "Hold up a family picture card and say \"Put on your hat.\" The class acts putting on a hat and says the frame.",
+              "Six children come to the front, one at a time. The child holds up a family picture card from B1 and says \"Put on your ___.\"; the class acts it. Then pairs play with the family picture cards."
+            ],
+            "teacherLanguage": [
+              "\"Listen: Put on your hat. Act it!\"",
+              "\"Your turn. Show a card. Say: Put on your ...\"",
+              "\"Now with your partner. Show a card. Say: Put on your ...\""
+            ],
+            "studentActions": [
+              "Six children hold up a family picture card and say \"Put on your ___.\"",
+              "Pairs: partner A shows a card and says \"Put on your ___.\"; partner B acts it. Then they change."
+            ],
+            "watchFor": [
+              "Children who say only the clothes word: say the frame again slowly and tap the table for each word.",
+              "Children who say \"Put on you hat\": say \"your\" again, slowly."
+            ]
+          },
+          "easier": {
+            "en": "The child says the frame together with the teacher.",
+            "th": "เด็กพูดกรอบประโยคพร้อมกับครู"
+          },
+          "harder": {
+            "en": "The child says the frame with a name: \"Put on your shoes, Ben!\"",
+            "th": "เด็กพูดกรอบประโยคพร้อมชื่อเพื่อน: \"Put on your shoes, Ben!\" (ใส่รองเท้าสิ Ben!)"
+          },
+          "group": {
+            "en": "Pairs, then two pairs together: four children say and act.",
+            "th": "ทำเป็นคู่ แล้วรวม 2 คู่เข้าด้วยกัน: เด็ก 4 คนพูดและทำท่า"
+          },
+          "materials": [
+            "board",
+            "family picture cards: dress, skirt, T-shirt, trousers, socks, shoes, jacket, hat"
+          ],
+          "th": {
+            "teacherActions": [
+              "เขียน \"Put on your ___.\" บนกระดาน และชี้ที่แต่ละคำ ชี้ให้ดูตัวอักษร P ตัวพิมพ์ใหญ่ที่ต้นประโยคและจุด (full stop) ที่ท้ายประโยค",
+              "ชูบัตรภาพคำศัพท์ 1 ใบ แล้วพูดว่า \"Put on your hat.\" (ใส่หมวก) ทั้งชั้นทำท่าใส่หมวกและพูดกรอบประโยค",
+              "เด็ก 6 คนออกมาหน้าชั้นทีละคน เด็กชูบัตรภาพคำศัพท์ 1 ใบจาก B1 แล้วพูดว่า \"Put on your ___.\" ทั้งชั้นทำท่าตาม จากนั้นให้เล่นเป็นคู่โดยใช้บัตรภาพคำศัพท์"
+            ],
+            "teacherLanguage": [
+              "\"ฟัง: Put on your hat. (ใส่หมวก) ทำท่าตาม!\"",
+              "\"ถึงตาหนูแล้ว ชูบัตร 1 ใบ แล้วพูดว่า: Put on your ...\"",
+              "\"ทีนี้ทำกับคู่ ชูบัตร 1 ใบ แล้วพูดว่า: Put on your ...\""
+            ],
+            "studentActions": [
+              "เด็ก 6 คนชูบัตรภาพคำศัพท์ และพูดว่า \"Put on your ___.\"",
+              "ทำเป็นคู่: คู่คนที่ 1 ชูบัตรและพูดว่า \"Put on your ___.\" คู่คนที่ 2 ทำท่าตาม แล้วสลับกัน"
+            ],
+            "watchFor": [
+              "เด็กที่พูดเฉพาะคำศัพท์ชื่อเสื้อผ้า: พูดกรอบประโยคอีกครั้งช้า ๆ และเคาะโต๊ะ 1 ครั้งต่อ 1 คำ",
+              "เด็กที่พูดว่า \"Put on you hat\": พูดคำว่า \"your\" อีกครั้งช้า ๆ"
+            ]
+          }
+        },
+        {
+          "id": "B6",
+          "title": {
+            "en": "Act it",
+            "th": "แสดงตามเรื่อง"
+          },
+          "minutes": 1,
+          "en": {
+            "teacherActions": [
+              "The whole class acts the book. You are Teacher Kim: say each page. The class acts putting on each thing, page by page.",
+              "On the last page, the class puts a pretend hat on a friend and says: \"Put on your hat, Pip!\""
+            ],
+            "teacherLanguage": [
+              "\"Put on your dress! Put on your skirt!\"",
+              "\"Now the last page! Put on your hat, Pip!\""
+            ],
+            "studentActions": [
+              "The children act each page. On the last page, they put a pretend hat on a friend."
+            ],
+            "watchFor": [
+              "Children who only watch: act with them."
+            ]
+          },
+          "easier": {
+            "en": "The class acts only; you say \"Put on your\" and the clothes word.",
+            "th": "ทั้งชั้นทำท่าอย่างเดียว ส่วนครูพูด \"Put on your\" และคำศัพท์ชื่อเสื้อผ้า"
+          },
+          "harder": {
+            "en": "Children say a new line: \"Put on your socks, Pip!\"",
+            "th": "เด็ก ๆ พูดประโยคใหม่ที่คิดเอง: \"Put on your socks, Pip!\" (ใส่ถุงเท้าสิ Pip!)"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "big book or screen: \"Dress Up!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "ทั้งชั้นแสดงตามหนังสือ ครูเป็นครู Kim: พูดทีละหน้า ทั้งชั้นทำท่าสวมเสื้อผ้าทีละหน้า",
+              "ที่หน้าสุดท้าย ทั้งชั้นทำท่าใส่หมวกให้เพื่อน และพูดว่า: \"Put on your hat, Pip!\""
+            ],
+            "teacherLanguage": [
+              "\"Put on your dress! (ใส่ชุดกระโปรง!) Put on your skirt! (ใส่กระโปรง!)\"",
+              "\"ทีนี้หน้าสุดท้าย! Put on your hat, Pip! (ใส่หมวกสิ Pip!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ทำท่าตามแต่ละหน้า ที่หน้าสุดท้าย เด็ก ๆ ทำท่าใส่หมวกให้เพื่อน"
+            ],
+            "watchFor": [
+              "เด็กที่ดูอย่างเดียว: ทำท่าพร้อมเด็ก"
+            ]
+          },
+          "moved": "next-opening"
+        },
+        {
+          "id": "B7",
+          "title": {
+            "en": "Sing it",
+            "th": "ร้องเพลง"
+          },
+          "minutes": 0,
+          "en": {
+            "teacherActions": [
+              "In the opening, play the karaoke video as the song of the week (item 3). The words are on the screen."
+            ],
+            "teacherLanguage": [
+              "\"Sing with the words on the screen. Point to the words!\""
+            ],
+            "studentActions": [
+              "Children sing and point to the words on the screen."
+            ],
+            "watchFor": [
+              "Children who only watch: give them the gesture to do (sway, nod)."
+            ]
+          },
+          "easier": {
+            "en": "Sing only the chorus.",
+            "th": "ร้องเฉพาะท่อนฮุก (chorus)"
+          },
+          "harder": {
+            "en": "Children sing the verse without the video.",
+            "th": "เด็ก ๆ ร้องท่อนเวิร์ส (verse) โดยไม่ใช้วิดีโอ"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "karaoke videos: \"Put On Your Hat!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "ในช่วงเปิดคาบ เปิดวิดีโอคาราโอเกะเป็นเพลงประจำสัปดาห์ (ข้อ 3 ของกิจวัตรเปิดคาบ) เนื้อเพลงอยู่บนจอ"
+            ],
+            "teacherLanguage": [
+              "\"ร้องตามเนื้อเพลงบนจอ ชี้ที่คำ!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ร้องเพลงและชี้ที่คำบนจอ"
+            ],
+            "watchFor": [
+              "เด็กที่ดูอย่างเดียว: ให้เด็กทำท่าประกอบเพลง (โยกตัว พยักหน้า)"
+            ]
+          },
+          "moved": "next-opening"
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "d",
+            "week": 9,
+            "audio": "phonemes/daniel/06-d.mp3"
+          },
+          {
+            "kind": "sound",
+            "text": "s",
+            "week": 5,
+            "audio": "phonemes/daniel/01-s.mp3"
+          },
+          {
+            "kind": "tricky",
+            "text": "they",
+            "week": 10
+          },
+          {
+            "kind": "tricky",
+            "text": "too",
+            "week": 10
+          },
+          {
+            "kind": "frame",
+            "text": "I like ___. Yum!",
+            "week": 9
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    },
+    {
+      "share": {
+        "shots": [
+          {
+            "step": "C4",
+            "media": "video"
+          }
+        ],
+        "caption": {
+          "en": "One child reads one page of the book The Tan Man aloud to the class.",
+          "th": "เด็กหนึ่งคนอ่านหนังสือ The Tan Man หนึ่งหน้าดัง ๆ ให้เพื่อน ๆ ฟังค่ะ"
+        }
+      },
+      "id": "C",
+      "day": 3,
+      "title": {
+        "en": "Spell and Read",
+        "th": "สะกดและอ่าน"
+      },
+      "prep": [
+        {
+          "en": "Check that each child's letter card set has the eight letter cards a, n, d, o, t, s, m, p.",
+          "th": "ตรวจดูว่าชุดบัตรตัวอักษรของเด็กแต่ละคนมีบัตรตัวอักษร 8 ใบ: a, n, d, o, t, s, m, p"
+        }
+      ],
+      "steps": [
+        {
+          "id": "C1",
+          "title": {
+            "en": "Sound review",
+            "th": "ทบทวนเสียง"
+          },
+          "minutes": 2,
+          "en": {
+            "teacherActions": [
+              "Show the 8 sound cards fast, in a mixed order.",
+              "Children say the sound and do the action of the card."
+            ],
+            "teacherLanguage": [
+              "\"What sound? /a/! And with the letter n: -an!\"",
+              "\"What sound? /d/! Drum, drum!\"",
+              "\"/o/, /t/, sss, mmm, /p/, nnn: say the sound and do the action of each card.\"",
+              "\"Again, faster!\""
+            ],
+            "studentActions": [
+              "Children say the sound and do the action."
+            ],
+            "watchFor": [
+              "A short /a/, as in \"apple\", not a long \"aa\"."
+            ]
+          },
+          "easier": {
+            "en": "Show each card two times in the same order before the fast round.",
+            "th": "ชูบัตรแต่ละใบ 2 ครั้งตามลำดับเดิมก่อนรอบเร็ว"
+          },
+          "harder": {
+            "en": "Show a card for a short time only, then hide it.",
+            "th": "ชูบัตรเพียงช่วงสั้น ๆ แล้วซ่อน"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "sound cards: d, o, t, s, m, p, a, n"
+          ],
+          "th": {
+            "teacherActions": [
+              "ชูบัตรเสียงทั้ง 8 ใบอย่างรวดเร็ว แบบสลับลำดับ",
+              "เด็ก ๆ ออกเสียงและทำท่าประจำเสียงของบัตรนั้น"
+            ],
+            "teacherLanguage": [
+              "\"เสียงอะไร? /a/! และเมื่อมีตัวอักษร n ตามหลัง: -an!\"",
+              "\"เสียงอะไร? /d/! ตีกลอง ตีกลอง!\"",
+              "\"/o/, /t/, sss, mmm, /p/, nnn: ออกเสียงและทำท่าประจำเสียงของบัตรแต่ละใบ\"",
+              "\"อีกครั้ง เร็วขึ้น!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ออกเสียงและทำท่าประจำเสียง"
+            ],
+            "watchFor": [
+              "เสียง /a/ สั้น ๆ แบบใน \"apple\" ไม่ใช่ \"aa\" (แอ) ที่ยาว"
+            ]
+          }
+        },
+        {
+          "id": "C2",
+          "title": {
+            "en": "Letter cards",
+            "th": "บัตรตัวอักษร"
+          },
+          "minutes": 5,
+          "en": {
+            "teacherActions": [
+              "Each child has a workmat and the eight letter cards of the week: a, n, d, o, t, s, m, p.",
+              "Build a chain, one change at a time: the word man, then pan, then pad, then sad.",
+              "Children push one card into a box for each sound and say the sound, then read the word."
+            ],
+            "teacherLanguage": [
+              "\"Make man. Mmm - /a/ - nnn. Push the cards.\"",
+              "\"Change the letter m to the letter p. What is the word now? Pan!\"",
+              "\"Change the letter n to the letter d. /p/ - /a/ - /d/. Pad! The family is new: -ad.\"",
+              "\"Now change the letter p to the letter s. Sss - /a/ - /d/. Sad!\""
+            ],
+            "studentActions": [
+              "Children push the cards, say the sounds, and read each word."
+            ],
+            "watchFor": [
+              "Children who change the wrong card: say the old word and the new word slowly, and ask which sound is new."
+            ]
+          },
+          "easier": {
+            "en": "Build only \"man\" and \"pan\", with the teacher.",
+            "th": "ต่อเฉพาะคำ \"man\" และ \"pan\" พร้อมครู"
+          },
+          "harder": {
+            "en": "The child builds \"tan\" and \"dad\" with no help, and reads both words.",
+            "th": "เด็กต่อคำ \"tan\" และ \"dad\" ด้วยตัวเอง และอ่านทั้ง 2 คำ"
+          },
+          "group": {
+            "en": "Pairs share one workmat and take turns to push the cards.",
+            "th": "ทำเป็นคู่: ใช้แผ่นรองกิจกรรมร่วมกัน 1 แผ่น และผลัดกันเลื่อนบัตร"
+          },
+          "materials": [
+            "workmats (class set)",
+            "letter cards (class set): a, n, d, o, t, s, m, p"
+          ],
+          "th": {
+            "teacherActions": [
+              "เด็กแต่ละคนมีแผ่นรองกิจกรรม 1 แผ่น และบัตรตัวอักษร 8 ใบของสัปดาห์นี้: a, n, d, o, t, s, m, p",
+              "ต่อคำทีละขั้น โดยเปลี่ยนบัตรครั้งละ 1 ใบ: คำ man แล้ว pan แล้ว pad แล้ว sad",
+              "เด็ก ๆ เลื่อนบัตรเข้าช่องทีละใบ ใบละ 1 เสียง และออกเสียงนั้น แล้วอ่านคำ"
+            ],
+            "teacherLanguage": [
+              "\"ต่อคำ man Mmm - /a/ - nnn เลื่อนบัตร\"",
+              "\"เปลี่ยนตัวอักษร m เป็นตัวอักษร p ตอนนี้เป็นคำอะไร? Pan!\"",
+              "\"เปลี่ยนตัวอักษร n เป็นตัวอักษร d /p/ - /a/ - /d/ Pad! ตระกูลคำเปลี่ยนเป็น -ad\"",
+              "\"ทีนี้เปลี่ยนตัวอักษร p เป็นตัวอักษร s Sss - /a/ - /d/ Sad!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ เลื่อนบัตร ออกเสียง และอ่านแต่ละคำ"
+            ],
+            "watchFor": [
+              "เด็กที่เปลี่ยนบัตรผิดใบ: พูดคำเดิมและคำใหม่ช้า ๆ แล้วถามว่าเสียงไหนเป็นเสียงใหม่"
+            ]
+          }
+        },
+        {
+          "id": "C3",
+          "title": {
+            "en": "Dictation",
+            "th": "เขียนตามคำบอก"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Say the sound /a/; children say it, then write the letter a in the book. Do it two times.",
+              "Say \"man\". Children say the sounds on 3 fingers, then write the word in 3 boxes.",
+              "Then children trace the sentence \"Tom and Dad run.\" on the line."
+            ],
+            "teacherLanguage": [
+              "\"When I say /a/, you write the letter a. Ready? /a/.\"",
+              "\"Listen: man. Say the sounds on your fingers: mmm - /a/ - nnn. Write one letter in each box.\"",
+              "\"Now trace: Tom and Dad run. A big letter T at the start, and a big letter D in Dad. A full stop at the end.\""
+            ],
+            "studentActions": [
+              "Children write the letter a two times and the word \"man\" in the book.",
+              "Children trace \"Tom and Dad run.\""
+            ],
+            "watchFor": [
+              "Children who write the letter a as a circle and a line apart: show the formation again: start at the dot, round to the left, up to the top, and down, in one stroke."
+            ]
+          },
+          "easier": {
+            "en": "Children trace \"man\" before they write it.",
+            "th": "เด็ก ๆ ลากเส้นตาม \"man\" ก่อนเขียนเอง"
+          },
+          "harder": {
+            "en": "Children write \"pan\" in 3 boxes, too.",
+            "th": "เด็ก ๆ เขียน \"pan\" ใน 3 ช่องด้วย"
+          },
+          "group": {
+            "en": "Pairs check each other's letter a: start at the dot.",
+            "th": "ทำเป็นคู่: ตรวจตัวอักษร a ของกันและกัน (เริ่มที่จุด)"
+          },
+          "materials": [
+            "student book: dictation lines"
+          ],
+          "th": {
+            "teacherActions": [
+              "ออกเสียง /a/ เด็ก ๆ พูดตาม แล้วเขียนตัวอักษร a ในหนังสือ ทำ 2 ครั้ง",
+              "พูด \"man\" เด็ก ๆ ออกเสียงทีละเสียงพร้อมชูนิ้วเสียงละ 1 นิ้ว แล้วเขียนคำลงใน 3 ช่อง",
+              "จากนั้นเด็ก ๆ ลากเส้นตามประโยค \"Tom and Dad run.\" บนบรรทัด"
+            ],
+            "teacherLanguage": [
+              "\"เมื่อครูพูด /a/ ให้เด็ก ๆ เขียนตัวอักษร a พร้อมไหม? /a/\"",
+              "\"ฟัง: man ออกเสียงทีละเสียงและชูนิ้วทีละนิ้ว: mmm - /a/ - nnn เขียนตัวอักษรช่องละ 1 ตัว\"",
+              "\"ทีนี้ลากเส้นตาม: Tom and Dad run. (Tom และพ่อวิ่ง) ตัวอักษร T ตัวพิมพ์ใหญ่ที่ต้นประโยค และตัวอักษร D ตัวพิมพ์ใหญ่ในคำว่า Dad ใส่จุดที่ท้ายประโยค\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ เขียนตัวอักษร a 2 ครั้ง และเขียนคำ \"man\" ในหนังสือ",
+              "เด็ก ๆ ลากเส้นตาม \"Tom and Dad run.\""
+            ],
+            "watchFor": [
+              "เด็กที่เขียนตัวอักษร a เป็นวงกลมกับเส้นแยกกัน: แสดงวิธีเขียนให้ดูอีกครั้ง: เริ่มที่จุด วนไปทางซ้าย ขึ้นไปด้านบน แล้วลง ในเส้นเดียว"
+            ]
+          }
+        },
+        {
+          "id": "C4",
+          "title": {
+            "en": "Decodable: read together",
+            "th": "หนังสือฝึกสะกดอ่าน: อ่านด้วยกัน"
+          },
+          "minutes": 7,
+          "en": {
+            "teacherActions": [
+              "Show the cover of \"The Tan Man\". Read the title and ask what the book is about.",
+              "Show the \"Sounds in this book\" page: the class says -an and -ad, sounds out \"tan\", \"man\", \"pan\", \"Dad\", and \"sad\", and reads the tricky words \"they\", \"were\", and \"too\". Show the word list on the back cover: these are the main words of the book.",
+              "Read page 1 with the class: sound out \"Dad\" and \"pan\" with your finger under the letters, and read \"has\" and \"a\" as tricky words.",
+              "Then pairs read: partner A reads a page, partner B reads the next."
+            ],
+            "teacherLanguage": [
+              "\"Look. The Tan Man. Who is it? A small man made of cake! Can he run?\"",
+              "\"Look at this page. These are the sounds and the words of the book. What sound? -an! -ad!\"",
+              "\"Finger under the letters. /d/ - /a/ - /d/. Dad! /p/ - /a/ - nnn. Pan!\"",
+              "\"Your turn with your partner. Partner A reads, partner B reads, partner A reads.\""
+            ],
+            "studentActions": [
+              "Children read each page with a finger under the words.",
+              "Pairs take turns, page by page.",
+              "Each child colors their own book."
+            ],
+            "watchFor": [
+              "Children who read \"pan\" as \"pad\": point to the last letter and ask for its sound.",
+              "Children sound out \"tan\", \"man\", \"pan\", \"Tom\", \"Dad\", \"sad\", \"on\", \"mat\", and \"sat\" with the letters. The other words are tricky words: the, has, a, run, and, they, were, too."
+            ]
+          },
+          "easier": {
+            "en": "The child reads with the teacher, page by page.",
+            "th": "เด็กอ่านพร้อมครูทีละหน้า"
+          },
+          "harder": {
+            "en": "The child reads the whole book alone to the partner.",
+            "th": "เด็กอ่านทั้งเล่มให้คู่ฟังด้วยตัวเอง"
+          },
+          "group": {
+            "en": "Pairs; the teacher sits with one pair.",
+            "th": "ทำเป็นคู่ ครูนั่งกับ 1 คู่"
+          },
+          "materials": [
+            "small books (each child's own): \"The Tan Man\"",
+            "crayons"
+          ],
+          "th": {
+            "teacherActions": [
+              "ให้ดูปกของ \"The Tan Man\" อ่านชื่อเรื่อง แล้วถามว่าหนังสือเล่มนี้เกี่ยวกับอะไร",
+              "ให้ดูหน้า \"Sounds in this book\" (เสียงในหนังสือเล่มนี้): ทั้งชั้นพูด -an และ -ad สะกดออกเสียง \"tan\", \"man\", \"pan\", \"Dad\" และ \"sad\" และอ่านคำที่ต้องจำ \"they\", \"were\" และ \"too\" จากนั้นให้ดูรายการคำที่ปกหลัง: นี่คือคำหลักในหนังสือเล่มนี้",
+              "อ่านหน้า 1 พร้อมทั้งชั้น: สะกดออกเสียง \"Dad\" และ \"pan\" โดยวางนิ้วใต้ตัวอักษร และอ่าน \"has\" และ \"a\" เป็นคำที่ต้องจำ",
+              "จากนั้นให้อ่านเป็นคู่: คู่คนที่ 1 อ่าน 1 หน้า คู่คนที่ 2 อ่านหน้าถัดไป"
+            ],
+            "teacherLanguage": [
+              "\"ดู The Tan Man (ขนมปังขิงรูปคน) นี่คือใคร? ขนมรูปคนตัวเล็ก ๆ! เขาวิ่งได้ไหม?\"",
+              "\"ดูหน้านี้ นี่คือเสียงและคำในหนังสือ เสียงอะไร? -an! -ad!\"",
+              "\"วางนิ้วใต้ตัวอักษร /d/ - /a/ - /d/ Dad! /p/ - /a/ - nnn Pan!\"",
+              "\"ถึงตาเด็ก ๆ อ่านกับคู่ คู่คนที่ 1 อ่าน คู่คนที่ 2 อ่าน คู่คนที่ 1 อ่าน\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่านแต่ละหน้า โดยวางนิ้วใต้คำ",
+              "คู่ผลัดกันอ่านทีละหน้า",
+              "เด็ก ๆ ระบายสีหนังสือเล่มเล็กของตัวเอง"
+            ],
+            "watchFor": [
+              "เด็กที่อ่าน \"pan\" เป็น \"pad\": ชี้ที่ตัวอักษรตัวสุดท้าย แล้วถามว่าออกเสียงอะไร",
+              "เด็ก ๆ สะกดออกเสียง \"tan\", \"man\", \"pan\", \"Tom\", \"Dad\", \"sad\", \"on\", \"mat\" และ \"sat\" ด้วยตัวอักษร คำอื่นเป็นคำที่ต้องจำ: the, has, a, run, and, they, were, too"
+            ]
+          }
+        },
+        {
+          "id": "C5",
+          "title": {
+            "en": "Comprehension",
+            "th": "ตรวจความเข้าใจ"
+          },
+          "minutes": 3,
+          "en": {
+            "teacherActions": [
+              "Ask two questions about the book, one with the frame of the week. Children answer with a short sentence."
+            ],
+            "teacherLanguage": [
+              "\"Look at page 3. Who can run? The tan man!\"",
+              "\"Look at page 8. The man sat, too. He has no hat. Tell him: Put on your hat, man!\""
+            ],
+            "studentActions": [
+              "Children answer, then say the full answer with the teacher."
+            ],
+            "watchFor": [
+              "Children who answer with one word: say the full answer; the child says it after you."
+            ]
+          },
+          "easier": {
+            "en": "Ask only yes or no questions: \"Were they sad?\"",
+            "th": "ถามเฉพาะคำถามแบบใช่หรือไม่ใช่: \"Were they sad?\" (พวกเขาเสียใจใช่ไหม)"
+          },
+          "harder": {
+            "en": "A child asks a question about a page: \"Is the man on a mat?\"",
+            "th": "เด็กคนหนึ่งถามคำถามเกี่ยวกับหน้าหนึ่ง: \"Is the man on a mat?\" (ขนมรูปคนอยู่บนเสื่อใช่ไหม)"
+          },
+          "group": {
+            "en": "Pairs ask each other one question.",
+            "th": "ทำเป็นคู่: ผลัดกันถามคำถามคนละ 1 ข้อ"
+          },
+          "materials": [
+            "small books (each child's own): \"The Tan Man\""
+          ],
+          "th": {
+            "teacherActions": [
+              "ถามคำถาม 2 ข้อเกี่ยวกับหนังสือ โดยให้ 1 ข้อใช้กรอบประโยคของสัปดาห์ เด็ก ๆ ตอบเป็นประโยคสั้น ๆ"
+            ],
+            "teacherLanguage": [
+              "\"ดูหน้า 3 Who can run? (ใครวิ่งได้) The tan man! (ขนมปังขิงรูปคน!)\"",
+              "\"ดูหน้า 8 The man sat, too. (ขนมรูปคนก็นั่งด้วย) เขาไม่มีหมวก บอกเขาว่า: Put on your hat, man! (ใส่หมวกสิ!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ตอบ แล้วพูดคำตอบเต็มพร้อมครู"
+            ],
+            "watchFor": [
+              "เด็กที่ตอบด้วยคำเดียว: พูดคำตอบเต็ม แล้วให้เด็กพูดตาม"
+            ]
+          },
+          "loopMinutes": 3
+        },
+        {
+          "id": "C6",
+          "title": {
+            "en": "Favorite page",
+            "th": "หน้าที่ชอบ"
+          },
+          "minutes": 1,
+          "en": {
+            "teacherActions": [
+              "Ask two or three children to read their favorite page of \"The Tan Man\"."
+            ],
+            "teacherLanguage": [
+              "\"Which page do you like? Read it to us.\""
+            ],
+            "studentActions": [
+              "Two or three children read one page each."
+            ],
+            "watchFor": [
+              "Children who are not sure: let them choose a page, then read it with them."
+            ]
+          },
+          "easier": {
+            "en": "The child points to the page; the class reads it.",
+            "th": "เด็กชี้ที่หน้านั้น ทั้งชั้นอ่าน"
+          },
+          "harder": {
+            "en": "The child reads the page and says why: \"I like the tan man!\"",
+            "th": "เด็กอ่านหน้านั้นและบอกเหตุผล: \"I like the tan man!\" (หนูชอบขนมรูปคน!)"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "small books (each child's own): \"The Tan Man\""
+          ],
+          "th": {
+            "teacherActions": [
+              "ให้เด็ก 2 หรือ 3 คนอ่านหน้าที่ชอบใน \"The Tan Man\""
+            ],
+            "teacherLanguage": [
+              "\"หนูชอบหน้าไหน? อ่านให้เราฟัง\""
+            ],
+            "studentActions": [
+              "เด็ก 2 หรือ 3 คนอ่านคนละ 1 หน้า"
+            ],
+            "watchFor": [
+              "เด็กที่ไม่แน่ใจ: ให้เด็กเลือกหน้า แล้วอ่านพร้อมเด็ก"
+            ]
+          },
+          "moved": "next-opening"
+        },
+        {
+          "id": "C7",
+          "title": {
+            "en": "Sticker",
+            "th": "สติกเกอร์"
+          },
+          "minutes": 3,
+          "en": {
+            "teacherActions": [
+              "Give each child the sticker of \"The Tan Man\".",
+              "Children put it on number 2 of the book map in their book."
+            ],
+            "teacherLanguage": [
+              "\"You read the book! Here is your sticker.\"",
+              "\"Put it on the book map, on number 2.\""
+            ],
+            "studentActions": [
+              "Children put the sticker on the book map and say the book title."
+            ],
+            "watchFor": [
+              "Children who put the sticker in the wrong place: show number 2 on the map."
+            ]
+          },
+          "easier": {
+            "en": "Put the sticker on the map with the child.",
+            "th": "ติดสติกเกอร์บนแผนที่หนังสือพร้อมกับเด็ก"
+          },
+          "harder": {
+            "en": "The child says the title and reads one page from the book.",
+            "th": "เด็กพูดชื่อหนังสือและอ่าน 1 หน้าจากหนังสือ"
+          },
+          "group": {
+            "en": "The table leader gives out the stickers.",
+            "th": "หัวหน้าโต๊ะแจกสติกเกอร์"
+          },
+          "materials": [
+            "stickers: \"The Tan Man\"",
+            "student book: book map"
+          ],
+          "th": {
+            "teacherActions": [
+              "แจกสติกเกอร์ \"The Tan Man\" ให้เด็กแต่ละคน",
+              "เด็ก ๆ ติดสติกเกอร์ที่หมายเลข 2 ของแผนที่หนังสือในหนังสือของตัวเอง"
+            ],
+            "teacherLanguage": [
+              "\"เด็ก ๆ อ่านหนังสือจบแล้ว! นี่คือสติกเกอร์ของเด็ก ๆ\"",
+              "\"ติดที่แผนที่หนังสือ ที่หมายเลข 2\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ติดสติกเกอร์บนแผนที่หนังสือ และพูดชื่อหนังสือ"
+            ],
+            "watchFor": [
+              "เด็กที่ติดสติกเกอร์ผิดที่: ชี้หมายเลข 2 บนแผนที่หนังสือให้ดู"
+            ]
+          }
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "s",
+            "week": 5,
+            "audio": "phonemes/daniel/01-s.mp3"
+          },
+          {
+            "kind": "sound",
+            "text": "d",
+            "week": 9,
+            "audio": "phonemes/daniel/06-d.mp3"
+          },
+          {
+            "kind": "tricky",
+            "text": "were",
+            "week": 10
+          },
+          {
+            "kind": "tricky",
+            "text": "cannot",
+            "week": 9
+          },
+          {
+            "kind": "frame",
+            "text": "Put on your ___.",
+            "week": 10
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    },
+    {
+      "share": {
+        "shots": [
+          {
+            "step": "D4",
+            "media": "photo"
+          },
+          {
+            "step": "D5",
+            "media": "video"
+          }
+        ],
+        "caption": {
+          "en": "The photo shows the sentence Put on your hat in your child's hand. The video shows your child reading it to the class.",
+          "th": "ภาพถ่ายคือประโยค Put on your hat ที่ลูกเขียนเอง ส่วนวิดีโอคือตอนที่ลูกอ่านประโยคนั้นให้เพื่อน ๆ ฟังค่ะ"
+        }
+      },
+      "id": "D",
+      "day": 4,
+      "title": {
+        "en": "Read and Write",
+        "th": "อ่านและเขียน"
+      },
+      "prep": [
+        {
+          "en": "Put crayons on each table, and mark the writing page in the student books (D4).",
+          "th": "วางสีเทียนไว้ทุกโต๊ะ และคั่นหน้ากิจกรรมเขียนในหนังสือนักเรียนไว้ (D4)"
+        }
+      ],
+      "steps": [
+        {
+          "id": "D1",
+          "title": {
+            "en": "Re-read",
+            "th": "อ่านซ้ำ"
+          },
+          "minutes": 5,
+          "en": {
+            "teacherActions": [
+              "Children read \"The Tan Man\" again in pairs, with a finger under the words. Partner A reads a page, partner B reads the next.",
+              "Sit with one table and listen to each child read two pages."
+            ],
+            "teacherLanguage": [
+              "\"Read the book again. Finger under the words.\"",
+              "\"Read page 3 to me. Good! Run, man, run!\""
+            ],
+            "studentActions": [
+              "Children read the book in pairs, with a finger under each word."
+            ],
+            "watchFor": [
+              "Note on the record sheet the children who cannot yet sound out \"tan\", \"man\", and \"Dad\"."
+            ]
+          },
+          "easier": {
+            "en": "The child reads together with the partner.",
+            "th": "เด็กอ่านพร้อมกับคู่"
+          },
+          "harder": {
+            "en": "The child reads the book alone to the partner.",
+            "th": "เด็กอ่านหนังสือให้คู่ฟังด้วยตัวเอง"
+          },
+          "group": {
+            "en": "Pairs; the teacher listens to one table.",
+            "th": "ทำเป็นคู่ ครูฟัง 1 โต๊ะ"
+          },
+          "materials": [
+            "small books (each child's own): \"The Tan Man\"",
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "เด็ก ๆ อ่าน \"The Tan Man\" อีกครั้งเป็นคู่ โดยวางนิ้วใต้คำ คู่คนที่ 1 อ่าน 1 หน้า คู่คนที่ 2 อ่านหน้าถัดไป",
+              "นั่งกับ 1 โต๊ะ และฟังเด็กแต่ละคนอ่าน 2 หน้า"
+            ],
+            "teacherLanguage": [
+              "\"อ่านหนังสืออีกครั้ง วางนิ้วใต้คำ\"",
+              "\"อ่านหน้า 3 ให้ครูฟัง เก่งมาก! Run, man, run! (วิ่งสิ วิ่ง!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่านหนังสือเป็นคู่ โดยวางนิ้วใต้แต่ละคำ"
+            ],
+            "watchFor": [
+              "จดในแบบบันทึกผล: เด็กที่ยังสะกดออกเสียง \"tan\", \"man\" และ \"Dad\" ไม่ได้"
+            ]
+          }
+        },
+        {
+          "id": "D2",
+          "title": {
+            "en": "Tricky words",
+            "th": "คำที่ต้องจำ"
+          },
+          "minutes": 3,
+          "en": {
+            "teacherActions": [
+              "Show the cards a, and, can, I, in, on, the, get, is, this, saw, off, with, he, put, see, from, run, up, are, has, cannot, they, too, were fast.",
+              "Write \"they\" on the board, then erase one letter; children say the missing letter."
+            ],
+            "teacherLanguage": [
+              "\"Read it fast! They. Too. Were. Are. Has. Cannot. From. Run. Up. He. Put. See. Saw. Off. With. This. Is. The. Get. I. In. On. Can. And. A.\"",
+              "\"Close your eyes. ... Open your eyes. What is missing?\""
+            ],
+            "studentActions": [
+              "Children read the cards fast.",
+              "Children say the missing letter name."
+            ],
+            "watchFor": [
+              "Read the tricky word card a as \"uh\", as in \"a cat\".",
+              "Children who mix up \"they\" and \"the\": put the two cards side by side and read them slowly."
+            ]
+          },
+          "easier": {
+            "en": "Show only the new cards: they, too, were.",
+            "th": "ชูเฉพาะบัตรใหม่: they, too, were"
+          },
+          "harder": {
+            "en": "Erase two letters of \"they\".",
+            "th": "ลบตัวอักษร 2 ตัวของ \"they\""
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "tricky word cards: a, and, can, I, in, on, the, get, is, this, saw, off, with, he, put, see, from, run, up, are, has, cannot, they, too, were",
+            "board"
+          ],
+          "th": {
+            "teacherActions": [
+              "ชูบัตร a, and, can, I, in, on, the, get, is, this, saw, off, with, he, put, see, from, run, up, are, has, cannot, they, too, were อย่างรวดเร็ว",
+              "เขียน \"they\" บนกระดาน แล้วลบตัวอักษร 1 ตัว เด็ก ๆ บอกตัวอักษรที่หายไป"
+            ],
+            "teacherLanguage": [
+              "\"อ่านเร็ว ๆ! They, too, were, are, has, cannot, from, run, up, he, put, see, saw, off, with, this, is, the, get, I, in, on, can, and, a\"",
+              "\"หลับตา ... ลืมตา อะไรหายไป?\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่านบัตรอย่างรวดเร็ว",
+              "เด็ก ๆ บอกชื่อตัวอักษรที่หายไป"
+            ],
+            "watchFor": [
+              "อ่านบัตรคำที่ต้องจำ a ว่า \"uh\" (เออะ) แบบใน \"a cat\"",
+              "เด็กที่สับสนระหว่าง \"they\" กับ \"the\": วางบัตร 2 ใบเคียงกัน แล้วอ่านช้า ๆ"
+            ]
+          },
+          "sightWords": {
+            "words": [
+              "they",
+              "too",
+              "were"
+            ],
+            "slide": {
+              "en": "Slide a finger under the word. Say: \"Read it the fast way.\"",
+              "th": "ลากนิ้วใต้คำ แล้วพูดว่า \"Read it the fast way.\" (อ่านแบบเร็ว)"
+            },
+            "check": {
+              "en": "Show one word. The class reads it in 3 seconds.",
+              "th": "ชูคำทีละคำ ให้ทั้งชั้นอ่านภายใน 3 วินาที"
+            },
+            "seconds": 3
+          },
+          "loopMinutes": 3
+        },
+        {
+          "id": "D3",
+          "title": {
+            "en": "Leveled reader",
+            "th": "หนังสืออ่านแบ่งระดับ"
+          },
+          "minutes": 6,
+          "en": {
+            "teacherActions": [
+              "Children take out their own small books.",
+              "Read it together once, then pairs read it page by page."
+            ],
+            "teacherLanguage": [
+              "\"Open your book. Read with me.\"",
+              "\"Now read it with your partner. Partner A reads, partner B reads.\""
+            ],
+            "studentActions": [
+              "Children read \"Dress Up!\" together, then in pairs.",
+              "Each child colors their own book."
+            ],
+            "watchFor": [
+              "Children who read a clothes word wrong: point to the thing on the child in the picture and ask: \"What is it?\""
+            ]
+          },
+          "easier": {
+            "en": "Pairs read only pages 1 to 4.",
+            "th": "คู่อ่านเฉพาะหน้า 1 ถึง 4"
+          },
+          "harder": {
+            "en": "The child reads the whole book to the partner.",
+            "th": "เด็กอ่านทั้งเล่มให้คู่ฟัง"
+          },
+          "group": {
+            "en": "Pairs.",
+            "th": "ทำเป็นคู่"
+          },
+          "materials": [
+            "small books (each child's own): \"Dress Up!\" (Sprout band)",
+            "crayons"
+          ],
+          "th": {
+            "teacherActions": [
+              "เด็ก ๆ หยิบหนังสือเล่มเล็กของตัวเองออกมา",
+              "อ่านพร้อมกัน 1 รอบ แล้วให้คู่อ่านทีละหน้า"
+            ],
+            "teacherLanguage": [
+              "\"เปิดหนังสือ อ่านพร้อมครู\"",
+              "\"ทีนี้อ่านกับคู่ คู่คนที่ 1 อ่าน คู่คนที่ 2 อ่าน\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่าน \"Dress Up!\" พร้อมกัน แล้วอ่านเป็นคู่",
+              "เด็ก ๆ ระบายสีหนังสือเล่มเล็กของตัวเอง"
+            ],
+            "watchFor": [
+              "เด็กที่อ่านคำศัพท์ชื่อเสื้อผ้าผิด: ชี้ที่เสื้อผ้าบนตัวเด็กในภาพ แล้วถามว่า: \"What is it?\" (นี่คืออะไร)"
+            ]
+          }
+        },
+        {
+          "id": "D4",
+          "title": {
+            "en": "Write it",
+            "th": "เขียน"
+          },
+          "minutes": 10,
+          "en": {
+            "teacherActions": [
+              "Part 1 (5 min): write \"Put on your ___.\" on the board. Show where the big letter and the full stop go.",
+              "Children trace \"Put on your hat.\" in the book. Then they color the hat above it.",
+              "Stand-and-move break (at minute 5): all children stand up.",
+              "Act putting on one thing with no word (pull on socks, put on a hat, zip up a jacket). The class says \"Put on your ___.\" with the clothes word. Do three rounds, then sit down.",
+              "Part 2 (5 min): in the second box, children draw socks, shoes, or a jacket. They find the word under the box (socks, shoes, jacket) and trace it."
+            ],
+            "teacherLanguage": [
+              "\"A big letter P at the start. A full stop at the end.\"",
+              "\"Trace the words: Put on your hat.\"",
+              "\"Color the hat.\"",
+              "\"Stand up! Look at me! What do I put on?\"",
+              "\"Now draw socks, shoes, or a jacket. Find the word and trace it.\""
+            ],
+            "studentActions": [
+              "Children trace the frame and color the hat.",
+              "Children stand, copy the action, and say the frame in the break.",
+              "Children draw a second thing, then find and trace the clothes word."
+            ],
+            "watchFor": [
+              "Children who trace the wrong clothes word: point to the picture and ask: \"What is it?\"",
+              "Children who leave no space between the words: put one finger after each word."
+            ]
+          },
+          "easier": {
+            "en": "Draw with the child; the child traces the words.",
+            "th": "วาดภาพพร้อมกับเด็ก แล้วให้เด็กลากเส้นตามคำ"
+          },
+          "harder": {
+            "en": "The child traces the frame again on the second line with the word of the second picture: \"Put on your shoes.\"",
+            "th": "เด็กลากเส้นตามกรอบประโยคอีกครั้งบนบรรทัดที่สอง โดยใช้คำของภาพที่สอง: \"Put on your shoes.\" (ใส่รองเท้า)"
+          },
+          "group": {
+            "en": "Alone; at the end, the children make pairs, and the partner acts the page.",
+            "th": "ทำคนเดียว ตอนท้ายให้เด็กจับคู่ และคู่ทำท่าตามหน้านั้น"
+          },
+          "materials": [
+            "student book: writing page",
+            "crayons",
+            "board"
+          ],
+          "th": {
+            "teacherActions": [
+              "ส่วนที่ 1 (5 นาที): เขียน \"Put on your ___.\" บนกระดาน ชี้ให้ดูว่าตัวพิมพ์ใหญ่และจุด (full stop) อยู่ที่ไหน",
+              "เด็ก ๆ ลากเส้นตาม \"Put on your hat.\" ในหนังสือ จากนั้นระบายสีหมวกที่อยู่เหนือประโยค",
+              "พักยืนขยับตัว (เมื่อครบ 5 นาที): เด็กทุกคนยืนขึ้น",
+              "ครูทำท่าสวมใส่ของ 1 อย่างโดยไม่พูด (ดึงถุงเท้า ใส่หมวก รูดซิปเสื้อแจ็กเก็ต) ทั้งชั้นพูดว่า \"Put on your ___.\" พร้อมคำศัพท์ชื่อเสื้อผ้านั้น ทำ 3 รอบ แล้วนั่งลง",
+              "ส่วนที่ 2 (5 นาที): ในช่องที่สอง เด็ก ๆ วาดถุงเท้า รองเท้า หรือเสื้อแจ็กเก็ต แล้วหาคำใต้ช่องที่ตรงกับภาพ (socks, shoes, jacket) และลากเส้นตามคำนั้น"
+            ],
+            "teacherLanguage": [
+              "\"ตัวอักษร P ตัวพิมพ์ใหญ่ที่ต้นประโยค ใส่จุดที่ท้ายประโยค\"",
+              "\"ลากเส้นตามคำ: Put on your hat. (ใส่หมวก)\"",
+              "\"ระบายสีหมวก\"",
+              "\"Stand up! (ยืนขึ้น) Look at me! (ดูครู) ครูใส่อะไร?\"",
+              "\"ทีนี้วาดถุงเท้า รองเท้า หรือเสื้อแจ็กเก็ต หาคำนั้นแล้วลากเส้นตาม\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ลากเส้นตามกรอบประโยค และระบายสีหมวก",
+              "เด็ก ๆ ยืน ทำท่าตามครู และพูดกรอบประโยคในช่วงพัก",
+              "เด็ก ๆ วาดเสื้อผ้าชิ้นที่สอง แล้วหาคำศัพท์ชื่อเสื้อผ้าและลากเส้นตาม"
+            ],
+            "watchFor": [
+              "เด็กที่ลากเส้นตามคำศัพท์ชื่อเสื้อผ้าผิดคำ: ชี้ที่ภาพแล้วถามว่า: \"What is it?\" (นี่คืออะไร)",
+              "เด็กที่เขียนคำติดกัน: วางนิ้ว 1 นิ้วหลังแต่ละคำเพื่อเว้นช่องว่าง"
+            ]
+          }
+        },
+        {
+          "id": "D5",
+          "title": {
+            "en": "Share",
+            "th": "นำเสนอ"
+          },
+          "minutes": 1,
+          "en": {
+            "teacherActions": [
+              "Ask four children to read their page to the class. The class acts each page."
+            ],
+            "teacherLanguage": [
+              "\"Read your page to us. Hold up your book.\""
+            ],
+            "studentActions": [
+              "Four children read \"Put on your ___.\" from their book, and the class acts it."
+            ],
+            "watchFor": [
+              "Children who read too quietly: stand next to them and read with them."
+            ]
+          },
+          "easier": {
+            "en": "The child reads with the teacher.",
+            "th": "เด็กอ่านพร้อมครู"
+          },
+          "harder": {
+            "en": "The child reads both lines and points to the pictures.",
+            "th": "เด็กอ่านทั้ง 2 บรรทัด และชี้ที่ภาพ"
+          },
+          "group": {
+            "en": "Whole class; the class acts each page.",
+            "th": "ทั้งชั้น: ทั้งชั้นทำท่าตามแต่ละหน้า"
+          },
+          "materials": [
+            "student book: writing page"
+          ],
+          "th": {
+            "teacherActions": [
+              "ให้เด็ก 4 คนอ่านหน้าของตัวเองให้ทั้งชั้นฟัง ทั้งชั้นทำท่าตามแต่ละหน้า"
+            ],
+            "teacherLanguage": [
+              "\"อ่านหน้าของหนูให้เราฟัง ชูหนังสือขึ้น\""
+            ],
+            "studentActions": [
+              "เด็ก 4 คนอ่าน \"Put on your ___.\" จากหนังสือของตัวเอง และทั้งชั้นทำท่าตาม"
+            ],
+            "watchFor": [
+              "เด็กที่อ่านเบาเกินไป: ยืนข้างเด็กและอ่านพร้อมเด็ก"
+            ]
+          },
+          "moved": "next-opening"
+        },
+        {
+          "id": "D6",
+          "title": {
+            "en": "Sing it: song show",
+            "th": "ร้องเพลง: การแสดงร้องเพลง"
+          },
+          "minutes": 0,
+          "en": {
+            "teacherActions": [
+              "In the day 5 opening, the song of the week (item 3) is the song show. The class sings with all the gestures; one table leads.",
+              "If the school allows it, film the song on the class tablet."
+            ],
+            "teacherLanguage": [
+              "\"Table 1, you are the leaders today. Show us the gestures!\"",
+              "\"Show time! Sing it with all the gestures!\""
+            ],
+            "studentActions": [
+              "The leaders do the gestures in front; the class sings and copies."
+            ],
+            "watchFor": [
+              "Leaders who forget a gesture: point to the screen.",
+              "Children who are shy on the film: they can stand in the back row."
+            ]
+          },
+          "easier": {
+            "en": "Sing only the chorus with the gestures.",
+            "th": "ร้องเฉพาะท่อนฮุก (chorus) พร้อมท่าประกอบเพลง"
+          },
+          "harder": {
+            "en": "The leaders sing the verse alone.",
+            "th": "ผู้นำร้องท่อนเวิร์ส (verse) เอง"
+          },
+          "group": {
+            "en": "One table leads each week.",
+            "th": "โต๊ะหนึ่งเป็นผู้นำในแต่ละสัปดาห์"
+          },
+          "materials": [
+            "karaoke videos: \"Put On Your Hat!\"",
+            "class tablet"
+          ],
+          "th": {
+            "teacherActions": [
+              "ในช่วงเปิดคาบของวันที่ 5 เพลงประจำสัปดาห์ (ข้อ 3 ของกิจวัตรเปิดคาบ) เป็นการแสดงร้องเพลง ทั้งชั้นร้องพร้อมทำท่าประกอบเพลงทุกท่า โต๊ะหนึ่งเป็นผู้นำ",
+              "ถ้าโรงเรียนอนุญาต ให้ถ่ายวิดีโอการร้องเพลงด้วยแท็บเล็ตของห้อง"
+            ],
+            "teacherLanguage": [
+              "\"โต๊ะ 1 วันนี้เป็นผู้นำ ทำท่าประกอบเพลงให้เพื่อน ๆ ดู!\"",
+              "\"ถึงเวลาแสดงแล้ว! ร้องพร้อมทำท่าประกอบเพลงทุกท่า!\""
+            ],
+            "studentActions": [
+              "ผู้นำทำท่าประกอบเพลงอยู่ด้านหน้า ทั้งชั้นร้องและทำท่าตาม"
+            ],
+            "watchFor": [
+              "ผู้นำที่ลืมท่า: ชี้ที่จอ",
+              "เด็กที่อายกล้อง: ให้ยืนแถวหลังได้"
+            ]
+          },
+          "moved": "next-opening"
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "o",
+            "week": 7,
+            "audio": "phonemes/daniel/29-o-short.mp3"
+          },
+          {
+            "kind": "sound",
+            "text": "s",
+            "week": 5,
+            "audio": "phonemes/daniel/01-s.mp3"
+          },
+          {
+            "kind": "tricky",
+            "text": "from",
+            "week": 7
+          },
+          {
+            "kind": "tricky",
+            "text": "up",
+            "week": 7
+          },
+          {
+            "kind": "frame",
+            "text": "I like ___. Yum!",
+            "week": 9
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    },
+    {
+      "share": {
+        "shots": [
+          {
+            "step": "D6",
+            "media": "video"
+          }
+        ],
+        "caption": {
+          "en": "The class sings Put On Your Hat! at the song show, and your child does the actions.",
+          "th": "ชั้นเรียนร้องเพลง Put On Your Hat! ในโชว์เพลง และลูกทำท่าประกอบค่ะ"
+        }
+      },
+      "id": "E",
+      "day": 5,
+      "title": {
+        "en": "Play and Check",
+        "th": "เล่นและตรวจสอบ"
+      },
+      "prep": [
+        {
+          "en": "Put the new cards and books of week 10 in the four centers. Make the word cards man, pan, tan, dad, sad, pad and the tricky word cards they, too, were for the game.",
+          "th": "นำบัตรและหนังสือชุดใหม่ของสัปดาห์ที่ 10 ไปวางที่มุมกิจกรรมทั้ง 4 มุม และทำบัตรคำ man, pan, tan, dad, sad, pad และบัตรคำที่ต้องจำ they, too, were สำหรับเกม"
+        }
+      ],
+      "steps": [
+        {
+          "id": "E1",
+          "title": {
+            "en": "Centers set-up",
+            "th": "จัดมุมกิจกรรม"
+          },
+          "minutes": 2,
+          "en": {
+            "teacherActions": [
+              "Show the four centers and the group signs. Send each group to its first center.",
+              "Groups 1 and 2 start at the picture sort and the book corner; groups 3 and 4 at the karaoke corner and the letter cards.",
+              "Hold up each picture card and say the word with the class: man, pan, fan, van. Then hold up dad, sad, and pad: they end with -ad."
+            ],
+            "teacherLanguage": [
+              "\"Group 1, go to the picture sort. Group 2, the book corner.\"",
+              "\"Group 3, the karaoke corner. Group 4, the letter cards.\""
+            ],
+            "studentActions": [
+              "Children go to their center and sit down."
+            ],
+            "watchFor": [
+              "Groups that do not know where to go: point to the group sign at each center."
+            ]
+          },
+          "easier": {
+            "en": "Put a picture of each group on its center.",
+            "th": "ติดภาพของแต่ละกลุ่มไว้ที่มุมกิจกรรมของกลุ่มนั้น"
+          },
+          "harder": {
+            "en": "A group leader shows the center card to the group and does the first turn.",
+            "th": "หัวหน้ากลุ่มให้กลุ่มดูบัตรมุมกิจกรรม และเล่นเป็นคนแรก"
+          },
+          "group": {
+            "en": "Four groups.",
+            "th": "4 กลุ่ม"
+          },
+          "materials": [
+            "center cards",
+            "group signs",
+            "picture cards: man, pan, fan, van",
+            "picture cards: dad, sad, pad"
+          ],
+          "th": {
+            "teacherActions": [
+              "แนะนำมุมกิจกรรม 4 มุมและป้ายกลุ่ม ส่งแต่ละกลุ่มไปที่มุมกิจกรรมแรกของกลุ่ม",
+              "กลุ่ม 1 และ 2 เริ่มที่มุมแยกภาพและมุมหนังสือ กลุ่ม 3 และ 4 เริ่มที่มุมคาราโอเกะและมุมบัตรตัวอักษร",
+              "ชูบัตรภาพแต่ละใบ และพูดคำพร้อมทั้งชั้น: man, pan, fan, van จากนั้นชูบัตรภาพ dad, sad และ pad: คำเหล่านี้ลงท้ายด้วย -ad"
+            ],
+            "teacherLanguage": [
+              "\"กลุ่ม 1 ไปมุมแยกภาพ กลุ่ม 2 ไปที่มุมหนังสือ\"",
+              "\"กลุ่ม 3 ไปที่มุมคาราโอเกะ กลุ่ม 4 ไปมุมบัตรตัวอักษร\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ไปที่มุมกิจกรรมของตัวเองและนั่งลง"
+            ],
+            "watchFor": [
+              "กลุ่มที่ไม่รู้ว่าต้องไปที่ไหน: ชี้ที่ป้ายกลุ่มของแต่ละมุมกิจกรรม"
+            ]
+          }
+        },
+        {
+          "id": "E2",
+          "title": {
+            "en": "Centers, rotation 1",
+            "th": "มุมกิจกรรม รอบที่ 1"
+          },
+          "minutes": 7,
+          "en": {
+            "teacherActions": [
+              "Groups work at their center. Picture sort: sort the picture cards into \"-an\", \"-ad\", and \"other\". Letter cards: build the words \"man\" and \"dad\", and read them. Book corner: read the four books of weeks 9 and 10 and the books of unit 1. Karaoke corner: sing with the karaoke videos on the tablet, with the sound low.",
+              "Sit at the reading-record table with the first two children on the record sheet list. Each child reads \"The Tan Man\"; mark the record sheet."
+            ],
+            "teacherLanguage": [
+              "\"Read the book to me. Finger under the words.\"",
+              "\"Good! Sound it out: /t/ - /a/ - nnn. Tan!\""
+            ],
+            "studentActions": [
+              "Children work at the center.",
+              "Two children read to the teacher."
+            ],
+            "watchFor": [
+              "Note the children who guess the words from the picture and do not look at the letters."
+            ]
+          },
+          "easier": {
+            "en": "At the reading-record table, the child reads with the teacher.",
+            "th": "ที่โต๊ะบันทึกการอ่าน เด็กอ่านพร้อมครู"
+          },
+          "harder": {
+            "en": "At the reading-record table, the child reads the whole book alone.",
+            "th": "ที่โต๊ะบันทึกการอ่าน เด็กอ่านทั้งเล่มด้วยตัวเอง"
+          },
+          "group": {
+            "en": "Four groups; the teacher with two children.",
+            "th": "4 กลุ่ม ครูอยู่กับเด็ก 2 คน"
+          },
+          "materials": [
+            "sorting mat: -an / -ad / other",
+            "picture cards: man, pan, fan, van",
+            "picture cards: dad, sad, pad",
+            "picture cards: dog, sun, cup",
+            "workmats (class set)",
+            "letter cards (class set): a, n, d, o, t, s, m, p",
+            "small books (each child's own): \"Yum!\", \"Dad and the Mop\", \"Dress Up!\", \"The Tan Man\"",
+            "small books of unit 1 (book corner)",
+            "class tablet",
+            "karaoke videos: \"Yum, Yum, Yum!\", \"Put On Your Hat!\", and the seven songs of unit 1",
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "แต่ละกลุ่มทำกิจกรรมที่มุมของตัวเอง มุมแยกภาพ: แยกบัตรภาพเป็นกอง \"-an\" กอง \"-ad\" และกองอื่น ๆ มุมบัตรตัวอักษร: ต่อคำ \"man\" และ \"dad\" แล้วอ่าน มุมหนังสือ: อ่านหนังสือ 4 เล่มของสัปดาห์ที่ 9 และ 10 และหนังสือของหน่วยที่ 1 มุมคาราโอเกะ: ร้องเพลงตามวิดีโอคาราโอเกะบนแท็บเล็ต โดยเปิดเสียงเบา",
+              "นั่งที่โต๊ะบันทึกการอ่านกับเด็ก 2 คนแรกในรายชื่อของแบบบันทึกผล เด็กแต่ละคนอ่าน \"The Tan Man\" แล้วบันทึกในแบบบันทึกผล"
+            ],
+            "teacherLanguage": [
+              "\"อ่านหนังสือให้ครูฟัง วางนิ้วใต้คำ\"",
+              "\"เก่งมาก! สะกดออกเสียง: /t/ - /a/ - nnn Tan!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ทำกิจกรรมที่มุมกิจกรรม",
+              "เด็ก 2 คนอ่านให้ครูฟัง"
+            ],
+            "watchFor": [
+              "จดชื่อเด็กที่เดาคำจากภาพ โดยไม่ดูตัวอักษร"
+            ]
+          }
+        },
+        {
+          "id": "E3",
+          "title": {
+            "en": "Centers, rotation 2",
+            "th": "มุมกิจกรรม รอบที่ 2"
+          },
+          "minutes": 7,
+          "en": {
+            "teacherActions": [
+              "Groups change: 1 and 2 go to the letter cards and the karaoke corner; 3 and 4 go to the book corner and the picture sort.",
+              "Listen to two more children at the reading-record table."
+            ],
+            "teacherLanguage": [
+              "\"Change! Group 1, the letter cards. Group 2, the karaoke corner. Group 3, the book corner. Group 4, the picture sort.\"",
+              "\"Read the book to me. Finger under the words.\""
+            ],
+            "studentActions": [
+              "Children change centers and work.",
+              "Two children read to the teacher."
+            ],
+            "watchFor": [
+              "Groups that change slowly: count down from five."
+            ]
+          },
+          "easier": {
+            "en": "Keep the same center for a group that needs more time.",
+            "th": "ให้กลุ่มที่ต้องการเวลามากขึ้นอยู่ที่มุมเดิม"
+          },
+          "harder": {
+            "en": "Groups that finish early read the word wall words to each other.",
+            "th": "กลุ่มที่ทำเสร็จเร็วอ่านคำบนผนังคำศัพท์ให้กันและกันฟัง"
+          },
+          "group": {
+            "en": "Four groups; the teacher with two children.",
+            "th": "4 กลุ่ม ครูอยู่กับเด็ก 2 คน"
+          },
+          "materials": [
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "กลุ่มสลับมุม: กลุ่ม 1 และ 2 ไปที่มุมบัตรตัวอักษรและมุมคาราโอเกะ กลุ่ม 3 และ 4 ไปที่มุมหนังสือและมุมแยกภาพ",
+              "ฟังเด็กอีก 2 คนอ่านที่โต๊ะบันทึกการอ่าน"
+            ],
+            "teacherLanguage": [
+              "\"เปลี่ยนมุม! กลุ่ม 1 ไปมุมบัตรตัวอักษร กลุ่ม 2 ไปที่มุมคาราโอเกะ กลุ่ม 3 ไปที่มุมหนังสือ กลุ่ม 4 ไปมุมแยกภาพ\"",
+              "\"อ่านหนังสือให้ครูฟัง วางนิ้วใต้คำ\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ เปลี่ยนมุมกิจกรรมและทำกิจกรรม",
+              "เด็ก 2 คนอ่านให้ครูฟัง"
+            ],
+            "watchFor": [
+              "กลุ่มที่เปลี่ยนมุมช้า: นับถอยหลังจาก 5"
+            ]
+          }
+        },
+        {
+          "id": "E4",
+          "title": {
+            "en": "Game",
+            "th": "เกม"
+          },
+          "minutes": 5,
+          "en": {
+            "teacherActions": [
+              "Play \"Swat the word\": put the word cards man, pan, tan, dad, sad, pad and the tricky word cards they, too, were on the board.",
+              "Say a word. Two children run to the board. The first child to touch the card reads it."
+            ],
+            "teacherLanguage": [
+              "\"Ready? Run!\"",
+              "\"Touch the word. Read it: they!\"",
+              "\"Next two. Ready?\""
+            ],
+            "studentActions": [
+              "Two children at a time touch the card and read the word.",
+              "The class reads the word with them."
+            ],
+            "watchFor": [
+              "Fast children who always win: ask them to touch with the left hand, or hop to the board.",
+              "Children who touch \"pad\" for \"pan\": read both words slowly, sound by sound."
+            ]
+          },
+          "easier": {
+            "en": "Put only four cards on the board: man, dad, they, too.",
+            "th": "ติดบัตรเพียง 4 ใบบนกระดาน: man, dad, they, too"
+          },
+          "harder": {
+            "en": "Say only the end, -an; the child finds a word of the -an family.",
+            "th": "พูดเฉพาะท้ายคำ คือ -an เด็กหาคำในตระกูล -an"
+          },
+          "group": {
+            "en": "Two teams; one child from each team at a time.",
+            "th": "2 ทีม ทีมละ 1 คนในแต่ละครั้ง"
+          },
+          "materials": [
+            "word cards: man, pan, tan, dad, sad, pad",
+            "tricky word cards: they, too, were"
+          ],
+          "th": {
+            "teacherActions": [
+              "เล่นเกม \"Swat the word\": ติดบัตรคำ man, pan, tan, dad, sad, pad และบัตรคำที่ต้องจำ they, too, were บนกระดาน",
+              "พูดคำ 1 คำ เด็ก 2 คนวิ่งไปที่กระดาน เด็กคนแรกที่แตะบัตรนั้นอ่านคำ"
+            ],
+            "teacherLanguage": [
+              "\"พร้อมไหม? run!\"",
+              "\"แตะคำนั้น อ่าน: they!\"",
+              "\"2 คนต่อไป พร้อมไหม?\""
+            ],
+            "studentActions": [
+              "เด็กครั้งละ 2 คนแตะบัตรและอ่านคำ",
+              "ทั้งชั้นอ่านคำนั้นพร้อมกับเด็ก 2 คนนั้น"
+            ],
+            "watchFor": [
+              "เด็กที่เร็วและชนะทุกครั้ง: ให้แตะด้วยมือซ้าย หรือกระโดดขาเดียวไปที่กระดาน",
+              "เด็กที่แตะ \"pad\" แทน \"pan\": อ่านทั้ง 2 คำช้า ๆ ทีละเสียง"
+            ]
+          }
+        },
+        {
+          "id": "E5",
+          "title": {
+            "en": "Check",
+            "th": "ตรวจสอบ"
+          },
+          "minutes": 3,
+          "en": {
+            "teacherActions": [
+              "Children do the check page: in rows 1 and 2, circle the picture that ends with -an; in row 3, circle the picture that ends with -ad; in rows 4 and 5, circle the word that you say. Then they write the letter a and the word \"sad\".",
+              "Collect the books and mark the check.",
+              "While the class does the written rows, the teacher calls one child at a time for row 8 and row 9 and ticks the box when the child is right."
+            ],
+            "teacherLanguage": [
+              "\"Row 1: fan, dog, bed. Which one ends with -an? Circle it.\"",
+              "\"Row 2: cup, van, sun. Which one ends with -an? Circle it.\"",
+              "\"Row 3: sock, dad, ten. Which one ends with -ad? Circle it.\"",
+              "\"Row 4: man, pan, pad. Find the word pan. Circle it.\"",
+              "\"Row 5: they, too, were. Find the word they. Circle it.\"",
+              "\"Now write the letter a for /a/. Then write the word sad.\"",
+              "\"Row 8: Read this word: were.\"",
+              "\"Row 9: /t/ /a/ /n/. What is the word?\""
+            ],
+            "studentActions": [
+              "Children circle one picture in each of rows 1 to 3 and one word in each of rows 4 and 5, write the letter a, and write \"sad\"."
+            ],
+            "watchFor": [
+              "Children who circle every picture, or a wrong picture in two rows: mark the word families as weak on the record sheet; they go back on the review strip.",
+              "Children who circle a wrong word in row 4 or row 5: mark that word as weak; it goes back on the review strip."
+            ]
+          },
+          "easier": {
+            "en": "Sit next to the child and point to each picture while you say it.",
+            "th": "นั่งข้างเด็ก และชี้แต่ละภาพขณะพูดคำ"
+          },
+          "harder": {
+            "en": "The child writes \"dad\" too.",
+            "th": "เด็กเขียน \"dad\" ด้วย"
+          },
+          "group": {
+            "en": "Alone.",
+            "th": "ทำคนเดียว"
+          },
+          "materials": [
+            "student book: check page",
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "เด็ก ๆ ทำหน้าตรวจสอบ: แถว 1 และ 2 วงกลมภาพที่ลงท้ายด้วย -an แถว 3 วงกลมภาพที่ลงท้ายด้วย -ad แถว 4 และ 5 วงกลมคำที่ครูพูด จากนั้นเขียนตัวอักษร a และคำ \"sad\"",
+              "เก็บหนังสือ แล้วตรวจหน้าตรวจสอบ",
+              "ขณะที่ชั้นเรียนทำแถวที่ต้องเขียน ครูเรียกเด็กมาทีละคนเพื่อทำแถว 8 และแถว 9 แล้วขีดถูกเมื่อเด็กทำถูก"
+            ],
+            "teacherLanguage": [
+              "\"แถว 1: fan, dog, bed คำไหนลงท้ายด้วย -an? วงกลมไว้\"",
+              "\"แถว 2: cup, van, sun คำไหนลงท้ายด้วย -an? วงกลมไว้\"",
+              "\"แถว 3: sock, dad, ten คำไหนลงท้ายด้วย -ad? วงกลมไว้\"",
+              "\"แถว 4: man, pan, pad หาคำว่า pan วงกลมไว้\"",
+              "\"แถว 5: they, too, were หาคำว่า they วงกลมไว้\"",
+              "\"ทีนี้เขียนตัวอักษร a สำหรับเสียง /a/ แล้วเขียนคำ sad\"",
+              "\"แถว 8: อ่านคำนี้: were\"",
+              "\"แถว 9: /t/ /a/ /n/. คำนี้คือคำอะไร?\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ วงกลมภาพแถวละ 1 ภาพในแถว 1 ถึง 3 และวงกลมคำแถวละ 1 คำในแถว 4 และ 5 แล้วเขียนตัวอักษร a และเขียน \"sad\""
+            ],
+            "watchFor": [
+              "เด็กที่วงกลมทุกภาพ หรือวงกลมภาพผิดใน 2 แถว: บันทึกในแบบบันทึกผลว่าตระกูลคำยังไม่แม่น แล้วตระกูลคำนี้จะกลับไปอยู่บนแถบทบทวน",
+              "เด็กที่วงกลมคำผิดในแถว 4 หรือแถว 5: บันทึกว่าคำนั้นยังไม่แม่น แล้วคำนั้นจะกลับไปอยู่บนแถบทบทวน"
+            ]
+          }
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "d",
+            "week": 9,
+            "audio": "phonemes/daniel/06-d.mp3"
+          },
+          {
+            "kind": "sound",
+            "text": "o",
+            "week": 7,
+            "audio": "phonemes/daniel/29-o-short.mp3"
+          },
+          {
+            "kind": "tricky",
+            "text": "saw",
+            "week": 5
+          },
+          {
+            "kind": "tricky",
+            "text": "with",
+            "week": 5
+          },
+          {
+            "kind": "frame",
+            "text": "I like ___. Yum!",
+            "week": 9
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    }
+  ],
+  "review": [
+    {
+      "day": 1,
+      "cards": [
+        {
+          "kind": "sound",
+          "text": "d",
+          "week": 9,
+          "audio": "phonemes/daniel/06-d.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "are",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "has",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "cannot",
+          "week": 9
+        },
+        {
+          "kind": "sound",
+          "text": "o",
+          "week": 7,
+          "audio": "phonemes/daniel/29-o-short.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "from",
+          "week": 7
+        },
+        {
+          "kind": "tricky",
+          "text": "run",
+          "week": 7
+        },
+        {
+          "kind": "tricky",
+          "text": "up",
+          "week": 7
+        },
+        {
+          "kind": "sound",
+          "text": "s",
+          "week": 5,
+          "audio": "phonemes/daniel/01-s.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "saw",
+          "week": 5
+        },
+        {
+          "kind": "tricky",
+          "text": "off",
+          "week": 5
+        },
+        {
+          "kind": "tricky",
+          "text": "with",
+          "week": 5
+        },
+        {
+          "kind": "frame",
+          "text": "I like ___. Yum!",
+          "week": 9
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "cards": [
+        {
+          "kind": "word",
+          "text": "man",
+          "week": 10
+        },
+        {
+          "kind": "tricky",
+          "text": "they",
+          "week": 10
+        },
+        {
+          "kind": "tricky",
+          "text": "too",
+          "week": 10
+        },
+        {
+          "kind": "tricky",
+          "text": "were",
+          "week": 10
+        },
+        {
+          "kind": "sound",
+          "text": "d",
+          "week": 9,
+          "audio": "phonemes/daniel/06-d.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "are",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "has",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "cannot",
+          "week": 9
+        },
+        {
+          "kind": "sound",
+          "text": "o",
+          "week": 7,
+          "audio": "phonemes/daniel/29-o-short.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "from",
+          "week": 7
+        },
+        {
+          "kind": "tricky",
+          "text": "run",
+          "week": 7
+        },
+        {
+          "kind": "tricky",
+          "text": "up",
+          "week": 7
+        },
+        {
+          "kind": "sound",
+          "text": "s",
+          "week": 5,
+          "audio": "phonemes/daniel/01-s.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "saw",
+          "week": 5
+        },
+        {
+          "kind": "tricky",
+          "text": "off",
+          "week": 5
+        },
+        {
+          "kind": "tricky",
+          "text": "with",
+          "week": 5
+        },
+        {
+          "kind": "frame",
+          "text": "I like ___. Yum!",
+          "week": 9
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "cards": [
+        {
+          "kind": "word",
+          "text": "man",
+          "week": 10
+        },
+        {
+          "kind": "tricky",
+          "text": "they",
+          "week": 10
+        },
+        {
+          "kind": "tricky",
+          "text": "too",
+          "week": 10
+        },
+        {
+          "kind": "tricky",
+          "text": "were",
+          "week": 10
+        },
+        {
+          "kind": "frame",
+          "text": "Put on your ___.",
+          "week": 10
+        },
+        {
+          "kind": "sound",
+          "text": "d",
+          "week": 9,
+          "audio": "phonemes/daniel/06-d.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "are",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "has",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "cannot",
+          "week": 9
+        },
+        {
+          "kind": "sound",
+          "text": "o",
+          "week": 7,
+          "audio": "phonemes/daniel/29-o-short.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "from",
+          "week": 7
+        },
+        {
+          "kind": "tricky",
+          "text": "run",
+          "week": 7
+        },
+        {
+          "kind": "tricky",
+          "text": "up",
+          "week": 7
+        },
+        {
+          "kind": "sound",
+          "text": "s",
+          "week": 5,
+          "audio": "phonemes/daniel/01-s.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "saw",
+          "week": 5
+        },
+        {
+          "kind": "tricky",
+          "text": "off",
+          "week": 5
+        },
+        {
+          "kind": "tricky",
+          "text": "with",
+          "week": 5
+        },
+        {
+          "kind": "frame",
+          "text": "I like ___. Yum!",
+          "week": 9
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "cards": [
+        {
+          "kind": "sound",
+          "text": "d",
+          "week": 9,
+          "audio": "phonemes/daniel/06-d.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "are",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "has",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "cannot",
+          "week": 9
+        },
+        {
+          "kind": "sound",
+          "text": "o",
+          "week": 7,
+          "audio": "phonemes/daniel/29-o-short.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "from",
+          "week": 7
+        },
+        {
+          "kind": "tricky",
+          "text": "run",
+          "week": 7
+        },
+        {
+          "kind": "tricky",
+          "text": "up",
+          "week": 7
+        },
+        {
+          "kind": "sound",
+          "text": "s",
+          "week": 5,
+          "audio": "phonemes/daniel/01-s.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "saw",
+          "week": 5
+        },
+        {
+          "kind": "tricky",
+          "text": "off",
+          "week": 5
+        },
+        {
+          "kind": "tricky",
+          "text": "with",
+          "week": 5
+        },
+        {
+          "kind": "frame",
+          "text": "I like ___. Yum!",
+          "week": 9
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "cards": [
+        {
+          "kind": "sound",
+          "text": "d",
+          "week": 9,
+          "audio": "phonemes/daniel/06-d.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "are",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "has",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "cannot",
+          "week": 9
+        },
+        {
+          "kind": "sound",
+          "text": "o",
+          "week": 7,
+          "audio": "phonemes/daniel/29-o-short.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "from",
+          "week": 7
+        },
+        {
+          "kind": "tricky",
+          "text": "run",
+          "week": 7
+        },
+        {
+          "kind": "tricky",
+          "text": "up",
+          "week": 7
+        },
+        {
+          "kind": "sound",
+          "text": "s",
+          "week": 5,
+          "audio": "phonemes/daniel/01-s.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "saw",
+          "week": 5
+        },
+        {
+          "kind": "tricky",
+          "text": "off",
+          "week": 5
+        },
+        {
+          "kind": "tricky",
+          "text": "with",
+          "week": 5
+        },
+        {
+          "kind": "frame",
+          "text": "I like ___. Yum!",
+          "week": 9
+        }
+      ]
+    }
+  ],
+  "check": {
+    "items": [
+      {
+        "kind": "circle-picture",
+        "sound": "-an",
+        "position": "last",
+        "pictures": [
+          "fan",
+          "dog",
+          "bed"
+        ],
+        "answer": "fan"
+      },
+      {
+        "kind": "circle-picture",
+        "sound": "-an",
+        "position": "last",
+        "pictures": [
+          "cup",
+          "van",
+          "sun"
+        ],
+        "answer": "van"
+      },
+      {
+        "kind": "circle-picture",
+        "sound": "-ad",
+        "position": "last",
+        "pictures": [
+          "sock",
+          "dad",
+          "ten"
+        ],
+        "answer": "dad"
+      },
+      {
+        "kind": "circle-word",
+        "words": [
+          "man",
+          "pan",
+          "pad"
+        ],
+        "answer": "pan"
+      },
+      {
+        "kind": "circle-word",
+        "words": [
+          "they",
+          "too",
+          "were"
+        ],
+        "answer": "they"
+      },
+      {
+        "kind": "write-letter",
+        "letter": "a",
+        "sound": "/a/"
+      },
+      {
+        "kind": "write-word",
+        "word": "sad"
+      }
+    ]
+  },
+  "home": {
+    "words": [
+      "man",
+      "pan",
+      "dad"
+    ],
+    "line": {
+      "en": "This week, your child learns two word families: words that end with \"an\", as in \"man\" and \"pan\", and words that end with \"ad\", as in \"dad\" and \"sad\". Your child also learns to say \"Put on your ___.\" in English, for example \"Put on your hat.\"",
+      "th": "สัปดาห์นี้ บุตรหลานเรียนตระกูลคำ 2 ตระกูล: คำที่ลงท้ายด้วย \"an\" เช่น \"man\" (ผู้ชาย) และ \"pan\" (กระทะ) และคำที่ลงท้ายด้วย \"ad\" เช่น \"dad\" (พ่อ) และ \"sad\" (เสียใจ) และบุตรหลานยังได้ฝึกพูดเป็นภาษาอังกฤษว่า \"Put on your ___.\" (ใส่ ___) เช่น \"Put on your hat.\" (ใส่หมวก)"
+    },
+    "activity": {
+      "en": "When your child gets dressed, say in English: \"Put on your socks! Put on your shoes!\" Your child says the word of each thing. Then play a word family game: say \"man, pan ...\" and your child says one more word that ends the same way, for example \"tan\".",
+      "th": "เวลาบุตรหลานแต่งตัว ผู้ปกครองพูดเป็นภาษาอังกฤษว่า \"Put on your socks! Put on your shoes!\" (ใส่ถุงเท้า! ใส่รองเท้า!) ให้บุตรหลานบอกชื่อเสื้อผ้าแต่ละชิ้น จากนั้นเล่นเกมตระกูลคำ: ผู้ปกครองพูด \"man, pan ...\" แล้วให้บุตรหลานบอกอีก 1 คำที่ลงท้ายเหมือนกัน เช่น \"tan\""
+    },
+    "songUrl": "/th/st/2/10?part=song",
+    "readAlongUrl": "/th/st/2/10?part=book"
+  },
+  "tags": {
+    "graphVersion": "phonics-v1",
+    "taught": [
+      "english.phonics.pattern.rime-an",
+      "english.phonics.pattern.rime-ad",
+      "english.phonics.pa.onset-rime.word-family",
+      "english.phonics.tricky.they",
+      "english.phonics.tricky.too",
+      "english.phonics.tricky.were"
+    ],
+    "reviewed": [
+      "english.phonics.gpc.a.short-a",
+      "english.phonics.gpc.n.n",
+      "english.phonics.gpc.d.d",
+      "english.phonics.gpc.p.p",
+      "english.phonics.gpc.t.t",
+      "english.phonics.gpc.s.s",
+      "english.phonics.gpc.m.m",
+      "english.phonics.gpc.o.short-o",
+      "english.phonics.tricky.are",
+      "english.phonics.tricky.has",
+      "english.phonics.tricky.cannot",
+      "english.phonics.tricky.from",
+      "english.phonics.tricky.run",
+      "english.phonics.tricky.up",
+      "english.phonics.tricky.saw",
+      "english.phonics.tricky.off",
+      "english.phonics.tricky.with",
+      "english.phonics.tricky.the",
+      "english.phonics.tricky.a",
+      "english.phonics.tricky.and",
+      "english.phonics.pattern.cvc-short-a",
+      "english.phonics.pa.initial-sound.identify",
+      "english.phonics.pa.final-sound.identify",
+      "english.phonics.pa.phoneme.blend-2-3"
+    ]
+  },
+  "print": {
+    "checkRows": {
+      "trickyWord": "were",
+      "blendWord": "tan"
+    },
+    "letterBox": {
+      "letter": "a",
+      "formationWords": "Start at the dot. Round to the left. Up to the top. Down.",
+      "startPoint": "dot"
+    },
+    "practice": [
+      {
+        "text": "a a a",
+        "pictureWord": "fan"
+      },
+      {
+        "text": "Man. Pan. Tan. Dad. Sad. Pad. Dad has a pan. They were sad.",
+        "pictureWord": "pan"
+      }
+    ],
+    "dictation": {
+      "letters": [
+        "a",
+        "a"
+      ],
+      "words": [
+        "man"
+      ],
+      "traceSentence": "Tom and Dad run."
+    },
+    "writing": {
+      "traceText": "Put on your hat.",
+      "line": "word",
+      "pictureBox": true,
+      "promptPicture": "hat",
+      "promptAction": "color",
+      "choiceWords": [
+        "socks",
+        "shoes",
+        "jacket"
+      ]
+    }
+  }
+}

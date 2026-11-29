@@ -1,0 +1,5200 @@
+{
+  "approval": {
+    "text": {
+      "status": "approved",
+      "date": "2026-11-07",
+      "words": "Approved",
+      "source": "Daniel, Google Tasks, 2026-11-07 05:04 ICT, reply to 'Your English check: Storytime unit 2 (weeks 9-16), by 11-18', relayed by the PM session on 2026-11-07. Approved text file ~/Desktop/handoff/storytime-l2u2-english-2026-11-07-r2/Storytime-Advantage-L2-U2-weeks-9-16-English-text-r2.pdf, SHA-256 0c97aec152262ec2f8d1cb26cd74f666c8fe9daec49f302c6f0bd9f1d0a20d25. All 6 defaults of the PM note accepted: week 13 'I can ___.'; week 14 'It is ___.'; 'goes' in week 14; the unit 1 read-along question form; the week 16 test shape with 8 of 12 and 10 of 12; unit 1 card pictures for repeated words; the 'on Dad' / 'on Mom' twists."
+    },
+    "thai": {
+      "status": "approved",
+      "date": "2026-11-28",
+      "words": "\"Ok\" (2026-11-25; the unit 2 Thai check and its change list); \"Ok\" (2026-11-28; the 29 lines of the Thai fix check)",
+      "source": "Daniel, Google Tasks, 2026-11-25 12:26 UTC (19:26 ICT), reply to the Task dVJTeTd4amN6cjZ6VnFFcA 'Thai check: Storytime unit 2 (weeks 9-16), by 11-28', relayed by the orchestrator session. Drive folder https://drive.google.com/drive/folders/1A4TBifRIlbwUNJ1ypcLoD08Q9SXQDQXY: the Thai teacher book draft PDF (SHA-256 42e0114a27551d7091f9f11b0435754dd0efb48c0a295274b67b6e2e25a9a7a5), home-card-lines.md, thai-new-terms.md, share-captions-sheet.md, the hand-off MANIFEST.txt (SHA-256 82e8ed31c109a9c367e6ff1a3593b820a7cb4361426840e718501fab712bc09a), and the sound stage change list (measure/runs/storytime_l2_unit2_20261106/sound-stage-change-list.md, commit 7193a137). The approval includes the change list, applied word for word in Task 3.6 part 2. Second approval: Daniel, Google Tasks, 2026-11-28 (PM relay 07:45 ICT), reply RGVvLWptcjQ4YXV6Q3k0Ug to the Task UndWcmJBM0FlRnV2QUtnTA, folder ~/Desktop/handoff/storytime-l2u2-thai-fix-check-2026-11-27/ (MANIFEST sha256 6d51dd5e7f1ea2e39a1ab13d19f1773786d3ed855447dcd99330971eb71fc41d): the 29 lines of the Thai fix check (content commit 3720fa79) stand as written; no text change."
+    },
+    "images": {
+      "status": "approved",
+      "date": "2026-11-11",
+      "words": "Hat-pip image passes, but the w10 put on your t shirt image doesn't pass.",
+      "source": "Daniel, Google Tasks, 2026-11-11 06:27 ICT, reply to the look note 'Look: Storytime Level 2 unit 2 pictures, 228 of 229 ready', relayed by the PM session on 2026-11-11. Look package ~/Desktop/handoff/storytime-l2u2-picture-look-2026-11-11/, MANIFEST.txt SHA-256 2da72ee1e528133a057e9e45a49456e2542ccca20a9471bd4b90c3e6f516d94b. The pictures of this record are the week 13 rows of rows.tsv (SHA-256 a62a67d88f78d85d3cfbcf571e01bf58efee2822f09a5b84fa1f3ab250e671f6): the color file and the line file of each row. PM reading: Daniel named no row of week 13, so every row of the week passes."
+    },
+    "audio": {
+      "status": "approved",
+      "date": "2026-11-27",
+      "words": "PM decision, 2026-11-27, word for word: \"Audio listen check: run a transcription check of each clip against its text, and fix each mismatch. That replaces the manual listen.\" and \"Storytime unit 2 word and sentence clips: go. They cost 0 USD on the MiniMax plan, so this is not a money gate.\"",
+      "source": "PM session decision of 2026-11-27 (the transcription check replaces Daniel's manual listen check of the book audio, the word clips, and the sentence clips of weeks 9 to 15); local faster-whisper small recognizer; evidence in measure/runs/storytime_l2_unit2_20261106/ (t62b-*, t62c-*, p6-audio-audit.py) and plan Task 6.2"
+    },
+    "song": {
+      "status": "approved",
+      "date": "2026-11-09",
+      "words": "W13 c3",
+      "source": "Owner answer relayed by the PM session, 2026-11-09 17:39 ICT (Tasks item MDlYRU42RXlZejdtWTdWdw): the pick of the take l2-w13-song-c3.mp3 of the candidate folder storytime-l2u2-song-candidates-2026-11-09 (Lyria 3 Pro). Take SHA-256 40779deed9fabeef826ea0db84a521fc483aa218776337d2a70173568b2cca67."
+    },
+    "scripts": {
+      "status": "draft"
+    },
+    "print": {
+      "status": "draft"
+    },
+    "loops": {
+      "status": "draft"
+    }
+  },
+  "version": 1,
+  "meta": {
+    "program": "storytime",
+    "shape": "storytime-week",
+    "level": 2,
+    "week": 13,
+    "unit": 2,
+    "key": "st2/13",
+    "kind": "teach",
+    "periodMinutes": 30,
+    "openingMinutes": 6,
+    "title": "Look at Me!",
+    "band": "Sprout",
+    "status": "draft"
+  },
+  "focus": {
+    "element": {
+      "id": "english.phonics.pattern.rime-ot",
+      "graphemes": [
+        "o"
+      ],
+      "sound": "/o/",
+      "action": {
+        "en": "Hold up one hand for -ot and the other hand for -op. Clap a sound in front: /p/ ... -ot, pot! /t/ ... -op, top!",
+        "th": "ชูมือข้างหนึ่งแทน -ot และอีกข้างหนึ่งแทน -op แล้วตบมือใส่เสียงข้างหน้า: /p/ ... -ot, pot! /t/ ... -op, top!"
+      },
+      "audio": "phonemes/daniel/29-o-short.mp3"
+    },
+    "paSkill": {
+      "en": "the word families -ot and -op: hear the same end, and change the first sound; blend three sounds by ear",
+      "th": "ตระกูลคำ -ot และ -op: ฟังท้ายคำที่เหมือนกัน และเปลี่ยนเสียงแรก และฟังแล้วผสม 3 เสียงเป็นคำ"
+    },
+    "paStage": {
+      "stage": 2,
+      "positions": [
+        "first",
+        "last"
+      ]
+    },
+    "trickyWords": [
+      "do",
+      "for",
+      "like"
+    ],
+    "frame": "I can ___.",
+    "family": {
+      "name": {
+        "en": "Actions",
+        "th": "ท่าทาง"
+      },
+      "words": [
+        {
+          "word": "run",
+          "image": {
+            "prompt": "Sam (drawn young, about five years old) runs, full body. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Sam"
+            ],
+            "caption": "run"
+          }
+        },
+        {
+          "word": "jump",
+          "image": {
+            "prompt": "May (drawn young, about five years old) jumps with both feet off the ground, full body. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [
+              "May"
+            ],
+            "caption": "jump"
+          }
+        },
+        {
+          "word": "walk",
+          "image": {
+            "prompt": "Ben (drawn young, about five years old) walks, full body. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Ben"
+            ],
+            "caption": "walk"
+          }
+        },
+        {
+          "word": "clap",
+          "image": {
+            "prompt": "Mia (drawn young, about five years old) claps both hands, full body. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Mia"
+            ],
+            "caption": "clap"
+          }
+        },
+        {
+          "word": "kick",
+          "image": {
+            "prompt": "Pat (drawn young, about five years old) kicks a red ball, full body. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Pat"
+            ],
+            "caption": "kick"
+          }
+        },
+        {
+          "word": "throw",
+          "image": {
+            "prompt": "Lily (drawn young, about five years old) throws a red ball with one hand, full body. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Lily"
+            ],
+            "caption": "throw"
+          }
+        },
+        {
+          "word": "catch",
+          "image": {
+            "prompt": "Tom (drawn young, about eight years old) catches a red ball with both hands, full body. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom"
+            ],
+            "caption": "catch"
+          }
+        }
+      ],
+      "wordClips": {
+        "catch": "l2/media/w13/words/wa-catch.mp3",
+        "clap": "l2/media/w13/words/wa-clap.mp3",
+        "jump": "l2/media/w13/words/wa-jump.mp3",
+        "kick": "l2/media/w13/words/wa-kick.mp3",
+        "run": "l2/media/w13/words/wa-run.mp3",
+        "throw": "l2/media/w13/words/wa-throw.mp3",
+        "walk": "l2/media/w13/words/wa-walk.mp3"
+      }
+    },
+    "wordWall": [
+      "an",
+      "Nan",
+      "pan",
+      "nap",
+      "am",
+      "man",
+      "map",
+      "Pam",
+      "Sam",
+      "sat",
+      "mat",
+      "tap",
+      "Pat",
+      "on",
+      "top",
+      "pot",
+      "Tom",
+      "Mom",
+      "dad",
+      "sad",
+      "nod",
+      "dot",
+      "tan",
+      "mad",
+      "pad",
+      "ten",
+      "pen",
+      "net",
+      "set",
+      "den",
+      "men",
+      "hat",
+      "hot",
+      "hen",
+      "hop",
+      "ham",
+      "had",
+      "not",
+      "mop",
+      "pop"
+    ],
+    "trickyWordClips": {
+      "do": "l2/media/w13/words/wa-do.mp3",
+      "for": "l2/media/w13/words/wa-for.mp3",
+      "like": "l2/media/w13/words/wa-like.mp3"
+    }
+  },
+  "opening": {
+    "pa": [
+      {
+        "en": "\"Listen: pot. What is the first sound? /p/! Listen: hot. What is the first sound? /h/! Pot, hot: the end is the same: -ot!\"",
+        "th": "\"ฟัง: pot เสียงแรกคือเสียงอะไร? /p/! ฟัง: hot เสียงแรกคือเสียงอะไร? /h/! pot, hot: ท้ายคำเหมือนกัน: -ot!\""
+      },
+      {
+        "en": "\"Listen: top. What is the first sound? /t/! Listen: mop. What is the first sound? Mmm! Top, mop: the end is the same: -op!\"",
+        "th": "\"ฟัง: top เสียงแรกคือเสียงอะไร? /t/! ฟัง: mop เสียงแรกคือเสียงอะไร? Mmm! top, mop: ท้ายคำเหมือนกัน: -op!\""
+      },
+      {
+        "en": "\"Listen: /p/ - /o/ - /t/. What is the word? Pot! Listen: /d/ - /o/ - /t/. What is the word? Dot!\"",
+        "th": "\"ฟัง: /p/ - /o/ - /t/ คำนี้คือคำอะไร? Pot! ฟัง: /d/ - /o/ - /t/ คำนี้คือคำอะไร? Dot!\""
+      },
+      {
+        "en": "\"Listen: /t/ - /o/ - /p/. What is the word? Top! Listen: /h/ - /o/ - /p/. What is the word? Hop!\"",
+        "th": "\"ฟัง: /t/ - /o/ - /p/ คำนี้คือคำอะไร? Top! ฟัง: /h/ - /o/ - /p/ คำนี้คือคำอะไร? Hop!\""
+      },
+      {
+        "en": "\"Listen: nnn - /o/ - /t/. What is the word? Not! Listen: /p/ - /o/ - /p/. What is the word? Pop!\"",
+        "th": "\"ฟัง: nnn - /o/ - /t/ คำนี้คือคำอะไร? Not! ฟัง: /p/ - /o/ - /p/ คำนี้คือคำอะไร? Pop!\""
+      }
+    ],
+    "audio": [
+      [
+        "phonemes/daniel/03-p.mp3",
+        "phonemes/daniel/10-h.mp3"
+      ],
+      [
+        "phonemes/daniel/02-t.mp3",
+        "phonemes/daniel/05-m.mp3"
+      ],
+      [
+        "phonemes/daniel/03-p.mp3",
+        "phonemes/daniel/29-o-short.mp3",
+        "phonemes/daniel/02-t.mp3",
+        "phonemes/daniel/06-d.mp3",
+        "phonemes/daniel/29-o-short.mp3",
+        "phonemes/daniel/02-t.mp3"
+      ],
+      [
+        "phonemes/daniel/02-t.mp3",
+        "phonemes/daniel/29-o-short.mp3",
+        "phonemes/daniel/03-p.mp3",
+        "phonemes/daniel/10-h.mp3",
+        "phonemes/daniel/29-o-short.mp3",
+        "phonemes/daniel/03-p.mp3"
+      ],
+      [
+        "phonemes/daniel/04-n.mp3",
+        "phonemes/daniel/29-o-short.mp3",
+        "phonemes/daniel/02-t.mp3",
+        "phonemes/daniel/03-p.mp3",
+        "phonemes/daniel/29-o-short.mp3",
+        "phonemes/daniel/03-p.mp3"
+      ]
+    ],
+    "wordClips": {
+      "dot": "l2/media/w13/words/wa-dot.mp3",
+      "hop": "l2/media/w13/words/wa-hop.mp3",
+      "hot": "l2/media/w13/words/wa-hot.mp3",
+      "mop": "l2/media/w13/words/wa-mop.mp3",
+      "not": "l2/media/w13/words/wa-not.mp3",
+      "pop": "l2/media/w13/words/wa-pop.mp3",
+      "pot": "l2/media/w13/words/wa-pot.mp3",
+      "top": "l2/media/w13/words/wa-top.mp3"
+    }
+  },
+  "books": [
+    {
+      "kind": "readalong",
+      "title": "Look at Me!",
+      "cover": {
+        "prompt": "Sam, May, Ben, Mia, Pat, and Lily (drawn young, about five years old) and Nan run, jump, and clap on the green grass of the sunny playground of the kindergarten with green grass, a low red climbing frame, and a white line on the ground, with big smiles; Teacher Kim smiles behind them. Under the climbing frame, a floppy ear with a dark tip sticks out. Nan: Nan, a five-year-old girl with large dark-brown eyes, short black hair in two small bunches, an orange T-shirt with a white star, red shorts, and white sneakers. No letters, words, or numbers anywhere.",
+        "characters": [
+          "Sam",
+          "May",
+          "Ben",
+          "Mia",
+          "Pat",
+          "Lily",
+          "Nan",
+          "Teacher Kim"
+        ],
+        "caption": "Look at Me!",
+        "file": "l2/media/w13/books/1-look-at-me/cover.jpg"
+      },
+      "pages": [
+        {
+          "text": "I can run.",
+          "image": {
+            "prompt": "Sam (drawn young, about five years old) runs fast across the green grass of the sunny playground of the kindergarten with green grass, a low red climbing frame, and a white line on the ground, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Sam"
+            ],
+            "caption": "",
+            "file": "l2/media/w13/books/1-look-at-me/p01.jpg"
+          }
+        },
+        {
+          "text": "I can jump.",
+          "image": {
+            "prompt": "May (drawn young, about five years old) jumps high with both feet off the ground on the green grass of the same playground, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "May"
+            ],
+            "caption": "",
+            "file": "l2/media/w13/books/1-look-at-me/p02.jpg"
+          }
+        },
+        {
+          "text": "I can kick.",
+          "image": {
+            "prompt": "Ben (drawn young, about five years old) kicks a red ball on the green grass of the same playground, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Ben"
+            ],
+            "caption": "",
+            "file": "l2/media/w13/books/1-look-at-me/p03.jpg"
+          }
+        },
+        {
+          "text": "I can throw.",
+          "image": {
+            "prompt": "Mia (drawn young, about five years old) throws the same red ball high in the air on the same playground, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Mia"
+            ],
+            "caption": "",
+            "file": "l2/media/w13/books/1-look-at-me/p04.jpg"
+          }
+        },
+        {
+          "text": "I can catch.",
+          "image": {
+            "prompt": "Pat (drawn young, about five years old) catches the same red ball with both hands on the same playground, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Pat"
+            ],
+            "caption": "",
+            "file": "l2/media/w13/books/1-look-at-me/p05.jpg"
+          }
+        },
+        {
+          "text": "I can clap.",
+          "image": {
+            "prompt": "Lily (drawn young, about five years old) claps her hands next to the low red climbing frame of the same playground, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Lily"
+            ],
+            "caption": "",
+            "file": "l2/media/w13/books/1-look-at-me/p06.jpg"
+          }
+        },
+        {
+          "text": "I can hop.",
+          "image": {
+            "prompt": "Nan hops on one foot along the white line of the same playground, with a big smile. Behind her, the same red ball rolls toward the climbing frame, and the tip of a fluffy golden-brown tail sticks out from under it. Nan: Nan, a five-year-old girl with large dark-brown eyes, short black hair in two small bunches, an orange T-shirt with a white star, red shorts, and white sneakers. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Nan"
+            ],
+            "caption": "",
+            "file": "l2/media/w13/books/1-look-at-me/p07.jpg"
+          }
+        },
+        {
+          "text": "Pip can catch!",
+          "image": {
+            "prompt": "Pip the puppy jumps up and catches the same red ball in his mouth on the same playground; Sam, May, Ben, Mia, Pat, and Lily (drawn young, about five years old) and Nan clap and laugh. Nan: Nan, a five-year-old girl with large dark-brown eyes, short black hair in two small bunches, an orange T-shirt with a white star, red shorts, and white sneakers. Pip: a small puppy with golden-brown fur, a cream chest, a cream muzzle, a cream stripe on his forehead, floppy ears with darker tips, large dark-brown eyes, a black nose, a fluffy tail, and a red collar with a small round gold tag. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Pip",
+              "Sam",
+              "May",
+              "Ben",
+              "Mia",
+              "Pat",
+              "Lily",
+              "Nan"
+            ],
+            "caption": "",
+            "file": "l2/media/w13/books/1-look-at-me/p08.jpg"
+          }
+        }
+      ],
+      "backWords": [
+        "I",
+        "can",
+        "run",
+        "jump",
+        "kick",
+        "throw",
+        "catch",
+        "clap",
+        "hop",
+        "Pip"
+      ],
+      "questions": [
+        {
+          "kind": "who",
+          "ask": {
+            "en": "Who catches the ball on the last page? Point to the picture.",
+            "th": "ในหน้าสุดท้าย ใครรับลูกบอล? ให้ชี้ที่ภาพ"
+          },
+          "answer": {
+            "page": 8,
+            "word": "Pip"
+          }
+        },
+        {
+          "kind": "what",
+          "ask": {
+            "en": "What can Sam do on the first page? Point to the picture.",
+            "th": "ในหน้าแรก Sam ทำอะไรได้? ให้ชี้ที่ภาพ"
+          },
+          "answer": {
+            "page": 1,
+            "word": "run"
+          }
+        },
+        {
+          "kind": "where",
+          "ask": {
+            "en": "Where is the child who can jump? Point to the picture.",
+            "th": "เด็กที่กระโดดได้อยู่ที่ไหน? ให้ชี้ที่ภาพ"
+          },
+          "answer": {
+            "page": 2,
+            "word": "jump"
+          }
+        }
+      ],
+      "audio": {
+        "voice": "English_captivating_female1",
+        "file": "l2/media/w13/books/1-look-at-me.mp3",
+        "sentences": [
+          {
+            "sentence": "I can run.",
+            "startTime": 0,
+            "endTime": 0.974,
+            "words": [
+              {
+                "word": "I",
+                "start": 0,
+                "end": 0.16
+              },
+              {
+                "word": "can",
+                "start": 0.16,
+                "end": 0.3
+              },
+              {
+                "word": "run",
+                "start": 0.3,
+                "end": 0.974
+              }
+            ],
+            "page": 1
+          },
+          {
+            "sentence": "I can jump.",
+            "startTime": 2.174,
+            "endTime": 3.158,
+            "words": [
+              {
+                "word": "I",
+                "start": 2.174,
+                "end": 2.354
+              },
+              {
+                "word": "can",
+                "start": 2.354,
+                "end": 2.514
+              },
+              {
+                "word": "jump",
+                "start": 2.514,
+                "end": 3.158
+              }
+            ],
+            "page": 2
+          },
+          {
+            "sentence": "I can kick.",
+            "startTime": 4.358,
+            "endTime": 5.337,
+            "words": [
+              {
+                "word": "I",
+                "start": 4.358,
+                "end": 4.518
+              },
+              {
+                "word": "can",
+                "start": 4.518,
+                "end": 4.678
+              },
+              {
+                "word": "kick",
+                "start": 4.678,
+                "end": 5.337
+              }
+            ],
+            "page": 3
+          },
+          {
+            "sentence": "I can throw.",
+            "startTime": 6.537,
+            "endTime": 7.484,
+            "words": [
+              {
+                "word": "I",
+                "start": 6.537,
+                "end": 6.697
+              },
+              {
+                "word": "can",
+                "start": 6.697,
+                "end": 6.817
+              },
+              {
+                "word": "throw",
+                "start": 6.817,
+                "end": 7.484
+              }
+            ],
+            "page": 4
+          },
+          {
+            "sentence": "I can catch.",
+            "startTime": 8.684,
+            "endTime": 9.603,
+            "words": [
+              {
+                "word": "I",
+                "start": 8.684,
+                "end": 8.864
+              },
+              {
+                "word": "can",
+                "start": 8.864,
+                "end": 9.004
+              },
+              {
+                "word": "catch",
+                "start": 9.004,
+                "end": 9.603
+              }
+            ],
+            "page": 5
+          },
+          {
+            "sentence": "I can clap.",
+            "startTime": 10.803,
+            "endTime": 11.88,
+            "words": [
+              {
+                "word": "I",
+                "start": 10.803,
+                "end": 11.043
+              },
+              {
+                "word": "can",
+                "start": 11.043,
+                "end": 11.223
+              },
+              {
+                "word": "clap",
+                "start": 11.223,
+                "end": 11.88
+              }
+            ],
+            "page": 6
+          },
+          {
+            "sentence": "I can hop.",
+            "startTime": 13.08,
+            "endTime": 14.136,
+            "words": [
+              {
+                "word": "I",
+                "start": 13.08,
+                "end": 13.24
+              },
+              {
+                "word": "can",
+                "start": 13.24,
+                "end": 13.42
+              },
+              {
+                "word": "hop",
+                "start": 13.42,
+                "end": 14.136
+              }
+            ],
+            "page": 7
+          },
+          {
+            "sentence": "Pip can catch!",
+            "startTime": 15.336,
+            "endTime": 16.717,
+            "words": [
+              {
+                "word": "Pip",
+                "start": 15.336,
+                "end": 15.636
+              },
+              {
+                "word": "can",
+                "start": 15.636,
+                "end": 16.096
+              },
+              {
+                "word": "catch",
+                "start": 16.096,
+                "end": 16.717
+              }
+            ],
+            "page": 8
+          }
+        ],
+        "slowFile": "l2/media/w13/books/1-look-at-me-slow.mp3",
+        "slowSentences": [
+          {
+            "sentence": "I can run.",
+            "startTime": 0,
+            "endTime": 1.145,
+            "words": [
+              {
+                "word": "I",
+                "start": 0,
+                "end": 0.26
+              },
+              {
+                "word": "can",
+                "start": 0.26,
+                "end": 0.46
+              },
+              {
+                "word": "run",
+                "start": 0.46,
+                "end": 1.145
+              }
+            ],
+            "page": 1
+          },
+          {
+            "sentence": "I can jump.",
+            "startTime": 2.345,
+            "endTime": 3.702,
+            "words": [
+              {
+                "word": "I",
+                "start": 2.345,
+                "end": 2.565
+              },
+              {
+                "word": "can",
+                "start": 2.565,
+                "end": 2.785
+              },
+              {
+                "word": "jump",
+                "start": 2.785,
+                "end": 3.702
+              }
+            ],
+            "page": 2
+          },
+          {
+            "sentence": "I can kick.",
+            "startTime": 4.902,
+            "endTime": 6.253,
+            "words": [
+              {
+                "word": "I",
+                "start": 4.902,
+                "end": 5.122
+              },
+              {
+                "word": "can",
+                "start": 5.122,
+                "end": 5.322
+              },
+              {
+                "word": "kick",
+                "start": 5.322,
+                "end": 6.253
+              }
+            ],
+            "page": 3
+          },
+          {
+            "sentence": "I can throw.",
+            "startTime": 7.453,
+            "endTime": 8.574,
+            "words": [
+              {
+                "word": "I",
+                "start": 7.453,
+                "end": 7.693
+              },
+              {
+                "word": "can",
+                "start": 7.693,
+                "end": 7.873
+              },
+              {
+                "word": "throw",
+                "start": 7.873,
+                "end": 8.574
+              }
+            ],
+            "page": 4
+          },
+          {
+            "sentence": "I can catch.",
+            "startTime": 9.774,
+            "endTime": 11.156,
+            "words": [
+              {
+                "word": "I",
+                "start": 9.774,
+                "end": 9.974
+              },
+              {
+                "word": "can",
+                "start": 9.974,
+                "end": 10.174
+              },
+              {
+                "word": "catch",
+                "start": 10.174,
+                "end": 11.156
+              }
+            ],
+            "page": 5
+          },
+          {
+            "sentence": "I can clap.",
+            "startTime": 12.356,
+            "endTime": 13.702,
+            "words": [
+              {
+                "word": "I",
+                "start": 12.356,
+                "end": 12.576
+              },
+              {
+                "word": "can",
+                "start": 12.576,
+                "end": 12.776
+              },
+              {
+                "word": "clap",
+                "start": 12.776,
+                "end": 13.702
+              }
+            ],
+            "page": 6
+          },
+          {
+            "sentence": "I can hop.",
+            "startTime": 14.902,
+            "endTime": 16.336,
+            "words": [
+              {
+                "word": "I",
+                "start": 14.902,
+                "end": 15.182
+              },
+              {
+                "word": "can",
+                "start": 15.182,
+                "end": 15.442
+              },
+              {
+                "word": "hop",
+                "start": 15.442,
+                "end": 16.336
+              }
+            ],
+            "page": 7
+          },
+          {
+            "sentence": "Pip can catch!",
+            "startTime": 17.536,
+            "endTime": 19.2,
+            "words": [
+              {
+                "word": "Pip",
+                "start": 17.536,
+                "end": 17.996
+              },
+              {
+                "word": "can",
+                "start": 17.996,
+                "end": 18.376
+              },
+              {
+                "word": "catch",
+                "start": 18.376,
+                "end": 19.2
+              }
+            ],
+            "page": 8
+          }
+        ],
+        "wordClips": {
+          "can": "l2/media/w13/words/wa-can.mp3",
+          "catch": "l2/media/w13/words/wa-catch.mp3",
+          "clap": "l2/media/w13/words/wa-clap.mp3",
+          "hop": "l2/media/w13/words/wa-hop.mp3",
+          "i": "l2/media/w13/words/wa-i.mp3",
+          "jump": "l2/media/w13/words/wa-jump.mp3",
+          "kick": "l2/media/w13/words/wa-kick.mp3",
+          "pip": "l2/media/w13/words/wa-pip.mp3",
+          "run": "l2/media/w13/words/wa-run.mp3",
+          "throw": "l2/media/w13/words/wa-throw.mp3"
+        },
+        "sentenceClips": [
+          {
+            "sentence": "I can run.",
+            "file": "l2/media/w13/sentences/b0-s01.mp3"
+          },
+          {
+            "sentence": "I can jump.",
+            "file": "l2/media/w13/sentences/b0-s02.mp3"
+          },
+          {
+            "sentence": "I can kick.",
+            "file": "l2/media/w13/sentences/b0-s03.mp3"
+          },
+          {
+            "sentence": "I can throw.",
+            "file": "l2/media/w13/sentences/b0-s04.mp3"
+          },
+          {
+            "sentence": "I can catch.",
+            "file": "l2/media/w13/sentences/b0-s05.mp3"
+          },
+          {
+            "sentence": "I can clap.",
+            "file": "l2/media/w13/sentences/b0-s06.mp3"
+          },
+          {
+            "sentence": "I can hop.",
+            "file": "l2/media/w13/sentences/b0-s07.mp3"
+          },
+          {
+            "sentence": "Pip can catch!",
+            "file": "l2/media/w13/sentences/b0-s08.mp3"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decodable",
+      "title": "Hop on Top!",
+      "cover": {
+        "prompt": "Tom (drawn young, about eight years old) holds a big empty clay pot in the small sunny garden of Tom's home, and Pip the puppy looks up at it. The small sunny garden of Tom's home has green grass, a low wooden fence, and red flowers along the fence. Pip: a small puppy with golden-brown fur, a cream chest, a cream muzzle, a cream stripe on his forehead, floppy ears with darker tips, large dark-brown eyes, a black nose, a fluffy tail, and a red collar with a small round gold tag. No letters, words, or numbers anywhere.",
+        "characters": [
+          "Tom",
+          "Pip"
+        ],
+        "caption": "Hop on Top!",
+        "file": "l2/media/w13/books/2-hop-on-top/cover.jpg"
+      },
+      "pages": [
+        {
+          "text": "Tom has a pot.",
+          "image": {
+            "prompt": "Tom (drawn young, about eight years old) holds a big empty clay pot in the small sunny garden of Tom's home and smiles. The small sunny garden of Tom's home has green grass, a low wooden fence, and red flowers along the fence. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom"
+            ],
+            "caption": "",
+            "file": "l2/media/w13/books/2-hop-on-top/p01.jpg"
+          }
+        },
+        {
+          "text": "A pot for Pip!",
+          "image": {
+            "prompt": "Tom (drawn young, about eight years old) puts the big clay pot upside down on the grass of the same garden; Pip the puppy looks at it and wags his tail. Pip: a small puppy with golden-brown fur, a cream chest, a cream muzzle, a cream stripe on his forehead, floppy ears with darker tips, large dark-brown eyes, a black nose, a fluffy tail, and a red collar with a small round gold tag. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom",
+              "Pip"
+            ],
+            "caption": "",
+            "file": "l2/media/w13/books/2-hop-on-top/p02.jpg"
+          }
+        },
+        {
+          "text": "Hop on top, Pip!",
+          "image": {
+            "prompt": "Tom (drawn young, about eight years old) points at the top of the upside-down clay pot on the grass of the same garden; Pip the puppy looks up at it. Pip: a small puppy with golden-brown fur, a cream chest, a cream muzzle, a cream stripe on his forehead, floppy ears with darker tips, large dark-brown eyes, a black nose, a fluffy tail, and a red collar with a small round gold tag. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom",
+              "Pip"
+            ],
+            "caption": "",
+            "file": "l2/media/w13/books/2-hop-on-top/p03.jpg"
+          }
+        },
+        {
+          "text": "He is on top!",
+          "image": {
+            "prompt": "Pip the puppy stands on top of the upside-down clay pot on the grass of the same garden and wags his tail. Pip: a small puppy with golden-brown fur, a cream chest, a cream muzzle, a cream stripe on his forehead, floppy ears with darker tips, large dark-brown eyes, a black nose, a fluffy tail, and a red collar with a small round gold tag. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Pip"
+            ],
+            "caption": "",
+            "file": "l2/media/w13/books/2-hop-on-top/p04.jpg"
+          }
+        },
+        {
+          "text": "I like it!",
+          "image": {
+            "prompt": "Tom (drawn young, about eight years old) claps his hands next to the upside-down clay pot in the same garden; Pip the puppy still stands on top of it. Pip: a small puppy with golden-brown fur, a cream chest, a cream muzzle, a cream stripe on his forehead, floppy ears with darker tips, large dark-brown eyes, a black nose, a fluffy tail, and a red collar with a small round gold tag. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom",
+              "Pip"
+            ],
+            "caption": "",
+            "file": "l2/media/w13/books/2-hop-on-top/p05.jpg"
+          }
+        },
+        {
+          "text": "Mom is on a mat.",
+          "image": {
+            "prompt": "Mom lies on a soft blue mat on the grass of the same garden with her eyes closed and a closed book on her tummy; the upside-down clay pot with Pip the puppy on top is next to the mat. Pip: a small puppy with golden-brown fur, a cream chest, a cream muzzle, a cream stripe on his forehead, floppy ears with darker tips, large dark-brown eyes, a black nose, a fluffy tail, and a red collar with a small round gold tag. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Mom",
+              "Pip"
+            ],
+            "caption": "",
+            "file": "l2/media/w13/books/2-hop-on-top/p06.jpg"
+          }
+        },
+        {
+          "text": "Do not hop on Mom!",
+          "image": {
+            "prompt": "Tom (drawn young, about eight years old) waves both hands in the same garden; Pip the puppy stands on top of the clay pot and looks down at Mom on the soft blue mat. Pip: a small puppy with golden-brown fur, a cream chest, a cream muzzle, a cream stripe on his forehead, floppy ears with darker tips, large dark-brown eyes, a black nose, a fluffy tail, and a red collar with a small round gold tag. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom",
+              "Pip",
+              "Mom"
+            ],
+            "caption": "",
+            "file": "l2/media/w13/books/2-hop-on-top/p07.jpg"
+          }
+        },
+        {
+          "text": "Pip is on Mom!",
+          "image": {
+            "prompt": "Pip the puppy sits on Mom's tummy on the soft blue mat in the same garden and licks her chin; Mom opens her eyes and laughs, and Tom (drawn young, about eight years old) laughs too. Pip: a small puppy with golden-brown fur, a cream chest, a cream muzzle, a cream stripe on his forehead, floppy ears with darker tips, large dark-brown eyes, a black nose, a fluffy tail, and a red collar with a small round gold tag. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Pip",
+              "Mom",
+              "Tom"
+            ],
+            "caption": "",
+            "file": "l2/media/w13/books/2-hop-on-top/p08.jpg"
+          }
+        }
+      ],
+      "soundsPage": {
+        "element": "ot, op",
+        "words": [
+          "pot",
+          "top",
+          "hop",
+          "not",
+          "Tom",
+          "Mom",
+          "mat"
+        ],
+        "tricky": [
+          "for",
+          "like",
+          "do"
+        ]
+      },
+      "backWords": [
+        "Tom",
+        "pot",
+        "top",
+        "hop",
+        "not",
+        "Mom",
+        "mat",
+        "for",
+        "like",
+        "do"
+      ],
+      "names": [
+        "Pip"
+      ],
+      "audio": {
+        "voice": "English_captivating_female1",
+        "file": "l2/media/w13/books/2-hop-on-top.mp3",
+        "sentences": [
+          {
+            "sentence": "Tom has a pot.",
+            "startTime": 0,
+            "endTime": 1.146,
+            "words": [
+              {
+                "word": "Tom",
+                "start": 0,
+                "end": 0.24
+              },
+              {
+                "word": "has",
+                "start": 0.24,
+                "end": 0.5
+              },
+              {
+                "word": "a",
+                "start": 0.5,
+                "end": 0.62
+              },
+              {
+                "word": "pot",
+                "start": 0.62,
+                "end": 1.146
+              }
+            ],
+            "page": 1
+          },
+          {
+            "sentence": "A pot for Pip!",
+            "startTime": 2.346,
+            "endTime": 3.813,
+            "words": [
+              {
+                "word": "A",
+                "start": 2.346,
+                "end": 2.526
+              },
+              {
+                "word": "pot",
+                "start": 2.526,
+                "end": 2.866
+              },
+              {
+                "word": "for",
+                "start": 2.866,
+                "end": 3.166
+              },
+              {
+                "word": "Pip",
+                "start": 3.166,
+                "end": 3.813
+              }
+            ],
+            "page": 2
+          },
+          {
+            "sentence": "Hop on top, Pip!",
+            "startTime": 5.013,
+            "endTime": 6.188,
+            "words": [
+              {
+                "word": "Hop",
+                "start": 5.013,
+                "end": 5.213
+              },
+              {
+                "word": "on",
+                "start": 5.213,
+                "end": 5.413
+              },
+              {
+                "word": "top",
+                "start": 5.413,
+                "end": 5.613
+              },
+              {
+                "word": "Pip",
+                "start": 5.773,
+                "end": 6.188
+              }
+            ],
+            "page": 3
+          },
+          {
+            "sentence": "He is on top!",
+            "startTime": 7.388,
+            "endTime": 8.455,
+            "words": [
+              {
+                "word": "He",
+                "start": 7.388,
+                "end": 7.528
+              },
+              {
+                "word": "is",
+                "start": 7.528,
+                "end": 7.668
+              },
+              {
+                "word": "on",
+                "start": 7.668,
+                "end": 7.848
+              },
+              {
+                "word": "top",
+                "start": 7.848,
+                "end": 8.455
+              }
+            ],
+            "page": 4
+          },
+          {
+            "sentence": "I like it!",
+            "startTime": 9.655,
+            "endTime": 10.591,
+            "words": [
+              {
+                "word": "I",
+                "start": 9.655,
+                "end": 9.855
+              },
+              {
+                "word": "like",
+                "start": 9.855,
+                "end": 10.055
+              },
+              {
+                "word": "it",
+                "start": 10.055,
+                "end": 10.591
+              }
+            ],
+            "page": 5
+          },
+          {
+            "sentence": "Mom is on a mat.",
+            "startTime": 11.791,
+            "endTime": 13.013,
+            "words": [
+              {
+                "word": "Mom",
+                "start": 11.791,
+                "end": 12.051
+              },
+              {
+                "word": "is",
+                "start": 12.051,
+                "end": 12.211
+              },
+              {
+                "word": "on",
+                "start": 12.211,
+                "end": 12.351
+              },
+              {
+                "word": "a",
+                "start": 12.351,
+                "end": 12.431
+              },
+              {
+                "word": "mat",
+                "start": 12.431,
+                "end": 13.013
+              }
+            ],
+            "page": 6
+          },
+          {
+            "sentence": "Do not hop on Mom!",
+            "startTime": 14.213,
+            "endTime": 15.746,
+            "words": [
+              {
+                "word": "Do",
+                "start": 14.213,
+                "end": 14.433
+              },
+              {
+                "word": "not",
+                "start": 14.433,
+                "end": 14.673
+              },
+              {
+                "word": "hop",
+                "start": 14.673,
+                "end": 14.953
+              },
+              {
+                "word": "on",
+                "start": 14.953,
+                "end": 15.173
+              },
+              {
+                "word": "Mom",
+                "start": 15.173,
+                "end": 15.746
+              }
+            ],
+            "page": 7
+          },
+          {
+            "sentence": "Pip is on Mom!",
+            "startTime": 16.946,
+            "endTime": 17.989,
+            "words": [
+              {
+                "word": "Pip",
+                "start": 16.946,
+                "end": 17.126
+              },
+              {
+                "word": "is",
+                "start": 17.126,
+                "end": 17.306
+              },
+              {
+                "word": "on",
+                "start": 17.306,
+                "end": 17.506
+              },
+              {
+                "word": "Mom",
+                "start": 17.506,
+                "end": 17.989
+              }
+            ],
+            "page": 8
+          }
+        ],
+        "slowFile": "l2/media/w13/books/2-hop-on-top-slow.mp3",
+        "slowSentences": [
+          {
+            "sentence": "Tom has a pot.",
+            "startTime": 0,
+            "endTime": 1.327,
+            "words": [
+              {
+                "word": "Tom",
+                "start": 0,
+                "end": 0.3
+              },
+              {
+                "word": "has",
+                "start": 0.3,
+                "end": 0.6
+              },
+              {
+                "word": "a",
+                "start": 0.6,
+                "end": 0.78
+              },
+              {
+                "word": "pot",
+                "start": 0.78,
+                "end": 1.327
+              }
+            ],
+            "page": 1
+          },
+          {
+            "sentence": "A pot for Pip!",
+            "startTime": 2.527,
+            "endTime": 4.16,
+            "words": [
+              {
+                "word": "A",
+                "start": 2.527,
+                "end": 2.707
+              },
+              {
+                "word": "pot",
+                "start": 2.707,
+                "end": 3.087
+              },
+              {
+                "word": "for",
+                "start": 3.087,
+                "end": 3.367
+              },
+              {
+                "word": "Pip",
+                "start": 3.367,
+                "end": 4.16
+              }
+            ],
+            "page": 2
+          },
+          {
+            "sentence": "Hop on top, Pip!",
+            "startTime": 5.36,
+            "endTime": 7.43,
+            "words": [
+              {
+                "word": "Hop",
+                "start": 5.36,
+                "end": 5.64
+              },
+              {
+                "word": "on",
+                "start": 5.64,
+                "end": 5.9
+              },
+              {
+                "word": "top",
+                "start": 5.9,
+                "end": 6.3
+              },
+              {
+                "word": "Pip",
+                "start": 6.7,
+                "end": 7.43
+              }
+            ],
+            "page": 3
+          },
+          {
+            "sentence": "He is on top!",
+            "startTime": 8.63,
+            "endTime": 10.249,
+            "words": [
+              {
+                "word": "He",
+                "start": 8.63,
+                "end": 8.85
+              },
+              {
+                "word": "is",
+                "start": 8.85,
+                "end": 9.17
+              },
+              {
+                "word": "on",
+                "start": 9.17,
+                "end": 9.41
+              },
+              {
+                "word": "top",
+                "start": 9.41,
+                "end": 10.249
+              }
+            ],
+            "page": 4
+          },
+          {
+            "sentence": "I like it!",
+            "startTime": 11.449,
+            "endTime": 12.692,
+            "words": [
+              {
+                "word": "I",
+                "start": 11.449,
+                "end": 11.689
+              },
+              {
+                "word": "like",
+                "start": 11.689,
+                "end": 12.089
+              },
+              {
+                "word": "it",
+                "start": 12.089,
+                "end": 12.692
+              }
+            ],
+            "page": 5
+          },
+          {
+            "sentence": "Mom is on a mat.",
+            "startTime": 13.892,
+            "endTime": 15.705,
+            "words": [
+              {
+                "word": "Mom",
+                "start": 13.892,
+                "end": 14.332
+              },
+              {
+                "word": "is",
+                "start": 14.332,
+                "end": 14.692
+              },
+              {
+                "word": "on",
+                "start": 14.692,
+                "end": 14.872
+              },
+              {
+                "word": "a",
+                "start": 14.872,
+                "end": 14.972
+              },
+              {
+                "word": "mat",
+                "start": 14.972,
+                "end": 15.705
+              }
+            ],
+            "page": 6
+          },
+          {
+            "sentence": "Do not hop on Mom!",
+            "startTime": 16.905,
+            "endTime": 19.039,
+            "words": [
+              {
+                "word": "Do",
+                "start": 16.905,
+                "end": 17.105
+              },
+              {
+                "word": "not",
+                "start": 17.105,
+                "end": 17.485
+              },
+              {
+                "word": "hop",
+                "start": 17.485,
+                "end": 17.885
+              },
+              {
+                "word": "on",
+                "start": 17.885,
+                "end": 18.185
+              },
+              {
+                "word": "Mom",
+                "start": 18.185,
+                "end": 19.039
+              }
+            ],
+            "page": 7
+          },
+          {
+            "sentence": "Pip is on Mom!",
+            "startTime": 20.239,
+            "endTime": 21.925,
+            "words": [
+              {
+                "word": "Pip",
+                "start": 20.239,
+                "end": 20.459
+              },
+              {
+                "word": "is",
+                "start": 20.459,
+                "end": 20.699
+              },
+              {
+                "word": "on",
+                "start": 20.699,
+                "end": 20.939
+              },
+              {
+                "word": "Mom",
+                "start": 20.939,
+                "end": 21.925
+              }
+            ],
+            "page": 8
+          }
+        ],
+        "wordClips": {
+          "a": "l2/media/w13/words/wa-a.mp3",
+          "do": "l2/media/w13/words/wa-do.mp3",
+          "for": "l2/media/w13/words/wa-for.mp3",
+          "has": "l2/media/w13/words/wa-has.mp3",
+          "he": "l2/media/w13/words/wa-he.mp3",
+          "hop": "l2/media/w13/words/wa-hop.mp3",
+          "i": "l2/media/w13/words/wa-i.mp3",
+          "is": "l2/media/w13/words/wa-is.mp3",
+          "it": "l2/media/w13/words/wa-it.mp3",
+          "like": "l2/media/w13/words/wa-like.mp3",
+          "mat": "l2/media/w13/words/wa-mat.mp3",
+          "mom": "l2/media/w13/words/wa-mom.mp3",
+          "not": "l2/media/w13/words/wa-not.mp3",
+          "on": "l2/media/w13/words/wa-on.mp3",
+          "pip": "l2/media/w13/words/wa-pip.mp3",
+          "pot": "l2/media/w13/words/wa-pot.mp3",
+          "tom": "l2/media/w13/words/wa-tom.mp3",
+          "top": "l2/media/w13/words/wa-top.mp3"
+        },
+        "sentenceClips": [
+          {
+            "sentence": "Tom has a pot.",
+            "file": "l2/media/w13/sentences/b1-s01.mp3"
+          },
+          {
+            "sentence": "A pot for Pip!",
+            "file": "l2/media/w13/sentences/b1-s02.mp3"
+          },
+          {
+            "sentence": "Hop on top, Pip!",
+            "file": "l2/media/w13/sentences/b1-s03.mp3"
+          },
+          {
+            "sentence": "He is on top!",
+            "file": "l2/media/w13/sentences/b1-s04.mp3"
+          },
+          {
+            "sentence": "I like it!",
+            "file": "l2/media/w13/sentences/b1-s05.mp3"
+          },
+          {
+            "sentence": "Mom is on a mat.",
+            "file": "l2/media/w13/sentences/b1-s06.mp3"
+          },
+          {
+            "sentence": "Do not hop on Mom!",
+            "file": "l2/media/w13/sentences/b1-s07.mp3"
+          },
+          {
+            "sentence": "Pip is on Mom!",
+            "file": "l2/media/w13/sentences/b1-s08.mp3"
+          }
+        ]
+      }
+    }
+  ],
+  "song": {
+    "title": "I Can Run and Jump!",
+    "styleBrief": "Energetic action song for a kindergarten English class, 104 bpm, G major, the melody between D4 and D5, one warm clear female lead with an American accent sings each \"I can\" line, every word slowly and clearly sung, a small group of young singers sings the action word three times, ukulele, hand claps, glockenspiel, soft upright bass, dry and uncluttered. Every line uses the same short melody: \"I can\" and one action word, then the action word three times on three strong beats. The singing starts after a short instrumental intro. The song is about 75 seconds long.",
+    "bpm": 104,
+    "lyricSheet": "[Chorus]\nI can run! Run, run, run!\nI can jump! Jump, jump, jump!\n\n[Verse]\nI can walk! Walk, walk, walk!\nI can clap! Clap, clap, clap!\n\n[Chorus]\nI can run! Run, run, run!\nI can jump! Jump, jump, jump!\n\n[Verse]\nI can kick! Kick, kick, kick!\nI can throw! Throw, throw, throw!\n\n[Chorus]\nI can run! Run, run, run!\nI can jump! Jump, jump, jump!\n\n[Verse]\nI can catch! Catch, catch, catch!\nI can hop! Hop, hop, hop!",
+    "lines": [
+      {
+        "text": "I can run! Run, run, run!",
+        "part": "chorus",
+        "gesture": "march",
+        "image": {
+          "prompt": "Sam (drawn young, about five years old) runs on the green grass of the sunny playground of the kindergarten with green grass, a low red climbing frame, and a white line on the ground. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Sam"
+          ],
+          "caption": ""
+        },
+        "note": {
+          "en": "Run on the spot: lift your knees, and stay in your place.",
+          "th": "วิ่งอยู่กับที่: ยกเข่าขึ้น และอยู่ที่เดิม"
+        }
+      },
+      {
+        "text": "I can jump! Jump, jump, jump!",
+        "part": "chorus",
+        "gesture": "stretch up",
+        "image": {
+          "prompt": "May (drawn young, about five years old) jumps high with her arms up on the sunny playground of the kindergarten with green grass, a low red climbing frame, and a white line on the ground. No letters, words, or numbers anywhere.",
+          "characters": [
+            "May"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "I can walk! Walk, walk, walk!",
+        "part": "verse",
+        "gesture": "march",
+        "image": {
+          "prompt": "Ben (drawn young, about five years old) walks along the white line of the sunny playground of the kindergarten with green grass, a low red climbing frame, and a white line on the ground. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Ben"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "I can clap! Clap, clap, clap!",
+        "part": "verse",
+        "gesture": "clap",
+        "image": {
+          "prompt": "Mia (drawn young, about five years old) claps her hands next to the low red climbing frame of the sunny playground of the kindergarten with green grass, a low red climbing frame, and a white line on the ground. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Mia"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "I can run! Run, run, run!",
+        "part": "chorus",
+        "gesture": "march",
+        "imageOf": 0
+      },
+      {
+        "text": "I can jump! Jump, jump, jump!",
+        "part": "chorus",
+        "gesture": "stretch up",
+        "imageOf": 1
+      },
+      {
+        "text": "I can kick! Kick, kick, kick!",
+        "part": "verse",
+        "gesture": "stamp",
+        "image": {
+          "prompt": "Pat (drawn young, about five years old) kicks a red ball on the sunny playground of the kindergarten with green grass, a low red climbing frame, and a white line on the ground. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Pat"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "I can throw! Throw, throw, throw!",
+        "part": "verse",
+        "gesture": "point forward",
+        "image": {
+          "prompt": "Lily (drawn young, about five years old) throws a red ball forward on the sunny playground of the kindergarten with green grass, a low red climbing frame, and a white line on the ground. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Lily"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "I can run! Run, run, run!",
+        "part": "chorus",
+        "gesture": "march",
+        "imageOf": 0
+      },
+      {
+        "text": "I can jump! Jump, jump, jump!",
+        "part": "chorus",
+        "gesture": "stretch up",
+        "imageOf": 1
+      },
+      {
+        "text": "I can catch! Catch, catch, catch!",
+        "part": "verse",
+        "gesture": "hands out",
+        "image": {
+          "prompt": "Nan catches a red ball with both hands out on the sunny playground of the kindergarten with green grass, a low red climbing frame, and a white line on the ground. Nan: Nan, a five-year-old girl with large dark-brown eyes, short black hair in two small bunches, an orange T-shirt with a white star, red shorts, and white sneakers. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Nan"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "I can hop! Hop, hop, hop!",
+        "part": "verse",
+        "gesture": "hop",
+        "image": {
+          "prompt": "Sam, May, Ben, Mia, Pat, and Lily (drawn young, about five years old) and Nan hop on one foot along the white line of the sunny playground of the kindergarten with green grass, a low red climbing frame, and a white line on the ground; Teacher Kim smiles behind them. Nan: Nan, a five-year-old girl with large dark-brown eyes, short black hair in two small bunches, an orange T-shirt with a white star, red shorts, and white sneakers. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Sam",
+            "May",
+            "Ben",
+            "Mia",
+            "Pat",
+            "Lily",
+            "Nan",
+            "Teacher Kim"
+          ],
+          "caption": ""
+        }
+      }
+    ],
+    "choreography": {
+      "outro": {
+        "en": "After the last line, the class claps two times and says \"pot, top, hot, hop!\" (the two word families of the week).",
+        "th": "หลังบรรทัดสุดท้าย ทั้งชั้นตบมือ 2 ครั้ง แล้วพูดว่า \"pot, top, hot, hop!\" (ตระกูลคำ 2 ตระกูลของสัปดาห์นี้)"
+      }
+    },
+    "times": [
+      {
+        "sentence": "I can run! Run, run, run!",
+        "startTime": 10.72,
+        "endTime": 15.86,
+        "words": [
+          {
+            "word": "I",
+            "start": 10.72,
+            "end": 11.66
+          },
+          {
+            "word": "can",
+            "start": 11.66,
+            "end": 11.92
+          },
+          {
+            "word": "run!",
+            "start": 11.92,
+            "end": 12.34
+          },
+          {
+            "word": "Run,",
+            "start": 12.62,
+            "end": 13.48
+          },
+          {
+            "word": "run,",
+            "start": 13.74,
+            "end": 14.34
+          },
+          {
+            "word": "run!",
+            "start": 14.34,
+            "end": 14.68
+          }
+        ]
+      },
+      {
+        "sentence": "I can jump! Jump, jump, jump!",
+        "startTime": 15.86,
+        "endTime": 21.88,
+        "words": [
+          {
+            "word": "I",
+            "start": 15.86,
+            "end": 16.22
+          },
+          {
+            "word": "can",
+            "start": 16.22,
+            "end": 16.52
+          },
+          {
+            "word": "jump!",
+            "start": 16.52,
+            "end": 17.04
+          },
+          {
+            "word": "Jump,",
+            "start": 17.2,
+            "end": 18.06
+          },
+          {
+            "word": "jump,",
+            "start": 18.24,
+            "end": 18.86
+          },
+          {
+            "word": "jump!",
+            "start": 18.86,
+            "end": 19.3
+          }
+        ]
+      },
+      {
+        "sentence": "I can walk! Walk, walk, walk!",
+        "startTime": 21.88,
+        "endTime": 27.18,
+        "words": [
+          {
+            "word": "I",
+            "start": 21.88,
+            "end": 23.08
+          },
+          {
+            "word": "can",
+            "start": 23.08,
+            "end": 23.36
+          },
+          {
+            "word": "walk!",
+            "start": 23.36,
+            "end": 23.76
+          },
+          {
+            "word": "Walk,",
+            "start": 24.04,
+            "end": 24.86
+          },
+          {
+            "word": "walk,",
+            "start": 25.18,
+            "end": 25.32
+          },
+          {
+            "word": "walk!",
+            "start": 25.32,
+            "end": 25.9
+          }
+        ]
+      },
+      {
+        "sentence": "I can clap! Clap, clap, clap!",
+        "startTime": 27.18,
+        "endTime": 31.24,
+        "words": [
+          {
+            "word": "I",
+            "start": 27.18,
+            "end": 27.62
+          },
+          {
+            "word": "can",
+            "start": 27.62,
+            "end": 27.92
+          },
+          {
+            "word": "clap!",
+            "start": 27.92,
+            "end": 28.38
+          },
+          {
+            "word": "Clap,",
+            "start": 28.96,
+            "end": 29.5
+          },
+          {
+            "word": "clap,",
+            "start": 29.74,
+            "end": 30.28
+          },
+          {
+            "word": "clap!",
+            "start": 30.28,
+            "end": 31.24
+          }
+        ]
+      },
+      {
+        "sentence": "I can run! Run, run, run!",
+        "startTime": 33.64,
+        "endTime": 38.84,
+        "words": [
+          {
+            "word": "I",
+            "start": 33.64,
+            "end": 34.52
+          },
+          {
+            "word": "can",
+            "start": 34.52,
+            "end": 34.84
+          },
+          {
+            "word": "run!",
+            "start": 34.84,
+            "end": 35.28
+          },
+          {
+            "word": "Run,",
+            "start": 35.72,
+            "end": 36.36
+          },
+          {
+            "word": "run,",
+            "start": 36.64,
+            "end": 37.26
+          },
+          {
+            "word": "run!",
+            "start": 37.26,
+            "end": 37.8
+          }
+        ]
+      },
+      {
+        "sentence": "I can jump! Jump, jump, jump!",
+        "startTime": 38.84,
+        "endTime": 44.18,
+        "words": [
+          {
+            "word": "I",
+            "start": 38.84,
+            "end": 39.08
+          },
+          {
+            "word": "can",
+            "start": 39.08,
+            "end": 39.38
+          },
+          {
+            "word": "jump!",
+            "start": 39.38,
+            "end": 39.9
+          },
+          {
+            "word": "Jump,",
+            "start": 40.04,
+            "end": 40.94
+          },
+          {
+            "word": "jump,",
+            "start": 41.1,
+            "end": 41.86
+          },
+          {
+            "word": "jump!",
+            "start": 41.88,
+            "end": 42.38
+          }
+        ]
+      },
+      {
+        "sentence": "I can kick! Kick, kick, kick!",
+        "startTime": 44.88,
+        "endTime": 49.84,
+        "words": [
+          {
+            "word": "I",
+            "start": 44.88,
+            "end": 45.92
+          },
+          {
+            "word": "can",
+            "start": 45.92,
+            "end": 46.2
+          },
+          {
+            "word": "kick!",
+            "start": 46.2,
+            "end": 46.6
+          },
+          {
+            "word": "Kick,",
+            "start": 46.84,
+            "end": 47.28
+          },
+          {
+            "word": "kick,",
+            "start": 47.8,
+            "end": 48.28
+          },
+          {
+            "word": "kick!",
+            "start": 48.38,
+            "end": 48.96
+          }
+        ]
+      },
+      {
+        "sentence": "I can throw! Throw, throw, throw!",
+        "startTime": 49.84,
+        "endTime": 53.7,
+        "words": [
+          {
+            "word": "I",
+            "start": 49.84,
+            "end": 50.5
+          },
+          {
+            "word": "can",
+            "start": 50.5,
+            "end": 50.76
+          },
+          {
+            "word": "throw!",
+            "start": 50.76,
+            "end": 51.22
+          },
+          {
+            "word": "Throw,",
+            "start": 51.46,
+            "end": 52.34
+          },
+          {
+            "word": "throw,",
+            "start": 52.42,
+            "end": 52.96
+          },
+          {
+            "word": "throw!",
+            "start": 52.96,
+            "end": 53.7
+          }
+        ]
+      },
+      {
+        "sentence": "I can run! Run, run, run!",
+        "startTime": 53.7,
+        "endTime": 61.42,
+        "words": [
+          {
+            "word": "I",
+            "start": 53.7,
+            "end": 55.12
+          },
+          {
+            "word": "can",
+            "start": 55.12,
+            "end": 57.64
+          },
+          {
+            "word": "run!",
+            "start": 57.64,
+            "end": 58.1
+          },
+          {
+            "word": "Run,",
+            "start": 58.56,
+            "end": 59.22
+          },
+          {
+            "word": "run,",
+            "start": 59.44,
+            "end": 60.1
+          },
+          {
+            "word": "run!",
+            "start": 60.1,
+            "end": 60.62
+          }
+        ]
+      },
+      {
+        "sentence": "I can jump! Jump, jump, jump!",
+        "startTime": 61.42,
+        "endTime": 66.86,
+        "words": [
+          {
+            "word": "I",
+            "start": 61.42,
+            "end": 61.92
+          },
+          {
+            "word": "can",
+            "start": 61.92,
+            "end": 62.22
+          },
+          {
+            "word": "jump!",
+            "start": 62.22,
+            "end": 62.7
+          },
+          {
+            "word": "Jump,",
+            "start": 62.94,
+            "end": 63.76
+          },
+          {
+            "word": "jump,",
+            "start": 64.0,
+            "end": 64.62
+          },
+          {
+            "word": "jump!",
+            "start": 64.62,
+            "end": 65.1
+          }
+        ]
+      },
+      {
+        "sentence": "I can catch! Catch, catch, catch!",
+        "startTime": 67.86,
+        "endTime": 70.64,
+        "words": [
+          {
+            "word": "I",
+            "start": 67.86,
+            "end": 68.78
+          },
+          {
+            "word": "can",
+            "start": 68.78,
+            "end": 69.06
+          },
+          {
+            "word": "catch!",
+            "start": 69.06,
+            "end": 69.54
+          },
+          {
+            "word": "Catch,",
+            "start": 69.74,
+            "end": 69.96
+          },
+          {
+            "word": "catch,",
+            "start": 70.04,
+            "end": 70.36
+          },
+          {
+            "word": "catch!",
+            "start": 70.36,
+            "end": 70.64
+          }
+        ]
+      },
+      {
+        "sentence": "I can hop! Hop, hop, hop!",
+        "startTime": 70.64,
+        "endTime": 73.69,
+        "words": [
+          {
+            "word": "I",
+            "start": 70.64,
+            "end": 71.08
+          },
+          {
+            "word": "can",
+            "start": 71.08,
+            "end": 71.38
+          },
+          {
+            "word": "hop!",
+            "start": 71.38,
+            "end": 71.76
+          },
+          {
+            "word": "Hop,",
+            "start": 72.04,
+            "end": 72.36
+          },
+          {
+            "word": "hop,",
+            "start": 72.54,
+            "end": 72.92
+          },
+          {
+            "word": "hop!",
+            "start": 73.39,
+            "end": 73.69
+          }
+        ]
+      }
+    ],
+    "audio": "l2/media/w13/song.mp3"
+  },
+  "scripts": [
+    {
+      "share": {
+        "shots": [
+          {
+            "step": "A3",
+            "media": "video"
+          }
+        ],
+        "caption": {
+          "en": "Your child writes the letter o and the endings -ot and -op, and says the words for each stroke out loud.",
+          "th": "ลูกเขียนตัวอักษร o และท้ายคำ -ot กับ -op พร้อมพูดคำบอกวิธีเขียนทีละเส้นดัง ๆ ค่ะ"
+        }
+      },
+      "id": "A",
+      "day": 1,
+      "title": {
+        "en": "Sound Lesson",
+        "th": "บทเรียนเสียง"
+      },
+      "prep": [
+        {
+          "en": "Put the picture cards in order on your table: pot, dot, top, mop and the other cards for A1, then pot, dot, and top for A4. Put the two family cards -ot and -op next to the word wall (A5).",
+          "th": "เรียงบัตรภาพไว้บนโต๊ะครูตามลำดับ: pot, dot, top, mop และบัตรภาพอื่นสำหรับ A1 แล้วตามด้วยบัตรภาพ pot, dot และ top สำหรับ A4 วางบัตรตระกูลคำ -ot และ -op ไว้ข้างผนังคำศัพท์ (A5)"
+        }
+      ],
+      "steps": [
+        {
+          "id": "A1",
+          "title": {
+            "en": "Hear it",
+            "th": "ฟังเสียง"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "This week has no new letter. The class hears and reads two word families: words that end with \"ot\" (pot, hot, dot) and words that end with \"op\" (top, hop, mop).",
+              "Say the end of a word as one short part: \"ot\" with a short /o/, as in \"octopus\", then /t/. It is not \"oat\".",
+              "Hold up one picture card at a time and say the word slowly.",
+              "Say the end two times: pot, -ot, -ot. Then say the whole word again.",
+              "Mix the -ot words with other words. Then do the same with -op: top, hop, mop."
+            ],
+            "teacherLanguage": [
+              "\"Listen. Pot. The end is -ot. Pot, -ot.\"",
+              "\"Does dot end with -ot? Thumbs up or thumbs down?\"",
+              "\"Yes! Dot ends with -ot. Pot, hot, dot!\"",
+              "\"Listen. Sun. Does sun end with -ot? No!\"",
+              "\"Now listen: top, hop, mop. They end with -op!\""
+            ],
+            "studentActions": [
+              "Children say each word after the teacher.",
+              "Children show thumbs up for an -ot word or an -op word and thumbs down for other words."
+            ],
+            "watchFor": [
+              "Children who listen to the first sound only: say the word again and point to your chin for the end part.",
+              "Children who say \"oat\" or \"ope\": keep the /o/ short, as in \"octopus\".",
+              "Children who copy a friend's thumbs: ask them alone with one more card."
+            ]
+          },
+          "easier": {
+            "en": "Use only four cards (pot, dot, sun, bed) and say the end two times.",
+            "th": "ใช้บัตรเพียง 4 ใบ (pot, dot, sun, bed) และพูดท้ายคำ 2 ครั้ง"
+          },
+          "harder": {
+            "en": "Say a sound and the end: \"/t/ ... -op?\" Children say the word: \"Top!\"",
+            "th": "พูดเสียง 1 เสียงและท้ายคำ: \"/t/ ... -op?\" เด็ก ๆ พูดคำนั้น: \"Top!\""
+          },
+          "group": {
+            "en": "Pairs: you hold up a card; partner A says the word, and partner B shows the thumbs.",
+            "th": "ทำเป็นคู่: ครูชูบัตร 1 ใบ คู่คนที่ 1 พูดคำ และคู่คนที่ 2 ยกนิ้วโป้งขึ้นหรือคว่ำนิ้วโป้งลง"
+          },
+          "materials": [
+            "picture cards: pot, dot, top, mop",
+            "picture cards: sun, cup, bed"
+          ],
+          "th": {
+            "teacherActions": [
+              "สัปดาห์นี้ไม่มีตัวอักษรใหม่ ทั้งชั้นฟังและอ่านคำ 2 ตระกูล: คำที่ลงท้ายด้วย \"ot\" (pot, hot, dot) และคำที่ลงท้ายด้วย \"op\" (top, hop, mop)",
+              "พูดท้ายคำเป็นส่วนสั้น ๆ ส่วนเดียว: \"ot\" ใช้เสียง /o/ สั้น ๆ แบบใน \"octopus\" ตามด้วย /t/ ไม่ใช่ \"oat\" (โอท)",
+              "ชูบัตรภาพทีละใบ แล้วพูดคำช้า ๆ",
+              "พูดท้ายคำ 2 ครั้ง: pot, -ot, -ot แล้วพูดทั้งคำอีกครั้ง",
+              "คละคำที่ลงท้ายด้วย -ot กับคำอื่น จากนั้นทำแบบเดียวกันกับ -op: top, hop, mop"
+            ],
+            "teacherLanguage": [
+              "\"ฟัง pot (หม้อ) ท้ายคำคือ -ot: pot, -ot\"",
+              "\"dot ลงท้ายด้วย -ot ไหม? ยกนิ้วโป้งขึ้นหรือคว่ำนิ้วโป้งลง?\"",
+              "\"ใช่! dot ลงท้ายด้วย -ot: pot, hot, dot!\"",
+              "\"ฟัง sun คำว่า sun ลงท้ายด้วย -ot ไหม? ไม่ใช่!\"",
+              "\"ทีนี้ฟัง: top, hop, mop คำเหล่านี้ลงท้ายด้วย -op!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ พูดแต่ละคำตามครู",
+              "เด็ก ๆ ยกนิ้วโป้งขึ้นสำหรับคำที่ลงท้ายด้วย -ot หรือ -op และคว่ำนิ้วโป้งลงสำหรับคำอื่น"
+            ],
+            "watchFor": [
+              "เด็กที่ฟังเฉพาะเสียงแรก: พูดคำนั้นอีกครั้ง และชี้ที่คางตอนพูดส่วนท้ายคำ",
+              "เด็กที่ออกเสียง \"oat\" (โอท) หรือ \"ope\" (โอพ): ให้ออกเสียง /o/ สั้น ๆ แบบใน \"octopus\"",
+              "เด็กที่ทำนิ้วโป้งตามเพื่อน: ให้เด็กคนนั้นตอบคนเดียวด้วยบัตรอีก 1 ใบ"
+            ]
+          },
+          "soundLoop": {
+            "correct": {
+              "en": "\"Listen again: pot, -ot. Pot ends with -ot.\"",
+              "th": "\"ฟังอีกครั้ง: pot, -ot คำว่า pot ลงท้ายด้วย -ot\""
+            },
+            "practise": {
+              "en": "\"Say it with me: -ot, -ot, pot.\"",
+              "th": "\"พูดพร้อมครู: -ot, -ot, pot\""
+            },
+            "retest": {
+              "en": "\"Thumbs up if it ends with -ot. Listen: dot, sun, hot.\"",
+              "th": "\"ยกนิ้วโป้งขึ้นถ้าคำลงท้ายด้วย -ot: dot, sun, hot\""
+            }
+          },
+          "loopMinutes": 5
+        },
+        {
+          "id": "A2",
+          "title": {
+            "en": "See it",
+            "th": "ดูตัวอักษร"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Show the sound cards for the letters o and t side by side, and point to each letter: /o/, /t/. Slide your finger under them: -ot.",
+              "Show the sound cards for the letters o and p side by side: /o/, /p/. Slide your finger under them: -op.",
+              "Do the action of the week: hold up one hand for -ot and the other hand for -op. Clap a sound in front: /p/ ... -ot, pot! /t/ ... -op, top!"
+            ],
+            "teacherLanguage": [
+              "\"Look. The letters o and t. /o/, /t/: -ot.\"",
+              "\"Look. The letters o and p. /o/, /p/: -op.\"",
+              "\"Watch me: /p/ ... -ot. Pot! /t/ ... -op. Top!\"",
+              "\"Your turn. Say it and do it. Three times.\""
+            ],
+            "studentActions": [
+              "Children say -ot and -op and do the action, three times.",
+              "Children point to the letters o and t, then to the letters o and p."
+            ],
+            "watchFor": [
+              "A short /o/, as in \"octopus\", in both families: not \"oh\".",
+              "Every child does the action, not only the front rows."
+            ]
+          },
+          "easier": {
+            "en": "Children say /o/ and /t/ with the teacher first, then -ot.",
+            "th": "เด็ก ๆ พูด /o/ และ /t/ พร้อมครูก่อน แล้วจึงพูด -ot"
+          },
+          "harder": {
+            "en": "Show the ten sound cards in a mixed order. Children say the sound of the card.",
+            "th": "ชูบัตรเสียงทั้ง 10 ใบแบบสลับลำดับ เด็ก ๆ บอกเสียงของบัตรนั้น"
+          },
+          "group": {
+            "en": "Two halves: one half says -ot, and the other half says -op. Then the halves change.",
+            "th": "แบ่งชั้นเป็น 2 ฝั่ง: ฝั่งหนึ่งพูด -ot อีกฝั่งหนึ่งพูด -op แล้วสลับกัน"
+          },
+          "materials": [
+            "sound cards: h, e, d, o, t, s, m, p, a, n"
+          ],
+          "th": {
+            "teacherActions": [
+              "ชูบัตรเสียง o และ t เคียงกัน และชี้ที่ตัวอักษรทีละตัว: /o/, /t/ แล้วลากนิ้วผ่านใต้ตัวอักษรทั้ง 2 ตัว: -ot",
+              "ชูบัตรเสียง o และ p เคียงกัน: /o/, /p/ แล้วลากนิ้วผ่านใต้ตัวอักษรทั้ง 2 ตัว: -op",
+              "ทำท่าประจำสัปดาห์: ชูมือข้างหนึ่งแทน -ot และอีกข้างหนึ่งแทน -op แล้วตบมือใส่เสียงข้างหน้า: /p/ ... -ot, pot! /t/ ... -op, top!"
+            ],
+            "teacherLanguage": [
+              "\"ดู ตัวอักษร o และ t: /o/, /t/: -ot\"",
+              "\"ดู ตัวอักษร o และ p: /o/, /p/: -op\"",
+              "\"ดูครู: /p/ ... -ot, Pot! /t/ ... -op, Top!\"",
+              "\"ถึงตาเด็ก ๆ แล้ว ออกเสียงและทำท่า 3 ครั้ง\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ พูด -ot และ -op และทำท่า 3 ครั้ง",
+              "เด็ก ๆ ชี้ที่ตัวอักษร o และ t แล้วชี้ที่ตัวอักษร o และ p"
+            ],
+            "watchFor": [
+              "เสียง /o/ สั้น ๆ แบบใน \"octopus\" ทั้ง 2 ตระกูลคำ ไม่ใช่ \"oh\" (โอ)",
+              "เด็กทุกคนทำท่า ไม่ใช่เฉพาะแถวหน้า"
+            ]
+          },
+          "soundLoop": {
+            "correct": {
+              "en": "\"Look and listen: /o/, /t/: -ot. /o/, /p/: -op.\"",
+              "th": "\"ดูและฟัง: /o/, /t/: -ot และ /o/, /p/: -op\""
+            },
+            "practise": {
+              "en": "\"Point to the letters. Say -ot and -op with me, three times.\"",
+              "th": "\"ชี้ที่ตัวอักษร พูด -ot และ -op พร้อมครู 3 ครั้ง\""
+            },
+            "retest": {
+              "en": "\"Point to the letters o and p. What do they say? -op!\"",
+              "th": "\"ชี้ที่ตัวอักษร o และ p ออกเสียงว่าอะไร? -op!\""
+            }
+          },
+          "loopMinutes": 5
+        },
+        {
+          "id": "A3",
+          "title": {
+            "en": "Form it",
+            "th": "เขียนตัวอักษร"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Write the lower-case letter o large on the board, and say the formation words while you write. Then write the letter t after it (ot), and the letter p after a new letter o (op).",
+              "Write the letter o in the air with your back to the class, so your hand moves the same way as theirs.",
+              "Children write the letter o in the air, then trace it in the book three times."
+            ],
+            "teacherLanguage": [
+              "\"Start at the dot. Round to the left, all the way round, and back to the dot.\"",
+              "\"Fingers up. Write the letter o in the air with me. Now the letter t after it: ot!\"",
+              "\"Open your book. Find the letter o. Trace it three times. Start at the dot.\""
+            ],
+            "studentActions": [
+              "Children write the letter o in the air with one finger and say the formation words.",
+              "Children trace the letter o three times in the book, from the dot."
+            ],
+            "watchFor": [
+              "Children who go round to the right: take their hand, start at the dot, and go round to the left.",
+              "Children who make the letter p sit on the line: the line of the letter p goes down, below the line.",
+              "Children who leave a gap at the top: go all the way round, back to the dot."
+            ]
+          },
+          "easier": {
+            "en": "Children trace the letter o in the book with a finger first. Then they trace it with the pencil.",
+            "th": "เด็ก ๆ ใช้นิ้วลากเส้นตามตัวอักษร o ในหนังสือก่อน แล้วจึงใช้ดินสอลากเส้นตาม"
+          },
+          "harder": {
+            "en": "Write \"ot\" and \"op\" two times on the empty line, with no dots.",
+            "th": "เขียน \"ot\" และ \"op\" อย่างละ 2 ครั้งบนบรรทัดว่าง โดยไม่มีจุดนำ"
+          },
+          "group": {
+            "en": "Pairs: one child writes the letter o on the partner's back with a finger; the partner says /o/.",
+            "th": "ทำเป็นคู่: คู่คนที่ 1 ใช้นิ้วเขียนตัวอักษร o บนหลังของคู่คนที่ 2 คู่คนที่ 2 พูด /o/"
+          },
+          "materials": [
+            "board",
+            "student book: letter box o"
+          ],
+          "th": {
+            "teacherActions": [
+              "เขียนตัวอักษร o ตัวพิมพ์เล็กขนาดใหญ่บนกระดาน และพูดคำบอกวิธีเขียนขณะเขียน จากนั้นเขียนตัวอักษร t ต่อท้าย (ot) และเขียนตัวอักษร p ต่อท้ายตัวอักษร o อีกตัวหนึ่ง (op)",
+              "เขียนตัวอักษร o กลางอากาศโดยหันหลังให้เด็ก ๆ เพื่อให้มือของครูเคลื่อนไปทางเดียวกับมือของเด็ก ๆ",
+              "เด็ก ๆ เขียนตัวอักษร o กลางอากาศ แล้วลากเส้นตามตัวอักษร o ในหนังสือ 3 ครั้ง"
+            ],
+            "teacherLanguage": [
+              "\"เริ่มที่จุด วนไปทางซ้าย วนให้ครบรอบ แล้วกลับมาที่จุด\"",
+              "\"ยกนิ้วขึ้น เขียนตัวอักษร o กลางอากาศพร้อมครู ทีนี้เขียนตัวอักษร t ต่อท้าย: ot!\"",
+              "\"เปิดหนังสือ หาตัวอักษร o ลากเส้นตาม 3 ครั้ง เริ่มที่จุด\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ใช้นิ้ว 1 นิ้วเขียนตัวอักษร o กลางอากาศ และพูดคำบอกวิธีเขียน",
+              "เด็ก ๆ ลากเส้นตามตัวอักษร o ในหนังสือ 3 ครั้ง โดยเริ่มที่จุด"
+            ],
+            "watchFor": [
+              "เด็กที่วนไปทางขวา: จับมือเด็ก เริ่มที่จุด แล้ววนไปทางซ้าย",
+              "เด็กที่เขียนตัวอักษร p วางบนเส้นบรรทัด: เส้นตั้งของตัวอักษร p ลากลงไปใต้เส้นบรรทัด",
+              "เด็กที่เขียนแล้วเหลือช่องว่างที่ด้านบน: วนให้ครบรอบจนกลับมาที่จุด"
+            ]
+          },
+          "soundLoop": {
+            "correct": {
+              "en": "\"Watch my hand again: round to the left, all the way round, and back to the dot. It says /o/.\"",
+              "th": "\"ดูมือครูอีกครั้ง: วนไปทางซ้าย วนให้ครบรอบ แล้วกลับมาที่จุด ตัวอักษรนี้ออกเสียง /o/\""
+            },
+            "practise": {
+              "en": "\"Write it in the air with me. Say /o/ as you write.\"",
+              "th": "\"เขียนกลางอากาศพร้อมครู และพูด /o/ ขณะเขียน\""
+            },
+            "retest": {
+              "en": "\"Write the letter o in your book. Say its sound: /o/.\"",
+              "th": "\"เขียนตัวอักษร o ในหนังสือ แล้วพูดเสียงของมัน: /o/\""
+            }
+          },
+          "loopMinutes": 4
+        },
+        {
+          "id": "A4",
+          "title": {
+            "en": "Blend it",
+            "th": "ผสมเสียง"
+          },
+          "minutes": 6,
+          "en": {
+            "teacherActions": [
+              "First by ear: keep the picture cards pot, dot, and top face down.",
+              "Say the three sounds with a short stop between them, then say them fast. Show the picture after the class says the word.",
+              "Then with letters: show the word cards \"pot\", \"hot\", and \"dot\". Cover the first letter: the end is the same, -ot. Show the first letter and read the word.",
+              "Show the word cards \"top\", \"hop\", and \"mop\": the end of these words is -op.",
+              "Put the word cards in two rows on the board: the -ot family and the -op family.",
+              "Say the sounds, not the letter names: /p/, /t/, and /h/ with no \"uh\" after them."
+            ],
+            "teacherLanguage": [
+              "\"Listen. /p/ - /o/ - /t/. What is the word? Pot!\"",
+              "\"Next one. /d/ - /o/ - /t/. Dot! /t/ - /o/ - /p/. Top!\"",
+              "\"Look at this word. Cover the p: -ot. /p/ ... -ot. Pot! Now the letter h: /h/ ... -ot. Hot!\"",
+              "\"/d/ ... -ot. Dot! Now the -op family: /t/ ... -op. Top! /h/ ... -op. Hop!\"",
+              "\"Mmm ... -op. Mop! Hot, hop: the end is new!\""
+            ],
+            "studentActions": [
+              "Children listen to the three sounds and say the word.",
+              "Children read the words of the -ot row and the -op row with the teacher, then alone."
+            ],
+            "watchFor": [
+              "Children who read \"hot\" as \"hop\": point to the last letter and ask for its sound.",
+              "Children who guess the word from the first letter: cover the first letter, read the end, then show the first letter."
+            ]
+          },
+          "easier": {
+            "en": "Read only \"pot\" and \"top\" with the class, two times each.",
+            "th": "อ่านเฉพาะ \"pot\" และ \"top\" พร้อมทั้งชั้น คำละ 2 ครั้ง"
+          },
+          "harder": {
+            "en": "Say an end; children say a word of the family: \"-op!\" \"Top! Hop! Mop!\"",
+            "th": "พูดท้ายคำ เด็ก ๆ พูดคำในตระกูลนั้น: \"-op!\" \"Top! Hop! Mop!\""
+          },
+          "group": {
+            "en": "Pairs: partner A points under the letters, partner B reads the word.",
+            "th": "ทำเป็นคู่: คู่คนที่ 1 ชี้ใต้ตัวอักษร คู่คนที่ 2 อ่านคำ"
+          },
+          "materials": [
+            "picture cards: pot, dot, top",
+            "word cards: pot, hot, dot, top, hop, mop"
+          ],
+          "th": {
+            "teacherActions": [
+              "ขั้นแรกฝึกด้วยการฟัง: คว่ำบัตรภาพ pot, dot และ top ไว้",
+              "พูด 3 เสียงโดยหยุดสั้น ๆ ระหว่างเสียง แล้วพูดเร็ว ๆ เปิดให้ดูภาพหลังจากทั้งชั้นพูดคำ",
+              "จากนั้นฝึกด้วยตัวอักษร: ชูบัตรคำ \"pot\", \"hot\" และ \"dot\" ปิดตัวอักษรตัวแรกไว้: ท้ายคำเหมือนกัน คือ -ot แล้วเปิดตัวอักษรตัวแรกและอ่านคำ",
+              "ชูบัตรคำ \"top\", \"hop\" และ \"mop\": ท้ายคำของคำเหล่านี้คือ -op",
+              "ติดบัตรคำบนกระดานเป็น 2 แถว: ตระกูล -ot และตระกูล -op",
+              "ออกเสียงของตัวอักษร ไม่ใช่ชื่อตัวอักษร: /p/, /t/ และ /h/ ไม่มี \"uh\" (เออะ) ตามหลัง"
+            ],
+            "teacherLanguage": [
+              "\"ฟัง /p/ - /o/ - /t/ คำนี้คือคำอะไร? Pot! (หม้อ)\"",
+              "\"คำต่อไป /d/ - /o/ - /t/ Dot! (จุด) /t/ - /o/ - /p/ Top! (ข้างบน)\"",
+              "\"ดูคำนี้ ปิดตัวอักษร p: -ot, /p/ ... -ot, Pot! ทีนี้ตัวอักษร h: /h/ ... -ot, Hot!\"",
+              "\"/d/ ... -ot, Dot! ทีนี้ตระกูล -op: /t/ ... -op, Top! /h/ ... -op, Hop!\"",
+              "\"Mmm ... -op, Mop! Hot, hop: ท้ายคำเปลี่ยนไป!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ฟัง 3 เสียง แล้วพูดคำ",
+              "เด็ก ๆ อ่านคำในแถว -ot และแถว -op พร้อมครู แล้วอ่านด้วยตัวเอง"
+            ],
+            "watchFor": [
+              "เด็กที่อ่าน \"hot\" เป็น \"hop\": ชี้ที่ตัวอักษรตัวสุดท้าย แล้วถามว่าออกเสียงอะไร",
+              "เด็กที่เดาคำจากตัวอักษรตัวแรก: ปิดตัวอักษรตัวแรก อ่านท้ายคำ แล้วเปิดตัวอักษรตัวแรก"
+            ]
+          },
+          "blendDrill": {
+            "words": [
+              {
+                "word": "pot",
+                "sounds": [
+                  "/p/",
+                  "/o/",
+                  "/t/"
+                ],
+                "audio": [
+                  "phonemes/daniel/03-p.mp3",
+                  "phonemes/daniel/29-o-short.mp3",
+                  "phonemes/daniel/02-t.mp3"
+                ]
+              },
+              {
+                "word": "hot",
+                "sounds": [
+                  "/h/",
+                  "/o/",
+                  "/t/"
+                ],
+                "audio": [
+                  "phonemes/daniel/10-h.mp3",
+                  "phonemes/daniel/29-o-short.mp3",
+                  "phonemes/daniel/02-t.mp3"
+                ]
+              },
+              {
+                "word": "dot",
+                "sounds": [
+                  "/d/",
+                  "/o/",
+                  "/t/"
+                ],
+                "audio": [
+                  "phonemes/daniel/06-d.mp3",
+                  "phonemes/daniel/29-o-short.mp3",
+                  "phonemes/daniel/02-t.mp3"
+                ]
+              },
+              {
+                "word": "top",
+                "sounds": [
+                  "/t/",
+                  "/o/",
+                  "/p/"
+                ],
+                "audio": [
+                  "phonemes/daniel/02-t.mp3",
+                  "phonemes/daniel/29-o-short.mp3",
+                  "phonemes/daniel/03-p.mp3"
+                ]
+              },
+              {
+                "word": "hop",
+                "sounds": [
+                  "/h/",
+                  "/o/",
+                  "/p/"
+                ],
+                "audio": [
+                  "phonemes/daniel/10-h.mp3",
+                  "phonemes/daniel/29-o-short.mp3",
+                  "phonemes/daniel/03-p.mp3"
+                ]
+              }
+            ],
+            "model": {
+              "en": "\"Listen. I say the sounds, then the word: /p/ - /o/ - /t/. Pot!\"",
+              "th": "\"ฟัง ครูพูดทีละเสียง แล้วพูดเป็นคำ: /p/ - /o/ - /t/ Pot!\""
+            },
+            "lead": {
+              "en": "\"Say it with me, three times: /p/ - /o/ - /t/. Pot!\"",
+              "th": "\"พูดตามครู 3 รอบ: /p/ - /o/ - /t/ Pot!\""
+            },
+            "test": {
+              "en": "\"Your turn. Say the sounds, then the word.\"",
+              "th": "\"ถึงตาเด็ก ๆ พูดทีละเสียง แล้วพูดเป็นคำ\""
+            },
+            "repeats": 3,
+            "correction": {
+              "en": "\"Stop. Listen again: /p/ - /o/ - /t/. Say the sounds with me, then the word.\"",
+              "th": "\"หยุดก่อน ฟังอีกครั้ง: /p/ - /o/ - /t/ พูดทีละเสียงพร้อมครู แล้วพูดเป็นคำ\""
+            }
+          },
+          "loopMinutes": 5
+        },
+        {
+          "id": "A5",
+          "title": {
+            "en": "Word wall",
+            "th": "ผนังคำศัพท์"
+          },
+          "minutes": 2,
+          "en": {
+            "teacherActions": [
+              "Put the family cards -ot and -op on the word wall, next to the 10 sound cards.",
+              "Put the new words on the wall: \"not\", \"mop\", and \"pop\". The class reads the new words, then all the words on the wall."
+            ],
+            "teacherLanguage": [
+              "\"Here are the word families -ot and -op. Pot, hot, not. Top, hop, mop.\"",
+              "\"Our new words! Read them with me: Not. Mop. Pop.\"",
+              "\"Now read all the words: an, Nan, pan, nap, am, man, map, Pam, Sam, sat, mat, tap, Pat, on, top, pot, Tom, Mom, dad, sad, nod, dot, tan, mad, pad, ten, pen, net, set, den, men, hat, hot, hen, hop, ham, had, not, mop, pop.\""
+            ],
+            "studentActions": [
+              "Children say the sounds and read the words at the wall."
+            ],
+            "watchFor": [
+              "Children who read \"not\" as \"nod\": point to the last letter and ask for its sound."
+            ]
+          },
+          "easier": {
+            "en": "Read only the 3 new words with the class, two times.",
+            "th": "อ่านเฉพาะคำใหม่ 3 คำพร้อมทั้งชั้น 2 ครั้ง"
+          },
+          "harder": {
+            "en": "A child reads one word on the wall alone, then says its first sound.",
+            "th": "เด็กคนหนึ่งอ่านคำ 1 คำบนผนังคำศัพท์ด้วยตัวเอง แล้วบอกเสียงแรกของคำนั้น"
+          },
+          "group": {
+            "en": "Whole class: one child points, and the class reads.",
+            "th": "ทั้งชั้น: เด็กคนหนึ่งชี้ และทั้งชั้นอ่าน"
+          },
+          "materials": [
+            "word wall",
+            "family cards: -ot, -op",
+            "word cards: not, mop, pop"
+          ],
+          "th": {
+            "teacherActions": [
+              "ติดบัตรตระกูลคำ -ot และ -op บนผนังคำศัพท์ ข้างบัตรเสียงทั้ง 10 ใบ",
+              "ติดคำใหม่บนผนังคำศัพท์: \"not\", \"mop\" และ \"pop\" ทั้งชั้นอ่านคำใหม่ แล้วอ่านทุกคำบนผนังคำศัพท์"
+            ],
+            "teacherLanguage": [
+              "\"นี่คือตระกูลคำ -ot และ -op: pot, hot, not และ top, hop, mop\"",
+              "\"คำใหม่ของเรา! อ่านพร้อมครู: not, mop, pop\"",
+              "\"ทีนี้อ่านทุกคำ: an, Nan, pan, nap, am, man, map, Pam, Sam, sat, mat, tap, Pat, on, top, pot, Tom, Mom, dad, sad, nod, dot, tan, mad, pad, ten, pen, net, set, den, men, hat, hot, hen, hop, ham, had, not, mop, pop\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ออกเสียงและอ่านคำที่ผนังคำศัพท์"
+            ],
+            "watchFor": [
+              "เด็กที่อ่าน \"not\" เป็น \"nod\": ชี้ที่ตัวอักษรตัวสุดท้าย แล้วถามว่าออกเสียงอะไร"
+            ]
+          }
+        },
+        {
+          "id": "A6",
+          "title": {
+            "en": "New tricky words",
+            "th": "คำที่ต้องจำชุดใหม่"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Show the tricky word cards \"do\", \"for\", and \"like\". Show one card at a time.",
+              "Read the word. Show the letters that the class can sound out: the letter d in \"do\".",
+              "The other letters are tricky. In \"do\", the letter o says \"oo\", as in \"too\". In \"for\", the letters o and r say \"or\", and the letter f comes next week. In \"like\", the letters l and k come in later weeks, the letter i says \"eye\", and the last letter e makes no sound.",
+              "Spell each word with letter names, then write it in the air."
+            ],
+            "teacherLanguage": [
+              "\"Look at this card. Read it with me: do. Do it with me!\"",
+              "\"Next card. Read it with me: for. A pot for Pip!\"",
+              "\"Next card. Read it with me: like. I like it!\"",
+              "\"This is a tricky word. We remember it. Say it with me.\""
+            ],
+            "studentActions": [
+              "Children read each card three times: loud, quiet, loud.",
+              "Children give a pencil to a friend and say \"For you!\"; they clap and say \"I like it!\""
+            ],
+            "watchFor": [
+              "Children who read \"do\" with the /o/ of \"octopus\": say \"do\" again; the letter o says \"oo\".",
+              "Children who say the last letter e in \"like\": say \"like\" again; the last letter e makes no sound."
+            ]
+          },
+          "easier": {
+            "en": "Teach \"do\" and \"like\" today; \"for\" comes on the review strip tomorrow.",
+            "th": "สอน \"do\" และ \"like\" วันนี้ ส่วน \"for\" จะอยู่บนแถบทบทวนพรุ่งนี้"
+          },
+          "harder": {
+            "en": "Children say a sentence with a tricky word: \"I like it!\" or \"A pot for Pip!\"",
+            "th": "เด็ก ๆ พูดประโยคที่มีคำที่ต้องจำ: \"I like it!\" (หนูชอบ!) หรือ \"A pot for Pip!\" (หม้อสำหรับ Pip!)"
+          },
+          "group": {
+            "en": "Pairs: you show a card; partner A reads it to partner B. Then the partners change.",
+            "th": "ทำเป็นคู่: ครูชูบัตร 1 ใบ คู่คนที่ 1 อ่านให้คู่คนที่ 2 ฟัง แล้วสลับกัน"
+          },
+          "materials": [
+            "tricky word cards: do, for, like"
+          ],
+          "th": {
+            "teacherActions": [
+              "ชูบัตรคำที่ต้องจำ \"do\", \"for\" และ \"like\" ทีละใบ",
+              "อ่านคำนั้น ชี้ให้ดูตัวอักษรที่ทั้งชั้นสะกดออกเสียงได้: ตัวอักษร d ในคำ \"do\"",
+              "ตัวอักษรอื่นเป็นส่วนที่ต้องจำ ในคำ \"do\" ตัวอักษร o ออกเสียง \"oo\" (อู) แบบในคำ \"too\" ในคำ \"for\" ตัวอักษร o และ r ออกเสียง \"or\" (ออร์) และตัวอักษร f จะได้เรียนในสัปดาห์หน้า ในคำ \"like\" ตัวอักษร l และ k จะได้เรียนในสัปดาห์ต่อ ๆ ไป ตัวอักษร i ออกเสียง \"eye\" (อาย) และตัวอักษร e ตัวสุดท้ายไม่ออกเสียง",
+              "สะกดแต่ละคำด้วยชื่อตัวอักษร แล้วเขียนคำนั้นกลางอากาศ"
+            ],
+            "teacherLanguage": [
+              "\"ดูบัตรใบนี้ อ่านพร้อมครู: do (ทำ) เช่น Do it with me! (ทำพร้อมครู!)\"",
+              "\"บัตรใบต่อไป อ่านพร้อมครู: for (สำหรับ) เช่น A pot for Pip! (หม้อสำหรับ Pip!)\"",
+              "\"บัตรใบต่อไป อ่านพร้อมครู: like (ชอบ) เช่น I like it! (หนูชอบ!)\"",
+              "\"นี่คือคำที่ต้องจำ เราจำคำนี้ไว้ พูดพร้อมครู\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่านบัตรแต่ละใบ 3 ครั้ง: ดัง เบา ดัง",
+              "เด็ก ๆ ยื่นดินสอให้เพื่อนแล้วพูด \"For you!\" (ให้เธอ!) และตบมือแล้วพูด \"I like it!\" (หนูชอบ!)"
+            ],
+            "watchFor": [
+              "เด็กที่อ่าน \"do\" โดยใช้เสียง /o/ แบบในคำ \"octopus\": พูดคำ \"do\" อีกครั้ง ตัวอักษร o ออกเสียง \"oo\" (อู)",
+              "เด็กที่ออกเสียงตัวอักษร e ตัวสุดท้ายในคำ \"like\": พูดคำ \"like\" อีกครั้ง ตัวอักษร e ตัวสุดท้ายไม่ออกเสียง"
+            ]
+          },
+          "sightWords": {
+            "words": [
+              "do",
+              "for",
+              "like"
+            ],
+            "slide": {
+              "en": "Slide a finger under the word. Say: \"Read it the fast way.\"",
+              "th": "ลากนิ้วใต้คำ แล้วพูดว่า \"Read it the fast way.\" (อ่านแบบเร็ว)"
+            },
+            "check": {
+              "en": "Show one word. The class reads it in 3 seconds.",
+              "th": "ชูคำทีละคำ ให้ทั้งชั้นอ่านภายใน 3 วินาที"
+            },
+            "seconds": 3
+          },
+          "loopMinutes": 3
+        },
+        {
+          "id": "A7",
+          "title": {
+            "en": "Read it",
+            "th": "อ่าน"
+          },
+          "minutes": 1,
+          "en": {
+            "teacherActions": [
+              "Open the practice sheet in the book and point to each line once."
+            ],
+            "teacherLanguage": [
+              "\"Read the sounds with me: /o/, /t/, /p/, /h/, /e/, /d/, sss, mmm, /a/, nnn.\"",
+              "\"Read the words: Pot. Not. Dot. Top. Hop. Pop.\"",
+              "\"Read the sentences: A pot for Pip! He is on top!\""
+            ],
+            "studentActions": [
+              "Children read the lines and point to the tricky words \"a\" and \"for\" and \"he\"."
+            ],
+            "watchFor": [
+              "Children who look at the wrong line: show the picture at the start of the line."
+            ]
+          },
+          "easier": {
+            "en": "Read only the line of sounds.",
+            "th": "อ่านเฉพาะบรรทัดของเสียง"
+          },
+          "harder": {
+            "en": "Children read \"He is on top!\" alone.",
+            "th": "เด็ก ๆ อ่าน \"He is on top!\" ด้วยตัวเอง"
+          },
+          "group": {
+            "en": "Pairs point to the lines for each other.",
+            "th": "ทำเป็นคู่: ชี้บรรทัดให้กันและกัน"
+          },
+          "materials": [
+            "student book: practice sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "เปิดหน้าฝึกอ่านในหนังสือ และชี้แต่ละบรรทัด 1 ครั้ง"
+            ],
+            "teacherLanguage": [
+              "\"อ่านเสียงพร้อมครู: /o/, /t/, /p/, /h/, /e/, /d/, sss, mmm, /a/, nnn\"",
+              "\"อ่านคำ: pot, not, dot, top, hop, pop\"",
+              "\"อ่านประโยค: A pot for Pip! (หม้อสำหรับ Pip!) He is on top! (เขาอยู่ข้างบน!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่านแต่ละบรรทัด และชี้ที่คำที่ต้องจำ \"a\" และ \"for\" และ \"he\""
+            ],
+            "watchFor": [
+              "เด็กที่ดูผิดบรรทัด: ชี้ภาพที่ต้นบรรทัดให้ดู"
+            ]
+          },
+          "moved": "next-opening"
+        },
+        {
+          "id": "A8",
+          "title": {
+            "en": "Home card",
+            "th": "บัตรกิจกรรมที่บ้าน"
+          },
+          "minutes": 0,
+          "en": {
+            "teacherActions": [
+              "Read the Thai line on the home card to the class.",
+              "After class on day 1: tear the week 13 home card out of each student book, and put one card in each child's bag."
+            ],
+            "teacherLanguage": [
+              "\"Your home card is in your bag. Show it to your family.\"",
+              "\"Play an action game with your family. I can run! I can jump!\""
+            ],
+            "studentActions": [
+              "Children find the home card in their bag."
+            ],
+            "watchFor": [
+              "A child with no card: give the child a card at home time on day 2."
+            ]
+          },
+          "easier": {
+            "en": "Show the card to the child.",
+            "th": "ชูบัตรให้เด็กดู"
+          },
+          "harder": {
+            "en": "A child shows the card to a friend and says: \"Pot, hot, top! I can jump!\"",
+            "th": "เด็กคนหนึ่งเอาบัตรให้เพื่อนดูและพูดว่า: \"Pot, hot, top! I can jump!\" (หนูกระโดดได้!)"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "student book: home card"
+          ],
+          "th": {
+            "teacherActions": [
+              "อ่านข้อความภาษาไทยบนบัตรกิจกรรมที่บ้านให้ทั้งชั้นฟัง",
+              "หลังเลิกเรียนวันที่ 1: ฉีกบัตรกิจกรรมที่บ้านของสัปดาห์ที่ 13 ออกจากหนังสือนักเรียนของเด็กแต่ละคน แล้วใส่บัตรในกระเป๋าของเด็กคนละ 1 ใบ"
+            ],
+            "teacherLanguage": [
+              "\"บัตรกิจกรรมที่บ้านอยู่ในกระเป๋าของหนู ๆ แล้ว เอาให้ครอบครัวดูนะ\"",
+              "\"เล่นเกมท่าทางกับครอบครัว I can run! (หนูวิ่งได้!) I can jump! (หนูกระโดดได้!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ หาบัตรกิจกรรมที่บ้านในกระเป๋าของตัวเอง"
+            ],
+            "watchFor": [
+              "เด็กที่ไม่มีบัตร: ให้บัตรแก่เด็กตอนกลับบ้านในวันที่ 2"
+            ]
+          },
+          "moved": "next-opening"
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "h",
+            "week": 12,
+            "audio": "phonemes/daniel/10-h.mp3"
+          },
+          {
+            "kind": "sound",
+            "text": "e",
+            "week": 11,
+            "audio": "phonemes/daniel/27-e-short.mp3"
+          },
+          {
+            "kind": "tricky",
+            "text": "it",
+            "week": 12
+          },
+          {
+            "kind": "tricky",
+            "text": "me",
+            "week": 11
+          },
+          {
+            "kind": "frame",
+            "text": "Open your book.",
+            "week": 12
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    },
+    {
+      "share": {
+        "shots": [
+          {
+            "step": "B5",
+            "media": "video"
+          }
+        ],
+        "caption": {
+          "en": "Your child acts the story Look at Me! and says I can jump with an action.",
+          "th": "ลูกแสดงเรื่อง Look at Me! และพูดประโยค I can jump พร้อมทำท่าค่ะ"
+        }
+      },
+      "id": "B",
+      "day": 2,
+      "title": {
+        "en": "Story Lesson",
+        "th": "บทเรียนนิทาน"
+      },
+      "prep": [
+        {
+          "en": "Get the book audio of \"Look at Me!\" ready on the tablet, or print its QR code (B3). Move the chairs a little, so each child has space for the actions.",
+          "th": "เตรียมเสียงอ่านของหนังสือ \"Look at Me!\" บนแท็บเล็ต หรือพิมพ์คิวอาร์โค้ดของหนังสือไว้ (B3) และขยับเก้าอี้เล็กน้อย เพื่อให้เด็กแต่ละคนมีที่ทำท่า"
+        }
+      ],
+      "steps": [
+        {
+          "id": "B1",
+          "title": {
+            "en": "Family words",
+            "th": "คำศัพท์ประจำหมวด"
+          },
+          "minutes": 5,
+          "en": {
+            "teacherActions": [
+              "Show each family picture card and say the word two times.",
+              "Put the cards on the board. Say a word; the class says it and does the action in its place (run on the spot, jump, clap).",
+              "Point to a card; the class says the word."
+            ],
+            "teacherLanguage": [
+              "\"Look. Jump. Say it: jump. Jump with me!\"",
+              "\"Point to the card with the kick! Kick a pretend ball!\"",
+              "\"What is this? Catch! Catch the ball!\""
+            ],
+            "studentActions": [
+              "Children say each word two times after the teacher.",
+              "Children point to the card and do the action in their place."
+            ],
+            "watchFor": [
+              "Children who mix up \"throw\" and \"catch\": show the two cards side by side, throw a soft ball, and say both words again.",
+              "Children who run out of their place: stop the class and show running on the spot."
+            ]
+          },
+          "easier": {
+            "en": "Use four cards: run, jump, walk, clap.",
+            "th": "ใช้บัตร 4 ใบ: run, jump, walk, clap"
+          },
+          "harder": {
+            "en": "A child does one action with no word; the class says the word.",
+            "th": "เด็กคนหนึ่งทำท่า 1 ท่าโดยไม่พูด ทั้งชั้นพูดคำนั้น"
+          },
+          "group": {
+            "en": "Pairs: partner A points to a card, partner B says the word and does the action.",
+            "th": "ทำเป็นคู่: คู่คนที่ 1 ชี้ที่บัตร คู่คนที่ 2 พูดคำนั้นและทำท่า"
+          },
+          "materials": [
+            "family picture cards: run, jump, walk, clap, kick, throw, catch"
+          ],
+          "th": {
+            "teacherActions": [
+              "ชูบัตรภาพคำศัพท์แต่ละใบ แล้วพูดคำนั้น 2 ครั้ง",
+              "ติดบัตรบนกระดาน ครูพูดคำ 1 คำ ทั้งชั้นพูดคำนั้นและทำท่าอยู่กับที่ (วิ่งอยู่กับที่ กระโดด ตบมือ)",
+              "ชี้ที่บัตร 1 ใบ ทั้งชั้นพูดคำนั้น"
+            ],
+            "teacherLanguage": [
+              "\"ดู Jump. (กระโดด) พูดตาม: jump. กระโดดพร้อมครู!\"",
+              "\"Point to the card with the kick! (ชี้ที่บัตรรูปเตะ) เตะลูกบอลสมมุติ!\"",
+              "\"What is this? (นี่คืออะไร) Catch! (รับ) รับลูกบอล!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ พูดแต่ละคำตามครู 2 ครั้ง",
+              "เด็ก ๆ ชี้ที่บัตร และทำท่าอยู่กับที่"
+            ],
+            "watchFor": [
+              "เด็กที่สับสนระหว่าง \"throw\" (โยน) กับ \"catch\" (รับ): วางบัตร 2 ใบเคียงกันให้ดู โยนลูกบอลนิ่ม ๆ แล้วพูดทั้ง 2 คำอีกครั้ง",
+              "เด็กที่วิ่งออกจากที่: หยุดทั้งชั้น แล้วทำให้ดูวิธีวิ่งอยู่กับที่"
+            ]
+          }
+        },
+        {
+          "id": "B2",
+          "title": {
+            "en": "Picture walk",
+            "th": "ดูภาพก่อนอ่าน"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Show the cover and pages 1 to 7 of \"Look at Me!\". Cover the words with your hand. Keep page 8 for later.",
+              "On each page, point to the child and ask what the child does. The class says the action and does it.",
+              "On page 7, point to the ball and to the tail under the climbing frame, and ask who it is."
+            ],
+            "teacherLanguage": [
+              "\"Look at the cover. Who is this? It is Sam! And this is Nan.\"",
+              "\"Look at Sam. What does he do? He runs! Run, run!\"",
+              "\"Look at the tail. Who is it?\""
+            ],
+            "studentActions": [
+              "Children say what they can see, in Thai or English.",
+              "Children say the action on each page and do it."
+            ],
+            "watchFor": [
+              "Children who answer in Thai: say the English; the child says it after you.",
+              "Do not open page 8 yet: keep the surprise for the reading."
+            ]
+          },
+          "easier": {
+            "en": "Say the action with the class on every page.",
+            "th": "พูดชื่อท่าพร้อมทั้งชั้นในทุกหน้า"
+          },
+          "harder": {
+            "en": "Before you turn the page, ask: \"What is next?\"",
+            "th": "ก่อนพลิกหน้า ถามว่า: \"What is next?\" (หน้าต่อไปเป็นอะไร)"
+          },
+          "group": {
+            "en": "Whole class: quiet children tell a partner first, then the class.",
+            "th": "ทั้งชั้น: เด็กที่ไม่ค่อยกล้าพูดบอกคู่ก่อน แล้วจึงบอกทั้งชั้น"
+          },
+          "materials": [
+            "big book or screen: \"Look at Me!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "ให้ดูปกและหน้า 1 ถึง 7 ของ \"Look at Me!\" ใช้มือปิดคำไว้ เก็บหน้า 8 ไว้เปิดทีหลัง",
+              "ในแต่ละหน้า ชี้ที่เด็กในภาพ แล้วถามว่าเด็กกำลังทำอะไร ทั้งชั้นบอกท่านั้นและทำท่าตาม",
+              "ที่หน้า 7 ชี้ที่ลูกบอลและหางที่อยู่ใต้เครื่องเล่นปีนป่าย แล้วถามว่าเป็นของใคร"
+            ],
+            "teacherLanguage": [
+              "\"ดูที่ปก นี่คือใคร? It is Sam! (นี่คือ Sam) And this is Nan. (และนี่คือ Nan)\"",
+              "\"ดูที่ Sam เขากำลังทำอะไร? เขาวิ่ง! Run, run! (วิ่ง วิ่ง!)\"",
+              "\"ดูที่หาง เป็นของใคร?\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ บอกสิ่งที่เห็น เป็นภาษาไทยหรือภาษาอังกฤษ",
+              "เด็ก ๆ บอกท่าในแต่ละหน้าและทำท่าตาม"
+            ],
+            "watchFor": [
+              "เด็กที่ตอบเป็นภาษาไทย: พูดเป็นภาษาอังกฤษ แล้วให้เด็กพูดตาม",
+              "ยังไม่เปิดหน้า 8: เก็บเซอร์ไพรส์ไว้ตอนอ่าน"
+            ]
+          }
+        },
+        {
+          "id": "B3",
+          "title": {
+            "en": "Listen",
+            "th": "ฟัง"
+          },
+          "minutes": 2,
+          "en": {
+            "teacherActions": [
+              "Play the audio of \"Look at Me!\" once, at 1.0 speed.",
+              "Point to the picture while the audio reads the page; turn the page with the audio."
+            ],
+            "teacherLanguage": [
+              "\"Now listen to the book. Eyes on the pictures.\"",
+              "\"Do the actions with the children in the book!\""
+            ],
+            "studentActions": [
+              "Children listen and look at the pictures.",
+              "Children do the action of each page in their place."
+            ],
+            "watchFor": [
+              "Children who do not look: hold the book closer to them."
+            ]
+          },
+          "easier": {
+            "en": "Play the audio at 0.75 speed.",
+            "th": "เปิดเสียงที่ความเร็ว 0.75"
+          },
+          "harder": {
+            "en": "Stop the audio before the action word on a page; the class says the word.",
+            "th": "หยุดเสียงก่อนถึงคำบอกท่าในหน้านั้น ทั้งชั้นพูดคำนั้น"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "book audio, on the tablet or by the QR code: \"Look at Me!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "เปิดเสียงอ่าน \"Look at Me!\" 1 รอบ ที่ความเร็ว 1.0",
+              "ชี้ที่ภาพขณะเสียงอ่านหน้านั้น และพลิกหน้าไปพร้อมกับเสียง"
+            ],
+            "teacherLanguage": [
+              "\"ทีนี้ฟังหนังสือ ตาดูที่ภาพ\"",
+              "\"ทำท่าไปพร้อมกับเด็ก ๆ ในหนังสือ!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ฟังและดูภาพ",
+              "เด็ก ๆ ทำท่าของแต่ละหน้าอยู่กับที่"
+            ],
+            "watchFor": [
+              "เด็กที่ไม่ดูภาพ: ถือหนังสือให้ใกล้เด็กมากขึ้น"
+            ]
+          }
+        },
+        {
+          "id": "B4",
+          "title": {
+            "en": "Read with me",
+            "th": "อ่านกับครู"
+          },
+          "minutes": 6,
+          "en": {
+            "teacherActions": [
+              "First reading: read each page and point under each word. The class says the page after you.",
+              "Second reading: read \"I can\" and stop. The class says the action word and does it.",
+              "Point to \"I can\" on pages 1 to 7: it is the frame of the week. On page 8, show the change: \"Pip can catch!\" Pip is not \"I\", so his name comes first."
+            ],
+            "teacherLanguage": [
+              "\"My turn: I can run. Your turn!\"",
+              "\"Look at the words. I can ...\"",
+              "\"Read the last page with me: Pip can catch!\""
+            ],
+            "studentActions": [
+              "Children say each page after the teacher and point in the air.",
+              "Children say the action word on each page and do it."
+            ],
+            "watchFor": [
+              "Children who say \"I run\" with no \"can\": say the frame again slowly and tap the table for each word.",
+              "On the last page, let the children laugh, then read it again together."
+            ]
+          },
+          "easier": {
+            "en": "Read pages 1 to 4 and page 8 only.",
+            "th": "อ่านเฉพาะหน้า 1 ถึง 4 และหน้า 8"
+          },
+          "harder": {
+            "en": "Children read \"I can\" alone; you say only the action words.",
+            "th": "เด็ก ๆ อ่าน \"I can\" ด้วยตัวเอง ส่วนครูพูดเฉพาะคำบอกท่า"
+          },
+          "group": {
+            "en": "Half the class reads \"I can\", and the other half says the action word and does it.",
+            "th": "ครึ่งชั้นอ่าน \"I can\" อีกครึ่งชั้นพูดคำบอกท่าและทำท่าตาม"
+          },
+          "materials": [
+            "big book or screen: \"Look at Me!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "อ่านรอบแรก: อ่านแต่ละหน้าและชี้ใต้แต่ละคำ ทั้งชั้นพูดหน้านั้นตาม",
+              "อ่านรอบที่สอง: อ่าน \"I can\" แล้วหยุด ทั้งชั้นพูดคำบอกท่าและทำท่าตาม",
+              "ชี้ที่ \"I can\" ในหน้า 1 ถึง 7: นี่คือกรอบประโยคของสัปดาห์ ที่หน้า 8 ชี้ให้ดูว่าประโยคเปลี่ยน: \"Pip can catch!\" (Pip รับได้!) Pip ไม่ใช่ \"I\" (ฉัน) ชื่อของ Pip จึงอยู่ต้นประโยค"
+            ],
+            "teacherLanguage": [
+              "\"ตาครู: I can run. (หนูวิ่งได้) ถึงตาเด็ก ๆ!\"",
+              "\"ดูที่คำ I can ... (หนู ... ได้)\"",
+              "\"อ่านหน้าสุดท้ายพร้อมครู: Pip can catch! (Pip รับได้!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ พูดแต่ละหน้าตามครู และชี้ในอากาศ",
+              "เด็ก ๆ พูดคำบอกท่าในแต่ละหน้าและทำท่าตาม"
+            ],
+            "watchFor": [
+              "เด็กที่พูด \"I run\" โดยไม่มีคำว่า \"can\": พูดกรอบประโยคอีกครั้งช้า ๆ และเคาะโต๊ะ 1 ครั้งต่อ 1 คำ",
+              "ที่หน้าสุดท้าย ปล่อยให้เด็ก ๆ หัวเราะ แล้วอ่านอีกครั้งพร้อมกัน"
+            ]
+          }
+        },
+        {
+          "id": "B5",
+          "title": {
+            "en": "Frame practice",
+            "th": "ฝึกกรอบประโยค"
+          },
+          "minutes": 7,
+          "en": {
+            "teacherActions": [
+              "Write \"I can ___.\" on the board and point to each word. Show the big letter I and the full stop at the end.",
+              "Do an action in your place and say \"I can jump.\" The class does it and says the frame after you.",
+              "Six children come to the front, one at a time. The child chooses a family picture card from B1, does the action, and says \"I can ___.\"; the class does it too. Then pairs play with the family picture cards."
+            ],
+            "teacherLanguage": [
+              "\"Listen: I can jump! Do it with me!\"",
+              "\"Your turn. Choose a card. Do it and say: I can ...\"",
+              "\"Now with your partner. Show a card. Say: I can ...\""
+            ],
+            "studentActions": [
+              "Six children do an action and say \"I can ___.\"",
+              "Pairs: partner A shows a card, does the action, and says \"I can ___.\"; partner B does it too. Then they change."
+            ],
+            "watchFor": [
+              "Children who say only the action word: say the frame again slowly and tap the table for each word.",
+              "Children who say \"I can to run\": say \"I can run.\" again, with no \"to\"."
+            ]
+          },
+          "easier": {
+            "en": "The child says the frame together with the teacher.",
+            "th": "เด็กพูดกรอบประโยคพร้อมกับครู"
+          },
+          "harder": {
+            "en": "The child says two actions: \"I can run and jump!\"",
+            "th": "เด็กพูด 2 ท่า: \"I can run and jump!\" (หนูวิ่งและกระโดดได้!)"
+          },
+          "group": {
+            "en": "Pairs, then two pairs together: four children say and do.",
+            "th": "ทำเป็นคู่ แล้วรวม 2 คู่เข้าด้วยกัน: เด็ก 4 คนพูดและทำท่า"
+          },
+          "materials": [
+            "board",
+            "family picture cards: run, jump, walk, clap, kick, throw, catch"
+          ],
+          "th": {
+            "teacherActions": [
+              "เขียน \"I can ___.\" บนกระดาน และชี้ที่แต่ละคำ ชี้ให้ดูตัวอักษร I ตัวพิมพ์ใหญ่และจุด (full stop) ที่ท้ายประโยค",
+              "ครูทำท่า 1 ท่าอยู่กับที่ แล้วพูดว่า \"I can jump.\" (หนูกระโดดได้) ทั้งชั้นทำท่าตามและพูดกรอบประโยคตามครู",
+              "เด็ก 6 คนออกมาหน้าชั้นทีละคน เด็กเลือกบัตรภาพคำศัพท์ 1 ใบจาก B1 ทำท่านั้น แล้วพูดว่า \"I can ___.\" ทั้งชั้นทำท่าตาม จากนั้นให้เล่นเป็นคู่โดยใช้บัตรภาพคำศัพท์"
+            ],
+            "teacherLanguage": [
+              "\"ฟัง: I can jump! (หนูกระโดดได้!) ทำพร้อมครู!\"",
+              "\"ถึงตาหนูแล้ว เลือกบัตร 1 ใบ ทำท่าแล้วพูดว่า: I can ...\"",
+              "\"ทีนี้ทำกับคู่ ชูบัตร 1 ใบ แล้วพูดว่า: I can ...\""
+            ],
+            "studentActions": [
+              "เด็ก 6 คนทำท่าและพูดว่า \"I can ___.\"",
+              "ทำเป็นคู่: คู่คนที่ 1 ชูบัตร ทำท่า และพูดว่า \"I can ___.\" คู่คนที่ 2 ทำท่าตาม แล้วสลับกัน"
+            ],
+            "watchFor": [
+              "เด็กที่พูดเฉพาะคำบอกท่า: พูดกรอบประโยคอีกครั้งช้า ๆ และเคาะโต๊ะ 1 ครั้งต่อ 1 คำ",
+              "เด็กที่พูดว่า \"I can to run\": พูด \"I can run.\" อีกครั้ง โดยไม่มีคำว่า \"to\""
+            ]
+          }
+        },
+        {
+          "id": "B6",
+          "title": {
+            "en": "Act it",
+            "th": "แสดงตามเรื่อง"
+          },
+          "minutes": 1,
+          "en": {
+            "teacherActions": [
+              "The whole class acts the book. Each table is one child of the book: the table does the action in its place and says the page.",
+              "On the last page, the class catches a pretend ball like Pip and says: \"Pip can catch!\""
+            ],
+            "teacherLanguage": [
+              "\"Table 1, you are Sam! I can run!\"",
+              "\"Catch the ball like Pip! Pip can catch!\""
+            ],
+            "studentActions": [
+              "Each table acts and says its page. On the last page, all children act like Pip."
+            ],
+            "watchFor": [
+              "Children who only watch: do the action with them."
+            ]
+          },
+          "easier": {
+            "en": "The class acts only; you say \"I can\" and the action word.",
+            "th": "ทั้งชั้นทำท่าอย่างเดียว ส่วนครูพูด \"I can\" และคำบอกท่า"
+          },
+          "harder": {
+            "en": "Children say a new action: \"I can walk!\"",
+            "th": "เด็ก ๆ พูดท่าใหม่ที่คิดเอง: \"I can walk!\" (หนูเดินได้!)"
+          },
+          "group": {
+            "en": "Whole class, by tables.",
+            "th": "ทั้งชั้น แบ่งตามโต๊ะ"
+          },
+          "materials": [
+            "big book or screen: \"Look at Me!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "ทั้งชั้นแสดงตามหนังสือ แต่ละโต๊ะเป็นเด็ก 1 คนในหนังสือ: โต๊ะนั้นทำท่าอยู่กับที่ และพูดหน้านั้น",
+              "ที่หน้าสุดท้าย ทั้งชั้นทำท่ารับลูกบอลสมมุติเหมือน Pip และพูดว่า: \"Pip can catch!\""
+            ],
+            "teacherLanguage": [
+              "\"โต๊ะ 1 เป็น Sam! I can run! (หนูวิ่งได้!)\"",
+              "\"รับลูกบอลเหมือน Pip! Pip can catch! (Pip รับได้!)\""
+            ],
+            "studentActions": [
+              "แต่ละโต๊ะแสดงและพูดหน้าของตัวเอง ที่หน้าสุดท้าย เด็กทุกคนทำท่าเหมือน Pip"
+            ],
+            "watchFor": [
+              "เด็กที่ดูอย่างเดียว: ทำท่าพร้อมเด็ก"
+            ]
+          },
+          "moved": "next-opening"
+        },
+        {
+          "id": "B7",
+          "title": {
+            "en": "Sing it",
+            "th": "ร้องเพลง"
+          },
+          "minutes": 0,
+          "en": {
+            "teacherActions": [
+              "In the opening, play the karaoke video as the song of the week (item 3). The words are on the screen."
+            ],
+            "teacherLanguage": [
+              "\"Sing with the words on the screen. Point to the words!\""
+            ],
+            "studentActions": [
+              "Children sing and point to the words on the screen."
+            ],
+            "watchFor": [
+              "Children who only watch: give them the gesture to do (sway, nod)."
+            ]
+          },
+          "easier": {
+            "en": "Sing only the chorus.",
+            "th": "ร้องเฉพาะท่อนฮุก (chorus)"
+          },
+          "harder": {
+            "en": "Children sing the verse without the video.",
+            "th": "เด็ก ๆ ร้องท่อนเวิร์ส (verse) โดยไม่ใช้วิดีโอ"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "karaoke videos: \"I Can Run and Jump!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "ในช่วงเปิดคาบ เปิดวิดีโอคาราโอเกะเป็นเพลงประจำสัปดาห์ (ข้อ 3 ของกิจวัตรเปิดคาบ) เนื้อเพลงอยู่บนจอ"
+            ],
+            "teacherLanguage": [
+              "\"ร้องตามเนื้อเพลงบนจอ ชี้ที่คำ!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ร้องเพลงและชี้ที่คำบนจอ"
+            ],
+            "watchFor": [
+              "เด็กที่ดูอย่างเดียว: ให้เด็กทำท่าประกอบเพลง (โยกตัว พยักหน้า)"
+            ]
+          },
+          "moved": "next-opening"
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "h",
+            "week": 12,
+            "audio": "phonemes/daniel/10-h.mp3"
+          },
+          {
+            "kind": "sound",
+            "text": "d",
+            "week": 9,
+            "audio": "phonemes/daniel/06-d.mp3"
+          },
+          {
+            "kind": "tricky",
+            "text": "do",
+            "week": 13
+          },
+          {
+            "kind": "tricky",
+            "text": "for",
+            "week": 13
+          },
+          {
+            "kind": "frame",
+            "text": "Open your book.",
+            "week": 12
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    },
+    {
+      "share": {
+        "shots": [
+          {
+            "step": "C4",
+            "media": "video"
+          }
+        ],
+        "caption": {
+          "en": "One child reads one page of the book Hop on Top! aloud to the class.",
+          "th": "เด็กหนึ่งคนอ่านหนังสือ Hop on Top! หนึ่งหน้าดัง ๆ ให้เพื่อน ๆ ฟังค่ะ"
+        }
+      },
+      "id": "C",
+      "day": 3,
+      "title": {
+        "en": "Spell and Read",
+        "th": "สะกดและอ่าน"
+      },
+      "prep": [
+        {
+          "en": "Check that each child's letter card set has the ten letter cards h, e, d, o, t, s, m, p, a, n.",
+          "th": "ตรวจดูว่าชุดบัตรตัวอักษรของเด็กแต่ละคนมีบัตรตัวอักษร 10 ใบ: h, e, d, o, t, s, m, p, a, n"
+        }
+      ],
+      "steps": [
+        {
+          "id": "C1",
+          "title": {
+            "en": "Sound review",
+            "th": "ทบทวนเสียง"
+          },
+          "minutes": 2,
+          "en": {
+            "teacherActions": [
+              "Show the 10 sound cards fast, in a mixed order.",
+              "Children say the sound and do the action of the card."
+            ],
+            "teacherLanguage": [
+              "\"What sound? /o/! And with the letter t: -ot! With the letter p: -op!\"",
+              "\"What sound? /h/! Feel the air!\"",
+              "\"/e/, /d/, /t/, sss, mmm, /p/, /a/, nnn: say the sound and do the action of each card.\"",
+              "\"Again, faster!\""
+            ],
+            "studentActions": [
+              "Children say the sound and do the action."
+            ],
+            "watchFor": [
+              "A short /o/, as in \"octopus\", not \"oh\"."
+            ]
+          },
+          "easier": {
+            "en": "Show each card two times in the same order before the fast round.",
+            "th": "ชูบัตรแต่ละใบ 2 ครั้งตามลำดับเดิมก่อนรอบเร็ว"
+          },
+          "harder": {
+            "en": "Show a card for a short time only, then hide it.",
+            "th": "ชูบัตรเพียงช่วงสั้น ๆ แล้วซ่อน"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "sound cards: h, e, d, o, t, s, m, p, a, n"
+          ],
+          "th": {
+            "teacherActions": [
+              "ชูบัตรเสียงทั้ง 10 ใบอย่างรวดเร็ว แบบสลับลำดับ",
+              "เด็ก ๆ ออกเสียงและทำท่าประจำเสียงของบัตรนั้น"
+            ],
+            "teacherLanguage": [
+              "\"เสียงอะไร? /o/! และเมื่อมีตัวอักษร t ตามหลัง: -ot! เมื่อมีตัวอักษร p ตามหลัง: -op!\"",
+              "\"เสียงอะไร? /h/! รู้สึกถึงลม!\"",
+              "\"/e/, /d/, /t/, sss, mmm, /p/, /a/, nnn: ออกเสียงและทำท่าประจำเสียงของบัตรแต่ละใบ\"",
+              "\"อีกครั้ง เร็วขึ้น!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ออกเสียงและทำท่าประจำเสียง"
+            ],
+            "watchFor": [
+              "เสียง /o/ สั้น ๆ แบบใน \"octopus\" ไม่ใช่ \"oh\" (โอ)"
+            ]
+          }
+        },
+        {
+          "id": "C2",
+          "title": {
+            "en": "Letter cards",
+            "th": "บัตรตัวอักษร"
+          },
+          "minutes": 5,
+          "en": {
+            "teacherActions": [
+              "Each child has a workmat and the ten letter cards of the week: h, e, d, o, t, s, m, p, a, n.",
+              "Build a chain, one change at a time: the word pot, then hot, then hop, then mop.",
+              "Children push one card into a box for each sound and say the sound, then read the word."
+            ],
+            "teacherLanguage": [
+              "\"Make pot. /p/ - /o/ - /t/. Push the cards.\"",
+              "\"Change the letter p to the letter h. What is the word now? Hot!\"",
+              "\"Change the letter t to the letter p. /h/ - /o/ - /p/. Hop! The family is new: -op.\"",
+              "\"Now change the letter h to the letter m. Mmm - /o/ - /p/. Mop!\""
+            ],
+            "studentActions": [
+              "Children push the cards, say the sounds, and read each word."
+            ],
+            "watchFor": [
+              "Children who change the wrong card: say the old word and the new word slowly, and ask which sound is new."
+            ]
+          },
+          "easier": {
+            "en": "Build only \"pot\" and \"hot\", with the teacher.",
+            "th": "ต่อเฉพาะคำ \"pot\" และ \"hot\" พร้อมครู"
+          },
+          "harder": {
+            "en": "The child builds \"top\" and \"dot\" with no help, and reads both words.",
+            "th": "เด็กต่อคำ \"top\" และ \"dot\" ด้วยตัวเอง และอ่านทั้ง 2 คำ"
+          },
+          "group": {
+            "en": "Pairs share one workmat and take turns to push the cards.",
+            "th": "ทำเป็นคู่: ใช้แผ่นรองกิจกรรมร่วมกัน 1 แผ่น และผลัดกันเลื่อนบัตร"
+          },
+          "materials": [
+            "workmats (class set)",
+            "letter cards (class set): h, e, d, o, t, s, m, p, a, n"
+          ],
+          "th": {
+            "teacherActions": [
+              "เด็กแต่ละคนมีแผ่นรองกิจกรรม 1 แผ่น และบัตรตัวอักษร 10 ใบของสัปดาห์นี้: h, e, d, o, t, s, m, p, a, n",
+              "ต่อคำทีละขั้น โดยเปลี่ยนบัตรครั้งละ 1 ใบ: คำ pot แล้ว hot แล้ว hop แล้ว mop",
+              "เด็ก ๆ เลื่อนบัตรเข้าช่องทีละใบ ใบละ 1 เสียง และออกเสียงนั้น แล้วอ่านคำ"
+            ],
+            "teacherLanguage": [
+              "\"ต่อคำ pot /p/ - /o/ - /t/ เลื่อนบัตร\"",
+              "\"เปลี่ยนตัวอักษร p เป็นตัวอักษร h ตอนนี้เป็นคำอะไร? Hot!\"",
+              "\"เปลี่ยนตัวอักษร t เป็นตัวอักษร p /h/ - /o/ - /p/ Hop! ตระกูลคำเปลี่ยนเป็น -op\"",
+              "\"ทีนี้เปลี่ยนตัวอักษร h เป็นตัวอักษร m Mmm - /o/ - /p/ Mop!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ เลื่อนบัตร ออกเสียง และอ่านแต่ละคำ"
+            ],
+            "watchFor": [
+              "เด็กที่เปลี่ยนบัตรผิดใบ: พูดคำเดิมและคำใหม่ช้า ๆ แล้วถามว่าเสียงไหนเป็นเสียงใหม่"
+            ]
+          }
+        },
+        {
+          "id": "C3",
+          "title": {
+            "en": "Dictation",
+            "th": "เขียนตามคำบอก"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Say the sound /o/; children say it, then write the letter o in the book. Do it two times.",
+              "Say \"pot\". Children say the sounds on 3 fingers, then write the word in 3 boxes.",
+              "Then children trace the sentence \"He is on top.\" on the line."
+            ],
+            "teacherLanguage": [
+              "\"When I say /o/, you write the letter o. Ready? /o/.\"",
+              "\"Listen: pot. Say the sounds on your fingers: /p/ - /o/ - /t/. Write one letter in each box.\"",
+              "\"Now trace: He is on top. A big letter H at the start. A full stop at the end.\""
+            ],
+            "studentActions": [
+              "Children write the letter o two times and the word \"pot\" in the book.",
+              "Children trace \"He is on top.\""
+            ],
+            "watchFor": [
+              "Children who go round to the right for the letter o: show the formation again: start at the dot, round to the left, all the way round, and back to the dot."
+            ]
+          },
+          "easier": {
+            "en": "Children trace \"pot\" before they write it.",
+            "th": "เด็ก ๆ ลากเส้นตาม \"pot\" ก่อนเขียนเอง"
+          },
+          "harder": {
+            "en": "Children write \"top\" in 3 boxes, too.",
+            "th": "เด็ก ๆ เขียน \"top\" ใน 3 ช่องด้วย"
+          },
+          "group": {
+            "en": "Pairs check each other's letter o: start at the dot.",
+            "th": "ทำเป็นคู่: ตรวจตัวอักษร o ของกันและกัน (เริ่มที่จุด)"
+          },
+          "materials": [
+            "student book: dictation lines"
+          ],
+          "th": {
+            "teacherActions": [
+              "ออกเสียง /o/ เด็ก ๆ พูดตาม แล้วเขียนตัวอักษร o ในหนังสือ ทำ 2 ครั้ง",
+              "พูด \"pot\" เด็ก ๆ ออกเสียงทีละเสียงพร้อมชูนิ้วเสียงละ 1 นิ้ว แล้วเขียนคำลงใน 3 ช่อง",
+              "จากนั้นเด็ก ๆ ลากเส้นตามประโยค \"He is on top.\" บนบรรทัด"
+            ],
+            "teacherLanguage": [
+              "\"เมื่อครูพูด /o/ ให้เด็ก ๆ เขียนตัวอักษร o พร้อมไหม? /o/\"",
+              "\"ฟัง: pot ออกเสียงทีละเสียงและชูนิ้วทีละนิ้ว: /p/ - /o/ - /t/ เขียนตัวอักษรช่องละ 1 ตัว\"",
+              "\"ทีนี้ลากเส้นตาม: He is on top. (เขาอยู่ข้างบน) ตัวอักษร H ตัวพิมพ์ใหญ่ที่ต้นประโยค ใส่จุดที่ท้ายประโยค\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ เขียนตัวอักษร o 2 ครั้ง และเขียนคำ \"pot\" ในหนังสือ",
+              "เด็ก ๆ ลากเส้นตาม \"He is on top.\""
+            ],
+            "watchFor": [
+              "เด็กที่วนไปทางขวาเมื่อเขียนตัวอักษร o: แสดงวิธีเขียนให้ดูอีกครั้ง: เริ่มที่จุด วนไปทางซ้าย วนให้ครบรอบ แล้วกลับมาที่จุด"
+            ]
+          }
+        },
+        {
+          "id": "C4",
+          "title": {
+            "en": "Decodable: read together",
+            "th": "หนังสือฝึกสะกดอ่าน: อ่านด้วยกัน"
+          },
+          "minutes": 7,
+          "en": {
+            "teacherActions": [
+              "Show the cover of \"Hop on Top!\". Read the title and ask what the book is about.",
+              "Show the \"Sounds in this book\" page: the class says -ot and -op, sounds out \"pot\", \"top\", \"hop\", \"not\", \"Tom\", \"Mom\", and \"mat\", and reads the tricky words \"for\", \"like\", and \"do\". Show the word list on the back cover: these are the main words of the book.",
+              "Read page 1 with the class: sound out \"Tom\" and \"pot\" with your finger under the letters, and read \"has\" and \"a\" as tricky words.",
+              "Then pairs read: partner A reads a page, partner B reads the next."
+            ],
+            "teacherLanguage": [
+              "\"Look. Hop on Top! What is it? A pot! Who can hop on top?\"",
+              "\"Look at this page. These are the sounds and the words of the book. What sound? -ot! -op!\"",
+              "\"Finger under the letters. /t/ - /o/ - mmm. Tom! /p/ - /o/ - /t/. Pot!\"",
+              "\"Your turn with your partner. Partner A reads, partner B reads, partner A reads.\""
+            ],
+            "studentActions": [
+              "Children read each page with a finger under the words.",
+              "Pairs take turns, page by page.",
+              "Each child colors their own book."
+            ],
+            "watchFor": [
+              "Children who read \"top\" as \"pot\": point to the first letter and ask for its sound.",
+              "Children sound out \"Tom\", \"pot\", \"hop\", \"on\", \"top\", \"Mom\", \"mat\", and \"not\" with the letters. \"Pip\" is a name: read it for the class. The other words are tricky words: has, a, for, he, is, I, like, it, do."
+            ]
+          },
+          "easier": {
+            "en": "The child reads with the teacher, page by page.",
+            "th": "เด็กอ่านพร้อมครูทีละหน้า"
+          },
+          "harder": {
+            "en": "The child reads the whole book alone to the partner.",
+            "th": "เด็กอ่านทั้งเล่มให้คู่ฟังด้วยตัวเอง"
+          },
+          "group": {
+            "en": "Pairs; the teacher sits with one pair.",
+            "th": "ทำเป็นคู่ ครูนั่งกับ 1 คู่"
+          },
+          "materials": [
+            "small books (each child's own): \"Hop on Top!\"",
+            "crayons"
+          ],
+          "th": {
+            "teacherActions": [
+              "ให้ดูปกของ \"Hop on Top!\" อ่านชื่อเรื่อง แล้วถามว่าหนังสือเล่มนี้เกี่ยวกับอะไร",
+              "ให้ดูหน้า \"Sounds in this book\" (เสียงในหนังสือเล่มนี้): ทั้งชั้นพูด -ot และ -op สะกดออกเสียง \"pot\", \"top\", \"hop\", \"not\", \"Tom\", \"Mom\" และ \"mat\" และอ่านคำที่ต้องจำ \"for\", \"like\" และ \"do\" จากนั้นให้ดูรายการคำที่ปกหลัง: นี่คือคำหลักในหนังสือเล่มนี้",
+              "อ่านหน้า 1 พร้อมทั้งชั้น: สะกดออกเสียง \"Tom\" และ \"pot\" โดยวางนิ้วใต้ตัวอักษร และอ่าน \"has\" และ \"a\" เป็นคำที่ต้องจำ",
+              "จากนั้นให้อ่านเป็นคู่: คู่คนที่ 1 อ่าน 1 หน้า คู่คนที่ 2 อ่านหน้าถัดไป"
+            ],
+            "teacherLanguage": [
+              "\"ดู Hop on Top! (กระโดดขึ้นไปข้างบน!) นี่คืออะไร? A pot! (หม้อ) ใครกระโดดขึ้นไปข้างบนได้?\"",
+              "\"ดูหน้านี้ นี่คือเสียงและคำในหนังสือ เสียงอะไร? -ot! -op!\"",
+              "\"วางนิ้วใต้ตัวอักษร /t/ - /o/ - mmm Tom! /p/ - /o/ - /t/ Pot!\"",
+              "\"ถึงตาเด็ก ๆ อ่านกับคู่ คู่คนที่ 1 อ่าน คู่คนที่ 2 อ่าน คู่คนที่ 1 อ่าน\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่านแต่ละหน้า โดยวางนิ้วใต้คำ",
+              "คู่ผลัดกันอ่านทีละหน้า",
+              "เด็ก ๆ ระบายสีหนังสือเล่มเล็กของตัวเอง"
+            ],
+            "watchFor": [
+              "เด็กที่อ่าน \"top\" เป็น \"pot\": ชี้ที่ตัวอักษรตัวแรก แล้วถามว่าออกเสียงอะไร",
+              "เด็ก ๆ สะกดออกเสียง \"Tom\", \"pot\", \"hop\", \"on\", \"top\", \"Mom\", \"mat\" และ \"not\" ด้วยตัวอักษร \"Pip\" เป็นชื่อ: ครูอ่านคำนี้ให้ทั้งชั้นฟัง คำอื่นเป็นคำที่ต้องจำ: has, a, for, he, is, I, like, it, do"
+            ]
+          }
+        },
+        {
+          "id": "C5",
+          "title": {
+            "en": "Comprehension",
+            "th": "ตรวจความเข้าใจ"
+          },
+          "minutes": 3,
+          "en": {
+            "teacherActions": [
+              "Ask two questions about the book, one with the frame of the week. Children answer with a short sentence."
+            ],
+            "teacherLanguage": [
+              "\"Look at page 4. Where is Pip? On top of the pot!\"",
+              "\"Look at page 8. You are Pip. What can you do? I can hop!\""
+            ],
+            "studentActions": [
+              "Children answer, then say the full answer with the teacher."
+            ],
+            "watchFor": [
+              "Children who answer with one word: say the full answer; the child says it after you."
+            ]
+          },
+          "easier": {
+            "en": "Ask only yes or no questions: \"Is Mom on a mat?\"",
+            "th": "ถามเฉพาะคำถามแบบใช่หรือไม่ใช่: \"Is Mom on a mat?\" (แม่อยู่บนเสื่อใช่ไหม)"
+          },
+          "harder": {
+            "en": "A child asks a question about a page: \"Can Pip hop?\"",
+            "th": "เด็กคนหนึ่งถามคำถามเกี่ยวกับหน้าหนึ่ง: \"Can Pip hop?\" (Pip กระโดดได้ไหม)"
+          },
+          "group": {
+            "en": "Pairs ask each other one question.",
+            "th": "ทำเป็นคู่: ผลัดกันถามคำถามคนละ 1 ข้อ"
+          },
+          "materials": [
+            "small books (each child's own): \"Hop on Top!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "ถามคำถาม 2 ข้อเกี่ยวกับหนังสือ โดยให้ 1 ข้อใช้กรอบประโยคของสัปดาห์ เด็ก ๆ ตอบเป็นประโยคสั้น ๆ"
+            ],
+            "teacherLanguage": [
+              "\"ดูหน้า 4 Where is Pip? (Pip อยู่ที่ไหน) On top of the pot! (อยู่บนหม้อ!)\"",
+              "\"ดูหน้า 8 หนูเป็น Pip What can you do? (หนูทำอะไรได้) I can hop! (หนูกระโดดได้!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ตอบ แล้วพูดคำตอบเต็มพร้อมครู"
+            ],
+            "watchFor": [
+              "เด็กที่ตอบด้วยคำเดียว: พูดคำตอบเต็ม แล้วให้เด็กพูดตาม"
+            ]
+          },
+          "loopMinutes": 3
+        },
+        {
+          "id": "C6",
+          "title": {
+            "en": "Favorite page",
+            "th": "หน้าที่ชอบ"
+          },
+          "minutes": 1,
+          "en": {
+            "teacherActions": [
+              "Ask two or three children to read their favorite page of \"Hop on Top!\"."
+            ],
+            "teacherLanguage": [
+              "\"Which page do you like? Read it to us.\""
+            ],
+            "studentActions": [
+              "Two or three children read one page each."
+            ],
+            "watchFor": [
+              "Children who are not sure: let them choose a page, then read it with them."
+            ]
+          },
+          "easier": {
+            "en": "The child points to the page; the class reads it.",
+            "th": "เด็กชี้ที่หน้านั้น ทั้งชั้นอ่าน"
+          },
+          "harder": {
+            "en": "The child reads the page and says why: \"I like Pip!\"",
+            "th": "เด็กอ่านหน้านั้นและบอกเหตุผล: \"I like Pip!\" (หนูชอบ Pip!)"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "small books (each child's own): \"Hop on Top!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "ให้เด็ก 2 หรือ 3 คนอ่านหน้าที่ชอบใน \"Hop on Top!\""
+            ],
+            "teacherLanguage": [
+              "\"หนูชอบหน้าไหน? อ่านให้เราฟัง\""
+            ],
+            "studentActions": [
+              "เด็ก 2 หรือ 3 คนอ่านคนละ 1 หน้า"
+            ],
+            "watchFor": [
+              "เด็กที่ไม่แน่ใจ: ให้เด็กเลือกหน้า แล้วอ่านพร้อมเด็ก"
+            ]
+          },
+          "moved": "next-opening"
+        },
+        {
+          "id": "C7",
+          "title": {
+            "en": "Sticker",
+            "th": "สติกเกอร์"
+          },
+          "minutes": 3,
+          "en": {
+            "teacherActions": [
+              "Give each child the sticker of \"Hop on Top!\".",
+              "Children put it on number 5 of the book map in their book."
+            ],
+            "teacherLanguage": [
+              "\"You read the book! Here is your sticker.\"",
+              "\"Put it on the book map, on number 5.\""
+            ],
+            "studentActions": [
+              "Children put the sticker on the book map and say the book title."
+            ],
+            "watchFor": [
+              "Children who put the sticker in the wrong place: show number 5 on the map."
+            ]
+          },
+          "easier": {
+            "en": "Put the sticker on the map with the child.",
+            "th": "ติดสติกเกอร์บนแผนที่หนังสือพร้อมกับเด็ก"
+          },
+          "harder": {
+            "en": "The child says the title and reads one page from the book.",
+            "th": "เด็กพูดชื่อหนังสือและอ่าน 1 หน้าจากหนังสือ"
+          },
+          "group": {
+            "en": "The table leader gives out the stickers.",
+            "th": "หัวหน้าโต๊ะแจกสติกเกอร์"
+          },
+          "materials": [
+            "stickers: \"Hop on Top!\"",
+            "student book: book map"
+          ],
+          "th": {
+            "teacherActions": [
+              "แจกสติกเกอร์ \"Hop on Top!\" ให้เด็กแต่ละคน",
+              "เด็ก ๆ ติดสติกเกอร์ที่หมายเลข 5 ของแผนที่หนังสือในหนังสือของตัวเอง"
+            ],
+            "teacherLanguage": [
+              "\"เด็ก ๆ อ่านหนังสือจบแล้ว! นี่คือสติกเกอร์ของเด็ก ๆ\"",
+              "\"ติดที่แผนที่หนังสือ ที่หมายเลข 5\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ติดสติกเกอร์บนแผนที่หนังสือ และพูดชื่อหนังสือ"
+            ],
+            "watchFor": [
+              "เด็กที่ติดสติกเกอร์ผิดที่: ชี้หมายเลข 5 บนแผนที่หนังสือให้ดู"
+            ]
+          }
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "word",
+            "text": "pot",
+            "week": 13
+          },
+          {
+            "kind": "sound",
+            "text": "e",
+            "week": 11,
+            "audio": "phonemes/daniel/27-e-short.mp3"
+          },
+          {
+            "kind": "tricky",
+            "text": "like",
+            "week": 13
+          },
+          {
+            "kind": "tricky",
+            "text": "said",
+            "week": 12
+          },
+          {
+            "kind": "frame",
+            "text": "I can ___.",
+            "week": 13
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    },
+    {
+      "share": {
+        "shots": [
+          {
+            "step": "D4",
+            "media": "photo"
+          },
+          {
+            "step": "D5",
+            "media": "video"
+          }
+        ],
+        "caption": {
+          "en": "The photo shows the sentence I can jump in your child's hand. The video shows your child reading it to the class.",
+          "th": "ภาพถ่ายคือประโยค I can jump ที่ลูกเขียนเอง ส่วนวิดีโอคือตอนที่ลูกอ่านประโยคนั้นให้เพื่อน ๆ ฟังค่ะ"
+        }
+      },
+      "id": "D",
+      "day": 4,
+      "title": {
+        "en": "Read and Write",
+        "th": "อ่านและเขียน"
+      },
+      "prep": [
+        {
+          "en": "Put crayons on each table, and mark the writing page in the student books (D4).",
+          "th": "วางสีเทียนไว้ทุกโต๊ะ และคั่นหน้ากิจกรรมเขียนในหนังสือนักเรียนไว้ (D4)"
+        }
+      ],
+      "steps": [
+        {
+          "id": "D1",
+          "title": {
+            "en": "Re-read",
+            "th": "อ่านซ้ำ"
+          },
+          "minutes": 5,
+          "en": {
+            "teacherActions": [
+              "Children read \"Hop on Top!\" again in pairs, with a finger under the words. Partner A reads a page, partner B reads the next.",
+              "Sit with one table and listen to each child read two pages."
+            ],
+            "teacherLanguage": [
+              "\"Read the book again. Finger under the words.\"",
+              "\"Read page 4 to me. Good! He is on top!\""
+            ],
+            "studentActions": [
+              "Children read the book in pairs, with a finger under each word."
+            ],
+            "watchFor": [
+              "Note on the record sheet the children who cannot yet sound out \"pot\", \"top\", and \"hop\"."
+            ]
+          },
+          "easier": {
+            "en": "The child reads together with the partner.",
+            "th": "เด็กอ่านพร้อมกับคู่"
+          },
+          "harder": {
+            "en": "The child reads the book alone to the partner.",
+            "th": "เด็กอ่านหนังสือให้คู่ฟังด้วยตัวเอง"
+          },
+          "group": {
+            "en": "Pairs; the teacher listens to one table.",
+            "th": "ทำเป็นคู่ ครูฟัง 1 โต๊ะ"
+          },
+          "materials": [
+            "small books (each child's own): \"Hop on Top!\"",
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "เด็ก ๆ อ่าน \"Hop on Top!\" อีกครั้งเป็นคู่ โดยวางนิ้วใต้คำ คู่คนที่ 1 อ่าน 1 หน้า คู่คนที่ 2 อ่านหน้าถัดไป",
+              "นั่งกับ 1 โต๊ะ และฟังเด็กแต่ละคนอ่าน 2 หน้า"
+            ],
+            "teacherLanguage": [
+              "\"อ่านหนังสืออีกครั้ง วางนิ้วใต้คำ\"",
+              "\"อ่านหน้า 4 ให้ครูฟัง เก่งมาก! He is on top! (เขาอยู่ข้างบน!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่านหนังสือเป็นคู่ โดยวางนิ้วใต้แต่ละคำ"
+            ],
+            "watchFor": [
+              "จดในแบบบันทึกผล: เด็กที่ยังสะกดออกเสียง \"pot\", \"top\" และ \"hop\" ไม่ได้"
+            ]
+          }
+        },
+        {
+          "id": "D2",
+          "title": {
+            "en": "Tricky words",
+            "th": "คำที่ต้องจำ"
+          },
+          "minutes": 3,
+          "en": {
+            "teacherActions": [
+              "Show the cards a, and, can, I, in, on, the, get, is, this, saw, off, with, he, put, see, from, run, up, are, has, cannot, they, too, were, me, of, it, said, that, do, for, like fast.",
+              "Write \"like\" on the board, then erase one letter; children say the missing letter."
+            ],
+            "teacherLanguage": [
+              "\"Read it fast! Do. For. Like. It. Said. That. Me. Of. They. Too. Were. Are. Has. Cannot. From. Run. Up. He. Put. See. Saw. Off. With. This. Is. The. Get. I. In. On. Can. And. A.\"",
+              "\"Close your eyes. ... Open your eyes. What is missing?\""
+            ],
+            "studentActions": [
+              "Children read the cards fast.",
+              "Children say the missing letter name."
+            ],
+            "watchFor": [
+              "Read the tricky word card a as \"uh\", as in \"a cat\".",
+              "Children who mix up \"do\" and \"to\": put your finger on the letter d and say /d/."
+            ]
+          },
+          "easier": {
+            "en": "Show only the new cards: do, for, like.",
+            "th": "ชูเฉพาะบัตรใหม่: do, for, like"
+          },
+          "harder": {
+            "en": "Erase two letters of \"like\".",
+            "th": "ลบตัวอักษร 2 ตัวของ \"like\""
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "tricky word cards: a, and, can, I, in, on, the, get, is, this, saw, off, with, he, put, see, from, run, up, are, has, cannot, they, too, were, me, of, it, said, that, do, for, like",
+            "board"
+          ],
+          "th": {
+            "teacherActions": [
+              "ชูบัตร a, and, can, I, in, on, the, get, is, this, saw, off, with, he, put, see, from, run, up, are, has, cannot, they, too, were, me, of, it, said, that, do, for, like อย่างรวดเร็ว",
+              "เขียน \"like\" บนกระดาน แล้วลบตัวอักษร 1 ตัว เด็ก ๆ บอกตัวอักษรที่หายไป"
+            ],
+            "teacherLanguage": [
+              "\"อ่านเร็ว ๆ! Do, for, like, it, said, that, me, of, they, too, were, are, has, cannot, from, run, up, he, put, see, saw, off, with, this, is, the, get, I, in, on, can, and, a\"",
+              "\"หลับตา ... ลืมตา อะไรหายไป?\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่านบัตรอย่างรวดเร็ว",
+              "เด็ก ๆ บอกชื่อตัวอักษรที่หายไป"
+            ],
+            "watchFor": [
+              "อ่านบัตรคำที่ต้องจำ a ว่า \"uh\" (เออะ) แบบใน \"a cat\"",
+              "เด็กที่สับสนระหว่าง \"do\" กับ \"to\": วางนิ้วบนตัวอักษร d แล้วพูด /d/"
+            ]
+          },
+          "sightWords": {
+            "words": [
+              "do",
+              "for",
+              "like"
+            ],
+            "slide": {
+              "en": "Slide a finger under the word. Say: \"Read it the fast way.\"",
+              "th": "ลากนิ้วใต้คำ แล้วพูดว่า \"Read it the fast way.\" (อ่านแบบเร็ว)"
+            },
+            "check": {
+              "en": "Show one word. The class reads it in 3 seconds.",
+              "th": "ชูคำทีละคำ ให้ทั้งชั้นอ่านภายใน 3 วินาที"
+            },
+            "seconds": 3
+          },
+          "loopMinutes": 3
+        },
+        {
+          "id": "D3",
+          "title": {
+            "en": "Leveled reader",
+            "th": "หนังสืออ่านแบ่งระดับ"
+          },
+          "minutes": 6,
+          "en": {
+            "teacherActions": [
+              "Children take out their own small books.",
+              "Read it together once, then pairs read it page by page."
+            ],
+            "teacherLanguage": [
+              "\"Open your book. Read with me.\"",
+              "\"Now read it with your partner. Partner A reads, partner B reads.\""
+            ],
+            "studentActions": [
+              "Children read \"Look at Me!\" together, then in pairs.",
+              "Each child colors their own book."
+            ],
+            "watchFor": [
+              "Children who read an action word wrong: point to the child in the picture and ask: \"What can the child do?\""
+            ]
+          },
+          "easier": {
+            "en": "Pairs read only pages 1 to 4.",
+            "th": "คู่อ่านเฉพาะหน้า 1 ถึง 4"
+          },
+          "harder": {
+            "en": "The child reads the whole book to the partner.",
+            "th": "เด็กอ่านทั้งเล่มให้คู่ฟัง"
+          },
+          "group": {
+            "en": "Pairs.",
+            "th": "ทำเป็นคู่"
+          },
+          "materials": [
+            "small books (each child's own): \"Look at Me!\" (Sprout band)",
+            "crayons"
+          ],
+          "th": {
+            "teacherActions": [
+              "เด็ก ๆ หยิบหนังสือเล่มเล็กของตัวเองออกมา",
+              "อ่านพร้อมกัน 1 รอบ แล้วให้คู่อ่านทีละหน้า"
+            ],
+            "teacherLanguage": [
+              "\"เปิดหนังสือ อ่านพร้อมครู\"",
+              "\"ทีนี้อ่านกับคู่ คู่คนที่ 1 อ่าน คู่คนที่ 2 อ่าน\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่าน \"Look at Me!\" พร้อมกัน แล้วอ่านเป็นคู่",
+              "เด็ก ๆ ระบายสีหนังสือเล่มเล็กของตัวเอง"
+            ],
+            "watchFor": [
+              "เด็กที่อ่านคำบอกท่าผิด: ชี้ที่เด็กในภาพ แล้วถามว่า: \"What can the child do?\" (เด็กคนนี้ทำอะไรได้)"
+            ]
+          }
+        },
+        {
+          "id": "D4",
+          "title": {
+            "en": "Write it",
+            "th": "เขียน"
+          },
+          "minutes": 10,
+          "en": {
+            "teacherActions": [
+              "Part 1 (5 min): write \"I can ___.\" on the board. Show where the big letter I and the full stop go.",
+              "Children trace \"I can jump.\" in the book. Then they color the child who jumps, in the picture above it.",
+              "Stand-and-move break (at minute 5): all children stand up.",
+              "Do one action in your place with no word (walk, clap, kick). The class says \"I can ___.\" with the action word and does it. Do three rounds, then sit down.",
+              "Part 2 (5 min): in the second box, children draw themselves as they run, kick, or clap. They find the word under the box (run, kick, clap) and trace it."
+            ],
+            "teacherLanguage": [
+              "\"A big letter I at the start. A full stop at the end.\"",
+              "\"Trace the words: I can jump.\"",
+              "\"Color the child who jumps.\"",
+              "\"Stand up! Look at me! What can I do?\"",
+              "\"Now draw yourself: run, kick, or clap. Find the word and trace it.\""
+            ],
+            "studentActions": [
+              "Children trace the frame and color the picture.",
+              "Children stand, copy the action, and say the frame in the break.",
+              "Children draw themselves with an action, then find and trace the action word."
+            ],
+            "watchFor": [
+              "Children who trace the wrong action word: point to the picture and ask: \"What can you do?\"",
+              "Children who write a small letter i at the start: show the big letter I on the board."
+            ]
+          },
+          "easier": {
+            "en": "Draw with the child; the child traces the words.",
+            "th": "วาดภาพพร้อมกับเด็ก แล้วให้เด็กลากเส้นตามคำ"
+          },
+          "harder": {
+            "en": "The child traces the frame again on the second line with the word of the second picture: \"I can kick.\"",
+            "th": "เด็กลากเส้นตามกรอบประโยคอีกครั้งบนบรรทัดที่สอง โดยใช้คำของภาพที่สอง: \"I can kick.\" (หนูเตะได้)"
+          },
+          "group": {
+            "en": "Alone; at the end, the children make pairs, and the partner does the action of the page.",
+            "th": "ทำคนเดียว ตอนท้ายให้เด็กจับคู่ และคู่ทำท่าตามหน้านั้น"
+          },
+          "materials": [
+            "student book: writing page",
+            "crayons",
+            "board"
+          ],
+          "th": {
+            "teacherActions": [
+              "ส่วนที่ 1 (5 นาที): เขียน \"I can ___.\" บนกระดาน ชี้ให้ดูว่าตัวอักษร I ตัวพิมพ์ใหญ่และจุด (full stop) อยู่ที่ไหน",
+              "เด็ก ๆ ลากเส้นตาม \"I can jump.\" ในหนังสือ จากนั้นระบายสีภาพเด็กที่กำลังกระโดด ซึ่งอยู่เหนือประโยค",
+              "พักยืนขยับตัว (เมื่อครบ 5 นาที): เด็กทุกคนยืนขึ้น",
+              "ครูทำท่า 1 ท่าอยู่กับที่โดยไม่พูด (เดิน ตบมือ เตะ) ทั้งชั้นพูดว่า \"I can ___.\" พร้อมคำบอกท่านั้น และทำท่าตาม ทำ 3 รอบ แล้วนั่งลง",
+              "ส่วนที่ 2 (5 นาที): ในช่องที่สอง เด็ก ๆ วาดภาพตัวเองกำลังวิ่ง เตะ หรือตบมือ แล้วหาคำใต้ช่องที่ตรงกับภาพ (run, kick, clap) และลากเส้นตามคำนั้น"
+            ],
+            "teacherLanguage": [
+              "\"ตัวอักษร I ตัวพิมพ์ใหญ่ที่ต้นประโยค ใส่จุดที่ท้ายประโยค\"",
+              "\"ลากเส้นตามคำ: I can jump. (หนูกระโดดได้)\"",
+              "\"ระบายสีภาพเด็กที่กำลังกระโดด\"",
+              "\"Stand up! (ยืนขึ้น) Look at me! (ดูครู) ครูทำอะไรได้?\"",
+              "\"ทีนี้วาดภาพตัวเอง: วิ่ง เตะ หรือตบมือ หาคำนั้นแล้วลากเส้นตาม\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ลากเส้นตามกรอบประโยค และระบายสีภาพ",
+              "เด็ก ๆ ยืน ทำท่าตามครู และพูดกรอบประโยคในช่วงพัก",
+              "เด็ก ๆ วาดภาพตัวเองกำลังทำท่า แล้วหาคำบอกท่าและลากเส้นตาม"
+            ],
+            "watchFor": [
+              "เด็กที่ลากเส้นตามคำบอกท่าผิดคำ: ชี้ที่ภาพแล้วถามว่า: \"What can you do?\" (หนูทำอะไรได้)",
+              "เด็กที่เขียนตัวอักษร i ตัวพิมพ์เล็กที่ต้นประโยค: ชี้ให้ดูตัวอักษร I ตัวพิมพ์ใหญ่บนกระดาน"
+            ]
+          }
+        },
+        {
+          "id": "D5",
+          "title": {
+            "en": "Share",
+            "th": "นำเสนอ"
+          },
+          "minutes": 1,
+          "en": {
+            "teacherActions": [
+              "Ask four children to read their page to the class. The class does the action of each page."
+            ],
+            "teacherLanguage": [
+              "\"Read your page to us. Hold up your book.\""
+            ],
+            "studentActions": [
+              "Four children read \"I can ___.\" from their book, and the class does the action."
+            ],
+            "watchFor": [
+              "Children who read too quietly: stand next to them and read with them."
+            ]
+          },
+          "easier": {
+            "en": "The child reads with the teacher.",
+            "th": "เด็กอ่านพร้อมครู"
+          },
+          "harder": {
+            "en": "The child reads both lines and points to the pictures.",
+            "th": "เด็กอ่านทั้ง 2 บรรทัด และชี้ที่ภาพ"
+          },
+          "group": {
+            "en": "Whole class; the class does the action of each page.",
+            "th": "ทั้งชั้น: ทั้งชั้นทำท่าตามแต่ละหน้า"
+          },
+          "materials": [
+            "student book: writing page"
+          ],
+          "th": {
+            "teacherActions": [
+              "ให้เด็ก 4 คนอ่านหน้าของตัวเองให้ทั้งชั้นฟัง ทั้งชั้นทำท่าตามแต่ละหน้า"
+            ],
+            "teacherLanguage": [
+              "\"อ่านหน้าของหนูให้เราฟัง ชูหนังสือขึ้น\""
+            ],
+            "studentActions": [
+              "เด็ก 4 คนอ่าน \"I can ___.\" จากหนังสือของตัวเอง และทั้งชั้นทำท่าตาม"
+            ],
+            "watchFor": [
+              "เด็กที่อ่านเบาเกินไป: ยืนข้างเด็กและอ่านพร้อมเด็ก"
+            ]
+          },
+          "moved": "next-opening"
+        },
+        {
+          "id": "D6",
+          "title": {
+            "en": "Sing it: song show",
+            "th": "ร้องเพลง: การแสดงร้องเพลง"
+          },
+          "minutes": 0,
+          "en": {
+            "teacherActions": [
+              "In the day 5 opening, the song of the week (item 3) is the song show. The class sings with all the gestures; one table leads.",
+              "If the school allows it, film the song on the class tablet."
+            ],
+            "teacherLanguage": [
+              "\"Table 4, you are the leaders today. Show us the gestures!\"",
+              "\"Show time! Sing it with all the gestures!\""
+            ],
+            "studentActions": [
+              "The leaders do the gestures in front; the class sings and copies."
+            ],
+            "watchFor": [
+              "Leaders who forget a gesture: point to the screen.",
+              "Children who are shy on the film: they can stand in the back row."
+            ]
+          },
+          "easier": {
+            "en": "Sing only the chorus with the gestures.",
+            "th": "ร้องเฉพาะท่อนฮุก (chorus) พร้อมท่าประกอบเพลง"
+          },
+          "harder": {
+            "en": "The leaders sing the verse alone.",
+            "th": "ผู้นำร้องท่อนเวิร์ส (verse) เอง"
+          },
+          "group": {
+            "en": "One table leads each week.",
+            "th": "โต๊ะหนึ่งเป็นผู้นำในแต่ละสัปดาห์"
+          },
+          "materials": [
+            "karaoke videos: \"I Can Run and Jump!\"",
+            "class tablet"
+          ],
+          "th": {
+            "teacherActions": [
+              "ในช่วงเปิดคาบของวันที่ 5 เพลงประจำสัปดาห์ (ข้อ 3 ของกิจวัตรเปิดคาบ) เป็นการแสดงร้องเพลง ทั้งชั้นร้องพร้อมทำท่าประกอบเพลงทุกท่า โต๊ะหนึ่งเป็นผู้นำ",
+              "ถ้าโรงเรียนอนุญาต ให้ถ่ายวิดีโอการร้องเพลงด้วยแท็บเล็ตของห้อง"
+            ],
+            "teacherLanguage": [
+              "\"โต๊ะ 4 วันนี้เป็นผู้นำ ทำท่าประกอบเพลงให้เพื่อน ๆ ดู!\"",
+              "\"ถึงเวลาแสดงแล้ว! ร้องพร้อมทำท่าประกอบเพลงทุกท่า!\""
+            ],
+            "studentActions": [
+              "ผู้นำทำท่าประกอบเพลงอยู่ด้านหน้า ทั้งชั้นร้องและทำท่าตาม"
+            ],
+            "watchFor": [
+              "ผู้นำที่ลืมท่า: ชี้ที่จอ",
+              "เด็กที่อายกล้อง: ให้ยืนแถวหลังได้"
+            ]
+          },
+          "moved": "next-opening"
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "e",
+            "week": 11,
+            "audio": "phonemes/daniel/27-e-short.mp3"
+          },
+          {
+            "kind": "sound",
+            "text": "d",
+            "week": 9,
+            "audio": "phonemes/daniel/06-d.mp3"
+          },
+          {
+            "kind": "tricky",
+            "text": "that",
+            "week": 12
+          },
+          {
+            "kind": "tricky",
+            "text": "of",
+            "week": 11
+          },
+          {
+            "kind": "frame",
+            "text": "Open your book.",
+            "week": 12
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    },
+    {
+      "share": {
+        "shots": [
+          {
+            "step": "D6",
+            "media": "video"
+          }
+        ],
+        "caption": {
+          "en": "The class sings I Can Run and Jump! at the song show, and your child does the actions.",
+          "th": "ชั้นเรียนร้องเพลง I Can Run and Jump! ในโชว์เพลง และลูกทำท่าประกอบค่ะ"
+        }
+      },
+      "id": "E",
+      "day": 5,
+      "title": {
+        "en": "Play and Check",
+        "th": "เล่นและตรวจสอบ"
+      },
+      "prep": [
+        {
+          "en": "Put the new cards and books of week 13 in the four centers. Make the word cards pot, hot, dot, top, hop, mop and the tricky word cards do, for, like for the game.",
+          "th": "นำบัตรและหนังสือชุดใหม่ของสัปดาห์ที่ 13 ไปวางที่มุมกิจกรรมทั้ง 4 มุม และทำบัตรคำ pot, hot, dot, top, hop, mop และบัตรคำที่ต้องจำ do, for, like สำหรับเกม"
+        }
+      ],
+      "steps": [
+        {
+          "id": "E1",
+          "title": {
+            "en": "Centers set-up",
+            "th": "จัดมุมกิจกรรม"
+          },
+          "minutes": 2,
+          "en": {
+            "teacherActions": [
+              "Show the four centers and the group signs. Send each group to its first center.",
+              "Groups 1 and 2 start at the picture sort and the book corner; groups 3 and 4 at the karaoke corner and the letter cards.",
+              "Hold up each picture card and say the word with the class: pot, dot. Then hold up top and mop: they end with -op."
+            ],
+            "teacherLanguage": [
+              "\"Group 1, go to the picture sort. Group 2, the book corner.\"",
+              "\"Group 3, the karaoke corner. Group 4, the letter cards.\""
+            ],
+            "studentActions": [
+              "Children go to their center and sit down."
+            ],
+            "watchFor": [
+              "Groups that do not know where to go: point to the group sign at each center."
+            ]
+          },
+          "easier": {
+            "en": "Put a picture of each group on its center.",
+            "th": "ติดภาพของแต่ละกลุ่มไว้ที่มุมกิจกรรมของกลุ่มนั้น"
+          },
+          "harder": {
+            "en": "A group leader shows the center card to the group and does the first turn.",
+            "th": "หัวหน้ากลุ่มให้กลุ่มดูบัตรมุมกิจกรรม และเล่นเป็นคนแรก"
+          },
+          "group": {
+            "en": "Four groups.",
+            "th": "4 กลุ่ม"
+          },
+          "materials": [
+            "center cards",
+            "group signs",
+            "picture cards: pot, dot, top, mop"
+          ],
+          "th": {
+            "teacherActions": [
+              "แนะนำมุมกิจกรรม 4 มุมและป้ายกลุ่ม ส่งแต่ละกลุ่มไปที่มุมกิจกรรมแรกของกลุ่ม",
+              "กลุ่ม 1 และ 2 เริ่มที่มุมแยกภาพและมุมหนังสือ กลุ่ม 3 และ 4 เริ่มที่มุมคาราโอเกะและมุมบัตรตัวอักษร",
+              "ชูบัตรภาพแต่ละใบ และพูดคำพร้อมทั้งชั้น: pot, dot จากนั้นชูบัตรภาพ top และ mop: คำเหล่านี้ลงท้ายด้วย -op"
+            ],
+            "teacherLanguage": [
+              "\"กลุ่ม 1 ไปมุมแยกภาพ กลุ่ม 2 ไปที่มุมหนังสือ\"",
+              "\"กลุ่ม 3 ไปที่มุมคาราโอเกะ กลุ่ม 4 ไปมุมบัตรตัวอักษร\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ไปที่มุมกิจกรรมของตัวเองและนั่งลง"
+            ],
+            "watchFor": [
+              "กลุ่มที่ไม่รู้ว่าต้องไปที่ไหน: ชี้ที่ป้ายกลุ่มของแต่ละมุมกิจกรรม"
+            ]
+          }
+        },
+        {
+          "id": "E2",
+          "title": {
+            "en": "Centers, rotation 1",
+            "th": "มุมกิจกรรม รอบที่ 1"
+          },
+          "minutes": 7,
+          "en": {
+            "teacherActions": [
+              "Groups work at their center. Picture sort: sort the picture cards into \"-ot\", \"-op\", and \"other\". Letter cards: build the words \"pot\" and \"top\", and read them. Book corner: read the ten books of weeks 9 to 13 and the books of unit 1. Karaoke corner: sing with the karaoke videos on the tablet, with the sound low.",
+              "Sit at the reading-record table with the first two children on the record sheet list. Each child reads \"Hop on Top!\"; mark the record sheet."
+            ],
+            "teacherLanguage": [
+              "\"Read the book to me. Finger under the words.\"",
+              "\"Good! Sound it out: /h/ - /o/ - /p/. Hop!\""
+            ],
+            "studentActions": [
+              "Children work at the center.",
+              "Two children read to the teacher."
+            ],
+            "watchFor": [
+              "Note the children who guess the words from the picture and do not look at the letters."
+            ]
+          },
+          "easier": {
+            "en": "At the reading-record table, the child reads with the teacher.",
+            "th": "ที่โต๊ะบันทึกการอ่าน เด็กอ่านพร้อมครู"
+          },
+          "harder": {
+            "en": "At the reading-record table, the child reads the whole book alone.",
+            "th": "ที่โต๊ะบันทึกการอ่าน เด็กอ่านทั้งเล่มด้วยตัวเอง"
+          },
+          "group": {
+            "en": "Four groups; the teacher with two children.",
+            "th": "4 กลุ่ม ครูอยู่กับเด็ก 2 คน"
+          },
+          "materials": [
+            "sorting mat: -ot / -op / other",
+            "picture cards: pot, dot, top, mop",
+            "picture cards: sun, cup, bed",
+            "workmats (class set)",
+            "letter cards (class set): h, e, d, o, t, s, m, p, a, n",
+            "small books (each child's own): \"Yum!\", \"Dad and the Mop\", \"Dress Up!\", \"The Tan Man\", \"Where Is Pip?\", \"The Den\", \"Open Your Book!\", \"The Hen and the Hat\", \"Look at Me!\", \"Hop on Top!\"",
+            "small books of unit 1 (book corner)",
+            "class tablet",
+            "karaoke videos: \"Yum, Yum, Yum!\", \"Put On Your Hat!\", \"Where Is the Ball?\", \"Open Your Book and Read!\", \"I Can Run and Jump!\", and the seven songs of unit 1",
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "แต่ละกลุ่มทำกิจกรรมที่มุมของตัวเอง มุมแยกภาพ: แยกบัตรภาพเป็นกอง \"-ot\" กอง \"-op\" และกองอื่น ๆ มุมบัตรตัวอักษร: ต่อคำ \"pot\" และ \"top\" แล้วอ่าน มุมหนังสือ: อ่านหนังสือ 10 เล่มของสัปดาห์ที่ 9 ถึง 13 และหนังสือของหน่วยที่ 1 มุมคาราโอเกะ: ร้องเพลงตามวิดีโอคาราโอเกะบนแท็บเล็ต โดยเปิดเสียงเบา",
+              "นั่งที่โต๊ะบันทึกการอ่านกับเด็ก 2 คนแรกในรายชื่อของแบบบันทึกผล เด็กแต่ละคนอ่าน \"Hop on Top!\" แล้วบันทึกในแบบบันทึกผล"
+            ],
+            "teacherLanguage": [
+              "\"อ่านหนังสือให้ครูฟัง วางนิ้วใต้คำ\"",
+              "\"เก่งมาก! สะกดออกเสียง: /h/ - /o/ - /p/ Hop!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ทำกิจกรรมที่มุมกิจกรรม",
+              "เด็ก 2 คนอ่านให้ครูฟัง"
+            ],
+            "watchFor": [
+              "จดชื่อเด็กที่เดาคำจากภาพ โดยไม่ดูตัวอักษร"
+            ]
+          }
+        },
+        {
+          "id": "E3",
+          "title": {
+            "en": "Centers, rotation 2",
+            "th": "มุมกิจกรรม รอบที่ 2"
+          },
+          "minutes": 7,
+          "en": {
+            "teacherActions": [
+              "Groups change: 1 and 2 go to the letter cards and the karaoke corner; 3 and 4 go to the book corner and the picture sort.",
+              "Listen to two more children at the reading-record table."
+            ],
+            "teacherLanguage": [
+              "\"Change! Group 1, the letter cards. Group 2, the karaoke corner. Group 3, the book corner. Group 4, the picture sort.\"",
+              "\"Read the book to me. Finger under the words.\""
+            ],
+            "studentActions": [
+              "Children change centers and work.",
+              "Two children read to the teacher."
+            ],
+            "watchFor": [
+              "Groups that change slowly: count down from five."
+            ]
+          },
+          "easier": {
+            "en": "Keep the same center for a group that needs more time.",
+            "th": "ให้กลุ่มที่ต้องการเวลามากขึ้นอยู่ที่มุมเดิม"
+          },
+          "harder": {
+            "en": "Groups that finish early read the word wall words to each other.",
+            "th": "กลุ่มที่ทำเสร็จเร็วอ่านคำบนผนังคำศัพท์ให้กันและกันฟัง"
+          },
+          "group": {
+            "en": "Four groups; the teacher with two children.",
+            "th": "4 กลุ่ม ครูอยู่กับเด็ก 2 คน"
+          },
+          "materials": [
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "กลุ่มสลับมุม: กลุ่ม 1 และ 2 ไปที่มุมบัตรตัวอักษรและมุมคาราโอเกะ กลุ่ม 3 และ 4 ไปที่มุมหนังสือและมุมแยกภาพ",
+              "ฟังเด็กอีก 2 คนอ่านที่โต๊ะบันทึกการอ่าน"
+            ],
+            "teacherLanguage": [
+              "\"เปลี่ยนมุม! กลุ่ม 1 ไปมุมบัตรตัวอักษร กลุ่ม 2 ไปที่มุมคาราโอเกะ กลุ่ม 3 ไปที่มุมหนังสือ กลุ่ม 4 ไปมุมแยกภาพ\"",
+              "\"อ่านหนังสือให้ครูฟัง วางนิ้วใต้คำ\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ เปลี่ยนมุมกิจกรรมและทำกิจกรรม",
+              "เด็ก 2 คนอ่านให้ครูฟัง"
+            ],
+            "watchFor": [
+              "กลุ่มที่เปลี่ยนมุมช้า: นับถอยหลังจาก 5"
+            ]
+          }
+        },
+        {
+          "id": "E4",
+          "title": {
+            "en": "Game",
+            "th": "เกม"
+          },
+          "minutes": 5,
+          "en": {
+            "teacherActions": [
+              "Play \"Swat the word\": put the word cards pot, hot, dot, top, hop, mop and the tricky word cards do, for, like on the board.",
+              "Say a word. Two children run to the board. The first child to touch the card reads it."
+            ],
+            "teacherLanguage": [
+              "\"Ready? Run!\"",
+              "\"Touch the word. Read it: like!\"",
+              "\"Next two. Ready?\""
+            ],
+            "studentActions": [
+              "Two children at a time touch the card and read the word.",
+              "The class reads the word with them."
+            ],
+            "watchFor": [
+              "Fast children who always win: ask them to touch with the left hand, or hop to the board.",
+              "Children who touch \"hop\" for \"hot\": read both words slowly, sound by sound."
+            ]
+          },
+          "easier": {
+            "en": "Put only four cards on the board: pot, top, do, like.",
+            "th": "ติดบัตรเพียง 4 ใบบนกระดาน: pot, top, do, like"
+          },
+          "harder": {
+            "en": "Say only the end, -op; the child finds a word of the -op family.",
+            "th": "พูดเฉพาะท้ายคำ คือ -op เด็กหาคำในตระกูล -op"
+          },
+          "group": {
+            "en": "Two teams; one child from each team at a time.",
+            "th": "2 ทีม ทีมละ 1 คนในแต่ละครั้ง"
+          },
+          "materials": [
+            "word cards: pot, hot, dot, top, hop, mop",
+            "tricky word cards: do, for, like"
+          ],
+          "th": {
+            "teacherActions": [
+              "เล่นเกม \"Swat the word\": ติดบัตรคำ pot, hot, dot, top, hop, mop และบัตรคำที่ต้องจำ do, for, like บนกระดาน",
+              "พูดคำ 1 คำ เด็ก 2 คนวิ่งไปที่กระดาน เด็กคนแรกที่แตะบัตรนั้นอ่านคำ"
+            ],
+            "teacherLanguage": [
+              "\"พร้อมไหม? run!\"",
+              "\"แตะคำนั้น อ่าน: like!\"",
+              "\"2 คนต่อไป พร้อมไหม?\""
+            ],
+            "studentActions": [
+              "เด็กครั้งละ 2 คนแตะบัตรและอ่านคำ",
+              "ทั้งชั้นอ่านคำนั้นพร้อมกับเด็ก 2 คนนั้น"
+            ],
+            "watchFor": [
+              "เด็กที่เร็วและชนะทุกครั้ง: ให้แตะด้วยมือซ้าย หรือกระโดดขาเดียวไปที่กระดาน",
+              "เด็กที่แตะ \"hop\" แทน \"hot\": อ่านทั้ง 2 คำช้า ๆ ทีละเสียง"
+            ]
+          }
+        },
+        {
+          "id": "E5",
+          "title": {
+            "en": "Check",
+            "th": "ตรวจสอบ"
+          },
+          "minutes": 3,
+          "en": {
+            "teacherActions": [
+              "Children do the check page: in rows 1 and 2, circle the picture that ends with -ot; in row 3, circle the picture that ends with -op; in rows 4 and 5, circle the word that you say. Then they write the letter o and the word \"not\".",
+              "Collect the books and mark the check.",
+              "While the class does the written rows, the teacher calls one child at a time for row 8 and row 9 and ticks the box when the child is right."
+            ],
+            "teacherLanguage": [
+              "\"Row 1: pot, sun, bed. Which one ends with -ot? Circle it.\"",
+              "\"Row 2: cup, dot, fish. Which one ends with -ot? Circle it.\"",
+              "\"Row 3: hat, pen, mop. Which one ends with -op? Circle it.\"",
+              "\"Row 4: pot, pop, top. Find the word top. Circle it.\"",
+              "\"Row 5: do, for, like. Find the word like. Circle it.\"",
+              "\"Now write the letter o for /o/. Then write the word not.\"",
+              "\"Row 8: Read this word: do.\"",
+              "\"Row 9: /h/ /o/ /p/. What is the word?\""
+            ],
+            "studentActions": [
+              "Children circle one picture in each of rows 1 to 3 and one word in each of rows 4 and 5, write the letter o, and write \"not\"."
+            ],
+            "watchFor": [
+              "Children who circle every picture, or a wrong picture in two rows: mark the word families as weak on the record sheet; they go back on the review strip.",
+              "Children who circle a wrong word in row 4 or row 5: mark that word as weak; it goes back on the review strip."
+            ]
+          },
+          "easier": {
+            "en": "Sit next to the child and point to each picture while you say it.",
+            "th": "นั่งข้างเด็ก และชี้แต่ละภาพขณะพูดคำ"
+          },
+          "harder": {
+            "en": "The child writes \"top\" too.",
+            "th": "เด็กเขียน \"top\" ด้วย"
+          },
+          "group": {
+            "en": "Alone.",
+            "th": "ทำคนเดียว"
+          },
+          "materials": [
+            "student book: check page",
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "เด็ก ๆ ทำหน้าตรวจสอบ: แถว 1 และ 2 วงกลมภาพที่ลงท้ายด้วย -ot แถว 3 วงกลมภาพที่ลงท้ายด้วย -op แถว 4 และ 5 วงกลมคำที่ครูพูด จากนั้นเขียนตัวอักษร o และคำ \"not\"",
+              "เก็บหนังสือ แล้วตรวจหน้าตรวจสอบ",
+              "ขณะที่ชั้นเรียนทำแถวที่ต้องเขียน ครูเรียกเด็กมาทีละคนเพื่อทำแถว 8 และแถว 9 แล้วขีดถูกเมื่อเด็กทำถูก"
+            ],
+            "teacherLanguage": [
+              "\"แถว 1: pot, sun, bed คำไหนลงท้ายด้วย -ot? วงกลมไว้\"",
+              "\"แถว 2: cup, dot, fish คำไหนลงท้ายด้วย -ot? วงกลมไว้\"",
+              "\"แถว 3: hat, pen, mop คำไหนลงท้ายด้วย -op? วงกลมไว้\"",
+              "\"แถว 4: pot, pop, top หาคำว่า top วงกลมไว้\"",
+              "\"แถว 5: do, for, like หาคำว่า like วงกลมไว้\"",
+              "\"ทีนี้เขียนตัวอักษร o สำหรับเสียง /o/ แล้วเขียนคำ not\"",
+              "\"แถว 8: อ่านคำนี้: do\"",
+              "\"แถว 9: /h/ /o/ /p/. คำนี้คือคำอะไร?\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ วงกลมภาพแถวละ 1 ภาพในแถว 1 ถึง 3 และวงกลมคำแถวละ 1 คำในแถว 4 และ 5 แล้วเขียนตัวอักษร o และเขียน \"not\""
+            ],
+            "watchFor": [
+              "เด็กที่วงกลมทุกภาพ หรือวงกลมภาพผิดใน 2 แถว: บันทึกในแบบบันทึกผลว่าตระกูลคำยังไม่แม่น แล้วตระกูลคำนี้จะกลับไปอยู่บนแถบทบทวน",
+              "เด็กที่วงกลมคำผิดในแถว 4 หรือแถว 5: บันทึกว่าคำนั้นยังไม่แม่น แล้วคำนั้นจะกลับไปอยู่บนแถบทบทวน"
+            ]
+          }
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "h",
+            "week": 12,
+            "audio": "phonemes/daniel/10-h.mp3"
+          },
+          {
+            "kind": "sound",
+            "text": "d",
+            "week": 9,
+            "audio": "phonemes/daniel/06-d.mp3"
+          },
+          {
+            "kind": "tricky",
+            "text": "are",
+            "week": 9
+          },
+          {
+            "kind": "tricky",
+            "text": "has",
+            "week": 9
+          },
+          {
+            "kind": "frame",
+            "text": "Open your book.",
+            "week": 12
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    }
+  ],
+  "review": [
+    {
+      "day": 1,
+      "cards": [
+        {
+          "kind": "sound",
+          "text": "h",
+          "week": 12,
+          "audio": "phonemes/daniel/10-h.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "it",
+          "week": 12
+        },
+        {
+          "kind": "tricky",
+          "text": "said",
+          "week": 12
+        },
+        {
+          "kind": "tricky",
+          "text": "that",
+          "week": 12
+        },
+        {
+          "kind": "sound",
+          "text": "e",
+          "week": 11,
+          "audio": "phonemes/daniel/27-e-short.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "me",
+          "week": 11
+        },
+        {
+          "kind": "tricky",
+          "text": "of",
+          "week": 11
+        },
+        {
+          "kind": "sound",
+          "text": "d",
+          "week": 9,
+          "audio": "phonemes/daniel/06-d.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "are",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "has",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "cannot",
+          "week": 9
+        },
+        {
+          "kind": "frame",
+          "text": "Open your book.",
+          "week": 12
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "cards": [
+        {
+          "kind": "word",
+          "text": "pot",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "do",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "for",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "like",
+          "week": 13
+        },
+        {
+          "kind": "sound",
+          "text": "h",
+          "week": 12,
+          "audio": "phonemes/daniel/10-h.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "it",
+          "week": 12
+        },
+        {
+          "kind": "tricky",
+          "text": "said",
+          "week": 12
+        },
+        {
+          "kind": "tricky",
+          "text": "that",
+          "week": 12
+        },
+        {
+          "kind": "sound",
+          "text": "e",
+          "week": 11,
+          "audio": "phonemes/daniel/27-e-short.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "me",
+          "week": 11
+        },
+        {
+          "kind": "tricky",
+          "text": "of",
+          "week": 11
+        },
+        {
+          "kind": "sound",
+          "text": "d",
+          "week": 9,
+          "audio": "phonemes/daniel/06-d.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "are",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "has",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "cannot",
+          "week": 9
+        },
+        {
+          "kind": "frame",
+          "text": "Open your book.",
+          "week": 12
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "cards": [
+        {
+          "kind": "word",
+          "text": "pot",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "do",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "for",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "like",
+          "week": 13
+        },
+        {
+          "kind": "frame",
+          "text": "I can ___.",
+          "week": 13
+        },
+        {
+          "kind": "sound",
+          "text": "h",
+          "week": 12,
+          "audio": "phonemes/daniel/10-h.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "it",
+          "week": 12
+        },
+        {
+          "kind": "tricky",
+          "text": "said",
+          "week": 12
+        },
+        {
+          "kind": "tricky",
+          "text": "that",
+          "week": 12
+        },
+        {
+          "kind": "sound",
+          "text": "e",
+          "week": 11,
+          "audio": "phonemes/daniel/27-e-short.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "me",
+          "week": 11
+        },
+        {
+          "kind": "tricky",
+          "text": "of",
+          "week": 11
+        },
+        {
+          "kind": "sound",
+          "text": "d",
+          "week": 9,
+          "audio": "phonemes/daniel/06-d.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "are",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "has",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "cannot",
+          "week": 9
+        },
+        {
+          "kind": "frame",
+          "text": "Open your book.",
+          "week": 12
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "cards": [
+        {
+          "kind": "sound",
+          "text": "h",
+          "week": 12,
+          "audio": "phonemes/daniel/10-h.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "it",
+          "week": 12
+        },
+        {
+          "kind": "tricky",
+          "text": "said",
+          "week": 12
+        },
+        {
+          "kind": "tricky",
+          "text": "that",
+          "week": 12
+        },
+        {
+          "kind": "sound",
+          "text": "e",
+          "week": 11,
+          "audio": "phonemes/daniel/27-e-short.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "me",
+          "week": 11
+        },
+        {
+          "kind": "tricky",
+          "text": "of",
+          "week": 11
+        },
+        {
+          "kind": "sound",
+          "text": "d",
+          "week": 9,
+          "audio": "phonemes/daniel/06-d.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "are",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "has",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "cannot",
+          "week": 9
+        },
+        {
+          "kind": "frame",
+          "text": "Open your book.",
+          "week": 12
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "cards": [
+        {
+          "kind": "sound",
+          "text": "h",
+          "week": 12,
+          "audio": "phonemes/daniel/10-h.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "it",
+          "week": 12
+        },
+        {
+          "kind": "tricky",
+          "text": "said",
+          "week": 12
+        },
+        {
+          "kind": "tricky",
+          "text": "that",
+          "week": 12
+        },
+        {
+          "kind": "sound",
+          "text": "e",
+          "week": 11,
+          "audio": "phonemes/daniel/27-e-short.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "me",
+          "week": 11
+        },
+        {
+          "kind": "tricky",
+          "text": "of",
+          "week": 11
+        },
+        {
+          "kind": "sound",
+          "text": "d",
+          "week": 9,
+          "audio": "phonemes/daniel/06-d.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "are",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "has",
+          "week": 9
+        },
+        {
+          "kind": "tricky",
+          "text": "cannot",
+          "week": 9
+        },
+        {
+          "kind": "frame",
+          "text": "Open your book.",
+          "week": 12
+        }
+      ]
+    }
+  ],
+  "check": {
+    "items": [
+      {
+        "kind": "circle-picture",
+        "sound": "-ot",
+        "position": "last",
+        "pictures": [
+          "pot",
+          "sun",
+          "bed"
+        ],
+        "answer": "pot"
+      },
+      {
+        "kind": "circle-picture",
+        "sound": "-ot",
+        "position": "last",
+        "pictures": [
+          "cup",
+          "dot",
+          "fish"
+        ],
+        "answer": "dot"
+      },
+      {
+        "kind": "circle-picture",
+        "sound": "-op",
+        "position": "last",
+        "pictures": [
+          "hat",
+          "pen",
+          "mop"
+        ],
+        "answer": "mop"
+      },
+      {
+        "kind": "circle-word",
+        "words": [
+          "pot",
+          "pop",
+          "top"
+        ],
+        "answer": "top"
+      },
+      {
+        "kind": "circle-word",
+        "words": [
+          "do",
+          "for",
+          "like"
+        ],
+        "answer": "like"
+      },
+      {
+        "kind": "write-letter",
+        "letter": "o",
+        "sound": "/o/"
+      },
+      {
+        "kind": "write-word",
+        "word": "not"
+      }
+    ]
+  },
+  "home": {
+    "words": [
+      "pot",
+      "top",
+      "mop"
+    ],
+    "line": {
+      "en": "This week, your child learns two word families: words that end with \"ot\", as in \"pot\" and \"hot\", and words that end with \"op\", as in \"top\" and \"hop\". Your child also learns to say \"I can ___.\" in English, for example \"I can jump.\"",
+      "th": "สัปดาห์นี้ บุตรหลานเรียนตระกูลคำ 2 ตระกูล: คำที่ลงท้ายด้วย \"ot\" เช่น \"pot\" (หม้อ) และ \"hot\" (ร้อน) และคำที่ลงท้ายด้วย \"op\" เช่น \"top\" (ข้างบน) และ \"hop\" (กระโดด) และบุตรหลานยังได้ฝึกพูดเป็นภาษาอังกฤษว่า \"I can ___.\" (หนู ___ ได้) เช่น \"I can jump.\" (หนูกระโดดได้)"
+    },
+    "activity": {
+      "en": "Play an action game: say in English \"I can run!\", \"I can jump!\", or \"I can clap!\" and do the action. Your child does it and says the line, too. Then play a word family game: say \"pot, hot ...\" and your child says one more word that ends the same way, for example \"dot\".",
+      "th": "เล่นเกมท่าทาง: ผู้ปกครองพูดเป็นภาษาอังกฤษว่า \"I can run!\" (หนูวิ่งได้!) \"I can jump!\" (หนูกระโดดได้!) หรือ \"I can clap!\" (หนูตบมือได้!) แล้วทำท่านั้น ให้บุตรหลานทำท่าตามและพูดประโยคนั้นด้วย จากนั้นเล่นเกมตระกูลคำ: ผู้ปกครองพูด \"pot, hot ...\" แล้วให้บุตรหลานบอกอีก 1 คำที่ลงท้ายเหมือนกัน เช่น \"dot\""
+    },
+    "songUrl": "/th/st/2/13?part=song",
+    "readAlongUrl": "/th/st/2/13?part=book"
+  },
+  "tags": {
+    "graphVersion": "phonics-v1",
+    "taught": [
+      "english.phonics.pattern.rime-ot",
+      "english.phonics.pattern.rime-op",
+      "english.phonics.pa.onset-rime.word-family",
+      "english.phonics.tricky.do",
+      "english.phonics.tricky.for",
+      "english.phonics.tricky.like"
+    ],
+    "reviewed": [
+      "english.phonics.gpc.o.short-o",
+      "english.phonics.gpc.t.t",
+      "english.phonics.gpc.p.p",
+      "english.phonics.gpc.h.h",
+      "english.phonics.gpc.e.short-e",
+      "english.phonics.gpc.d.d",
+      "english.phonics.gpc.s.s",
+      "english.phonics.gpc.m.m",
+      "english.phonics.gpc.a.short-a",
+      "english.phonics.gpc.n.n",
+      "english.phonics.pattern.rime-an",
+      "english.phonics.pattern.rime-ad",
+      "english.phonics.tricky.it",
+      "english.phonics.tricky.said",
+      "english.phonics.tricky.that",
+      "english.phonics.tricky.me",
+      "english.phonics.tricky.of",
+      "english.phonics.tricky.are",
+      "english.phonics.tricky.has",
+      "english.phonics.tricky.cannot",
+      "english.phonics.tricky.a",
+      "english.phonics.tricky.is",
+      "english.phonics.tricky.i",
+      "english.phonics.tricky.can",
+      "english.phonics.pattern.cvc-short-o",
+      "english.phonics.pattern.cvc-short-a",
+      "english.phonics.pattern.cvc-short-e",
+      "english.phonics.pa.initial-sound.identify",
+      "english.phonics.pa.final-sound.identify",
+      "english.phonics.pa.phoneme.blend-2-3"
+    ]
+  },
+  "print": {
+    "checkRows": {
+      "trickyWord": "do",
+      "blendWord": "hop"
+    },
+    "letterBox": {
+      "letter": "o",
+      "formationWords": "Start at the dot. Round to the left, all the way round, and back to the dot.",
+      "startPoint": "dot"
+    },
+    "practice": [
+      {
+        "text": "o o o",
+        "pictureWord": "mop"
+      },
+      {
+        "text": "Pot. Not. Dot. Top. Hop. Pop. A pot for Pip! He is on top!",
+        "pictureWord": "pot"
+      }
+    ],
+    "dictation": {
+      "letters": [
+        "o",
+        "o"
+      ],
+      "words": [
+        "pot"
+      ],
+      "traceSentence": "He is on top."
+    },
+    "writing": {
+      "traceText": "I can jump.",
+      "line": "word",
+      "pictureBox": true,
+      "promptPicture": "jump",
+      "promptAction": "color",
+      "choiceWords": [
+        "run",
+        "kick",
+        "clap"
+      ]
+    }
+  }
+}
