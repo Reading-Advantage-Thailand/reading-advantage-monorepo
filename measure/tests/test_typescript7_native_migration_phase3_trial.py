@@ -90,6 +90,7 @@ from __future__ import annotations
 
 import json
 import os
+import posixpath
 import re
 import subprocess
 import unittest
@@ -9441,19 +9442,341 @@ G4_CANDIDATES = (
     "none-yet",
 )
 G4_AST_ONLY_CANDIDATES = ("oxc-parser", "@babel/parser", "acorn")
-G4_TYPECHECKER_MEMBERS = (
-    "createProgram",
-    "getTypeChecker",
-    "getTypeAtLocation",
-    "getSymbolAtLocation",
-    "getResolvedSignature",
-)
 G4_OWNER_MARKS = ("TR7", "Phase 5")
 G4_OPTION_RE = re.compile(r"(?m)^\s*[-*]\s*\*\*([A-D])[\.\)]")
 G4_DEFAULT_RE = re.compile(r"(?m)^.*Default\s*:\s*(?:option\s+)?A\b", re.IGNORECASE)
 G4_WRONG_DEFAULT_RE = re.compile(r"Default\s*:\s*(?:option\s+)?[B-D]\b", re.IGNORECASE)
 G4_ROWS_FENCE_RE = re.compile(r"```pm-decision-rows\s*\n(.*?)```", re.DOTALL)
 G4_REJECT_MARKS = ("reject", "contradict", "does not", "not chosen", "declin", "daniel rejects")
+G4_HOST_MEMBERS = (
+    "createProgram",
+    "getTypeChecker",
+    "getTypeAtLocation",
+    "getSymbolAtLocation",
+    "getResolvedSignature",
+    "createCompilerHost",
+    "getPreEmitDiagnostics",
+    "resolveModuleName",
+    "readConfigFile",
+    "parseJsonConfigFileContent",
+    "parseConfigFileTextToJson",
+    "transpileModule",
+    "transpileDeclaration",
+)
+G4_DOTTED_CALL_RE = re.compile(r"\.([A-Za-z_$][\w$]*)\s*\(")
+G4_TS_IMPORT_LINE_RE = G2_TYPESCRIPT_IMPORT_RE
+G4_UNSTABLE_PREFIX = "./unstable/"
+G4_TS_VERSION_WANT = "5.9."
+G4_TRIAL_TS_VERSION_WANT = "7.0.2"
+_G4_TEXT_CACHE: dict[tuple[str, str], str | None] = {}
+_G4_VOCAB_CACHE: set[str] | None = None
+_G4_UNSTABLE_CACHE: set[str] | None = None
+
+
+def _g4_base_text_cached(base_sha: str, path: str) -> str | None:
+    """Read a tracked file at base with a per-run cache.
+
+    Args:
+        base_sha: The base commit.
+        path: The repository-relative path.
+
+    Returns:
+        The file text, or None when the base has no such file.
+    """
+    key = (base_sha, path)
+    if key not in _G4_TEXT_CACHE:
+        _G4_TEXT_CACHE[key] = _g4_base_text(base_sha, path)
+    return _G4_TEXT_CACHE[key]
+
+
+def _g4_text_imports_typescript(source: str) -> bool:
+    """Decide whether source text imports the TypeScript API.
+
+    Args:
+        source: The file text.
+
+    Returns:
+        True when a non-comment line imports, from-imports, dynamically
+        imports, or requires the `typescript` package.
+    """
+    for line in source.splitlines():
+        code = line.split("//", 1)[0]
+        if G4_TS_IMPORT_LINE_RE.search(code) is not None:
+            return True
+    return False
+
+
+def _g4_ts_vocab() -> set[str]:
+    """Build the TypeScript 5.9 API member vocabulary (recomputed).
+
+    Args:
+        None.
+
+    Returns:
+        Declared top-level and interface-method names from the
+        worktree-installed TypeScript declarations.
+
+    Raises:
+        ValueError: When the installed TypeScript is not 5.9.x or its
+            declarations are unreadable.
+    """
+    global _G4_VOCAB_CACHE
+    if _G4_VOCAB_CACHE is not None:
+        return _G4_VOCAB_CACHE
+    pkg_path = REPO_ROOT / "node_modules" / "typescript" / "package.json"
+    dts_path = REPO_ROOT / "node_modules" / "typescript" / "lib" / "typescript.d.ts"
+    try:
+        installed = json.loads(pkg_path.read_text(encoding="utf-8")).get("version", "")
+    except (FileNotFoundError, NotADirectoryError, json.JSONDecodeError, UnicodeDecodeError, OSError):
+        raise ValueError(f"TR5 installed TypeScript package is unreadable: {pkg_path}")
+    if not isinstance(installed, str) or not installed.startswith(G4_TS_VERSION_WANT):
+        raise ValueError(f"TR5 installed TypeScript is {installed}, want {G4_TS_VERSION_WANT}x")
+    try:
+        text = dts_path.read_text(encoding="utf-8")
+    except (FileNotFoundError, NotADirectoryError, UnicodeDecodeError, OSError):
+        raise ValueError(f"TR5 TypeScript declarations are unreadable: {dts_path}")
+    vocab: set[str] = set()
+    top = re.compile(
+        r"^    (?:declare\s+)?(?:export\s+)?(?:async\s+function|function|const|class|abstract\s+class"
+        r"|interface|enum|namespace|type|var|let)\s+([A-Za-z_$][\w$]*)"
+    )
+    method = re.compile(r"^        (?:readonly\s+|static\s+|abstract\s+)*(?:get\s+|set\s+)?([A-Za-z_$][\w$]*)\s*[\?\(<]")
+    for line in text.splitlines():
+        match = top.match(line)
+        if match is not None:
+            vocab.add(match.group(1))
+            continue
+        match = method.match(line)
+        if match is not None:
+            vocab.add(match.group(1))
+    if not vocab:
+        raise ValueError(f"TR5 TypeScript vocabulary is empty: {dts_path}")
+    _G4_VOCAB_CACHE = vocab
+    return vocab
+
+
+def _g4_source_members(source: str, vocab: set[str]) -> list[str]:
+    """List the TypeScript API members used in one source file.
+
+    Args:
+        source: The file text.
+        vocab: The recomputed 5.9 API vocabulary.
+
+    Returns:
+        The sorted union of `ts.<member>` and named-import members with
+        dotted-call names that the vocabulary knows (for example
+        `checker.getTypeChecker`). Local-only call names are excluded.
+    """
+    members: set[str] = set(js_api_members(source))
+    for name in G4_DOTTED_CALL_RE.findall(source):
+        if name in vocab:
+            members.add(name)
+    return sorted(members)
+
+
+def _g4_trial_ts_dir(test: unittest.TestCase) -> Any:
+    """Resolve the trial TypeScript install from the TR1 record.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        The trial `node_modules/typescript` directory path.
+    """
+    trial_record = _load_tr4_json(test, "evidence/phase3/trial/trial-worktree.json", "trial-worktree.json")
+    worktree = trial_record.get("worktree", {})
+    path = worktree.get("path", "") if isinstance(worktree, dict) else ""
+    if not isinstance(path, str) or not path:
+        test.fail("TR1 trial-worktree.json names no worktree path")
+        return None
+    assert isinstance(path, str)
+    return Path(path) / "node_modules" / "typescript"
+
+
+def _g4_unstable_members(trial_ts_dir: Any) -> set[str]:
+    """Collect the member names exported under `typescript/unstable/*`.
+
+    Args:
+        trial_ts_dir: The trial TypeScript install directory.
+
+    Returns:
+        The union of declared and re-exported names in the `.d.ts`
+        files behind every exported `./unstable/*` subpath.
+
+    Raises:
+        ValueError: When the trial install is not 7.0.2 or its
+            declarations are unreadable.
+    """
+    global _G4_UNSTABLE_CACHE
+    if _G4_UNSTABLE_CACHE is not None:
+        return _G4_UNSTABLE_CACHE
+    trial_ts = Path(str(trial_ts_dir))
+    try:
+        installed = json.loads((trial_ts / "package.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, NotADirectoryError, json.JSONDecodeError, UnicodeDecodeError, OSError):
+        raise ValueError(f"TR5 trial TypeScript package is unreadable under {trial_ts}")
+    if installed.get("version") != G4_TRIAL_TS_VERSION_WANT:
+        raise ValueError(
+            f"TR5 trial TypeScript is {installed.get('version')}, want {G4_TRIAL_TS_VERSION_WANT}"
+        )
+    exports_map = installed.get("exports", {})
+    if not isinstance(exports_map, dict):
+        raise ValueError("TR5 trial TypeScript exports map is not a mapping")
+    dts_files: list[str] = []
+    for key, value in exports_map.items():
+        if not isinstance(key, str) or not key.startswith(G4_UNSTABLE_PREFIX):
+            continue
+        target = value.get("types", value) if isinstance(value, dict) else value
+        if not isinstance(target, str):
+            continue
+        if target.endswith(".js"):
+            target = target[:-3] + ".d.ts"
+        dts_files.append(str(trial_ts / target.lstrip("./")))
+    if not dts_files:
+        raise ValueError("TR5 trial TypeScript exports no unstable subpath")
+    names: set[str] = set()
+    seen: set[str] = set()
+    declare = re.compile(
+        r"export\s+declare\s+(?:async\s+function|function|const|class|abstract\s+class"
+        r"|interface|enum|namespace|type|let|var)\s+([A-Za-z_$][\w$]*)"
+    )
+    braces = re.compile(r"export\s+(?:type\s*)?\{([^}]*)\}")
+    star = re.compile(r"export\s+\*\s+from\s+['\"](\.[^'\"]+)['\"]")
+
+    def parse_dts(path: str, depth: int) -> None:
+        if depth > 3 or path in seen:
+            return
+        seen.add(path)
+        try:
+            with open(path, encoding="utf-8") as handle:
+                text = handle.read()
+        except OSError:
+            return
+        for match in declare.finditer(text):
+            names.add(match.group(1))
+        for match in braces.finditer(text):
+            for raw in match.group(1).split(","):
+                item = raw.strip()
+                if not item or item.startswith("*"):
+                    continue
+                if " as " in item:
+                    item = item.split(" as ")[-1].strip()
+                if re.fullmatch(r"[A-Za-z_$][\w$]*", item):
+                    names.add(item)
+        for match in star.finditer(text):
+            rel = match.group(1)
+            if rel.endswith(".ts"):
+                rel = rel[:-3] + ".d.ts"
+            elif not rel.endswith(".d.ts"):
+                rel += ".d.ts"
+            parse_dts(os.path.join(os.path.dirname(path), rel), depth + 1)
+
+    for dts in dts_files:
+        parse_dts(dts, 0)
+    if not names:
+        raise ValueError("TR5 trial TypeScript unstable export set is empty")
+    _G4_UNSTABLE_CACHE = names
+    return names
+
+
+def _g4_named_files(test: unittest.TestCase, row: dict[str, Any]) -> list[str]:
+    """List the existing repo-relative files named by one row.
+
+    Args:
+        test: The calling test case.
+        row: The TR4 regression row.
+
+    Returns:
+        The sorted named files that exist at the TR5 base.
+    """
+    try:
+        base_sha = _tr5_base_sha(test)
+    except AssertionError:
+        raise
+    workspace = str(row.get("workspace", ""))
+    items = row.get("diff", [])
+    assert isinstance(items, list)
+    named: set[str] = set()
+    for item in items:
+        if not isinstance(item, list) or not item:
+            continue
+        rel = str(item[0])
+        for candidate in (workspace + "/" + rel, rel):
+            code, _ = _run_git(["cat-file", "-e", f"{base_sha}:{candidate}"])
+            if code == 0:
+                named.add(candidate)
+                break
+    return sorted(named)
+
+
+def _g4_import_closure(base_sha: str, seeds: list[str]) -> set[str]:
+    """Follow relative imports from seed files at base.
+
+    Args:
+        base_sha: The base commit.
+        seeds: The repo-relative seed files.
+
+    Returns:
+        The seed files plus every transitively reachable file through
+        relative `from`, `require`, or dynamic `import` edges that
+        resolve to a tracked base file.
+    """
+    rel = re.compile(
+        r"from\s+['\"](\.[^'\"]+)['\"]"
+        r"|require\s*\(\s*['\"](\.[^'\"]+)['\"]\s*\)"
+        r"|import\s*\(\s*['\"](\.[^'\"]+)['\"]\s*\)"
+    )
+    seen: set[str] = set()
+    stack = list(seeds)
+    guard = 0
+    while stack and guard < 10000:
+        guard += 1
+        current = stack.pop()
+        if current in seen:
+            continue
+        seen.add(current)
+        text = _g4_base_text_cached(base_sha, current)
+        if text is None:
+            continue
+        parent = posixpath.dirname(current)
+        for match in rel.finditer(text):
+            spec = match.group(1) or match.group(2) or match.group(3)
+            assert isinstance(spec, str)
+            raw = posixpath.normpath(posixpath.join(parent, spec))
+            candidates = [raw + ext for ext in (".ts", ".tsx", ".mts", ".cts")]
+            candidates += [raw + "/index.ts", raw + "/index.tsx"]
+            if raw.endswith(".js"):
+                candidates.append(raw[:-3] + ".ts")
+            for candidate in candidates:
+                if candidate not in seen and _g4_base_text_cached(base_sha, candidate) is not None:
+                    stack.append(candidate)
+                    break
+    return seen
+
+
+def _g4_expected_consumers(
+    test: unittest.TestCase, base_sha: str, row: dict[str, Any]
+) -> list[str]:
+    """Recompute the exact consumer files for one row.
+
+    Args:
+        test: The calling test case.
+        base_sha: The base commit.
+        row: The TR4 regression row (or late triple holder).
+
+    Returns:
+        The sorted seed files and their relative-import closure that
+        import the TypeScript API at base.
+    """
+    named = _g4_named_files(test, row)
+    reachable = _g4_import_closure(base_sha, named)
+    consumers = [
+        path
+        for path in reachable
+        if (text := _g4_base_text_cached(base_sha, path)) is not None
+        and _g4_text_imports_typescript(text)
+    ]
+    return sorted(consumers)
 
 
 def _g4_expected_rows(test: unittest.TestCase) -> list[tuple[str, str]]:
@@ -9570,46 +9893,6 @@ def _g4_base_text(base_sha: str, path: str) -> str | None:
     return out
 
 
-def _g4_base_direct_imports(base_sha: str, workspace: str) -> list[str]:
-    """List the workspace files that import the TypeScript API at base.
-
-    Args:
-        base_sha: The base commit.
-        workspace: The workspace folder.
-
-    Returns:
-        The sorted repository-relative paths with a TypeScript import.
-    """
-    code, out = _run_git(
-        [
-            "grep",
-            "-l",
-            "-E",
-            "-e",
-            "import[^;]*['\"]typescript['\"]",
-            "-e",
-            "from ['\"]typescript['\"]",
-            "-e",
-            "require\\(['\"]typescript['\"]\\)",
-            "-e",
-            "import\\(['\"]typescript['\"]\\)",
-            base_sha,
-            "--",
-            workspace,
-        ]
-    )
-    if code == 1:
-        return []
-    if code != 0:
-        raise ValueError(f"TR5 base typescript-import scan failed for {workspace}")
-    prefix = base_sha + ":"
-    return sorted(
-        line[len(prefix):] if line.startswith(prefix) else line
-        for line in out.splitlines()
-        if line.strip()
-    )
-
-
 def _g4_base_manifest_deps(base_sha: str, workspace: str) -> list[str]:
     """List the declared dependency names of a workspace at base.
 
@@ -9724,7 +10007,8 @@ def _g4_entry_problems(
     Returns:
         One message per defect: an unknown row, a non-decision status,
         a missing JA-1 reference, a missing decision file, a missing
-        consumer or candidate, a missing owner, or an empty cover set.
+        `consumers` list, a missing candidate, a missing owner, an
+        empty cover set, or a `none-yet` candidate without a reason.
     """
     problems: list[str] = []
     key = (str(entry.get("workspace", "?")), str(entry.get("kind", "?")))
@@ -9737,17 +10021,137 @@ def _g4_entry_problems(
     decision_file = entry.get("decision_file", "")
     if not isinstance(decision_file, str) or not decision_file.endswith(G4_DECISION_SHORT):
         problems.append(f"G4 entry for {key} names no {G4_DECISION_SHORT} file")
-    consumer = entry.get("consumer", {})
-    if not isinstance(consumer, dict) or not consumer.get("file"):
-        problems.append(f"G4 entry for {key} names no consumer file")
-    if not entry.get("candidate"):
+    consumers = entry.get("consumers", None)
+    if not isinstance(consumers, list):
+        problems.append(f"G4 entry for {key} names no consumers list")
+    candidate = entry.get("candidate", "")
+    if not candidate:
         problems.append(f"G4 entry for {key} names no candidate replacement")
+    if candidate == "none-yet":
+        reason = entry.get("reason", "")
+        if not isinstance(reason, str) or not reason.strip():
+            problems.append(f"G4 entry for {key} names none-yet with no reason")
     owner = entry.get("owner", "")
     if not isinstance(owner, str) or not all(mark in owner for mark in G4_OWNER_MARKS):
         problems.append(f"G4 entry for {key} names no TR7 / Phase 5 owner")
     covers = entry.get("covers", [])
     if not isinstance(covers, list) or not covers:
         problems.append(f"G4 entry for {key} covers no triple set")
+    return problems
+
+
+def _g4_normalize_consumers(entry: dict[str, Any]) -> list[dict[str, Any]]:
+    """Collect the consumer mappings of one G4 entry.
+
+    Args:
+        entry: The `fixes.json` G4 entry or decision row.
+
+    Returns:
+        The `consumers` list items that are mappings. When the entry
+        still uses the legacy singular `consumer` shape, that consumer
+        maps to one item with the entry-level members, so the content
+        rules judge the delivered records too.
+    """
+    consumers = entry.get("consumers", None)
+    if isinstance(consumers, list):
+        return [item for item in consumers if isinstance(item, dict)]
+    legacy = entry.get("consumer", None)
+    if isinstance(legacy, dict) and legacy.get("file"):
+        return [
+            {
+                "file": legacy.get("file"),
+                "api_members": entry.get("api_members", []),
+                "indirect_via": legacy.get("indirect_via", ""),
+            }
+        ]
+    return []
+
+
+def _g4_effective_candidate(consumer: dict[str, Any], entry: dict[str, Any]) -> Any:
+    """Read the candidate that governs one consumer.
+
+    Args:
+        consumer: The consumer mapping, with an optional override.
+        entry: The entry holding the default candidate.
+
+    Returns:
+        The consumer override, or the entry candidate.
+    """
+    override = consumer.get("candidate", "")
+    if isinstance(override, str) and override:
+        return override
+    return entry.get("candidate", "")
+
+
+def _g4_consumer_problems(
+    consumer: dict[str, Any],
+    entry: dict[str, Any],
+    base_sha: str,
+    vocab: set[str],
+    unstable: set[str] | None,
+    lock_counts: dict[str, int],
+    key: tuple[str, str],
+) -> list[str]:
+    """List defects of one G4 consumer.
+
+    Args:
+        consumer: The consumer mapping with `file` and `api_members`.
+        entry: The entry holding the default candidate and reason.
+        base_sha: The base commit.
+        vocab: The recomputed 5.9 API vocabulary.
+        unstable: The recomputed 7.0.2 unstable export set, or None
+            when no consumer needs it.
+        lock_counts: The recomputed lockfile counts per candidate.
+        key: The `(workspace, kind)` entry key.
+
+    Returns:
+        One message per defect: a missing or unreadable file, a file
+        with no TypeScript import, members that differ from the base
+        source, a bogus candidate, a lock-flag lie, an AST-only parser
+        on a compiler-host consumer, an unstable candidate for an
+        unexported member, or a `none-yet` without a reason.
+    """
+    problems: list[str] = []
+    recorded_file = consumer.get("file", "")
+    if not isinstance(recorded_file, str) or not recorded_file:
+        return [f"G4 entry for {key} names a consumer with no file"]
+    source_text = _g4_base_text_cached(base_sha, recorded_file)
+    if source_text is None:
+        return [f"G4 consumer {recorded_file} is missing at the TR5 base"]
+    if not _g4_text_imports_typescript(source_text):
+        return [f"G4 consumer {recorded_file} has no TypeScript import"]
+    recorded = consumer.get("api_members", None)
+    if not isinstance(recorded, list):
+        problems.append(f"G4 consumer {recorded_file} records no api_members list")
+    elif sorted(str(member) for member in recorded) != _g4_source_members(source_text, vocab):
+        problems.append(f"G4 consumer {recorded_file} api_members differ from the base source")
+    candidate = _g4_effective_candidate(consumer, entry)
+    if candidate not in G4_CANDIDATES:
+        return problems + [f"G4 consumer {recorded_file} candidate is outside the closed set"]
+    assert isinstance(candidate, str)
+    members = _g4_source_members(source_text, vocab)
+    if candidate in G4_AST_ONLY_CANDIDATES and any(
+        member in G4_HOST_MEMBERS for member in members
+    ):
+        bad = sorted(member for member in members if member in G4_HOST_MEMBERS)
+        problems.append(
+            f"G4 consumer {recorded_file} names an AST-only parser "
+            f"for a compiler-host consumer ({bad[0]})"
+        )
+    if candidate == "typescript/unstable":
+        if unstable is None:
+            problems.append(f"G4 consumer {recorded_file} unstable exports are unverified")
+        else:
+            missing = sorted(member for member in members if member not in unstable)
+            if missing:
+                problems.append(
+                    f"G4 consumer {recorded_file} uses {missing[0]}, "
+                    "which 7.0.2 exports nowhere under unstable/*"
+                )
+    if candidate == "none-yet":
+        reason = consumer.get("reason", "") or entry.get("reason", "")
+        if not isinstance(reason, str) or not reason.strip():
+            problems.append(f"G4 consumer {recorded_file} names none-yet with no reason")
     return problems
 
 
@@ -9804,41 +10208,56 @@ def _g4_coverage_problems(
     return problems
 
 
-def _g4_consumer_problems(
-    consumer: Any,
-    direct_imports: list[str],
-    source_text: str | None,
+def _g4_consumer_set_problems(
+    recorded_files: list[str],
+    expected_files: list[str],
+    key: tuple[str, str],
+) -> list[str]:
+    """List consumer-set defects of one G4 entry.
+
+    Args:
+        recorded_files: The recorded consumer files.
+        expected_files: The recomputed closure files that import the
+            TypeScript API at base.
+        key: The `(workspace, kind)` entry key.
+
+    Returns:
+        One message per omission of a recomputed consumer and one per
+        recorded file outside the recomputed set. The recorded set must
+        equal the recomputed set exactly: no subset and no unrelated
+        files.
+    """
+    problems: list[str] = []
+    for path in expected_files:
+        if path not in recorded_files:
+            problems.append(f"G4 entry for {key} omits consumer {path}")
+    for path in recorded_files:
+        if path not in expected_files:
+            problems.append(f"G4 entry for {key} names unrelated consumer {path}")
+    return problems
+
+
+def _g4_indirect_problems(
+    entry: dict[str, Any],
     log_texts: list[str],
     manifest_deps: list[str],
     key: tuple[str, str],
 ) -> list[str]:
-    """List consumer defects of one G4 entry.
+    """List indirect-routing defects of a consumer-free G4 entry.
 
     Args:
-        consumer: The recorded consumer mapping.
-        direct_imports: The base files of any workspace that import
-            the TypeScript API.
-        source_text: The consumer file text at base, or None.
+        entry: The G4 entry with an empty consumers list.
         log_texts: The row raw-log texts.
         manifest_deps: The declared dependency names of the row workspace.
         key: The `(workspace, kind)` entry key.
 
     Returns:
-        One message per defect: no consumer file, a file missing at
-        base, or a row without a direct import and without a valid
-        `indirect_via` log line or declared package.
+        One message when the entry names no valid `indirect_via`
+        raw-log line or declared dependency.
     """
-    problems: list[str] = []
-    if not isinstance(consumer, dict) or not consumer.get("file"):
-        return [f"G4 entry for {key} names no consumer file"]
-    recorded_file = str(consumer.get("file"))
-    if source_text is None:
-        return [f"G4 consumer {recorded_file} is missing at the TR5 base"]
-    if recorded_file in direct_imports:
-        return []
-    indirect = consumer.get("indirect_via", "")
+    indirect = entry.get("indirect_via", "")
     if not isinstance(indirect, str) or not indirect:
-        return [f"G4 entry for {key} has no direct import and no indirect_via"]
+        return [f"G4 entry for {key} names no consumer and no indirect_via"]
     if any(indirect in log_text for log_text in log_texts):
         return []
     if indirect in manifest_deps:
@@ -9849,65 +10268,109 @@ def _g4_consumer_problems(
     ]
 
 
-def _g4_api_problems(
-    recorded: Any, source_text: str, key: tuple[str, str]
+def _g4_cover_code_problems(
+    covers: Any, allowed_codes: set[str] | None, key: tuple[str, str]
 ) -> list[str]:
-    """List API-member defects of one G4 entry.
+    """List cover-code defects of one G4 entry.
 
     Args:
-        recorded: The recorded `api_members` list.
-        source_text: The consumer file text at base.
+        covers: The recorded cover items.
+        allowed_codes: The diagnostic codes of the row diff or late
+            set, or None for pair rows without codes.
         key: The `(workspace, kind)` entry key.
 
     Returns:
-        One message when the recorded members differ from
-        `js_api_members(source)` at base. An indirect consumer records
-        an empty list, which equals the members of a file with no
-        TypeScript import.
+        One message per cover triple whose code is malformed or
+        outside the row set. An unrelated code such as TS9999 fails.
     """
     problems: list[str] = []
-    if not isinstance(recorded, list):
-        return [f"G4 entry for {key} records no api_members list"]
-    if sorted(str(member) for member in recorded) != js_api_members(source_text):
-        problems.append(f"G4 entry for {key} api_members differ from the base source")
+    if allowed_codes is None:
+        return problems
+    if not isinstance(covers, list):
+        return [f"G4 entry for {key} covers no list"]
+    for item in covers:
+        if not isinstance(item, list) or len(item) != 3:
+            problems.append(f"G4 entry for {key} covers a malformed triple {item}")
+            continue
+        code = str(item[2])
+        if not re.fullmatch(r"TS\d+", code) or code not in allowed_codes:
+            problems.append(f"G4 entry for {key} covers an unrelated triple code {code}")
     return problems
 
 
-def _g4_candidate_problems(
+def _g4_row_fixes_problems(
+    row: dict[str, Any], entry: dict[str, Any], key: tuple[str, str]
+) -> list[str]:
+    """List decision-row defects against one fixes.json G4 entry.
+
+    Args:
+        row: The decision `pm-decision-rows` fence row.
+        entry: The `fixes.json` G4 entry.
+        key: The `(workspace, kind)` entry key.
+
+    Returns:
+        One message per difference in consumers, members, candidate,
+        reason, owner, or triple set between the row and the entry.
+    """
+    problems: list[str] = []
+    row_consumers = _g4_normalize_consumers(row)
+    entry_consumers = _g4_normalize_consumers(entry)
+
+    def shape(items: list[dict[str, Any]]) -> set[tuple[str, tuple[str, ...], str, str]]:
+        out: set[tuple[str, tuple[str, ...], str, str]] = set()
+        for item in items:
+            members = item.get("api_members", [])
+            members_key = tuple(sorted(str(m) for m in members)) if isinstance(members, list) else ()
+            out.add(
+                (
+                    str(item.get("file", "?")),
+                    members_key,
+                    str(item.get("candidate", "") or ""),
+                    str(item.get("reason", "") or ""),
+                )
+            )
+        return out
+
+    if shape(row_consumers) != shape(entry_consumers):
+        problems.append(f"G4 decision row for {key} differs from fixes.json consumers")
+    if str(row.get("candidate", "")) != str(entry.get("candidate", "")):
+        problems.append(f"G4 decision row for {key} differs from fixes.json candidate")
+    if str(row.get("owner", "")) != str(entry.get("owner", "")):
+        problems.append(f"G4 decision row for {key} differs from fixes.json owner")
+    row_covers = row.get("covers", [])
+    entry_covers = entry.get("covers", [])
+    if not isinstance(row_covers, list) or not isinstance(entry_covers, list):
+        problems.append(f"G4 decision row for {key} covers no list")
+    elif {tuple(item) for item in row_covers} != {tuple(item) for item in entry_covers}:
+        problems.append(f"G4 decision row for {key} differs from fixes.json triple set")
+    return problems
+
+
+def _g4_lock_flag_problems(
     candidate: Any,
     in_lockfile: Any,
     lock_count: int | None,
-    api_members: list[str],
     key: tuple[str, str],
 ) -> list[str]:
-    """List candidate defects of one G4 entry.
+    """List lockfile-flag defects of one G4 candidate.
 
     Args:
         candidate: The recorded candidate replacement.
         in_lockfile: The recorded lockfile flag.
         lock_count: The recomputed `rg -c -F` count at base.
-        api_members: The recomputed TypeScript API members.
         key: The `(workspace, kind)` entry key.
 
     Returns:
-        One message per defect: a candidate outside the closed set, a
-        lockfile flag that differs from the recomputed count, or an
-        AST-only parser for a type-checker consumer.
+        One message when the candidate is outside the closed set or
+        the recorded flag differs from the recomputed count.
     """
     problems: list[str] = []
     if candidate not in G4_CANDIDATES:
         return [f"G4 entry for {key} candidate is outside the closed set"]
-    assert isinstance(candidate, str)
     if lock_count is None:
         return [f"G4 entry for {key} lockfile count is missing"]
     if not isinstance(in_lockfile, bool) or in_lockfile != (lock_count > 0):
         problems.append(f"G4 entry for {key} in_lockfile differs from the lockfile count")
-    if candidate in G4_AST_ONLY_CANDIDATES and any(
-        member in G4_TYPECHECKER_MEMBERS for member in api_members
-    ):
-        problems.append(
-            f"G4 entry for {key} names an AST-only parser for a type-checker consumer"
-        )
     return problems
 
 
@@ -9923,8 +10386,9 @@ def _g4_decision_problems(
     Returns:
         One message per defect: a missing Question, Options, or Default
         section, fewer than three labeled options, a missing or
-        unparsable `pm-decision-rows` fence, or a fence whose rows miss
-        an entry key.
+        unparsable `pm-decision-rows` fence, a fence whose rows miss an
+        entry key, or a row without a consumers list, candidate, owner,
+        or triple set.
     """
     problems: list[str] = []
     for section in ("Question", "Options", "Default"):
@@ -9959,11 +10423,26 @@ def _g4_decision_problems(
             problems.append("G4 decision rows hold a row that is not a mapping")
             continue
         row_key = (str(row.get("workspace", "?")), str(row.get("kind", "?")))
-        consumer = row.get("consumer", {})
-        if not isinstance(consumer, dict) or not consumer.get("file"):
-            problems.append(f"G4 decision row for {row_key} names no consumer file")
+        consumers = row.get("consumers", None)
+        if not isinstance(consumers, list) or not consumers:
+            problems.append(f"G4 decision row for {row_key} names no consumers list")
+            continue
+        for consumer in consumers:
+            if not isinstance(consumer, dict) or not consumer.get("file"):
+                problems.append(f"G4 decision row for {row_key} names a consumer with no file")
+                continue
+            members = consumer.get("api_members", None)
+            if not isinstance(members, list):
+                problems.append(
+                    f"G4 decision row for {row_key} records no api_members list "
+                    f"for {consumer.get('file')}"
+                )
         if not row.get("candidate"):
             problems.append(f"G4 decision row for {row_key} names no candidate")
+        if row.get("candidate") == "none-yet":
+            reason = row.get("reason", "")
+            if not isinstance(reason, str) or not reason.strip():
+                problems.append(f"G4 decision row for {row_key} names none-yet with no reason")
         owner = row.get("owner", "")
         if not isinstance(owner, str) or not all(mark in owner for mark in G4_OWNER_MARKS):
             problems.append(f"G4 decision row for {row_key} names no TR7 / Phase 5 owner")
@@ -10062,18 +10541,59 @@ class P3TrialFixG4Tests(unittest.TestCase):
     GROUP = G4_GROUP_ID
     CAUSE = G4_CAUSE_CLASS
 
-    def test_rows_equal_class(self) -> None:
-        """Each js-api-consumer row has one pm-decision G4 entry."""
+    def _g4_round_context(self) -> Any:
+        """Load the G4 round records and recomputed base data.
+
+        Args:
+            None.
+
+        Returns:
+            The expected pairs, fixes record, G4 entries, late sets,
+            base sha, and 5.9 vocabulary, or fails the calling test.
+        """
         expected = _g4_expected_rows(self)
         record = _load_fixes(self)
         entries = _g4_entries(record)
         if not entries:
-            self.fail(
-                f"TR5 fixes.json holds no group-G4 entries "
-                f"for the js-api-consumer rows (JS_API_ROWS={len(expected)})"
-            )
-            return
+            self.fail("TR5 fixes.json holds no group-G4 entries")
+            return None
         late_map = _g4_late_sets(self)
+        base_sha = _tr5_base_sha(self)
+        try:
+            vocab = _g4_ts_vocab()
+        except ValueError as exc:
+            self.fail(str(exc))
+            return None
+        assert isinstance(vocab, set)
+        return expected, record, entries, late_map, base_sha, vocab
+
+    def _g4_consumer_map(
+        self, base_sha: str, rows_by_key: dict[tuple[str, str], dict[str, Any]], late_map: dict[str, set[tuple[Any, ...]]]
+    ) -> dict[tuple[str, str], list[str]]:
+        """Recompute the exact consumer files per G4 key.
+
+        Args:
+            base_sha: The base commit.
+            rows_by_key: The TR4 regression rows per key.
+            late_map: The recomputed late triple sets.
+
+        Returns:
+            The closure consumer files per `(workspace, kind)` key.
+        """
+        out: dict[tuple[str, str], list[str]] = {}
+        for key, row in rows_by_key.items():
+            out[key] = _g4_expected_consumers(self, base_sha, row)
+        for workspace, triples in late_map.items():
+            out[(workspace, "types")] = _g4_expected_consumers(
+                self, base_sha, {"workspace": workspace, "diff": [list(t) for t in triples]}
+            )
+        return out
+
+    def test_rows_equal_class(self) -> None:
+        """Each js-api-consumer row has one pm-decision G4 entry."""
+        context = self._g4_round_context()
+        assert context is not None
+        expected, record, entries, late_map, base_sha, _vocab = context
         extra = [(workspace, "types") for workspace in late_map]
         for entry in entries:
             assert isinstance(entry, dict)
@@ -10090,7 +10610,6 @@ class P3TrialFixG4Tests(unittest.TestCase):
             assert isinstance(covers, list)
             by_key[key] = {tuple(item) for item in covers}
         expected_map = _g4_expected_items(self)
-        late_map = _g4_late_sets(self)
         for workspace, triples in late_map.items():
             key = (workspace, "types")
             if key in expected_map:
@@ -10101,13 +10620,9 @@ class P3TrialFixG4Tests(unittest.TestCase):
 
     def test_late_sets_covered(self) -> None:
         """The G2 JA-1 late sets have exact-cover G4 entries."""
-        _g4_expected_rows(self)
-        record = _load_fixes(self)
-        entries = _g4_entries(record)
-        if not entries:
-            self.fail("TR5 fixes.json holds no group-G4 entries for the late sets")
-            return
-        late_map = _g4_late_sets(self)
+        context = self._g4_round_context()
+        assert context is not None
+        _expected, _record, entries, late_map, _base, _vocab = context
         by_key = {
             (str(entry.get("workspace")), str(entry.get("kind"))): entry
             for entry in entries
@@ -10117,13 +10632,10 @@ class P3TrialFixG4Tests(unittest.TestCase):
             self.fail(problem)
 
     def test_decision_file_complete(self) -> None:
-        """The decision file has Question, Options, Default, and rows."""
-        _g4_expected_rows(self)
-        record = _load_fixes(self)
-        entries = _g4_entries(record)
-        if not entries:
-            self.fail("TR5 fixes.json holds no group-G4 entries for the decision file")
-            return
+        """The decision file mirrors every G4 entry exactly."""
+        context = self._g4_round_context()
+        assert context is not None
+        _expected, _record, entries, _late, _base, _vocab = context
         decision_text = _g4_read_decision()
         if decision_text is None:
             self.fail(f"TR5 {G4_DECISION_REL} is missing")
@@ -10135,95 +10647,262 @@ class P3TrialFixG4Tests(unittest.TestCase):
         ]
         for problem in _g4_decision_problems(decision_text, entry_keys):
             self.fail(problem)
-
-    def test_consumers_recomputed(self) -> None:
-        """Each entry consumer matches the base TypeScript import scan."""
-        _g4_expected_rows(self)
-        record = _load_fixes(self)
-        entries = _g4_entries(record)
-        if not entries:
-            self.fail("TR5 fixes.json holds no group-G4 entries for the consumer check")
             return
-        base_sha = _tr5_base_sha(self)
-        for entry in entries:
-            assert isinstance(entry, dict)
-            key = (str(entry.get("workspace")), str(entry.get("kind")))
-            try:
-                workspace_direct = _g4_base_direct_imports(base_sha, key[0])
-            except ValueError as exc:
-                self.fail(str(exc))
+        match = G4_ROWS_FENCE_RE.search(decision_text)
+        assert match is not None
+        rows = json.loads(match.group(1))
+        assert isinstance(rows, list)
+        by_key = {
+            (str(entry.get("workspace")), str(entry.get("kind"))): entry
+            for entry in entries
+            if isinstance(entry, dict)
+        }
+        for row in rows:
+            assert isinstance(row, dict)
+            key = (str(row.get("workspace")), str(row.get("kind")))
+            entry = by_key.get(key)
+            if entry is None:
+                self.fail(f"G4 decision row for {key} matches no fixes.json entry")
                 return
-            consumer = entry.get("consumer", {})
-            recorded_file = str(consumer.get("file")) if isinstance(consumer, dict) else ""
-            source_text = _g4_base_text(base_sha, recorded_file) if recorded_file else None
-            row = self._g4_row_record(key)
-            if row is None:
-                self.fail(f"TR5 regressions.json holds no row for {key}")
-                return
-            log_texts = self._g4_row_logs(row)
-            manifest_deps = _g4_base_manifest_deps(base_sha, key[0])
-            for problem in _g4_consumer_problems(
-                consumer, workspace_direct, source_text, log_texts, manifest_deps, key
-            ):
+            for problem in _g4_row_fixes_problems(row, entry, key):
                 self.fail(problem)
                 return
 
-    def test_api_members_recomputed(self) -> None:
-        """Each entry api_members equals js_api_members at base."""
-        _g4_expected_rows(self)
-        record = _load_fixes(self)
-        entries = _g4_entries(record)
-        if not entries:
-            self.fail("TR5 fixes.json holds no group-G4 entries for the API check")
-            return
-        base_sha = _tr5_base_sha(self)
+    def test_consumers_recomputed(self) -> None:
+        """Each entry lists exactly the recomputed consumer files."""
+        context = self._g4_round_context()
+        assert context is not None
+        expected, record, entries, late_map, base_sha, _vocab = context
+        del record
+        rows = _load_tr4_json(self, REGRESSIONS_REL, "regressions.json").get("rows", [])
+        assert isinstance(rows, list)
+        rows_by_key = {
+            (str(row.get("workspace")), str(row.get("kind"))): row
+            for row in rows
+            if isinstance(row, dict)
+            and row.get("class") == "regression"
+            and row.get("cause_class") == G4_CAUSE_CLASS
+        }
+        consumer_map = self._g4_consumer_map(base_sha, rows_by_key, late_map)
         for entry in entries:
             assert isinstance(entry, dict)
             key = (str(entry.get("workspace")), str(entry.get("kind")))
-            consumer = entry.get("consumer", {})
-            recorded_file = str(consumer.get("file")) if isinstance(consumer, dict) else ""
-            if not recorded_file:
-                self.fail(f"G4 entry for {key} names no consumer file")
+            if key not in consumer_map:
+                self.fail(f"TR5 regressions.json holds no row for {key}")
                 return
-            source_text = _g4_base_text(base_sha, recorded_file)
-            if source_text is None:
-                self.fail(f"G4 consumer {recorded_file} is missing at the TR5 base")
+            recorded = [
+                str(item.get("file", "?"))
+                for item in _g4_normalize_consumers(entry)
+            ]
+            for problem in _g4_consumer_set_problems(recorded, consumer_map[key], key):
+                self.fail(problem)
                 return
-            for problem in _g4_api_problems(entry.get("api_members"), source_text, key):
+            if not consumer_map[key]:
+                row = rows_by_key.get(key)
+                log_texts = self._g4_row_logs(row) if row is not None else []
+                manifest_deps = _g4_base_manifest_deps(base_sha, key[0])
+                for problem in _g4_indirect_problems(entry, log_texts, manifest_deps, key):
+                    self.fail(problem)
+                    return
+            if not consumer_map[key]:
+                row = rows_by_key.get(key)
+                log_texts = self._g4_row_logs(row) if row is not None else []
+                manifest_deps = _g4_base_manifest_deps(base_sha, key[0])
+                for problem in _g4_indirect_problems(entry, log_texts, manifest_deps, key):
+                    self.fail(problem)
+                    return
+            for consumer in _g4_normalize_consumers(entry):
+                recorded_file = str(consumer.get("file", "?"))
+                if _g4_base_text_cached(base_sha, recorded_file) is None:
+                    self.fail(f"G4 consumer {recorded_file} is missing at the TR5 base")
+                    return
+
+    def test_consumer_members_recomputed(self) -> None:
+        """Each consumer lists exactly its recomputed API members."""
+        context = self._g4_round_context()
+        assert context is not None
+        _expected, _record, entries, _late, base_sha, vocab = context
+        for entry in entries:
+            assert isinstance(entry, dict)
+            key = (str(entry.get("workspace")), str(entry.get("kind")))
+            for consumer in _g4_normalize_consumers(entry):
+                assert isinstance(consumer, dict)
+                recorded_file = str(consumer.get("file", "?"))
+                source_text = _g4_base_text_cached(base_sha, recorded_file)
+                if source_text is None:
+                    continue
+                recorded = consumer.get("api_members", None)
+                if not isinstance(recorded, list):
+                    self.fail(f"G4 consumer {recorded_file} records no api_members list")
+                    return
+                want = _g4_source_members(source_text, vocab)
+                if sorted(str(member) for member in recorded) != want:
+                    missing = sorted(set(want) - {str(m) for m in recorded})
+                    extra = sorted({str(m) for m in recorded} - set(want))
+                    self.fail(
+                        f"G4 consumer {recorded_file} api_members differ from the base "
+                        f"source: missing={missing[:4]} extra={extra[:4]}"
+                    )
+                    return
+
+    def test_consumer_candidates_plausible(self) -> None:
+        """No AST-only parser governs a compiler-host consumer."""
+        context = self._g4_round_context()
+        assert context is not None
+        _expected, _record, entries, _late, base_sha, vocab = context
+        for entry in entries:
+            assert isinstance(entry, dict)
+            key = (str(entry.get("workspace")), str(entry.get("kind")))
+            for consumer in _g4_normalize_consumers(entry):
+                assert isinstance(consumer, dict)
+                recorded_file = str(consumer.get("file", "?"))
+                source_text = _g4_base_text_cached(base_sha, recorded_file)
+                if source_text is None:
+                    continue
+                candidate = _g4_effective_candidate(consumer, entry)
+                if candidate not in G4_CANDIDATES:
+                    self.fail(
+                        f"G4 consumer {recorded_file} candidate is outside the closed set"
+                    )
+                    return
+                if candidate not in G4_AST_ONLY_CANDIDATES:
+                    continue
+                members = _g4_source_members(source_text, vocab)
+                bad = sorted(member for member in members if member in G4_HOST_MEMBERS)
+                if bad:
+                    self.fail(
+                        f"G4 consumer {recorded_file} names an AST-only parser for a "
+                        f"compiler-host consumer ({bad[0]})"
+                    )
+                    return
+
+    def test_unstable_members_exported(self) -> None:
+        """Unstable candidates use only members 7.0.2 exports there."""
+        context = self._g4_round_context()
+        assert context is not None
+        _expected, _record, entries, _late, base_sha, vocab = context
+        unstable: set[str] | None = None
+        for entry in entries:
+            assert isinstance(entry, dict)
+            key = (str(entry.get("workspace")), str(entry.get("kind")))
+            for consumer in _g4_normalize_consumers(entry):
+                assert isinstance(consumer, dict)
+                if _g4_effective_candidate(consumer, entry) != "typescript/unstable":
+                    continue
+                if unstable is None:
+                    try:
+                        unstable = _g4_unstable_members(_g4_trial_ts_dir(self))
+                    except ValueError as exc:
+                        self.fail(str(exc))
+                        return
+                assert unstable is not None
+                recorded_file = str(consumer.get("file", "?"))
+                source_text = _g4_base_text_cached(base_sha, recorded_file)
+                if source_text is None:
+                    continue
+                missing = sorted(
+                    member
+                    for member in _g4_source_members(source_text, vocab)
+                    if member not in unstable
+                )
+                if missing:
+                    self.fail(
+                        f"G4 consumer {recorded_file} uses {missing[0]}, which 7.0.2 "
+                        "exports nowhere under unstable/*"
+                    )
+                    return
+
+    def test_none_yet_has_reason(self) -> None:
+        """Every none-yet candidate carries a non-empty reason."""
+        context = self._g4_round_context()
+        assert context is not None
+        _expected, _record, entries, _late, _base, _vocab = context
+        for entry in entries:
+            assert isinstance(entry, dict)
+            key = (str(entry.get("workspace")), str(entry.get("kind")))
+            for consumer in _g4_normalize_consumers(entry):
+                assert isinstance(consumer, dict)
+                if _g4_effective_candidate(consumer, entry) != "none-yet":
+                    continue
+                reason = consumer.get("reason", "") or entry.get("reason", "")
+                if not isinstance(reason, str) or not reason.strip():
+                    self.fail(
+                        f"G4 consumer {consumer.get('file', '?')} names none-yet with no reason"
+                    )
+                    return
+
+    def test_cover_codes_valid(self) -> None:
+        """Every covered triple code belongs to its own row."""
+        context = self._g4_round_context()
+        assert context is not None
+        expected, record, entries, late_map, _base, _vocab = context
+        del record
+        rows = _load_tr4_json(self, REGRESSIONS_REL, "regressions.json").get("rows", [])
+        assert isinstance(rows, list)
+        codes: dict[tuple[str, str], set[str]] = {}
+        for row in rows:
+            if (
+                not isinstance(row, dict)
+                or row.get("class") != "regression"
+                or row.get("cause_class") != G4_CAUSE_CLASS
+                or row.get("kind") != "types"
+            ):
+                continue
+            key = (str(row.get("workspace")), "types")
+            diff = row.get("diff", [])
+            assert isinstance(diff, list)
+            codes[key] = {str(item[2]) for item in diff if isinstance(item, list) and len(item) == 3}
+        for workspace, triples in late_map.items():
+            codes[(workspace, "types")] = {str(t[2]) for t in triples}
+        for entry in entries:
+            assert isinstance(entry, dict)
+            key = (str(entry.get("workspace")), str(entry.get("kind")))
+            if key not in expected:
+                continue
+            for problem in _g4_cover_code_problems(
+                entry.get("covers", []), codes.get(key), key
+            ):
                 self.fail(problem)
                 return
 
     def test_candidates_in_closed_set(self) -> None:
         """Each candidate is closed-set and its lockfile flag is true."""
-        _g4_expected_rows(self)
-        record = _load_fixes(self)
-        entries = _g4_entries(record)
-        if not entries:
-            self.fail("TR5 fixes.json holds no group-G4 entries for the candidate check")
-            return
-        base_sha = _tr5_base_sha(self)
+        context = self._g4_round_context()
+        assert context is not None
+        _expected, _record, entries, _late, base_sha, _vocab = context
         counts: dict[str, int] = {}
         for entry in entries:
             assert isinstance(entry, dict)
             key = (str(entry.get("workspace")), str(entry.get("kind")))
             candidate = entry.get("candidate", "")
-            if candidate not in counts:
+            ckey = candidate if isinstance(candidate, str) else ""
+            if ckey not in counts:
                 try:
-                    counts[str(candidate)] = _g4_lock_count(base_sha, str(candidate))
+                    counts[ckey] = _g4_lock_count(base_sha, ckey)
                 except ValueError as exc:
                     self.fail(str(exc))
                     return
-            consumer = entry.get("consumer", {})
-            recorded_file = str(consumer.get("file")) if isinstance(consumer, dict) else ""
-            source_text = _g4_base_text(base_sha, recorded_file) if recorded_file else ""
-            api_members = (
-                js_api_members(source_text) if isinstance(source_text, str) else []
-            )
-            for problem in _g4_candidate_problems(
-                candidate, entry.get("in_lockfile"), counts[str(candidate)], api_members, key
+            for problem in _g4_lock_flag_problems(
+                candidate, entry.get("in_lockfile", None), counts[ckey], key
             ):
                 self.fail(problem)
                 return
+            for consumer in _g4_normalize_consumers(entry):
+                assert isinstance(consumer, dict)
+                override = consumer.get("candidate", "")
+                if not (isinstance(override, str) and override):
+                    continue
+                if override not in counts:
+                    try:
+                        counts[override] = _g4_lock_count(base_sha, override)
+                    except ValueError as exc:
+                        self.fail(str(exc))
+                        return
+                for problem in _g4_lock_flag_problems(
+                    override, consumer.get("in_lockfile", None), counts[override], key
+                ):
+                    self.fail(problem)
+                    return
 
     def test_default_is_not_second_compiler(self) -> None:
         """The decision defaults to option A with no second compiler."""
@@ -10277,277 +10956,361 @@ class P3TrialFixG4Tests(unittest.TestCase):
                     self.fail(f"TR5 Green commit {sha} predates P3_TR5_BASE")
                     return
 
-    def test_positive_control(self) -> None:
-        """An exact-contract decision record passes every G4 check."""
-        expected = [("demo/direct", "types"), ("demo/indirect", "tests")]
-        direct_entry: dict[str, Any] = {
+    def test_positive_control_exact_consumers(self) -> None:
+        """An exact-contract multi-consumer record passes every G4 rule."""
+        base_sha = _tr5_base_sha(self)
+        try:
+            vocab = _g4_ts_vocab()
+        except ValueError as exc:
+            self.fail(str(exc))
+            return
+        try:
+            unstable = _g4_unstable_members(_g4_trial_ts_dir(self))
+        except ValueError as exc:
+            self.fail(str(exc))
+            return
+        synthetic = (
+            'import * as ts from "typescript";\n'
+            'const tree = ts.createSourceFile("a", "", 1, true);\n'
+            "const checker = program.getTypeChecker();\n"
+        )
+        self.assertEqual(
+            _g4_source_members(synthetic, {"createSourceFile", "getTypeChecker"}),
+            ["createSourceFile", "getTypeChecker"],
+        )
+        self.assertEqual(
+            _g4_source_members('import { x } from "vitest";\n', vocab), []
+        )
+        accounts_file = "apps/accounts/lib/server/company-identity-route-bindings.test.ts"
+        source = _g4_base_text_cached(base_sha, accounts_file)
+        self.assertIsNotNone(source)
+        assert source is not None
+        members = _g4_source_members(source, vocab)
+        self.assertTrue(members)
+        self.assertFalse(any(member in G4_HOST_MEMBERS for member in members))
+        entry: dict[str, Any] = {
             "workspace": "demo/direct",
             "kind": "types",
             "group": "G4",
             "status": "pm-decision",
             "decision_ref": "JA-1",
             "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-            "consumer": {"file": "demo/direct/a.ts"},
-            "api_members": ["createProgram"],
-            "candidate": "typescript/unstable",
-            "in_lockfile": False,
+            "consumers": [
+                {"file": accounts_file, "api_members": members},
+                {
+                    "file": accounts_file,
+                    "api_members": members,
+                    "candidate": "typescript/unstable",
+                },
+            ],
+            "candidate": "oxc-parser",
+            "in_lockfile": True,
             "owner": "TR7 / Phase 5",
             "covers": [["a.ts", 1, "TS2339"]],
         }
-        indirect_entry: dict[str, Any] = {
+        self.assertIn("isIdentifier", unstable)
+        self.assertIn("SyntaxKind", unstable)
+        self.assertEqual(
+            _g4_consumer_problems(
+                {
+                    "file": accounts_file,
+                    "api_members": members,
+                    "candidate": "oxc-parser",
+                },
+                entry,
+                base_sha,
+                vocab,
+                unstable,
+                {},
+                ("demo/direct", "types"),
+            ),
+            [],
+        )
+        via_entry: dict[str, Any] = {
             "workspace": "demo/indirect",
             "kind": "tests",
             "group": "G4",
             "status": "pm-decision",
             "decision_ref": "JA-1",
             "decision_file": "pm-decisions/js-api-consumer.md",
-            "consumer": {"file": "demo/indirect/b.test.ts", "indirect_via": "some-lib"},
-            "api_members": [],
-            "candidate": "oxc-parser",
-            "in_lockfile": True,
+            "consumers": [],
+            "indirect_via": "some-lib",
+            "candidate": "none-yet",
+            "in_lockfile": False,
+            "reason": "the API surface is reached through some-lib; migrate in Phase 5",
             "owner": "TR7 / Phase 5",
             "covers": [["b.test.ts", "t"]],
         }
-        self.assertEqual(_g4_entry_problems(direct_entry, expected), [])
-        self.assertEqual(_g4_entry_problems(indirect_entry, expected), [])
-        direct_source = (
-            'import * as ts from "typescript";\n'
-            "const program = ts.createProgram([]);\n"
-        )
-        indirect_source = 'import { expect } from "vitest";\n'
         self.assertEqual(
-            _g4_consumer_problems(
-                direct_entry["consumer"],
-                ["demo/direct/a.ts"],
-                direct_source,
-                [],
-                [],
-                ("demo/direct", "types"),
-            ),
+            _g4_entry_problems(entry, [("demo/direct", "types")], []), []
+        )
+        self.assertEqual(
+            _g4_entry_problems(via_entry, [("demo/indirect", "tests")], []), []
+        )
+        self.assertEqual(
+            _g4_consumer_set_problems([accounts_file], [accounts_file], ("demo/direct", "types")),
+            [],
+        )
+        problems = _g4_consumer_problems(
+            {"file": accounts_file, "api_members": members},
+            entry,
+            base_sha,
+            vocab,
+            unstable,
+            {},
+            ("demo/direct", "types"),
+        )
+        self.assertEqual(problems, [])
+        override_problems = _g4_consumer_problems(
+            {
+                "file": accounts_file,
+                "api_members": members,
+                "candidate": "oxc-parser",
+            },
+            entry,
+            base_sha,
+            vocab,
+            unstable,
+            {},
+            ("demo/direct", "types"),
+        )
+        self.assertEqual(override_problems, [])
+        self.assertEqual(
+            _g4_indirect_problems(via_entry, ["at load (some-lib/index.js:1:1)"], [], ("demo/indirect", "tests")),
             [],
         )
         self.assertEqual(
-            _g4_consumer_problems(
-                indirect_entry["consumer"],
-                [],
-                indirect_source,
-                ["at load (some-lib/dist/index.js:1:1)"],
-                ["some-lib"],
-                ("demo/indirect", "tests"),
-            ),
+            _g4_cover_code_problems([["a.ts", 1, "TS2339"]], {"TS2339"}, ("demo/direct", "types")),
             [],
         )
-        self.assertEqual(
-            _g4_api_problems(["createProgram"], direct_source, ("demo/direct", "types")),
-            [],
-        )
-        self.assertEqual(
-            _g4_api_problems([], indirect_source, ("demo/indirect", "tests")),
-            [],
-        )
-        self.assertEqual(
-            _g4_candidate_problems(
-                "typescript/unstable", False, 0, ["createProgram"], ("demo/direct", "types")
-            ),
-            [],
-        )
-        self.assertEqual(
-            _g4_candidate_problems("oxc-parser", True, 3, [], ("demo/indirect", "tests")),
-            [],
-        )
-        decision_text = (
-            "# G4 decision (JA-1)\n\n"
-            "## Question\n\nHow do the js-api-consumer rows reach green under TypeScript 7?\n\n"
-            "## Options\n\n"
-            "- **A.** Route every row to TR7 and Phase 5 with no code change now.\n"
-            "- **B.** Keep a private typescript alias. This is rejected: Daniel rejects "
-            "a second compiler and TR5 adds no second install.\n"
-            "- **C.** Replace parse-only consumers with oxc-parser in Phase 5.\n"
-            "- **D.** Probe the typescript/unstable API in Phase 5 where types are needed.\n\n"
-            "## Default\n\nDefault: option A. TR5 makes no code change.\n\n"
-            "```pm-decision-rows\n"
-            + json.dumps(
-                [
-                    {
-                        "workspace": "demo/direct",
-                        "kind": "types",
-                        "consumer": {"file": "demo/direct/a.ts"},
-                        "candidate": "typescript/unstable",
-                        "owner": "TR7 / Phase 5",
-                        "covers": [["a.ts", 1, "TS2339"]],
-                    },
-                    {
-                        "workspace": "demo/indirect",
-                        "kind": "tests",
-                        "consumer": {
-                            "file": "demo/indirect/b.test.ts",
-                            "indirect_via": "some-lib",
-                        },
-                        "candidate": "oxc-parser",
-                        "owner": "TR7 / Phase 5",
-                        "covers": [["b.test.ts", "t"]],
-                    },
-                ]
-            )
-            + "\n```\n"
-        )
-        self.assertEqual(
-            _g4_decision_problems(
-                decision_text, [("demo/direct", "types"), ("demo/indirect", "tests")]
-            ),
-            [],
-        )
-        self.assertEqual(_g4_default_problems(decision_text), [])
-        self.assertEqual(
-            _g4_covers_problems(
-                [["a.ts", 1, "TS2339"]],
-                {("a.ts", 1, "TS2339"), ("a.ts", 2, "TS2694")},
-                ("demo/direct", "types"),
-            ),
-            [],
-        )
+        row: dict[str, Any] = {
+            "workspace": "demo/direct",
+            "kind": "types",
+            "consumers": [
+                {"file": accounts_file, "api_members": members},
+                {
+                    "file": accounts_file,
+                    "api_members": members,
+                    "candidate": "typescript/unstable",
+                },
+            ],
+            "candidate": "oxc-parser",
+            "owner": "TR7 / Phase 5",
+            "covers": [["a.ts", 1, "TS2339"]],
+        }
+        self.assertEqual(_g4_row_fixes_problems(row, entry, ("demo/direct", "types")), [])
         self.assertEqual(
             _g4_coverage_problems(
-                {
-                    ("demo/direct", "types"): {("a.ts", 1, "TS2339")},
-                    ("demo/indirect", "tests"): {("b.test.ts", "t")},
-                },
-                {
-                    ("demo/direct", "types"): {("a.ts", 1, "TS2339")},
-                    ("demo/indirect", "tests"): {("b.test.ts", "t")},
-                },
+                {("demo/direct", "types"): {("a.ts", 1, "TS2339")}},
+                {("demo/direct", "types"): {("a.ts", 1, "TS2339")}},
             ),
             [],
         )
+        try:
+            lock_count = _g4_lock_count(base_sha, "oxc-parser")
+        except ValueError as exc:
+            self.fail(str(exc))
+            return
+        self.assertTrue(lock_count > 0)
         self.assertEqual(
-            _g4_late_problems(
-                {("demo/direct", "types"): direct_entry},
-                {"demo/direct": {("a.ts", 1, "TS2339")}},
-            ),
-            [],
+            _g4_lock_flag_problems("oxc-parser", True, lock_count, ("demo/direct", "types")), []
         )
-        self.assertEqual(_g4_codechange_problems([direct_entry, indirect_entry]), [])
-        self.assertEqual(js_api_members(direct_source), ["createProgram"])
-        self.assertEqual(js_api_members(indirect_source), [])
-        self.assertEqual(_labeled_line_value("JS_API_ROWS=2\n", "JS_API_ROWS="), "2")
 
-    def test_negative_variants(self) -> None:
-        """One broken variant per G4 rule fails exactly that rule."""
-        expected = [("demo/direct", "types")]
-        good: dict[str, Any] = {
+    def test_negative_variants_exact_consumers(self) -> None:
+        """One broken variant per exact-consumer rule fails that rule."""
+        base_sha = _tr5_base_sha(self)
+        try:
+            vocab = _g4_ts_vocab()
+        except ValueError as exc:
+            self.fail(str(exc))
+            return
+        try:
+            unstable = _g4_unstable_members(_g4_trial_ts_dir(self))
+        except ValueError as exc:
+            self.fail(str(exc))
+            return
+        accounts_file = "apps/accounts/lib/server/company-identity-route-bindings.test.ts"
+        boundary_file = "apps/storytime/__tests__/phase1-boundary.test.ts"
+        sync_file = "packages/domain/src/primary-books/print/sync.ts"
+        helper_file = "apps/marketing/app/__tests__/helpers/phase-7-i18n-contract.ts"
+        sources = {
+            accounts_file: _g4_base_text_cached(base_sha, accounts_file),
+            boundary_file: _g4_base_text_cached(base_sha, boundary_file),
+            sync_file: _g4_base_text_cached(base_sha, sync_file),
+            helper_file: _g4_base_text_cached(base_sha, helper_file),
+        }
+        for label, text in sources.items():
+            if text is None:
+                self.fail(f"TR5 base is missing the negative-variant file {label}")
+                return
+        assert all(text is not None for text in sources.values())
+        members_of = {
+            path: _g4_source_members(text, vocab)  # type: ignore[arg-type]
+            for path, text in sources.items()
+        }
+        self.assertIn("resolveModuleName", members_of[boundary_file])
+        self.assertIn("transpileModule", members_of[sync_file])
+        self.assertIn("createProgram", members_of[helper_file])
+        entry: dict[str, Any] = {
             "workspace": "demo/direct",
             "kind": "types",
             "group": "G4",
             "status": "pm-decision",
             "decision_ref": "JA-1",
             "decision_file": "pm-decisions/js-api-consumer.md",
-            "consumer": {"file": "demo/direct/a.ts"},
-            "api_members": ["createSourceFile"],
+            "consumers": [
+                {"file": accounts_file, "api_members": members_of[accounts_file]}
+            ],
             "candidate": "oxc-parser",
             "in_lockfile": True,
             "owner": "TR7 / Phase 5",
             "covers": [["a.ts", 1, "TS2339"]],
         }
-        missing_row = dict(good, workspace="demo/elsewhere")
-        self.assertTrue(_g4_entry_problems(missing_row, expected))
-        fixed = dict(good, status="fixed")
-        self.assertTrue(_g4_entry_problems(fixed, expected))
-        no_consumer = dict(good, consumer={})
-        self.assertTrue(_g4_entry_problems(no_consumer, expected))
-        no_candidate = dict(good, candidate="")
-        self.assertTrue(_g4_entry_problems(no_candidate, expected))
-        no_owner = dict(good, owner="Phase 5")
-        self.assertTrue(_g4_entry_problems(no_owner, expected))
-        unknown = _g4_covers_problems(
-            [["zzz.ts", 9, "TS2339"]], {("a.ts", 1, "TS2339")}, ("demo/direct", "types")
+        no_list = dict(entry, consumers="demo/a.ts")
+        self.assertTrue(_g4_entry_problems(no_list, [("demo/direct", "types")], []))
+        no_reason = dict(entry, candidate="none-yet")
+        self.assertTrue(_g4_entry_problems(no_reason, [("demo/direct", "types")], []))
+        subset = _g4_consumer_set_problems(
+            [], ["demo/a.ts", "demo/b.ts"], ("demo/direct", "types")
         )
-        self.assertTrue(unknown)
-        non_js_api = _g4_covers_problems(
-            [["other.ts", 3, "TS5102"]], {("a.ts", 1, "TS2339")}, ("demo/direct", "types")
+        self.assertTrue(subset)
+        stranger = _g4_consumer_set_problems(
+            ["demo/a.ts", "demo/elsewhere.ts"], ["demo/a.ts"], ("demo/direct", "types")
         )
-        self.assertTrue(non_js_api)
-        self.assertTrue(
-            _g4_coverage_problems(
-                {("demo/direct", "types"): set()},
-                {("demo/direct", "types"): {("a.ts", 1, "TS2339")}},
-            )
-        )
-        gone = _g4_consumer_problems(
-            {}, ["demo/direct/a.ts"], "x", [], [], ("demo/direct", "types")
-        )
-        self.assertTrue(gone)
-        missing_file = _g4_consumer_problems(
-            {"file": "demo/direct/a.ts"}, ["demo/direct/a.ts"], None, [], [], ("demo/direct", "types")
-        )
-        self.assertTrue(missing_file)
-        no_route = _g4_consumer_problems(
-            {"file": "demo/indirect/b.test.ts"},
-            [],
-            "x",
-            ["unrelated log"],
-            ["other-lib"],
-            ("demo/indirect", "tests"),
-        )
-        self.assertTrue(no_route)
-        changed = _g4_api_problems(
-            ["createProgram"],
-            'import * as ts from "typescript";\nconst f = ts.createSourceFile("a", "", 1, True);\n',
+        self.assertTrue(stranger)
+        ghost = _g4_consumer_problems(
+            {"file": "demo/nonexistent.ts", "api_members": []},
+            entry,
+            base_sha,
+            vocab,
+            unstable,
+            {},
             ("demo/direct", "types"),
         )
-        self.assertTrue(changed)
-        outside = _g4_candidate_problems(
-            "esbuild", True, 5, [], ("demo/direct", "types")
+        self.assertTrue(ghost)
+        bogus = _g4_consumer_problems(
+            {
+                "file": accounts_file,
+                "api_members": members_of[accounts_file],
+                "candidate": "esbuild",
+            },
+            entry,
+            base_sha,
+            vocab,
+            unstable,
+            {},
+            ("demo/direct", "types"),
         )
-        self.assertTrue(outside)
-        lock_lie = _g4_candidate_problems(
-            "oxlint", True, 0, [], ("demo/direct", "types")
+        self.assertTrue(bogus)
+        self.assertIn("closed set", bogus[0])
+        empty_members = _g4_consumer_problems(
+            {"file": accounts_file, "api_members": []},
+            entry,
+            base_sha,
+            vocab,
+            unstable,
+            {},
+            ("demo/direct", "types"),
         )
+        self.assertTrue(empty_members)
+        self.assertIn("api_members", empty_members[0])
+        resolver = _g4_consumer_problems(
+            {"file": boundary_file, "api_members": members_of[boundary_file]},
+            dict(entry, candidate="oxc-parser"),
+            base_sha,
+            vocab,
+            unstable,
+            {},
+            ("demo/direct", "types"),
+        )
+        self.assertTrue(resolver)
+        self.assertIn("AST-only", resolver[0])
+        transpiler = _g4_consumer_problems(
+            {"file": sync_file, "api_members": members_of[sync_file]},
+            dict(entry, candidate="oxc-parser"),
+            base_sha,
+            vocab,
+            unstable,
+            {},
+            ("demo/direct", "types"),
+        )
+        self.assertTrue(transpiler)
+        self.assertIn("AST-only", transpiler[0])
+        host_program = _g4_consumer_problems(
+            {"file": helper_file, "api_members": members_of[helper_file]},
+            dict(entry, candidate="@babel/parser"),
+            base_sha,
+            vocab,
+            unstable,
+            {},
+            ("demo/direct", "types"),
+        )
+        self.assertTrue(host_program)
+        self.assertIn("AST-only", host_program[0])
+        unstable_miss = _g4_consumer_problems(
+            {"file": helper_file, "api_members": members_of[helper_file]},
+            dict(entry, candidate="typescript/unstable"),
+            base_sha,
+            vocab,
+            unstable,
+            {},
+            ("demo/direct", "types"),
+        )
+        self.assertTrue(unstable_miss)
+        self.assertIn("unstable", unstable_miss[0])
+        no_reason_consumer = _g4_consumer_problems(
+            {"file": sync_file, "api_members": members_of[sync_file]},
+            dict(entry, candidate="none-yet"),
+            base_sha,
+            vocab,
+            unstable,
+            {},
+            ("demo/direct", "types"),
+        )
+        self.assertTrue(no_reason_consumer)
+        self.assertIn("reason", no_reason_consumer[0])
+        bad_route = _g4_indirect_problems(
+            {"consumers": [], "indirect_via": "no-such-lib"}, ["other log"], ["dep-a"], ("demo/x", "tests")
+        )
+        self.assertTrue(bad_route)
+        no_route = _g4_indirect_problems(
+            {"consumers": []}, ["some log"], ["dep-a"], ("demo/x", "tests")
+        )
+        self.assertTrue(no_route)
+        bad_code = _g4_cover_code_problems(
+            [["a.ts", 1, "TS9999"]], {"TS2339"}, ("demo/direct", "types")
+        )
+        self.assertTrue(bad_code)
+        self.assertIn("TS9999", bad_code[0])
+        malformed = _g4_cover_code_problems(
+            [["a.ts", 1]], {"TS2339"}, ("demo/direct", "types")
+        )
+        self.assertTrue(malformed)
+        lock_lie = _g4_lock_flag_problems("oxlint", True, 0, ("demo/direct", "types"))
         self.assertTrue(lock_lie)
-        checker_ast = _g4_candidate_problems(
-            "oxc-parser", True, 4, ["createProgram"], ("demo/direct", "types")
+        self.assertIn("in_lockfile", lock_lie[0])
+        outside = _g4_lock_flag_problems("esbuild", False, 0, ("demo/direct", "types"))
+        self.assertTrue(outside)
+        self.assertIn("closed set", outside[0])
+        row = {
+            "workspace": "demo/direct",
+            "kind": "types",
+            "consumers": [{"file": "demo/a.ts", "api_members": ["isIdentifier"]}],
+            "candidate": "oxc-parser",
+            "owner": "TR7 / Phase 5",
+            "covers": [["a.ts", 1, "TS2339"]],
+        }
+        fixed = dict(
+            entry,
+            consumers=[{"file": "demo/a.ts", "api_members": ["createSourceFile"]}],
         )
-        self.assertTrue(checker_ast)
-        no_question = _g4_decision_problems(
-            "## Options\n- **A.** x\n- **B.** y\n- **C.** z\n## Default\nDefault: A\n",
-            [],
-        )
-        self.assertTrue(no_question)
-        no_fence = _g4_decision_problems(
-            "## Question\nQ\n## Options\n- **A.** x\n- **B.** y\n- **C.** z\n"
-            "## Default\nDefault: option A\n",
-            [],
-        )
-        self.assertTrue(no_fence)
-        wrong_default = _g4_default_problems(
-            "## Question\nQ\n## Options\n- **A.** x\n- **B.** y\n- **C.** z\n"
-            "## Default\nDefault: option B\n"
-        )
-        self.assertTrue(wrong_default)
-        tsrs_default = _g4_default_problems(
-            "## Question\nQ\n## Options\n- **A.** x\n- **B.** y\n- **C.** z\n"
-            "## Default\nDefault: option A with tsrs\n"
-        )
-        self.assertTrue(tsrs_default)
-        accepted_b = _g4_default_problems(
-            "## Question\nQ\n## Options\n- **A.** x\n"
-            "- **B.** Keep a private alias as the path.\n- **C.** z\n"
-            "## Default\nDefault: option A\n"
-        )
-        self.assertTrue(accepted_b)
-        late_gap = _g4_late_problems(
-            {}, {"demo/direct": {("a.ts", 1, "TS2339")}}
-        )
-        self.assertTrue(late_gap)
-        late_drift = _g4_late_problems(
-            {("demo/direct", "types"): dict(good, covers=[])},
-            {"demo/direct": {("a.ts", 1, "TS2339")}},
-        )
-        self.assertTrue(late_drift)
-        shipped = _g4_codechange_problems(
-            [dict(good, fix_paths=["demo/direct/tsconfig.json"])]
-        )
-        self.assertTrue(shipped)
-        self.assertTrue(_g4_codechange_problems([]))
+        self.assertTrue(_g4_row_fixes_problems(row, fixed, ("demo/direct", "types")))
+        moved = dict(row, candidate="typescript/unstable")
+        self.assertTrue(_g4_row_fixes_problems(moved, entry, ("demo/direct", "types")))
+        renamed = dict(row, owner="TR7")
+        self.assertTrue(_g4_row_fixes_problems(renamed, entry, ("demo/direct", "types")))
+        rescoped = dict(row, covers=[["a.ts", 1, "TS9999"]])
+        self.assertTrue(_g4_row_fixes_problems(rescoped, entry, ("demo/direct", "types")))
 
     def _g4_row_record(self, key: tuple[str, str]) -> dict[str, Any] | None:
         """Find the TR4 row for one G4 entry key.
