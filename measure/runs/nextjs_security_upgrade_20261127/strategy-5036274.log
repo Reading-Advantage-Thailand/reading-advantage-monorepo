@@ -8,3 +8,16 @@ result: authored test-strategy.md with phase gates, runner expectations, risk an
 tests_run: none (strategy authoring; no source or dependency checks)
 files_changed: measure/tracks/nextjs_security_upgrade_20261127/test-strategy.md; measure/tracks/nextjs_security_upgrade_20261127/plan.md; measure/runs/nextjs_security_upgrade_20261127/strategy-5036274.log
 handoff: Orchestrator captures immutable phase_base_sha immediately after committing the strategy and role record, before Red.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: nextjs_security_upgrade_20261127
+phase: Phase 1: Next.js security patch and verification
+commits: 16b359c4ea15b7712d5939426e4692717e9f18fa (strategy)
+tests_run: none (no tests were run)
+files_changed: measure/runs/nextjs_security_upgrade_20261127/strategy-5036274.log
+plan_updates: P1.1 marked in progress and linked to the strategy and role record in commit 16b359c4ea15b7712d5939426e4692717e9f18fa
+known_failures: none observed; no tests were run
+handoff: Capture immutable phase_base_sha after the strategy commit and before Red. This log correction changes no test evidence.
+END_MEASURE_AGENT_RESULT
