@@ -1,0 +1,72 @@
+Immutable Phase 3 acceptance — FAIL.
+Phase base: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e.
+Role base and audited HEAD: 79dea14869c3e9aa1c1d44ab8676e783b568c8d1.
+The initial worktree is clean. The phase base is an ancestor. All 1882 diff paths are in measure/.
+The report is trial evidence only. DO NOT USE FOR ROLLOUT.
+
+Exact test environment:
+PYTHONDONTWRITEBYTECODE=1
+P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1
+P3_GREEN_COMMITS="366734bb6 8e988bf24 578e8feac 560421297 8dd980472 437840cce 3018355fb be578b6d0 727cacca4 a17031aa8 7a71477e8 c4f70e9bf 2c0df4cd0 6d4c3695a"
+
+python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial
+Exit 1. Ran 244 tests in 14.935s. FAILED (failures=12). No errors.
+P3TrialFixFinalTests:
+test_after_classes_recomputed
+test_after_rows_cover_regressions
+test_dual_green_recorded
+test_labels_5b8_unchanged_pass
+test_late_regressions_listed
+test_no_open_regression
+test_pm_decision_rows_cited
+test_rerun_logs_labeled
+test_state_restored
+test_summary_recomputed
+P3TrialFixG4Tests:
+test_negative_variants_exact_consumers
+test_positive_control_exact_consumers
+The ten GF names match the GF and TR8 Green logs. The two G4 names match the manual debt record. No additional failure name occurs.
+
+python3 -m unittest measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialReportTests
+Exit 0. Ran 66 tests. OK.
+python3 -m unittest measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialCleanupTests
+Exit 0. Ran 58 tests. OK.
+
+python3 -m unittest measure.tests.test_typescript7_native_migration_phase2
+Exit 1. Ran 36 tests. FAILED (failures=5). No errors.
+P2T1PeerNoteTests.test_repo_values_are_cited
+P2T2ScopeTests.test_green_commits_in_scope
+P2T2ScopeTests.test_lock_diff_in_scope
+P2T3ResolvedNoteTests.test_gate_results_complete
+P2T3ResolvedNoteTests.test_probe_logs_hold_status
+Names match the known set.
+python3 -m unittest measure.tests.test_typescript7_native_migration_phase3_vinext
+Exit 0. Ran 29 tests. OK (skipped=21). Option A skips are explicit.
+
+Independent read-only recount: 42 valid pairs, median time ratio 1.389250858000858, median RSS ratio 0.47104444492724373.
+After rows: 40 unique pairs, 18 fixed, 22 pm-decision, zero open.
+Exact lock packages peer parse: 19 names. Report JA-1: 20 pairs, 37 direct and three indirect entries.
+Trial path and branch absent. Archive tag archive/ts7-trial-p3-20261130 points to f08a0339ad25c80ceaf014afa93c82dfae9f1884 and retains all five commits.
+TR8 record holds passing checksum, gzip, stack and snapshot checks. The targeted cleanup class passes.
+No aggregate repository test, lint, check-types or build runs per 5b.10. No live trial recreation.
+
+The strategy requires the whole module at closeout. The exact recorded failure set remains a failed gate.
+Review A F2 at ad02118b8 is unresolved. Required final patch-stack Review B and adversarial result are absent at the audited HEAD.
+The intervening cleanup and manual evidence commits change more than test files and measure/runs/. No test-only advance exception applies.
+The PM cap closes TR5 and TR7 with debt. The manual record explicitly does not accept the mechanical gate.
+Contract line 49 requires no blockers and no violations for a pass. The round limit stops further remediation, not the gate.
+Keep TypeScript 5.9.3, no second compiler in CI, no rollout, and no Phase 5 start. Preserve the report with the PM decision.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+commits: none
+tests_run: whole trial module exit 1 (244 tests, 12 recorded failures); TR7 targeted exit 0 (66 tests); TR8 targeted exit 0 (58 tests); Phase 2 module exit 1 (36 tests, five known failures); vinext module exit 0 (29 tests, 21 option-A skips); read-only scope, report recount, and trial archive checks as above
+files_changed: phase-acceptance-79dea148.json, phase-acceptance-79dea148.log
+plan_updates: none
+known_failures: ten P3TrialFixFinalTests and two P3TrialFixG4Tests names above; five Phase 2 stale tests; TR7 Review A F2; missing current-HEAD final stack security and adversarial approvals
+handoff: FAIL the mechanical phase gate at the exact HEAD. The PM accepted trial evidence only. Keep TR5 and TR7 closed under their caps. Shelf the remainder as directed, without a passing acceptance claim. No rollout; stay on TypeScript 5.9.3; DO NOT USE FOR ROLLOUT. Re-entry requires a new decision and a clean gate with current prerequisites.
+END_MEASURE_AGENT_RESULT

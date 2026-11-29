@@ -673,6 +673,15 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - Implementation commit: `2c0df4cd00974e04ad3ec02903845792d88c3708` (record, nine after logs, canonical role log). No product source, manifest, lockfile, trial file, or patch changed. TR7 do-not-use warning preserved. Manual Phase 3 user verification stays open.
 - [x] Task: Measure - User Manual Verification 'Phase 3: TypeScript 7 trial (PM step 1)' (Protocol in workflow.md). Evidence: `phase-3-verification.md`; PM decision 2026-11-30 04:50 (42 valid pairs, median TS7/TS5.9 time 1.389 / 38.9% slower, peak RSS 0.471 / 52.9% lower; 40 regressions 18 fixed, 22 held, 0 open; 19 peers + 20 JA-1 pairs verified; TR7 Review A failed test meaning; report DO NOT USE FOR ROLLOUT; stay TS5.9.3, no rollout, no second compiler in CI, Phase 5 not started). PM accepts trial evidence, not the Phase 3 mechanical gate. TR7 and TR8 markers and the do-not-use warning stay unchanged. Phase acceptance still to run. No shelf after this record; the remainder is shelved only after the immutable Phase 3 acceptance (PM instruction).
 
+#### Phase 3 acceptance and shelf record (PM 2026-11-30 04:50, picker run 6575)
+
+- Role: record only. No test, task marker, registry, metadata, or correction edit. No push, merge, deploy, install, or cleanup. Branches other than `ts7/phase3` and the registry stay untouched on this branch; the shelf lands on master and preserves its rows.
+- Immutable acceptance ran at audited HEAD `79dea14869c3e9aa1c1d44ab8676e783b568c8d1`. Artifacts `measure/runs/typescript7_native_migration_20260710/phase-acceptance-79dea148.json` and `.log` are preserved unchanged and force-added from ignore. Mechanical gate: exit 1, status `fail`, `retry_recommendation: escalate_human`.
+- Gate outcome: all 11 Phase 3 task markers are `[x]` and the PM accepted the manual trial evidence. The mechanical phase gate is NOT accepted. Aggregate trial module: `Ran 244 tests`, `FAILED (failures=12)` — 10 `P3TrialFixFinalTests` TR5-GF residuals and two `P3TrialFixG4Tests` guards that read the removed trial install. Review A at `ad02118b8` remains `fail` on F2 test meaning. Required current-HEAD final stack Review B and adversarial result are absent; no test-only advance applies.
+- Compiler state: TypeScript 7.0.2 is slower on this repo (median time ratio 1.389, 38.9% slower; median peak RSS ratio 0.471, 52.9% lower). Keep TypeScript 5.9.3. No rollout, no second compiler in CI. TR7 `do-not-use-for-rollout` warning stays. TR8 passed (trial path and branch absent, archive tag retains all five commits, checksum, gzip, stack, and snapshot checks pass).
+- Exact PM shelf status: `shelved, not done (PM 2026-11-30): TS7 slower on this repo; retry at the next TS 7.x release with the type-aware/emit consumers and the test debt as entry conditions`.
+- Phase 4 and Phase 5 remain not started. Do not mark Phase 3 accepted and do not archive the track as done. Existing escalation metadata and contracts are unchanged.
+
 ### Phase 3 Task 1 strategy evidence (Measure Strategy, 2026-11-28)
 
 - Role: Measure Strategy. Model: claude-code/claude-sonnet-5-5. Task: the vinext bump (the first Phase 3 task) only.
