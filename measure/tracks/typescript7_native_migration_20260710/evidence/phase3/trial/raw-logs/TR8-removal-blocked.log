@@ -1,0 +1,114 @@
+=== TR8 removal blocked evidence (Jr Green, role_base 026b0a25a) ===
+=== exact command run ===
+git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase3 worktree remove /home/daniebo/Desktop/rama-worktrees/ts7-trial
+=== command output / exit ===
+error: failed to delete '/home/daniebo/Desktop/rama-worktrees/ts7-trial': Permission denied
+REMOVE_EXIT=255
+=== state after blocked removal ===
+--- git worktree list --porcelain ---
+worktree /home/daniebo/Desktop/reading-advantage-monorepo
+HEAD e4210965fada556f50ba5eab11823a9816e42f0d
+branch refs/heads/master
+
+worktree /home/daniebo/Desktop/rama-worktrees/accounting-intake-p7
+HEAD f54d045fb29b3477645a7303e087e1e39d3d287c
+branch refs/heads/accounting/drive-intake-p7
+
+worktree /home/daniebo/Desktop/rama-worktrees/reading-standard-base
+HEAD dd49eec0418121d7de4fe431cb9db8dffaa9133d
+branch refs/heads/reading/standard-base
+
+worktree /home/daniebo/Desktop/rama-worktrees/sales-january-course
+HEAD 965b39c70bc179fd6cefbd47cce37f390040b392
+branch refs/heads/sales/january-course
+
+worktree /home/daniebo/Desktop/rama-worktrees/sales-seed-1c531677
+HEAD 5d8c0ac61d5d49fdd5ec79e1c4fa76a89570cfc6
+branch refs/heads/sales/seed-1c531677-20261124
+
+worktree /home/daniebo/Desktop/rama-worktrees/storytime-media-fixture
+HEAD 9c51ad668cb66a5ddbc837d763f1f30fce87c50b
+branch refs/heads/storytime/media-list-fixture
+
+worktree /home/daniebo/Desktop/rama-worktrees/ts7-phase3
+HEAD 026b0a25acd337c1e599d371c74244bdd9300c09
+branch refs/heads/ts7/phase3
+
+worktree /home/daniebo/Desktop/rama-worktrees/www-launch-post-20261126
+HEAD 99acf536a4f66a62f7432ad196c9f3a62b8a501a
+branch refs/heads/www/launch-post-20261126
+
+--- trial path on disk ---
+TRIAL_PATH_PRESENT
+--- .git/worktrees/ts7-trial metadata ---
+WORKTREE_METADATA_ABSENT
+--- git -C trial status --short ---
+fatal: not a git repository: /home/daniebo/Desktop/reading-advantage-monorepo/.git/worktrees/ts7-trial
+--- git branch -a (trial branch) ---
++ accounting/drive-intake-p7
+  chore/ci-green
+  chore/dependency-refresh-20261121
+  chore/monorepo-boundaries
+  chore/prompt-audit-push
+  codex/reading-advantage-refactor
+  forge/filled-shelves-sync
++ master
+  measure/primary-book-editions
+  primary/build-info
++ reading/standard-base
++ sales/january-course
++ sales/seed-1c531677-20261124
+  security/next-16-4-6
+  storytime/home-look
++ storytime/media-list-fixture
+  storytime/speed-20261123
+  storytime/split-ground-layer
+* ts7/phase3
+  ts7/phase3-trial
+  ts7/trial-p3
+  www/daily-posts-1116-1117
++ www/launch-post-20261126
+  www/real-logos
+  www/real-logos-release
+  remotes/origin/HEAD -> origin/master
+  remotes/origin/chore/prompt-audit-push
+  remotes/origin/codex/typescript7-native-migration
+  remotes/origin/master
+  remotes/origin/pilot/cloud-accounting-app-coverage
+  remotes/origin/pilot/cloud-accounts-app-coverage
+  remotes/origin/pilot/cloud-api-coverage-tests
+  remotes/origin/pilot/cloud-auth-coverage-tests
+  remotes/origin/pilot/cloud-authz-codecamp
+  remotes/origin/pilot/cloud-authz-codecamp-fix
+  remotes/origin/pilot/cloud-authz-primary
+  remotes/origin/pilot/cloud-authz-primary-fix
+  remotes/origin/pilot/cloud-backend-coverage-tests
+  remotes/origin/pilot/cloud-backend-tests
+  remotes/origin/pilot/cloud-codecamp-app-coverage
+  remotes/origin/pilot/cloud-codecamp-tests
+  remotes/origin/pilot/cloud-coverage-gaps
+  remotes/origin/pilot/cloud-db-contracts
+  remotes/origin/pilot/cloud-dead-code
+  remotes/origin/pilot/cloud-dead-code-games3d
+  remotes/origin/pilot/cloud-dead-code-safe-96
+  remotes/origin/pilot/cloud-domain-coverage-tests
+  remotes/origin/pilot/cloud-domain-coverage-tests-2
+  remotes/origin/pilot/cloud-game-cartridges-coverage
+  remotes/origin/pilot/cloud-games-small
+  remotes/origin/pilot/cloud-integration-gate
+  remotes/origin/pilot/cloud-primary-app-coverage
+  remotes/origin/pilot/cloud-primary-i18n-th
+  remotes/origin/pilot/cloud-primary-lint-tests
+  remotes/origin/pilot/cloud-reading-advantage-app
+  remotes/origin/pilot/cloud-sales-app-coverage
+  remotes/origin/pilot/cloud-srs-practice-coverage
+  remotes/origin/pilot/cloud-storytime-a11y
+  remotes/origin/pilot/cloud-storytime-content-trace
+  remotes/origin/pilot/cloud-storytime-standalone-content
+  remotes/origin/pilot/cloud-turbo-check-types-proof
+  remotes/origin/pilot/cloud-turbo-tooling
+  remotes/origin/pilot/cloud-workbooks-app-tests
+  remotes/origin/pilot/cloud-zod-compat
+  remotes/origin/security/next-16-4-6
+  remotes/origin/www/real-logos-release
+--- role git status --short ---
