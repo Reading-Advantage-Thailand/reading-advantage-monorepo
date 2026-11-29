@@ -66,3 +66,24 @@ f3_fix: marketing boot row tests_total=14, tests_passed=14, tests_failed=0 from 
 new_files_added: nine g3-*.wrap wrapper source records
 handoff: G3 remediation round 1 is ready for review R10. No trial source changed and no heavy rerun ran. The immutable phase_base_sha is 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e. TR5 stays [~].
 END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 G3 Review A recheck (review-a-e553b47.json) F1 embedded timing correction
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: 60e54b6b89dde5097712cdabfb4e82b524091bb8
+p3_tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
+status: pass
+tr5_marker: stays [~]; no task flipped to [x]; no task flipped to [b]
+red_recheck_result: F2, F3 and F4 withdrawn; F1 partly fixed; nine gate rows match their sources; two embedded rerun rows still differ
+green_test_result: exit 0; Ran 75 tests; OK
+earlier_classes_result: exit 0; 170 tests; OK
+vinext_result: exit 0; 29 tests; 21 skips
+corrected_fields: entries[19] packages/advantage-play-kit rerun_b wall_total_s 1229 -> 1230 and retries 0 -> 1; entries[21] packages/ai rerun_b retries 0 -> 8
+comparison: every embedded rerun row in fixes.json was compared with its matching gate row on wrapper_start_epoch, wall_total_s, retries and elapsed_s; no difference remains; gate rows continue to match the committed g3-*.wrap sources and the job logs
+trial_source_changed: false
+heavy_rerun_ran: false
+handoff: The recheck F1 correction is complete. G3 is ready for the next review. The immutable phase_base_sha is 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e. TR5 stays [~].
+END_MEASURE_AGENT_RESULT

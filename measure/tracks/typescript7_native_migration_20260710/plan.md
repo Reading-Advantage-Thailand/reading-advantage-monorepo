@@ -647,6 +647,13 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - `GREEN_TEST_COMMAND` exits 0 with 75 tests. All earlier Phase 3 classes exit 0 with 170 tests. Vinext exits 0 with 29 tests and 21 skips.
 - `TR5` stays `[~]`. G3 remediation is ready for review R10.
 
+#### TR5 G3 recheck correction (Junior Green, 2026-11-29)
+
+- The Review A recheck withdraws F2, F3 and F4. F1 stays open for two embedded rerun rows.
+- `packages/advantage-play-kit` `rerun_b` now holds `wall_total_s=1230` and `retries=1`. `packages/ai` `rerun_b` now holds `retries=8`. Both match their gate rows and the committed `g3-*.wrap` sources.
+- A full comparison of embedded rerun rows against their gate rows finds no remaining difference. No trial source changed. No heavy rerun ran.
+- `GREEN_TEST_COMMAND` exits 0 with 75 tests. Earlier classes exit 0 with 170 tests. Vinext exits 0 with 29 tests and 21 skips. `TR5` stays `[~]`.
+
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 
 - [ ] Task: Inventory the Node-only dependencies.
