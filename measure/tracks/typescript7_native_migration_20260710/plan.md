@@ -272,14 +272,16 @@ PM 2026-11-23: parked until after the 30 Nov launch.
     isolation snapshots were equal.
   - Gate: `Ran 33 tests; OK` with the Green SHA 5604212.
   - Green log: `measure/runs/typescript7_native_migration_20260710/green-p3t-tr4-d2ad67d.log`.
-- [~] Task: Fix the regression list found by the trial.
+- [x] Task: Fix the regression list found by the trial. [commit: 727cacca44f62eaf714f8f0469feaed97930a059] Evidence: `evidence/phase3/trial/regressions-after.json` with 40 recomputed rows (fixed 18, pm-decision 22, open 0, verdict `regressions-found`), 81 gates, and `patches/install.patch` for TR8.
+  - GF reran every regression row on 7.0.2 and 5.9.3 on the final trial tree (G1+G2+G3 applied). Fixed rows are dual-green with CONTROL_CONFIG=committed and TS_MODULE proof. The 18 js-api rows stay red by JA-1 and the ai row by Q7, all deferred to Phase 5 with no second install.
+  - Open items (Late findings TR5-GF-1..5 in `measure/runs/typescript7_native_migration_20260710/green-p3t-tr5-gf-2871c96.log`): doubled fixes.json entries for 3 keys, late-row key collision with baseurl rows, the labels_5b8 loop over the frozen TR4 record, the codecamp side-A transitive-import control limit, and the mastery pre-existing residuals with no decision file. None is wrong app output. This round closes TR5 per the PM cap of 2026-11-29 17:35.
   - What: fix each new regression inside this track. The PM decides any trade-off; the track does
     not stop for a report.
   - Files: the paths named in the Phase 3 regression list.
   - Done when: each regression has a fix and a gate result, or a PM decision recorded in this track.
   - Strategy: `test-strategy.md` section 5c. Rounds by cause class: G1 `types-default`, G2 `baseurl-removed`, G3 `diagnostic-change`, G4 `js-api-consumer`, then the final re-run GF.
   - Planned records: `evidence/phase3/trial/fixes.json`, `patches/G<n>.patch`, `pm-decisions/js-api-consumer.md`, and `regressions-after.json`.
-- [ ] Task: Run the 7.1 beta as one extra data point.
+- [~] Task: Run the 7.1 beta as one extra data point.
   - What: in the same worktree, repeat the type check on `packages/types`, `packages/domain`,
     and `apps/primary-advantage` with the 7.1 beta. Label the result "extra data point".
   - Files: trial evidence (same folder).
