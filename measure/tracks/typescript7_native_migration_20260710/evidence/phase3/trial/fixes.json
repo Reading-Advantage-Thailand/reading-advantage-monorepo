@@ -8215,10 +8215,8 @@
             "canHaveModifiers",
             "createSourceFile",
             "forEachChild",
-            "get",
             "getModifiers",
             "getText",
-            "has",
             "isFunctionDeclaration",
             "isIdentifier",
             "isPropertyAccessExpression",
@@ -8297,9 +8295,7 @@
             "createCompilerHost",
             "createProgram",
             "createSourceFile",
-            "delete",
             "forEachChild",
-            "get",
             "getAliasedSymbol",
             "getPropertyOfType",
             "getResolvedSignature",
@@ -8307,7 +8303,6 @@
             "getSymbolAtLocation",
             "getTypeAtLocation",
             "getTypeChecker",
-            "has",
             "isArrayLiteralExpression",
             "isArrowFunction",
             "isAsExpression",
@@ -8358,8 +8353,7 @@
             "isTypeNode",
             "isTypeOfExpression",
             "isVariableDeclaration",
-            "isVariableDeclarationList",
-            "set"
+            "isVariableDeclarationList"
           ],
           "candidate": "none-yet",
           "reason": "7.0.2 exports no JavaScript compiler API for the host members used by phase-7-i18n-contract.ts; TR7 probes a replacement in Phase 5.",
@@ -8375,7 +8369,6 @@
             "canHaveModifiers",
             "createSourceFile",
             "getModifiers",
-            "has",
             "isExportDeclaration",
             "isFunctionDeclaration",
             "isIdentifier",
@@ -9061,7 +9054,6 @@
             "StringLiteralLike",
             "createSourceFile",
             "forEachChild",
-            "has",
             "isCallExpression",
             "isExportDeclaration",
             "isIdentifier",
@@ -9079,19 +9071,15 @@
             "ScriptKind",
             "ScriptTarget",
             "createSourceFile",
-            "forEach",
             "forEachChild",
-            "get",
             "getText",
-            "has",
             "isIdentifier",
             "isJsxAttribute",
             "isJsxExpression",
             "isJsxOpeningElement",
             "isJsxSelfClosingElement",
             "isStringLiteral",
-            "isVariableDeclaration",
-            "set"
+            "isVariableDeclaration"
           ]
         },
         {
@@ -9103,7 +9091,6 @@
             "createSourceFile",
             "forEachChild",
             "getText",
-            "has",
             "isIdentifier",
             "isJsxAttribute",
             "isJsxOpeningElement",
@@ -9271,7 +9258,6 @@
             "StringLiteralLike",
             "createSourceFile",
             "forEachChild",
-            "has",
             "isCallExpression",
             "isExportDeclaration",
             "isIdentifier",
@@ -9289,19 +9275,15 @@
             "ScriptKind",
             "ScriptTarget",
             "createSourceFile",
-            "forEach",
             "forEachChild",
-            "get",
             "getText",
-            "has",
             "isIdentifier",
             "isJsxAttribute",
             "isJsxExpression",
             "isJsxOpeningElement",
             "isJsxSelfClosingElement",
             "isStringLiteral",
-            "isVariableDeclaration",
-            "set"
+            "isVariableDeclaration"
           ]
         },
         {
@@ -9313,7 +9295,6 @@
             "createSourceFile",
             "forEachChild",
             "getText",
-            "has",
             "isIdentifier",
             "isJsxAttribute",
             "isJsxOpeningElement",
@@ -9805,7 +9786,6 @@
             "createSourceFile",
             "forEachChild",
             "getText",
-            "has",
             "isAsExpression",
             "isNonNullExpression",
             "isSatisfiesExpression",
@@ -9849,7 +9829,6 @@
             "createSourceFile",
             "forEachChild",
             "getText",
-            "has",
             "isAsExpression",
             "isNonNullExpression",
             "isSatisfiesExpression",
@@ -9933,9 +9912,7 @@
             "canHaveModifiers",
             "createSourceFile",
             "getJSDocCommentsAndTags",
-            "getLineAndCharacterOfPosition",
             "getModifiers",
-            "getStart",
             "isClassDeclaration",
             "isFunctionDeclaration",
             "isImportDeclaration",
@@ -9984,9 +9961,7 @@
             "canHaveModifiers",
             "createSourceFile",
             "getJSDocCommentsAndTags",
-            "getLineAndCharacterOfPosition",
             "getModifiers",
-            "getStart",
             "isClassDeclaration",
             "isFunctionDeclaration",
             "isImportDeclaration",
@@ -10108,8 +10083,6 @@
             "SourceFile",
             "SyntaxKind",
             "createSourceFile",
-            "get",
-            "has",
             "isArrayLiteralExpression",
             "isArrowFunction",
             "isAsExpression",
@@ -10127,9 +10100,7 @@
             "isSatisfiesExpression",
             "isShorthandPropertyAssignment",
             "isStringLiteral",
-            "isVariableStatement",
-            "set",
-            "update"
+            "isVariableStatement"
           ]
         }
       ],
@@ -10182,8 +10153,6 @@
             "SourceFile",
             "SyntaxKind",
             "createSourceFile",
-            "get",
-            "has",
             "isArrayLiteralExpression",
             "isArrowFunction",
             "isAsExpression",
@@ -10201,9 +10170,7 @@
             "isSatisfiesExpression",
             "isShorthandPropertyAssignment",
             "isStringLiteral",
-            "isVariableStatement",
-            "set",
-            "update"
+            "isVariableStatement"
           ]
         }
       ],
@@ -10450,14 +10417,9 @@
           "api_members": [
             "Node",
             "ScriptTarget",
-            "clear",
             "createSourceFile",
             "forEachChild",
-            "get",
-            "has",
-            "isPropertyAccessExpression",
-            "set",
-            "update"
+            "isPropertyAccessExpression"
           ]
         },
         {
@@ -10478,12 +10440,9 @@
             "SourceFile",
             "SyntaxKind",
             "createSourceFile",
-            "delete",
             "forEachChild",
-            "get",
             "getLineAndCharacterOfPosition",
             "getStart",
-            "has",
             "isAsExpression",
             "isAwaitExpression",
             "isBinaryExpression",
@@ -10516,7 +10475,6 @@
             "isVariableStatement",
             "parseConfigFileTextToJson",
             "parseJsonConfigFileContent",
-            "set",
             "sys"
           ],
           "candidate": "none-yet",
@@ -10530,8 +10488,7 @@
             "ScriptKind",
             "ScriptTarget",
             "SourceFile",
-            "createSourceFile",
-            "strict"
+            "createSourceFile"
           ]
         },
         {
@@ -10549,7 +10506,6 @@
             "forEachChild",
             "getLineAndCharacterOfPosition",
             "getStart",
-            "has",
             "isCallExpression",
             "isElementAccessExpression",
             "isExportDeclaration",
@@ -10557,8 +10513,7 @@
             "isImportDeclaration",
             "isNamespaceImport",
             "isPropertyAccessExpression",
-            "isStringLiteralLike",
-            "strict"
+            "isStringLiteralLike"
           ]
         }
       ],
@@ -10982,14 +10937,9 @@
           "api_members": [
             "Node",
             "ScriptTarget",
-            "clear",
             "createSourceFile",
             "forEachChild",
-            "get",
-            "has",
-            "isPropertyAccessExpression",
-            "set",
-            "update"
+            "isPropertyAccessExpression"
           ]
         },
         {
@@ -11010,12 +10960,9 @@
             "SourceFile",
             "SyntaxKind",
             "createSourceFile",
-            "delete",
             "forEachChild",
-            "get",
             "getLineAndCharacterOfPosition",
             "getStart",
-            "has",
             "isAsExpression",
             "isAwaitExpression",
             "isBinaryExpression",
@@ -11048,7 +10995,6 @@
             "isVariableStatement",
             "parseConfigFileTextToJson",
             "parseJsonConfigFileContent",
-            "set",
             "sys"
           ],
           "candidate": "none-yet",
@@ -11062,8 +11008,7 @@
             "ScriptKind",
             "ScriptTarget",
             "SourceFile",
-            "createSourceFile",
-            "strict"
+            "createSourceFile"
           ]
         },
         {
@@ -11081,7 +11026,6 @@
             "forEachChild",
             "getLineAndCharacterOfPosition",
             "getStart",
-            "has",
             "isCallExpression",
             "isElementAccessExpression",
             "isExportDeclaration",
@@ -11089,8 +11033,7 @@
             "isImportDeclaration",
             "isNamespaceImport",
             "isPropertyAccessExpression",
-            "isStringLiteralLike",
-            "strict"
+            "isStringLiteralLike"
           ]
         }
       ],
@@ -13722,11 +13665,9 @@
             "ScriptKind",
             "ScriptTarget",
             "createSourceFile",
-            "error",
             "forEachChild",
             "getLineAndCharacterOfPosition",
             "getStart",
-            "has",
             "isCallExpression",
             "isIdentifier",
             "isPropertyAccessExpression"
@@ -13769,8 +13710,6 @@
           "api_members": [
             "ModuleKind",
             "ScriptTarget",
-            "error",
-            "log",
             "transpileModule"
           ],
           "candidate": "none-yet",
@@ -13827,8 +13766,6 @@
           "api_members": [
             "ModuleKind",
             "ScriptTarget",
-            "error",
-            "log",
             "transpileModule"
           ],
           "candidate": "none-yet",
@@ -13877,10 +13814,8 @@
             "canHaveModifiers",
             "createSourceFile",
             "forEachChild",
-            "get",
             "getModifiers",
             "getText",
-            "has",
             "isFunctionDeclaration",
             "isIdentifier",
             "isPropertyAccessExpression",
@@ -14083,9 +14018,7 @@
             "createCompilerHost",
             "createProgram",
             "createSourceFile",
-            "delete",
             "forEachChild",
-            "get",
             "getAliasedSymbol",
             "getPropertyOfType",
             "getResolvedSignature",
@@ -14093,7 +14026,6 @@
             "getSymbolAtLocation",
             "getTypeAtLocation",
             "getTypeChecker",
-            "has",
             "isArrayLiteralExpression",
             "isArrowFunction",
             "isAsExpression",
@@ -14144,8 +14076,7 @@
             "isTypeNode",
             "isTypeOfExpression",
             "isVariableDeclaration",
-            "isVariableDeclarationList",
-            "set"
+            "isVariableDeclarationList"
           ],
           "candidate": "none-yet",
           "reason": "7.0.2 exports no JavaScript compiler API for the host members used by phase-7-i18n-contract.ts; TR7 probes a replacement in Phase 5.",
@@ -14161,7 +14092,6 @@
             "canHaveModifiers",
             "createSourceFile",
             "getModifiers",
-            "has",
             "isExportDeclaration",
             "isFunctionDeclaration",
             "isIdentifier",

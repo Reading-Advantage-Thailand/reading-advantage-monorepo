@@ -58,10 +58,8 @@ base lockfile. No row lists a fix path.
           "canHaveModifiers",
           "createSourceFile",
           "forEachChild",
-          "get",
           "getModifiers",
           "getText",
-          "has",
           "isFunctionDeclaration",
           "isIdentifier",
           "isPropertyAccessExpression",
@@ -126,9 +124,7 @@ base lockfile. No row lists a fix path.
           "createCompilerHost",
           "createProgram",
           "createSourceFile",
-          "delete",
           "forEachChild",
-          "get",
           "getAliasedSymbol",
           "getPropertyOfType",
           "getResolvedSignature",
@@ -136,7 +132,6 @@ base lockfile. No row lists a fix path.
           "getSymbolAtLocation",
           "getTypeAtLocation",
           "getTypeChecker",
-          "has",
           "isArrayLiteralExpression",
           "isArrowFunction",
           "isAsExpression",
@@ -187,8 +182,7 @@ base lockfile. No row lists a fix path.
           "isTypeNode",
           "isTypeOfExpression",
           "isVariableDeclaration",
-          "isVariableDeclarationList",
-          "set"
+          "isVariableDeclarationList"
         ],
         "candidate": "none-yet",
         "reason": "7.0.2 exports no JavaScript compiler API for the host members used by phase-7-i18n-contract.ts; TR7 probes a replacement in Phase 5.",
@@ -204,7 +198,6 @@ base lockfile. No row lists a fix path.
           "canHaveModifiers",
           "createSourceFile",
           "getModifiers",
-          "has",
           "isExportDeclaration",
           "isFunctionDeclaration",
           "isIdentifier",
@@ -862,7 +855,6 @@ base lockfile. No row lists a fix path.
           "StringLiteralLike",
           "createSourceFile",
           "forEachChild",
-          "has",
           "isCallExpression",
           "isExportDeclaration",
           "isIdentifier",
@@ -880,19 +872,15 @@ base lockfile. No row lists a fix path.
           "ScriptKind",
           "ScriptTarget",
           "createSourceFile",
-          "forEach",
           "forEachChild",
-          "get",
           "getText",
-          "has",
           "isIdentifier",
           "isJsxAttribute",
           "isJsxExpression",
           "isJsxOpeningElement",
           "isJsxSelfClosingElement",
           "isStringLiteral",
-          "isVariableDeclaration",
-          "set"
+          "isVariableDeclaration"
         ]
       },
       {
@@ -904,7 +892,6 @@ base lockfile. No row lists a fix path.
           "createSourceFile",
           "forEachChild",
           "getText",
-          "has",
           "isIdentifier",
           "isJsxAttribute",
           "isJsxOpeningElement",
@@ -1058,7 +1045,6 @@ base lockfile. No row lists a fix path.
           "StringLiteralLike",
           "createSourceFile",
           "forEachChild",
-          "has",
           "isCallExpression",
           "isExportDeclaration",
           "isIdentifier",
@@ -1076,19 +1062,15 @@ base lockfile. No row lists a fix path.
           "ScriptKind",
           "ScriptTarget",
           "createSourceFile",
-          "forEach",
           "forEachChild",
-          "get",
           "getText",
-          "has",
           "isIdentifier",
           "isJsxAttribute",
           "isJsxExpression",
           "isJsxOpeningElement",
           "isJsxSelfClosingElement",
           "isStringLiteral",
-          "isVariableDeclaration",
-          "set"
+          "isVariableDeclaration"
         ]
       },
       {
@@ -1100,7 +1082,6 @@ base lockfile. No row lists a fix path.
           "createSourceFile",
           "forEachChild",
           "getText",
-          "has",
           "isIdentifier",
           "isJsxAttribute",
           "isJsxOpeningElement",
@@ -1578,7 +1559,6 @@ base lockfile. No row lists a fix path.
           "createSourceFile",
           "forEachChild",
           "getText",
-          "has",
           "isAsExpression",
           "isNonNullExpression",
           "isSatisfiesExpression",
@@ -1608,7 +1588,6 @@ base lockfile. No row lists a fix path.
           "createSourceFile",
           "forEachChild",
           "getText",
-          "has",
           "isAsExpression",
           "isNonNullExpression",
           "isSatisfiesExpression",
@@ -1678,9 +1657,7 @@ base lockfile. No row lists a fix path.
           "canHaveModifiers",
           "createSourceFile",
           "getJSDocCommentsAndTags",
-          "getLineAndCharacterOfPosition",
           "getModifiers",
-          "getStart",
           "isClassDeclaration",
           "isFunctionDeclaration",
           "isImportDeclaration",
@@ -1715,9 +1692,7 @@ base lockfile. No row lists a fix path.
           "canHaveModifiers",
           "createSourceFile",
           "getJSDocCommentsAndTags",
-          "getLineAndCharacterOfPosition",
           "getModifiers",
-          "getStart",
           "isClassDeclaration",
           "isFunctionDeclaration",
           "isImportDeclaration",
@@ -1825,8 +1800,6 @@ base lockfile. No row lists a fix path.
           "SourceFile",
           "SyntaxKind",
           "createSourceFile",
-          "get",
-          "has",
           "isArrayLiteralExpression",
           "isArrowFunction",
           "isAsExpression",
@@ -1844,9 +1817,7 @@ base lockfile. No row lists a fix path.
           "isSatisfiesExpression",
           "isShorthandPropertyAssignment",
           "isStringLiteral",
-          "isVariableStatement",
-          "set",
-          "update"
+          "isVariableStatement"
         ]
       }
     ],
@@ -1885,8 +1856,6 @@ base lockfile. No row lists a fix path.
           "SourceFile",
           "SyntaxKind",
           "createSourceFile",
-          "get",
-          "has",
           "isArrayLiteralExpression",
           "isArrowFunction",
           "isAsExpression",
@@ -1904,9 +1873,7 @@ base lockfile. No row lists a fix path.
           "isSatisfiesExpression",
           "isShorthandPropertyAssignment",
           "isStringLiteral",
-          "isVariableStatement",
-          "set",
-          "update"
+          "isVariableStatement"
         ]
       }
     ],
@@ -2139,14 +2106,9 @@ base lockfile. No row lists a fix path.
         "api_members": [
           "Node",
           "ScriptTarget",
-          "clear",
           "createSourceFile",
           "forEachChild",
-          "get",
-          "has",
-          "isPropertyAccessExpression",
-          "set",
-          "update"
+          "isPropertyAccessExpression"
         ]
       },
       {
@@ -2167,12 +2129,9 @@ base lockfile. No row lists a fix path.
           "SourceFile",
           "SyntaxKind",
           "createSourceFile",
-          "delete",
           "forEachChild",
-          "get",
           "getLineAndCharacterOfPosition",
           "getStart",
-          "has",
           "isAsExpression",
           "isAwaitExpression",
           "isBinaryExpression",
@@ -2205,7 +2164,6 @@ base lockfile. No row lists a fix path.
           "isVariableStatement",
           "parseConfigFileTextToJson",
           "parseJsonConfigFileContent",
-          "set",
           "sys"
         ],
         "candidate": "none-yet",
@@ -2219,8 +2177,7 @@ base lockfile. No row lists a fix path.
           "ScriptKind",
           "ScriptTarget",
           "SourceFile",
-          "createSourceFile",
-          "strict"
+          "createSourceFile"
         ]
       },
       {
@@ -2238,7 +2195,6 @@ base lockfile. No row lists a fix path.
           "forEachChild",
           "getLineAndCharacterOfPosition",
           "getStart",
-          "has",
           "isCallExpression",
           "isElementAccessExpression",
           "isExportDeclaration",
@@ -2246,8 +2202,7 @@ base lockfile. No row lists a fix path.
           "isImportDeclaration",
           "isNamespaceImport",
           "isPropertyAccessExpression",
-          "isStringLiteralLike",
-          "strict"
+          "isStringLiteralLike"
         ]
       }
     ],
@@ -2657,14 +2612,9 @@ base lockfile. No row lists a fix path.
         "api_members": [
           "Node",
           "ScriptTarget",
-          "clear",
           "createSourceFile",
           "forEachChild",
-          "get",
-          "has",
-          "isPropertyAccessExpression",
-          "set",
-          "update"
+          "isPropertyAccessExpression"
         ]
       },
       {
@@ -2685,12 +2635,9 @@ base lockfile. No row lists a fix path.
           "SourceFile",
           "SyntaxKind",
           "createSourceFile",
-          "delete",
           "forEachChild",
-          "get",
           "getLineAndCharacterOfPosition",
           "getStart",
-          "has",
           "isAsExpression",
           "isAwaitExpression",
           "isBinaryExpression",
@@ -2723,7 +2670,6 @@ base lockfile. No row lists a fix path.
           "isVariableStatement",
           "parseConfigFileTextToJson",
           "parseJsonConfigFileContent",
-          "set",
           "sys"
         ],
         "candidate": "none-yet",
@@ -2737,8 +2683,7 @@ base lockfile. No row lists a fix path.
           "ScriptKind",
           "ScriptTarget",
           "SourceFile",
-          "createSourceFile",
-          "strict"
+          "createSourceFile"
         ]
       },
       {
@@ -2756,7 +2701,6 @@ base lockfile. No row lists a fix path.
           "forEachChild",
           "getLineAndCharacterOfPosition",
           "getStart",
-          "has",
           "isCallExpression",
           "isElementAccessExpression",
           "isExportDeclaration",
@@ -2764,8 +2708,7 @@ base lockfile. No row lists a fix path.
           "isImportDeclaration",
           "isNamespaceImport",
           "isPropertyAccessExpression",
-          "isStringLiteralLike",
-          "strict"
+          "isStringLiteralLike"
         ]
       }
     ],
@@ -5355,11 +5298,9 @@ base lockfile. No row lists a fix path.
           "ScriptKind",
           "ScriptTarget",
           "createSourceFile",
-          "error",
           "forEachChild",
           "getLineAndCharacterOfPosition",
           "getStart",
-          "has",
           "isCallExpression",
           "isIdentifier",
           "isPropertyAccessExpression"
@@ -5388,8 +5329,6 @@ base lockfile. No row lists a fix path.
         "api_members": [
           "ModuleKind",
           "ScriptTarget",
-          "error",
-          "log",
           "transpileModule"
         ],
         "candidate": "none-yet",
@@ -5432,8 +5371,6 @@ base lockfile. No row lists a fix path.
         "api_members": [
           "ModuleKind",
           "ScriptTarget",
-          "error",
-          "log",
           "transpileModule"
         ],
         "candidate": "none-yet",
@@ -5468,10 +5405,8 @@ base lockfile. No row lists a fix path.
           "canHaveModifiers",
           "createSourceFile",
           "forEachChild",
-          "get",
           "getModifiers",
           "getText",
-          "has",
           "isFunctionDeclaration",
           "isIdentifier",
           "isPropertyAccessExpression",
@@ -5660,9 +5595,7 @@ base lockfile. No row lists a fix path.
           "createCompilerHost",
           "createProgram",
           "createSourceFile",
-          "delete",
           "forEachChild",
-          "get",
           "getAliasedSymbol",
           "getPropertyOfType",
           "getResolvedSignature",
@@ -5670,7 +5603,6 @@ base lockfile. No row lists a fix path.
           "getSymbolAtLocation",
           "getTypeAtLocation",
           "getTypeChecker",
-          "has",
           "isArrayLiteralExpression",
           "isArrowFunction",
           "isAsExpression",
@@ -5721,8 +5653,7 @@ base lockfile. No row lists a fix path.
           "isTypeNode",
           "isTypeOfExpression",
           "isVariableDeclaration",
-          "isVariableDeclarationList",
-          "set"
+          "isVariableDeclarationList"
         ],
         "candidate": "none-yet",
         "reason": "7.0.2 exports no JavaScript compiler API for the host members used by phase-7-i18n-contract.ts; TR7 probes a replacement in Phase 5.",
@@ -5738,7 +5669,6 @@ base lockfile. No row lists a fix path.
           "canHaveModifiers",
           "createSourceFile",
           "getModifiers",
-          "has",
           "isExportDeclaration",
           "isFunctionDeclaration",
           "isIdentifier",
