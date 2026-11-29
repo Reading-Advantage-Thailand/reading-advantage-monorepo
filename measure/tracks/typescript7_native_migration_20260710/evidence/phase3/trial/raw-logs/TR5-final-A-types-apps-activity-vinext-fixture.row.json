@@ -1,0 +1,26 @@
+{
+  "workspace": "apps/activity-vinext-fixture",
+  "package_name": "activity-vinext-fixture",
+  "script": "tsc --noEmit",
+  "command": "/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit",
+  "compiler": "5.9.3",
+  "exit_status": 0,
+  "timed_out": false,
+  "diagnostic_count": 0,
+  "diagnostics": [],
+  "peak_rss_kib": 490168,
+  "elapsed_ms": 1870,
+  "load1_start": 5.95,
+  "load_wait_s": 0,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit",
+      "exit_status": 0,
+      "diagnostic_count": 0
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-types-apps-activity-vinext-fixture.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-types-apps-activity-vinext-fixture.time"
+}

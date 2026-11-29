@@ -1,0 +1,164 @@
+GATE=TR5-final-B-tests-apps-www-reading-advantage
+CMD=python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py --kind tests --workspace apps/www-reading-advantage --side B
+START_EPOCH=1795957581
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+HEAVY_PRIORITY=p2
+HEAVY_MAX_LOAD=6
+HEAVY_LOAD_WAIT_S=60
+LOAD1_START=10.01
+MEMAVAIL_MB_START=16210
+SWAPFREE_KIB_START=3485812
+TEST_DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:55433/science_advantage_test
+WS=apps/www-reading-advantage
+SIDE=B
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 7.0.2
+DIRTY=0
+PROBE=0
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/www-reading-advantage
+
+ ❯ src/lib/__tests__/primary-page-images.test.ts (9 tests | 1 failed) 347ms
+     × finds every fixture string in the brief and the image list 7ms
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+ ❯ src/__tests__/phase-3-group-b-types.test.ts (4 tests | 1 failed) 16ms
+     × rejects assertion and alias bypass fixtures with the AST guard 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/phase-3-group-b-types.test.ts > Phase 3 Group B locale contracts > rejects assertion and alias bypass fixtures with the AST guard
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ findUnsafeAssertions src/__tests__/phase-3-group-b-types.test.ts:125:21
+    123|     fileName,
+    124|     source,
+    125|     ts.ScriptTarget.Latest,
+       |                     ^
+    126|     true,
+    127|     fileName.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ src/__tests__/phase-3-group-b-types.test.ts:372:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/__tests__/primary-page-images.test.ts > drift guard > finds every fixture string in the brief and the image list
+AssertionError: fixture strings that are not a cell of the brief: expected [ …(2) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "Three series lead students from Pre-A1 to A2: Origins, Quest, and Adventure. Primary Advantage is CEFR-aligned. Primary Advantage Origins 3.2 and Primary Advantage Quest 4 reach schools in May 2027.",[39m
+[31m+   "หนังสือสามชุด ได้แก่ Origins, Quest และ Adventure พานักเรียนจากระดับ Pre-A1 ถึง A2 Primary Advantage สอดคล้องกับ CEFR Primary Advantage Origins 3.2 และ Primary Advantage Quest 4 จะถึงโรงเรียนในเดือนพฤษภาคม 2027",[39m
+[31m+ ][39m
+
+ ❯ src/lib/__tests__/primary-page-images.test.ts:321:80
+    319|     expect(strings.length, "brief strings: more than 60").toBeGreaterT…
+    320|     const missingInBrief = strings.filter((text) => !briefCells.has(te…
+    321|     expect(missingInBrief, "fixture strings that are not a cell of the…
+       |                                                                                ^
+    322|     const alts = IMAGES.flatMap(({ altEn, altTh }) => [altEn, altTh]);
+    323|     expect(alts.length, "alt texts: 32").toBe(32);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 97 passed (99)
+      Tests  2 failed | 1513 passed (1515)
+   Start at  20:07:34
+   Duration  107.50s (transform 2.23s, setup 4.84s, import 18.83s, tests 30.19s, environment 44.13s)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/www-reading-advantage:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+$ pnpm --filter www-reading-advantage exec vitest run --maxWorkers=1
+SCRIPT_EXIT=1
+TESTS_TOTAL=1515
+TESTS_PASSED=1513
+TESTS_FAILED=2
+FAILURE=src/__tests__/phase-3-group-b-types.test.ts|Phase 3 Group B locale contracts > rejects assertion and alias bypass fixtures with the AST guard
+FAILURE=src/lib/__tests__/primary-page-images.test.ts|drift guard > finds every fixture string in the brief and the image list
+PEAK_RSS_KIB=484532
+ELAPSED_MS=120830
+ELAPSED_S=120
+WALL_TOTAL_S=180
+RETRIES=12
+LOAD_WAIT_S=60
+SWAPFREE_KIB_END=3472168
+TSCONFIG_CHANGED=0

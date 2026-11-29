@@ -1,0 +1,26 @@
+{
+  "workspace": "apps/sales-advantage",
+  "package_name": "sales-advantage",
+  "script": "tsc --noEmit",
+  "command": "pnpm --filter sales-advantage run check-types",
+  "compiler": "7.0.2",
+  "exit_status": 0,
+  "timed_out": false,
+  "diagnostic_count": 0,
+  "diagnostics": [],
+  "peak_rss_kib": 601564,
+  "elapsed_ms": 6720,
+  "load1_start": 14.82,
+  "load_wait_s": 60,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "pnpm --filter sales-advantage exec tsc --noEmit",
+      "exit_status": 0,
+      "diagnostic_count": 0
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-apps-sales-advantage.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-apps-sales-advantage.time"
+}

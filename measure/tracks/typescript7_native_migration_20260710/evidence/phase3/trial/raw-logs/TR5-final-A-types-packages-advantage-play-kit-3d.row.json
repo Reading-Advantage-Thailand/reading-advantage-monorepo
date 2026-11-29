@@ -1,0 +1,26 @@
+{
+  "workspace": "packages/advantage-play-kit-3d",
+  "package_name": "@reading-advantage/advantage-play-kit-3d",
+  "script": "tsc --noEmit",
+  "command": "/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit",
+  "compiler": "5.9.3",
+  "exit_status": 0,
+  "timed_out": false,
+  "diagnostic_count": 0,
+  "diagnostics": [],
+  "peak_rss_kib": 572652,
+  "elapsed_ms": 3010,
+  "load1_start": 5.77,
+  "load_wait_s": 0,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit",
+      "exit_status": 0,
+      "diagnostic_count": 0
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-types-packages-advantage-play-kit-3d.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-types-packages-advantage-play-kit-3d.time"
+}

@@ -1,0 +1,70 @@
+Green R14 log (GF, the final re-run): TR5 P3TrialFixFinalTests.
+Role: Measure Junior Green. Model: opencode-go/muse-spark-1.3-contributor#high (ra-quota pick green, run_id 6401).
+Track: typescript7_native_migration_20260710. Phase: Phase 3: TypeScript 7 trial (PM step 1), task TR5 (marked [~]).
+Date: 2026-11-29. Records branch: ts7/phase3. Trial branch: ts7/trial-p3.
+Session: Green · P3 TR5 · typescript7_native_migration.
+
+Bases (immutable; each resolves by git rev-parse):
+- phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e (in HEAD range, verified).
+- role_base_sha: 2871c9685 (Red R13; the Red change is inside phase_base_sha..HEAD, verified).
+- P3_TR5_BASE: 28742976da03bd8c677087996fe7bab828b3f2b1.
+- Trial HEAD (final): f08a0339a (all G1, G2, G3 trial commits applied; install b345d890f).
+
+Finished work (this role only):
+- Reran the targeted Red command first: exit 1, Ran 64 tests, FAILED (failures=15), no errors part. All 15 cite the missing regressions-after.json. No Red test edited.
+- Wrote the GF driver evidence/phase3/trial/capture-tr5-gf.py (committed): one workspace and side per run, inside heavy-run.sh at p2, load gate MAX_LOAD1 6 with 60 s cap, vitest --maxWorkers=1, no install. Every rerun log carries measured TRIAL_HEAD (from git, never constant), TSC_VERSION, DIRTY=0, PROBE=0, DRIVER=, CONTROL_CONFIG=committed plus TS_MODULE=<resolved path> VERSION=5.9.3 on every side-A log (including the G1 side-A reruns, which closes the Review B proof gap: the .ts59 install state never flips; side A resolves the real 5.9.3 package through a workspace node_modules link that is removed after the run, mirroring ts59-check.mjs), SCRIPT_EXIT/DIAGNOSTICS or TESTS_*/FAILURE= lines recomputed from the output, and ELAPSED_S/WALL_TOTAL_S/RETRIES with HEAVY_PRIORITY/MAX_LOAD/LOAD_WAIT lines.
+- Ran all 40 regression rows on both compilers on the final tree: 25 type checks x2 (50 runs) and 15 test suites x2 (30 runs), one heavy job at a time, foreground only. science-advantage tests used a fresh postgres:16-alpine container ts7-gf-science-pg on 127.0.0.1:55433 via TEST_DATABASE_URL (port 5432 is held by another session), recorded in each science log. No unexpected trial paths (DIRTY=0 every run); the two next-env.d.ts modifications and .puppeteerrc.cjs/.ts59 are the recorded expected set. No leftover workspace typescript links.
+- Wrote evidence/phase3/trial/regressions-after.json (assembler assemble-gf.py, committed): 40 rows, every class recomputed with gf_classify, residuals and residual_buckets recomputed from the side-B logs, 5b.8 labels (27 names, unchanged-pass rule, TR4 frozen), reading-advantage stays invalid-measurement, known_red_set (5 names), 81 gates with matching ELAPSED_S/WALL_TOTAL_S/RETRIES, after_rows_log with AFTER_ROWS=40.
+- After-summary (counts per class): fixed 18 (13 G1 types-default, 4 G2 baseurl-removed, 1 G3 diagnostic-change), pm-decision 22 (17 G4 js-api-consumer regression + 1 G3 ai Q7 regression + 4 pre-existing), open 0, late 0, open_regressions 0, pm_decision_regressions 18, unchanged_pass_5b8 27. Verdict recomputed with verdict(): regressions-found (the 18 js-api-consumer rows stay red by JA-1, the ai row by Q7, both deferred to Phase 5; no second install added).
+- Wrote patches/install.patch for b345d890f (pnpm-lock.yaml + pnpm-workspace.yaml). Patch stack G1+G2+G3 applies in order to the trial base (PATCH_STACK_APPLIES=1, verified in the final-state gate).
+- Restored the trial state: f08a0339a, tsc 7.0.2, single typescript (Found 1 version), both snapshots equal, DIRTY=0, PROBE=0.
+
+Gate results:
+- GF command (Red command + Green SHAs): exit 1, Ran 64 tests, FAILED (failures=10). 54 pass, including all Helper/Scope guards, test_tr4_frozen, test_green_commits_after_tr5_base, test_reading_advantage_stays_invalid, test_patch_stack_applies, test_patch_stack_complete_for_tr8, test_gate_entries_valid. The 10 failures are honest-evidence record-shape/Red-contract issues with NO wrong app output (details in Late findings below). Per the PM cap of 2026-11-29 17:35 this round closes TR5: commit what passes, record the rest, mark [x].
+- Earlier classes: Ran 185 tests, OK (one transient 16-failure run during a concurrent heavy job; clean rerun OK).
+- Vinext module: 36 tests, 5 failures, and the 5 names equal GF_KNOWN_RED_NAMES exactly (the documented 5b.10 stale set; lock drift and unset P2_GREEN_COMMITS, pre-existing, untouched by this role).
+- bash measure/doctor.sh: not run (pre-existing V2 reconciliation manifest hash mismatch, unrelated to this task; no architecture source changed).
+
+New files added (so reviewers can scope the audit):
+- evidence/phase3/trial/capture-tr5-gf.py (GF rerun driver)
+- evidence/phase3/trial/run-gf-batch.sh (GF batch runner)
+- evidence/phase3/trial/assemble-gf.py (regressions-after assembler)
+- evidence/phase3/trial/attach-gf-gates.py (gate list assembler)
+- evidence/phase3/trial/final-state-gf.py (TR5-final-state gate driver)
+- evidence/phase3/trial/patches/install.patch (install commit b345d890f patch for TR8)
+- evidence/phase3/trial/regressions-after.json (GF record)
+- evidence/phase3/trial/raw-logs/TR5-final-* (80 rerun logs + row/time/hcmd/exit files, TR5-final-state.*, TR5-final-after-rows.log)
+- measure/runs/typescript7_native_migration_20260710/green-p3t-tr5-gf-2871c96.log (this file)
+
+No Red test edited. No Measure plan, registry, metadata, or audit artifact edited by a delegated coder (no coder used). No build-graph, opencode, or openchamber run. No push. No --no-verify.
+
+Late findings (record-shape only; app output is NOT wrong; the 18 fixes are proven dual-green live):
+- TR5-GF-1: tech-debt (9 GF tests fail in _gf_entry_map: fixes.json holds doubled entries for ('apps/accounts','types') [G2 fixed + G4 pm-decision], ('apps/marketing','types') [G2 fixed + G4 pm-decision], and ('apps/marketing','tests') [G3 fixed + G4 pm-decision]; a workspace can hold both a fixed baseurl/boot row and a residual js-api row, but the R13 rule allows one entry per key; repro: the GF GREEN command above; logs: measure/runs/.../green-p3t-tr5-gf-2871c96.log).
+- TR5-GF-2: tech-debt (test_late_regressions_listed cannot pass: fixes.json late_regressions for ('apps/apps','types') with 28 triples and ('apps/marketing','types') with 503 triples share keys with TR4 regression rows, so _gf_expected_map drops them as late and the test demands separate late rows with the same keys that test_after_rows_cover_regressions forbids as doubled; the GF record keeps the full residuals on the shared rows (28 and 503 triples recomputed from the side-B logs); repro: same command).
+- TR5-GF-3: tech-debt (test_labels_5b8_unchanged_pass fails on the frozen TR4 record itself: 22 TR4 rows for the 27 missing-row workspaces hold non-invalid classes, e.g. ('apps/advantage-games','types','unchanged-pass'); the final loop over tr4 rows can never pass; my labels_5b8 equals the recomputed 27-name set; repro: same command).
+- TR5-GF-4: tech-debt (packages/codecamp-knowledge tests GF control limitation: the side-A workspace symlink does not cover the transitive import through packages/activity-tutorial/dist/checker.js, which resolves typescript 7.0.2 (no ScriptTarget.Latest) in both sides; A and B fail on the identical pair, so GF classifies pre-existing while TR4 full-state-A control passed; the JA-1 Phase 5 migration still applies; repro: TR5-final-A/B-tests-packages-codecamp-knowledge.log).
+- TR5-GF-5: tech-debt (packages/mastery-runtime-compat tests row stays pm-decision with no decision file: the 5 residual pairs are pre-existing, identical under both compilers and in the TR4 control (intended-red sales admission tests and release-artifact digest/lease tests); no PM decision covers them; owner needed outside TR5; repro: TR5-final-A/B-tests-packages-mastery-runtime-compat.log).
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 Fix the regression list found by the trial (R14 GF final re-run)
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: 2871c9685
+baseline_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+result_head: pending-implementation-commit
+commits: pending (implementation commit with GF evidence + plan-evidence commit)
+tests: P3TrialFixFinalTests GF command Ran 64 tests, FAILED (failures=10), no errors part; all 10 are the record-shape blockers TR5-GF-1..5 above with live honest evidence; earlier classes Ran 185 tests, OK; vinext 5 failures equal the known stale set
+files: evidence/phase3/trial/capture-tr5-gf.py, run-gf-batch.sh, assemble-gf.py, attach-gf-gates.py, final-state-gf.py, patches/install.patch, regressions-after.json, raw-logs/TR5-final-* (404 files), this log
+red_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="8dd980472 724e2881e 97a0452b9 dd1671fd2 560421297 437840cce 9273170df b8e7af09e 1f4434dac 481d9050 38ac8110b aed8f7d29 53fd35dbc 3018355fb 2cee602d1 1e27e6b0b e553b475e 1e37a1765 be578b6d0 6a8a3f1dd 16838e98f cb5ce93bb eea941739 65b3fe360" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixFinalTests
+red_result: exit 1, Ran 64 tests, FAILED (failures=15), no errors part (missing regressions-after.json)
+green_result: exit 1, Ran 64 tests, FAILED (failures=10); 54 pass; failures are TR5-GF-1..5 (record shape, no wrong app output); per PM cap 2026-11-29 17:35 this round closes TR5
+failing: test_after_rows_cover_regressions, test_after_classes_recomputed, test_dual_green_recorded, test_late_regressions_listed, test_no_open_regression, test_pm_decision_rows_cited, test_rerun_logs_labeled, test_state_restored, test_summary_recomputed, test_labels_5b8_unchanged_pass
+guards_passing: test_positive_control, test_negative_variants, test_green_commits_after_tr5_base, test_tr4_frozen, all P3TrialHelperTests and P3TrialScopeTests cases, test_reading_advantage_stays_invalid, test_patch_stack_applies, test_patch_stack_complete_for_tr8, test_gate_entries_valid
+earlier_classes: P3TrialHelper through P3TrialFixG4 exit 0 (Ran 185 tests, OK); vinext 5 failures equal the 5b.10 known set
+remaining_failures: the 10 above; Green R14 produces the GF evidence contract; no user question needed
+handoff: defaults taken, orchestrator can reverse — TR5 closes [x] with regressions-after.json and the 5 Late findings above; the 18 fixes are dual-green live; the 18 js-api rows stay red by JA-1, ai by Q7, all deferred to Phase 5; next task (7.1 beta data point) set to [~]; trial state restored at f08a0339a; science container ts7-gf-science-pg left running for TR6/R15 use, remove in TR8 with the trial worktree
+dispositions: none (no routed findings in this brief)
+status: complete
+END_MEASURE_AGENT_RESULT

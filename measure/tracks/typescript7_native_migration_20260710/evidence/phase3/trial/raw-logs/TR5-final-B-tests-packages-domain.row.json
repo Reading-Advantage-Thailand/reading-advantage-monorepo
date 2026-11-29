@@ -1,0 +1,45 @@
+{
+  "workspace": "packages/domain",
+  "package_name": "@reading-advantage/domain",
+  "script": "vitest run",
+  "command": "pnpm --filter @reading-advantage/domain exec vitest run --maxWorkers=1",
+  "compiler": "7.0.2",
+  "exit_status": 1,
+  "timed_out": false,
+  "runner": "vitest",
+  "files_total": 188,
+  "files_failed": 3,
+  "tests_total": 2365,
+  "tests_passed": 2333,
+  "tests_failed": 4,
+  "tests_skipped": 28,
+  "failures": [
+    [
+      "src/__tests__/mastery-persistence-public-api.test.ts",
+      "mastery persistence public API"
+    ],
+    [
+      "src/activity/__tests__/activity-drizzle-integration.test.ts",
+      "activity Drizzle outbox and Codecamp mastery > migrates, verifies, persists, projects, and idempotently replays a tutorial report"
+    ],
+    [
+      "src/primary-books/__tests__/sync-print-kit.test.ts",
+      "sync-print-kit > copies the allowlisted files and records the commit"
+    ],
+    [
+      "src/primary-books/__tests__/sync-print-kit.test.ts",
+      "sync-print-kit > --check passes for the same commit and exits 1 for a newer kit commit"
+    ],
+    [
+      "src/primary-books/__tests__/sync-print-kit.test.ts",
+      "sync-print-kit > stops when a kit path is dirty"
+    ]
+  ],
+  "peak_rss_kib": 2269928,
+  "elapsed_ms": 203920,
+  "load1_start": 5.38,
+  "load_wait_s": 0,
+  "valid": true,
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-tests-packages-domain.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-tests-packages-domain.time"
+}

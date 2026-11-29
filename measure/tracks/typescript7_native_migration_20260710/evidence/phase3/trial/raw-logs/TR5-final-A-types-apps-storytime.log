@@ -1,0 +1,41 @@
+GATE=TR5-final-A-types-apps-storytime
+CMD=python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py --kind types --workspace apps/storytime --side A
+START_EPOCH=1795956475
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+HEAVY_PRIORITY=p2
+HEAVY_MAX_LOAD=6
+HEAVY_LOAD_WAIT_S=60
+LOAD1_START=9.29
+MEMAVAIL_MB_START=17363
+SWAPFREE_KIB_START=3463204
+TEST_DATABASE_URL=unset
+WS=apps/storytime
+SIDE=A
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 5.9.3
+DIRTY=0
+PROBE=0
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py
+CONTROL_CONFIG=committed
+TS_MODULE=/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/lib/typescript.js VERSION=5.9.3
+$ /home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit
+app/[locale]/entry/entry-art.tsx(1,27): error TS2307: Cannot find module '../../look/places/path-p.webp' or its corresponding type declarations.
+app/[locale]/entry/entry-art.tsx(6,28): error TS2307: Cannot find module '../../look/places/path-d.webp' or its corresponding type declarations.
+app/[locale]/entry/entry-logo.tsx(1,23): error TS2307: Cannot find module '../../look/logo/storytime-advantage.svg' or its corresponding type declarations.
+app/[locale]/frame.tsx(1,23): error TS2307: Cannot find module '../look/logo/storytime-advantage.svg' or its corresponding type declarations.
+$ /home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit
+SEGMENT=1
+SEGMENT_COMMAND=/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit
+SEG_EXIT=2
+SEGMENT_DIAGNOSTICS=4
+SCRIPT_EXIT=2
+DIAGNOSTICS=4
+PEAK_RSS_KIB=986284
+ELAPSED_MS=6060
+ELAPSED_S=6
+WALL_TOTAL_S=66
+RETRIES=12
+LOAD_WAIT_S=60
+SWAPFREE_KIB_END=3463208
+TSCONFIG_CHANGED=0

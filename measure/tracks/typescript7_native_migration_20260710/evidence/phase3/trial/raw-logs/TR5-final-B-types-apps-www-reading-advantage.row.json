@@ -1,0 +1,72 @@
+{
+  "workspace": "apps/www-reading-advantage",
+  "package_name": "www-reading-advantage",
+  "script": "tsc --noEmit",
+  "command": "pnpm --filter www-reading-advantage run check-types",
+  "compiler": "7.0.2",
+  "exit_status": 1,
+  "timed_out": false,
+  "diagnostic_count": 9,
+  "diagnostics": [
+    [
+      "src/__tests__/phase-3-group-b-types.test.ts",
+      122,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/phase-3-group-b-types.test.ts",
+      125,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/phase-3-group-b-types.test.ts",
+      127,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/phase-3-group-b-types.test.ts",
+      131,
+      "TS2694"
+    ],
+    [
+      "src/__tests__/phase-3-group-b-types.test.ts",
+      132,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/phase-3-group-b-types.test.ts",
+      136,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/phase-3-group-b-types.test.ts",
+      138,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/phase-3-group-b-types.test.ts",
+      140,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/phase-3-group-b-types.test.ts",
+      144,
+      "TS2339"
+    ]
+  ],
+  "peak_rss_kib": 597332,
+  "elapsed_ms": 3570,
+  "load1_start": 4.47,
+  "load_wait_s": 0,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "pnpm --filter www-reading-advantage exec tsc --noEmit",
+      "exit_status": 1,
+      "diagnostic_count": 9
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-apps-www-reading-advantage.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-apps-www-reading-advantage.time"
+}

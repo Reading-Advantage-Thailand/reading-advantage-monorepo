@@ -1,0 +1,26 @@
+{
+  "workspace": "apps/www-reading-advantage",
+  "package_name": "www-reading-advantage",
+  "script": "tsc --noEmit",
+  "command": "/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit",
+  "compiler": "5.9.3",
+  "exit_status": 0,
+  "timed_out": false,
+  "diagnostic_count": 0,
+  "diagnostics": [],
+  "peak_rss_kib": 918648,
+  "elapsed_ms": 6440,
+  "load1_start": 5.7,
+  "load_wait_s": 45,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit",
+      "exit_status": 0,
+      "diagnostic_count": 0
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-types-apps-www-reading-advantage.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-types-apps-www-reading-advantage.time"
+}

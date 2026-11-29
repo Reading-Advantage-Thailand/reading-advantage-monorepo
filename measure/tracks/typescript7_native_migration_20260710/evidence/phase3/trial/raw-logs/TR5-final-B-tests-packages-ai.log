@@ -1,0 +1,69 @@
+GATE=TR5-final-B-packages-ai
+CMD=python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py --kind tests --workspace packages/ai --side B
+START_EPOCH=1795951329
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+HEAVY_PRIORITY=p2
+HEAVY_MAX_LOAD=6
+HEAVY_LOAD_WAIT_S=60
+LOAD1_START=5.07
+MEMAVAIL_MB_START=16447
+SWAPFREE_KIB_START=1925924
+WS=packages/ai
+SIDE=B
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 7.0.2
+DIRTY=0
+PROBE=0
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/ai
+
+ ❯ src/__tests__/phase-0-setup.test.ts (9 tests | 1 failed) 217ms
+       × `pnpm -F @reading-advantage/ai build` succeeds with no tsc errors 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/phase-0-setup.test.ts > Phase 0: Setup invariants for @reading-advantage/ai > Task 4: Phase 0 build smoke (per test-strategy.md §1) > `pnpm -F @reading-advantage/ai build` succeeds with no tsc errors
+AssertionError: tsc exited 1; output:
+: expected 1 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+ ❯ src/__tests__/phase-0-setup.test.ts:116:9
+    114|         exitCode,
+    115|         `tsc exited ${exitCode}; output:\n${stderr}`
+    116|       ).toBe(0);
+       |         ^
+    117|     });
+    118|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 32 passed | 1 skipped (34)
+      Tests  1 failed | 263 passed | 3 skipped (267)
+   Start at  18:22:12
+   Duration  12.44s (transform 279ms, setup 0ms, import 1.40s, tests 7.96s, environment 3ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/ai:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+$ pnpm --filter @reading-advantage/ai exec vitest run --maxWorkers=1
+SCRIPT_EXIT=1
+TESTS_TOTAL=267
+TESTS_PASSED=263
+TESTS_FAILED=1
+FAILURE=src/__tests__/phase-0-setup.test.ts|Phase 0: Setup invariants for @reading-advantage/ai > Task 4: Phase 0 build smoke (per test-strategy.md §1) > `pnpm -F @reading-advantage/ai build` succeeds with no tsc errors
+PEAK_RSS_KIB=348744
+ELAPSED_MS=15040
+ELAPSED_S=15
+WALL_TOTAL_S=15
+RETRIES=0
+LOAD_WAIT_S=0
+SWAPFREE_KIB_END=1932088
+TSCONFIG_CHANGED=0

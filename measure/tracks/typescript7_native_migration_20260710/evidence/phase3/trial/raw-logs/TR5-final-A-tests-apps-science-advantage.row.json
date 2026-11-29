@@ -1,0 +1,81 @@
+{
+  "workspace": "apps/science-advantage",
+  "package_name": "science-advantage",
+  "script": "vitest run",
+  "command": "pnpm --filter science-advantage exec vitest run --maxWorkers=1",
+  "compiler": "5.9.3",
+  "exit_status": 1,
+  "timed_out": false,
+  "runner": "vitest",
+  "files_total": 146,
+  "files_failed": 6,
+  "tests_total": 1589,
+  "tests_passed": 1574,
+  "tests_failed": 14,
+  "tests_skipped": 1,
+  "failures": [
+    [
+      "lib/__tests__/audit-phase0-setup.test.ts",
+      "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 0: Setup) > Protocol \u00a714.1 \u2014 graph.db is populated > build-graph stats reports Total files > 0"
+    ],
+    [
+      "lib/__tests__/audit-phase0-setup.test.ts",
+      "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 0: Setup) > Protocol \u00a714.2 \u2014 graph.db is fresh (<24h) > graph.db mtime is within the last 24 hours"
+    ],
+    [
+      "lib/__tests__/audit-phase1-discovery.test.ts",
+      "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 1: Discovery) > Phase 1 Integration \u2014 build-graph coverage of apps/science-advantage/ > build-graph indexes at least one science-advantage file"
+    ],
+    [
+      "lib/__tests__/audit-phase1-discovery.test.ts",
+      "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 1: Discovery) > Phase 1 Integration \u2014 build-graph coverage of apps/science-advantage/ > build-graph route count for science-advantage matches find (RED: known coverage gap, 0 of 27 routes indexed)"
+    ],
+    [
+      "lib/__tests__/audit-phase1-discovery.test.ts",
+      "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 1: Discovery) > Phase 1 Integration \u2014 build-graph file coverage (extended) > build-graph indexes every app/**/route.ts file for science-advantage (GREEN today, pins contract)"
+    ],
+    [
+      "lib/__tests__/audit-phase1-discovery.test.ts",
+      "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 1: Discovery) > Phase 1 Integration \u2014 build-graph file coverage (extended) > build-graph indexes current auth, AI, and instrumentation files"
+    ],
+    [
+      "lib/__tests__/audit-phase2-static-analysis.test.ts",
+      "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 2: Static Analysis) > Section 4: Auth (cross-validated with build-graph) > \u00a74 cross-validation \u2014 rg finds bcrypt in apps/science-advantage/; build-graph indexes 2 password.ts functions"
+    ],
+    [
+      "lib/__tests__/audit-phase2-static-analysis.test.ts",
+      "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 2: Static Analysis) > Section 11: Documentation > \u00a711.6 \u2014 graph.db is non-empty and fresh (PASS per Phase 0 \u00a714.1 + \u00a714.2)"
+    ],
+    [
+      "lib/observability/__tests__/eslint-no-console.adversarial.test.ts",
+      "Adversarial: FR-7 ESLint `no-console` rule enforcement > flags a known production-code `console.info` site (proves the main rule is active, not just the fixture override)"
+    ],
+    [
+      "lib/observability/__tests__/eslint-no-console.adversarial.test.ts",
+      "Adversarial: FR-7 ESLint `no-console` rule enforcement > reports severity=error (not warning) on the production-code site"
+    ],
+    [
+      "lib/observability/__tests__/eslint-no-console.adversarial.test.ts",
+      "Adversarial: FR-7 ESLint `no-console` rule enforcement > flags `console.log`, `console.info`, AND `console.debug` on a per-fixture variant (boundary coverage for spec FR-7)"
+    ],
+    [
+      "lib/observability/__tests__/eslint-no-console.exclusions.test.ts",
+      "FR-7 `no-console` exclusions for scripts/ and test infrastructure > scripts/** files are excluded from no-console (CLI tools use console.log)"
+    ],
+    [
+      "lib/observability/__tests__/eslint-no-console.exclusions.test.ts",
+      "FR-7 `no-console` exclusions for scripts/ and test infrastructure > vitest.integration.global-setup.ts is excluded from no-console (test infrastructure)"
+    ],
+    [
+      "lib/observability/__tests__/eslint-no-console.test.ts",
+      "FR-7 ESLint `no-console` rule on micro-fixtures > exits zero on good.ts (`logger.info` must NOT be flagged by the rule)"
+    ]
+  ],
+  "peak_rss_kib": 454104,
+  "elapsed_ms": 161090,
+  "load1_start": 5.27,
+  "load_wait_s": 0,
+  "valid": true,
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-tests-apps-science-advantage.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-tests-apps-science-advantage.time"
+}

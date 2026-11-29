@@ -1,0 +1,32 @@
+{
+  "workspace": "packages/domain",
+  "package_name": "@reading-advantage/domain",
+  "script": "tsc --noEmit",
+  "command": "pnpm --filter @reading-advantage/domain run check-types",
+  "compiler": "7.0.2",
+  "exit_status": 1,
+  "timed_out": false,
+  "diagnostic_count": 1,
+  "diagnostics": [
+    [
+      "src/primary-books/print/sync.ts",
+      52,
+      "TS2339"
+    ]
+  ],
+  "peak_rss_kib": 986628,
+  "elapsed_ms": 4560,
+  "load1_start": 5.77,
+  "load_wait_s": 25,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "pnpm --filter @reading-advantage/domain exec tsc --noEmit",
+      "exit_status": 1,
+      "diagnostic_count": 1
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-packages-domain.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-packages-domain.time"
+}

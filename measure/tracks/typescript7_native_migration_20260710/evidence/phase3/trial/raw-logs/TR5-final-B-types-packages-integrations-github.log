@@ -1,0 +1,34 @@
+GATE=TR5-final-B-packages-integrations-github
+CMD=python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py --kind types --workspace packages/integrations/github --side B
+START_EPOCH=1795949617
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+HEAVY_PRIORITY=p2
+HEAVY_MAX_LOAD=6
+HEAVY_LOAD_WAIT_S=60
+LOAD1_START=5.26
+MEMAVAIL_MB_START=14530
+SWAPFREE_KIB_START=3445972
+WS=packages/integrations/github
+SIDE=B
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 7.0.2
+DIRTY=0
+PROBE=0
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py
+$ tsc --noEmit
+$ pnpm --filter @reading-advantage/integrations-github run check-types
+SEGMENT=1
+SEGMENT_COMMAND=pnpm --filter @reading-advantage/integrations-github exec tsc --noEmit
+SEG_EXIT=0
+SEGMENT_DIAGNOSTICS=0
+SCRIPT_EXIT=0
+DIAGNOSTICS=0
+PEAK_RSS_KIB=185884
+ELAPSED_MS=2400
+ELAPSED_S=4
+WALL_TOTAL_S=4
+RETRIES=0
+LOAD_WAIT_S=0
+SWAPFREE_KIB_END=3445976
+TSCONFIG_CHANGED=0

@@ -1,0 +1,26 @@
+{
+  "workspace": "packages/webhooks",
+  "package_name": "@reading-advantage/webhooks",
+  "script": "tsc --noEmit",
+  "command": "pnpm --filter @reading-advantage/webhooks run check-types",
+  "compiler": "7.0.2",
+  "exit_status": 0,
+  "timed_out": false,
+  "diagnostic_count": 0,
+  "diagnostics": [],
+  "peak_rss_kib": 292892,
+  "elapsed_ms": 3620,
+  "load1_start": 3.53,
+  "load_wait_s": 0,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "pnpm --filter @reading-advantage/webhooks exec tsc --noEmit",
+      "exit_status": 0,
+      "diagnostic_count": 0
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-packages-webhooks.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-packages-webhooks.time"
+}

@@ -1,0 +1,45 @@
+{
+  "workspace": "packages/mastery-runtime-compat",
+  "package_name": "@reading-advantage/mastery-runtime-compat",
+  "script": "vitest run --maxWorkers=1",
+  "command": "pnpm --filter @reading-advantage/mastery-runtime-compat exec vitest run --maxWorkers=1",
+  "compiler": "7.0.2",
+  "exit_status": 1,
+  "timed_out": false,
+  "runner": "vitest",
+  "files_total": 6,
+  "files_failed": 2,
+  "tests_total": 63,
+  "tests_passed": 58,
+  "tests_failed": 5,
+  "tests_skipped": 0,
+  "failures": [
+    [
+      "src/__tests__/release-artifact.test.ts",
+      "mastery runtime packed release contract > [digest contract] binds every clean-consumer fixture byte to release provenance"
+    ],
+    [
+      "src/__tests__/release-artifact.test.ts",
+      "mastery runtime packed release contract > forces lease overlap while one process consumes a private dist snapshot"
+    ],
+    [
+      "src/__tests__/release-artifact.test.ts",
+      "mastery runtime packed release contract > reclaims a stale truncated lease owner without touching a live lease"
+    ],
+    [
+      "src/__tests__/sales-runtime-admission.red.test.ts",
+      "Sales packed consumer admission (intended red) > creates an absent repository-local root and removes its unique successful child"
+    ],
+    [
+      "src/__tests__/sales-runtime-admission.red.test.ts",
+      "Sales packed consumer admission (intended red) > uses distinct successful children concurrently and preserves the caller root sentinel"
+    ]
+  ],
+  "peak_rss_kib": 190340,
+  "elapsed_ms": 126000,
+  "load1_start": 14.41,
+  "load_wait_s": 60,
+  "valid": true,
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-tests-packages-mastery-runtime-compat.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-tests-packages-mastery-runtime-compat.time"
+}

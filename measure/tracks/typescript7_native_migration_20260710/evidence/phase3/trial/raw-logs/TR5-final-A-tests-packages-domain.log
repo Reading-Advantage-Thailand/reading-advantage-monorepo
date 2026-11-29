@@ -1,0 +1,69 @@
+GATE=TR5-final-A-tests-packages-domain
+CMD=python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py --kind tests --workspace packages/domain --side A
+START_EPOCH=1795959692
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+HEAVY_PRIORITY=p2
+HEAVY_MAX_LOAD=6
+HEAVY_LOAD_WAIT_S=60
+LOAD1_START=5.51
+MEMAVAIL_MB_START=17163
+SWAPFREE_KIB_START=2947560
+TEST_DATABASE_URL=unset
+WS=packages/domain
+SIDE=A
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 5.9.3
+DIRTY=0
+PROBE=0
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py
+CONTROL_CONFIG=committed
+TS_MODULE=/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/lib/typescript.js VERSION=5.9.3
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/domain
+
+stderr | src/activity/__tests__/activity-drizzle-integration.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ src/activity/__tests__/activity-drizzle-integration.test.ts (4 tests | 1 failed) 2185ms
+     × migrates, verifies, persists, projects, and idempotently replays a tutorial report 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/activity/__tests__/activity-drizzle-integration.test.ts > activity Drizzle outbox and Codecamp mastery > migrates, verifies, persists, projects, and idempotently replays a tutorial report
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ verifiesTypescriptObjectShape ../activity-tutorial/dist/checker.js:51:77
+     49| }
+     50| function verifiesTypescriptObjectShape(source, exportName, contracts) {
+     51|     const file = ts.createSourceFile("tutorial.ts", source, ts.ScriptT…
+       |                                                                             ^
+     52|     const parseDiagnostics = file.parseDiagnostics ?? [];
+     53|     if (parseDiagnostics.length > 0)
+ ❯ runTutorialStep ../activity-tutorial/dist/checker.js:158:19
+ ❯ src/activity/__tests__/activity-drizzle-integration.test.ts:85:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 183 passed | 4 skipped (188)
+      Tests  1 failed | 2345 passed | 19 skipped (2365)
+   Start at  20:41:34
+   Duration  157.71s (transform 4.38s, setup 1.26s, import 62.98s, tests 75.53s, environment 16ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/domain:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+$ pnpm --filter @reading-advantage/domain exec vitest run --maxWorkers=1
+SCRIPT_EXIT=1
+TESTS_TOTAL=2365
+TESTS_PASSED=2345
+TESTS_FAILED=1
+FAILURE=src/activity/__tests__/activity-drizzle-integration.test.ts|activity Drizzle outbox and Codecamp mastery > migrates, verifies, persists, projects, and idempotently replays a tutorial report
+PEAK_RSS_KIB=2199796
+ELAPSED_MS=160450
+ELAPSED_S=160
+WALL_TOTAL_S=160
+RETRIES=0
+LOAD_WAIT_S=0
+SWAPFREE_KIB_END=2949184
+TSCONFIG_CHANGED=0

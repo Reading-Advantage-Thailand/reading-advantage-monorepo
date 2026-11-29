@@ -1,0 +1,145 @@
+GATE=TR5-final-B-tests-packages-domain
+CMD=python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py --kind tests --workspace packages/domain --side B
+START_EPOCH=1795957892
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+HEAVY_PRIORITY=p2
+HEAVY_MAX_LOAD=6
+HEAVY_LOAD_WAIT_S=60
+LOAD1_START=5.38
+MEMAVAIL_MB_START=17380
+SWAPFREE_KIB_START=3470068
+TEST_DATABASE_URL=unset
+WS=packages/domain
+SIDE=B
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 7.0.2
+DIRTY=0
+PROBE=0
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/domain
+
+stderr | src/activity/__tests__/activity-drizzle-integration.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ src/activity/__tests__/activity-drizzle-integration.test.ts (4 tests | 1 failed) 2427ms
+     × migrates, verifies, persists, projects, and idempotently replays a tutorial report 14ms
+ ❯ src/__tests__/mastery-persistence-public-api.test.ts (9 tests | 9 skipped) 1775ms
+stderr | src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > copies the allowlisted files and records the commit
+Cannot read properties of undefined (reading 'CommonJS')
+
+stderr | src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > --check passes for the same commit and exits 1 for a newer kit commit
+Cannot read properties of undefined (reading 'CommonJS')
+
+stderr | src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > stops when a kit path is dirty
+Cannot read properties of undefined (reading 'CommonJS')
+
+ ❯ src/primary-books/__tests__/sync-print-kit.test.ts (5 tests | 3 failed) 249ms
+     × copies the allowlisted files and records the commit 62ms
+     × --check passes for the same commit and exits 1 for a newer kit commit 53ms
+     × stops when a kit path is dirty 56ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/mastery-persistence-public-api.test.ts > mastery persistence public API
+Error: Command failed: /home/daniebo/.nvm/versions/node/v24.19.0/bin/node /home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/bin/tsc --project /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/domain/tsconfig.json
+ ❯ src/__tests__/mastery-persistence-public-api.test.ts:73:5
+     71| describe("mastery persistence public API", () => {
+     72|   beforeAll(() => {
+     73|     execFileSync(
+       |     ^
+     74|       process.execPath,
+     75|       [TYPESCRIPT_CLI, "--project", join(DOMAIN_ROOT, "tsconfig.json")…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/activity/__tests__/activity-drizzle-integration.test.ts > activity Drizzle outbox and Codecamp mastery > migrates, verifies, persists, projects, and idempotently replays a tutorial report
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ verifiesTypescriptObjectShape ../activity-tutorial/dist/checker.js:51:77
+     49| }
+     50| function verifiesTypescriptObjectShape(source, exportName, contracts) {
+     51|     const file = ts.createSourceFile("tutorial.ts", source, ts.ScriptT…
+       |                                                                             ^
+     52|     const parseDiagnostics = file.parseDiagnostics ?? [];
+     53|     if (parseDiagnostics.length > 0)
+ ❯ runTutorialStep ../activity-tutorial/dist/checker.js:158:19
+ ❯ src/activity/__tests__/activity-drizzle-integration.test.ts:85:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > copies the allowlisted files and records the commit
+AssertionError: expected 2 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 2[39m
+
+ ❯ src/primary-books/__tests__/sync-print-kit.test.ts:51:25
+     49| describe("sync-print-kit", () => {
+     50|   it("copies the allowlisted files and records the commit", async () =…
+     51|     expect(await run()).toBe(0);
+       |                         ^
+     52|     const kit = readFileSync(join(app, "packages/domain/src/primary-bo…
+     53|     expect(kit).toContain(git(wb, "rev-parse", "HEAD"));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > --check passes for the same commit and exits 1 for a newer kit commit
+Error: Command failed: git -c user.email=t@t -c user.name=t commit -qm kit
+ ❯ git src/primary-books/__tests__/sync-print-kit.test.ts:18:3
+     16| let app: string;
+     17| const git = (cwd: string, ...a: string[]) =>
+     18|   execFileSync("git", ["-c", "user.email=t@t", "-c", "user.name=t", ..…
+       |   ^
+     19|
+     20| function put(rel: string, text: string) {
+ ❯ src/primary-books/__tests__/sync-print-kit.test.ts:65:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > stops when a kit path is dirty
+Error: Command failed: git -c user.email=t@t -c user.name=t commit -qm kit
+ ❯ git src/primary-books/__tests__/sync-print-kit.test.ts:18:3
+     16| let app: string;
+     17| const git = (cwd: string, ...a: string[]) =>
+     18|   execFileSync("git", ["-c", "user.email=t@t", "-c", "user.name=t", ..…
+       |   ^
+     19|
+     20| function put(rel: string, text: string) {
+ ❯ src/primary-books/__tests__/sync-print-kit.test.ts:78:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  3 failed | 181 passed | 4 skipped (188)
+      Tests  4 failed | 2333 passed | 28 skipped (2365)
+   Start at  20:11:46
+   Duration  189.71s (transform 5.71s, setup 1.68s, import 82.99s, tests 81.63s, environment 20ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/domain:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+$ pnpm --filter @reading-advantage/domain exec vitest run --maxWorkers=1
+SCRIPT_EXIT=1
+TESTS_TOTAL=2365
+TESTS_PASSED=2333
+TESTS_FAILED=4
+FAILURE=src/__tests__/mastery-persistence-public-api.test.ts|mastery persistence public API
+FAILURE=src/activity/__tests__/activity-drizzle-integration.test.ts|activity Drizzle outbox and Codecamp mastery > migrates, verifies, persists, projects, and idempotently replays a tutorial report
+FAILURE=src/primary-books/__tests__/sync-print-kit.test.ts|sync-print-kit > copies the allowlisted files and records the commit
+FAILURE=src/primary-books/__tests__/sync-print-kit.test.ts|sync-print-kit > --check passes for the same commit and exits 1 for a newer kit commit
+FAILURE=src/primary-books/__tests__/sync-print-kit.test.ts|sync-print-kit > stops when a kit path is dirty
+PEAK_RSS_KIB=2269928
+ELAPSED_MS=203920
+ELAPSED_S=203
+WALL_TOTAL_S=203
+RETRIES=0
+LOAD_WAIT_S=0
+SWAPFREE_KIB_END=3467176
+TSCONFIG_CHANGED=0

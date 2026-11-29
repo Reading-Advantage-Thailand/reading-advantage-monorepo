@@ -1,0 +1,33 @@
+{
+  "workspace": "packages/activity-react",
+  "package_name": "@reading-advantage/activity-react",
+  "script": "vitest run --maxWorkers=1",
+  "command": "pnpm --filter @reading-advantage/activity-react exec vitest run --maxWorkers=1",
+  "compiler": "7.0.2",
+  "exit_status": 1,
+  "timed_out": false,
+  "runner": "vitest",
+  "files_total": 5,
+  "files_failed": 1,
+  "tests_total": 21,
+  "tests_passed": 19,
+  "tests_failed": 2,
+  "tests_skipped": 0,
+  "failures": [
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      "activity React package boundaries > keeps recursive production imports framework, server, database, and provider neutral"
+    ],
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      "activity React package boundaries > documents every exported declaration at the package boundary"
+    ]
+  ],
+  "peak_rss_kib": 253580,
+  "elapsed_ms": 13240,
+  "load1_start": 8.04,
+  "load_wait_s": 60,
+  "valid": true,
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-tests-packages-activity-react.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-tests-packages-activity-react.time"
+}

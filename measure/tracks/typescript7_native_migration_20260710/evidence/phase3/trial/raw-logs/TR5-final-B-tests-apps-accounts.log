@@ -1,0 +1,137 @@
+GATE=TR5-final-B-tests-apps-accounts
+CMD=python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py --kind tests --workspace apps/accounts --side B
+START_EPOCH=1795956742
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+HEAVY_PRIORITY=p2
+HEAVY_MAX_LOAD=6
+HEAVY_LOAD_WAIT_S=60
+LOAD1_START=4.59
+MEMAVAIL_MB_START=16791
+SWAPFREE_KIB_START=3467668
+TEST_DATABASE_URL=unset
+WS=apps/accounts
+SIDE=B
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 7.0.2
+DIRTY=0
+PROBE=0
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/accounts
+
+stderr | lib/server/company-identity-route-bindings.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ lib/server/company-identity-route-bindings.test.ts (8 tests | 4 failed) 9ms
+     × matches the backend-owned denominator to every actual route and framework method 3ms
+     × binds every source method to its exact named operation and capability 1ms
+     × rejects a paired operation and capability swap in the route source 1ms
+     × accounts for Next automatic HEAD and OPTIONS on function and const fixtures 1ms
+Demo identity verified: demo-sales-rep
+Demo identity verified: demo-marketing-user
+Demo identity verified: demo-no-role
+Demo identity ready: demo-sales-rep
+Demo identity ready: demo-marketing-user
+Demo identity ready: demo-no-role
+Demo identity verified: demo-sales-rep
+Demo identity verified: demo-marketing-user
+Demo identity ready: demo-sales-rep
+Demo identity ready: demo-marketing-user
+Demo identity verified: demo-no-role
+Demo identity ready: demo-no-role
+Demo identity verified: demo-sales-rep
+Demo identity verified: demo-marketing-user
+Demo identity verified: demo-no-role
+Demo identity ready: demo-sales-rep
+Demo identity ready: demo-marketing-user
+Demo identity ready: demo-no-role
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/server/company-identity-route-bindings.test.ts > Accounts company-identity route registry > matches the backend-owned denominator to every actual route and framework method
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ explicitRouteMethods lib/server/company-identity-route-bindings.test.ts:142:21
+    140|     filePath,
+    141|     source,
+    142|     ts.ScriptTarget.Latest,
+       |                     ^
+    143|     true,
+    144|     ts.ScriptKind.TS,
+ ❯ routeSources lib/server/company-identity-route-bindings.test.ts:186:16
+ ❯ routeSources lib/server/company-identity-route-bindings.test.ts:175:12
+ ❯ routeSources lib/server/company-identity-route-bindings.test.ts:175:12
+ ❯ lib/server/company-identity-route-bindings.test.ts:233:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  lib/server/company-identity-route-bindings.test.ts > Accounts company-identity route registry > binds every source method to its exact named operation and capability
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ explicitRouteMethods lib/server/company-identity-route-bindings.test.ts:142:21
+    140|     filePath,
+    141|     source,
+    142|     ts.ScriptTarget.Latest,
+       |                     ^
+    143|     true,
+    144|     ts.ScriptKind.TS,
+ ❯ routeSources lib/server/company-identity-route-bindings.test.ts:186:16
+ ❯ routeSources lib/server/company-identity-route-bindings.test.ts:175:12
+ ❯ routeSources lib/server/company-identity-route-bindings.test.ts:175:12
+ ❯ lib/server/company-identity-route-bindings.test.ts:266:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  lib/server/company-identity-route-bindings.test.ts > Accounts company-identity route registry > rejects a paired operation and capability swap in the route source
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ routeProvenance lib/server/company-identity-route-bindings.test.ts:93:76
+     91|   method: HttpMethod,
+     92| ): RouteProvenance[] {
+     93|   const sourceFile = ts.createSourceFile(filePath, source, ts.ScriptTa…
+       |                                                                            ^
+     94|   const results: RouteProvenance[] = [];
+     95|   const root = sourceFile.statements.find((statement) => {
+ ❯ lib/server/company-identity-route-bindings.test.ts:281:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  lib/server/company-identity-route-bindings.test.ts > Accounts company-identity route registry > accounts for Next automatic HEAD and OPTIONS on function and const fixtures
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ explicitRouteMethods lib/server/company-identity-route-bindings.test.ts:142:21
+    140|     filePath,
+    141|     source,
+    142|     ts.ScriptTarget.Latest,
+       |                     ^
+    143|     true,
+    144|     ts.ScriptKind.TS,
+ ❯ routeSources lib/server/company-identity-route-bindings.test.ts:186:16
+ ❯ routeSources lib/server/company-identity-route-bindings.test.ts:175:12
+ ❯ lib/server/company-identity-route-bindings.test.ts:288:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 24 passed | 1 skipped (26)
+      Tests  4 failed | 157 passed | 1 skipped (162)
+   Start at  19:52:27
+   Duration  18.18s (transform 3.26s, setup 0ms, import 13.02s, tests 1.33s, environment 1.27s)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/accounts:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+$ pnpm --filter accounts exec vitest run --maxWorkers=1
+SCRIPT_EXIT=1
+TESTS_TOTAL=162
+TESTS_PASSED=157
+TESTS_FAILED=4
+FAILURE=lib/server/company-identity-route-bindings.test.ts|Accounts company-identity route registry > matches the backend-owned denominator to every actual route and framework method
+FAILURE=lib/server/company-identity-route-bindings.test.ts|Accounts company-identity route registry > binds every source method to its exact named operation and capability
+FAILURE=lib/server/company-identity-route-bindings.test.ts|Accounts company-identity route registry > rejects a paired operation and capability swap in the route source
+FAILURE=lib/server/company-identity-route-bindings.test.ts|Accounts company-identity route registry > accounts for Next automatic HEAD and OPTIONS on function and const fixtures
+PEAK_RSS_KIB=349488
+ELAPSED_MS=23550
+ELAPSED_S=23
+WALL_TOTAL_S=23
+RETRIES=0
+LOAD_WAIT_S=0
+SWAPFREE_KIB_END=3467620
+TSCONFIG_CHANGED=0

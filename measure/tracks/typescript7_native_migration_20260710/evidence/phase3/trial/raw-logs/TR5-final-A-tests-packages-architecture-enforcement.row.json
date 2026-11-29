@@ -1,0 +1,29 @@
+{
+  "workspace": "packages/architecture-enforcement",
+  "package_name": "@reading-advantage/architecture-enforcement",
+  "script": "vitest run",
+  "command": "pnpm --filter @reading-advantage/architecture-enforcement exec vitest run --maxWorkers=1",
+  "compiler": "5.9.3",
+  "exit_status": 1,
+  "timed_out": false,
+  "runner": "vitest",
+  "files_total": 38,
+  "files_failed": 1,
+  "tests_total": 415,
+  "tests_passed": 414,
+  "tests_failed": 1,
+  "tests_skipped": 0,
+  "failures": [
+    [
+      "src/__tests__/architecture-reconciliation-cli.test.ts",
+      "architecture reconciliation CLI > exercises repository discovery and the production default boundaries"
+    ]
+  ],
+  "peak_rss_kib": 2168348,
+  "elapsed_ms": 220610,
+  "load1_start": 16.05,
+  "load_wait_s": 60,
+  "valid": true,
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-tests-packages-architecture-enforcement.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-tests-packages-architecture-enforcement.time"
+}

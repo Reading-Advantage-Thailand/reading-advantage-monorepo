@@ -1,0 +1,47 @@
+{
+  "workspace": "apps/storytime",
+  "package_name": "storytime",
+  "script": "tsc --noEmit",
+  "command": "/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit",
+  "compiler": "5.9.3",
+  "exit_status": 2,
+  "timed_out": false,
+  "diagnostic_count": 4,
+  "diagnostics": [
+    [
+      "app/[locale]/entry/entry-art.tsx",
+      1,
+      "TS2307"
+    ],
+    [
+      "app/[locale]/entry/entry-art.tsx",
+      6,
+      "TS2307"
+    ],
+    [
+      "app/[locale]/entry/entry-logo.tsx",
+      1,
+      "TS2307"
+    ],
+    [
+      "app/[locale]/frame.tsx",
+      1,
+      "TS2307"
+    ]
+  ],
+  "peak_rss_kib": 986284,
+  "elapsed_ms": 6060,
+  "load1_start": 9.29,
+  "load_wait_s": 60,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit",
+      "exit_status": 2,
+      "diagnostic_count": 4
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-types-apps-storytime.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-types-apps-storytime.time"
+}

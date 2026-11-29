@@ -1,0 +1,56 @@
+GATE=TR5-final-B-types-packages-activity-react
+CMD=python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py --kind types --workspace packages/activity-react --side B
+START_EPOCH=1795955846
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+HEAVY_PRIORITY=p2
+HEAVY_MAX_LOAD=6
+HEAVY_LOAD_WAIT_S=60
+LOAD1_START=5.52
+MEMAVAIL_MB_START=15697
+SWAPFREE_KIB_START=3706264
+TEST_DATABASE_URL=unset
+WS=packages/activity-react
+SIDE=B
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 7.0.2
+DIRTY=0
+PROBE=0
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py
+$ tsc --noEmit -p tsconfig.test.json
+src/__tests__/package-boundaries.test.ts(25,25): error TS2339: Property 'createSourceFile' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/package-boundaries.test.ts(25,81): error TS2339: Property 'ScriptTarget' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/package-boundaries.test.ts(27,20): error TS2339: Property 'isImportDeclaration' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/package-boundaries.test.ts(28,15): error TS7006: Parameter 'declaration' implicitly has an 'any' type.
+src/__tests__/package-boundaries.test.ts(29,20): error TS2339: Property 'isStringLiteral' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/package-boundaries.test.ts(30,15): error TS7006: Parameter 'specifier' implicitly has an 'any' type.
+src/__tests__/package-boundaries.test.ts(31,30): error TS7006: Parameter 'specifier' implicitly has an 'any' type.
+src/__tests__/package-boundaries.test.ts(38,25): error TS2339: Property 'createSourceFile' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/package-boundaries.test.ts(38,81): error TS2339: Property 'ScriptTarget' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/package-boundaries.test.ts(40,30): error TS2339: Property 'canHaveModifiers' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/package-boundaries.test.ts(40,63): error TS2339: Property 'getModifiers' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/package-boundaries.test.ts(41,43): error TS7006: Parameter 'modifier' implicitly has an 'any' type.
+src/__tests__/package-boundaries.test.ts(41,77): error TS2339: Property 'SyntaxKind' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/package-boundaries.test.ts(42,32): error TS2339: Property 'isFunctionDeclaration' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/package-boundaries.test.ts(43,17): error TS2339: Property 'isClassDeclaration' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/package-boundaries.test.ts(44,17): error TS2339: Property 'isInterfaceDeclaration' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/package-boundaries.test.ts(45,17): error TS2339: Property 'isTypeAliasDeclaration' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/package-boundaries.test.ts(46,43): error TS2339: Property 'getJSDocCommentsAndTags' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/activity-react:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @reading-advantage/activity-react@0.1.0 check-types: `tsc --noEmit -p tsconfig.test.json`
+Exit status 1
+$ pnpm --filter @reading-advantage/activity-react run check-types
+SEGMENT=1
+SEGMENT_COMMAND=pnpm --filter @reading-advantage/activity-react exec tsc --noEmit -p tsconfig.test.json
+SEG_EXIT=1
+SEGMENT_DIAGNOSTICS=15
+SCRIPT_EXIT=1
+DIAGNOSTICS=15
+PEAK_RSS_KIB=181260
+ELAPSED_MS=2990
+ELAPSED_S=5
+WALL_TOTAL_S=5
+RETRIES=0
+LOAD_WAIT_S=0
+SWAPFREE_KIB_END=3706256
+TSCONFIG_CHANGED=0

@@ -1,0 +1,26 @@
+{
+  "workspace": "apps/science-advantage",
+  "package_name": "science-advantage",
+  "script": "tsc --noEmit",
+  "command": "pnpm --filter science-advantage run check-types",
+  "compiler": "7.0.2",
+  "exit_status": 0,
+  "timed_out": false,
+  "diagnostic_count": 0,
+  "diagnostics": [],
+  "peak_rss_kib": 1016124,
+  "elapsed_ms": 5070,
+  "load1_start": 5.58,
+  "load_wait_s": 0,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "pnpm --filter science-advantage exec tsc --noEmit",
+      "exit_status": 0,
+      "diagnostic_count": 0
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-apps-science-advantage.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-apps-science-advantage.time"
+}

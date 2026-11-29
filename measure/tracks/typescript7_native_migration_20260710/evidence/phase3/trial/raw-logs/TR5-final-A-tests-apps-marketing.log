@@ -1,0 +1,43 @@
+GATE=TR5-final-A-tests-apps-marketing
+CMD=python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py --kind tests --workspace apps/marketing --side A
+START_EPOCH=1795958443
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+HEAVY_PRIORITY=p2
+HEAVY_MAX_LOAD=6
+HEAVY_LOAD_WAIT_S=60
+LOAD1_START=5.85
+MEMAVAIL_MB_START=16567
+SWAPFREE_KIB_START=3471228
+TEST_DATABASE_URL=unset
+WS=apps/marketing
+SIDE=A
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 5.9.3
+DIRTY=0
+PROBE=0
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py
+CONTROL_CONFIG=committed
+TS_MODULE=/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/lib/typescript.js VERSION=5.9.3
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/marketing
+
+
+ Test Files  65 passed (65)
+      Tests  573 passed (573)
+   Start at  20:21:24
+   Duration  56.84s (transform 2.23s, setup 0ms, import 20.93s, tests 22.17s, environment 7.18s)
+
+$ pnpm --filter marketing exec vitest run --maxWorkers=1
+SCRIPT_EXIT=0
+TESTS_TOTAL=573
+TESTS_PASSED=573
+TESTS_FAILED=0
+PEAK_RSS_KIB=1290580
+ELAPSED_MS=62510
+ELAPSED_S=62
+WALL_TOTAL_S=97
+RETRIES=7
+LOAD_WAIT_S=35
+SWAPFREE_KIB_END=3472048
+TSCONFIG_CHANGED=0
