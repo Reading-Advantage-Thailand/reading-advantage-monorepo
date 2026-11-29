@@ -217,3 +217,16 @@ AssertionError: TR8 cleanup record is missing: evidence/phase3/trial/trial-clean
 Ran 58 tests in 0.395s
 
 FAILED (failures=7)
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+commits: 976004ebce628b590793d95a4b6056386c70b04c
+tests_run: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 437840ccef267bae442fcdf2b47c0d92382db939 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 be578b6d0b9c18307da789c780373c20345b84e5 727cacca44f62eaf714f8f0469feaed97930a059 a17031aa8cafa5a1a10beb899c86f321443cc38a 7a71477e8f5774c70c916946c2fbae28eda70b02 c4f70e9bff62a457b9d466d3d1c42f065dbe96e5" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialCleanupTests => exit 1, Ran 58 tests, FAILED (failures=7), no errors part
+files_changed: measure/tests/test_typescript7_native_migration_phase3_trial.py, measure/tracks/typescript7_native_migration_20260710/plan.md, measure/runs/typescript7_native_migration_20260710/mid-red-tr8-d69dc8c.log
+plan_updates: TR8 Red evidence block under the TR8 task in measure/tracks/typescript7_native_migration_20260710/plan.md
+known_failures: 7 P3TrialCleanupTests (test_before_shows_trial, test_after_shows_no_trial, test_unmerged_commits_archived, test_force_is_justified, test_main_snapshot_equal_at_end, test_gate_entries_valid, test_no_deploy_or_push_in_logs), each failing only on the missing evidence/phase3/trial/trial-cleanup.json record; whole-module check adds the 10 known P3TrialFixFinalTests TR5-GF residual failures (PM-cap closed, unchanged by this round)
+handoff: TR8 stays [~]; Green writes evidence/phase3/trial/trial-cleanup.json per the P3TrialCleanupTests contract, then removes the trial worktree and branch
+END_MEASURE_AGENT_RESULT
