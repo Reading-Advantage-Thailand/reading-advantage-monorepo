@@ -48,9 +48,6 @@ This file tracks all major tracks for the project.
 - [~] **Track: Next.js security upgrade** *(nextjs_security_upgrade_20261127)* — *created 2026-11-27; activated 2026-11-30* *Link: [./tracks/nextjs_security_upgrade_20261127/](./tracks/nextjs_security_upgrade_20261127/)*
   *Status: in progress (PM approval 2026-11-30 at 05:20 and 05:35). Promoted from the Shelved light card to a minimal managed Red/Green workflow. Patch Next.js 16.4.1 to 16.4.6. Implementation on branch `security/nextjs-16-4-6-20261130` in worktree `/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade`. Original light-card intent superseded and retained in plan.md. No merge, push, or deploy; master push held until P4.8.*
 
-- [ ] **Track: TypeScript 7 Native Compiler Migration** *(typescript7_native_migration_20260710)* — *created 2026-07-10; unshelved and queued 2026-11-30* *Link: [./tracks/typescript7_native_migration_20260710/](./tracks/typescript7_native_migration_20260710/)*
-  *Status: queued [ ] (Daniel decision 2026-11-30 05:40, PM Task Mm1QOFRrbDFZc01fZXJqdQ, verbatim: "Move to ts7 anyway as long as there are no blockers. Once we are on ts7, we can investigate rust and go implementations, which are faster"). Starts after the Next.js security upgrade reaches its in-progress slot completion; TS7 then takes the In progress slot. Supersedes the PM stay-5.9.3 / product decision of 2026-11-30 04:50; see the dated decision note in the track plan. The failed Phase 3 audit and DO NOT USE FOR ROLLOUT warning stay as historical evidence. Ordered intent: resolve only actual blockers before a single TypeScript 7 pin and CI; sequential app checks with Primary Advantage last; no second compiler except a named unavoidable blocker; no deploy without the PM's word. After TS7 is live, queue a separate light card for Rust and Go tools evaluation (do not create now). [~] stays on Reading Phase 1 and Next.js security upgrade only.*
-
 - [ ] **Track: Vitest 5.1 upgrade (light card)** — *created 2026-11-29; starts after the TypeScript 7 card* *Link: [./tracks/vitest_5_1_upgrade_20261129/](./tracks/vitest_5_1_upgrade_20261129/)*
 - [ ] **Track: Explicit state machines** — *created 2026-11-29; starts after the In progress tracks and the Vitest card* *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
 - [ ] **Track: GCR containers-only cleanup (light card)** — *created 2026-11-30, QUEUED; starts after Reading P4.8 review deploy* *Link: [./tracks/gcr_containers_cleanup_20261130/](./tracks/gcr_containers_cleanup_20261130/)*
@@ -456,6 +453,10 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 ---
 
 ## Shelved Tracks
+
+- [ ] **Track: TypeScript 7 Native Compiler Migration** *(typescript7_native_migration_20260710)* — *created 2026-07-10* *Link: [./tracks/typescript7_native_migration_20260710/](./tracks/typescript7_native_migration_20260710/)*
+  *Status: queued, not shelved: starts when nextjs_security_upgrade closes (Daniel, Task Mm1QOFRrbDFZc01fZXJqdQ, 2026-11-30).*
+  Historical context: Daniel decided 2026-11-30 to move to TypeScript 7 when no blockers remain and then evaluate Rust and Go implementations. The decision supersedes the PM stay-5.9.3 and product decision of 2026-11-30 04:50. The failed Phase 3 audit and the DO NOT USE FOR ROLLOUT warning stay as historical evidence. Resolve only actual blockers, pin one TypeScript 7 version, update CI, check apps in sequence with Primary Advantage last, and do not deploy without the PM's word. Queue a separate light card for Rust and Go evaluation after TypeScript 7 is live. Move this entry back to Active as [~] when the Next.js security upgrade closes.
 
 - [ ] **Track: CI green on master** — *created 2026-11-15*
   *Link: [./tracks/ci_green_master_20261115/](./tracks/ci_green_master_20261115/)*
