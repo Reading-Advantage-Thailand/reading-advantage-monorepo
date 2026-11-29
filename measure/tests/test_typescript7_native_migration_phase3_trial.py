@@ -13918,5 +13918,780 @@ class P3TrialFixFinalTests(unittest.TestCase):
         self.assertTrue(_gf_summary_problems(dict(summary, fixed=1), rows, 0, 0))
 
 
+# Round TR6 (7.1 beta extra data point) contracts live here. They extend the
+# file without changing the TR1 to TR5 assertions above. Green writes
+# `evidence/phase3/trial/beta-extra.json` and one driver per heavy gate under
+# `evidence/phase3/trial/`. The beta never decides a gate: every row carries
+# the label `extra data point` and `gate_use` false.
+BETA_EXTRA_REL = "evidence/phase3/trial/beta-extra.json"
+BETA_WORKSPACES = REPEAT_WORKSPACES
+BETA_LABEL = "extra data point"
+BETA_GATE_IDS = (
+    "TR6-registry",
+    "TR6-install-beta",
+    "TR6-pair-packages-types",
+    "TR6-pair-packages-domain",
+    "TR6-pair-apps-primary-advantage",
+    "TR6-restore",
+)
+BETA_VERSION_PATTERN = re.compile(r"^7\.1\.0-beta(\.\d+)?$")
+BETA_STABLE_PATTERN = re.compile(r"^7\.0\.\d+$")
+BETA_TOP_KEYS = ("registry", "worktree", "rows", "gates", "summary", "state_restored")
+BETA_ROW_KEYS = (
+    "workspace",
+    "label",
+    "gate_use",
+    "compiler",
+    "script",
+    "beta_log",
+    "beta_exit",
+    "beta_diagnostics",
+    "stable",
+)
+BETA_STABLE_KEYS = ("compiler", "log", "exit", "diagnostics")
+
+
+def _beta_record(test: unittest.TestCase) -> dict[str, Any]:
+    """Load the TR6 beta record, or fail the calling test.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        The parsed record.
+    """
+    path = TRACK_DIR / BETA_EXTRA_REL
+    text = _read_text(path)
+    if text is None:
+        test.fail(f"TR6 beta record is missing: {BETA_EXTRA_REL}")
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        test.fail(f"TR6 beta record does not parse: {exc}")
+    assert isinstance(data, dict)
+    return data
+
+
+def _beta_log(test: unittest.TestCase, value: Any, what: str) -> str:
+    """Read a TR6 gate log, or fail the calling test.
+
+    Args:
+        test: The calling test case.
+        value: The log path value from the record.
+        what: The field name for the message.
+
+    Returns:
+        The log text.
+    """
+    if not isinstance(value, str) or not value:
+        test.fail(f"TR6 field {what} is not a log path")
+    text = _read_text(REPO_ROOT / value)
+    if text is None:
+        test.fail(f"TR6 log is missing or unreadable: {value}")
+    assert text is not None
+    return text
+
+
+def _beta_beta_tag(record: dict[str, Any]) -> str:
+    """Return the registry beta tag, or "" when the block is broken.
+
+    Args:
+        record: The parsed beta record.
+
+    Returns:
+        The beta tag, or "" when it is missing or malformed.
+    """
+    registry = record.get("registry")
+    if not isinstance(registry, dict):
+        return ""
+    tag = registry.get("beta_tag")
+    if not isinstance(tag, str) or not BETA_VERSION_PATTERN.match(tag):
+        return ""
+    return tag
+
+
+def _beta_row_shape_problems(
+    row: Any, beta: str, stable: str
+) -> list[str]:
+    """Check one beta row without reading files.
+
+    Args:
+        row: The candidate row mapping.
+        beta: The registry beta tag.
+        stable: The paired stable compiler.
+
+    Returns:
+        The list of broken rules; empty when the row is exact.
+    """
+    if not isinstance(row, dict):
+        return ["row is not a mapping"]
+    problems: list[str] = []
+    for key in BETA_ROW_KEYS:
+        if key not in row:
+            problems.append(f"row misses key: {key}")
+    if row.get("workspace") not in BETA_WORKSPACES:
+        problems.append(f"row workspace is not a beta workspace: {row.get('workspace')}")
+    if row.get("label") != BETA_LABEL:
+        problems.append("row label is not the extra data point label")
+    if row.get("gate_use") is not False:
+        problems.append("row gate_use is not false")
+    if row.get("compiler") != beta:
+        problems.append("row compiler differs from the registry beta tag")
+    if row.get("script") != "tsc --noEmit":
+        if row.get("status") != "not-available":
+            problems.append("non-tsc row lacks the not-available status")
+        return problems
+    if not isinstance(row.get("beta_exit"), int):
+        problems.append("row beta_exit is not an integer")
+    if not isinstance(row.get("beta_diagnostics"), int):
+        problems.append("row beta_diagnostics is not an integer")
+    inner = row.get("stable")
+    if not isinstance(inner, dict):
+        problems.append("row stable block is not a mapping")
+        return problems
+    for key in BETA_STABLE_KEYS:
+        if key not in inner:
+            problems.append(f"row stable misses key: {key}")
+    if inner.get("compiler") != stable:
+        problems.append("row stable compiler differs from the paired stable")
+    return problems
+
+
+def _beta_pair_log_problems(
+    text: str, row: dict[str, Any], beta: str, stable: str, head: str
+) -> list[str]:
+    """Check one pair log without reading other files.
+
+    Args:
+        text: The pair log text.
+        row: The beta row the log must match.
+        beta: The registry beta tag.
+        stable: The paired stable compiler.
+        head: The measured trial head.
+
+    Returns:
+        The list of broken rules; empty when the log is exact.
+    """
+    problems: list[str] = []
+    for label, want in (
+        ("TRIAL_HEAD=", head),
+        ("DIRTY=", "0"),
+        ("PROBE=", "0"),
+        ("TSC_VERSION=", f"Version {beta}"),
+        ("STABLE_TSC_VERSION=", f"Version {stable}"),
+    ):
+        got = _labeled_line_value(text, label)
+        if got != want:
+            problems.append(f"pair log label {label}is not {want!r}")
+    inner = row.get("stable")
+    assert isinstance(inner, dict)
+    for label, want in (
+        ("EXIT_B=", row.get("beta_exit")),
+        ("DIAG_B=", row.get("beta_diagnostics")),
+        ("EXIT_A=", inner.get("exit")),
+        ("DIAG_A=", inner.get("diagnostics")),
+    ):
+        got = _labeled_line_value(text, label)
+        if got != str(want):
+            problems.append(f"pair log label {label}differs from the row")
+    return problems
+
+
+def _beta_gate_entry_problems(gate: Any) -> list[str]:
+    """Check one TR6 gate entry without reading files.
+
+    Args:
+        gate: The candidate gate mapping.
+
+    Returns:
+        The list of broken rules; empty when the entry is exact.
+    """
+    if not isinstance(gate, dict):
+        return ["gate entry is not a mapping"]
+    problems: list[str] = []
+    for key in ("heavy", "heavy_command", "log", "start_epoch", "exit",
+                "elapsed_s", "wall_total_s", "retries"):
+        if key not in gate:
+            problems.append(f"gate misses key: {key}")
+    gate_id = gate.get("id", "?")
+    if gate.get("heavy"):
+        command = gate.get("heavy_command", "")
+        if "HEAVY_PRIORITY=p2" not in command or "HEAVY_MIN_AVAIL_MB=1500" not in command:
+            problems.append(f"heavy gate {gate_id} misses the p2 priority labels")
+        if "driver" not in gate:
+            problems.append(f"heavy gate {gate_id} names no committed driver")
+        if gate.get("exit") != 0:
+            problems.append(f"gate {gate_id} exit is not 0")
+    elapsed = gate.get("elapsed_s")
+    if not isinstance(elapsed, (int, float)) or elapsed >= JOB_CAP_S:
+        problems.append(f"gate {gate_id} elapsed time hits the job cap")
+    wall = gate.get("wall_total_s")
+    if not isinstance(wall, (int, float)):
+        problems.append(f"gate {gate_id} wall_total_s is not a number")
+    elif isinstance(elapsed, (int, float)) and wall < elapsed:
+        problems.append(f"gate {gate_id} wall_total_s is clipped below elapsed_s")
+    retries = gate.get("retries")
+    if not isinstance(retries, int) or retries < 0:
+        problems.append(f"gate {gate_id} retries is not a non-negative integer")
+    start = gate.get("start_epoch")
+    if not isinstance(start, int):
+        problems.append(f"gate {gate_id} start_epoch is not an integer")
+    return problems
+
+
+def _beta_gate_log_problems(
+    text: str, gate: dict[str, Any], beta: str, head: str
+) -> list[str]:
+    """Check one TR6 gate log without reading other files.
+
+    Args:
+        text: The gate log text.
+        gate: The gate entry the log must match.
+        beta: The registry beta tag.
+        head: The measured trial head.
+
+    Returns:
+        The list of broken rules; empty when the log is exact.
+    """
+    gate_id = gate.get("id", "?")
+    problems: list[str] = []
+    if gate.get("id") == "TR6-registry":
+        if _labeled_line_value(text, "TS_BETA_TAG=") != beta:
+            problems.append("registry log TS_BETA_TAG differs from the beta tag")
+        return problems
+    if gate.get("heavy"):
+        if not any(line.startswith("HEAVY_RUN_ACTIVE=1") for line in text.splitlines()):
+            problems.append(f"gate {gate_id} log misses HEAVY_RUN_ACTIVE=1")
+        if not any(line.startswith("HEAVY_PRIORITY=p2") for line in text.splitlines()):
+            problems.append(f"gate {gate_id} log misses HEAVY_PRIORITY=p2")
+    for label, want in (("TRIAL_HEAD=", head), ("DIRTY=", "0"), ("PROBE=", "0")):
+        if _labeled_line_value(text, label) != want:
+            problems.append(f"gate {gate_id} log label {label}is not {want!r}")
+    return problems
+
+
+def _beta_install_problems(text: str, command: str) -> list[str]:
+    """Check the side-install isolation without reading other files.
+
+    Args:
+        text: The install gate log text.
+        command: The install gate heavy command.
+
+    Returns:
+        The list of broken rules; empty when the install is isolated.
+    """
+    problems: list[str] = []
+    for fragment in ("npm install --prefix", ".ts71-beta", "--no-package-lock",
+                     "--ignore-scripts"):
+        if fragment not in command:
+            problems.append(f"install command misses {fragment!r}")
+    if "pnpm" in command:
+        problems.append("install command uses pnpm instead of the side directory")
+    for label, want in (("TRIAL_HEAD=", None), ("DIRTY=", "0"), ("PROBE=", "0"),
+                        ("LOCK_CHANGED=", "0")):
+        got = _labeled_line_value(text, label)
+        if want is None:
+            if got is None or not re.fullmatch(r"[0-9a-f]{40}", got):
+                problems.append("install log TRIAL_HEAD is not a measured head")
+        elif got != want:
+            problems.append(f"install log label {label}is not {want!r}")
+    if "pnpm-lock.yaml" not in text or "pnpm-workspace.yaml" not in text:
+        problems.append("install log names no lockfile isolation proof")
+    return problems
+
+
+def _beta_state_problems(
+    state: Any, text: str, stable: str
+) -> list[str]:
+    """Check the restored trial state without reading other files.
+
+    Args:
+        state: The state_restored block.
+        text: The restore gate log text.
+        stable: The paired stable compiler.
+
+    Returns:
+        The list of broken rules; empty when the trial is restored.
+    """
+    problems: list[str] = []
+    if not isinstance(state, dict):
+        return ["state_restored is not a mapping"]
+    if state.get("tsc_version") != stable:
+        problems.append("restored tsc_version differs from the stable compiler")
+    if _labeled_line_value(text, "TSC_VERSION=") != f"Version {stable}":
+        problems.append("restore log TSC_VERSION is not the stable version")
+    if _labeled_line_value(text, "TS_SINGLE=") != "1":
+        problems.append("restore log TS_SINGLE is not 1")
+    return problems
+
+
+class P3TrialBetaTests(unittest.TestCase):
+    """TR6 record: the 7.1 beta as one extra data point (5b.8, TR6)."""
+
+    def _beta_context(self) -> tuple[dict[str, Any], str, str, str] | None:
+        """Load the beta record and the recomputed shared facts.
+
+        Returns:
+            The record, beta tag, stable compiler, and trial head, or None
+            after a failure.
+        """
+        record = _beta_record(self)
+        for key in BETA_TOP_KEYS:
+            if key not in record:
+                self.fail(f"TR6 beta record misses key: {key}")
+                return None
+        _no_forbidden_keys(self, record, BETA_EXTRA_REL)
+        beta = _beta_beta_tag(record)
+        if not beta:
+            self.fail("TR6 registry beta_tag is not a 7.1.0-beta version")
+            return None
+        registry = record["registry"]
+        assert isinstance(registry, dict)
+        tags_text = _beta_log(self, registry.get("dist_tags_log"), "registry.dist_tags_log")
+        if _labeled_line_value(tags_text, "TS_BETA_TAG=") != beta:
+            self.fail("TR6 dist-tags log TS_BETA_TAG differs from the beta tag")
+            return None
+        rows = record.get("rows")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR6 beta rows list is empty")
+            return None
+        assert isinstance(rows, list)
+        stables = {
+            str(row["stable"]["compiler"])
+            for row in rows
+            if isinstance(row, dict) and isinstance(row.get("stable"), dict)
+        }
+        if len(stables) != 1:
+            self.fail("TR6 rows name no single paired stable compiler")
+            return None
+        stable = next(iter(stables))
+        if not BETA_STABLE_PATTERN.match(stable):
+            self.fail(f"TR6 paired stable {stable} is not a 7.0.x version")
+            return None
+        worktree = record.get("worktree")
+        if not isinstance(worktree, dict):
+            self.fail("TR6 worktree block is not a mapping")
+            return None
+        head = worktree.get("trial_head")
+        if not isinstance(head, str) or not re.fullmatch(r"[0-9a-f]{40}", head):
+            self.fail("TR6 worktree trial_head is not a commit id")
+            return None
+        return record, beta, stable, head
+
+    def test_positive_control(self) -> None:
+        """An exact-contract record passes every TR6 rule."""
+        beta = "7.1.0-beta"
+        stable = "7.0.2"
+        head = "a" * 40
+        row: dict[str, Any] = {
+            "workspace": "packages/types",
+            "label": BETA_LABEL,
+            "gate_use": False,
+            "compiler": beta,
+            "script": "tsc --noEmit",
+            "beta_log": "evidence/phase3/trial/raw-logs/TR6-pair-packages-types.log",
+            "beta_exit": 1,
+            "beta_diagnostics": 3,
+            "stable": {
+                "compiler": stable,
+                "log": "evidence/phase3/trial/raw-logs/TR6-pair-packages-types.log",
+                "exit": 0,
+                "diagnostics": 0,
+            },
+        }
+        self.assertEqual(_beta_row_shape_problems(row, beta, stable), [])
+        text = (
+            f"TRIAL_HEAD={head}\nDIRTY=0\nPROBE=0\n"
+            f"TSC_VERSION=Version {beta}\nSTABLE_TSC_VERSION=Version {stable}\n"
+            "EXIT_B=1\nDIAG_B=3\nEXIT_A=0\nDIAG_A=0\n"
+        )
+        self.assertEqual(_beta_pair_log_problems(text, row, beta, stable, head), [])
+        gate: dict[str, Any] = {
+            "id": "TR6-pair-packages-types",
+            "heavy": True,
+            "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 tsc",
+            "driver": "evidence/phase3/trial/gate-tr6-pair.py",
+            "log": "evidence/phase3/trial/raw-logs/TR6-pair-packages-types.log",
+            "start_epoch": 1700000000,
+            "exit": 0,
+            "elapsed_s": 12,
+            "wall_total_s": 12,
+            "retries": 0,
+        }
+        self.assertEqual(_beta_gate_entry_problems(gate), [])
+        gate_text = (
+            f"HEAVY_RUN_ACTIVE=1\nHEAVY_PRIORITY=p2\nTRIAL_HEAD={head}\nDIRTY=0\nPROBE=0\n"
+        )
+        self.assertEqual(_beta_gate_log_problems(gate_text, gate, beta, head), [])
+        install_text = (
+            f"TRIAL_HEAD={head}\nDIRTY=0\nPROBE=0\nLOCK_CHANGED=0\n"
+            "pnpm-lock.yaml unchanged\npnpm-workspace.yaml unchanged\n"
+        )
+        install_command = (
+            "npm install --prefix /wt/.ts71-beta --no-package-lock --ignore-scripts"
+        )
+        self.assertEqual(_beta_install_problems(install_text, install_command), [])
+        state = {"tsc_version": stable}
+        state_text = f"TSC_VERSION=Version {stable}\nTS_SINGLE=1\n"
+        self.assertEqual(_beta_state_problems(state, state_text, stable), [])
+        stable_rows = [
+            {"workspace": ws, "class": "regression", "trial_compiler": stable}
+            for ws in BETA_WORKSPACES
+        ]
+        self.assertEqual(verdict(stable_rows), "regressions-found")
+
+    def test_negative_variants(self) -> None:
+        """Each broken variant fails exactly one TR6 rule."""
+        beta = "7.1.0-beta"
+        stable = "7.0.2"
+        head = "a" * 40
+        good_row: dict[str, Any] = {
+            "workspace": "packages/domain",
+            "label": BETA_LABEL,
+            "gate_use": False,
+            "compiler": beta,
+            "script": "tsc --noEmit",
+            "beta_log": "x.log",
+            "beta_exit": 0,
+            "beta_diagnostics": 0,
+            "stable": {"compiler": stable, "log": "x.log", "exit": 0, "diagnostics": 0},
+        }
+        self.assertTrue(_beta_row_shape_problems("row", beta, stable))
+        self.assertTrue(
+            _beta_row_shape_problems({**good_row, "label": "gate"}, beta, stable)
+        )
+        self.assertTrue(
+            _beta_row_shape_problems({**good_row, "gate_use": True}, beta, stable)
+        )
+        self.assertTrue(
+            _beta_row_shape_problems({**good_row, "compiler": stable}, beta, stable)
+        )
+        self.assertTrue(
+            _beta_row_shape_problems(
+                {**good_row, "script": "vinext build"}, beta, stable
+            )
+        )
+        other_ok = {**good_row, "script": "vinext build", "status": "not-available"}
+        self.assertEqual(_beta_row_shape_problems(other_ok, beta, stable), [])
+        good_text = (
+            f"TRIAL_HEAD={head}\nDIRTY=0\nPROBE=0\n"
+            f"TSC_VERSION=Version {beta}\nSTABLE_TSC_VERSION=Version {stable}\n"
+            "EXIT_B=0\nDIAG_B=0\nEXIT_A=0\nDIAG_A=0\n"
+        )
+        self.assertEqual(_beta_pair_log_problems(good_text, good_row, beta, stable, head), [])
+        self.assertTrue(
+            _beta_pair_log_problems(
+                good_text.replace("DIRTY=0", "DIRTY=1"), good_row, beta, stable, head
+            )
+        )
+        self.assertTrue(
+            _beta_pair_log_problems(
+                good_text.replace(f"Version {beta}", f"Version {stable}"),
+                good_row, beta, stable, head,
+            )
+        )
+        good_gate: dict[str, Any] = {
+            "id": "TR6-pair-packages-domain",
+            "heavy": True,
+            "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 tsc",
+            "driver": "evidence/phase3/trial/gate-tr6-pair.py",
+            "log": "x.log",
+            "start_epoch": 1700000000,
+            "exit": 0,
+            "elapsed_s": 12,
+            "wall_total_s": 15,
+            "retries": 1,
+        }
+        self.assertEqual(_beta_gate_entry_problems(good_gate), [])
+        clipped = {**good_gate, "wall_total_s": 5}
+        self.assertTrue(_beta_gate_entry_problems(clipped))
+        no_driver = {k: v for k, v in good_gate.items() if k != "driver"}
+        self.assertTrue(_beta_gate_entry_problems(no_driver))
+        gate_text = f"HEAVY_RUN_ACTIVE=1\nHEAVY_PRIORITY=p2\nTRIAL_HEAD={head}\nDIRTY=0\nPROBE=0\n"
+        self.assertEqual(
+            _beta_gate_log_problems(gate_text, good_gate, beta, head), []
+        )
+        self.assertTrue(
+            _beta_gate_log_problems(
+                gate_text.replace("PROBE=0", "PROBE=1"), good_gate, beta, head
+            )
+        )
+        install_text = (
+            f"TRIAL_HEAD={head}\nDIRTY=0\nPROBE=0\nLOCK_CHANGED=0\n"
+            "pnpm-lock.yaml unchanged\npnpm-workspace.yaml unchanged\n"
+        )
+        install_command = (
+            "npm install --prefix /wt/.ts71-beta --no-package-lock --ignore-scripts"
+        )
+        self.assertEqual(_beta_install_problems(install_text, install_command), [])
+        self.assertTrue(_beta_install_problems(install_text, "pnpm add typescript@beta"))
+        state = {"tsc_version": stable}
+        state_text = f"TSC_VERSION=Version {stable}\nTS_SINGLE=1\n"
+        self.assertEqual(_beta_state_problems(state, state_text, stable), [])
+        self.assertTrue(
+            _beta_state_problems(
+                state, state_text.replace("TS_SINGLE=1", "TS_SINGLE=0"), stable
+            )
+        )
+        with self.assertRaises(ValueError):
+            verdict(
+                [
+                    {"workspace": "packages/types", "class": "regression",
+                     "trial_compiler": beta}
+                ]
+            )
+
+    def test_beta_rows_exact_set(self) -> None:
+        """Beta rows cover exactly the three workspaces as extra data."""
+        context = self._beta_context()
+        assert context is not None
+        record, beta, stable, _head = context
+        rows = record["rows"]
+        assert isinstance(rows, list)
+        seen: dict[str, dict[str, Any]] = {}
+        for row in rows:
+            if not isinstance(row, dict):
+                self.fail("TR6 beta rows hold a non-object row")
+                return
+            workspace = str(row.get("workspace"))
+            if workspace in seen:
+                self.fail(f"TR6 beta row {workspace} is doubled")
+                return
+            seen[workspace] = row
+        if set(seen) != set(BETA_WORKSPACES):
+            self.fail(
+                f"TR6 beta rows differ from the three workspaces: {sorted(seen)}"
+            )
+            return
+        for workspace, row in seen.items():
+            for problem in _beta_row_shape_problems(row, beta, stable):
+                self.fail(f"TR6 beta row {workspace}: {problem}")
+                return
+
+    def test_beta_log_version(self) -> None:
+        """Each beta log shows the registry beta compiler version."""
+        context = self._beta_context()
+        assert context is not None
+        record, beta, _stable, _head = context
+        rows = record["rows"]
+        assert isinstance(rows, list)
+        for row in rows:
+            if not isinstance(row, dict) or row.get("script") != "tsc --noEmit":
+                continue
+            text = _beta_log(self, row.get("beta_log"), f"{row.get('workspace')}.beta_log")
+            if _labeled_line_value(text, "TSC_VERSION=") != f"Version {beta}":
+                self.fail(
+                    f"TR6 beta log for {row.get('workspace')} "
+                    f"misses TSC_VERSION=Version {beta}"
+                )
+                return
+
+    def test_paired_stable_rerun(self) -> None:
+        """Each beta row has a stable row from the same job and tree."""
+        context = self._beta_context()
+        assert context is not None
+        record, beta, stable, head = context
+        rows = record["rows"]
+        assert isinstance(rows, list)
+        for row in rows:
+            if not isinstance(row, dict):
+                self.fail("TR6 beta rows hold a non-object row")
+                return
+            if row.get("script") != "tsc --noEmit":
+                if row.get("status") != "not-available":
+                    self.fail(
+                        f"TR6 beta row {row.get('workspace')} "
+                        "needs the not-available status"
+                    )
+                return
+            inner = row.get("stable")
+            if not isinstance(inner, dict):
+                self.fail(f"TR6 beta row {row.get('workspace')} holds no stable pair")
+                return
+            text = _beta_log(self, row.get("beta_log"), f"{row.get('workspace')}.beta_log")
+            for problem in _beta_pair_log_problems(text, row, beta, stable, head):
+                self.fail(f"TR6 pair {row.get('workspace')}: {problem}")
+                return
+
+    def test_verdict_ignores_beta(self) -> None:
+        """The stable verdict equals the regressions verdict; beta raises."""
+        context = self._beta_context()
+        assert context is not None
+        record, beta, stable, _head = context
+        frozen = _load_tr4_json(self, REGRESSIONS_REL, "regressions.json")
+        frozen_rows = frozen.get("rows")
+        if not isinstance(frozen_rows, list) or not frozen_rows:
+            self.fail("TR4 regressions.json holds no rows")
+            return
+        frozen_class = {
+            (str(r.get("workspace")), str(r.get("kind"))): str(r.get("class"))
+            for r in frozen_rows
+            if isinstance(r, dict)
+        }
+        stable_rows = []
+        for workspace in BETA_WORKSPACES:
+            key = (workspace, "types")
+            if key not in frozen_class:
+                self.fail(f"TR4 regressions.json names no types row for {workspace}")
+                return
+            stable_rows.append(
+                {"workspace": workspace, "class": frozen_class[key],
+                 "trial_compiler": stable}
+            )
+        summary = record.get("summary")
+        if not isinstance(summary, dict):
+            self.fail("TR6 summary block is not a mapping")
+            return
+        try:
+            got = verdict(stable_rows)
+        except ValueError:
+            self.fail("TR6 stable rows raise the beta verdict")
+            return
+        frozen_summary = frozen.get("summary")
+        if not isinstance(frozen_summary, dict):
+            self.fail("TR4 regressions.json holds no summary")
+            return
+        if got != frozen_summary.get("verdict"):
+            self.fail("TR6 stable verdict differs from the regressions verdict")
+            return
+        if summary.get("verdict_stable") != got:
+            self.fail("TR6 summary verdict_stable differs from the recomputed verdict")
+            return
+        try:
+            verdict(
+                stable_rows
+                + [{"workspace": BETA_WORKSPACES[0], "class": "regression",
+                    "trial_compiler": beta}]
+            )
+        except ValueError:
+            return
+        self.fail("TR6 beta trial_compiler does not raise the verdict")
+
+    def test_side_install_isolated(self) -> None:
+        """The beta comes from a side directory; the lockfiles do not move."""
+        context = self._beta_context()
+        assert context is not None
+        record, beta, _stable, _head = context
+        gates = record.get("gates")
+        if not isinstance(gates, list) or not gates:
+            self.fail("TR6 gates list is empty")
+            return
+        assert isinstance(gates, list)
+        install = next(
+            (g for g in gates if isinstance(g, dict) and g.get("id") == "TR6-install-beta"),
+            None,
+        )
+        if install is None:
+            self.fail("TR6 gates name no TR6-install-beta gate")
+            return
+        assert isinstance(install, dict)
+        text = _beta_log(self, install.get("log"), "TR6-install-beta.log")
+        for problem in _beta_install_problems(text, str(install.get("heavy_command", ""))):
+            self.fail(f"TR6 install: {problem}")
+            return
+        _ = beta
+
+    def test_state_restored(self) -> None:
+        """The trial returns to 7.0.2 with a single TypeScript after the beta."""
+        context = self._beta_context()
+        assert context is not None
+        record, _beta, stable, _head = context
+        gates = record.get("gates")
+        if not isinstance(gates, list) or not gates:
+            self.fail("TR6 gates list is empty")
+            return
+        assert isinstance(gates, list)
+        restore = next(
+            (g for g in gates if isinstance(g, dict) and g.get("id") == "TR6-restore"),
+            None,
+        )
+        if restore is None:
+            self.fail("TR6 gates name no TR6-restore gate")
+            return
+        assert isinstance(restore, dict)
+        state = record.get("state_restored")
+        text = _beta_log(self, restore.get("log"), "TR6-restore.log")
+        for problem in _beta_state_problems(state, text, stable):
+            self.fail(f"TR6 restore: {problem}")
+            return
+
+    def test_gate_entries_valid(self) -> None:
+        """TR6 gates are labeled, timed without clipping, and use drivers."""
+        context = self._beta_context()
+        assert context is not None
+        record, beta, _stable, head = context
+        gates = record.get("gates")
+        if not isinstance(gates, list) or not gates:
+            self.fail("TR6 gates list is empty")
+            return
+        assert isinstance(gates, list)
+        seen: list[str] = []
+        for gate in gates:
+            if not isinstance(gate, dict):
+                self.fail("TR6 gate entry is not a mapping")
+                return
+            seen.append(str(gate.get("id")))
+        if seen != list(BETA_GATE_IDS):
+            self.fail(f"TR6 gate ids differ from the contract: {seen}")
+            return
+        intervals: list[tuple[int, int, str]] = []
+        for gate in gates:
+            assert isinstance(gate, dict)
+            gate_id = str(gate.get("id"))
+            for problem in _beta_gate_entry_problems(gate):
+                self.fail(f"TR6 gate {gate_id}: {problem}")
+                return
+            text = _beta_log(self, gate.get("log"), f"gates.{gate_id}.log")
+            for problem in _beta_gate_log_problems(text, gate, beta, head):
+                self.fail(f"TR6 gate {gate_id}: {problem}")
+                return
+            if gate.get("heavy"):
+                driver_value = gate.get("driver")
+                if not isinstance(driver_value, str) or not driver_value.startswith(
+                    "evidence/phase3/trial/"
+                ):
+                    self.fail(f"TR6 gate {gate_id} driver is outside the trial folder")
+                    return
+                driver_text = _read_text(TRACK_DIR / driver_value)
+                if driver_text is None:
+                    self.fail(f"TR6 gate {gate_id} driver is not committed")
+                    return
+                if not driver_prints_measured_head(driver_text):
+                    self.fail(f"TR6 gate {gate_id} driver prints no measured head")
+                    return
+                start = gate.get("start_epoch")
+                elapsed = gate.get("elapsed_s")
+                assert isinstance(start, int) and isinstance(elapsed, (int, float))
+                intervals.append((start, start + int(elapsed), gate_id))
+        intervals.sort()
+        for (first_start, first_end, first_id), (second_start, _, second_id) in zip(
+            intervals, intervals[1:]
+        ):
+            if second_start < first_end:
+                self.fail(f"TR6 gate jobs overlap: {first_id} and {second_id}")
+
+    def test_no_deploy_or_push_in_logs(self) -> None:
+        """No TR6 gate log holds a deploy or push command."""
+        context = self._beta_context()
+        assert context is not None
+        record = context[0]
+        gates = record.get("gates")
+        if not isinstance(gates, list) or not gates:
+            self.fail("TR6 gates list is empty")
+            return
+        assert isinstance(gates, list)
+        for gate in gates:
+            if not isinstance(gate, dict):
+                self.fail("TR6 gate entry is not a mapping")
+                return
+            text = _beta_log(self, gate.get("log"), f"gates.{gate.get('id', '?')}.log")
+            for line in text.splitlines():
+                if DEPLOY_PATTERN.search(line):
+                    self.fail(
+                        f"TR6 gate {gate.get('id', '?')} log holds a deploy or push line"
+                    )
+                    return
+
+
 if __name__ == "__main__":
     unittest.main()
