@@ -682,6 +682,19 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - Gate: the `P3TrialHelperTests`, `P3TrialScopeTests`, `P3TrialFixG4Tests` command exits 0 with `Ran 56 tests` and `OK`. All earlier Phase 3 classes exit 0 with 170 tests. The vinext module exits 0 with 29 tests and 21 skips. No install, build, type check, or heavy job ran.
 - TR5 stays `[~]`. No task flips to `[x]` or `[b]`. G4 is ready for review R12.
 
+
+#### TR5 G4 remediation 1 Green evidence (Junior Green, 2026-11-29)
+
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. `role_base_sha`: `f458ede5c99e1667cc36ee6917612b12ad9d82d7e`. `P3_TR5_BASE`: `28742976da03bd8c677087996fe7bab828b3f2b1`. The Red commit `f458ede5c` resolves the indirect-row shape contradiction. No committed Red test changed in this Green round.
+- Implementation commit: `16838e98f14c73c73ea9ac422e8537457f64c68a`. It rewrites the decision file and the 20 group-G4 entries in `fixes.json`. No source, manifest, tsconfig, lockfile, trial file, or patch changed.
+- Red rerun on the new base exits 1 with `Ran 60 tests` and `FAILED (failures=7)`. The seven failures are the F1-F3 rules: missing consumers, wrong consumer sets, incomplete members, unsuitable AST-only candidates, missing unstable exports, and missing none-yet reasons.
+- The 20 entry keys and cover sets stay exact: 18 `js-api-consumer` rows and the two G2 late sets (accounts 28 triples, marketing 503 triples). JA-1 and question 1 option A stay in force. No second compiler is chosen.
+- Every entry now lists the exact consumer files that import TypeScript at the base, closed over relative imports. 17 rows name 37 consumers. Three rows name `consumers: []` with `indirect_via`: `apps/science-advantage` via `@typescript-eslint/typescript-estree`, `packages/backend` via `../architecture-enforcement/src/analyzer.ts`, and `packages/codecamp-knowledge` via `@reading-advantage/activity-tutorial`. Each value resolves to an importing package or file.
+- Every consumer lists the recomputed member set. Parse-only consumers take `oxc-parser`. Eight compiler-host or emit consumers take `none-yet` with a reason. Entry candidates are 15 `oxc-parser` and 5 `none-yet`; consumer-level candidates are 29 `oxc-parser` and 8 `none-yet`. No consumer uses `typescript/unstable`, since the marketing checker members are not exported under 7.0.2 unstable subpaths.
+- Decision rows mirror their entries in consumers, members, candidate, owner, reason, indirect route, and triple set.
+- Gate: the `P3TrialHelperTests`, `P3TrialScopeTests`, `P3TrialFixG4Tests` command exits 0 with `Ran 60 tests` and `OK`. All earlier Phase 3 classes exit 0 with 170 tests. The vinext module exits 0 with 29 tests and 21 skips. No install, build, type check, heavy job, push, or deploy ran.
+- TR5 stays `[~]`. No task flips to `[x]` or `[b]`. G4 is ready for the next review.
+
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 
 - [ ] Task: Inventory the Node-only dependencies.
