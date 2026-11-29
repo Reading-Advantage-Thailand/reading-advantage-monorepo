@@ -34,3 +34,11 @@ First attempt with `--min=0` removed the service annotation only. The revision k
 gcloud run services update-traffic accounting --project reading-advantage --region asia-southeast1 --to-revisions=accounting-00017-qov=100
 gcloud run services update-traffic codecamp-advantage --project reading-advantage --region asia-southeast1 --to-revisions=codecamp-advantage-00010-ts6=100
 ```
+
+## Decision B — www retry
+
+No traffic move happened. Live already serves `www-reading-advantage-00274-pp5`, so no rollback action was needed. If traffic had moved, the rollback was:
+
+```bash
+gcloud run services update-traffic www-reading-advantage --project www-reading-advantage --region asia-southeast1 --to-revisions=www-reading-advantage-00274-pp5=100
+```

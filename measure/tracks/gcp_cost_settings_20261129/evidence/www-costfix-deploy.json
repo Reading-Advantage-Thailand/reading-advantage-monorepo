@@ -1,0 +1,142 @@
+{
+  "apiVersion": "serving.knative.dev/v1",
+  "kind": "Service",
+  "metadata": {
+    "annotations": {
+      "run.googleapis.com/client-name": "gcloud",
+      "run.googleapis.com/client-version": "577.0.0",
+      "run.googleapis.com/ingress": "all",
+      "run.googleapis.com/ingress-status": "all",
+      "run.googleapis.com/minScale": "1",
+      "run.googleapis.com/operation-id": "302ae770-220c-46e1-a33a-4620db920724",
+      "run.googleapis.com/urls": "[\"https://www-reading-advantage-909092567806.asia-southeast1.run.app\",\"https://www-reading-advantage-fmqdxg6zea-as.a.run.app\"]",
+      "serving.knative.dev/creator": "www-reading-github@www-reading-advantage.iam.gserviceaccount.com",
+      "serving.knative.dev/lastModifier": "bodangren@gmail.com"
+    },
+    "creationTimestamp": "2024-11-08T08:51:03.097489Z",
+    "generation": 286,
+    "labels": {
+      "cloud.googleapis.com/location": "asia-southeast1",
+      "gcb-trigger-id": "8338cec8-99af-4828-8a98-954a9d3b2c6e",
+      "gcb-trigger-region": "global",
+      "managed-by": "gcp-cloud-build-deploy-cloud-run",
+      "run.googleapis.com/satisfiesPzs": "true"
+    },
+    "name": "www-reading-advantage",
+    "namespace": "909092567806",
+    "resourceVersion": "AAZha61uuhY",
+    "selfLink": "/apis/serving.knative.dev/v1/namespaces/909092567806/services/www-reading-advantage",
+    "uid": "ab081c20-571f-43d7-b703-fbbf655d092c"
+  },
+  "spec": {
+    "template": {
+      "metadata": {
+        "annotations": {
+          "autoscaling.knative.dev/maxScale": "10",
+          "autoscaling.knative.dev/minScale": "1",
+          "run.googleapis.com/client-name": "gcloud",
+          "run.googleapis.com/client-version": "577.0.0",
+          "run.googleapis.com/cpu-throttling": "true",
+          "run.googleapis.com/startup-cpu-boost": "true"
+        },
+        "labels": {
+          "run.googleapis.com/startupProbeType": "Default"
+        },
+        "name": "www-reading-advantage-costfix"
+      },
+      "spec": {
+        "containerConcurrency": 80,
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "NODE_ENV",
+                "value": "production"
+              },
+              {
+                "name": "NEXT_PUBLIC_APP_URL",
+                "value": "https://www.reading-advantage.com"
+              }
+            ],
+            "image": "asia-southeast1-docker.pkg.dev/www-reading-advantage/web/www-reading-advantage:fd31252a-ae0c-4b1b-8afd-2a5b87069a6d",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "name": "http1"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              }
+            },
+            "startupProbe": {
+              "failureThreshold": 1,
+              "periodSeconds": 240,
+              "tcpSocket": {
+                "port": 8080
+              },
+              "timeoutSeconds": 240
+            }
+          }
+        ],
+        "serviceAccountName": "909092567806-compute@developer.gserviceaccount.com",
+        "timeoutSeconds": 300
+      }
+    },
+    "traffic": [
+      {
+        "percent": 100,
+        "revisionName": "www-reading-advantage-00274-pp5"
+      },
+      {
+        "revisionName": "www-reading-advantage-00274-pp5",
+        "tag": "www-review-fr05"
+      },
+      {
+        "revisionName": "www-reading-advantage-costfix",
+        "tag": "costfix"
+      }
+    ]
+  },
+  "status": {
+    "address": {
+      "url": "https://www-reading-advantage-fmqdxg6zea-as.a.run.app"
+    },
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-29T15:09:19.371864Z",
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastTransitionTime": "2026-11-29T15:09:14.256904Z",
+        "status": "True",
+        "type": "ConfigurationsReady"
+      },
+      {
+        "lastTransitionTime": "2026-11-29T15:09:19.311282Z",
+        "status": "True",
+        "type": "RoutesReady"
+      }
+    ],
+    "latestCreatedRevisionName": "www-reading-advantage-costfix",
+    "latestReadyRevisionName": "www-reading-advantage-costfix",
+    "observedGeneration": 286,
+    "traffic": [
+      {
+        "percent": 100,
+        "revisionName": "www-reading-advantage-00274-pp5",
+        "tag": "www-review-fr05",
+        "url": "https://www-review-fr05---www-reading-advantage-fmqdxg6zea-as.a.run.app"
+      },
+      {
+        "revisionName": "www-reading-advantage-costfix",
+        "tag": "costfix",
+        "url": "https://costfix---www-reading-advantage-fmqdxg6zea-as.a.run.app"
+      }
+    ],
+    "url": "https://www-reading-advantage-fmqdxg6zea-as.a.run.app"
+  }
+}
