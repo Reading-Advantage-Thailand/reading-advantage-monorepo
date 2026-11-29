@@ -1,0 +1,9 @@
+=== TR8 after-state patch stack re-verification (Jr Green, read-only, temp dir only) ===
+=== Trial base from committed TR1 record: dd669e5f8429df04c427a8b6ec519829b0cb13c6 ===
+=== Archive tag archive/ts7-trial-p3-20261130 keeps the 5 commits reachable ===
+install.patch: 2 diff paths
+G1.patch: 14 diff paths
+G2.patch: 6 diff paths
+G3.patch: 2 diff paths
+STACK_APPLIES=1
+STACK_SCRIPT_EXIT=0
