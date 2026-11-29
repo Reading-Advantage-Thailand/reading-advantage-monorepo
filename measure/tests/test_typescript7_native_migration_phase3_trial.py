@@ -15945,7 +15945,7 @@ class P3TrialReportTests(unittest.TestCase):
     def test_api_probe_gates_state(self) -> None:
         """No JS-API consumer is works when createProgram is absent."""
         _text, blocks = self._context()
-        log = _read_text(REPO_ROOT / API_PROBE_LOG_REL)
+        log = _read_text(TRACK_DIR / API_PROBE_LOG_REL)
         if log is None:
             self.fail(f"TR7 API probe log is missing: {API_PROBE_LOG_REL}")
             return

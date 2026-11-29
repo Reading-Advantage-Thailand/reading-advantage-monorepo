@@ -389,6 +389,50 @@ PM 2026-11-23: parked until after the 30 Nov launch.
   revisit only on a new decision`; both markers stay `[ ]` and no other Phase 4 line changed.
 - Handoff (defaults taken; orchestrator can reverse): Green implements exactly the
   `P3TrialReportTests` contract above; no user question needed.
+
+#### TR7 Red correction (Mid Red retry, 2026-11-30)
+
+- Role: Measure Mid Red. Model: hy4-flash-free. Same TR7 task. This round fixes one
+  contradiction in the committed Red test. It does not open a new Red gate.
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. Separate
+  `role_base_sha`: `dd010f6e4070e45e97ab37362091a7872b6e36f3`. Both resolve by
+  `git rev-parse`. HEAD equals the role base at the start. The Green attempt
+  (`green-p3t-tr7-dd010f6.log`) stopped with `status: blocked` and no commit.
+- Contradiction: `API_PROBE_LOG_REL` holds the track-relative path
+  `evidence/phase3/trial/raw-logs/TR7-api-probe.log`, but `test_api_probe_gates_state`
+  resolved it against `REPO_ROOT`. That gives `<repo>/evidence/...`, which is absent and
+  outside the trial scope. `_trial_path_is_allowed` accepts only paths under
+  `measure/tracks/typescript7_native_migration_20260710/evidence/phase3/`. Green could
+  neither commit the log in scope nor satisfy the test.
+- Fix: one line in `measure/tests/test_typescript7_native_migration_phase3_trial.py`.
+  `_read_text(REPO_ROOT / API_PROBE_LOG_REL)` becomes
+  `_read_text(TRACK_DIR / API_PROBE_LOG_REL)`. The constant and the other 15 TR7
+  assertions are unchanged. No test count, guard, or contract changed.
+- Scope proof: the resolved path is
+  `measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR7-api-probe.log`.
+  The file exists, holds `TS_API_KEYS=version,versionMajorMinor`, and
+  `_trial_path_is_allowed` returns true for it. Green can commit the log in scope.
+- RED_TEST_COMMAND (expanded, as rerun): `PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 437840ccef267bae442fcdf2b47c0d92382db939 b8e7af09e9fa69702a4da92f49abc4bfa20cfc2e 1f4434dacf7b9f6f82cb53414fe3f4b78eef4268 481d9050e3d2d7bfd1fbc83bbcf975e076d82a2f 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 2cee602d16dab7db99b0da452fadc8848eb0023a 1e27e6b0b1589f4abe30b343b9b79bbd4e089694 e553b475eaf6ec893a0f7a5b36ff0177d2a9797b 1e37a176580da15c2722460eeb70c15c94b54a0e be578b6d0b9c18307da789c780373c20345b84e5 6a8a3f1dd921f51103e6157e8ec064acba3c620a 16838e98f14c73c73ea9ac422e8537457f64c68a cb5ce93bb152067882d190f7ba19cd0296b53749 eea94173903d0808b15d1ab9fa2d91d703eab290 65b3fe360029184fffce709d39ac7d582ad9a5cb 727cacca44f62eaf714f8f0469feaed97930a059 b2526500eddbf49e1a7489c0c03fd3737732c908 a17031aa8cafa5a1a10beb899c86f321443cc38a f8b39166d5de301c3d7a46beff24c632ad5c4de8" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialReportTests`.
+- Red result: exit 1, `Ran 60 tests`, `FAILED (failures=13)`, no `errors=` part. All 13
+  failures cite one reason: `TR7 report is missing: evidence/phase3/ts7-trial-report.md`.
+  No failure cites an import or syntax error. `test_api_probe_gates_state` still fails
+  through `_context()` before it reads the log; the report stays missing. Full log:
+  `measure/runs/typescript7_native_migration_20260710/mid-red-dd010f6.log`.
+- Guards: `test_positive_control`, `test_negative_variants`, all
+  `P3TrialHelperTests` cases, and all `P3TrialScopeTests` cases pass.
+- Earlier classes with `P3_TR5_BASE`: Helper, Scope, Worktree, Typecheck, TestRunParser,
+  TestRun, Regression, FixG1, FixG2, FixG3, FixG4, Beta exit 0 (`Ran 195 tests`, `OK`).
+  The vinext module exits 0 (`Ran 29 tests`, `OK (skipped=21)`). Whole run:
+  `Ran 258 tests`, `FAILED (failures=23, skipped=21)`. This equals the baseline in
+  `mid-red-f8b3916.log`: 10 `P3TrialFixFinalTests` failures plus the 13 TR7 failures.
+  The 10 GF failures stay unchanged. They are the TR5-GF-1..5 closeout record-shape
+  findings under the PM cap of 2026-11-29 17:35, not new regressions.
+- No install, build, type check, or heavy job ran. No production source, manifest,
+  lockfile, trial file, or patch changed. The prepared ignored TR7 probe logs and
+  `/tmp/opencode/tr7/assemble-tr7.py` are untouched. No push and no deploy ran.
+- TR7 stays `[~]`. Handoff: Green retries with the same contract. It writes the report,
+  the API and consumer probe logs, and review. Point the generator at the corrected
+  path, append the Green SHA to `P3_GREEN_COMMITS`, and commit. No user question needed.
 - [ ] Task: Remove the trial worktree and branch.
   - What: after the report, run `git worktree remove <path>`, `git worktree prune`, and
     `git branch -d <branch>`. Delete trial build output.
