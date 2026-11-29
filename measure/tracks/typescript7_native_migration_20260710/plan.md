@@ -636,7 +636,7 @@ PM 2026-11-23: parked until after the 30 Nov launch.
   accepted and no closeout metadata is written. This record changed only `plan.md`,
   `measure/tech-debt.md`, and the four immutable audit artifacts. No contract change.
 
-- [~] Task: Remove the trial worktree and branch.
+- [x] Task: Remove the trial worktree and branch. Evidence: implementation commit `2c0df4cd00974e04ad3ec02903845792d88c3708`; record `measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/trial-cleanup.json`; role log `measure/runs/typescript7_native_migration_20260710/green-p3t-tr8-0fe5ab1.log`.
   - Pre-clean evidence round (PM 2026-11-30 04:20 approval, picker run 6556): archive
     the three dirty tracked-file diffs and the two side-install directories, commit
     the evidence, restore only the approved tracked paths, and remove only the two
@@ -661,7 +661,16 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - Tests that pass at base (guards): `test_positive_control`, `test_negative_variants`, all `P3TrialHelperTests` cases, and all `P3TrialScopeTests` cases (synthetic scope checks plus the Green-commit scope rule over the listed SHAs).
 - Whole-module check with the same environment: `Ran 244 tests`, `FAILED (failures=17)`, no errors. The 10 other failures are the known `P3TrialFixFinalTests` TR5-GF residual closed per the PM cap (unchanged by this round); the vinext module is unaffected. Earlier classes (Worktree, Typecheck, TestRun, Regression, FixG1 to G4, Beta, Report) stay exit 0.
 - No install, build, type check, heavy job, worktree removal, branch deletion, or cache deletion ran. No production source, manifest, lockfile, trial file, or patch changed. No push and no deploy ran.
-- TR8 stays `[~]`. Green owns `trial-cleanup.json`, the before/after captures, the patch-coverage entries, the snapshot repeat, and review. Handoff (defaults taken; orchestrator can reverse): Green implements exactly the `P3TrialCleanupTests` contract above; no user question needed.
+- TR8 Green (Jr Green, 2026-11-30, picker run 6564, retry after PM owner-command recovery). phase_base_sha: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (resolves; never recomputed). role_base_sha: `0fe5ab187059d9a853e3bc5a1904125672807710` (resolves; pre-role HEAD, clean). The immutable Red commit `976004ebce628b590793d95a4b6056386c70b04c` sits inside `phase_base_sha..HEAD` (verified by merge-base).
+- PM performed the owner-command recovery at 04:35: chmod u+w on one mode-0500 directory, rm -rf of the exact trial path, branch -d after SHA check, and git worktree prune. This role ran no removal, prune, branch change, or tag change. `force_used` is false because no `git worktree --force` ran; `force_entries` is empty. Frozen before logs and the removal-blocked failure output from 0fe5ab187 stay unchanged.
+- Independent verification: trial path absent; `git worktree list --porcelain` holds no trial entry; `git branch -a --list '*trial-p3*'` is empty; tag `archive/ts7-trial-p3-20261130` = `f08a0339ad25c80ceaf014afa93c82dfae9f1884`; all five commits above trial base `dd669e5f8429df04c427a8b6ec519829b0cb13c6` are ancestors of that tag.
+- Artifact re-check (live): `sha256sum -c sha256sums.txt` reports OK for each of the five preclean artifacts; `gzip -t` passes on both archives. Patch stack check returns `STACK_APPLIES=1` with install, G1, G2, G3 in order. Each frozen commit path appears in its mapped patch.
+- Snapshot repeat (live): the frozen before logs from 0fe5ab187 are empty; the fresh after logs are empty; `MAIN_SNAPSHOT_EQUAL=1` and `ROLE_SNAPSHOT_EQUAL=1`. No fabricated snapshot.
+- Exact Red rerun before edit: exit 1, `Ran 58 tests`, `FAILED (failures=7)`, no `errors=` part; each failure cites the missing `trial-cleanup.json`.
+- Targeted Green gate (same command): exit 0, `Ran 58 tests`, `OK`. Post-commit rerun with implementation SHA `2c0df4cd00974e04ad3ec02903845792d88c3708` added to `P3_GREEN_COMMITS`: exit 0, `Ran 58 tests`, `OK`. The implementation commit touches only scope-allowed evidence and run-log paths.
+- Whole trial module (not a TR8 gate; gate only at phase closeout per 5b.10): exit 1, `Ran 244 tests`, `FAILED (failures=12)`, no `errors=`. Ten are the known `P3TrialFixFinalTests` TR5-GF residual under the PM cap. Two are `P3TrialFixG4Tests` guards (`test_positive_control_exact_consumers`, `test_negative_variants_exact_consumers`) that read the live trial TypeScript install through `_g4_unstable_members` and now fail with FileNotFoundError because the PM removed the trial path. Both are reported, not fixed; no committed test changed.
+- Phase 2 module: exit 1, `Ran 36 tests`, `FAILED (failures=5)`, exactly the five known stale names, unchanged.
+- Implementation commit: `2c0df4cd00974e04ad3ec02903845792d88c3708` (record, nine after logs, canonical role log). No product source, manifest, lockfile, trial file, or patch changed. TR7 do-not-use warning preserved. Manual Phase 3 user verification stays open.
 - [ ] Task: Measure - User Manual Verification 'Phase 3: TypeScript 7 trial (PM step 1)' (Protocol in workflow.md).
 
 ### Phase 3 Task 1 strategy evidence (Measure Strategy, 2026-11-28)
