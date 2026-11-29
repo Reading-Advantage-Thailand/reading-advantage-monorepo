@@ -371,30 +371,65 @@ def test_command(package_name: str, script: str) -> str:
     raise ValueError(f"unknown test script form: {script}")
 
 
+def lock_package_name(key: str) -> str:
+    """Strip a pnpm package key to its exact name.
+
+    Args:
+        key: A package key such as `tsup@8.3.0` or
+            `@trpc/client@11.18.0(typescript@5.9.3)`.
+
+    Returns:
+        The exact name, with the scope kept for scoped packages.
+    """
+    base = key.strip().strip("'\"").split("(", 1)[0]
+    head, separator, _tail = base.rpartition("@")
+    return head if separator and head else base
+
+
 def lock_peer_consumers(lock_text: str) -> list[str]:
-    """List the package names with a `typescript` peer dependency.
+    """List the exact package names with a `typescript` peer dependency.
+
+    Only the `packages:` section declares peers. Importer paths and snapshot
+    keys also hold `peerDependencies` blocks, but they are not package names.
 
     Args:
         lock_text: The full text of `pnpm-lock.yaml`.
 
     Returns:
-        The sorted package names whose block declares the peer.
+        The sorted exact package names whose package block declares the peer.
     """
     consumers: set[str] = set()
-    current: str | None = None
+    section: str | None = None
+    package_key: str | None = None
+    subkey: str | None = None
     for line in lock_text.splitlines():
-        key = re.match(r"^  ([^ :][^:]*):$", line)
-        if key:
-            current = key.group(1)
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
             continue
-        if re.match(r"^      typescript:( |$)", line) and current:
-            name = current
-            if name.startswith("@"):
-                head, _, _ = name[1:].rpartition("@")
-                name = "@" + head if head else name
-            else:
-                name, _, _ = name.rpartition("@")
-            consumers.add(name or current)
+        indent = len(line) - len(line.lstrip())
+        if indent == 0 and stripped.endswith(":"):
+            section = stripped[:-1]
+            package_key = None
+            subkey = None
+            continue
+        if section != "packages":
+            continue
+        if indent == 2 and stripped.endswith(":"):
+            package_key = stripped[:-1]
+            subkey = None
+            continue
+        if package_key is None:
+            continue
+        if indent == 4 and stripped.endswith(":"):
+            subkey = stripped[:-1].strip().strip("'\"")
+            continue
+        if (
+            subkey == "peerDependencies"
+            and indent == 6
+            and stripped.startswith("typescript:")
+        ):
+            if stripped[len("typescript:"):].strip():
+                consumers.add(lock_package_name(package_key))
     return sorted(consumers)
 
 
@@ -1116,6 +1151,96 @@ class P3TrialHelperTests(unittest.TestCase):
             "      typescript: '>=2.7'\n"
         )
         self.assertEqual(lock_peer_consumers(lock_text), ["ts-node", "tsup"])
+
+    def test_lock_peer_consumers_sections(self) -> None:
+        """Only packages-section peer blocks count as peer consumers."""
+        lock_text = (
+            "importers:\n"
+            "\n"
+            "  apps/demo:\n"
+            "    peerDependencies:\n"
+            "      typescript: 5.9.3\n"
+            "\n"
+            "packages:\n"
+            "\n"
+            "  real-peer@1.0.0:\n"
+            "    peerDependencies:\n"
+            "      typescript: '>=4'\n"
+            "\n"
+            "snapshots:\n"
+            "\n"
+            "  snap@1.0.0:\n"
+            "    peerDependencies:\n"
+            "      typescript: 5.9.3\n"
+        )
+        self.assertEqual(lock_peer_consumers(lock_text), ["real-peer"])
+
+    def test_lock_peer_consumers_scoped_and_non_ts(self) -> None:
+        """Scoped keys keep the scope; only the typescript peer is counted."""
+        lock_text = (
+            "packages:\n"
+            "\n"
+            "  '@scope/parser@2.0.0(typescript@5.9.3)':\n"
+            "    peerDependencies:\n"
+            "      typescript: 5.9.3\n"
+            "      fsevents: ~2.3.2\n"
+            "\n"
+            "  plain-tool@3.1.0:\n"
+            "    peerDependencies:\n"
+            "      fsevents: ~2.3.2\n"
+            "\n"
+            "  '@scope/false-peer@1.0.0':\n"
+            "    peerDependenciesMeta:\n"
+            "      typescript:\n"
+            "        optional: true\n"
+        )
+        self.assertEqual(lock_peer_consumers(lock_text), ["@scope/parser"])
+        self.assertEqual(lock_package_name("@trpc/client@1.0.0(typescript@5.9.3)"), "@trpc/client")
+
+    def test_peer_exactness_rule(self) -> None:
+        """The peer exactness rule rejects stray names and missing exact names."""
+        rows = [{"consumer": "@scope/parser"}]
+        names = ["@scope/parser", "tsup"]
+        self.assertEqual(_peer_exactness_problems(rows, ["tsup"], names), [])
+        self.assertTrue(_peer_exactness_problems(rows, ["tsup", "apps/demo"], names))
+        self.assertTrue(_peer_exactness_problems(rows, [], names))
+        self.assertTrue(_peer_exactness_problems(rows, ["tsup"], []))
+
+    def test_ja1_contract_rule(self) -> None:
+        """The JA-1 rule gates indirect pairs, actions, and exact candidates."""
+        ja1_rows = [
+            {
+                "workspace": "ws-a", "kind": "tests",
+                "consumers": [{
+                    "file": "direct.ts", "candidate": "none-yet",
+                    "api_members": ["createProgram"],
+                }],
+            },
+            {
+                "workspace": "ws-b", "kind": "tests", "candidate": "none-yet",
+                "indirect_via": "../a/analyzer.ts", "consumers": [],
+            },
+        ]
+        entries = [
+            {
+                "workspace": "ws-a", "kind": "tests", "file": "direct.ts",
+                "candidate": "none-yet", "owner": "TR7 / Phase 5",
+            },
+            {
+                "workspace": "ws-b", "kind": "tests",
+                "indirect_via": "../a/analyzer.ts", "candidate": "none-yet",
+                "owner": "TR7 / Phase 5",
+                "action": "Probe a supported replacement in Phase 5",
+            },
+        ]
+        self.assertEqual(_ja1_contract_problems(entries, ja1_rows), [])
+        broken_candidate = [dict(entries[0], candidate="oxc-parser"), entries[1]]
+        self.assertTrue(_ja1_contract_problems(broken_candidate, ja1_rows))
+        self.assertTrue(_ja1_contract_problems([entries[0]], ja1_rows))
+        no_action = [entries[0], {"k": v for k, v in entries[1].items() if k != "action"}]
+        self.assertTrue(_ja1_contract_problems(no_action, ja1_rows))
+        self.assertTrue(_ja1_contract_problems(entries, []))
+        self.assertTrue(_ja1_contract_problems("not-a-list", ja1_rows))
 
     def test_escape_added_finds_anchored_escapes(self) -> None:
         """Added escape lines match; plain words and context do not."""
@@ -15317,6 +15442,39 @@ def _peer_coverage_problems(rows: Any, other: Any, peer_names: list[str]) -> lis
     return [f"peer consumer pass misses: {missing}"] if missing else []
 
 
+def _peer_exactness_problems(rows: Any, other: Any, peer_names: list[str]) -> list[str]:
+    """Check that the peer pass holds only exact packages-section names.
+
+    Args:
+        rows: The candidate consumer rows.
+        other: The other_peer_consumers list.
+        peer_names: Exact names from lock_peer_consumers at the phase base.
+
+    Returns:
+        The list of broken rules; empty when every name is an exact peer.
+    """
+    if not peer_names:
+        return ["base lockfile holds no TypeScript peer names"]
+    if not isinstance(other, list):
+        return ["consumer-table holds no other_peer_consumers list"]
+    exact = set(peer_names)
+    problems: list[str] = []
+    covered: set[str] = set()
+    if isinstance(rows, list):
+        for row in rows:
+            if isinstance(row, dict) and isinstance(row.get("consumer"), str):
+                covered.add(row["consumer"])
+    for name in other:
+        if not isinstance(name, str) or name not in exact:
+            problems.append(f"peer pass names a non-peer entry: {name!r}")
+            continue
+        covered.add(name)
+    missing = sorted(exact - covered)
+    if missing:
+        problems.append(f"peer pass misses exact names: {missing}")
+    return problems
+
+
 def _eslint_row_problems(rows: Any) -> list[str]:
     """Check the typescript-eslint row names the Oxlint path.
 
@@ -15509,6 +15667,93 @@ def _ja1_problems(entries: Any, ja1_rows: list[dict[str, Any]]) -> list[str]:
         for member in G4_LOWER_BOUND_MEMBERS:
             if member not in members:
                 problems.append(f"activity-react member list misses {member}")
+    return problems
+
+
+def _ja1_contract_problems(entries: Any, ja1_rows: list[dict[str, Any]]) -> list[str]:
+    """Check JA-1 pair coverage, indirect evidence, and exact candidates.
+
+    Args:
+        entries: The candidate ja1_consumers list.
+        ja1_rows: The recomputed JA-1 decision rows.
+
+    Returns:
+        The list of broken rules; empty when the plan is complete.
+    """
+    if not ja1_rows:
+        return ["JA-1 fence holds no decision rows"]
+    if not isinstance(entries, list):
+        return ["consumer-table holds no ja1_consumers list"]
+    problems: list[str] = []
+    indexed: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            problems.append("consumer-table holds a non-mapping ja1 consumer")
+            continue
+        pair = (str(entry.get("workspace")), str(entry.get("kind")))
+        indexed.setdefault(pair, []).append(entry)
+    source_candidates: dict[tuple[str, str, str], str] = {}
+    for row in ja1_rows:
+        workspace = str(row.get("workspace"))
+        kind = str(row.get("kind"))
+        pair_entries = indexed.get((workspace, kind), [])
+        if not pair_entries:
+            problems.append(f"JA-1 pair not reconciled: {workspace} / {kind}")
+            continue
+        indirect = row.get("indirect_via")
+        if isinstance(indirect, str) and indirect:
+            match = [
+                entry for entry in pair_entries
+                if entry.get("indirect_via") == indirect
+            ]
+            if not match:
+                problems.append(
+                    f"JA-1 indirect evidence missing: {workspace} / {kind}: {indirect}"
+                )
+                continue
+            candidate = row.get("candidate")
+            for entry in match:
+                if candidate is not None and entry.get("candidate") != candidate:
+                    problems.append(
+                        f"JA-1 indirect candidate wrong: {workspace} / {kind}: "
+                        f"{entry.get('candidate')!r} != {candidate!r}"
+                    )
+                gate = next(
+                    (
+                        entry[key] for key in ("action", "phase5_gate", "gate")
+                        if isinstance(entry.get(key), str) and entry[key].strip()
+                    ),
+                    None,
+                )
+                if gate is None:
+                    problems.append(
+                        f"JA-1 indirect row has no Phase 5 action: {workspace} / {kind}"
+                    )
+        for consumer in row.get("consumers", []):
+            if (
+                isinstance(consumer, dict)
+                and "file" in consumer
+                and "candidate" in consumer
+            ):
+                source_candidates[(workspace, kind, str(consumer["file"]))] = str(
+                    consumer["candidate"]
+                )
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        key = (
+            str(entry.get("workspace")),
+            str(entry.get("kind")),
+            str(entry.get("file")),
+        )
+        if key not in source_candidates:
+            continue
+        want = source_candidates[key]
+        if entry.get("candidate") != want:
+            problems.append(
+                f"JA-1 type-aware candidate wrong: {key}: "
+                f"{entry.get('candidate')!r} != {want!r}"
+            )
     return problems
 
 
@@ -15933,6 +16178,20 @@ class P3TrialReportTests(unittest.TestCase):
         for problem in problems:
             self.fail(f"TR7 peer pass: {problem}")
 
+    def test_peer_consumers_exact_from_packages(self) -> None:
+        """The peer pass uses exact packages-section names, not importer keys."""
+        text, blocks = self._context()
+        names = self._peer_names()
+        block = blocks.get("consumer-table")
+        rows = block.get("rows") if isinstance(block, dict) else None
+        other = block.get("other_peer_consumers") if isinstance(block, dict) else None
+        problems = _peer_exactness_problems(rows, other, names)
+        got = _labeled_line_value(text, "PEER_CONSUMERS=")
+        if got != str(len(names)):
+            problems.append(f"report label PEER_CONSUMERS= is {got!r}, not {len(names)}")
+        for problem in problems:
+            self.fail(f"TR7 exact peer pass: {problem}")
+
     def test_typescript_eslint_row(self) -> None:
         """The typescript-eslint row names Oxlint, tsgolint, and typescript-go."""
         _text, blocks = self._context()
@@ -15982,6 +16241,15 @@ class P3TrialReportTests(unittest.TestCase):
         problems = _ja1_problems(entries, _ja1_fence_rows())
         for problem in problems:
             self.fail(f"TR7 JA-1 reconciliation: {problem}")
+
+    def test_ja1_indirect_rows_and_actions(self) -> None:
+        """Every JA-1 pair is reconciled, with indirect evidence and exact actions."""
+        _text, blocks = self._context()
+        block = blocks.get("consumer-table")
+        entries = block.get("ja1_consumers") if isinstance(block, dict) else None
+        problems = _ja1_contract_problems(entries, _ja1_fence_rows())
+        for problem in problems:
+            self.fail(f"TR7 JA-1 plan: {problem}")
 
     def test_beta_only_as_extra_row(self) -> None:
         """The beta appears only as a labeled extra row and decides nothing."""

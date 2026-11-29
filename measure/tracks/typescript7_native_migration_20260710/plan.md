@@ -309,7 +309,7 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - The TR5 GF class (`P3TrialFixFinalTests`) shows 10 failures at this HEAD; they are not new. The pristine HEAD file (via `git stash`) fails the same 10: every failure funnels through `_gf_context()` on the closeout evidence (doubled `fixes.json` entries, the late-row shape, the `labels_5b8` loop), matching the documented late findings TR5-GF-1..5 that this round closes per the PM cap of 2026-11-29 17:35. This round does not edit that class.
 - No install, build, type check, or heavy job ran. No production source, manifest, lockfile, trial file, or patch changed. No push and no deploy ran.
 - TR6 stays `[~]`. Green owns the beta record, the side-install and pair gate logs with their committed drivers, and review. Handoff (defaults taken; orchestrator can reverse): Green implements exactly the `P3TrialBetaTests` contract above; no user question needed.
-- [x] Task: Write the one-compiler plan and the report to the PM. [commit: 7a71477e8]
+- [~] Task: Write the one-compiler plan and the report to the PM. [commit: 7a71477e8; reopened 2026-11-30 for one bounded TR7 correction; see the Mid Red correction section below]
   - What: (a) show how `typescript-eslint` stops needing the TypeScript 5 API: the Oxlint
     type-aware path through tsgolint on typescript-go; (b) list every other consumer of the
     TypeScript JS API from `surface-inventory.json` (the type check inside `next build`,
@@ -480,6 +480,59 @@ PM 2026-11-23: parked until after the 30 Nov launch.
   No push and no deploy ran. No archive move. No final closeout metadata.
 - TR7 is `[x]`. Review roles audit the report prose and the four recomputed blocks. TR8
   (trial worktree removal) runs only after this report commit.
+
+#### TR7 Mid Red correction (Mid Red retry, 2026-11-30, picker run 6538)
+
+- Role: Measure Mid Red. Model: hy4-flash-free. One PM-approved bounded report and test
+  correction round after Review A run 6534. No new session and no user question. No install,
+  no production change, no trial change, no push, and no cleanup. Escalation metadata is
+  committed at `3c4f6f4db72e156023bf4550076dcd277fd30450`.
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (resolves; used for
+  phase scope only, never recomputed). Separate `role_base_sha`:
+  `3c4f6f4db72e156023bf4550076dcd277fd30450` (resolves; the pre-role HEAD). Both values
+  resolve by `git rev-parse` before any edit. HEAD equals the role base and the tree is clean.
+- Review A source: `measure/runs/typescript7_native_migration_20260710/review-a-tr7-682c266.json`
+  and `.log`, audit HEAD `682c266bd7beb682ddc47627969d5d6c0265fdec`. Blocking findings F1
+  (peer inventory) and F2 (JA-1 plan) drive this round. F3 and F4 stay in tech debt for Green.
+- The TR7 task line is reopened to `[~]` with this evidence. TR5 stays closed. No earlier
+  assertion is weakened. F3 is a rollout condition only. The PM must not use the report for
+  rollout until a corrected review passes.
+- F1 test change: `lock_peer_consumers` now reads only the `packages:` section. A new
+  `lock_package_name` helper keeps the scope of scoped keys. Importer paths and snapshot keys
+  no longer count as peers. New rule `_peer_exactness_problems` and four new
+  `P3TrialHelperTests` cases cover packages versus importers and snapshots, scoped keys,
+  non-TS peers, stray entries, and missing exact names. The test recomputes exact names and
+  their count from the immutable base lockfile. No count is pinned in the test.
+- F2 test change: new rule `_ja1_contract_problems` gates every workspace-kind pair from the
+  JA-1 fence, including the three `indirect_via` rows. It requires exact indirect evidence,
+  the source candidate, and a non-empty Phase 5 action for each unresolved row. It rejects an
+  AST-only `oxc-parser` where the source candidate is `none-yet`. An empty or missing JA-1
+  fence fails the rule (A4). The existing direct lower-bound and activity-react member checks
+  stay unchanged. No pair count is pinned in the test.
+- New `P3TrialReportTests`: `test_peer_consumers_exact_from_packages` and
+  `test_ja1_indirect_rows_and_actions`. The test diff is additive apart from the corrected
+  peer parser. No earlier assertion was removed.
+- RED_TEST_COMMAND (expanded, as run): `PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 437840ccef267bae442fcdf2b47c0d92382db939 b8e7af09e9fa69702a4da92f49abc4bfa20cfc2e 1f4434dacf7b9f6f82cb53414fe3f4b78eef4268 481d9050e3d2d7bfd1fbc83bbcf975e076d82a2f 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 2cee602d16dab7db99b0da452fadc8848eb0023a 1e27e6b0b1589f4abe30b343b9b79bbd4e089694 e553b475eaf6ec893a0f7a5b36ff0177d2a9797b 1e37a176580da15c2722460eeb70c15c94b54a0e be578b6d0b9c18307da789c780373c20345b84e5 6a8a3f1dd921f51103e6157e8ec064acba3c620a 16838e98f14c73c73ea9ac422e8537457f64c68a cb5ce93bb152067882d190f7ba19cd0296b53749 eea94173903d0808b15d1ab9fa2d91d703eab290 65b3fe360029184fffce709d39ac7d582ad9a5cb 727cacca44f62eaf714f8f0469feaed97930a059 b2526500eddbf49e1a7489c0c03fd3737732c908 a17031aa8cafa5a1a10beb899c86f321443cc38a f8b39166d5de301c3d7a46beff24c632ad5c4de8 7a71477e8f5774c70c916946c2fbae28eda70b02" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialReportTests`. The `P3_GREEN_COMMITS` list is the previous TR7 Red list from this plan plus `7a71477e8f5774c70c916946c2fbae28eda70b02`. Every SHA resolves by `git rev-parse`.
+- Red result: exit 1, `Ran 66 tests`, `FAILED (failures=4)`, no `errors=` part. No failure cites
+  an import or syntax error. The four failures are:
+  - `test_peer_consumers_exact_from_packages` (new F1): `peer pass names a non-peer entry: "'@trpc/client"`.
+  - `test_ja1_indirect_rows_and_actions` (new F2): `JA-1 pair not reconciled: apps/science-advantage / tests`.
+  - `test_peer_pass_covers_lock_consumers` (strengthened by the corrected parser): exact names are missing from the stale report list.
+  - `test_consumer_rows_cover_matrix` (strengthened by the corrected parser): the label `PEER_CONSUMERS=88` is not the recomputed 19.
+- Guards pass: `test_positive_control`, `test_negative_variants`, all 43
+  `P3TrialHelperTests` cases, and all 6 `P3TrialScopeTests` cases. The 17
+  `P3TrialReportTests` cases include the two new red tests.
+- Earlier classes with `P3_TR5_BASE` and the same `P3_GREEN_COMMITS`: the whole trial module
+  ran 235 tests with 14 failures. Ten are the known TR5-GF-1..5 failures. Four are the TR7
+  failures above. No new GF failure appears. The Phase 2 module ran 36 tests with exactly
+  the five known stale failures. No heavy run and no install ran.
+- No production source, manifest, lockfile, trial file, report, or patch changed. No archive
+  move and no final closeout metadata. Full log:
+  `measure/runs/typescript7_native_migration_20260710/mid-red-tr7-3c4f6f4.log`.
+- TR7 stays `[~]`. Handoff (defaults taken; orchestrator can reverse): Green corrects the
+  report only, then one Review A runs. Green fixes the peer inventory and label, the three
+  JA-1 indirect rows with evidence and Phase 5 actions, and the type-aware candidates. No
+  install, trial, or report reuse for rollout until the corrected review passes.
 - [ ] Task: Remove the trial worktree and branch.
   - What: after the report, run `git worktree remove <path>`, `git worktree prune`, and
     `git branch -d <branch>`. Delete trial build output.
