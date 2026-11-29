@@ -1,0 +1,232 @@
+__tests__/login-adversarial-p2b-page.test.tsx > login adversarial sessions at the page layer > gives a family and a class session the 403 page on the teacher day route
+__tests__/login-adversarial-p2b-page.test.tsx > login adversarial sessions at the page layer > serves no week and signs no media for an expired, disabled, deleted, or forged session
+__tests__/login-adversarial-p2b-round2.test.ts > login adversarial round 2 (P2b.9) > answers every hostile next value with a 303 and an ASCII relative Location
+__tests__/login-adversarial-p2b-round2.test.ts > login adversarial round 2 (P2b.9) > gives the sign-out route an ASCII relative Location for each locale
+__tests__/login-adversarial-p2b-round2.test.ts > login adversarial round 2 (P2b.9) > writes no session and no audit row when the redirect build fails
+__tests__/login-adversarial-p2b.test.ts > login adversarial round (P2b.9) > answers a cross-site POST with 403 and writes nothing, and accepts only the pinned tables
+__tests__/login-adversarial-p2b.test.ts > login adversarial round (P2b.9) > keeps every hostile next value on the app origin through the real handler
+__tests__/login-adversarial-p2b.test.ts > login adversarial round (P2b.9) > proves the seeOther mutant escapes while both production callers never pass a hostile path
+__tests__/login-adversarial-p2b.test.ts > login adversarial round (P2b.9) > refuses a media key that leaves the week and does not sign the approval prose
+__tests__/login-boundary.test.ts > login boundary (red) > imports the app modules with no database connection
+__tests__/login-join-page.test.tsx > login join page (red) > links from the sign-in page to the join page
+__tests__/login-media-sign.test.ts > login media sign (red) > signs every file of the week for the private bucket with a six-hour expiry
+__tests__/login-media-sign.test.ts > login media sign (red) > signs no path that leaves the week and fails closed on a bad key
+__tests__/login-media-sign.test.ts > login media sign (red) > signs the song video, the phone video, both posters, a slow book audio, and a phoneme clip
+__tests__/login-media-sign.test.ts > login media sign (red) > uses the six-hour constant and refuses a public bucket or a missing client
+__tests__/login-origin-check.test.ts > login origin check (red) > answers 403 on a cross-origin sign-in and sign-out POST and 405 on a sign-out GET
+__tests__/login-origin-host.test.ts > login origin behind a proxy (red, F-origin) > accepts the proxy origin for sign-in and sign-out and ends the session
+__tests__/login-origin-host.test.ts > login origin behind a proxy (red, F-origin) > pins the 303 Location to the public host behind the proxy (F60)
+__tests__/login-origin-host.test.ts > login origin behind a proxy (red, F-origin) > refuses a cross-site origin, a missing origin, and a scheme mismatch behind the proxy
+__tests__/login-page-guard.test.tsx > login page guard (red) > answers 404 on the teacher routes when the flag is off
+__tests__/login-page-guard.test.tsx > login page guard (red) > gives family and class sessions the 403 page on teacher routes and teacher a page
+__tests__/login-page-guard.test.tsx > login page guard (red) > reads the role from the store on every request
+__tests__/login-page-guard.test.tsx > login page guard (red) > redirects a family week request with no session and renders it for a family session
+__tests__/login-page-guard.test.tsx > login page guard (red) > redirects the sign-in GET only for a session that may open the next path
+__tests__/login-page-guard.test.tsx > login page guard (red) > renders the fallback page for a session and redirects a stranger
+__tests__/login-proxy.test.ts [ __tests__/login-proxy.test.ts ]
+__tests__/login-session-cookie.test.ts > login session cookie (red) > deletes the row on sign-out, clears the cookie, and rejects the old value
+__tests__/login-session-cookie.test.ts > login session cookie (red) > issues a new value on each sign-in and never reuses a chosen cookie
+__tests__/login-session-cookie.test.ts > login session cookie (red) > stores only the lowercase 64-hex digest and no raw token
+__tests__/login-signin-handler.test.ts > login sign-in handler (red) > gives the same response for a bad password, an unknown user, and a disabled account
+__tests__/login-signin-handler.test.ts > login sign-in handler (red) > keeps the password and the token out of the audit rows and the logs
+__tests__/login-signin-handler.test.ts > login sign-in handler (red) > limits the client IP by the last forwarded entry and keeps accounts separate
+__tests__/login-signin-handler.test.ts > login sign-in handler (red) > locks the sixth attempt and opens the window again after 15 minutes
+__tests__/login-signin-handler.test.ts > login sign-in handler (red) > rejects an overlong password and username before hashing
+__tests__/login-signin-handler.test.ts > login sign-in handler (red) > signs in a good password and writes one session and one audit event
+__tests__/login-signin-handler.test.ts > login sign-in handler (red) > trims and lower-cases the username and falls back on a bad next
+__tests__/login-signin-handler.test.ts > login sign-in handler (red) > writes no session and no audit row when the Location cannot be built (F90)
+__tests__/login-signin-handler.test.ts > login sign-in handler (red) > writes one log record for a username with a line break and no raw break
+__tests__/login-signin-username-flash.test.ts > sign-in username flash cookie (red) > accepts the generated account formats and sets the cookie with each
+__tests__/login-signin-username-flash.test.ts > sign-in username flash cookie (red) > answers a wrong password with one host-only flash cookie of the username
+__tests__/login-signin-username-flash.test.ts > sign-in username flash cookie (red) > exports SIGN_IN_USERNAME_COOKIE with the pinned name
+__tests__/login-signin-username-flash.test.ts > sign-in username flash cookie (red) > logs no username value on a wrong password
+__tests__/login-signin-username-flash.test.ts > sign-in username flash cookie (red) > puts the username only in the cookie, and sets no cookie for a refused username
+__tests__/login-signin-username-flash.test.ts > sign-in username flash cookie (red) > sets a good sign-in with no flash cookie, and clears one that exists
+__tests__/login-signin-username-flash.test.ts > sign-in username flash cookie (red) > sets no cookie for a name that fails the flash rule
+__tests__/look-app-icon.test.ts > Task 1.7 app icon (AC-1.8) > keeps /icon.png out of the sign-in redirect for a stranger
+__tests__/make-accounts.test.ts [ __tests__/make-accounts.test.ts ]
+__tests__/p6-r10-child-day-link.test.tsx > row 0: the helpers see what they should (positive control) > lessonRowsOf finds five rows with their days, and dayLinesOf and partOf read the markup
+__tests__/p6-r10-child-day-link.test.tsx > row 1: each lesson row of the teacher week page holds its own child button (fault 1, e) > en week 1: the button of row N opens /en/st/2/1?day=N
+__tests__/p6-r10-child-day-link.test.tsx > row 1: each lesson row of the teacher week page holds its own child button (fault 1, e) > en week 1: the week-level button stays and keeps the address with no day (characterization)
+__tests__/p6-r10-child-day-link.test.tsx > row 1: each lesson row of the teacher week page holds its own child button (fault 1, e) > en week 2: the button of row N opens /en/st/2/2?day=N
+__tests__/p6-r10-child-day-link.test.tsx > row 1: each lesson row of the teacher week page holds its own child button (fault 1, e) > en week 2: the week-level button stays and keeps the address with no day (characterization)
+__tests__/p6-r10-child-day-link.test.tsx > row 1: each lesson row of the teacher week page holds its own child button (fault 1, e) > th week 1: the button of row N opens /th/st/2/1?day=N
+__tests__/p6-r10-child-day-link.test.tsx > row 1: each lesson row of the teacher week page holds its own child button (fault 1, e) > th week 1: the week-level button stays and keeps the address with no day (characterization)
+__tests__/p6-r10-child-day-link.test.tsx > row 1: each lesson row of the teacher week page holds its own child button (fault 1, e) > th week 2: the button of row N opens /th/st/2/2?day=N
+__tests__/p6-r10-child-day-link.test.tsx > row 1: each lesson row of the teacher week page holds its own child button (fault 1, e) > th week 2: the week-level button stays and keeps the address with no day (characterization)
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > en week 1 day 1: the child button opens /en/st/2/1?day=1
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > en week 1 day 2: the child button opens /en/st/2/1?day=2
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > en week 1 day 3: the child button opens /en/st/2/1?day=3
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > en week 1 day 4: the child button opens /en/st/2/1?day=4
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > en week 1 day 5: the child button opens /en/st/2/1?day=5
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > en week 2 day 1: the child button opens /en/st/2/2?day=1
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > en week 2 day 2: the child button opens /en/st/2/2?day=2
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > en week 2 day 3: the child button opens /en/st/2/2?day=3
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > en week 2 day 4: the child button opens /en/st/2/2?day=4
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > en week 2 day 5: the child button opens /en/st/2/2?day=5
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > th week 1 day 1: the child button opens /th/st/2/1?day=1
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > th week 1 day 2: the child button opens /th/st/2/1?day=2
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > th week 1 day 3: the child button opens /th/st/2/1?day=3
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > th week 1 day 4: the child button opens /th/st/2/1?day=4
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > th week 1 day 5: the child button opens /th/st/2/1?day=5
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > th week 2 day 1: the child button opens /th/st/2/2?day=1
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > th week 2 day 2: the child button opens /th/st/2/2?day=2
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > th week 2 day 3: the child button opens /th/st/2/2?day=3
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > th week 2 day 4: the child button opens /th/st/2/2?day=4
+__tests__/p6-r10-child-day-link.test.tsx > row 2: the teacher day page child button opens that day (fault 1, f) > th week 2 day 5: the child button opens /th/st/2/2?day=5
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > a valid ?part= wins over the day mapping, and the day line still shows
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > an invalid day (decimal) gives the same output as no day, with and without part
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > an invalid day (empty) gives the same output as no day, with and without part
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > an invalid day (full-width digit) gives the same output as no day, with and without part
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > an invalid day (leading space) gives the same output as no day, with and without part
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > an invalid day (letter) gives the same output as no day, with and without part
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > an invalid day (negative) gives the same output as no day, with and without part
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > an invalid day (padded 01) gives the same output as no day, with and without part
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > an invalid day (repeated different) gives the same output as no day, with and without part
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > an invalid day (repeated same) gives the same output as no day, with and without part
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > an invalid day (six) gives the same output as no day, with and without part
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > an invalid day (ten) gives the same output as no day, with and without part
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > an invalid day (trailing space) gives the same output as no day, with and without part
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > an invalid day (zero) gives the same output as no day, with and without part
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > an unknown ?part= counts as a missing one, so the day mapping applies
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > en week 1 day 1: day line 1 and part home view
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > en week 1 day 2: day line 2 and part book
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > en week 1 day 3: day line 3 and part decodable
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > en week 1 day 4: day line 4 and part decodable
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > en week 1 day 5: day line 5 and part song
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > en week 2 day 1: day line 1 and part home view
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > en week 2 day 2: day line 2 and part book
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > en week 2 day 3: day line 3 and part decodable
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > en week 2 day 4: day line 4 and part decodable
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > en week 2 day 5: day line 5 and part home view
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > shows the home view with the day line when the week holds no script for that day
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > skips a step whose title names no book, and shows the home view when no step has a part
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > th week 1 day 1: day line 1 and part home view
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > th week 1 day 2: day line 2 and part book
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > th week 1 day 3: day line 3 and part decodable
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > th week 1 day 4: day line 4 and part decodable
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > th week 1 day 5: day line 5 and part song
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > th week 2 day 1: day line 1 and part home view
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > th week 2 day 2: day line 2 and part book
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > th week 2 day 3: day line 3 and part decodable
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > th week 2 day 4: day line 4 and part decodable
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > th week 2 day 5: day line 5 and part home view
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > the child page with no day shows no day line, in both locales (characterization)
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > the teacher link shows on the home view only (rule d)
+__tests__/p6-r10-child-day-link.test.tsx > row 4: the child page reads ?day= (fault 1, a to d) > walks the steps in order: the first step with a media part decides the day
+__tests__/p6-r5-blend-unsigned-clip.test.tsx > the join: the real signed map of w07 drives the real player > J1: signs w07, then plays m, a, t, and the own clip of mat (lead-in kept)
+__tests__/p6-r5-blend-unsigned-clip.test.tsx > the signing: the map of a week holds every bank clip that its blend words need > S1: the signed map of w07 holds the clip of the short a, and its signed URL is not empty
+__tests__/p6-r5-blend-unsigned-clip.test.tsx > the signing: the map of a week holds every bank clip that its blend words need > S2: the signed map of w01 holds every bank clip of every blend word
+__tests__/p6-r5-blend-unsigned-clip.test.tsx > the signing: the map of a week holds every bank clip that its blend words need > S2: the signed map of w02 holds every bank clip of every blend word
+__tests__/p6-r5-blend-unsigned-clip.test.tsx > the signing: the map of a week holds every bank clip that its blend words need > S2: the signed map of w03 holds every bank clip of every blend word
+__tests__/p6-r5-blend-unsigned-clip.test.tsx > the signing: the map of a week holds every bank clip that its blend words need > S2: the signed map of w04 holds every bank clip of every blend word
+__tests__/p6-r5-blend-unsigned-clip.test.tsx > the signing: the map of a week holds every bank clip that its blend words need > S2: the signed map of w05 holds every bank clip of every blend word
+__tests__/p6-r5-blend-unsigned-clip.test.tsx > the signing: the map of a week holds every bank clip that its blend words need > S2: the signed map of w06 holds every bank clip of every blend word
+__tests__/p6-r5-blend-unsigned-clip.test.tsx > the signing: the map of a week holds every bank clip that its blend words need > S2: the signed map of w07 holds every bank clip of every blend word
+__tests__/p6-r5-blend-unsigned-clip.test.tsx > the signing: the map of a week holds every bank clip that its blend words need > S3: the approval prose stays unsigned, and a bank clip needs no approval path
+__tests__/p6-r5-blend-unsigned-clip.test.tsx > the signing: the map of a week holds every bank clip that its blend words need > S4: an unsafe media path still throws, and the bank clips add no unsafe key
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > a teacher lands on /st when no week is open
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > en: a teacher with absent next lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > en: a teacher with backslash next lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > en: a teacher with dot segment next lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > en: a teacher with empty next lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > en: a teacher with external next lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > en: a teacher with protocol-relative next lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > en: a teacher with teacher section without a slash lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > en: a teacher with the fallback value the form posts lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > en: a teacher with unknown section next lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > th: a teacher with absent next lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > th: a teacher with backslash next lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > th: a teacher with dot segment next lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > th: a teacher with empty next lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > th: a teacher with external next lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > th: a teacher with protocol-relative next lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > th: a teacher with teacher section without a slash lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > th: a teacher with the fallback value the form posts lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > th: a teacher with unknown section next lands on the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > the form default of the sign-in page (what a stranger posts) lands a teacher on the week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > the sign-in of a teacher does not fail when the content read throws
+__tests__/p6-r7-teacher-entry.test.tsx > row 1a: the sign-in handler sends a teacher without a next to the first open week > the teacher landing still sets the session cookie
+__tests__/p6-r7-teacher-entry.test.tsx > row 1b: a teacher with a safe next still goes to that next > en: next /en/st/2/5 is kept
+__tests__/p6-r7-teacher-entry.test.tsx > row 1b: a teacher with a safe next still goes to that next > en: next /en/teacher/2/2 is kept
+__tests__/p6-r7-teacher-entry.test.tsx > row 1b: a teacher with a safe next still goes to that next > th: next /th/st/2/1 is kept
+__tests__/p6-r7-teacher-entry.test.tsx > row 1b: a teacher with a safe next still goes to that next > th: next /th/st/2/1?part=song is kept
+__tests__/p6-r7-teacher-entry.test.tsx > row 1b: a teacher with a safe next still goes to that next > th: next /th/teacher/2/1 is kept
+__tests__/p6-r7-teacher-entry.test.tsx > row 1b: a teacher with a safe next still goes to that next > th: next /th/teacher/2/4/2 is kept
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > a wrong password keeps the invalid redirect and the next of the form
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > class en: a safe next is kept
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > class en: absent next lands on /en/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > class en: empty next lands on /en/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > class en: external next lands on /en/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > class en: the fallback value lands on /en/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > class th: a safe next is kept
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > class th: absent next lands on /th/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > class th: empty next lands on /th/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > class th: external next lands on /th/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > class th: the fallback value lands on /th/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > class: a teacher next is kept in the handler (the page answers 403; current behavior)
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > class: the content is read for no landing (a family or class sign-in never needs it)
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > family en: a safe next is kept
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > family en: absent next lands on /en/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > family en: empty next lands on /en/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > family en: external next lands on /en/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > family en: the fallback value lands on /en/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > family th: a safe next is kept
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > family th: absent next lands on /th/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > family th: empty next lands on /th/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > family th: external next lands on /th/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > family th: the fallback value lands on /th/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > family: a teacher next is kept in the handler (the page answers 403; current behavior)
+__tests__/p6-r7-teacher-entry.test.tsx > row 1c: a family or class account keeps its landing (characterization) > family: the content is read for no landing (a family or class sign-in never needs it)
+__tests__/p6-r7-teacher-entry.test.tsx > row 1d: the teacher switch off keeps the /st landing > a teacher without a next lands on /st while the switch is off
+__tests__/p6-r7-teacher-entry.test.tsx > row 1d: the teacher switch off keeps the /st landing > the switch value 0 or true is off as well, and a safe next is kept
+__tests__/p6-r7-teacher-entry.test.tsx > row 1e: a signed-in teacher on the sign-in page goes to the same landing > a class session with no next redirects to /th/st (characterization)
+__tests__/p6-r7-teacher-entry.test.tsx > row 1e: a signed-in teacher on the sign-in page goes to the same landing > a stranger still sees the form
+__tests__/p6-r7-teacher-entry.test.tsx > row 1e: a signed-in teacher on the sign-in page goes to the same landing > a teacher session keeps a safe next
+__tests__/p6-r7-teacher-entry.test.tsx > row 1e: a signed-in teacher on the sign-in page goes to the same landing > a teacher session with no open week goes to /th/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 1e: a signed-in teacher on the sign-in page goes to the same landing > en: a family session with no next redirects to /en/st (characterization)
+__tests__/p6-r7-teacher-entry.test.tsx > row 1e: a signed-in teacher on the sign-in page goes to the same landing > en: a teacher session with an unsafe next redirects to the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1e: a signed-in teacher on the sign-in page goes to the same landing > en: a teacher session with no next redirects to the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1e: a signed-in teacher on the sign-in page goes to the same landing > en: a teacher session with the fallback value redirects to the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1e: a signed-in teacher on the sign-in page goes to the same landing > th: a family session with no next redirects to /th/st (characterization)
+__tests__/p6-r7-teacher-entry.test.tsx > row 1e: a signed-in teacher on the sign-in page goes to the same landing > th: a teacher session with an unsafe next redirects to the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1e: a signed-in teacher on the sign-in page goes to the same landing > th: a teacher session with no next redirects to the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1e: a signed-in teacher on the sign-in page goes to the same landing > th: a teacher session with the fallback value redirects to the teacher week page
+__tests__/p6-r7-teacher-entry.test.tsx > row 1e: a signed-in teacher on the sign-in page goes to the same landing > the switch off sends a teacher session to /th/st
+__tests__/p6-r7-teacher-entry.test.tsx > row 2: the teacher pages link to the child pages of the same week > en: the teacher day page 1 holds the link to /en/st/2/1?day=1
+__tests__/p6-r7-teacher-entry.test.tsx > row 2: the teacher pages link to the child pages of the same week > en: the teacher day page 2 holds the link to /en/st/2/1?day=2
+__tests__/p6-r7-teacher-entry.test.tsx > row 2: the teacher pages link to the child pages of the same week > en: the teacher day page 3 holds the link to /en/st/2/1?day=3
+__tests__/p6-r7-teacher-entry.test.tsx > row 2: the teacher pages link to the child pages of the same week > en: the teacher day page 4 holds the link to /en/st/2/1?day=4
+__tests__/p6-r7-teacher-entry.test.tsx > row 2: the teacher pages link to the child pages of the same week > en: the teacher day page 5 holds the link to /en/st/2/1?day=5
+__tests__/p6-r7-teacher-entry.test.tsx > row 2: the teacher pages link to the child pages of the same week > en: the teacher week page holds the link to /en/st/2/1
+__tests__/p6-r7-teacher-entry.test.tsx > row 2: the teacher pages link to the child pages of the same week > th: the teacher day page 1 holds the link to /th/st/2/1?day=1
+__tests__/p6-r7-teacher-entry.test.tsx > row 2: the teacher pages link to the child pages of the same week > th: the teacher day page 2 holds the link to /th/st/2/1?day=2
+__tests__/p6-r7-teacher-entry.test.tsx > row 2: the teacher pages link to the child pages of the same week > th: the teacher day page 3 holds the link to /th/st/2/1?day=3
+__tests__/p6-r7-teacher-entry.test.tsx > row 2: the teacher pages link to the child pages of the same week > th: the teacher day page 4 holds the link to /th/st/2/1?day=4
+__tests__/p6-r7-teacher-entry.test.tsx > row 2: the teacher pages link to the child pages of the same week > th: the teacher day page 5 holds the link to /th/st/2/1?day=5
+__tests__/p6-r7-teacher-entry.test.tsx > row 2: the teacher pages link to the child pages of the same week > th: the teacher week page holds the link to /th/st/2/1
+__tests__/p6-r7-teacher-entry.test.tsx > row 2: the teacher pages link to the child pages of the same week > the teacher pages still answer 404 while the switch is off (characterization)
+__tests__/p6-r7-teacher-entry.test.tsx > row 3: the /st pages show a teacher the link to the teacher view > class en: the /st pages show no teacher link (the teacher control shows one)
+__tests__/p6-r7-teacher-entry.test.tsx > row 3: the /st pages show a teacher the link to the teacher view > class th: the /st pages show no teacher link (the teacher control shows one)
+__tests__/p6-r7-teacher-entry.test.tsx > row 3: the /st pages show a teacher the link to the teacher view > en: the /st page links a teacher to the teacher page of the first open week
+__tests__/p6-r7-teacher-entry.test.tsx > row 3: the /st pages show a teacher the link to the teacher view > en: the week page links a teacher to the teacher page of its own week
+__tests__/p6-r7-teacher-entry.test.tsx > row 3: the /st pages show a teacher the link to the teacher view > family en: the /st pages show no teacher link (the teacher control shows one)
+__tests__/p6-r7-teacher-entry.test.tsx > row 3: the /st pages show a teacher the link to the teacher view > family th: the /st pages show no teacher link (the teacher control shows one)
+__tests__/p6-r7-teacher-entry.test.tsx > row 3: the /st pages show a teacher the link to the teacher view > th: the /st page links a teacher to the teacher page of the first open week
+__tests__/p6-r7-teacher-entry.test.tsx > row 3: the /st pages show a teacher the link to the teacher view > th: the week page links a teacher to the teacher page of its own week
+__tests__/p6-r7-teacher-entry.test.tsx > row 3: the /st pages show a teacher the link to the teacher view > the /st page shows no link to a teacher when no week is open (no dead link)
+__tests__/p6-r7-teacher-entry.test.tsx > row 3: the /st pages show a teacher the link to the teacher view > the /st page shows no link to a teacher when the content read throws
+__tests__/p6-r7-teacher-entry.test.tsx > row 4: the teacher switch off shows no teacher link on any page > en: a teacher session sees no teacher link on the /st pages while the switch is off
+__tests__/p6-r7-teacher-entry.test.tsx > row 4: the teacher switch off shows no teacher link on any page > th: a teacher session sees no teacher link on the /st pages while the switch is off
+__tests__/phase3-sentence-clips-media.test.ts [ __tests__/phase3-sentence-clips-media.test.ts ]
+__tests__/phase4-adversarial-routes.test.ts [ __tests__/phase4-adversarial-routes.test.ts ]
+__tests__/phase5-adversarial.test.ts > Phase 5 adversarial media list and week contract > holds no duplicated file row in the media list
+__tests__/phase5-adversarial.test.ts > Phase 5 adversarial media list and week contract > kills a media list that duplicates a file row (mutant document)
+__tests__/phase5-adversarial.test.ts > Phase 5 adversarial preconditions (A4) > names the hand-off package, the week file, and the media list document
+__tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > counts every media file of the receiver output once
+__tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > counts the audio, the picture, and the video files of the list
+__tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > gives every media row its kind, its rule, its size, and its type
+__tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > holds every media file that sits under 192 kbps
+__tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > holds the media list document
+__tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > names the six label items that hold no file
+__tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > shows the bitrate deviation of the received phoneme bank

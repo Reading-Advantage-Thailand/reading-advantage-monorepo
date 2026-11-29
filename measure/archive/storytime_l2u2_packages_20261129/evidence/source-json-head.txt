@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/bodangren/advantage-workbooks.git",
+  "commit": "46ccf50c56bc1ead751f6be7c463b9895a450b76",
+  "files": [
+    "apps/storytime/content/l2/w01.json",
+    "apps/storytime/content/l2/w02.json",
+    "apps/storytime/content/l2/w03.json",
+    "apps/storytime/content/l2/w04.json",

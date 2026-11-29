@@ -1,0 +1,9 @@
+w09: manifest-media-files=86 gcs-objects=86 size-and-path=MATCH
+w10: manifest-media-files=70 gcs-objects=70 size-and-path=MATCH
+w11: manifest-media-files=91 gcs-objects=91 size-and-path=MATCH
+w12: manifest-media-files=83 gcs-objects=83 size-and-path=MATCH
+w13: manifest-media-files=71 gcs-objects=71 size-and-path=MATCH
+w14: manifest-media-files=72 gcs-objects=72 size-and-path=MATCH
+w15: manifest-media-files=74 gcs-objects=74 size-and-path=MATCH
+w16: manifest-media-files=0 gcs-objects=0 size-and-path=MATCH
+anonymous-getCode=403
