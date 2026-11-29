@@ -1,0 +1,8 @@
+GATE=TR7-api-probe
+CMD=node -p "Object.keys(require('typescript')).join(',')" (cwd /home/daniebo/Desktop/rama-worktrees/ts7-trial)
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+DIRTY=1
+PROBE=0
+TSC_VERSION=Version 7.0.2
+TS_API_KEYS=version,versionMajorMinor
+EXIT=0

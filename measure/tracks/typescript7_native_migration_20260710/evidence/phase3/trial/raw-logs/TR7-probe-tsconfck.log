@@ -1,0 +1,5 @@
+GATE=TR7-probe-tsconfck
+TARGET=package.json pnpm-workspace.yaml pnpm-lock.yaml
+CMD=rg -c --no-ignore "tsconfck" <targets>
+PROBE_HITS=0
+EXIT=0
