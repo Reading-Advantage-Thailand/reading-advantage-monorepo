@@ -42,8 +42,11 @@ This file tracks all major tracks for the project.
 
 ## Active Tracks (created 2026-09-19)
 
-- [ ] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
-  *Description: Reading Phase 1 (light card) — created 2026-11-27*
+- [~] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
+  *Description: Reading Phase 1 (light card) — created 2026-11-27. Board mirror set to [~] to match its plan, which already holds P4 as [~] (PM 2026-11-30).*
+
+- [~] **Track: Next.js security upgrade** *(nextjs_security_upgrade_20261127)* — *created 2026-11-27; activated 2026-11-30* *Link: [./tracks/nextjs_security_upgrade_20261127/](./tracks/nextjs_security_upgrade_20261127/)*
+  *Status: in progress (PM approval 2026-11-30 at 05:20 and 05:35). Promoted from the Shelved light card to a minimal managed Red/Green workflow. Patch Next.js 16.4.1 to 16.4.6. Implementation on branch `security/nextjs-16-4-6-20261130` in worktree `/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade`. Original light-card intent superseded and retained in plan.md. No merge, push, or deploy; master push held until P4.8.*
 
 - [ ] **Track: Vitest 5.1 upgrade (light card)** — *created 2026-11-29; starts after the TypeScript 7 card* *Link: [./tracks/vitest_5_1_upgrade_20261129/](./tracks/vitest_5_1_upgrade_20261129/)*
 - [ ] **Track: Explicit state machines** — *created 2026-11-29; starts after the In progress tracks and the Vitest card* *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
@@ -468,9 +471,6 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 - [ ] **Track: APK Standard Game Experience** *Link: [./tracks/apk_standard_game_experience_20260810/](./tracks/apk_standard_game_experience_20260810/)*
   Briefing, guided tutorial, and class demonstration are in the live host. S4 debrief and S5 intern workflow stay dropped. S2 owner browser verification remains for later.
   *Status: parked 2026-10-26 (Daniel, check E4): the games that shipped with the cutover are complete; this track is the larger September rebuild*
-  *Status: shelved, not done (PM 2026-11-27).*
-
-- [ ] **Track: Next.js security upgrade (light card)** — *created 2026-11-27* *Link: [./tracks/nextjs_security_upgrade_20261127/](./tracks/nextjs_security_upgrade_20261127/)*
   *Status: shelved, not done (PM 2026-11-27).*
 
 - [ ] **Track: Primary Parity Before the Cutover: quick fixes (existing track)** *Link: [./tracks/primary_parity_quick_fixes_20261011/](./tracks/primary_parity_quick_fixes_20261011/)*
