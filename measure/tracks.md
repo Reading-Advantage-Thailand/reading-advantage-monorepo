@@ -42,12 +42,6 @@ This file tracks all major tracks for the project.
 
 ## Active Tracks (created 2026-09-19)
 
-- [~] **Track: TypeScript 7 Native Compiler Migration** *(typescript7_native_migration_20260710)*
-  *Link: [./tracks/typescript7_native_migration_20260710/](./tracks/typescript7_native_migration_20260710/)*
-  Move the monorepo to one compiler, TypeScript 7 (tsgo), with no second install. Amended 2026-11-05 (Daniel): vinext 1.x upgrade first, then a TypeScript 7 trial in a worktree with a regression list and memory/time table, then Cloudflare preparation (Node-only dependency inventory and adapter plan, no code moves), then a rollout phase deferred until Daniel decides.
-  *Note: Daniel 2026-11-27: "Typescript and tooling upgrades should be completed before we start any new apps." First card by the PM's order.*
-  *Note: Daniel 2026-11-27: for every platform change, Reading Advantage first, then Storytime, then the back office apps (accounting, workbooks, marketing, accounts), and Primary Advantage last, after the same change runs clean on the others.*
-
 - [ ] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
   *Description: Reading Phase 1 (light card) — created 2026-11-27*
 
@@ -456,6 +450,11 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 ---
 
 ## Shelved Tracks
+
+- [ ] **Track: TypeScript 7 Native Compiler Migration** *(typescript7_native_migration_20260710)*
+  *Link: [./tracks/typescript7_native_migration_20260710/](./tracks/typescript7_native_migration_20260710/)*
+  *Status: shelved, not done (PM 2026-11-30): TS7 slower on this repo; retry at the next TS 7.x release with the type-aware/emit consumers and the test debt as entry conditions*
+  The PM accepted the phase trial evidence, but the mechanical phase gate failed (audit 79dea1486). No rollout and no second compiler.
 
 - [ ] **Track: CI green on master** — *created 2026-11-15*
   *Link: [./tracks/ci_green_master_20261115/](./tracks/ci_green_master_20261115/)*
