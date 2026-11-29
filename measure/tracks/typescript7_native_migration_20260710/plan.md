@@ -309,7 +309,7 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - The TR5 GF class (`P3TrialFixFinalTests`) shows 10 failures at this HEAD; they are not new. The pristine HEAD file (via `git stash`) fails the same 10: every failure funnels through `_gf_context()` on the closeout evidence (doubled `fixes.json` entries, the late-row shape, the `labels_5b8` loop), matching the documented late findings TR5-GF-1..5 that this round closes per the PM cap of 2026-11-29 17:35. This round does not edit that class.
 - No install, build, type check, or heavy job ran. No production source, manifest, lockfile, trial file, or patch changed. No push and no deploy ran.
 - TR6 stays `[~]`. Green owns the beta record, the side-install and pair gate logs with their committed drivers, and review. Handoff (defaults taken; orchestrator can reverse): Green implements exactly the `P3TrialBetaTests` contract above; no user question needed.
-- [~] Task: Write the one-compiler plan and the report to the PM.
+- [x] Task: Write the one-compiler plan and the report to the PM. [commit: 7a71477e8]
   - What: (a) show how `typescript-eslint` stops needing the TypeScript 5 API: the Oxlint
     type-aware path through tsgolint on typescript-go; (b) list every other consumer of the
     TypeScript JS API from `surface-inventory.json` (the type check inside `next build`,
@@ -433,6 +433,53 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - TR7 stays `[~]`. Handoff: Green retries with the same contract. It writes the report,
   the API and consumer probe logs, and review. Point the generator at the corrected
   path, append the Green SHA to `P3_GREEN_COMMITS`, and commit. No user question needed.
+
+#### TR7 Green evidence (Junior Green, 2026-11-30)
+
+- Role: Measure Junior Green. Model: muse-spark-1.3-contributor. Task TR7 only (the
+  one-compiler plan and the report to the PM). Session name:
+  `Green · P3 TR7 · typescript7_native_migration`. No coder delegation (evidence-only change).
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (ancestor of
+  HEAD, verified). Separate `role_base_sha`: `99ca892bd324e8df5d2aab5c8355eb173b91459b`
+  (pre-role HEAD; the tree held only the 12 ignored TR7 probe logs from the prior attempt).
+  The committed Red correction `08e193c9d` sits inside `phase_base_sha..HEAD` (verified).
+  No committed Red test changed.
+- Targeted Red rerun at base: exit 1, `Ran 60 tests`, `FAILED (failures=13)`, no errors
+  part. All 13 cite the missing report. Guards pass (positive control, negative variants,
+  all Helper/Scope).
+- Implementation commit: `7a71477e8f5774c70c916946c2fbae28eda70b02`. It adds
+  `evidence/phase3/ts7-trial-report.md` (55070 chars, four fenced blocks), the 12
+  `evidence/phase3/trial/raw-logs/TR7-*.log` probe logs (staged with `-f`), and the run
+  log `measure/runs/typescript7_native_migration_20260710/green-p3t-tr7-99ca892.log`.
+  No test, source, manifest, lockfile, trial file, or patch changed.
+- Generator `/tmp/opencode/tr7/assemble-tr7.py` recomputes every block from the source
+  records and asserts all 19 shared TR7 rules before writing. Two edits versus the
+  blocked attempt: the API probe read uses `TRACK_DIR / API_PROBE_LOG_REL` (the Red
+  correction), and the `Recommendation:` line starts its own line.
+- Report content: memory-time-table (43 workspaces, 5.9.3 + 7.0.2 + Phase 1 columns, 3
+  beta rows labeled extra data point with `gate_use` false, recomputed slower/lower);
+  regression-summary (before 40 / fixed 18 / pm-decision 22 / open 0 / late 0 /
+  verdict_after regressions-found); consumer-table (MATRIX_ROWS=14 exact cover,
+  PEER_CONSUMERS=88 with 85 in `other_peer_consumers`, typescript-eslint action names
+  Oxlint + tsgolint + typescript-go, JA-1 reconciliation with activity-react lists as a
+  lower bound holding `getLineAndCharacterOfPosition` and `getStart`); decision-request
+  (3 options, `Recommendation:` line, 6 open items TR5-GF-1..5 + TR5-G4-RA3-F1 with
+  owners, vinext 1.2.0 held, no beta tag, no tsrs token, no second install).
+- Light gates: `TR7-api-probe` (`TS_API_KEYS=version,versionMajorMinor`, no
+  `createProgram`, `TSC_VERSION=Version 7.0.2`, `TRIAL_HEAD=f08a0339a`, honest `DIRTY=1`,
+  `PROBE=0`); consumer probes (typescript-eslint=156, ts-node=12, tsup=2, emit=4, seven
+  zeros with reasons). No heavy gate per strategy 5b.8 TR7; `next build` is not run.
+- GREEN_TEST_COMMAND (targeted, with the 31 Red-list SHAs): `Ran 60 tests`, `OK`,
+  exit 0. Whole trial module with `P3_TR5_BASE`: `Ran 229 tests`, 10 failures, all in
+  `P3TrialFixFinalTests` (the TR5-GF-1..5 closeout record-shape findings under the PM
+  cap of 2026-11-29 17:35, unchanged from the mid-red-dd010f6 baseline; this round does
+  not edit that class). The vinext module shows only the 5 known stale Phase 2 failures
+  of plan line 168 and strategy 5b.10. `bash measure/doctor.sh` exits 1 on the
+  pre-existing V2 reconciliation manifest mismatch; no architecture source changed here.
+- `P3_GREEN_COMMITS` for the final scope gate: the 31 Red-list SHAs plus `7a71477e8`.
+  No push and no deploy ran. No archive move. No final closeout metadata.
+- TR7 is `[x]`. Review roles audit the report prose and the four recomputed blocks. TR8
+  (trial worktree removal) runs only after this report commit.
 - [ ] Task: Remove the trial worktree and branch.
   - What: after the report, run `git worktree remove <path>`, `git worktree prune`, and
     `git branch -d <branch>`. Delete trial build output.
