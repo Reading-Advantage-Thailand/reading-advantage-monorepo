@@ -38,7 +38,7 @@ def main():
     wanted = set(sys.argv[1:])
     for item in PLAN:
         project, service = item["project"], item["service"]
-        if wanted and service not in wanted:
+        if wanted and service not in wanted and f"{project}/{service}" not in wanted:
             continue
         desc = describe(project, service)
         live = {t["revisionName"] for t in desc["status"].get("traffic", [])
