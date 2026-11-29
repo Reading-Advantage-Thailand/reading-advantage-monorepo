@@ -56,7 +56,7 @@ files_changed: measure/tracks/typescript7_native_migration_20260710/evidence/pha
 plan_updates: TR7 task flipped to [x] with implementation SHA once the gate passes (pending independent review); late finding dispositions and PM decision recorded; wrong-report warning preserved until a corrected review passes
 known_failures: 10 TR5-GF-1..5 closeout record-shape failures (P3TrialFixFinalTests, under PM cap, not reopened); 5 stale Phase 2 failures (unchanged names); doctor exit 1 (pre-existing)
 handoff: Green corrected the peer inventory (19 exact names, label, peer pass) and the JA-1 plan (3 indirect rows with evidence and Phase 5 actions, 8 type-aware candidates to none-yet with Phase 5 gates, no AST-only claim, no product change). Targeted gate exits 0; whole-module and Phase 2 show only known old failures. Next: one Review A on the new HEAD, then TR8. The PM must not use the report for rollout until the corrected review passes.
-dispositions: F1=FIX; F2=FIX; F3=DECLINE(decision options unchanged; overlapping-options prose is a late Nit with no gate impact, carried as stated in review-a); F4=FIX(commitlint claim qualified to static inference in the report; PM-requested whole-track round-limit process debt recorded in measure/tech-debt.md)
+dispositions: F1=FIX; F2=FIX; F3=DECLINE; F4=FIX
 baseline_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
 phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
 role_base_sha: 2ac82e9718e5d98f11ed8fd009303ce2112e2561
