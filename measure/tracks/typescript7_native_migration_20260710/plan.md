@@ -620,6 +620,22 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - No install, build, type check, or heavy job ran. No production code, manifest, or lockfile changed. No push and no deploy ran.
 - TR5 stays `[~]`. Green R8 owns the G3 patch, the reruns, the ai repro log, `fixes.json` entries, the routed boot closure, and review R9.
 
+#### TR5 G3 Red retry evidence (Mid Red, 2026-11-29, commit deefe19d)
+
+- Role: Measure Mid Red. The Red commit `deefe19da21021cebf288fba7a6a28954b63519e` fixes two contradictions in `P3TrialFixG3Tests`. `test_fix_scope` exempts the boot test from the `apps/*/app/` deny. `_g3_test_hunk_problems` allows the removed `expect(` line when the same line is re-added with `["app/*"]` replaced by `["./app/*"]`. The positive control now holds that exact hunk.
+- `role_base_sha`: `deefe19da21021cebf288fba7a6a28954b63519e`. `phase_base_sha` stays `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. `P3_TR5_BASE` stays `28742976da03bd8c677087996fe7bab828b3f2b1`.
+- The Red rerun exits 1 with 21 failures. No import or syntax error occurs. Each failure cites missing G3 evidence.
+
+#### TR5 G3 Green evidence (Junior Green, 2026-11-29, round R8)
+
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. `role_base_sha`: `deefe19da21021cebf288fba7a6a28954b63519e`. `P3_TR5_BASE`: `28742976da03bd8c677087996fe7bab828b3f2b1`.
+- Implementation commit: `3018355fba62b3a1c3723e3bdbf6cc797b291fc0`. It adds `patches/G3.patch`, `gate-tr5-g3.py`, the Q7 decision, the `TR5-G3-*` raw records, and `fixes.json` G3 entries. The plan evidence commit adds this block and the run log.
+- Trial commit: `f08a0339ad25c80ceaf014afa93c82dfae9f1884`. It edits two test files. The boot test now asserts `["./app/*"]`. The scaffold test writes a generated tsconfig without `baseUrl` and with relative paths. Both tests pass under TypeScript 7.0.2.
+- Four G3 entries close. `packages/advantage-play-kit` and `apps/marketing` are `fixed`. `packages/mastery-runtime-compat` is `fixed` as a knock-on of G1 and G2. `packages/ai` is `pm-decision` under Q7. No source edit lands under `packages/ai/src/`.
+- Both compilers ran through `heavy-run.sh` at p2 with the load ceiling 6 and the 60 s wait cap. No install ran. The scaffold test passes on 7.0.2 and the committed-config 5.9.3 control passes. The boot test passes on 7.0.2; its 5.9.3 control passes. The ai build smoke stays red on 7.0.2 because `typescript/bin/tsc` is not exported; the 5.9.3 control passes. The mastery rerun removes both diagnostic-change pairs and keeps three pre-existing fixture failures.
+- `GREEN_TEST_COMMAND` exits 0 with 69 tests. All earlier Phase 3 classes exit 0 with 164 tests. The vinext module exits 0 with 29 tests. `measure/doctor.sh` exits 1 on a pre-existing architecture-enforcement snapshot hash mismatch; the strategy's documented live gate is the test command and the heavy reruns, which pass.
+- `TR5` stays `[~]`. G3 is ready for review R9.
+
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 
 - [ ] Task: Inventory the Node-only dependencies.
