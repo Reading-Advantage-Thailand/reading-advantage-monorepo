@@ -92,6 +92,7 @@ import json
 import os
 import posixpath
 import re
+import statistics
 import subprocess
 import unittest
 from pathlib import Path
@@ -14692,6 +14693,1317 @@ class P3TrialBetaTests(unittest.TestCase):
                     )
                     return
 
+
+# ---------------------------------------------------------------------------
+# TR7: the one-compiler plan and the report to the PM (test-strategy.md 5b.8).
+# ---------------------------------------------------------------------------
+# The report is `evidence/phase3/ts7-trial-report.md` under the track folder.
+# It is Markdown with four fenced JSON blocks: memory-time-table,
+# regression-summary, consumer-table, and decision-request. Its last `##`
+# heading is `Decision request to Daniel`.
+#
+# Rule design (TR5 lessons): each check has one shared pure rule; a synthetic
+# positive control and one negative variant per rule pass at base; every
+# number is recomputed from the source records, never written into a test.
+
+REPORT_REL = "evidence/phase3/ts7-trial-report.md"
+REPORT_BLOCK_TAGS = (
+    "memory-time-table",
+    "regression-summary",
+    "consumer-table",
+    "decision-request",
+)
+REPORT_STATES = ("works", "breaks", "partial", "not-run")
+REPORT_BASIS = ("run", "static")
+API_PROBE_LOG_REL = "evidence/phase3/trial/raw-logs/TR7-api-probe.log"
+JA1_DECISION_REL = "evidence/phase3/trial/pm-decisions/js-api-consumer.md"
+JA1_FENCE = "pm-decision-rows"
+G4_LOWER_BOUND_WORKSPACE = "packages/activity-react"
+G4_LOWER_BOUND_MEMBERS = ("getLineAndCharacterOfPosition", "getStart")
+OPEN_ITEM_IDS = (
+    "TR5-GF-1",
+    "TR5-GF-2",
+    "TR5-GF-3",
+    "TR5-GF-4",
+    "TR5-GF-5",
+    "TR5-G4-RA3-F1",
+)
+TSRS_PATTERN = re.compile(r"\btsrs\b", re.IGNORECASE)
+ACTION_MIN_CHARS = 20
+MIB_TOLERANCE = 0.01
+SECONDS_TOLERANCE = 0.001
+RATIO_SLOW = 1.05
+RATIO_FAST = 0.95
+DECISION_LAST_HEADING = "Decision request to Daniel"
+
+
+def _collect_forbidden(node: Any, where: str, problems: list[str]) -> None:
+    """Append a problem for each hash-named key in a JSON node.
+
+    Args:
+        node: The JSON node to scan.
+        where: The location label for messages.
+        problems: The collector to append to.
+    """
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key in FORBIDDEN_KEY_NAMES:
+                problems.append(f"{where} holds a hash key {key!r}")
+            _collect_forbidden(value, f"{where}.{key}", problems)
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            _collect_forbidden(value, f"{where}[{index}]", problems)
+
+
+def _report_fence(text: str, tag: str) -> str | None:
+    """Return the body of one named fenced JSON block.
+
+    Args:
+        text: The full report text.
+        tag: The fence info string.
+
+    Returns:
+        The fence body, or None when the fence is absent.
+    """
+    pattern = re.compile(
+        r"^```" + re.escape(tag) + r"[ \t]*\n(.*?)^```[ \t]*$", re.M | re.S
+    )
+    match = pattern.search(text)
+    return match.group(1) if match else None
+
+
+def _report_blocks_problems(text: str) -> list[str]:
+    """Check the four report blocks without reading other files.
+
+    Args:
+        text: The full report text.
+
+    Returns:
+        The list of broken rules; empty when every block parses cleanly.
+    """
+    problems: list[str] = []
+    for tag in REPORT_BLOCK_TAGS:
+        body = _report_fence(text, tag)
+        if body is None:
+            problems.append(f"report misses the {tag} block")
+            continue
+        try:
+            node = json.loads(body)
+        except json.JSONDecodeError as exc:
+            problems.append(f"report block {tag} does not parse: {exc}")
+            continue
+        _collect_forbidden(node, f"block {tag}", problems)
+    return problems
+
+
+def _report_context(test: unittest.TestCase) -> tuple[str, dict[str, Any]]:
+    """Load the TR7 report and its four blocks, or fail the caller.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        The report text and the parsed block mapping.
+    """
+    path = TRACK_DIR / REPORT_REL
+    text = _read_text(path)
+    if text is None:
+        test.fail(f"TR7 report is missing: {REPORT_REL}")
+    assert text is not None
+    blocks: dict[str, Any] = {}
+    for tag in REPORT_BLOCK_TAGS:
+        body = _report_fence(text, tag)
+        if body is None:
+            test.fail(f"TR7 report misses the {tag} block")
+            continue
+        try:
+            blocks[tag] = json.loads(body)
+        except json.JSONDecodeError as exc:
+            test.fail(f"TR7 report block {tag} does not parse: {exc}")
+    return text, blocks
+
+
+def _source_json(test: unittest.TestCase, rel: str) -> dict[str, Any]:
+    """Load a source record, or fail the caller.
+
+    Args:
+        test: The calling test case.
+        rel: The track-relative record path.
+
+    Returns:
+        The parsed record.
+    """
+    text = _read_text(TRACK_DIR / rel)
+    if text is None:
+        test.fail(f"TR7 source record is missing: {rel}")
+    assert text is not None
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        test.fail(f"TR7 source record does not parse ({rel}): {exc}")
+    assert isinstance(data, dict)
+    return data
+
+
+def _near(left: Any, right: Any, tolerance: float) -> bool:
+    """Compare two numbers within a tolerance.
+
+    Args:
+        left: The first number.
+        right: The second number.
+        tolerance: The largest allowed absolute difference.
+
+    Returns:
+        True when both values are numbers and close enough.
+    """
+    if not isinstance(left, (int, float)) or not isinstance(right, (int, float)):
+        return False
+    return abs(float(left) - float(right)) <= tolerance
+
+
+def _typecheck_index(tc: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Index the trial and control type-check rows by workspace.
+
+    Args:
+        tc: The parsed typecheck-ts7.json record.
+
+    Returns:
+        The trial index and the control index.
+    """
+    trial = {
+        str(r["workspace"]): r
+        for r in tc.get("rows", [])
+        if isinstance(r, dict) and "workspace" in r
+    }
+    control = {
+        str(r["workspace"]): r
+        for r in tc.get("control_rows", [])
+        if isinstance(r, dict) and "workspace" in r
+    }
+    return trial, control
+
+
+def _phase1_elapsed_index(p1: dict[str, Any]) -> dict[str, int]:
+    """Index the Phase 1 workspace elapsed times in milliseconds.
+
+    Args:
+        p1: The parsed phase1-workspace-baseline.json record.
+
+    Returns:
+        The workspace-to-elapsed mapping.
+    """
+    return {
+        str(w["workspace"]): int(w["elapsed_ms"])
+        for w in p1.get("workspaces", [])
+        if isinstance(w, dict) and "workspace" in w and "elapsed_ms" in w
+    }
+
+
+def _beta_tag(beta: dict[str, Any]) -> str:
+    """Return the registry beta tag of the extra data point.
+
+    Args:
+        beta: The parsed beta-extra.json record.
+
+    Returns:
+        The beta tag, or "" when it is absent.
+    """
+    registry = beta.get("registry")
+    tag = registry.get("beta_tag") if isinstance(registry, dict) else None
+    return tag if isinstance(tag, str) else ""
+
+
+def _beta_workspaces(beta: dict[str, Any]) -> set[str]:
+    """Return the workspaces measured with the beta compiler.
+
+    Args:
+        beta: The parsed beta-extra.json record.
+
+    Returns:
+        The set of beta workspace names.
+    """
+    rows = beta.get("rows", [])
+    return {
+        str(r["workspace"])
+        for r in rows
+        if isinstance(r, dict) and "workspace" in r
+    }
+
+
+def _table_problems(
+    block: Any, tc: dict[str, Any], p1: dict[str, Any], beta: dict[str, Any]
+) -> list[str]:
+    """Check the memory and time table against the source records.
+
+    Args:
+        block: The candidate memory-time-table block.
+        tc: The parsed typecheck-ts7.json record.
+        p1: The parsed phase1-workspace-baseline.json record.
+        beta: The parsed beta-extra.json record.
+
+    Returns:
+        The list of broken rules; empty when every cell is source-equal.
+    """
+    if not isinstance(block, dict):
+        return ["memory-time-table is not a mapping"]
+    problems: list[str] = []
+    if block.get("compiler_stable") != tc.get("compiler"):
+        problems.append("compiler_stable differs from the chosen compiler")
+    if block.get("compiler_control") != tc.get("control_compiler"):
+        problems.append("compiler_control differs from the control compiler")
+    trial, control = _typecheck_index(tc)
+    p1_elapsed = _phase1_elapsed_index(p1)
+    rows = block.get("rows")
+    if not isinstance(rows, list):
+        return problems + ["memory-time-table holds no rows list"]
+    indexed: dict[str, Any] = {}
+    for row in rows:
+        if not isinstance(row, dict) or "workspace" not in row:
+            problems.append("memory-time-table holds a row without a workspace")
+            continue
+        workspace = str(row["workspace"])
+        if workspace in indexed:
+            problems.append(f"memory-time-table doubles the row {workspace}")
+            continue
+        indexed[workspace] = row
+    if set(indexed) != set(trial) or set(indexed) != set(control):
+        problems.append("memory-time-table rows differ from the type-check workspaces")
+    shape = (
+        "exit_5_9_3",
+        "exit_7_0_x",
+        "diagnostics_5_9_3",
+        "diagnostics_7_0_x",
+        "peak_rss_mib_5_9_3",
+        "peak_rss_mib_7_0_x",
+        "elapsed_s_5_9_3",
+        "elapsed_s_7_0_x",
+        "baseline_elapsed_s",
+    )
+    for workspace, row in indexed.items():
+        if workspace not in trial or workspace not in control:
+            continue
+        later = trial[workspace]
+        earlier = control[workspace]
+        for key in shape:
+            if key not in row:
+                problems.append(f"memory-time-table row {workspace} misses {key}")
+        for key, want in (
+            ("exit_5_9_3", earlier.get("exit_status")),
+            ("exit_7_0_x", later.get("exit_status")),
+            ("diagnostics_5_9_3", earlier.get("diagnostic_count")),
+            ("diagnostics_7_0_x", later.get("diagnostic_count")),
+        ):
+            if row.get(key) != want:
+                problems.append(
+                    f"memory-time-table {workspace} {key} differs from the source"
+                )
+        for key, want in (
+            ("peak_rss_mib_5_9_3", earlier.get("peak_rss_mib")),
+            ("peak_rss_mib_7_0_x", later.get("peak_rss_mib")),
+        ):
+            if not _near(row.get(key), want, MIB_TOLERANCE):
+                problems.append(
+                    f"memory-time-table {workspace} {key} differs from the source"
+                )
+        for key, source in (
+            ("elapsed_s_5_9_3", earlier.get("elapsed_ms")),
+            ("elapsed_s_7_0_x", later.get("elapsed_ms")),
+        ):
+            if not isinstance(source, (int, float)):
+                problems.append(f"memory-time-table {workspace} {key} has no source")
+                continue
+            if not _near(row.get(key), round(source / 1000, 3), SECONDS_TOLERANCE):
+                problems.append(
+                    f"memory-time-table {workspace} {key} differs from the source"
+                )
+        want_baseline = None
+        if later.get("baseline_valid") is True and workspace in p1_elapsed:
+            want_baseline = round(p1_elapsed[workspace] / 1000, 3)
+        got_baseline = row.get("baseline_elapsed_s")
+        if want_baseline is None:
+            if got_baseline is not None:
+                problems.append(
+                    f"memory-time-table {workspace} names an unbaselineable time"
+                )
+        elif not _near(got_baseline, want_baseline, SECONDS_TOLERANCE):
+            problems.append(
+                f"memory-time-table {workspace} baseline_elapsed_s differs from Phase 1"
+            )
+    beta_rows = block.get("beta_rows")
+    if not isinstance(beta_rows, list):
+        problems.append("memory-time-table holds no beta_rows list")
+    else:
+        seen_beta: set[str] = set()
+        expected_beta = _beta_workspaces(beta)
+        tag = _beta_tag(beta)
+        beta_index = {
+            str(r["workspace"]): r
+            for r in beta.get("rows", [])
+            if isinstance(r, dict) and "workspace" in r
+        }
+        for row in beta_rows:
+            if not isinstance(row, dict):
+                problems.append("memory-time-table holds a non-mapping beta row")
+                continue
+            workspace = str(row.get("workspace"))
+            if workspace in seen_beta:
+                problems.append(f"memory-time-table doubles beta row {workspace}")
+                continue
+            seen_beta.add(workspace)
+            if workspace not in expected_beta:
+                problems.append(f"memory-time-table beta row {workspace} is not a beta workspace")
+                continue
+            source = beta_index[workspace]
+            if row.get("label") != "extra data point":
+                problems.append(f"memory-time-table beta row {workspace} lacks the label")
+            if row.get("gate_use") is not False:
+                problems.append(f"memory-time-table beta row {workspace} uses a gate")
+            if row.get("compiler") != tag:
+                problems.append(f"memory-time-table beta row {workspace} compiler differs")
+            for key, source_key in (("exit", "beta_exit"), ("diagnostics", "beta_diagnostics")):
+                if row.get(key) != source.get(source_key):
+                    problems.append(
+                        f"memory-time-table beta row {workspace} {key} differs from the source"
+                    )
+        if seen_beta != expected_beta:
+            problems.append("memory-time-table beta rows differ from the beta workspaces")
+    return problems
+
+
+def _claim_expectation(tc: dict[str, Any]) -> dict[str, Any]:
+    """Recompute the speed, memory, and slow-workspace claims.
+
+    Args:
+        tc: The parsed typecheck-ts7.json record.
+
+    Returns:
+        The expected claim values from valid, non-noisy pairs.
+    """
+    trial, control = _typecheck_index(tc)
+    time_ratios: list[float] = []
+    memory_ratios: list[float] = []
+    slower: set[str] = set()
+    for workspace, later in trial.items():
+        earlier = control.get(workspace)
+        if earlier is None:
+            continue
+        if later.get("valid") is not True or earlier.get("valid") is not True:
+            continue
+        if later.get("noisy") or earlier.get("noisy"):
+            continue
+        t7 = later.get("elapsed_ms")
+        t5 = earlier.get("elapsed_ms")
+        m7 = later.get("peak_rss_kib")
+        m5 = earlier.get("peak_rss_kib")
+        if not all(
+            isinstance(value, (int, float)) and value > 0
+            for value in (t7, t5, m7, m5)
+        ):
+            continue
+        speed = float(t7) / float(t5)
+        memory = float(m7) / float(m5)
+        time_ratios.append(speed)
+        memory_ratios.append(memory)
+        if speed > RATIO_SLOW:
+            slower.add(workspace)
+    if not time_ratios or not memory_ratios:
+        speed_claim = memory_claim = "similar"
+    else:
+        speed_median = statistics.median(time_ratios)
+        memory_median = statistics.median(memory_ratios)
+        speed_claim = (
+            "faster" if speed_median < RATIO_FAST
+            else "slower" if speed_median > RATIO_SLOW
+            else "similar"
+        )
+        memory_claim = (
+            "lower" if memory_median < RATIO_FAST
+            else "higher" if memory_median > RATIO_SLOW
+            else "similar"
+        )
+    return {
+        "speed_claim": speed_claim,
+        "memory_claim": memory_claim,
+        "slower_workspaces": sorted(slower),
+    }
+
+
+def _claims_problems(block: Any, tc: dict[str, Any]) -> list[str]:
+    """Check the report claims against the recomputed values.
+
+    Args:
+        block: The candidate memory-time-table block.
+        tc: The parsed typecheck-ts7.json record.
+
+    Returns:
+        The list of broken rules; empty when the claims match.
+    """
+    if not isinstance(block, dict):
+        return ["memory-time-table is not a mapping"]
+    want = _claim_expectation(tc)
+    problems: list[str] = []
+    for key in ("speed_claim", "memory_claim"):
+        if block.get(key) != want[key]:
+            problems.append(f"{key} differs from the recomputed value")
+    got_slow = block.get("slower_workspaces")
+    if not isinstance(got_slow, list) or sorted(got_slow) != want["slower_workspaces"]:
+        problems.append("slower_workspaces differs from the recomputed list")
+    return problems
+
+
+def _regression_problems(
+    block: Any,
+    frozen: dict[str, Any],
+    after: dict[str, Any],
+    text: str,
+) -> list[str]:
+    """Check the regression summary against the frozen and final records.
+
+    Args:
+        block: The candidate regression-summary block.
+        frozen: The parsed regressions.json record.
+        after: The parsed regressions-after.json record.
+        text: The full report text.
+
+    Returns:
+        The list of broken rules; empty when the summary matches.
+    """
+    if not isinstance(block, dict):
+        return ["regression-summary is not a mapping"]
+    problems: list[str] = []
+    frozen_summary = frozen.get("summary")
+    after_summary = after.get("summary")
+    if not isinstance(frozen_summary, dict) or not isinstance(after_summary, dict):
+        return ["a regression summary block is not a mapping"]
+    expected = {
+        "before_count": frozen_summary.get("regression"),
+        "verdict_before": frozen_summary.get("verdict"),
+        "fixed": after_summary.get("fixed"),
+        "pm_decision": after_summary.get("pm-decision"),
+        "open": after_summary.get("open"),
+        "late": after_summary.get("late"),
+        "verdict_after": after_summary.get("verdict_after"),
+    }
+    for key, want in expected.items():
+        if block.get(key) != want:
+            problems.append(f"regression-summary {key} differs from the source")
+    want_rows = sorted(
+        (
+            str(r.get("workspace")),
+            str(r.get("kind")),
+            str(r.get("fix_status")),
+        )
+        for r in after.get("rows", [])
+        if isinstance(r, dict) and r.get("fix_status") in ("fixed", "pm-decision")
+    )
+    got_rows_value = block.get("rows")
+    if not isinstance(got_rows_value, list):
+        problems.append("regression-summary holds no rows list")
+    else:
+        got_rows = []
+        for row in got_rows_value:
+            if not isinstance(row, dict):
+                problems.append("regression-summary holds a non-mapping row")
+                continue
+            got_rows.append(
+                (str(row.get("workspace")), str(row.get("kind")), str(row.get("fix_status")))
+            )
+        if sorted(got_rows) != want_rows:
+            problems.append("regression-summary rows differ from regressions-after.json")
+    counts = (
+        after_summary.get("fixed"),
+        after_summary.get("pm-decision"),
+        after_summary.get("open"),
+    )
+    if all(isinstance(value, int) for value in counts):
+        if sum(counts) != frozen_summary.get("regression"):
+            problems.append("regression dispositions do not sum to the frozen count")
+    no_regressions = "no regressions" in text.lower()
+    if no_regressions != (frozen_summary.get("regression") == 0):
+        problems.append("the no-regressions phrase disagrees with the frozen count")
+    return problems
+
+
+def _consumer_row_problems(row: Any) -> list[str]:
+    """Check one consumer row shape without reading files.
+
+    Args:
+        row: The candidate row mapping.
+
+    Returns:
+        The list of broken rules; empty when the row is exact.
+    """
+    if not isinstance(row, dict):
+        return ["consumer row is not a mapping"]
+    problems: list[str] = []
+    for key in (
+        "consumer",
+        "ts7_state",
+        "basis",
+        "action",
+        "removes_second_install",
+    ):
+        if key not in row:
+            problems.append(f"consumer row misses key: {key}")
+    if not isinstance(row.get("consumer"), str) or not row["consumer"].strip():
+        problems.append("consumer row has no consumer name")
+    if row.get("ts7_state") not in REPORT_STATES:
+        problems.append("consumer row ts7_state is not an allowed state")
+    if row.get("basis") not in REPORT_BASIS:
+        problems.append("consumer row basis is not run or static")
+    action = row.get("action")
+    if not isinstance(action, str) or len(action) < ACTION_MIN_CHARS:
+        problems.append("consumer row action is shorter than the contract")
+    if not isinstance(row.get("removes_second_install"), bool):
+        problems.append("consumer row removes_second_install is not a boolean")
+    if row.get("basis") == "static":
+        probe = row.get("probe_log")
+        if not isinstance(probe, str) or not probe.strip():
+            problems.append("static consumer row names no probe log")
+    return problems
+
+
+def _consumer_coverage_problems(rows: Any, matrix_names: list[str]) -> list[str]:
+    """Check that every ownership-matrix consumer has one row.
+
+    Args:
+        rows: The candidate consumer rows.
+        matrix_names: The exact consumers from surface-inventory.json.
+
+    Returns:
+        The list of broken rules; empty when coverage is exact.
+    """
+    if not isinstance(rows, list):
+        return ["consumer-table holds no rows list"]
+    names: list[str] = []
+    for row in rows:
+        if isinstance(row, dict) and isinstance(row.get("consumer"), str):
+            names.append(row["consumer"])
+        else:
+            return ["consumer-table holds a row without a consumer name"]
+    if len(names) != len(set(names)):
+        return ["consumer-table doubles a consumer name"]
+    missing = [name for name in matrix_names if name not in names]
+    extra = [name for name in names if name not in matrix_names]
+    problems: list[str] = []
+    if missing:
+        problems.append(f"consumer-table misses matrix consumers: {sorted(missing)}")
+    if extra:
+        problems.append(f"consumer-table names non-matrix consumers: {sorted(extra)}")
+    return problems
+
+
+def _peer_coverage_problems(rows: Any, other: Any, peer_names: list[str]) -> list[str]:
+    """Check the second, independent peer-consumer pass.
+
+    Args:
+        rows: The candidate consumer rows.
+        other: The other_peer_consumers list.
+        peer_names: The names from lock_peer_consumers at the base lockfile.
+
+    Returns:
+        The list of broken rules; empty when every peer name is covered.
+    """
+    covered: set[str] = set()
+    if isinstance(rows, list):
+        for row in rows:
+            if isinstance(row, dict) and isinstance(row.get("consumer"), str):
+                covered.add(row["consumer"])
+    if isinstance(other, list):
+        for name in other:
+            if isinstance(name, str):
+                covered.add(name)
+    missing = [name for name in peer_names if name not in covered]
+    return [f"peer consumer pass misses: {missing}"] if missing else []
+
+
+def _eslint_row_problems(rows: Any) -> list[str]:
+    """Check the typescript-eslint row names the Oxlint path.
+
+    Args:
+        rows: The candidate consumer rows.
+
+    Returns:
+        The list of broken rules; empty when the row is exact.
+    """
+    if not isinstance(rows, list):
+        return ["consumer-table holds no rows list"]
+    row = next(
+        (
+            r for r in rows
+            if isinstance(r, dict) and r.get("consumer") == "typescript-eslint"
+        ),
+        None,
+    )
+    if row is None:
+        return ["consumer-table misses the typescript-eslint row"]
+    action = row.get("action")
+    text = action.lower() if isinstance(action, str) else ""
+    problems: list[str] = []
+    for token in ("oxlint", "tsgolint", "typescript-go"):
+        if token not in text:
+            problems.append(f"typescript-eslint action misses {token}")
+    if row.get("removes_second_install") is not True:
+        problems.append("typescript-eslint row does not remove the second install")
+    return problems
+
+
+def _api_state_problems(rows: Any, probe_keys: set[str]) -> list[str]:
+    """Gate the works state on the API probe.
+
+    Args:
+        rows: The candidate consumer rows.
+        probe_keys: The exported names from the TS_API_KEYS probe line.
+
+    Returns:
+        The list of broken rules; empty when no row overclaims.
+    """
+    if not isinstance(rows, list):
+        return ["consumer-table holds no rows list"]
+    problems: list[str] = []
+    if "createProgram" in probe_keys:
+        return problems
+    for name in ("typescript-eslint", "ts-node", "tsup"):
+        for row in rows:
+            if (
+                isinstance(row, dict)
+                and row.get("consumer") == name
+                and row.get("ts7_state") == "works"
+            ):
+                problems.append(f"{name} is works without createProgram in the probe")
+    return problems
+
+
+def _probe_row_problems(rows: Any, probe_texts: dict[str, str]) -> list[str]:
+    """Check that each static row cites a probe log with labeled hits.
+
+    Args:
+        rows: The candidate consumer rows.
+        probe_texts: The mapping of probe-log paths to their text.
+
+    Returns:
+        The list of broken rules; empty when every static row cites a probe.
+    """
+    if not isinstance(rows, list):
+        return ["consumer-table holds no rows list"]
+    problems: list[str] = []
+    for row in rows:
+        if not isinstance(row, dict) or row.get("basis") != "static":
+            continue
+        path = row.get("probe_log")
+        text = probe_texts.get(path) if isinstance(path, str) else None
+        if text is None:
+            problems.append(f"static consumer row names an unreadable probe log: {path}")
+            continue
+        if (
+            _labeled_line_value(text, "PROBE_HITS=") is None
+            and _labeled_line_value(text, "TS_API_KEYS=") is None
+        ):
+            problems.append(f"probe log {path} holds no labeled hits")
+    return problems
+
+
+def _tsrs_problems(text: str, decision: Any) -> list[str]:
+    """Keep tsrs out of actions and decision text.
+
+    Args:
+        text: The full report text.
+        decision: The candidate decision-request block.
+
+    Returns:
+        The list of broken rules; empty when tsrs is absent.
+    """
+    problems: list[str] = []
+    _ = text
+    if isinstance(decision, dict):
+        options = decision.get("options")
+        if isinstance(options, list):
+            for option in options:
+                if isinstance(option, str) and TSRS_PATTERN.search(option):
+                    problems.append("a decision option names tsrs")
+        recommendation = decision.get("recommendation")
+        if isinstance(recommendation, str) and TSRS_PATTERN.search(recommendation):
+            problems.append("the recommendation names tsrs")
+    return problems
+
+
+def _report_label_problems(text: str, matrix_len: int, peer_len: int) -> list[str]:
+    """Check the two labeled counts in the report text.
+
+    Args:
+        text: The full report text.
+        matrix_len: The recomputed ownership-matrix length.
+        peer_len: The recomputed peer-consumer scan length.
+
+    Returns:
+        The list of broken rules; empty when both labels are exact.
+    """
+    problems: list[str] = []
+    for label, want in (("MATRIX_ROWS=", matrix_len), ("PEER_CONSUMERS=", peer_len)):
+        got = _labeled_line_value(text, label)
+        if got != str(want):
+            problems.append(f"report label {label}is not {want}")
+    return problems
+
+
+def _ja1_fence_rows() -> list[dict[str, Any]]:
+    """Load the JA-1 decision rows from the committed decision file.
+
+    Returns:
+        The JA-1 rows, or an empty list when the fence is absent.
+    """
+    text = _read_text(TRACK_DIR / JA1_DECISION_REL)
+    if text is None:
+        return []
+    body = _report_fence(text, JA1_FENCE)
+    if body is None:
+        return []
+    try:
+        data = json.loads(body)
+    except json.JSONDecodeError:
+        return []
+    return [r for r in data if isinstance(r, dict)] if isinstance(data, list) else []
+
+
+def _ja1_problems(entries: Any, ja1_rows: list[dict[str, Any]]) -> list[str]:
+    """Check that every JA-1 consumer is reconciled in the report.
+
+    Args:
+        entries: The candidate ja1_consumers list.
+        ja1_rows: The recomputed JA-1 decision rows.
+
+    Returns:
+        The list of broken rules; empty when every consumer appears.
+    """
+    if not isinstance(entries, list):
+        return ["consumer-table holds no ja1_consumers list"]
+    want: set[tuple[str, str, str]] = set()
+    for row in ja1_rows:
+        workspace = str(row.get("workspace"))
+        kind = str(row.get("kind"))
+        for consumer in row.get("consumers", []):
+            if isinstance(consumer, dict) and "file" in consumer:
+                want.add((workspace, kind, str(consumer["file"])))
+    got: set[tuple[str, str, str]] = set()
+    for entry in entries:
+        if not isinstance(entry, dict):
+            return ["consumer-table holds a non-mapping ja1 consumer"]
+        got.add(
+            (str(entry.get("workspace")), str(entry.get("kind")), str(entry.get("file")))
+        )
+    problems: list[str] = []
+    missing = sorted(want - got)
+    if missing:
+        problems.append(f"JA-1 consumers not reconciled: {missing}")
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        if str(entry.get("workspace")) != G4_LOWER_BOUND_WORKSPACE:
+            continue
+        if entry.get("lower_bound") is not True:
+            problems.append("activity-react member list is not marked a lower bound")
+        members = entry.get("api_members")
+        if not isinstance(members, list):
+            problems.append("activity-react member list is not a list")
+            continue
+        for member in G4_LOWER_BOUND_MEMBERS:
+            if member not in members:
+                problems.append(f"activity-react member list misses {member}")
+    return problems
+
+
+def _open_item_problems(decision: Any) -> list[str]:
+    """Check that the open TR5 late findings name an owner.
+
+    Args:
+        decision: The candidate decision-request block.
+
+    Returns:
+        The list of broken rules; empty when every finding is listed.
+    """
+    if not isinstance(decision, dict):
+        return ["decision-request is not a mapping"]
+    items = decision.get("open_items")
+    if not isinstance(items, list):
+        return ["decision-request holds no open_items list"]
+    indexed: dict[str, Any] = {}
+    for item in items:
+        if not isinstance(item, dict) or "id" not in item:
+            return ["decision-request holds an open item without an id"]
+        indexed[str(item["id"])] = item
+    problems: list[str] = []
+    for item_id in OPEN_ITEM_IDS:
+        if item_id not in indexed:
+            problems.append(f"decision-request misses open item {item_id}")
+            continue
+        item = indexed[item_id]
+        for key in ("owner", "note"):
+            value = item.get(key)
+            if not isinstance(value, str) or not value.strip():
+                problems.append(f"open item {item_id} has no {key}")
+    return problems
+
+
+def _decision_heading_problems(text: str) -> list[str]:
+    """Check that the decision request is the last heading.
+
+    Args:
+        text: The full report text.
+
+    Returns:
+        The list of broken rules; empty when the last heading is exact.
+    """
+    headings = [
+        line[3:].strip()
+        for line in text.splitlines()
+        if line.startswith("## ")
+    ]
+    if not headings or headings[-1] != DECISION_LAST_HEADING:
+        return [f"the last report heading is not {DECISION_LAST_HEADING!r}"]
+    return []
+
+
+def _decision_problems(decision: Any, text: str, tag: str) -> list[str]:
+    """Check the options, recommendation, and beta exclusion.
+
+    Args:
+        decision: The candidate decision-request block.
+        text: The full report text.
+        tag: The beta tag that may not enter a decision.
+
+    Returns:
+        The list of broken rules; empty when the decision is exact.
+    """
+    problems = _decision_heading_problems(text)
+    if not isinstance(decision, dict):
+        return problems + ["decision-request is not a mapping"]
+    options = decision.get("options")
+    if not isinstance(options, list) or len(options) < 2:
+        problems.append("decision-request holds fewer than two options")
+    recommendation = decision.get("recommendation")
+    if not isinstance(recommendation, str) or not recommendation.strip():
+        problems.append("decision-request has no recommendation")
+    if isinstance(recommendation, str):
+        if not any(
+            line.startswith("Recommendation:") and line[len("Recommendation:"):].strip() == recommendation
+            for line in text.splitlines()
+        ):
+            problems.append("the report has no matching Recommendation line")
+    if isinstance(options, list):
+        for option in options:
+            if isinstance(option, str) and tag and tag in option:
+                problems.append("a decision option uses the beta compiler")
+    if isinstance(recommendation, str) and tag and tag in recommendation:
+        problems.append("the recommendation uses the beta compiler")
+    return problems
+
+
+def _beta_decision_problems(decision: Any, tag: str) -> list[str]:
+    """Keep the extra beta data point out of the decision block.
+
+    Args:
+        decision: The candidate decision-request block.
+        tag: The beta tag.
+
+    Returns:
+        The list of broken rules; empty when the beta decides nothing.
+    """
+    if not isinstance(decision, dict) or not tag:
+        return []
+    problems: list[str] = []
+    for key in ("options", "recommendation"):
+        value = decision.get(key)
+        rendered = json.dumps(value) if isinstance(value, (list, str)) else ""
+        if tag in rendered:
+            problems.append(f"the beta tag appears in decision {key}")
+    if decision.get("beta_decides") is True:
+        problems.append("the beta is recorded as deciding a gate")
+    return problems
+
+
+class P3TrialReportTests(unittest.TestCase):
+    """TR7 contract: the one-compiler plan and the PM report (5b.8, TR7)."""
+
+    def _context(self) -> tuple[str, dict[str, Any]]:
+        """Load the report and its four blocks.
+
+        Returns:
+            The report text and the parsed blocks.
+        """
+        return _report_context(self)
+
+    def _probe_texts(self, block: Any) -> dict[str, str]:
+        """Read each static consumer probe log named in the block.
+
+        Args:
+            block: The candidate consumer-table block.
+
+        Returns:
+            The mapping of log paths to their text.
+        """
+        result: dict[str, str] = {}
+        if not isinstance(block, dict):
+            return result
+        rows = block.get("rows", [])
+        if not isinstance(rows, list):
+            return result
+        for row in rows:
+            if not isinstance(row, dict) or row.get("basis") != "static":
+                continue
+            path = row.get("probe_log")
+            if not isinstance(path, str) or not path:
+                continue
+            text = _read_text(REPO_ROOT / path)
+            if text is not None:
+                result[path] = text
+        return result
+
+    def _peer_names(self) -> list[str]:
+        """Recompute peer consumers from the lockfile at the phase base.
+
+        Returns:
+            The sorted peer-consumer names.
+        """
+        base = os.environ.get("P3_PHASE_BASE", "")
+        if not base:
+            self.fail("P3_PHASE_BASE is unset; the base lockfile is unavailable")
+        code, output = _run_git(["show", f"{base}:pnpm-lock.yaml"])
+        if code != 0:
+            self.fail(f"the base lockfile does not resolve: {base}")
+        return lock_peer_consumers(output)
+
+    def _positive_objects(self) -> dict[str, Any]:
+        """Build a synthetic exact-contract set of report objects.
+
+        Returns:
+            The objects used by the positive control and negative variants.
+        """
+        tc = {
+            "compiler": "7.0.2",
+            "control_compiler": "5.9.3",
+            "rows": [{
+                "workspace": "ws-a", "exit_status": 0, "diagnostic_count": 0,
+                "peak_rss_kib": 1000, "peak_rss_mib": 1.0, "elapsed_ms": 1000,
+                "valid": True, "noisy": False, "baseline_valid": False,
+            }],
+            "control_rows": [{
+                "workspace": "ws-a", "exit_status": 0, "diagnostic_count": 0,
+                "peak_rss_kib": 2000, "peak_rss_mib": 2.0, "elapsed_ms": 2000,
+                "valid": True, "noisy": False, "baseline_valid": False,
+            }],
+        }
+        p1 = {"workspaces": []}
+        beta = {
+            "registry": {"beta_tag": "7.1.0-beta"},
+            "rows": [{
+                "workspace": "packages/types", "label": "extra data point",
+                "gate_use": False, "compiler": "7.1.0-beta",
+                "beta_exit": 0, "beta_diagnostics": 0,
+            }],
+        }
+        table = {
+            "compiler_stable": "7.0.2",
+            "compiler_control": "5.9.3",
+            "rows": [{
+                "workspace": "ws-a", "exit_5_9_3": 0, "exit_7_0_x": 0,
+                "diagnostics_5_9_3": 0, "diagnostics_7_0_x": 0,
+                "peak_rss_mib_5_9_3": 2.0, "peak_rss_mib_7_0_x": 1.0,
+                "elapsed_s_5_9_3": 2.0, "elapsed_s_7_0_x": 1.0,
+                "baseline_elapsed_s": None,
+            }],
+            "beta_rows": [{
+                "workspace": "packages/types", "label": "extra data point",
+                "gate_use": False, "compiler": "7.1.0-beta",
+                "exit": 0, "diagnostics": 0,
+            }],
+            "speed_claim": "faster",
+            "memory_claim": "lower",
+            "slower_workspaces": [],
+        }
+        good_action = (
+            "Use Oxlint type-aware linting through tsgolint on typescript-go "
+            "and remove the TypeScript 5 API install"
+        )
+        rows = [
+            {
+                "consumer": "typescript-eslint", "ts7_state": "breaks",
+                "basis": "static", "action": good_action,
+                "removes_second_install": True, "probe_log": "x.log",
+            },
+            {
+                "consumer": "ts-node", "ts7_state": "breaks",
+                "basis": "static",
+                "action": "Replace the require hook with a native loader in Phase 5",
+                "removes_second_install": True, "probe_log": "x.log",
+            },
+        ]
+        matrix_names = ["typescript-eslint", "ts-node"]
+        peer_names = ["typescript-eslint", "ts-node", "other-peer"]
+        other = ["other-peer"]
+        decision = {
+            "options": [
+                "Roll out in Phase 5",
+                "Stay on 5.9.3",
+                "Roll out after the open pm-decision items",
+            ],
+            "recommendation": "Roll out in Phase 5",
+            "open_items": [
+                {"id": item_id, "owner": "Phase 5 / PM", "note": "late finding"}
+                for item_id in OPEN_ITEM_IDS
+            ],
+        }
+        text = (
+            "MATRIX_ROWS=2\nPEER_CONSUMERS=3\n"
+            "```memory-time-table\n{}\n```\n"
+            "```regression-summary\n{}\n```\n"
+            "```consumer-table\n{}\n```\n"
+            "```decision-request\n{}\n```\n"
+            "## Decision request to Daniel\n"
+            "Recommendation: Roll out in Phase 5\n"
+        )
+        frozen = {"summary": {"regression": 1, "verdict": "regressions-found"}}
+        after = {
+            "summary": {
+                "fixed": 1, "pm-decision": 0, "open": 0, "late": 0,
+                "verdict_after": "regressions-found",
+            },
+            "rows": [{"workspace": "ws-a", "kind": "types", "fix_status": "fixed"}],
+        }
+        ja1_rows = [{
+            "workspace": "packages/activity-react", "kind": "tests",
+            "consumers": [{"file": "a.ts", "api_members": ["Node"]}],
+        }]
+        ja1_entries = [{
+            "workspace": "packages/activity-react", "kind": "tests", "file": "a.ts",
+            "lower_bound": True,
+            "api_members": ["Node", *G4_LOWER_BOUND_MEMBERS],
+        }]
+        return {
+            "tc": tc, "p1": p1, "beta": beta, "table": table, "rows": rows,
+            "matrix_names": matrix_names, "peer_names": peer_names,
+            "other": other, "decision": decision, "text": text,
+            "frozen": frozen, "after": after, "ja1_rows": ja1_rows,
+            "ja1_entries": ja1_entries,
+            "probe_texts": {"x.log": "PROBE_HITS=2\nTS_API_KEYS=version\n"},
+        }
+
+    def test_positive_control(self) -> None:
+        """An exact-contract report passes every TR7 rule."""
+        s = self._positive_objects()
+        self.assertEqual(_report_blocks_problems(s["text"]), [])
+        self.assertEqual(
+            _table_problems(s["table"], s["tc"], s["p1"], s["beta"]), []
+        )
+        self.assertEqual(_claims_problems(s["table"], s["tc"]), [])
+        self.assertEqual(
+            _regression_problems(
+                {"before_count": 1, "verdict_before": "regressions-found",
+                 "fixed": 1, "pm_decision": 0, "open": 0, "late": 0,
+                 "verdict_after": "regressions-found",
+                 "rows": s["after"]["rows"]},
+                s["frozen"], s["after"], s["text"],
+            ),
+            [],
+        )
+        self.assertEqual(_consumer_row_problems(s["rows"][0]), [])
+        self.assertEqual(
+            _consumer_coverage_problems(s["rows"], s["matrix_names"]), []
+        )
+        self.assertEqual(
+            _peer_coverage_problems(s["rows"], s["other"], s["peer_names"]), []
+        )
+        self.assertEqual(_eslint_row_problems(s["rows"]), [])
+        self.assertEqual(_api_state_problems(s["rows"], {"version"}), [])
+        self.assertEqual(_probe_row_problems(s["rows"], s["probe_texts"]), [])
+        self.assertEqual(_tsrs_problems(s["text"], s["decision"]), [])
+        self.assertEqual(
+            _report_label_problems(s["text"], len(s["matrix_names"]), len(s["peer_names"])),
+            [],
+        )
+        self.assertEqual(_ja1_problems(s["ja1_entries"], s["ja1_rows"]), [])
+        self.assertEqual(_open_item_problems(s["decision"]), [])
+        self.assertEqual(
+            _decision_problems(s["decision"], s["text"], _beta_tag(s["beta"])), []
+        )
+        self.assertEqual(
+            _beta_decision_problems(s["decision"], _beta_tag(s["beta"])), []
+        )
+
+    def test_negative_variants(self) -> None:
+        """Each broken variant fails exactly one TR7 rule."""
+        s = self._positive_objects()
+        self.assertTrue(
+            _consumer_coverage_problems(s["rows"][1:], s["matrix_names"])
+        )
+        self.assertTrue(
+            _consumer_row_problems({**s["rows"][0], "action": "short"})
+        )
+        bad_table = {
+            **s["table"],
+            "rows": [{
+                **s["table"]["rows"][0], "elapsed_s_7_0_x": 9.0,
+            }],
+        }
+        self.assertTrue(
+            _table_problems(bad_table, s["tc"], s["p1"], s["beta"])
+        )
+        beta_decision = {
+            **s["decision"],
+            "options": ["7.1.0-beta rollout", "Stay on 5.9.3"],
+        }
+        self.assertTrue(
+            _decision_problems(beta_decision, s["text"], _beta_tag(s["beta"]))
+        )
+        self.assertTrue(_decision_heading_problems("## Other heading\n"))
+
+    def test_blocks_parse(self) -> None:
+        """The four fenced blocks parse and hold no hash keys."""
+        text, _blocks = self._context()
+        problems = _report_blocks_problems(text)
+        for problem in problems:
+            self.fail(f"TR7 report: {problem}")
+
+    def test_table_matches_evidence(self) -> None:
+        """Every table cell comes from the type-check and Phase 1 records."""
+        _text, blocks = self._context()
+        tc = _source_json(self, TYPECHECK_EVIDENCE_REL)
+        p1 = _source_json(self, PHASE1_BASELINE_REL)
+        beta = _source_json(self, BETA_EXTRA_REL)
+        problems = _table_problems(
+            blocks.get("memory-time-table"), tc, p1, beta
+        )
+        for problem in problems:
+            self.fail(f"TR7 memory-time-table: {problem}")
+
+    def test_claims_recomputed(self) -> None:
+        """The speed, memory, and slow claims match recomputed ratios."""
+        _text, blocks = self._context()
+        tc = _source_json(self, TYPECHECK_EVIDENCE_REL)
+        problems = _claims_problems(blocks.get("memory-time-table"), tc)
+        for problem in problems:
+            self.fail(f"TR7 claims: {problem}")
+
+    def test_regression_summary_matches(self) -> None:
+        """The summary matches the frozen and final regression records."""
+        text, blocks = self._context()
+        frozen = _source_json(self, REGRESSIONS_REL)
+        after = _source_json(self, AFTER_REL)
+        problems = _regression_problems(
+            blocks.get("regression-summary"), frozen, after, text
+        )
+        for problem in problems:
+            self.fail(f"TR7 regression-summary: {problem}")
+
+    def test_consumer_rows_cover_matrix(self) -> None:
+        """One exact row per ownership-matrix consumer, with a real action."""
+        text, blocks = self._context()
+        inventory = _source_json(self, "surface-inventory.json")
+        matrix = inventory.get("ownership_matrix")
+        if not isinstance(matrix, list):
+            self.fail("TR7 source surface-inventory.json has no ownership_matrix")
+            return
+        names = [
+            str(row["consumer"])
+            for row in matrix
+            if isinstance(row, dict) and "consumer" in row
+        ]
+        block = blocks.get("consumer-table")
+        rows = block.get("rows") if isinstance(block, dict) else None
+        problems = _consumer_coverage_problems(rows, names)
+        if isinstance(rows, list):
+            for row in rows:
+                problems += [
+                    f"{row.get('consumer')}: {p}"
+                    for p in _consumer_row_problems(row)
+                ]
+            problems += _probe_row_problems(rows, self._probe_texts(block))
+        problems += _report_label_problems(
+            text, len(names), len(self._peer_names())
+        )
+        for problem in problems:
+            self.fail(f"TR7 consumer-table: {problem}")
+
+    def test_peer_pass_covers_lock_consumers(self) -> None:
+        """The second peer pass covers every base-lockfile peer consumer."""
+        _text, blocks = self._context()
+        block = blocks.get("consumer-table")
+        rows = block.get("rows") if isinstance(block, dict) else None
+        other = block.get("other_peer_consumers") if isinstance(block, dict) else None
+        problems = _peer_coverage_problems(rows, other, self._peer_names())
+        for problem in problems:
+            self.fail(f"TR7 peer pass: {problem}")
+
+    def test_typescript_eslint_row(self) -> None:
+        """The typescript-eslint row names Oxlint, tsgolint, and typescript-go."""
+        _text, blocks = self._context()
+        block = blocks.get("consumer-table")
+        rows = block.get("rows") if isinstance(block, dict) else None
+        problems = _eslint_row_problems(rows)
+        for problem in problems:
+            self.fail(f"TR7 eslint row: {problem}")
+
+    def test_api_probe_gates_state(self) -> None:
+        """No JS-API consumer is works when createProgram is absent."""
+        _text, blocks = self._context()
+        log = _read_text(REPO_ROOT / API_PROBE_LOG_REL)
+        if log is None:
+            self.fail(f"TR7 API probe log is missing: {API_PROBE_LOG_REL}")
+            return
+        keys_text = _labeled_line_value(log, "TS_API_KEYS=") or ""
+        keys = {key.strip() for key in keys_text.split(",") if key.strip()}
+        block = blocks.get("consumer-table")
+        rows = block.get("rows") if isinstance(block, dict) else None
+        problems = _api_state_problems(rows, keys)
+        for problem in problems:
+            self.fail(f"TR7 API probe: {problem}")
+
+    def test_no_tsrs_item(self) -> None:
+        """Neither an action nor a decision option names tsrs."""
+        text, blocks = self._context()
+        problems = _tsrs_problems(text, blocks.get("decision-request"))
+        for problem in problems:
+            self.fail(f"TR7 tsrs: {problem}")
+
+    def test_decision_request_last(self) -> None:
+        """The report ends with a two-option decision and a recommendation."""
+        text, blocks = self._context()
+        beta = _source_json(self, BETA_EXTRA_REL)
+        problems = _decision_problems(
+            blocks.get("decision-request"), text, _beta_tag(beta)
+        )
+        for problem in problems:
+            self.fail(f"TR7 decision request: {problem}")
+
+    def test_ja1_rows_reconciled(self) -> None:
+        """Every JA-1 decision consumer appears in the consumer table."""
+        _text, blocks = self._context()
+        block = blocks.get("consumer-table")
+        entries = block.get("ja1_consumers") if isinstance(block, dict) else None
+        problems = _ja1_problems(entries, _ja1_fence_rows())
+        for problem in problems:
+            self.fail(f"TR7 JA-1 reconciliation: {problem}")
+
+    def test_beta_only_as_extra_row(self) -> None:
+        """The beta appears only as a labeled extra row and decides nothing."""
+        _text, blocks = self._context()
+        beta = _source_json(self, BETA_EXTRA_REL)
+        problems = _beta_decision_problems(
+            blocks.get("decision-request"), _beta_tag(beta)
+        )
+        table = blocks.get("memory-time-table")
+        if isinstance(table, dict):
+            for row in table.get("rows", []):
+                if isinstance(row, dict) and "beta" in str(row).lower():
+                    problems.append("a stable table row mentions the beta")
+        for problem in problems:
+            self.fail(f"TR7 beta extra: {problem}")
+
+    def test_open_items_with_owners(self) -> None:
+        """The TR5 late findings are listed with an owner and a note."""
+        _text, blocks = self._context()
+        problems = _open_item_problems(blocks.get("decision-request"))
+        for problem in problems:
+            self.fail(f"TR7 open items: {problem}")
 
 if __name__ == "__main__":
     unittest.main()

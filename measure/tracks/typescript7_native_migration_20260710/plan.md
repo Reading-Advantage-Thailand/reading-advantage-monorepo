@@ -322,6 +322,73 @@ PM 2026-11-23: parked until after the 30 Nov launch.
   - Done when: every consumer in `surface-inventory.json` `ownership_matrix` has a row with
     state and action; the table has a 5.9.3 column and a 7.0.x column for memory and time;
     the report ends with a decision request to Daniel.
+
+#### TR7 Red evidence (Mid Red, 2026-11-30)
+
+- Role: Measure Mid Red. Model: hy4-flash-free. Task TR7 only (the one-compiler plan and the
+  report to the PM). Session name: `Red · P3 TR7 · typescript7_native_migration`. No new
+  session was started; this role ran in the supplied `ts7/phase3` worktree.
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (resolves; used for
+  phase scope only, never recomputed). Separate `role_base_sha`: `f8b39166d5de301c3d7a46beff24c632ad5c4de8`
+  (resolves; the pre-role HEAD, used only to prove this role's new Red work). Both values
+  resolve by `git rev-parse` before any edit. HEAD equals the role base and the tree is clean.
+- New code in `measure/tests/test_typescript7_native_migration_phase3_trial.py`: one new
+  import (`statistics`), the TR7 constants and pure helpers, and the class `P3TrialReportTests`
+  with 15 tests. No earlier assertion changed; the test diff is additive.
+- Contract (test-strategy.md 5b.8 TR7 plus the TR5 lessons): one shared pure rule per check;
+  `test_positive_control` and `test_negative_variants` pass at base as guards. The negative
+  variants cover exactly five categories: missing consumer, consumer without action, numbers
+  that differ from the source records, beta used in a decision, and missing decision request.
+  Every parsed value comes from a source record (`typecheck-ts7.json`, `phase1-workspace-baseline.json`,
+  `tests-ts7.json`, `regressions.json`, `regressions-after.json`, `fixes.json`,
+  `beta-extra.json`, `surface-inventory.json`, the JA-1 fence, and the base lockfile); no
+  count is written into the tests. Labeled integers only (`MATRIX_ROWS=`, `PEER_CONSUMERS=`,
+  `PROBE_HITS=`, `TS_API_KEYS=`).
+- Report contract (Green): `evidence/phase3/ts7-trial-report.md`, Markdown with the four
+  fenced JSON blocks `memory-time-table`, `regression-summary`, `consumer-table`, and
+  `decision-request`; last `##` heading is `Decision request to Daniel`. The consumer table
+  has one exact row per `ownership_matrix` consumer (state, basis, action of at least 20
+  characters, `removes_second_install`, static probe log), a second peer pass over
+  `lock_peer_consumers` at the phase base, the Oxlint/tsgolint on typescript-go action for
+  `typescript-eslint`, and a `ja1_consumers` reconciliation of every JA-1 row. The
+  `packages/activity-react` entries mark the member list a lower bound and add
+  `getLineAndCharacterOfPosition` and `getStart` (TR5-G4-RA3-F1). The memory/time table has
+  a recomputed 5.9.3 column, a 7.0.x column, a Phase 1 baseline column, and the three beta
+  workspaces only as labeled extra rows with `gate_use` false; tsrs is excluded. The
+  regression summary carries the frozen count plus the `regressions-after.json`
+  dispositions (fixed, pm-decision, open). The decision request lists the six TR5 late
+  findings with owners, two or more options, and a `Recommendation:` line.
+- RED_TEST_COMMAND (expanded, as run): `PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 437840ccef267bae442fcdf2b47c0d92382db939 b8e7af09e9fa69702a4da92f49abc4bfa20cfc2e 1f4434dacf7b9f6f82cb53414fe3f4b78eef4268 481d9050e3d2d7bfd1fbc83bbcf975e076d82a2f 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 2cee602d16dab7db99b0da452fadc8848eb0023a 1e27e6b0b1589f4abe30b343b9b79bbd4e089694 e553b475eaf6ec893a0f7a5b36ff0177d2a9797b 1e37a176580da15c2722460eeb70c15c94b54a0e be578b6d0b9c18307da789c780373c20345b84e5 6a8a3f1dd921f51103e6157e8ec064acba3c620a 16838e98f14c73c73ea9ac422e8537457f64c68a cb5ce93bb152067882d190f7ba19cd0296b53749 eea94173903d0808b15d1ab9fa2d91d703eab290 65b3fe360029184fffce709d39ac7d582ad9a5cb 727cacca44f62eaf714f8f0469feaed97930a059 b2526500eddbf49e1a7489c0c03fd3737732c908 a17031aa8cafa5a1a10beb899c86f321443cc38a f8b39166d5de301c3d7a46beff24c632ad5c4de8" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialReportTests`.
+- Every SHA in `P3_GREEN_COMMITS` resolves by `git rev-parse`: the TR1 to TR4 Green commits,
+  the G1 to G4 Green commits, the two GF commits `727cacca4` and `b2526500e`, and the two TR6
+  commits `a17031aa8` and `f8b39166d`. Helper and Scope exit 0 with this list.
+- Red result: exit 1, `Ran 60 tests`, `FAILED (failures=13)`, no `errors=` part. All 13 failures
+  cite one reason: `TR7 report is missing: evidence/phase3/ts7-trial-report.md`. No test fails
+  on an import or syntax error. Full log:
+  `measure/runs/typescript7_native_migration_20260710/mid-red-f8b3916.log`.
+- Failing tests (13, all in `P3TrialReportTests`): `test_blocks_parse`,
+  `test_table_matches_evidence`, `test_claims_recomputed`, `test_regression_summary_matches`,
+  `test_consumer_rows_cover_matrix`, `test_peer_pass_covers_lock_consumers`,
+  `test_typescript_eslint_row`, `test_api_probe_gates_state`, `test_no_tsrs_item`,
+  `test_decision_request_last`, `test_ja1_rows_reconciled`, `test_beta_only_as_extra_row`,
+  `test_open_items_with_owners`.
+- Tests that pass at base (guards): `test_positive_control`, `test_negative_variants`, all
+  `P3TrialHelperTests` cases (45 tests with Scope), and all `P3TrialScopeTests` cases.
+- Earlier classes (`P3TrialWorktreeTests`, `Typecheck`, `TestRunParser`, `TestRun`, `Regression`,
+  `FixG1`, `FixG2`, `FixG3`, `FixG4`, `Beta`) stay exit 0 with `P3_TR5_BASE` set; the vinext
+  module stays exit 0 (`skipped=21`). The `P3TrialFixFinalTests` class keeps its 10 documented
+  TR5-GF-1..5 record-shape failures. Whole module with `P3_TR5_BASE`: `Ran 258 tests`,
+  `FAILED (failures=23, skipped=21)` — 10 FixFinal plus 13 new TR7.
+- No install, build, type check, or heavy job ran. `compiler-baseline.json` and its hash
+  coverage are unchanged. No production source, manifest, lockfile, trial file, or patch
+  changed. No push and no deploy ran.
+- TR7 stays `[~]`. Green owns the report, the API and consumer probe logs, and review.
+- Phase 4 amendment (orchestrator default, 2026-11-29, from Daniel's decision "no Cloudflare
+  migration for now" relayed by the PM): the two Cloudflare trial task lines now end with
+  `— not started: Daniel decision 2026-11-29, no Cloudflare migration for now (PM relay);
+  revisit only on a new decision`; both markers stay `[ ]` and no other Phase 4 line changed.
+- Handoff (defaults taken; orchestrator can reverse): Green implements exactly the
+  `P3TrialReportTests` contract above; no user question needed.
 - [ ] Task: Remove the trial worktree and branch.
   - What: after the report, run `git worktree remove <path>`, `git worktree prune`, and
     `git branch -d <branch>`. Delete trial build output.
@@ -786,8 +853,8 @@ PM 2026-11-23: parked until after the 30 Nov launch.
     Cloudflare track as the owner of the move; `git diff --stat` shows no file outside this
     track changed in the phase.
 - [ ] Task: Cloudflare trials use the free tier. Any paid plan or a new account cost goes to Daniel as a spend Task with the price before the spend.
-- [ ] Task: Cloudflare trial on Reading Advantage: build, adapter, a preview URL, smoke test; no production traffic, the team deploys
-- [ ] Task: Cloudflare trial on Storytime (same steps, after Reading Advantage runs clean)
+- [ ] Task: Cloudflare trial on Reading Advantage: build, adapter, a preview URL, smoke test; no production traffic, the team deploys — not started: Daniel decision 2026-11-29, no Cloudflare migration for now (PM relay); revisit only on a new decision
+- [ ] Task: Cloudflare trial on Storytime (same steps, after Reading Advantage runs clean) — not started: Daniel decision 2026-11-29, no Cloudflare migration for now (PM relay); revisit only on a new decision
 - [ ] Task: Measure - User Manual Verification 'Phase 4: Cloudflare preparation, not the move (PM step 2)' (Protocol in workflow.md).
 
 ## Phase 5: Rollout to one compiler (after Daniel decides on the PM step 1 report)
