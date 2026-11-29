@@ -1,0 +1,273 @@
+{
+  "apiVersion": "serving.knative.dev/v1",
+  "kind": "Service",
+  "metadata": {
+    "annotations": {
+      "run.googleapis.com/client-name": "gcloud",
+      "run.googleapis.com/client-version": "592.0.0",
+      "run.googleapis.com/ingress": "all",
+      "run.googleapis.com/ingress-status": "all",
+      "run.googleapis.com/maxScale": "100",
+      "run.googleapis.com/operation-id": "7dc240b2-a7ec-4383-9842-24796a9b0a4d",
+      "run.googleapis.com/urls": "[\"https://accounts-1090865515742.asia-southeast1.run.app\",\"https://accounts-hxamzdhgwa-as.a.run.app\"]",
+      "serving.knative.dev/creator": "1090865515742@cloudbuild.gserviceaccount.com",
+      "serving.knative.dev/lastModifier": "1090865515742@cloudbuild.gserviceaccount.com"
+    },
+    "creationTimestamp": "2026-07-18T11:24:05.554507Z",
+    "generation": 24,
+    "labels": {
+      "cloud.googleapis.com/location": "asia-southeast1",
+      "run.googleapis.com/satisfiesPzs": "true"
+    },
+    "name": "accounts",
+    "namespace": "1090865515742",
+    "resourceVersion": "AAZhN0D5/hM",
+    "selfLink": "/apis/serving.knative.dev/v1/namespaces/1090865515742/services/accounts",
+    "uid": "eb184252-1844-4dd0-bf3e-13262bb53b8f"
+  },
+  "spec": {
+    "template": {
+      "metadata": {
+        "annotations": {
+          "autoscaling.knative.dev/maxScale": "20",
+          "autoscaling.knative.dev/minScale": "1",
+          "run.googleapis.com/client-name": "gcloud",
+          "run.googleapis.com/client-version": "592.0.0",
+          "run.googleapis.com/cloudsql-instances": "reading-advantage:asia-southeast1:cloud-sql",
+          "run.googleapis.com/startup-cpu-boost": "true"
+        },
+        "labels": {
+          "run.googleapis.com/startupProbeType": "Default"
+        },
+        "name": "accounts-00021-qox"
+      },
+      "spec": {
+        "containerConcurrency": 40,
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "NODE_ENV",
+                "value": "production"
+              },
+              {
+                "name": "COMPANY_AUTH_ISSUER_URL",
+                "value": "https://accounts.reading-advantage.com"
+              },
+              {
+                "name": "COMPANY_AUTH_OIDC_SIGNING_KEY_ID",
+                "value": "accounts-production-1"
+              },
+              {
+                "name": "COMPANY_AUTH_AUTHORIZATION_CODE_TTL_SECONDS",
+                "value": "300"
+              },
+              {
+                "name": "COMPANY_AUTH_SSO_IDLE_TTL_SECONDS",
+                "value": "28800"
+              },
+              {
+                "name": "COMPANY_AUTH_SSO_ABSOLUTE_TTL_SECONDS",
+                "value": "604800"
+              },
+              {
+                "name": "COMPANY_AUTH_APP_SESSION_TTL_SECONDS",
+                "value": "3600"
+              },
+              {
+                "name": "COMPANY_AUTH_CLOCK_SKEW_SECONDS",
+                "value": "30"
+              },
+              {
+                "name": "COMPANY_AUTH_COOKIE_NAME",
+                "value": "__Host-ra_company_sso"
+              },
+              {
+                "name": "COMPANY_AUTH_COOKIE_SECURE",
+                "value": "true"
+              },
+              {
+                "name": "COMPANY_AUTH_COOKIE_SAME_SITE",
+                "value": "lax"
+              },
+              {
+                "name": "COMPANY_AUTH_COOKIE_PATH",
+                "value": "/"
+              },
+              {
+                "name": "DEPLOY_REMARK",
+                "value": "database-url-grant-20260924"
+              },
+              {
+                "name": "COMPANY_AUTH_DATABASE_URL",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "COMPANY_AUTH_DATABASE_URL"
+                  }
+                }
+              },
+              {
+                "name": "COMPANY_AUTH_OIDC_SIGNING_PRIVATE_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "COMPANY_AUTH_OIDC_SIGNING_PRIVATE_KEY"
+                  }
+                }
+              },
+              {
+                "name": "COMPANY_AUTH_IDENTIFIER_HASH_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "COMPANY_AUTH_IDENTIFIER_HASH_KEY"
+                  }
+                }
+              },
+              {
+                "name": "DATABASE_URL",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ra-web-database-url"
+                  }
+                }
+              }
+            ],
+            "image": "asia-southeast1-docker.pkg.dev/reading-advantage/accounts/accounts:be3ca676-7ae8-4b5c-a35b-dc0d55e625a2",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "name": "http1"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "cpu": "1000m",
+                "memory": "512Mi"
+              }
+            },
+            "startupProbe": {
+              "failureThreshold": 1,
+              "periodSeconds": 240,
+              "tcpSocket": {
+                "port": 8080
+              },
+              "timeoutSeconds": 240
+            }
+          }
+        ],
+        "serviceAccountName": "accounts-cloud-run@reading-advantage.iam.gserviceaccount.com",
+        "timeoutSeconds": 300
+      }
+    },
+    "traffic": [
+      {
+        "percent": 100,
+        "revisionName": "accounts-00021-qox"
+      },
+      {
+        "revisionName": "accounts-00012-fax",
+        "tag": "ac-c48a9400"
+      },
+      {
+        "revisionName": "accounts-00013-qah",
+        "tag": "ac-93f72f4c"
+      },
+      {
+        "revisionName": "accounts-00014-ziy",
+        "tag": "ac-c103de3f"
+      },
+      {
+        "revisionName": "accounts-00015-qiz",
+        "tag": "ac-9617a284"
+      },
+      {
+        "revisionName": "accounts-00016-vax",
+        "tag": "ac-aba86de2"
+      },
+      {
+        "revisionName": "accounts-00017-xic",
+        "tag": "ac-9f1afd5b"
+      },
+      {
+        "revisionName": "accounts-00020-kab",
+        "tag": "ac-4aff5265"
+      },
+      {
+        "revisionName": "accounts-00021-qox",
+        "tag": "ac-be3ca676"
+      }
+    ]
+  },
+  "status": {
+    "address": {
+      "url": "https://accounts-hxamzdhgwa-as.a.run.app"
+    },
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-27T00:36:41.483512Z",
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastTransitionTime": "2026-11-27T00:27:52.522398Z",
+        "status": "True",
+        "type": "ConfigurationsReady"
+      },
+      {
+        "lastTransitionTime": "2026-11-27T00:36:41.449495Z",
+        "status": "True",
+        "type": "RoutesReady"
+      }
+    ],
+    "latestCreatedRevisionName": "accounts-00021-qox",
+    "latestReadyRevisionName": "accounts-00021-qox",
+    "observedGeneration": 24,
+    "traffic": [
+      {
+        "revisionName": "accounts-00012-fax",
+        "tag": "ac-c48a9400",
+        "url": "https://ac-c48a9400---accounts-hxamzdhgwa-as.a.run.app"
+      },
+      {
+        "revisionName": "accounts-00013-qah",
+        "tag": "ac-93f72f4c",
+        "url": "https://ac-93f72f4c---accounts-hxamzdhgwa-as.a.run.app"
+      },
+      {
+        "revisionName": "accounts-00014-ziy",
+        "tag": "ac-c103de3f",
+        "url": "https://ac-c103de3f---accounts-hxamzdhgwa-as.a.run.app"
+      },
+      {
+        "revisionName": "accounts-00015-qiz",
+        "tag": "ac-9617a284",
+        "url": "https://ac-9617a284---accounts-hxamzdhgwa-as.a.run.app"
+      },
+      {
+        "revisionName": "accounts-00016-vax",
+        "tag": "ac-aba86de2",
+        "url": "https://ac-aba86de2---accounts-hxamzdhgwa-as.a.run.app"
+      },
+      {
+        "revisionName": "accounts-00017-xic",
+        "tag": "ac-9f1afd5b",
+        "url": "https://ac-9f1afd5b---accounts-hxamzdhgwa-as.a.run.app"
+      },
+      {
+        "revisionName": "accounts-00020-kab",
+        "tag": "ac-4aff5265",
+        "url": "https://ac-4aff5265---accounts-hxamzdhgwa-as.a.run.app"
+      },
+      {
+        "percent": 100,
+        "revisionName": "accounts-00021-qox",
+        "tag": "ac-be3ca676",
+        "url": "https://ac-be3ca676---accounts-hxamzdhgwa-as.a.run.app"
+      }
+    ],
+    "url": "https://accounts-hxamzdhgwa-as.a.run.app"
+  }
+}

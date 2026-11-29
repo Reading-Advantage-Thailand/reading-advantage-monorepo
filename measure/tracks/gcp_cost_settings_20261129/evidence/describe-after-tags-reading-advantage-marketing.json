@@ -1,0 +1,220 @@
+{
+  "apiVersion": "serving.knative.dev/v1",
+  "kind": "Service",
+  "metadata": {
+    "annotations": {
+      "run.googleapis.com/client-name": "gcloud",
+      "run.googleapis.com/client-version": "592.0.0",
+      "run.googleapis.com/ingress": "all",
+      "run.googleapis.com/ingress-status": "all",
+      "run.googleapis.com/maxScale": "100",
+      "run.googleapis.com/operation-id": "ab75844e-d737-49fe-900d-51bdbaf691ff",
+      "run.googleapis.com/urls": "[\"https://marketing-1090865515742.asia-southeast1.run.app\",\"https://marketing-hxamzdhgwa-as.a.run.app\"]",
+      "serving.knative.dev/creator": "1090865515742@cloudbuild.gserviceaccount.com",
+      "serving.knative.dev/lastModifier": "bodangren@gmail.com"
+    },
+    "creationTimestamp": "2026-07-18T07:11:18.152329Z",
+    "generation": 32,
+    "labels": {
+      "cloud.googleapis.com/location": "asia-southeast1",
+      "run.googleapis.com/satisfiesPzs": "true"
+    },
+    "name": "marketing",
+    "namespace": "1090865515742",
+    "resourceVersion": "AAZhahhlF/Y",
+    "selfLink": "/apis/serving.knative.dev/v1/namespaces/1090865515742/services/marketing",
+    "uid": "c012f9d3-5d4f-4662-b846-64f2e185fa2b"
+  },
+  "spec": {
+    "template": {
+      "metadata": {
+        "annotations": {
+          "autoscaling.knative.dev/maxScale": "10",
+          "run.googleapis.com/client-name": "gcloud",
+          "run.googleapis.com/client-version": "592.0.0",
+          "run.googleapis.com/cloudsql-instances": "reading-advantage:asia-southeast1:cloud-sql",
+          "run.googleapis.com/startup-cpu-boost": "true"
+        },
+        "labels": {
+          "run.googleapis.com/startupProbeType": "Default"
+        },
+        "name": "marketing-00030-siz"
+      },
+      "spec": {
+        "containerConcurrency": 80,
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "NODE_ENV",
+                "value": "production"
+              },
+              {
+                "name": "NEXT_PUBLIC_API_URL",
+                "value": "https://marketing.reading-advantage.com"
+              },
+              {
+                "name": "MARKETING_PREVIEW_ORIGINS",
+                "value": "https://c558db86e---marketing-1090865515742.asia-southeast1.run.app"
+              },
+              {
+                "name": "AI_PROVIDER",
+                "value": "openai"
+              },
+              {
+                "name": "COMPANY_AUTH_ISSUER_URL",
+                "value": "https://accounts.reading-advantage.com"
+              },
+              {
+                "name": "COMPANY_AUTH_OIDC_CLIENT_ID",
+                "value": "marketing-web"
+              },
+              {
+                "name": "COMPANY_AUTH_OIDC_REDIRECT_URI",
+                "value": "https://marketing.reading-advantage.com/api/auth/callback"
+              },
+              {
+                "name": "COMPANY_AUTH_EXPECTED_AUDIENCE",
+                "value": "marketing"
+              },
+              {
+                "name": "COMPANY_AUTH_CLOCK_SKEW_SECONDS",
+                "value": "30"
+              },
+              {
+                "name": "DATABASE_URL",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "MARKETING_DATABASE_URL"
+                  }
+                }
+              },
+              {
+                "name": "ENCRYPTION_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "MARKETING_ENCRYPTION_KEY"
+                  }
+                }
+              },
+              {
+                "name": "OPENAI_API_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "MARKETING_OPENAI_API_KEY"
+                  }
+                }
+              },
+              {
+                "name": "GOOGLE_API_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "MARKETING_GOOGLE_API_KEY"
+                  }
+                }
+              },
+              {
+                "name": "OPENROUTER_API_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "MARKETING_OPENROUTER_API_KEY"
+                  }
+                }
+              },
+              {
+                "name": "COMPANY_AUTH_OIDC_CLIENT_SECRET",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "MARKETING_COMPANY_AUTH_OIDC_CLIENT_SECRET"
+                  }
+                }
+              }
+            ],
+            "image": "asia-southeast1-docker.pkg.dev/reading-advantage/marketing/marketing:558db86e-ee08-4b08-abde-5d296649debf",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "name": "http1"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "cpu": "1000m",
+                "memory": "512Mi"
+              }
+            },
+            "startupProbe": {
+              "failureThreshold": 1,
+              "periodSeconds": 240,
+              "tcpSocket": {
+                "port": 8080
+              },
+              "timeoutSeconds": 240
+            }
+          }
+        ],
+        "serviceAccountName": "marketing-cloud-run@reading-advantage.iam.gserviceaccount.com",
+        "timeoutSeconds": 300
+      }
+    },
+    "traffic": [
+      {
+        "percent": 100,
+        "revisionName": "marketing-00030-siz"
+      },
+      {
+        "revisionName": "marketing-00027-wit",
+        "tag": "c1bebc13a"
+      },
+      {
+        "revisionName": "marketing-00030-siz",
+        "tag": "c558db86e"
+      }
+    ]
+  },
+  "status": {
+    "address": {
+      "url": "https://marketing-hxamzdhgwa-as.a.run.app"
+    },
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-29T13:16:03.725826Z",
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastTransitionTime": "2026-11-26T23:34:55.974476Z",
+        "status": "True",
+        "type": "ConfigurationsReady"
+      },
+      {
+        "lastTransitionTime": "2026-11-29T13:16:03.683551Z",
+        "status": "True",
+        "type": "RoutesReady"
+      }
+    ],
+    "latestCreatedRevisionName": "marketing-00030-siz",
+    "latestReadyRevisionName": "marketing-00030-siz",
+    "observedGeneration": 32,
+    "traffic": [
+      {
+        "revisionName": "marketing-00027-wit",
+        "tag": "c1bebc13a",
+        "url": "https://c1bebc13a---marketing-hxamzdhgwa-as.a.run.app"
+      },
+      {
+        "percent": 100,
+        "revisionName": "marketing-00030-siz",
+        "tag": "c558db86e",
+        "url": "https://c558db86e---marketing-hxamzdhgwa-as.a.run.app"
+      }
+    ],
+    "url": "https://marketing-hxamzdhgwa-as.a.run.app"
+  }
+}

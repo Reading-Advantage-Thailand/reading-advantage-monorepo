@@ -1,0 +1,257 @@
+{
+  "timeSeries": [
+    {
+      "metric": {
+        "type": "run.googleapis.com/container/memory/utilizations"
+      },
+      "resource": {
+        "type": "cloud_run_revision",
+        "labels": {
+          "revision_name": "www-reading-advantage-00266-db2",
+          "project_id": "www-reading-advantage",
+          "service_name": "www-reading-advantage",
+          "location": "asia-southeast1",
+          "configuration_name": "www-reading-advantage"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "DOUBLE",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-29T13:23:40Z",
+            "endTime": "2026-11-29T13:23:40Z"
+          },
+          "value": {
+            "doubleValue": 0.095072231139646871
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "type": "run.googleapis.com/container/memory/utilizations"
+      },
+      "resource": {
+        "type": "cloud_run_revision",
+        "labels": {
+          "revision_name": "www-reading-advantage-00267-mxf",
+          "service_name": "www-reading-advantage",
+          "project_id": "www-reading-advantage",
+          "configuration_name": "www-reading-advantage",
+          "location": "asia-southeast1"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "DOUBLE",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-29T13:23:40Z",
+            "endTime": "2026-11-29T13:23:40Z"
+          },
+          "value": {
+            "doubleValue": 0.082
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "type": "run.googleapis.com/container/memory/utilizations"
+      },
+      "resource": {
+        "type": "cloud_run_revision",
+        "labels": {
+          "service_name": "www-reading-advantage",
+          "location": "asia-southeast1",
+          "revision_name": "www-reading-advantage-00268-rg5",
+          "project_id": "www-reading-advantage",
+          "configuration_name": "www-reading-advantage"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "DOUBLE",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-29T13:23:40Z",
+            "endTime": "2026-11-29T13:23:40Z"
+          },
+          "value": {
+            "doubleValue": 0.10340702604482133
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "type": "run.googleapis.com/container/memory/utilizations"
+      },
+      "resource": {
+        "type": "cloud_run_revision",
+        "labels": {
+          "revision_name": "www-reading-advantage-00270-kud",
+          "configuration_name": "www-reading-advantage",
+          "service_name": "www-reading-advantage",
+          "location": "asia-southeast1",
+          "project_id": "www-reading-advantage"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "DOUBLE",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-29T13:23:40Z",
+            "endTime": "2026-11-29T13:23:40Z"
+          },
+          "value": {
+            "doubleValue": 0.065
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "type": "run.googleapis.com/container/memory/utilizations"
+      },
+      "resource": {
+        "type": "cloud_run_revision",
+        "labels": {
+          "configuration_name": "www-reading-advantage",
+          "location": "asia-southeast1",
+          "project_id": "www-reading-advantage",
+          "service_name": "www-reading-advantage",
+          "revision_name": "www-reading-advantage-00271-8d9"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "DOUBLE",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-29T13:23:40Z",
+            "endTime": "2026-11-29T13:23:40Z"
+          },
+          "value": {
+            "doubleValue": 0.08469349680170575
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "type": "run.googleapis.com/container/memory/utilizations"
+      },
+      "resource": {
+        "type": "cloud_run_revision",
+        "labels": {
+          "location": "asia-southeast1",
+          "project_id": "www-reading-advantage",
+          "revision_name": "www-reading-advantage-00271-bav",
+          "configuration_name": "www-reading-advantage",
+          "service_name": "www-reading-advantage"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "DOUBLE",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-29T13:23:40Z",
+            "endTime": "2026-11-29T13:23:40Z"
+          },
+          "value": {
+            "doubleValue": 0.054936988027725266
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "type": "run.googleapis.com/container/memory/utilizations"
+      },
+      "resource": {
+        "type": "cloud_run_revision",
+        "labels": {
+          "location": "asia-southeast1",
+          "revision_name": "www-reading-advantage-00272-tf8",
+          "service_name": "www-reading-advantage",
+          "project_id": "www-reading-advantage",
+          "configuration_name": "www-reading-advantage"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "DOUBLE",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-29T13:23:40Z",
+            "endTime": "2026-11-29T13:23:40Z"
+          },
+          "value": {
+            "doubleValue": 0.090210937499999991
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "type": "run.googleapis.com/container/memory/utilizations"
+      },
+      "resource": {
+        "type": "cloud_run_revision",
+        "labels": {
+          "configuration_name": "www-reading-advantage",
+          "project_id": "www-reading-advantage",
+          "revision_name": "www-reading-advantage-00273-jqp",
+          "location": "asia-southeast1",
+          "service_name": "www-reading-advantage"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "DOUBLE",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-29T13:23:40Z",
+            "endTime": "2026-11-29T13:23:40Z"
+          },
+          "value": {
+            "doubleValue": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "type": "run.googleapis.com/container/memory/utilizations"
+      },
+      "resource": {
+        "type": "cloud_run_revision",
+        "labels": {
+          "revision_name": "www-reading-advantage-00274-pp5",
+          "project_id": "www-reading-advantage",
+          "configuration_name": "www-reading-advantage",
+          "service_name": "www-reading-advantage",
+          "location": "asia-southeast1"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "DOUBLE",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-11-29T13:23:40Z",
+            "endTime": "2026-11-29T13:23:40Z"
+          },
+          "value": {
+            "doubleValue": 0.10152852049910874
+          }
+        }
+      ]
+    }
+  ],
+  "unit": "10^2.%"
+}
