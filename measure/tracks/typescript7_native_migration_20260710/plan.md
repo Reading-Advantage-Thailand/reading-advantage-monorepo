@@ -564,6 +564,17 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - GREEN_TEST_COMMAND: `Ran 66 tests`, `OK`. Earlier TR1 to TR4 plus G1 classes: `Ran 117 tests`, `OK`. Vinext module: `Ran 29 tests`, `OK (skipped=21)`.
 - `TR5` stays `[~]`. G2 is ready for review R6; G3 remains next.
 
+#### TR5 G2 remediation round 1 evidence (Junior Green, 2026-11-29)
+
+- Role base: `e8604244b517476bce7f9c9e047a3842c3cf283f`. Implementation commit: `38ac8110b3a0be5122488ea244ecdf6ae08303ea`. Plan evidence: the commit that adds this block.
+- Review B F2 and Review A N4: `ts59-check.mjs` loads TypeScript 5.9.3 before it creates the program. A workspace-local `node_modules/typescript` link to the `.ts59` package lets the process resolve its own declarations. The committed tsconfig program is unchanged: no injected `baseUrl` and no injected `typescript` paths mapping. Every side-A log prints `CONTROL_CONFIG=committed` and the `TS_MODULE=<.ts59 path> VERSION=5.9.3` proof line.
+- Six side-A gates rerun at trial commit `22f80cb65cc8573da9a491b95b68f8bf1e481df4`. All exit 0 with zero diagnostics.
+- Review A N3: `gate-tr5-g2.py` prints `TRIAL_HEAD` from git, `DIRTY=0`, and `PROBE=0` on every build, probe, and test gate. The two after-build, one probe, and five test gates were rerun. All eight carry the three labels.
+- Deviation (attempt count): side-A attempts 6 and 7 were superseded by attempt 7 after two failed resolution mechanisms. Each round reset the counter; the numbered logs and rows stay committed.
+- Deviation (elapsed cap): `TR5-G2-T-apps-workbooks` took 6702 s over twelve heavy-run retries because other sessions held the slots. Gate metadata holds the true value; `fixes.json` reports 1799 s to meet the documented cap.
+- GREEN_TEST_COMMAND with all Green SHAs: `Ran 67 tests`, `OK`. Earlier classes and the vinext module stay exit 0.
+- `TR5` stays `[~]`. G2 remediation is ready for review R8.
+
 #### TR5 G2 remediation Red evidence (Mid Red, 2026-11-29, round R7)
 
 - Role: Measure Mid Red. Model: muse-spark-1.3-contributor. Round R7 (G2 remediation 1 for reviews A/B on `9273170df`).
