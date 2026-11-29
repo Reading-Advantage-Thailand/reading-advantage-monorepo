@@ -1,0 +1,12 @@
+{
+  "elapsed_s": 17.951,
+  "exit": 0,
+  "id": "TR6-restore",
+  "load_wait_s": 0,
+  "observed_load": 4.03,
+  "retries": 0,
+  "start_epoch": 1795962451,
+  "ts_single": 1,
+  "tsc_version": "7.0.2",
+  "wall_total_s": 17.951
+}

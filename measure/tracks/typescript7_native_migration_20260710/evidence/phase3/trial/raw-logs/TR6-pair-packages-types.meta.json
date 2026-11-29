@@ -1,0 +1,15 @@
+{
+  "diag_a": 0,
+  "diag_b": 0,
+  "elapsed_s": 0.653,
+  "exit": 0,
+  "exit_a": 0,
+  "exit_b": 0,
+  "id": "TR6-pair-packages-types",
+  "load_wait_s": 5,
+  "observed_load": 5.74,
+  "retries": 0,
+  "start_epoch": 1795961833,
+  "wall_total_s": 5.653,
+  "workspace": "packages/types"
+}
