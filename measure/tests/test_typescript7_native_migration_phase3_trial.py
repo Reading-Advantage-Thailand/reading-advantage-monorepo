@@ -16273,5 +16273,747 @@ class P3TrialReportTests(unittest.TestCase):
         for problem in problems:
             self.fail(f"TR7 open items: {problem}")
 
+
+# ---------------------------------------------------------------------------
+# TR8: remove the trial worktree and branch (test-strategy.md 5b.8, TR8).
+#
+# Green writes `evidence/phase3/trial/trial-cleanup.json` under the track
+# folder.  TR8 runs only after the TR7 report is committed.  Every step is
+# light: save `before` (`git worktree list --porcelain`, `git branch -a`,
+# the trial `git status --porcelain --ignored`, the unmerged commits of
+# `git log BASE..HEAD` in the trial, and the patch file list), check that
+# every commit above the base has a patch in
+# `evidence/phase3/trial/patches/`, run `git worktree remove`, then
+# `git worktree prune`, delete the branch with `git branch -D` after the
+# patch check, and save `after` with a repeat of the isolation snapshot.
+# Do not push.
+#
+# The record holds these top-level keys: `before`, `after`,
+# `archived_patches`, `force_used`, `force_entries`, `snapshot`, and
+# `gates`.  No key may be named `sha256`, `checksum`, `digest`, `hash`, or
+# `md5` (AGENTS.md hashing policy).  A git commit id is repository identity
+# and is allowed.
+#
+# - `before`: `worktree_list` (the porcelain text, which lists the trial
+#   path and the trial branch), `branch_list` (the `git branch -a` text),
+#   and `unmerged_commits` (the non-empty frozen list of full 40-hex SHAs
+#   above the trial base, in `git log` order).
+# - `after`: `worktree_list`, `branch_list`, and `path_exists` (false).
+#   Both texts hold neither the trial path nor the trial branch; the
+#   branch text covers remotes too, so no remote trial branch remains.
+# - `archived_patches`: one entry per unmerged commit with `commit` (the
+#   full SHA), `patch` (a `.patch` file under
+#   `evidence/phase3/trial/patches/`), and `commit_paths` (the frozen
+#   `git show --name-only` list of that commit).  The G1 patch combines
+#   two trial commits, so two entries name `G1.patch`.  Coverage is
+#   proved by content: every frozen path sits inside the `diff --git`
+#   paths of its patch, and the `install, G1, G2, G3` stack applies to
+#   the trial base in order through the reused `_gf_stack_applies`
+#   helper.  No hash of a patch is recorded.
+# - `force_used` with `force_entries`: `--force` is allowed only for
+#   generated entries (`node_modules`, `dist`, `.next`, `.vinext`,
+#   `.turbo`, `coverage`, `.ts59`, `.ts71-beta`, `*.tsbuildinfo`).
+# - `snapshot`: the frozen `main_before`, `main_after`, `role_before`,
+#   and `role_after` texts of
+#   `git diff -- pnpm-lock.yaml package.json pnpm-workspace.yaml`, plus
+#   `snapshot_log` with the labeled lines `MAIN_SNAPSHOT_EQUAL=` and
+#   `ROLE_SNAPSHOT_EQUAL=`.  Both pairs are equal at the end.
+# - `gates`: one light entry per TR8 step with `id`, `log`, and `exit`.
+#   Each `exit` is 0 and each log exists and is not empty.
+# ---------------------------------------------------------------------------
+
+CLEANUP_REL = "evidence/phase3/trial/trial-cleanup.json"
+CLEANUP_RECORD_KEYS = (
+    "before",
+    "after",
+    "archived_patches",
+    "force_used",
+    "force_entries",
+    "snapshot",
+    "gates",
+)
+CLEANUP_BEFORE_KEYS = ("worktree_list", "branch_list", "unmerged_commits")
+CLEANUP_AFTER_KEYS = ("worktree_list", "branch_list", "path_exists")
+CLEANUP_SNAPSHOT_KEYS = (
+    "main_before",
+    "main_after",
+    "role_before",
+    "role_after",
+    "snapshot_log",
+)
+CLEANUP_ENTRY_KEYS = ("commit", "patch", "commit_paths")
+CLEANUP_COMMIT_PATTERN = re.compile(r"^[0-9a-f]{40}$")
+CLEANUP_PATCH_DIR = "evidence/phase3/trial/patches/"
+CLEANUP_STACK_ORDER = ("install", "G1", "G2", "G3")
+CLEANUP_FORCE_ALLOW = (
+    "node_modules",
+    "dist",
+    ".next",
+    ".vinext",
+    ".turbo",
+    "coverage",
+    ".ts59",
+    ".ts71-beta",
+)
+
+
+def _load_cleanup(test: unittest.TestCase) -> dict[str, Any]:
+    """Load the TR8 record, or fail the calling test.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        The parsed record with every top-level key present and no
+        forbidden hash key.
+    """
+    path = TRACK_DIR / CLEANUP_REL
+    text = _read_text(path)
+    if text is None:
+        test.fail(f"TR8 cleanup record is missing: {CLEANUP_REL}")
+    try:
+        record = json.loads(text)
+    except json.JSONDecodeError as exc:
+        test.fail(f"TR8 cleanup record does not parse: {exc}")
+    if not isinstance(record, dict):
+        test.fail("TR8 cleanup record holds no object")
+    for key in CLEANUP_RECORD_KEYS:
+        if key not in record:
+            test.fail(f"TR8 cleanup record has no {key} key")
+    for key in record:
+        if key.lower() in FORBIDDEN_KEY_NAMES:
+            test.fail(f"TR8 cleanup record holds a forbidden key: {key}")
+    if not isinstance(record.get("before"), dict):
+        test.fail("TR8 cleanup record holds no before object")
+    if not isinstance(record.get("after"), dict):
+        test.fail("TR8 cleanup record holds no after object")
+    if not isinstance(record.get("archived_patches"), list):
+        test.fail("TR8 cleanup record holds no archived_patches list")
+    if not isinstance(record.get("snapshot"), dict):
+        test.fail("TR8 cleanup record holds no snapshot object")
+    if not isinstance(record.get("gates"), list):
+        test.fail("TR8 cleanup record holds no gates list")
+    return record
+
+
+def _cleanup_before_problems(before: dict[str, Any]) -> list[str]:
+    """Check the frozen before state of the trial removal.
+
+    Args:
+        before: The `before` object of the cleanup record.
+
+    Returns:
+        One message per violated before-state rule.
+    """
+    problems: list[str] = []
+    for key in CLEANUP_BEFORE_KEYS:
+        if key not in before:
+            problems.append(f"TR8 before state has no {key} key")
+    worktree_list = before.get("worktree_list")
+    if not isinstance(worktree_list, str) or not worktree_list.strip():
+        problems.append("TR8 before worktree list is missing or empty")
+    else:
+        if TRIAL_PATH not in worktree_list:
+            problems.append("TR8 before worktree list names no trial path")
+        if TRIAL_BRANCH not in worktree_list:
+            problems.append("TR8 before worktree list names no trial branch")
+    branch_list = before.get("branch_list")
+    if not isinstance(branch_list, str) or not branch_list.strip():
+        problems.append("TR8 before branch list is missing or empty")
+    elif TRIAL_BRANCH not in branch_list:
+        problems.append("TR8 before branch list names no trial branch")
+    unmerged = before.get("unmerged_commits")
+    if not isinstance(unmerged, list) or not unmerged:
+        problems.append("TR8 before state lists no unmerged commit")
+    return problems
+
+
+def _cleanup_after_problems(after: dict[str, Any]) -> list[str]:
+    """Check the frozen after state of the trial removal.
+
+    Args:
+        after: The `after` object of the cleanup record.
+
+    Returns:
+        One message per violated after-state rule.
+    """
+    problems: list[str] = []
+    for key in CLEANUP_AFTER_KEYS:
+        if key not in after:
+            problems.append(f"TR8 after state has no {key} key")
+    for key in ("worktree_list", "branch_list"):
+        text = after.get(key)
+        if not isinstance(text, str) or not text.strip():
+            problems.append(f"TR8 after {key} is missing or empty")
+            continue
+        if TRIAL_PATH in text:
+            problems.append(f"TR8 after {key} still lists the trial path")
+        if TRIAL_BRANCH in text:
+            problems.append(f"TR8 after {key} still lists the trial branch")
+    if after.get("path_exists") is not False:
+        problems.append("TR8 after state does not prove the trial path is gone")
+    return problems
+
+
+def _cleanup_mapping_problems(
+    unmerged: Any, archived: Any
+) -> list[str]:
+    """Check that every unmerged commit maps to an archived patch.
+
+    Args:
+        unmerged: The frozen `unmerged_commits` list.
+        archived: The `archived_patches` list.
+
+    Returns:
+        One message per violated coverage rule.
+    """
+    problems: list[str] = []
+    if not isinstance(unmerged, list) or not unmerged:
+        problems.append("TR8 archived patches cover no unmerged commit")
+        return problems
+    if not isinstance(archived, list) or not archived:
+        problems.append("TR8 cleanup record holds no archived patch entry")
+        return problems
+    for sha in unmerged:
+        if not isinstance(sha, str) or not CLEANUP_COMMIT_PATTERN.match(sha):
+            problems.append("TR8 unmerged commit is not a full commit id")
+    seen: dict[str, int] = {}
+    for entry in archived:
+        if not isinstance(entry, dict):
+            problems.append("TR8 archived patches hold a non-object entry")
+            continue
+        for key in CLEANUP_ENTRY_KEYS:
+            if key not in entry:
+                problems.append(f"TR8 archived entry has no {key} key")
+        for key in entry:
+            if key.lower() in FORBIDDEN_KEY_NAMES:
+                problems.append(f"TR8 archived entry holds a forbidden key: {key}")
+        commit = entry.get("commit")
+        if isinstance(commit, str):
+            seen[commit] = seen.get(commit, 0) + 1
+        patch = entry.get("patch")
+        if not isinstance(patch, str) or not patch:
+            problems.append("TR8 archived entry names no patch file")
+        elif not patch.startswith(CLEANUP_PATCH_DIR) or not patch.endswith(".patch"):
+            problems.append(f"TR8 archived patch is outside the patches folder: {patch}")
+        paths = entry.get("commit_paths")
+        if not isinstance(paths, list) or not paths:
+            problems.append("TR8 archived entry lists no commit paths")
+        elif any(not isinstance(item, str) or not item for item in paths):
+            problems.append("TR8 archived entry holds an empty commit path")
+    for sha in unmerged:
+        if isinstance(sha, str) and sha not in seen:
+            problems.append(f"TR8 unmerged commit has no archived patch: {sha[:12]}")
+    for sha, count in seen.items():
+        if count > 1:
+            problems.append(f"TR8 archived entry doubles commit: {sha[:12]}")
+        if sha not in unmerged:
+            problems.append(f"TR8 archived entry names an unknown commit: {sha[:12]}")
+    return problems
+
+
+def _cleanup_patch_files_problems(
+    test: unittest.TestCase, archived: list[Any]
+) -> list[str]:
+    """Check that each archived patch exists and covers its commit.
+
+    Args:
+        test: The calling test case, used only for failure-neutral reads.
+        archived: The `archived_patches` list.
+
+    Returns:
+        One message per violated patch-content rule.
+    """
+    del test
+    problems: list[str] = []
+    for entry in archived:
+        if not isinstance(entry, dict):
+            continue
+        patch = entry.get("patch")
+        if not isinstance(patch, str) or not patch:
+            continue
+        text = _read_text(TRACK_DIR / patch)
+        if text is None or not text.strip():
+            problems.append(f"TR8 archived patch is missing or empty: {patch}")
+            continue
+        covered = set(patch_paths(text))
+        if not covered:
+            problems.append(f"TR8 archived patch holds no diff path: {patch}")
+            continue
+        for item in entry.get("commit_paths", []):
+            if isinstance(item, str) and item and item not in covered:
+                problems.append(
+                    f"TR8 archived patch misses a commit path: {patch} {item}"
+                )
+    return problems
+
+
+def _cleanup_stack_problems(test: unittest.TestCase) -> list[str]:
+    """Check that the archived patch stack reproduces the trial tree.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        One message when the stack does not apply to the trial base.
+    """
+    base = _trial_base_sha(test)
+    code, _out = _run_git(["rev-parse", "--verify", base])
+    if code != 0:
+        return ["TR8 stack check names no resolving trial base"]
+    patches: list[str] = []
+    for group in CLEANUP_STACK_ORDER:
+        rel = f"{CLEANUP_PATCH_DIR}{group}.patch"
+        text = _read_text(TRACK_DIR / rel)
+        if text is None or not text.strip():
+            return [f"TR8 stack patch is missing or empty: {rel}"]
+        patches.append(text)
+    if not _gf_stack_applies(patches, base):
+        return ["TR8 patch stack does not apply in order to the trial base"]
+    return []
+
+
+def _cleanup_force_problems(force_used: Any, force_entries: Any) -> list[str]:
+    """Check that `--force` lists generated entries only.
+
+    Args:
+        force_used: The `force_used` flag of the cleanup record.
+        force_entries: The `force_entries` list of the cleanup record.
+
+    Returns:
+        One message per violated force rule.
+    """
+    problems: list[str] = []
+    if not isinstance(force_used, bool):
+        problems.append("TR8 force_used is not a flag")
+        return problems
+    if not isinstance(force_entries, list):
+        problems.append("TR8 force_entries is not a list")
+        return problems
+    if not force_used and force_entries:
+        problems.append("TR8 lists force entries but force_used is false")
+    for entry in force_entries:
+        if not isinstance(entry, str) or not entry:
+            problems.append("TR8 force entry is empty")
+            continue
+        parts = entry.split("/")
+        if any(part in CLEANUP_FORCE_ALLOW for part in parts):
+            continue
+        if entry.endswith(".tsbuildinfo"):
+            continue
+        problems.append(f"TR8 force entry is not generated: {entry}")
+    return problems
+
+
+def _cleanup_snapshot_problems(
+    test: unittest.TestCase, snapshot: dict[str, Any]
+) -> list[str]:
+    """Check that the end snapshot equals the baseline for scoped files.
+
+    Args:
+        test: The calling test case, used only for failure-neutral reads.
+        snapshot: The `snapshot` object of the cleanup record.
+
+    Returns:
+        One message per violated snapshot rule.
+    """
+    del test
+    problems: list[str] = []
+    for key in CLEANUP_SNAPSHOT_KEYS:
+        if key not in snapshot:
+            problems.append(f"TR8 snapshot has no {key} key")
+    for first, second, name in (
+        ("main_before", "main_after", "main"),
+        ("role_before", "role_after", "role"),
+    ):
+        before_text = snapshot.get(first)
+        after_text = snapshot.get(second)
+        if not isinstance(before_text, str) or not isinstance(after_text, str):
+            problems.append(f"TR8 {name} snapshot text is missing")
+            continue
+        if before_text != after_text:
+            problems.append(f"TR8 {name} snapshot differs at the end")
+    log_rel = snapshot.get("snapshot_log")
+    if not isinstance(log_rel, str) or not log_rel:
+        problems.append("TR8 snapshot names no snapshot log")
+        return problems
+    log_text = _read_text(TRACK_DIR / log_rel)
+    if log_text is None:
+        problems.append(f"TR8 snapshot log is missing: {log_rel}")
+        return problems
+    for label, first, second in (
+        ("MAIN_SNAPSHOT_EQUAL=", "main_before", "main_after"),
+        ("ROLE_SNAPSHOT_EQUAL=", "role_before", "role_after"),
+    ):
+        seen = _labeled_line_value(log_text, label)
+        before_text = snapshot.get(first)
+        after_text = snapshot.get(second)
+        want = (
+            "1"
+            if isinstance(before_text, str)
+            and isinstance(after_text, str)
+            and before_text == after_text
+            else "0"
+        )
+        if seen != want:
+            problems.append(f"TR8 snapshot log label differs from the recount: {label}")
+    return problems
+
+
+def _cleanup_gate_problems(
+    test: unittest.TestCase, gates: list[Any]
+) -> list[str]:
+    """Check the light gate entries of the cleanup record.
+
+    Args:
+        test: The calling test case, used only for failure-neutral reads.
+        gates: The `gates` list of the cleanup record.
+
+    Returns:
+        One message per violated gate rule.
+    """
+    del test
+    problems: list[str] = []
+    if not gates:
+        problems.append("TR8 cleanup record holds no gate entry")
+        return problems
+    for gate in gates:
+        if not isinstance(gate, dict):
+            problems.append("TR8 gate entry is not an object")
+            continue
+        gate_id = gate.get("id")
+        if not isinstance(gate_id, str) or not gate_id:
+            problems.append("TR8 gate entry has no id")
+            continue
+        if gate.get("exit") != 0:
+            problems.append(f"TR8 gate entry has a non-zero exit: {gate_id}")
+        log_rel = gate.get("log")
+        if not isinstance(log_rel, str) or not log_rel:
+            problems.append(f"TR8 gate entry names no log: {gate_id}")
+            continue
+        log_text = _read_text(TRACK_DIR / log_rel)
+        if log_text is None or not log_text.strip():
+            problems.append(f"TR8 gate log is missing or empty: {gate_id}")
+    return problems
+
+
+def _cleanup_deploy_problems(
+    test: unittest.TestCase, record: dict[str, Any]
+) -> list[str]:
+    """Scan the cleanup texts and gate logs for deploy or push lines.
+
+    Args:
+        test: The calling test case, used only for failure-neutral reads.
+        record: The cleanup record.
+
+    Returns:
+        One message per matched deploy line or unreadable log.
+    """
+    del test
+    problems: list[str] = []
+    texts: list[tuple[str, str]] = []
+    before = record.get("before")
+    after = record.get("after")
+    if isinstance(before, dict):
+        for key in ("worktree_list", "branch_list"):
+            value = before.get(key)
+            if isinstance(value, str):
+                texts.append((f"before.{key}", value))
+    if isinstance(after, dict):
+        for key in ("worktree_list", "branch_list"):
+            value = after.get(key)
+            if isinstance(value, str):
+                texts.append((f"after.{key}", value))
+    gates = record.get("gates")
+    if isinstance(gates, list):
+        for gate in gates:
+            if not isinstance(gate, dict):
+                continue
+            gate_id = str(gate.get("id", "gate"))
+            log_rel = gate.get("log")
+            if not isinstance(log_rel, str) or not log_rel:
+                continue
+            log_text = _read_text(TRACK_DIR / log_rel)
+            if log_text is None:
+                problems.append(f"TR8 deploy scan cannot read log: {gate_id}")
+                continue
+            texts.append((gate_id, log_text))
+    for name, text in texts:
+        if DEPLOY_PATTERN.search(text):
+            problems.append(f"TR8 text names a deploy or push command: {name}")
+    return problems
+
+
+class P3TrialCleanupTests(unittest.TestCase):
+    """TR8 contract: remove the trial worktree and branch (5b.8, TR8)."""
+
+    def _context(self) -> dict[str, Any]:
+        """Load the cleanup record with its top-level shape checked.
+
+        Returns:
+            The parsed cleanup record.
+        """
+        return _load_cleanup(self)
+
+    def _positive_objects(self) -> dict[str, Any]:
+        """Build a synthetic exact-contract set of cleanup objects.
+
+        Returns:
+            The objects used by the positive control and negative variants.
+        """
+        unmerged = ["a" * 40, "b" * 40, "c" * 40, "d" * 40, "e" * 40]
+        archived = [
+            {
+                "commit": "a" * 40,
+                "patch": f"{CLEANUP_PATCH_DIR}install.patch",
+                "commit_paths": ["pnpm-lock.yaml", "pnpm-workspace.yaml"],
+            },
+            {
+                "commit": "b" * 40,
+                "patch": f"{CLEANUP_PATCH_DIR}G1.patch",
+                "commit_paths": ["packages/db/tsconfig.json"],
+            },
+            {
+                "commit": "c" * 40,
+                "patch": f"{CLEANUP_PATCH_DIR}G1.patch",
+                "commit_paths": ["packages/db/tsconfig.build.json"],
+            },
+            {
+                "commit": "d" * 40,
+                "patch": f"{CLEANUP_PATCH_DIR}G2.patch",
+                "commit_paths": ["apps/accounts/tsconfig.json"],
+            },
+            {
+                "commit": "e" * 40,
+                "patch": f"{CLEANUP_PATCH_DIR}G3.patch",
+                "commit_paths": ["apps/marketing/app/phase-1-boot.test.ts"],
+            },
+        ]
+        before = {
+            "worktree_list": (
+                "worktree /home/daniebo/Desktop/rama-worktrees/ts7-trial\n"
+                "HEAD f08a0339ad25c80ceaf014afa93c82dfae9f1884\n"
+                "branch refs/heads/ts7/trial-p3\n"
+                "bare\n"
+            ),
+            "branch_list": (
+                "  master\n"
+                "* ts7/phase3\n"
+                "  ts7/trial-p3\n"
+                "  remotes/origin/master\n"
+            ),
+            "unmerged_commits": list(unmerged),
+        }
+        after = {
+            "worktree_list": (
+                "worktree /home/daniebo/Desktop/rama-worktrees/ts7-phase3\n"
+                "HEAD d69dc8c0a401b7c246463ff130c11c6fac940be5\n"
+                "branch refs/heads/ts7/phase3\n"
+                "bare\n"
+            ),
+            "branch_list": "  master\n* ts7/phase3\n  remotes/origin/master\n",
+            "path_exists": False,
+        }
+        snapshot = {
+            "main_before": "",
+            "main_after": "",
+            "role_before": "",
+            "role_after": "",
+            "snapshot_log": "evidence/phase3/trial/raw-logs/TR4-snapshot.log",
+        }
+        gates = [
+            {
+                "id": "TR8-before",
+                "log": f"{CLEANUP_PATCH_DIR}G1.patch",
+                "exit": 0,
+            }
+        ]
+        return {
+            "unmerged": unmerged,
+            "archived": archived,
+            "before": before,
+            "after": after,
+            "snapshot": snapshot,
+            "gates": gates,
+        }
+
+    def test_positive_control(self) -> None:
+        """An exact-contract cleanup set passes every TR8 rule."""
+        positive = self._positive_objects()
+        self.assertEqual(_cleanup_before_problems(positive["before"]), [])
+        self.assertEqual(_cleanup_after_problems(positive["after"]), [])
+        self.assertEqual(
+            _cleanup_mapping_problems(positive["unmerged"], positive["archived"]),
+            [],
+        )
+        self.assertEqual(
+            _cleanup_patch_files_problems(self, positive["archived"][:3]), []
+        )
+        self.assertEqual(_cleanup_stack_problems(self), [])
+        self.assertEqual(
+            _cleanup_force_problems(
+                True,
+                ["node_modules", "apps/marketing/.next", "x.tsbuildinfo", ".ts59"],
+            ),
+            [],
+        )
+        self.assertEqual(_cleanup_force_problems(False, []), [])
+        snapshot = dict(positive["snapshot"])
+        self.assertEqual(_cleanup_snapshot_problems(self, snapshot), [])
+        self.assertEqual(_cleanup_gate_problems(self, positive["gates"]), [])
+        record = {
+            "before": positive["before"],
+            "after": positive["after"],
+            "gates": positive["gates"],
+        }
+        self.assertEqual(_cleanup_deploy_problems(self, record), [])
+
+    def test_negative_variants(self) -> None:
+        """Each broken variant fails exactly one TR8 rule."""
+        positive = self._positive_objects()
+        before = dict(positive["before"])
+        before["worktree_list"] = "worktree /elsewhere\nHEAD abc\nbranch refs/heads/other\n"
+        self.assertTrue(_cleanup_before_problems(before))
+        self.assertTrue(
+            _cleanup_before_problems({**positive["before"], "unmerged_commits": []})
+        )
+        after = dict(positive["after"])
+        after["branch_list"] = "  master\n  ts7/trial-p3\n"
+        self.assertTrue(_cleanup_after_problems(after))
+        self.assertTrue(
+            _cleanup_after_problems({**positive["after"], "path_exists": True})
+        )
+        self.assertTrue(_cleanup_mapping_problems([], positive["archived"]))
+        self.assertTrue(
+            _cleanup_mapping_problems(
+                [*positive["unmerged"], "f" * 40], positive["archived"]
+            )
+        )
+        doubled = dict(positive["archived"][0])
+        self.assertTrue(
+            _cleanup_mapping_problems(
+                positive["unmerged"], [*positive["archived"], doubled]
+            )
+        )
+        short = dict(positive["archived"][0], commit="abc123")
+        self.assertTrue(
+            _cleanup_mapping_problems(
+                ["abc123", *positive["unmerged"][1:]],
+                [short, *positive["archived"][1:]],
+            )
+        )
+        outside = dict(positive["archived"][0], patch="evidence/other/x.patch")
+        self.assertTrue(
+            _cleanup_mapping_problems(
+                positive["unmerged"], [outside, *positive["archived"][1:]]
+            )
+        )
+        missing_patch = dict(
+            positive["archived"][1],
+            patch=f"{CLEANUP_PATCH_DIR}ZZZ.patch",
+        )
+        self.assertTrue(
+            _cleanup_patch_files_problems(self, [missing_patch])
+        )
+        uncovered = dict(
+            positive["archived"][1], commit_paths=["apps/nope/x.ts"]
+        )
+        self.assertTrue(_cleanup_patch_files_problems(self, [uncovered]))
+        self.assertFalse(_gf_stack_applies([], _trial_base_sha(self)))
+        self.assertTrue(_cleanup_force_problems(True, ["apps/marketing/app/page.tsx"]))
+        self.assertTrue(_cleanup_force_problems("yes", []))
+        self.assertTrue(_cleanup_force_problems(False, ["node_modules"]))
+        drifted = dict(positive["snapshot"], main_after="diff text")
+        self.assertTrue(_cleanup_snapshot_problems(self, drifted))
+        bad_gate = dict(positive["gates"][0], exit=1)
+        self.assertTrue(_cleanup_gate_problems(self, [bad_gate]))
+        missing_log = dict(positive["gates"][0], log="evidence/phase3/trial/nope.log")
+        self.assertTrue(_cleanup_gate_problems(self, [missing_log]))
+        pushed = dict(
+            positive["before"],
+            branch_list=f"{positive['before']['branch_list']}\ngit push origin\n",
+        )
+        self.assertTrue(
+            _cleanup_deploy_problems(
+                self,
+                {
+                    "before": pushed,
+                    "after": positive["after"],
+                    "gates": positive["gates"],
+                },
+            )
+        )
+
+    def test_before_shows_trial(self) -> None:
+        """The before state lists the trial path and branch."""
+        record = self._context()
+        before = record.get("before")
+        if not isinstance(before, dict):
+            self.fail("TR8 cleanup record holds no before object")
+            return
+        for problem in _cleanup_before_problems(before):
+            self.fail(f"TR8 before state: {problem}")
+
+    def test_after_shows_no_trial(self) -> None:
+        """The after state holds neither the trial path nor the branch."""
+        record = self._context()
+        after = record.get("after")
+        if not isinstance(after, dict):
+            self.fail("TR8 cleanup record holds no after object")
+            return
+        for problem in _cleanup_after_problems(after):
+            self.fail(f"TR8 after state: {problem}")
+
+    def test_unmerged_commits_archived(self) -> None:
+        """Every unmerged commit has patch coverage proved by content."""
+        record = self._context()
+        before = record.get("before")
+        archived = record.get("archived_patches")
+        if not isinstance(before, dict) or not isinstance(archived, list):
+            self.fail("TR8 cleanup record holds no before list or patch list")
+            return
+        for problem in _cleanup_mapping_problems(
+            before.get("unmerged_commits"), archived
+        ):
+            self.fail(f"TR8 patch coverage: {problem}")
+        for problem in _cleanup_patch_files_problems(self, archived):
+            self.fail(f"TR8 patch content: {problem}")
+        for problem in _cleanup_stack_problems(self):
+            self.fail(f"TR8 patch stack: {problem}")
+
+    def test_force_is_justified(self) -> None:
+        """A forced removal lists generated entries only."""
+        record = self._context()
+        for problem in _cleanup_force_problems(
+            record.get("force_used"), record.get("force_entries")
+        ):
+            self.fail(f"TR8 force: {problem}")
+
+    def test_main_snapshot_equal_at_end(self) -> None:
+        """The end snapshot equals the baseline for the scoped files."""
+        record = self._context()
+        snapshot = record.get("snapshot")
+        if not isinstance(snapshot, dict):
+            self.fail("TR8 cleanup record holds no snapshot object")
+            return
+        for problem in _cleanup_snapshot_problems(self, snapshot):
+            self.fail(f"TR8 snapshot: {problem}")
+
+    def test_gate_entries_valid(self) -> None:
+        """Every TR8 gate entry carries a log with exit 0."""
+        record = self._context()
+        gates = record.get("gates")
+        if not isinstance(gates, list):
+            self.fail("TR8 cleanup record holds no gates list")
+            return
+        for problem in _cleanup_gate_problems(self, gates):
+            self.fail(f"TR8 gate: {problem}")
+
+    def test_no_deploy_or_push_in_logs(self) -> None:
+        """No cleanup text or gate log names a deploy or push command."""
+        record = self._context()
+        for problem in _cleanup_deploy_problems(self, record):
+            self.fail(f"TR8 deploy scan: {problem}")
+
 if __name__ == "__main__":
     unittest.main()
