@@ -1,0 +1,47 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 (Fix the regression list) round R7 group G3 diagnostic-change
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2
+p3_tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
+status: red-failing-first
+red_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 56042129748565599c98459bf579b2e432d8a3a4 437840ccef267bae442fcdf2b47c0d92382db939 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 b8e7af09e 1f4434dac 481d9050 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG3Tests
+red_result: exit non-zero with assertion failures only and no errors part
+failing_tests:
+test_entry_per_regression
+test_patch_applies_to_base
+test_fix_scope
+test_semantic_scope
+test_no_escapes
+test_rerun_on_patched_tree
+test_fix_results_recomputed
+test_dual_green_recorded
+test_pm_decision_complete
+test_commit_hygiene
+test_gate_entries_valid
+test_no_deploy_or_push_in_logs
+test_install_command_form
+test_knock_on_rerun_order
+test_rerun_pairs_monotone
+test_root_cause_cited
+test_routed_boot_pair_closed
+test_test_file_edit_is_config_only
+test_ai_edit_is_config_or_decision
+test_gate_driver_scripts_committed
+test_rerun_logs_name_committed_driver
+guards_passing_at_base:
+test_positive_control
+test_negative_variants
+test_green_commits_after_tr5_base
+all P3TrialHelperTests cases
+all P3TrialScopeTests cases
+failure_cause: missing G3 evidence only (no fixes.json G3 group, no patches/G3.patch, no TR5-G3 gates, no committed G3 driver); no import or syntax error
+earlier_classes: TR1-TR4 plus G1 and G2 exit 0 with the same base and Green list
+vinext_module: exit 0
+notes:
+- TR4 SHA correction: the brief string 56042129748565599c98459bf579b2e832d8a3a4 does not resolve; the run uses 56042129748565599c98459bf579b2e432d8a3a4, which git show resolves.
+- No install, build, type check, or heavy job ran. No production code, manifest, or lockfile changed. No push and no deploy ran. TR5 stays [~].
+handoff: Green R8 owns the G3 patch, the reruns, the ai repro log, fixes.json entries, the routed boot closure, and review R9. Question for the orchestrator: keep the corrected TR4 SHA 56042129748565599c98459bf579b2e432d8a3a4 in P3_GREEN_COMMITS for all later rounds (default yes); the brief string with the extra 8 never resolved.
+END_MEASURE_AGENT_RESULT

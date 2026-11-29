@@ -600,6 +600,26 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - No install, build, type check, or heavy job ran. No production code, manifest, or lockfile changed. No push and no deploy ran.
 - TR5 stays `[~]`. Green owns the `CONTROL_CONFIG=committed` driver line with rerun A logs, the `DIRTY=0`/`PROBE=0` labels on the build, probe, and T gate logs, and review R8.
 
+#### TR5 G3 Red evidence (Mid Red, 2026-11-29, round R7)
+
+- Role: Measure Mid Red. Model: muse-spark-1.3-contributor. Round R7 (group G3 `diagnostic-change`).
+- phase_base_sha: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (resolves; never recomputed). role_base_sha: `53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2` (resolves; the pre-role HEAD). P3_TR5_BASE: `28742976da03bd8c677087996fe7bab828b3f2b1` (resolves).
+- New code in `measure/tests/test_typescript7_native_migration_phase3_trial.py`: the G3 constants and helpers (`G3_SCAFFOLD_TEST`, `G3_BOOT_TEST`, `_g3_row_workspaces`, `_g3_expected_fix_paths`, `_g3_group_record`, `_g3_boot_assertion_ok`, `_g3_test_hunk_problems`, `_g3_ai_patch_problems`, `_g3_decision_problems`, `_g3_order_problems`, `_g3_patch_hunks`) and the class `P3TrialFixG3Tests` with its falsification tests. No earlier assertion changed.
+- G3 reuses the G1 and G2 shared gates. It adds no new bucket set and no new reference rule. It reuses `config_scope_violations`, `check_rerun_log_content`, `driver_prints_measured_head`, `_labeled_line_value`, `_g2_compiler_proof`, and `_g2_control_config_ok`.
+- The positive control (`test_positive_control`) builds an in-memory contract-exact record and passes every G3 rule. The negative variants (`test_negative_variants`) break one rule each. Both pass at base as guards.
+- Every 5.9.3 side-A log must carry `CONTROL_CONFIG=committed` and a `TS_MODULE=<path> VERSION=5.9.3` line. Every gate log carries labeled `TRIAL_HEAD=`, `DIRTY=`, and `PROBE=` lines. Timing fields are `elapsed_s` for the job interval plus `wall_total_s` and `retries`. Gate drivers live under `evidence/phase3/trial/` and read `TRIAL_HEAD` from git. The tests parse labeled lines only.
+- Red command: `PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="<G1 SHAs> <TR4 SHA> <G2 SHAs>" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG3Tests`.
+- The `P3_GREEN_COMMITS` list holds every G1 and G2 Green SHA from the brief, plus the TR4 Green commit. One correction: the brief string `56042129748565599c98459bf579b2e832d8a3a4` does not resolve. The run uses `56042129748565599c98459bf579b2e432d8a3a4`, which `git show` resolves to the TR4 control-evidence commit. Default taken; the orchestrator can reverse it.
+- Red result: exit non-zero with assertion failures only and no errors part. Full log: `measure/runs/typescript7_native_migration_20260710/mid-red-53fd35d.log`.
+- Each failure cites the missing G3 evidence (`fixes.json` G3 group, `patches/G3.patch`, TR5-G3 gates, or the committed G3 driver). No test fails on an import or syntax error.
+- Tests that fail at base: `test_entry_per_regression`, `test_patch_applies_to_base`, `test_fix_scope`, `test_semantic_scope`, `test_no_escapes`, `test_rerun_on_patched_tree`, `test_fix_results_recomputed`, `test_dual_green_recorded`, `test_pm_decision_complete`, `test_commit_hygiene`, `test_gate_entries_valid`, `test_no_deploy_or_push_in_logs`, `test_install_command_form`, `test_knock_on_rerun_order`, `test_rerun_pairs_monotone`, `test_root_cause_cited`, `test_routed_boot_pair_closed`, `test_test_file_edit_is_config_only`, `test_ai_edit_is_config_or_decision`, `test_gate_driver_scripts_committed`, `test_rerun_logs_name_committed_driver`.
+- Tests that pass at base (guards): `test_positive_control`, `test_negative_variants`, `test_green_commits_after_tr5_base`, all `P3TrialHelperTests` cases, and all `P3TrialScopeTests` cases.
+- The TR1 to TR4 classes plus G1 and G2 stay exit 0 with the phase base and the full Green list. The vinext module stays exit 0.
+- Orchestrator decisions in force (one line each): Q7 records the `packages/ai` source edit as pm-decision and defers it to Phase 5; G3 makes no source fix. The G2 routed boot pair (`apps/marketing` `phase-1-boot.test.ts`) closes in G3 with the `["./app/*"]` relative-paths assertion and a passing trial rerun.
+- `measure/tech-debt.md` stays untouched in this round (over its cap).
+- No install, build, type check, or heavy job ran. No production code, manifest, or lockfile changed. No push and no deploy ran.
+- TR5 stays `[~]`. Green R8 owns the G3 patch, the reruns, the ai repro log, `fixes.json` entries, the routed boot closure, and review R9.
+
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 
 - [ ] Task: Inventory the Node-only dependencies.

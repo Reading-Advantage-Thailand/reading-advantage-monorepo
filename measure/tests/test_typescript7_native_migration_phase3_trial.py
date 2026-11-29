@@ -4946,6 +4946,239 @@ G2_COMPILER_PROOF_PREFIX = "TS_MODULE="
 G2_PROOF_VERSION_PATTERN = re.compile(r"VERSION=(\d+\.\d+\.\d+)")
 G2_PROOF_VERSION_593 = "5.9.3"
 
+G3_GROUP_ID = "G3"
+G3_CAUSE_CLASS = "diagnostic-change"
+G3_COMMIT_MARK = "chore(trial): fix G3 diagnostic-change"
+PATCH_G3_REL = "evidence/phase3/trial/patches/G3.patch"
+G3_GROUP_ROWS = 3
+G3_SCAFFOLD_TEST = (
+    "packages/advantage-play-kit/src/scaffolding/__tests__/"
+    "scaffold-runtime.integration.test.ts"
+)
+G3_BOOT_TEST = "apps/marketing/app/__tests__/phase-1-boot.test.ts"
+G3_BOOT_WORKSPACE = "apps/marketing"
+G3_AI_WORKSPACE = "packages/ai"
+G3_AI_REPRO_REL = "evidence/phase3/trial/raw-logs/TR5-G3-ai-repro.log"
+G3_TEST_WEAKEN_ADDED_RE = re.compile(
+    r"\.(skip|todo|only)\s*\(|\bxit\s*\(|\bxdescribe\s*\("
+)
+
+
+def _g3_row_workspaces(test: unittest.TestCase) -> list[str]:
+    """Recompute the G3 test workspaces from the frozen TR4 record.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        The sorted regression workspaces with cause `diagnostic-change`.
+    """
+    record = _load_tr4_json(test, REGRESSIONS_REL, "regressions.json")
+    rows = record.get("rows")
+    if not isinstance(rows, list) or not rows:
+        test.fail("TR4 regressions.json holds no rows")
+        return []
+    assert isinstance(rows, list)
+    workspaces = sorted(
+        str(row.get("workspace"))
+        for row in rows
+        if isinstance(row, dict)
+        and row.get("class") == "regression"
+        and row.get("kind") == "tests"
+        and row.get("cause_class") == G3_CAUSE_CLASS
+    )
+    if not workspaces:
+        test.fail("TR4 regressions.json names no diagnostic-change regression row")
+    return workspaces
+
+
+def _g3_expected_fix_paths(test: unittest.TestCase) -> list[str]:
+    """Recompute the G3 fix paths from the rows and the base tree.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        The scaffold generated-tsconfig literal file, every
+        `packages/ai/tsconfig*.json` file at base, and the routed
+        marketing boot test file.
+    """
+    base_sha = _trial_base_from_typecheck(test)
+    expected: set[str] = {G3_SCAFFOLD_TEST, G3_BOOT_TEST}
+    code, out = _run_git(
+        ["ls-tree", "-r", "--name-only", base_sha, "--", "packages/ai"]
+    )
+    if code != 0:
+        test.fail("G3 scan of packages/ai at base failed")
+        return []
+    for line in out.splitlines():
+        name = line.strip()
+        if re.match(r"^packages/ai/tsconfig[^/]*\.json$", name):
+            expected.add(name)
+    for path in sorted(expected):
+        code, _ = _run_git(["cat-file", "-t", f"{base_sha}:{path}"])
+        if code != 0:
+            test.fail(f"G3 fix path is not at base: {path}")
+            return []
+    if not expected:
+        test.fail("G3 expected fix path set is empty")
+    return sorted(expected)
+
+
+def _g3_group_record(test: unittest.TestCase, record: dict[str, Any]) -> dict[str, Any]:
+    """Return the single G3 group of the fixes record.
+
+    Args:
+        test: The calling test case.
+        record: The parsed `fixes.json` record.
+
+    Returns:
+        The G3 group mapping.
+    """
+    groups = _as_list(test, record.get("groups"), "fixes.json groups")
+    group = [g for g in groups if isinstance(g, dict) and g.get("id") == "G3"]
+    if len(group) != 1:
+        test.fail("TR5 fixes.json holds no single G3 group")
+        return {}
+    assert isinstance(group[0], dict)
+    if group[0].get("cause_class") != G3_CAUSE_CLASS:
+        test.fail("TR5 G3 group names another cause class")
+        return {}
+    return group[0]
+
+
+def _g3_boot_assertion_ok(text: str) -> bool:
+    """Decide whether a boot test file asserts the relative paths value.
+
+    Args:
+        text: The boot test file text.
+
+    Returns:
+        True when the file asserts the exact relative value
+        `["./app/*"]` for the `@/*` paths entry.
+    """
+    return '["./app/*"]' in text
+
+
+def _g3_test_hunk_problems(added: list[str], removed: list[str]) -> list[str]:
+    """List test-weakening edits in a test-file patch hunk.
+
+    Args:
+        added: The added lines of the hunk (without the `+` marker).
+        removed: The removed lines of the hunk (without the `-` marker).
+
+    Returns:
+        One message per weakening edit: a focused skip/todo/only/xit/
+        marker in an added line, or a removed line that starts with
+        `expect(`.
+    """
+    problems: list[str] = []
+    for line in added:
+        if G3_TEST_WEAKEN_ADDED_RE.search(line) is not None:
+            problems.append(f"test-file hunk adds a weakening marker: {line.strip()}")
+    for line in removed:
+        if line.strip().startswith("expect("):
+            problems.append("test-file hunk removes an expect( assertion line)")
+    return problems
+
+
+def _g3_ai_patch_problems(paths: list[str]) -> list[str]:
+    """List forbidden source paths in a G3 patch.
+
+    Args:
+        paths: The repository paths of the patch.
+
+    Returns:
+        One message per path under `packages/ai/src/`. A source edit
+        there is not a TR5 fix; it becomes a `pm-decision` entry that
+        decision Q7 defers to Phase 5.
+    """
+    return [
+        f"G3 patch touches a deferred source path: {path}"
+        for path in paths
+        if path == "packages/ai/src" or path.startswith("packages/ai/src/")
+    ]
+
+
+def _g3_decision_problems(entry: dict[str, Any], decision_text: str) -> list[str]:
+    """List defects of a G3 `pm-decision` entry for the ai row.
+
+    Args:
+        entry: The G3 `fixes.json` entry for `packages/ai`.
+        decision_text: The decision file text the entry cites.
+
+    Returns:
+        One message per defect: a missing decision file reference, a
+        missing Options or Default section, or a default that does not
+        defer the source edit to Phase 5 (decision Q7).
+    """
+    problems: list[str] = []
+    if not isinstance(entry.get("decision_file"), str) or not entry.get("decision_file"):
+        problems.append("G3 ai entry names no decision file")
+    if "Options" not in decision_text or "Default" not in decision_text:
+        problems.append("G3 decision file holds no Options and Default sections")
+    if "Phase 5" not in decision_text:
+        problems.append("G3 decision default does not defer the source edit to Phase 5")
+    return problems
+
+
+def _g3_order_problems(
+    start: Any, g1_epoch: Any, g2_epoch: Any, depends_on: Any
+) -> list[str]:
+    """List knock-on order defects of a G3 rerun.
+
+    Args:
+        start: The rerun gate `start_epoch`.
+        g1_epoch: The G1 group `trial_commit_epoch`.
+        g2_epoch: The G2 group `trial_commit_epoch`.
+        depends_on: The entry `depends_on` list.
+
+    Returns:
+        One message per defect: a rerun that starts before the G1 or G2
+        trial commit, or a knock-on entry that does not depend on both.
+    """
+    problems: list[str] = []
+    if not isinstance(start, int):
+        problems.append("G3 rerun start_epoch is not an integer")
+        return problems
+    for name, epoch in (("G1", g1_epoch), ("G2", g2_epoch)):
+        if not isinstance(epoch, int):
+            problems.append(f"G3 {name} trial_commit_epoch is not an integer")
+        elif start < epoch:
+            problems.append(f"G3 rerun starts before the {name} trial commit")
+    if not isinstance(depends_on, list) or "G1" not in depends_on or "G2" not in depends_on:
+        problems.append("G3 knock-on entry depends_on names no G1 and G2 groups")
+    return problems
+
+
+def _g3_patch_hunks(patch: str) -> dict[str, tuple[list[str], list[str]]]:
+    """Split a patch into added and removed lines per path.
+
+    Args:
+        patch: The patch text, as `git format-patch` writes it.
+
+    Returns:
+        Each diff path with its `(added, removed)` line lists, without
+        the `+`/`-` markers and without the `+++`/`---` headers.
+    """
+    hunks: dict[str, tuple[list[str], list[str]]] = {}
+    current: str | None = None
+    for line in patch.splitlines():
+        match = re.match(r"^diff --git a/(\S+) b/(\S+)$", line)
+        if match is not None:
+            current = match.group(2)
+            hunks[current] = ([], [])
+            continue
+        if current is None:
+            continue
+        if line.startswith("+++") or line.startswith("---"):
+            continue
+        if line.startswith("+"):
+            hunks[current][0].append(line[1:])
+        elif line.startswith("-"):
+            hunks[current][1].append(line[1:])
+    return hunks
+
 
 def _g2_late_triples(
     test: unittest.TestCase, entry: dict[str, Any], late: list[Any]
@@ -7528,6 +7761,1029 @@ class P3TrialFixG2Tests(unittest.TestCase):
         ]
         if not gates:
             self.fail("TR5 fixes.json holds no TR5-G2-B- or TR5-G2-A- gate")
+            return
+        code, out = _run_git(
+            ["ls-files", f"measure/tracks/{TRACK_ID}/evidence/phase3/trial"]
+        )
+        if code != 0:
+            self.fail("TR5 driver scan of the committed trial folder failed")
+            return
+        tracked = {line.strip() for line in out.splitlines() if line.strip()}
+        for gate in gates:
+            assert isinstance(gate, dict)
+            log_rel = gate.get("log")
+            if not isinstance(log_rel, str) or not log_rel:
+                self.fail(f"TR5 gate {gate.get('id')} names no log path")
+                return
+            log_text = _read_text(REPO_ROOT / log_rel)
+            if log_text is None:
+                self.fail(f"TR5 gate log is missing: {log_rel}")
+                return
+            driver = _labeled_line_value(log_text, "DRIVER=")
+            if driver is None or driver not in tracked:
+                self.fail(
+                    f"TR5 gate {gate.get('id')} log names no committed "
+                    "trial driver in DRIVER="
+                )
+                return
+            text = _read_text(REPO_ROOT / driver)
+            if text is None or not driver_prints_measured_head(text):
+                self.fail(
+                    f"TR5 gate {gate.get('id')} driver {driver} is uncommitted "
+                    "or prints a constant head"
+                )
+                return
+
+
+class P3TrialFixG3Tests(unittest.TestCase):
+    """TR5 round R7: `diagnostic-change` test rows and the routed boot pair."""
+
+    GROUP = G3_GROUP_ID
+    CAUSE = G3_CAUSE_CLASS
+
+    def test_entry_per_regression(self) -> None:
+        """Each G3 row has a fixed or decided entry; none stays open."""
+        workspaces = _g3_row_workspaces(self)
+        if len(workspaces) != G3_GROUP_ROWS:
+            self.fail(
+                f"TR5 G3 GROUP_ROWS={len(workspaces)} differs from the recount "
+                f"{G3_GROUP_ROWS}"
+            )
+            return
+        record = _load_fixes(self)
+        _g3_group_record(self, record)
+        entries = _as_list(self, record.get("entries"), "fixes.json entries")
+        mine = [
+            e
+            for e in entries
+            if isinstance(e, dict) and e.get("group") == "G3"
+            and str(e.get("workspace", "")) in workspaces
+        ]
+        for workspace in workspaces:
+            match = [e for e in mine if e.get("workspace") == workspace]
+            if len(match) != 1:
+                self.fail(f"TR5 G3 entry for {workspace} is missing or doubled")
+                return
+            if match[0].get("status") not in TR5_FIX_STATUSES:
+                self.fail(f"TR5 G3 entry for {workspace} is still open")
+                return
+        ai = [e for e in mine if e.get("workspace") == G3_AI_WORKSPACE]
+        if len(ai) != 1 or ai[0].get("status") != "pm-decision":
+            self.fail("TR5 G3 ai entry is not a pm-decision row (decision Q7)")
+            return
+        for entry in mine:
+            if entry.get("status") == "open":
+                self.fail(f"TR5 G3 entry for {entry.get('workspace')} is open")
+                return
+
+    def test_patch_applies_to_base(self) -> None:
+        """The G3 patch is non-empty and applies to the trial base."""
+        base_sha = _trial_base_from_typecheck(self)
+        text = _read_text(TRACK_DIR / PATCH_G3_REL)
+        if text is None or not text.strip():
+            self.fail(f"TR5 {PATCH_G3_REL} is missing or empty")
+            return
+        assert text is not None
+        try:
+            result = apply_patch_to_base(text, base_sha)
+        except ValueError as exc:
+            self.fail(f"TR5 G3 patch does not apply to the base: {exc}")
+            return
+        if not result:
+            self.fail("TR5 G3 patch result is empty")
+            return
+        record = _load_fixes(self)
+        gates = _as_list(self, record.get("gates"), "fixes.json gates")
+        gate = [g for g in gates if isinstance(g, dict) and g.get("id") == "TR5-G3-patch"]
+        if len(gate) != 1 or gate[0].get("exit") != 0:
+            self.fail("TR5 gates hold no passing TR5-G3-patch entry")
+            return
+        log_text = _read_text(REPO_ROOT / str(gate[0].get("log")))
+        if log_text is None:
+            self.fail("TR5 TR5-G3-patch log is missing")
+            return
+        if _labeled_line_value(log_text, "PATCH_APPLIES=") != "1":
+            self.fail("TR5 TR5-G3-patch log misses PATCH_APPLIES=1")
+
+    def test_fix_scope(self) -> None:
+        """Every G3 patch path is an allowed fix path and no denied path."""
+        expected = _g3_expected_fix_paths(self)
+        text = _read_text(TRACK_DIR / PATCH_G3_REL)
+        if text is None or not text.strip():
+            self.fail(f"TR5 {PATCH_G3_REL} is missing or empty")
+            return
+        assert text is not None
+        paths = patch_paths(text)
+        if not paths:
+            self.fail("TR5 G3 patch holds no diff path")
+            return
+        denied = re.compile(
+            r"(^|/)(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|\.puppeteerrc\.cjs)$"
+            r"|test-fixtures/architecture-enforcement/"
+            r"|measure/tracks/.*/fixtures/"
+            r"|apps/[^/]+/app/"
+            r"|(^|/)proxy\.ts$"
+            r"|packages/api/"
+            r"|packages/ai/src/"
+        )
+        for path in paths:
+            if path not in expected:
+                self.fail(f"TR5 G3 patch path {path} is outside the group fix paths")
+                return
+            if denied.search(path):
+                self.fail(f"TR5 G3 patch path {path} is a denied path")
+                return
+
+    def test_semantic_scope(self) -> None:
+        """Each patched tsconfig changes only baseUrl or paths (G3)."""
+        base_sha = _trial_base_from_typecheck(self)
+        text = _read_text(TRACK_DIR / PATCH_G3_REL)
+        if text is None or not text.strip():
+            self.fail(f"TR5 {PATCH_G3_REL} is missing or empty")
+            return
+        assert text is not None
+        try:
+            result = apply_patch_to_base(text, base_sha)
+        except ValueError as exc:
+            self.fail(f"TR5 G3 patch does not apply to the base: {exc}")
+            return
+        for path, (before_text, after_text) in result.items():
+            if not path.endswith(".json"):
+                continue
+            try:
+                before = json.loads(before_text)
+                after = json.loads(after_text)
+            except json.JSONDecodeError as exc:
+                self.fail(f"TR5 G3 tsconfig {path} does not parse: {exc}")
+                return
+            violations = config_scope_violations(before, after, "G3")
+            if violations:
+                self.fail(
+                    f"TR5 G3 tsconfig {path} changes outside the G3 scope: "
+                    f"{violations[0]}"
+                )
+                return
+
+    def test_no_escapes(self) -> None:
+        """The G3 patch adds no escape and keeps the semantic scope."""
+        text = _read_text(TRACK_DIR / PATCH_G3_REL)
+        if text is None or not text.strip():
+            self.fail(f"TR5 {PATCH_G3_REL} is missing or empty")
+            return
+        assert text is not None
+        if escape_added(text):
+            self.fail(f"TR5 G3 patch adds an escape: {escape_added(text)[0]}")
+            return
+        base_sha = _trial_base_from_typecheck(self)
+        try:
+            result = apply_patch_to_base(text, base_sha)
+        except ValueError as exc:
+            self.fail(f"TR5 G3 patch does not apply to the base: {exc}")
+            return
+        for path, (before_text, after_text) in result.items():
+            if not path.endswith(".json"):
+                continue
+            before = json.loads(before_text)
+            after = json.loads(after_text)
+            violations = config_scope_violations(before, after, "G3")
+            if violations:
+                self.fail(f"TR5 G3 tsconfig {path} changes outside the G3 scope")
+                return
+
+    def test_rerun_on_patched_tree(self) -> None:
+        """Each G3 rerun log shows the group trial commit at or after it."""
+        record = _load_fixes(self)
+        group = _g3_group_record(self, record)
+        trial_commit = group.get("trial_commit")
+        epoch = group.get("trial_commit_epoch")
+        if not isinstance(trial_commit, str) or not trial_commit:
+            self.fail("TR5 G3 group names no trial commit")
+            return
+        if not isinstance(epoch, int):
+            self.fail("TR5 G3 group trial_commit_epoch is not an integer")
+            return
+        gates = _as_list(self, record.get("gates"), "fixes.json gates")
+        entries = _as_list(self, record.get("entries"), "fixes.json entries")
+        found = False
+        for entry in entries:
+            if not isinstance(entry, dict) or entry.get("group") != "G3":
+                continue
+            workspace = str(entry.get("workspace", "?"))
+            rerun = entry.get("rerun_b")
+            if not isinstance(rerun, dict):
+                self.fail(f"TR5 G3 entry for {workspace} holds no rerun_b row")
+                return
+            log_rel = rerun.get("log")
+            if not isinstance(log_rel, str) or not log_rel:
+                self.fail(f"TR5 G3 entry for {workspace} names no rerun log")
+                return
+            gate, log_text = _g1_read_gate_log(
+                self, gates, log_rel, f"G3 {workspace}"
+            )
+            found = True
+            if _labeled_line_value(log_text, "TRIAL_HEAD=") != trial_commit:
+                self.fail(f"TR5 G3 rerun for {workspace} ran before the group commit")
+                return
+            seen = _labeled_line_value(log_text, "TSC_VERSION=")
+            if seen is not None and seen != "Version 7.0.2":
+                self.fail(f"TR5 G3 rerun for {workspace} names no 7.0.2 label")
+                return
+            start = gate.get("start_epoch")
+            if not isinstance(start, int) or start < epoch:
+                self.fail(f"TR5 G3 rerun for {workspace} predates the group commit")
+                return
+        if not found:
+            self.fail("TR5 fixes.json holds no G3 entry with a rerun row")
+
+    def test_fix_results_recomputed(self) -> None:
+        """Each G3 rerun row matches its log and removes the regression pairs."""
+        record = _load_fixes(self)
+        trial = _load_test_run_record(self)
+        before_rows = {
+            str(row.get("workspace")): row
+            for row in trial.get("rows", [])
+            if isinstance(row, dict) and row.get("workspace")
+        }
+        regressions = _load_tr4_json(self, REGRESSIONS_REL, "regressions.json")
+        diff_map: dict[str, set[tuple[str, str]]] = {}
+        for row in regressions.get("rows", []):
+            if (
+                isinstance(row, dict)
+                and row.get("cause_class") == G3_CAUSE_CLASS
+                and row.get("kind") == "tests"
+            ):
+                diff_map[str(row.get("workspace"))] = {
+                    (str(p[0]), str(p[1])) for p in row.get("diff", [])
+                }
+        entries = _as_list(self, record.get("entries"), "fixes.json entries")
+        found = False
+        for entry in entries:
+            if not isinstance(entry, dict) or entry.get("group") != "G3":
+                continue
+            workspace = str(entry.get("workspace", "?"))
+            if workspace not in diff_map:
+                continue
+            rerun = entry.get("rerun_b")
+            if not isinstance(rerun, dict):
+                self.fail(f"TR5 G3 entry for {workspace} holds no rerun_b row")
+                return
+            found = True
+            log_rel = rerun.get("log")
+            if not isinstance(log_rel, str) or not log_rel:
+                self.fail(f"TR5 G3 rerun for {workspace} names no log")
+                return
+            log_text = _read_text(REPO_ROOT / log_rel)
+            if log_text is None:
+                self.fail(f"TR5 G3 rerun log for {workspace} is missing")
+                return
+            runner = str(before_rows.get(workspace, {}).get("runner", "vitest"))
+            after_pairs = {tuple(p) for p in parse_test_failures(log_text, runner)}
+            if sorted(after_pairs) != sorted(
+                {(str(p[0]), str(p[1])) for p in rerun.get("failures", [])}
+            ):
+                self.fail(f"TR5 G3 rerun for {workspace} failures differ from its log")
+                return
+            exit_label = _labeled_line_value(log_text, "SCRIPT_EXIT=")
+            if exit_label is None:
+                exit_label = _labeled_line_value(log_text, "WS_EXIT=")
+            if exit_label is None or int(exit_label) != rerun.get("exit_status"):
+                self.fail(f"TR5 G3 rerun for {workspace} exit differs from its log")
+                return
+            if entry.get("status") == "fixed":
+                for pair in after_pairs:
+                    if pair in diff_map[workspace]:
+                        self.fail(
+                            f"TR5 G3 rerun for {workspace} keeps a regression pair"
+                        )
+                        return
+                for pair in after_pairs:
+                    before_pairs = {
+                        (str(p[0]), str(p[1]))
+                        for p in before_rows.get(workspace, {}).get("failures", [])
+                    }
+                    if pair not in before_pairs:
+                        self.fail(
+                            f"TR5 G3 rerun for {workspace} adds a new failing pair"
+                        )
+                        return
+            else:
+                residual = {
+                    (str(p[0]), str(p[1])) for p in entry.get("residual", [])
+                }
+                if residual != after_pairs:
+                    self.fail(f"TR5 G3 residual for {workspace} differs from the rerun")
+                    return
+        if not found:
+            self.fail("TR5 fixes.json holds no G3 entry with a rerun row")
+
+    def test_dual_green_recorded(self) -> None:
+        """Each G3 side-A claim cites a committed-config 5.9.3 log."""
+        record = _load_fixes(self)
+        group = _g3_group_record(self, record)
+        trial_commit = group.get("trial_commit")
+        if not isinstance(trial_commit, str) or not trial_commit:
+            self.fail("TR5 G3 group names no trial commit")
+            return
+        entries = _as_list(self, record.get("entries"), "fixes.json entries")
+        found = False
+        for entry in entries:
+            if not isinstance(entry, dict) or entry.get("group") != "G3":
+                continue
+            workspace = str(entry.get("workspace", "?"))
+            found = True
+            dual = entry.get("dual_green")
+            if dual is True:
+                rerun_a = entry.get("rerun_a")
+                if not isinstance(rerun_a, dict):
+                    self.fail(f"TR5 G3 entry for {workspace} claims dual green with no A row")
+                    return
+                log_rel = rerun_a.get("log")
+                if not isinstance(log_rel, str) or not log_rel:
+                    self.fail(f"TR5 G3 entry for {workspace} names no A log")
+                    return
+                log_text = _read_text(REPO_ROOT / log_rel)
+                if log_text is None:
+                    self.fail(f"TR5 G3 A log for {workspace} is missing")
+                    return
+                if _g2_compiler_proof(log_text) != G2_PROOF_VERSION_593:
+                    self.fail(
+                        f"TR5 G3 A log for {workspace} holds no 5.9.3 "
+                        "compiler-proof line (TS_MODULE=<path> VERSION=5.9.3)"
+                    )
+                    return
+                if not _g2_control_config_ok(log_text):
+                    self.fail(
+                        f"TR5 G3 A log for {workspace} holds no "
+                        "committed-config line (CONTROL_CONFIG=committed)"
+                    )
+                    return
+                problems = check_rerun_log_content(
+                    log_text, rerun_a, trial_commit, "5.9.3"
+                )
+                if problems:
+                    self.fail(f"TR5 G3 A log for {workspace}: {problems[0]}")
+                    return
+            elif dual is False or dual == "not-checked":
+                reason = entry.get("dual_green_reason")
+                if not isinstance(reason, str) or not reason.strip():
+                    self.fail(f"TR5 G3 entry for {workspace} holds no dual-green reason")
+                    return
+            else:
+                self.fail(f"TR5 G3 entry for {workspace} dual_green is not a known value")
+                return
+        if not found:
+            self.fail("TR5 fixes.json holds no G3 entry to check dual green")
+
+    def test_pm_decision_complete(self) -> None:
+        """The ai row is a Q7 decision that defers the source edit to Phase 5."""
+        record = _load_fixes(self)
+        _g3_group_record(self, record)
+        entries = _as_list(self, record.get("entries"), "fixes.json entries")
+        ai = [
+            e
+            for e in entries
+            if isinstance(e, dict)
+            and e.get("group") == "G3"
+            and e.get("workspace") == G3_AI_WORKSPACE
+        ]
+        if len(ai) != 1:
+            self.fail("TR5 fixes.json holds no single G3 ai entry")
+            return
+        assert isinstance(ai[0], dict)
+        if ai[0].get("status") != "pm-decision":
+            self.fail("TR5 G3 ai entry is not a pm-decision row (decision Q7)")
+            return
+        decision_rel = ai[0].get("decision_file")
+        if not isinstance(decision_rel, str) or not decision_rel:
+            self.fail("TR5 G3 ai entry names no decision file")
+            return
+        decision_text = _read_text(REPO_ROOT / decision_rel)
+        if decision_text is None:
+            self.fail(f"TR5 G3 decision file is missing: {decision_rel}")
+            return
+        problems = _g3_decision_problems(ai[0], decision_text)
+        if problems:
+            self.fail(f"TR5 G3 ai decision: {problems[0]}")
+            return
+
+    def test_commit_hygiene(self) -> None:
+        """The G3 trial commit uses the trial form and matches the patch."""
+        record = _load_fixes(self)
+        group = _g3_group_record(self, record)
+        text = _read_text(TRACK_DIR / PATCH_G3_REL)
+        if text is None or not text.strip():
+            self.fail(f"TR5 {PATCH_G3_REL} is missing or empty")
+            return
+        assert text is not None
+        if G3_COMMIT_MARK not in text or G1_TRACK_MARK not in text:
+            self.fail("TR5 G3 patch misses the trial commit subject line")
+            return
+        if sorted(group.get("trial_commit_paths", [])) != sorted(patch_paths(text)):
+            self.fail("TR5 G3 trial_commit_paths differ from the patch paths")
+            return
+        for path in patch_paths(text):
+            if path == ".puppeteerrc.cjs" or path.endswith("/.puppeteerrc.cjs"):
+                self.fail("TR5 G3 patch stages the trial-only puppeteer config")
+                return
+
+    def test_gate_entries_valid(self) -> None:
+        """Each G3 gate ran under heavy-run at p2 and holds its labels."""
+        record = _load_fixes(self)
+        policy = record.get("load_policy")
+        if (
+            not isinstance(policy, dict)
+            or policy.get("max_load1") != TR5_MAX_LOAD1
+            or policy.get("wait_cap_s") != TR5_LOAD_WAIT_CAP_S
+        ):
+            self.fail("TR5 fixes.json load_policy differs from the PM ceiling and cap")
+            return
+        group = _g3_group_record(self, record)
+        trial_commit = group.get("trial_commit")
+        if not isinstance(trial_commit, str) or not trial_commit:
+            self.fail("TR5 G3 group names no trial commit")
+            return
+        gates = [
+            g
+            for g in _as_list(self, record.get("gates"), "fixes.json gates")
+            if isinstance(g, dict) and str(g.get("id", "")).startswith("TR5-G3-")
+        ]
+        if not gates:
+            self.fail("TR5 fixes.json holds no TR5-G3- gate entry")
+            return
+        intervals: list[tuple[int, int]] = []
+        for gate in gates:
+            assert isinstance(gate, dict)
+            for key in ("id", "heavy", "log", "start_epoch", "exit", "elapsed_s"):
+                if key not in gate:
+                    self.fail(f"TR5 gate misses key: {key}")
+                    return
+            log_rel = gate.get("log")
+            if not isinstance(log_rel, str) or not log_rel:
+                self.fail("TR5 gate names no log path")
+                return
+            log_text = _read_text(REPO_ROOT / log_rel)
+            if log_text is None:
+                self.fail(f"TR5 gate log is missing: {log_rel}")
+                return
+            if gate.get("heavy"):
+                command = gate.get("heavy_command", "")
+                if "HEAVY_PRIORITY=p2" not in str(command):
+                    self.fail(f"TR5 gate {gate.get('id')} names no p2 priority")
+                    return
+                if "HEAVY_MIN_AVAIL_MB=1500" not in str(command):
+                    self.fail(f"TR5 gate {gate.get('id')} names no memory floor")
+                    return
+                if not re.search(r"^HEAVY_RUN_ACTIVE=1\s*$", log_text, re.M):
+                    self.fail(f"TR5 gate {gate.get('id')} log misses the heavy-run mark")
+                    return
+                if not re.search(r"^HEAVY_PRIORITY=p2\s*$", log_text, re.M):
+                    self.fail(f"TR5 gate {gate.get('id')} log misses the p2 mark")
+                    return
+            gate_id = str(gate.get("id", "?"))
+            if gate_id in ("TR5-G3-patch", "TR5-G3-commit"):
+                continue
+            if gate_id.startswith(
+                (
+                    "TR5-G3-B-",
+                    "TR5-G3-A-",
+                    "TR5-G3-T-",
+                    "TR5-G3-ai-repro",
+                    "TR5-G3-probe-",
+                )
+            ):
+                if _labeled_line_value(log_text, "TRIAL_HEAD=") != trial_commit:
+                    self.fail(f"TR5 gate {gate_id} log names no G3 trial commit")
+                    return
+                if _labeled_line_value(log_text, "DIRTY=") != "0":
+                    self.fail(f"TR5 gate {gate_id} log misses DIRTY=0")
+                    return
+                if _labeled_line_value(log_text, "PROBE=") != "0":
+                    self.fail(f"TR5 gate {gate_id} log misses PROBE=0")
+                    return
+            if gate.get("exit") != 0:
+                self.fail(f"TR5 gate {gate.get('id')} exit is not 0")
+                return
+            elapsed = gate.get("elapsed_s")
+            if (
+                not isinstance(elapsed, (int, float))
+                or isinstance(elapsed, bool)
+                or not 0 <= elapsed < 1800
+            ):
+                self.fail(f"TR5 gate {gate.get('id')} elapsed time is outside the cap")
+                return
+            wall_total = gate.get("wall_total_s")
+            if (
+                not isinstance(wall_total, (int, float))
+                or isinstance(wall_total, bool)
+                or wall_total < elapsed
+            ):
+                self.fail(f"TR5 gate {gate.get('id')} wall_total_s is not the wrapper total")
+                return
+            retries = gate.get("retries")
+            if not isinstance(retries, int) or isinstance(retries, bool) or retries < 0:
+                self.fail(f"TR5 gate {gate.get('id')} retries is not a retry count")
+                return
+            start = gate.get("start_epoch")
+            if not isinstance(start, int):
+                self.fail(f"TR5 gate {gate.get('id')} start_epoch is not an integer")
+                return
+            end = start + int(elapsed)
+            for other_start, other_end in intervals:
+                if start < other_end and other_start < end:
+                    self.fail(f"TR5 gate {gate.get('id')} overlaps another gate interval")
+                    return
+            intervals.append((start, end))
+        entries = _as_list(self, record.get("entries"), "fixes.json entries")
+        for entry in entries:
+            if not isinstance(entry, dict) or entry.get("group") != "G3":
+                continue
+            for side in ("rerun_b", "rerun_a"):
+                rerun = entry.get(side)
+                if not isinstance(rerun, dict):
+                    continue
+                load1 = rerun.get("load1_start")
+                if (
+                    isinstance(load1, (int, float))
+                    and not isinstance(load1, bool)
+                    and load1 > TR5_MAX_LOAD1
+                    and rerun.get("noisy") is not True
+                ):
+                    self.fail(f"TR5 G3 rerun for {entry.get('workspace')} hides a noisy row")
+                    return
+
+    def test_no_deploy_or_push_in_logs(self) -> None:
+        """No G3 gate log holds a deploy or push command."""
+        record = _load_fixes(self)
+        gates = [
+            g
+            for g in _as_list(self, record.get("gates"), "fixes.json gates")
+            if isinstance(g, dict) and str(g.get("id", "")).startswith("TR5-G3-")
+        ]
+        if not gates:
+            self.fail("TR5 fixes.json holds no TR5-G3- gate entry")
+            return
+        for gate in gates:
+            assert isinstance(gate, dict)
+            log_rel = gate.get("log")
+            if not isinstance(log_rel, str) or not log_rel:
+                self.fail("TR5 gate names no log path")
+                return
+            log_text = _read_text(REPO_ROOT / log_rel)
+            if log_text is None:
+                self.fail(f"TR5 gate log is unreadable: {log_rel}")
+                return
+            if DEPLOY_PATTERN.search(log_text):
+                self.fail(f"TR5 gate {gate.get('id')} log holds a deploy or push line")
+                return
+
+    def test_install_command_form(self) -> None:
+        """A TR5 G3 fix gate runs no install; others use the trial form."""
+        record = _load_fixes(self)
+        gates = [
+            g
+            for g in _as_list(self, record.get("gates"), "fixes.json gates")
+            if isinstance(g, dict) and str(g.get("id", "")).startswith("TR5-G3-")
+        ]
+        if not gates:
+            self.fail("TR5 fixes.json holds no TR5-G3- gate entry")
+            return
+        for gate in gates:
+            assert isinstance(gate, dict)
+            log_rel = gate.get("log")
+            if not isinstance(log_rel, str) or not log_rel:
+                self.fail("TR5 gate names no log path")
+                return
+            log_text = _read_text(REPO_ROOT / log_rel)
+            if log_text is None:
+                self.fail(f"TR5 gate log is unreadable: {log_rel}")
+                return
+            gate_id = str(gate.get("id", "?"))
+            for line in log_text.splitlines():
+                if "pnpm install" not in line:
+                    continue
+                if gate_id.startswith("TR5-G3-B") or gate_id.startswith(
+                    "TR5-G3-A"
+                ) or gate_id.startswith("TR5-G3-T"):
+                    self.fail(f"TR5 fix gate {gate_id} runs an install")
+                    return
+                for token in TR5_INSTALL_FORM_TOKENS:
+                    if token not in line:
+                        self.fail(f"TR5 log {gate_id} install line misses the trial form")
+                        return
+
+    def test_green_commits_after_tr5_base(self) -> None:
+        """Green commits on TR5 evidence paths descend from P3_TR5_BASE."""
+        tr5_base = _tr5_base_sha(self)
+        commits = os.environ.get("P3_GREEN_COMMITS", "").split()
+        if not commits:
+            self.fail("P3_GREEN_COMMITS is unset or empty")
+            return
+        for sha in commits:
+            code, out = _run_git(["show", "--name-only", "--format=", sha])
+            if code != 0:
+                self.fail(f"TR5 Green commit does not resolve: {sha}")
+                return
+            touched = [
+                line
+                for line in out.splitlines()
+                if line.startswith("evidence/phase3/trial/fixes.json")
+                or line.startswith("evidence/phase3/trial/patches/")
+                or line.startswith("evidence/phase3/trial/regressions-after.json")
+                or line.startswith("evidence/phase3/pm-decisions/")
+            ]
+            for path in touched:
+                code, _ = _run_git(["merge-base", "--is-ancestor", tr5_base, sha])
+                if code != 0:
+                    self.fail(f"TR5 Green commit {sha} predates P3_TR5_BASE")
+                    return
+
+    def test_root_cause_cited(self) -> None:
+        """Each G3 entry cites a root-cause line that exists in its log."""
+        record = _load_fixes(self)
+        _g3_group_record(self, record)
+        entries = _as_list(self, record.get("entries"), "fixes.json entries")
+        mine = [
+            e
+            for e in entries
+            if isinstance(e, dict) and e.get("group") == "G3"
+        ]
+        if not mine:
+            self.fail("TR5 fixes.json holds no G3 entry")
+            return
+        for entry in mine:
+            assert isinstance(entry, dict)
+            workspace = str(entry.get("workspace", "?"))
+            cause = entry.get("root_cause")
+            if not isinstance(cause, str) or not cause.strip():
+                self.fail(f"TR5 G3 entry for {workspace} names no root cause")
+                return
+            if not re.search(r"TS\d+|FAIL|Cannot find|error", cause):
+                self.fail(f"TR5 G3 root cause for {workspace} names no diagnostic code")
+                return
+            log_rel = entry.get("evidence_log")
+            if not isinstance(log_rel, str) or not log_rel:
+                self.fail(f"TR5 G3 entry for {workspace} names no evidence log")
+                return
+            log_text = _read_text(REPO_ROOT / log_rel)
+            if log_text is None:
+                self.fail(f"TR5 G3 evidence log for {workspace} is missing")
+                return
+            if cause not in log_text:
+                self.fail(f"TR5 G3 root cause for {workspace} is not in its log")
+                return
+            if workspace == G3_AI_WORKSPACE:
+                if not log_rel.endswith("TR5-G3-ai-repro.log"):
+                    self.fail("TR5 G3 ai entry cites no TR5-G3-ai-repro log")
+                    return
+
+    def test_knock_on_rerun_order(self) -> None:
+        """G3 reruns start after the G1 and G2 trial commits."""
+        record = _load_fixes(self)
+        groups = _as_list(self, record.get("groups"), "fixes.json groups")
+        epochs: dict[str, Any] = {}
+        for gid in ("G1", "G2"):
+            match = [g for g in groups if isinstance(g, dict) and g.get("id") == gid]
+            if len(match) != 1:
+                self.fail(f"TR5 fixes.json holds no single {gid} group")
+                return
+            epochs[gid] = match[0].get("trial_commit_epoch")
+        gates = {str(g.get("id")): g for g in _as_list(self, record.get("gates"), "fixes.json gates") if isinstance(g, dict)}
+        entries = _as_list(self, record.get("entries"), "fixes.json entries")
+        found = False
+        for entry in entries:
+            if not isinstance(entry, dict) or entry.get("group") != "G3":
+                continue
+            workspace = str(entry.get("workspace", "?"))
+            rerun = entry.get("rerun_b")
+            if not isinstance(rerun, dict):
+                self.fail(f"TR5 G3 entry for {workspace} holds no rerun_b row")
+                return
+            found = True
+            log_rel = rerun.get("log")
+            gate = gates.get(next((gid for gid, g in gates.items() if isinstance(g, dict) and g.get("log") == log_rel), ""))
+            start = gate.get("start_epoch") if isinstance(gate, dict) else None
+            problems = _g3_order_problems(start, epochs["G1"], epochs["G2"], entry.get("depends_on"))
+            if problems:
+                self.fail(f"TR5 G3 rerun for {workspace}: {problems[0]}")
+                return
+        if not found:
+            self.fail("TR5 fixes.json holds no G3 entry to check the order")
+
+    def test_rerun_pairs_monotone(self) -> None:
+        """G3 rerun failing pairs are a subset of the TR3 failing pairs."""
+        record = _load_fixes(self)
+        trial = _load_test_run_record(self)
+        before_rows = {
+            str(row.get("workspace")): row
+            for row in trial.get("rows", [])
+            if isinstance(row, dict) and row.get("workspace")
+        }
+        entries = _as_list(self, record.get("entries"), "fixes.json entries")
+        found = False
+        for entry in entries:
+            if not isinstance(entry, dict) or entry.get("group") != "G3":
+                continue
+            workspace = str(entry.get("workspace", "?"))
+            if entry.get("status") != "fixed":
+                continue
+            rerun = entry.get("rerun_b")
+            if not isinstance(rerun, dict):
+                self.fail(f"TR5 G3 entry for {workspace} holds no rerun_b row")
+                return
+            found = True
+            log_rel = rerun.get("log")
+            if not isinstance(log_rel, str) or not log_rel:
+                self.fail(f"TR5 G3 rerun for {workspace} names no log")
+                return
+            log_text = _read_text(REPO_ROOT / log_rel)
+            if log_text is None:
+                self.fail(f"TR5 G3 rerun log for {workspace} is missing")
+                return
+            runner = str(before_rows.get(workspace, {}).get("runner", "vitest"))
+            after_pairs = {tuple(p) for p in parse_test_failures(log_text, runner)}
+            before_pairs = {
+                tuple(p) for p in before_rows.get(workspace, {}).get("failures", [])
+            }
+            for pair in sorted(after_pairs):
+                if pair not in before_pairs:
+                    self.fail(f"TR5 G3 rerun for {workspace} adds a new failing pair")
+                    return
+        if not found:
+            self.fail("TR5 fixes.json holds no fixed G3 entry to check pairs")
+
+    def test_test_file_edit_is_config_only(self) -> None:
+        """Test-file hunks change config literals without weakening tests."""
+        text = _read_text(TRACK_DIR / PATCH_G3_REL)
+        if text is None or not text.strip():
+            self.fail(f"TR5 {PATCH_G3_REL} is missing or empty")
+            return
+        assert text is not None
+        hunks = _g3_patch_hunks(text)
+        touched = [p for p in hunks if p.endswith(".test.ts") or p.endswith(".test.tsx")]
+        if not touched:
+            self.fail("TR5 G3 patch holds no test-file hunk")
+            return
+        for path in touched:
+            added, removed = hunks[path]
+            problems = _g3_test_hunk_problems(added, removed)
+            if problems:
+                self.fail(f"TR5 G3 test-file hunk for {path}: {problems[0]}")
+                return
+
+    def test_ai_edit_is_config_or_decision(self) -> None:
+        """No G3 patch path edits `packages/ai/src/` source files."""
+        text = _read_text(TRACK_DIR / PATCH_G3_REL)
+        if text is None or not text.strip():
+            self.fail(f"TR5 {PATCH_G3_REL} is missing or empty")
+            return
+        assert text is not None
+        problems = _g3_ai_patch_problems(patch_paths(text))
+        if problems:
+            self.fail(problems[0])
+            return
+
+    def test_routed_boot_pair_closed(self) -> None:
+        """The routed boot pair is closed by the relative-paths assertion."""
+        record = _load_fixes(self)
+        group = _g3_group_record(self, record)
+        trial_commit = group.get("trial_commit")
+        if not isinstance(trial_commit, str) or not trial_commit:
+            self.fail("TR5 G3 group names no trial commit")
+            return
+        routed = _as_list(self, record.get("routed_to_g3", []), "routed_to_g3")
+        boot = [
+            r
+            for r in routed
+            if isinstance(r, dict)
+            and r.get("workspace") == G3_BOOT_WORKSPACE
+            and r.get("file") == G3_BOOT_TEST
+        ]
+        if not boot:
+            self.fail("TR5 fixes.json routed_to_g3 holds no marketing boot entry")
+            return
+        assert isinstance(boot[0], dict)
+        if G2_ROUTED_G3_REASON not in str(boot[0].get("reason", "")):
+            self.fail("TR5 routed boot entry names no baseUrl-removal reason")
+            return
+        if G2_ROUTED_G3_CHANGE not in str(boot[0].get("expected_g3_change", "")):
+            self.fail("TR5 routed boot entry names no G3 test-file change")
+            return
+        text = _read_text(TRACK_DIR / PATCH_G3_REL)
+        if text is None or not text.strip():
+            self.fail(f"TR5 {PATCH_G3_REL} is missing or empty")
+            return
+        assert text is not None
+        hunks = _g3_patch_hunks(text)
+        if G3_BOOT_TEST not in hunks:
+            self.fail("TR5 G3 patch holds no marketing boot test-file hunk")
+            return
+        added, _ = hunks[G3_BOOT_TEST]
+        if not any('["./app/*"]' in line for line in added):
+            self.fail('TR5 G3 boot hunk adds no ["./app/*"] relative-paths assertion')
+            return
+        if any('"' + "app/*" + '"' in line and '"./app/*"' not in line for line in added):
+            self.fail("TR5 G3 boot hunk keeps a non-relative app/* value")
+            return
+        entries = _as_list(self, record.get("entries"), "fixes.json entries")
+        boot_entries = [
+            e
+            for e in entries
+            if isinstance(e, dict)
+            and e.get("group") == "G3"
+            and e.get("workspace") == G3_BOOT_WORKSPACE
+            and G3_BOOT_TEST in [str(p) for p in e.get("fix_paths", [])]
+        ]
+        if not boot_entries:
+            self.fail("TR5 fixes.json holds no G3 boot entry that fixes the boot file")
+            return
+        assert isinstance(boot_entries[0], dict)
+        if boot_entries[0].get("status") != "fixed":
+            self.fail("TR5 G3 boot entry is not fixed")
+            return
+        rerun = boot_entries[0].get("rerun_b")
+        if not isinstance(rerun, dict):
+            self.fail("TR5 G3 boot entry holds no rerun_b row")
+            return
+        log_rel = rerun.get("log")
+        if not isinstance(log_rel, str) or not log_rel:
+            self.fail("TR5 G3 boot entry names no rerun log")
+            return
+        log_text = _read_text(REPO_ROOT / log_rel)
+        if log_text is None:
+            self.fail("TR5 G3 boot rerun log is missing")
+            return
+        if _labeled_line_value(log_text, "TRIAL_HEAD=") != trial_commit:
+            self.fail("TR5 G3 boot rerun ran before the G3 trial commit")
+            return
+        if _labeled_line_value(log_text, "DIRTY=") != "0":
+            self.fail("TR5 G3 boot rerun log misses DIRTY=0")
+            return
+        if _labeled_line_value(log_text, "PROBE=") != "0":
+            self.fail("TR5 G3 boot rerun log misses PROBE=0")
+            return
+        pair = (G3_BOOT_TEST, str(boot[0].get("test", "")))
+        runner = "vitest"
+        after_pairs = {tuple(p) for p in parse_test_failures(log_text, runner)}
+        if pair in after_pairs:
+            self.fail("TR5 G3 boot rerun still fails the routed boot pair")
+            return
+        boot_ok = (
+            _labeled_line_value(log_text, "TEST_FILES_PASSED=")
+            or _labeled_line_value(log_text, "Test Files=")
+        )
+        if boot_ok is None and "1 failed" in log_text:
+            self.fail("TR5 G3 boot rerun log shows a failing test file")
+            return
+
+    def test_positive_control(self) -> None:
+        """An in-memory contract-exact record passes every G3 rule."""
+        head = "10b452e90a2c7a08e7677c92e6228ee1a91801b9"
+        gated = (
+            f"TRIAL_HEAD={head}\nDIRTY=0\nPROBE=0\nSCRIPT_EXIT=0\nDIAGNOSTICS=0\n"
+        )
+        self.assertEqual(_labeled_line_value(gated, "TRIAL_HEAD="), head)
+        self.assertEqual(_labeled_line_value(gated, "DIRTY="), "0")
+        self.assertEqual(_labeled_line_value(gated, "PROBE="), "0")
+        self.assertTrue(
+            _g2_control_config_ok("CONTROL_CONFIG=committed\n")
+        )
+        self.assertFalse(_g2_control_config_ok("TSC_VERSION=Version 5.9.3\n"))
+        self.assertEqual(
+            _g2_compiler_proof(
+                "TS_MODULE=/ts59/typescript/package.json VERSION=5.9.3\n"
+            ),
+            G2_PROOF_VERSION_593,
+        )
+        self.assertTrue(_g3_boot_assertion_ok('expect(paths["@/*"]).toEqual(["./app/*"])'))
+        self.assertFalse(_g3_boot_assertion_ok('expect(paths["@/*"]).toEqual(["app/*"])'))
+        self.assertEqual(
+            _g3_test_hunk_problems(
+                ['  baseUrl: undefined,', '  paths: { "@/*": ["./app/*"] },'],
+                ['  paths: { "@/*": ["app/*"] },'],
+            ),
+            [],
+        )
+        self.assertEqual(
+            _g3_ai_patch_problems([G3_SCAFFOLD_TEST, "packages/ai/tsconfig.json"]),
+            [],
+        )
+        self.assertEqual(
+            _g3_decision_problems(
+                {"decision_file": "evidence/phase3/pm-decisions/js-api-consumer.md"},
+                "Options\nA B C\nDefault: defer the packages/ai source edit to Phase 5.",
+            ),
+            [],
+        )
+        self.assertEqual(
+            _g3_order_problems(100, 90, 95, ["G1", "G2"]),
+            [],
+        )
+        good_patch = (
+            "diff --git a/packages/ai/tsconfig.json b/packages/ai/tsconfig.json\n"
+            "--- a/packages/ai/tsconfig.json\n+++ b/packages/ai/tsconfig.json\n"
+            "@@ -1,3 +1,3 @@\n"
+            " {\n"
+            '-  "baseUrl": ".",\n'
+            '+  "paths": {},\n'
+            " }\n"
+        )
+        self.assertEqual(
+            config_scope_violations(
+                {"compilerOptions": {"baseUrl": "."}},
+                {"compilerOptions": {"paths": {}}},
+                "G3",
+            ),
+            [],
+        )
+        self.assertEqual(escape_added(good_patch), [])
+        self.assertEqual(
+            patch_paths(good_patch), ["packages/ai/tsconfig.json"]
+        )
+        verify_log = "TRIAL_HEAD=abc\nBUILD_AFTER=0\nHTTP_ROOT=200\nHTTP_CAMPAIGNS=401\n"
+        self.assertEqual(_labeled_line_value(verify_log, "HTTP_ROOT="), "200")
+        self.assertEqual(_labeled_line_value(verify_log, "HTTP_CAMPAIGNS="), "401")
+
+    def test_negative_variants(self) -> None:
+        """One broken variant per G3 rule fails exactly that rule."""
+        self.assertFalse(_g3_boot_assertion_ok('toEqual(["app/*"])'))
+        weaken = _g3_test_hunk_problems(["  it.skip('x', () => {});"], [])
+        self.assertTrue(weaken)
+        self.assertIn("weakening", weaken[0])
+        removed = _g3_test_hunk_problems([], ["expect(x).toBe(1);"])
+        self.assertTrue(removed)
+        self.assertIn("expect(", removed[0])
+        self.assertTrue(_g3_ai_patch_problems(["packages/ai/src/build.ts"]))
+        decided = _g3_decision_problems(
+            {"decision_file": ""},
+            "Options\nDefault: fix the source now.",
+        )
+        self.assertTrue(decided)
+        self.assertTrue(_g3_order_problems(80, 90, 95, ["G1", "G2"]))
+        self.assertTrue(_g3_order_problems(100, 90, 95, ["G2"]))
+        self.assertFalse(_g2_control_config_ok("CONTROL_CONFIG=patched\n"))
+        self.assertNotEqual(
+            _g2_compiler_proof("TS_MODULE=/x/package.json VERSION=7.0.2\n"),
+            G2_PROOF_VERSION_593,
+        )
+        self.assertIsNone(_g2_compiler_proof("TSC_VERSION=Version 5.9.3\n"))
+        self.assertEqual(_labeled_line_value("built 200 modules\n", "HTTP_ROOT="), None)
+
+    def test_gate_driver_scripts_committed(self) -> None:
+        """A committed trial driver claims the G3 gates and reads HEAD."""
+        code, out = _run_git(
+            [
+                "ls-files",
+                f"measure/tracks/{TRACK_ID}/evidence/phase3/trial",
+            ]
+        )
+        if code != 0:
+            self.fail("TR5 driver scan of the committed trial folder failed")
+            return
+        names = [
+            line.strip()
+            for line in out.splitlines()
+            if line.strip().endswith(".py")
+        ]
+        if not names:
+            self.fail("TR5 evidence/phase3/trial/ holds no committed driver script")
+            return
+        claiming: list[str] = []
+        for name in names:
+            text = _read_text(REPO_ROOT / name)
+            if text is None:
+                self.fail(f"TR5 committed driver {name} is unreadable")
+                return
+            if "TR5-G3-" in text:
+                claiming.append(name)
+                if not driver_prints_measured_head(text):
+                    self.fail(
+                        f"TR5 driver {name} prints TRIAL_HEAD without "
+                        "reading git rev-parse HEAD"
+                    )
+                    return
+        if not claiming:
+            self.fail(
+                "TR5 no committed driver under evidence/phase3/trial/ claims G3 "
+                "gates (a TR5-G3- gate id); capture-tr5.py hard-codes "
+                "TR5-G1- gate ids"
+            )
+            return
+
+    def test_rerun_logs_name_committed_driver(self) -> None:
+        """Each G3 rerun log names the committed driver that produced it."""
+        record = _load_fixes(self)
+        gates = [
+            g
+            for g in _as_list(self, record.get("gates"), "fixes.json gates")
+            if isinstance(g, dict)
+            and (
+                str(g.get("id", "")).startswith("TR5-G3-B-")
+                or str(g.get("id", "")).startswith("TR5-G3-A-")
+                or str(g.get("id", "")).startswith("TR5-G3-T-")
+            )
+        ]
+        if not gates:
+            self.fail("TR5 fixes.json holds no TR5-G3-B-, TR5-G3-A-, or TR5-G3-T- gate")
             return
         code, out = _run_git(
             ["ls-files", f"measure/tracks/{TRACK_ID}/evidence/phase3/trial"]
