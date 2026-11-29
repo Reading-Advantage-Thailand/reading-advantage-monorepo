@@ -3,7 +3,7 @@
 One-compiler plan and PM report for the TypeScript 7.0.2 trial.
 
 MATRIX_ROWS=14
-PEER_CONSUMERS=88
+PEER_CONSUMERS=19
 
 ## Memory and time
 
@@ -863,7 +863,7 @@ Every ownership-matrix consumer with its TypeScript 7 state and the action that 
    "consumer": "commitlint (transitive peer)",
    "ts7_state": "works",
    "basis": "static",
-   "action": "No change: commitlint never calls the compiler API; the peer is transitive only on the single install.",
+   "action": "Static inference only: the root-manifest probe finds no compiler-API import and the zero-hit static scan does not prove runtime compatibility; keep the single install in Phase 5 and confirm the installed loader contract before rollout.",
    "removes_second_install": true,
    "probe_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR7-probe-commitlint.log"
   },
@@ -923,91 +923,22 @@ Every ownership-matrix consumer with its TypeScript 7 state and the action that 
   }
  ],
  "other_peer_consumers": [
-  "'@trpc/client",
-  "'@trpc/client@11.18.0(@trpc/server@11.18.0(typescript@5.9.3))(typescript",
-  "'@trpc/react-query",
-  "'@trpc/react-query@11.18.0(@tanstack/react-query@5.101.0(react@19.2.9))(@trpc/client@11.18.0(@trpc/server@11.18.0(typescript@5.9.3))(typescript@5.9.3))(@trpc/server@11.18.0(typescript@5.9.3))(react@19.2.9)(typescript",
-  "'@trpc/server",
-  "'@trpc/server@11.18.0(typescript",
-  "'@typescript-eslint/eslint-plugin",
-  "'@typescript-eslint/eslint-plugin@8.61.1(@typescript-eslint/parser@8.61.1(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.4(jiti@2.7.0))(typescript",
-  "'@typescript-eslint/parser",
-  "'@typescript-eslint/parser@8.61.1(eslint@9.39.4(jiti@2.7.0))(typescript",
-  "'@typescript-eslint/project-service",
-  "'@typescript-eslint/project-service@8.61.1(typescript",
-  "'@typescript-eslint/tsconfig-utils",
-  "'@typescript-eslint/tsconfig-utils@8.61.1(typescript",
-  "'@typescript-eslint/type-utils",
-  "'@typescript-eslint/type-utils@8.61.1(eslint@9.39.4(jiti@2.7.0))(typescript",
-  "'@typescript-eslint/typescript-estree",
-  "'@typescript-eslint/typescript-estree@5.62.0(typescript",
-  "'@typescript-eslint/typescript-estree@8.61.1(typescript",
-  "'@typescript-eslint/utils",
-  "'@typescript-eslint/utils@8.61.1(eslint@9.39.4(jiti@2.7.0))(typescript",
-  ".",
-  "apps/accounting",
-  "apps/accounts",
-  "apps/activity-vinext-fixture",
-  "apps/advantage-games",
-  "apps/codecamp-advantage",
-  "apps/marketing",
-  "apps/primary-advantage",
-  "apps/reading-advantage",
-  "apps/sales-advantage",
-  "apps/science-advantage",
-  "apps/storytime",
-  "apps/workbooks",
-  "apps/www-reading-advantage",
+  "@trpc/client",
+  "@trpc/react-query",
+  "@trpc/server",
+  "@typescript-eslint/eslint-plugin",
+  "@typescript-eslint/parser",
+  "@typescript-eslint/project-service",
+  "@typescript-eslint/tsconfig-utils",
+  "@typescript-eslint/type-utils",
+  "@typescript-eslint/typescript-estree",
+  "@typescript-eslint/utils",
   "cosmiconfig",
   "cosmiconfig-typescript-loader",
-  "cosmiconfig-typescript-loader@6.3.0(@types/node@20.19.43)(cosmiconfig@9.0.2(typescript@5.9.3))(typescript",
-  "cosmiconfig@9.0.2(typescript",
   "eslint-config-next",
-  "eslint-config-next@16.0.0(@typescript-eslint/parser@8.61.1(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.4(jiti@2.7.0))(typescript",
-  "eslint-config-next@16.0.0(eslint@9.39.4(jiti@2.7.0))(typescript",
   "next-intl",
-  "next-intl@4.13.0(@swc/helpers@0.5.23)(next@16.4.1(@opentelemetry/api@1.9.1)(@playwright/test@1.61.0)(@types/node@20.19.43)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react@19.2.9)(typescript",
-  "packages/activity-react",
-  "packages/activity-runtime",
-  "packages/activity-tutorial",
-  "packages/advantage-play-kit",
-  "packages/advantage-play-kit-3d",
-  "packages/ai",
-  "packages/api",
-  "packages/architecture-enforcement",
-  "packages/auth",
-  "packages/auth-client",
-  "packages/avatar-kit",
-  "packages/backend",
-  "packages/codecamp-knowledge",
-  "packages/config",
-  "packages/db",
-  "packages/domain",
-  "packages/game-cartridges",
-  "packages/game-cartridges-3d",
-  "packages/game-contracts",
-  "packages/integrations/github",
-  "packages/knowledge-space-core",
-  "packages/knowledge-space-practice",
-  "packages/mastery-runtime-compat",
-  "packages/practice-core",
-  "packages/read-along",
-  "packages/sales-knowledge",
-  "packages/srs-engine",
-  "packages/storage",
-  "packages/types",
-  "packages/ui",
-  "packages/utils",
-  "packages/webhooks",
-  "services/session-service",
-  "services/worker",
   "ts-api-utils",
-  "ts-api-utils@2.5.0(typescript",
-  "ts-node@10.9.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(@types/node@20.19.43)(typescript",
-  "tsup@8.5.1(@swc/core@1.15.41(@swc/helpers@0.5.23))(jiti@2.7.0)(postcss@8.5.31)(tsx@4.22.4)(typescript@5.9.3)(yaml",
-  "tsutils",
-  "tsutils@3.21.0(typescript",
-  "typescript-eslint@8.61.1(eslint@9.39.4(jiti@2.7.0))(typescript"
+  "tsutils"
  ],
  "ja1_consumers": [
   {
@@ -1155,8 +1086,10 @@ Every ownership-matrix consumer with its TypeScript 7 state and the action that 
     "isVariableDeclaration",
     "isVariableDeclarationList"
    ],
-   "candidate": "oxc-parser",
-   "owner": "TR7 / Phase 5"
+   "candidate": "none-yet",
+   "owner": "TR7 / Phase 5",
+   "action": "Phase 5 probes a supported replacement; AST-only oxc-parser does not cover host/emit/type-checker members; no product source change in Phase 3; rollout only after a corrected independent review passes. Source: 7.0.2 exports no JavaScript compiler API for the host members used by phase-7-i18n-contract.ts; TR7 probes a replacement in Phase 5.",
+   "phase5_gate": "Unresolved in Phase 3; Phase 5 must land a supported replacement or an explicit unresolved gate before rollout."
   },
   {
    "workspace": "apps/marketing",
@@ -1275,8 +1208,10 @@ Every ownership-matrix consumer with its TypeScript 7 state and the action that 
     "isVariableDeclaration",
     "isVariableDeclarationList"
    ],
-   "candidate": "oxc-parser",
-   "owner": "TR7 / Phase 5"
+   "candidate": "none-yet",
+   "owner": "TR7 / Phase 5",
+   "action": "Phase 5 probes a supported replacement; AST-only oxc-parser does not cover host/emit/type-checker members; no product source change in Phase 3; rollout only after a corrected independent review passes. Source: 7.0.2 exports no JavaScript compiler API for the host members used by phase-7-i18n-contract.ts; TR7 probes a replacement in Phase 5.",
+   "phase5_gate": "Unresolved in Phase 3; Phase 5 must land a supported replacement or an explicit unresolved gate before rollout."
   },
   {
    "workspace": "apps/marketing",
@@ -1301,6 +1236,15 @@ Every ownership-matrix consumer with its TypeScript 7 state and the action that 
    "owner": "TR7 / Phase 5"
   },
   {
+   "workspace": "apps/science-advantage",
+   "kind": "tests",
+   "indirect_via": "@typescript-eslint/typescript-estree",
+   "candidate": "none-yet",
+   "owner": "TR7 / Phase 5",
+   "action": "Phase 5 probes a supported replacement for the indirect path @typescript-eslint/typescript-estree; no product source change in Phase 3; rollout only after a corrected independent review passes. Source: The API is reached through @typescript-eslint/typescript-estree; no file in apps/science-advantage imports typescript directly. TR7 lists the import path and Phase 5 picks a replacement.",
+   "evidence": "JA-1 fence indirect_via @typescript-eslint/typescript-estree; candidate 'none-yet'; covers 6 trial rows"
+  },
+  {
    "workspace": "apps/storytime",
    "kind": "tests",
    "file": "apps/storytime/__tests__/look-2d-sound.test.ts",
@@ -1412,8 +1356,10 @@ Every ownership-matrix consumer with its TypeScript 7 state and the action that 
     "resolveModuleName",
     "sys"
    ],
-   "candidate": "oxc-parser",
-   "owner": "TR7 / Phase 5"
+   "candidate": "none-yet",
+   "owner": "TR7 / Phase 5",
+   "action": "Phase 5 probes a supported replacement; AST-only oxc-parser does not cover host/emit/type-checker members; no product source change in Phase 3; rollout only after a corrected independent review passes. Source: 7.0.2 exports no JavaScript compiler API for the host members used by phase1-boundary.test.ts; TR7 probes a replacement in Phase 5.",
+   "phase5_gate": "Unresolved in Phase 3; Phase 5 must land a supported replacement or an explicit unresolved gate before rollout."
   },
   {
    "workspace": "apps/storytime",
@@ -1568,8 +1514,10 @@ Every ownership-matrix consumer with its TypeScript 7 state and the action that 
     "resolveModuleName",
     "sys"
    ],
-   "candidate": "oxc-parser",
-   "owner": "TR7 / Phase 5"
+   "candidate": "none-yet",
+   "owner": "TR7 / Phase 5",
+   "action": "Phase 5 probes a supported replacement; AST-only oxc-parser does not cover host/emit/type-checker members; no product source change in Phase 3; rollout only after a corrected independent review passes. Source: 7.0.2 exports no JavaScript compiler API for the host members used by phase1-boundary.test.ts; TR7 probes a replacement in Phase 5.",
+   "phase5_gate": "Unresolved in Phase 3; Phase 5 must land a supported replacement or an explicit unresolved gate before rollout."
   },
   {
    "workspace": "apps/storytime",
@@ -1851,8 +1799,10 @@ Every ownership-matrix consumer with its TypeScript 7 state and the action that 
     "parseJsonConfigFileContent",
     "sys"
    ],
-   "candidate": "oxc-parser",
-   "owner": "TR7 / Phase 5"
+   "candidate": "none-yet",
+   "owner": "TR7 / Phase 5",
+   "action": "Phase 5 probes a supported replacement; AST-only oxc-parser does not cover host/emit/type-checker members; no product source change in Phase 3; rollout only after a corrected independent review passes. Source: 7.0.2 exports no JavaScript compiler API for the host members used by analyzer.ts; TR7 probes a replacement in Phase 5.",
+   "phase5_gate": "Unresolved in Phase 3; Phase 5 must land a supported replacement or an explicit unresolved gate before rollout."
   },
   {
    "workspace": "packages/architecture-enforcement",
@@ -1972,8 +1922,10 @@ Every ownership-matrix consumer with its TypeScript 7 state and the action that 
     "parseJsonConfigFileContent",
     "sys"
    ],
-   "candidate": "oxc-parser",
-   "owner": "TR7 / Phase 5"
+   "candidate": "none-yet",
+   "owner": "TR7 / Phase 5",
+   "action": "Phase 5 probes a supported replacement; AST-only oxc-parser does not cover host/emit/type-checker members; no product source change in Phase 3; rollout only after a corrected independent review passes. Source: 7.0.2 exports no JavaScript compiler API for the host members used by analyzer.ts; TR7 probes a replacement in Phase 5.",
+   "phase5_gate": "Unresolved in Phase 3; Phase 5 must land a supported replacement or an explicit unresolved gate before rollout."
   },
   {
    "workspace": "packages/architecture-enforcement",
@@ -2019,6 +1971,24 @@ Every ownership-matrix consumer with its TypeScript 7 state and the action that 
    ],
    "candidate": "oxc-parser",
    "owner": "TR7 / Phase 5"
+  },
+  {
+   "workspace": "packages/backend",
+   "kind": "tests",
+   "indirect_via": "../architecture-enforcement/src/analyzer.ts",
+   "candidate": "none-yet",
+   "owner": "TR7 / Phase 5",
+   "action": "Phase 5 probes a supported replacement for the indirect path ../architecture-enforcement/src/analyzer.ts; no product source change in Phase 3; rollout only after a corrected independent review passes. Source: The API is reached through ../architecture-enforcement/src/analyzer.ts; no file in packages/backend imports typescript directly. TR7 lists the import path and Phase 5 picks a replacement.",
+   "evidence": "JA-1 fence indirect_via ../architecture-enforcement/src/analyzer.ts; candidate 'none-yet'; covers 1 trial rows"
+  },
+  {
+   "workspace": "packages/codecamp-knowledge",
+   "kind": "tests",
+   "indirect_via": "@reading-advantage/activity-tutorial",
+   "candidate": "none-yet",
+   "owner": "TR7 / Phase 5",
+   "action": "Phase 5 probes a supported replacement for the indirect path @reading-advantage/activity-tutorial; no product source change in Phase 3; rollout only after a corrected independent review passes. Source: The API is reached through @reading-advantage/activity-tutorial; no file in packages/codecamp-knowledge imports typescript directly. TR7 lists the import path and Phase 5 picks a replacement.",
+   "evidence": "JA-1 fence indirect_via @reading-advantage/activity-tutorial; candidate 'none-yet'; covers 2 trial rows"
   },
   {
    "workspace": "packages/config",
@@ -2052,7 +2022,9 @@ Every ownership-matrix consumer with its TypeScript 7 state and the action that 
     "transpileModule"
    ],
    "candidate": "none-yet",
-   "owner": "TR7 / Phase 5"
+   "owner": "TR7 / Phase 5",
+   "action": "Phase 5 probes a supported replacement; AST-only oxc-parser does not cover host/emit/type-checker members; no product source change in Phase 3; rollout only after a corrected independent review passes. Source: 7.0.2 exports no JavaScript compiler API for the host members used by sync.ts; TR7 probes a replacement in Phase 5.",
+   "phase5_gate": "Unresolved in Phase 3; Phase 5 must land a supported replacement or an explicit unresolved gate before rollout."
   },
   {
    "workspace": "packages/domain",
@@ -2065,7 +2037,9 @@ Every ownership-matrix consumer with its TypeScript 7 state and the action that 
     "transpileModule"
    ],
    "candidate": "none-yet",
-   "owner": "TR7 / Phase 5"
+   "owner": "TR7 / Phase 5",
+   "action": "Phase 5 probes a supported replacement; AST-only oxc-parser does not cover host/emit/type-checker members; no product source change in Phase 3; rollout only after a corrected independent review passes. Source: 7.0.2 exports no JavaScript compiler API for the host members used by sync.ts; TR7 probes a replacement in Phase 5.",
+   "phase5_gate": "Unresolved in Phase 3; Phase 5 must land a supported replacement or an explicit unresolved gate before rollout."
   }
  ]
 }
