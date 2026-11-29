@@ -10972,7 +10972,10 @@
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-commit.log",
       "start_epoch": 1795898607,
       "exit": 0,
-      "elapsed_s": 0
+      "elapsed_s": 0,
+      "wall_total_s": 0,
+      "retries": 0,
+      "wrapper_start_epoch": 1795898607
     },
     {
       "id": "TR5-G2-patch",
@@ -10981,7 +10984,10 @@
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-patch.log",
       "start_epoch": 1795893356,
       "exit": 0,
-      "elapsed_s": 0
+      "elapsed_s": 0,
+      "wall_total_s": 0,
+      "retries": 0,
+      "wrapper_start_epoch": 1795893356
     },
     {
       "id": "TR5-G2-state",
@@ -10990,43 +10996,58 @@
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-state.log",
       "start_epoch": 1795891759,
       "exit": 0,
-      "elapsed_s": 754
+      "elapsed_s": 754,
+      "wall_total_s": 754,
+      "retries": 0,
+      "wrapper_start_epoch": 1795891759
     },
     {
       "id": "TR5-G2-B-apps-accounts",
       "heavy": true,
       "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-g2.py --group G2 --workspace apps/accounts --side B --trial-commit 22f80cb65cc8573da9a491b95b68f8bf1e481df4 --attempt 4'",
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-B-apps-accounts-attempt4.log",
-      "start_epoch": 1795900619,
+      "start_epoch": 1795901629,
       "exit": 0,
-      "elapsed_s": 1017
+      "elapsed_s": 7,
+      "wall_total_s": 1017,
+      "retries": 3,
+      "wrapper_start_epoch": 1795900619
     },
     {
       "id": "TR5-G2-A-apps-accounts",
       "heavy": true,
       "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-g2.py --group G2 --workspace apps/accounts --side A --trial-commit 22f80cb65cc8573da9a491b95b68f8bf1e481df4 --attempt 7'",
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-A-apps-accounts-attempt7.log",
-      "start_epoch": 1795906924,
+      "start_epoch": 1795909226,
       "exit": 0,
-      "elapsed_s": 1799
+      "elapsed_s": 6,
+      "wall_total_s": 2308,
+      "retries": 1,
+      "wrapper_start_epoch": 1795906924
     },
     {
       "id": "TR5-G2-B-apps-activity-vinext-fixture",
       "heavy": true,
       "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-g2.py --group G2 --workspace apps/activity-vinext-fixture --side B --trial-commit 22f80cb65cc8573da9a491b95b68f8bf1e481df4 --attempt 4'",
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-B-apps-activity-vinext-fixture-attempt4.log",
-      "start_epoch": 1795901643,
+      "start_epoch": 1795901644,
       "exit": 0,
-      "elapsed_s": 5
+      "elapsed_s": 4,
+      "wall_total_s": 5,
+      "retries": 0,
+      "wrapper_start_epoch": 1795901643
     },
     {
       "id": "TR5-G2-A-apps-activity-vinext-fixture",
       "heavy": true,
       "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-g2.py --group G2 --workspace apps/activity-vinext-fixture --side A --trial-commit 22f80cb65cc8573da9a491b95b68f8bf1e481df4 --attempt 7'",
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-A-apps-activity-vinext-fixture-attempt7.log",
-      "start_epoch": 1795909232,
+      "start_epoch": 1795909400,
       "exit": 0,
-      "elapsed_s": 169
+      "elapsed_s": 1,
+      "wall_total_s": 169,
+      "retries": 0,
+      "wrapper_start_epoch": 1795909232
     },
     {
       "id": "TR5-G2-B-apps-marketing",
@@ -11035,25 +11056,34 @@
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-B-apps-marketing-attempt4.log",
       "start_epoch": 1795901651,
       "exit": 0,
-      "elapsed_s": 6
+      "elapsed_s": 6,
+      "wall_total_s": 6,
+      "retries": 0,
+      "wrapper_start_epoch": 1795901651
     },
     {
       "id": "TR5-G2-A-apps-marketing",
       "heavy": true,
       "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-g2.py --group G2 --workspace apps/marketing --side A --trial-commit 22f80cb65cc8573da9a491b95b68f8bf1e481df4 --attempt 7'",
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-A-apps-marketing-attempt7.log",
-      "start_epoch": 1795909401,
+      "start_epoch": 1795909406,
       "exit": 0,
-      "elapsed_s": 10
+      "elapsed_s": 5,
+      "wall_total_s": 10,
+      "retries": 0,
+      "wrapper_start_epoch": 1795909401
     },
     {
       "id": "TR5-G2-B-apps-workbooks",
       "heavy": true,
       "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-g2.py --group G2 --workspace apps/workbooks --side B --trial-commit 22f80cb65cc8573da9a491b95b68f8bf1e481df4 --attempt 4'",
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-B-apps-workbooks-attempt4.log",
-      "start_epoch": 1795901661,
+      "start_epoch": 1795901662,
       "exit": 0,
-      "elapsed_s": 6
+      "elapsed_s": 5,
+      "wall_total_s": 6,
+      "retries": 0,
+      "wrapper_start_epoch": 1795901661
     },
     {
       "id": "TR5-G2-A-apps-workbooks",
@@ -11062,16 +11092,22 @@
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-A-apps-workbooks-attempt7.log",
       "start_epoch": 1795909411,
       "exit": 0,
-      "elapsed_s": 4
+      "elapsed_s": 4,
+      "wall_total_s": 4,
+      "retries": 0,
+      "wrapper_start_epoch": 1795909411
     },
     {
       "id": "TR5-G2-B-packages-sales-knowledge",
       "heavy": true,
       "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-g2.py --group G2 --workspace packages/sales-knowledge --side B --trial-commit 22f80cb65cc8573da9a491b95b68f8bf1e481df4 --attempt 4'",
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-B-packages-sales-knowledge-attempt4.log",
-      "start_epoch": 1795901670,
+      "start_epoch": 1795901671,
       "exit": 0,
-      "elapsed_s": 5
+      "elapsed_s": 4,
+      "wall_total_s": 5,
+      "retries": 0,
+      "wrapper_start_epoch": 1795901670
     },
     {
       "id": "TR5-G2-A-packages-sales-knowledge",
@@ -11080,70 +11116,94 @@
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-A-packages-sales-knowledge-attempt7.log",
       "start_epoch": 1795909415,
       "exit": 0,
-      "elapsed_s": 1
+      "elapsed_s": 1,
+      "wall_total_s": 1,
+      "retries": 0,
+      "wrapper_start_epoch": 1795909415
     },
     {
       "id": "TR5-G2-B-services-worker",
       "heavy": true,
       "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-g2.py --group G2 --workspace services/worker --side B --trial-commit 22f80cb65cc8573da9a491b95b68f8bf1e481df4 --attempt 4'",
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-B-services-worker-attempt4.log",
-      "start_epoch": 1795901677,
+      "start_epoch": 1795901678,
       "exit": 0,
-      "elapsed_s": 5
+      "elapsed_s": 4,
+      "wall_total_s": 5,
+      "retries": 0,
+      "wrapper_start_epoch": 1795901677
     },
     {
       "id": "TR5-G2-A-services-worker",
       "heavy": true,
       "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-g2.py --group G2 --workspace services/worker --side A --trial-commit 22f80cb65cc8573da9a491b95b68f8bf1e481df4 --attempt 7'",
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-A-services-worker-attempt7.log",
-      "start_epoch": 1795909416,
+      "start_epoch": 1795909417,
       "exit": 0,
-      "elapsed_s": 2
+      "elapsed_s": 1,
+      "wall_total_s": 2,
+      "retries": 0,
+      "wrapper_start_epoch": 1795909416
     },
     {
       "id": "TR5-G2-pre-build-marketing",
       "heavy": true,
       "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g2.py --kind build --workspace apps/marketing --phase pre --gate-id TR5-G2-pre-build-marketing'",
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-pre-build-marketing.log",
-      "start_epoch": 1795893095,
+      "start_epoch": 1795893097,
       "exit": 0,
-      "elapsed_s": 9
+      "elapsed_s": 7,
+      "wall_total_s": 9,
+      "retries": 0,
+      "wrapper_start_epoch": 1795893095
     },
     {
       "id": "TR5-G2-pre-build-fixture",
       "heavy": true,
       "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g2.py --kind build --workspace apps/activity-vinext-fixture --phase pre --gate-id TR5-G2-pre-build-fixture'",
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-pre-build-fixture.log",
-      "start_epoch": 1795893118,
+      "start_epoch": 1795893240,
       "exit": 0,
-      "elapsed_s": 126
+      "elapsed_s": 4,
+      "wall_total_s": 126,
+      "retries": 0,
+      "wrapper_start_epoch": 1795893118
     },
     {
       "id": "TR5-G2-build-marketing",
       "heavy": true,
       "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g2.py --kind build --workspace apps/marketing --phase post --gate-id TR5-G2-build-marketing'",
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-build-marketing.log",
-      "start_epoch": 1795909449,
+      "start_epoch": 1795909451,
       "exit": 0,
-      "elapsed_s": 10
+      "elapsed_s": 8,
+      "wall_total_s": 10,
+      "retries": 0,
+      "wrapper_start_epoch": 1795909449
     },
     {
       "id": "TR5-G2-build-fixture",
       "heavy": true,
       "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g2.py --kind build --workspace apps/activity-vinext-fixture --phase post --gate-id TR5-G2-build-fixture'",
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-build-fixture.log",
-      "start_epoch": 1795909459,
+      "start_epoch": 1795909460,
       "exit": 0,
-      "elapsed_s": 5
+      "elapsed_s": 4,
+      "wall_total_s": 5,
+      "retries": 0,
+      "wrapper_start_epoch": 1795909459
     },
     {
       "id": "TR5-G2-probe-fixture",
       "heavy": true,
       "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g2.py --kind probe --workspace apps/activity-vinext-fixture --gate-id TR5-G2-probe-fixture'",
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-probe-fixture.log",
-      "start_epoch": 1795909464,
+      "start_epoch": 1795909465,
       "exit": 0,
-      "elapsed_s": 2
+      "elapsed_s": 0,
+      "wall_total_s": 2,
+      "retries": 0,
+      "wrapper_start_epoch": 1795909464
     },
     {
       "id": "TR5-G2-T-apps-accounts",
@@ -11152,25 +11212,34 @@
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-T-apps-accounts.log",
       "start_epoch": 1795909466,
       "exit": 0,
-      "elapsed_s": 18
+      "elapsed_s": 18,
+      "wall_total_s": 18,
+      "retries": 0,
+      "wrapper_start_epoch": 1795909466
     },
     {
       "id": "TR5-G2-T-apps-marketing",
       "heavy": true,
       "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g2.py --kind test --workspace apps/marketing --gate-id TR5-G2-T-apps-marketing'",
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-T-apps-marketing.log",
-      "start_epoch": 1795909484,
+      "start_epoch": 1795909495,
       "exit": 0,
-      "elapsed_s": 83
+      "elapsed_s": 72,
+      "wall_total_s": 83,
+      "retries": 0,
+      "wrapper_start_epoch": 1795909484
     },
     {
       "id": "TR5-G2-T-apps-workbooks",
       "heavy": true,
       "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g2.py --kind test --workspace apps/workbooks --gate-id TR5-G2-T-apps-workbooks'",
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-T-apps-workbooks.log",
-      "start_epoch": 1795909567,
+      "start_epoch": 1795916238,
       "exit": 0,
-      "elapsed_s": 1799
+      "elapsed_s": 31,
+      "wall_total_s": 6702,
+      "retries": 11,
+      "wrapper_start_epoch": 1795909567
     },
     {
       "id": "TR5-G2-T-packages-sales-knowledge",
@@ -11179,7 +11248,10 @@
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-T-packages-sales-knowledge.log",
       "start_epoch": 1795916449,
       "exit": 0,
-      "elapsed_s": 5
+      "elapsed_s": 5,
+      "wall_total_s": 5,
+      "retries": 0,
+      "wrapper_start_epoch": 1795916449
     },
     {
       "id": "TR5-G2-T-services-worker",
@@ -11188,7 +11260,10 @@
       "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-T-services-worker.log",
       "start_epoch": 1795916454,
       "exit": 0,
-      "elapsed_s": 4
+      "elapsed_s": 4,
+      "wall_total_s": 4,
+      "retries": 0,
+      "wrapper_start_epoch": 1795916454
     }
   ],
   "summary": {

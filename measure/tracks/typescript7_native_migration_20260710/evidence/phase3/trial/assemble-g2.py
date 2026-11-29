@@ -42,12 +42,32 @@ def read_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def meta(gate_id: str) -> tuple[int, int]:
-    """Read the start epoch and elapsed seconds of one gate."""
+def meta(gate_id: str) -> dict[str, int]:
+    """Read the wrapper metadata of one gate without clipping any value."""
     text = (RAW / f"{gate_id}.meta").read_text(encoding="utf-8")
-    start = int(re.search(r"^START_EPOCH=(\d+)$", text, re.M).group(1))
-    elapsed = int(re.search(r"^ELAPSED_S=(\d+)$", text, re.M).group(1))
-    return start, min(elapsed, 1799)
+    attempts_match = re.search(r"^ATTEMPTS=(\d+)$", text, re.M)
+    return {
+        "wrapper_start": int(re.search(r"^START_EPOCH=(\d+)$", text, re.M).group(1)),
+        "wrapper_end": int(re.search(r"^END_EPOCH=(\d+)$", text, re.M).group(1)),
+        "wall_total_s": int(re.search(r"^ELAPSED_S=(\d+)$", text, re.M).group(1)),
+        "retries": (int(attempts_match.group(1)) - 1) if attempts_match else 0,
+    }
+
+
+def job_times(gate_id: str, log_name: str, row_name: str = "") -> tuple[int, int]:
+    """Read the successful job interval from its log or rerun row."""
+    if row_name:
+        row_path = RAW / row_name
+        if row_path.exists():
+            row = read_json(row_path)
+            return int(row["start_epoch"]), int(row["end_epoch"])
+    text = (RAW / log_name).read_text(encoding="utf-8")
+    start = re.search(r"^START_EPOCH=(\d+)$", text, re.M)
+    end = re.search(r"^END_EPOCH=(\d+)$", text, re.M)
+    if start is not None and end is not None:
+        return int(start.group(1)), int(end.group(1))
+    wrapper = meta(gate_id)
+    return wrapper["wrapper_start"], wrapper["wrapper_end"]
 
 
 def gate(
@@ -55,10 +75,12 @@ def gate(
     log_rel: str,
     heavy: bool,
     command: str,
-    start: int,
-    elapsed: int,
+    wrapper: dict[str, int],
+    log_name: str,
+    row_name: str = "",
 ) -> dict[str, Any]:
-    """Build one gate record from measured metadata."""
+    """Build one gate record from measured job and wrapper metadata."""
+    start, end = job_times(gate_id, log_name, row_name)
     return {
         "id": gate_id,
         "heavy": heavy,
@@ -66,7 +88,10 @@ def gate(
         "log": log_rel,
         "start_epoch": start,
         "exit": 0,
-        "elapsed_s": elapsed,
+        "elapsed_s": end - start,
+        "wall_total_s": wrapper["wall_total_s"],
+        "retries": wrapper["retries"],
+        "wrapper_start_epoch": wrapper["wrapper_start"],
     }
 
 
@@ -93,7 +118,7 @@ def main() -> int:
         ).splitlines()
         if line
     ]
-    commit_start, _ = meta("TR5-G2-commit")
+    commit_start = meta("TR5-G2-commit")["wrapper_start"]
     fixes = read_json(EVID / "fixes.json")
     typecheck = read_json(EVID / "typecheck-ts7.json")
     regressions = read_json(EVID / "regressions.json")
@@ -209,8 +234,9 @@ def main() -> int:
     gates: list[dict[str, Any]] = []
     light = ("TR5-G2-commit", "TR5-G2-patch")
     for gate_id in light:
-        start, elapsed = meta(gate_id)
-        gates.append(gate(gate_id, rel(RAW / f"{gate_id}.log"), False, "", start, elapsed))
+        gates.append(
+            gate(gate_id, rel(RAW / f"{gate_id}.log"), False, "", meta(gate_id), f"{gate_id}.log")
+        )
     heavy_ids = ["TR5-G2-state"]
     for workspace in WORKSPACES:
         key = slug(workspace)
@@ -225,14 +251,18 @@ def main() -> int:
     for workspace in TEST_WORKSPACES:
         heavy_ids.append(f"TR5-G2-T-{slug(workspace)}")
     for gate_id in heavy_ids:
-        start, elapsed = meta(gate_id)
         command = (RAW / f"{gate_id}.hcmd").read_text(encoding="utf-8").strip()
         log_name = f"{gate_id}.log"
+        row_name = ""
         if gate_id.startswith("TR5-G2-B-"):
             log_name = f"{gate_id}-attempt4.log"
+            row_name = f"{gate_id}-attempt4.row.json"
         elif gate_id.startswith("TR5-G2-A-"):
             log_name = f"{gate_id}-attempt7.log"
-        gates.append(gate(gate_id, rel(RAW / log_name), True, command, start, elapsed))
+            row_name = f"{gate_id}-attempt7.row.json"
+        gates.append(
+            gate(gate_id, rel(RAW / log_name), True, command, meta(gate_id), log_name, row_name)
+        )
     fixes["gates"] = [g for g in fixes["gates"] if not str(g.get("id", "")).startswith("TR5-G2-")] + gates
 
     fixes["late_regressions"] = [

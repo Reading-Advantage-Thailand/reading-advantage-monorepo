@@ -25,8 +25,7 @@ if (createdLink) {
   fs.symlinkSync(ts59Package, localLink, "dir");
 }
 
-let exitCode = 0;
-try {
+async function check() {
   const { createRequire } = await import("node:module");
   const requireFrom59 = createRequire(path.join(TS59, "package.json"));
   const modulePath = requireFrom59.resolve("typescript");
@@ -34,14 +33,14 @@ try {
   console.log(`TS_MODULE=${modulePath} VERSION=${ts.version}`);
   if (ts.version !== "5.9.3") {
     console.error(`ts59-check.mjs: unexpected compiler ${ts.version}`);
-    process.exit(65);
+    return 65;
   }
   console.log("CONTROL_CONFIG=committed");
 
   const configFile = ts.readConfigFile(configPath, ts.sys.readFile);
   if (configFile.error) {
     console.error(ts.flattenDiagnosticMessageText(configFile.error.messageText, "\n"));
-    process.exit(2);
+    return 2;
   }
   const parsed = ts.parseJsonConfigFileContent(
     configFile.config,
@@ -54,7 +53,7 @@ try {
     for (const d of parsed.errors) {
       console.error(ts.flattenDiagnosticMessageText(d.messageText, "\n"));
     }
-    process.exit(2);
+    return 2;
   }
 
   const program = ts.createProgram(parsed.fileNames, parsed.options);
@@ -66,11 +65,20 @@ try {
   };
   if (diagnostics.length) {
     console.log(ts.formatDiagnostics(diagnostics, host));
-    exitCode = 1;
+    return 1;
   }
+  return 0;
+}
+
+let exitCode;
+try {
+  exitCode = await check();
 } finally {
   if (createdLink) {
     fs.rmSync(localLink, { force: true });
+    if (fs.readdirSync(localDir).length === 0) {
+      fs.rmdirSync(localDir);
+    }
   }
 }
 process.exit(exitCode);

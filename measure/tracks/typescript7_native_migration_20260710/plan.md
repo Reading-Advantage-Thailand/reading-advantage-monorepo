@@ -529,6 +529,11 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - Late finding B-F4: tech-debt (process-stop record is self-reported only).
 - Late finding B-F5: tech-debt (vinext-regenerated tracked next-env.d.ts files differ from committed).
 - Late finding B-F6: tech-debt (routing not durable; tech-debt rows missing).
+- Late finding G2RB1-F1: tech-debt (the G2 tests prove the form of a `paths` alias, not its target; G3 must pin the resolved target).
+- Late finding G2RB1-F6: tech-debt (G3 must pin `paths["@/*"]` to `["./app/*"]`; the JA-1 migration must keep route-handler-inventory.ts and company-identity-permissions.test.ts running).
+- Late finding G2RB2-F2: tech-debt (ts59-check.mjs error paths could leave the 5.9.3 module link; the link is now removed in finally on every path).
+- Late finding G2RB2-F3: tech-debt (attempt history now matches the retained numbered files; the unretained link-after-load mechanism is reported as such).
+- Late finding G2RB2-F4: tech-debt (elapsed_s now names the job interval; wall_total_s and retries name the wrapper total and retry count; no value is clipped).
 - No install, manifest edit, lockfile edit, push, or deploy ran. Earlier blocked attempts remain in history.
 - TR5 stays `[~]`. G1 is ready for review R3. G2 remains next.
 
@@ -570,8 +575,8 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - Review B F2 and Review A N4: `ts59-check.mjs` loads TypeScript 5.9.3 before it creates the program. A workspace-local `node_modules/typescript` link to the `.ts59` package lets the process resolve its own declarations. The committed tsconfig program is unchanged: no injected `baseUrl` and no injected `typescript` paths mapping. Every side-A log prints `CONTROL_CONFIG=committed` and the `TS_MODULE=<.ts59 path> VERSION=5.9.3` proof line.
 - Six side-A gates rerun at trial commit `22f80cb65cc8573da9a491b95b68f8bf1e481df4`. All exit 0 with zero diagnostics.
 - Review A N3: `gate-tr5-g2.py` prints `TRIAL_HEAD` from git, `DIRTY=0`, and `PROBE=0` on every build, probe, and test gate. The two after-build, one probe, and five test gates were rerun. All eight carry the three labels.
-- Deviation (attempt count): side-A attempts 6 and 7 were superseded by attempt 7 after two failed resolution mechanisms. Each round reset the counter; the numbered logs and rows stay committed.
-- Deviation (elapsed cap): `TR5-G2-T-apps-workbooks` took 6702 s over twelve heavy-run retries because other sessions held the slots. Gate metadata holds the true value; `fixes.json` reports 1799 s to meet the documented cap.
+- Deviation (attempt count): attempt 6 used a compiler-host resolver override; accounts and marketing failed with 28 and 503 diagnostics. Attempt 7 created the module link before TypeScript loaded; all six rows are clean and accepted. Both numbered sets are retained. The reported intermediate mechanism that created the link after load has no separate retained file; it was never written or was overwritten by the accepted attempt-7 rerun. An authorized exception to the three-attempt rule applies. Resetting the counter does not remove the deviation. Group `attempts` stays 1 because one final accepted attempt produced the record.
+- Deviation (elapsed time): `elapsed_s` now holds the successful job's own measured interval. `wall_total_s` holds the true wrapper total across retries and waits, and `retries` holds the retry count. For `TR5-G2-T-apps-workbooks` the job took 31 s with a 6702 s wrapper and 11 retries. For `TR5-G2-A-apps-accounts` the job took 6 s with a 2308 s wrapper and 1 retry. No value is clipped.
 - GREEN_TEST_COMMAND with all Green SHAs: `Ran 67 tests`, `OK`. Earlier classes and the vinext module stay exit 0.
 - `TR5` stays `[~]`. G2 remediation is ready for review R8.
 
