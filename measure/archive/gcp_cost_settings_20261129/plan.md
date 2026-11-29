@@ -22,7 +22,7 @@ Daniel's approval, verbatim: "Yes. Delete and fix settings". Every guarded check
 - [b] 1.7 Decision D, legacy GCR bucket: BLOCKED, NOT DELETED. `deferred:pm — Task legacy bucket scope`. All image, trigger, job and repo checks passed, but the bucket holds about 55.7 GB of publicly served content outside `containers/`. A sample image URL returned HTTP 200. Whole-bucket deletion would break live content. Evidence: `evidence/gcr-checks.md`, `evidence/gcr-prefix-sizes.txt`, `evidence/gcr-kept-images.json`, `evidence/gcr-triggers-*.json`, `evidence/gcr-jobs.json`, `evidence/gcr-repo-matches.txt`.
 - [x] 1.8 Decision E: four `_cloudbuild` buckets emptied and kept; 30-day delete lifecycle set on all four. Evidence: `evidence/cloudbuild-buckets-checks.md`, `evidence/cloudbuild-buckets-after.md`, `evidence/lifecycle-30d.json`.
 - [x] 1.9 Decision F: cleanup policies applied to all ten Artifact Registry repos: keep versions used by kept revisions and jobs, keep 10 newest per package, delete the rest. Dry runs recorded before apply; cleanup is asynchronous. Evidence: `evidence/ar-checks.md`, `evidence/ar-policy.json`, `evidence/ar-dryruns/`, `evidence/ar-policy-verify.txt`, `evidence/ar-sizes-after.txt`.
-- [x] 1.10 Final tables, close and push: before/after tables and arithmetic below. Evidence commit `f3dea41c9`; close commit recorded in `measure/tracks.md`.
+- [x] 1.10 Final tables, close and push: before/after tables and arithmetic below. Evidence commit `de8c7c8dd`; close commit `be7a116b2`; registry line in `measure/tracks.md`.
 
 ## Settings before and after (serving state)
 
