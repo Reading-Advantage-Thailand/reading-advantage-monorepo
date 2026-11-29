@@ -9463,7 +9463,17 @@ G4_HOST_MEMBERS = (
     "transpileModule",
     "transpileDeclaration",
 )
-G4_DOTTED_CALL_RE = re.compile(r"\.([A-Za-z_$][\w$]*)\s*\(")
+G4_BUILTIN_ROOTS = (
+    "console", "Set", "Map", "WeakMap", "WeakSet", "Array", "Object", "JSON",
+    "Promise", "String", "Number", "BigInt", "Boolean", "Math", "Date",
+    "RegExp", "Error", "Reflect", "Symbol", "Proxy", "process", "path", "fs",
+    "os", "util", "assert", "Buffer", "require", "module", "exports",
+    "__dirname", "__filename", "global", "globalThis", "URL", "URLSearchParams",
+    "TextEncoder", "TextDecoder", "Blob", "FormData", "Headers", "Request",
+    "Response", "fetch", "crypto", "performance", "Intl", "FinalizationRegistry",
+    "WeakRef",
+)
+G4_CALL_MEMBER_RE = re.compile(r"\.([A-Za-z_$][\w$]*)\s*\(")
 G4_TS_IMPORT_LINE_RE = G2_TYPESCRIPT_IMPORT_RE
 G4_UNSTABLE_PREFIX = "./unstable/"
 G4_TS_VERSION_WANT = "5.9."
@@ -9555,23 +9565,958 @@ def _g4_ts_vocab() -> set[str]:
     return vocab
 
 
+def _g4_type_props(
+    type_text: str, type_members: dict[str, dict[str, bool]]
+) -> set[str]:
+    """List the ts-rooted members named by a type annotation.
+
+    Args:
+        type_text: The annotation text, possibly a union.
+        type_members: The local type member map.
+
+    Returns:
+        The member names the annotation resolves to.
+    """
+    props: set[str] = set()
+    for part in _g4_split_top(type_text, "|"):
+        match = re.match(r"\s*([A-Za-z_$][\w$]*)", part)
+        if match is not None and part.strip() == match.group(1):
+            props.update(type_members.get(match.group(1), {}).keys())
+    return props
+
+
 def _g4_source_members(source: str, vocab: set[str]) -> list[str]:
     """List the TypeScript API members used in one source file.
+
+    A name counts only when it is TypeScript-API-derived:
+
+    1. `ts.<member>` accesses, where `ts` is the local name of the
+       default or namespace import from `typescript`.
+    2. Named imports from `typescript` or `typescript/*`, used bare or
+       as annotation roots.
+    3. Methods called on a value that flows from a TypeScript API
+       call in the same file, tracked by simple local assignment:
+       `const checker = program.getTypeChecker()` counts
+       `checker.getSymbolAtLocation` when `program` came from
+       `ts.createProgram`. Function parameters and locals annotated
+       with a `ts.` type count as derived. So does `v.P` when `v`
+       carries a local type or a local call return whose `P` member
+       has a `ts.` type (for example `context.checker` from
+       `ProgramContext`), and the result of a call on a derived
+       receiver. `for...of` bindings, destructured bindings, and
+       plain reassignments of derived values count too.
+
+    Never counted: members of values that are not derived, and any
+    call whose receiver root is a built-in (`console`, `Set`, `Map`,
+    `Reflect`, node builtins, and similar), even when the name also
+    exists in the TypeScript declarations. Property reads without a
+    call are not members.
 
     Args:
         source: The file text.
         vocab: The recomputed 5.9 API vocabulary.
 
     Returns:
-        The sorted union of `ts.<member>` and named-import members with
-        dotted-call names that the vocabulary knows (for example
-        `checker.getTypeChecker`). Local-only call names are excluded.
+        The sorted derived member names.
     """
-    members: set[str] = set(js_api_members(source))
-    for name in G4_DOTTED_CALL_RE.findall(source):
-        if name in vocab:
-            members.add(name)
+    line_stripped = "\n".join(line.split("//", 1)[0] for line in source.splitlines())
+    aliases = _g4_ts_aliases(line_stripped)
+    named = _g4_ts_named(line_stripped)
+    members: set[str] = set(js_api_members(line_stripped))
+    members.update(named)
+    code = _g4_code_text(source)
+    type_members = _g4_local_type_members(code, named)
+    func_returns = _g4_func_return_types(code)
+    (module_derived, module_types, module_bound), scoped = _g4_scoped_vars(
+        code, aliases, named, type_members, func_returns
+    )
+    for receiver, member, pos in _g4_call_sites(code):
+        if member not in vocab:
+            continue
+        segments = receiver.split(".")
+        root = segments[0] if segments else ""
+        if not root or root in G4_BUILTIN_ROOTS:
+            continue
+        if root in aliases or root in named:
+            members.add(member)
+            continue
+        chain: list[tuple[set[str], dict[str, str], set[str]]] = [
+            (module_derived, module_types, module_bound)
+        ]
+        for start, end, scope_derived, scope_types, scope_bound in scoped:
+            if start <= pos < end:
+                chain.append((scope_derived, scope_types, scope_bound))
+        is_derived = root in aliases or root in named
+        owner_types: dict[str, str] = {}
+        if not is_derived:
+            for scope_derived, scope_types, scope_bound in reversed(chain):
+                if root in scope_bound:
+                    is_derived = root in scope_derived
+                    owner_types = scope_types
+                    break
+            else:
+                is_derived = root == "ts"
+        if is_derived:
+            members.add(member)
+            continue
+        if len(segments) == 2 and segments[1] in _g4_type_props(
+            owner_types.get(segments[0], ""), type_members
+        ):
+            members.add(member)
     return sorted(members)
+
+
+def _g4_code_text(source: str) -> str:
+    """Blank strings and comments while keeping line breaks.
+
+    Args:
+        source: The file text.
+
+    Returns:
+        The same-length text with string literals, template literals,
+        line comments, and block comments replaced by spaces. Newlines
+        are kept so positions still match the original file. Regex
+        literals use a previous-token heuristic; a misread regex may
+        hide or reveal a line, which the member diff guards against.
+    """
+    out = list(source)
+    n = len(source)
+    i = 0
+
+    def blank(start: int, end: int) -> None:
+        for index in range(start, min(end, n)):
+            if out[index] not in ("\n", "\r"):
+                out[index] = " "
+
+    def prev_sig(pos: int) -> str:
+        pos -= 1
+        while pos >= 0 and source[pos] in " \t\n\r":
+            pos -= 1
+        return source[pos] if pos >= 0 else ";"
+
+    while i < n:
+        char = source[i]
+        if char == "/" and i + 1 < n and source[i + 1] == "/":
+            end = source.find("\n", i)
+            end = n if end < 0 else end
+            blank(i, end)
+            i = end
+            continue
+        if char == "/" and i + 1 < n and source[i + 1] == "*":
+            end = source.find("*/", i + 2)
+            end = n if end < 0 else end + 2
+            blank(i, end)
+            i = end
+            continue
+        if char in ("'", '"'):
+            j = i + 1
+            while j < n:
+                if source[j] == "\\":
+                    j += 2
+                    continue
+                if source[j] == char:
+                    break
+                if source[j] == "\n":
+                    break
+                j += 1
+            blank(i, min(j + 1, n))
+            i = min(j + 1, n)
+            continue
+        if char == "`":
+            j = i + 1
+            while j < n:
+                if source[j] == "\\":
+                    j += 2
+                    continue
+                if source[j] == "`":
+                    break
+                j += 1
+            blank(i, min(j + 1, n))
+            i = min(j + 1, n)
+            continue
+        if char == "/":
+            prev = prev_sig(i)
+            if prev in "=(:,[!&|?{};" or prev in ",;":
+                j = i + 1
+                in_class = False
+                closed = False
+                while j < n:
+                    inner = source[j]
+                    if inner == "\\":
+                        j += 2
+                        continue
+                    if inner == "[":
+                        in_class = True
+                    elif inner == "]":
+                        in_class = False
+                    elif inner == "/" and not in_class:
+                        closed = True
+                        break
+                    elif inner == "\n":
+                        break
+                    j += 1
+                if closed:
+                    k = j + 1
+                    while k < n and source[k] in "gimsuyd":
+                        k += 1
+                    blank(i, k)
+                    i = k
+                    continue
+        i += 1
+    return "".join(out)
+
+
+def _g4_ts_aliases(source: str) -> set[str]:
+    """List the local names of the `typescript` default import.
+
+    Args:
+        source: The file text.
+
+    Returns:
+        The default and namespace import aliases.
+    """
+    aliases: set[str] = set()
+    for match in re.finditer(
+        r"^import\s+([A-Za-z_$][\w$]*)\s*(?:,|\s+from)\s*[\"']typescript[\"']",
+        source,
+        re.M,
+    ):
+        aliases.add(match.group(1))
+    for match in re.finditer(
+        r"^import\s+\*\s*as\s+([A-Za-z_$][\w$]*)\s+from\s+[\"']typescript[\"']",
+        source,
+        re.M,
+    ):
+        aliases.add(match.group(1))
+    return aliases
+
+
+def _g4_ts_named(source: str) -> set[str]:
+    """List the names imported from `typescript` or `typescript/*`.
+
+    Args:
+        source: The file text.
+
+    Returns:
+        The local names of the named imports, including `import type`.
+    """
+    named: set[str] = set()
+    for match in re.finditer(
+        r"^import\s+(?:type\s*)?\{([^}]*)\}\s*from\s*[\"']typescript(?:\/[^\"']*)?[\"']",
+        source,
+        re.M,
+    ):
+        for raw in match.group(1).split(","):
+            item = raw.strip()
+            if not item:
+                continue
+            if " as " in item:
+                item = item.split(" as ")[-1].strip()
+            if re.fullmatch(r"[A-Za-z_$][\w$]*", item):
+                named.add(item)
+    return named
+
+
+def _g4_split_top(text: str, sep: str) -> list[str]:
+    """Split text on a separator ignoring nested brackets.
+
+    Args:
+        text: The text to split.
+        sep: The one-character separator.
+
+    Returns:
+        The top-level parts.
+    """
+    parts: list[str] = []
+    depth = 0
+    current: list[str] = []
+    in_str: str | None = None
+    index = 0
+    while index < len(text):
+        char = text[index]
+        if in_str is not None:
+            current.append(char)
+            if char == "\\" and index + 1 < len(text):
+                current.append(text[index + 1])
+                index += 1
+            elif char == in_str:
+                in_str = None
+        elif char in ("'", '"'):
+            in_str = char
+            current.append(char)
+        elif char in "([{":
+            depth += 1
+            current.append(char)
+        elif char in ")]}":
+            depth = max(0, depth - 1)
+            current.append(char)
+        elif char == "<":
+            depth += 1
+            current.append(char)
+        elif char == ">":
+            depth = max(0, depth - 1)
+            current.append(char)
+        elif char == sep and depth == 0:
+            parts.append("".join(current))
+            current = []
+        else:
+            current.append(char)
+        index += 1
+    parts.append("".join(current))
+    return parts
+
+
+def _g4_type_is_ts_rooted(type_text: str, named: set[str]) -> bool:
+    """Decide whether a type annotation is rooted in the TypeScript API.
+
+    Args:
+        type_text: The annotation text.
+        named: The names imported from `typescript`.
+
+    Returns:
+        True when any top-level union constituent starts with `ts.`
+        or a named import. Container roots such as `Map` or `Set`
+        do not count even when their arguments mention `ts.`.
+    """
+    for part in _g4_split_top(type_text, "|"):
+        match = re.match(r"\s*(?:readonly\s+)?([A-Za-z_$][\w$]*)", part)
+        if match is not None and (match.group(1) == "ts" or match.group(1) in named):
+            return True
+    return False
+
+
+def _g4_local_type_members(source: str, named: set[str]) -> dict[str, dict[str, bool]]:
+    """Map local type and interface names to their ts-rooted members.
+
+    Args:
+        source: The file text.
+        named: The names imported from `typescript`.
+
+    Returns:
+        Each local `type X = {...}` or `interface X` mapped to the
+        member names whose declared type is ts-rooted.
+    """
+    out: dict[str, dict[str, bool]] = {}
+    for match in re.finditer(
+        r"(?:^|\n)\s*(?:export\s+)?(?:type\s+([A-Za-z_$][\w$]*)\s*=[^;{]*\{"
+        r"|interface\s+([A-Za-z_$][\w$]*)\s*(?:extends\s+[^{]*)?\{)",
+        source,
+    ):
+        name = match.group(1) or match.group(2)
+        start = match.end() - 1
+        depth = 0
+        index = start
+        while index < len(source):
+            if source[index] == "{":
+                depth += 1
+            elif source[index] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            index += 1
+        body = source[start + 1 : index]
+        props: dict[str, bool] = {}
+        for member in re.finditer(
+            r"^\s*(?:readonly\s+)?([A-Za-z_$][\w$]*)\s*\??:\s*([^;]+?)\s*(?:;|$)",
+            body,
+            re.M,
+        ):
+            if _g4_type_is_ts_rooted(member.group(2), named):
+                props[member.group(1)] = True
+        if props:
+            out[name] = props
+    return out
+
+
+def _g4_match_paren(text: str, open_index: int) -> int:
+    """Find the closing paren that matches an opening paren.
+
+    Args:
+        text: The text to scan.
+        open_index: The index of the opening `(`.
+
+    Returns:
+        The index of the matching `)`, or -1 when unbalanced.
+    """
+    depth = 0
+    in_str: str | None = None
+    index = open_index
+    while index < len(text):
+        char = text[index]
+        if in_str is not None:
+            if char == "\\":
+                index += 1
+            elif char == in_str:
+                in_str = None
+        elif char in ("'", '"'):
+            in_str = char
+        elif char == "`":
+            return -1
+        elif char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            if depth == 0:
+                return index
+        index += 1
+    return -1
+
+
+def _g4_func_return_types(source: str) -> dict[str, str]:
+    """Map local function names to their declared return types.
+
+    Args:
+        source: The file text.
+
+    Returns:
+        Each `function F(...)` and `const F = (...)` name mapped to
+        its return annotation text, or an empty mapping.
+    """
+    out: dict[str, str] = {}
+    for match in re.finditer(r"function\s+([A-Za-z_$][\w$]*)\s*\(", source):
+        close = _g4_match_paren(source, match.end() - 1)
+        if close < 0:
+            continue
+        tail = source[close + 1 : close + 41]
+        ret = re.match(r"\s*:\s*([^=;{]+?)\s*(?:=>|\{|$)", tail)
+        if ret is not None and ret.group(1).strip():
+            out[match.group(1)] = ret.group(1).strip()
+    for match in re.finditer(
+        r"(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?\(", source
+    ):
+        close = _g4_match_paren(source, match.end() - 1)
+        if close < 0:
+            continue
+        tail = source[close + 1 : close + 41]
+        ret = re.match(r"\s*:\s*([^=;{]+?)\s*(?:=>|\{|$)", tail)
+        if ret is not None and ret.group(1).strip():
+            out[match.group(1)] = ret.group(1).strip()
+    return out
+
+
+def _g4_scope_ranges(source: str) -> list[tuple[int, int, str]]:
+    """Find block-body function ranges in a source file.
+
+    Args:
+        source: The file text.
+
+    Returns:
+        One `(body start, body end, parameter text)` tuple per
+        function declaration, assigned arrow function, and method
+        with a brace body. Object-literal property arrows without a
+        block body are not scopes.
+    """
+    ranges: list[tuple[int, int, str]] = []
+
+    def add_at(paren_index: int, kind: str) -> None:
+        _ = kind
+        close = _g4_match_paren(source, paren_index)
+        if close < 0:
+            return
+        params = source[paren_index + 1 : close]
+        index = close + 1
+        while index < len(source) and source[index] in " \t\n\r":
+            index += 1
+        if source.startswith("=>", index):
+            index += 2
+            while index < len(source) and source[index] in " \t\n\r":
+                index += 1
+        elif source.startswith(":", index):
+            index += 1
+            depth = 0
+            in_str: str | None = None
+            while index < len(source):
+                char = source[index]
+                if in_str is not None:
+                    if char == "\\":
+                        index += 1
+                    elif char == in_str:
+                        in_str = None
+                elif char in ("'", '"', "`"):
+                    in_str = char
+                elif char in "([":
+                    depth += 1
+                elif char in ")]":
+                    if depth == 0:
+                        index = -1
+                        break
+                    depth -= 1
+                elif char == "{":
+                    if depth != 0:
+                        depth += 1
+                    else:
+                        close = index
+                        deep = 0
+                        while close < len(source):
+                            other = source[close]
+                            if other == "{":
+                                deep += 1
+                            elif other == "}":
+                                deep -= 1
+                                if deep == 0:
+                                    break
+                            close += 1
+                        after = close + 1
+                        while after < len(source) and source[after] in " \t\n\r":
+                            after += 1
+                        tail = source[after : after + 2]
+                        if tail.startswith("=>") or (
+                            after < len(source) and source[after] in "{;,)|&"
+                        ):
+                            index = close + 1
+                            continue
+                        break
+                elif char == ";" and depth == 0:
+                    index = -1
+                    break
+                elif depth == 0 and source.startswith("=>", index):
+                    index += 2
+                    while index < len(source) and source[index] in " \t\n\r":
+                        index += 1
+                    break
+                index += 1
+            if index < 0 or index >= len(source):
+                return
+        if index >= len(source) or source[index] != "{":
+            return
+        depth = 0
+        in_str2: str | None = None
+        pos = index
+        while pos < len(source):
+            char = source[pos]
+            if in_str2 is not None:
+                if char == "\\":
+                    pos += 1
+                elif char == in_str2:
+                    in_str2 = None
+            elif char in ("'", '"'):
+                in_str2 = char
+            elif char == "`":
+                break
+            elif char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+                if depth == 0:
+                    ranges.append((index + 1, pos, params))
+                    return
+            pos += 1
+
+    for match in re.finditer(r"function\s+[A-Za-z_$][\w$]*\s*\(", source):
+        add_at(match.end() - 1, "function")
+    for match in re.finditer(
+        r"(?:const|let|var)\s+[A-Za-z_$][\w$]*\s*=\s*(?:async\s*)?\(", source
+    ):
+        add_at(match.end() - 1, "arrow")
+    for match in re.finditer(
+        r"(?:^|\n)\s*(?:(?:public|private|protected|static|async|get|set|override|abstract|\*)\s+)*([A-Za-z_$][\w$]*)\s*\(",
+        source,
+    ):
+        if match.group(1) in ("if", "for", "while", "switch", "catch", "with"):
+            continue
+        prefix = source[: match.start(1)].rstrip()
+        if prefix.endswith("function"):
+            continue
+        add_at(match.end() - 1, "method")
+    ranges.sort()
+    return ranges
+
+
+def _g4_blank_ranges(source: str, ranges: list[tuple[int, int, str]]) -> str:
+    """Blank out ranges while keeping line breaks.
+
+    Args:
+        source: The file text.
+        ranges: The `(start, end, params)` ranges to blank.
+
+    Returns:
+        The file text with each range replaced by spaces.
+    """
+    chars = list(source)
+    for start, end, _params in ranges:
+        for index in range(start, min(end, len(chars))):
+            if chars[index] not in ("\n", "\r"):
+                chars[index] = " "
+    return "".join(chars)
+
+
+def _g4_harvest_params(param_text: str) -> list[tuple[str, str]]:
+    """Split one parameter list into names and annotations.
+
+    Args:
+        param_text: The text between the parentheses.
+
+    Returns:
+        One `(name, annotation)` pair per parameter. Destructured
+        parameters are skipped.
+    """
+    out: list[tuple[str, str]] = []
+    for part in _g4_split_top(param_text, ","):
+        chunk = part.strip()
+        if not chunk or chunk.startswith("{") or chunk.startswith("["):
+            continue
+        if "..." in chunk.split(":")[0]:
+            chunk = chunk.replace("...", "")
+        name_match = re.match(r"([A-Za-z_$][\w$]*)", chunk)
+        if name_match is None:
+            continue
+        name = name_match.group(1)
+        annotation = ""
+        rest = chunk[name_match.end() :].strip()
+        if rest.startswith(":"):
+            annotation = _g4_split_top(rest[1:], "=")[0].strip()
+        out.append((name, annotation))
+    return out
+
+
+def _g4_signature_params(source: str) -> list[tuple[str, str]]:
+    """List function parameter names with their annotation text.
+
+    Args:
+        source: The file text.
+
+    Returns:
+        One `(name, annotation)` pair per parameter. Destructured
+        parameters are skipped. Annotations are empty when unannotated.
+    """
+    out: list[tuple[str, str]] = []
+    for match in re.finditer(r"function\s+[A-Za-z_$][\w$]*\s*\(", source):
+        close = _g4_match_paren(source, match.end() - 1)
+        if close >= 0:
+            out.extend(_g4_harvest_params(source[match.end() : close]))
+    for match in re.finditer(r"(?:const|let|var)\s+[A-Za-z_$][\w$]*\s*=\s*(?:async\s*)?\(", source):
+        close = _g4_match_paren(source, match.end() - 1)
+        if close >= 0:
+            out.extend(_g4_harvest_params(source[match.end() : close]))
+    for match in re.finditer(r"(?:async\s+)?([A-Za-z_$][\w$]*)\s*\(([^()]*)\)\s*(?::[^{\n]*)?\{", source):
+        prefix = source[: match.start()].rstrip()
+        if prefix.endswith("function"):
+            continue
+        out.extend(_g4_harvest_params(match.group(2)))
+    for match in re.finditer(r"(?:^|[^\w$])(?:async\s+)?([A-Za-z_$][\w$]*)\s*=>", source):
+        out.append((match.group(1), ""))
+    for match in re.finditer(r"\(\s*([A-Za-z_$][\w$]*)\s*\)\s*=>", source):
+        if match.group(1) not in [name for name, _ in out]:
+            out.append((match.group(1), ""))
+    return out
+
+
+def _g4_expr_root(expr: str) -> str | None:
+    """Find the leftmost identifier of an expression head.
+
+    Args:
+        expr: The expression head text.
+
+    Returns:
+        The root identifier, or None for literals, parenthesized
+        expressions, and operator-led heads.
+    """
+    head = expr.strip()
+    for prefix in ("new ", "await "):
+        if head.startswith(prefix):
+            head = head[len(prefix) :].strip()
+    if head.startswith(("typeof ", "void ", "delete ")):
+        return None
+    while head.startswith(("!", "-", "+", "~")):
+        head = head[1:].strip()
+    if not head or head[0] in "\"'([{0123456789":
+        return None
+    match = re.match(r"([A-Za-z_$][\w$]*)", head)
+    if match is None:
+        return None
+    return match.group(1)
+
+
+def _g4_tracked_vars(
+    code: str,
+    aliases: set[str],
+    named: set[str],
+    type_members: dict[str, dict[str, bool]],
+    func_returns: dict[str, str],
+    params: list[tuple[str, str]] | None = None,
+) -> tuple[set[str], dict[str, str]]:
+    """Track the variables and paths that hold TypeScript values.
+
+    Args:
+        code: The comment- and string-blanked text of one scope.
+        aliases: The `typescript` import aliases.
+        named: The names imported from `typescript`.
+        type_members: The local type member map.
+        func_returns: The local function return types.
+        params: The in-scope parameter names and annotations. When
+            None, parameters are harvested from the whole text, which
+            keeps the legacy whole-file behavior.
+
+    Returns:
+        The derived variable names, the variable-to-type map for
+        locals whose declared or returned type names a local type,
+        and every name bound in the scope (parameters, declarations,
+        destructured names, loop variables, and assignment targets).
+    """
+    derived: set[str] = set()
+    var_types: dict[str, str] = {}
+    bound: set[str] = set()
+
+    def roots(expr: str) -> bool:
+        root = _g4_expr_root(expr)
+        return root is not None and (
+            root in aliases or root in named or root in derived
+        )
+
+    def note(name: str, annotation: str, init: str | None) -> bool:
+        changed = False
+        bound.add(name)
+        if annotation and _g4_type_is_ts_rooted(annotation, named):
+            if name not in derived:
+                derived.add(name)
+                changed = True
+        elif annotation:
+            if var_types.get(name) != annotation:
+                var_types[name] = annotation
+                changed = True
+        if init is not None:
+            head = init.strip()
+            masked = head.replace("?.", "\x00")
+            if re.search(r"==|!=|=>|<=|>=|\?\?|(?<![=<>!?:])\?(?![.?=:])", masked):
+                return changed
+            cast = re.search(r"\s+(?:as|satisfies)\s+(.+)$", head)
+            if cast is not None and _g4_type_is_ts_rooted(cast.group(1), named):
+                if name not in derived:
+                    derived.add(name)
+                    changed = True
+                return changed
+            if roots(head):
+                if name not in derived:
+                    derived.add(name)
+                    changed = True
+            else:
+                call = re.match(r"([A-Za-z_$][\w$]*)\s*\(", head)
+                if call is not None and call.group(1) in func_returns:
+                    ret = func_returns[call.group(1)]
+                    if _g4_type_is_ts_rooted(ret, named):
+                        if name not in derived:
+                            derived.add(name)
+                            changed = True
+                    elif var_types.get(name) != ret:
+                        var_types[name] = ret
+                        changed = True
+        return changed
+
+    if params is None:
+        params = _g4_signature_params(code)
+    for _ in range(6):
+        changed_round = False
+        for name, annotation in params:
+            if not re.fullmatch(r"[A-Za-z_$][\w$]*", name):
+                continue
+            if name in G4_BUILTIN_ROOTS:
+                continue
+            if note(name, annotation, None):
+                changed_round = True
+        for match in re.finditer(
+            r"(?:^|[;{}])\s*(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*(?::\s*([^=;]+?))?\s*=\s*(?![=>])([^\n;]+)",
+            code,
+            re.MULTILINE,
+        ):
+            if note(match.group(1), (match.group(2) or "").strip(), match.group(3).strip()):
+                changed_round = True
+        for match in re.finditer(
+            r"(?:^|[;{}])\s*(?:const|let|var)\s*\{([^}]*)\}\s*=\s*(?![=>])([^\n;]+)",
+            code,
+            re.MULTILINE,
+        ):
+            init = match.group(2).strip()
+            if not roots(init):
+                continue
+            for raw in match.group(1).split(","):
+                item = raw.strip()
+                if not item:
+                    continue
+                if ":" in item:
+                    item = item.split(":")[-1].strip()
+                item = item.split("=")[0].strip()
+                if re.fullmatch(r"[A-Za-z_$][\w$]*", item):
+                    bound.add(item)
+                    if item not in derived:
+                        derived.add(item)
+                        changed_round = True
+        for match in re.finditer(
+            r"for\s*\(\s*(?:const|let|var)?\s*([A-Za-z_$][\w$]*)\s+of\s+([^\n;]+?)\)",
+            code,
+        ):
+            bound.add(match.group(1))
+            if roots(match.group(2).strip()) and match.group(1) not in derived:
+                derived.add(match.group(1))
+                changed_round = True
+        for match in re.finditer(
+            r"(?:^|[;{}])\s*([A-Za-z_$][\w$]*)\s*=(?![=>])([^\n;]+)",
+            code,
+            re.MULTILINE,
+        ):
+            if match.group(1) in ("const", "let", "var", "if", "for", "while", "return"):
+                continue
+            if note(match.group(1), "", match.group(2).strip()):
+                changed_round = True
+        if not changed_round:
+            break
+    return derived, var_types, bound
+
+
+def _g4_scoped_vars(
+    code: str,
+    aliases: set[str],
+    named: set[str],
+    type_members: dict[str, dict[str, bool]],
+    func_returns: dict[str, str],
+) -> tuple[
+    tuple[set[str], dict[str, str], set[str]],
+    list[tuple[int, int, set[str], dict[str, str], set[str]]],
+]:
+    """Track TypeScript values separately for each function scope.
+
+    Args:
+        code: The comment- and string-blanked file text.
+        aliases: The `typescript` import aliases.
+        named: The names imported from `typescript`.
+        type_members: The local type member map.
+        func_returns: The local function return types.
+
+    Returns:
+        The module-scope `(derived, var_types, bound)` triple plus one
+        `(body start, body end, derived, var_types, bound)` tuple per
+        function scope. Nested function bodies are blanked out of
+        their enclosing scope so sibling declarations cannot leak
+        into each other. A call site resolves each name through the
+        innermost enclosing scope that binds it.
+    """
+    ranges = _g4_scope_ranges(code)
+    scoped: list[tuple[int, int, set[str], dict[str, str], set[str]]] = []
+    for start, end, params_text in ranges:
+        nested = [
+            (other_start - start, other_end - start, "")
+            for (other_start, other_end, _other_params) in ranges
+            if (other_start, other_end) != (start, end)
+            and start <= other_start
+            and other_end <= end
+        ]
+        body = _g4_blank_ranges(code[start:end], nested)
+        params = _g4_harvest_params(params_text)
+        derived, var_types, bound = _g4_tracked_vars(
+            body, aliases, named, type_members, func_returns, params
+        )
+        scoped.append((start, end, derived, var_types, bound))
+    module_code = _g4_blank_ranges(
+        code, [(start, end, "") for (start, end, _params) in ranges]
+    )
+    module_triple = _g4_tracked_vars(
+        module_code, aliases, named, type_members, func_returns, []
+    )
+    scoped.sort(key=lambda item: item[1] - item[0])
+    return module_triple, scoped
+
+
+def _g4_receiver_path(code: str, dot_pos: int) -> str | None:
+    """Read the receiver path that ends at a dotted call.
+
+    Args:
+        code: The file text with line comments removed.
+        dot_pos: The index of the `.` before the called member.
+
+    Returns:
+        The dotted receiver path, or None when the text to the left
+        is not a receiver.
+    """
+    index = dot_pos - 1
+    while index >= 0 and code[index] in " \t":
+        index -= 1
+    segments: list[str] = []
+    while index >= 0:
+        if code[index] == ")":
+            depth = 0
+            in_str: str | None = None
+            while index >= 0:
+                char = code[index]
+                if in_str is not None:
+                    if char == in_str and code[index - 1 : index] != "\\":
+                        in_str = None
+                elif char in ("'", '"'):
+                    in_str = char
+                elif char == ")":
+                    depth += 1
+                elif char == "(":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                index -= 1
+            if index < 0:
+                return None
+            index -= 1
+            while index >= 0 and code[index] in " \t":
+                index -= 1
+            continue
+        if code[index] == "]":
+            depth = 0
+            while index >= 0:
+                char = code[index]
+                if char == "]":
+                    depth += 1
+                elif char == "[":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                index -= 1
+            if index < 0:
+                return None
+            index -= 1
+            while index >= 0 and code[index] in " \t":
+                index -= 1
+            continue
+        match = None
+        end = index + 1
+        while index >= 0 and (code[index].isalnum() or code[index] in "_$"):
+            index -= 1
+        if end - (index + 1) > 0:
+            segments.append(code[index + 1 : end])
+        else:
+            return None if not segments else ".".join(reversed(segments))
+        while index >= 0 and code[index] in " \t":
+            index -= 1
+        if index >= 0 and code[index] == "!":
+            index -= 1
+            while index >= 0 and code[index] in " \t":
+                index -= 1
+        if index >= 1 and code[index] == "." and code[index - 1] == "?":
+            index -= 2
+            while index >= 0 and code[index] in " \t":
+                index -= 1
+            continue
+        if index >= 0 and code[index] == ".":
+            index -= 1
+            while index >= 0 and code[index] in " \t":
+                index -= 1
+            continue
+        break
+    if not segments:
+        return None
+    return ".".join(reversed(segments))
+
+
+def _g4_call_sites(code: str) -> list[tuple[str, str, int]]:
+    """List the dotted call sites of code text.
+
+    Args:
+        code: The comment- and string-blanked file text.
+
+    Returns:
+        One `(receiver path, member, dot position)` tuple per dotted
+        call.
+    """
+    out: list[tuple[str, str, int]] = []
+    for match in G4_CALL_MEMBER_RE.finditer(code):
+        receiver = _g4_receiver_path(code, match.start())
+        if receiver is not None:
+            out.append((receiver, match.group(1), match.start()))
+    return out
 
 
 def _g4_trial_ts_dir(test: unittest.TestCase) -> Any:
@@ -11117,11 +12062,36 @@ class P3TrialFixG4Tests(unittest.TestCase):
         synthetic = (
             'import * as ts from "typescript";\n'
             'const tree = ts.createSourceFile("a", "", 1, true);\n'
+            "const program = ts.createProgram([], {});\n"
             "const checker = program.getTypeChecker();\n"
+            "checker.getSymbolAtLocation(node);\n"
         )
         self.assertEqual(
-            _g4_source_members(synthetic, {"createSourceFile", "getTypeChecker"}),
-            ["createSourceFile", "getTypeChecker"],
+            _g4_source_members(
+                synthetic,
+                {
+                    "createSourceFile",
+                    "createProgram",
+                    "getSymbolAtLocation",
+                    "getTypeChecker",
+                },
+            ),
+            [
+                "createProgram",
+                "createSourceFile",
+                "getSymbolAtLocation",
+                "getTypeChecker",
+            ],
+        )
+        builtin_mixed = (
+            'import * as ts from "typescript";\n'
+            'console.log("x");\n'
+            'new Set().has("a");\n'
+            'const tree = ts.createSourceFile("a", "", 1, true);\n'
+        )
+        self.assertEqual(
+            _g4_source_members(builtin_mixed, vocab),
+            ["createSourceFile"],
         )
         self.assertEqual(
             _g4_source_members('import { x } from "vitest";\n', vocab), []
@@ -11133,6 +12103,20 @@ class P3TrialFixG4Tests(unittest.TestCase):
         members = _g4_source_members(source, vocab)
         self.assertTrue(members)
         self.assertFalse(any(member in G4_HOST_MEMBERS for member in members))
+        helper_file = "apps/marketing/app/__tests__/helpers/phase-7-i18n-contract.ts"
+        helper_source = _g4_base_text_cached(base_sha, helper_file)
+        self.assertIsNotNone(helper_source)
+        assert helper_source is not None
+        helper_members = _g4_source_members(helper_source, vocab)
+        for want_member in (
+            "getTypeChecker",
+            "getSymbolAtLocation",
+            "getResolvedSignature",
+            "getTypeAtLocation",
+        ):
+            self.assertIn(want_member, helper_members)
+        for builtin_member in ("log", "error", "has"):
+            self.assertNotIn(builtin_member, helper_members)
         entry: dict[str, Any] = {
             "workspace": "demo/direct",
             "kind": "types",
@@ -11402,6 +12386,34 @@ class P3TrialFixG4Tests(unittest.TestCase):
         )
         self.assertTrue(empty_members)
         self.assertIn("api_members", empty_members[0])
+        log_extra = _g4_consumer_problems(
+            {
+                "file": accounts_file,
+                "api_members": members_of[accounts_file] + ["log"],
+            },
+            entry,
+            base_sha,
+            vocab,
+            unstable,
+            {},
+            ("demo/direct", "types"),
+        )
+        self.assertTrue(log_extra)
+        self.assertIn("api_members", log_extra[0])
+        has_extra = _g4_consumer_problems(
+            {
+                "file": accounts_file,
+                "api_members": members_of[accounts_file] + ["has"],
+            },
+            entry,
+            base_sha,
+            vocab,
+            unstable,
+            {},
+            ("demo/direct", "types"),
+        )
+        self.assertTrue(has_extra)
+        self.assertIn("api_members", has_extra[0])
         resolver = _g4_consumer_problems(
             {"file": boundary_file, "api_members": members_of[boundary_file]},
             dict(entry, candidate="oxc-parser"),
