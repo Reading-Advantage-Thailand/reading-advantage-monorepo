@@ -1,0 +1,14 @@
+l2/w16.json: OK
+phonemes/daniel/01-s.mp3: OK
+phonemes/daniel/02-t.mp3: OK
+phonemes/daniel/03-p.mp3: OK
+phonemes/daniel/04-n.mp3: OK
+phonemes/daniel/05-m.mp3: OK
+phonemes/daniel/06-d.mp3: OK
+phonemes/daniel/07-g.mp3: OK
+phonemes/daniel/10-h.mp3: OK
+phonemes/daniel/12-f.mp3: OK
+phonemes/daniel/26-a-short.mp3: OK
+phonemes/daniel/27-e-short.mp3: OK
+phonemes/daniel/29-o-short.mp3: OK
+sha256sum: WARNING: 6 lines are improperly formatted

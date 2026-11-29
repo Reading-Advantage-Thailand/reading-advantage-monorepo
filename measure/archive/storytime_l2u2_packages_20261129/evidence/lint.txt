@@ -1,0 +1,84 @@
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/login-adversarial-p2b.test.ts
+  65:7  warning  'SIGN_OUT_ROUTE' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/login-session-cookie.test.ts
+   19:48  warning  'FakeStore' is defined but never used. Allowed unused vars must match /^_/u                @typescript-eslint/no-unused-vars
+   28:7   warning  'SIGN_IN_ROUTE' is assigned a value but never used. Allowed unused vars must match /^_/u   @typescript-eslint/no-unused-vars
+   29:7   warning  'SIGN_OUT_ROUTE' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  213:11  warning  'cookie' is assigned a value but never used. Allowed unused vars must match /^_/u          @typescript-eslint/no-unused-vars
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/look-adversarial-song.test.tsx
+  143:13  warning  'container' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  143:24  warning  'media' is assigned a value but never used. Allowed unused vars must match /^_/u      @typescript-eslint/no-unused-vars
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/look-council-r3.test.tsx
+   33:10  warning  'lastCompound' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  356:28  warning  'selector' is defined but never used. Allowed unused args must match /^_/u      @typescript-eslint/no-unused-vars
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/look-word-clip-tap.test.tsx
+  24:7  warning  'receivePath' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  37:7  warning  'NO_CLIP' is assigned a value but never used. Allowed unused vars must match /^_/u      @typescript-eslint/no-unused-vars
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/p6-adversarial-guard.test.ts
+  36:10  warning  'chmodSync' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/p6-r3-workbooks-clips.test.tsx
+   44:32  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   72:43  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   81:44  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   97:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  159:70  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/p6-r4-handoff-shapes.test.tsx
+   53:32   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   69:81   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   69:112  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   78:39   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  234:53   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  324:44   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/phase3-adversarial-taps.test.tsx
+   71:16  warning  'renderReader' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+   85:10  warning  'pickedWords' is defined but never used. Allowed unused vars must match /^_/u   @typescript-eslint/no-unused-vars
+  110:10  warning  'spanFor' is defined but never used. Allowed unused vars must match /^_/u       @typescript-eslint/no-unused-vars
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/phase3-adversarial-week-data.test.ts
+  14:34  warning  'readFileSync' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  21:7   warning  'app' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  26:34  warning  Unexpected any. Specify a different type                                        @typescript-eslint/no-explicit-any
+  27:62  warning  Unexpected any. Specify a different type                                        @typescript-eslint/no-explicit-any
+  31:37  warning  Unexpected any. Specify a different type                                        @typescript-eslint/no-explicit-any
+  31:59  warning  Unexpected any. Specify a different type                                        @typescript-eslint/no-explicit-any
+  46:41  warning  Unexpected any. Specify a different type                                        @typescript-eslint/no-explicit-any
+  57:42  warning  Unexpected any. Specify a different type                                        @typescript-eslint/no-explicit-any
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/phase3-audio-seek-stop.test.tsx
+  75:10  warning  'firstWordOfPageOne' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/phase3-sentence-clips-media.test.ts
+  19:19  warning  'extname' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/phase4-adversarial.test.tsx
+  12:10  warning  'LanguageRuns' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/phase4-loops-flow.test.tsx
+  79:7  warning  'LOOP_KINDS' is assigned a value but only used as a type. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/phase5-measure-audio.test.ts
+  347:11  warning  'script' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/phase5-measure-file.test.ts
+  244:11  warning  'script' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/__tests__/phase5-measure-word-edges.test.ts
+  235:11  warning  'script' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/home/daniebo/Desktop/rama-worktrees/storytime-l2u2/apps/storytime/app/[locale]/entry/entry-art.tsx
+  2:1  warning  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  4:1  warning  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  7:1  warning  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  9:1  warning  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+
+✖ 45 problems (0 errors, 45 warnings)
+

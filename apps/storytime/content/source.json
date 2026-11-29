@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/bodangren/advantage-workbooks.git",
-  "commit": "1c5385a6e8a7243eaa102a3774cce7f2f0d80d8c",
+  "commit": "46ccf50c56bc1ead751f6be7c463b9895a450b76",
   "files": [
     "apps/storytime/content/l2/w01.json",
     "apps/storytime/content/l2/w02.json",
@@ -9,6 +9,14 @@
     "apps/storytime/content/l2/w05.json",
     "apps/storytime/content/l2/w06.json",
     "apps/storytime/content/l2/w07.json",
-    "apps/storytime/content/l2/w08.json"
+    "apps/storytime/content/l2/w08.json",
+    "apps/storytime/content/l2/w09.json",
+    "apps/storytime/content/l2/w10.json",
+    "apps/storytime/content/l2/w11.json",
+    "apps/storytime/content/l2/w12.json",
+    "apps/storytime/content/l2/w13.json",
+    "apps/storytime/content/l2/w14.json",
+    "apps/storytime/content/l2/w15.json",
+    "apps/storytime/content/l2/w16.json"
   ]
 }

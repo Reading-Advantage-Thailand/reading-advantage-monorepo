@@ -7,9 +7,7 @@ The real track is `reading_standard_base_20261126` on branch `reading/standard-b
 - [x] P1: Surface list, decisions, and four gate baselines. Evidence: phase acceptance at 1682daf0b (1682daf)
   - [ ] D3 objective set: continue with the recommended answer from plan section 6.1; confirm after Mastery delivers
 - [x] P2: Build path, local image, and QA closeouts. Evidence: phase acceptance at 8711c047f, Reading app tests 1181 passed, live seed check exit 0
-- [~] P3: Server-owned XP: round 6 fixed F1, F21, F22 and 5D.4; Review A and Review B passed at 20b6a5f5d (High: 0, Critical: 0); next: P3.5 owner check, then phase acceptance. No push and no deploy yet.
-  - [x] R3.11: Red tests for F1, F21, F22 and 5D.4. Evidence: 3b8474f8b, 31adc9eeb
-  - [x] R3.12: Green fixes for F1, F21, F22 and 5D.4. Evidence: 9d897c65f, 20b6a5f5d
-  - [x] P3.4: Security and correctness review recorded. Evidence: 2094b5b18 (security-review.md, High: 0, Critical: 0)
-  - [ ] P3.5: Owner check of the P3 evidence (PM verifies, as for P1.9 and P2.12)
-- [ ] P4: Proxy, final gates, final review-service deploy (PM approved the review-service deploy 2026-11-27)
+- [x] P3: Server-owned XP. Evidence: phase acceptance at b91d07da5 (round 6 fixed F1, F21, F22, 5D.4; adversarial testing found and fixed three zero-XP edge cases; final Review A/B and adversarial pass at 6671f2965, High: 0, Critical: 0; PM P3.5 pass 2026-11-29)
+  - [x] R3.11-R3.15: Red and Green rounds. Evidence: 31adc9eeb, 20b6a5f5d, b753dd4f5, c5eb79411, 8efaabbb5
+  - [x] P3.4/P3.5: review record and PM pass. Evidence: 2094b5b18, 9c415174a
+- [~] P4: Proxy, final gates, final review-service deploy (PM approved the review-service deploy 2026-11-27)

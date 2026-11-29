@@ -256,7 +256,7 @@ describe("AC-13.4 the clip pattern of the phoneme bank", () => {
 describe("AC-13.1 the receipt at the pin", () => {
   it("writes every week and keeps the source bytes", () => {
     const root = freshRoot("receipt");
-    expect(run(root, "--commit", baseCommit)).toBe(0);
+    expect(run(root, "--commit", baseCommit, "--weeks", "1-16")).toBe(0);
     const content = join(root, "apps/storytime/content");
     for (const file of WEEK_FILES) {
       const written = readFileSync(join(content, "l2", file), "utf8");
