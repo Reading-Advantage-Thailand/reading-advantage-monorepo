@@ -4,51 +4,94 @@ PM order 2026-11-29 20:10 (cost fix approved by the PM; Daniel asked for the Goo
 
 Source: `/home/daniebo/Desktop/handoff/cloudflare-estimate-2026-11-29/report.md` sections 3.1, 3.2, 4.2 (read-only folder). About THB 6,655 of the THB 12,713 average month is settings waste.
 
-Production config changes are approved for exactly items 1 to 4 below. Never move traffic between revisions except as item 1 requires (it must not; tags only). Primary Advantage services go LAST in every order. Record the before state of every service touched under `evidence/` before any change, with a rollback command for each change.
+Production config changes were approved for items 1 to 4. Primary Advantage services went LAST in every change order. Before state of every touched service is in `evidence/describe-before-*.json`. Rollback commands are in `evidence/rollback-commands.md`.
 
 ## Resumption and deletion approval
 
-Orchestrator decisions 2026-11-29 (Task aEE4V3pDNXpXYlJfdmhjWA): A, B, C, D, E and F, below.
-Daniel's approval, verbatim: "Yes. Delete and fix settings". Deletions are final. Write every check into the card BEFORE the delete it guards. Stop on any doubt.
+Orchestrator decisions 2026-11-29 (Task aEE4V3pDNXpXYlJfdmhjWA): A, B, C, D, E and F.
+Daniel's approval, verbatim: "Yes. Delete and fix settings". Every guarded check was written to the card before its delete.
 
 ## Phase 1
 
-- [x] 1.1 Inventory (before): every Cloud Run service in projects www-reading-advantage, reading-advantage, codecamp-advantage, primary-advantage (asia-southeast1). Revisions with tags, traffic percent, revision minScale, service-level min, CPU, memory, cpu-throttling. Evidence: `evidence/inventory.py`, `evidence/before.json`, and 16 `evidence/describe-before-*.json` files.
-- [x] 1.2 Item 1, stale tags: accounts first, Primary Advantage last. Removed 66 tags from 0 %-traffic revisions; kept one newest previous tag per service for rollback. Traffic percents stayed the same. Evidence: `evidence/tag-removals.json`, `evidence/apply_tags.py`, `evidence/tag-removal-results.json`, `evidence/tag-rollback.sh`. The first verification compared all 0 % traffic entries and gave a false failure because removed tags remove their traffic entries; the corrected check compares nonzero traffic and passed. See `evidence/describe-after-tags-*.json`.
-- [x] 1.3 Item 2, CD: preview revisions deploy with `--min-instances=0` in four cloudbuild files. gcloud 577 supports service-level `--min`. Set service-level min 1 on `accounts` and `sales-advantage`; traffic and template revision stayed the same. No deploy was triggered for the CD change. Evidence: commit `316ccaf24079a8726192ec69611db8b5b7c1fae5`, `evidence/describe-after-service-min-*.json`, `evidence/rollback-commands.md`.
-- [x] 1.4 Item 3, www, retry under Decision B: RETRY FAILED THE GATE; LIVE UNCHANGED. First attempt failed: `evidence/latency-before.txt` p50 1.653 s, p95 8.052 s, all HTTP 307; after-check request 15 failed with curl exit 55 (SSL EOF, code 000 at 27.37 s), `evidence/latency-after.txt`. Rolled back to `www-reading-advantage-00274-pp5`; three follow-up GETs were HTTP 307 within 2.13 s. Memory evidence allows 512Mi: 7-day p99 maximum 11.95 % of 2 GiB (about 245 MiB), peak bucket upper bound 13 % (about 266 MiB), no overflow. Retry: new revision `www-reading-advantage-costfix` deployed with `--no-traffic --tag=costfix`, 1 vCPU, 512Mi, request CPU (`evidence/www-costfix-deploy.json`, `evidence/www-costfix-revision.json`). Warm GETs: 10 × HTTP 307 (`evidence/www-costfix-warm.txt`). Tag 60-GET check: p50 1.800 s, p95 **12.639 s**, 0 failures (`evidence/www-costfix-tag-latency.txt`). p95 ratio 12.639 / 8.052 = **1.57**, above the 1.5 gate. Traffic was not moved; the live 60-GET check was not run. Live revision remains `www-reading-advantage-00274-pp5` at 100 %. No www saving.
-- [x] 1.5 Decision A: set min 0 on `reading-advantage/accounting` and `reading-advantage/codecamp-advantage`. `codecamp-advantage/codecamp-advantage` unchanged. `--min=0` alone removed the service annotation but left revision `minScale=1` and an idle instance after 15 minutes; new revisions `accounting-min0a` and `codecamp-advantage-min0c` with min 0 took 100 % traffic. Monitoring then showed no instance series for either revision. Cold requests: accounting HTTP 307 in 4.420 s, codecamp HTTP 307 in 1.658 s (`evidence/cold-requests.txt`). Correction before deletions: the first `--min-instances=0` attempts created `accounting-00014-qrq` and `codecamp-advantage-00019-lt4`; these are the real rollback targets. The stale tags `candidate` and `sso-candidate` were removed from the older revisions with `update-traffic --remove-tags`, with no traffic change (`evidence/predelete-*-after-tagfix.json`). Evidence: `evidence/min0-*.json`, `evidence/min0-status-before.txt`, `evidence/cold-requests.txt`, `evidence/rollback-commands.md`.
-- [ ] 1.6 Decision C: delete every revision except the live revision and newest previous revision, per service in all four projects, Primary Advantage services last. Before each delete: confirm 0 % traffic and no tag with `gcloud run services describe`. Evidence: `evidence/predelete.json`, `evidence/delete-checks.jsonl`, `evidence/delete-results.jsonl`.
-- [ ] 1.7 Decision D: legacy Container Registry bucket `gs://artifacts.reading-advantage.appspot.com`. Record kept-revision images, Cloud Build triggers and image targets, `rg -n "gcr\.io"` over the worktree, Cloud Run job images, and before size. Migrate any needed gcr.io image or keep only those paths. Then delete and record after. Evidence: `evidence/gcr-*.md`, `evidence/gcr-*.json`, `evidence/gcr-size-*.txt`.
-- [ ] 1.8 Decision E: four `*_cloudbuild` source buckets. List and size them, delete objects, keep buckets, set a 30-day lifecycle rule. Evidence: `evidence/cloudbuild-buckets-*.md`, `evidence/lifecycle-*.json`.
-- [ ] 1.9 Decision F: Artifact Registry cleanup policies, 10 newest versions per image plus every version used by a kept revision or job. Record dry run and policy per repo. Evidence: `evidence/ar-*.json`, `evidence/ar-policies/`.
-- [ ] 1.10 Final close: before/after tables for settings and storage, deleted revision list, expected monthly saving with report prices, mark tasks `[x]`, close card, commit, rebase, push, merge in the main checkout, remove worktree and branch.
+- [x] 1.1 Before inventory: 16 services in four projects. Evidence: `evidence/before.json`, `evidence/inventory.py`, 16 `evidence/describe-before-*.json`.
+- [x] 1.2 Item 1, stale tags: accounts first, Primary Advantage last. Removed 66 tags from 0 %-traffic revisions; one newest previous tag kept per service. Traffic unchanged. Evidence: `evidence/tag-removals.json`, `evidence/tag-removal-results.json`, `evidence/tag-rollback.sh`.
+- [x] 1.3 Item 2, CD: four cloudbuild files deploy previews with `--min-instances=0`. Service-level min 1 set on accounts and sales. Commit `316ccaf24079a8726192ec69611db8b5b7c1fae5`. Evidence: `evidence/describe-after-service-min-*.json`.
+- [x] 1.4 Item 3, www: both attempts recorded. First attempt deployed `00275-mkl`, then hit a curl SSL EOF on request 15 and was rolled back. Decision B retry deployed tagged `www-reading-advantage-costfix`, warmed with 10 HTTP 307 GETs, then 60 GETs on the tag URL: p50 1.800 s, p95 12.639 s, 0 failures. Baseline live p95 was 8.052 s; ratio 1.57 is above the 1.5 gate. No traffic move; live remains `www-reading-advantage-00274-pp5`. Evidence: `evidence/latency-before.txt`, `evidence/latency-after.txt`, `evidence/www-costfix-tag-latency.txt`, `evidence/www-costfix-warm.txt`.
+- [x] 1.5 Decision A: accounting and reading/codecamp now serve revisions with min 0 (`accounting-min0a`, `codecamp-advantage-min0c`). Earlier attempt revisions `accounting-00014-qrq` and `codecamp-advantage-00019-lt4` are the rollback targets; stale tags removed. Cold requests after scale-to-zero: HTTP 307 in 4.420 s and 1.658 s. `codecamp-advantage/codecamp-advantage` untouched. Evidence: `evidence/cold-requests.txt`, `evidence/min0-*.json`.
+- [x] 1.6 Decision C: 1,807 revisions deleted, 0 failures. Every service now has exactly two revisions: live and newest previous. Checks written before deletes in `evidence/delete-checks.jsonl`; results in `evidence/delete-results.jsonl`; final state in `evidence/after.json`.
+- [b] 1.7 Decision D, legacy GCR bucket: BLOCKED, NOT DELETED. `deferred:pm — Task legacy bucket scope`. All image, trigger, job and repo checks passed, but the bucket holds about 55.7 GB of publicly served content outside `containers/`. A sample image URL returned HTTP 200. Whole-bucket deletion would break live content. Evidence: `evidence/gcr-checks.md`, `evidence/gcr-prefix-sizes.txt`, `evidence/gcr-kept-images.json`, `evidence/gcr-triggers-*.json`, `evidence/gcr-jobs.json`, `evidence/gcr-repo-matches.txt`.
+- [x] 1.8 Decision E: four `_cloudbuild` buckets emptied and kept; 30-day delete lifecycle set on all four. Evidence: `evidence/cloudbuild-buckets-checks.md`, `evidence/cloudbuild-buckets-after.md`, `evidence/lifecycle-30d.json`.
+- [x] 1.9 Decision F: cleanup policies applied to all ten Artifact Registry repos: keep versions used by kept revisions and jobs, keep 10 newest per package, delete the rest. Dry runs recorded before apply; cleanup is asynchronous. Evidence: `evidence/ar-checks.md`, `evidence/ar-policy.json`, `evidence/ar-dryruns/`, `evidence/ar-policy-verify.txt`, `evidence/ar-sizes-after.txt`.
+- [x] 1.10 Final tables, close and push: before/after tables and arithmetic below. Evidence commit `f3dea41c9`; close commit recorded in `measure/tracks.md`.
 
-## Before inventory (task 1.1)
+## Settings before and after (serving state)
 
-Full data: `evidence/before.json`. Summary (srvMin = service-level minimum; tmplMin = revision minimum on the serving template):
+`srvMin` is the service-level minimum, `revMin` the serving revision minimum. "Billing" is instance (instance-based CPU) or request (request-based CPU).
 
-| Project / service | srvMin | tmplMin | CPU | Memory | Billing | Traffic and tags (before) |
-|---|---|---|---|---|---|---|
-| www-reading-advantage/www-reading-advantage | none | 1 | 2 | 2Gi | instance | 100 % 00274-pp5, tag www-review-fr05 |
-| reading-advantage/accounts | none | 1 | 1000m | 512Mi | request | 100 % 00021-qox; 7 stale tags at 0 % |
-| reading-advantage/accounting | none | 1 | 1000m | 512Mi | request | 100 % 00017-qov, tag candidate |
-| reading-advantage/sales-advantage | none | 1 | 1000m | 512Mi | request | 100 % 00019-zir; 2 stale tags at 0 % |
-| reading-advantage/codecamp-advantage | none | 1 | 1000m | 512Mi | request | 100 % 00010-ts6; 1 stale tag at 0 % |
-| reading-advantage/marketing | none | none | 1000m | 512Mi | request | 100 % 00030-siz; 15 stale tags at 0 % |
-| reading-advantage/admin-console, finance-mlm-service, identity-service, learning-service, reading-advantage-web, student-liff, tutor-pwa | none | none | 1 | 512Mi / 1Gi | request | 100 %, no tags |
-| codecamp-advantage/codecamp-advantage | none | 1 | 1000m | 512Mi | request | 100 % 00031-yip; 2 stale tags at 0 % |
-| primary-advantage/primary-advantage-app | none | none | 1000m | 512Mi | request | 100 % 00141-q2d; 18 stale tags at 0 % |
-| primary-advantage/storytime-app | none | none | 1 | 512Mi | request | 100 % 00048-xel; 29 stale tags at 0 % |
+| Project / service | Before min / CPU / memory / billing | After min / CPU / memory / billing |
+|---|---|---|
+| www-reading-advantage/www-reading-advantage | revMin 1 / 2 vCPU / 2Gi / instance | **serving unchanged**: revMin 1 / 2 vCPU / 2Gi / instance. A 1 vCPU, 512Mi, request-CPU revision exists as `costfix` with 0 % traffic only |
+| reading-advantage/accounting | revMin 1 / 1 vCPU / 512Mi / request | revMin 0 / 1 vCPU / 512Mi / request |
+| reading-advantage/accounts | revMin 1 / 1 vCPU / 512Mi / request | srvMin 1, revMin 1 / 1 vCPU / 512Mi / request |
+| reading-advantage/admin-console | 0 / 1 vCPU / 512Mi / request | unchanged |
+| reading-advantage/codecamp-advantage | revMin 1 / 1 vCPU / 512Mi / request | revMin 0 / 1 vCPU / 512Mi / request |
+| reading-advantage/finance-mlm-service | 0 / 1 vCPU / 512Mi / request | unchanged |
+| reading-advantage/identity-service | 0 / 1 vCPU / 512Mi / request | unchanged |
+| reading-advantage/learning-service | 0 / 1 vCPU / 512Mi / request | unchanged |
+| reading-advantage/marketing | 0 / 1 vCPU / 512Mi / request | unchanged |
+| reading-advantage/reading-advantage-web | 0 / 1 vCPU / 1Gi / request | unchanged |
+| reading-advantage/sales-advantage | revMin 1 / 1 vCPU / 512Mi / request | srvMin 1, revMin 1 / 1 vCPU / 512Mi / request |
+| reading-advantage/student-liff | 0 / 1 vCPU / 512Mi / request | unchanged |
+| reading-advantage/tutor-pwa | 0 / 1 vCPU / 512Mi / request | unchanged |
+| codecamp-advantage/codecamp-advantage | revMin 1 / 1 vCPU / 512Mi / request | unchanged |
+| primary-advantage/primary-advantage-app | 0 / 1 vCPU / 512Mi / request | unchanged |
+| primary-advantage/storytime-app | 0 / 1 vCPU / 512Mi / request | unchanged |
 
-## Settings after applied changes (updated at close)
+## Deleted revisions per service (live + newest previous kept)
 
-| Change | Before | After | Saving realized |
-|---|---|---|---|
-| Stale tag removal (accounts 6, sales 1, codecamp-project 1 tags with minScale=1) | 8 tagged idle revisions with minScale=1 | Tags removed; untagged non-serving revisions scale down | 8 × 720 h × USD 0.0189/h = USD 108.864/month = THB 3,697/month |
-| Other stale tags (marketing 14, primary 17, storytime 28; reading codecamp 0) | minScale absent | Tags removed | USD 0 from minimum instances |
-| CD preview min | 4 deploy files used `--min-instances=1` | `--min-instances=0`; service min 1 on accounts and sales | USD 13.608/month (THB 462) avoided per future preview idle instance; no current bill change |
-| www config | 2 vCPU, 2Gi, instance-based, revision min 1 | Pending Decision B retry | Pending |
-| accounting and reading codecamp min | revision min 1 | Pending Decision A | Pending |
+| Project / service | Deleted | Kept rollback target |
+|---|---:|---|
+| www-reading-advantage/www-reading-advantage | 274 | www-reading-advantage-costfix |
+| reading-advantage/accounting | 13 | accounting-00014-qrq |
+| reading-advantage/accounts | 17 | accounts-00020-kab |
+| reading-advantage/admin-console | 54 | admin-console-00055-c2n |
+| reading-advantage/codecamp-advantage | 18 | codecamp-advantage-00019-lt4 |
+| reading-advantage/finance-mlm-service | 67 | finance-mlm-service-00068-2ff |
+| reading-advantage/identity-service | 64 | identity-service-00065-wr8 |
+| reading-advantage/learning-service | 89 | learning-service-00090-nbj |
+| reading-advantage/marketing | 20 | marketing-00027-wit |
+| reading-advantage/reading-advantage-web | 792 | reading-advantage-web-00793-qfr |
+| reading-advantage/sales-advantage | 13 | sales-advantage-00018-giv |
+| reading-advantage/student-liff | 87 | student-liff-00088-6sk |
+| reading-advantage/tutor-pwa | 92 | tutor-pwa-00093-54w |
+| codecamp-advantage/codecamp-advantage | 26 | codecamp-advantage-00033-zum |
+| primary-advantage/primary-advantage-app | 144 | primary-advantage-app-00155-xah |
+| primary-advantage/storytime-app | 37 | storytime-app-00045-jeg |
+| **Total** | **1,807** | |
 
-Price arithmetic uses report section 4.2 line 198: request-based idle CPU USD 0.0000035/s plus memory USD 0.0000035 per GiB per second. For 1 vCPU and 0.5 GiB: (0.0000035 + 0.5 × 0.0000035) × 3600 = USD 0.0189/hour. THB uses 33.956 per USD from the report.
+## Storage before and after
+
+| Item | Before | After | Change |
+|---|---:|---:|---|
+| www-reading-advantage_cloudbuild | 111,845,290,789 B | 0 | objects deleted, bucket kept, 30-day lifecycle |
+| reading-advantage_cloudbuild | 87,274,058,247 B | 0 | objects deleted, bucket kept, 30-day lifecycle |
+| codecamp-advantage_cloudbuild | 17,094,237,807 B | 0 | objects deleted, bucket kept, 30-day lifecycle |
+| primary-advantage_cloudbuild | 38,030,309,493 B | 0 | objects deleted, bucket kept, 30-day lifecycle |
+| artifacts.reading-advantage.appspot.com | 400,772,883,583 B | unchanged | delete blocked on live content |
+| 10 Artifact Registry repos | about 95 GiB | about 95 GiB at policy apply | cleanup asynchronous; no immediate change |
+
+## Expected monthly saving (report prices)
+
+Report section 4.2 line 198: request-based idle CPU USD 0.0000035/s plus memory USD 0.0000035 per GiB per second. For 1 vCPU and 0.5 GiB: `(0.0000035 + 0.5 × 0.0000035) × 3600 = USD 0.0189/hour`. THB at 33.956 per USD.
+
+| Item | Arithmetic | USD/month | THB/month |
+|---|---|---:|---:|
+| Stale tags on 8 minScale-1 revisions | 8 × 720 h × 0.0189 | 108.864 | 3,697 |
+| Min 0 on accounting and reading codecamp | 2 × 720 h × 0.0189 | 27.216 | 924 |
+| Four `_cloudbuild` buckets | 236.78 GiB × USD 0.026/GiB (report section 3.4) | 6.16 | 209 |
+| Legacy GCR bucket | blocked, 0 deleted | 0 | 0 |
+| www | gate failed, live unchanged | 0 | 0 |
+| Artifact Registry cleanup | async, size unchanged at close | 0 now | 0 now |
+| **Realized total** | | **142.24** | **4,830** |
+
+Prospective: CD preview min 0 avoids `720 × 0.0189 = USD 13.608` (THB 462) per future tagged preview instance. If the PM approves deleting only the legacy `containers/`, that prefix is 321.22 GiB × USD 0.026 = USD 8.35 (THB 284) per month. The report's THB 6,655 target is not reached because www stayed on the old config and the legacy bucket stayed in place.
