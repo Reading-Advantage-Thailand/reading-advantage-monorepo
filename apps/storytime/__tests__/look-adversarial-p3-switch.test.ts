@@ -148,7 +148,7 @@ describe("the draft weeks under the switch", () => {
 
   it("opens no week that does not exist, even with the switch on", async () => {
     process.env[DRAFT_WEEKS_ENV] = "1";
-    expect(await loadVisibleWeek(2, 9), "week 9 does not exist").toBeNull();
+    expect(await loadVisibleWeek(2, 17), "week 17 does not exist").toBeNull();
   });
 
   it("flags the draft media approval of w02", () => {

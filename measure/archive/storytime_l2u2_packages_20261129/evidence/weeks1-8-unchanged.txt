@@ -1,0 +1,3 @@
+w01-w08-git-diff-exit=0
+run2-last-line: Wrote apps/storytime/content/source.json (record 16 weeks; this run 16 weeks, 1285 media files, 105 missing pictures)
+second-run-content-diff=NONE (no further change)

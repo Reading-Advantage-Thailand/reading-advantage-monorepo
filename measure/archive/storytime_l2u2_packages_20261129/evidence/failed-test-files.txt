@@ -1,0 +1,30 @@
+ FAIL  __tests__/login-adversarial-p2b-page.test.tsx
+ FAIL  __tests__/login-adversarial-p2b-round2.test.ts
+ FAIL  __tests__/login-adversarial-p2b.test.ts
+ FAIL  __tests__/login-boundary.test.ts
+ FAIL  __tests__/login-join-page.test.tsx
+ FAIL  __tests__/login-media-sign.test.ts
+ FAIL  __tests__/login-origin-check.test.ts
+ FAIL  __tests__/login-origin-host.test.ts
+ FAIL  __tests__/login-page-guard.test.tsx
+ FAIL  __tests__/login-proxy.test.ts [ __tests__/login-proxy.test.ts ]
+ FAIL  __tests__/login-session-cookie.test.ts
+ FAIL  __tests__/login-signin-handler.test.ts
+ FAIL  __tests__/login-signin-username-flash.test.ts
+ FAIL  __tests__/look-adversarial-p3-switch.test.ts
+ FAIL  __tests__/look-app-icon.test.ts
+ FAIL  __tests__/make-accounts.test.ts [ __tests__/make-accounts.test.ts ]
+ FAIL  __tests__/p6-r10-child-day-link.test.tsx
+ FAIL  __tests__/p6-r5-blend-unsigned-clip.test.tsx
+ FAIL  __tests__/p6-r7-teacher-entry.test.tsx
+ FAIL  __tests__/phase2-a42-adversarial.test.ts
+ FAIL  __tests__/phase2-adversarial-r2.test.ts
+ FAIL  __tests__/phase3-approved-pin.test.ts
+ FAIL  __tests__/phase3-loop-contract.test.ts
+ FAIL  __tests__/phase3-loop-receiver.test.ts
+ FAIL  __tests__/phase3-sentence-clips-media.test.ts [ __tests__/phase3-sentence-clips-media.test.ts ]
+ FAIL  __tests__/phase4-adversarial-routes.test.ts [ __tests__/phase4-adversarial-routes.test.ts ]
+ FAIL  __tests__/phase5-adversarial.test.ts
+ FAIL  __tests__/phase5-media-list.test.ts
+ FAIL  __tests__/release-adversarial.test.ts
+ FAIL  __tests__/release-receipt-pin.test.ts

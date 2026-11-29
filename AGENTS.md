@@ -620,6 +620,7 @@ When you modify the system:
 3. Keep UI layers, Route Handlers, and Server Actions thin.
 4. Do not bypass adapters.
 5. Do not introduce framework lock-in without approval.
+6. Write state as an explicit machine: a discriminated union of states and one transition function; no parallel boolean flags for one flow.
 
 ---
 
