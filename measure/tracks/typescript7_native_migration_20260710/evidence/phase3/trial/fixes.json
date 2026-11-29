@@ -7862,14 +7862,15 @@
             "diagnostic_count": 0
           }
         ],
-        "runner": "vitest",
+        "runner": "tsc",
         "failures": [],
         "residual": [],
         "diagnostics": [],
-        "noisy": false
+        "noisy": false,
+        "kind": "types"
       },
-      "dual_green": true,
-      "dual_green_reason": "",
+      "dual_green": "not-checked",
+      "dual_green_reason": "The side-A gate runs the committed-config 5.9.3 type check, not a matching control test rerun.",
       "residual": [],
       "follow_up": "The generated tsconfig literal uses relative paths after G2."
     },
@@ -7976,11 +7977,12 @@
             "diagnostic_count": 0
           }
         ],
-        "runner": "vitest",
+        "runner": "tsc",
         "failures": [],
         "residual": [],
         "diagnostics": [],
-        "noisy": false
+        "noisy": false,
+        "kind": "types"
       },
       "dual_green": "not-checked",
       "dual_green_reason": "The knock-on rerun keeps pre-existing fixture failures; the 5.9.3 committed-config control passes, but dual green is not claimed for the full suite.",
@@ -7994,7 +7996,7 @@
         "G2"
       ],
       "cross_group": "types-default",
-      "class": "unchanged-pass",
+      "class": "regression",
       "group": "G3",
       "workspace": "packages/ai",
       "package_name": "@reading-advantage/ai",
@@ -8069,11 +8071,12 @@
             "diagnostic_count": 0
           }
         ],
-        "runner": "vitest",
+        "runner": "tsc",
         "failures": [],
         "residual": [],
         "diagnostics": [],
-        "noisy": false
+        "noisy": false,
+        "kind": "types"
       },
       "dual_green": "not-checked",
       "dual_green_reason": "Q7 defers the packages/ai source edit to Phase 5. The 7.0.2 build smoke stays red; the 5.9.3 committed-config control passes.",
@@ -8132,7 +8135,10 @@
         "failures": [],
         "residual": [],
         "diagnostics": [],
-        "noisy": false
+        "noisy": false,
+        "tests_total": 14,
+        "tests_passed": 14,
+        "tests_failed": 0
       },
       "rerun_a": {
         "workspace": "marketing",
@@ -8165,14 +8171,15 @@
             "diagnostic_count": 0
           }
         ],
-        "runner": "vitest",
+        "runner": "tsc",
         "failures": [],
         "residual": [],
         "diagnostics": [],
-        "noisy": false
+        "noisy": false,
+        "kind": "types"
       },
-      "dual_green": true,
-      "dual_green_reason": "",
+      "dual_green": "not-checked",
+      "dual_green_reason": "The side-A gate runs the committed-config 5.9.3 type check, not a matching control test rerun.",
       "residual": [],
       "follow_up": "The routed boot pair now asserts the relative paths value."
     }
@@ -11706,7 +11713,8 @@
       "elapsed_s": 1,
       "wall_total_s": 681,
       "retries": 4,
-      "wrapper_start_epoch": 1795919168
+      "wrapper_start_epoch": 1795919168,
+      "wrapper": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/g3-state.wrap"
     },
     {
       "id": "TR5-G3-T-advantage-play-kit",
@@ -11716,9 +11724,10 @@
       "start_epoch": 1795921494,
       "exit": 0,
       "elapsed_s": 10,
-      "wall_total_s": 1229,
+      "wall_total_s": 1230,
       "retries": 1,
-      "wrapper_start_epoch": 1795921484
+      "wrapper_start_epoch": 1795920275,
+      "wrapper": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/g3-B-apk.wrap"
     },
     {
       "id": "TR5-G3-T-mastery-runtime-compat",
@@ -11730,7 +11739,8 @@
       "elapsed_s": 94,
       "wall_total_s": 94,
       "retries": 0,
-      "wrapper_start_epoch": 1795921440
+      "wrapper_start_epoch": 1795921534,
+      "wrapper": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/g3-B-mastery.wrap"
     },
     {
       "id": "TR5-G3-T-marketing",
@@ -11742,7 +11752,8 @@
       "elapsed_s": 3,
       "wall_total_s": 200,
       "retries": 0,
-      "wrapper_start_epoch": 1795921842
+      "wrapper_start_epoch": 1795921648,
+      "wrapper": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/g3-B-marketing.wrap"
     },
     {
       "id": "TR5-G3-ai-repro",
@@ -11754,7 +11765,8 @@
       "elapsed_s": 16,
       "wall_total_s": 2034,
       "retries": 8,
-      "wrapper_start_epoch": 1795923894
+      "wrapper_start_epoch": 1795921892,
+      "wrapper": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/g3-ai-repro.wrap"
     },
     {
       "id": "TR5-G3-A-advantage-play-kit",
@@ -11766,7 +11778,8 @@
       "elapsed_s": 4,
       "wall_total_s": 248,
       "retries": 0,
-      "wrapper_start_epoch": 1795925455
+      "wrapper_start_epoch": 1795925215,
+      "wrapper": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/g3-A-apk.wrap"
     },
     {
       "id": "TR5-G3-A-mastery-runtime-compat",
@@ -11778,7 +11791,8 @@
       "elapsed_s": 2,
       "wall_total_s": 2,
       "retries": 0,
-      "wrapper_start_epoch": 1795925470
+      "wrapper_start_epoch": 1795925472,
+      "wrapper": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/g3-A-mastery.wrap"
     },
     {
       "id": "TR5-G3-A-marketing",
@@ -11790,7 +11804,8 @@
       "elapsed_s": 6,
       "wall_total_s": 6,
       "retries": 0,
-      "wrapper_start_epoch": 1795925468
+      "wrapper_start_epoch": 1795925474,
+      "wrapper": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/g3-A-marketing.wrap"
     },
     {
       "id": "TR5-G3-A-ai",
@@ -11802,7 +11817,8 @@
       "elapsed_s": 3,
       "wall_total_s": 3,
       "retries": 0,
-      "wrapper_start_epoch": 1795925477
+      "wrapper_start_epoch": 1795925480,
+      "wrapper": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/g3-A-ai.wrap"
     }
   ],
   "summary": {
