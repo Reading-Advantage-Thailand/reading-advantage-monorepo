@@ -695,6 +695,25 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - Gate: the `P3TrialHelperTests`, `P3TrialScopeTests`, `P3TrialFixG4Tests` command exits 0 with `Ran 60 tests` and `OK`. All earlier Phase 3 classes exit 0 with 170 tests. The vinext module exits 0 with 29 tests and 21 skips. No install, build, type check, heavy job, push, or deploy ran.
 - TR5 stays `[~]`. No task flips to `[x]` or `[b]`. G4 is ready for the next review.
 
+
+#### TR5 G4 F1 Red round 2 evidence (Mid Red, 2026-11-29)
+
+- The Red commit `a1357ba6b017fa9d1b7c96510889610ed6477102` fixes the member detector. A member counts only when it comes from the TypeScript API: `ts.<member>` alias use, a named import from `typescript`, or a call on a value derived from a TypeScript API call in the same file. Built-in roots and their members do not count.
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. Role base: `cb5ce93bb152067882d190f7ba19cd0296b53749`. `P3_TR5_BASE`: `28742976da03bd8c677087996fe7bab828b3f2b1`.
+- Red command: `Ran 60 tests`, `FAILED (failures=1)`, no errors part. The only failure is `test_consumer_members_recomputed`. The first mismatch is the accounts test consumer with `extra=['get', 'has']`.
+- The 29 affected consumers carry built-in extras such as `get`, `has`, `set`, `delete`, `clear`, `update`, `forEach`, `error`, `log`, and `strict`. Two extras on `package-boundaries.test.ts` are misattributed. No derived member is missing, including the marketing checker chain.
+- Earlier helper and scope classes stay exit 0. The vinext module stays exit 0 with 29 tests and 21 skips. Full log: `measure/runs/typescript7_native_migration_20260710/mid-red-cb5ce93.log`.
+- No production source, manifest, lockfile, trial file, or patch changed. TR5 stays `[~]`.
+
+#### TR5 G4 member detector Green evidence (Junior Green, 2026-11-29)
+
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. `role_base_sha`: `a1357ba6b017fa9d1b7c96510889610ed6477102`. `P3_TR5_BASE`: `28742976da03bd8c677087996fe7bab828b3f2b1`.
+- Implementation commit: `eea94173903d0808b15d1ab9fa2d91d703eab290`. It recomputes every G4 consumer member list with the committed helper. No source, manifest, tsconfig, lockfile, trial file, or patch changed.
+- 70 built-in members were removed across 29 consumers. Every derived member stays, including `getTypeChecker`, `getSymbolAtLocation`, `getResolvedSignature`, and `getTypeAtLocation` in the marketing i18n helper. No candidate changed: no HOST status changed, so the 8 `none-yet` compiler-host consumers and the 29 parse-only `oxc-parser` consumers keep their candidates.
+- The 20 entry keys, cover sets, JA-1 reference, and question 1 option A stay unchanged. The decision rows still mirror their entries in consumers, members, candidate, owner, reason, indirect route, and triple set.
+- Gate: the `P3TrialHelperTests`, `P3TrialScopeTests`, `P3TrialFixG4Tests` command exits 0 with `Ran 60 tests` and `OK`. All earlier Phase 3 classes exit 0 with 170 tests. The vinext module exits 0 with 29 tests and 21 skips. No install, build, type check, heavy job, push, or deploy ran.
+- TR5 stays `[~]`. No task flips to `[x]` or `[b]`. G4 is ready for the next review.
+
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 
 - [ ] Task: Inventory the Node-only dependencies.
