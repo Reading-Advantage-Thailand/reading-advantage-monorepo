@@ -672,6 +672,16 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - No install, build, type check, or heavy job ran. No production code, manifest, or lockfile changed. No push and no deploy ran.
 - TR5 stays `[~]`. Green R11 owns the decision file, the `fixes.json` G4 entries, and review R12.
 
+
+#### TR5 G4 Green evidence (Junior Green, 2026-11-29, round R11)
+
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. `role_base_sha`: `b41dada794acefe275a54cbf63192252c47a127c`. `P3_TR5_BASE`: `28742976da03bd8c677087996fe7bab828b3f2b1`. The Red commit `81fc133c7f7203f642fa9bea7863034273431e71` sits inside `phase_base_sha..HEAD`.
+- Implementation commit: `be578b6d0b9c18307da789c780373c20345b84e5`. It adds `evidence/phase3/trial/pm-decisions/js-api-consumer.md` and the group `G4` entries in `evidence/phase3/trial/fixes.json`. No source, manifest, tsconfig, or lockfile changed. No patch ships for G4.
+- Decision: JA-1, question 1 option A. The decision file holds Question, Options A-D, Default option A, the `pm-decision-rows` fence, and the TR7 / Phase 5 owner on every row. No second compiler is chosen.
+- Records: 18 `js-api-consumer` regression rows (12 tests, 6 types) with one `pm-decision` G4 entry each. The whole `packages/architecture-enforcement` tests and types rows stay in G4. Two G2 late sets get G4 entries: `apps/accounts` with 28 triples and `apps/marketing` with 503 triples. Total 20 G4 entries (12 tests, 8 types). Candidates: 13 `oxc-parser`, 2 `typescript/unstable`, 5 `none-yet`. API members, consumer files, and `in_lockfile` flags are recomputed from `P3_TR5_BASE` with the Red helpers.
+- Gate: the `P3TrialHelperTests`, `P3TrialScopeTests`, `P3TrialFixG4Tests` command exits 0 with `Ran 56 tests` and `OK`. All earlier Phase 3 classes exit 0 with 170 tests. The vinext module exits 0 with 29 tests and 21 skips. No install, build, type check, or heavy job ran.
+- TR5 stays `[~]`. No task flips to `[x]` or `[b]`. G4 is ready for review R12.
+
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 
 - [ ] Task: Inventory the Node-only dependencies.
