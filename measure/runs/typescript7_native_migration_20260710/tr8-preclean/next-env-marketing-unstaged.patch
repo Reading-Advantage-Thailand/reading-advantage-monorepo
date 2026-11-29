@@ -1,0 +1,11 @@
+diff --git a/apps/marketing/next-env.d.ts b/apps/marketing/next-env.d.ts
+index 9edff1c7c..c986d49fa 100644
+--- a/apps/marketing/next-env.d.ts
++++ b/apps/marketing/next-env.d.ts
+@@ -1,5 +1,4 @@
+-/// <reference types="next" />
+-/// <reference types="next/image-types/global" />
++import "vinext/types";
+ import "./.next/types/routes.d.ts";
+ 
+ // NOTE: This file should not be edited

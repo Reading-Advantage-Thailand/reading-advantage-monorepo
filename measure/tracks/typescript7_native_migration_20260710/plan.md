@@ -636,7 +636,12 @@ PM 2026-11-23: parked until after the 30 Nov launch.
   accepted and no closeout metadata is written. This record changed only `plan.md`,
   `measure/tech-debt.md`, and the four immutable audit artifacts. No contract change.
 
-- [ ] Task: Remove the trial worktree and branch.
+- [~] Task: Remove the trial worktree and branch.
+  - Pre-clean evidence round (PM 2026-11-30 04:20 approval, picker run 6556): archive
+    the three dirty tracked-file diffs and the two side-install directories, commit
+    the evidence, restore only the approved tracked paths, and remove only the two
+    approved cache directories. No removal of the trial worktree or branch here.
+    TR8 proper (worktree removal) stays open after this round.
   - What: after the report, run `git worktree remove <path>`, `git worktree prune`, and
     `git branch -d <branch>`. Delete trial build output.
   - Files: none in the main checkout.

@@ -1,0 +1,5 @@
+ed78b4490f130fc4ab7893ad15b2d3c158065d46742f0eaa73decbfcfc07fa1a  puppeteerrc-staged.patch
+97a96d45b3d1255d61067726ce6fe1a95f346bca8e6e3f468718b121232563f5  next-env-activity-vinext-fixture-unstaged.patch
+d3e3a3fdee69001888447af054aab1582affa4b6f74451026c69977149c6eedc  next-env-marketing-unstaged.patch
+1549f6619531c9f75eddaf2b12b22483a838946d6817f426f0bc0b50021584f5  ts59.tar.gz
+d53b77e7033a72d2883600d157f02e637cf3cf2c6f707a507bf395c9bcc6bf92  ts71-beta.tar.gz
