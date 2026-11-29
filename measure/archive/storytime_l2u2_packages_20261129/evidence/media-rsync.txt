@@ -1,0 +1,639 @@
+=== w09 ===
+At file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/*, worker process 1308373 thread 135704906591168 listed 1...
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/song.mp3 to gs://storytime-app-media/l2/media/w09/song.mp3
+  
+...................
+w09-rsync-exit=0
+=== w10 ===
+At file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/*, worker process 1311941 thread 136464657030080 listed 1...
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/song.mp3 to gs://storytime-app-media/l2/media/w10/song.mp3
+  
+..................................................................
+w10-rsync-exit=0
+=== w11 ===
+At file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/*, worker process 1319799 thread 123284308237248 listed 1...
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/song.mp3 to gs://storytime-app-media/l2/media/w11/song.mp3
+  
+...................
+w11-rsync-exit=0
+=== w12 ===
+At file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/*, worker process 1323574 thread 123631481904064 listed 1...
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/song.mp3 to gs://storytime-app-media/l2/media/w12/song.mp3
+  
+....................
+w12-rsync-exit=0
+=== w13 ===
+At file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/*, worker process 1327913 thread 128092521978816 listed 1...
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/song.mp3 to gs://storytime-app-media/l2/media/w13/song.mp3
+  
+.......................
+w13-rsync-exit=0
+=== w14 ===
+At file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/*, worker process 1331459 thread 124685004516288 listed 1...
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/song.mp3 to gs://storytime-app-media/l2/media/w14/song.mp3
+  
+.......................
+w14-rsync-exit=0
+=== w15 ===
+At file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/*, worker process 1334671 thread 137695792126912 listed 1...
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/song.mp3 to gs://storytime-app-media/l2/media/w15/song.mp3
+  
+...................
+w15-rsync-exit=0
+w16: NO SOURCE DIR
+=== w09 recursive ===
+At file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/**, worker process 1355776 thread 126795012500416 listed 86...
+At gs://storytime-app-media/l2/media/w09/**, worker process 1355776 thread 126795012500416 listed 1...
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/1-yum-slow.mp3 to gs://storytime-app-media/l2/media/w09/books/1-yum-slow.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/1-yum.mp3 to gs://storytime-app-media/l2/media/w09/books/1-yum.mp3
+  
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/1-yum/cover.jpg to gs://storytime-app-media/l2/media/w09/books/1-yum/cover.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/1-yum/p01.jpg to gs://storytime-app-media/l2/media/w09/books/1-yum/p01.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/1-yum/p02.jpg to gs://storytime-app-media/l2/media/w09/books/1-yum/p02.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/1-yum/p03.jpg to gs://storytime-app-media/l2/media/w09/books/1-yum/p03.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/1-yum/p04.jpg to gs://storytime-app-media/l2/media/w09/books/1-yum/p04.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/1-yum/p05.jpg to gs://storytime-app-media/l2/media/w09/books/1-yum/p05.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/1-yum/p06.jpg to gs://storytime-app-media/l2/media/w09/books/1-yum/p06.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/1-yum/p07.jpg to gs://storytime-app-media/l2/media/w09/books/1-yum/p07.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/1-yum/p08.jpg to gs://storytime-app-media/l2/media/w09/books/1-yum/p08.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/2-dad-and-the-mop-slow.mp3 to gs://storytime-app-media/l2/media/w09/books/2-dad-and-the-mop-slow.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/2-dad-and-the-mop.mp3 to gs://storytime-app-media/l2/media/w09/books/2-dad-and-the-mop.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/2-dad-and-the-mop/cover.jpg to gs://storytime-app-media/l2/media/w09/books/2-dad-and-the-mop/cover.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/2-dad-and-the-mop/p01.jpg to gs://storytime-app-media/l2/media/w09/books/2-dad-and-the-mop/p01.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/2-dad-and-the-mop/p02.jpg to gs://storytime-app-media/l2/media/w09/books/2-dad-and-the-mop/p02.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/2-dad-and-the-mop/p03.jpg to gs://storytime-app-media/l2/media/w09/books/2-dad-and-the-mop/p03.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/2-dad-and-the-mop/p04.jpg to gs://storytime-app-media/l2/media/w09/books/2-dad-and-the-mop/p04.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/2-dad-and-the-mop/p05.jpg to gs://storytime-app-media/l2/media/w09/books/2-dad-and-the-mop/p05.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/2-dad-and-the-mop/p06.jpg to gs://storytime-app-media/l2/media/w09/books/2-dad-and-the-mop/p06.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/2-dad-and-the-mop/p07.jpg to gs://storytime-app-media/l2/media/w09/books/2-dad-and-the-mop/p07.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/2-dad-and-the-mop/p08.jpg to gs://storytime-app-media/l2/media/w09/books/2-dad-and-the-mop/p08.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/books/pictures.sha256 to gs://storytime-app-media/l2/media/w09/books/pictures.sha256
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b0-s01.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b0-s01.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b0-s02.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b0-s02.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b0-s03.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b0-s03.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b0-s04.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b0-s04.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b0-s05.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b0-s05.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b0-s06.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b0-s06.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b0-s07.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b0-s07.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b0-s08.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b0-s08.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b0-s09.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b0-s09.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b0-s10.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b0-s10.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b0-s11.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b0-s11.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b0-s12.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b0-s12.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b0-s13.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b0-s13.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b0-s14.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b0-s14.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b0-s15.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b0-s15.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b0-s16.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b0-s16.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b1-s01.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b1-s01.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b1-s02.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b1-s02.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b1-s03.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b1-s03.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b1-s04.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b1-s04.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b1-s05.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b1-s05.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b1-s06.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b1-s06.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b1-s07.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b1-s07.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/b1-s08.mp3 to gs://storytime-app-media/l2/media/w09/sentences/b1-s08.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/sentences/manifest.json to gs://storytime-app-media/l2/media/w09/sentences/manifest.json
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-a.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-a.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-are.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-are.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-banana.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-banana.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-bananas.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-bananas.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-bread.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-bread.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-cake.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-cake.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-can.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-can.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-cannot.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-cannot.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-dad.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-dad.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-doll.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-doll.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-dot.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-dot.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-duck.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-duck.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-egg.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-egg.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-eggs.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-eggs.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-has.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-has.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-i.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-i.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-is.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-is.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-juice.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-juice.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-like.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-like.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-likes.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-likes.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-mad.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-mad.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-mat.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-mat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-milk.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-milk.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-mop.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-mop.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-nod.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-nod.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-octopus.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-octopus.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-on.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-on.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-pad.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-pad.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-pip.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-pip.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-rice.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-rice.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-sad.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-sad.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-sat.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-sat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-see.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-see.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-the.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-the.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-tiger.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-tiger.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-tom.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-tom.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w09-storytime-app-package/l2/media/w09/words/wa-yum.mp3 to gs://storytime-app-media/l2/media/w09/words/wa-yum.mp3
+................................
+
+Average throughput: 1.0MiB/s
+w09-rsync-recursive-exit=0
+=== w10 recursive ===
+At file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/**, worker process 1358848 thread 127787795241920 listed 70...
+At gs://storytime-app-media/l2/media/w10/**, worker process 1358848 thread 127787795241920 listed 1...
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/1-dress-up-slow.mp3 to gs://storytime-app-media/l2/media/w10/books/1-dress-up-slow.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/1-dress-up.mp3 to gs://storytime-app-media/l2/media/w10/books/1-dress-up.mp3
+  
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/1-dress-up/cover.jpg to gs://storytime-app-media/l2/media/w10/books/1-dress-up/cover.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/1-dress-up/p01.jpg to gs://storytime-app-media/l2/media/w10/books/1-dress-up/p01.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/1-dress-up/p02.jpg to gs://storytime-app-media/l2/media/w10/books/1-dress-up/p02.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/1-dress-up/p03.jpg to gs://storytime-app-media/l2/media/w10/books/1-dress-up/p03.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/1-dress-up/p04.jpg to gs://storytime-app-media/l2/media/w10/books/1-dress-up/p04.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/1-dress-up/p05.jpg to gs://storytime-app-media/l2/media/w10/books/1-dress-up/p05.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/1-dress-up/p06.jpg to gs://storytime-app-media/l2/media/w10/books/1-dress-up/p06.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/1-dress-up/p07.jpg to gs://storytime-app-media/l2/media/w10/books/1-dress-up/p07.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/1-dress-up/p08.jpg to gs://storytime-app-media/l2/media/w10/books/1-dress-up/p08.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/2-the-tan-man-slow.mp3 to gs://storytime-app-media/l2/media/w10/books/2-the-tan-man-slow.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/2-the-tan-man.mp3 to gs://storytime-app-media/l2/media/w10/books/2-the-tan-man.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/2-the-tan-man/cover.jpg to gs://storytime-app-media/l2/media/w10/books/2-the-tan-man/cover.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/2-the-tan-man/p01.jpg to gs://storytime-app-media/l2/media/w10/books/2-the-tan-man/p01.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/2-the-tan-man/p02.jpg to gs://storytime-app-media/l2/media/w10/books/2-the-tan-man/p02.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/2-the-tan-man/p03.jpg to gs://storytime-app-media/l2/media/w10/books/2-the-tan-man/p03.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/2-the-tan-man/p04.jpg to gs://storytime-app-media/l2/media/w10/books/2-the-tan-man/p04.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/2-the-tan-man/p05.jpg to gs://storytime-app-media/l2/media/w10/books/2-the-tan-man/p05.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/2-the-tan-man/p06.jpg to gs://storytime-app-media/l2/media/w10/books/2-the-tan-man/p06.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/2-the-tan-man/p07.jpg to gs://storytime-app-media/l2/media/w10/books/2-the-tan-man/p07.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/2-the-tan-man/p08.jpg to gs://storytime-app-media/l2/media/w10/books/2-the-tan-man/p08.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/books/pictures.sha256 to gs://storytime-app-media/l2/media/w10/books/pictures.sha256
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/b0-s01.mp3 to gs://storytime-app-media/l2/media/w10/sentences/b0-s01.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/b0-s02.mp3 to gs://storytime-app-media/l2/media/w10/sentences/b0-s02.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/b0-s03.mp3 to gs://storytime-app-media/l2/media/w10/sentences/b0-s03.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/b0-s04.mp3 to gs://storytime-app-media/l2/media/w10/sentences/b0-s04.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/b0-s05.mp3 to gs://storytime-app-media/l2/media/w10/sentences/b0-s05.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/b0-s06.mp3 to gs://storytime-app-media/l2/media/w10/sentences/b0-s06.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/b0-s07.mp3 to gs://storytime-app-media/l2/media/w10/sentences/b0-s07.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/b0-s08.mp3 to gs://storytime-app-media/l2/media/w10/sentences/b0-s08.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/b1-s01.mp3 to gs://storytime-app-media/l2/media/w10/sentences/b1-s01.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/b1-s02.mp3 to gs://storytime-app-media/l2/media/w10/sentences/b1-s02.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/b1-s03.mp3 to gs://storytime-app-media/l2/media/w10/sentences/b1-s03.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/b1-s04.mp3 to gs://storytime-app-media/l2/media/w10/sentences/b1-s04.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/b1-s05.mp3 to gs://storytime-app-media/l2/media/w10/sentences/b1-s05.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/b1-s06.mp3 to gs://storytime-app-media/l2/media/w10/sentences/b1-s06.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/b1-s07.mp3 to gs://storytime-app-media/l2/media/w10/sentences/b1-s07.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/b1-s08.mp3 to gs://storytime-app-media/l2/media/w10/sentences/b1-s08.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/sentences/manifest.json to gs://storytime-app-media/l2/media/w10/sentences/manifest.json
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-a.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-a.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-and.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-and.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-dad.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-dad.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-dress.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-dress.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-has.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-has.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-hat.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-hat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-jacket.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-jacket.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-man.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-man.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-mat.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-mat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-on.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-on.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-pad.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-pad.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-pan.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-pan.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-pip.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-pip.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-put.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-put.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-run.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-run.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-sad.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-sad.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-sat.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-sat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-shoes.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-shoes.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-skirt.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-skirt.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-socks.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-socks.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-t-shirt.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-t-shirt.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-tan.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-tan.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-the.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-the.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-they.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-they.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-tom.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-tom.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-too.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-too.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-trousers.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-trousers.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-were.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-were.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w10-storytime-app-package/l2/media/w10/words/wa-your.mp3 to gs://storytime-app-media/l2/media/w10/words/wa-your.mp3
+.......................................
+
+Average throughput: 712.4kiB/s
+w10-rsync-recursive-exit=0
+=== w11 recursive ===
+At file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/**, worker process 1361732 thread 131446136978368 listed 91...
+At gs://storytime-app-media/l2/media/w11/**, worker process 1361732 thread 131446136978368 listed 1...
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/1-where-is-pip-slow.mp3 to gs://storytime-app-media/l2/media/w11/books/1-where-is-pip-slow.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/1-where-is-pip.mp3 to gs://storytime-app-media/l2/media/w11/books/1-where-is-pip.mp3
+  
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/1-where-is-pip/cover.jpg to gs://storytime-app-media/l2/media/w11/books/1-where-is-pip/cover.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/1-where-is-pip/p01.jpg to gs://storytime-app-media/l2/media/w11/books/1-where-is-pip/p01.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/1-where-is-pip/p02.jpg to gs://storytime-app-media/l2/media/w11/books/1-where-is-pip/p02.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/1-where-is-pip/p03.jpg to gs://storytime-app-media/l2/media/w11/books/1-where-is-pip/p03.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/1-where-is-pip/p04.jpg to gs://storytime-app-media/l2/media/w11/books/1-where-is-pip/p04.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/1-where-is-pip/p05.jpg to gs://storytime-app-media/l2/media/w11/books/1-where-is-pip/p05.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/1-where-is-pip/p06.jpg to gs://storytime-app-media/l2/media/w11/books/1-where-is-pip/p06.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/1-where-is-pip/p07.jpg to gs://storytime-app-media/l2/media/w11/books/1-where-is-pip/p07.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/1-where-is-pip/p08.jpg to gs://storytime-app-media/l2/media/w11/books/1-where-is-pip/p08.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/2-the-den-slow.mp3 to gs://storytime-app-media/l2/media/w11/books/2-the-den-slow.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/2-the-den.mp3 to gs://storytime-app-media/l2/media/w11/books/2-the-den.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/2-the-den/cover.jpg to gs://storytime-app-media/l2/media/w11/books/2-the-den/cover.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/2-the-den/p01.jpg to gs://storytime-app-media/l2/media/w11/books/2-the-den/p01.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/2-the-den/p02.jpg to gs://storytime-app-media/l2/media/w11/books/2-the-den/p02.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/2-the-den/p03.jpg to gs://storytime-app-media/l2/media/w11/books/2-the-den/p03.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/2-the-den/p04.jpg to gs://storytime-app-media/l2/media/w11/books/2-the-den/p04.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/2-the-den/p05.jpg to gs://storytime-app-media/l2/media/w11/books/2-the-den/p05.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/2-the-den/p06.jpg to gs://storytime-app-media/l2/media/w11/books/2-the-den/p06.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/2-the-den/p07.jpg to gs://storytime-app-media/l2/media/w11/books/2-the-den/p07.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/2-the-den/p08.jpg to gs://storytime-app-media/l2/media/w11/books/2-the-den/p08.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/books/pictures.sha256 to gs://storytime-app-media/l2/media/w11/books/pictures.sha256
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b0-s01.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b0-s01.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b0-s02.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b0-s02.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b0-s03.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b0-s03.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b0-s04.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b0-s04.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b0-s05.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b0-s05.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b0-s06.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b0-s06.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b0-s07.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b0-s07.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b0-s08.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b0-s08.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b0-s09.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b0-s09.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b0-s10.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b0-s10.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b0-s11.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b0-s11.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b0-s12.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b0-s12.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b0-s13.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b0-s13.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b0-s14.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b0-s14.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b1-s01.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b1-s01.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b1-s02.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b1-s02.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b1-s03.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b1-s03.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b1-s04.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b1-s04.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b1-s05.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b1-s05.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b1-s06.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b1-s06.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b1-s07.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b1-s07.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/b1-s08.mp3 to gs://storytime-app-media/l2/media/w11/sentences/b1-s08.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/sentences/manifest.json to gs://storytime-app-media/l2/media/w11/sentences/manifest.json
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-a.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-a.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-ant.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-ant.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-bed.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-bed.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-ben.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-ben.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-box.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-box.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-chair.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-chair.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-dad.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-dad.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-den.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-den.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-dog.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-dog.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-door.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-door.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-egg.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-egg.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-elephant.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-elephant.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-get.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-get.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-here.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-here.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-in.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-in.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-is.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-is.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-lily.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-lily.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-may.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-may.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-me.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-me.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-men.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-men.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-mia.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-mia.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-mom.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-mom.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-net.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-net.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-of.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-of.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-off.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-off.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-on.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-on.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-pat.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-pat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-pet.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-pet.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-pip.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-pip.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-sam.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-sam.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-sat.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-sat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-see.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-see.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-set.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-set.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-sofa.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-sofa.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-table.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-table.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-ten.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-ten.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-the.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-the.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-tom.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-tom.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-too.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-too.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-top.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-top.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-under.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-under.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-up.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-up.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-where.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-where.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w11-storytime-app-package/l2/media/w11/words/wa-window.mp3 to gs://storytime-app-media/l2/media/w11/words/wa-window.mp3
+.........................................
+
+Average throughput: 806.1kiB/s
+w11-rsync-recursive-exit=0
+=== w12 recursive ===
+At file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/**, worker process 1365757 thread 132134600010688 listed 83...
+At gs://storytime-app-media/l2/media/w12/**, worker process 1365757 thread 132134600010688 listed 1...
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/1-open-your-book-slow.mp3 to gs://storytime-app-media/l2/media/w12/books/1-open-your-book-slow.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/1-open-your-book.mp3 to gs://storytime-app-media/l2/media/w12/books/1-open-your-book.mp3
+  
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/1-open-your-book/cover.jpg to gs://storytime-app-media/l2/media/w12/books/1-open-your-book/cover.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/1-open-your-book/p01.jpg to gs://storytime-app-media/l2/media/w12/books/1-open-your-book/p01.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/1-open-your-book/p02.jpg to gs://storytime-app-media/l2/media/w12/books/1-open-your-book/p02.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/1-open-your-book/p03.jpg to gs://storytime-app-media/l2/media/w12/books/1-open-your-book/p03.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/1-open-your-book/p04.jpg to gs://storytime-app-media/l2/media/w12/books/1-open-your-book/p04.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/1-open-your-book/p05.jpg to gs://storytime-app-media/l2/media/w12/books/1-open-your-book/p05.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/1-open-your-book/p06.jpg to gs://storytime-app-media/l2/media/w12/books/1-open-your-book/p06.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/1-open-your-book/p07.jpg to gs://storytime-app-media/l2/media/w12/books/1-open-your-book/p07.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/1-open-your-book/p08.jpg to gs://storytime-app-media/l2/media/w12/books/1-open-your-book/p08.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/2-the-hen-and-the-hat-slow.mp3 to gs://storytime-app-media/l2/media/w12/books/2-the-hen-and-the-hat-slow.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/2-the-hen-and-the-hat.mp3 to gs://storytime-app-media/l2/media/w12/books/2-the-hen-and-the-hat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/2-the-hen-and-the-hat/cover.jpg to gs://storytime-app-media/l2/media/w12/books/2-the-hen-and-the-hat/cover.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/2-the-hen-and-the-hat/p01.jpg to gs://storytime-app-media/l2/media/w12/books/2-the-hen-and-the-hat/p01.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/2-the-hen-and-the-hat/p02.jpg to gs://storytime-app-media/l2/media/w12/books/2-the-hen-and-the-hat/p02.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/2-the-hen-and-the-hat/p03.jpg to gs://storytime-app-media/l2/media/w12/books/2-the-hen-and-the-hat/p03.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/2-the-hen-and-the-hat/p04.jpg to gs://storytime-app-media/l2/media/w12/books/2-the-hen-and-the-hat/p04.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/2-the-hen-and-the-hat/p05.jpg to gs://storytime-app-media/l2/media/w12/books/2-the-hen-and-the-hat/p05.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/2-the-hen-and-the-hat/p06.jpg to gs://storytime-app-media/l2/media/w12/books/2-the-hen-and-the-hat/p06.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/2-the-hen-and-the-hat/p07.jpg to gs://storytime-app-media/l2/media/w12/books/2-the-hen-and-the-hat/p07.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/2-the-hen-and-the-hat/p08.jpg to gs://storytime-app-media/l2/media/w12/books/2-the-hen-and-the-hat/p08.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/books/pictures.sha256 to gs://storytime-app-media/l2/media/w12/books/pictures.sha256
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/b0-s01.mp3 to gs://storytime-app-media/l2/media/w12/sentences/b0-s01.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/b0-s02.mp3 to gs://storytime-app-media/l2/media/w12/sentences/b0-s02.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/b0-s03.mp3 to gs://storytime-app-media/l2/media/w12/sentences/b0-s03.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/b0-s04.mp3 to gs://storytime-app-media/l2/media/w12/sentences/b0-s04.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/b0-s05.mp3 to gs://storytime-app-media/l2/media/w12/sentences/b0-s05.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/b0-s06.mp3 to gs://storytime-app-media/l2/media/w12/sentences/b0-s06.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/b0-s07.mp3 to gs://storytime-app-media/l2/media/w12/sentences/b0-s07.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/b0-s08.mp3 to gs://storytime-app-media/l2/media/w12/sentences/b0-s08.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/b1-s01.mp3 to gs://storytime-app-media/l2/media/w12/sentences/b1-s01.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/b1-s02.mp3 to gs://storytime-app-media/l2/media/w12/sentences/b1-s02.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/b1-s03.mp3 to gs://storytime-app-media/l2/media/w12/sentences/b1-s03.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/b1-s04.mp3 to gs://storytime-app-media/l2/media/w12/sentences/b1-s04.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/b1-s05.mp3 to gs://storytime-app-media/l2/media/w12/sentences/b1-s05.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/b1-s06.mp3 to gs://storytime-app-media/l2/media/w12/sentences/b1-s06.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/b1-s07.mp3 to gs://storytime-app-media/l2/media/w12/sentences/b1-s07.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/b1-s08.mp3 to gs://storytime-app-media/l2/media/w12/sentences/b1-s08.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/sentences/manifest.json to gs://storytime-app-media/l2/media/w12/sentences/manifest.json
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-a.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-a.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-apple.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-apple.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-bag.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-bag.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-ben.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-ben.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-book.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-book.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-can.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-can.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-crayon.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-crayon.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-dad.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-dad.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-duck.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-duck.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-eraser.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-eraser.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-get.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-get.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-had.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-had.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-ham.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-ham.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-has.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-has.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-hat.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-hat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-hen.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-hen.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-hippo.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-hippo.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-hop.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-hop.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-hot.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-hot.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-house.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-house.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-in.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-in.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-is.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-is.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-it.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-it.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-lily.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-lily.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-mat.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-mat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-may.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-may.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-mia.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-mia.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-nan.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-nan.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-off.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-off.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-on.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-on.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-open.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-open.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-pat.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-pat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-pen.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-pen.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-pencil.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-pencil.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-pip.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-pip.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-ruler.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-ruler.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-said.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-said.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-sam.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-sam.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-sat.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-sat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-that.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-that.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-the.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-the.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w12-storytime-app-package/l2/media/w12/words/wa-your.mp3 to gs://storytime-app-media/l2/media/w12/words/wa-your.mp3
+................................
+
+Average throughput: 947.1kiB/s
+w12-rsync-recursive-exit=0
+=== w13 recursive ===
+At file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/**, worker process 1368506 thread 139802433797056 listed 71...
+At gs://storytime-app-media/l2/media/w13/**, worker process 1368506 thread 139802433797056 listed 1...
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/1-look-at-me-slow.mp3 to gs://storytime-app-media/l2/media/w13/books/1-look-at-me-slow.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/1-look-at-me.mp3 to gs://storytime-app-media/l2/media/w13/books/1-look-at-me.mp3
+  
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/1-look-at-me/cover.jpg to gs://storytime-app-media/l2/media/w13/books/1-look-at-me/cover.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/1-look-at-me/p01.jpg to gs://storytime-app-media/l2/media/w13/books/1-look-at-me/p01.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/1-look-at-me/p02.jpg to gs://storytime-app-media/l2/media/w13/books/1-look-at-me/p02.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/1-look-at-me/p03.jpg to gs://storytime-app-media/l2/media/w13/books/1-look-at-me/p03.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/1-look-at-me/p04.jpg to gs://storytime-app-media/l2/media/w13/books/1-look-at-me/p04.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/1-look-at-me/p05.jpg to gs://storytime-app-media/l2/media/w13/books/1-look-at-me/p05.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/1-look-at-me/p06.jpg to gs://storytime-app-media/l2/media/w13/books/1-look-at-me/p06.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/1-look-at-me/p07.jpg to gs://storytime-app-media/l2/media/w13/books/1-look-at-me/p07.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/1-look-at-me/p08.jpg to gs://storytime-app-media/l2/media/w13/books/1-look-at-me/p08.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/2-hop-on-top-slow.mp3 to gs://storytime-app-media/l2/media/w13/books/2-hop-on-top-slow.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/2-hop-on-top.mp3 to gs://storytime-app-media/l2/media/w13/books/2-hop-on-top.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/2-hop-on-top/cover.jpg to gs://storytime-app-media/l2/media/w13/books/2-hop-on-top/cover.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/2-hop-on-top/p01.jpg to gs://storytime-app-media/l2/media/w13/books/2-hop-on-top/p01.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/2-hop-on-top/p02.jpg to gs://storytime-app-media/l2/media/w13/books/2-hop-on-top/p02.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/2-hop-on-top/p03.jpg to gs://storytime-app-media/l2/media/w13/books/2-hop-on-top/p03.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/2-hop-on-top/p04.jpg to gs://storytime-app-media/l2/media/w13/books/2-hop-on-top/p04.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/2-hop-on-top/p05.jpg to gs://storytime-app-media/l2/media/w13/books/2-hop-on-top/p05.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/2-hop-on-top/p06.jpg to gs://storytime-app-media/l2/media/w13/books/2-hop-on-top/p06.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/2-hop-on-top/p07.jpg to gs://storytime-app-media/l2/media/w13/books/2-hop-on-top/p07.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/2-hop-on-top/p08.jpg to gs://storytime-app-media/l2/media/w13/books/2-hop-on-top/p08.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/books/pictures.sha256 to gs://storytime-app-media/l2/media/w13/books/pictures.sha256
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/b0-s01.mp3 to gs://storytime-app-media/l2/media/w13/sentences/b0-s01.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/b0-s02.mp3 to gs://storytime-app-media/l2/media/w13/sentences/b0-s02.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/b0-s03.mp3 to gs://storytime-app-media/l2/media/w13/sentences/b0-s03.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/b0-s04.mp3 to gs://storytime-app-media/l2/media/w13/sentences/b0-s04.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/b0-s05.mp3 to gs://storytime-app-media/l2/media/w13/sentences/b0-s05.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/b0-s06.mp3 to gs://storytime-app-media/l2/media/w13/sentences/b0-s06.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/b0-s07.mp3 to gs://storytime-app-media/l2/media/w13/sentences/b0-s07.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/b0-s08.mp3 to gs://storytime-app-media/l2/media/w13/sentences/b0-s08.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/b1-s01.mp3 to gs://storytime-app-media/l2/media/w13/sentences/b1-s01.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/b1-s02.mp3 to gs://storytime-app-media/l2/media/w13/sentences/b1-s02.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/b1-s03.mp3 to gs://storytime-app-media/l2/media/w13/sentences/b1-s03.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/b1-s04.mp3 to gs://storytime-app-media/l2/media/w13/sentences/b1-s04.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/b1-s05.mp3 to gs://storytime-app-media/l2/media/w13/sentences/b1-s05.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/b1-s06.mp3 to gs://storytime-app-media/l2/media/w13/sentences/b1-s06.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/b1-s07.mp3 to gs://storytime-app-media/l2/media/w13/sentences/b1-s07.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/b1-s08.mp3 to gs://storytime-app-media/l2/media/w13/sentences/b1-s08.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/sentences/manifest.json to gs://storytime-app-media/l2/media/w13/sentences/manifest.json
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-a.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-a.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-can.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-can.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-catch.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-catch.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-clap.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-clap.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-do.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-do.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-dot.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-dot.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-for.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-for.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-has.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-has.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-he.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-he.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-hop.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-hop.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-hot.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-hot.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-i.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-i.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-is.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-is.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-it.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-it.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-jump.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-jump.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-kick.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-kick.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-like.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-like.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-mat.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-mat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-mom.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-mom.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-mop.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-mop.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-not.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-not.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-on.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-on.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-pip.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-pip.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-pop.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-pop.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-pot.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-pot.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-run.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-run.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-throw.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-throw.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-tom.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-tom.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-top.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-top.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w13-storytime-app-package/l2/media/w13/words/wa-walk.mp3 to gs://storytime-app-media/l2/media/w13/words/wa-walk.mp3
+............................
+
+Average throughput: 1.1MiB/s
+w13-rsync-recursive-exit=0
+=== w14 recursive ===
+At file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/**, worker process 1371749 thread 133821121276864 listed 72...
+At gs://storytime-app-media/l2/media/w14/**, worker process 1371749 thread 133821121276864 listed 1...
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/1-hot-and-cold-slow.mp3 to gs://storytime-app-media/l2/media/w14/books/1-hot-and-cold-slow.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/1-hot-and-cold.mp3 to gs://storytime-app-media/l2/media/w14/books/1-hot-and-cold.mp3
+  
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/1-hot-and-cold/cover.jpg to gs://storytime-app-media/l2/media/w14/books/1-hot-and-cold/cover.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/1-hot-and-cold/p01.jpg to gs://storytime-app-media/l2/media/w14/books/1-hot-and-cold/p01.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/1-hot-and-cold/p02.jpg to gs://storytime-app-media/l2/media/w14/books/1-hot-and-cold/p02.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/1-hot-and-cold/p03.jpg to gs://storytime-app-media/l2/media/w14/books/1-hot-and-cold/p03.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/1-hot-and-cold/p04.jpg to gs://storytime-app-media/l2/media/w14/books/1-hot-and-cold/p04.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/1-hot-and-cold/p05.jpg to gs://storytime-app-media/l2/media/w14/books/1-hot-and-cold/p05.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/1-hot-and-cold/p06.jpg to gs://storytime-app-media/l2/media/w14/books/1-hot-and-cold/p06.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/1-hot-and-cold/p07.jpg to gs://storytime-app-media/l2/media/w14/books/1-hot-and-cold/p07.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/1-hot-and-cold/p08.jpg to gs://storytime-app-media/l2/media/w14/books/1-hot-and-cold/p08.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/2-on-goes-the-fan-slow.mp3 to gs://storytime-app-media/l2/media/w14/books/2-on-goes-the-fan-slow.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/2-on-goes-the-fan.mp3 to gs://storytime-app-media/l2/media/w14/books/2-on-goes-the-fan.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/2-on-goes-the-fan/cover.jpg to gs://storytime-app-media/l2/media/w14/books/2-on-goes-the-fan/cover.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/2-on-goes-the-fan/p01.jpg to gs://storytime-app-media/l2/media/w14/books/2-on-goes-the-fan/p01.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/2-on-goes-the-fan/p02.jpg to gs://storytime-app-media/l2/media/w14/books/2-on-goes-the-fan/p02.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/2-on-goes-the-fan/p03.jpg to gs://storytime-app-media/l2/media/w14/books/2-on-goes-the-fan/p03.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/2-on-goes-the-fan/p04.jpg to gs://storytime-app-media/l2/media/w14/books/2-on-goes-the-fan/p04.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/2-on-goes-the-fan/p05.jpg to gs://storytime-app-media/l2/media/w14/books/2-on-goes-the-fan/p05.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/2-on-goes-the-fan/p06.jpg to gs://storytime-app-media/l2/media/w14/books/2-on-goes-the-fan/p06.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/2-on-goes-the-fan/p07.jpg to gs://storytime-app-media/l2/media/w14/books/2-on-goes-the-fan/p07.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/2-on-goes-the-fan/p08.jpg to gs://storytime-app-media/l2/media/w14/books/2-on-goes-the-fan/p08.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/books/pictures.sha256 to gs://storytime-app-media/l2/media/w14/books/pictures.sha256
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/b0-s01.mp3 to gs://storytime-app-media/l2/media/w14/sentences/b0-s01.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/b0-s02.mp3 to gs://storytime-app-media/l2/media/w14/sentences/b0-s02.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/b0-s03.mp3 to gs://storytime-app-media/l2/media/w14/sentences/b0-s03.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/b0-s04.mp3 to gs://storytime-app-media/l2/media/w14/sentences/b0-s04.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/b0-s05.mp3 to gs://storytime-app-media/l2/media/w14/sentences/b0-s05.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/b0-s06.mp3 to gs://storytime-app-media/l2/media/w14/sentences/b0-s06.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/b0-s07.mp3 to gs://storytime-app-media/l2/media/w14/sentences/b0-s07.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/b0-s08.mp3 to gs://storytime-app-media/l2/media/w14/sentences/b0-s08.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/b1-s01.mp3 to gs://storytime-app-media/l2/media/w14/sentences/b1-s01.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/b1-s02.mp3 to gs://storytime-app-media/l2/media/w14/sentences/b1-s02.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/b1-s03.mp3 to gs://storytime-app-media/l2/media/w14/sentences/b1-s03.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/b1-s04.mp3 to gs://storytime-app-media/l2/media/w14/sentences/b1-s04.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/b1-s05.mp3 to gs://storytime-app-media/l2/media/w14/sentences/b1-s05.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/b1-s06.mp3 to gs://storytime-app-media/l2/media/w14/sentences/b1-s06.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/b1-s07.mp3 to gs://storytime-app-media/l2/media/w14/sentences/b1-s07.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/b1-s08.mp3 to gs://storytime-app-media/l2/media/w14/sentences/b1-s08.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/sentences/manifest.json to gs://storytime-app-media/l2/media/w14/sentences/manifest.json
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-a.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-a.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-cloudy.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-cloudy.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-cold.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-cold.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-dad.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-dad.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-face.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-face.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-fan.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-fan.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-fat.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-fat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-fed.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-fed.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-foot.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-foot.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-for.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-for.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-goes.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-goes.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-has.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-has.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-hat.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-hat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-hot.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-hot.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-is.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-is.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-it.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-it.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-mat.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-mat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-mom.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-mom.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-not.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-not.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-octopus.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-octopus.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-on.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-on.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-pan.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-pan.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-pip.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-pip.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-rainy.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-rainy.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-sat.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-sat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-sunny.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-sunny.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-the.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-the.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-too.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-too.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-very.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-very.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-windy.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-windy.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w14-storytime-app-package/l2/media/w14/words/wa-you.mp3 to gs://storytime-app-media/l2/media/w14/words/wa-you.mp3
+.................................................
+
+Average throughput: 548.5kiB/s
+w14-rsync-recursive-exit=0
+=== w15 recursive ===
+At file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/**, worker process 1375180 thread 140692331535296 listed 74...
+At gs://storytime-app-media/l2/media/w15/**, worker process 1375180 thread 140692331535296 listed 1...
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/1-look-a-bus-slow.mp3 to gs://storytime-app-media/l2/media/w15/books/1-look-a-bus-slow.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/1-look-a-bus.mp3 to gs://storytime-app-media/l2/media/w15/books/1-look-a-bus.mp3
+  
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/1-look-a-bus/cover.jpg to gs://storytime-app-media/l2/media/w15/books/1-look-a-bus/cover.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/1-look-a-bus/p01.jpg to gs://storytime-app-media/l2/media/w15/books/1-look-a-bus/p01.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/1-look-a-bus/p02.jpg to gs://storytime-app-media/l2/media/w15/books/1-look-a-bus/p02.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/1-look-a-bus/p03.jpg to gs://storytime-app-media/l2/media/w15/books/1-look-a-bus/p03.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/1-look-a-bus/p04.jpg to gs://storytime-app-media/l2/media/w15/books/1-look-a-bus/p04.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/1-look-a-bus/p05.jpg to gs://storytime-app-media/l2/media/w15/books/1-look-a-bus/p05.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/1-look-a-bus/p06.jpg to gs://storytime-app-media/l2/media/w15/books/1-look-a-bus/p06.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/1-look-a-bus/p07.jpg to gs://storytime-app-media/l2/media/w15/books/1-look-a-bus/p07.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/1-look-a-bus/p08.jpg to gs://storytime-app-media/l2/media/w15/books/1-look-a-bus/p08.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/2-the-tag-slow.mp3 to gs://storytime-app-media/l2/media/w15/books/2-the-tag-slow.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/2-the-tag.mp3 to gs://storytime-app-media/l2/media/w15/books/2-the-tag.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/2-the-tag/cover.jpg to gs://storytime-app-media/l2/media/w15/books/2-the-tag/cover.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/2-the-tag/p01.jpg to gs://storytime-app-media/l2/media/w15/books/2-the-tag/p01.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/2-the-tag/p02.jpg to gs://storytime-app-media/l2/media/w15/books/2-the-tag/p02.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/2-the-tag/p03.jpg to gs://storytime-app-media/l2/media/w15/books/2-the-tag/p03.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/2-the-tag/p04.jpg to gs://storytime-app-media/l2/media/w15/books/2-the-tag/p04.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/2-the-tag/p05.jpg to gs://storytime-app-media/l2/media/w15/books/2-the-tag/p05.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/2-the-tag/p06.jpg to gs://storytime-app-media/l2/media/w15/books/2-the-tag/p06.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/2-the-tag/p07.jpg to gs://storytime-app-media/l2/media/w15/books/2-the-tag/p07.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/2-the-tag/p08.jpg to gs://storytime-app-media/l2/media/w15/books/2-the-tag/p08.jpg
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/books/pictures.sha256 to gs://storytime-app-media/l2/media/w15/books/pictures.sha256
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/b0-s01.mp3 to gs://storytime-app-media/l2/media/w15/sentences/b0-s01.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/b0-s02.mp3 to gs://storytime-app-media/l2/media/w15/sentences/b0-s02.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/b0-s03.mp3 to gs://storytime-app-media/l2/media/w15/sentences/b0-s03.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/b0-s04.mp3 to gs://storytime-app-media/l2/media/w15/sentences/b0-s04.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/b0-s05.mp3 to gs://storytime-app-media/l2/media/w15/sentences/b0-s05.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/b0-s06.mp3 to gs://storytime-app-media/l2/media/w15/sentences/b0-s06.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/b0-s07.mp3 to gs://storytime-app-media/l2/media/w15/sentences/b0-s07.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/b0-s08.mp3 to gs://storytime-app-media/l2/media/w15/sentences/b0-s08.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/b1-s01.mp3 to gs://storytime-app-media/l2/media/w15/sentences/b1-s01.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/b1-s02.mp3 to gs://storytime-app-media/l2/media/w15/sentences/b1-s02.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/b1-s03.mp3 to gs://storytime-app-media/l2/media/w15/sentences/b1-s03.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/b1-s04.mp3 to gs://storytime-app-media/l2/media/w15/sentences/b1-s04.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/b1-s05.mp3 to gs://storytime-app-media/l2/media/w15/sentences/b1-s05.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/b1-s06.mp3 to gs://storytime-app-media/l2/media/w15/sentences/b1-s06.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/b1-s07.mp3 to gs://storytime-app-media/l2/media/w15/sentences/b1-s07.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/b1-s08.mp3 to gs://storytime-app-media/l2/media/w15/sentences/b1-s08.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/sentences/manifest.json to gs://storytime-app-media/l2/media/w15/sentences/manifest.json
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-a.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-a.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-bike.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-bike.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-boat.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-boat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-bus.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-bus.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-car.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-car.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-dog.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-dog.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-fish.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-fish.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-fog.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-fog.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-gap.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-gap.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-girl.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-girl.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-goat.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-goat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-got.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-got.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-has.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-has.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-helicopter.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-helicopter.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-his.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-his.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-in.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-in.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-is.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-is.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-it.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-it.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-look.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-look.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-mat.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-mat.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-my.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-my.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-no.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-no.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-not.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-not.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-on.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-on.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-ox.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-ox.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-peg.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-peg.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-pip.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-pip.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-plane.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-plane.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-pot.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-pot.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-tag.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-tag.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-the.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-the.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-train.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-train.mp3
+Copying file:///home/daniebo/Desktop/handoff/storytime-l2u2-app-packages-2026-11-29/w15-storytime-app-package/l2/media/w15/words/wa-truck.mp3 to gs://storytime-app-media/l2/media/w15/words/wa-truck.mp3
+..................................................
+
+Average throughput: 506.2kiB/s
+w15-rsync-recursive-exit=0

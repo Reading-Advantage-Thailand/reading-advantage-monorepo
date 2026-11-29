@@ -51,6 +51,8 @@ This file tracks all major tracks for the project.
 - [ ] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
   *Description: Reading Phase 1 (light card) — created 2026-11-27*
 
+- [ ] **Track: Vitest 5.1 upgrade (light card)** — *created 2026-11-29; starts after the TypeScript 7 card* *Link: [./tracks/vitest_5_1_upgrade_20261129/](./tracks/vitest_5_1_upgrade_20261129/)*
+- [ ] **Track: Explicit state machines** — *created 2026-11-29; starts after the In progress tracks and the Vitest card* *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
 
 
 
@@ -805,6 +807,8 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 
 ## Archived Tracks
 
+- [x] **Track: Storytime L2 unit 2 app packages (light card)** — *created 2026-11-29, archived 2026-11-29* *Link: [./archive/storytime_l2u2_packages_20261129/](./archive/storytime_l2u2_packages_20261129/)*
+  Received weeks 9 to 16 at Workbooks commit 46ccf50c, updated the 8 pinned tests to the new receipt, and moved Storytime App traffic to revision `storytime-app-00048-xel`. Content commit `42b7711942b83a01efe2900caba398b32d888397`.
 - [x] **Track: Remove the void Storytime code from Primary** — *created 2026-11-07, archived 2026-11-27*
   *Link: [./archive/primary_storytime_removal_20261107/](./archive/primary_storytime_removal_20261107/)*
   *Description: Remove the void Storytime code from apps/primary-advantage (code part of task 7.1 of storytime_app_rebuild_20261025), so that Storytime lives only in apps/storytime. The route leaves production at the next Primary deploy by the team.*

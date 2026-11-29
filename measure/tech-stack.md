@@ -53,6 +53,8 @@
 | State Management | Zustand (games), React Query (others) | App-specific; not forced into shared layer |
 | Animation | Framer Motion | Used by primary-advantage and games; available in shared UI |
 
+Candidates (not adopted): Vercel UI SDK (https://github.com/vercel-labs/ui, Apache-2.0, beta) — headless behaviors (keyboard navigation, focus, selection, dismissal, popups, drag and drop, with ARIA) as primitives of state + api + slots. All apps stay on Radix/shadcn (PM 2026-11-29). Try its createDrag and selection behaviors first for a custom interactive control that Radix does not cover (drag-and-drop word or sentence ordering, a game menu with keyboard play).
+
 ### Advantage Play Kit
 
 Track `advantage_play_kit_20260710` establishes Phaser 4 as the canonical gameplay

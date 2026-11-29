@@ -23,15 +23,15 @@ const weekDirectory = resolve(contentDirectory, "l2");
 
 /**
  * The pin of the at-home release of 2026-11-20, after Daniel approved weeks 2 to 7
- * (plan task 3.0b).
+ * (plan task 3.0b), extended with unit 2 weeks 9 to 16 at 46ccf50c.
  *
- * The published pin (the Workbooks commit 1c5385a6e8a7243eaa102a3774cce7f2f0d80d8c) holds
+ * The published pin (the Workbooks commit 46ccf50c56bc1ead751f6be7c463b9895a450b76) holds
  * `meta.status` `published` in w01 to w07 and the three approval parts `audio`, `song`, and
- * `scripts` approved in w02 to w07. w08 stays a draft.
+ * `scripts` approved in w02 to w07. w08 to w16 stay drafts.
  */
-const RELEASE_PIN = "1c5385a6e8a7243eaa102a3774cce7f2f0d80d8c";
+const RELEASE_PIN = "46ccf50c56bc1ead751f6be7c463b9895a450b76";
 
-/** The eight week files that the source record lists, in the order of the week. */
+/** The sixteen week files that the source record lists, in the order of the week. */
 const EXPECTED_FILES = [
   "apps/storytime/content/l2/w01.json",
   "apps/storytime/content/l2/w02.json",
@@ -41,10 +41,18 @@ const EXPECTED_FILES = [
   "apps/storytime/content/l2/w06.json",
   "apps/storytime/content/l2/w07.json",
   "apps/storytime/content/l2/w08.json",
+  "apps/storytime/content/l2/w09.json",
+  "apps/storytime/content/l2/w10.json",
+  "apps/storytime/content/l2/w11.json",
+  "apps/storytime/content/l2/w12.json",
+  "apps/storytime/content/l2/w13.json",
+  "apps/storytime/content/l2/w14.json",
+  "apps/storytime/content/l2/w15.json",
+  "apps/storytime/content/l2/w16.json",
 ];
 
-/** The weeks that the release holds, from 1 to 8. */
-const RELEASE_WEEKS = [1, 2, 3, 4, 5, 6, 7, 8];
+/** The weeks that the release holds, from 1 to 16. */
+const RELEASE_WEEKS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
 
 /** The source record of the content folder. */
 interface SourceRecord {
@@ -119,11 +127,11 @@ function hashKeys(record: SourceRecord): string[] {
 }
 
 /**
- * Reports whether a file list holds the eight week files of the release.
+ * Reports whether a file list holds the sixteen week files of the release.
  * @param files The file list of a source record.
- * @returns Whether the list holds the eight week files and nothing else.
+ * @returns Whether the list holds the sixteen week files and nothing else.
  */
-function listsTheEightWeeks(files: string[]): boolean {
+function listsTheReleaseWeeks(files: string[]): boolean {
   if (files.length !== EXPECTED_FILES.length) return false;
   const sorted = [...files].sort();
   return sorted.every((file, index) => file === EXPECTED_FILES[index]);
@@ -157,34 +165,34 @@ describe("AC-1.5 the source record names the release pin", () => {
   });
 });
 
-describe("AC-1.5 the source record lists the eight week files", () => {
-  it("lists the eight week files of the release", () => {
+describe("AC-1.5 the source record lists the sixteen week files", () => {
+  it("lists the sixteen week files of the release", () => {
     const record = readSourceRecord();
     const files = record.files ?? [];
     expect(files.length, "The file list of the source record is empty (A4)").toBeGreaterThan(0);
-    expect(`weeks_listed=${files.length}`, "The source record must list eight week files").toBe(
-      "weeks_listed=8",
+    expect(`weeks_listed=${files.length}`, "The source record must list sixteen week files").toBe(
+      "weeks_listed=16",
     );
     expect(
-      listsTheEightWeeks(files),
-      "The source record must list the eight week files of the release",
+      listsTheReleaseWeeks(files),
+      "The source record must list the sixteen week files of the release",
     ).toBe(true);
   });
 
   it("rejects a file list that is short and a file list that names another week", () => {
     expect(
-      listsTheEightWeeks(EXPECTED_FILES.slice(0, 7)),
-      "A list of seven week files must fail the check of the eight week files",
+      listsTheReleaseWeeks(EXPECTED_FILES.slice(0, 15)),
+      "A list of fifteen week files must fail the check of the sixteen week files",
     ).toBe(false);
     expect(
-      listsTheEightWeeks([...EXPECTED_FILES, "apps/storytime/content/l2/w09.json"]),
-      "A list that names w09.json must fail the check of the eight week files",
+      listsTheReleaseWeeks([...EXPECTED_FILES, "apps/storytime/content/l2/w17.json"]),
+      "A list that names w17.json must fail the check of the sixteen week files",
     ).toBe(false);
   });
 });
 
 describe("AC-1.2 the contract reads every shipped week of the release", () => {
-  it("parses every shipped week and counts eight", async () => {
+  it("parses every shipped week and counts sixteen", async () => {
     const results = [];
     for (const week of RELEASE_WEEKS) {
       const result = await loadShippedWeek(week);
@@ -193,8 +201,8 @@ describe("AC-1.2 the contract reads every shipped week of the release", () => {
     }
     const parsed = results.filter((result) => result.kind === "ok").length;
     expect(parsed, "The loader must parse at least one shipped week (A4)").toBeGreaterThan(0);
-    expect(`weeks_parsed=${parsed}`, "The loader must parse the eight shipped weeks").toBe(
-      "weeks_parsed=8",
+    expect(`weeks_parsed=${parsed}`, "The loader must parse the sixteen shipped weeks").toBe(
+      "weeks_parsed=16",
     );
   });
 
@@ -225,7 +233,7 @@ describe("AC-1.5 the source record holds no hash", () => {
 describe("AC-1.2 every shipped week names its level and its week", () => {
   it("gives every shipped week its own key and its own week number", () => {
     const weeks = RELEASE_WEEKS.map((week) => readShippedWeek(week));
-    expect(weeks.length, "The test must read eight shipped weeks (A4)").toBe(8);
+    expect(weeks.length, "The test must read sixteen shipped weeks (A4)").toBe(16);
     weeks.forEach((week, index) => {
       const number = index + 1;
       expect(week.meta.key, `The shipped week ${number} has the wrong key`).toBe(`st2/${number}`);

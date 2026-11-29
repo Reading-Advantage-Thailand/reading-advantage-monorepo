@@ -31,11 +31,11 @@ const A_42_PIN = "cad0307cad31a3131dc3a06e9e773537a1a6219b";
 /**
  * The pin of the release of 2026-11-20, after Daniel approved weeks 2 to 7 (plan task 3.0b).
  *
- * The published pin (the Workbooks commit 1c5385a6e8a7243eaa102a3774cce7f2f0d80d8c) holds
+ * The published pin (the Workbooks commit 46ccf50c56bc1ead751f6be7c463b9895a450b76) holds
  * `meta.status` `published` in w01 to w07 and the approval parts of w02 to w07 approved.
- * w08 stays a draft.
+ * w08 to w16 stay drafts.
  */
-const RELEASE_PIN = "1c5385a6e8a7243eaa102a3774cce7f2f0d80d8c";
+const RELEASE_PIN = "46ccf50c56bc1ead751f6be7c463b9895a450b76";
 
 /** A week as plain JSON, for a broken copy. */
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
