@@ -12611,5 +12611,1312 @@ class P3TrialFixG4Tests(unittest.TestCase):
         return texts
 
 
+# ---------------------------------------------------------------------------
+# GF, the final re-run (test-strategy.md 5c.11, rounds R13 to R15).
+#
+# Green writes `evidence/phase3/trial/regressions-after.json` and the final
+# logs under `raw-logs/TR5-final-*`.  One row covers each of the TR4
+# `regression` rows plus each `late_regressions` row of fixes.json.  A row
+# keeps the TR4 keys and adds `before_class`, `fix_group`, `fix_status`,
+# `decision_file`, `rerun_b`, `rerun_a`, `residual`, and (for types rows)
+# `residual_buckets`.  Each rerun row holds `log` (a raw-log file name),
+# `exit_status`, `diagnostics`, `diagnostic_count`, `failures`,
+# `tests_total`, `tests_passed`, and `tests_failed`.
+#
+# The record holds `trial_head`, `labels_5b8`, `labels_invalid`,
+# `known_red_set`, `rows`, `late_regressions`, `summary`, and `gates`.
+# Every final log uses labeled lines only: `TRIAL_HEAD=`, `TSC_VERSION=`,
+# `DIRTY=0`, `PROBE=0`, `SCRIPT_EXIT=`, `DIAGNOSTICS=`, `TESTS_TOTAL=`,
+# `TESTS_PASSED=`, `TESTS_FAILED=`, and `FAILURE=<file>|<name>`.  A side-A
+# log also carries `CONTROL_CONFIG=committed` and
+# `TS_MODULE=<path> VERSION=5.9.3`; this closes the G1 proof gap named by
+# Review B.  Gate logs carry `ELAPSED_S=`, `WALL_TOTAL_S=`, and `RETRIES=`
+# with unclipped values, plus the PM load labels.  A committed driver is
+# named in `DRIVER=` and reads `TRIAL_HEAD` from git.
+# ---------------------------------------------------------------------------
+
+AFTER_REL = "evidence/phase3/trial/regressions-after.json"
+GF_INSTALL_COMMIT = "b345d890fe8dea7309685202824639cc4c8623c8"
+GF_INSTALL_PATCH_REL = "evidence/phase3/trial/patches/install.patch"
+GF_UNCHANGED_PASS_LABEL = "5b.8-pass"
+GF_BEFORE_REGRESSION = "regression"
+GF_BEFORE_LATE = "late-regression"
+GF_FIX_STATUSES = ("fixed", "pm-decision")
+GF_STACK_GROUPS = ("G1", "G2", "G3")
+GF_KNOWN_RED_NAMES = frozenset(
+    (
+        "P2T1PeerNoteTests.test_repo_values_are_cited",
+        "P2T2ScopeTests.test_green_commits_in_scope",
+        "P2T2ScopeTests.test_lock_diff_in_scope",
+        "P2T3ResolvedNoteTests.test_gate_results_complete",
+        "P2T3ResolvedNoteTests.test_probe_logs_hold_status",
+    )
+)
+
+
+def gf_classify(
+    kind: str,
+    control_row: dict[str, Any] | None,
+    trial_row: dict[str, Any] | None,
+    flake: str | None = None,
+    parity: bool = False,
+) -> tuple[str, str]:
+    """Classify a final-re-run row with the 5b.8 passing-test rule.
+
+    A test row that passes with no control row is `unchanged-pass`, not
+    `invalid-measurement`.  TR4 stays frozen; only the GF recomputation
+    applies this rule (question 26).  Every other row uses `classify`.
+
+    Args:
+        kind: `types` or `tests`.
+        control_row: The 5.9.3 control rerun row, or None.
+        trial_row: The 7.0.2 trial rerun row, or None.
+        flake: The flake rerun result, or None.
+        parity: Whether the `--listFilesOnly` outputs match.
+
+    Returns:
+        The class and the reason.
+    """
+    if (
+        kind == "tests"
+        and not control_row
+        and trial_row is not None
+        and trial_row.get("exit_status", 0) == 0
+        and not _pair_set(trial_row)
+    ):
+        return "unchanged-pass", GF_UNCHANGED_PASS_LABEL
+    return classify(kind, control_row, trial_row, flake, parity)
+
+
+def _gf_after(test: unittest.TestCase) -> dict[str, Any] | None:
+    """Load the GF record, or fail the calling test.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        The parsed record, or None after a test failure.
+    """
+    path = TRACK_DIR / AFTER_REL
+    text = _read_text(path)
+    if text is None:
+        test.fail(f"TR5 GF record is missing: {AFTER_REL}")
+        return None
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        test.fail(f"TR5 GF record does not parse: {exc}")
+        return None
+    if not isinstance(data, dict):
+        test.fail("TR5 GF record is not an object")
+        return None
+    _no_forbidden_keys(test, data, "regressions-after.json")
+    return data
+
+
+def _gf_tr4_regressions(test: unittest.TestCase) -> list[dict[str, Any]]:
+    """Recompute the TR4 regression rows from the frozen record.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        The rows whose class is `regression`, or an empty list after a
+        failure.
+    """
+    record = _load_tr4_json(test, REGRESSIONS_REL, "regressions.json")
+    rows = record.get("rows")
+    if not isinstance(rows, list) or not rows:
+        test.fail("TR4 regressions.json holds no rows")
+        return []
+    out = [
+        row
+        for row in rows
+        if isinstance(row, dict) and row.get("class") == GF_BEFORE_REGRESSION
+    ]
+    if not out:
+        test.fail("TR4 regressions.json holds no regression row")
+    keys = [(str(r.get("workspace")), str(r.get("kind"))) for r in out]
+    if len(keys) != len(set(keys)):
+        test.fail("TR4 regressions.json holds a doubled regression key")
+    return out
+
+
+def _gf_late_rows(test: unittest.TestCase) -> list[dict[str, Any]]:
+    """Recompute the GF late rows from the TR5 fixes record.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        The `late_regressions` rows, or an empty list after a failure.
+    """
+    record = _load_fixes(test)
+    late = record.get("late_regressions")
+    if not isinstance(late, list) or not late:
+        test.fail("TR5 fixes.json holds no late_regressions rows")
+        return []
+    out = [row for row in late if isinstance(row, dict)]
+    if len(out) != len(late):
+        test.fail("TR5 fixes.json holds a non-object late row")
+    return out
+
+
+def _gf_expected_map(test: unittest.TestCase) -> dict[tuple[str, str], dict[str, Any]]:
+    """Build the expected row key set from the TR4 and TR5 records.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        Each `(workspace, kind)` key with its kind, before class, and the
+        original diagnostic or failure set.
+    """
+    expected: dict[tuple[str, str], dict[str, Any]] = {}
+    for row in _gf_tr4_regressions(test):
+        key = (str(row.get("workspace")), str(row.get("kind")))
+        expected[key] = {
+            "kind": str(row.get("kind")),
+            "before": GF_BEFORE_REGRESSION,
+            "diff": row.get("diff", []),
+            "late": False,
+        }
+    for row in _gf_late_rows(test):
+        key = (str(row.get("workspace")), str(row.get("kind") or "types"))
+        if key not in expected:
+            expected[key] = {
+                "kind": str(row.get("kind") or "types"),
+                "before": GF_BEFORE_LATE,
+                "diff": row.get("triples", []),
+                "late": True,
+            }
+    return expected
+
+
+def _gf_entry_map(test: unittest.TestCase) -> dict[tuple[str, str], dict[str, Any]]:
+    """Index the TR5 fixes entries by `(workspace, kind)`.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        The entry map, empty after a failure.
+    """
+    record = _load_fixes(test)
+    entries = record.get("entries")
+    if not isinstance(entries, list) or not entries:
+        test.fail("TR5 fixes.json holds no entries")
+        return {}
+    out: dict[tuple[str, str], dict[str, Any]] = {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            test.fail("TR5 fixes.json holds a non-object entry")
+            return {}
+        key = (str(entry.get("workspace")), str(entry.get("kind")))
+        if key in out:
+            test.fail(f"TR5 fixes.json holds a doubled entry for {key}")
+            return {}
+        out[key] = entry
+    return out
+
+
+def _gf_final_head(test: unittest.TestCase, after: dict[str, Any]) -> str:
+    """Validate the recorded final trial head against the group commits.
+
+    Args:
+        test: The calling test case.
+        after: The GF record.
+
+    Returns:
+        The full final head sha, or an empty string after a failure.
+    """
+    head = after.get("trial_head")
+    if not isinstance(head, str) or not head:
+        test.fail("TR5 GF record names no trial_head")
+        return ""
+    code, out = _run_git(["rev-parse", "--verify", head])
+    if code != 0:
+        test.fail(f"TR5 GF trial_head does not resolve: {head}")
+        return ""
+    full = out.strip().splitlines()[0]
+    fixes = _load_fixes(test)
+    groups = fixes.get("groups")
+    if not isinstance(groups, list) or not groups:
+        test.fail("TR5 fixes.json holds no groups")
+        return ""
+    seen = 0
+    for group in groups:
+        if not isinstance(group, dict):
+            continue
+        trial_commit = group.get("trial_commit")
+        if not isinstance(trial_commit, str) or not trial_commit:
+            continue
+        seen += 1
+        code, _ = _run_git(["merge-base", "--is-ancestor", trial_commit, full])
+        if code != 0:
+            test.fail(
+                f"TR5 final trial_head is missing group {group.get('id')} "
+                f"trial commit {trial_commit}"
+            )
+            return ""
+    if seen == 0:
+        test.fail("TR5 final trial_head has no group trial commit to contain")
+        return ""
+    return full
+
+
+def _gf_log(test: unittest.TestCase, value: Any, what: str) -> str | None:
+    """Read a final re-run log by its raw-log file name.
+
+    Args:
+        test: The calling test case.
+        value: The recorded log value.
+        what: The row name for messages.
+
+    Returns:
+        The log text, or None after a failure.
+    """
+    if not isinstance(value, str) or not value:
+        test.fail(f"TR5 {what} names no log")
+        return None
+    path = RAW_LOGS_DIR / Path(value).name
+    text = _read_text(path)
+    if text is None:
+        test.fail(f"TR5 final log is missing: {path}")
+        return None
+    return text
+
+
+def _gf_rerun_problems(
+    log_text: str,
+    row: dict[str, Any],
+    compiler: str,
+    head: str,
+    kind: str,
+    side: str,
+) -> list[str]:
+    """Check one final re-run log against its embedded rerun row.
+
+    Args:
+        log_text: The final log text.
+        row: The embedded `rerun_b` or `rerun_a` row.
+        compiler: `7.0.2` or `5.9.3`.
+        head: The validated final trial head.
+        kind: `types` or `tests`.
+        side: `b` or `a`.
+
+    Returns:
+        One message per violated labeled-content rule.
+    """
+    problems: list[str] = []
+    if _labeled_line_value(log_text, "TRIAL_HEAD=") != head:
+        problems.append("final log TRIAL_HEAD does not match the recorded head")
+    if _labeled_line_value(log_text, "TSC_VERSION=") != f"Version {compiler}":
+        problems.append(f"final log has no Version {compiler} label")
+    if _labeled_line_value(log_text, "DIRTY=") != "0":
+        problems.append("final log has no DIRTY=0 label")
+    if _labeled_line_value(log_text, "PROBE=") != "0":
+        problems.append("final log has no PROBE=0 label")
+    if side == "a":
+        if not _g2_control_config_ok(log_text):
+            problems.append("side-A log has no CONTROL_CONFIG=committed label")
+        if _g2_compiler_proof(log_text) != "5.9.3":
+            problems.append("side-A log has no TS_MODULE ... VERSION=5.9.3 proof")
+    exit_label = _labeled_line_value(log_text, "SCRIPT_EXIT=")
+    if exit_label is None:
+        exit_label = _labeled_line_value(log_text, "WS_EXIT=")
+    try:
+        exit_seen = int(exit_label) if exit_label is not None else None
+    except ValueError:
+        exit_seen = None
+    if exit_seen != row.get("exit_status"):
+        problems.append("final log exit differs from the embedded rerun row")
+    if kind == "types":
+        triples = [list(t) for t in {tuple(t) for t in parse_diagnostics(log_text)}]
+        if sorted(map(tuple, triples)) != sorted(
+            map(tuple, row.get("diagnostics", []))
+        ):
+            problems.append("final log diagnostics differ from the embedded row")
+        count_label = _labeled_line_value(log_text, "DIAGNOSTICS=")
+        try:
+            count_seen = int(count_label) if count_label is not None else None
+        except ValueError:
+            count_seen = None
+        if count_seen != len(triples):
+            problems.append("final log DIAGNOSTICS differs from the recount")
+        if row.get("diagnostic_count") != len(triples):
+            problems.append("embedded diagnostic_count differs from the recount")
+    else:
+        for label, key in (
+            ("TESTS_TOTAL=", "tests_total"),
+            ("TESTS_PASSED=", "tests_passed"),
+            ("TESTS_FAILED=", "tests_failed"),
+        ):
+            value = _labeled_line_value(log_text, label)
+            try:
+                seen = int(value) if value is not None else None
+            except ValueError:
+                seen = None
+            if seen != row.get(key):
+                problems.append(f"final log {label[:-1]} differs from the embedded row")
+        failures = [
+            line[len("FAILURE=") :].split("|", 1)
+            for line in log_text.splitlines()
+            if line.startswith("FAILURE=")
+        ]
+        want = [list(pair) for pair in row.get("failures", [])]
+        if sorted(map(tuple, failures)) != sorted(map(tuple, want)):
+            problems.append("final log FAILURE lines differ from the embedded pairs")
+        fail_label = _labeled_line_value(log_text, "TESTS_FAILED=")
+        try:
+            fail_seen = int(fail_label) if fail_label is not None else None
+        except ValueError:
+            fail_seen = None
+        if fail_seen != len(failures):
+            problems.append("final log TESTS_FAILED differs from the pair count")
+    return problems
+
+
+def _gf_row_shape_problems(row: dict[str, Any], want: dict[str, Any]) -> list[str]:
+    """Check the added keys of one GF row against the recomputed fact.
+
+    Args:
+        row: The GF row.
+        want: The expected key, kind, before class, and late flag.
+
+    Returns:
+        One message per violated shape rule.
+    """
+    problems: list[str] = []
+    required = (
+        "workspace",
+        "kind",
+        "class",
+        "cause_class",
+        "trial_compiler",
+        "before_class",
+        "fix_group",
+        "fix_status",
+        "rerun_b",
+        "rerun_a",
+        "residual",
+    )
+    for key in required:
+        if key not in row:
+            problems.append(f"GF row {want['key']} has no {key} key")
+    if (str(row.get("workspace")), str(row.get("kind"))) != want["key"]:
+        problems.append(f"GF row key differs from {want['key']}")
+    if row.get("trial_compiler") != "7.0.2":
+        problems.append("GF row names no 7.0.2 trial compiler")
+    before_want = GF_BEFORE_LATE if want["late"] else GF_BEFORE_REGRESSION
+    if row.get("before_class") != before_want:
+        problems.append("GF row before_class differs from the recomputed value")
+    if row.get("fix_group") not in ("G1", "G2", "G3", "G4"):
+        problems.append("GF row fix_group is outside G1 to G4")
+    if row.get("fix_status") not in GF_FIX_STATUSES:
+        problems.append("GF row fix_status is not fixed or pm-decision")
+    if row.get("fix_status") == "pm-decision" and not row.get("decision_file"):
+        problems.append("GF pm-decision row cites no decision_file")
+    return problems
+
+
+def _gf_summary_problems(
+    summary: dict[str, Any],
+    rows: list[dict[str, Any]],
+    late_count: int,
+    labels_5b8_count: int,
+) -> list[str]:
+    """Recompute every GF summary integer and the verdict.
+
+    Args:
+        summary: The `summary` object of the GF record.
+        rows: The classified GF rows.
+        late_count: The number of recomputed late rows.
+        labels_5b8_count: The number of 5b.8 relabeled names.
+
+    Returns:
+        One message per summary field that differs from the recount.
+    """
+    want: dict[str, Any] = {
+        "fixed": sum(1 for r in rows if r.get("fix_status") == "fixed"),
+        "pm-decision": sum(
+            1 for r in rows if r.get("fix_status") == "pm-decision"
+        ),
+        "open": sum(1 for r in rows if r.get("fix_status") not in GF_FIX_STATUSES),
+        "late": late_count,
+        "open_regressions": sum(
+            1
+            for r in rows
+            if r.get("class") == GF_BEFORE_REGRESSION
+            and r.get("fix_status") not in GF_FIX_STATUSES
+        ),
+        "pm_decision_regressions": sum(
+            1
+            for r in rows
+            if r.get("class") == GF_BEFORE_REGRESSION
+            and r.get("fix_status") == "pm-decision"
+        ),
+        "unchanged_pass_5b8": labels_5b8_count,
+        "verdict_after": verdict(rows),
+    }
+    return [
+        f"GF summary {key} differs from the recount"
+        for key, value in want.items()
+        if summary.get(key) != value
+    ]
+
+
+def _gf_stack_applies(patches: list[str], base_sha: str) -> bool:
+    """Apply GF patches in order to base content in a temp folder.
+
+    Args:
+        patches: The patch texts, in stack order.
+        base_sha: The commit that holds every patch path.
+
+    Returns:
+        True when every patch path exists at base and every patch applies.
+    """
+    import tempfile
+
+    paths: list[str] = []
+    for patch in patches:
+        paths.extend(patch_paths(patch))
+    if not paths:
+        return False
+    tmp = tempfile.mkdtemp(prefix="tr5-gf-stack-")
+    for path in sorted(set(paths)):
+        proc = subprocess.run(
+            ["git", "-C", str(ROLE_WT), "show", f"{base_sha}:{path}"],
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        if proc.returncode != 0:
+            return False
+        target = Path(tmp) / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(proc.stdout, encoding="utf-8")
+    for patch in patches:
+        proc = subprocess.run(
+            ["git", "apply", "-"],
+            input=patch,
+            capture_output=True,
+            text=True,
+            timeout=60,
+            cwd=tmp,
+        )
+        if proc.returncode != 0:
+            return False
+    return True
+
+
+class P3TrialFixFinalTests(unittest.TestCase):
+    """TR5 round R13: the final re-run over the whole trial (GF, 5c.11)."""
+
+    def _gf_context(
+        self,
+    ) -> tuple[
+        dict[str, Any],
+        dict[tuple[str, str], dict[str, Any]],
+        dict[tuple[str, str], dict[str, Any]],
+        str,
+    ] | None:
+        """Load the GF record and the recomputed expected facts.
+
+        Returns:
+            The record, expected row map, fixes entry map, and validated
+            trial head, or None after a failure.
+        """
+        after = _gf_after(self)
+        if after is None:
+            return None
+        expected = _gf_expected_map(self)
+        if not expected:
+            self.fail("TR5 GF expected row map is empty")
+            return None
+        entries = _gf_entry_map(self)
+        if not entries:
+            return None
+        head = _gf_final_head(self, after)
+        if not head:
+            return None
+        return after, expected, entries, head
+
+    def test_after_rows_cover_regressions(self) -> None:
+        """After rows equal the TR4 regressions plus the late rows."""
+        context = self._gf_context()
+        assert context is not None
+        after, expected, _entries, head = context
+        del head
+        rows = after.get("rows")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR5 GF record holds no rows")
+            return
+        seen: dict[tuple[str, str], dict[str, Any]] = {}
+        for row in rows:
+            if not isinstance(row, dict):
+                self.fail("TR5 GF record holds a non-object row")
+                return
+            key = (str(row.get("workspace")), str(row.get("kind")))
+            if key in seen:
+                self.fail(f"TR5 GF row {key} is doubled")
+                return
+            seen[key] = row
+        want_keys = set(expected)
+        if set(seen) != want_keys:
+            missing = sorted(want_keys - set(seen))
+            extra = sorted(set(seen) - want_keys)
+            self.fail(f"TR5 GF row keys differ: missing={missing[:4]} extra={extra[:4]}")
+            return
+        rows_log = _gf_log(self, after.get("after_rows_log"), "TR5 AFTER_ROWS")
+        if rows_log is None:
+            return
+        label = _labeled_line_value(rows_log, "AFTER_ROWS=")
+        if label != str(len(rows)):
+            self.fail("TR5 GF log holds no AFTER_ROWS label for the recount")
+
+    def test_after_classes_recomputed(self) -> None:
+        """Every stored class follows from the rerun rows and 5b.8."""
+        context = self._gf_context()
+        assert context is not None
+        after, expected, _entries, head = context
+        rows = after.get("rows")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR5 GF record holds no rows")
+            return
+        by_key = {
+            (str(r.get("workspace")), str(r.get("kind"))): r
+            for r in rows
+            if isinstance(r, dict)
+        }
+        labels = after.get("labels_5b8")
+        if not isinstance(labels, list) or not labels:
+            self.fail("TR5 GF record lists no 5b.8 unchanged-pass names")
+            return
+        listed = {str(name) for name in labels}
+        want_5b8 = {
+            str(row.get("workspace"))
+            for row in _load_tr4_json(self, REGRESSIONS_REL, "regressions.json").get(
+                "rows", []
+            )
+            if isinstance(row, dict)
+            and row.get("class") == "invalid-measurement"
+            and row.get("kind") == "tests"
+            and "missing-row" in str(row.get("reason", ""))
+        }
+        if listed != want_5b8:
+            self.fail("TR5 GF 5b.8 name list differs from the recomputed set")
+            return
+        for key, row in by_key.items():
+            kind = expected[key]["kind"]
+            rerun_a = row.get("rerun_a")
+            rerun_b = row.get("rerun_b")
+            if not isinstance(rerun_a, dict) or not isinstance(rerun_b, dict):
+                self.fail(f"TR5 GF row {key} holds no rerun rows")
+                return
+            got_class, _reason = gf_classify(kind, rerun_a, rerun_b)
+            if got_class != row.get("class"):
+                self.fail(
+                    f"TR5 GF row {key} class {row.get('class')} differs from "
+                    f"the recomputed {got_class}"
+                )
+                return
+            for side, row_key, compiler in (
+                ("a", "rerun_a", "5.9.3"),
+                ("b", "rerun_b", "7.0.2"),
+            ):
+                source = row[row_key]
+                log = _gf_log(self, source.get("log"), f"GF {key} {side}")
+                if log is None:
+                    return
+                for problem in _gf_rerun_problems(
+                    log, source, compiler, head, kind, side
+                ):
+                    self.fail(f"TR5 GF {key} {side}: {problem}")
+                    return
+
+    def test_no_open_regression(self) -> None:
+        """No regression row stays open; residuals match the after logs."""
+        context = self._gf_context()
+        assert context is not None
+        after, expected, entries, _head = context
+        rows = after.get("rows")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR5 GF record holds no rows")
+            return
+        open_label = after.get("open_regressions")
+        if open_label != 0:
+            self.fail("TR5 GF record does not report OPEN_REGRESSIONS=0")
+            return
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            if row.get("class") != GF_BEFORE_REGRESSION:
+                continue
+            key = (str(row.get("workspace")), str(row.get("kind")))
+            entry = entries.get(key)
+            if entry is None:
+                self.fail(f"TR5 GF regression row {key} has no fixes entry")
+                return
+            if entry.get("status") != "pm-decision":
+                self.fail(f"TR5 GF regression row {key} is not a pm-decision")
+                return
+            rerun_b = row.get("rerun_b")
+            if not isinstance(rerun_b, dict):
+                self.fail(f"TR5 GF regression row {key} holds no side-B row")
+                return
+            want = row.get("residual")
+            kind = expected.get(key, {}).get("kind")
+            if kind == "types":
+                got = [list(t) for t in {tuple(t) for t in rerun_b.get("diagnostics", [])}]
+            else:
+                got = [list(p) for p in rerun_b.get("failures", [])]
+            if sorted(map(tuple, want or [])) != sorted(map(tuple, got)):
+                self.fail(f"TR5 GF regression row {key} residual differs from side B")
+                return
+            if kind == "types":
+                log = _gf_log(self, rerun_b.get("log"), f"GF {key} residual")
+                if log is None:
+                    return
+                buckets: dict[str, int] = {}
+                for file_name, _line, code, message in _bucket_b_log_lines(log):
+                    bucket = diag_bucket(code, message)
+                    buckets[bucket] = buckets.get(bucket, 0) + 1
+                if row.get("residual_buckets") != buckets:
+                    self.fail(
+                        f"TR5 GF regression row {key} residual_buckets differ "
+                        "from the recomputed buckets"
+                    )
+                    return
+
+    def test_summary_recomputed(self) -> None:
+        """The GF summary integers and verdict follow from the rows."""
+        context = self._gf_context()
+        assert context is not None
+        after, expected, _entries, _head = context
+        rows = after.get("rows")
+        summary = after.get("summary")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR5 GF record holds no rows")
+            return
+        if not isinstance(summary, dict):
+            self.fail("TR5 GF record holds no summary object")
+            return
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            got_class, _reason = gf_classify(
+                str(row.get("kind")), row.get("rerun_a"), row.get("rerun_b")
+            )
+            if got_class != row.get("class"):
+                self.fail("TR5 GF row class differs from the recomputation")
+                return
+        labels = after.get("labels_5b8")
+        label_count = len(labels) if isinstance(labels, list) else 0
+        late_count = sum(1 for r in rows if expected.get(
+            (str(r.get("workspace")), str(r.get("kind"))), {}
+        ).get("late"))
+        for problem in _gf_summary_problems(summary, rows, late_count, label_count):
+            self.fail(problem)
+            return
+
+    def test_reading_advantage_stays_invalid(self) -> None:
+        """Reading Advantage stays invalid-measurement at GF."""
+        after = _gf_after(self)
+        if after is None:
+            return
+        labels = after.get("labels_invalid")
+        if not isinstance(labels, list) or not labels:
+            self.fail("TR5 GF record lists no invalid-measurement label")
+            return
+        has_reading = any(
+            isinstance(item, dict) and str(item.get("workspace")) == "apps/reading-advantage"
+            for item in labels
+        )
+        if not has_reading:
+            self.fail("TR5 GF record drops the reading-advantage invalid label")
+            return
+        for row in after.get("rows", []):
+            if (
+                isinstance(row, dict)
+                and str(row.get("workspace")) == "apps/reading-advantage"
+                and row.get("class") == "unchanged-pass"
+            ):
+                self.fail("TR5 GF marks reading-advantage unchanged-pass")
+                return
+
+    def test_dual_green_recorded(self) -> None:
+        """Fixed rows are dual-green with a committed-config side-A log."""
+        context = self._gf_context()
+        assert context is not None
+        after, expected, entries, head = context
+        rows = after.get("rows")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR5 GF record holds no rows")
+            return
+        fixed = 0
+        for row in rows:
+            if not isinstance(row, dict) or row.get("fix_status") != "fixed":
+                continue
+            fixed += 1
+            key = (str(row.get("workspace")), str(row.get("kind")))
+            entry = entries.get(key)
+            if entry is None or entry.get("dual_green") is not True:
+                self.fail(f"TR5 fixed row {key} has no dual_green=true entry")
+                return
+            if row.get("dual_green") is not True:
+                self.fail(f"TR5 fixed row {key} has no dual_green=true record")
+                return
+            for side, compiler in (("a", "5.9.3"), ("b", "7.0.2")):
+                source = row.get(f"rerun_{side}")
+                if not isinstance(source, dict):
+                    self.fail(f"TR5 fixed row {key} holds no rerun_{side}")
+                    return
+                log = _gf_log(self, source.get("log"), f"GF {key} {side}")
+                if log is None:
+                    return
+                if _labeled_line_value(log, "TSC_VERSION=") != f"Version {compiler}":
+                    self.fail(f"TR5 fixed row {key} {side} names the wrong compiler")
+                    return
+                if side == "a":
+                    if not _g2_control_config_ok(log):
+                        self.fail(
+                            f"TR5 fixed row {key} side A has no committed config"
+                        )
+                        return
+                    if _g2_compiler_proof(log) != "5.9.3":
+                        self.fail(
+                            f"TR5 fixed row {key} side A has no TS_MODULE proof"
+                        )
+                        return
+        if fixed == 0:
+            self.fail("TR5 GF record holds no fixed row")
+            return
+        # The G1 side-A proof gap is closed by the final re-run, not by the
+        # old G1 logs.  Every G1 fixed row must carry both side-A labels.
+        g1_fixed = [
+            row
+            for row in rows
+            if isinstance(row, dict)
+            and row.get("fix_status") == "fixed"
+            and str(row.get("fix_group")) == "G1"
+        ]
+        if not g1_fixed:
+            self.fail("TR5 GF record holds no G1 fixed row")
+            return
+        del expected, head
+
+    def test_pm_decision_rows_cited(self) -> None:
+        """Each remaining regression row carries its decision reference."""
+        context = self._gf_context()
+        assert context is not None
+        after, _expected, entries, _head = context
+        rows = after.get("rows")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR5 GF record holds no rows")
+            return
+        pm_rows = [
+            row
+            for row in rows
+            if isinstance(row, dict)
+            and row.get("class") == GF_BEFORE_REGRESSION
+        ]
+        if not pm_rows:
+            self.fail("TR5 GF record holds no remaining regression row")
+            return
+        for row in pm_rows:
+            key = (str(row.get("workspace")), str(row.get("kind")))
+            entry = entries.get(key)
+            if entry is None:
+                self.fail(f"TR5 GF regression row {key} has no fixes entry")
+                return
+            ref = str(row.get("decision_ref") or entry.get("decision_ref") or "")
+            if ref not in ("JA-1", "Q7"):
+                self.fail(f"TR5 GF regression row {key} cites no JA-1 or Q7")
+                return
+            path = str(row.get("decision_file") or entry.get("decision_file") or "")
+            if not path or not path.endswith(".md"):
+                self.fail(f"TR5 GF regression row {key} cites no decision file")
+                return
+            if TRACK_ID not in path and not path.startswith("pm-decisions/"):
+                self.fail(f"TR5 GF regression row {key} decision file is out of track")
+
+    def test_late_regressions_listed(self) -> None:
+        """Every TR5 late regression appears as a GF row with a residual."""
+        context = self._gf_context()
+        assert context is not None
+        _after, expected, _entries, _head = context
+        late = _gf_late_rows(self)
+        by_key = {
+            (str(r.get("workspace")), str(r.get("kind") or "types")): r
+            for r in late
+        }
+        after = _gf_after(self)
+        assert after is not None
+        rows = {
+            (str(r.get("workspace")), str(r.get("kind"))): r
+            for r in after.get("rows", [])
+            if isinstance(r, dict)
+        }
+        for key, source in by_key.items():
+            row = rows.get(key)
+            if row is None:
+                self.fail(f"TR5 GF record drops late row {key}")
+                return
+            if row.get("before_class") != GF_BEFORE_LATE:
+                self.fail(f"TR5 GF late row {key} has no late before_class")
+                return
+            ref = str(row.get("decision_ref") or source.get("decision_ref") or "")
+            if ref not in ("JA-1", "Q7"):
+                self.fail(f"TR5 GF late row {key} cites no decision reference")
+                return
+            want = {tuple(t) for t in source.get("triples", [])}
+            got = {tuple(t) for t in row.get("residual", [])}
+            if want != got:
+                self.fail(f"TR5 GF late row {key} residual differs from fixes.json")
+                return
+            if not expected[key]["late"]:
+                self.fail(f"TR5 GF late row {key} is not recomputed as late")
+
+    def test_labels_5b8_unchanged_pass(self) -> None:
+        """The 27 missing-row workspaces become unchanged-pass at GF."""
+        after = _gf_after(self)
+        if after is None:
+            return
+        labels = after.get("labels_5b8")
+        if not isinstance(labels, list) or not labels:
+            self.fail("TR5 GF record holds no 5b.8 label list")
+            return
+        for name in labels:
+            if not isinstance(name, str) or not name.strip():
+                self.fail("TR5 GF 5b.8 label list holds a blank name")
+                return
+        tr4 = _load_tr4_json(self, REGRESSIONS_REL, "regressions.json")
+        rows = tr4.get("rows")
+        if not isinstance(rows, list):
+            self.fail("TR4 record holds no rows")
+            return
+        missing = {
+            str(row.get("workspace"))
+            for row in rows
+            if isinstance(row, dict)
+            and row.get("class") == "invalid-measurement"
+            and row.get("kind") == "tests"
+            and "missing-row" in str(row.get("reason", ""))
+        }
+        if not missing or set(labels) != missing:
+            self.fail("TR5 GF 5b.8 names differ from the TR4 missing-row set")
+            return
+        for row in tr4.get("rows", []):
+            if (
+                isinstance(row, dict)
+                and str(row.get("workspace")) in missing
+                and row.get("class") != "invalid-measurement"
+            ):
+                self.fail("TR4 frozen record was relabeled at GF")
+                return
+
+    def test_tr4_frozen(self) -> None:
+        """The TR4 regression record is unchanged since P3_TR5_BASE."""
+        base = _tr5_base_sha(self)
+        rel = f"measure/tracks/{TRACK_ID}/{REGRESSIONS_REL}"
+        code, _out = _run_git(["diff", "--quiet", base, "--", rel])
+        if code != 0:
+            self.fail("TR4 regressions.json changed after P3_TR5_BASE")
+            return
+        code, _out = _run_git(
+            ["diff", "--quiet", base, "--", f"measure/tracks/{TRACK_ID}/evidence/phase3/trial/tests-ts7.json"]
+        )
+        if code != 0:
+            self.fail("TR4 tests-ts7.json changed after P3_TR5_BASE")
+
+    def test_patch_stack_applies(self) -> None:
+        """G1, G2, and G3 apply in order and each applies alone."""
+        after = _gf_after(self)
+        if after is None:
+            return
+        base = str(after.get("trial_base_sha") or "")
+        code, _out = _run_git(["rev-parse", "--verify", base]) if base else (1, "")
+        if code != 0:
+            self.fail("TR5 GF record names no resolving trial_base_sha")
+            return
+        patches: list[str] = []
+        for group in GF_STACK_GROUPS:
+            rel = f"evidence/phase3/trial/patches/{group}.patch"
+            text = _read_text(TRACK_DIR / rel)
+            if text is None or not text.strip():
+                self.fail(f"TR5 GF patch is missing or empty: {rel}")
+                return
+            patches.append(text)
+        if not _gf_stack_applies(patches, base):
+            self.fail("TR5 GF patch stack does not apply in order to trial base")
+            return
+        for group, patch in zip(GF_STACK_GROUPS, patches):
+            try:
+                applied = apply_patch_to_base(patch, base)
+            except ValueError as exc:
+                self.fail(f"TR5 GF patch {group} does not apply alone: {exc}")
+                return
+            if not applied:
+                self.fail(f"TR5 GF patch {group} applies to no path")
+                return
+
+    def test_patch_stack_complete_for_tr8(self) -> None:
+        """TR8 has a patch for each trial commit and the install commit."""
+        after = _gf_after(self)
+        if after is None:
+            return
+        fixes = _load_fixes(self)
+        groups = fixes.get("groups")
+        if not isinstance(groups, list):
+            self.fail("TR5 fixes.json holds no groups")
+            return
+        recorded = {
+            str(g.get("id")): str(g.get("patch", ""))
+            for g in groups
+            if isinstance(g, dict)
+        }
+        for group in GF_STACK_GROUPS:
+            rel = recorded.get(group) or f"evidence/phase3/trial/patches/{group}.patch"
+            text = _read_text(TRACK_DIR / rel)
+            if text is None or not patch_paths(text):
+                self.fail(f"TR5 TR8 patch {group} is missing or empty")
+                return
+        install_text = _read_text(TRACK_DIR / GF_INSTALL_PATCH_REL)
+        if install_text is None or not patch_paths(install_text):
+            self.fail("TR5 TR8 install patch is missing or empty")
+            return
+        code, parent = _run_git(["rev-parse", "--verify", f"{GF_INSTALL_COMMIT}^"])
+        if code != 0:
+            self.fail("TR5 install commit parent does not resolve")
+            return
+        try:
+            applied = apply_patch_to_base(install_text, parent.strip().splitlines()[0])
+        except ValueError as exc:
+            self.fail(f"TR5 install patch does not apply to its parent: {exc}")
+            return
+        paths = set(applied)
+        if paths != {"pnpm-lock.yaml", "pnpm-workspace.yaml"}:
+            self.fail("TR5 install patch paths differ from the install commit")
+            return
+        if str(after.get("trial_install_commit") or "") != GF_INSTALL_COMMIT:
+            self.fail("TR5 GF record names the wrong install commit")
+            return
+
+    def test_state_restored(self) -> None:
+        """The final log proves one compiler and equal snapshots."""
+        after = _gf_after(self)
+        if after is None:
+            return
+        gates = after.get("gates")
+        if not isinstance(gates, list) or not gates:
+            self.fail("TR5 GF record holds no gates")
+            return
+        state = [g for g in gates if isinstance(g, dict) and str(g.get("id", "")).startswith("TR5-final-state")]
+        if len(state) != 1:
+            self.fail("TR5 GF record holds no single final-state gate")
+            return
+        log = _gf_log(self, state[0].get("log"), "TR5 final state")
+        if log is None:
+            return
+        for label, want in (
+            ("TSC_VERSION=", "Version 7.0.2"),
+            ("TS59_VERSION=", "Version 5.9.3"),
+            ("TS_SINGLE=", "1"),
+            ("MAIN_SNAPSHOT_EQUAL=", "1"),
+            ("ROLE_SNAPSHOT_EQUAL=", "1"),
+            ("OPEN_REGRESSIONS=", "0"),
+            ("PATCH_STACK_APPLIES=", "1"),
+            ("KNOWN_RED_UNCHANGED=", "1"),
+            ("DIRTY=", "0"),
+            ("PROBE=", "0"),
+        ):
+            if _labeled_line_value(log, label) != want:
+                self.fail(f"TR5 final state log lacks {label}{want}")
+                return
+        head = self._gf_context()
+        if head is None:
+            return
+        if _labeled_line_value(log, "TRIAL_HEAD=") != head[3]:
+            self.fail("TR5 final state log TRIAL_HEAD differs from the record")
+            return
+        driver = _labeled_line_value(log, "DRIVER=")
+        if driver is None:
+            self.fail("TR5 final state log names no committed driver")
+            return
+
+    def test_rerun_logs_labeled(self) -> None:
+        """Every final rerun log uses only labeled, git-derived values."""
+        context = self._gf_context()
+        assert context is not None
+        after, expected, _entries, head = context
+        rows = after.get("rows")
+        if not isinstance(rows, list) or not rows:
+            self.fail("TR5 GF record holds no rows")
+            return
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            key = (str(row.get("workspace")), str(row.get("kind")))
+            kind = expected.get(key, {}).get("kind", str(row.get("kind")))
+            for side, compiler in (("a", "5.9.3"), ("b", "7.0.2")):
+                source = row.get(f"rerun_{side}")
+                if not isinstance(source, dict):
+                    self.fail(f"TR5 GF row {key} holds no rerun_{side}")
+                    return
+                log = _gf_log(self, source.get("log"), f"GF {key} {side}")
+                if log is None:
+                    return
+                for problem in _gf_rerun_problems(
+                    log, source, compiler, head, kind, side
+                ):
+                    self.fail(f"TR5 GF {key} {side}: {problem}")
+                    return
+                if _labeled_line_value(log, "DRIVER=") is None:
+                    self.fail(f"TR5 GF {key} {side} names no DRIVER")
+                    return
+
+    def test_gate_entries_valid(self) -> None:
+        """GF gate timing is measured, unclipped, and labeled."""
+        after = _gf_after(self)
+        if after is None:
+            return
+        gates = after.get("gates")
+        if not isinstance(gates, list) or not gates:
+            self.fail("TR5 GF record holds no gates")
+            return
+        for gate in gates:
+            if not isinstance(gate, dict):
+                self.fail("TR5 GF record holds a non-object gate")
+                return
+            for key in ("elapsed_s", "wall_total_s", "retries", "start_epoch"):
+                value = gate.get(key)
+                if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+                    self.fail(f"TR5 GF gate {gate.get('id')} has no integer {key}")
+                    return
+            if gate["wall_total_s"] < gate["elapsed_s"]:
+                self.fail("TR5 GF gate wall_total_s is clipped below elapsed_s")
+                return
+            log = _gf_log(self, gate.get("log"), f"GF gate {gate.get('id')}")
+            if log is None:
+                return
+            for label, key in (
+                ("ELAPSED_S=", "elapsed_s"),
+                ("WALL_TOTAL_S=", "wall_total_s"),
+                ("RETRIES=", "retries"),
+            ):
+                value = _labeled_line_value(log, label)
+                try:
+                    seen = int(value) if value is not None else None
+                except ValueError:
+                    seen = None
+                if seen != gate[key]:
+                    self.fail(f"TR5 GF gate log {label[:-1]} differs from the record")
+                    return
+            for label in ("HEAVY_PRIORITY=p2", "HEAVY_MAX_LOAD=6", "HEAVY_LOAD_WAIT_S=60"):
+                if not any(line.strip() == label for line in log.splitlines()):
+                    self.fail(f"TR5 GF gate log lacks {label}")
+                    return
+
+    def test_known_red_set_unchanged(self) -> None:
+        """The known stale failing names stay unchanged at GF."""
+        after = _gf_after(self)
+        if after is None:
+            return
+        names = after.get("known_red_set")
+        if not isinstance(names, list) or not names:
+            self.fail("TR5 GF record holds no known_red_set")
+            return
+        if {str(name) for name in names} != set(GF_KNOWN_RED_NAMES):
+            self.fail("TR5 GF known_red_set differs from the 5b.10 set")
+            return
+        state = [
+            g
+            for g in after.get("gates", [])
+            if isinstance(g, dict) and str(g.get("id", "")).startswith("TR5-final-state")
+        ]
+        if len(state) != 1:
+            self.fail("TR5 GF record holds no single final-state gate")
+            return
+        log = _gf_log(self, state[0].get("log"), "TR5 known red")
+        if log is None:
+            return
+        if _labeled_line_value(log, "KNOWN_RED_UNCHANGED=") != "1":
+            self.fail("TR5 final state log lacks KNOWN_RED_UNCHANGED=1")
+
+    def test_green_commits_after_tr5_base(self) -> None:
+        """Every listed Green commit descends from P3_TR5_BASE."""
+        base = _tr5_base_sha(self)
+        commits = os.environ.get("P3_GREEN_COMMITS", "").split()
+        if not commits:
+            self.fail("P3_GREEN_COMMITS is unset or empty")
+            return
+        for sha in commits:
+            code, out = _run_git(["show", "--name-only", "--format=", sha])
+            if code != 0:
+                self.fail(f"TR5 Green commit does not resolve: {sha}")
+                return
+            touched = [
+                line
+                for line in out.splitlines()
+                if line.startswith("evidence/phase3/trial/fixes.json")
+                or line.startswith("evidence/phase3/trial/patches/")
+                or line.startswith("evidence/phase3/trial/regressions-after.json")
+                or line.startswith("evidence/phase3/pm-decisions/")
+            ]
+            if not touched:
+                continue
+            code, _out = _run_git(["merge-base", "--is-ancestor", base, sha])
+            if code != 0:
+                self.fail(f"TR5 Green commit {sha} predates P3_TR5_BASE")
+                return
+
+    def test_positive_control(self) -> None:
+        """An exact contract-exact GF fixture passes every shared rule."""
+        head = "f08a0339ad25c80ceaf014afa93c82dfae9f1884"
+        clean_log = (
+            "TRIAL_HEAD=" + head + "\n"
+            "TSC_VERSION=Version 7.0.2\n"
+            "DIRTY=0\nPROBE=0\n"
+            "SCRIPT_EXIT=0\nDIAGNOSTICS=0\n"
+            "DRIVER=measure/tracks/x/evidence/phase3/trial/gate.py\n"
+        )
+        a_log = (
+            "TRIAL_HEAD=" + head + "\n"
+            "TSC_VERSION=Version 5.9.3\n"
+            "DIRTY=0\nPROBE=0\n"
+            "CONTROL_CONFIG=committed\n"
+            "TS_MODULE=/wt/.ts59/node_modules/typescript/lib/typescript.js VERSION=5.9.3\n"
+            "SCRIPT_EXIT=0\nDIAGNOSTICS=0\n"
+            "DRIVER=measure/tracks/x/evidence/phase3/trial/gate.py\n"
+        )
+        clean = {
+            "exit_status": 0,
+            "diagnostics": [],
+            "diagnostic_count": 0,
+            "failures": [],
+            "tests_total": 3,
+            "tests_passed": 3,
+            "tests_failed": 0,
+        }
+        self.assertEqual(
+            gf_classify("tests", None, clean),
+            ("unchanged-pass", GF_UNCHANGED_PASS_LABEL),
+        )
+        self.assertEqual(gf_classify("tests", clean, clean), ("unchanged-pass", ""))
+        self.assertEqual(
+            gf_classify("types", clean, clean), ("unchanged-pass", "")
+        )
+        self.assertEqual(_gf_rerun_problems(clean_log, clean, "7.0.2", head, "types", "b"), [])
+        self.assertEqual(_gf_rerun_problems(a_log, clean, "5.9.3", head, "types", "a"), [])
+        want = {
+            "key": ("demo/ws", "types"),
+            "kind": "types",
+            "before": GF_BEFORE_REGRESSION,
+            "diff": [],
+            "late": False,
+        }
+        row = {
+            "workspace": "demo/ws",
+            "kind": "types",
+            "class": "unchanged-pass",
+            "cause_class": "types-default",
+            "trial_compiler": "7.0.2",
+            "before_class": GF_BEFORE_REGRESSION,
+            "fix_group": "G1",
+            "fix_status": "fixed",
+            "rerun_a": clean,
+            "rerun_b": clean,
+            "residual": [],
+        }
+        self.assertEqual(_gf_row_shape_problems(row, want), [])
+        rows = [row]
+        summary = {
+            "fixed": 1,
+            "pm-decision": 0,
+            "open": 0,
+            "late": 0,
+            "open_regressions": 0,
+            "pm_decision_regressions": 0,
+            "unchanged_pass_5b8": 1,
+            "verdict_after": verdict(rows),
+        }
+        self.assertEqual(_gf_summary_problems(summary, rows, 0, 1), [])
+        failing = dict(clean, exit_status=1, diagnostics=[["a.ts", 1, "TS2591"]], diagnostic_count=1)
+        bad_log = clean_log.replace("DIAGNOSTICS=0", "DIAGNOSTICS=1")
+        self.assertEqual(
+            gf_classify("types", clean, failing)[0], "regression"
+        )
+        self.assertTrue(_gf_rerun_problems(bad_log, failing, "7.0.2", head, "types", "b"))
+
+    def test_negative_variants(self) -> None:
+        """One broken variant per shared rule fails that rule."""
+        head = "f08a0339ad25c80ceaf014afa93c82dfae9f1884"
+        clean = {
+            "exit_status": 0,
+            "diagnostics": [],
+            "diagnostic_count": 0,
+            "failures": [],
+            "tests_total": 3,
+            "tests_passed": 3,
+            "tests_failed": 0,
+        }
+        clean_log = (
+            f"TRIAL_HEAD={head}\nTSC_VERSION=Version 7.0.2\nDIRTY=0\nPROBE=0\n"
+            "SCRIPT_EXIT=0\nDIAGNOSTICS=0\n"
+        )
+        # 5b.8 applies only to a passing test row with no control row.
+        failed_test = dict(clean, exit_status=1, failures=[["a.test.ts", "x"]])
+        self.assertEqual(
+            gf_classify("tests", None, failed_test)[0], "invalid-measurement"
+        )
+        # A bare count without a label is never accepted.
+        self.assertTrue(_gf_rerun_problems("DIAGNOSTICS=0\n1\n", clean, "7.0.2", head, "types", "b"))
+        # A side-A log without the committed config and TS_MODULE proof fails.
+        a_missing = (
+            f"TRIAL_HEAD={head}\nTSC_VERSION=Version 5.9.3\nDIRTY=0\nPROBE=0\n"
+            "SCRIPT_EXIT=0\nDIAGNOSTICS=0\n"
+        )
+        a_problems = _gf_rerun_problems(a_missing, clean, "5.9.3", head, "types", "a")
+        self.assertTrue(any("CONTROL_CONFIG" in p for p in a_problems))
+        self.assertTrue(any("TS_MODULE" in p for p in a_problems))
+        # A wrong trial head, a stale DIRTY label, and a relabeled compiler fail.
+        self.assertTrue(_gf_rerun_problems(clean_log.replace(head, "0" * 40), clean, "7.0.2", head, "types", "b"))
+        self.assertTrue(_gf_rerun_problems(clean_log.replace("DIRTY=0", "DIRTY=1"), clean, "7.0.2", head, "types", "b"))
+        self.assertTrue(_gf_rerun_problems(clean_log.replace("7.0.2", "5.9.3"), clean, "7.0.2", head, "types", "b"))
+        # A residual row with a missing decision file or unknown status fails.
+        want = {"key": ("demo/ws", "tests"), "kind": "tests", "before": GF_BEFORE_REGRESSION, "diff": [], "late": False}
+        bad_row = {
+            "workspace": "demo/ws",
+            "kind": "tests",
+            "class": "regression",
+            "cause_class": "js-api-consumer",
+            "trial_compiler": "7.0.2",
+            "before_class": GF_BEFORE_REGRESSION,
+            "fix_group": "G4",
+            "fix_status": "pm-decision",
+            "rerun_a": clean,
+            "rerun_b": clean,
+            "residual": [],
+        }
+        self.assertTrue(_gf_row_shape_problems(bad_row, want))
+        bad_status = dict(bad_row, fix_status="open")
+        self.assertTrue(_gf_row_shape_problems(bad_status, want))
+        # An edited summary count fails the recount.
+        rows = [dict(bad_row, decision_file="pm-decisions/js-api-consumer.md")]
+        summary = {
+            "fixed": 0,
+            "pm-decision": 1,
+            "open": 0,
+            "late": 0,
+            "open_regressions": 0,
+            "pm_decision_regressions": 1,
+            "unchanged_pass_5b8": 0,
+            "verdict_after": verdict(rows),
+        }
+        self.assertEqual(_gf_summary_problems(summary, rows, 0, 0), [])
+        self.assertTrue(_gf_summary_problems(dict(summary, fixed=1), rows, 0, 0))
+
+
 if __name__ == "__main__":
     unittest.main()
