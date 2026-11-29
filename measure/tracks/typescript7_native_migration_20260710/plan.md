@@ -654,6 +654,24 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - A full comparison of embedded rerun rows against their gate rows finds no remaining difference. No trial source changed. No heavy rerun ran.
 - `GREEN_TEST_COMMAND` exits 0 with 75 tests. Earlier classes exit 0 with 170 tests. Vinext exits 0 with 29 tests and 21 skips. `TR5` stays `[~]`.
 
+#### TR5 R10 Red evidence (Mid Red, 2026-11-29)
+
+- Role: Measure Mid Red. Model: muse-spark-1.3-contributor. Round R10 (group G4 `js-api-consumer`, light round: decision file only, no code change).
+- phase_base_sha: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (resolves; never recomputed). role_base_sha: `1e37a176580da15c2722460eeb70c15c94b54a0e` (resolves; the pre-role HEAD). P3_TR5_BASE: `28742976da03bd8c677087996fe7bab828b3f2b1` (resolves).
+- New code in `measure/tests/test_typescript7_native_migration_phase3_trial.py`: the G4 constants and helpers and the class `P3TrialFixG4Tests`. No earlier assertion changed.
+- Contract: one shared helper per check; a positive control (an exact-contract in-memory decision record passes every helper) and one negative variant per rule (missing row, fixed status, unknown triple, non-js-api triple, missing consumer, unmatched API members, out-of-set or lock-mismatched or AST-only-for-checker candidate, missing decision section, wrong default, tsrs text, accepted second compiler, uncovered late set, listed fix path). Labeled data only.
+- Decision location: the test reads the strategy path `evidence/phase3/trial/pm-decisions/js-api-consumer.md` first and the G3 ai-decision sibling path second; entries cite the short `pm-decisions/js-api-consumer.md` suffix. Both paths stay inside this track.
+- SHA note: three brief strings did not resolve; the run uses the resolving full SHAs from unambiguous short prefixes (recorded in the run log). Default taken; the orchestrator can reverse it.
+- Red command: the `P3TrialHelperTests`, `P3TrialScopeTests`, `P3TrialFixG4Tests` command of test-strategy.md section 5c.5 with every G1-G3 Green SHA (expanded form in the run log).
+- Red result: exit non-zero with assertion failures only and no errors part. Full log: `measure/runs/typescript7_native_migration_20260710/mid-red-1e37a17.log`.
+- Each failure cites the missing G4 evidence (the G4 entries in `fixes.json` and the decision file). No test fails on an import or a syntax error.
+- Tests that fail at base: `test_rows_equal_class`, `test_late_sets_covered`, `test_decision_file_complete`, `test_consumers_recomputed`, `test_api_members_recomputed`, `test_candidates_in_closed_set`, `test_default_is_not_second_compiler`, `test_no_code_change`.
+- Tests that pass at base (guards): `test_positive_control`, `test_negative_variants`, `test_green_commits_after_tr5_base`, all `P3TrialHelperTests` cases, all `P3TrialScopeTests` cases.
+- Earlier classes (Worktree, Typecheck, TestRunParser, TestRun, Regression, FixG1, FixG2, FixG3) stay exit 0 with the same env. The vinext module stays exit 0. The Phase 2 module shows the known stale set only (section 5b.10 names; unchanged by this round).
+- `measure/tech-debt.md` stays untouched in this round.
+- No install, build, type check, or heavy job ran. No production code, manifest, or lockfile changed. No push and no deploy ran.
+- TR5 stays `[~]`. Green R11 owns the decision file, the `fixes.json` G4 entries, and review R12.
+
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 
 - [ ] Task: Inventory the Node-only dependencies.
