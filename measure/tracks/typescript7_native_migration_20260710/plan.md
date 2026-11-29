@@ -309,7 +309,7 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - The TR5 GF class (`P3TrialFixFinalTests`) shows 10 failures at this HEAD; they are not new. The pristine HEAD file (via `git stash`) fails the same 10: every failure funnels through `_gf_context()` on the closeout evidence (doubled `fixes.json` entries, the late-row shape, the `labels_5b8` loop), matching the documented late findings TR5-GF-1..5 that this round closes per the PM cap of 2026-11-29 17:35. This round does not edit that class.
 - No install, build, type check, or heavy job ran. No production source, manifest, lockfile, trial file, or patch changed. No push and no deploy ran.
 - TR6 stays `[~]`. Green owns the beta record, the side-install and pair gate logs with their committed drivers, and review. Handoff (defaults taken; orchestrator can reverse): Green implements exactly the `P3TrialBetaTests` contract above; no user question needed.
-- [x] Task: Write the one-compiler plan and the report to the PM. [commit: 7a71477e8; corrected c4f70e9bf, pending one independent Review A; see the Mid Red correction and Green correction sections below]
+- [x] Task: Write the one-compiler plan and the report to the PM. [commit: 7a71477e8; corrected c4f70e9bf; do not use for rollout — Review A failed, PM cap; see the Mid Red correction, Green correction, and Final Review A sections below. Result: measure/runs/typescript7_native_migration_20260710/review-a-tr7-ad02118.json]
   - What: (a) show how `typescript-eslint` stops needing the TypeScript 5 API: the Oxlint
     type-aware path through tsgolint on typescript-go; (b) list every other consumer of the
     TypeScript JS API from `surface-inventory.json` (the type check inside `next build`,
@@ -590,6 +590,52 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - TR7 is `[x]` with SHA `c4f70e9bf`, pending one independent Review A. TR8 (trial
   worktree removal) runs only after that review. No push and no deploy ran. No archive
   move and no final closeout metadata.
+
+#### TR7 Final Review A evidence (corrected report, 2026-11-30, picker run 6555)
+
+- Role: measure-review-a-correctness. Model: opencode-go/hy4-flash-free#none picker.
+  Audited HEAD and `role_base_sha`:
+  `ad02118b87ec427ddd9b08ec43e9c9578e91608f` (equals this session HEAD before and after
+  checks). `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (ancestor).
+  No new session, no user question, no install, no production or trial change, and no
+  push. No tests were run by this record role; all results below come from the audit.
+- Result artifact: `measure/runs/typescript7_native_migration_20260710/review-a-tr7-ad02118.json`
+  (status `fail`, confidence `high`, `retry_recommendation: retry_implementation`).
+  The companion log is `review-a-tr7-ad02118.log`. The immutable original audit of
+  `682c266bd` is `review-a-tr7-682c266.json` and `.log`. All four files are staged
+  unchanged with `-f` as part of this evidence record; no audit file was altered.
+- Verdict: FAIL on corrected test meaning only. F1 and the F2 report content are correct.
+  The correction diff from `682c266bd` has seven paths and no production code, exported
+  TypeScript symbol, trial record, or dependency change. No graph query applies.
+- Late finding disposition (per contracts, same form as the Green correction block):
+  `F1=WITHDRAWN` (independent YAML parse of the immutable base lockfile gives 19 exact
+  peer names; the corrected report and test agree); `F2=DEFER` (test gap from E7 below;
+  recorded in `measure/tech-debt.md`, no further correction under the PM cap);
+  `F3=DECLINE` (rolled from the first round; decision options unchanged, late Nit);
+  `F4=FIX` (rolled from the first round; commitlint claim qualified to static inference
+  in the delivered report).
+- Remaining finding F2 [Blocker]: `_ja1_contract_problems` at
+  `measure/tests/test_typescript7_native_migration_phase3_trial.py:15714-15756` requires
+  an action only in the indirect branch. It checks only the candidate for direct
+  consumers. Removing `action` and `phase5_gate` from all eight unresolved direct rows
+  (including both marketing entries) leaves all 17 `P3TrialReportTests` passing.
+  The inherited `route-handler-inventory.ts` candidate mutation also passes: the rule
+  ignores the row candidate when the consumer has no override. The corrected report
+  itself holds the correct values. This is a test defect, not a false report value.
+  Owner: Phase 5 tooling. Fix the test before any rollout use. Do not use the report
+  for rollout.
+- Evidence bounds from the audit (result artifact E1-E9): independent joins match all
+  20 JA-1 pairs, 37 direct file entries, three indirect paths, 19 exact peers, and the
+  16-name `other_peer_consumers` set. The 66-test targeted command passes. The whole
+  trial module shows 235 tests with 10 known TR5-GF failures; Phase 2 shows 36 tests
+  with 5 known stale failures. No TR5 finding reopened. TR8 and manual verification
+  remain incomplete.
+- PM decision (03:05, picker run 6555): after one corrected review fails, close TR7 with
+  the remaining finding in tech debt and a "do not use for rollout" note on the task
+  line; proceed to TR8; no further correction. TR7 stays `[x]`. The phase is not marked
+  accepted and no closeout metadata is written. This record changed only `plan.md`,
+  `measure/tech-debt.md`, and the four immutable audit artifacts. No contract change.
+
 - [ ] Task: Remove the trial worktree and branch.
   - What: after the report, run `git worktree remove <path>`, `git worktree prune`, and
     `git branch -d <branch>`. Delete trial build output.
