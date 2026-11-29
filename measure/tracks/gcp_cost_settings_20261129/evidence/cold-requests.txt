@@ -1,0 +1,3 @@
+cold request after scale-to-zero, 2026-11-29T15:07:36Z
+https://accounting.reading-advantage.com/ code=307 time=4.419536
+https://codecamp.reading-advantage.com/ code=307 time=1.657590
