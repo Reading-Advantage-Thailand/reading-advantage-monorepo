@@ -7,5 +7,12 @@
   "description": "Move the monorepo to ONE compiler, TypeScript 7 (tsgo). Upgrade vinext to 1.x first, run a TypeScript 7 trial in a worktree, prepare for the Cloudflare move with a Node-only dependency inventory and adapter plan, then roll out after Daniel decides.",
   "estimated_tasks": 27,
   "actual_tasks": null,
+  "escalation": {
+    "approved_by": "PM",
+    "date": "2026-11-30",
+    "scope": "TR7 one bounded report+test correction round",
+    "reason": "Review A run 6534: two wrong delivered facts (F1 peer names 19, not 88; F2 JA-1 covers 17 of 20 workspace-kind pairs)",
+    "limit": "1 round, then one review; TR5 stays closed"
+  },
   "deviation_notes": "Amended 2026-11-05 (Daniel via the PM; Author model: claude-code/claude-sonnet-5-5). Daniel's point 2 replaced the dual-compiler design: the TypeScript 6 bridge and FR-2 are removed, and the end state has one compiler. Phase 1 stays as history; dual-compiler-contract.json and diagnostic-parity-ledger.json are superseded. Old Phase 2 to 4 tasks had no implementation and were replaced by vinext upgrade (PM step 0), TypeScript 7 trial (PM step 1), Cloudflare preparation (PM step 2), and a rollout phase deferred:daniel. Supersedes the deferred typescript6_major_migration stub."
 }

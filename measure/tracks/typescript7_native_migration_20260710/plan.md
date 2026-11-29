@@ -309,7 +309,7 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - The TR5 GF class (`P3TrialFixFinalTests`) shows 10 failures at this HEAD; they are not new. The pristine HEAD file (via `git stash`) fails the same 10: every failure funnels through `_gf_context()` on the closeout evidence (doubled `fixes.json` entries, the late-row shape, the `labels_5b8` loop), matching the documented late findings TR5-GF-1..5 that this round closes per the PM cap of 2026-11-29 17:35. This round does not edit that class.
 - No install, build, type check, or heavy job ran. No production source, manifest, lockfile, trial file, or patch changed. No push and no deploy ran.
 - TR6 stays `[~]`. Green owns the beta record, the side-install and pair gate logs with their committed drivers, and review. Handoff (defaults taken; orchestrator can reverse): Green implements exactly the `P3TrialBetaTests` contract above; no user question needed.
-- [~] Task: Write the one-compiler plan and the report to the PM.
+- [x] Task: Write the one-compiler plan and the report to the PM. [commit: 7a71477e8; corrected c4f70e9bf; do not use for rollout — Review A failed, PM cap; see the Mid Red correction, Green correction, and Final Review A sections below. Result: measure/runs/typescript7_native_migration_20260710/review-a-tr7-ad02118.json]
   - What: (a) show how `typescript-eslint` stops needing the TypeScript 5 API: the Oxlint
     type-aware path through tsgolint on typescript-go; (b) list every other consumer of the
     TypeScript JS API from `surface-inventory.json` (the type check inside `next build`,
@@ -322,12 +322,365 @@ PM 2026-11-23: parked until after the 30 Nov launch.
   - Done when: every consumer in `surface-inventory.json` `ownership_matrix` has a row with
     state and action; the table has a 5.9.3 column and a 7.0.x column for memory and time;
     the report ends with a decision request to Daniel.
-- [ ] Task: Remove the trial worktree and branch.
+
+#### TR7 Red evidence (Mid Red, 2026-11-30)
+
+- Role: Measure Mid Red. Model: hy4-flash-free. Task TR7 only (the one-compiler plan and the
+  report to the PM). Session name: `Red · P3 TR7 · typescript7_native_migration`. No new
+  session was started; this role ran in the supplied `ts7/phase3` worktree.
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (resolves; used for
+  phase scope only, never recomputed). Separate `role_base_sha`: `f8b39166d5de301c3d7a46beff24c632ad5c4de8`
+  (resolves; the pre-role HEAD, used only to prove this role's new Red work). Both values
+  resolve by `git rev-parse` before any edit. HEAD equals the role base and the tree is clean.
+- New code in `measure/tests/test_typescript7_native_migration_phase3_trial.py`: one new
+  import (`statistics`), the TR7 constants and pure helpers, and the class `P3TrialReportTests`
+  with 15 tests. No earlier assertion changed; the test diff is additive.
+- Contract (test-strategy.md 5b.8 TR7 plus the TR5 lessons): one shared pure rule per check;
+  `test_positive_control` and `test_negative_variants` pass at base as guards. The negative
+  variants cover exactly five categories: missing consumer, consumer without action, numbers
+  that differ from the source records, beta used in a decision, and missing decision request.
+  Every parsed value comes from a source record (`typecheck-ts7.json`, `phase1-workspace-baseline.json`,
+  `tests-ts7.json`, `regressions.json`, `regressions-after.json`, `fixes.json`,
+  `beta-extra.json`, `surface-inventory.json`, the JA-1 fence, and the base lockfile); no
+  count is written into the tests. Labeled integers only (`MATRIX_ROWS=`, `PEER_CONSUMERS=`,
+  `PROBE_HITS=`, `TS_API_KEYS=`).
+- Report contract (Green): `evidence/phase3/ts7-trial-report.md`, Markdown with the four
+  fenced JSON blocks `memory-time-table`, `regression-summary`, `consumer-table`, and
+  `decision-request`; last `##` heading is `Decision request to Daniel`. The consumer table
+  has one exact row per `ownership_matrix` consumer (state, basis, action of at least 20
+  characters, `removes_second_install`, static probe log), a second peer pass over
+  `lock_peer_consumers` at the phase base, the Oxlint/tsgolint on typescript-go action for
+  `typescript-eslint`, and a `ja1_consumers` reconciliation of every JA-1 row. The
+  `packages/activity-react` entries mark the member list a lower bound and add
+  `getLineAndCharacterOfPosition` and `getStart` (TR5-G4-RA3-F1). The memory/time table has
+  a recomputed 5.9.3 column, a 7.0.x column, a Phase 1 baseline column, and the three beta
+  workspaces only as labeled extra rows with `gate_use` false; tsrs is excluded. The
+  regression summary carries the frozen count plus the `regressions-after.json`
+  dispositions (fixed, pm-decision, open). The decision request lists the six TR5 late
+  findings with owners, two or more options, and a `Recommendation:` line.
+- RED_TEST_COMMAND (expanded, as run): `PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 437840ccef267bae442fcdf2b47c0d92382db939 b8e7af09e9fa69702a4da92f49abc4bfa20cfc2e 1f4434dacf7b9f6f82cb53414fe3f4b78eef4268 481d9050e3d2d7bfd1fbc83bbcf975e076d82a2f 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 2cee602d16dab7db99b0da452fadc8848eb0023a 1e27e6b0b1589f4abe30b343b9b79bbd4e089694 e553b475eaf6ec893a0f7a5b36ff0177d2a9797b 1e37a176580da15c2722460eeb70c15c94b54a0e be578b6d0b9c18307da789c780373c20345b84e5 6a8a3f1dd921f51103e6157e8ec064acba3c620a 16838e98f14c73c73ea9ac422e8537457f64c68a cb5ce93bb152067882d190f7ba19cd0296b53749 eea94173903d0808b15d1ab9fa2d91d703eab290 65b3fe360029184fffce709d39ac7d582ad9a5cb 727cacca44f62eaf714f8f0469feaed97930a059 b2526500eddbf49e1a7489c0c03fd3737732c908 a17031aa8cafa5a1a10beb899c86f321443cc38a f8b39166d5de301c3d7a46beff24c632ad5c4de8" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialReportTests`.
+- Every SHA in `P3_GREEN_COMMITS` resolves by `git rev-parse`: the TR1 to TR4 Green commits,
+  the G1 to G4 Green commits, the two GF commits `727cacca4` and `b2526500e`, and the two TR6
+  commits `a17031aa8` and `f8b39166d`. Helper and Scope exit 0 with this list.
+- Red result: exit 1, `Ran 60 tests`, `FAILED (failures=13)`, no `errors=` part. All 13 failures
+  cite one reason: `TR7 report is missing: evidence/phase3/ts7-trial-report.md`. No test fails
+  on an import or syntax error. Full log:
+  `measure/runs/typescript7_native_migration_20260710/mid-red-f8b3916.log`.
+- Failing tests (13, all in `P3TrialReportTests`): `test_blocks_parse`,
+  `test_table_matches_evidence`, `test_claims_recomputed`, `test_regression_summary_matches`,
+  `test_consumer_rows_cover_matrix`, `test_peer_pass_covers_lock_consumers`,
+  `test_typescript_eslint_row`, `test_api_probe_gates_state`, `test_no_tsrs_item`,
+  `test_decision_request_last`, `test_ja1_rows_reconciled`, `test_beta_only_as_extra_row`,
+  `test_open_items_with_owners`.
+- Tests that pass at base (guards): `test_positive_control`, `test_negative_variants`, all
+  `P3TrialHelperTests` cases (45 tests with Scope), and all `P3TrialScopeTests` cases.
+- Earlier classes (`P3TrialWorktreeTests`, `Typecheck`, `TestRunParser`, `TestRun`, `Regression`,
+  `FixG1`, `FixG2`, `FixG3`, `FixG4`, `Beta`) stay exit 0 with `P3_TR5_BASE` set; the vinext
+  module stays exit 0 (`skipped=21`). The `P3TrialFixFinalTests` class keeps its 10 documented
+  TR5-GF-1..5 record-shape failures. Whole module with `P3_TR5_BASE`: `Ran 258 tests`,
+  `FAILED (failures=23, skipped=21)` — 10 FixFinal plus 13 new TR7.
+- No install, build, type check, or heavy job ran. `compiler-baseline.json` and its hash
+  coverage are unchanged. No production source, manifest, lockfile, trial file, or patch
+  changed. No push and no deploy ran.
+- TR7 stays `[~]`. Green owns the report, the API and consumer probe logs, and review.
+- Phase 4 amendment (orchestrator default, 2026-11-29, from Daniel's decision "no Cloudflare
+  migration for now" relayed by the PM): the two Cloudflare trial task lines now end with
+  `— not started: Daniel decision 2026-11-29, no Cloudflare migration for now (PM relay);
+  revisit only on a new decision`; both markers stay `[ ]` and no other Phase 4 line changed.
+- Handoff (defaults taken; orchestrator can reverse): Green implements exactly the
+  `P3TrialReportTests` contract above; no user question needed.
+
+#### TR7 Red correction (Mid Red retry, 2026-11-30)
+
+- Role: Measure Mid Red. Model: hy4-flash-free. Same TR7 task. This round fixes one
+  contradiction in the committed Red test. It does not open a new Red gate.
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`. Separate
+  `role_base_sha`: `dd010f6e4070e45e97ab37362091a7872b6e36f3`. Both resolve by
+  `git rev-parse`. HEAD equals the role base at the start. The Green attempt
+  (`green-p3t-tr7-dd010f6.log`) stopped with `status: blocked` and no commit.
+- Contradiction: `API_PROBE_LOG_REL` holds the track-relative path
+  `evidence/phase3/trial/raw-logs/TR7-api-probe.log`, but `test_api_probe_gates_state`
+  resolved it against `REPO_ROOT`. That gives `<repo>/evidence/...`, which is absent and
+  outside the trial scope. `_trial_path_is_allowed` accepts only paths under
+  `measure/tracks/typescript7_native_migration_20260710/evidence/phase3/`. Green could
+  neither commit the log in scope nor satisfy the test.
+- Fix: one line in `measure/tests/test_typescript7_native_migration_phase3_trial.py`.
+  `_read_text(REPO_ROOT / API_PROBE_LOG_REL)` becomes
+  `_read_text(TRACK_DIR / API_PROBE_LOG_REL)`. The constant and the other 15 TR7
+  assertions are unchanged. No test count, guard, or contract changed.
+- Scope proof: the resolved path is
+  `measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR7-api-probe.log`.
+  The file exists, holds `TS_API_KEYS=version,versionMajorMinor`, and
+  `_trial_path_is_allowed` returns true for it. Green can commit the log in scope.
+- RED_TEST_COMMAND (expanded, as rerun): `PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 437840ccef267bae442fcdf2b47c0d92382db939 b8e7af09e9fa69702a4da92f49abc4bfa20cfc2e 1f4434dacf7b9f6f82cb53414fe3f4b78eef4268 481d9050e3d2d7bfd1fbc83bbcf975e076d82a2f 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 2cee602d16dab7db99b0da452fadc8848eb0023a 1e27e6b0b1589f4abe30b343b9b79bbd4e089694 e553b475eaf6ec893a0f7a5b36ff0177d2a9797b 1e37a176580da15c2722460eeb70c15c94b54a0e be578b6d0b9c18307da789c780373c20345b84e5 6a8a3f1dd921f51103e6157e8ec064acba3c620a 16838e98f14c73c73ea9ac422e8537457f64c68a cb5ce93bb152067882d190f7ba19cd0296b53749 eea94173903d0808b15d1ab9fa2d91d703eab290 65b3fe360029184fffce709d39ac7d582ad9a5cb 727cacca44f62eaf714f8f0469feaed97930a059 b2526500eddbf49e1a7489c0c03fd3737732c908 a17031aa8cafa5a1a10beb899c86f321443cc38a f8b39166d5de301c3d7a46beff24c632ad5c4de8" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialReportTests`.
+- Red result: exit 1, `Ran 60 tests`, `FAILED (failures=13)`, no `errors=` part. All 13
+  failures cite one reason: `TR7 report is missing: evidence/phase3/ts7-trial-report.md`.
+  No failure cites an import or syntax error. `test_api_probe_gates_state` still fails
+  through `_context()` before it reads the log; the report stays missing. Full log:
+  `measure/runs/typescript7_native_migration_20260710/mid-red-dd010f6.log`.
+- Guards: `test_positive_control`, `test_negative_variants`, all
+  `P3TrialHelperTests` cases, and all `P3TrialScopeTests` cases pass.
+- Earlier classes with `P3_TR5_BASE`: Helper, Scope, Worktree, Typecheck, TestRunParser,
+  TestRun, Regression, FixG1, FixG2, FixG3, FixG4, Beta exit 0 (`Ran 195 tests`, `OK`).
+  The vinext module exits 0 (`Ran 29 tests`, `OK (skipped=21)`). Whole run:
+  `Ran 258 tests`, `FAILED (failures=23, skipped=21)`. This equals the baseline in
+  `mid-red-f8b3916.log`: 10 `P3TrialFixFinalTests` failures plus the 13 TR7 failures.
+  The 10 GF failures stay unchanged. They are the TR5-GF-1..5 closeout record-shape
+  findings under the PM cap of 2026-11-29 17:35, not new regressions.
+- No install, build, type check, or heavy job ran. No production source, manifest,
+  lockfile, trial file, or patch changed. The prepared ignored TR7 probe logs and
+  `/tmp/opencode/tr7/assemble-tr7.py` are untouched. No push and no deploy ran.
+- TR7 stays `[~]`. Handoff: Green retries with the same contract. It writes the report,
+  the API and consumer probe logs, and review. Point the generator at the corrected
+  path, append the Green SHA to `P3_GREEN_COMMITS`, and commit. No user question needed.
+
+#### TR7 Green evidence (Junior Green, 2026-11-30)
+
+- Role: Measure Junior Green. Model: muse-spark-1.3-contributor. Task TR7 only (the
+  one-compiler plan and the report to the PM). Session name:
+  `Green · P3 TR7 · typescript7_native_migration`. No coder delegation (evidence-only change).
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (ancestor of
+  HEAD, verified). Separate `role_base_sha`: `99ca892bd324e8df5d2aab5c8355eb173b91459b`
+  (pre-role HEAD; the tree held only the 12 ignored TR7 probe logs from the prior attempt).
+  The committed Red correction `08e193c9d` sits inside `phase_base_sha..HEAD` (verified).
+  No committed Red test changed.
+- Targeted Red rerun at base: exit 1, `Ran 60 tests`, `FAILED (failures=13)`, no errors
+  part. All 13 cite the missing report. Guards pass (positive control, negative variants,
+  all Helper/Scope).
+- Implementation commit: `7a71477e8f5774c70c916946c2fbae28eda70b02`. It adds
+  `evidence/phase3/ts7-trial-report.md` (55070 chars, four fenced blocks), the 12
+  `evidence/phase3/trial/raw-logs/TR7-*.log` probe logs (staged with `-f`), and the run
+  log `measure/runs/typescript7_native_migration_20260710/green-p3t-tr7-99ca892.log`.
+  No test, source, manifest, lockfile, trial file, or patch changed.
+- Generator `/tmp/opencode/tr7/assemble-tr7.py` recomputes every block from the source
+  records and asserts all 19 shared TR7 rules before writing. Two edits versus the
+  blocked attempt: the API probe read uses `TRACK_DIR / API_PROBE_LOG_REL` (the Red
+  correction), and the `Recommendation:` line starts its own line.
+- Report content: memory-time-table (43 workspaces, 5.9.3 + 7.0.2 + Phase 1 columns, 3
+  beta rows labeled extra data point with `gate_use` false, recomputed slower/lower);
+  regression-summary (before 40 / fixed 18 / pm-decision 22 / open 0 / late 0 /
+  verdict_after regressions-found); consumer-table (MATRIX_ROWS=14 exact cover,
+  PEER_CONSUMERS=88 with 85 in `other_peer_consumers`, typescript-eslint action names
+  Oxlint + tsgolint + typescript-go, JA-1 reconciliation with activity-react lists as a
+  lower bound holding `getLineAndCharacterOfPosition` and `getStart`); decision-request
+  (3 options, `Recommendation:` line, 6 open items TR5-GF-1..5 + TR5-G4-RA3-F1 with
+  owners, vinext 1.2.0 held, no beta tag, no tsrs token, no second install).
+- Light gates: `TR7-api-probe` (`TS_API_KEYS=version,versionMajorMinor`, no
+  `createProgram`, `TSC_VERSION=Version 7.0.2`, `TRIAL_HEAD=f08a0339a`, honest `DIRTY=1`,
+  `PROBE=0`); consumer probes (typescript-eslint=156, ts-node=12, tsup=2, emit=4, seven
+  zeros with reasons). No heavy gate per strategy 5b.8 TR7; `next build` is not run.
+- GREEN_TEST_COMMAND (targeted, with the 31 Red-list SHAs): `Ran 60 tests`, `OK`,
+  exit 0. Whole trial module with `P3_TR5_BASE`: `Ran 229 tests`, 10 failures, all in
+  `P3TrialFixFinalTests` (the TR5-GF-1..5 closeout record-shape findings under the PM
+  cap of 2026-11-29 17:35, unchanged from the mid-red-dd010f6 baseline; this round does
+  not edit that class). The vinext module shows only the 5 known stale Phase 2 failures
+  of plan line 168 and strategy 5b.10. `bash measure/doctor.sh` exits 1 on the
+  pre-existing V2 reconciliation manifest mismatch; no architecture source changed here.
+- `P3_GREEN_COMMITS` for the final scope gate: the 31 Red-list SHAs plus `7a71477e8`.
+  No push and no deploy ran. No archive move. No final closeout metadata.
+- TR7 is `[x]`. Review roles audit the report prose and the four recomputed blocks. TR8
+  (trial worktree removal) runs only after this report commit.
+
+#### TR7 Mid Red correction (Mid Red retry, 2026-11-30, picker run 6538)
+
+- Role: Measure Mid Red. Model: hy4-flash-free. One PM-approved bounded report and test
+  correction round after Review A run 6534. No new session and no user question. No install,
+  no production change, no trial change, no push, and no cleanup. Escalation metadata is
+  committed at `3c4f6f4db72e156023bf4550076dcd277fd30450`.
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (resolves; used for
+  phase scope only, never recomputed). Separate `role_base_sha`:
+  `3c4f6f4db72e156023bf4550076dcd277fd30450` (resolves; the pre-role HEAD). Both values
+  resolve by `git rev-parse` before any edit. HEAD equals the role base and the tree is clean.
+- Review A source: `measure/runs/typescript7_native_migration_20260710/review-a-tr7-682c266.json`
+  and `.log`, audit HEAD `682c266bd7beb682ddc47627969d5d6c0265fdec`. Blocking findings F1
+  (peer inventory) and F2 (JA-1 plan) drive this round. F3 and F4 stay in tech debt for Green.
+- The TR7 task line is reopened to `[~]` with this evidence. TR5 stays closed. No earlier
+  assertion is weakened. F3 is a rollout condition only. The PM must not use the report for
+  rollout until a corrected review passes.
+- F1 test change: `lock_peer_consumers` now reads only the `packages:` section. A new
+  `lock_package_name` helper keeps the scope of scoped keys. Importer paths and snapshot keys
+  no longer count as peers. New rule `_peer_exactness_problems` and four new
+  `P3TrialHelperTests` cases cover packages versus importers and snapshots, scoped keys,
+  non-TS peers, stray entries, and missing exact names. The test recomputes exact names and
+  their count from the immutable base lockfile. No count is pinned in the test.
+- F2 test change: new rule `_ja1_contract_problems` gates every workspace-kind pair from the
+  JA-1 fence, including the three `indirect_via` rows. It requires exact indirect evidence,
+  the source candidate, and a non-empty Phase 5 action for each unresolved row. It rejects an
+  AST-only `oxc-parser` where the source candidate is `none-yet`. An empty or missing JA-1
+  fence fails the rule (A4). The existing direct lower-bound and activity-react member checks
+  stay unchanged. No pair count is pinned in the test.
+- New `P3TrialReportTests`: `test_peer_consumers_exact_from_packages` and
+  `test_ja1_indirect_rows_and_actions`. The test diff is additive apart from the corrected
+  peer parser. No earlier assertion was removed.
+- RED_TEST_COMMAND (expanded, as run): `PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 437840ccef267bae442fcdf2b47c0d92382db939 b8e7af09e9fa69702a4da92f49abc4bfa20cfc2e 1f4434dacf7b9f6f82cb53414fe3f4b78eef4268 481d9050e3d2d7bfd1fbc83bbcf975e076d82a2f 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 2cee602d16dab7db99b0da452fadc8848eb0023a 1e27e6b0b1589f4abe30b343b9b79bbd4e089694 e553b475eaf6ec893a0f7a5b36ff0177d2a9797b 1e37a176580da15c2722460eeb70c15c94b54a0e be578b6d0b9c18307da789c780373c20345b84e5 6a8a3f1dd921f51103e6157e8ec064acba3c620a 16838e98f14c73c73ea9ac422e8537457f64c68a cb5ce93bb152067882d190f7ba19cd0296b53749 eea94173903d0808b15d1ab9fa2d91d703eab290 65b3fe360029184fffce709d39ac7d582ad9a5cb 727cacca44f62eaf714f8f0469feaed97930a059 b2526500eddbf49e1a7489c0c03fd3737732c908 a17031aa8cafa5a1a10beb899c86f321443cc38a f8b39166d5de301c3d7a46beff24c632ad5c4de8 7a71477e8f5774c70c916946c2fbae28eda70b02" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialReportTests`. The `P3_GREEN_COMMITS` list is the previous TR7 Red list from this plan plus `7a71477e8f5774c70c916946c2fbae28eda70b02`. Every SHA resolves by `git rev-parse`.
+- Red result: exit 1, `Ran 66 tests`, `FAILED (failures=4)`, no `errors=` part. No failure cites
+  an import or syntax error. The four failures are:
+  - `test_peer_consumers_exact_from_packages` (new F1): `peer pass names a non-peer entry: "'@trpc/client"`.
+  - `test_ja1_indirect_rows_and_actions` (new F2): `JA-1 pair not reconciled: apps/science-advantage / tests`.
+  - `test_peer_pass_covers_lock_consumers` (strengthened by the corrected parser): exact names are missing from the stale report list.
+  - `test_consumer_rows_cover_matrix` (strengthened by the corrected parser): the label `PEER_CONSUMERS=88` is not the recomputed 19.
+- Guards pass: `test_positive_control`, `test_negative_variants`, all 43
+  `P3TrialHelperTests` cases, and all 6 `P3TrialScopeTests` cases. The 17
+  `P3TrialReportTests` cases include the two new red tests.
+- Earlier classes with `P3_TR5_BASE` and the same `P3_GREEN_COMMITS`: the whole trial module
+  ran 235 tests with 14 failures. Ten are the known TR5-GF-1..5 failures. Four are the TR7
+  failures above. No new GF failure appears. The Phase 2 module ran 36 tests with exactly
+  the five known stale failures. No heavy run and no install ran.
+- No production source, manifest, lockfile, trial file, report, or patch changed. No archive
+  move and no final closeout metadata. Full log:
+  `measure/runs/typescript7_native_migration_20260710/mid-red-tr7-3c4f6f4.log`.
+- TR7 stays `[~]`. Handoff (defaults taken; orchestrator can reverse): Green corrects the
+  report only, then one Review A runs. Green fixes the peer inventory and label, the three
+  JA-1 indirect rows with evidence and Phase 5 actions, and the type-aware candidates. No
+  install, trial, or report reuse for rollout until the corrected review passes.
+
+#### TR7 Green correction evidence (Junior Green, 2026-11-30, picker run 6549)
+
+- Role: Measure Junior Green. Model: muse-spark-1.3-contributor. One PM-approved bounded
+  correction after Review A run 6534. No coder delegate (evidence-only change).
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (ancestor of
+  HEAD, verified). Separate `role_base_sha` and corrected Red HEAD: `2ac82e9718e5d98f11ed8fd009303ce2112e2561`
+  (pre-role HEAD; tree clean). The committed Red change sits inside `phase_base_sha..HEAD`.
+  No committed Red test changed.
+- Targeted Red rerun at base before edits: exit 1, `Ran 66 tests`, `FAILED (failures=4)`,
+  no `errors=` part. All 4 cite the stale report (F1 peer pass, F2 JA-1 pair, and the two
+  strengthened by the corrected peer parser). Guards pass (positive control, negative
+  variants, all Helper/Scope).
+- Implementation commit: `c4f70e9bf`. It updates `evidence/phase3/ts7-trial-report.md`
+  (consumer-table only plus the `PEER_CONSUMERS=19` label; memory, regression, and decision
+  blocks byte-identical), appends one row to `measure/tech-debt.md`, and adds the run log
+  `measure/runs/typescript7_native_migration_20260710/green-p3t-tr7-2ac82e9.log` (staged
+  with `-f`). No test, source, manifest, lockfile, trial file, or patch changed.
+- F1: the report now lists the 19 exact peer names recomputed from the immutable base
+  lockfile `packages.*.peerDependencies.typescript` (no hand count); the 85-entry
+  importer/snapshot-key list is gone; `other_peer_consumers` holds the 16 exact names
+  outside the 14-row matrix.
+- F2: all 20 JA-1 pairs reconciled (was 17). The three indirect rows carry the actual
+  `indirect_via` (`@typescript-eslint/typescript-estree`,
+  `../architecture-enforcement/src/analyzer.ts`, `@reading-advantage/activity-tutorial`),
+  the source candidate `none-yet`, evidence, and a non-empty Phase 5 action. Eight direct
+  type-aware/emit consumers corrected from `oxc-parser` to `none-yet` with Phase 5 probe
+  actions and explicit Phase 5 gates; no AST-only claim remains on host/emit/checker
+  members; no product source changed. The direct activity-react lower bound (with
+  `getLineAndCharacterOfPosition` and `getStart`) is preserved.
+- Review minor items: the commitlint row is qualified to static inference (a zero static
+  hit does not prove runtime compatibility; Phase 5 confirms the installed loader
+  contract). Decision options are unchanged. The warning stands: the PM must not use the
+  report for rollout until a corrected independent review passes.
+- Process debt (PM-requested): one appended `tech-debt.md` row (2026-11-30, this track)
+  records that the whole-base-track remediation round limit impedes independent TR
+  subtask fixes; the PM caps this round to one correction then one Review A with TR5
+  closed. Append-only Red rule honored (one added `| 2026-` line with the track id, no
+  removals); no `contracts.md` change. The file is 51 lines; the one-line overage versus
+  the 50-line curation cap is disclosed for a follow-up archive pass, which the Red
+  append-only rule forbids in this commit.
+- Gates: targeted `Ran 66 tests`, `OK`, exit 0 (with the implementation SHA in
+  `P3_GREEN_COMMITS` for scope). Whole trial module with `P3_TR5_BASE`: `Ran 235 tests`,
+  10 failures, all in `P3TrialFixFinalTests` (the TR5-GF-1..5 closeout record-shape
+  findings under the PM cap of 2026-11-29 17:35, unchanged; this round does not edit that
+  class). Phase 2 module: `Ran 36 tests`, 5 failures, exactly the five known stale names.
+  `bash measure/doctor.sh` exits 1 on the pre-existing architecture boundary-verdict
+  failure; no architecture source changed here.
+- Late finding dispositions: `F1=FIX`; `F2=FIX`; `F3=DECLINE` (decision options
+  unchanged; the overlapping-options prose is a late Nit with no gate impact, carried as
+  stated in review-a); `F4=FIX` (commitlint claim qualified to static inference in the
+  report; the PM-requested whole-track round-limit process debt recorded in
+  `measure/tech-debt.md`). PM decision (escalation metadata `3c4f6f4db`): one bounded
+  correction round, then one Review A; TR5 stays closed.
+- TR7 is `[x]` with SHA `c4f70e9bf`, pending one independent Review A. TR8 (trial
+  worktree removal) runs only after that review. No push and no deploy ran. No archive
+  move and no final closeout metadata.
+
+#### TR7 Final Review A evidence (corrected report, 2026-11-30, picker run 6555)
+
+- Role: measure-review-a-correctness. Model: opencode-go/hy4-flash-free#none picker.
+  Audited HEAD and `role_base_sha`:
+  `ad02118b87ec427ddd9b08ec43e9c9578e91608f` (equals this session HEAD before and after
+  checks). `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (ancestor).
+  No new session, no user question, no install, no production or trial change, and no
+  push. No tests were run by this record role; all results below come from the audit.
+- Result artifact: `measure/runs/typescript7_native_migration_20260710/review-a-tr7-ad02118.json`
+  (status `fail`, confidence `high`, `retry_recommendation: retry_implementation`).
+  The companion log is `review-a-tr7-ad02118.log`. The immutable original audit of
+  `682c266bd` is `review-a-tr7-682c266.json` and `.log`. All four files are staged
+  unchanged with `-f` as part of this evidence record; no audit file was altered.
+- Verdict: FAIL on corrected test meaning only. F1 and the F2 report content are correct.
+  The correction diff from `682c266bd` has seven paths and no production code, exported
+  TypeScript symbol, trial record, or dependency change. No graph query applies.
+- Late finding disposition (per contracts, same form as the Green correction block):
+  `F1=WITHDRAWN` (independent YAML parse of the immutable base lockfile gives 19 exact
+  peer names; the corrected report and test agree); `F2=DEFER` (test gap from E7 below;
+  recorded in `measure/tech-debt.md`, no further correction under the PM cap);
+  `F3=DECLINE` (rolled from the first round; decision options unchanged, late Nit);
+  `F4=FIX` (rolled from the first round; commitlint claim qualified to static inference
+  in the delivered report).
+- Remaining finding F2 [Blocker]: `_ja1_contract_problems` at
+  `measure/tests/test_typescript7_native_migration_phase3_trial.py:15714-15756` requires
+  an action only in the indirect branch. It checks only the candidate for direct
+  consumers. Removing `action` and `phase5_gate` from all eight unresolved direct rows
+  (including both marketing entries) leaves all 17 `P3TrialReportTests` passing.
+  The inherited `route-handler-inventory.ts` candidate mutation also passes: the rule
+  ignores the row candidate when the consumer has no override. The corrected report
+  itself holds the correct values. This is a test defect, not a false report value.
+  Owner: Phase 5 tooling. Fix the test before any rollout use. Do not use the report
+  for rollout.
+- Evidence bounds from the audit (result artifact E1-E9): independent joins match all
+  20 JA-1 pairs, 37 direct file entries, three indirect paths, 19 exact peers, and the
+  16-name `other_peer_consumers` set. The 66-test targeted command passes. The whole
+  trial module shows 235 tests with 10 known TR5-GF failures; Phase 2 shows 36 tests
+  with 5 known stale failures. No TR5 finding reopened. TR8 and manual verification
+  remain incomplete.
+- PM decision (03:05, picker run 6555): after one corrected review fails, close TR7 with
+  the remaining finding in tech debt and a "do not use for rollout" note on the task
+  line; proceed to TR8; no further correction. TR7 stays `[x]`. The phase is not marked
+  accepted and no closeout metadata is written. This record changed only `plan.md`,
+  `measure/tech-debt.md`, and the four immutable audit artifacts. No contract change.
+
+- [x] Task: Remove the trial worktree and branch. Evidence: implementation commit `2c0df4cd00974e04ad3ec02903845792d88c3708`; record `measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/trial-cleanup.json`; role log `measure/runs/typescript7_native_migration_20260710/green-p3t-tr8-0fe5ab1.log`.
+  - Pre-clean evidence round (PM 2026-11-30 04:20 approval, picker run 6556): archive
+    the three dirty tracked-file diffs and the two side-install directories, commit
+    the evidence, restore only the approved tracked paths, and remove only the two
+    approved cache directories. No removal of the trial worktree or branch here.
+    TR8 proper (worktree removal) stays open after this round.
   - What: after the report, run `git worktree remove <path>`, `git worktree prune`, and
     `git branch -d <branch>`. Delete trial build output.
   - Files: none in the main checkout.
   - Done when: `git worktree list` and `git branch -a` show no trial item.
-- [ ] Task: Measure - User Manual Verification 'Phase 3: TypeScript 7 trial (PM step 1)' (Protocol in workflow.md).
+
+#### TR8 Red evidence (Mid Red, 2026-11-30, picker run 6559)
+
+- Role: Measure Mid Red. Model: muse-spark-1.3-contributor. Task TR8 only (remove the trial worktree and branch).
+- phase_base_sha: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (resolves; never recomputed). role_base_sha: `d69dc8c0a401b7c246463ff130c11c6fac940be5` (resolves; the pre-role HEAD). Both values resolve by `git rev-parse` before any edit.
+- Dirty-tree check: `git status --short` shows only this role's test module, this plan, and the new run log before the commit. The three modified `next-env.d.ts` files and the untracked paths seen from the main checkout belong to other sessions and are untouched; the `ts7-phase3` worktree itself is clean. No unrelated user work is staged or committed.
+- New code in `measure/tests/test_typescript7_native_migration_phase3_trial.py` (appended before the `__main__` block, no earlier assertion changed): the TR8 constants (`CLEANUP_REL`, record/before/after/snapshot/entry key tuples, the full-SHA pattern, the patches folder, the `install, G1, G2, G3` stack order, the generated-only force allowlist), the pure helpers (`_cleanup_before_problems`, `_cleanup_after_problems`, `_cleanup_mapping_problems`, `_cleanup_force_problems`), the file-reading helpers (`_load_cleanup`, `_cleanup_patch_files_problems`, `_cleanup_stack_problems`, `_cleanup_snapshot_problems`, `_cleanup_gate_problems`, `_cleanup_deploy_problems`), and the class `P3TrialCleanupTests` with 9 tests. The stack check reuses `_gf_stack_applies` and `apply_patch_to_base`; no new hash is recorded anywhere.
+- Contract (test-strategy.md 5b.8 TR8): `before` lists the trial path and branch (A4: an empty before fails); `after` holds neither path nor branch nor remote; each of the 5 unmerged trial commits (`b345d890f`, `62b3654b1`, `182f16a2f`, `22f80cb65`, `f08a0339a`; G1.patch combines the two G1 commits) maps to an archived patch with content proof (frozen commit paths inside the patch `diff --git` paths, plus the stack applying in order to the trial base); `force_used` allows generated entries only; the end isolation snapshot equals the baseline for the scoped files; no deploy or push line. A positive control and one negative variant per rule pass at base as guards; a missing record or source makes the test fail, never pass.
+- Red command (expanded, as run): `PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="366734bb6 8e988bf24 578e8feac 560421297 8dd980472 437840cce 3018355fb be578b6d0 727cacca4 a17031aa8 7a71477e8 c4f70e9bf" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialCleanupTests` (full SHAs in the run log; the TR1 to TR4, G1 to G4, GF, TR6, and both TR7 Green commits; the `tr8-preclean` pair is excluded because the scope rule allows no `tr8-preclean/*` path).
+- Every SHA in `P3_GREEN_COMMITS` resolves by `git rev-parse` and touches only the scope-allowed paths.
+- Red result: exit non-zero, `Ran 58 tests`, `FAILED (failures=7)`, with no `errors=` part. Full log: `measure/runs/typescript7_native_migration_20260710/mid-red-tr8-d69dc8c.log`.
+- Failing tests (7, all in `P3TrialCleanupTests`, all on the missing TR8 evidence): `test_before_shows_trial`, `test_after_shows_no_trial`, `test_unmerged_commits_archived`, `test_force_is_justified`, `test_main_snapshot_equal_at_end`, `test_gate_entries_valid`, `test_no_deploy_or_push_in_logs`. Each failure cites one reason: `TR8 cleanup record is missing: evidence/phase3/trial/trial-cleanup.json`. No test fails on an import or syntax error.
+- Tests that pass at base (guards): `test_positive_control`, `test_negative_variants`, all `P3TrialHelperTests` cases, and all `P3TrialScopeTests` cases (synthetic scope checks plus the Green-commit scope rule over the listed SHAs).
+- Whole-module check with the same environment: `Ran 244 tests`, `FAILED (failures=17)`, no errors. The 10 other failures are the known `P3TrialFixFinalTests` TR5-GF residual closed per the PM cap (unchanged by this round); the vinext module is unaffected. Earlier classes (Worktree, Typecheck, TestRun, Regression, FixG1 to G4, Beta, Report) stay exit 0.
+- No install, build, type check, heavy job, worktree removal, branch deletion, or cache deletion ran. No production source, manifest, lockfile, trial file, or patch changed. No push and no deploy ran.
+- TR8 Green (Jr Green, 2026-11-30, picker run 6564, retry after PM owner-command recovery). phase_base_sha: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (resolves; never recomputed). role_base_sha: `0fe5ab187059d9a853e3bc5a1904125672807710` (resolves; pre-role HEAD, clean). The immutable Red commit `976004ebce628b590793d95a4b6056386c70b04c` sits inside `phase_base_sha..HEAD` (verified by merge-base).
+- PM performed the owner-command recovery at 04:35: chmod u+w on one mode-0500 directory, rm -rf of the exact trial path, branch -d after SHA check, and git worktree prune. This role ran no removal, prune, branch change, or tag change. `force_used` is false because no `git worktree --force` ran; `force_entries` is empty. Frozen before logs and the removal-blocked failure output from 0fe5ab187 stay unchanged.
+- Independent verification: trial path absent; `git worktree list --porcelain` holds no trial entry; `git branch -a --list '*trial-p3*'` is empty; tag `archive/ts7-trial-p3-20261130` = `f08a0339ad25c80ceaf014afa93c82dfae9f1884`; all five commits above trial base `dd669e5f8429df04c427a8b6ec519829b0cb13c6` are ancestors of that tag.
+- Artifact re-check (live): `sha256sum -c sha256sums.txt` reports OK for each of the five preclean artifacts; `gzip -t` passes on both archives. Patch stack check returns `STACK_APPLIES=1` with install, G1, G2, G3 in order. Each frozen commit path appears in its mapped patch.
+- Snapshot repeat (live): the frozen before logs from 0fe5ab187 are empty; the fresh after logs are empty; `MAIN_SNAPSHOT_EQUAL=1` and `ROLE_SNAPSHOT_EQUAL=1`. No fabricated snapshot.
+- Exact Red rerun before edit: exit 1, `Ran 58 tests`, `FAILED (failures=7)`, no `errors=` part; each failure cites the missing `trial-cleanup.json`.
+- Targeted Green gate (same command): exit 0, `Ran 58 tests`, `OK`. Post-commit rerun with implementation SHA `2c0df4cd00974e04ad3ec02903845792d88c3708` added to `P3_GREEN_COMMITS`: exit 0, `Ran 58 tests`, `OK`. The implementation commit touches only scope-allowed evidence and run-log paths.
+- Whole trial module (not a TR8 gate; gate only at phase closeout per 5b.10): exit 1, `Ran 244 tests`, `FAILED (failures=12)`, no `errors=`. Ten are the known `P3TrialFixFinalTests` TR5-GF residual under the PM cap. Two are `P3TrialFixG4Tests` guards (`test_positive_control_exact_consumers`, `test_negative_variants_exact_consumers`) that read the live trial TypeScript install through `_g4_unstable_members` and now fail with FileNotFoundError because the PM removed the trial path. Both are reported, not fixed; no committed test changed.
+- Phase 2 module: exit 1, `Ran 36 tests`, `FAILED (failures=5)`, exactly the five known stale names, unchanged.
+- Implementation commit: `2c0df4cd00974e04ad3ec02903845792d88c3708` (record, nine after logs, canonical role log). No product source, manifest, lockfile, trial file, or patch changed. TR7 do-not-use warning preserved. Manual Phase 3 user verification stays open.
+- [x] Task: Measure - User Manual Verification 'Phase 3: TypeScript 7 trial (PM step 1)' (Protocol in workflow.md). Evidence: `phase-3-verification.md`; PM decision 2026-11-30 04:50 (42 valid pairs, median TS7/TS5.9 time 1.389 / 38.9% slower, peak RSS 0.471 / 52.9% lower; 40 regressions 18 fixed, 22 held, 0 open; 19 peers + 20 JA-1 pairs verified; TR7 Review A failed test meaning; report DO NOT USE FOR ROLLOUT; stay TS5.9.3, no rollout, no second compiler in CI, Phase 5 not started). PM accepts trial evidence, not the Phase 3 mechanical gate. TR7 and TR8 markers and the do-not-use warning stay unchanged. Phase acceptance still to run. No shelf after this record; the remainder is shelved only after the immutable Phase 3 acceptance (PM instruction).
+
+#### Phase 3 acceptance and shelf record (PM 2026-11-30 04:50, picker run 6575)
+
+- Role: record only. No test, task marker, registry, metadata, or correction edit. No push, merge, deploy, install, or cleanup. Branches other than `ts7/phase3` and the registry stay untouched on this branch; the shelf lands on master and preserves its rows.
+- Immutable acceptance ran at audited HEAD `79dea14869c3e9aa1c1d44ab8676e783b568c8d1`. Artifacts `measure/runs/typescript7_native_migration_20260710/phase-acceptance-79dea148.json` and `.log` are preserved unchanged and force-added from ignore. Mechanical gate: exit 1, status `fail`, `retry_recommendation: escalate_human`.
+- Gate outcome: all 11 Phase 3 task markers are `[x]` and the PM accepted the manual trial evidence. The mechanical phase gate is NOT accepted. Aggregate trial module: `Ran 244 tests`, `FAILED (failures=12)` — 10 `P3TrialFixFinalTests` TR5-GF residuals and two `P3TrialFixG4Tests` guards that read the removed trial install. Review A at `ad02118b8` remains `fail` on F2 test meaning. Required current-HEAD final stack Review B and adversarial result are absent; no test-only advance applies.
+- Compiler state: TypeScript 7.0.2 is slower on this repo (median time ratio 1.389, 38.9% slower; median peak RSS ratio 0.471, 52.9% lower). Keep TypeScript 5.9.3. No rollout, no second compiler in CI. TR7 `do-not-use-for-rollout` warning stays. TR8 passed (trial path and branch absent, archive tag retains all five commits, checksum, gzip, stack, and snapshot checks pass).
+- Exact PM shelf status: `shelved, not done (PM 2026-11-30): TS7 slower on this repo; retry at the next TS 7.x release with the type-aware/emit consumers and the test debt as entry conditions`.
+- Phase 4 and Phase 5 remain not started. Do not mark Phase 3 accepted and do not archive the track as done. Existing escalation metadata and contracts are unchanged.
 
 ### Phase 3 Task 1 strategy evidence (Measure Strategy, 2026-11-28)
 
@@ -786,8 +1139,8 @@ PM 2026-11-23: parked until after the 30 Nov launch.
     Cloudflare track as the owner of the move; `git diff --stat` shows no file outside this
     track changed in the phase.
 - [ ] Task: Cloudflare trials use the free tier. Any paid plan or a new account cost goes to Daniel as a spend Task with the price before the spend.
-- [ ] Task: Cloudflare trial on Reading Advantage: build, adapter, a preview URL, smoke test; no production traffic, the team deploys
-- [ ] Task: Cloudflare trial on Storytime (same steps, after Reading Advantage runs clean)
+- [ ] Task: Cloudflare trial on Reading Advantage: build, adapter, a preview URL, smoke test; no production traffic, the team deploys — not started: Daniel decision 2026-11-29, no Cloudflare migration for now (PM relay); revisit only on a new decision
+- [ ] Task: Cloudflare trial on Storytime (same steps, after Reading Advantage runs clean) — not started: Daniel decision 2026-11-29, no Cloudflare migration for now (PM relay); revisit only on a new decision
 - [ ] Task: Measure - User Manual Verification 'Phase 4: Cloudflare preparation, not the move (PM step 2)' (Protocol in workflow.md).
 
 ## Phase 5: Rollout to one compiler (after Daniel decides on the PM step 1 report)

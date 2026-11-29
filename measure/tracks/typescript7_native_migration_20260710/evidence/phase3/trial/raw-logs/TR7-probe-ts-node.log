@@ -1,0 +1,5 @@
+GATE=TR7-probe-ts-node
+TARGET=node_modules/ts-node
+CMD=rg -c --no-ignore "require\(.typescript.\)|from .typescript." <target>
+PROBE_HITS=12
+EXIT=0

@@ -1,0 +1,57 @@
+# Jr Green — TR8 cleanup attempt (Phase 3: TypeScript 7 trial, PM step 1)
+
+Immutable phase base: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+Role base (HEAD at start): 026b0a25acd337c1e599d371c74244bdd9300c09
+Red commit: 976004ebce628b590793d95a4b6056386c70b04c (inside phase_base..HEAD)
+Red log: measure/runs/typescript7_native_migration_20260710/mid-red-tr8-d69dc8c.log
+
+## Exact Red command rerun (plan line 657)
+PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="366734bb6 8e988bf24 578e8feac 560421297 8dd980472 437840cce 3018355fb be578b6d0 727cacca4 a17031aa8 7a71477e8 c4f70e9bf" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialCleanupTests
+Result: exit 1, Ran 58 tests, FAILED (failures=7), no errors part. Guards test_positive_control and test_negative_variants pass. Seven failures are exactly test_before_shows_trial, test_after_shows_no_trial, test_unmerged_commits_archived, test_force_is_justified, test_main_snapshot_equal_at_end, test_gate_entries_valid, test_no_deploy_or_push_in_logs; each cites the missing trial-cleanup.json. No import or syntax error.
+
+## Preconditions and proof (all checks passed)
+- phase_base and role_base resolve by git rev-parse; HEAD equals role_base; Red commit is an ancestor of role_base.
+- Pre-clean evidence commit 0760be6c2c14ff159c988387898482655c73ce27 and post-clean commit d69dc8c0a401b7c246463ff130c11c6fac940be5 exist.
+- sha256sum -c over the five archived artifacts: all five report OK. gzip -t on ts59.tar.gz and ts71-beta.tar.gz: both exit 0.
+- Trial git status --short is empty. Trial HEAD is f08a0339ad25c80ceaf014afa93c82dfae9f1884.
+- Trial base dd669e5f8429df04c427a8b6ec519829b0cb13c6; five commits above base: b345d890f, 62b3654b1, 182f16a2f, 22f80cb65, f08a0339a.
+- Mapping to four nonempty patches: b345d890f -> install.patch; 62b3654b1 -> G1.patch; 182f16a2f -> G1.patch; 22f80cb65 -> G2.patch; f08a0339a -> G3.patch. G1.patch combines the two G1 commits. Every frozen commit path is a diff --git path in its patch. _gf_stack_applies(install, G1, G2, G3, base) returned True.
+- Before captures saved: TR8-before-worktree-list.log, TR8-before-branch-list.log, TR8-before-trial-status-ignored.log (97 ignored entries), TR8-before-unmerged-commits.log, TR8-before-patch-list.log, TR8-artifact-verify.log, TR8-before-main-snapshot.log (empty), TR8-before-role-snapshot.log (empty). No deploy pattern in any before log.
+- No mismatch in any proof. The PM (04:20, picker run 6556) explicitly authorized removal of the exact trial path and local branch after preservation.
+
+## Blocked removal — exact command and evidence
+Command:
+  git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase3 worktree remove /home/daniebo/Desktop/rama-worktrees/ts7-trial
+Output:
+  error: failed to delete '/home/daniebo/Desktop/rama-worktrees/ts7-trial': Permission denied
+Exit: 255.
+No --force was used. The failure is a filesystem permission denial, not an ignored/untracked-file refusal. No workspace entry outside the allowlist was removed or restored. No broader cleanup ran.
+State after the attempt (captured in TR8-removal-blocked.log):
+- git worktree list --porcelain no longer lists ts7-trial.
+- .git/worktrees/ts7-trial metadata is absent.
+- The physical trial directory still exists (TRIAL_PATH_PRESENT).
+- git -C ts7-trial status --short fails: fatal: not a git repository: .../.git/worktrees/ts7-trial.
+- Local branch ts7/trial-p3 still exists in git branch -a.
+- No git worktree prune and no git branch -D ran. No remote deletion and no push.
+
+TR8 cleanup did not complete. after.path_exists cannot be false, so no truthful trial-cleanup.json was written. Stopped immediately on the permission block per instruction; report exact command and evidence.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+commits: none (blocked before an implementation commit); only truthful attempt evidence and this run log are committed
+tests_run: exact Red rerun exit 1 (Ran 58, 7 expected missing-record failures, guards pass, no errors); no post-fix Green run because cleanup did not complete
+files_changed: measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR8-before-worktree-list.log, TR8-before-branch-list.log, TR8-before-trial-status-ignored.log, TR8-before-unmerged-commits.log, TR8-before-patch-list.log, TR8-artifact-verify.log, TR8-before-main-snapshot.log, TR8-before-role-snapshot.log, TR8-removal-blocked.log; measure/runs/typescript7_native_migration_20260710/green-p3t-tr8-026b0a2.log
+plan_updates: none; TR8 stays [~] and is not flipped to [x] because the gate did not pass
+known_failures: the seven P3TrialCleanupTests failures are the expected Red state; the cleanup itself is blocked by a filesystem Permission denied on the normal git worktree remove
+handoff: Normal, non-forced removal of the exact authorized trial worktree failed with Permission denied (exit 255). Git deregistered the worktree and removed .git/worktrees/ts7-trial but left the directory on disk; local branch ts7/trial-p3 is intact. No --force, no prune, no branch -D, no push, no fabrication, and no trial-cleanup.json. Needed decision: resolve the filesystem permission block and the partial state, then re-run the targeted Green with the implementation SHA added to P3_GREEN_COMMITS. The orchestrator must decide whether to request an environment fix or defer TR8.
+baseline_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: 026b0a25acd337c1e599d371c74244bdd9300c09
+gate_command: exact Red command at the top of this log (plan line 657)
+gate_result: Red rerun exit 1 as expected; Green gate not run (blocked before cleanup completed)
+result_head: unchanged at role_base plus one attempt-evidence commit (see git log)
+remaining_failures: TR8 incomplete; manual Phase 3 verification remains for the orchestrator
+END_MEASURE_AGENT_RESULT

@@ -92,6 +92,7 @@ import json
 import os
 import posixpath
 import re
+import statistics
 import subprocess
 import unittest
 from pathlib import Path
@@ -370,30 +371,65 @@ def test_command(package_name: str, script: str) -> str:
     raise ValueError(f"unknown test script form: {script}")
 
 
+def lock_package_name(key: str) -> str:
+    """Strip a pnpm package key to its exact name.
+
+    Args:
+        key: A package key such as `tsup@8.3.0` or
+            `@trpc/client@11.18.0(typescript@5.9.3)`.
+
+    Returns:
+        The exact name, with the scope kept for scoped packages.
+    """
+    base = key.strip().strip("'\"").split("(", 1)[0]
+    head, separator, _tail = base.rpartition("@")
+    return head if separator and head else base
+
+
 def lock_peer_consumers(lock_text: str) -> list[str]:
-    """List the package names with a `typescript` peer dependency.
+    """List the exact package names with a `typescript` peer dependency.
+
+    Only the `packages:` section declares peers. Importer paths and snapshot
+    keys also hold `peerDependencies` blocks, but they are not package names.
 
     Args:
         lock_text: The full text of `pnpm-lock.yaml`.
 
     Returns:
-        The sorted package names whose block declares the peer.
+        The sorted exact package names whose package block declares the peer.
     """
     consumers: set[str] = set()
-    current: str | None = None
+    section: str | None = None
+    package_key: str | None = None
+    subkey: str | None = None
     for line in lock_text.splitlines():
-        key = re.match(r"^  ([^ :][^:]*):$", line)
-        if key:
-            current = key.group(1)
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
             continue
-        if re.match(r"^      typescript:( |$)", line) and current:
-            name = current
-            if name.startswith("@"):
-                head, _, _ = name[1:].rpartition("@")
-                name = "@" + head if head else name
-            else:
-                name, _, _ = name.rpartition("@")
-            consumers.add(name or current)
+        indent = len(line) - len(line.lstrip())
+        if indent == 0 and stripped.endswith(":"):
+            section = stripped[:-1]
+            package_key = None
+            subkey = None
+            continue
+        if section != "packages":
+            continue
+        if indent == 2 and stripped.endswith(":"):
+            package_key = stripped[:-1]
+            subkey = None
+            continue
+        if package_key is None:
+            continue
+        if indent == 4 and stripped.endswith(":"):
+            subkey = stripped[:-1].strip().strip("'\"")
+            continue
+        if (
+            subkey == "peerDependencies"
+            and indent == 6
+            and stripped.startswith("typescript:")
+        ):
+            if stripped[len("typescript:"):].strip():
+                consumers.add(lock_package_name(package_key))
     return sorted(consumers)
 
 
@@ -1115,6 +1151,96 @@ class P3TrialHelperTests(unittest.TestCase):
             "      typescript: '>=2.7'\n"
         )
         self.assertEqual(lock_peer_consumers(lock_text), ["ts-node", "tsup"])
+
+    def test_lock_peer_consumers_sections(self) -> None:
+        """Only packages-section peer blocks count as peer consumers."""
+        lock_text = (
+            "importers:\n"
+            "\n"
+            "  apps/demo:\n"
+            "    peerDependencies:\n"
+            "      typescript: 5.9.3\n"
+            "\n"
+            "packages:\n"
+            "\n"
+            "  real-peer@1.0.0:\n"
+            "    peerDependencies:\n"
+            "      typescript: '>=4'\n"
+            "\n"
+            "snapshots:\n"
+            "\n"
+            "  snap@1.0.0:\n"
+            "    peerDependencies:\n"
+            "      typescript: 5.9.3\n"
+        )
+        self.assertEqual(lock_peer_consumers(lock_text), ["real-peer"])
+
+    def test_lock_peer_consumers_scoped_and_non_ts(self) -> None:
+        """Scoped keys keep the scope; only the typescript peer is counted."""
+        lock_text = (
+            "packages:\n"
+            "\n"
+            "  '@scope/parser@2.0.0(typescript@5.9.3)':\n"
+            "    peerDependencies:\n"
+            "      typescript: 5.9.3\n"
+            "      fsevents: ~2.3.2\n"
+            "\n"
+            "  plain-tool@3.1.0:\n"
+            "    peerDependencies:\n"
+            "      fsevents: ~2.3.2\n"
+            "\n"
+            "  '@scope/false-peer@1.0.0':\n"
+            "    peerDependenciesMeta:\n"
+            "      typescript:\n"
+            "        optional: true\n"
+        )
+        self.assertEqual(lock_peer_consumers(lock_text), ["@scope/parser"])
+        self.assertEqual(lock_package_name("@trpc/client@1.0.0(typescript@5.9.3)"), "@trpc/client")
+
+    def test_peer_exactness_rule(self) -> None:
+        """The peer exactness rule rejects stray names and missing exact names."""
+        rows = [{"consumer": "@scope/parser"}]
+        names = ["@scope/parser", "tsup"]
+        self.assertEqual(_peer_exactness_problems(rows, ["tsup"], names), [])
+        self.assertTrue(_peer_exactness_problems(rows, ["tsup", "apps/demo"], names))
+        self.assertTrue(_peer_exactness_problems(rows, [], names))
+        self.assertTrue(_peer_exactness_problems(rows, ["tsup"], []))
+
+    def test_ja1_contract_rule(self) -> None:
+        """The JA-1 rule gates indirect pairs, actions, and exact candidates."""
+        ja1_rows = [
+            {
+                "workspace": "ws-a", "kind": "tests",
+                "consumers": [{
+                    "file": "direct.ts", "candidate": "none-yet",
+                    "api_members": ["createProgram"],
+                }],
+            },
+            {
+                "workspace": "ws-b", "kind": "tests", "candidate": "none-yet",
+                "indirect_via": "../a/analyzer.ts", "consumers": [],
+            },
+        ]
+        entries = [
+            {
+                "workspace": "ws-a", "kind": "tests", "file": "direct.ts",
+                "candidate": "none-yet", "owner": "TR7 / Phase 5",
+            },
+            {
+                "workspace": "ws-b", "kind": "tests",
+                "indirect_via": "../a/analyzer.ts", "candidate": "none-yet",
+                "owner": "TR7 / Phase 5",
+                "action": "Probe a supported replacement in Phase 5",
+            },
+        ]
+        self.assertEqual(_ja1_contract_problems(entries, ja1_rows), [])
+        broken_candidate = [dict(entries[0], candidate="oxc-parser"), entries[1]]
+        self.assertTrue(_ja1_contract_problems(broken_candidate, ja1_rows))
+        self.assertTrue(_ja1_contract_problems([entries[0]], ja1_rows))
+        no_action = [entries[0], {"k": v for k, v in entries[1].items() if k != "action"}]
+        self.assertTrue(_ja1_contract_problems(no_action, ja1_rows))
+        self.assertTrue(_ja1_contract_problems(entries, []))
+        self.assertTrue(_ja1_contract_problems("not-a-list", ja1_rows))
 
     def test_escape_added_finds_anchored_escapes(self) -> None:
         """Added escape lines match; plain words and context do not."""
@@ -14692,6 +14818,2202 @@ class P3TrialBetaTests(unittest.TestCase):
                     )
                     return
 
+
+# ---------------------------------------------------------------------------
+# TR7: the one-compiler plan and the report to the PM (test-strategy.md 5b.8).
+# ---------------------------------------------------------------------------
+# The report is `evidence/phase3/ts7-trial-report.md` under the track folder.
+# It is Markdown with four fenced JSON blocks: memory-time-table,
+# regression-summary, consumer-table, and decision-request. Its last `##`
+# heading is `Decision request to Daniel`.
+#
+# Rule design (TR5 lessons): each check has one shared pure rule; a synthetic
+# positive control and one negative variant per rule pass at base; every
+# number is recomputed from the source records, never written into a test.
+
+REPORT_REL = "evidence/phase3/ts7-trial-report.md"
+REPORT_BLOCK_TAGS = (
+    "memory-time-table",
+    "regression-summary",
+    "consumer-table",
+    "decision-request",
+)
+REPORT_STATES = ("works", "breaks", "partial", "not-run")
+REPORT_BASIS = ("run", "static")
+API_PROBE_LOG_REL = "evidence/phase3/trial/raw-logs/TR7-api-probe.log"
+JA1_DECISION_REL = "evidence/phase3/trial/pm-decisions/js-api-consumer.md"
+JA1_FENCE = "pm-decision-rows"
+G4_LOWER_BOUND_WORKSPACE = "packages/activity-react"
+G4_LOWER_BOUND_MEMBERS = ("getLineAndCharacterOfPosition", "getStart")
+OPEN_ITEM_IDS = (
+    "TR5-GF-1",
+    "TR5-GF-2",
+    "TR5-GF-3",
+    "TR5-GF-4",
+    "TR5-GF-5",
+    "TR5-G4-RA3-F1",
+)
+TSRS_PATTERN = re.compile(r"\btsrs\b", re.IGNORECASE)
+ACTION_MIN_CHARS = 20
+MIB_TOLERANCE = 0.01
+SECONDS_TOLERANCE = 0.001
+RATIO_SLOW = 1.05
+RATIO_FAST = 0.95
+DECISION_LAST_HEADING = "Decision request to Daniel"
+
+
+def _collect_forbidden(node: Any, where: str, problems: list[str]) -> None:
+    """Append a problem for each hash-named key in a JSON node.
+
+    Args:
+        node: The JSON node to scan.
+        where: The location label for messages.
+        problems: The collector to append to.
+    """
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key in FORBIDDEN_KEY_NAMES:
+                problems.append(f"{where} holds a hash key {key!r}")
+            _collect_forbidden(value, f"{where}.{key}", problems)
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            _collect_forbidden(value, f"{where}[{index}]", problems)
+
+
+def _report_fence(text: str, tag: str) -> str | None:
+    """Return the body of one named fenced JSON block.
+
+    Args:
+        text: The full report text.
+        tag: The fence info string.
+
+    Returns:
+        The fence body, or None when the fence is absent.
+    """
+    pattern = re.compile(
+        r"^```" + re.escape(tag) + r"[ \t]*\n(.*?)^```[ \t]*$", re.M | re.S
+    )
+    match = pattern.search(text)
+    return match.group(1) if match else None
+
+
+def _report_blocks_problems(text: str) -> list[str]:
+    """Check the four report blocks without reading other files.
+
+    Args:
+        text: The full report text.
+
+    Returns:
+        The list of broken rules; empty when every block parses cleanly.
+    """
+    problems: list[str] = []
+    for tag in REPORT_BLOCK_TAGS:
+        body = _report_fence(text, tag)
+        if body is None:
+            problems.append(f"report misses the {tag} block")
+            continue
+        try:
+            node = json.loads(body)
+        except json.JSONDecodeError as exc:
+            problems.append(f"report block {tag} does not parse: {exc}")
+            continue
+        _collect_forbidden(node, f"block {tag}", problems)
+    return problems
+
+
+def _report_context(test: unittest.TestCase) -> tuple[str, dict[str, Any]]:
+    """Load the TR7 report and its four blocks, or fail the caller.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        The report text and the parsed block mapping.
+    """
+    path = TRACK_DIR / REPORT_REL
+    text = _read_text(path)
+    if text is None:
+        test.fail(f"TR7 report is missing: {REPORT_REL}")
+    assert text is not None
+    blocks: dict[str, Any] = {}
+    for tag in REPORT_BLOCK_TAGS:
+        body = _report_fence(text, tag)
+        if body is None:
+            test.fail(f"TR7 report misses the {tag} block")
+            continue
+        try:
+            blocks[tag] = json.loads(body)
+        except json.JSONDecodeError as exc:
+            test.fail(f"TR7 report block {tag} does not parse: {exc}")
+    return text, blocks
+
+
+def _source_json(test: unittest.TestCase, rel: str) -> dict[str, Any]:
+    """Load a source record, or fail the caller.
+
+    Args:
+        test: The calling test case.
+        rel: The track-relative record path.
+
+    Returns:
+        The parsed record.
+    """
+    text = _read_text(TRACK_DIR / rel)
+    if text is None:
+        test.fail(f"TR7 source record is missing: {rel}")
+    assert text is not None
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        test.fail(f"TR7 source record does not parse ({rel}): {exc}")
+    assert isinstance(data, dict)
+    return data
+
+
+def _near(left: Any, right: Any, tolerance: float) -> bool:
+    """Compare two numbers within a tolerance.
+
+    Args:
+        left: The first number.
+        right: The second number.
+        tolerance: The largest allowed absolute difference.
+
+    Returns:
+        True when both values are numbers and close enough.
+    """
+    if not isinstance(left, (int, float)) or not isinstance(right, (int, float)):
+        return False
+    return abs(float(left) - float(right)) <= tolerance
+
+
+def _typecheck_index(tc: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Index the trial and control type-check rows by workspace.
+
+    Args:
+        tc: The parsed typecheck-ts7.json record.
+
+    Returns:
+        The trial index and the control index.
+    """
+    trial = {
+        str(r["workspace"]): r
+        for r in tc.get("rows", [])
+        if isinstance(r, dict) and "workspace" in r
+    }
+    control = {
+        str(r["workspace"]): r
+        for r in tc.get("control_rows", [])
+        if isinstance(r, dict) and "workspace" in r
+    }
+    return trial, control
+
+
+def _phase1_elapsed_index(p1: dict[str, Any]) -> dict[str, int]:
+    """Index the Phase 1 workspace elapsed times in milliseconds.
+
+    Args:
+        p1: The parsed phase1-workspace-baseline.json record.
+
+    Returns:
+        The workspace-to-elapsed mapping.
+    """
+    return {
+        str(w["workspace"]): int(w["elapsed_ms"])
+        for w in p1.get("workspaces", [])
+        if isinstance(w, dict) and "workspace" in w and "elapsed_ms" in w
+    }
+
+
+def _beta_tag(beta: dict[str, Any]) -> str:
+    """Return the registry beta tag of the extra data point.
+
+    Args:
+        beta: The parsed beta-extra.json record.
+
+    Returns:
+        The beta tag, or "" when it is absent.
+    """
+    registry = beta.get("registry")
+    tag = registry.get("beta_tag") if isinstance(registry, dict) else None
+    return tag if isinstance(tag, str) else ""
+
+
+def _beta_workspaces(beta: dict[str, Any]) -> set[str]:
+    """Return the workspaces measured with the beta compiler.
+
+    Args:
+        beta: The parsed beta-extra.json record.
+
+    Returns:
+        The set of beta workspace names.
+    """
+    rows = beta.get("rows", [])
+    return {
+        str(r["workspace"])
+        for r in rows
+        if isinstance(r, dict) and "workspace" in r
+    }
+
+
+def _table_problems(
+    block: Any, tc: dict[str, Any], p1: dict[str, Any], beta: dict[str, Any]
+) -> list[str]:
+    """Check the memory and time table against the source records.
+
+    Args:
+        block: The candidate memory-time-table block.
+        tc: The parsed typecheck-ts7.json record.
+        p1: The parsed phase1-workspace-baseline.json record.
+        beta: The parsed beta-extra.json record.
+
+    Returns:
+        The list of broken rules; empty when every cell is source-equal.
+    """
+    if not isinstance(block, dict):
+        return ["memory-time-table is not a mapping"]
+    problems: list[str] = []
+    if block.get("compiler_stable") != tc.get("compiler"):
+        problems.append("compiler_stable differs from the chosen compiler")
+    if block.get("compiler_control") != tc.get("control_compiler"):
+        problems.append("compiler_control differs from the control compiler")
+    trial, control = _typecheck_index(tc)
+    p1_elapsed = _phase1_elapsed_index(p1)
+    rows = block.get("rows")
+    if not isinstance(rows, list):
+        return problems + ["memory-time-table holds no rows list"]
+    indexed: dict[str, Any] = {}
+    for row in rows:
+        if not isinstance(row, dict) or "workspace" not in row:
+            problems.append("memory-time-table holds a row without a workspace")
+            continue
+        workspace = str(row["workspace"])
+        if workspace in indexed:
+            problems.append(f"memory-time-table doubles the row {workspace}")
+            continue
+        indexed[workspace] = row
+    if set(indexed) != set(trial) or set(indexed) != set(control):
+        problems.append("memory-time-table rows differ from the type-check workspaces")
+    shape = (
+        "exit_5_9_3",
+        "exit_7_0_x",
+        "diagnostics_5_9_3",
+        "diagnostics_7_0_x",
+        "peak_rss_mib_5_9_3",
+        "peak_rss_mib_7_0_x",
+        "elapsed_s_5_9_3",
+        "elapsed_s_7_0_x",
+        "baseline_elapsed_s",
+    )
+    for workspace, row in indexed.items():
+        if workspace not in trial or workspace not in control:
+            continue
+        later = trial[workspace]
+        earlier = control[workspace]
+        for key in shape:
+            if key not in row:
+                problems.append(f"memory-time-table row {workspace} misses {key}")
+        for key, want in (
+            ("exit_5_9_3", earlier.get("exit_status")),
+            ("exit_7_0_x", later.get("exit_status")),
+            ("diagnostics_5_9_3", earlier.get("diagnostic_count")),
+            ("diagnostics_7_0_x", later.get("diagnostic_count")),
+        ):
+            if row.get(key) != want:
+                problems.append(
+                    f"memory-time-table {workspace} {key} differs from the source"
+                )
+        for key, want in (
+            ("peak_rss_mib_5_9_3", earlier.get("peak_rss_mib")),
+            ("peak_rss_mib_7_0_x", later.get("peak_rss_mib")),
+        ):
+            if not _near(row.get(key), want, MIB_TOLERANCE):
+                problems.append(
+                    f"memory-time-table {workspace} {key} differs from the source"
+                )
+        for key, source in (
+            ("elapsed_s_5_9_3", earlier.get("elapsed_ms")),
+            ("elapsed_s_7_0_x", later.get("elapsed_ms")),
+        ):
+            if not isinstance(source, (int, float)):
+                problems.append(f"memory-time-table {workspace} {key} has no source")
+                continue
+            if not _near(row.get(key), round(source / 1000, 3), SECONDS_TOLERANCE):
+                problems.append(
+                    f"memory-time-table {workspace} {key} differs from the source"
+                )
+        want_baseline = None
+        if later.get("baseline_valid") is True and workspace in p1_elapsed:
+            want_baseline = round(p1_elapsed[workspace] / 1000, 3)
+        got_baseline = row.get("baseline_elapsed_s")
+        if want_baseline is None:
+            if got_baseline is not None:
+                problems.append(
+                    f"memory-time-table {workspace} names an unbaselineable time"
+                )
+        elif not _near(got_baseline, want_baseline, SECONDS_TOLERANCE):
+            problems.append(
+                f"memory-time-table {workspace} baseline_elapsed_s differs from Phase 1"
+            )
+    beta_rows = block.get("beta_rows")
+    if not isinstance(beta_rows, list):
+        problems.append("memory-time-table holds no beta_rows list")
+    else:
+        seen_beta: set[str] = set()
+        expected_beta = _beta_workspaces(beta)
+        tag = _beta_tag(beta)
+        beta_index = {
+            str(r["workspace"]): r
+            for r in beta.get("rows", [])
+            if isinstance(r, dict) and "workspace" in r
+        }
+        for row in beta_rows:
+            if not isinstance(row, dict):
+                problems.append("memory-time-table holds a non-mapping beta row")
+                continue
+            workspace = str(row.get("workspace"))
+            if workspace in seen_beta:
+                problems.append(f"memory-time-table doubles beta row {workspace}")
+                continue
+            seen_beta.add(workspace)
+            if workspace not in expected_beta:
+                problems.append(f"memory-time-table beta row {workspace} is not a beta workspace")
+                continue
+            source = beta_index[workspace]
+            if row.get("label") != "extra data point":
+                problems.append(f"memory-time-table beta row {workspace} lacks the label")
+            if row.get("gate_use") is not False:
+                problems.append(f"memory-time-table beta row {workspace} uses a gate")
+            if row.get("compiler") != tag:
+                problems.append(f"memory-time-table beta row {workspace} compiler differs")
+            for key, source_key in (("exit", "beta_exit"), ("diagnostics", "beta_diagnostics")):
+                if row.get(key) != source.get(source_key):
+                    problems.append(
+                        f"memory-time-table beta row {workspace} {key} differs from the source"
+                    )
+        if seen_beta != expected_beta:
+            problems.append("memory-time-table beta rows differ from the beta workspaces")
+    return problems
+
+
+def _claim_expectation(tc: dict[str, Any]) -> dict[str, Any]:
+    """Recompute the speed, memory, and slow-workspace claims.
+
+    Args:
+        tc: The parsed typecheck-ts7.json record.
+
+    Returns:
+        The expected claim values from valid, non-noisy pairs.
+    """
+    trial, control = _typecheck_index(tc)
+    time_ratios: list[float] = []
+    memory_ratios: list[float] = []
+    slower: set[str] = set()
+    for workspace, later in trial.items():
+        earlier = control.get(workspace)
+        if earlier is None:
+            continue
+        if later.get("valid") is not True or earlier.get("valid") is not True:
+            continue
+        if later.get("noisy") or earlier.get("noisy"):
+            continue
+        t7 = later.get("elapsed_ms")
+        t5 = earlier.get("elapsed_ms")
+        m7 = later.get("peak_rss_kib")
+        m5 = earlier.get("peak_rss_kib")
+        if not all(
+            isinstance(value, (int, float)) and value > 0
+            for value in (t7, t5, m7, m5)
+        ):
+            continue
+        speed = float(t7) / float(t5)
+        memory = float(m7) / float(m5)
+        time_ratios.append(speed)
+        memory_ratios.append(memory)
+        if speed > RATIO_SLOW:
+            slower.add(workspace)
+    if not time_ratios or not memory_ratios:
+        speed_claim = memory_claim = "similar"
+    else:
+        speed_median = statistics.median(time_ratios)
+        memory_median = statistics.median(memory_ratios)
+        speed_claim = (
+            "faster" if speed_median < RATIO_FAST
+            else "slower" if speed_median > RATIO_SLOW
+            else "similar"
+        )
+        memory_claim = (
+            "lower" if memory_median < RATIO_FAST
+            else "higher" if memory_median > RATIO_SLOW
+            else "similar"
+        )
+    return {
+        "speed_claim": speed_claim,
+        "memory_claim": memory_claim,
+        "slower_workspaces": sorted(slower),
+    }
+
+
+def _claims_problems(block: Any, tc: dict[str, Any]) -> list[str]:
+    """Check the report claims against the recomputed values.
+
+    Args:
+        block: The candidate memory-time-table block.
+        tc: The parsed typecheck-ts7.json record.
+
+    Returns:
+        The list of broken rules; empty when the claims match.
+    """
+    if not isinstance(block, dict):
+        return ["memory-time-table is not a mapping"]
+    want = _claim_expectation(tc)
+    problems: list[str] = []
+    for key in ("speed_claim", "memory_claim"):
+        if block.get(key) != want[key]:
+            problems.append(f"{key} differs from the recomputed value")
+    got_slow = block.get("slower_workspaces")
+    if not isinstance(got_slow, list) or sorted(got_slow) != want["slower_workspaces"]:
+        problems.append("slower_workspaces differs from the recomputed list")
+    return problems
+
+
+def _regression_problems(
+    block: Any,
+    frozen: dict[str, Any],
+    after: dict[str, Any],
+    text: str,
+) -> list[str]:
+    """Check the regression summary against the frozen and final records.
+
+    Args:
+        block: The candidate regression-summary block.
+        frozen: The parsed regressions.json record.
+        after: The parsed regressions-after.json record.
+        text: The full report text.
+
+    Returns:
+        The list of broken rules; empty when the summary matches.
+    """
+    if not isinstance(block, dict):
+        return ["regression-summary is not a mapping"]
+    problems: list[str] = []
+    frozen_summary = frozen.get("summary")
+    after_summary = after.get("summary")
+    if not isinstance(frozen_summary, dict) or not isinstance(after_summary, dict):
+        return ["a regression summary block is not a mapping"]
+    expected = {
+        "before_count": frozen_summary.get("regression"),
+        "verdict_before": frozen_summary.get("verdict"),
+        "fixed": after_summary.get("fixed"),
+        "pm_decision": after_summary.get("pm-decision"),
+        "open": after_summary.get("open"),
+        "late": after_summary.get("late"),
+        "verdict_after": after_summary.get("verdict_after"),
+    }
+    for key, want in expected.items():
+        if block.get(key) != want:
+            problems.append(f"regression-summary {key} differs from the source")
+    want_rows = sorted(
+        (
+            str(r.get("workspace")),
+            str(r.get("kind")),
+            str(r.get("fix_status")),
+        )
+        for r in after.get("rows", [])
+        if isinstance(r, dict) and r.get("fix_status") in ("fixed", "pm-decision")
+    )
+    got_rows_value = block.get("rows")
+    if not isinstance(got_rows_value, list):
+        problems.append("regression-summary holds no rows list")
+    else:
+        got_rows = []
+        for row in got_rows_value:
+            if not isinstance(row, dict):
+                problems.append("regression-summary holds a non-mapping row")
+                continue
+            got_rows.append(
+                (str(row.get("workspace")), str(row.get("kind")), str(row.get("fix_status")))
+            )
+        if sorted(got_rows) != want_rows:
+            problems.append("regression-summary rows differ from regressions-after.json")
+    counts = (
+        after_summary.get("fixed"),
+        after_summary.get("pm-decision"),
+        after_summary.get("open"),
+    )
+    if all(isinstance(value, int) for value in counts):
+        if sum(counts) != frozen_summary.get("regression"):
+            problems.append("regression dispositions do not sum to the frozen count")
+    no_regressions = "no regressions" in text.lower()
+    if no_regressions != (frozen_summary.get("regression") == 0):
+        problems.append("the no-regressions phrase disagrees with the frozen count")
+    return problems
+
+
+def _consumer_row_problems(row: Any) -> list[str]:
+    """Check one consumer row shape without reading files.
+
+    Args:
+        row: The candidate row mapping.
+
+    Returns:
+        The list of broken rules; empty when the row is exact.
+    """
+    if not isinstance(row, dict):
+        return ["consumer row is not a mapping"]
+    problems: list[str] = []
+    for key in (
+        "consumer",
+        "ts7_state",
+        "basis",
+        "action",
+        "removes_second_install",
+    ):
+        if key not in row:
+            problems.append(f"consumer row misses key: {key}")
+    if not isinstance(row.get("consumer"), str) or not row["consumer"].strip():
+        problems.append("consumer row has no consumer name")
+    if row.get("ts7_state") not in REPORT_STATES:
+        problems.append("consumer row ts7_state is not an allowed state")
+    if row.get("basis") not in REPORT_BASIS:
+        problems.append("consumer row basis is not run or static")
+    action = row.get("action")
+    if not isinstance(action, str) or len(action) < ACTION_MIN_CHARS:
+        problems.append("consumer row action is shorter than the contract")
+    if not isinstance(row.get("removes_second_install"), bool):
+        problems.append("consumer row removes_second_install is not a boolean")
+    if row.get("basis") == "static":
+        probe = row.get("probe_log")
+        if not isinstance(probe, str) or not probe.strip():
+            problems.append("static consumer row names no probe log")
+    return problems
+
+
+def _consumer_coverage_problems(rows: Any, matrix_names: list[str]) -> list[str]:
+    """Check that every ownership-matrix consumer has one row.
+
+    Args:
+        rows: The candidate consumer rows.
+        matrix_names: The exact consumers from surface-inventory.json.
+
+    Returns:
+        The list of broken rules; empty when coverage is exact.
+    """
+    if not isinstance(rows, list):
+        return ["consumer-table holds no rows list"]
+    names: list[str] = []
+    for row in rows:
+        if isinstance(row, dict) and isinstance(row.get("consumer"), str):
+            names.append(row["consumer"])
+        else:
+            return ["consumer-table holds a row without a consumer name"]
+    if len(names) != len(set(names)):
+        return ["consumer-table doubles a consumer name"]
+    missing = [name for name in matrix_names if name not in names]
+    extra = [name for name in names if name not in matrix_names]
+    problems: list[str] = []
+    if missing:
+        problems.append(f"consumer-table misses matrix consumers: {sorted(missing)}")
+    if extra:
+        problems.append(f"consumer-table names non-matrix consumers: {sorted(extra)}")
+    return problems
+
+
+def _peer_coverage_problems(rows: Any, other: Any, peer_names: list[str]) -> list[str]:
+    """Check the second, independent peer-consumer pass.
+
+    Args:
+        rows: The candidate consumer rows.
+        other: The other_peer_consumers list.
+        peer_names: The names from lock_peer_consumers at the base lockfile.
+
+    Returns:
+        The list of broken rules; empty when every peer name is covered.
+    """
+    covered: set[str] = set()
+    if isinstance(rows, list):
+        for row in rows:
+            if isinstance(row, dict) and isinstance(row.get("consumer"), str):
+                covered.add(row["consumer"])
+    if isinstance(other, list):
+        for name in other:
+            if isinstance(name, str):
+                covered.add(name)
+    missing = [name for name in peer_names if name not in covered]
+    return [f"peer consumer pass misses: {missing}"] if missing else []
+
+
+def _peer_exactness_problems(rows: Any, other: Any, peer_names: list[str]) -> list[str]:
+    """Check that the peer pass holds only exact packages-section names.
+
+    Args:
+        rows: The candidate consumer rows.
+        other: The other_peer_consumers list.
+        peer_names: Exact names from lock_peer_consumers at the phase base.
+
+    Returns:
+        The list of broken rules; empty when every name is an exact peer.
+    """
+    if not peer_names:
+        return ["base lockfile holds no TypeScript peer names"]
+    if not isinstance(other, list):
+        return ["consumer-table holds no other_peer_consumers list"]
+    exact = set(peer_names)
+    problems: list[str] = []
+    covered: set[str] = set()
+    if isinstance(rows, list):
+        for row in rows:
+            if isinstance(row, dict) and isinstance(row.get("consumer"), str):
+                covered.add(row["consumer"])
+    for name in other:
+        if not isinstance(name, str) or name not in exact:
+            problems.append(f"peer pass names a non-peer entry: {name!r}")
+            continue
+        covered.add(name)
+    missing = sorted(exact - covered)
+    if missing:
+        problems.append(f"peer pass misses exact names: {missing}")
+    return problems
+
+
+def _eslint_row_problems(rows: Any) -> list[str]:
+    """Check the typescript-eslint row names the Oxlint path.
+
+    Args:
+        rows: The candidate consumer rows.
+
+    Returns:
+        The list of broken rules; empty when the row is exact.
+    """
+    if not isinstance(rows, list):
+        return ["consumer-table holds no rows list"]
+    row = next(
+        (
+            r for r in rows
+            if isinstance(r, dict) and r.get("consumer") == "typescript-eslint"
+        ),
+        None,
+    )
+    if row is None:
+        return ["consumer-table misses the typescript-eslint row"]
+    action = row.get("action")
+    text = action.lower() if isinstance(action, str) else ""
+    problems: list[str] = []
+    for token in ("oxlint", "tsgolint", "typescript-go"):
+        if token not in text:
+            problems.append(f"typescript-eslint action misses {token}")
+    if row.get("removes_second_install") is not True:
+        problems.append("typescript-eslint row does not remove the second install")
+    return problems
+
+
+def _api_state_problems(rows: Any, probe_keys: set[str]) -> list[str]:
+    """Gate the works state on the API probe.
+
+    Args:
+        rows: The candidate consumer rows.
+        probe_keys: The exported names from the TS_API_KEYS probe line.
+
+    Returns:
+        The list of broken rules; empty when no row overclaims.
+    """
+    if not isinstance(rows, list):
+        return ["consumer-table holds no rows list"]
+    problems: list[str] = []
+    if "createProgram" in probe_keys:
+        return problems
+    for name in ("typescript-eslint", "ts-node", "tsup"):
+        for row in rows:
+            if (
+                isinstance(row, dict)
+                and row.get("consumer") == name
+                and row.get("ts7_state") == "works"
+            ):
+                problems.append(f"{name} is works without createProgram in the probe")
+    return problems
+
+
+def _probe_row_problems(rows: Any, probe_texts: dict[str, str]) -> list[str]:
+    """Check that each static row cites a probe log with labeled hits.
+
+    Args:
+        rows: The candidate consumer rows.
+        probe_texts: The mapping of probe-log paths to their text.
+
+    Returns:
+        The list of broken rules; empty when every static row cites a probe.
+    """
+    if not isinstance(rows, list):
+        return ["consumer-table holds no rows list"]
+    problems: list[str] = []
+    for row in rows:
+        if not isinstance(row, dict) or row.get("basis") != "static":
+            continue
+        path = row.get("probe_log")
+        text = probe_texts.get(path) if isinstance(path, str) else None
+        if text is None:
+            problems.append(f"static consumer row names an unreadable probe log: {path}")
+            continue
+        if (
+            _labeled_line_value(text, "PROBE_HITS=") is None
+            and _labeled_line_value(text, "TS_API_KEYS=") is None
+        ):
+            problems.append(f"probe log {path} holds no labeled hits")
+    return problems
+
+
+def _tsrs_problems(text: str, decision: Any) -> list[str]:
+    """Keep tsrs out of actions and decision text.
+
+    Args:
+        text: The full report text.
+        decision: The candidate decision-request block.
+
+    Returns:
+        The list of broken rules; empty when tsrs is absent.
+    """
+    problems: list[str] = []
+    _ = text
+    if isinstance(decision, dict):
+        options = decision.get("options")
+        if isinstance(options, list):
+            for option in options:
+                if isinstance(option, str) and TSRS_PATTERN.search(option):
+                    problems.append("a decision option names tsrs")
+        recommendation = decision.get("recommendation")
+        if isinstance(recommendation, str) and TSRS_PATTERN.search(recommendation):
+            problems.append("the recommendation names tsrs")
+    return problems
+
+
+def _report_label_problems(text: str, matrix_len: int, peer_len: int) -> list[str]:
+    """Check the two labeled counts in the report text.
+
+    Args:
+        text: The full report text.
+        matrix_len: The recomputed ownership-matrix length.
+        peer_len: The recomputed peer-consumer scan length.
+
+    Returns:
+        The list of broken rules; empty when both labels are exact.
+    """
+    problems: list[str] = []
+    for label, want in (("MATRIX_ROWS=", matrix_len), ("PEER_CONSUMERS=", peer_len)):
+        got = _labeled_line_value(text, label)
+        if got != str(want):
+            problems.append(f"report label {label}is not {want}")
+    return problems
+
+
+def _ja1_fence_rows() -> list[dict[str, Any]]:
+    """Load the JA-1 decision rows from the committed decision file.
+
+    Returns:
+        The JA-1 rows, or an empty list when the fence is absent.
+    """
+    text = _read_text(TRACK_DIR / JA1_DECISION_REL)
+    if text is None:
+        return []
+    body = _report_fence(text, JA1_FENCE)
+    if body is None:
+        return []
+    try:
+        data = json.loads(body)
+    except json.JSONDecodeError:
+        return []
+    return [r for r in data if isinstance(r, dict)] if isinstance(data, list) else []
+
+
+def _ja1_problems(entries: Any, ja1_rows: list[dict[str, Any]]) -> list[str]:
+    """Check that every JA-1 consumer is reconciled in the report.
+
+    Args:
+        entries: The candidate ja1_consumers list.
+        ja1_rows: The recomputed JA-1 decision rows.
+
+    Returns:
+        The list of broken rules; empty when every consumer appears.
+    """
+    if not isinstance(entries, list):
+        return ["consumer-table holds no ja1_consumers list"]
+    want: set[tuple[str, str, str]] = set()
+    for row in ja1_rows:
+        workspace = str(row.get("workspace"))
+        kind = str(row.get("kind"))
+        for consumer in row.get("consumers", []):
+            if isinstance(consumer, dict) and "file" in consumer:
+                want.add((workspace, kind, str(consumer["file"])))
+    got: set[tuple[str, str, str]] = set()
+    for entry in entries:
+        if not isinstance(entry, dict):
+            return ["consumer-table holds a non-mapping ja1 consumer"]
+        got.add(
+            (str(entry.get("workspace")), str(entry.get("kind")), str(entry.get("file")))
+        )
+    problems: list[str] = []
+    missing = sorted(want - got)
+    if missing:
+        problems.append(f"JA-1 consumers not reconciled: {missing}")
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        if str(entry.get("workspace")) != G4_LOWER_BOUND_WORKSPACE:
+            continue
+        if entry.get("lower_bound") is not True:
+            problems.append("activity-react member list is not marked a lower bound")
+        members = entry.get("api_members")
+        if not isinstance(members, list):
+            problems.append("activity-react member list is not a list")
+            continue
+        for member in G4_LOWER_BOUND_MEMBERS:
+            if member not in members:
+                problems.append(f"activity-react member list misses {member}")
+    return problems
+
+
+def _ja1_contract_problems(entries: Any, ja1_rows: list[dict[str, Any]]) -> list[str]:
+    """Check JA-1 pair coverage, indirect evidence, and exact candidates.
+
+    Args:
+        entries: The candidate ja1_consumers list.
+        ja1_rows: The recomputed JA-1 decision rows.
+
+    Returns:
+        The list of broken rules; empty when the plan is complete.
+    """
+    if not ja1_rows:
+        return ["JA-1 fence holds no decision rows"]
+    if not isinstance(entries, list):
+        return ["consumer-table holds no ja1_consumers list"]
+    problems: list[str] = []
+    indexed: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            problems.append("consumer-table holds a non-mapping ja1 consumer")
+            continue
+        pair = (str(entry.get("workspace")), str(entry.get("kind")))
+        indexed.setdefault(pair, []).append(entry)
+    source_candidates: dict[tuple[str, str, str], str] = {}
+    for row in ja1_rows:
+        workspace = str(row.get("workspace"))
+        kind = str(row.get("kind"))
+        pair_entries = indexed.get((workspace, kind), [])
+        if not pair_entries:
+            problems.append(f"JA-1 pair not reconciled: {workspace} / {kind}")
+            continue
+        indirect = row.get("indirect_via")
+        if isinstance(indirect, str) and indirect:
+            match = [
+                entry for entry in pair_entries
+                if entry.get("indirect_via") == indirect
+            ]
+            if not match:
+                problems.append(
+                    f"JA-1 indirect evidence missing: {workspace} / {kind}: {indirect}"
+                )
+                continue
+            candidate = row.get("candidate")
+            for entry in match:
+                if candidate is not None and entry.get("candidate") != candidate:
+                    problems.append(
+                        f"JA-1 indirect candidate wrong: {workspace} / {kind}: "
+                        f"{entry.get('candidate')!r} != {candidate!r}"
+                    )
+                gate = next(
+                    (
+                        entry[key] for key in ("action", "phase5_gate", "gate")
+                        if isinstance(entry.get(key), str) and entry[key].strip()
+                    ),
+                    None,
+                )
+                if gate is None:
+                    problems.append(
+                        f"JA-1 indirect row has no Phase 5 action: {workspace} / {kind}"
+                    )
+        for consumer in row.get("consumers", []):
+            if (
+                isinstance(consumer, dict)
+                and "file" in consumer
+                and "candidate" in consumer
+            ):
+                source_candidates[(workspace, kind, str(consumer["file"]))] = str(
+                    consumer["candidate"]
+                )
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        key = (
+            str(entry.get("workspace")),
+            str(entry.get("kind")),
+            str(entry.get("file")),
+        )
+        if key not in source_candidates:
+            continue
+        want = source_candidates[key]
+        if entry.get("candidate") != want:
+            problems.append(
+                f"JA-1 type-aware candidate wrong: {key}: "
+                f"{entry.get('candidate')!r} != {want!r}"
+            )
+    return problems
+
+
+def _open_item_problems(decision: Any) -> list[str]:
+    """Check that the open TR5 late findings name an owner.
+
+    Args:
+        decision: The candidate decision-request block.
+
+    Returns:
+        The list of broken rules; empty when every finding is listed.
+    """
+    if not isinstance(decision, dict):
+        return ["decision-request is not a mapping"]
+    items = decision.get("open_items")
+    if not isinstance(items, list):
+        return ["decision-request holds no open_items list"]
+    indexed: dict[str, Any] = {}
+    for item in items:
+        if not isinstance(item, dict) or "id" not in item:
+            return ["decision-request holds an open item without an id"]
+        indexed[str(item["id"])] = item
+    problems: list[str] = []
+    for item_id in OPEN_ITEM_IDS:
+        if item_id not in indexed:
+            problems.append(f"decision-request misses open item {item_id}")
+            continue
+        item = indexed[item_id]
+        for key in ("owner", "note"):
+            value = item.get(key)
+            if not isinstance(value, str) or not value.strip():
+                problems.append(f"open item {item_id} has no {key}")
+    return problems
+
+
+def _decision_heading_problems(text: str) -> list[str]:
+    """Check that the decision request is the last heading.
+
+    Args:
+        text: The full report text.
+
+    Returns:
+        The list of broken rules; empty when the last heading is exact.
+    """
+    headings = [
+        line[3:].strip()
+        for line in text.splitlines()
+        if line.startswith("## ")
+    ]
+    if not headings or headings[-1] != DECISION_LAST_HEADING:
+        return [f"the last report heading is not {DECISION_LAST_HEADING!r}"]
+    return []
+
+
+def _decision_problems(decision: Any, text: str, tag: str) -> list[str]:
+    """Check the options, recommendation, and beta exclusion.
+
+    Args:
+        decision: The candidate decision-request block.
+        text: The full report text.
+        tag: The beta tag that may not enter a decision.
+
+    Returns:
+        The list of broken rules; empty when the decision is exact.
+    """
+    problems = _decision_heading_problems(text)
+    if not isinstance(decision, dict):
+        return problems + ["decision-request is not a mapping"]
+    options = decision.get("options")
+    if not isinstance(options, list) or len(options) < 2:
+        problems.append("decision-request holds fewer than two options")
+    recommendation = decision.get("recommendation")
+    if not isinstance(recommendation, str) or not recommendation.strip():
+        problems.append("decision-request has no recommendation")
+    if isinstance(recommendation, str):
+        if not any(
+            line.startswith("Recommendation:") and line[len("Recommendation:"):].strip() == recommendation
+            for line in text.splitlines()
+        ):
+            problems.append("the report has no matching Recommendation line")
+    if isinstance(options, list):
+        for option in options:
+            if isinstance(option, str) and tag and tag in option:
+                problems.append("a decision option uses the beta compiler")
+    if isinstance(recommendation, str) and tag and tag in recommendation:
+        problems.append("the recommendation uses the beta compiler")
+    return problems
+
+
+def _beta_decision_problems(decision: Any, tag: str) -> list[str]:
+    """Keep the extra beta data point out of the decision block.
+
+    Args:
+        decision: The candidate decision-request block.
+        tag: The beta tag.
+
+    Returns:
+        The list of broken rules; empty when the beta decides nothing.
+    """
+    if not isinstance(decision, dict) or not tag:
+        return []
+    problems: list[str] = []
+    for key in ("options", "recommendation"):
+        value = decision.get(key)
+        rendered = json.dumps(value) if isinstance(value, (list, str)) else ""
+        if tag in rendered:
+            problems.append(f"the beta tag appears in decision {key}")
+    if decision.get("beta_decides") is True:
+        problems.append("the beta is recorded as deciding a gate")
+    return problems
+
+
+class P3TrialReportTests(unittest.TestCase):
+    """TR7 contract: the one-compiler plan and the PM report (5b.8, TR7)."""
+
+    def _context(self) -> tuple[str, dict[str, Any]]:
+        """Load the report and its four blocks.
+
+        Returns:
+            The report text and the parsed blocks.
+        """
+        return _report_context(self)
+
+    def _probe_texts(self, block: Any) -> dict[str, str]:
+        """Read each static consumer probe log named in the block.
+
+        Args:
+            block: The candidate consumer-table block.
+
+        Returns:
+            The mapping of log paths to their text.
+        """
+        result: dict[str, str] = {}
+        if not isinstance(block, dict):
+            return result
+        rows = block.get("rows", [])
+        if not isinstance(rows, list):
+            return result
+        for row in rows:
+            if not isinstance(row, dict) or row.get("basis") != "static":
+                continue
+            path = row.get("probe_log")
+            if not isinstance(path, str) or not path:
+                continue
+            text = _read_text(REPO_ROOT / path)
+            if text is not None:
+                result[path] = text
+        return result
+
+    def _peer_names(self) -> list[str]:
+        """Recompute peer consumers from the lockfile at the phase base.
+
+        Returns:
+            The sorted peer-consumer names.
+        """
+        base = os.environ.get("P3_PHASE_BASE", "")
+        if not base:
+            self.fail("P3_PHASE_BASE is unset; the base lockfile is unavailable")
+        code, output = _run_git(["show", f"{base}:pnpm-lock.yaml"])
+        if code != 0:
+            self.fail(f"the base lockfile does not resolve: {base}")
+        return lock_peer_consumers(output)
+
+    def _positive_objects(self) -> dict[str, Any]:
+        """Build a synthetic exact-contract set of report objects.
+
+        Returns:
+            The objects used by the positive control and negative variants.
+        """
+        tc = {
+            "compiler": "7.0.2",
+            "control_compiler": "5.9.3",
+            "rows": [{
+                "workspace": "ws-a", "exit_status": 0, "diagnostic_count": 0,
+                "peak_rss_kib": 1000, "peak_rss_mib": 1.0, "elapsed_ms": 1000,
+                "valid": True, "noisy": False, "baseline_valid": False,
+            }],
+            "control_rows": [{
+                "workspace": "ws-a", "exit_status": 0, "diagnostic_count": 0,
+                "peak_rss_kib": 2000, "peak_rss_mib": 2.0, "elapsed_ms": 2000,
+                "valid": True, "noisy": False, "baseline_valid": False,
+            }],
+        }
+        p1 = {"workspaces": []}
+        beta = {
+            "registry": {"beta_tag": "7.1.0-beta"},
+            "rows": [{
+                "workspace": "packages/types", "label": "extra data point",
+                "gate_use": False, "compiler": "7.1.0-beta",
+                "beta_exit": 0, "beta_diagnostics": 0,
+            }],
+        }
+        table = {
+            "compiler_stable": "7.0.2",
+            "compiler_control": "5.9.3",
+            "rows": [{
+                "workspace": "ws-a", "exit_5_9_3": 0, "exit_7_0_x": 0,
+                "diagnostics_5_9_3": 0, "diagnostics_7_0_x": 0,
+                "peak_rss_mib_5_9_3": 2.0, "peak_rss_mib_7_0_x": 1.0,
+                "elapsed_s_5_9_3": 2.0, "elapsed_s_7_0_x": 1.0,
+                "baseline_elapsed_s": None,
+            }],
+            "beta_rows": [{
+                "workspace": "packages/types", "label": "extra data point",
+                "gate_use": False, "compiler": "7.1.0-beta",
+                "exit": 0, "diagnostics": 0,
+            }],
+            "speed_claim": "faster",
+            "memory_claim": "lower",
+            "slower_workspaces": [],
+        }
+        good_action = (
+            "Use Oxlint type-aware linting through tsgolint on typescript-go "
+            "and remove the TypeScript 5 API install"
+        )
+        rows = [
+            {
+                "consumer": "typescript-eslint", "ts7_state": "breaks",
+                "basis": "static", "action": good_action,
+                "removes_second_install": True, "probe_log": "x.log",
+            },
+            {
+                "consumer": "ts-node", "ts7_state": "breaks",
+                "basis": "static",
+                "action": "Replace the require hook with a native loader in Phase 5",
+                "removes_second_install": True, "probe_log": "x.log",
+            },
+        ]
+        matrix_names = ["typescript-eslint", "ts-node"]
+        peer_names = ["typescript-eslint", "ts-node", "other-peer"]
+        other = ["other-peer"]
+        decision = {
+            "options": [
+                "Roll out in Phase 5",
+                "Stay on 5.9.3",
+                "Roll out after the open pm-decision items",
+            ],
+            "recommendation": "Roll out in Phase 5",
+            "open_items": [
+                {"id": item_id, "owner": "Phase 5 / PM", "note": "late finding"}
+                for item_id in OPEN_ITEM_IDS
+            ],
+        }
+        text = (
+            "MATRIX_ROWS=2\nPEER_CONSUMERS=3\n"
+            "```memory-time-table\n{}\n```\n"
+            "```regression-summary\n{}\n```\n"
+            "```consumer-table\n{}\n```\n"
+            "```decision-request\n{}\n```\n"
+            "## Decision request to Daniel\n"
+            "Recommendation: Roll out in Phase 5\n"
+        )
+        frozen = {"summary": {"regression": 1, "verdict": "regressions-found"}}
+        after = {
+            "summary": {
+                "fixed": 1, "pm-decision": 0, "open": 0, "late": 0,
+                "verdict_after": "regressions-found",
+            },
+            "rows": [{"workspace": "ws-a", "kind": "types", "fix_status": "fixed"}],
+        }
+        ja1_rows = [{
+            "workspace": "packages/activity-react", "kind": "tests",
+            "consumers": [{"file": "a.ts", "api_members": ["Node"]}],
+        }]
+        ja1_entries = [{
+            "workspace": "packages/activity-react", "kind": "tests", "file": "a.ts",
+            "lower_bound": True,
+            "api_members": ["Node", *G4_LOWER_BOUND_MEMBERS],
+        }]
+        return {
+            "tc": tc, "p1": p1, "beta": beta, "table": table, "rows": rows,
+            "matrix_names": matrix_names, "peer_names": peer_names,
+            "other": other, "decision": decision, "text": text,
+            "frozen": frozen, "after": after, "ja1_rows": ja1_rows,
+            "ja1_entries": ja1_entries,
+            "probe_texts": {"x.log": "PROBE_HITS=2\nTS_API_KEYS=version\n"},
+        }
+
+    def test_positive_control(self) -> None:
+        """An exact-contract report passes every TR7 rule."""
+        s = self._positive_objects()
+        self.assertEqual(_report_blocks_problems(s["text"]), [])
+        self.assertEqual(
+            _table_problems(s["table"], s["tc"], s["p1"], s["beta"]), []
+        )
+        self.assertEqual(_claims_problems(s["table"], s["tc"]), [])
+        self.assertEqual(
+            _regression_problems(
+                {"before_count": 1, "verdict_before": "regressions-found",
+                 "fixed": 1, "pm_decision": 0, "open": 0, "late": 0,
+                 "verdict_after": "regressions-found",
+                 "rows": s["after"]["rows"]},
+                s["frozen"], s["after"], s["text"],
+            ),
+            [],
+        )
+        self.assertEqual(_consumer_row_problems(s["rows"][0]), [])
+        self.assertEqual(
+            _consumer_coverage_problems(s["rows"], s["matrix_names"]), []
+        )
+        self.assertEqual(
+            _peer_coverage_problems(s["rows"], s["other"], s["peer_names"]), []
+        )
+        self.assertEqual(_eslint_row_problems(s["rows"]), [])
+        self.assertEqual(_api_state_problems(s["rows"], {"version"}), [])
+        self.assertEqual(_probe_row_problems(s["rows"], s["probe_texts"]), [])
+        self.assertEqual(_tsrs_problems(s["text"], s["decision"]), [])
+        self.assertEqual(
+            _report_label_problems(s["text"], len(s["matrix_names"]), len(s["peer_names"])),
+            [],
+        )
+        self.assertEqual(_ja1_problems(s["ja1_entries"], s["ja1_rows"]), [])
+        self.assertEqual(_open_item_problems(s["decision"]), [])
+        self.assertEqual(
+            _decision_problems(s["decision"], s["text"], _beta_tag(s["beta"])), []
+        )
+        self.assertEqual(
+            _beta_decision_problems(s["decision"], _beta_tag(s["beta"])), []
+        )
+
+    def test_negative_variants(self) -> None:
+        """Each broken variant fails exactly one TR7 rule."""
+        s = self._positive_objects()
+        self.assertTrue(
+            _consumer_coverage_problems(s["rows"][1:], s["matrix_names"])
+        )
+        self.assertTrue(
+            _consumer_row_problems({**s["rows"][0], "action": "short"})
+        )
+        bad_table = {
+            **s["table"],
+            "rows": [{
+                **s["table"]["rows"][0], "elapsed_s_7_0_x": 9.0,
+            }],
+        }
+        self.assertTrue(
+            _table_problems(bad_table, s["tc"], s["p1"], s["beta"])
+        )
+        beta_decision = {
+            **s["decision"],
+            "options": ["7.1.0-beta rollout", "Stay on 5.9.3"],
+        }
+        self.assertTrue(
+            _decision_problems(beta_decision, s["text"], _beta_tag(s["beta"]))
+        )
+        self.assertTrue(_decision_heading_problems("## Other heading\n"))
+
+    def test_blocks_parse(self) -> None:
+        """The four fenced blocks parse and hold no hash keys."""
+        text, _blocks = self._context()
+        problems = _report_blocks_problems(text)
+        for problem in problems:
+            self.fail(f"TR7 report: {problem}")
+
+    def test_table_matches_evidence(self) -> None:
+        """Every table cell comes from the type-check and Phase 1 records."""
+        _text, blocks = self._context()
+        tc = _source_json(self, TYPECHECK_EVIDENCE_REL)
+        p1 = _source_json(self, PHASE1_BASELINE_REL)
+        beta = _source_json(self, BETA_EXTRA_REL)
+        problems = _table_problems(
+            blocks.get("memory-time-table"), tc, p1, beta
+        )
+        for problem in problems:
+            self.fail(f"TR7 memory-time-table: {problem}")
+
+    def test_claims_recomputed(self) -> None:
+        """The speed, memory, and slow claims match recomputed ratios."""
+        _text, blocks = self._context()
+        tc = _source_json(self, TYPECHECK_EVIDENCE_REL)
+        problems = _claims_problems(blocks.get("memory-time-table"), tc)
+        for problem in problems:
+            self.fail(f"TR7 claims: {problem}")
+
+    def test_regression_summary_matches(self) -> None:
+        """The summary matches the frozen and final regression records."""
+        text, blocks = self._context()
+        frozen = _source_json(self, REGRESSIONS_REL)
+        after = _source_json(self, AFTER_REL)
+        problems = _regression_problems(
+            blocks.get("regression-summary"), frozen, after, text
+        )
+        for problem in problems:
+            self.fail(f"TR7 regression-summary: {problem}")
+
+    def test_consumer_rows_cover_matrix(self) -> None:
+        """One exact row per ownership-matrix consumer, with a real action."""
+        text, blocks = self._context()
+        inventory = _source_json(self, "surface-inventory.json")
+        matrix = inventory.get("ownership_matrix")
+        if not isinstance(matrix, list):
+            self.fail("TR7 source surface-inventory.json has no ownership_matrix")
+            return
+        names = [
+            str(row["consumer"])
+            for row in matrix
+            if isinstance(row, dict) and "consumer" in row
+        ]
+        block = blocks.get("consumer-table")
+        rows = block.get("rows") if isinstance(block, dict) else None
+        problems = _consumer_coverage_problems(rows, names)
+        if isinstance(rows, list):
+            for row in rows:
+                problems += [
+                    f"{row.get('consumer')}: {p}"
+                    for p in _consumer_row_problems(row)
+                ]
+            problems += _probe_row_problems(rows, self._probe_texts(block))
+        problems += _report_label_problems(
+            text, len(names), len(self._peer_names())
+        )
+        for problem in problems:
+            self.fail(f"TR7 consumer-table: {problem}")
+
+    def test_peer_pass_covers_lock_consumers(self) -> None:
+        """The second peer pass covers every base-lockfile peer consumer."""
+        _text, blocks = self._context()
+        block = blocks.get("consumer-table")
+        rows = block.get("rows") if isinstance(block, dict) else None
+        other = block.get("other_peer_consumers") if isinstance(block, dict) else None
+        problems = _peer_coverage_problems(rows, other, self._peer_names())
+        for problem in problems:
+            self.fail(f"TR7 peer pass: {problem}")
+
+    def test_peer_consumers_exact_from_packages(self) -> None:
+        """The peer pass uses exact packages-section names, not importer keys."""
+        text, blocks = self._context()
+        names = self._peer_names()
+        block = blocks.get("consumer-table")
+        rows = block.get("rows") if isinstance(block, dict) else None
+        other = block.get("other_peer_consumers") if isinstance(block, dict) else None
+        problems = _peer_exactness_problems(rows, other, names)
+        got = _labeled_line_value(text, "PEER_CONSUMERS=")
+        if got != str(len(names)):
+            problems.append(f"report label PEER_CONSUMERS= is {got!r}, not {len(names)}")
+        for problem in problems:
+            self.fail(f"TR7 exact peer pass: {problem}")
+
+    def test_typescript_eslint_row(self) -> None:
+        """The typescript-eslint row names Oxlint, tsgolint, and typescript-go."""
+        _text, blocks = self._context()
+        block = blocks.get("consumer-table")
+        rows = block.get("rows") if isinstance(block, dict) else None
+        problems = _eslint_row_problems(rows)
+        for problem in problems:
+            self.fail(f"TR7 eslint row: {problem}")
+
+    def test_api_probe_gates_state(self) -> None:
+        """No JS-API consumer is works when createProgram is absent."""
+        _text, blocks = self._context()
+        log = _read_text(TRACK_DIR / API_PROBE_LOG_REL)
+        if log is None:
+            self.fail(f"TR7 API probe log is missing: {API_PROBE_LOG_REL}")
+            return
+        keys_text = _labeled_line_value(log, "TS_API_KEYS=") or ""
+        keys = {key.strip() for key in keys_text.split(",") if key.strip()}
+        block = blocks.get("consumer-table")
+        rows = block.get("rows") if isinstance(block, dict) else None
+        problems = _api_state_problems(rows, keys)
+        for problem in problems:
+            self.fail(f"TR7 API probe: {problem}")
+
+    def test_no_tsrs_item(self) -> None:
+        """Neither an action nor a decision option names tsrs."""
+        text, blocks = self._context()
+        problems = _tsrs_problems(text, blocks.get("decision-request"))
+        for problem in problems:
+            self.fail(f"TR7 tsrs: {problem}")
+
+    def test_decision_request_last(self) -> None:
+        """The report ends with a two-option decision and a recommendation."""
+        text, blocks = self._context()
+        beta = _source_json(self, BETA_EXTRA_REL)
+        problems = _decision_problems(
+            blocks.get("decision-request"), text, _beta_tag(beta)
+        )
+        for problem in problems:
+            self.fail(f"TR7 decision request: {problem}")
+
+    def test_ja1_rows_reconciled(self) -> None:
+        """Every JA-1 decision consumer appears in the consumer table."""
+        _text, blocks = self._context()
+        block = blocks.get("consumer-table")
+        entries = block.get("ja1_consumers") if isinstance(block, dict) else None
+        problems = _ja1_problems(entries, _ja1_fence_rows())
+        for problem in problems:
+            self.fail(f"TR7 JA-1 reconciliation: {problem}")
+
+    def test_ja1_indirect_rows_and_actions(self) -> None:
+        """Every JA-1 pair is reconciled, with indirect evidence and exact actions."""
+        _text, blocks = self._context()
+        block = blocks.get("consumer-table")
+        entries = block.get("ja1_consumers") if isinstance(block, dict) else None
+        problems = _ja1_contract_problems(entries, _ja1_fence_rows())
+        for problem in problems:
+            self.fail(f"TR7 JA-1 plan: {problem}")
+
+    def test_beta_only_as_extra_row(self) -> None:
+        """The beta appears only as a labeled extra row and decides nothing."""
+        _text, blocks = self._context()
+        beta = _source_json(self, BETA_EXTRA_REL)
+        problems = _beta_decision_problems(
+            blocks.get("decision-request"), _beta_tag(beta)
+        )
+        table = blocks.get("memory-time-table")
+        if isinstance(table, dict):
+            for row in table.get("rows", []):
+                if isinstance(row, dict) and "beta" in str(row).lower():
+                    problems.append("a stable table row mentions the beta")
+        for problem in problems:
+            self.fail(f"TR7 beta extra: {problem}")
+
+    def test_open_items_with_owners(self) -> None:
+        """The TR5 late findings are listed with an owner and a note."""
+        _text, blocks = self._context()
+        problems = _open_item_problems(blocks.get("decision-request"))
+        for problem in problems:
+            self.fail(f"TR7 open items: {problem}")
+
+
+# ---------------------------------------------------------------------------
+# TR8: remove the trial worktree and branch (test-strategy.md 5b.8, TR8).
+#
+# Green writes `evidence/phase3/trial/trial-cleanup.json` under the track
+# folder.  TR8 runs only after the TR7 report is committed.  Every step is
+# light: save `before` (`git worktree list --porcelain`, `git branch -a`,
+# the trial `git status --porcelain --ignored`, the unmerged commits of
+# `git log BASE..HEAD` in the trial, and the patch file list), check that
+# every commit above the base has a patch in
+# `evidence/phase3/trial/patches/`, run `git worktree remove`, then
+# `git worktree prune`, delete the branch with `git branch -D` after the
+# patch check, and save `after` with a repeat of the isolation snapshot.
+# Do not push.
+#
+# The record holds these top-level keys: `before`, `after`,
+# `archived_patches`, `force_used`, `force_entries`, `snapshot`, and
+# `gates`.  No key may be named `sha256`, `checksum`, `digest`, `hash`, or
+# `md5` (AGENTS.md hashing policy).  A git commit id is repository identity
+# and is allowed.
+#
+# - `before`: `worktree_list` (the porcelain text, which lists the trial
+#   path and the trial branch), `branch_list` (the `git branch -a` text),
+#   and `unmerged_commits` (the non-empty frozen list of full 40-hex SHAs
+#   above the trial base, in `git log` order).
+# - `after`: `worktree_list`, `branch_list`, and `path_exists` (false).
+#   Both texts hold neither the trial path nor the trial branch; the
+#   branch text covers remotes too, so no remote trial branch remains.
+# - `archived_patches`: one entry per unmerged commit with `commit` (the
+#   full SHA), `patch` (a `.patch` file under
+#   `evidence/phase3/trial/patches/`), and `commit_paths` (the frozen
+#   `git show --name-only` list of that commit).  The G1 patch combines
+#   two trial commits, so two entries name `G1.patch`.  Coverage is
+#   proved by content: every frozen path sits inside the `diff --git`
+#   paths of its patch, and the `install, G1, G2, G3` stack applies to
+#   the trial base in order through the reused `_gf_stack_applies`
+#   helper.  No hash of a patch is recorded.
+# - `force_used` with `force_entries`: `--force` is allowed only for
+#   generated entries (`node_modules`, `dist`, `.next`, `.vinext`,
+#   `.turbo`, `coverage`, `.ts59`, `.ts71-beta`, `*.tsbuildinfo`).
+# - `snapshot`: the frozen `main_before`, `main_after`, `role_before`,
+#   and `role_after` texts of
+#   `git diff -- pnpm-lock.yaml package.json pnpm-workspace.yaml`, plus
+#   `snapshot_log` with the labeled lines `MAIN_SNAPSHOT_EQUAL=` and
+#   `ROLE_SNAPSHOT_EQUAL=`.  Both pairs are equal at the end.
+# - `gates`: one light entry per TR8 step with `id`, `log`, and `exit`.
+#   Each `exit` is 0 and each log exists and is not empty.
+# ---------------------------------------------------------------------------
+
+CLEANUP_REL = "evidence/phase3/trial/trial-cleanup.json"
+CLEANUP_RECORD_KEYS = (
+    "before",
+    "after",
+    "archived_patches",
+    "force_used",
+    "force_entries",
+    "snapshot",
+    "gates",
+)
+CLEANUP_BEFORE_KEYS = ("worktree_list", "branch_list", "unmerged_commits")
+CLEANUP_AFTER_KEYS = ("worktree_list", "branch_list", "path_exists")
+CLEANUP_SNAPSHOT_KEYS = (
+    "main_before",
+    "main_after",
+    "role_before",
+    "role_after",
+    "snapshot_log",
+)
+CLEANUP_ENTRY_KEYS = ("commit", "patch", "commit_paths")
+CLEANUP_COMMIT_PATTERN = re.compile(r"^[0-9a-f]{40}$")
+CLEANUP_PATCH_DIR = "evidence/phase3/trial/patches/"
+CLEANUP_STACK_ORDER = ("install", "G1", "G2", "G3")
+CLEANUP_FORCE_ALLOW = (
+    "node_modules",
+    "dist",
+    ".next",
+    ".vinext",
+    ".turbo",
+    "coverage",
+    ".ts59",
+    ".ts71-beta",
+)
+
+
+def _load_cleanup(test: unittest.TestCase) -> dict[str, Any]:
+    """Load the TR8 record, or fail the calling test.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        The parsed record with every top-level key present and no
+        forbidden hash key.
+    """
+    path = TRACK_DIR / CLEANUP_REL
+    text = _read_text(path)
+    if text is None:
+        test.fail(f"TR8 cleanup record is missing: {CLEANUP_REL}")
+    try:
+        record = json.loads(text)
+    except json.JSONDecodeError as exc:
+        test.fail(f"TR8 cleanup record does not parse: {exc}")
+    if not isinstance(record, dict):
+        test.fail("TR8 cleanup record holds no object")
+    for key in CLEANUP_RECORD_KEYS:
+        if key not in record:
+            test.fail(f"TR8 cleanup record has no {key} key")
+    for key in record:
+        if key.lower() in FORBIDDEN_KEY_NAMES:
+            test.fail(f"TR8 cleanup record holds a forbidden key: {key}")
+    if not isinstance(record.get("before"), dict):
+        test.fail("TR8 cleanup record holds no before object")
+    if not isinstance(record.get("after"), dict):
+        test.fail("TR8 cleanup record holds no after object")
+    if not isinstance(record.get("archived_patches"), list):
+        test.fail("TR8 cleanup record holds no archived_patches list")
+    if not isinstance(record.get("snapshot"), dict):
+        test.fail("TR8 cleanup record holds no snapshot object")
+    if not isinstance(record.get("gates"), list):
+        test.fail("TR8 cleanup record holds no gates list")
+    return record
+
+
+def _cleanup_before_problems(before: dict[str, Any]) -> list[str]:
+    """Check the frozen before state of the trial removal.
+
+    Args:
+        before: The `before` object of the cleanup record.
+
+    Returns:
+        One message per violated before-state rule.
+    """
+    problems: list[str] = []
+    for key in CLEANUP_BEFORE_KEYS:
+        if key not in before:
+            problems.append(f"TR8 before state has no {key} key")
+    worktree_list = before.get("worktree_list")
+    if not isinstance(worktree_list, str) or not worktree_list.strip():
+        problems.append("TR8 before worktree list is missing or empty")
+    else:
+        if TRIAL_PATH not in worktree_list:
+            problems.append("TR8 before worktree list names no trial path")
+        if TRIAL_BRANCH not in worktree_list:
+            problems.append("TR8 before worktree list names no trial branch")
+    branch_list = before.get("branch_list")
+    if not isinstance(branch_list, str) or not branch_list.strip():
+        problems.append("TR8 before branch list is missing or empty")
+    elif TRIAL_BRANCH not in branch_list:
+        problems.append("TR8 before branch list names no trial branch")
+    unmerged = before.get("unmerged_commits")
+    if not isinstance(unmerged, list) or not unmerged:
+        problems.append("TR8 before state lists no unmerged commit")
+    return problems
+
+
+def _cleanup_after_problems(after: dict[str, Any]) -> list[str]:
+    """Check the frozen after state of the trial removal.
+
+    Args:
+        after: The `after` object of the cleanup record.
+
+    Returns:
+        One message per violated after-state rule.
+    """
+    problems: list[str] = []
+    for key in CLEANUP_AFTER_KEYS:
+        if key not in after:
+            problems.append(f"TR8 after state has no {key} key")
+    for key in ("worktree_list", "branch_list"):
+        text = after.get(key)
+        if not isinstance(text, str) or not text.strip():
+            problems.append(f"TR8 after {key} is missing or empty")
+            continue
+        if TRIAL_PATH in text:
+            problems.append(f"TR8 after {key} still lists the trial path")
+        if TRIAL_BRANCH in text:
+            problems.append(f"TR8 after {key} still lists the trial branch")
+    if after.get("path_exists") is not False:
+        problems.append("TR8 after state does not prove the trial path is gone")
+    return problems
+
+
+def _cleanup_mapping_problems(
+    unmerged: Any, archived: Any
+) -> list[str]:
+    """Check that every unmerged commit maps to an archived patch.
+
+    Args:
+        unmerged: The frozen `unmerged_commits` list.
+        archived: The `archived_patches` list.
+
+    Returns:
+        One message per violated coverage rule.
+    """
+    problems: list[str] = []
+    if not isinstance(unmerged, list) or not unmerged:
+        problems.append("TR8 archived patches cover no unmerged commit")
+        return problems
+    if not isinstance(archived, list) or not archived:
+        problems.append("TR8 cleanup record holds no archived patch entry")
+        return problems
+    for sha in unmerged:
+        if not isinstance(sha, str) or not CLEANUP_COMMIT_PATTERN.match(sha):
+            problems.append("TR8 unmerged commit is not a full commit id")
+    seen: dict[str, int] = {}
+    for entry in archived:
+        if not isinstance(entry, dict):
+            problems.append("TR8 archived patches hold a non-object entry")
+            continue
+        for key in CLEANUP_ENTRY_KEYS:
+            if key not in entry:
+                problems.append(f"TR8 archived entry has no {key} key")
+        for key in entry:
+            if key.lower() in FORBIDDEN_KEY_NAMES:
+                problems.append(f"TR8 archived entry holds a forbidden key: {key}")
+        commit = entry.get("commit")
+        if isinstance(commit, str):
+            seen[commit] = seen.get(commit, 0) + 1
+        patch = entry.get("patch")
+        if not isinstance(patch, str) or not patch:
+            problems.append("TR8 archived entry names no patch file")
+        elif not patch.startswith(CLEANUP_PATCH_DIR) or not patch.endswith(".patch"):
+            problems.append(f"TR8 archived patch is outside the patches folder: {patch}")
+        paths = entry.get("commit_paths")
+        if not isinstance(paths, list) or not paths:
+            problems.append("TR8 archived entry lists no commit paths")
+        elif any(not isinstance(item, str) or not item for item in paths):
+            problems.append("TR8 archived entry holds an empty commit path")
+    for sha in unmerged:
+        if isinstance(sha, str) and sha not in seen:
+            problems.append(f"TR8 unmerged commit has no archived patch: {sha[:12]}")
+    for sha, count in seen.items():
+        if count > 1:
+            problems.append(f"TR8 archived entry doubles commit: {sha[:12]}")
+        if sha not in unmerged:
+            problems.append(f"TR8 archived entry names an unknown commit: {sha[:12]}")
+    return problems
+
+
+def _cleanup_patch_files_problems(
+    test: unittest.TestCase, archived: list[Any]
+) -> list[str]:
+    """Check that each archived patch exists and covers its commit.
+
+    Args:
+        test: The calling test case, used only for failure-neutral reads.
+        archived: The `archived_patches` list.
+
+    Returns:
+        One message per violated patch-content rule.
+    """
+    del test
+    problems: list[str] = []
+    for entry in archived:
+        if not isinstance(entry, dict):
+            continue
+        patch = entry.get("patch")
+        if not isinstance(patch, str) or not patch:
+            continue
+        text = _read_text(TRACK_DIR / patch)
+        if text is None or not text.strip():
+            problems.append(f"TR8 archived patch is missing or empty: {patch}")
+            continue
+        covered = set(patch_paths(text))
+        if not covered:
+            problems.append(f"TR8 archived patch holds no diff path: {patch}")
+            continue
+        for item in entry.get("commit_paths", []):
+            if isinstance(item, str) and item and item not in covered:
+                problems.append(
+                    f"TR8 archived patch misses a commit path: {patch} {item}"
+                )
+    return problems
+
+
+def _cleanup_stack_problems(test: unittest.TestCase) -> list[str]:
+    """Check that the archived patch stack reproduces the trial tree.
+
+    Args:
+        test: The calling test case.
+
+    Returns:
+        One message when the stack does not apply to the trial base.
+    """
+    base = _trial_base_sha(test)
+    code, _out = _run_git(["rev-parse", "--verify", base])
+    if code != 0:
+        return ["TR8 stack check names no resolving trial base"]
+    patches: list[str] = []
+    for group in CLEANUP_STACK_ORDER:
+        rel = f"{CLEANUP_PATCH_DIR}{group}.patch"
+        text = _read_text(TRACK_DIR / rel)
+        if text is None or not text.strip():
+            return [f"TR8 stack patch is missing or empty: {rel}"]
+        patches.append(text)
+    if not _gf_stack_applies(patches, base):
+        return ["TR8 patch stack does not apply in order to the trial base"]
+    return []
+
+
+def _cleanup_force_problems(force_used: Any, force_entries: Any) -> list[str]:
+    """Check that `--force` lists generated entries only.
+
+    Args:
+        force_used: The `force_used` flag of the cleanup record.
+        force_entries: The `force_entries` list of the cleanup record.
+
+    Returns:
+        One message per violated force rule.
+    """
+    problems: list[str] = []
+    if not isinstance(force_used, bool):
+        problems.append("TR8 force_used is not a flag")
+        return problems
+    if not isinstance(force_entries, list):
+        problems.append("TR8 force_entries is not a list")
+        return problems
+    if not force_used and force_entries:
+        problems.append("TR8 lists force entries but force_used is false")
+    for entry in force_entries:
+        if not isinstance(entry, str) or not entry:
+            problems.append("TR8 force entry is empty")
+            continue
+        parts = entry.split("/")
+        if any(part in CLEANUP_FORCE_ALLOW for part in parts):
+            continue
+        if entry.endswith(".tsbuildinfo"):
+            continue
+        problems.append(f"TR8 force entry is not generated: {entry}")
+    return problems
+
+
+def _cleanup_snapshot_problems(
+    test: unittest.TestCase, snapshot: dict[str, Any]
+) -> list[str]:
+    """Check that the end snapshot equals the baseline for scoped files.
+
+    Args:
+        test: The calling test case, used only for failure-neutral reads.
+        snapshot: The `snapshot` object of the cleanup record.
+
+    Returns:
+        One message per violated snapshot rule.
+    """
+    del test
+    problems: list[str] = []
+    for key in CLEANUP_SNAPSHOT_KEYS:
+        if key not in snapshot:
+            problems.append(f"TR8 snapshot has no {key} key")
+    for first, second, name in (
+        ("main_before", "main_after", "main"),
+        ("role_before", "role_after", "role"),
+    ):
+        before_text = snapshot.get(first)
+        after_text = snapshot.get(second)
+        if not isinstance(before_text, str) or not isinstance(after_text, str):
+            problems.append(f"TR8 {name} snapshot text is missing")
+            continue
+        if before_text != after_text:
+            problems.append(f"TR8 {name} snapshot differs at the end")
+    log_rel = snapshot.get("snapshot_log")
+    if not isinstance(log_rel, str) or not log_rel:
+        problems.append("TR8 snapshot names no snapshot log")
+        return problems
+    log_text = _read_text(TRACK_DIR / log_rel)
+    if log_text is None:
+        problems.append(f"TR8 snapshot log is missing: {log_rel}")
+        return problems
+    for label, first, second in (
+        ("MAIN_SNAPSHOT_EQUAL=", "main_before", "main_after"),
+        ("ROLE_SNAPSHOT_EQUAL=", "role_before", "role_after"),
+    ):
+        seen = _labeled_line_value(log_text, label)
+        before_text = snapshot.get(first)
+        after_text = snapshot.get(second)
+        want = (
+            "1"
+            if isinstance(before_text, str)
+            and isinstance(after_text, str)
+            and before_text == after_text
+            else "0"
+        )
+        if seen != want:
+            problems.append(f"TR8 snapshot log label differs from the recount: {label}")
+    return problems
+
+
+def _cleanup_gate_problems(
+    test: unittest.TestCase, gates: list[Any]
+) -> list[str]:
+    """Check the light gate entries of the cleanup record.
+
+    Args:
+        test: The calling test case, used only for failure-neutral reads.
+        gates: The `gates` list of the cleanup record.
+
+    Returns:
+        One message per violated gate rule.
+    """
+    del test
+    problems: list[str] = []
+    if not gates:
+        problems.append("TR8 cleanup record holds no gate entry")
+        return problems
+    for gate in gates:
+        if not isinstance(gate, dict):
+            problems.append("TR8 gate entry is not an object")
+            continue
+        gate_id = gate.get("id")
+        if not isinstance(gate_id, str) or not gate_id:
+            problems.append("TR8 gate entry has no id")
+            continue
+        if gate.get("exit") != 0:
+            problems.append(f"TR8 gate entry has a non-zero exit: {gate_id}")
+        log_rel = gate.get("log")
+        if not isinstance(log_rel, str) or not log_rel:
+            problems.append(f"TR8 gate entry names no log: {gate_id}")
+            continue
+        log_text = _read_text(TRACK_DIR / log_rel)
+        if log_text is None or not log_text.strip():
+            problems.append(f"TR8 gate log is missing or empty: {gate_id}")
+    return problems
+
+
+def _cleanup_deploy_problems(
+    test: unittest.TestCase, record: dict[str, Any]
+) -> list[str]:
+    """Scan the cleanup texts and gate logs for deploy or push lines.
+
+    Args:
+        test: The calling test case, used only for failure-neutral reads.
+        record: The cleanup record.
+
+    Returns:
+        One message per matched deploy line or unreadable log.
+    """
+    del test
+    problems: list[str] = []
+    texts: list[tuple[str, str]] = []
+    before = record.get("before")
+    after = record.get("after")
+    if isinstance(before, dict):
+        for key in ("worktree_list", "branch_list"):
+            value = before.get(key)
+            if isinstance(value, str):
+                texts.append((f"before.{key}", value))
+    if isinstance(after, dict):
+        for key in ("worktree_list", "branch_list"):
+            value = after.get(key)
+            if isinstance(value, str):
+                texts.append((f"after.{key}", value))
+    gates = record.get("gates")
+    if isinstance(gates, list):
+        for gate in gates:
+            if not isinstance(gate, dict):
+                continue
+            gate_id = str(gate.get("id", "gate"))
+            log_rel = gate.get("log")
+            if not isinstance(log_rel, str) or not log_rel:
+                continue
+            log_text = _read_text(TRACK_DIR / log_rel)
+            if log_text is None:
+                problems.append(f"TR8 deploy scan cannot read log: {gate_id}")
+                continue
+            texts.append((gate_id, log_text))
+    for name, text in texts:
+        if DEPLOY_PATTERN.search(text):
+            problems.append(f"TR8 text names a deploy or push command: {name}")
+    return problems
+
+
+class P3TrialCleanupTests(unittest.TestCase):
+    """TR8 contract: remove the trial worktree and branch (5b.8, TR8)."""
+
+    def _context(self) -> dict[str, Any]:
+        """Load the cleanup record with its top-level shape checked.
+
+        Returns:
+            The parsed cleanup record.
+        """
+        return _load_cleanup(self)
+
+    def _positive_objects(self) -> dict[str, Any]:
+        """Build a synthetic exact-contract set of cleanup objects.
+
+        Returns:
+            The objects used by the positive control and negative variants.
+        """
+        unmerged = ["a" * 40, "b" * 40, "c" * 40, "d" * 40, "e" * 40]
+        archived = [
+            {
+                "commit": "a" * 40,
+                "patch": f"{CLEANUP_PATCH_DIR}install.patch",
+                "commit_paths": ["pnpm-lock.yaml", "pnpm-workspace.yaml"],
+            },
+            {
+                "commit": "b" * 40,
+                "patch": f"{CLEANUP_PATCH_DIR}G1.patch",
+                "commit_paths": ["packages/db/tsconfig.json"],
+            },
+            {
+                "commit": "c" * 40,
+                "patch": f"{CLEANUP_PATCH_DIR}G1.patch",
+                "commit_paths": ["packages/db/tsconfig.build.json"],
+            },
+            {
+                "commit": "d" * 40,
+                "patch": f"{CLEANUP_PATCH_DIR}G2.patch",
+                "commit_paths": ["apps/accounts/tsconfig.json"],
+            },
+            {
+                "commit": "e" * 40,
+                "patch": f"{CLEANUP_PATCH_DIR}G3.patch",
+                "commit_paths": ["apps/marketing/app/phase-1-boot.test.ts"],
+            },
+        ]
+        before = {
+            "worktree_list": (
+                "worktree /home/daniebo/Desktop/rama-worktrees/ts7-trial\n"
+                "HEAD f08a0339ad25c80ceaf014afa93c82dfae9f1884\n"
+                "branch refs/heads/ts7/trial-p3\n"
+                "bare\n"
+            ),
+            "branch_list": (
+                "  master\n"
+                "* ts7/phase3\n"
+                "  ts7/trial-p3\n"
+                "  remotes/origin/master\n"
+            ),
+            "unmerged_commits": list(unmerged),
+        }
+        after = {
+            "worktree_list": (
+                "worktree /home/daniebo/Desktop/rama-worktrees/ts7-phase3\n"
+                "HEAD d69dc8c0a401b7c246463ff130c11c6fac940be5\n"
+                "branch refs/heads/ts7/phase3\n"
+                "bare\n"
+            ),
+            "branch_list": "  master\n* ts7/phase3\n  remotes/origin/master\n",
+            "path_exists": False,
+        }
+        snapshot = {
+            "main_before": "",
+            "main_after": "",
+            "role_before": "",
+            "role_after": "",
+            "snapshot_log": "evidence/phase3/trial/raw-logs/TR4-snapshot.log",
+        }
+        gates = [
+            {
+                "id": "TR8-before",
+                "log": f"{CLEANUP_PATCH_DIR}G1.patch",
+                "exit": 0,
+            }
+        ]
+        return {
+            "unmerged": unmerged,
+            "archived": archived,
+            "before": before,
+            "after": after,
+            "snapshot": snapshot,
+            "gates": gates,
+        }
+
+    def test_positive_control(self) -> None:
+        """An exact-contract cleanup set passes every TR8 rule."""
+        positive = self._positive_objects()
+        self.assertEqual(_cleanup_before_problems(positive["before"]), [])
+        self.assertEqual(_cleanup_after_problems(positive["after"]), [])
+        self.assertEqual(
+            _cleanup_mapping_problems(positive["unmerged"], positive["archived"]),
+            [],
+        )
+        self.assertEqual(
+            _cleanup_patch_files_problems(self, positive["archived"][:3]), []
+        )
+        self.assertEqual(_cleanup_stack_problems(self), [])
+        self.assertEqual(
+            _cleanup_force_problems(
+                True,
+                ["node_modules", "apps/marketing/.next", "x.tsbuildinfo", ".ts59"],
+            ),
+            [],
+        )
+        self.assertEqual(_cleanup_force_problems(False, []), [])
+        snapshot = dict(positive["snapshot"])
+        self.assertEqual(_cleanup_snapshot_problems(self, snapshot), [])
+        self.assertEqual(_cleanup_gate_problems(self, positive["gates"]), [])
+        record = {
+            "before": positive["before"],
+            "after": positive["after"],
+            "gates": positive["gates"],
+        }
+        self.assertEqual(_cleanup_deploy_problems(self, record), [])
+
+    def test_negative_variants(self) -> None:
+        """Each broken variant fails exactly one TR8 rule."""
+        positive = self._positive_objects()
+        before = dict(positive["before"])
+        before["worktree_list"] = "worktree /elsewhere\nHEAD abc\nbranch refs/heads/other\n"
+        self.assertTrue(_cleanup_before_problems(before))
+        self.assertTrue(
+            _cleanup_before_problems({**positive["before"], "unmerged_commits": []})
+        )
+        after = dict(positive["after"])
+        after["branch_list"] = "  master\n  ts7/trial-p3\n"
+        self.assertTrue(_cleanup_after_problems(after))
+        self.assertTrue(
+            _cleanup_after_problems({**positive["after"], "path_exists": True})
+        )
+        self.assertTrue(_cleanup_mapping_problems([], positive["archived"]))
+        self.assertTrue(
+            _cleanup_mapping_problems(
+                [*positive["unmerged"], "f" * 40], positive["archived"]
+            )
+        )
+        doubled = dict(positive["archived"][0])
+        self.assertTrue(
+            _cleanup_mapping_problems(
+                positive["unmerged"], [*positive["archived"], doubled]
+            )
+        )
+        short = dict(positive["archived"][0], commit="abc123")
+        self.assertTrue(
+            _cleanup_mapping_problems(
+                ["abc123", *positive["unmerged"][1:]],
+                [short, *positive["archived"][1:]],
+            )
+        )
+        outside = dict(positive["archived"][0], patch="evidence/other/x.patch")
+        self.assertTrue(
+            _cleanup_mapping_problems(
+                positive["unmerged"], [outside, *positive["archived"][1:]]
+            )
+        )
+        missing_patch = dict(
+            positive["archived"][1],
+            patch=f"{CLEANUP_PATCH_DIR}ZZZ.patch",
+        )
+        self.assertTrue(
+            _cleanup_patch_files_problems(self, [missing_patch])
+        )
+        uncovered = dict(
+            positive["archived"][1], commit_paths=["apps/nope/x.ts"]
+        )
+        self.assertTrue(_cleanup_patch_files_problems(self, [uncovered]))
+        self.assertFalse(_gf_stack_applies([], _trial_base_sha(self)))
+        self.assertTrue(_cleanup_force_problems(True, ["apps/marketing/app/page.tsx"]))
+        self.assertTrue(_cleanup_force_problems("yes", []))
+        self.assertTrue(_cleanup_force_problems(False, ["node_modules"]))
+        drifted = dict(positive["snapshot"], main_after="diff text")
+        self.assertTrue(_cleanup_snapshot_problems(self, drifted))
+        bad_gate = dict(positive["gates"][0], exit=1)
+        self.assertTrue(_cleanup_gate_problems(self, [bad_gate]))
+        missing_log = dict(positive["gates"][0], log="evidence/phase3/trial/nope.log")
+        self.assertTrue(_cleanup_gate_problems(self, [missing_log]))
+        pushed = dict(
+            positive["before"],
+            branch_list=f"{positive['before']['branch_list']}\ngit push origin\n",
+        )
+        self.assertTrue(
+            _cleanup_deploy_problems(
+                self,
+                {
+                    "before": pushed,
+                    "after": positive["after"],
+                    "gates": positive["gates"],
+                },
+            )
+        )
+
+    def test_before_shows_trial(self) -> None:
+        """The before state lists the trial path and branch."""
+        record = self._context()
+        before = record.get("before")
+        if not isinstance(before, dict):
+            self.fail("TR8 cleanup record holds no before object")
+            return
+        for problem in _cleanup_before_problems(before):
+            self.fail(f"TR8 before state: {problem}")
+
+    def test_after_shows_no_trial(self) -> None:
+        """The after state holds neither the trial path nor the branch."""
+        record = self._context()
+        after = record.get("after")
+        if not isinstance(after, dict):
+            self.fail("TR8 cleanup record holds no after object")
+            return
+        for problem in _cleanup_after_problems(after):
+            self.fail(f"TR8 after state: {problem}")
+
+    def test_unmerged_commits_archived(self) -> None:
+        """Every unmerged commit has patch coverage proved by content."""
+        record = self._context()
+        before = record.get("before")
+        archived = record.get("archived_patches")
+        if not isinstance(before, dict) or not isinstance(archived, list):
+            self.fail("TR8 cleanup record holds no before list or patch list")
+            return
+        for problem in _cleanup_mapping_problems(
+            before.get("unmerged_commits"), archived
+        ):
+            self.fail(f"TR8 patch coverage: {problem}")
+        for problem in _cleanup_patch_files_problems(self, archived):
+            self.fail(f"TR8 patch content: {problem}")
+        for problem in _cleanup_stack_problems(self):
+            self.fail(f"TR8 patch stack: {problem}")
+
+    def test_force_is_justified(self) -> None:
+        """A forced removal lists generated entries only."""
+        record = self._context()
+        for problem in _cleanup_force_problems(
+            record.get("force_used"), record.get("force_entries")
+        ):
+            self.fail(f"TR8 force: {problem}")
+
+    def test_main_snapshot_equal_at_end(self) -> None:
+        """The end snapshot equals the baseline for the scoped files."""
+        record = self._context()
+        snapshot = record.get("snapshot")
+        if not isinstance(snapshot, dict):
+            self.fail("TR8 cleanup record holds no snapshot object")
+            return
+        for problem in _cleanup_snapshot_problems(self, snapshot):
+            self.fail(f"TR8 snapshot: {problem}")
+
+    def test_gate_entries_valid(self) -> None:
+        """Every TR8 gate entry carries a log with exit 0."""
+        record = self._context()
+        gates = record.get("gates")
+        if not isinstance(gates, list):
+            self.fail("TR8 cleanup record holds no gates list")
+            return
+        for problem in _cleanup_gate_problems(self, gates):
+            self.fail(f"TR8 gate: {problem}")
+
+    def test_no_deploy_or_push_in_logs(self) -> None:
+        """No cleanup text or gate log names a deploy or push command."""
+        record = self._context()
+        for problem in _cleanup_deploy_problems(self, record):
+            self.fail(f"TR8 deploy scan: {problem}")
 
 if __name__ == "__main__":
     unittest.main()

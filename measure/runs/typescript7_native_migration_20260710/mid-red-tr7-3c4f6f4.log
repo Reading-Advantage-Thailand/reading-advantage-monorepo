@@ -1,0 +1,91 @@
+Mid Red TR7 bounded correction log — typescript7_native_migration_20260710
+role: measure-mid-red (hy4-flash-free); session opencode-go/hy4-flash-free#high; managed TR7 only
+phase: Phase 3: TypeScript 7 trial (PM step 1); task TR7 (one-compiler plan and report to the PM)
+reason: PM-approved bounded correction of Review A findings F1 and F2, picker run 6538 (one round only)
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e -> resolves (phase scope only, never recomputed)
+role_base_sha: 3c4f6f4db -> 3c4f6f4db72e156023bf4550076dcd277fd30450 -> resolves (pre-role HEAD)
+HEAD at start: 3c4f6f4db72e156023bf4550076dcd277fd30450 (equals role base)
+Review A source: review-a-tr7-682c266.json/.log; audit HEAD 682c266bd7beb682ddc47627969d5d6c0265fdec
+
+--- Repo state and dirty-path classification ---
+Tracked tree: clean at start. git status --short returned no paths.
+Relevant: measure/tests/test_typescript7_native_migration_phase3_trial.py (owned test file),
+  measure/tracks/typescript7_native_migration_20260710/plan.md (owned plan evidence),
+  measure/runs/typescript7_native_migration_20260710/mid-red-tr7-3c4f6f4.log (this log).
+Generated/ignorable: __pycache__, node_modules, .next, dist, and ignored review logs. Left alone.
+Unrelated user work: none seen; none changed. The separate ts7-trial worktree was not touched.
+
+--- F1 proof: exact peer names from packages only ---
+Before: lock_peer_consumers matched every indent-2 key in importers, packages, and snapshots.
+It returned 88 names and no scoped names. The stale report holds PEER_CONSUMERS=88 and
+85 other_peer_consumers entries with quoted and snapshot keys such as "'@trpc/client".
+After: the helper tracks top-level sections and reads peerDependencies only under packages.
+lock_package_name strips the version and peer suffix but keeps the scope.
+Independent PyYAML check of git show <phase-base>:pnpm-lock.yaml packages.*.peerDependencies.typescript
+gives 20 package keys and 19 distinct names. The fixed helper returns the same 19 names.
+The test derives the count from the lockfile. No count is pinned in the test.
+
+--- F2 proof: all JA-1 pairs, indirect evidence, and exact actions ---
+JA-1 fence holds 20 workspace-kind pairs. The stale report covers 17 pairs. The three
+omitted pairs have consumers=[] and indirect_via set: apps/science-advantage tests
+(@typescript-eslint/typescript-estree), packages/backend tests
+(../architecture-enforcement/src/analyzer.ts), and packages/codecamp-knowledge tests
+(@reading-advantage/activity-tutorial).
+Before: _ja1_problems derives the wanted set from consumers[].file, so an indirect row with
+no consumers, and a missing JA-1 source, both produce an empty expected set (A4).
+After: _ja1_contract_problems fails on an empty or missing fence, gates every pair from
+the fence, requires the exact indirect_via value, the source candidate, and a non-empty
+Phase 5 action for each unresolved row. It also rejects an AST-only oxc-parser where the
+source candidate is none-yet. Six stale report entries for type-aware files say oxc-parser
+against a source candidate of none-yet. The direct lower-bound and activity-react member
+checks in _ja1_problems are unchanged.
+
+--- Targeted RED_TEST_COMMAND (from plan TR7 Red section; 7a71477e8 appended) ---
+PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 437840ccef267bae442fcdf2b47c0d92382db939 b8e7af09e9fa69702a4da92f49abc4bfa20cfc2e 1f4434dacf7b9f6f82cb53414fe3f4b78eef4268 481d9050e3d2d7bfd1fbc83bbcf975e076d82a2f 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 2cee602d16dab7db99b0da452fadc8848eb0023a 1e27e6b0b1589f4abe30b343b9b79bbd4e089694 e553b475eaf6ec893a0f7a5b36ff0177d2a9797b 1e37a176580da15c2722460eeb70c15c94b54a0e be578b6d0b9c18307da789c780373c20345b84e5 6a8a3f1dd921f51103e6157e8ec064acba3c620a 16838e98f14c73c73ea9ac422e8537457f64c68a cb5ce93bb152067882d190f7ba19cd0296b53749 eea94173903d0808b15d1ab9fa2d91d703eab290 65b3fe360029184fffce709d39ac7d582ad9a5cb 727cacca44f62eaf714f8f0469feaed97930a059 b2526500eddbf49e1a7489c0c03fd3737732c908 a17031aa8cafa5a1a10beb899c86f321443cc38a f8b39166d5de301c3d7a46beff24c632ad5c4de8 7a71477e8f5774c70c916946c2fbae28eda70b02" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialReportTests
+Result before edits: exit 0, Ran 60 tests, OK. The stale report passed the old weak gates.
+Result after edits: exit 1, Ran 66 tests, FAILED (failures=4), no errors= part. No import or syntax error.
+
+--- Four failures after the correction ---
+test_peer_consumers_exact_from_packages (new F1): peer pass names a non-peer entry: "'@trpc/client"
+test_ja1_indirect_rows_and_actions (new F2): JA-1 pair not reconciled: apps/science-advantage / tests
+test_peer_pass_covers_lock_consumers (existing, strengthened by the corrected parser):
+  peer consumer pass misses the 10 scoped exact names
+test_consumer_rows_cover_matrix (existing, strengthened by the corrected parser):
+  report label PEER_CONSUMERS=is not 19
+Guards: test_positive_control, test_negative_variants, all 43 P3TrialHelperTests cases,
+  and all 6 P3TrialScopeTests cases pass. The report class holds 17 tests, including the
+  two new red tests.
+
+--- Earlier classes and known failures (same env plus P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1) ---
+Whole trial module: Ran 235 tests, FAILED (failures=14). Ten are the known TR5-GF-1..5
+  closeout record-shape failures. Four are the TR7 failures above. No new GF failure.
+Phase 2 module: Ran 36 tests, FAILED (failures=5), exactly the five known stale failures
+  (test_gate_results_complete, test_green_commits_in_scope, test_lock_diff_in_scope,
+  test_probe_logs_hold_status, test_repo_values_are_cited).
+No heavy run, no install, no build, and no type check ran.
+
+--- Constraints honored ---
+No production source, manifest, lockfile, trial file, report, or patch changed. No new
+dependency. No push, no deploy, no cleanup, and no question tool. F3 stays a rollout
+condition only. F4 stays process debt for Green. TR7 stays [~]. TR5 stays closed.
+The PM must not use the report for rollout until a corrected review passes.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+commits: this commit holds the test change, the plan evidence, and this log; the escalation metadata commit is 3c4f6f4db72e156023bf4550076dcd277fd30450; resulting HEAD is reported after the commit
+tests_run: baseline targeted command exit 0 (Ran 60 tests, OK); corrected targeted command exit 1 (Ran 66 tests, FAILED failures=4), no errors part; whole trial module Ran 235, FAILED failures=14 (10 known GF plus 4 TR7); Phase 2 module Ran 36, FAILED failures=5 (known stale); guards pass
+files_changed: measure/tests/test_typescript7_native_migration_phase3_trial.py; measure/tracks/typescript7_native_migration_20260710/plan.md; measure/runs/typescript7_native_migration_20260710/mid-red-tr7-3c4f6f4.log
+plan_updates: reopened the TR7 task to [~] with the commit reference; added the TR7 Mid Red correction section with SHAs, F1 and F2 rules, the exact RED_TEST_COMMAND, the 4 failures, guard results, known-failure baselines, constraints, and handoff
+known_failures: 4 expected TR7 failures listed above (2 new tests plus 2 strengthened by the corrected peer parser); 10 pre-existing TR5-GF-1..5 closeout record-shape failures; 5 pre-existing stale Phase 2 failures
+handoff: Green corrects the report only and fixes the peer inventory and label, the three JA-1 indirect rows with evidence and Phase 5 actions, and the six type-aware candidates; then one Review A runs; no install, trial change, or rollout use until the corrected review passes; defaults taken and the orchestrator can reverse
+baseline_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: 3c4f6f4db72e156023bf4550076dcd277fd30450
+gate_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS="<32 SHAs from plan TR7 Red section plus 7a71477e8f5774c70c916946c2fbae28eda70b02>" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialReportTests
+gate_result: exit 1, Ran 66 tests, FAILED (failures=4), no errors part; Red state preserved
+result_head: see git rev-parse HEAD after this commit
+remaining_failures: test_peer_consumers_exact_from_packages, test_ja1_indirect_rows_and_actions, test_peer_pass_covers_lock_consumers, test_consumer_rows_cover_matrix; Green owns the report correction and the one Review A
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 3: TypeScript 7 trial (PM step 1)",
+  "baseline_sha": "ad02118b87ec427ddd9b08ec43e9c9578e91608f",
+  "phase_base_sha": "7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e",
+  "role_base_sha": "ad02118b87ec427ddd9b08ec43e9c9578e91608f",
+  "audited_head_sha": "ad02118b87ec427ddd9b08ec43e9c9578e91608f",
+  "status": "fail",
+  "summary": "The corrected report matches the peer and JA-1 source records. The target gate passes. The new JA-1 test still accepts a report without Phase 5 gates or actions for unresolved direct consumers. The corrected test meaning does not pass. The PM cap precludes another TR7 round.",
+  "blocking_findings": [
+    "F2 [Blocker] review-a: The report correction is accurate, but its new test does not enforce the direct-consumer rollout condition. At measure/tests/test_typescript7_native_migration_phase3_trial.py:15714-15756, _ja1_contract_problems requires an action only in the indirect branch. It checks only the candidate for direct consumers. An in-memory fixture removes action and phase5_gate from all eight unresolved direct entries, including both marketing entries. All 17 P3TrialReportTests still pass. This contradicts plan.md:507-510. The test also accepts a wrong inherited candidate for route-handler-inventory.ts because it ignores the row candidate when the consumer has no override. Record this residual test debt under the PM cap. Do not use the report for rollout."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "E1: HEAD and role base equal ad02118b87ec427ddd9b08ec43e9c9578e91608f before and after checks. The phase base is an ancestor. The exact phase diff has 1845 paths, all in measure/. The correction diff from 682c266bd has seven paths. It contains no production code, exported TypeScript symbol, trial record, or dependency change. No graph query applies.",
+    "E2: F1 withdrawn: PyYAML safe_load of the immutable base lockfile packages mapping gives 19 distinct exact peer names. The 16 other_peer_consumers names equal the exact set difference from the 14 matrix rows. The overlap is ts-node, tsup, and typescript-eslint. The label equals the derived count. The revised test helper returns the same set.",
+    "E3: F2 report content corrected: independent JSON joins match all 20 workspace-kind pairs, 37 direct file entries, and three indirect paths. Every direct candidate matches the consumer override or source row default. All source members are present. The science, backend, and codecamp indirect paths match JA-1 and have evidence and Phase 5 actions. The eight unresolved direct entries have none-yet, an action, and a gate before rollout. Both marketing checker entries reject an AST-only replacement.",
+    "E4: The memory-time-table, regression-summary, and decision-request fences are byte-identical to 682c266bd. Their source files are unchanged. Previous independent audit E2-E4 remains applicable. The current table, claims, regression, beta, and decision tests pass. The report changes only the peer label and consumer table.",
+    "E5: Current plan.md:515 command with the full c4f70e9bf SHA appended to P3_GREEN_COMMITS runs 66 tests, OK, exit 0. In-memory replay of the old report fails F1 and F2 for the same reasons as Red. Missing peer, stray peer, wrong labeled count, dropped indirect pair, wrong marketing candidate, and missing indirect action each fail the new tests.",
+    "E6: A4: the new JA-1 test fails on absent source, missing fence, invalid JSON, object, empty list, and list with an empty mapping. Missing report also fails test_blocks_parse. A3: an incorrect PEER_CONSUMERS label fails even with the correct data.",
+    "E7: Remaining F2 test gap: remove action and phase5_gate from all eight unresolved direct rows in memory. The entire P3TrialReportTests class still runs 17 tests, OK, exit 0. Change the inherited route-handler-inventory.ts candidate from oxc-parser to none-yet: the same class runs 17 tests, OK. Neither change touches the working tree. The corrected report itself has the right values.",
+    "E8: Whole trial module runs 235 tests with 10 failures and no errors, all the same P3TrialFixFinalTests names in Green log. Phase 2 runs 36 tests with five failures and no errors, the same names in Green log. No TR5 finding reopened. The role log syntax commit changes one line only. TR8 and manual verification remain incomplete.",
+    "E9: F3 decision options Nit declined by PM. F4 commitlint claim now qualified as static inference. The append-only tech-debt row records the round-limit process issue. The metadata escalation limits this to one correction and one review. No contract change or further remediation in this phase."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e HEAD; git diff --name-only 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e..ad02118b87ec427ddd9b08ec43e9c9578e91608f; git diff 682c266bd..HEAD -- report and test; git show --stat 3c4f6f4db 2ac82e971 c4f70e9bf 212c459cf ad02118b8",
+    "Python PyYAML safe_load on git show <phase-base>:pnpm-lock.yaml; independent fenced JSON exact set joins and byte comparison with git show 682c266bd:<report>",
+    "Extract RED_TEST_COMMAND from plan.md TR7 Mid Red correction, append c4f70e9bff62a457b9d466d3d1c42f065dbe96e5 to P3_GREEN_COMMITS; foreground unittest (66 OK, exit 0)",
+    "Same environment plus P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1: unittest whole phase3_trial module (235, 10 known failures); phase2 module (36, 5 known failures)",
+    "PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=<phase-base> python3 in-memory unittest.mock.patch of module _read_text for report and JA-1 source; old report, missing and malformed source, peer label and set mutations, indirect pair and action, marketing candidate; direct action/gate deletion and inherited candidate mutation run entire P3TrialReportTests (17 OK for each bad fixture)"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-a-tr7-ad02118.json",
+    "measure/runs/typescript7_native_migration_20260710/review-a-tr7-ad02118.log"
+  ],
+  "test_strategy_violations": [
+    "plan.md:507-510 says the new rule requires a non-empty Phase 5 action for each unresolved row. The direct unresolved rows pass without any action or phase5_gate. This is a defect in the changed test, not a false value in the delivered report."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Independent YAML and JA-1 JSON joins match all report names, candidates, paths, and unresolved actions."},
+    {"axis": "test_meaning", "score": 2, "evidence": "The 66-test target passes, but all 17 report tests pass with the eight direct Phase 5 gates and actions removed."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff 682c266bd..HEAD has seven paths and no trial or product change."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The report values and planned gate exits reproduce, but plan.md:507-510 overstates the direct action check."}
+  ]
+}

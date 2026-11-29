@@ -1,0 +1,75 @@
+Mid Red TR7 run log — typescript7_native_migration_20260710
+role: measure-mid-red (hy4-flash-free); session: opencode-go/hy4-flash-free#high, managed TR7 only
+phase: Phase 3: TypeScript 7 trial (PM step 1); task TR7 (one-compiler plan and report to the PM)
+reason: retry after Green blocked without a commit (green-p3t-tr7-dd010f6.log)
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e -> resolves (used for phase scope only)
+role_base_sha: dd010f6e4070e45e97ab37362091a7872b6e36f3 -> resolves (pre-role HEAD)
+HEAD at start: dd010f6e4070e45e97ab37362091a7872b6e36f3 (equals role base)
+
+--- Repo state and dirty-path classification ---
+Tracked files: clean at start. The trial side installs, .puppeteerrc.cjs, and next-env.d.ts
+  belong to the separate ts7-trial worktree. This role did not touch them.
+Generated/ignorable paths seen with --ignored: node_modules dirs, .next, dist, tsbuildinfo,
+  measure/tests/__pycache__, 12 ignored TR7 probe logs, and ignored review logs.
+Green prepared assets: 12 ignored TR7 probe logs under
+  measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/
+  and the generator /tmp/opencode/tr7/assemble-tr7.py. All are preserved; none staged, edited, or deleted.
+No unrelated user work was changed.
+
+--- Contradiction and one-line fix ---
+Committed Red test resolved API_PROBE_LOG_REL ("evidence/phase3/trial/raw-logs/TR7-api-probe.log")
+  against REPO_ROOT, so it read <repo>/evidence/... . That directory is absent.
+_trial_path_is_allowed() rejects <repo>/evidence/... because it allows only paths under
+  measure/tracks/typescript7_native_migration_20260710/evidence/phase3/. Green could not
+  commit the probe log in scope and also satisfy the test.
+Fix in measure/tests/test_typescript7_native_migration_phase3_trial.py, one line:
+  _read_text(REPO_ROOT / API_PROBE_LOG_REL) -> _read_text(TRACK_DIR / API_PROBE_LOG_REL).
+The constant, the other 15 TR7 assertions, and the 2 TR7 guards are unchanged.
+Scope proof (Python check on the fixed module):
+  RESOLVED=/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR7-api-probe.log
+  EXISTS=True; HAS_TS_API_KEYS=True
+  REPO_REL=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR7-api-probe.log
+  IN_SCOPE=True
+
+--- RED_TEST_COMMAND (from plan TR7 Red section, expanded, as rerun) ---
+PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 437840ccef267bae442fcdf2b47c0d92382db939 b8e7af09e9fa69702a4da92f49abc4bfa20cfc2e 1f4434dacf7b9f6f82cb53414fe3f4b78eef4268 481d9050e3d2d7bfd1fbc83bbcf975e076d82a2f 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 2cee602d16dab7db99b0da452fadc8848eb0023a 1e27e6b0b1589f4abe30b343b9b79bbd4e089694 e553b475eaf6ec893a0f7a5b36ff0177d2a9797b 1e37a176580da15c2722460eeb70c15c94b54a0e be578b6d0b9c18307da789c780373c20345b84e5 6a8a3f1dd921f51103e6157e8ec064acba3c620a 16838e98f14c73c73ea9ac422e8537457f64c68a cb5ce93bb152067882d190f7ba19cd0296b53749 eea94173903d0808b15d1ab9fa2d91d703eab290 65b3fe360029184fffce709d39ac7d582ad9a5cb 727cacca44f62eaf714f8f0469feaed97930a059 b2526500eddbf49e1a7489c0c03fd3737732c908 a17031aa8cafa5a1a10beb899c86f321443cc38a f8b39166d5de301c3d7a46beff24c632ad5c4de8" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialReportTests
+exit: 1; Ran 60 tests in 0.254s; FAILED (failures=13); no errors= part
+13 failures, each citing: TR7 report is missing: evidence/phase3/ts7-trial-report.md
+FAIL: test_blocks_parse, test_table_matches_evidence, test_claims_recomputed, test_regression_summary_matches, test_consumer_rows_cover_matrix, test_peer_pass_covers_lock_consumers, test_typescript_eslint_row, test_api_probe_gates_state, test_no_tsrs_item, test_decision_request_last, test_ja1_rows_reconciled, test_beta_only_as_extra_row, test_open_items_with_owners
+Guard checks: 47 ok (positive control, negative variants, all Helper and Scope cases)
+Import or syntax errors: 0
+
+--- Earlier classes and known failures (same env plus P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1) ---
+Helper, Scope, Worktree, Typecheck, TestRunParser, TestRun, Regression, FixG1, FixG2, FixG3, FixG4, Beta: exit 0, Ran 195 tests, OK
+vinext module: exit 0, Ran 29 tests, OK (skipped=21)
+P3TrialFixFinalTests: exit 1, Ran 19 tests, FAILED (failures=10)
+Whole run (trial + vinext): exit 1, Ran 258 tests, FAILED (failures=23, skipped=21)
+Baseline from mid-red-f8b3916.log: Ran 258 tests, FAILED (failures=23, skipped=21)
+Baseline versus new: identical. 10 FixFinal + 13 TR7 failures in both runs.
+The 10 FixFinal failures are TR5-GF-1..5 closeout record-shape findings under the PM cap
+  2026-11-29 17:35. This round did not edit that class and counts no new failure.
+
+--- Constraints honored ---
+No install, build, type check, or heavy job ran. No production source, manifest, lockfile,
+trial file, or patch changed. compiler-baseline.json and its hash coverage are unchanged.
+No push and no deploy ran. TR7 stays [~].
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+commits: 08e193c9d6b89725e53be915ccfceb8b2843e0d7 (test correction + plan Red evidence); this log is added in the next commit
+tests_run: RED_TEST_COMMAND exit 1, Ran 60 tests, FAILED (failures=13), no errors part; guards 47 ok; earlier classes exit 0 (Ran 195 tests); vinext exit 0 (Ran 29 tests, skipped=21); whole run exit 1 (Ran 258 tests, FAILED failures=23, skipped=21)
+files_changed: measure/tests/test_typescript7_native_migration_phase3_trial.py; measure/tracks/typescript7_native_migration_20260710/plan.md; measure/runs/typescript7_native_migration_20260710/mid-red-dd010f6.log
+plan_updates: added TR7 Red correction section at plan.md line 393; recorded phase_base_sha, role_base_sha, one-line fix, scope proof, exact RED_TEST_COMMAND, Red result, guards, earlier classes, GF baseline versus new, constraints, and handoff; TR7 marker stayed [~]
+known_failures: 13 TR7 report-missing failures (expected Red reason); 10 pre-existing P3TrialFixFinalTests closeout record-shape failures (TR5-GF-1..5, PM-capped, unchanged from baseline mid-red-f8b3916.log)
+handoff: Green retries TR7 with the same P3TrialReportTests contract; point /tmp/opencode/tr7/assemble-tr7.py at the corrected TRACK_DIR-resolved probe path, write evidence/phase3/ts7-trial-report.md and the probe logs, append the Green SHA to P3_GREEN_COMMITS, and commit; no user question needed; defaults taken and orchestrator can reverse
+baseline_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: dd010f6e4070e45e97ab37362091a7872b6e36f3
+gate_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS="<47 SHAs from plan TR7 Red section>" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialReportTests
+gate_result: exit 1, FAILED (failures=13), no errors part; Red state preserved
+result_head: see git rev-parse HEAD after the log commit; substantive commit 08e193c9d6b89725e53be915ccfceb8b2843e0d7
+remaining_failures: the 13 TR7 report-missing failures listed above; Green owns the report, probe logs, and review
+END_MEASURE_AGENT_RESULT

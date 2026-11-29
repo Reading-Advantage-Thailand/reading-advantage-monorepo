@@ -1,0 +1,6 @@
+GATE=TR7-probe-eslint-loaders
+TARGET=node_modules/cosmiconfig-typescript-loader apps/marketing/eslint.config.mjs
+CMD=rg -c --no-ignore "require\(.typescript.\)|from .typescript." <targets>
+PROBE_HITS=0
+NOTE=loader uses jiti, no compiler-API import; peer typescript>=5 is vestigial
+EXIT=0
