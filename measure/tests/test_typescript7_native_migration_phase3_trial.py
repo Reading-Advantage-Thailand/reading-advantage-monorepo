@@ -4970,6 +4970,236 @@ G3_DENIED_PATH_RE = re.compile(
     r"|packages/api/"
     r"|packages/ai/src/"
 )
+G3_RERUN_GATE_IDS = ("TR5-G3-T-", "TR5-G3-A-", "TR5-G3-ai-repro")
+VITEST_FILES_RE = re.compile(r"^Test Files\s+(\d+)\s+passed")
+VITEST_TESTS_RE = re.compile(r"^Tests\s+(\d+)\s+passed")
+VITEST_FAILED_RE = re.compile(r"(\d+)\s+failed")
+
+
+def _g3_workspace_rel(workspace: str, path: str) -> str:
+    """Strip the workspace prefix from a record path.
+
+    Args:
+        workspace: The owning workspace, such as `apps/marketing`.
+        path: A file path that may start with the workspace prefix.
+
+    Returns:
+        The path without the `workspace/` prefix, or the path unchanged.
+    """
+    prefix = workspace.strip() + "/"
+    if path.startswith(prefix):
+        return path[len(prefix):]
+    return path
+
+
+def _g3_parse_wrap(text: str) -> dict[str, int] | None:
+    """Read the labeled wrapper source values.
+
+    Args:
+        text: The wrapper source record text.
+
+    Returns:
+        The integer `WRAPPER_START`, `WRAPPER_ELAPSED`, and `ATTEMPTS`
+        values, or None when a label is missing or not an integer.
+    """
+    try:
+        start = _labeled_line_value(text, "WRAPPER_START=")
+        elapsed = _labeled_line_value(text, "WRAPPER_ELAPSED=")
+        attempts = _labeled_line_value(text, "ATTEMPTS=")
+        if start is None or elapsed is None or attempts is None:
+            return None
+        return {
+            "start": int(start),
+            "elapsed": int(elapsed),
+            "attempts": int(attempts),
+        }
+    except (ValueError, TypeError):
+        return None
+
+
+def _g3_wrapper_problems(gate: dict[str, Any], wrap_text: str) -> list[str]:
+    """List wrapper source disagreements of one G3 rerun gate.
+
+    Args:
+        gate: The `fixes.json` gate entry.
+        wrap_text: The committed wrapper source record text.
+
+    Returns:
+        One message per defect: an unlabeled source record, or a
+        `wrapper_start_epoch`, `wall_total_s`, or `retries` value that
+        differs from the source (`retries` is source attempts minus one).
+    """
+    problems: list[str] = []
+    wrap = _g3_parse_wrap(wrap_text)
+    if wrap is None:
+        return ["wrapper source record holds no labeled wrapper lines"]
+    if gate.get("wrapper_start_epoch") != wrap["start"]:
+        problems.append("gate wrapper_start_epoch differs from the wrapper source")
+    if gate.get("wall_total_s") != wrap["elapsed"]:
+        problems.append("gate wall_total_s differs from the wrapper source")
+    if gate.get("retries") != wrap["attempts"] - 1:
+        problems.append("gate retries differ from the wrapper source attempts")
+    return problems
+
+
+def _g3_boot_closure_problems(
+    marker: dict[str, Any],
+    log_text: str,
+    row: dict[str, Any],
+    trial_commit: str,
+    workspace: str,
+) -> list[str]:
+    """List defects of one routed boot closure claim.
+
+    Args:
+        marker: The `routed_to_g3` entry that the fix closes.
+        log_text: The boot rerun gate log text.
+        row: The boot `rerun_b` record row.
+        trial_commit: The G3 group trial commit.
+        workspace: The owning workspace.
+
+    Returns:
+        One message per defect: a marker that is not closed by the G3
+        trial commit, a log without the boot command or without a
+        positive labeled test count, a row whose test counts differ from
+        the log recount, a non-zero exit, or a log that still fails the
+        routed pair (compared by workspace-relative path).
+    """
+    problems: list[str] = []
+    if marker.get("status") != "closed":
+        problems.append("routed marker is not closed")
+    if marker.get("closed_by_commit") != trial_commit:
+        problems.append("routed marker names no G3 trial commit")
+    command = row.get("command")
+    if not isinstance(command, str) or not command or command not in log_text:
+        problems.append("rerun log holds no boot test command")
+    files_passed: int | None = None
+    tests_passed: int | None = None
+    tests_failed = 0
+    for line in log_text.splitlines():
+        stripped = line.strip()
+        files_match = VITEST_FILES_RE.match(stripped)
+        if files_match is not None:
+            files_passed = int(files_match.group(1))
+        tests_match = VITEST_TESTS_RE.match(stripped)
+        if tests_match is not None:
+            tests_passed = int(tests_match.group(1))
+        failed_match = VITEST_FAILED_RE.search(stripped)
+        if failed_match is not None and (
+            tests_match is not None or stripped.startswith("Test Files")
+        ):
+            tests_failed = max(tests_failed, int(failed_match.group(1)))
+    if files_passed is None or tests_passed is None:
+        problems.append("rerun log holds no labeled test output")
+    else:
+        if files_passed < 1 or tests_passed < 1:
+            problems.append("rerun log shows no passing test")
+        if tests_failed:
+            problems.append("rerun log shows failing tests")
+        if (
+            row.get("tests_total") != tests_passed + tests_failed
+            or row.get("tests_passed") != tests_passed
+            or row.get("tests_failed") != tests_failed
+        ):
+            problems.append("rerun row test counts differ from the log recount")
+    exit_label = _labeled_line_value(log_text, "WS_EXIT=")
+    if exit_label is None:
+        exit_label = _labeled_line_value(log_text, "SCRIPT_EXIT=")
+    try:
+        exit_seen: int | None = int(exit_label) if exit_label is not None else None
+    except ValueError:
+        exit_seen = None
+    if exit_seen != 0 or exit_seen != row.get("exit_status"):
+        problems.append("rerun exit is not clean")
+    pair = (
+        _g3_workspace_rel(workspace, str(marker.get("file", ""))),
+        str(marker.get("test", "")),
+    )
+    after_pairs = {
+        (_g3_workspace_rel(workspace, str(f)), str(n))
+        for f, n in parse_test_failures(log_text, "vitest")
+    }
+    if pair in after_pairs:
+        problems.append("rerun log still fails the routed boot pair")
+    return problems
+
+
+def _g3_control_test_rerun_ok(entry: dict[str, Any]) -> bool:
+    """Decide whether the entry records a real control test rerun.
+
+    Args:
+        entry: The G3 `fixes.json` entry.
+
+    Returns:
+        True when `control_test_rerun` names the entry `rerun_b`
+        command and a log with labeled Vitest output and a clean exit.
+    """
+    control = entry.get("control_test_rerun")
+    if not isinstance(control, dict):
+        return False
+    rerun_b = entry.get("rerun_b")
+    if not isinstance(rerun_b, dict):
+        return False
+    if control.get("command") != rerun_b.get("command"):
+        return False
+    log_rel = control.get("log")
+    if not isinstance(log_rel, str) or not log_rel:
+        return False
+    log_text = _read_text(REPO_ROOT / log_rel)
+    if log_text is None:
+        return False
+    files_ok = any(
+        VITEST_FILES_RE.match(line.strip()) is not None
+        for line in log_text.splitlines()
+    )
+    tests_ok = any(
+        VITEST_TESTS_RE.match(line.strip()) is not None
+        for line in log_text.splitlines()
+    )
+    if not files_ok or not tests_ok:
+        return False
+    exit_label = _labeled_line_value(log_text, "WS_EXIT=")
+    if exit_label is None:
+        exit_label = _labeled_line_value(log_text, "SCRIPT_EXIT=")
+    try:
+        return exit_label is not None and int(exit_label) == 0
+    except ValueError:
+        return False
+
+
+def _g3_side_a_problems(entry: dict[str, Any], log_text: str) -> list[str]:
+    """List type-check shape defects of one G3 side-A row.
+
+    Args:
+        entry: The G3 `fixes.json` entry.
+        log_text: The side-A gate log text.
+
+    Returns:
+        One message per defect: a `ts59-check.mjs` measurement recorded
+        as a `vitest` test row, or a `dual_green: true` claim without a
+        real matching control test rerun. A test dual-green without such
+        a rerun must be `not-checked` with a reason.
+    """
+    problems: list[str] = []
+    rerun_a = entry.get("rerun_a")
+    if not isinstance(rerun_a, dict):
+        return ["entry holds no rerun_a row"]
+    if "ts59-check.mjs" in log_text:
+        if rerun_a.get("runner") == "vitest":
+            problems.append("side-A measurement is a type check, not a test row")
+        if "ts59-check" not in str(rerun_a.get("command", "")):
+            problems.append("side-A row command names no ts59-check run")
+    dual = entry.get("dual_green")
+    if dual is True:
+        if not _g3_control_test_rerun_ok(entry):
+            problems.append("test dual-green needs a real matching control test rerun")
+    elif dual is False or dual == "not-checked":
+        reason = entry.get("dual_green_reason")
+        if not isinstance(reason, str) or not reason.strip():
+            problems.append("entry holds no dual-green reason")
+    else:
+        problems.append("entry dual_green is not a known value")
+    return problems
 G3_TEST_WEAKEN_ADDED_RE = re.compile(
     r"\.(skip|todo|only)\s*\(|\bxit\s*\(|\bxdescribe\s*\("
 )
@@ -8662,6 +8892,272 @@ class P3TrialFixG3Tests(unittest.TestCase):
             self.fail("TR5 G3 boot rerun log shows a failing test file")
             return
 
+    def test_wrapper_records_match_sources(self) -> None:
+        """Each G3 rerun gate equals its committed wrapper source record."""
+        record = _load_fixes(self)
+        _g3_group_record(self, record)
+        gates = [
+            g
+            for g in _as_list(self, record.get("gates"), "fixes.json gates")
+            if isinstance(g, dict)
+            and (
+                str(g.get("id", "")).startswith("TR5-G3-T-")
+                or str(g.get("id", "")).startswith("TR5-G3-A-")
+                or str(g.get("id", "")) == "TR5-G3-ai-repro"
+            )
+        ]
+        if len(gates) != 8:
+            self.fail("TR5 fixes.json holds no eight G3 rerun gates")
+            return
+        for gate in gates:
+            assert isinstance(gate, dict)
+            gate_id = str(gate.get("id", "?"))
+            wrapper_rel = gate.get("wrapper")
+            if not isinstance(wrapper_rel, str) or not wrapper_rel:
+                self.fail(f"TR5 gate {gate_id} names no wrapper source record")
+                return
+            wrap_text = _read_text(REPO_ROOT / wrapper_rel)
+            if wrap_text is None:
+                self.fail(f"TR5 wrapper source record is missing: {wrapper_rel}")
+                return
+            problems = _g3_wrapper_problems(gate, wrap_text)
+            if problems:
+                self.fail(f"TR5 gate {gate_id}: {problems[0]}")
+                return
+
+    def test_entry_class_matches_control(self) -> None:
+        """Each G3 entry class equals the classify result on the new B row."""
+        record = _load_fixes(self)
+        _g3_group_record(self, record)
+        workspaces = _g3_row_workspaces(self)
+        controls = _load_tr4_json(self, TESTS_CONTROL_REL, "tests-control.json")
+        control_rows = {
+            str(row.get("workspace")): row
+            for row in controls.get("rows", [])
+            if isinstance(row, dict) and row.get("workspace")
+        }
+        entries = _as_list(self, record.get("entries"), "fixes.json entries")
+        for workspace in workspaces:
+            match = [
+                e
+                for e in entries
+                if isinstance(e, dict)
+                and e.get("group") == "G3"
+                and e.get("workspace") == workspace
+            ]
+            if len(match) != 1:
+                self.fail(f"TR5 fixes.json holds no single G3 entry for {workspace}")
+                return
+            assert isinstance(match[0], dict)
+            rerun_b = match[0].get("rerun_b")
+            if not isinstance(rerun_b, dict):
+                self.fail(f"TR5 G3 entry for {workspace} holds no rerun_b row")
+                return
+            control = control_rows.get(workspace)
+            if control is None:
+                self.fail(f"TR4 tests-control.json holds no row for {workspace}")
+                return
+            name, _ = classify("tests", control, rerun_b)
+            if match[0].get("class") != name:
+                self.fail(
+                    f"TR5 G3 entry for {workspace} class "
+                    f"{match[0].get('class')} differs from the recount {name}"
+                )
+                return
+
+    def test_side_a_rows_are_type_checks(self) -> None:
+        """Each ts59-check side-A row is a type check, not a test row."""
+        record = _load_fixes(self)
+        _g3_group_record(self, record)
+        entries = _as_list(self, record.get("entries"), "fixes.json entries")
+        mine = [
+            e for e in entries if isinstance(e, dict) and e.get("group") == "G3"
+        ]
+        if not mine:
+            self.fail("TR5 fixes.json holds no G3 entry to check the A row")
+            return
+        for entry in mine:
+            assert isinstance(entry, dict)
+            workspace = str(entry.get("workspace", "?"))
+            rerun_a = entry.get("rerun_a")
+            if not isinstance(rerun_a, dict):
+                self.fail(f"TR5 G3 entry for {workspace} holds no rerun_a row")
+                return
+            log_rel = rerun_a.get("log")
+            if not isinstance(log_rel, str) or not log_rel:
+                self.fail(f"TR5 G3 entry for {workspace} names no A log")
+                return
+            log_text = _read_text(REPO_ROOT / log_rel)
+            if log_text is None:
+                self.fail(f"TR5 G3 A log for {workspace} is missing")
+                return
+            problems = _g3_side_a_problems(entry, log_text)
+            if problems:
+                self.fail(f"TR5 G3 A row for {workspace}: {problems[0]}")
+                return
+
+    def test_routed_boot_closure_evidence(self) -> None:
+        """The routed boot closure cites the commit, command, and counts."""
+        record = _load_fixes(self)
+        group = _g3_group_record(self, record)
+        trial_commit = group.get("trial_commit")
+        if not isinstance(trial_commit, str) or not trial_commit:
+            self.fail("TR5 G3 group names no trial commit")
+            return
+        routed = _as_list(self, record.get("routed_to_g3", []), "routed_to_g3")
+        markers = [
+            r
+            for r in routed
+            if isinstance(r, dict)
+            and r.get("workspace") == G3_BOOT_WORKSPACE
+            and r.get("group") == "G3"
+            and _g3_workspace_rel(G3_BOOT_WORKSPACE, str(r.get("file", "")))
+            == _g3_workspace_rel(G3_BOOT_WORKSPACE, G3_BOOT_TEST)
+        ]
+        if len(markers) != 1:
+            self.fail("TR5 routed_to_g3 holds no single G3 boot marker")
+            return
+        assert isinstance(markers[0], dict)
+        entries = _as_list(self, record.get("entries"), "fixes.json entries")
+        boot_entries = [
+            e
+            for e in entries
+            if isinstance(e, dict)
+            and e.get("group") == "G3"
+            and e.get("workspace") == G3_BOOT_WORKSPACE
+            and any(
+                _g3_workspace_rel(G3_BOOT_WORKSPACE, str(p))
+                == _g3_workspace_rel(G3_BOOT_WORKSPACE, G3_BOOT_TEST)
+                for p in e.get("fix_paths", [])
+            )
+        ]
+        if len(boot_entries) != 1:
+            self.fail("TR5 fixes.json holds no single G3 boot entry")
+            return
+        assert isinstance(boot_entries[0], dict)
+        if boot_entries[0].get("status") != "fixed":
+            self.fail("TR5 G3 boot entry is not fixed")
+            return
+        rerun_b = boot_entries[0].get("rerun_b")
+        if not isinstance(rerun_b, dict):
+            self.fail("TR5 G3 boot entry holds no rerun_b row")
+            return
+        log_rel = rerun_b.get("log")
+        if not isinstance(log_rel, str) or not log_rel:
+            self.fail("TR5 G3 boot entry names no rerun log")
+            return
+        log_text = _read_text(REPO_ROOT / log_rel)
+        if log_text is None:
+            self.fail("TR5 G3 boot rerun log is missing")
+            return
+        problems = _g3_boot_closure_problems(
+            markers[0], log_text, rerun_b, trial_commit, G3_BOOT_WORKSPACE
+        )
+        if problems:
+            self.fail(f"TR5 G3 boot closure: {problems[0]}")
+            return
+
+    def test_boot_closure_negative_fixtures(self) -> None:
+        """A missing output, a failing exit, and a reopened marker all fail."""
+        head = "f08a0339ad25c80ceaf014afa93c82dfae9f1884"
+        command = "pnpm --filter marketing exec vitest run phase-1-boot"
+        marker: dict[str, Any] = {
+            "workspace": G3_BOOT_WORKSPACE,
+            "group": "G3",
+            "file": "app/__tests__/phase-1-boot.test.ts",
+            "test": "boot smoke",
+            "status": "closed",
+            "closed_by_commit": head,
+        }
+        good_log = (
+            f"TRIAL_HEAD={head}\n$ {command}\n"
+            " Test Files  1 passed (1)\n Tests  14 passed (14)\n"
+            "WS_EXIT=0\n"
+        )
+        good_row: dict[str, Any] = {
+            "command": command,
+            "exit_status": 0,
+            "tests_total": 14,
+            "tests_passed": 14,
+            "tests_failed": 0,
+        }
+        self.assertEqual(
+            _g3_boot_closure_problems(
+                marker, good_log, good_row, head, G3_BOOT_WORKSPACE
+            ),
+            [],
+        )
+        no_output = (
+            f"TRIAL_HEAD={head}\n$ {command}\nbuilt 200 modules\nWS_EXIT=0\n"
+        )
+        missing = _g3_boot_closure_problems(
+            marker, no_output, good_row, head, G3_BOOT_WORKSPACE
+        )
+        self.assertTrue(missing)
+        self.assertIn("labeled test output", missing[0])
+        failing_log = (
+            f"TRIAL_HEAD={head}\n$ {command}\n"
+            " Test Files  1 failed (1)\n Tests  1 failed (1)\n"
+            "WS_EXIT=1\n"
+        )
+        failing_row: dict[str, Any] = dict(
+            good_row, exit_status=1, tests_total=1, tests_passed=0, tests_failed=1
+        )
+        failed = _g3_boot_closure_problems(
+            marker, failing_log, failing_row, head, G3_BOOT_WORKSPACE
+        )
+        self.assertTrue(failed)
+        self.assertTrue(any("exit" in m or "failing" in m for m in failed))
+        reopened: dict[str, Any] = dict(marker, status="open")
+        opened = _g3_boot_closure_problems(
+            reopened, good_log, good_row, head, G3_BOOT_WORKSPACE
+        )
+        self.assertTrue(opened)
+        self.assertIn("not closed", opened[0])
+        wrong_commit: dict[str, Any] = dict(marker, closed_by_commit="0" * 40)
+        moved = _g3_boot_closure_problems(
+            wrong_commit, good_log, good_row, head, G3_BOOT_WORKSPACE
+        )
+        self.assertTrue(moved)
+        self.assertIn("trial commit", moved[0])
+
+    def test_boot_closure_positive_fixture(self) -> None:
+        """A complete boot record passes every closure check."""
+        head = "f08a0339ad25c80ceaf014afa93c82dfae9f1884"
+        command = "pnpm --filter marketing exec vitest run phase-1-boot"
+        marker: dict[str, Any] = {
+            "workspace": G3_BOOT_WORKSPACE,
+            "group": "G3",
+            "file": "apps/marketing/app/__tests__/phase-1-boot.test.ts",
+            "test": "boot smoke",
+            "status": "closed",
+            "closed_by_commit": head,
+        }
+        log_text = (
+            f"WS={G3_BOOT_WORKSPACE}\nTRIAL_HEAD={head}\nDIRTY=0\nPROBE=0\n"
+            f"$ {command}\n"
+            " Test Files  1 passed (1)\n Tests  14 passed (14)\n"
+            "WS_EXIT=0\n"
+        )
+        row: dict[str, Any] = {
+            "command": command,
+            "exit_status": 0,
+            "tests_total": 14,
+            "tests_passed": 14,
+            "tests_failed": 0,
+            "failures": [],
+        }
+        self.assertEqual(
+            _g3_boot_closure_problems(
+                marker, log_text, row, head, G3_BOOT_WORKSPACE
+            ),
+            [],
+        )
+        self.assertEqual(
+            _g3_workspace_rel(G3_BOOT_WORKSPACE, str(marker["file"])),
+            "app/__tests__/phase-1-boot.test.ts",
+        )
+
     def test_positive_control(self) -> None:
         """An in-memory contract-exact record passes every G3 rule."""
         head = "10b452e90a2c7a08e7677c92e6228ee1a91801b9"
@@ -8738,6 +9234,29 @@ class P3TrialFixG3Tests(unittest.TestCase):
         self.assertEqual(
             patch_paths(good_patch), ["packages/ai/tsconfig.json"]
         )
+        gate = {"wrapper_start_epoch": 100, "wall_total_s": 200, "retries": 2}
+        wrap = (
+            "WRAPPER_START=100\nWRAPPER_END=300\n"
+            "WRAPPER_ELAPSED=200\nATTEMPTS=3\nEXIT=0\n"
+        )
+        self.assertEqual(_g3_wrapper_problems(gate, wrap), [])
+        clean: dict[str, Any] = {"exit_status": 0, "failures": []}
+        self.assertEqual(classify("tests", clean, clean)[0], "unchanged-pass")
+        red_row: dict[str, Any] = {
+            "exit_status": 1,
+            "failures": [["f.test.ts", "t"]],
+        }
+        self.assertEqual(classify("tests", clean, red_row)[0], "regression")
+        ts59_log = "$ node ts59-check.mjs tsconfig.json\n"
+        side_entry: dict[str, Any] = {
+            "rerun_a": {
+                "runner": "tsc",
+                "command": "node ts59-check.mjs tsconfig.json",
+            },
+            "dual_green": "not-checked",
+            "dual_green_reason": "type-check only",
+        }
+        self.assertEqual(_g3_side_a_problems(side_entry, ts59_log), [])
         verify_log = "TRIAL_HEAD=abc\nBUILD_AFTER=0\nHTTP_ROOT=200\nHTTP_CAMPAIGNS=401\n"
         self.assertEqual(_labeled_line_value(verify_log, "HTTP_ROOT="), "200")
         self.assertEqual(_labeled_line_value(verify_log, "HTTP_CAMPAIGNS="), "401")
@@ -8776,6 +9295,39 @@ class P3TrialFixG3Tests(unittest.TestCase):
         self.assertTrue(decided)
         self.assertTrue(_g3_order_problems(80, 90, 95, ["G1", "G2"]))
         self.assertTrue(_g3_order_problems(100, 90, 95, ["G2"]))
+        gate = {"wrapper_start_epoch": 100, "wall_total_s": 200, "retries": 2}
+        wrap = (
+            "WRAPPER_START=100\nWRAPPER_END=300\n"
+            "WRAPPER_ELAPSED=200\nATTEMPTS=3\nEXIT=0\n"
+        )
+        self.assertTrue(
+            _g3_wrapper_problems(
+                {"wrapper_start_epoch": 1, "wall_total_s": 200, "retries": 2},
+                wrap,
+            )
+        )
+        self.assertTrue(_g3_wrapper_problems(gate, "no labels\n"))
+        self.assertTrue(
+            _g3_wrapper_problems(
+                {"wrapper_start_epoch": 100, "wall_total_s": 9, "retries": 2},
+                wrap,
+            )
+        )
+        clean: dict[str, Any] = {"exit_status": 0, "failures": []}
+        red_row: dict[str, Any] = {
+            "exit_status": 1,
+            "failures": [["f.test.ts", "t"]],
+        }
+        self.assertNotEqual("unchanged-pass", classify("tests", clean, red_row)[0])
+        ts59_log = "$ node ts59-check.mjs tsconfig.json\n"
+        vitest_entry: dict[str, Any] = {
+            "rerun_a": {
+                "runner": "vitest",
+                "command": "node ts59-check.mjs tsconfig.json",
+            },
+            "dual_green": True,
+        }
+        self.assertTrue(_g3_side_a_problems(vitest_entry, ts59_log))
         self.assertFalse(_g2_control_config_ok("CONTROL_CONFIG=patched\n"))
         self.assertNotEqual(
             _g2_compiler_proof("TS_MODULE=/x/package.json VERSION=7.0.2\n"),
