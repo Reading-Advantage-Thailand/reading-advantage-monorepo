@@ -1,6 +1,8 @@
 WS=apps/marketing
-START_EPOCH=1795901959
 TRIAL_HEAD=22f80cb65cc8573da9a491b95b68f8bf1e481df4
+DIRTY=0
+PROBE=0
+START_EPOCH=1795909495
 DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g2.py
 HEAVY_RUN_ACTIVE=1
 HEAVY_PRIORITY=p2
@@ -9,7 +11,14 @@ TEST_EXIT=1
 
  RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/marketing
 
- ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx (145 tests | 144 failed) 53ms
+ ❯ app/__tests__/phase-1-boot.test.ts (14 tests | 1 failed) 892ms
+       × tsconfig.json declares the Vinext plugin and @/* → app/* alias 5ms
+stderr | app/__tests__/company-identity-permissions.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ app/__tests__/company-identity-permissions.test.ts (14 tests | 1 failed) 73ms
+     × maps every recursively discovered handler to the exact public or protected inventory 4ms
+ ❯ app/__tests__/phase-7-i18n-lang.red.test.tsx (145 tests | 144 failed) 45ms
      × matches html lang to the explicit locale or current visible-language witness 6ms
      × requires real message data and used accessor output for every client page 1ms
      × removes visible copy from the full transitive client graph 0ms
@@ -42,8 +51,8 @@ TEST_EXIT=1
      × counts nested wrappers and composite render roots: nested arrow identity wrapper 0ms
      × counts nested wrappers and composite render roots: logical render root 0ms
      × counts nested wrappers and composite render roots: array render root 0ms
-     × counts nested wrappers and composite render roots: array spread render root 0ms
-     × counts nested wrappers and composite render roots: nullish logical render root 4ms
+     × counts nested wrappers and composite render roots: array spread render root 2ms
+     × counts nested wrappers and composite render roots: nullish logical render root 0ms
      × counts nested wrappers and composite render roots: false-or message root 0ms
      × counts nested wrappers and composite render roots: message-or fallback ReactNode 0ms
      × scans copy in composite render roots: logical hardcoded copy 0ms
@@ -80,8 +89,8 @@ TEST_EXIT=1
      × rejects reachable non-public environment access: quoted environment property 0ms
      × rejects reachable non-public environment access: quoted process property 0ms
      × rejects reachable non-public environment access: dynamic environment property 0ms
-     × rejects reachable non-public environment access: dynamic process property 0ms
-     × rejects aliased non-public environment access: env alias 3ms
+     × rejects reachable non-public environment access: dynamic process property 3ms
+     × rejects aliased non-public environment access: env alias 0ms
      × rejects aliased non-public environment access: destructured env alias 0ms
      × rejects aliased non-public environment access: process alias 0ms
      × rejects aliased non-public environment access: globalThis process 0ms
@@ -154,18 +163,11 @@ TEST_EXIT=1
      × does not count unused setter helper as rendered accessor output 0ms
      × does not count a side-effect imported translated component 0ms
      × resolves a namespace imported locale property 0ms
-stderr | app/__tests__/company-identity-permissions.test.ts
-DATABASE_URL is not set — database operations will fail at query time.
-
- ❯ app/__tests__/company-identity-permissions.test.ts (14 tests | 1 failed) 80ms
-     × maps every recursively discovered handler to the exact public or protected inventory 3ms
- ❯ app/__tests__/route-handler-inventory.test.ts (4 tests | 4 failed) 8ms
+ ❯ app/__tests__/route-handler-inventory.test.ts (4 tests | 4 failed) 9ms
      × recognizes every supported Next and vinext route export form 3ms
      × recognizes named aliases and named re-exports by their exported method 0ms
      × fails closed when a route module uses a wildcard re-export 3ms
      × recursively discovers named and aliased handlers and fails the gate when they are unprotected 1ms
- ❯ app/__tests__/phase-1-boot.test.ts (14 tests | 1 failed) 478ms
-       × tsconfig.json declares the Vinext plugin and @/* → app/* alias 5ms
 
 ⎯⎯⎯⎯⎯⎯ Failed Tests 150 ⎯⎯⎯⎯⎯⎯
 
@@ -1584,11 +1586,11 @@ TypeError: Cannot read properties of undefined (reading 'Latest')
 
  Test Files  4 failed | 61 passed (65)
       Tests  150 failed | 423 passed (573)
-   Start at  04:39:21
-   Duration  48.95s (transform 1.11s, setup 0ms, import 14.97s, tests 20.44s, environment 6.91s)
+   Start at  06:45:16
+   Duration  51.35s (transform 1.74s, setup 0ms, import 16.00s, tests 20.38s, environment 7.86s)
 
 undefined
 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/marketing:
 [ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
 
-END_EPOCH=1795902010
+END_EPOCH=1795909567

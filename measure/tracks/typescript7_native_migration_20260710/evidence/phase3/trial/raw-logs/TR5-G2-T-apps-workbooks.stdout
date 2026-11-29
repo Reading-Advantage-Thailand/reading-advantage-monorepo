@@ -1,3 +1,4 @@
+heavy-run: load hold — load 6.25 over 6
 GATE=TR5-G2-T-apps-workbooks
 WS=apps/workbooks
 TRIAL_HEAD=22f80cb65cc8573da9a491b95b68f8bf1e481df4

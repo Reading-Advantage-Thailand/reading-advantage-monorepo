@@ -1,0 +1,39 @@
+WS=apps/accounts
+SIDE=A
+ATTEMPT=7
+TRIAL_HEAD=22f80cb65cc8573da9a491b95b68f8bf1e481df4
+TSC_VERSION=Version 5.9.3
+TYPESCRIPT_PACKAGE=5.9.3
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-g2.py
+DIRTY=0
+PROBE=0
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=4.61
+MEMAVAIL_MB_START=18938
+SWAPFREE_KIB_START=1739072
+$ node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json && node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.test.json
+$ node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json
+TS_MODULE=/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/lib/typescript.js VERSION=5.9.3
+CONTROL_CONFIG=committed
+$ node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.test.json
+TS_MODULE=/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/lib/typescript.js VERSION=5.9.3
+CONTROL_CONFIG=committed
+SEGMENT=1
+SEGMENT_COMMAND=node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json
+SEG_EXIT=0
+SEGMENT_DIAGNOSTICS=0
+SEGMENT=2
+SEGMENT_COMMAND=node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.test.json
+SEG_EXIT=0
+SEGMENT_DIAGNOSTICS=0
+SCRIPT_EXIT=0
+DIAGNOSTICS=0
+WARNINGS=0
+PEAK_RSS_KIB=747916
+ELAPSED_MS=5590
+LOAD1_END=4.40
+SWAP_GROWTH_KIB=0
+VALID=1
+TSCONFIG_CHANGED=0
+TSCONFIG_CHANGED_PATHS=apps/accounts/tsconfig.json,apps/activity-vinext-fixture/tsconfig.json,apps/marketing/tsconfig.json,apps/workbooks/tsconfig.json,packages/sales-knowledge/tsconfig.json,services/worker/tsconfig.json

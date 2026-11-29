@@ -1,6 +1,8 @@
 WS=apps/accounts
-START_EPOCH=1795901940
 TRIAL_HEAD=22f80cb65cc8573da9a491b95b68f8bf1e481df4
+DIRTY=0
+PROBE=0
+START_EPOCH=1795909466
 DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g2.py
 HEAVY_RUN_ACTIVE=1
 HEAVY_PRIORITY=p2
@@ -12,22 +14,22 @@ TEST_EXIT=1
 stderr | lib/server/company-identity-route-bindings.test.ts
 DATABASE_URL is not set — database operations will fail at query time.
 
- ❯ lib/server/company-identity-route-bindings.test.ts (8 tests | 4 failed) 10ms
+ ❯ lib/server/company-identity-route-bindings.test.ts (8 tests | 4 failed) 9ms
      × matches the backend-owned denominator to every actual route and framework method 4ms
      × binds every source method to its exact named operation and capability 1ms
-     × rejects a paired operation and capability swap in the route source 1ms
-     × accounts for Next automatic HEAD and OPTIONS on function and const fixtures 1ms
+     × rejects a paired operation and capability swap in the route source 0ms
+     × accounts for Next automatic HEAD and OPTIONS on function and const fixtures 0ms
 Demo identity verified: demo-sales-rep
 Demo identity verified: demo-marketing-user
 Demo identity verified: demo-no-role
 Demo identity verified: demo-sales-rep
 Demo identity verified: demo-marketing-user
-Demo identity verified: demo-no-role
 Demo identity ready: demo-sales-rep
 Demo identity ready: demo-marketing-user
 Demo identity ready: demo-no-role
 Demo identity ready: demo-sales-rep
 Demo identity ready: demo-marketing-user
+Demo identity verified: demo-no-role
 Demo identity ready: demo-no-role
 Demo identity verified: demo-sales-rep
 Demo identity verified: demo-marketing-user
@@ -101,11 +103,11 @@ TypeError: Cannot read properties of undefined (reading 'Latest')
 
  Test Files  1 failed | 24 passed | 1 skipped (26)
       Tests  4 failed | 157 passed | 1 skipped (162)
-   Start at  04:39:03
-   Duration  15.19s (transform 1.79s, setup 0ms, import 10.43s, tests 1.18s, environment 1.12s)
+   Start at  06:44:28
+   Duration  15.78s (transform 2.73s, setup 0ms, import 10.99s, tests 1.20s, environment 1.24s)
 
 undefined
 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/accounts:
 [ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
 
-END_EPOCH=1795901958
+END_EPOCH=1795909484

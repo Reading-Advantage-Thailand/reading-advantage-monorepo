@@ -5,4 +5,4 @@ TSC_VERSION=Version 5.9.3
 DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-g2.py
 SCRIPT_EXIT=0
 DIAGNOSTICS=0
-ROW=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-A-apps-activity-vinext-fixture-attempt5.row.json
+ROW=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-A-apps-activity-vinext-fixture-attempt7.row.json
