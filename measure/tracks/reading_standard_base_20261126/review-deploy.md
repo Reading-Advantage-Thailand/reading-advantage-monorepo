@@ -3,7 +3,9 @@
 Track: `reading_standard_base_20261126`. Task: P4.8 (plan.md line 505).
 Status: **not executed by an agent**. The PM runs every `gcloud`, `psql`, and deploy command in this file. No agent calls `gcloud`, pushes, deploys, or changes production traffic.
 
-This runbook is a bounded documentation record for a non-production review deploy and a separate review database. It does not authorize a production deploy. The app source is the exact commit `f687dc627717dc8d60c739c00582d1d6c49330c2`. That commit is the review subject. The current HEAD (`960d0e8b8`) adds only this document; the app source tree at HEAD equals the app source tree at the exact SHA.
+This runbook is a bounded documentation record for a non-production review deploy and a separate review database. It does not authorize a production deploy. The app source is the exact commit `f687dc627717dc8d60c739c00582d1d6c49330c2`. That commit is the review subject. The app source tree at HEAD equals the app source tree at the exact SHA.
+
+**Execution status: not executed.** No command in this runbook was run by an agent or by the PM at authoring time. All `gcloud`, `psql`, build, seed, and browser checks below are proposed steps with unverified outcomes. The shell snippets were syntax-checked with `bash -n` only. The PM must treat each result as a fresh observation.
 
 All commands are pasteable, ordered, and carry safe stops and assertions. Variables with unknown values are collected in section 0. The PM must fill every variable and confirm each discovery step before any mutating command. No secret value appears in this file or in any transcript the PM pastes. Never enable `set -x` where a credential exists. Never print a credential.
 
@@ -25,7 +27,8 @@ Facts read from the repository. Recheck with the preflight in section 1.
 | Seed entrypoints: `db:seed:small` = `SEED_SIZE=small tsx scripts/seed/seed.ts`; `db:seed:demo` = `tsx scripts/seed/demo-seed.ts`. `tsx` and `typescript` are workspace dependencies. Run `seed.ts` before `demo-seed.ts`: the demo seed updates articles that the base seed inserts. Both run from the full workspace with source present. | `apps/reading-advantage/package.json` scripts; root `package.json`; `apps/reading-advantage/scripts/seed/demo-seed.ts` |
 | Demo seed refuses a remote target unless `ALLOW_DEMO_SEED_REMOTE=1`. A Cloud SQL socket URL has a `localhost` hostname plus a `host` query param and is refused by default. Never run the demo seed against production. | `apps/reading-advantage/scripts/seed/demo-seed-guard.ts`; `apps/reading-advantage/scripts/seed/demo-seed.ts` lines 1557-1564 |
 | Login endpoint is `POST /api/auth/login` with JSON `{"username":...,"password":...}`. Article routes are `/api/v1/articles` and `/api/v1/articles/<id>` plus `/questions/mcq`, `/questions/sa`, `/questions/laq`. The working local check uses exactly these. The demo login and password are defined in the seed source; the PM reads them there and supplies them securely, never from this file or a shell argument. | `apps/reading-advantage/app/api/auth/login/route.ts`; `apps/reading-advantage/app/api/v1/articles/route.ts`; `apps/reading-advantage/scripts/seed/demo-seed.ts` lines 76-110, 332-337; `checks/seed-acceptance.sh` lines 1158-1233 |
-| Login cookie is `httpOnly`, `sameSite=lax`, and `secure` when `NODE_ENV=production`. A loopback HTTP proxy drops the cookie. Use HTTPS for the signed-in browser and curl flows. | `packages/api/src/routes/auth/login.ts` lines 47-49 |
+| Login cookie is `httpOnly`, `sameSite=lax`, and `secure` when `NODE_ENV=production`. A loopback HTTP proxy may drop the cookie; test the browser explicitly and fall back to HTTPS. | `packages/api/src/routes/auth/login.ts` lines 47-49 |
+| The id `8b4778e3-679b-436f-914c-113e70966e25` in `lib/demo-media.ts` is a synthetic fixture marker, not a seeded row. The seed assigns `randomUUID()` and sets `topic: "demo-lesson"`. Resolve the article id from the seeded DB or the list response, and verify `topic=demo-lesson`. | `apps/reading-advantage/lib/demo-media.ts` lines 17-23; `apps/reading-advantage/scripts/seed/demo-seed.ts` lines 1096-1102 |
 | Validated env keys: `ACCESS_KEY`, `NODE_ENV`, `NEXT_PHASE`, `HOST_PROOF_ENABLED`, `NEXT_PUBLIC_BASE_URL`, `NEXT_PUBLIC_BASE_PATH`, `DISCORD_WEBHOOK_URL`, `RESEND_API_KEY`, `RESEND_FROM`, `GOOGLE_CLOUD_PROJECT_ID`, `GOOGLE_PROJECT_ID`, `GOOGLE_APPLICATION_CREDENTIALS`, `GOOGLE_TEXT_TO_SPEECH_API_KEY`. Other reads exist in app code (`NEXT_PUBLIC_APP_URL`, `OPENAI_API_KEY`, `CLASSROOM_*`, `FIREBASE_*`, `VERTEX_*`, `SERVICE_ACCOUNT_KEY`). **No app source reads `AUTH_SECRET`.** Do not create a fabricated `AUTH_SECRET`; keep unrelated integrations unset. | `apps/reading-advantage/lib/env.ts` lines 28-57; repo env-read scan |
 | Review media: `demo-lesson.mp3` maps to `/demo-lesson/demo-lesson-1.mp3`; `-1`, `-2`, `-3` listed; cover maps to `/demo-lesson/cover.webp` for demo articles. Files exist under `apps/reading-advantage/public/demo-lesson/`. | `apps/reading-advantage/lib/demo-media.ts` lines 4-71; directory listing |
 | **Build-context trap:** root `.gcloudignore` excludes `apps/*` with no `!apps/reading-advantage` re-include, and excludes `measure/`. Extracting an archive into a directory and submitting that directory still applies `.gcloudignore`. Use a `.tar.gz` as the Cloud Build source, or pass an explicit ignore file. | `.gcloudignore` lines 3-24; `gcloud builds submit --help` (`--ignore-file`) |
@@ -137,19 +140,29 @@ Do **not** create a default Cloud SQL superuser login and do **not** assert IAM 
 
 The PM must have an approved admin login for the shared instance. If no approved admin path exists, stop and get one. Do not use production application credentials for administration.
 
+Set the full connection name and a safe role-name regex before any SQL. The regex allows only lowercase letters, digits, and underscores, starting with a letter. Stop if the confirmed role name does not match.
+
 ```bash
 set -euo pipefail
-# Start the Auth Proxy in the foreground of its own terminal. It opens a local
-# TCP socket; no credential is printed. Use an approved admin identity.
-# gcloud auth application-default login   # if ADC is the approved admin path
-# cloud_sql_proxy -instances=${SQL_PROJECT}:${REGION}:${SQL_INSTANCE}=tcp:127.0.0.1:15433 &
-# PROXY_PID=$!
-# trap 'kill "$PROXY_PID" 2>/dev/null || true' EXIT
 : "${SQL_INSTANCE:?STOP: confirm the instance first}"
+: "${SQL_PROJECT:?STOP: confirm the project first}"
+: "${REVIEW_DB_USER:?STOP: set the review role name}"
+FULL_CONNECTION="${SQL_PROJECT}:${REGION}:${SQL_INSTANCE}"
+printf '%s' "$REVIEW_DB_USER" | grep -Eq '^[a-z][a-z0-9_]*$' || { echo 'STOP: role name must match ^[a-z][a-z0-9_]*$'; exit 1; }
+echo "safe review role name: $REVIEW_DB_USER"
+```
 
+**PM terminal 1 — run this in the foreground, in its own terminal.** It stays running. Use v2 `cloud-sql-proxy`; the v1 `cloud_sql_proxy -instances=...` form is obsolete and is not used here. Authenticate with an approved admin identity first.
+
+```bash
+cloud-sql-proxy --address 127.0.0.1 --port 15433 "$FULL_CONNECTION"
+```
+
+**PM terminal 2 — connect with psql.** psql prompts for the admin password. `-v` supplies the role name to psql variables. No password is in argv or a file.
+
+```bash
+set -euo pipefail
 read -r -s -p "Approved Cloud SQL admin user: " SQL_ADMIN_USER; echo
-# Connect to the maintenance DB. psql prompts for the admin password.
-# -v supplies the role name to psql variables. No password is in argv or a file.
 psql "host=127.0.0.1 port=15433 dbname=${MAINT_DB} user=${SQL_ADMIN_USER} sslmode=disable" \
   -v REVIEW_DB_USER="$REVIEW_DB_USER"
 ```
@@ -159,13 +172,16 @@ In that `psql` session, run these statements. The role name comes from the `-v` 
 ```sql
 -- Run in the maintenance DB as the approved admin. Read-only checks first.
 SELECT current_database(), current_user, session_user;
-SELECT rolname, rolsuper, rolcreatedb, rolcreaterole FROM pg_roles WHERE rolname = :'REVIEW_DB_USER';
--- Stop here if the role already exists with elevated flags. Do not alter production grants.
+SELECT rolname, rolsuper, rolcreatedb, rolcreaterole
+  FROM pg_roles WHERE rolname = :'REVIEW_DB_USER';
+-- Stop if the role already exists with any elevated flag. Do not alter production grants.
 
 CREATE ROLE :"REVIEW_DB_USER" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
 -- Now type:  \password <literal-review-role-name>
 -- The \password prompt reads twice from the terminal. The value is never echoed.
 ```
+
+`NOSUPERUSER`, `NOCREATEDB`, and `NOCREATEROLE` describe role-level attributes. They do not prevent the role from being a member of an elevated group. Verify membership explicitly in section 2.5. Do not grant or revoke any right on any other database.
 
 Exit psql, then create the database owned by that role from the same admin session:
 
@@ -214,22 +230,48 @@ PY
 
 ### 2.5 Fail-closed proof against the review DB before migrations
 
-Run this from a client that can reach the socket. The same `psql` Auth Proxy path works: substitute the review URL host for the proxy. Use the review role password read above. This proves the target database, user, and role privileges. Stop on any mismatch.
+Run these checks through the Auth Proxy before migrations. The review DB **owner must have CREATE on the database** so migrations can create schemas and tables. The role itself stays unprivileged at the cluster level. Stop on any mismatch.
+
+First, admin checks in the maintenance DB. These prove the role has no elevated attributes and no membership in an elevated group, and that the review DB owner is exactly the review role.
 
 ```bash
 set -euo pipefail
-# Use the Auth Proxy on 127.0.0.1:15433 and the review role. Password comes from
-# the terminal via PGPASSWORD read into the environment, never from argv.
+# Terminal 2, maintenance DB, approved admin. No password in argv.
+PGPASSWORD="$ADMIN_PASS" psql "host=127.0.0.1 port=15433 dbname=${MAINT_DB} user=${SQL_ADMIN_USER} sslmode=disable" \
+  -v ON_ERROR_STOP=1 -v REVIEW_DB_USER="$REVIEW_DB_USER" -v REVIEW_DB="$REVIEW_DB" <<'SQL'
+SELECT current_database(), current_user, session_user;
+SELECT rolname, rolsuper, rolcreatedb, rolcreaterole
+  FROM pg_roles WHERE rolname = :'REVIEW_DB_USER';
+-- Elevated group membership: must return zero rows.
+SELECT r.rolname AS member_of
+  FROM pg_auth_members m
+  JOIN pg_roles r ON r.oid = m.roleid
+ WHERE m.member = (SELECT oid FROM pg_roles WHERE rolname = :'REVIEW_DB_USER')
+   AND (r.rolsuper OR r.rolcreatedb OR r.rolcreaterole);
+-- Database owner must be the review role.
+SELECT datname, pg_get_userbyid(datdba) AS owner
+  FROM pg_database WHERE datname = :'REVIEW_DB';
+SQL
+unset ADMIN_PASS
+```
+
+Required: the `pg_roles` row has `rolsuper=f`, `rolcreatedb=f`, `rolcreaterole=f`; the elevated-membership query returns zero rows; the owner equals `REVIEW_DB_USER`. Any other result is a stop condition. Do not change production ACLs.
+
+Second, review-role checks inside the review DB. The password comes from `read -s`, never from argv.
+
+```bash
+set -euo pipefail
 read -r -s -p "Review role password for verification: " VERIFY_PASS; echo
 PGPASSWORD="$VERIFY_PASS" psql "host=127.0.0.1 port=15433 dbname=${REVIEW_DB} user=${REVIEW_DB_USER} sslmode=disable" \
-  -v ON_ERROR_STOP=1 \
-  -c "SELECT current_database(), current_user, session_user;" \
-  -c "SELECT rolsuper, rolcreatedb, rolcreaterole FROM pg_roles WHERE rolname = current_user;" \
-  -c "SELECT has_database_privilege(current_user, current_database(), 'CREATE') AS can_create;"
+  -v ON_ERROR_STOP=1 <<'SQL'
+SELECT current_database(), current_user, session_user;
+SELECT rolsuper, rolcreatedb, rolcreaterole FROM pg_roles WHERE rolname = current_user;
+SELECT has_database_privilege(current_user, current_database(), 'CREATE') AS can_create;
+SQL
 unset VERIFY_PASS
 ```
 
-Required result: `current_database()` equals `reading_advantage_demo_review`, `current_user` equals the review role, all three role flags are `false`, and `can_create` is `false`. Any other result is a stop condition. Never run migrations or seed against the production URL.
+Required: `current_database()` equals `reading_advantage_demo_review`, `current_user` equals `REVIEW_DB_USER`, all three role flags are `false`, and **`can_create` is `true`**. `can_create=false` is a stop condition: the owner cannot create the schema and tables the migrations need. Never run migrations or seed against the production URL.
 
 ## 3. Build and push the exact SHA with the review Cloud Build config
 
@@ -242,22 +284,38 @@ git merge-base --is-ancestor "$EXACT_SHA" HEAD
 BUILD_TMP="$(mktemp -d -p /home/daniebo review-build.XXXXXX)"
 ARCHIVE="${BUILD_TMP}/source-${EXACT_SHA}.tar.gz"
 git archive --format=tar.gz --output="$ARCHIVE" "$EXACT_SHA"
-# Prove the archive holds the exact config and Dockerfile before submitting.
-tar -tzf "$ARCHIVE" | grep -q 'apps/reading-advantage/cloudbuild-review.yaml'
-tar -tzf "$ARCHIVE" | grep -q 'apps/reading-advantage/Dockerfile'
+# One tar listing, then grep the saved file. grep -q on a live tar stream can
+# SIGPIPE under pipefail and falsely fail the check.
+TAR_LIST="${BUILD_TMP}/tar-list.txt"
+tar -tzf "$ARCHIVE" > "$TAR_LIST"
+for path in \
+  apps/reading-advantage/cloudbuild-review.yaml \
+  apps/reading-advantage/Dockerfile \
+  packages/db/scripts/migrate.ts \
+  packages/db/src/migration.ts \
+  apps/reading-advantage/scripts/seed/seed.ts \
+  apps/reading-advantage/scripts/seed/demo-seed.ts; do
+  grep -Fxq "$path" "$TAR_LIST" || { echo "STOP: missing $path in archive"; exit 1; }
+done
 
-# --format=value(id) makes THIS submit emit only its own build ID. Tee the log
-# separately; do not derive the ID from "builds list --limit=1".
+# Submit asynchronously. --format emits only THIS submit's build ID.
 BUILD_ID="$(gcloud builds submit \
   --project="$APP_PROJECT" \
   --region="$REGION" \
+  --async \
   --format='value(id)' \
   --config=apps/reading-advantage/cloudbuild-review.yaml \
   "$ARCHIVE" | tee "${BUILD_TMP}/submit.log" | tail -1)"
 : "${BUILD_ID:?STOP: set BUILD_ID from the submit output before continuing}"
 export BUILD_ID
+
+# Confirm the exact build reached SUCCESS. Do not guess from "builds list".
+gcloud builds describe "$BUILD_ID" --project="$APP_PROJECT" --region="$REGION" \
+  --format='value(id,status,results.images[0].name)' | tee "${BUILD_TMP}/build-status.txt"
+grep -q 'SUCCESS' "${BUILD_TMP}/build-status.txt" || { echo 'STOP: build did not succeed'; exit 1; }
+
 export REVIEW_IMAGE="asia-southeast1-docker.pkg.dev/${APP_PROJECT}/${AR_REPO}/reading-advantage-review:${BUILD_ID}"
-gcloud artifacts docker images describe "$REVIEW_IMAGE" --project="$APP_PROJECT" --region="$REGION"
+gcloud artifacts docker images describe "$REVIEW_IMAGE" --project="$APP_PROJECT"
 echo "pushed review image: $REVIEW_IMAGE"
 echo "archive retained at: $ARCHIVE (for the migration build in section 6)"
 ```
@@ -347,78 +405,64 @@ echo "review URL: $REVIEW_URL"
 
 ## 6. Migrate and seed the REVIEW DB with a separate Cloud Run Job
 
-The `deps` stage has manifests only. It cannot run migrations or seed. Use a temporary migration Dockerfile based on the `builder` stage, which contains the full pruned workspace with migration and seed source. Verify every source path in the archive before building.
+The `deps` stage has manifests only. It cannot run migrations or seed. Use the **existing** `builder` stage of the exact `apps/reading-advantage/Dockerfile`, which contains the full pruned workspace with migration and seed source. Verify every source path in the archive before building.
 
 ### 6.1 Verify source paths in the exact archive
 
 ```bash
 set -euo pipefail
 : "${ARCHIVE:?STOP: set ARCHIVE from section 3}"
+: "${TAR_LIST:?STOP: set TAR_LIST from section 3}"
 for path in \
   apps/reading-advantage/Dockerfile \
   packages/db/scripts/migrate.ts \
   packages/db/src/migration.ts \
   apps/reading-advantage/scripts/seed/seed.ts \
   apps/reading-advantage/scripts/seed/demo-seed.ts; do
-  tar -tzf "$ARCHIVE" | grep -q "$path" || { echo "STOP: missing $path"; exit 1; }
+  grep -Fxq "$path" "$TAR_LIST" || { echo "STOP: missing $path"; exit 1; }
 done
 echo "all migration and seed sources present in exact archive"
 ```
 
-### 6.2 Build a migration/seed image from the builder stage
+### 6.2 Build a migration/seed image with the EXISTING Dockerfile builder stage
+
+Do not generate a custom Dockerfile. The `builder` stage of the exact `apps/reading-advantage/Dockerfile` already contains the full pruned workspace, migration files, and seed source. The Cloud Build config is a real file created in a local temp directory; `gcloud builds submit` uploads the config itself. Set `DOCKER_BUILDKIT=1` in the build step's `env`.
 
 ```bash
 set -euo pipefail
-MIGRATE_DOCKERFILE="${BUILD_TMP}/Dockerfile.review-migrate"
-cat > "$MIGRATE_DOCKERFILE" <<'EOF'
-FROM node:22-alpine AS base
-ENV NEXT_TELEMETRY_DISABLED=1 PNPM_HOME=/pnpm PATH=/pnpm/store/bin:$PATH
-ENV pnpm_config_store_dir=/pnpm/store pnpm_config_cache_dir=/pnpm/cache
-ENV PUPPETEER_SKIP_DOWNLOAD=true
-RUN corepack enable && corepack prepare pnpm@11.8.0 --activate
-WORKDIR /app
-
-FROM base AS pruner
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs ./
-COPY apps ./apps
-COPY packages ./packages
-RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store --mount=type=cache,id=pnpm-cache,target=/pnpm/cache \
-    pnpm dlx turbo prune reading-advantage --docker
-
-FROM base AS deps
-COPY --from=pruner /app/out/json/ ./
-COPY --from=pruner /app/.pnpmfile.cjs ./
-RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store --mount=type=cache,id=pnpm-cache,target=/pnpm/cache \
-    pnpm install --frozen-lockfile
-
-FROM deps AS builder
-ENV NODE_ENV=production
-COPY --from=pruner /app/out/full/ ./
-RUN pnpm turbo run build --filter=reading-advantage
-
-FROM builder AS review-migrate
-ENV NODE_ENV=production
-WORKDIR /app
-EOF
-
+MIGRATE_CONFIG="${BUILD_TMP}/cloudbuild-review-migrate.yaml"
 MIGRATE_IMAGE="asia-southeast1-docker.pkg.dev/${APP_PROJECT}/${AR_REPO}/reading-review-migrate:${BUILD_ID}"
-DOCKER_BUILDKIT=1 gcloud builds submit \
+cat > "$MIGRATE_CONFIG" <<EOF
+steps:
+  - name: gcr.io/cloud-builders/docker
+    env: ["DOCKER_BUILDKIT=1"]
+    args:
+      - build
+      - --file
+      - apps/reading-advantage/Dockerfile
+      - --target
+      - builder
+      - --tag
+      - ${MIGRATE_IMAGE}
+      - .
+images:
+  - ${MIGRATE_IMAGE}
+options:
+  machineType: E2_HIGHCPU_8
+  diskSizeGb: 100
+  logging: CLOUD_LOGGING_ONLY
+EOF
+cat "$MIGRATE_CONFIG"
+
+MIGRATE_BUILD_ID="$(gcloud builds submit \
   --project="$APP_PROJECT" --region="$REGION" \
-  --config=<(printf '%s\n' \
-    "steps:" \
-    "- name: gcr.io/cloud-builders/docker" \
-    "  env: [\"DOCKER_BUILDKIT=1\"]" \
-    "  args:" \
-    "  - build" \
-    "  - -f" \
-    "  - ${MIGRATE_DOCKERFILE}" \
-    "  - --target" \
-    "  - review-migrate" \
-    "  - -t" \
-    "  - ${MIGRATE_IMAGE}" \
-    "  - ." \
-    "images:" \
-    "- ${MIGRATE_IMAGE}") "$ARCHIVE" | tee "${BUILD_TMP}/migrate-build.log"
+  --async --format='value(id)' \
+  --config="$MIGRATE_CONFIG" "$ARCHIVE" | tee "${BUILD_TMP}/migrate-submit.log" | tail -1)"
+: "${MIGRATE_BUILD_ID:?STOP: set MIGRATE_BUILD_ID from submit output}"
+gcloud builds describe "$MIGRATE_BUILD_ID" --project="$APP_PROJECT" --region="$REGION" \
+  --format='value(id,status,results.images[0].name)' | tee "${BUILD_TMP}/migrate-status.txt"
+grep -q 'SUCCESS' "${BUILD_TMP}/migrate-status.txt" || { echo 'STOP: migration image build did not succeed'; exit 1; }
+echo "migration image: $MIGRATE_IMAGE (build $MIGRATE_BUILD_ID SUCCESS)"
 ```
 
 If the migration image build or any path verification fails, stop. Do not substitute the standalone `runner` stage; it has no seed scripts. Do not weaken the seed guard.
@@ -427,30 +471,63 @@ If the migration image build or any path verification fails, stop. Do not substi
 
 The job uses the review socket URL from the review secret. It exports `DIRECT_DATABASE_URL` from `DATABASE_URL`, runs migrations, then the canonical seed, then the demo seed with `ALLOW_DEMO_SEED_REMOTE=1` only on this job.
 
+The job guard parses `DATABASE_URL` with the `postgres` client already present in the builder image. It asserts the URL pathname is exactly `/reading_advantage_demo_review`, the user is exactly `REVIEW_DB_USER`, and the `host` query parameter is exactly `/cloudsql/$FULL_CONNECTION`. It fails closed before any write. Section 2.5 already proved the role and DB identity through `psql`; this guard protects the job at execute time.
+
 ```bash
 set -euo pipefail
-gcloud run jobs describe "${SERVICE}-db-migrate" --project="$APP_PROJECT" --region="$REGION" >/dev/null 2>&1 ||
-gcloud run jobs create "${SERVICE}-db-migrate" \
-  --project="$APP_PROJECT" --region="$REGION" \
-  --image="$MIGRATE_IMAGE" \
-  --service-account="$REVIEW_RUNTIME_SA" \
-  --set-cloudsql-instances="${SQL_PROJECT}:${REGION}:${SQL_INSTANCE}" \
-  --set-secrets="DATABASE_URL=${REVIEW_DB_URL_SECRET}:latest" \
-  --set-env-vars="NODE_ENV=production,ALLOW_DEMO_SEED_REMOTE=1" \
-  --command=sh \
-  --args="-lc,export DIRECT_DATABASE_URL=\"\$DATABASE_URL\" && case \"\$DATABASE_URL\" in *'/cloudsql/${SQL_PROJECT}:${REGION}:${SQL_INSTANCE}'*) echo 'review socket OK' ;; *) echo 'STOP: wrong socket/DB'; exit 3 ;; esac && pnpm --filter @reading-advantage/db migrate && pnpm --filter reading-advantage db:seed:small && pnpm --filter reading-advantage db:seed:demo"
-# The case guard fails closed if the socket connection name is wrong. It uses the
-# review secret only; no credential is printed. Confirm the rendered args below.
+JOB="${SERVICE}-db-migrate"
+GUARD="node -e \"const u=new URL(process.env.DATABASE_URL);if(u.pathname!=='/${REVIEW_DB}'||u.username!=='${REVIEW_DB_USER}'||u.searchParams.get('host')!=='/cloudsql/${FULL_CONNECTION}'){console.error('STOP: review URL identity mismatch');process.exit(3)}\""
+ARGS="-lc,export DIRECT_DATABASE_URL=\"\$DATABASE_URL\" && ${GUARD} && pnpm --filter @reading-advantage/db migrate && pnpm --filter reading-advantage db:seed:small && pnpm --filter reading-advantage db:seed:demo"
+echo "$ARGS"   # contains no credential; safe to display
 
-# Show the job's non-secret config before executing; verify image and args.
-gcloud run jobs describe "${SERVICE}-db-migrate" --project="$APP_PROJECT" --region="$REGION" \
-  --format='yaml(spec.template.spec.containers[0].image,spec.template.spec.containers[0].args,spec.template.spec.containers[0].env)'
+# Idempotent create/update. Never silently execute a pre-existing stale job.
+if gcloud run jobs describe "$JOB" --project="$APP_PROJECT" --region="$REGION" >/dev/null 2>&1; then
+  echo "JOB EXISTS: inspect before update; stale config is a stop condition"
+  gcloud run jobs describe "$JOB" --project="$APP_PROJECT" --region="$REGION" \
+    --format='yaml(spec.template.spec.containers[0].image,spec.template.spec.containers[0].args,spec.template.spec.serviceAccountName)'
+  read -r -p "Type UPDATE to replace this job with the verified config: " CONFIRM
+  test "$CONFIRM" = UPDATE || { echo 'STOP: stale job not updated'; exit 1; }
+  gcloud run jobs update "$JOB" \
+    --project="$APP_PROJECT" --region="$REGION" \
+    --image="$MIGRATE_IMAGE" \
+    --service-account="$REVIEW_RUNTIME_SA" \
+    --set-cloudsql-instances="$FULL_CONNECTION" \
+    --set-secrets="DATABASE_URL=${REVIEW_DB_URL_SECRET}:latest" \
+    --set-env-vars="NODE_ENV=production,ALLOW_DEMO_SEED_REMOTE=1" \
+    --command=sh --args="$ARGS"
+else
+  gcloud run jobs create "$JOB" \
+    --project="$APP_PROJECT" --region="$REGION" \
+    --image="$MIGRATE_IMAGE" \
+    --service-account="$REVIEW_RUNTIME_SA" \
+    --set-cloudsql-instances="$FULL_CONNECTION" \
+    --set-secrets="DATABASE_URL=${REVIEW_DB_URL_SECRET}:latest" \
+    --set-env-vars="NODE_ENV=production,ALLOW_DEMO_SEED_REMOTE=1" \
+    --command=sh --args="$ARGS"
+fi
 
-gcloud run jobs execute "${SERVICE}-db-migrate" \
-  --project="$APP_PROJECT" --region="$REGION" --wait
+# Verify the ACTUAL job image and args before execute. Fail on any mismatch.
+# Use JSON so long args are not wrapped; print only non-secret fields.
+gcloud run jobs describe "$JOB" --project="$APP_PROJECT" --region="$REGION" \
+  --format='json(spec.template.spec.containers[0].image,spec.template.spec.containers[0].args,spec.template.spec.containers[0].env,spec.template.spec.serviceAccountName)' \
+  | tee "${BUILD_TMP}/job-config.json"
+python3 - "$MIGRATE_IMAGE" "$REVIEW_DB" "$FULL_CONNECTION" "${BUILD_TMP}/job-config.json" <<'PY'
+import json, sys
+image, dbname, conn, path = sys.argv[1:5]
+d = json.load(open(path, encoding="utf-8"))
+c = d["spec"]["template"]["spec"]["containers"][0]
+args = " ".join(c.get("args", []))
+assert c.get("image") == image, "STOP: job image mismatch"
+assert f"u.pathname!=='/{dbname}'" in args, "STOP: job DB guard mismatch"
+assert f"/cloudsql/{conn}" in args, "STOP: job socket guard mismatch"
+assert c.get("env") and any(e.get("name") == "ALLOW_DEMO_SEED_REMOTE" for e in c["env"]), "STOP: seed opt-in missing"
+print("job image, DB guard, socket guard, and seed opt-in verified")
+PY
+echo 'execute only now'
 
+gcloud run jobs execute "$JOB" --project="$APP_PROJECT" --region="$REGION" --wait
 gcloud logging read \
-  "resource.type=\"cloud_run_job\" AND resource.labels.job_name=\"${SERVICE}-db-migrate\"" \
+  "resource.type=\"cloud_run_job\" AND resource.labels.job_name=\"${JOB}\"" \
   --project="$APP_PROJECT" --limit=120 \
   --format='value(timestamp,severity,textPayload,jsonPayload.message)'
 ```
@@ -459,7 +536,7 @@ Migration 0076 is index-only and must run before the new app code serves awards.
 
 ## 7. Authenticated access and proof of DB/service isolation
 
-With private IAM, every direct `run.app` request needs an identity token. Cookies are `Secure`, so use HTTPS throughout. The browser goes to the HTTPS run.app URL with an identity-aware browser extension, or to an HTTPS tunnel that forwards to the service; a plain HTTP loopback proxy drops the cookie.
+With private IAM, every direct `run.app` request needs an identity token. Cookies are `Secure` when `NODE_ENV=production`. For curl against `run.app`, use HTTPS and a bearer token on every request. For the browser, use `gcloud run services proxy` over loopback HTTP and explicitly test whether Chromium stores and sends the `Secure` cookie; if it blocks, stop and switch to the HTTPS browser path described in section 7.3.
 
 ### 7.1 Authenticated curl (HTTPS, token on every request)
 
@@ -473,49 +550,71 @@ grep -qi 'Sign in' /tmp/opencode/review-signin.html && echo 'sign-in marker pres
 unset ID_TOKEN
 ```
 
-### 7.2 Signed-in API checks over HTTPS with secure cookies
+### 7.2 Resolve a real seeded article id, then sign in and check the API
 
-The demo username and password are read from source, not from this file. The PM reads them once and supplies them to `read -s`. No password is placed in curl argv or logs. Use a cookie jar and `--cacert` if the HTTPS tunnel uses a local CA.
+The demo username and password come from the seed source, not this file. The id `8b4778e3-...` in `lib/demo-media.ts` is a synthetic fixture marker, **not** a seeded row. Resolve the article id from the seeded review DB through the Auth Proxy, or from the actual `/api/v1/articles` list response, and fail closed if the article is not a `demo-lesson` row.
+
+Resolve from the DB (authoritative; run in PM terminal 2 through the proxy):
+
+```bash
+set -euo pipefail
+read -r -s -p "Review role password: " VERIFY_PASS; echo
+ARTICLE_ID="$(PGPASSWORD="$VERIFY_PASS" psql -t -A \
+  "host=127.0.0.1 port=15433 dbname=${REVIEW_DB} user=${REVIEW_DB_USER} sslmode=disable" \
+  -v ON_ERROR_STOP=1 \
+  -c "SELECT id::text FROM articles WHERE topic = 'demo-lesson' ORDER BY id LIMIT 1;")"
+unset VERIFY_PASS
+: "${ARTICLE_ID:?STOP: no seeded demo-lesson article; check the seed job}"
+echo "seeded demo article id: $ARTICLE_ID"
+```
+
+Alternative: resolve from the actual list route `/api/v1/articles` (the route exists and the working local check uses it). If you use this path, still confirm the detail response topic is `demo-lesson`; never call the first unrelated article a demo article.
+
+Now sign in and check the API. Build the JSON body with Python from environment variables and pipe it directly into curl on stdin. No fixed login file is written.
 
 ```bash
 set -euo pipefail
 ID_TOKEN="$(gcloud auth print-identity-token)"
 read -r -s -p "Demo student username (from seed source): " DEMO_USER; echo
 read -r -s -p "Demo password (from seed source): " DEMO_PASS; echo
-# Build the JSON body on stdin so the password never appears in argv or logs.
-printf '{"username":"%s","password":"%s"}' "$DEMO_USER" "$DEMO_PASS" \
-  | python3 -c 'import json,sys; print(json.dumps(json.load(sys.stdin)))' > /tmp/opencode/review-login.json
-unset DEMO_PASS
-
+export DEMO_USER DEMO_PASS
 JAR="$(mktemp)"
-curl -sS -o /dev/null -w 'login=%{http_code}\n' \
-  -H "Authorization: Bearer $ID_TOKEN" \
-  -c "$JAR" -b "$JAR" \
-  -X POST "$REVIEW_URL/api/auth/login" \
-  -H 'Content-Type: application/json' \
-  --data-binary @/tmp/opencode/review-login.json
-# Verify the Secure cookie was stored and is being sent.
+python3 -c 'import json,os,sys; sys.stdout.write(json.dumps({"username":os.environ["DEMO_USER"],"password":os.environ["DEMO_PASS"]}))' \
+  | curl -sS -o /dev/null -w 'login=%{http_code}\n' \
+      -H "Authorization: Bearer $ID_TOKEN" \
+      -c "$JAR" -b "$JAR" \
+      -X POST "$REVIEW_URL/api/auth/login" \
+      -H 'Content-Type: application/json' \
+      --data-binary @-
+unset DEMO_USER DEMO_PASS
 grep -qi '#HttpOnly_' "$JAR" && echo 'cookie jar holds HttpOnly cookie' || echo 'CHECK COOKIE: jar has no HttpOnly marker'
 curl -sS -o /dev/null -w 'session=%{http_code}\n' \
   -H "Authorization: Bearer $ID_TOKEN" -b "$JAR" "$REVIEW_URL/api/auth/session"
 
-# List articles, then read a seeded demo article. The article id comes from the
-# list response; do not hardcode it. Filter for topic demo-lesson if present.
+DETAIL="$(mktemp)"
 curl -sS -H "Authorization: Bearer $ID_TOKEN" -b "$JAR" \
-  "$REVIEW_URL/api/v1/articles" -o /tmp/opencode/review-articles.json
-ARTICLE_ID="$(python3 -c 'import json; d=json.load(open("/tmp/opencode/review-articles.json")); items=d if isinstance(d,list) else d.get("articles",d.get("data",[])); print(items[0]["id"] if items else "")')"
-: "${ARTICLE_ID:?STOP: no seeded article id returned; check DB seed}"
-curl -sS -H "Authorization: Bearer $ID_TOKEN" -b "$JAR" \
-  "$REVIEW_URL/api/v1/articles/$ARTICLE_ID" -o /tmp/opencode/review-detail.json
-python3 -c 'import json; d=json.load(open("/tmp/opencode/review-detail.json")); print("topic=",d.get("topic"),"title=",d.get("title"))'
-# Expected topic marker: demo-lesson. Record the id and output in the evidence.
-rm -f "$JAR" /tmp/opencode/review-login.json
+  "$REVIEW_URL/api/v1/articles/$ARTICLE_ID" -o "$DETAIL"
+python3 - "$DETAIL" <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1], encoding="utf-8"))
+topic = d.get("topic")
+print("topic=", topic, "title=", d.get("title"))
+assert topic == "demo-lesson", "STOP: article is not a seeded demo lesson"
+PY
+rm -f "$JAR" "$DETAIL"
 unset ID_TOKEN
 ```
 
-### 7.3 Browser access
+### 7.3 Browser access: concrete private-service route
 
-Open an HTTPS session to `$REVIEW_URL` with an identity-aware browser. If the browser cannot carry the IAM token, use an authenticated HTTPS tunnel and confirm the browser sends cookies (`Secure` requires HTTPS). Sign in with the demo credentials from source. Do not paste credentials into the transcript.
+Use `gcloud run services proxy` in a dedicated terminal. It listens on loopback HTTP. Login cookies are `Secure` when `NODE_ENV=production`, so Chromium may refuse to store or send them over `http://127.0.0.1`. Test it explicitly.
+
+```bash
+# PM terminal 3: keep this running during the browser check.
+gcloud run services proxy "$SERVICE" --project="$APP_PROJECT" --region="$REGION" --port=31881
+```
+
+Open `http://127.0.0.1:31881/en/auth/signin` in Chromium. Sign in with the demo credentials from source. Then confirm the browser sends the session cookie on `/en/student/read` and the article detail route. If Chromium blocks the `Secure` cookie over loopback HTTP, stop and use the HTTPS browser path: browse `$REVIEW_URL` directly with an identity-aware browser that carries an IAM token, or terminate TLS locally in front of the proxy and confirm the cookie is stored and sent. Do not claim a signed-in browser pass while the cookie is blocked.
 
 ## 8. Production revision and traffic: after-state proof
 
