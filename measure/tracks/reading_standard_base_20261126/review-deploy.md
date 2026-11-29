@@ -34,9 +34,20 @@ Facts read from the repository. Recheck with the preflight in section 1.
 | **Build-context trap:** root `.gcloudignore` excludes `apps/*` with no `!apps/reading-advantage` re-include, and excludes `measure/`. Extracting an archive into a directory and submitting that directory still applies `.gcloudignore`. Use a `.tar.gz` as the Cloud Build source, or pass an explicit ignore file. | `.gcloudignore` lines 3-24; `gcloud builds submit --help` (`--ignore-file`) |
 | P4.8 acceptance: paste deployed SHA, review URL, curl transcript, browser transcript for image/audio/translation/questions into `phase-p4-review.md`; add a signed-in legitimate game completion and a signed-in Start-then-answer flow; prove no production revision or traffic changed; then run `child-closeout.py`. Do not mark P4.8 done in plan.md. | `plan.md` lines 505-510 |
 
+## PM read-only preflight, 04:05 (observed facts, not agent-executed)
+
+The PM ran a read-only preflight. These are observations, not claims of a completed deploy:
+
+- The Artifact Registry repository `primary-advantage-repo` exists **only** in project `primary-advantage`. It does **not** exist in `reading-advantage`.
+- New PM decision: keep the exact source SHA `f687dc627717dc8d60c739c00582d1d6c49330c2`. Set `BUILD_PROJECT=primary-advantage` and `APP_PROJECT=reading-advantage`. The review YAML uses `$PROJECT_ID/primary-advantage-repo`, so submit it in `BUILD_PROJECT`. The built image is `asia-southeast1-docker.pkg.dev/primary-advantage/primary-advantage-repo/reading-advantage-review:$BUILD_ID`.
+- Build and status commands (submit, log, describe, artifact describe) use `BUILD_PROJECT`. Deploy, service, job, secrets, and runtime IAM use `APP_PROJECT`.
+- Cloud SQL instance confirmed: `reading-advantage:asia-southeast1:cloud-sql`, `POSTGRES_17`, `db-g1-small`. It holds 14 databases including production `reading_advantage`. The review DB `reading_advantage_demo_review` was absent at preflight.
+- Production service revision at preflight: `reading-advantage-web-00794-sdj`, traffic `100%`. The PM will capture the before state again when ready, and the PM runs all mutating sections in daytime after GCP cost cleanup ends. No simultaneous infrastructure changes. The PM uses the approved admin credential supplied through a private card.
+- Before-state evidence from preflight is recorded here as an observation. Section 2.2 recaptures it before any mutation; the recaptured file is the authoritative comparison.
+
 ## 0. Variables the PM must set or confirm
 
-Run this block first. It only reads state and sets local shell variables. It makes no cloud change. If a discovery command returns empty or conflicting values, stop and confirm the instance identifier with the owner. Do not invent a Cloud SQL instance.
+Run this block first. It only reads state and sets local shell variables. It makes no cloud change. If a discovery command returns empty or conflicting values, stop and confirm with the owner. Do not invent a Cloud SQL instance.
 
 ```bash
 set -euo pipefail
@@ -51,23 +62,25 @@ APP_DIFF="$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json
 test -z "$APP_DIFF" || { echo "STOP: app source differs from subject SHA: $APP_DIFF"; exit 1; }
 echo "source check: subject SHA is ancestor and app source is unchanged"
 
-APP_PROJECT=reading-advantage      # confirm with owner
-REGION=asia-southeast1             # from cloudbuild-review.yaml
-AR_REPO=primary-advantage-repo     # from cloudbuild-review.yaml
-SERVICE=reading-advantage-review   # NEW distinct review service
-PROD_SERVICE=reading-advantage-web # production service; READ ONLY
+BUILD_PROJECT=primary-advantage     # Artifact Registry repo lives here (PM preflight)
+APP_PROJECT=reading-advantage       # service, job, secrets, Cloud SQL project
+REGION=asia-southeast1              # from cloudbuild-review.yaml
+AR_REPO=primary-advantage-repo      # from cloudbuild-review.yaml
+SERVICE=reading-advantage-review    # NEW distinct review service
+PROD_SERVICE=reading-advantage-web  # production service; READ ONLY
 REVIEW_DB=reading_advantage_demo_review  # distinct DB; never production
-MAINT_DB=postgres                  # maintenance DB for admin psql; read only
+MAINT_DB=postgres                   # maintenance DB for admin psql; read only
 
-# Unknown inputs. Fill after discovery in section 2. Do not guess.
-SQL_PROJECT="${SQL_PROJECT:-}"      # project that owns Cloud SQL; confirm with owner
-SQL_INSTANCE="${SQL_INSTANCE:-}"    # instance name; confirm with owner
+# Confirmed by PM preflight; keep explicit so no command guesses them.
+SQL_PROJECT=reading-advantage
+SQL_INSTANCE=cloud-sql
+FULL_CONNECTION="${SQL_PROJECT}:${REGION}:${SQL_INSTANCE}"
 REVIEW_DB_USER="${REVIEW_DB_USER:-}"  # NEW NOSUPERUSER review role
 REVIEW_RUNTIME_SA="${SERVICE}-cloud-run@${APP_PROJECT}.iam.gserviceaccount.com"
 
-echo "APP_PROJECT=$APP_PROJECT REGION=$REGION AR_REPO=$AR_REPO"
+echo "BUILD_PROJECT=$BUILD_PROJECT APP_PROJECT=$APP_PROJECT REGION=$REGION AR_REPO=$AR_REPO"
 echo "SERVICE=$SERVICE PROD_SERVICE=$PROD_SERVICE REVIEW_DB=$REVIEW_DB"
-echo "SQL_PROJECT=$SQL_PROJECT SQL_INSTANCE=$SQL_INSTANCE REVIEW_RUNTIME_SA=$REVIEW_RUNTIME_SA"
+echo "SQL_CONNECTION=$FULL_CONNECTION REVIEW_RUNTIME_SA=$REVIEW_RUNTIME_SA"
 ```
 
 Cost note: the service uses `--min 0 --max 1` and `--cpu-throttling`, so idle compute is not billed. Cloud SQL and Artifact Registry storage still incur cost while the review DB and image exist. Keep min 0 after acceptance. Do not claim the review is free.
@@ -93,28 +106,23 @@ print("review config: build/push only, no deploy, no service env")
 PY
 gcloud auth list
 gcloud config get-value project
-gcloud artifacts repositories describe "$AR_REPO" --location="$REGION" --project="$APP_PROJECT"
+gcloud artifacts repositories describe "$AR_REPO" --location="$REGION" --project="$BUILD_PROJECT"
 ```
 
 Stop if any assertion fails. Note the `.gcloudignore` trap: use the `.tar.gz` source in section 3.
 
 ## 2. Confirm the Cloud SQL instance, then create the review DB and role
 
-Do not skip confirmation. A wrong instance touches a shared production database. These commands read metadata first. The PM must paste the discovered instance into `SQL_INSTANCE` and confirm before any mutation.
+Do not skip confirmation. A wrong instance touches a shared production database. The PM preflight already identified `reading-advantage:asia-southeast1:cloud-sql` (`POSTGRES_17`, `db-g1-small`, 14 databases including production `reading_advantage`). Recheck the identity before mutation.
 
-### 2.1 Discover and confirm
+### 2.1 Reconfirm the instance from preflight
 
 ```bash
 set -euo pipefail
-for p in "$APP_PROJECT" reading-advantage; do
-  echo "== instances in $p =="
-  gcloud sql instances list --project="$p" \
-    --format='table(name,region,databaseVersion,instanceType)'
-done
-: "${SQL_INSTANCE:?STOP: set SQL_INSTANCE to the confirmed instance name}"
-SQL_PROJECT="${SQL_PROJECT:-$APP_PROJECT}"
+: "${SQL_PROJECT:?STOP: set SQL_PROJECT from preflight}"
+: "${SQL_INSTANCE:?STOP: set SQL_INSTANCE from preflight}"
 gcloud sql instances describe "$SQL_INSTANCE" --project="$SQL_PROJECT" \
-  --format='value(name,region,settings.tier)'
+  --format='value(name,region,databaseVersion,settings.tier)'
 echo "STOP CHECK: confirm this exact instance with the owner before continuing: ${SQL_PROJECT}:${REGION}:${SQL_INSTANCE}"
 ```
 
@@ -298,9 +306,9 @@ for path in \
   grep -Fxq "$path" "$TAR_LIST" || { echo "STOP: missing $path in archive"; exit 1; }
 done
 
-# Submit asynchronously. --format emits only THIS submit's build ID.
+# Submit asynchronously in BUILD_PROJECT. --format emits only THIS submit's ID.
 BUILD_ID="$(gcloud builds submit \
-  --project="$APP_PROJECT" \
+  --project="$BUILD_PROJECT" \
   --region="$REGION" \
   --async \
   --format='value(id)' \
@@ -309,18 +317,35 @@ BUILD_ID="$(gcloud builds submit \
 : "${BUILD_ID:?STOP: set BUILD_ID from the submit output before continuing}"
 export BUILD_ID
 
-# Confirm the exact build reached SUCCESS. Do not guess from "builds list".
-gcloud builds describe "$BUILD_ID" --project="$APP_PROJECT" --region="$REGION" \
-  --format='value(id,status,results.images[0].name)' | tee "${BUILD_TMP}/build-status.txt"
+# Wait for THIS build to reach a terminal state. An immediate describe sees
+# QUEUED or WORKING and proves nothing. Stream logs for the exact ID first.
+gcloud builds log --stream "$BUILD_ID" --project="$BUILD_PROJECT" --region="$REGION" \
+  | tee "${BUILD_TMP}/submit-stream.log"
+# Bounded polling of the SAME ID. Never resubmit on a non-terminal status.
+for i in $(seq 1 90); do
+  STATUS="$(gcloud builds describe "$BUILD_ID" --project="$BUILD_PROJECT" --region="$REGION" \
+    --format='value(status)')"
+  case "$STATUS" in
+    SUCCESS) break ;;
+    FAILURE|TIMEOUT|CANCELLED|EXPIRED|ERROR) echo "STOP: build $BUILD_ID terminal status $STATUS"; exit 1 ;;
+  esac
+  sleep 20
+done
+test "$STATUS" = SUCCESS || { echo 'STOP: build did not reach SUCCESS within the bound'; exit 1; }
+gcloud builds describe "$BUILD_ID" --project="$BUILD_PROJECT" --region="$REGION" \
+  --format='value(id,status,results.images[0].name,results.images[0].digest)' \
+  | tee "${BUILD_TMP}/build-status.txt"
 grep -q 'SUCCESS' "${BUILD_TMP}/build-status.txt" || { echo 'STOP: build did not succeed'; exit 1; }
 
-export REVIEW_IMAGE="asia-southeast1-docker.pkg.dev/${APP_PROJECT}/${AR_REPO}/reading-advantage-review:${BUILD_ID}"
-gcloud artifacts docker images describe "$REVIEW_IMAGE" --project="$APP_PROJECT"
+export REVIEW_IMAGE="asia-southeast1-docker.pkg.dev/${BUILD_PROJECT}/${AR_REPO}/reading-advantage-review:${BUILD_ID}"
+gcloud artifacts docker images describe "$REVIEW_IMAGE" --project="$BUILD_PROJECT" \
+  | tee "${BUILD_TMP}/image-describe.txt"
+grep -qE 'digest|Digest' "${BUILD_TMP}/image-describe.txt" || { echo 'STOP: artifact digest not shown'; exit 1; }
 echo "pushed review image: $REVIEW_IMAGE"
 echo "archive retained at: $ARCHIVE (for the migration build in section 6)"
 ```
 
-The image address contains `primary-advantage-repo/reading-advantage-review:$BUILD_ID`, not `web/reading-advantage-web`. The tag is immutable evidence of the build.
+The image address is `asia-southeast1-docker.pkg.dev/primary-advantage/primary-advantage-repo/reading-advantage-review:$BUILD_ID`, not `web/reading-advantage-web`. The build runs in `BUILD_PROJECT=primary-advantage` because the repo exists only there. The tag is immutable evidence of the build.
 
 ## 4. Create review Secret Manager entries (names only; no values in this file)
 
@@ -347,8 +372,10 @@ echo "review DB URL secret version added; value not printed"
 
 Existing vs newly created:
 
-- **New:** `reading-advantage-review` service, `reading_advantage_demo_review` DB, review role, `reading-review-database-url`, `reading-review-next-public-base-url`, review runtime service account, review migration/seed job (section 6).
-- **Existing, read only:** project `reading-advantage`, region `asia-southeast1`, Artifact Registry `primary-advantage-repo`, the confirmed Cloud SQL instance, production service `reading-advantage-web`, production secrets and production `DATABASE_URL`.
+- **New:** `reading-advantage-review` service, `reading_advantage_demo_review` DB, review role, `reading-review-database-url`, `reading-review-next-public-base-url`, review runtime service account, review migration/seed job (section 6), the repo-level `roles/artifactregistry.reader` binding on `BUILD_PROJECT` repo.
+- **Existing, read only:** project `reading-advantage`, build project `primary-advantage`, region `asia-southeast1`, Artifact Registry `primary-advantage-repo` (in `primary-advantage` only), Cloud SQL `reading-advantage:asia-southeast1:cloud-sql`, production service `reading-advantage-web`, production secrets and production `DATABASE_URL`.
+
+The PM runs all mutating sections in daytime, after GCP cost cleanup ends, with the approved admin credential supplied through a private card. Do not run simultaneous infrastructure changes. No agent executes these commands.
 
 ## 5. Deploy the NEW review service (never the production service)
 
@@ -365,6 +392,23 @@ gcloud secrets get-iam-policy "$REVIEW_DB_URL_SECRET" --project="$APP_PROJECT"
 gcloud secrets add-iam-policy-binding "$REVIEW_DB_URL_SECRET" \
   --project="$APP_PROJECT" --member="serviceAccount:${REVIEW_RUNTIME_SA}" \
   --role="roles/secretmanager.secretAccessor"
+
+# The image lives in BUILD_PROJECT. Grant Artifact Registry reader ONLY at the
+# repository level to the reading-advantage compute runtime service account.
+# Derive the project number from reading-advantage, never hardcode it.
+READING_PROJECT_NUMBER="$(gcloud projects describe "$APP_PROJECT" --format='value(projectNumber)')"
+: "${READING_PROJECT_NUMBER:?STOP: could not derive reading-advantage project number}"
+RUNTIME_ARTIFACT_SA="service-${READING_PROJECT_NUMBER}@serverless-robot-prod.iam.gserviceaccount.com"
+echo "artifact reader member: $RUNTIME_ARTIFACT_SA"
+
+# Inspect existing repo IAM BEFORE any grant. Do not use project-wide grants.
+gcloud artifacts repositories get-iam-policy "$AR_REPO" \
+  --location="$REGION" --project="$BUILD_PROJECT"
+gcloud artifacts repositories add-iam-policy-binding "$AR_REPO" \
+  --location="$REGION" --project="$BUILD_PROJECT" \
+  --member="serviceAccount:${RUNTIME_ARTIFACT_SA}" \
+  --role="roles/artifactregistry.reader"
+
 # Cloud SQL Client on the project that owns the instance. Check before granting.
 gcloud projects get-iam-policy "$SQL_PROJECT" \
   --flatten='bindings[].members' --filter="bindings.members:serviceAccount:${REVIEW_RUNTIME_SA}" \
@@ -431,7 +475,7 @@ Do not generate a custom Dockerfile. The `builder` stage of the exact `apps/read
 ```bash
 set -euo pipefail
 MIGRATE_CONFIG="${BUILD_TMP}/cloudbuild-review-migrate.yaml"
-MIGRATE_IMAGE="asia-southeast1-docker.pkg.dev/${APP_PROJECT}/${AR_REPO}/reading-review-migrate:${BUILD_ID}"
+MIGRATE_IMAGE="asia-southeast1-docker.pkg.dev/${BUILD_PROJECT}/${AR_REPO}/reading-review-migrate:${BUILD_ID}"
 cat > "$MIGRATE_CONFIG" <<EOF
 steps:
   - name: gcr.io/cloud-builders/docker
@@ -455,12 +499,26 @@ EOF
 cat "$MIGRATE_CONFIG"
 
 MIGRATE_BUILD_ID="$(gcloud builds submit \
-  --project="$APP_PROJECT" --region="$REGION" \
+  --project="$BUILD_PROJECT" --region="$REGION" \
   --async --format='value(id)' \
   --config="$MIGRATE_CONFIG" "$ARCHIVE" | tee "${BUILD_TMP}/migrate-submit.log" | tail -1)"
 : "${MIGRATE_BUILD_ID:?STOP: set MIGRATE_BUILD_ID from submit output}"
-gcloud builds describe "$MIGRATE_BUILD_ID" --project="$APP_PROJECT" --region="$REGION" \
-  --format='value(id,status,results.images[0].name)' | tee "${BUILD_TMP}/migrate-status.txt"
+# Stream logs for THIS build, then poll the SAME ID to a terminal state.
+gcloud builds log --stream "$MIGRATE_BUILD_ID" --project="$BUILD_PROJECT" --region="$REGION" \
+  | tee "${BUILD_TMP}/migrate-stream.log"
+for i in $(seq 1 90); do
+  MSTATUS="$(gcloud builds describe "$MIGRATE_BUILD_ID" --project="$BUILD_PROJECT" --region="$REGION" \
+    --format='value(status)')"
+  case "$MSTATUS" in
+    SUCCESS) break ;;
+    FAILURE|TIMEOUT|CANCELLED|EXPIRED|ERROR) echo "STOP: migration build $MIGRATE_BUILD_ID terminal status $MSTATUS"; exit 1 ;;
+  esac
+  sleep 20
+done
+test "$MSTATUS" = SUCCESS || { echo 'STOP: migration build did not reach SUCCESS within the bound'; exit 1; }
+gcloud builds describe "$MIGRATE_BUILD_ID" --project="$BUILD_PROJECT" --region="$REGION" \
+  --format='value(id,status,results.images[0].name,results.images[0].digest)' \
+  | tee "${BUILD_TMP}/migrate-status.txt"
 grep -q 'SUCCESS' "${BUILD_TMP}/migrate-status.txt" || { echo 'STOP: migration image build did not succeed'; exit 1; }
 echo "migration image: $MIGRATE_IMAGE (build $MIGRATE_BUILD_ID SUCCESS)"
 ```
@@ -483,8 +541,8 @@ echo "$ARGS"   # contains no credential; safe to display
 # Idempotent create/update. Never silently execute a pre-existing stale job.
 if gcloud run jobs describe "$JOB" --project="$APP_PROJECT" --region="$REGION" >/dev/null 2>&1; then
   echo "JOB EXISTS: inspect before update; stale config is a stop condition"
-  gcloud run jobs describe "$JOB" --project="$APP_PROJECT" --region="$REGION" \
-    --format='yaml(spec.template.spec.containers[0].image,spec.template.spec.containers[0].args,spec.template.spec.serviceAccountName)'
+  gcloud run jobs describe "$JOB" --project="$APP_PROJECT" --region="$REGION" --format=json \
+    | python3 -c 'import json,sys; d=json.load(sys.stdin); s=d.get("spec",{}); t=s.get("template",{}).get("spec",{}); tpl=t.get("template",{}).get("spec",t); c=tpl.get("containers",[{}])[0]; print("image:",c.get("image")); print("serviceAccount:",t.get("serviceAccountName")); print("args:"," ".join(c.get("args",[])))'
   read -r -p "Type UPDATE to replace this job with the verified config: " CONFIRM
   test "$CONFIRM" = UPDATE || { echo 'STOP: stale job not updated'; exit 1; }
   gcloud run jobs update "$JOB" \
@@ -506,22 +564,40 @@ else
     --command=sh --args="$ARGS"
 fi
 
-# Verify the ACTUAL job image and args before execute. Fail on any mismatch.
-# Use JSON so long args are not wrapped; print only non-secret fields.
-gcloud run jobs describe "$JOB" --project="$APP_PROJECT" --region="$REGION" \
-  --format='json(spec.template.spec.containers[0].image,spec.template.spec.containers[0].args,spec.template.spec.containers[0].env,spec.template.spec.serviceAccountName)' \
+# Verify the ACTUAL job resource config before execute. Fail on any mismatch.
+# Cloud Run Jobs v1 nests the container under
+# spec.template.spec.template.spec.containers[0]; v2 task templates put it under
+# spec.template.spec.containers[0]. Read FULL json and resolve both shapes.
+# Print only selected non-secret fields; secret values are never printed.
+gcloud run jobs describe "$JOB" --project="$APP_PROJECT" --region="$REGION" --format=json \
   | tee "${BUILD_TMP}/job-config.json"
-python3 - "$MIGRATE_IMAGE" "$REVIEW_DB" "$FULL_CONNECTION" "${BUILD_TMP}/job-config.json" <<'PY'
+python3 - "$MIGRATE_IMAGE" "$REVIEW_DB" "$REVIEW_DB_USER" "$FULL_CONNECTION" "$REVIEW_DB_URL_SECRET" "$REVIEW_RUNTIME_SA" "${BUILD_TMP}/job-config.json" <<'PY'
 import json, sys
-image, dbname, conn, path = sys.argv[1:5]
+image, dbname, dbuser, conn, secret, sa, path = sys.argv[1:8]
 d = json.load(open(path, encoding="utf-8"))
-c = d["spec"]["template"]["spec"]["containers"][0]
+spec = d.get("spec", {})
+tplspec = spec.get("template", {}).get("spec", {})
+# v1: nested execution template; v2: task template directly under template.spec.
+nested = tplspec.get("template", {}).get("spec")
+task = nested if isinstance(nested, dict) and "containers" in nested else tplspec
+c = task.get("containers", [{}])[0]
 args = " ".join(c.get("args", []))
+env = c.get("env", [])
+names = {e.get("name") for e in env if isinstance(e, dict)}
+print("resolved shape:", "v1-nested" if nested else "v2-task")
+print("image:", c.get("image"))
+print("serviceAccount:", tplspec.get("serviceAccountName"))
+print("env names:", sorted(names))
 assert c.get("image") == image, "STOP: job image mismatch"
+assert tplspec.get("serviceAccountName") == sa, "STOP: job service account mismatch"
 assert f"u.pathname!=='/{dbname}'" in args, "STOP: job DB guard mismatch"
+assert f"u.username!=='{dbuser}'" in args, "STOP: job user guard mismatch"
 assert f"/cloudsql/{conn}" in args, "STOP: job socket guard mismatch"
-assert c.get("env") and any(e.get("name") == "ALLOW_DEMO_SEED_REMOTE" for e in c["env"]), "STOP: seed opt-in missing"
-print("job image, DB guard, socket guard, and seed opt-in verified")
+assert "ALLOW_DEMO_SEED_REMOTE" in names, "STOP: seed opt-in missing"
+assert "DATABASE_URL" in names, "STOP: DATABASE_URL binding missing"
+assert any(e.get("name") == "DATABASE_URL" and "valueFrom" in e and "secretKeyRef" in e.get("valueFrom", {}).get("secretRef", {}) and e["valueFrom"]["secretRef"].get("name") == secret for e in env if isinstance(e, dict)), "STOP: DATABASE_URL must reference the review secret"
+assert not any(e.get("name") == "DATABASE_URL" and "value" in e for e in env if isinstance(e, dict)), "STOP: literal DATABASE_URL value present"
+print("job image, service account, DB/socket/user guard, secret ref, and seed opt-in verified")
 PY
 echo 'execute only now'
 
@@ -687,8 +763,8 @@ Keep `--min 0 --max 1` after acceptance. Cloud SQL and Artifact Registry storage
 
 ## Required inputs the PM must supply
 
-- `SQL_INSTANCE` and `SQL_PROJECT`: confirmed Cloud SQL instance identifier (discover in section 2; not invented).
-- Approved Cloud SQL admin login through the Auth Proxy; no default superuser login is created here.
+- `BUILD_PROJECT=primary-advantage` and `APP_PROJECT=reading-advantage`: fixed by PM preflight decision. `SQL_PROJECT=reading-advantage`, `SQL_INSTANCE=cloud-sql` are confirmed; recheck identity before mutation.
+- Approved Cloud SQL admin login through the Auth Proxy, supplied through a private card; no default superuser login is created here.
 - `REVIEW_DB_USER`: new `NOSUPERUSER NOCREATEDB NOCREATEROLE` role name.
 - Review role password set with `\password`, read securely, and used only to build the review URL and verify the DB.
 - Demo student username and password from the seed source, supplied to `read -s`, never in argv or a transcript.
