@@ -281,11 +281,16 @@ PM 2026-11-23: parked until after the 30 Nov launch.
   - Done when: each regression has a fix and a gate result, or a PM decision recorded in this track.
   - Strategy: `test-strategy.md` section 5c. Rounds by cause class: G1 `types-default`, G2 `baseurl-removed`, G3 `diagnostic-change`, G4 `js-api-consumer`, then the final re-run GF.
   - Planned records: `evidence/phase3/trial/fixes.json`, `patches/G<n>.patch`, `pm-decisions/js-api-consumer.md`, and `regressions-after.json`.
-- [~] Task: Run the 7.1 beta as one extra data point.
+- [x] Task: Run the 7.1 beta as one extra data point. [commit: a17031aa8cafa5a1a10beb899c86f321443cc38a] Evidence: `measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/beta-extra.json`
   - What: in the same worktree, repeat the type check on `packages/types`, `packages/domain`,
     and `apps/primary-advantage` with the 7.1 beta. Label the result "extra data point".
   - Files: trial evidence (same folder).
   - Done when: the table has a separate, labeled 7.1 beta row; no gate decision uses it.
+  - Green: beta tag `7.1.0-beta` from `npm view typescript dist-tags --json` (`TS_BETA_TAG=`). Isolated side install at `$WT/.ts71-beta` with `npm install --prefix ... --no-package-lock --ignore-scripts`; `LOCK_CHANGED=0` for both lockfiles. Trial head `f08a0339ad25c80ceaf014afa93c82dfae9f1884` measured by git in every gate driver.
+  - Rows (beta exit/diagnostics then paired stable 7.0.2 exit/diagnostics, elapsed_s): `packages/types` 0/0 and 0/0 (0.653 s); `packages/domain` 2/3 and 1/3 (2.883 s); `apps/primary-advantage` 0/0 and 0/0 (7.119 s). Every row is `extra data point` with `gate_use` false. Stable verdict `regressions-found` equals `regressions.json`; a beta `trial_compiler` raises.
+  - Six gates exited 0: `TR6-registry`, `TR6-install-beta`, three `TR6-pair-*`, `TR6-restore`. Every gate log carries `TRIAL_HEAD`, `DIRTY=0`, `PROBE=0`, and `HEAVY_PRIORITY=p2` where heavy; timings are unclipped (`wall_total_s >= elapsed_s`). Load gate MAX_LOAD1 6 with a 60 s cap; the install waited 60 s at load 16.00. Restore proves `TSC_VERSION=Version 7.0.2` and `TS_SINGLE=1`.
+  - Gate: `Ran 55 tests`, `OK` with Green SHA a17031aa8cafa5a1a10beb899c86f321443cc38a; earlier classes `Ran 185 tests OK`, vinext `Ran 29 tests OK (skipped=21)`, FixFinal keeps its 10 documented TR5-GF-1..5 record-shape failures.
+  - Green log: `measure/runs/typescript7_native_migration_20260710/green-p3t-tr6-b25370e.log`.
 
 #### TR6 Red evidence (Mid Red, 2026-11-29)
 
@@ -304,7 +309,7 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - The TR5 GF class (`P3TrialFixFinalTests`) shows 10 failures at this HEAD; they are not new. The pristine HEAD file (via `git stash`) fails the same 10: every failure funnels through `_gf_context()` on the closeout evidence (doubled `fixes.json` entries, the late-row shape, the `labels_5b8` loop), matching the documented late findings TR5-GF-1..5 that this round closes per the PM cap of 2026-11-29 17:35. This round does not edit that class.
 - No install, build, type check, or heavy job ran. No production source, manifest, lockfile, trial file, or patch changed. No push and no deploy ran.
 - TR6 stays `[~]`. Green owns the beta record, the side-install and pair gate logs with their committed drivers, and review. Handoff (defaults taken; orchestrator can reverse): Green implements exactly the `P3TrialBetaTests` contract above; no user question needed.
-- [ ] Task: Write the one-compiler plan and the report to the PM.
+- [~] Task: Write the one-compiler plan and the report to the PM.
   - What: (a) show how `typescript-eslint` stops needing the TypeScript 5 API: the Oxlint
     type-aware path through tsgolint on typescript-go; (b) list every other consumer of the
     TypeScript JS API from `surface-inventory.json` (the type check inside `next build`,
