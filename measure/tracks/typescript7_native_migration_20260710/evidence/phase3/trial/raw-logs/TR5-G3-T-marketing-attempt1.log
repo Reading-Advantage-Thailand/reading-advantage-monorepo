@@ -1,0 +1,33 @@
+WS=marketing
+SIDE=B
+ATTEMPT=1
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 7.0.2
+TYPESCRIPT_PACKAGE=7.0.2
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g3.py
+DIRTY=0
+PROBE=0
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=5.73
+MEMAVAIL_MB_START=19402
+SWAPFREE_KIB_START=7749296
+$ pnpm --filter marketing exec vitest run --maxWorkers=1 app/__tests__/phase-1-boot.test.ts
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/marketing
+
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  10:10:47
+   Duration  1.20s (transform 429ms, setup 0ms, import 32ms, tests 1.07s, environment 0ms)
+
+WS_EXIT=0
+DIAGNOSTICS=0
+PEAK_RSS_KIB=277928
+ELAPSED_MS=3770
+LOAD1_END=5.43
+SWAP_GROWTH_KIB=8
+VALID=1
+TSCONFIG_CHANGED=0
+TSCONFIG_CHANGED_PATHS=apps/marketing/app/__tests__/phase-1-boot.test.ts,packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts

@@ -58,6 +58,20 @@
       ],
       "attempts": 1,
       "status": "done"
+    },
+    {
+      "id": "G3",
+      "cause_class": "diagnostic-change",
+      "order": 3,
+      "patch": "evidence/phase3/trial/patches/G3.patch",
+      "trial_commit": "f08a0339ad25c80ceaf014afa93c82dfae9f1884",
+      "trial_commit_epoch": 1795918679,
+      "trial_commit_paths": [
+        "apps/marketing/app/__tests__/phase-1-boot.test.ts",
+        "packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts"
+      ],
+      "attempts": 1,
+      "status": "done"
     }
   ],
   "entries": [
@@ -7768,6 +7782,399 @@
       "decision_file": "",
       "depends_on": [],
       "cross_group": ""
+    },
+    {
+      "kind": "tests",
+      "depends_on": [
+        "G1",
+        "G2"
+      ],
+      "cross_group": "types-default",
+      "class": "unchanged-pass",
+      "group": "G3",
+      "workspace": "packages/advantage-play-kit",
+      "package_name": "@reading-advantage/advantage-play-kit",
+      "status": "fixed",
+      "root_cause": "tsconfig.json(1,21): error TS5102: Option 'baseUrl' has been removed. Please remove it from your configuration.",
+      "evidence_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-packages-advantage-play-kit-1-packages-advantage-play-kit.log",
+      "fix_paths": [
+        "packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts"
+      ],
+      "fix_key": "baseUrl,paths",
+      "rerun_b": {
+        "workspace": "advantage-play-kit",
+        "side": "B",
+        "compiler": "7.0.2",
+        "resolved_typescript": "7.0.2",
+        "exit_status": 0,
+        "timed_out": false,
+        "diagnostic_count": 0,
+        "peak_rss_kib": 391288,
+        "elapsed_ms": 10300,
+        "load1_start": 3.9,
+        "load1_end": 6.44,
+        "memavail_mb_start": 19130,
+        "swapfree_kib_start": 7709320,
+        "start_epoch": 1795921494,
+        "end_epoch": 1795921504,
+        "elapsed_s": 10,
+        "wall_total_s": 1229,
+        "retries": 0,
+        "run_label": "tr5-g3-b",
+        "command": "pnpm --filter @reading-advantage/advantage-play-kit exec vitest run --maxWorkers=1 src/scaffolding/__tests__/scaffold-runtime.integration.test.ts",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-T-advantage-play-kit-attempt1.log",
+        "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-T-advantage-play-kit-attempt1.time",
+        "segments": [],
+        "runner": "vitest",
+        "failures": [],
+        "residual": [],
+        "diagnostics": [],
+        "noisy": false
+      },
+      "rerun_a": {
+        "workspace": "advantage-play-kit",
+        "side": "A",
+        "compiler": "5.9.3",
+        "resolved_typescript": "5.9.3",
+        "exit_status": 0,
+        "timed_out": false,
+        "diagnostic_count": 0,
+        "peak_rss_kib": 758060,
+        "elapsed_ms": 4500,
+        "load1_start": 4.74,
+        "load1_end": 4.6,
+        "memavail_mb_start": 17817,
+        "swapfree_kib_start": 7167268,
+        "start_epoch": 1795925459,
+        "end_epoch": 1795925463,
+        "elapsed_s": 4,
+        "wall_total_s": 248,
+        "retries": 0,
+        "run_label": "tr5-g3-a",
+        "command": "node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-A-advantage-play-kit-attempt1.log",
+        "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-A-advantage-play-kit-attempt1.time",
+        "segments": [
+          {
+            "index": 1,
+            "command": "node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json",
+            "exit_status": 0,
+            "diagnostic_count": 0
+          }
+        ],
+        "runner": "vitest",
+        "failures": [],
+        "residual": [],
+        "diagnostics": [],
+        "noisy": false
+      },
+      "dual_green": true,
+      "dual_green_reason": "",
+      "residual": [],
+      "follow_up": "The generated tsconfig literal uses relative paths after G2."
+    },
+    {
+      "kind": "tests",
+      "depends_on": [
+        "G1",
+        "G2"
+      ],
+      "cross_group": "types-default",
+      "class": "unchanged-pass",
+      "group": "G3",
+      "workspace": "packages/mastery-runtime-compat",
+      "package_name": "@reading-advantage/mastery-runtime-compat",
+      "status": "fixed",
+      "root_cause": " FAIL  src/__tests__/phase0-adversarial.test.ts > Sales Phase 0 adversarial contracts > rejects a valid archive substituted before clean-consumer use",
+      "evidence_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-packages-mastery-runtime-compat-packages-mastery-runtime-compat.log",
+      "fix_paths": [],
+      "fix_key": "knock-on of G1 and G2",
+      "rerun_b": {
+        "workspace": "mastery-runtime-compat",
+        "side": "B",
+        "compiler": "7.0.2",
+        "resolved_typescript": "7.0.2",
+        "exit_status": 1,
+        "timed_out": false,
+        "diagnostic_count": 0,
+        "peak_rss_kib": 209696,
+        "elapsed_ms": 93650,
+        "load1_start": 5.48,
+        "load1_end": 3.8,
+        "memavail_mb_start": 19308,
+        "swapfree_kib_start": 7717540,
+        "start_epoch": 1795921534,
+        "end_epoch": 1795921628,
+        "elapsed_s": 94,
+        "wall_total_s": 94,
+        "retries": 0,
+        "run_label": "tr5-g3-b",
+        "command": "pnpm --filter @reading-advantage/mastery-runtime-compat exec vitest run --maxWorkers=1 src/__tests__/phase0-adversarial.test.ts src/__tests__/release-artifact.test.ts",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-T-mastery-runtime-compat-attempt1.log",
+        "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-T-mastery-runtime-compat-attempt1.time",
+        "segments": [],
+        "runner": "vitest",
+        "failures": [
+          [
+            "src/__tests__/release-artifact.test.ts",
+            "mastery runtime packed release contract > [digest contract] binds every clean-consumer fixture byte to release provenance"
+          ],
+          [
+            "src/__tests__/release-artifact.test.ts",
+            "mastery runtime packed release contract > forces lease overlap while one process consumes a private dist snapshot"
+          ],
+          [
+            "src/__tests__/release-artifact.test.ts",
+            "mastery runtime packed release contract > reclaims a stale truncated lease owner without touching a live lease"
+          ]
+        ],
+        "residual": [
+          [
+            "src/__tests__/release-artifact.test.ts",
+            "mastery runtime packed release contract > [digest contract] binds every clean-consumer fixture byte to release provenance"
+          ],
+          [
+            "src/__tests__/release-artifact.test.ts",
+            "mastery runtime packed release contract > forces lease overlap while one process consumes a private dist snapshot"
+          ],
+          [
+            "src/__tests__/release-artifact.test.ts",
+            "mastery runtime packed release contract > reclaims a stale truncated lease owner without touching a live lease"
+          ]
+        ],
+        "diagnostics": [],
+        "noisy": false
+      },
+      "rerun_a": {
+        "workspace": "mastery-runtime-compat",
+        "side": "A",
+        "compiler": "5.9.3",
+        "resolved_typescript": "5.9.3",
+        "exit_status": 0,
+        "timed_out": false,
+        "diagnostic_count": 0,
+        "peak_rss_kib": 407144,
+        "elapsed_ms": 1520,
+        "load1_start": 4.29,
+        "load1_end": 4.29,
+        "memavail_mb_start": 17705,
+        "swapfree_kib_start": 7167372,
+        "start_epoch": 1795925472,
+        "end_epoch": 1795925474,
+        "elapsed_s": 2,
+        "wall_total_s": 2,
+        "retries": 0,
+        "run_label": "tr5-g3-a",
+        "command": "node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-A-mastery-runtime-compat-attempt1.log",
+        "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-A-mastery-runtime-compat-attempt1.time",
+        "segments": [
+          {
+            "index": 1,
+            "command": "node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json",
+            "exit_status": 0,
+            "diagnostic_count": 0
+          }
+        ],
+        "runner": "vitest",
+        "failures": [],
+        "residual": [],
+        "diagnostics": [],
+        "noisy": false
+      },
+      "dual_green": "not-checked",
+      "dual_green_reason": "The knock-on rerun keeps pre-existing fixture failures; the 5.9.3 committed-config control passes, but dual green is not claimed for the full suite.",
+      "residual": [],
+      "follow_up": "The two diagnostic-change pairs are gone after G1 and G2."
+    },
+    {
+      "kind": "tests",
+      "depends_on": [
+        "G1",
+        "G2"
+      ],
+      "cross_group": "types-default",
+      "class": "unchanged-pass",
+      "group": "G3",
+      "workspace": "packages/ai",
+      "package_name": "@reading-advantage/ai",
+      "status": "pm-decision",
+      "root_cause": " FAIL  src/__tests__/phase-0-setup.test.ts > Phase 0: Setup invariants for @reading-advantage/ai > Task 4: Phase 0 build smoke (per test-strategy.md §1) > `pnpm -F @reading-advantage/ai build` succeeds with no tsc errors",
+      "evidence_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-ai-repro.log",
+      "fix_paths": [],
+      "fix_key": "typescript/bin/tsc package export",
+      "rerun_b": {
+        "workspace": "packages/ai",
+        "side": "B",
+        "compiler": "7.0.2",
+        "exit_status": 1,
+        "diagnostic_count": 0,
+        "peak_rss_kib": 413628,
+        "elapsed_ms": 15450,
+        "load1_start": 5.27,
+        "memavail_mb_start": 18569,
+        "start_epoch": 1795923910,
+        "end_epoch": 1795923926,
+        "elapsed_s": 16,
+        "wall_total_s": 2034,
+        "retries": 0,
+        "run_label": "tr5-g3-ai-repro",
+        "command": "pnpm --filter @reading-advantage/ai exec vitest run --maxWorkers=1",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-ai-repro.log",
+        "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-ai-repro.time",
+        "runner": "vitest",
+        "failures": [
+          [
+            "src/__tests__/phase-0-setup.test.ts",
+            "Phase 0: Setup invariants for @reading-advantage/ai > Task 4: Phase 0 build smoke (per test-strategy.md §1) > `pnpm -F @reading-advantage/ai build` succeeds with no tsc errors"
+          ]
+        ],
+        "residual": [
+          [
+            "src/__tests__/phase-0-setup.test.ts",
+            "Phase 0: Setup invariants for @reading-advantage/ai > Task 4: Phase 0 build smoke (per test-strategy.md §1) > `pnpm -F @reading-advantage/ai build` succeeds with no tsc errors"
+          ]
+        ],
+        "diagnostics": [],
+        "noisy": false
+      },
+      "rerun_a": {
+        "workspace": "ai",
+        "side": "A",
+        "compiler": "5.9.3",
+        "resolved_typescript": "5.9.3",
+        "exit_status": 0,
+        "timed_out": false,
+        "diagnostic_count": 0,
+        "peak_rss_kib": 573804,
+        "elapsed_ms": 2440,
+        "load1_start": 4.1,
+        "load1_end": 4.1,
+        "memavail_mb_start": 17675,
+        "swapfree_kib_start": 7168252,
+        "start_epoch": 1795925480,
+        "end_epoch": 1795925483,
+        "elapsed_s": 3,
+        "wall_total_s": 3,
+        "retries": 0,
+        "run_label": "tr5-g3-a",
+        "command": "node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-A-ai-attempt1.log",
+        "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-A-ai-attempt1.time",
+        "segments": [
+          {
+            "index": 1,
+            "command": "node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json",
+            "exit_status": 0,
+            "diagnostic_count": 0
+          }
+        ],
+        "runner": "vitest",
+        "failures": [],
+        "residual": [],
+        "diagnostics": [],
+        "noisy": false
+      },
+      "dual_green": "not-checked",
+      "dual_green_reason": "Q7 defers the packages/ai source edit to Phase 5. The 7.0.2 build smoke stays red; the 5.9.3 committed-config control passes.",
+      "residual": [
+        [
+          "src/__tests__/phase-0-setup.test.ts",
+          "Phase 0: Setup invariants for @reading-advantage/ai > Task 4: Phase 0 build smoke (per test-strategy.md §1) > `pnpm -F @reading-advantage/ai build` succeeds with no tsc errors"
+        ]
+      ],
+      "follow_up": "Defer the TypeScript JS API consumer to Phase 5 (Q7).",
+      "decision_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/pm-decisions/ai-typescript-api.md"
+    },
+    {
+      "kind": "tests",
+      "depends_on": [
+        "G1",
+        "G2"
+      ],
+      "cross_group": "types-default",
+      "class": "unchanged-pass",
+      "group": "G3",
+      "workspace": "apps/marketing",
+      "package_name": "marketing",
+      "status": "fixed",
+      "root_cause": " FAIL  app/__tests__/phase-1-boot.test.ts > Phase 1: Vinext Scaffold + Monorepo Integration boot smoke > Scaffold invariants (Phase 1 tasks 1-2) > tsconfig.json declares the Vinext plugin and @/* → app/* alias",
+      "evidence_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-T-apps-marketing.log",
+      "fix_paths": [
+        "apps/marketing/app/__tests__/phase-1-boot.test.ts"
+      ],
+      "fix_key": "paths[\"@/*\"]",
+      "rerun_b": {
+        "workspace": "marketing",
+        "side": "B",
+        "compiler": "7.0.2",
+        "resolved_typescript": "7.0.2",
+        "exit_status": 0,
+        "timed_out": false,
+        "diagnostic_count": 0,
+        "peak_rss_kib": 277928,
+        "elapsed_ms": 3770,
+        "load1_start": 5.73,
+        "load1_end": 5.43,
+        "memavail_mb_start": 19402,
+        "swapfree_kib_start": 7749296,
+        "start_epoch": 1795921845,
+        "end_epoch": 1795921848,
+        "elapsed_s": 3,
+        "wall_total_s": 200,
+        "retries": 0,
+        "run_label": "tr5-g3-b",
+        "command": "pnpm --filter marketing exec vitest run --maxWorkers=1 app/__tests__/phase-1-boot.test.ts",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-T-marketing-attempt1.log",
+        "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-T-marketing-attempt1.time",
+        "segments": [],
+        "runner": "vitest",
+        "failures": [],
+        "residual": [],
+        "diagnostics": [],
+        "noisy": false
+      },
+      "rerun_a": {
+        "workspace": "marketing",
+        "side": "A",
+        "compiler": "5.9.3",
+        "resolved_typescript": "5.9.3",
+        "exit_status": 0,
+        "timed_out": false,
+        "diagnostic_count": 0,
+        "peak_rss_kib": 802988,
+        "elapsed_ms": 4950,
+        "load1_start": 4.1,
+        "load1_end": 4.1,
+        "memavail_mb_start": 17622,
+        "swapfree_kib_start": 7167372,
+        "start_epoch": 1795925474,
+        "end_epoch": 1795925480,
+        "elapsed_s": 6,
+        "wall_total_s": 6,
+        "retries": 0,
+        "run_label": "tr5-g3-a",
+        "command": "node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-A-marketing-attempt1.log",
+        "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-A-marketing-attempt1.time",
+        "segments": [
+          {
+            "index": 1,
+            "command": "node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json",
+            "exit_status": 0,
+            "diagnostic_count": 0
+          }
+        ],
+        "runner": "vitest",
+        "failures": [],
+        "residual": [],
+        "diagnostics": [],
+        "noisy": false
+      },
+      "dual_green": true,
+      "dual_green_reason": "",
+      "residual": [],
+      "follow_up": "The routed boot pair now asserts the relative paths value."
     }
   ],
   "late_regressions": [
@@ -11264,11 +11671,143 @@
       "wall_total_s": 4,
       "retries": 0,
       "wrapper_start_epoch": 1795916454
+    },
+    {
+      "id": "TR5-G3-commit",
+      "heavy": false,
+      "heavy_command": "",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-commit.log",
+      "start_epoch": 1795918679,
+      "exit": 0,
+      "elapsed_s": 0,
+      "wall_total_s": 0,
+      "retries": 0,
+      "wrapper_start_epoch": 1795918679
+    },
+    {
+      "id": "TR5-G3-patch",
+      "heavy": false,
+      "heavy_command": "",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-patch.log",
+      "start_epoch": 1795919900,
+      "exit": 0,
+      "elapsed_s": 0,
+      "wall_total_s": 0,
+      "retries": 0,
+      "wrapper_start_epoch": 1795919900
+    },
+    {
+      "id": "TR5-G3-state",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /tmp/opencode/g3-heavy.sh state 'cd /home/daniebo/Desktop/rama-worktrees/ts7-trial && set -o pipefail; echo HEAVY_RUN_ACTIVE=$HEAVY_RUN_ACTIVE; echo HEAVY_PRIORITY=$HEAVY_PRIORITY; echo TSC_VERSION=$(pnpm exec tsc --version); echo TSC59_VERSION=$(/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/.ts59/node_modules/.bin/tsc --version); echo TRIAL_HEAD=$(git rev-parse HEAD); git status --porcelain'",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-state.log",
+      "start_epoch": 1795919848,
+      "exit": 0,
+      "elapsed_s": 1,
+      "wall_total_s": 681,
+      "retries": 4,
+      "wrapper_start_epoch": 1795919168
+    },
+    {
+      "id": "TR5-G3-T-advantage-play-kit",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /tmp/opencode/g3-heavy.sh B-apk 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g3.py --gate rerun --workspace advantage-play-kit --side B --trial-commit f08a0339ad25c80ceaf014afa93c82dfae9f1884 --attempt 1'",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-T-advantage-play-kit-attempt1.log",
+      "start_epoch": 1795921494,
+      "exit": 0,
+      "elapsed_s": 10,
+      "wall_total_s": 1229,
+      "retries": 1,
+      "wrapper_start_epoch": 1795921484
+    },
+    {
+      "id": "TR5-G3-T-mastery-runtime-compat",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /tmp/opencode/g3-heavy.sh B-mastery 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g3.py --gate rerun --workspace mastery-runtime-compat --side B --trial-commit f08a0339ad25c80ceaf014afa93c82dfae9f1884 --attempt 1'",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-T-mastery-runtime-compat-attempt1.log",
+      "start_epoch": 1795921534,
+      "exit": 0,
+      "elapsed_s": 94,
+      "wall_total_s": 94,
+      "retries": 0,
+      "wrapper_start_epoch": 1795921440
+    },
+    {
+      "id": "TR5-G3-T-marketing",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /tmp/opencode/g3-heavy.sh B-marketing 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g3.py --gate rerun --workspace marketing --side B --trial-commit f08a0339ad25c80ceaf014afa93c82dfae9f1884 --attempt 1'",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-T-marketing-attempt1.log",
+      "start_epoch": 1795921845,
+      "exit": 0,
+      "elapsed_s": 3,
+      "wall_total_s": 200,
+      "retries": 0,
+      "wrapper_start_epoch": 1795921842
+    },
+    {
+      "id": "TR5-G3-ai-repro",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /tmp/opencode/g3-heavy.sh ai-repro 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g3.py --gate ai-repro --trial-commit f08a0339ad25c80ceaf014afa93c82dfae9f1884 --attempt 1'",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-ai-repro.log",
+      "start_epoch": 1795923910,
+      "exit": 0,
+      "elapsed_s": 16,
+      "wall_total_s": 2034,
+      "retries": 8,
+      "wrapper_start_epoch": 1795923894
+    },
+    {
+      "id": "TR5-G3-A-advantage-play-kit",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /tmp/opencode/g3-heavy.sh A-apk 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g3.py --gate rerun --workspace advantage-play-kit --side A --trial-commit f08a0339ad25c80ceaf014afa93c82dfae9f1884 --attempt 1'",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-A-advantage-play-kit-attempt1.log",
+      "start_epoch": 1795925459,
+      "exit": 0,
+      "elapsed_s": 4,
+      "wall_total_s": 248,
+      "retries": 0,
+      "wrapper_start_epoch": 1795925455
+    },
+    {
+      "id": "TR5-G3-A-mastery-runtime-compat",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /tmp/opencode/g3-heavy.sh A-mastery 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g3.py --gate rerun --workspace mastery-runtime-compat --side A --trial-commit f08a0339ad25c80ceaf014afa93c82dfae9f1884 --attempt 1'",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-A-mastery-runtime-compat-attempt1.log",
+      "start_epoch": 1795925472,
+      "exit": 0,
+      "elapsed_s": 2,
+      "wall_total_s": 2,
+      "retries": 0,
+      "wrapper_start_epoch": 1795925470
+    },
+    {
+      "id": "TR5-G3-A-marketing",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /tmp/opencode/g3-heavy.sh A-marketing 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g3.py --gate rerun --workspace marketing --side A --trial-commit f08a0339ad25c80ceaf014afa93c82dfae9f1884 --attempt 1'",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-A-marketing-attempt1.log",
+      "start_epoch": 1795925474,
+      "exit": 0,
+      "elapsed_s": 6,
+      "wall_total_s": 6,
+      "retries": 0,
+      "wrapper_start_epoch": 1795925468
+    },
+    {
+      "id": "TR5-G3-A-ai",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 HEAVY_LOAD_WAIT_S=60 HEAVY_LOCK_WAIT_S=3600 HEAVY_SLOTS=1 bash /tmp/opencode/g3-heavy.sh A-ai 'cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g3.py --gate rerun --workspace ai --side A --trial-commit f08a0339ad25c80ceaf014afa93c82dfae9f1884 --attempt 1'",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-A-ai-attempt1.log",
+      "start_epoch": 1795925480,
+      "exit": 0,
+      "elapsed_s": 3,
+      "wall_total_s": 3,
+      "retries": 0,
+      "wrapper_start_epoch": 1795925477
     }
   ],
   "summary": {
-    "fixed": 19,
-    "pm-decision": 0,
+    "fixed": 22,
+    "pm-decision": 1,
     "open": 0,
     "late": 2
   },
@@ -11287,16 +11826,29 @@
     "apps/accounts ran both tsc segments on both compilers.",
     "The .ts59 control compiler ran each G2 segment without a pnpm install.",
     "Stale ignored tsconfig.tsbuildinfo files were deleted before the reruns.",
-    "The vinext apps built before and after the edit; the runtime probe and verify passed."
+    "The vinext apps built before and after the edit; the runtime probe and verify passed.",
+    "G3 closes the routed marketing boot pair with the relative paths assertion. The packages/ai source edit is a Q7 pm-decision deferred to Phase 5. All G3 heavy gates ran at p2 through heavy-run with the load ceiling 6 and the 60 s wait cap; no install ran."
   ],
   "routed_to_g3": [
     {
       "workspace": "apps/marketing",
       "group": "G2",
       "file": "app/__tests__/phase-1-boot.test.ts",
-      "test": "Phase 1: Vinext Scaffold + Monorepo Integration boot smoke > Scaffold invariants (Phase 1 tasks 1-2) > tsconfig.json declares the Vinext plugin and @/* \u2192 app/* alias",
+      "test": "Phase 1: Vinext Scaffold + Monorepo Integration boot smoke > Scaffold invariants (Phase 1 tasks 1-2) > tsconfig.json declares the Vinext plugin and @/* → app/* alias",
       "reason": "relative paths after baseUrl removal",
       "expected_g3_change": "update the test-file assertion to the relative paths value (G3 test-file literal edit)"
+    },
+    {
+      "workspace": "apps/marketing",
+      "group": "G3",
+      "file": "apps/marketing/app/__tests__/phase-1-boot.test.ts",
+      "test": "Phase 1: Vinext Scaffold + Monorepo Integration boot smoke > Scaffold invariants (Phase 1 tasks 1-2) > tsconfig.json declares the Vinext plugin and @/* → app/* alias",
+      "reason": "relative paths after baseUrl removal",
+      "expected_g3_change": "update the test-file assertion to the relative paths value (G3 test-file literal edit)",
+      "status": "closed",
+      "closed_by_group": "G3",
+      "closed_by_commit": "f08a0339ad25c80ceaf014afa93c82dfae9f1884",
+      "closed_by_patch": "evidence/phase3/trial/patches/G3.patch"
     }
   ]
 }

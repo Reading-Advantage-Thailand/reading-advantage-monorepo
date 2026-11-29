@@ -1,0 +1,9 @@
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+TSC_VERSION=Version 7.0.2
+TSC59_VERSION=Version 5.9.3
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+A  .puppeteerrc.cjs
+ M apps/activity-vinext-fixture/next-env.d.ts
+ M apps/marketing/next-env.d.ts
+?? .ts59/

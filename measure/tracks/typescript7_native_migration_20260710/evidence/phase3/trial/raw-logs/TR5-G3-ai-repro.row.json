@@ -1,0 +1,20 @@
+{
+  "workspace": "packages/ai",
+  "side": "B",
+  "compiler": "7.0.2",
+  "exit_status": 1,
+  "diagnostic_count": 0,
+  "peak_rss_kib": 413628,
+  "elapsed_ms": 15450,
+  "load1_start": 5.27,
+  "memavail_mb_start": 18569,
+  "start_epoch": 1795923910,
+  "end_epoch": 1795923926,
+  "elapsed_s": 16,
+  "wall_total_s": 2034,
+  "retries": 0,
+  "run_label": "tr5-g3-ai-repro",
+  "command": "pnpm --filter @reading-advantage/ai exec vitest run --maxWorkers=1",
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-ai-repro.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-ai-repro.time"
+}
