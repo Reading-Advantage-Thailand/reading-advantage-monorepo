@@ -43,6 +43,42 @@ Historical evidence stays intact and non-authoritative for rollout: the failed P
 `phase-3-verification.md`, and the Phase 3 trial report. This note records intent only; the
 actual rollout plan is written when the track is picked up.
 
+## Amendment note — 2026-11-30 06:05 (PM approved blocker list and ordered phase plan)
+
+> Documentation only. No task marker, test, source, lockfile, registry, or active-track change.
+> Phase 1 to 3 evidence, the failed immutable Phase 3 acceptance (`79dea1486`, Review A `fail`,
+> test-meaning defect F2), the `DO NOT USE FOR ROLLOUT` note in `phase-3-verification.md`, and the
+> trial report stay intact and non-authoritative for rollout. No historical report is acceptance
+> proof. No public date. Estimate: 7 to 10 working days, internal only.
+
+Authority:
+
+- Daniel, verbatim from PM Task `Mm1QOFRrbDFZc01fZXJqdQ`: "Move to ts7 anyway as long as there are
+  no blockers. Once we are on ts7, we can investigate rust and go implementations, which are
+  faster."
+- PM 06:05 decision (this date): approved the TS7 blocker list of 18 regressions and tooling
+  blockers. Four identical-baseline rows and trial/test-quality debt are nonblockers. Named the
+  TS5.9.3 tool exceptions and set the ordered phase plan below.
+
+Future rollout reading (supersedes earlier "only install" and lint-off/TS5-in-CI wording in
+`spec.md` FR-6 and AC 12 to 16, and the old Phase 5 tasks below, now superseded prose):
+
+- One TypeScript 7 CI compiler: `tsc --noEmit` / type gate and all app builds. The test runner uses
+  TS7. A TS5.9.3 pin is allowed only as a tool-local, isolated dependency for a named tool whose
+  current-code API is absent under TS7. Never root/default compiler resolution, never the CI type
+  gate, no blanket alias, no silent fallback.
+- `next build` must prove TS7 and stop on an unapproved fallback. No deploy without the PM's word.
+- Rust tools (Oxlint oxlint/oxfmt, Rolldown through Vite 8) get a separate light card AFTER TS7 is
+  live. Do not create that card now.
+- Phase 4 Cloudflare preparation stays not started, separate from this rollout per the prior "no
+  Cloudflare migration for now" decision. No move.
+- One review pass per phase. Canonical Red/Green and applicable gates. Heavy runs in the foreground
+  at `HEAVY_PRIORITY=p2`, one job at a time.
+
+The ordered future phases are P5 tooling, P6 package regressions, P7 app regressions, P8 fresh
+current-code revalidation, and P9 TS7 native CLI and CI. See the phases below. This note opens no
+work now: Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]`.
+
 ## Phase 1: Contract & Schema Definition [checkpoint: 476835906]
 
 > Checkpoint note (Mid Red, 2026-11-05). The measure-guard blocks a Phase 2 start
@@ -1173,10 +1209,13 @@ actual rollout plan is written when the track is picked up.
 
 ## Phase 5: Rollout to one compiler (after Daniel decides on the PM step 1 report)
 
-> Daniel 2026-11-27 gave the priority decision this phase waited for. The tasks below are open.
-> For every platform change, Reading Advantage first, then Storytime, then the back office apps (accounting, workbooks, marketing, accounts), and Primary Advantage last, after the same change runs clean on the others.
+> SUPERSEDED PROSE (kept as history, not as active tasks). Daniel 2026-11-27 gave the priority
+> decision this phase waited for. The original ordering was Reading Advantage first, then
+> Storytime, then the back office apps (accounting, workbooks, marketing, accounts), and Primary
+> Advantage last. The PM 06:05 decision of 2026-11-30 replaced this single block with the five
+> sequential phases P5 to P9 below. The original task text follows until the first phase heading.
 
-- [ ] Task: Make TypeScript 7 the only compiler
+- Original task: Make TypeScript 7 the only compiler
   - What: pin the exact 7.0.x in the workspace; remove the `overrides.typescript` 5.9.3 pin and
     the second install; fix each `tsconfig` with narrow `types` lists; remove `baseUrl` from
     `apps/marketing/tsconfig.json`.
@@ -1185,30 +1224,95 @@ actual rollout plan is written when the track is picked up.
   - Done when: `pnpm why typescript` shows one major version; `pnpm install --frozen-lockfile`
     exits 0; every `check-types` script exits as the Phase 1 baseline allows; `git grep` finds
     no new `@ts-ignore`, `@ts-nocheck`, or `ignoreBuildErrors`.
-- [ ] Task: Move linting off the TypeScript 5 API
+- Original task: Move linting off the TypeScript 5 API
   - What: apply the Phase 3 plan for `typescript-eslint` (Oxlint type-aware through tsgolint),
     pin the rule set, and move or remove each other API consumer from the Phase 3 table.
   - Files: `packages/config/eslint/`, app `eslint.config.mjs` files, an Oxlint config, `package.json`
     files that list the old tools.
   - Done when: `pnpm turbo run lint` exits as the baseline allows with the second install gone;
     each consumer row from Phase 3 is marked "done".
-- [ ] Task: Route CI and Turbo to TypeScript 7
+- Original task: Route CI and Turbo to TypeScript 7
   - What: update `turbo.json` and `.github/workflows/ci.yml`; bound checker count under Turbo;
     observe three representative CI runs.
   - Files: `turbo.json`, `.github/workflows/ci.yml`.
   - Done when: three CI runs finish with no new nondeterminism, memory failure, or cache error;
     the checker setting is written in the CI file.
-- [ ] Task: Update operator documents
+- Original task: Update operator documents
   - What: update `measure/tech-stack.md` and the operator notes for editor setup, checker
     count, fallback, and rollback. Mark `typescript6_major_migration` superseded.
   - Files: `measure/tech-stack.md`, `measure/tracks.md`, operator notes under `docs/`.
   - Done when: the documents name TypeScript 7 as the only compiler and give one rollback
     command; `grep -n "TypeScript 6" measure/tech-stack.md` shows no bridge text.
-- [ ] Task: Run Measure doctor and final acceptance
+- Original task: Run Measure doctor and final acceptance
   - What: run `measure/generate.sh` and `measure/doctor.sh` with their documented commands;
     run the aggregate `lint`, `test`, `check-types`, and `build` gates under `heavy-run.sh`;
     complete the change-quality review against `spec.md` and this plan.
   - Files: generated Measure files; review notes in the track folder.
   - Done when: doctor exits 0; no migration-caused regression remains against the baseline;
     no Critical or High finding is open.
-- [ ] Task: Measure - User Manual Verification 'Phase 5: Rollout to one compiler' (Protocol in workflow.md)
+- Original task: Measure - User Manual Verification 'Phase 5: Rollout to one compiler' (Protocol in workflow.md)
+
+### P5: Tooling exceptions (future, 1 to 2 working days)
+
+> All tasks `[ ]`. Starts only after the TS7 track takes the in-progress slot and one review pass is
+> assigned per phase. See the conditional named-tool table in `spec.md`.
+
+- [ ] Task: Confirm each named tool against current code and decide pin or no pin.
+  - What: for each row (typescript-eslint, architecture-enforcement analyzer, domain print sync,
+    marketing phase-7-i18n checker, activity-tutorial checker, ts-node, tsup/.d.ts), read the
+    current-code consumer from JA-1 and name the exact TypeScript 7 API or feature it needs.
+    Prefer a supported replacement that already works. Pin TypeScript 5.9.3 only where that
+    feature is absent; scope the pin to that tool only.
+  - Done when: each row has a consumer proof, a supported-replacement decision, and a narrow pin or
+    no pin. No root/default TypeScript resolution changes. No silent global fallback. AST-only is
+    rejected for any host/program/checker/symbol/signature consumer.
+- [ ] Task: Pin and verify the isolated tool dependencies.
+  - What: apply only the approved tool-local pins; set the loader, emit, and lint integrations to
+    TypeScript 7 where supported.
+  - Done when: tool-local resolution is proved per named tool and root/default resolution still
+    reports TypeScript 7. No blanket alias. No CI type gate second compiler.
+
+### P6: Package regressions (future, 2 to 3 working days)
+
+> Sequential order only: config, ai, domain, activity-react, activity-tutorial,
+> architecture-enforcement. One review pass per phase.
+
+- [ ] Task: Fix package regressions in the named order.
+  - What: apply the Phase 3 fix set and the P5 tool decisions to packages, one package at a time.
+    Red/Green and applicable gates run per package.
+  - Done when: each package's `check-types` and tests pass under TypeScript 7 or hold a proved
+    named tool-only exception. No escape added.
+
+### P7: App regressions (future, 1 to 2 working days)
+
+> Order: accounts, Storytime, www, marketing, Primary Advantage last.
+
+- [ ] Task: Fix app regressions in the named order, Primary Advantage last.
+  - What: apply the Phase 3 fix set and P5 decisions to each app. Prove `next build` uses TS7.
+  - Done when: each app's type check, tests, and build pass under TS7; no unapproved fallback.
+
+### P8: Fresh current-code revalidation (future, 1 working day)
+
+- [ ] Task: Revalidate all regression rows against the actual 5.9.3 baseline.
+  - What: rerun the exact 18 regression rows and the 18 previously fixed rows with required gates.
+    Compare against the actual TypeScript 5.9.3 baseline. Count the four pre-existing rows only
+    when the exact failure matches. Do not use any historical report as acceptance proof.
+  - Done when: every row has a fresh result under current code; no historical report is cited as
+    proof; failures are classified against the real baseline.
+
+### P9: Switch to TypeScript 7 native CLI and CI (future, 2 working days)
+
+- [ ] Task: Switch the root compiler and CI, one app at a time, Primary Advantage last.
+  - What: make TypeScript 7 the single native CLI; update the one CI type gate (`tsc --noEmit`),
+    the TS7 test runner, and TS7 app builds. No second compiler in the CI type gate. Keep the
+    tool-local exceptions from P5 isolated from root/default resolution. Record each named tool's
+    resolved compiler, rollback command, and evidence.
+  - Done when: `pnpm why typescript` shows one default major; the CI type gate resolves TS7 only;
+    each app passes typecheck, test, and build in sequence with Primary last; no escape added;
+    rollback evidence recorded. No deploy without an explicit PM word.
+- [ ] Task: Update operator documents and run Measure doctor and final acceptance.
+  - What: update `measure/tech-stack.md` and operator notes for the one-compiler setup, named
+    exceptions, and rollback. Run `measure/generate.sh`, `measure/doctor.sh`, aggregate lint, test,
+    check-types and build gates, and one final review pass.
+  - Done when: no migration-caused regression remains against the fresh P8 baseline; no Critical
+    or High finding is open; documents name TypeScript 7 and one rollback command.

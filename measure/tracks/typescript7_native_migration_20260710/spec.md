@@ -235,6 +235,87 @@ Each criterion maps to a requirement and a plan phase.
 3. Which 7.0.x patch? Default: the latest stable 7.0.x on the day of the trial. Record the
    number.
 
+## Amendment (2026-11-30, 06:05 PM decision) — future rollout only
+
+This amendment is documentation only. It changes no task marker, no test, no source file, no
+lockfile, and no active track. Phase 1 to 3 history, the failed immutable Phase 3 acceptance, the
+Review A `fail` result, and the `DO NOT USE FOR ROLLOUT` warning stay intact and unchanged. No
+historical report is acceptance proof for rollout.
+
+### Owner and PM authority
+
+- Daniel decision, verbatim, PM Task `Mm1QOFRrbDFZc01fZXJqdQ` (2026-11-30 05:40):
+  "Move to ts7 anyway as long as there are no blockers. Once we are on ts7, we can investigate
+  rust and go implementations, which are faster."
+- PM 06:05 decision on this date: approved the TS7 blocker list. The list has 18 regressions and
+  tooling blockers. Four identical-baseline rows and the trial/test-quality debt are nonblockers.
+  The PM named the TS5.9.3 tool exceptions and ordered the phase plan in this amendment.
+
+### What supersedes earlier future text
+
+The revised FR-6 and the revised AC 12 to 16 in this amendment are the future rollout contract.
+They supersede the earlier FR-6 and AC 12 to 16, including any "only install" wording and any
+lint-off or TS5-in-CI reading. This amendment does not rewrite completed Phase 1 to 3 evidence.
+
+### Revised FR-6: one TS7 compiler in CI, named tool exceptions only
+
+- TypeScript 7 is the single compiler for the type gate (`tsc --noEmit` / `check-types`) and for
+  every app build. One CI type gate exists. No second compiler resolves in that gate.
+- The test runner uses TypeScript 7. The only exception is a named tool that needs a TS5.9.3 API
+  which TypeScript 7 does not support. Each exception is a tool-local, isolated dependency pin.
+  No root or default TypeScript resolution ever changes for an exception. No blanket alias, no
+  silent fallback, and no CI type-gate second compiler.
+- Every exception names the tool, the exact API or feature that is absent under TypeScript 7, the
+  pin scope, the current-code consumer that needs it, and the supported replacement that was
+  preferred when already viable. An AST-only parser does not satisfy a consumer that needs a
+  CompilerHost, Program, type checker, symbol, or signature member. A consumer that only parses
+  uses a supported parser. Any other direct AST guard uses a supported parser or is named and
+  proved as a required exception; no silent global substitution.
+- An unapproved fallback stops the run. `next build` must prove TypeScript 7. No deploy happens
+  without the PM's word.
+
+### Conditional named-tool table (future Phase 5 tooling)
+
+Each row names the tool and the TypeScript 7 capability to confirm against current code before any
+pin. A supported replacement is preferred when it already works. A pin covers only the scope that
+is needed.
+
+| Named tool | TypeScript 7 feature needed by current code | Preferred replacement; exception condition |
+| --- | --- | --- |
+| `typescript-eslint` | Supported TypeScript 7 type-aware lint / Program API integration | Use the supported TS7 type-aware integration. Pin TS5.9.3 only if a named current-code API is absent; prove the gap. |
+| `architecture-enforcement` analyzer | Supported AST and config parsing, source positions, diagnostics, module resolution | Use the supported TS7 parser and analyzer API. Pin only the named feature absent from TS7; prove it. |
+| domain print sync | `transpileModule` or an equivalent supported emitter | Use the TS7 emitter. Pin only if the current emitter call has no TS7 equivalent; prove it. |
+| marketing phase-7-i18n checker | `CompilerHost`, `Program`, type checker, symbol and signature APIs | AST-only is insufficient. Use supported TS7 host/program APIs. Pin only the named member that is absent; prove it. |
+| activity-tutorial checker | AST parser, node guards, diagnostics | Use the supported TS7 parser and guards. Pin only if a named guard or diagnostic is absent; prove it. |
+| `ts-node` | Compatible native loader and project config support | Use the supported TS7 loader/config path. Pin only if a named current-code loader contract is absent; prove it. |
+| `tsup` / `.d.ts` emit | Supported TS7 declaration emit integration and parity | Use supported TS7 declaration emit. Pin only if parity fails for a named emit path; prove it. |
+
+The Phase 3 JA-1 decision file names the current-code consumers and members. Use that list to
+confirm each row against current code before implementation. The 18 `js-api-consumer` regressions
+and the exact 5.9.3 baseline are the comparison set; four pre-existing rows count only when the
+exact failure matches.
+
+### Revised acceptance criteria (future rollout)
+
+| # | Criterion | FR | Phase |
+| --- | --- | --- | --- |
+| 12 | TypeScript 7 is the only compiler; the default resolution and CI type gate have one compiler. | FR-6 | P9 |
+| 13 | All `tsconfig` files pass under TypeScript 7 with no escapes. | FR-6 | P5 to P8 |
+| 14 | Lint and the named tools pass under TypeScript 7, or hold a proved named TS5.9.3 tool-only exception with no root or CI effect. | FR-6 | P5 to P9 |
+| 15 | CI runs one TypeScript 7 type gate, the TS7 test runner, and TS7 app builds; no second compiler resolves in the gate. | FR-6 | P9 |
+| 16 | Operator documents describe the one-compiler setup, the named exceptions, and rollback. | FR-6 | P9 |
+| 19 | Each named tool row has a current-code consumer proof, a supported-replacement decision, and a narrow pin or no pin. | FR-6 | P5 |
+| 20 | `next build` proves TypeScript 7 and stops on any unapproved fallback. | FR-6 | P9 |
+| 21 | No deploy occurs without an explicit PM word. | FR-6 | all |
+
+### Out of scope for this rollout
+
+- The Phase 4 Cloudflare preparation stays not started. It is separate from the current rollout per
+  the prior "no Cloudflare migration for now" decision. This amendment does not move it.
+- Rust tools (Oxlint oxlint/oxfmt, Rolldown through Vite 8) get a separate light card after TS7 is
+  live. Do not create that card now.
+- No public date commitment. The 7 to 10 working day estimate is internal planning only.
+
 ## References
 
 - `/home/daniebo/Desktop/handoff/a49-cloudflare-stack/report.md` (A-49 study)
@@ -242,4 +323,6 @@ Each criterion maps to a requirement and a plan phase.
 - `review-2026-07-15.md`
 - `package.json`, `pnpm-workspace.yaml`, `turbo.json`, `.github/workflows/ci.yml`
 - `packages/config/tsconfig/base.json`, `packages/config/eslint/index.js`
+- `evidence/phase3/trial/pm-decisions/js-api-consumer.md` (JA-1 current-code consumers)
+- Daniel decision via PM Task `Mm1QOFRrbDFZc01fZXJqdQ`; PM 06:05 decision (this date)
 - `measure/workflow.md`, `AGENTS.md`
