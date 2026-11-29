@@ -4959,6 +4959,17 @@ G3_BOOT_TEST = "apps/marketing/app/__tests__/phase-1-boot.test.ts"
 G3_BOOT_WORKSPACE = "apps/marketing"
 G3_AI_WORKSPACE = "packages/ai"
 G3_AI_REPRO_REL = "evidence/phase3/trial/raw-logs/TR5-G3-ai-repro.log"
+G3_BOOT_OLD_LITERAL = '["app/*"]'
+G3_BOOT_NEW_LITERAL = '["./app/*"]'
+G3_DENIED_PATH_RE = re.compile(
+    r"(^|/)(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|\.puppeteerrc\.cjs)$"
+    r"|test-fixtures/architecture-enforcement/"
+    r"|measure/tracks/.*/fixtures/"
+    r"|apps/[^/]+/app/"
+    r"|(^|/)proxy\.ts$"
+    r"|packages/api/"
+    r"|packages/ai/src/"
+)
 G3_TEST_WEAKEN_ADDED_RE = re.compile(
     r"\.(skip|todo|only)\s*\(|\bxit\s*\(|\bxdescribe\s*\("
 )
@@ -5060,24 +5071,36 @@ def _g3_boot_assertion_ok(text: str) -> bool:
     return '["./app/*"]' in text
 
 
-def _g3_test_hunk_problems(added: list[str], removed: list[str]) -> list[str]:
+def _g3_test_hunk_problems(
+    added: list[str], removed: list[str], allowed: tuple[tuple[str, str], ...] = ()
+) -> list[str]:
     """List test-weakening edits in a test-file patch hunk.
 
     Args:
         added: The added lines of the hunk (without the `+` marker).
         removed: The removed lines of the hunk (without the `-` marker).
+        allowed: Exact `(old_literal, new_literal)` replacements of a
+            routed entry. A removed `expect(` line passes only when an
+            added line equals that line with the old literal replaced by
+            the new literal.
 
     Returns:
         One message per weakening edit: a focused skip/todo/only/xit/
-        marker in an added line, or a removed line that starts with
-        `expect(`.
+        marker in an added line, or a removed `expect(` line without a
+        matching routed replacement in the same hunk.
     """
     problems: list[str] = []
     for line in added:
         if G3_TEST_WEAKEN_ADDED_RE.search(line) is not None:
             problems.append(f"test-file hunk adds a weakening marker: {line.strip()}")
     for line in removed:
-        if line.strip().startswith("expect("):
+        if not line.strip().startswith("expect("):
+            continue
+        excused = any(
+            old in line and line.replace(old, new) in added
+            for old, new in allowed
+        )
+        if not excused:
             problems.append("test-file hunk removes an expect( assertion line)")
     return problems
 
@@ -7877,20 +7900,12 @@ class P3TrialFixG3Tests(unittest.TestCase):
         if not paths:
             self.fail("TR5 G3 patch holds no diff path")
             return
-        denied = re.compile(
-            r"(^|/)(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|\.puppeteerrc\.cjs)$"
-            r"|test-fixtures/architecture-enforcement/"
-            r"|measure/tracks/.*/fixtures/"
-            r"|apps/[^/]+/app/"
-            r"|(^|/)proxy\.ts$"
-            r"|packages/api/"
-            r"|packages/ai/src/"
-        )
+        denied = G3_DENIED_PATH_RE
         for path in paths:
             if path not in expected:
                 self.fail(f"TR5 G3 patch path {path} is outside the group fix paths")
                 return
-            if denied.search(path):
+            if path != G3_BOOT_TEST and denied.search(path):
                 self.fail(f"TR5 G3 patch path {path} is a denied path")
                 return
 
@@ -8518,6 +8533,17 @@ class P3TrialFixG3Tests(unittest.TestCase):
             self.fail(f"TR5 {PATCH_G3_REL} is missing or empty")
             return
         assert text is not None
+        record = _load_fixes(self)
+        routed = _as_list(self, record.get("routed_to_g3", []), "routed_to_g3")
+        boot_routed = any(
+            isinstance(r, dict)
+            and r.get("workspace") == G3_BOOT_WORKSPACE
+            and r.get("file") == G3_BOOT_TEST
+            for r in routed
+        )
+        allowed = (
+            ((G3_BOOT_OLD_LITERAL, G3_BOOT_NEW_LITERAL),) if boot_routed else ()
+        )
         hunks = _g3_patch_hunks(text)
         touched = [p for p in hunks if p.endswith(".test.ts") or p.endswith(".test.tsx")]
         if not touched:
@@ -8525,7 +8551,8 @@ class P3TrialFixG3Tests(unittest.TestCase):
             return
         for path in touched:
             added, removed = hunks[path]
-            problems = _g3_test_hunk_problems(added, removed)
+            pairs = allowed if path == G3_BOOT_TEST else ()
+            problems = _g3_test_hunk_problems(added, removed, pairs)
             if problems:
                 self.fail(f"TR5 G3 test-file hunk for {path}: {problems[0]}")
                 return
@@ -8664,6 +8691,18 @@ class P3TrialFixG3Tests(unittest.TestCase):
             [],
         )
         self.assertEqual(
+            _g3_test_hunk_problems(
+                ['      expect(paths["@/*"]).toEqual(["./app/*"]);'],
+                ['      expect(paths["@/*"]).toEqual(["app/*"]);'],
+                ((G3_BOOT_OLD_LITERAL, G3_BOOT_NEW_LITERAL),),
+            ),
+            [],
+        )
+        self.assertTrue(
+            G3_DENIED_PATH_RE.search("apps/marketing/app/other.ts") is not None
+        )
+        self.assertNotEqual(G3_BOOT_TEST, "apps/marketing/app/other.ts")
+        self.assertEqual(
             _g3_ai_patch_problems([G3_SCAFFOLD_TEST, "packages/ai/tsconfig.json"]),
             [],
         )
@@ -8712,6 +8751,23 @@ class P3TrialFixG3Tests(unittest.TestCase):
         removed = _g3_test_hunk_problems([], ["expect(x).toBe(1);"])
         self.assertTrue(removed)
         self.assertIn("expect(", removed[0])
+        no_match = _g3_test_hunk_problems(
+            ["      x = 1;"],
+            ['      expect(paths["@/*"]).toEqual(["app/*"]);'],
+            ((G3_BOOT_OLD_LITERAL, G3_BOOT_NEW_LITERAL),),
+        )
+        self.assertTrue(no_match)
+        self.assertIn("expect(", no_match[0])
+        wrong_value = _g3_test_hunk_problems(
+            ['      expect(paths["@/*"]).toEqual(["./src/*"]);'],
+            ['      expect(paths["@/*"]).toEqual(["app/*"]);'],
+            ((G3_BOOT_OLD_LITERAL, G3_BOOT_NEW_LITERAL),),
+        )
+        self.assertTrue(wrong_value)
+        self.assertIn("expect(", wrong_value[0])
+        self.assertTrue(
+            G3_DENIED_PATH_RE.search("apps/marketing/app/other.ts") is not None
+        )
         self.assertTrue(_g3_ai_patch_problems(["packages/ai/src/build.ts"]))
         decided = _g3_decision_problems(
             {"decision_file": ""},
