@@ -53,6 +53,8 @@ This file tracks all major tracks for the project.
 
 - [ ] **Track: Vitest 5.1 upgrade (light card)** — *created 2026-11-29; starts after the TypeScript 7 card* *Link: [./tracks/vitest_5_1_upgrade_20261129/](./tracks/vitest_5_1_upgrade_20261129/)*
 - [ ] **Track: Explicit state machines** — *created 2026-11-29; starts after the In progress tracks and the Vitest card* *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
+- [ ] **Track: GCR containers-only cleanup (light card)** — *created 2026-11-30, QUEUED; starts after Reading P4.8 review deploy* *Link: [./tracks/gcr_containers_cleanup_20261130/](./tracks/gcr_containers_cleanup_20261130/)*
+  *No whole-bucket deletion: the legacy GCR bucket holds about 55.7 GB of publicly served live content (PM 2026-11-30). Scoped `containers/images/` cleanup only, inside Daniel's existing approval (Task aEE4V3pDNXpXYlJfdmhjWA). No new approval needed; no spec or review gates.*
 
 
 
