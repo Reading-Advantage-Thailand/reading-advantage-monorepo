@@ -309,7 +309,7 @@ PM 2026-11-23: parked until after the 30 Nov launch.
 - The TR5 GF class (`P3TrialFixFinalTests`) shows 10 failures at this HEAD; they are not new. The pristine HEAD file (via `git stash`) fails the same 10: every failure funnels through `_gf_context()` on the closeout evidence (doubled `fixes.json` entries, the late-row shape, the `labels_5b8` loop), matching the documented late findings TR5-GF-1..5 that this round closes per the PM cap of 2026-11-29 17:35. This round does not edit that class.
 - No install, build, type check, or heavy job ran. No production source, manifest, lockfile, trial file, or patch changed. No push and no deploy ran.
 - TR6 stays `[~]`. Green owns the beta record, the side-install and pair gate logs with their committed drivers, and review. Handoff (defaults taken; orchestrator can reverse): Green implements exactly the `P3TrialBetaTests` contract above; no user question needed.
-- [~] Task: Write the one-compiler plan and the report to the PM. [commit: 7a71477e8; reopened 2026-11-30 for one bounded TR7 correction; see the Mid Red correction section below]
+- [x] Task: Write the one-compiler plan and the report to the PM. [commit: 7a71477e8; corrected c4f70e9bf, pending one independent Review A; see the Mid Red correction and Green correction sections below]
   - What: (a) show how `typescript-eslint` stops needing the TypeScript 5 API: the Oxlint
     type-aware path through tsgolint on typescript-go; (b) list every other consumer of the
     TypeScript JS API from `surface-inventory.json` (the type check inside `next build`,
@@ -533,6 +533,63 @@ PM 2026-11-23: parked until after the 30 Nov launch.
   report only, then one Review A runs. Green fixes the peer inventory and label, the three
   JA-1 indirect rows with evidence and Phase 5 actions, and the type-aware candidates. No
   install, trial, or report reuse for rollout until the corrected review passes.
+
+#### TR7 Green correction evidence (Junior Green, 2026-11-30, picker run 6549)
+
+- Role: Measure Junior Green. Model: muse-spark-1.3-contributor. One PM-approved bounded
+  correction after Review A run 6534. No coder delegate (evidence-only change).
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (ancestor of
+  HEAD, verified). Separate `role_base_sha` and corrected Red HEAD: `2ac82e9718e5d98f11ed8fd009303ce2112e2561`
+  (pre-role HEAD; tree clean). The committed Red change sits inside `phase_base_sha..HEAD`.
+  No committed Red test changed.
+- Targeted Red rerun at base before edits: exit 1, `Ran 66 tests`, `FAILED (failures=4)`,
+  no `errors=` part. All 4 cite the stale report (F1 peer pass, F2 JA-1 pair, and the two
+  strengthened by the corrected peer parser). Guards pass (positive control, negative
+  variants, all Helper/Scope).
+- Implementation commit: `c4f70e9bf`. It updates `evidence/phase3/ts7-trial-report.md`
+  (consumer-table only plus the `PEER_CONSUMERS=19` label; memory, regression, and decision
+  blocks byte-identical), appends one row to `measure/tech-debt.md`, and adds the run log
+  `measure/runs/typescript7_native_migration_20260710/green-p3t-tr7-2ac82e9.log` (staged
+  with `-f`). No test, source, manifest, lockfile, trial file, or patch changed.
+- F1: the report now lists the 19 exact peer names recomputed from the immutable base
+  lockfile `packages.*.peerDependencies.typescript` (no hand count); the 85-entry
+  importer/snapshot-key list is gone; `other_peer_consumers` holds the 16 exact names
+  outside the 14-row matrix.
+- F2: all 20 JA-1 pairs reconciled (was 17). The three indirect rows carry the actual
+  `indirect_via` (`@typescript-eslint/typescript-estree`,
+  `../architecture-enforcement/src/analyzer.ts`, `@reading-advantage/activity-tutorial`),
+  the source candidate `none-yet`, evidence, and a non-empty Phase 5 action. Eight direct
+  type-aware/emit consumers corrected from `oxc-parser` to `none-yet` with Phase 5 probe
+  actions and explicit Phase 5 gates; no AST-only claim remains on host/emit/checker
+  members; no product source changed. The direct activity-react lower bound (with
+  `getLineAndCharacterOfPosition` and `getStart`) is preserved.
+- Review minor items: the commitlint row is qualified to static inference (a zero static
+  hit does not prove runtime compatibility; Phase 5 confirms the installed loader
+  contract). Decision options are unchanged. The warning stands: the PM must not use the
+  report for rollout until a corrected independent review passes.
+- Process debt (PM-requested): one appended `tech-debt.md` row (2026-11-30, this track)
+  records that the whole-base-track remediation round limit impedes independent TR
+  subtask fixes; the PM caps this round to one correction then one Review A with TR5
+  closed. Append-only Red rule honored (one added `| 2026-` line with the track id, no
+  removals); no `contracts.md` change. The file is 51 lines; the one-line overage versus
+  the 50-line curation cap is disclosed for a follow-up archive pass, which the Red
+  append-only rule forbids in this commit.
+- Gates: targeted `Ran 66 tests`, `OK`, exit 0 (with the implementation SHA in
+  `P3_GREEN_COMMITS` for scope). Whole trial module with `P3_TR5_BASE`: `Ran 235 tests`,
+  10 failures, all in `P3TrialFixFinalTests` (the TR5-GF-1..5 closeout record-shape
+  findings under the PM cap of 2026-11-29 17:35, unchanged; this round does not edit that
+  class). Phase 2 module: `Ran 36 tests`, 5 failures, exactly the five known stale names.
+  `bash measure/doctor.sh` exits 1 on the pre-existing architecture boundary-verdict
+  failure; no architecture source changed here.
+- Late finding dispositions: `F1=FIX`; `F2=FIX`; `F3=DECLINE` (decision options
+  unchanged; the overlapping-options prose is a late Nit with no gate impact, carried as
+  stated in review-a); `F4=FIX` (commitlint claim qualified to static inference in the
+  report; the PM-requested whole-track round-limit process debt recorded in
+  `measure/tech-debt.md`). PM decision (escalation metadata `3c4f6f4db`): one bounded
+  correction round, then one Review A; TR5 stays closed.
+- TR7 is `[x]` with SHA `c4f70e9bf`, pending one independent Review A. TR8 (trial
+  worktree removal) runs only after that review. No push and no deploy ran. No archive
+  move and no final closeout metadata.
 - [ ] Task: Remove the trial worktree and branch.
   - What: after the report, run `git worktree remove <path>`, `git worktree prune`, and
     `git branch -d <branch>`. Delete trial build output.
