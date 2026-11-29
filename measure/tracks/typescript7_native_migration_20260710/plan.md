@@ -75,9 +75,10 @@ Future rollout reading (supersedes earlier "only install" and lint-off/TS5-in-CI
 - One review pass per phase. Canonical Red/Green and applicable gates. Heavy runs in the foreground
   at `HEAVY_PRIORITY=p2`, one job at a time.
 
-The ordered future phases are P5 tooling, P6 package regressions, P7 app regressions, P8 fresh
-current-code revalidation, and P9 TS7 native CLI and CI. See the phases below. This note opens no
-work now: Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]`.
+The ordered future phases are Phase 5 tooling exceptions, Phase 6 package regressions, Phase 7
+app regressions, Phase 8 fresh current-code revalidation, and Phase 9 TS7 native CLI and CI. Each
+is a top-level `##` phase with one review pass. See the phases below. This note opens no work now:
+Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]`.
 
 ## Phase 1: Contract & Schema Definition [checkpoint: 476835906]
 
@@ -1207,13 +1208,15 @@ work now: Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]
 - [ ] Task: Cloudflare trial on Storytime (same steps, after Reading Advantage runs clean) — not started: Daniel decision 2026-11-29, no Cloudflare migration for now (PM relay); revisit only on a new decision
 - [ ] Task: Measure - User Manual Verification 'Phase 4: Cloudflare preparation, not the move (PM step 2)' (Protocol in workflow.md).
 
-## Phase 5: Rollout to one compiler (after Daniel decides on the PM step 1 report)
+### Superseded rollout plan (historical prose, not an active phase)
 
 > SUPERSEDED PROSE (kept as history, not as active tasks). Daniel 2026-11-27 gave the priority
 > decision this phase waited for. The original ordering was Reading Advantage first, then
 > Storytime, then the back office apps (accounting, workbooks, marketing, accounts), and Primary
 > Advantage last. The PM 06:05 decision of 2026-11-30 replaced this single block with the five
-> sequential phases P5 to P9 below. The original task text follows until the first phase heading.
+> top-level phases below: Phase 5 tooling, Phase 6 packages, Phase 7 apps, Phase 8 revalidation,
+> and Phase 9 native CLI and CI. The original task text follows until the first phase heading.
+> This heading is not a phase marker. Measure must not count it as one.
 
 - Original task: Make TypeScript 7 the only compiler
   - What: pin the exact 7.0.x in the workspace; remove the `overrides.typescript` 5.9.3 pin and
@@ -1252,10 +1255,12 @@ work now: Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]
     no Critical or High finding is open.
 - Original task: Measure - User Manual Verification 'Phase 5: Rollout to one compiler' (Protocol in workflow.md)
 
-### P5: Tooling exceptions (future, 1 to 2 working days)
+## Phase 5: Tooling exceptions (future, 1 to 2 working days)
 
 > All tasks `[ ]`. Starts only after the TS7 track takes the in-progress slot and one review pass is
 > assigned per phase. See the conditional named-tool table in `spec.md`.
+> Trial state through Phase 8: use a separate trial or candidate TypeScript 7 install and an actual
+> TypeScript 5.9.3 control. The root/default pin and CI stay on TypeScript 5.9.3 until Phase 9.
 
 - [ ] Task: Confirm each named tool against current code and decide pin or no pin.
   - What: for each row (typescript-eslint, architecture-enforcement analyzer, domain print sync,
@@ -1266,53 +1271,67 @@ work now: Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]
   - Done when: each row has a consumer proof, a supported-replacement decision, and a narrow pin or
     no pin. No root/default TypeScript resolution changes. No silent global fallback. AST-only is
     rejected for any host/program/checker/symbol/signature consumer.
-- [ ] Task: Pin and verify the isolated tool dependencies.
-  - What: apply only the approved tool-local pins; set the loader, emit, and lint integrations to
-    TypeScript 7 where supported.
-  - Done when: tool-local resolution is proved per named tool and root/default resolution still
-    reports TypeScript 7. No blanket alias. No CI type gate second compiler.
+- [ ] Task: Pin and verify the isolated tool dependencies and the candidate TypeScript 7 CLI.
+  - What: apply only the approved tool-local pins on the trial or candidate tree; set the loader,
+    emit, and lint integrations to TypeScript 7 where supported. Prove each scoped tool resolution
+    and the candidate `tsc --version`. Do not change the root/default pin or CI.
+  - Done when: tool-local resolution is proved per named tool, the candidate TypeScript 7 CLI is
+    proved, and the root/default pin and CI still resolve TypeScript 5.9.3. No blanket alias. No CI
+    type gate second compiler.
 
-### P6: Package regressions (future, 2 to 3 working days)
+## Phase 6: Package regressions (future, 2 to 3 working days)
 
 > Sequential order only: config, ai, domain, activity-react, activity-tutorial,
-> architecture-enforcement. One review pass per phase.
+> architecture-enforcement. One review pass per phase. Use the trial or candidate TypeScript 7
+> install and the actual TypeScript 5.9.3 control. Root/default pin and CI stay on TypeScript 5.9.3.
 
 - [ ] Task: Fix package regressions in the named order.
-  - What: apply the Phase 3 fix set and the P5 tool decisions to packages, one package at a time.
-    Red/Green and applicable gates run per package.
-  - Done when: each package's `check-types` and tests pass under TypeScript 7 or hold a proved
-    named tool-only exception. No escape added.
+  - What: apply the Phase 3 fix set and the Phase 5 tool decisions to packages, one package at a
+    time. Red/Green and applicable gates run per package against the actual 5.9.3 control.
+  - Done when: each package's `check-types` and tests pass under the trial TypeScript 7 candidate
+    or hold a proved named tool-only exception. No escape added.
 
-### P7: App regressions (future, 1 to 2 working days)
+## Phase 7: App regressions (future, 1 to 2 working days)
 
-> Order: accounts, Storytime, www, marketing, Primary Advantage last.
+> Order: accounts, Storytime, www, marketing, Primary Advantage last. Use the trial or candidate
+> TypeScript 7 install and the actual TypeScript 5.9.3 control. Root/default pin and CI stay on
+> TypeScript 5.9.3.
 
 - [ ] Task: Fix app regressions in the named order, Primary Advantage last.
-  - What: apply the Phase 3 fix set and P5 decisions to each app. Prove `next build` uses TS7.
-  - Done when: each app's type check, tests, and build pass under TS7; no unapproved fallback.
+  - What: apply the Phase 3 fix set and Phase 5 decisions to each app against the actual 5.9.3
+    control. Prove the candidate `next build` uses the TypeScript 7 candidate.
+  - Done when: each app's type check, tests, and build pass under the TypeScript 7 candidate; no
+    unapproved fallback.
 
-### P8: Fresh current-code revalidation (future, 1 working day)
+## Phase 8: Fresh current-code revalidation (future, 1 working day)
+
+> Use the trial or candidate TypeScript 7 install and the actual TypeScript 5.9.3 control. The
+> root/default pin and CI stay on TypeScript 5.9.3 until Phase 9.
 
 - [ ] Task: Revalidate all regression rows against the actual 5.9.3 baseline.
-  - What: rerun the exact 18 regression rows and the 18 previously fixed rows with required gates.
-    Compare against the actual TypeScript 5.9.3 baseline. Count the four pre-existing rows only
-    when the exact failure matches. Do not use any historical report as acceptance proof.
+  - What: rerun the exact 18 regression rows and the 18 previously fixed rows with required gates,
+    using the candidate TypeScript 7 install and the actual TypeScript 5.9.3 control. Compare
+    against the actual TypeScript 5.9.3 baseline. Count the four pre-existing rows only when the
+    exact failure matches. Do not use any historical report as acceptance proof.
   - Done when: every row has a fresh result under current code; no historical report is cited as
     proof; failures are classified against the real baseline.
 
-### P9: Switch to TypeScript 7 native CLI and CI (future, 2 working days)
+## Phase 9: Switch to TypeScript 7 native CLI and CI (future, 2 working days)
 
 - [ ] Task: Switch the root compiler and CI, one app at a time, Primary Advantage last.
-  - What: make TypeScript 7 the single native CLI; update the one CI type gate (`tsc --noEmit`),
-    the TS7 test runner, and TS7 app builds. No second compiler in the CI type gate. Keep the
-    tool-local exceptions from P5 isolated from root/default resolution. Record each named tool's
-    resolved compiler, rollback command, and evidence.
-  - Done when: `pnpm why typescript` shows one default major; the CI type gate resolves TS7 only;
-    each app passes typecheck, test, and build in sequence with Primary last; no escape added;
-    rollback evidence recorded. No deploy without an explicit PM word.
+  - What: make TypeScript 7 the single default native CLI; update the one CI type gate
+    (`tsc --noEmit`), the TS7 test runner, and TS7 app builds. No second compiler in the CI type
+    gate. Keep the named tool-only TypeScript 5.9.3 exceptions from Phase 5 isolated from the
+    root/default resolution and the CI type gate. Record each named tool's exact resolved compiler,
+    rollback command, and evidence.
+  - Done when: exact resolution proof shows one default compiler at TypeScript 7 and no second
+    compiler in the CI type gate; each app passes typecheck, test, and build in sequence with
+    Primary last; no escape added; rollback evidence recorded. `pnpm why typescript` may list both
+    majors in scoped tool contexts, so a global one-major assertion is not the gate. No deploy
+    without an explicit PM word.
 - [ ] Task: Update operator documents and run Measure doctor and final acceptance.
   - What: update `measure/tech-stack.md` and operator notes for the one-compiler setup, named
     exceptions, and rollback. Run `measure/generate.sh`, `measure/doctor.sh`, aggregate lint, test,
     check-types and build gates, and one final review pass.
-  - Done when: no migration-caused regression remains against the fresh P8 baseline; no Critical
-    or High finding is open; documents name TypeScript 7 and one rollback command.
+  - Done when: no migration-caused regression remains against the fresh Phase 8 baseline; no
+    Critical or High finding is open; documents name TypeScript 7 and one rollback command.

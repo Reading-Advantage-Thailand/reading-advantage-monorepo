@@ -271,6 +271,12 @@ lint-off or TS5-in-CI reading. This amendment does not rewrite completed Phase 1
   CompilerHost, Program, type checker, symbol, or signature member. A consumer that only parses
   uses a supported parser. Any other direct AST guard uses a supported parser or is named and
   proved as a required exception; no silent global substitution.
+- Through Phase 8, TypeScript 7 runs from a separate trial or candidate install with an actual
+  TypeScript 5.9.3 control. The root/default pin and CI stay on TypeScript 5.9.3 until Phase 9.
+  Phase 5 proves scoped tool resolutions and the candidate TypeScript 7 CLI, not a root that is
+  already TypeScript 7. Phase 9 switches the default and verifies one default compiler with named
+  tool-only TypeScript 5.9.3 exceptions. `pnpm why typescript` may list both majors in scoped
+  contexts, so exact resolution proof governs, not a global one-major assertion.
 - An unapproved fallback stops the run. `next build` must prove TypeScript 7. No deploy happens
   without the PM's word.
 
@@ -299,13 +305,13 @@ exact failure matches.
 
 | # | Criterion | FR | Phase |
 | --- | --- | --- | --- |
-| 12 | TypeScript 7 is the only compiler; the default resolution and CI type gate have one compiler. | FR-6 | P9 |
-| 13 | All `tsconfig` files pass under TypeScript 7 with no escapes. | FR-6 | P5 to P8 |
-| 14 | Lint and the named tools pass under TypeScript 7, or hold a proved named TS5.9.3 tool-only exception with no root or CI effect. | FR-6 | P5 to P9 |
-| 15 | CI runs one TypeScript 7 type gate, the TS7 test runner, and TS7 app builds; no second compiler resolves in the gate. | FR-6 | P9 |
-| 16 | Operator documents describe the one-compiler setup, the named exceptions, and rollback. | FR-6 | P9 |
-| 19 | Each named tool row has a current-code consumer proof, a supported-replacement decision, and a narrow pin or no pin. | FR-6 | P5 |
-| 20 | `next build` proves TypeScript 7 and stops on any unapproved fallback. | FR-6 | P9 |
+| 12 | TypeScript 7 is the only default compiler; exact proof shows one default and no second compiler in the CI type gate. | FR-6 | Phase 9 |
+| 13 | All `tsconfig` files pass under the TypeScript 7 candidate with no escapes. | FR-6 | Phase 5 to Phase 8 |
+| 14 | Lint and the named tools pass under TypeScript 7, or hold a proved named TS5.9.3 tool-only exception with no root or CI effect. | FR-6 | Phase 5 to Phase 9 |
+| 15 | CI runs one TypeScript 7 type gate, the TS7 test runner, and TS7 app builds; no second compiler resolves in the gate. | FR-6 | Phase 9 |
+| 16 | Operator documents describe the one-compiler setup, the named exceptions, and rollback. | FR-6 | Phase 9 |
+| 19 | Each named tool row has a current-code consumer proof, a supported-replacement decision, and a narrow pin or no pin. | FR-6 | Phase 5 |
+| 20 | The candidate `next build` proves TypeScript 7 and stops on any unapproved fallback. | FR-6 | Phase 7 to Phase 9 |
 | 21 | No deploy occurs without an explicit PM word. | FR-6 | all |
 
 ### Out of scope for this rollout
