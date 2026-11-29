@@ -1,4 +1,4 @@
-# G4 decision JA-1: js-api-consumer (TR5 round R11)
+# G4 decision JA-1: js-api-consumer (TR5 round R11, remediation 1)
 
 TypeScript 7.0.2 exports no JavaScript compiler API from `typescript`. The `exports` map
 holds the version-only root and `./unstable/*`. A code fix needs a replacement parser or a
@@ -17,9 +17,10 @@ The two G2 late sets (accounts and marketing) join the same decision.
 - **B.** Keep a private `typescript@5.9.3` alias for these tools. This is rejected: it is a
   second compiler, it contradicts Daniel's decision, and TR5 does not choose it.
 - **C.** Replace a parse-only consumer with an AST-only parser in Phase 5. `oxc-parser` is in
-  the lockfile. It gives no type information, so it fits a consumer with no checker call.
-- **D.** Probe the `typescript/unstable/*` API in Phase 5 for a consumer that needs type
-  information. Nothing is verified in TR5.
+  the lockfile. It gives no type information, so it fits a consumer with no compiler-host
+  member.
+- **D.** Probe the `typescript/unstable/*` API in Phase 5. Only members that 7.0.2 exports
+  under a declared unstable subpath may use it. The marketing checker API is not there.
 
 ## Default
 
@@ -29,41 +30,46 @@ lists each consumer, its TypeScript 7 state, and a candidate replacement. Phase 
 the consumers after Daniel decides on the Phase 3 report. TR5 adds no second TypeScript
 install. The PM can reverse this default."
 
-## Consumers and candidates
+## Consumers, members, candidates
 
-The rows below name the consumer file, the TypeScript API members recomputed from the base
-source, the candidate from the closed set, the owner, and the exact triple set each row
-covers. An indirect row names the call path recorded in the trial log. `in_lockfile` is the
-`rg -c -F` result on the base lockfile. No row lists a fix path.
+Every row lists the exact files that import TypeScript at the base, closed over relative
+imports. Every consumer lists the members recomputed from its base source. A parse-only
+consumer takes `oxc-parser`. A consumer that uses a compiler-host or emit member takes
+`none-yet` with a reason: 7.0.2 exports no replacement for that member, and TR7 probes the
+Phase 5 path. A row with no direct consumer lists `indirect_via`, the import path that the
+trial log or the workspace manifest names. `in_lockfile` is the `rg -c -F` result on the
+base lockfile. No row lists a fix path.
 
 ```pm-decision-rows
 [
   {
     "workspace": "apps/accounts",
     "kind": "tests",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "apps/accounts/lib/server/company-identity-route-bindings.test.ts"
-    },
-    "api_members": [
-      "Modifier",
-      "Node",
-      "ScriptKind",
-      "ScriptTarget",
-      "Statement",
-      "SyntaxKind",
-      "canHaveModifiers",
-      "createSourceFile",
-      "forEachChild",
-      "getModifiers",
-      "isFunctionDeclaration",
-      "isIdentifier",
-      "isPropertyAccessExpression",
-      "isVariableStatement"
+    "consumers": [
+      {
+        "file": "apps/accounts/lib/server/company-identity-route-bindings.test.ts",
+        "api_members": [
+          "Modifier",
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "Statement",
+          "SyntaxKind",
+          "canHaveModifiers",
+          "createSourceFile",
+          "forEachChild",
+          "get",
+          "getModifiers",
+          "getText",
+          "has",
+          "isFunctionDeclaration",
+          "isIdentifier",
+          "isPropertyAccessExpression",
+          "isVariableStatement"
+        ]
+      }
     ],
     "candidate": "oxc-parser",
-    "in_lockfile": true,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -87,96 +93,127 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
   {
     "workspace": "apps/marketing",
     "kind": "tests",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "apps/marketing/app/__tests__/helpers/phase-7-i18n-contract.ts"
-    },
-    "api_members": [
-      "BindingElement",
-      "BindingName",
-      "CallExpression",
-      "CompilerOptions",
-      "Declaration",
-      "Expression",
-      "FunctionLikeDeclaration",
-      "Identifier",
-      "JsxAttribute",
-      "JsxEmit",
-      "ModuleKind",
-      "ModuleResolutionKind",
-      "Node",
-      "NodeFlags",
-      "ObjectLiteralExpression",
-      "PropertyAccessExpression",
-      "PropertyAssignment",
-      "ScriptKind",
-      "ScriptTarget",
-      "SourceFile",
-      "StringLiteralLike",
-      "Symbol",
-      "SymbolFlags",
-      "SyntaxKind",
-      "TypeChecker",
-      "VariableDeclaration",
-      "createCompilerHost",
-      "createProgram",
-      "createSourceFile",
-      "forEachChild",
-      "isArrayLiteralExpression",
-      "isArrowFunction",
-      "isAsExpression",
-      "isBinaryExpression",
-      "isBindingElement",
-      "isBlock",
-      "isCallExpression",
-      "isClassDeclaration",
-      "isClassExpression",
-      "isConditionalExpression",
-      "isElementAccessExpression",
-      "isExportAssignment",
-      "isExportDeclaration",
-      "isExpressionStatement",
-      "isFunctionDeclaration",
-      "isFunctionExpression",
-      "isIdentifier",
-      "isImportDeclaration",
-      "isJsxAttribute",
-      "isJsxElement",
-      "isJsxExpression",
-      "isJsxFragment",
-      "isJsxOpeningElement",
-      "isJsxSelfClosingElement",
-      "isJsxSpreadAttribute",
-      "isJsxText",
-      "isMethodDeclaration",
-      "isNamedExports",
-      "isNamedImports",
-      "isNamespaceImport",
-      "isNoSubstitutionTemplateLiteral",
-      "isNonNullExpression",
-      "isNumericLiteral",
-      "isObjectBindingPattern",
-      "isObjectLiteralExpression",
-      "isOmittedExpression",
-      "isParameter",
-      "isParenthesizedExpression",
-      "isPropertyAccessExpression",
-      "isPropertyAssignment",
-      "isReturnStatement",
-      "isSpreadAssignment",
-      "isSpreadElement",
-      "isStringLiteral",
-      "isStringLiteralLike",
-      "isTemplateExpression",
-      "isTypeAssertionExpression",
-      "isTypeNode",
-      "isTypeOfExpression",
-      "isVariableDeclaration",
-      "isVariableDeclarationList"
+    "consumers": [
+      {
+        "file": "apps/marketing/app/__tests__/helpers/phase-7-i18n-contract.ts",
+        "api_members": [
+          "BindingElement",
+          "BindingName",
+          "CallExpression",
+          "CompilerOptions",
+          "Declaration",
+          "Expression",
+          "FunctionLikeDeclaration",
+          "Identifier",
+          "JsxAttribute",
+          "JsxEmit",
+          "ModuleKind",
+          "ModuleResolutionKind",
+          "Node",
+          "NodeFlags",
+          "ObjectLiteralExpression",
+          "PropertyAccessExpression",
+          "PropertyAssignment",
+          "ScriptKind",
+          "ScriptTarget",
+          "SourceFile",
+          "StringLiteralLike",
+          "Symbol",
+          "SymbolFlags",
+          "SyntaxKind",
+          "TypeChecker",
+          "VariableDeclaration",
+          "createCompilerHost",
+          "createProgram",
+          "createSourceFile",
+          "delete",
+          "forEachChild",
+          "get",
+          "getAliasedSymbol",
+          "getPropertyOfType",
+          "getResolvedSignature",
+          "getSourceFile",
+          "getSymbolAtLocation",
+          "getTypeAtLocation",
+          "getTypeChecker",
+          "has",
+          "isArrayLiteralExpression",
+          "isArrowFunction",
+          "isAsExpression",
+          "isBinaryExpression",
+          "isBindingElement",
+          "isBlock",
+          "isCallExpression",
+          "isClassDeclaration",
+          "isClassExpression",
+          "isConditionalExpression",
+          "isElementAccessExpression",
+          "isExportAssignment",
+          "isExportDeclaration",
+          "isExpressionStatement",
+          "isFunctionDeclaration",
+          "isFunctionExpression",
+          "isIdentifier",
+          "isImportDeclaration",
+          "isJsxAttribute",
+          "isJsxElement",
+          "isJsxExpression",
+          "isJsxFragment",
+          "isJsxOpeningElement",
+          "isJsxSelfClosingElement",
+          "isJsxSpreadAttribute",
+          "isJsxText",
+          "isMethodDeclaration",
+          "isNamedExports",
+          "isNamedImports",
+          "isNamespaceImport",
+          "isNoSubstitutionTemplateLiteral",
+          "isNonNullExpression",
+          "isNumericLiteral",
+          "isObjectBindingPattern",
+          "isObjectLiteralExpression",
+          "isOmittedExpression",
+          "isParameter",
+          "isParenthesizedExpression",
+          "isPropertyAccessExpression",
+          "isPropertyAssignment",
+          "isReturnStatement",
+          "isSpreadAssignment",
+          "isSpreadElement",
+          "isStringLiteral",
+          "isStringLiteralLike",
+          "isTemplateExpression",
+          "isTypeAssertionExpression",
+          "isTypeNode",
+          "isTypeOfExpression",
+          "isVariableDeclaration",
+          "isVariableDeclarationList",
+          "set"
+        ],
+        "candidate": "none-yet",
+        "reason": "7.0.2 exports no JavaScript compiler API for the host members used by phase-7-i18n-contract.ts; TR7 probes a replacement in Phase 5.",
+        "in_lockfile": false
+      },
+      {
+        "file": "apps/marketing/app/__tests__/helpers/route-handler-inventory.ts",
+        "api_members": [
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "SyntaxKind",
+          "canHaveModifiers",
+          "createSourceFile",
+          "getModifiers",
+          "has",
+          "isExportDeclaration",
+          "isFunctionDeclaration",
+          "isIdentifier",
+          "isNamedExports",
+          "isVariableStatement"
+        ]
+      }
     ],
-    "candidate": "typescript/unstable",
-    "in_lockfile": false,
+    "candidate": "oxc-parser",
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -780,15 +817,8 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
   {
     "workspace": "apps/science-advantage",
     "kind": "tests",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "apps/science-advantage/lib/observability/__tests__/eslint-no-console.test.ts",
-      "indirect_via": "@typescript-eslint/typescript-estree"
-    },
-    "api_members": [],
+    "consumers": [],
     "candidate": "none-yet",
-    "in_lockfile": false,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -815,34 +845,146 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
         "lib/observability/__tests__/eslint-no-console.test.ts",
         "FR-7 ESLint `no-console` rule on micro-fixtures > exits zero on good.ts (`logger.info` must NOT be flagged by the rule)"
       ]
-    ]
+    ],
+    "reason": "The API is reached through @typescript-eslint/typescript-estree; no file in apps/science-advantage imports typescript directly. TR7 lists the import path and Phase 5 picks a replacement.",
+    "indirect_via": "@typescript-eslint/typescript-estree"
   },
   {
     "workspace": "apps/storytime",
     "kind": "tests",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "apps/storytime/__tests__/look-2d-sound.test.ts"
-    },
-    "api_members": [
-      "Node",
-      "ScriptKind",
-      "ScriptTarget",
-      "StringLiteralLike",
-      "createSourceFile",
-      "forEachChild",
-      "isCallExpression",
-      "isExportDeclaration",
-      "isIdentifier",
-      "isImportDeclaration",
-      "isJsxOpeningElement",
-      "isJsxSelfClosingElement",
-      "isPropertyAccessExpression",
-      "isStringLiteralLike"
+    "consumers": [
+      {
+        "file": "apps/storytime/__tests__/look-2d-sound.test.ts",
+        "api_members": [
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "StringLiteralLike",
+          "createSourceFile",
+          "forEachChild",
+          "has",
+          "isCallExpression",
+          "isExportDeclaration",
+          "isIdentifier",
+          "isImportDeclaration",
+          "isJsxOpeningElement",
+          "isJsxSelfClosingElement",
+          "isPropertyAccessExpression",
+          "isStringLiteralLike"
+        ]
+      },
+      {
+        "file": "apps/storytime/__tests__/look-brand-chrome.test.ts",
+        "api_members": [
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "createSourceFile",
+          "forEach",
+          "forEachChild",
+          "get",
+          "getText",
+          "has",
+          "isIdentifier",
+          "isJsxAttribute",
+          "isJsxExpression",
+          "isJsxOpeningElement",
+          "isJsxSelfClosingElement",
+          "isStringLiteral",
+          "isVariableDeclaration",
+          "set"
+        ]
+      },
+      {
+        "file": "apps/storytime/__tests__/look-frame.test.tsx",
+        "api_members": [
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "createSourceFile",
+          "forEachChild",
+          "getText",
+          "has",
+          "isIdentifier",
+          "isJsxAttribute",
+          "isJsxOpeningElement",
+          "isJsxSelfClosingElement",
+          "isStringLiteralLike"
+        ]
+      },
+      {
+        "file": "apps/storytime/__tests__/look-reduced-motion.test.ts",
+        "api_members": [
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "createSourceFile",
+          "forEachChild",
+          "isImportDeclaration",
+          "isJsxText",
+          "isStringLiteralLike",
+          "isTemplateHead",
+          "isTemplateMiddle"
+        ]
+      },
+      {
+        "file": "apps/storytime/__tests__/phase1-boundary.test.ts",
+        "api_members": [
+          "CompilerOptions",
+          "Node",
+          "ScriptTarget",
+          "SyntaxKind",
+          "createSourceFile",
+          "forEachChild",
+          "isCallExpression",
+          "isExportDeclaration",
+          "isExternalModuleReference",
+          "isIdentifier",
+          "isImportDeclaration",
+          "isImportEqualsDeclaration",
+          "isStringLiteralLike",
+          "parseJsonConfigFileContent",
+          "readConfigFile",
+          "resolveModuleName",
+          "sys"
+        ],
+        "candidate": "none-yet",
+        "reason": "7.0.2 exports no JavaScript compiler API for the host members used by phase1-boundary.test.ts; TR7 probes a replacement in Phase 5.",
+        "in_lockfile": false
+      },
+      {
+        "file": "apps/storytime/__tests__/phase2-program.test.ts",
+        "api_members": [
+          "Node",
+          "ScriptTarget",
+          "createSourceFile",
+          "forEachChild",
+          "getText",
+          "isArrayLiteralExpression",
+          "isCallExpression",
+          "isStringLiteral",
+          "isVariableDeclaration"
+        ]
+      },
+      {
+        "file": "apps/storytime/__tests__/phase2-shared-package.test.ts",
+        "api_members": [
+          "Node",
+          "ScriptTarget",
+          "SyntaxKind",
+          "createSourceFile",
+          "forEachChild",
+          "isCallExpression",
+          "isExportDeclaration",
+          "isExternalModuleReference",
+          "isIdentifier",
+          "isImportDeclaration",
+          "isImportEqualsDeclaration",
+          "isStringLiteralLike"
+        ]
+      }
     ],
     "candidate": "oxc-parser",
-    "in_lockfile": true,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -906,32 +1048,139 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
   {
     "workspace": "apps/storytime",
     "kind": "types",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "apps/storytime/__tests__/phase1-boundary.test.ts"
-    },
-    "api_members": [
-      "CompilerOptions",
-      "Node",
-      "ScriptTarget",
-      "SyntaxKind",
-      "createSourceFile",
-      "forEachChild",
-      "isCallExpression",
-      "isExportDeclaration",
-      "isExternalModuleReference",
-      "isIdentifier",
-      "isImportDeclaration",
-      "isImportEqualsDeclaration",
-      "isStringLiteralLike",
-      "parseJsonConfigFileContent",
-      "readConfigFile",
-      "resolveModuleName",
-      "sys"
+    "consumers": [
+      {
+        "file": "apps/storytime/__tests__/look-2d-sound.test.ts",
+        "api_members": [
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "StringLiteralLike",
+          "createSourceFile",
+          "forEachChild",
+          "has",
+          "isCallExpression",
+          "isExportDeclaration",
+          "isIdentifier",
+          "isImportDeclaration",
+          "isJsxOpeningElement",
+          "isJsxSelfClosingElement",
+          "isPropertyAccessExpression",
+          "isStringLiteralLike"
+        ]
+      },
+      {
+        "file": "apps/storytime/__tests__/look-brand-chrome.test.ts",
+        "api_members": [
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "createSourceFile",
+          "forEach",
+          "forEachChild",
+          "get",
+          "getText",
+          "has",
+          "isIdentifier",
+          "isJsxAttribute",
+          "isJsxExpression",
+          "isJsxOpeningElement",
+          "isJsxSelfClosingElement",
+          "isStringLiteral",
+          "isVariableDeclaration",
+          "set"
+        ]
+      },
+      {
+        "file": "apps/storytime/__tests__/look-frame.test.tsx",
+        "api_members": [
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "createSourceFile",
+          "forEachChild",
+          "getText",
+          "has",
+          "isIdentifier",
+          "isJsxAttribute",
+          "isJsxOpeningElement",
+          "isJsxSelfClosingElement",
+          "isStringLiteralLike"
+        ]
+      },
+      {
+        "file": "apps/storytime/__tests__/look-reduced-motion.test.ts",
+        "api_members": [
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "createSourceFile",
+          "forEachChild",
+          "isImportDeclaration",
+          "isJsxText",
+          "isStringLiteralLike",
+          "isTemplateHead",
+          "isTemplateMiddle"
+        ]
+      },
+      {
+        "file": "apps/storytime/__tests__/phase1-boundary.test.ts",
+        "api_members": [
+          "CompilerOptions",
+          "Node",
+          "ScriptTarget",
+          "SyntaxKind",
+          "createSourceFile",
+          "forEachChild",
+          "isCallExpression",
+          "isExportDeclaration",
+          "isExternalModuleReference",
+          "isIdentifier",
+          "isImportDeclaration",
+          "isImportEqualsDeclaration",
+          "isStringLiteralLike",
+          "parseJsonConfigFileContent",
+          "readConfigFile",
+          "resolveModuleName",
+          "sys"
+        ],
+        "candidate": "none-yet",
+        "reason": "7.0.2 exports no JavaScript compiler API for the host members used by phase1-boundary.test.ts; TR7 probes a replacement in Phase 5.",
+        "in_lockfile": false
+      },
+      {
+        "file": "apps/storytime/__tests__/phase2-program.test.ts",
+        "api_members": [
+          "Node",
+          "ScriptTarget",
+          "createSourceFile",
+          "forEachChild",
+          "getText",
+          "isArrayLiteralExpression",
+          "isCallExpression",
+          "isStringLiteral",
+          "isVariableDeclaration"
+        ]
+      },
+      {
+        "file": "apps/storytime/__tests__/phase2-shared-package.test.ts",
+        "api_members": [
+          "Node",
+          "ScriptTarget",
+          "SyntaxKind",
+          "createSourceFile",
+          "forEachChild",
+          "isCallExpression",
+          "isExportDeclaration",
+          "isExternalModuleReference",
+          "isIdentifier",
+          "isImportDeclaration",
+          "isImportEqualsDeclaration",
+          "isStringLiteralLike"
+        ]
+      }
     ],
     "candidate": "oxc-parser",
-    "in_lockfile": true,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -1319,24 +1568,25 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
   {
     "workspace": "apps/www-reading-advantage",
     "kind": "tests",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "apps/www-reading-advantage/src/__tests__/phase-3-group-b-types.test.ts"
-    },
-    "api_members": [
-      "Node",
-      "ScriptKind",
-      "ScriptTarget",
-      "createSourceFile",
-      "forEachChild",
-      "isAsExpression",
-      "isNonNullExpression",
-      "isSatisfiesExpression",
-      "isTypeAssertionExpression"
+    "consumers": [
+      {
+        "file": "apps/www-reading-advantage/src/__tests__/phase-3-group-b-types.test.ts",
+        "api_members": [
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "createSourceFile",
+          "forEachChild",
+          "getText",
+          "has",
+          "isAsExpression",
+          "isNonNullExpression",
+          "isSatisfiesExpression",
+          "isTypeAssertionExpression"
+        ]
+      }
     ],
     "candidate": "oxc-parser",
-    "in_lockfile": true,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -1348,30 +1598,25 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
   {
     "workspace": "apps/www-reading-advantage",
     "kind": "types",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "apps/www-reading-advantage/scripts/i18n-update.ts"
-    },
-    "api_members": [
-      "ObjectLiteralExpression",
-      "PropertyAssignment",
-      "PropertyName",
-      "ScriptKind",
-      "ScriptTarget",
-      "SourceFile",
-      "SyntaxKind",
-      "createSourceFile",
-      "isIdentifier",
-      "isNumericLiteral",
-      "isObjectLiteralExpression",
-      "isPropertyAssignment",
-      "isStringLiteral",
-      "isStringLiteralLike",
-      "isVariableStatement"
+    "consumers": [
+      {
+        "file": "apps/www-reading-advantage/src/__tests__/phase-3-group-b-types.test.ts",
+        "api_members": [
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "createSourceFile",
+          "forEachChild",
+          "getText",
+          "has",
+          "isAsExpression",
+          "isNonNullExpression",
+          "isSatisfiesExpression",
+          "isTypeAssertionExpression"
+        ]
+      }
     ],
     "candidate": "oxc-parser",
-    "in_lockfile": true,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -1424,27 +1669,28 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
   {
     "workspace": "packages/activity-react",
     "kind": "tests",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "packages/activity-react/src/__tests__/package-boundaries.test.ts"
-    },
-    "api_members": [
-      "ScriptTarget",
-      "SyntaxKind",
-      "canHaveModifiers",
-      "createSourceFile",
-      "getJSDocCommentsAndTags",
-      "getModifiers",
-      "isClassDeclaration",
-      "isFunctionDeclaration",
-      "isImportDeclaration",
-      "isInterfaceDeclaration",
-      "isStringLiteral",
-      "isTypeAliasDeclaration"
+    "consumers": [
+      {
+        "file": "packages/activity-react/src/__tests__/package-boundaries.test.ts",
+        "api_members": [
+          "ScriptTarget",
+          "SyntaxKind",
+          "canHaveModifiers",
+          "createSourceFile",
+          "getJSDocCommentsAndTags",
+          "getLineAndCharacterOfPosition",
+          "getModifiers",
+          "getStart",
+          "isClassDeclaration",
+          "isFunctionDeclaration",
+          "isImportDeclaration",
+          "isInterfaceDeclaration",
+          "isStringLiteral",
+          "isTypeAliasDeclaration"
+        ]
+      }
     ],
     "candidate": "oxc-parser",
-    "in_lockfile": true,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -1460,27 +1706,28 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
   {
     "workspace": "packages/activity-react",
     "kind": "types",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "packages/activity-react/src/__tests__/package-boundaries.test.ts"
-    },
-    "api_members": [
-      "ScriptTarget",
-      "SyntaxKind",
-      "canHaveModifiers",
-      "createSourceFile",
-      "getJSDocCommentsAndTags",
-      "getModifiers",
-      "isClassDeclaration",
-      "isFunctionDeclaration",
-      "isImportDeclaration",
-      "isInterfaceDeclaration",
-      "isStringLiteral",
-      "isTypeAliasDeclaration"
+    "consumers": [
+      {
+        "file": "packages/activity-react/src/__tests__/package-boundaries.test.ts",
+        "api_members": [
+          "ScriptTarget",
+          "SyntaxKind",
+          "canHaveModifiers",
+          "createSourceFile",
+          "getJSDocCommentsAndTags",
+          "getLineAndCharacterOfPosition",
+          "getModifiers",
+          "getStart",
+          "isClassDeclaration",
+          "isFunctionDeclaration",
+          "isImportDeclaration",
+          "isInterfaceDeclaration",
+          "isStringLiteral",
+          "isTypeAliasDeclaration"
+        ]
+      }
     ],
     "candidate": "oxc-parser",
-    "in_lockfile": true,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -1563,44 +1810,47 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
   {
     "workspace": "packages/activity-tutorial",
     "kind": "tests",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "packages/activity-tutorial/src/checker.ts"
-    },
-    "api_members": [
-      "ConciseBody",
-      "Diagnostic",
-      "Expression",
-      "ObjectLiteralExpression",
-      "ParameterDeclaration",
-      "PropertyName",
-      "ScriptKind",
-      "ScriptTarget",
-      "SourceFile",
-      "SyntaxKind",
-      "createSourceFile",
-      "isArrayLiteralExpression",
-      "isArrowFunction",
-      "isAsExpression",
-      "isBinaryExpression",
-      "isBlock",
-      "isFunctionDeclaration",
-      "isFunctionExpression",
-      "isIdentifier",
-      "isNoSubstitutionTemplateLiteral",
-      "isNumericLiteral",
-      "isObjectLiteralExpression",
-      "isParenthesizedExpression",
-      "isPropertyAssignment",
-      "isReturnStatement",
-      "isSatisfiesExpression",
-      "isShorthandPropertyAssignment",
-      "isStringLiteral",
-      "isVariableStatement"
+    "consumers": [
+      {
+        "file": "packages/activity-tutorial/src/checker.ts",
+        "api_members": [
+          "ConciseBody",
+          "Diagnostic",
+          "Expression",
+          "ObjectLiteralExpression",
+          "ParameterDeclaration",
+          "PropertyName",
+          "ScriptKind",
+          "ScriptTarget",
+          "SourceFile",
+          "SyntaxKind",
+          "createSourceFile",
+          "get",
+          "has",
+          "isArrayLiteralExpression",
+          "isArrowFunction",
+          "isAsExpression",
+          "isBinaryExpression",
+          "isBlock",
+          "isFunctionDeclaration",
+          "isFunctionExpression",
+          "isIdentifier",
+          "isNoSubstitutionTemplateLiteral",
+          "isNumericLiteral",
+          "isObjectLiteralExpression",
+          "isParenthesizedExpression",
+          "isPropertyAssignment",
+          "isReturnStatement",
+          "isSatisfiesExpression",
+          "isShorthandPropertyAssignment",
+          "isStringLiteral",
+          "isVariableStatement",
+          "set",
+          "update"
+        ]
+      }
     ],
     "candidate": "oxc-parser",
-    "in_lockfile": true,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -1620,44 +1870,47 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
   {
     "workspace": "packages/activity-tutorial",
     "kind": "types",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "packages/activity-tutorial/src/checker.ts"
-    },
-    "api_members": [
-      "ConciseBody",
-      "Diagnostic",
-      "Expression",
-      "ObjectLiteralExpression",
-      "ParameterDeclaration",
-      "PropertyName",
-      "ScriptKind",
-      "ScriptTarget",
-      "SourceFile",
-      "SyntaxKind",
-      "createSourceFile",
-      "isArrayLiteralExpression",
-      "isArrowFunction",
-      "isAsExpression",
-      "isBinaryExpression",
-      "isBlock",
-      "isFunctionDeclaration",
-      "isFunctionExpression",
-      "isIdentifier",
-      "isNoSubstitutionTemplateLiteral",
-      "isNumericLiteral",
-      "isObjectLiteralExpression",
-      "isParenthesizedExpression",
-      "isPropertyAssignment",
-      "isReturnStatement",
-      "isSatisfiesExpression",
-      "isShorthandPropertyAssignment",
-      "isStringLiteral",
-      "isVariableStatement"
+    "consumers": [
+      {
+        "file": "packages/activity-tutorial/src/checker.ts",
+        "api_members": [
+          "ConciseBody",
+          "Diagnostic",
+          "Expression",
+          "ObjectLiteralExpression",
+          "ParameterDeclaration",
+          "PropertyName",
+          "ScriptKind",
+          "ScriptTarget",
+          "SourceFile",
+          "SyntaxKind",
+          "createSourceFile",
+          "get",
+          "has",
+          "isArrayLiteralExpression",
+          "isArrowFunction",
+          "isAsExpression",
+          "isBinaryExpression",
+          "isBlock",
+          "isFunctionDeclaration",
+          "isFunctionExpression",
+          "isIdentifier",
+          "isNoSubstitutionTemplateLiteral",
+          "isNumericLiteral",
+          "isObjectLiteralExpression",
+          "isParenthesizedExpression",
+          "isPropertyAssignment",
+          "isReturnStatement",
+          "isSatisfiesExpression",
+          "isShorthandPropertyAssignment",
+          "isStringLiteral",
+          "isVariableStatement",
+          "set",
+          "update"
+        ]
+      }
     ],
     "candidate": "oxc-parser",
-    "in_lockfile": true,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -1880,64 +2133,125 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
   {
     "workspace": "packages/architecture-enforcement",
     "kind": "tests",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "packages/architecture-enforcement/src/analyzer.ts"
-    },
-    "api_members": [
-      "CallExpression",
-      "Diagnostic",
-      "DiagnosticCategory",
-      "ExportDeclaration",
-      "Expression",
-      "Identifier",
-      "ImportDeclaration",
-      "NewExpression",
-      "Node",
-      "NodeFlags",
-      "ScriptKind",
-      "ScriptTarget",
-      "SourceFile",
-      "SyntaxKind",
-      "createSourceFile",
-      "forEachChild",
-      "isAsExpression",
-      "isAwaitExpression",
-      "isBinaryExpression",
-      "isBlock",
-      "isCallExpression",
-      "isCatchClause",
-      "isClassDeclaration",
-      "isClassExpression",
-      "isClassLike",
-      "isElementAccessExpression",
-      "isExportDeclaration",
-      "isForInStatement",
-      "isForOfStatement",
-      "isForStatement",
-      "isFunctionDeclaration",
-      "isFunctionExpression",
-      "isFunctionLike",
-      "isIdentifier",
-      "isImportDeclaration",
-      "isNamedExports",
-      "isNamespaceImport",
-      "isNewExpression",
-      "isNonNullExpression",
-      "isParameter",
-      "isParenthesizedExpression",
-      "isPropertyAccessExpression",
-      "isStringLiteralLike",
-      "isVariableDeclaration",
-      "isVariableDeclarationList",
-      "isVariableStatement",
-      "parseConfigFileTextToJson",
-      "parseJsonConfigFileContent",
-      "sys"
+    "consumers": [
+      {
+        "file": "packages/architecture-enforcement/src/__tests__/architecture-analyzer-cost.test.ts",
+        "api_members": [
+          "Node",
+          "ScriptTarget",
+          "clear",
+          "createSourceFile",
+          "forEachChild",
+          "get",
+          "has",
+          "isPropertyAccessExpression",
+          "set",
+          "update"
+        ]
+      },
+      {
+        "file": "packages/architecture-enforcement/src/analyzer.ts",
+        "api_members": [
+          "CallExpression",
+          "Diagnostic",
+          "DiagnosticCategory",
+          "ExportDeclaration",
+          "Expression",
+          "Identifier",
+          "ImportDeclaration",
+          "NewExpression",
+          "Node",
+          "NodeFlags",
+          "ScriptKind",
+          "ScriptTarget",
+          "SourceFile",
+          "SyntaxKind",
+          "createSourceFile",
+          "delete",
+          "forEachChild",
+          "get",
+          "getLineAndCharacterOfPosition",
+          "getStart",
+          "has",
+          "isAsExpression",
+          "isAwaitExpression",
+          "isBinaryExpression",
+          "isBlock",
+          "isCallExpression",
+          "isCatchClause",
+          "isClassDeclaration",
+          "isClassExpression",
+          "isClassLike",
+          "isElementAccessExpression",
+          "isExportDeclaration",
+          "isForInStatement",
+          "isForOfStatement",
+          "isForStatement",
+          "isFunctionDeclaration",
+          "isFunctionExpression",
+          "isFunctionLike",
+          "isIdentifier",
+          "isImportDeclaration",
+          "isNamedExports",
+          "isNamespaceImport",
+          "isNewExpression",
+          "isNonNullExpression",
+          "isParameter",
+          "isParenthesizedExpression",
+          "isPropertyAccessExpression",
+          "isStringLiteralLike",
+          "isVariableDeclaration",
+          "isVariableDeclarationList",
+          "isVariableStatement",
+          "parseConfigFileTextToJson",
+          "parseJsonConfigFileContent",
+          "set",
+          "sys"
+        ],
+        "candidate": "none-yet",
+        "reason": "7.0.2 exports no JavaScript compiler API for the host members used by analyzer.ts; TR7 probes a replacement in Phase 5.",
+        "in_lockfile": false
+      },
+      {
+        "file": "packages/architecture-enforcement/src/counterexample-fixtures.ts",
+        "api_members": [
+          "Diagnostic",
+          "ScriptKind",
+          "ScriptTarget",
+          "SourceFile",
+          "createSourceFile",
+          "strict"
+        ]
+      },
+      {
+        "file": "packages/architecture-enforcement/src/inventory.ts",
+        "api_members": [
+          "CallExpression",
+          "Diagnostic",
+          "Expression",
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "SourceFile",
+          "SyntaxKind",
+          "createSourceFile",
+          "forEachChild",
+          "getLineAndCharacterOfPosition",
+          "getStart",
+          "has",
+          "isCallExpression",
+          "isElementAccessExpression",
+          "isExportDeclaration",
+          "isIdentifier",
+          "isImportDeclaration",
+          "isNamespaceImport",
+          "isPropertyAccessExpression",
+          "isStringLiteralLike",
+          "strict"
+        ]
+      }
     ],
     "candidate": "oxc-parser",
-    "in_lockfile": true,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -2337,33 +2651,125 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
   {
     "workspace": "packages/architecture-enforcement",
     "kind": "types",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "packages/architecture-enforcement/src/inventory.ts"
-    },
-    "api_members": [
-      "CallExpression",
-      "Diagnostic",
-      "Expression",
-      "Node",
-      "ScriptKind",
-      "ScriptTarget",
-      "SourceFile",
-      "SyntaxKind",
-      "createSourceFile",
-      "forEachChild",
-      "isCallExpression",
-      "isElementAccessExpression",
-      "isExportDeclaration",
-      "isIdentifier",
-      "isImportDeclaration",
-      "isNamespaceImport",
-      "isPropertyAccessExpression",
-      "isStringLiteralLike"
+    "consumers": [
+      {
+        "file": "packages/architecture-enforcement/src/__tests__/architecture-analyzer-cost.test.ts",
+        "api_members": [
+          "Node",
+          "ScriptTarget",
+          "clear",
+          "createSourceFile",
+          "forEachChild",
+          "get",
+          "has",
+          "isPropertyAccessExpression",
+          "set",
+          "update"
+        ]
+      },
+      {
+        "file": "packages/architecture-enforcement/src/analyzer.ts",
+        "api_members": [
+          "CallExpression",
+          "Diagnostic",
+          "DiagnosticCategory",
+          "ExportDeclaration",
+          "Expression",
+          "Identifier",
+          "ImportDeclaration",
+          "NewExpression",
+          "Node",
+          "NodeFlags",
+          "ScriptKind",
+          "ScriptTarget",
+          "SourceFile",
+          "SyntaxKind",
+          "createSourceFile",
+          "delete",
+          "forEachChild",
+          "get",
+          "getLineAndCharacterOfPosition",
+          "getStart",
+          "has",
+          "isAsExpression",
+          "isAwaitExpression",
+          "isBinaryExpression",
+          "isBlock",
+          "isCallExpression",
+          "isCatchClause",
+          "isClassDeclaration",
+          "isClassExpression",
+          "isClassLike",
+          "isElementAccessExpression",
+          "isExportDeclaration",
+          "isForInStatement",
+          "isForOfStatement",
+          "isForStatement",
+          "isFunctionDeclaration",
+          "isFunctionExpression",
+          "isFunctionLike",
+          "isIdentifier",
+          "isImportDeclaration",
+          "isNamedExports",
+          "isNamespaceImport",
+          "isNewExpression",
+          "isNonNullExpression",
+          "isParameter",
+          "isParenthesizedExpression",
+          "isPropertyAccessExpression",
+          "isStringLiteralLike",
+          "isVariableDeclaration",
+          "isVariableDeclarationList",
+          "isVariableStatement",
+          "parseConfigFileTextToJson",
+          "parseJsonConfigFileContent",
+          "set",
+          "sys"
+        ],
+        "candidate": "none-yet",
+        "reason": "7.0.2 exports no JavaScript compiler API for the host members used by analyzer.ts; TR7 probes a replacement in Phase 5.",
+        "in_lockfile": false
+      },
+      {
+        "file": "packages/architecture-enforcement/src/counterexample-fixtures.ts",
+        "api_members": [
+          "Diagnostic",
+          "ScriptKind",
+          "ScriptTarget",
+          "SourceFile",
+          "createSourceFile",
+          "strict"
+        ]
+      },
+      {
+        "file": "packages/architecture-enforcement/src/inventory.ts",
+        "api_members": [
+          "CallExpression",
+          "Diagnostic",
+          "Expression",
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "SourceFile",
+          "SyntaxKind",
+          "createSourceFile",
+          "forEachChild",
+          "getLineAndCharacterOfPosition",
+          "getStart",
+          "has",
+          "isCallExpression",
+          "isElementAccessExpression",
+          "isExportDeclaration",
+          "isIdentifier",
+          "isImportDeclaration",
+          "isNamespaceImport",
+          "isPropertyAccessExpression",
+          "isStringLiteralLike",
+          "strict"
+        ]
+      }
     ],
     "candidate": "oxc-parser",
-    "in_lockfile": true,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -4906,35 +5312,23 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
   {
     "workspace": "packages/backend",
     "kind": "tests",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "packages/backend/src/jobs/__tests__/durable-job-architecture.red.test.ts",
-      "indirect_via": "../architecture-enforcement/src/analyzer.ts"
-    },
-    "api_members": [],
+    "consumers": [],
     "candidate": "none-yet",
-    "in_lockfile": false,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
         "src/jobs/__tests__/durable-job-architecture.red.test.ts",
         "durable-job architecture Red contract > keeps durable table ownership in approved roots with reviewed exceptions"
       ]
-    ]
+    ],
+    "reason": "The API is reached through ../architecture-enforcement/src/analyzer.ts; no file in packages/backend imports typescript directly. TR7 lists the import path and Phase 5 picks a replacement.",
+    "indirect_via": "../architecture-enforcement/src/analyzer.ts"
   },
   {
     "workspace": "packages/codecamp-knowledge",
     "kind": "tests",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "packages/codecamp-knowledge/src/__tests__/apk-unit.test.ts",
-      "indirect_via": "../activity-tutorial/dist/checker.js"
-    },
-    "api_members": [],
+    "consumers": [],
     "candidate": "none-yet",
-    "in_lockfile": false,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -4945,29 +5339,34 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
         "src/__tests__/release-artifact.test.ts",
         "packed graph release artifact"
       ]
-    ]
+    ],
+    "reason": "The API is reached through @reading-advantage/activity-tutorial; no file in packages/codecamp-knowledge imports typescript directly. TR7 lists the import path and Phase 5 picks a replacement.",
+    "indirect_via": "@reading-advantage/activity-tutorial"
   },
   {
     "workspace": "packages/config",
     "kind": "tests",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "packages/config/src/__tests__/wave2-observability-provider-guard.test.ts"
-    },
-    "api_members": [
-      "CallExpression",
-      "Node",
-      "ScriptKind",
-      "ScriptTarget",
-      "createSourceFile",
-      "forEachChild",
-      "isCallExpression",
-      "isIdentifier",
-      "isPropertyAccessExpression"
+    "consumers": [
+      {
+        "file": "packages/config/src/__tests__/wave2-observability-provider-guard.test.ts",
+        "api_members": [
+          "CallExpression",
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "createSourceFile",
+          "error",
+          "forEachChild",
+          "getLineAndCharacterOfPosition",
+          "getStart",
+          "has",
+          "isCallExpression",
+          "isIdentifier",
+          "isPropertyAccessExpression"
+        ]
+      }
     ],
     "candidate": "oxc-parser",
-    "in_lockfile": true,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -4983,18 +5382,22 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
   {
     "workspace": "packages/domain",
     "kind": "tests",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "packages/domain/src/primary-books/print/sync.ts"
-    },
-    "api_members": [
-      "ModuleKind",
-      "ScriptTarget",
-      "transpileModule"
+    "consumers": [
+      {
+        "file": "packages/domain/src/primary-books/print/sync.ts",
+        "api_members": [
+          "ModuleKind",
+          "ScriptTarget",
+          "error",
+          "log",
+          "transpileModule"
+        ],
+        "candidate": "none-yet",
+        "reason": "7.0.2 exports no JavaScript compiler API for the host members used by sync.ts; TR7 probes a replacement in Phase 5.",
+        "in_lockfile": false
+      }
     ],
     "candidate": "none-yet",
-    "in_lockfile": false,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -5017,23 +5420,28 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
         "src/primary-books/__tests__/sync-print-kit.test.ts",
         "sync-print-kit > stops when a kit path is dirty"
       ]
-    ]
+    ],
+    "reason": "All 1 consumer(s) need compiler-host or emit APIs; 7.0.2 exports no JavaScript compiler API. TR7 probes Phase 5 replacements."
   },
   {
     "workspace": "packages/domain",
     "kind": "types",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "packages/domain/src/primary-books/print/sync.ts"
-    },
-    "api_members": [
-      "ModuleKind",
-      "ScriptTarget",
-      "transpileModule"
+    "consumers": [
+      {
+        "file": "packages/domain/src/primary-books/print/sync.ts",
+        "api_members": [
+          "ModuleKind",
+          "ScriptTarget",
+          "error",
+          "log",
+          "transpileModule"
+        ],
+        "candidate": "none-yet",
+        "reason": "7.0.2 exports no JavaScript compiler API for the host members used by sync.ts; TR7 probes a replacement in Phase 5.",
+        "in_lockfile": false
+      }
     ],
     "candidate": "none-yet",
-    "in_lockfile": false,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -5041,34 +5449,37 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
         52,
         "TS2339"
       ]
-    ]
+    ],
+    "reason": "All 1 consumer(s) need compiler-host or emit APIs; 7.0.2 exports no JavaScript compiler API. TR7 probes Phase 5 replacements."
   },
   {
     "workspace": "apps/accounts",
     "kind": "types",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "apps/accounts/lib/server/company-identity-route-bindings.test.ts"
-    },
-    "api_members": [
-      "Modifier",
-      "Node",
-      "ScriptKind",
-      "ScriptTarget",
-      "Statement",
-      "SyntaxKind",
-      "canHaveModifiers",
-      "createSourceFile",
-      "forEachChild",
-      "getModifiers",
-      "isFunctionDeclaration",
-      "isIdentifier",
-      "isPropertyAccessExpression",
-      "isVariableStatement"
+    "consumers": [
+      {
+        "file": "apps/accounts/lib/server/company-identity-route-bindings.test.ts",
+        "api_members": [
+          "Modifier",
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "Statement",
+          "SyntaxKind",
+          "canHaveModifiers",
+          "createSourceFile",
+          "forEachChild",
+          "get",
+          "getModifiers",
+          "getText",
+          "has",
+          "isFunctionDeclaration",
+          "isIdentifier",
+          "isPropertyAccessExpression",
+          "isVariableStatement"
+        ]
+      }
     ],
     "candidate": "oxc-parser",
-    "in_lockfile": true,
     "owner": "TR7 / Phase 5",
     "covers": [
       [
@@ -5216,96 +5627,127 @@ covers. An indirect row names the call path recorded in the trial log. `in_lockf
   {
     "workspace": "apps/marketing",
     "kind": "types",
-    "decision_ref": "JA-1",
-    "decision_file": "evidence/phase3/trial/pm-decisions/js-api-consumer.md",
-    "consumer": {
-      "file": "apps/marketing/app/__tests__/helpers/phase-7-i18n-contract.ts"
-    },
-    "api_members": [
-      "BindingElement",
-      "BindingName",
-      "CallExpression",
-      "CompilerOptions",
-      "Declaration",
-      "Expression",
-      "FunctionLikeDeclaration",
-      "Identifier",
-      "JsxAttribute",
-      "JsxEmit",
-      "ModuleKind",
-      "ModuleResolutionKind",
-      "Node",
-      "NodeFlags",
-      "ObjectLiteralExpression",
-      "PropertyAccessExpression",
-      "PropertyAssignment",
-      "ScriptKind",
-      "ScriptTarget",
-      "SourceFile",
-      "StringLiteralLike",
-      "Symbol",
-      "SymbolFlags",
-      "SyntaxKind",
-      "TypeChecker",
-      "VariableDeclaration",
-      "createCompilerHost",
-      "createProgram",
-      "createSourceFile",
-      "forEachChild",
-      "isArrayLiteralExpression",
-      "isArrowFunction",
-      "isAsExpression",
-      "isBinaryExpression",
-      "isBindingElement",
-      "isBlock",
-      "isCallExpression",
-      "isClassDeclaration",
-      "isClassExpression",
-      "isConditionalExpression",
-      "isElementAccessExpression",
-      "isExportAssignment",
-      "isExportDeclaration",
-      "isExpressionStatement",
-      "isFunctionDeclaration",
-      "isFunctionExpression",
-      "isIdentifier",
-      "isImportDeclaration",
-      "isJsxAttribute",
-      "isJsxElement",
-      "isJsxExpression",
-      "isJsxFragment",
-      "isJsxOpeningElement",
-      "isJsxSelfClosingElement",
-      "isJsxSpreadAttribute",
-      "isJsxText",
-      "isMethodDeclaration",
-      "isNamedExports",
-      "isNamedImports",
-      "isNamespaceImport",
-      "isNoSubstitutionTemplateLiteral",
-      "isNonNullExpression",
-      "isNumericLiteral",
-      "isObjectBindingPattern",
-      "isObjectLiteralExpression",
-      "isOmittedExpression",
-      "isParameter",
-      "isParenthesizedExpression",
-      "isPropertyAccessExpression",
-      "isPropertyAssignment",
-      "isReturnStatement",
-      "isSpreadAssignment",
-      "isSpreadElement",
-      "isStringLiteral",
-      "isStringLiteralLike",
-      "isTemplateExpression",
-      "isTypeAssertionExpression",
-      "isTypeNode",
-      "isTypeOfExpression",
-      "isVariableDeclaration",
-      "isVariableDeclarationList"
+    "consumers": [
+      {
+        "file": "apps/marketing/app/__tests__/helpers/phase-7-i18n-contract.ts",
+        "api_members": [
+          "BindingElement",
+          "BindingName",
+          "CallExpression",
+          "CompilerOptions",
+          "Declaration",
+          "Expression",
+          "FunctionLikeDeclaration",
+          "Identifier",
+          "JsxAttribute",
+          "JsxEmit",
+          "ModuleKind",
+          "ModuleResolutionKind",
+          "Node",
+          "NodeFlags",
+          "ObjectLiteralExpression",
+          "PropertyAccessExpression",
+          "PropertyAssignment",
+          "ScriptKind",
+          "ScriptTarget",
+          "SourceFile",
+          "StringLiteralLike",
+          "Symbol",
+          "SymbolFlags",
+          "SyntaxKind",
+          "TypeChecker",
+          "VariableDeclaration",
+          "createCompilerHost",
+          "createProgram",
+          "createSourceFile",
+          "delete",
+          "forEachChild",
+          "get",
+          "getAliasedSymbol",
+          "getPropertyOfType",
+          "getResolvedSignature",
+          "getSourceFile",
+          "getSymbolAtLocation",
+          "getTypeAtLocation",
+          "getTypeChecker",
+          "has",
+          "isArrayLiteralExpression",
+          "isArrowFunction",
+          "isAsExpression",
+          "isBinaryExpression",
+          "isBindingElement",
+          "isBlock",
+          "isCallExpression",
+          "isClassDeclaration",
+          "isClassExpression",
+          "isConditionalExpression",
+          "isElementAccessExpression",
+          "isExportAssignment",
+          "isExportDeclaration",
+          "isExpressionStatement",
+          "isFunctionDeclaration",
+          "isFunctionExpression",
+          "isIdentifier",
+          "isImportDeclaration",
+          "isJsxAttribute",
+          "isJsxElement",
+          "isJsxExpression",
+          "isJsxFragment",
+          "isJsxOpeningElement",
+          "isJsxSelfClosingElement",
+          "isJsxSpreadAttribute",
+          "isJsxText",
+          "isMethodDeclaration",
+          "isNamedExports",
+          "isNamedImports",
+          "isNamespaceImport",
+          "isNoSubstitutionTemplateLiteral",
+          "isNonNullExpression",
+          "isNumericLiteral",
+          "isObjectBindingPattern",
+          "isObjectLiteralExpression",
+          "isOmittedExpression",
+          "isParameter",
+          "isParenthesizedExpression",
+          "isPropertyAccessExpression",
+          "isPropertyAssignment",
+          "isReturnStatement",
+          "isSpreadAssignment",
+          "isSpreadElement",
+          "isStringLiteral",
+          "isStringLiteralLike",
+          "isTemplateExpression",
+          "isTypeAssertionExpression",
+          "isTypeNode",
+          "isTypeOfExpression",
+          "isVariableDeclaration",
+          "isVariableDeclarationList",
+          "set"
+        ],
+        "candidate": "none-yet",
+        "reason": "7.0.2 exports no JavaScript compiler API for the host members used by phase-7-i18n-contract.ts; TR7 probes a replacement in Phase 5.",
+        "in_lockfile": false
+      },
+      {
+        "file": "apps/marketing/app/__tests__/helpers/route-handler-inventory.ts",
+        "api_members": [
+          "Node",
+          "ScriptKind",
+          "ScriptTarget",
+          "SyntaxKind",
+          "canHaveModifiers",
+          "createSourceFile",
+          "getModifiers",
+          "has",
+          "isExportDeclaration",
+          "isFunctionDeclaration",
+          "isIdentifier",
+          "isNamedExports",
+          "isVariableStatement"
+        ]
+      }
     ],
-    "candidate": "typescript/unstable",
-    "in_lockfile": false,
+    "candidate": "oxc-parser",
     "owner": "TR7 / Phase 5",
     "covers": [
       [
