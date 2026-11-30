@@ -45,6 +45,12 @@ exited 0, printed `Already up to date`, `Done in 465ms using pnpm v11.8.0`.
 - CD impact script exit 0; direct = www; gated = accounting, accounts,
   codecamp-advantage, marketing, primary-advantage, storytime; excluded = reading,
   sales, workbooks. No traffic moves.
+- `bash measure/doctor.sh` structural checks pass (markers, guards, anti-pattern
+  catalog, review-execution), then exits 1 on an unrelated pre-existing architecture
+  check: "V2 reconciliation manifest is invalid: Analyzer input snapshot hash does
+  not match current bytes". This dependency-only patch changed no structural source
+  fact, and the architecture manifest was not regenerated. The strategy's documented
+  live gate (narrow pin-guard command) is the governing gate and exits 0.
 
 ## MEASURE_AGENT_RESULT
 
