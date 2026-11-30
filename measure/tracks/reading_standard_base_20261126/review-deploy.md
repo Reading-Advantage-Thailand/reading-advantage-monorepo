@@ -1,11 +1,11 @@
 # P4.8 Review deploy runbook: exact commands for the PM
 
 Track: `reading_standard_base_20261126`. Task: P4.8 (plan.md line 505).
-Status: **not executed by an agent**. The PM runs every `gcloud`, `psql`, and deploy command in this file. No agent calls `gcloud`, pushes, deploys, or changes production traffic.
+Status: **deploy not executed by an agent**. The PM runs every `gcloud`, `psql`, and deploy command in this file. No agent calls `gcloud`, pushes, deploys, or changes production traffic.
 
 This runbook is a bounded documentation record for a non-production review deploy and a separate review database. It does not authorize a production deploy. The app source is the exact commit `f687dc627717dc8d60c739c00582d1d6c49330c2`. That commit is the review subject. The app source tree at HEAD equals the app source tree at the exact SHA.
 
-**Execution status: not executed.** No command in this runbook was run by an agent or by the PM at authoring time. All `gcloud`, `psql`, build, seed, and browser checks below are proposed steps with unverified outcomes. The shell snippets were syntax-checked with `bash -n` only. The PM must treat each result as a fresh observation.
+**Execution status: cloud steps not executed.** An agent ran the local archive, extraction, tar-list, size, and Turbo prune checks recorded in section 3. No agent ran `gcloud`, `psql`, a Docker stage, a deploy, a seed, or a browser check. The PM must treat every cloud result as a fresh observation.
 
 All commands are pasteable, ordered, and carry safe stops and assertions. Variables with unknown values are collected in section 0. The PM must fill every variable and confirm each discovery step before any mutating command. No secret value appears in this file or in any transcript the PM pastes. Never enable `set -x` where a credential exists. Never print a credential.
 
@@ -283,20 +283,77 @@ Required: `current_database()` equals `reading_advantage_demo_review`, `current_
 
 ## 3. Build and push the exact SHA with the review Cloud Build config
 
-Use a `.tar.gz` of the exact SHA as the Cloud Build source. A directory upload still applies `.gcloudignore`; a `.tar.gz` does not. Do not use `rm -rf`. Use `mktemp` on the main disk (`/home/daniebo/...`), not `/tmp/opencode` for large archives if disk pressure is a concern.
+Use a restricted `.tar.gz` of the exact SHA as the Cloud Build source. A directory upload still applies `.gcloudignore`; a `.tar.gz` does not. Never archive `HEAD` or the working tree. Do not use `rm -rf`. Use `mktemp` on the main disk (`/home/daniebo/...`).
+
+### 3.1 Measured source budget at the exact SHA
+
+These sizes come from `git ls-tree -r -l f687dc627717dc8d60c739c00582d1d6c49330c2`. They are blob bytes, not disk allocation.
+
+| Path set | Files | Bytes |
+| --- | ---: | ---: |
+| Whole tracked tree | 93,651 | 2,268,837,492 |
+| `apps/` | 8,684 | 1,322,213,718 |
+| `apps/reading-advantage/` | 1,402 | 193,044,995 |
+| `packages/` | 76,500 | 427,671,126 |
+| Excluded `packages/advantage-play-kit/assets/` | 72,806 | 335,689,539 |
+| Excluded `packages/game-cartridges-3d/assets/` | 543 | 43,114,965 |
+| Retained `packages/` bytes | — | 48,866,622 |
+| Five root build manifests | 5 | 954,337 |
+| Other apps' top-level `package.json` files | 12 | 25,419 |
+| Final archive blob bytes | — | 242,891,373 |
+
+The final archive measured **159,346,476 bytes (159.346 MB)**. A fresh extraction measured **242,891,373 apparent bytes**. The tar listing held 5,604 entries. It held all 13 app manifests, including Reading, and no file under another app except its top-level `package.json` and directory entry.
+
+The archive excludes both package asset trees. `@reading-advantage/advantage-play-kit` builds with `tsc` over `src/**/*`; its production source has no filesystem read. `@reading-advantage/game-cartridges` builds with `tsup` and `tsc` over `src`; its production source has no filesystem read. Turbo prune did not add `@reading-advantage/game-cartridges-3d`, so its assets are outside the Reading graph. The TypeScript base is `packages/config/tsconfig/base.json` (720 bytes), retained through `packages/`; the exact SHA has no root `tsconfig` file.
+
+Local proof ran on 2026-11-30 without network access:
+
+- `git archive` used only `$EXACT_SHA` and the pathspec below.
+- Extraction used a fresh empty directory under `/home/daniebo/reading-archive-proof-6767`.
+- Turbo 2.9.18 ran `prune reading-advantage --docker --no-update-notifier` from that directory. It exited 0, wrote 28 files under `out/json`, and wrote 3,327 files under `out/full`.
+- A negative fixture removed all 12 other app manifests. The same prune exited 0 with the same 28 and 3,327 file counts. Other apps' manifests are not required for this prune. The archive keeps them because `apps/*` is a workspace pattern and the requested source set includes them.
+- The workspace also declares `services/*`. No service manifest or source is needed for this prune.
+- The `deps` install and `builder` stage were not run. Their behavior is reasoned from the Dockerfile and package build scripts, not claimed as a local build proof.
+
+### 3.2 Create, verify, and submit the restricted archive
 
 ```bash
 set -euo pipefail
 cd "$REPO"
 git merge-base --is-ancestor "$EXACT_SHA" HEAD
+test "$(git branch --show-current)" = "reading/standard-base"
+APP_DIFF="$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs)"
+test -z "$APP_DIFF" || { echo "STOP: app source differs from subject SHA: $APP_DIFF"; exit 1; }
+
 BUILD_TMP="$(mktemp -d -p /home/daniebo review-build.XXXXXX)"
 ARCHIVE="${BUILD_TMP}/source-${EXACT_SHA}.tar.gz"
-git archive --format=tar.gz --output="$ARCHIVE" "$EXACT_SHA"
+ARCHIVE_PATHS=(
+  package.json
+  pnpm-lock.yaml
+  pnpm-workspace.yaml
+  turbo.json
+  .pnpmfile.cjs
+  packages
+  apps/reading-advantage
+  ':(glob)apps/*/package.json'
+  ':(exclude)packages/advantage-play-kit/assets'
+  ':(exclude)packages/game-cartridges-3d/assets'
+)
+git archive --format=tar.gz --output="$ARCHIVE" "$EXACT_SHA" "${ARCHIVE_PATHS[@]}"
+
 # One tar listing, then grep the saved file. grep -q on a live tar stream can
 # SIGPIPE under pipefail and falsely fail the check.
 TAR_LIST="${BUILD_TMP}/tar-list.txt"
 tar -tzf "$ARCHIVE" > "$TAR_LIST"
+ARCHIVE_BYTES="$(stat -c %s "$ARCHIVE")"
+test "$ARCHIVE_BYTES" -lt 200000000 || { echo "STOP: archive is not under 200 MB: $ARCHIVE_BYTES"; exit 1; }
 for path in \
+  package.json \
+  pnpm-lock.yaml \
+  pnpm-workspace.yaml \
+  turbo.json \
+  .pnpmfile.cjs \
+  packages/config/tsconfig/base.json \
   apps/reading-advantage/cloudbuild-review.yaml \
   apps/reading-advantage/Dockerfile \
   packages/db/scripts/migrate.ts \
@@ -306,7 +363,17 @@ for path in \
   grep -Fxq "$path" "$TAR_LIST" || { echo "STOP: missing $path in archive"; exit 1; }
 done
 
-# Submit asynchronously in BUILD_PROJECT. --format emits only THIS submit's ID.
+OTHER_APP_RE='^apps/(accounting|accounts|activity-vinext-fixture|advantage-games|codecamp-advantage|marketing|primary-advantage|sales-advantage|science-advantage|storytime|workbooks|www-reading-advantage)/'
+UNEXPECTED="${BUILD_TMP}/unexpected-other-app-files.txt"
+grep -E "$OTHER_APP_RE" "$TAR_LIST" | grep -Ev '^apps/[^/]+/$|^apps/[^/]+/package.json$' > "$UNEXPECTED" || true
+test ! -s "$UNEXPECTED" || { echo 'STOP: another app has more than package.json'; cat "$UNEXPECTED"; exit 1; }
+if grep -Eq '^packages/(advantage-play-kit|game-cartridges-3d)/assets/' "$TAR_LIST"; then
+  echo 'STOP: excluded package assets are present'; exit 1
+fi
+printf 'archive_bytes=%s archive_path=%s\n' "$ARCHIVE_BYTES" "$ARCHIVE"
+du -h "$ARCHIVE"
+
+# Submit the .tar.gz as the positional source. A directory would invoke .gcloudignore.
 BUILD_ID="$(gcloud builds submit \
   --project="$BUILD_PROJECT" \
   --region="$REGION" \
@@ -453,11 +520,28 @@ The `deps` stage has manifests only. It cannot run migrations or seed. Use the *
 
 ### 6.1 Verify source paths in the exact archive
 
+Recheck the exact SHA and regenerate the tar listing. Use the same restricted archive from section 3. Do not substitute a directory or a new archive.
+
 ```bash
 set -euo pipefail
 : "${ARCHIVE:?STOP: set ARCHIVE from section 3}"
-: "${TAR_LIST:?STOP: set TAR_LIST from section 3}"
+: "${BUILD_TMP:?STOP: set BUILD_TMP from section 3}"
+cd "$REPO"
+git merge-base --is-ancestor "$EXACT_SHA" HEAD
+APP_DIFF="$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs)"
+test -z "$APP_DIFF" || { echo "STOP: app source differs from subject SHA: $APP_DIFF"; exit 1; }
+test -f "$ARCHIVE"
+TAR_LIST="${BUILD_TMP}/tar-list-migrate.txt"
+tar -tzf "$ARCHIVE" > "$TAR_LIST"
+ARCHIVE_BYTES="$(stat -c %s "$ARCHIVE")"
+test "$ARCHIVE_BYTES" -lt 200000000 || { echo "STOP: archive is not under 200 MB: $ARCHIVE_BYTES"; exit 1; }
 for path in \
+  package.json \
+  pnpm-lock.yaml \
+  pnpm-workspace.yaml \
+  turbo.json \
+  .pnpmfile.cjs \
+  packages/config/tsconfig/base.json \
   apps/reading-advantage/Dockerfile \
   packages/db/scripts/migrate.ts \
   packages/db/src/migration.ts \
@@ -465,15 +549,24 @@ for path in \
   apps/reading-advantage/scripts/seed/demo-seed.ts; do
   grep -Fxq "$path" "$TAR_LIST" || { echo "STOP: missing $path"; exit 1; }
 done
-echo "all migration and seed sources present in exact archive"
+OTHER_APP_RE='^apps/(accounting|accounts|activity-vinext-fixture|advantage-games|codecamp-advantage|marketing|primary-advantage|sales-advantage|science-advantage|storytime|workbooks|www-reading-advantage)/'
+UNEXPECTED="${BUILD_TMP}/unexpected-migrate-app-files.txt"
+grep -E "$OTHER_APP_RE" "$TAR_LIST" | grep -Ev '^apps/[^/]+/$|^apps/[^/]+/package.json$' > "$UNEXPECTED" || true
+test ! -s "$UNEXPECTED" || { echo 'STOP: another app has more than package.json'; cat "$UNEXPECTED"; exit 1; }
+if grep -Eq '^packages/(advantage-play-kit|game-cartridges-3d)/assets/' "$TAR_LIST"; then
+  echo 'STOP: excluded package assets are present'; exit 1
+fi
+echo "all build, migration, and seed sources present in the restricted exact archive"
 ```
 
 ### 6.2 Build a migration/seed image with the EXISTING Dockerfile builder stage
 
-Do not generate a custom Dockerfile. The `builder` stage of the exact `apps/reading-advantage/Dockerfile` already contains the full pruned workspace, migration files, and seed source. The Cloud Build config is a real file created in a local temp directory; `gcloud builds submit` uploads the config itself. Set `DOCKER_BUILDKIT=1` in the build step's `env`.
+Do not generate a custom Dockerfile. The `builder` stage of the exact `apps/reading-advantage/Dockerfile` already contains the full pruned workspace, migration files, and seed source. Submit the same restricted `.tar.gz` from section 3 as the positional source. The Cloud Build config is a real file created in a local temp directory; `gcloud builds submit` uploads the config itself. Set `DOCKER_BUILDKIT=1` in the build step's `env`.
 
 ```bash
 set -euo pipefail
+: "${ARCHIVE:?STOP: set ARCHIVE from section 3}"
+test -f "$ARCHIVE"
 MIGRATE_CONFIG="${BUILD_TMP}/cloudbuild-review-migrate.yaml"
 MIGRATE_IMAGE="asia-southeast1-docker.pkg.dev/${BUILD_PROJECT}/${AR_REPO}/reading-review-migrate:${BUILD_ID}"
 cat > "$MIGRATE_CONFIG" <<EOF
