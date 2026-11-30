@@ -115,6 +115,81 @@ Run the guards and record the failing pin guard and the behavior-guard baseline.
   - Modes from `scripts/ci/apps.json`: direct = www-reading-advantage (cd-www-reading-advantage). Gated = accounting, accounts, codecamp-advantage, marketing, primary-advantage, storytime (cd-apps). Excluded = reading-advantage, sales-advantage, workbooks. advantage-games and science are not in the CD app table.
   - No traffic moves. No merge, push, gcloud, production action, or deploy. Master push stays held until P4.8. Branch `security/nextjs-16-4-6-20261130` is ready for review, not passed and not production-ready. One review pass may proceed; the PM decides rollout separately.
 
+## Phase 2: Rollout
+
+PM decision 2026-11-30 16:00 approved shipping Next.js 16.4.6 for security.
+Merge `9e863f4f785e290d1c5d94590e8689513c3d0693` was pushed to `origin/master` (`e4210965f..9e863f4f7`).
+The card closes when tasks 2.1 to 2.9 are `[x]`.
+The PM runs every production traffic command.
+
+Agents run no traffic-changing `gcloud` commands.
+Stop at the first failure.
+Promote services in the listed order.
+Run `primary-advantage` LAST.
+
+- [~] 2.1 www-reading-advantage: promote `www-reading-advantage-00277-gqj` via `cd-www`.
+  - Evidence: `cd-www` run `46388627261` created `www-reading-advantage-00277-gqj` but failed at `Check Cloud Run traffic`.
+  - The failure says `latest created revision is not ready`.
+  - The service `latestReady` stayed on the rejected cost-card revision `www-reading-advantage-costfix`.
+  - Revision `www-reading-advantage-00277-gqj` reports `Ready=True` with `reason=Retired`.
+  - Live traffic stayed 100% on `www-reading-advantage-00274-pp5`, tagged `www-review-fr05`.
+  - Production is still on Next.js 16.4.1.
+  - The PM tags `www-reading-advantage-00277-gqj` as `next1646` with no traffic change.
+  - Smoke the home page, two content pages, and a missing page against the live tag.
+  - The PM switches 100% traffic to `www-reading-advantage-00277-gqj` by revision name.
+  - The PM returns the service to `LATEST` only after `latestReady` equals `www-reading-advantage-00277-gqj`.
+  - The PM removes the stale `www-reading-advantage-costfix` tag.
+  - Rollback target: `www-reading-advantage-00274-pp5`.
+
+    ```bash
+    gcloud run services update-traffic www-reading-advantage --project www-reading-advantage --region asia-southeast1 --to-revisions=www-reading-advantage-00274-pp5=100
+    ```
+
+  - The PM runs that rollback command only after a failed promotion.
+  - The PM checks pages at widths 390, 980, and 1280.
+  - Done when: the revision name, tag smoke curl codes, 100% traffic result, rollback target, and page-check results are recorded.
+
+- [ ] 2.2 marketing: promote the no-traffic candidate from `cd-apps` run `46388627136` after an app-home smoke check.
+  - Evidence: `cd-apps` run `46388627136` created a no-traffic candidate. Revision name, smoke result, traffic result, and rollback target: (pending).
+  - Done when: the revision name, app-home curl code `200`, 100% traffic result, and rollback target are recorded.
+
+- [ ] 2.3 codecamp-advantage: promote the no-traffic candidate from `cd-apps` run `46388627136` after an app-home smoke check.
+  - Evidence: `cd-apps` run `46388627136` created a no-traffic candidate. Revision name, smoke result, traffic result, and rollback target: (pending).
+  - Done when: the revision name, app-home curl code `200`, 100% traffic result, and rollback target are recorded.
+
+- [ ] 2.4 accounting: promote the no-traffic candidate from `cd-apps` run `46388627136` after an app-home smoke check.
+  - Evidence: `cd-apps` run `46388627136` created a no-traffic candidate. Revision name, smoke result, traffic result, and rollback target: (pending).
+  - Done when: the revision name, app-home curl code `200`, 100% traffic result, and rollback target are recorded.
+
+- [ ] 2.5 storytime: promote the no-traffic candidate for service `storytime-app` from `cd-apps` run `46388627136` after an app-home smoke check.
+  - Evidence: `cd-apps` run `46388627136` created a no-traffic candidate. Revision name, smoke result, traffic result, and rollback target: (pending).
+  - Done when: the revision name, app-home curl code `200`, 100% traffic result, and rollback target are recorded.
+
+- [ ] 2.6 accounts: promote the no-traffic candidate from `cd-apps` run `46388627136` after a sign-in page smoke check.
+  - Evidence: `cd-apps` run `46388627136` created a no-traffic candidate. Revision name, smoke result, traffic result, and rollback target: (pending).
+  - Done when: the revision name, sign-in curl code, 100% traffic result, and rollback target are recorded.
+
+- [ ] 2.7 primary-advantage: promote the no-traffic candidate for service `primary-advantage-app` from `cd-apps` run `46388627136` after an app-home smoke check. Run this service LAST.
+  - Evidence: `cd-apps` run `46388627136` created a no-traffic candidate. Revision name, smoke result, traffic result, and rollback target: (pending).
+  - Done when: the revision name, app-home curl code `200`, 100% traffic result, and rollback target are recorded.
+
+- [ ] 2.8 ensure-traffic: fix `cd-www`, and fix `cd-apps` if the same check applies.
+  - Name the revision that the run created.
+  - Wait for that revision's `Ready` condition.
+  - Never move traffic with `--to-latest` unless the service `latestReady` equals that revision.
+  - Add tests in `scripts/ci/__tests__/ensure-traffic.test.sh`.
+  - `scripts/ci` is not in the CD path filters, so pushing it deploys nothing.
+  - Evidence: (pending).
+  - Done when: the tests pass, and the task line records the fix commit SHA.
+
+- [ ] 2.9 reading-advantage, sales-advantage, and workbooks: record each as "Next.js 16.4.6 in code, production still 16.4.1 until their own rollout".
+  - CD does not deploy these apps from a push because their mode is `excluded`.
+  - Reading's rollout comes after P4.8.
+  - Evidence: merge `9e863f4f785e290d1c5d94590e8689513c3d0693` contains the 16.4.6 pins. CD mode is `excluded` for all three apps.
+  - Done when: the exact status is recorded for all three apps, and Reading's P4.8 dependency is recorded.
+
+Closeout: when 2.1 to 2.9 are [x], archive the card and move typescript7_native_migration_20260710 back to Active [~] (Phase 5 first).
+
 ## Close, after the phase
 
 One review pass covers the override, pins, live guard expectations, and lock diff: exact scope, app order, the `packages/api` peer range, and the minimal lockfile change. The immutable acceptance gate then records the phase result. Both sit in this same phase and use the role gate, not a separate incomplete review task. The PM decides production rollout and master push separately after the branch passes.
