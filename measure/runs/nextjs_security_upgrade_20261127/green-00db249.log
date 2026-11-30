@@ -93,7 +93,7 @@ handoff: Green is complete. Exact Next failures are gone; no new failure exists.
 
 END_MEASURE_AGENT_RESULT
 
-## MEASURE_AGENT_RESULT
+MEASURE_AGENT_RESULT
 
 role: jr-green
 status: complete
