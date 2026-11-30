@@ -22,15 +22,17 @@ case "$1 $2 $3" in
     [[ "$FIXTURE" != describe-failure ]] || exit 1
     if [[ "$FIXTURE" == no-ready ]]; then
       echo '{"status":{}}'
-    elif [[ "$FIXTURE" == not-ready ]]; then
-      printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s"}}\n' "$old" "$new"
+    elif [[ "$FIXTURE" == not-ready || "$FIXTURE" == retired-pinned || "$FIXTURE" == retired-held ]]; then
+      printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$old" "$new" "$old" "$new"
     elif [[ "$FIXTURE" == latest-alias ]]; then
       printf '{"status":{"latestReadyRevisionName":"%s","traffic":[{"latestRevision":true,"percent":100}]}}\n' "$new"
     elif [[ "$FIXTURE" == all-latest || "$FIXTURE" == explicit-latest ]] ||
-         [[ "$FIXTURE" == pinned && -f "$CALLS.updated" ]]; then
+         [[ ( "$FIXTURE" == pinned || "$FIXTURE" == becomes-ready || "$FIXTURE" == pinned-created ) && -f "$CALLS.updated" ]]; then
       latest=true
       [[ "$FIXTURE" != explicit-latest ]] || latest=false
       printf '{"status":{"latestReadyRevisionName":"%s","traffic":[{"revisionName":"%s","latestRevision":%s,"percent":100}]}}\n' "$new" "$new" "$latest"
+    elif [[ "$FIXTURE" == pinned-created ]]; then
+      printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$new" "$new" "$old" "$new"
     elif [[ "$FIXTURE" == split ]]; then
       printf '{"status":{"latestReadyRevisionName":"%s","traffic":[{"revisionName":"%s","percent":50},{"revisionName":"%s","percent":50}]}}\n' "$new" "$old" "$new"
     else
@@ -42,6 +44,23 @@ case "$1 $2 $3" in
     [[ "$4" == "$SERVICE" && "$*" == *"--region test-region --project test-project --to-latest"* ]]
     [[ "$FIXTURE" != update-failure ]] || exit 1
     touch "$CALLS.updated"
+    ;;
+  'run revisions describe')
+    [[ -n "${4:-}" && "$*" == *"--region test-region --project test-project --format json"* ]]
+    count=0
+    [[ ! -f "$CALLS.revcount" ]] || count="$(cat "$CALLS.revcount")"
+    echo "$((count + 1))" > "$CALLS.revcount"
+    if [[ "$FIXTURE" == ready-false ]]; then
+      echo '{"status":{"conditions":[{"type":"Ready","status":"False","reason":"Failed"}]}}'
+    elif [[ "$FIXTURE" == never-ready ]]; then
+      echo '{"status":{"conditions":[{"type":"Ready","status":"Unknown","reason":"Progressing"}]}}'
+    elif [[ "$FIXTURE" == becomes-ready && "$count" -lt 1 ]]; then
+      echo '{"status":{"conditions":[{"type":"Ready","status":"Unknown","reason":"Progressing"}]}}'
+    elif [[ "$FIXTURE" == not-ready || "$FIXTURE" == retired-pinned || "$FIXTURE" == retired-held ]]; then
+      echo '{"status":{"conditions":[{"type":"Ready","status":"True","reason":"Retired"}]}}'
+    else
+      echo '{"status":{"conditions":[{"type":"Ready","status":"True","reason":"ServiceReady"}]}}'
+    fi
     ;;
   'run revisions list')
     [[ "$*" == *"--service $SERVICE --region test-region --project test-project"* ]]
@@ -55,11 +74,15 @@ chmod +x "$tmp/gcloud"
 run_case() {
   export FIXTURE="$1" SERVICE="$2"
   local mode="$3" expected_status="$4" expected_updates="$5" expected_text="$6"
-  rm -f "$CALLS.updated"
+  local wait="${7:-}" poll="${8:-}"
+  rm -f "$CALLS.updated" "$CALLS.revcount"
   : > "$CALLS"
   : > "$GITHUB_STEP_SUMMARY"
+  if [[ -n "$wait" ]]; then export ENSURE_TRAFFIC_WAIT_SECONDS="$wait"; fi
+  if [[ -n "$poll" ]]; then export ENSURE_TRAFFIC_POLL_SECONDS="$poll"; fi
   local status=0 output
   output="$(bash "$root/scripts/ci/ensure-traffic.sh" "$SERVICE" test-region test-project "$mode" 2>&1)" || status=$?
+  unset ENSURE_TRAFFIC_WAIT_SECONDS ENSURE_TRAFFIC_POLL_SECONDS
   if [[ "$status" != "$expected_status" || "$output" != *"$expected_text"* ]]; then
     printf 'FAIL %s (%s): exit %s, output: %s\n' "$FIXTURE" "$SERVICE" "$status" "$output" >&2
     exit 1
@@ -91,9 +114,19 @@ fi
 run_case pinned sales-advantage direct 0 0 "apps/sales-advantage/cloudbuild-traffic.yaml."
 run_case describe-failure "$www" direct 1 0 "could not describe"
 run_case no-ready "$www" direct 1 0 "no latest ready revision"
-run_case not-ready "$www" direct 1 0 "latest created revision is not ready"
+run_case not-ready "$www" direct 1 0 "refusing --to-latest" 3 1
+grep -Fq 'Retired' "$GITHUB_STEP_SUMMARY"
 run_case update-failure "$www" direct 1 1 "could not restore traffic to LATEST"
 run_case confirmation-failure "$www" direct 1 1 "could not confirm"
 run_case split "$www" direct 1 0 "unexpected traffic split"
 run_case split accounting gated 1 0 "unexpected traffic split"
 run_case pinned unknown-service gated 1 0 "no manual traffic entry"
+run_case pinned-created "$www" direct 0 1 "traffic: ok"
+run_case becomes-ready "$www" direct 0 1 "traffic: ok" 20 0.2
+run_case ready-false "$www" direct 1 0 "is not Ready"
+run_case never-ready "$www" direct 1 0 "timed out waiting for revision" 2 0.5
+run_case retired-pinned "$www" direct 1 0 "refusing --to-latest" 3 1
+grep -Fq 'Retired' "$GITHUB_STEP_SUMMARY"
+run_case retired-held primary-advantage-app gated 0 0 \
+  "traffic: HELD. Revision primary-advantage-app-00003-abc is ready and takes NO traffic. Serving: primary-advantage-app-00001-def. To route traffic, run apps/primary-advantage/cloudbuild-traffic.yaml."
+grep -Fq 'WARNING: Serving revision primary-advantage-app-00001-def is more than one revision behind' "$GITHUB_STEP_SUMMARY"

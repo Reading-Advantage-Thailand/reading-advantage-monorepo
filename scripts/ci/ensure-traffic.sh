@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 
@@ -44,12 +45,55 @@ hold = holds.get(service)
 if mode == "gated" and not hold:
     fail(f"{service} has no manual traffic entry")
 
+try:
+    wait_seconds = int(os.environ.get("ENSURE_TRAFFIC_WAIT_SECONDS", "300"))
+    poll_seconds = float(os.environ.get("ENSURE_TRAFFIC_POLL_SECONDS", "10"))
+    if wait_seconds < 0 or poll_seconds <= 0:
+        raise ValueError("wait must be >= 0 and poll must be > 0")
+except ValueError as error:
+    fail(f"invalid traffic wait configuration: {error}")
+
 
 def gcloud(args, error):
     try:
         return subprocess.check_output(["gcloud", *args], text=True)
     except (OSError, subprocess.CalledProcessError):
         fail(error)
+
+
+def revision_ready(revision):
+    raw = gcloud(
+        ["run", "revisions", "describe", revision, *scope, "--format", "json"],
+        f"could not describe revision {revision}",
+    )
+    try:
+        conditions = json.loads(raw)["status"].get("conditions", [])
+        for condition in conditions:
+            if condition.get("type") == "Ready":
+                return condition.get("status"), condition.get("reason") or ""
+        raise ValueError("no Ready condition")
+    except (ValueError, TypeError, KeyError, AttributeError) as error:
+        fail(f"{service}: invalid revision data for {revision}: {error}")
+
+
+def wait_for_created_ready(created):
+    deadline = time.monotonic() + wait_seconds
+    ready_status, reason = revision_ready(created)
+    while ready_status != "True":
+        if ready_status == "False":
+            detail = f", reason: {reason}" if reason else ""
+            fail(f"{service}: revision {created} is not Ready "
+                 f"(Ready condition status False{detail})")
+        if time.monotonic() >= deadline:
+            fail(f"{service}: timed out waiting for revision {created} to become Ready "
+                 f"(last Ready condition status: {ready_status or 'missing'})")
+        report(f"traffic: waiting for revision {created} to become Ready ...")
+        time.sleep(min(poll_seconds, deadline - time.monotonic()))
+        ready_status, reason = revision_ready(created)
+    if reason:
+        report(f"traffic: revision {created} is Ready (reason: {reason}).")
+    else:
+        report(f"traffic: revision {created} is Ready.")
 
 
 def describe():
@@ -59,11 +103,12 @@ def describe():
     )
     try:
         status = json.loads(raw)["status"]
-        latest = status.get("latestReadyRevisionName")
-        if not isinstance(latest, str) or not latest:
+        ready = status.get("latestReadyRevisionName")
+        if not isinstance(ready, str) or not ready:
             fail(f"{service} has no latest ready revision")
-        if status.get("latestCreatedRevisionName", latest) != latest:
-            fail(f"{service}: the latest created revision is not ready")
+        created = status.get("latestCreatedRevisionName") or ready
+        if not isinstance(created, str) or not created:
+            created = ready
         serving = {}
         follows_latest = 0
         for target in status["traffic"]:
@@ -73,17 +118,17 @@ def describe():
             if not percent:
                 continue
             follows = target.get("latestRevision") is True
-            revision = target.get("revisionName") or (latest if follows else None)
+            revision = target.get("revisionName") or (created if follows else None)
             if not isinstance(revision, str) or not revision:
                 raise ValueError("missing serving revision")
-            if follows and revision != latest:
+            if follows and revision != created:
                 raise ValueError("LATEST points to a different serving revision")
             serving[revision] = serving.get(revision, 0) + percent
             if follows:
                 follows_latest += percent
         if sum(serving.values()) != 100:
             raise ValueError("traffic does not total 100 percent")
-        return latest, serving, follows_latest
+        return ready, created, serving, follows_latest
     except (ValueError, TypeError, KeyError, AttributeError) as error:
         fail(f"{service}: invalid service traffic data: {error}")
 
@@ -117,28 +162,41 @@ def warn_if_stale(latest, serving):
             report(f"WARNING: Serving revision {revision} is more than one revision behind {latest}.")
 
 
-latest, serving, follows_latest = describe()
-if serving == {latest: 100}:
-    report(f"traffic: ok. {latest} serves 100% of traffic for {service}.")
-elif hold and latest not in serving:
+ready, created, serving, follows_latest = describe()
+wait_for_created_ready(created)
+if serving == {created: 100}:
+    report(f"traffic: ok. {created} serves 100% of traffic for {service}.")
+elif hold and created not in serving:
     workflow, reason = hold
     old = ", ".join(
         revision if percent == 100 else f"{revision} ({percent}%)"
         for revision, percent in serving.items()
     )
-    report(f"traffic: HELD. Revision {latest} is ready and takes NO traffic. "
+    report(f"traffic: HELD. Revision {created} is ready and takes NO traffic. "
            f"Serving: {old}. To route traffic, run {workflow}.")
     report(f"traffic: hold reason: {reason}.")
-    warn_if_stale(latest, serving)
+    warn_if_stale(created, serving)
 elif hold or len(serving) != 1:
-    fail(f"{service}: unexpected traffic split: {serving}; latest ready revision: {latest}")
+    fail(f"{service}: unexpected traffic split: {serving}; created revision: {created}")
 else:
-    gcloud(
-        ["run", "services", "update-traffic", service, *scope, "--to-latest", "--quiet"],
-        f"could not restore traffic to LATEST for {service}",
-    )
-    confirmed, traffic, follows_latest = describe()
-    if confirmed != latest or traffic != {latest: 100} or follows_latest != 100:
-        fail(f"could not confirm 100% traffic to LATEST ({latest}) for {service}")
-    report(f"traffic: ok. Restored LATEST for {service}; {latest} serves 100% of traffic.")
+    if ready != created:
+        deadline = time.monotonic() + wait_seconds
+        while ready != created:
+            if time.monotonic() >= deadline:
+                fail(f"{service}: latestReady {ready} differs from created {created}; "
+                     f"refusing --to-latest")
+            report(f"traffic: waiting for latestReady to reach {created} ...")
+            time.sleep(min(poll_seconds, deadline - time.monotonic()))
+            ready, _, serving, follows_latest = describe()
+    if serving == {created: 100}:
+        report(f"traffic: ok. {created} serves 100% of traffic for {service}.")
+    else:
+        gcloud(
+            ["run", "services", "update-traffic", service, *scope, "--to-latest", "--quiet"],
+            f"could not restore traffic to LATEST for {service}",
+        )
+        _, confirmed, traffic, follows_latest = describe()
+        if confirmed != created or traffic != {created: 100} or follows_latest != 100:
+            fail(f"could not confirm 100% traffic to LATEST ({created}) for {service}")
+        report(f"traffic: ok. Restored LATEST for {service}; {created} serves 100% of traffic.")
 PY
