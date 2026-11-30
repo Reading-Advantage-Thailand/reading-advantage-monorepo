@@ -164,9 +164,9 @@ Gated promotion blocks use --update-tags, never --set-tags (set-tags replaces al
   - Evidence: `cd-apps` run `46388627136` created a no-traffic candidate. Revision name, smoke result, traffic result, and rollback target: (pending).
   - Done when: the revision name, app-home curl code `200`, 100% traffic result, and rollback target are recorded.
 
-- [ ] 2.3 codecamp-advantage: promote the no-traffic candidate from `cd-apps` run `46388627136` after an app-home smoke check.
-  - Evidence: `cd-apps` run `46388627136` created a no-traffic candidate. Revision name, smoke result, traffic result, and rollback target: (pending).
-  - Done when: the revision name, app-home curl code `200`, 100% traffic result, and rollback target are recorded.
+- [b] 2.3 codecamp-advantage: SKIPPED by PM 2026-11-30 17:30: live revision also returns 500 on / (PUBLIC_ORIGIN_INVALID), pre-existing; stays on 16.4.1; promotion moves to card codecamp_public_origin_fix_20261130; deferred:codecamp_fix.
+  - Evidence: live revision `codecamp-advantage-min0c` and candidate `codecamp-advantage-00029-jir` return HTTP 500 on `/` with `PUBLIC_ORIGIN_INVALID`. `/en`, `/api/auth/session`, and `/api/auth/mode` return 200.
+  - Done when: `codecamp_public_origin_fix_20261130` records the fix and the Next.js 16.4.6 promotion.
 
 - [ ] 2.4 accounting: promote the no-traffic candidate from `cd-apps` run `46388627136` after an app-home smoke check.
   - Evidence: `cd-apps` run `46388627136` created a no-traffic candidate. Revision name, smoke result, traffic result, and rollback target: (pending).
@@ -190,6 +190,9 @@ Gated promotion blocks use --update-tags, never --set-tags (set-tags replaces al
   - Never move traffic with `--to-latest` unless the service `latestReady` equals that revision.
   - Add tests in `scripts/ci/__tests__/ensure-traffic.test.sh`.
   - `scripts/ci` is not in the CD path filters, so pushing it deploys nothing.
+  - IAM granted by PM 2026-11-30 17:30: `roles/run.viewer` for the CI service account on projects `reading-advantage` and `primary-advantage`.
+  - The missing role caused the six `cd-apps` `PERMISSION_DENIED` failures.
+  - The ensure-traffic fix has a review with 3 blockers. Round 2 is with the coder.
   - Evidence: (pending).
   - Done when: the tests pass, and the task line records the fix commit SHA.
 

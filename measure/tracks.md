@@ -48,6 +48,9 @@ This file tracks all major tracks for the project.
 - [~] **Track: Next.js security upgrade** *(nextjs_security_upgrade_20261127)* — *created 2026-11-27; activated 2026-11-30* *Link: [./tracks/nextjs_security_upgrade_20261127/](./tracks/nextjs_security_upgrade_20261127/)*
   *Status: in progress (PM approval 2026-11-30 at 05:20 and 05:35). Promoted from the Shelved light card to a minimal managed Red/Green workflow. Patch Next.js 16.4.1 to 16.4.6. Implementation on branch `security/nextjs-16-4-6-20261130` in worktree `/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade`. Original light-card intent superseded and retained in plan.md. No merge, push, or deploy; master push held until P4.8.*
 
+- [ ] **Track: CodeCamp public origin fix (light card)** — *created 2026-11-30, QUEUED; starts after nextjs_security_upgrade closes (PM 2026-11-30 17:30)* *Link: [./tracks/codecamp_public_origin_fix_20261130/](./tracks/codecamp_public_origin_fix_20261130/)*
+  *Status: queued after the Next.js card; not In progress.*
+
 - [ ] **Track: Vitest 5.1 upgrade (light card)** — *created 2026-11-29; starts after the TypeScript 7 card* *Link: [./tracks/vitest_5_1_upgrade_20261129/](./tracks/vitest_5_1_upgrade_20261129/)*
 - [ ] **Track: Explicit state machines** — *created 2026-11-29; starts after the In progress tracks and the Vitest card* *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
 - [ ] **Track: GCR containers-only cleanup (light card)** — *created 2026-11-30, QUEUED; starts after Reading P4.8 review deploy* *Link: [./tracks/gcr_containers_cleanup_20261130/](./tracks/gcr_containers_cleanup_20261130/)*
