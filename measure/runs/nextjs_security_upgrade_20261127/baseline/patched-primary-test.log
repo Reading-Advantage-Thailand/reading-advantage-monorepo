@@ -1,0 +1,425 @@
+$ vitest run
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/apps/primary-advantage
+
+stderr | lib/__tests__/student-login-handlers.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ lib/__tests__/student-login-handlers.test.ts (0 test)
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+stderr | components/__tests__/component-deduplication-behavior.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ components/__tests__/component-deduplication-behavior.test.tsx (0 test)
+stderr | components/__tests__/loading-state-flow.behavior.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ components/__tests__/loading-state-flow.behavior.test.tsx (0 test)
+stderr | components/__tests__/structural-alignment-i18n.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ components/__tests__/structural-alignment-i18n.test.tsx (0 test)
+ ❯ app/api/users/[id]/__tests__/users-id-route.rank-check.test.ts (0 test)
+stderr | server/models/__tests__/studentModel.security.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ server/models/__tests__/studentModel.security.test.ts (0 test)
+ ❯ app/api/upload/classes/__tests__/session-school.test.ts (0 test)
+ ❯ app/api/upload/csv/__tests__/session-school.test.ts (0 test)
+Not implemented: Window's scrollTo() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+ ❯ app/api/users/__tests__/cross-tenant-reads.test.ts (0 test)
+ ❯ app/api/upload/csv/__tests__/duplicates.test.ts (0 test)
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+stderr | lib/__tests__/student-login-lifetime-handlers.adversarial.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ lib/__tests__/student-login-lifetime-handlers.adversarial.test.ts (0 test)
+Not implemented: Window's scrollTo() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+ ❯ app/api/upload/csv/__tests__/student-login.test.ts (0 test)
+ ❯ app/api/upload/classes/__tests__/route.test.ts (0 test)
+Not implemented: navigation to another Document
+ ❯ components/nav/__tests__/app-nav.test.tsx (16 tests | 1 failed) 423ms
+     × keeps the current admin and SYSTEM menu items 6ms
+stderr | app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as TEACHER > v1/apk/complete POST gives 403 PREVIEW_READ_ONLY and writes nothing
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ app/api/__tests__/preview-write-guard.test.ts (100 tests | 32 failed) 693ms
+       × v1/apk/complete POST gives 403 PREVIEW_READ_ONLY and writes nothing 523ms
+       × v1/apk/rpg PATCH gives 403 PREVIEW_READ_ONLY and writes nothing 2ms
+       × flashcard decks sentences-for-matching POST gives 403 PREVIEW_READ_ONLY and writes nothing 8ms
+       × flashcard decks sentences-for-ordering POST gives 403 PREVIEW_READ_ONLY and writes nothing 6ms
+       × flashcard decks sentences-for-cloze POST gives 403 PREVIEW_READ_ONLY and writes nothing 8ms
+       × flashcard decks words-for-ordering POST gives 403 PREVIEW_READ_ONLY and writes nothing 9ms
+       × flashcard cards review POST gives 403 PREVIEW_READ_ONLY and writes nothing 7ms
+       × flashcard save POST gives 403 PREVIEW_READ_ONLY and writes nothing 4ms
+       × v1/apk/complete POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × v1/apk/rpg PATCH gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard decks sentences-for-matching POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard decks sentences-for-ordering POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard decks sentences-for-cloze POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard decks words-for-ordering POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard cards review POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard save POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × v1/apk/complete POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × v1/apk/rpg PATCH gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard decks sentences-for-matching POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard decks sentences-for-ordering POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard decks sentences-for-cloze POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard decks words-for-ordering POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard cards review POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard save POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × v1/apk/complete POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × v1/apk/rpg PATCH gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard decks sentences-for-matching POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard decks sentences-for-ordering POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard decks sentences-for-cloze POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard decks words-for-ordering POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard cards review POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+       × flashcard save POST gives 403 PREVIEW_READ_ONLY and writes nothing 0ms
+stderr | app/api/upload/csv/__tests__/route.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ app/api/upload/csv/__tests__/route.test.ts (0 test)
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: Window's scrollTo() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+ ❯ app/[locale]/(student)/student/read/stories/[storyId]/[chapterNumber]/__tests__/chapter-page.test.tsx (6 tests | 1 failed) 301ms
+     × shows the chapter number, the title, the passage, and the player 190ms
+stderr | server/models/__tests__/studentModel.pagination.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ server/models/__tests__/studentModel.pagination.test.ts (0 test)
+ ❯ app/api/upload/csv/__tests__/temp-file-cleanup.test.ts (0 test)
+ ❯ app/api/upload/classes/__tests__/temp-file-cleanup.test.ts (0 test)
+stderr | actions/__tests__/flashcard-dashboard-data.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ actions/__tests__/flashcard-dashboard-data.test.ts (0 test)
+ ❯ app/api/users/search/__tests__/route.test.ts (0 test)
+ ❯ lib/__tests__/api-no-direct-db.test.ts (4 tests | 1 failed) 10ms
+     × fails a NEW direct @reading-advantage/db import in a route.ts 6ms
+ ❯ app/api/users/[id]/__tests__/route.test.ts (0 test)
+ ❯ lib/__tests__/preview-guard-coverage.test.ts (4 tests | 1 failed) 11ms
+     × guards every non-GET handler under the student API folders 7ms
+stderr | actions/__tests__/preview-write-guard.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ actions/__tests__/preview-write-guard.test.ts (0 test)
+stderr | app/api/flashcard/__tests__/flashcard-schema-contract.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+stdout | app/api/flashcard/__tests__/flashcard-schema-contract.test.ts
+[FSRS-6]auto fill w from 19 to 21 length
+
+ ❯ app/api/flashcard/__tests__/flashcard-schema-contract.test.ts (0 test)
+stderr | actions/__tests__/staff-preview-reads.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ actions/__tests__/staff-preview-reads.test.ts (0 test)
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 23 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  actions/__tests__/flashcard-dashboard-data.test.ts [ actions/__tests__/flashcard-dashboard-data.test.ts ]
+ FAIL  actions/__tests__/staff-preview-reads.test.ts [ actions/__tests__/staff-preview-reads.test.ts ]
+ FAIL  server/models/__tests__/studentModel.pagination.test.ts [ server/models/__tests__/studentModel.pagination.test.ts ]
+ FAIL  server/models/__tests__/studentModel.security.test.ts [ server/models/__tests__/studentModel.security.test.ts ]
+ FAIL  app/api/flashcard/__tests__/flashcard-schema-contract.test.ts [ app/api/flashcard/__tests__/flashcard-schema-contract.test.ts ]
+ FAIL  app/api/users/__tests__/cross-tenant-reads.test.ts [ app/api/users/__tests__/cross-tenant-reads.test.ts ]
+ FAIL  app/api/upload/classes/__tests__/route.test.ts [ app/api/upload/classes/__tests__/route.test.ts ]
+ FAIL  app/api/upload/classes/__tests__/session-school.test.ts [ app/api/upload/classes/__tests__/session-school.test.ts ]
+ FAIL  app/api/upload/classes/__tests__/temp-file-cleanup.test.ts [ app/api/upload/classes/__tests__/temp-file-cleanup.test.ts ]
+ FAIL  app/api/upload/csv/__tests__/duplicates.test.ts [ app/api/upload/csv/__tests__/duplicates.test.ts ]
+ FAIL  app/api/upload/csv/__tests__/route.test.ts [ app/api/upload/csv/__tests__/route.test.ts ]
+ FAIL  app/api/upload/csv/__tests__/session-school.test.ts [ app/api/upload/csv/__tests__/session-school.test.ts ]
+ FAIL  app/api/upload/csv/__tests__/temp-file-cleanup.test.ts [ app/api/upload/csv/__tests__/temp-file-cleanup.test.ts ]
+ FAIL  app/api/users/[id]/__tests__/route.test.ts [ app/api/users/[id]/__tests__/route.test.ts ]
+ FAIL  app/api/users/[id]/__tests__/users-id-route.rank-check.test.ts [ app/api/users/[id]/__tests__/users-id-route.rank-check.test.ts ]
+ FAIL  app/api/users/search/__tests__/route.test.ts [ app/api/users/search/__tests__/route.test.ts ]
+Error: Failed to resolve entry for package "@reading-advantage/knowledge-space-core". The package may have incorrect main/module/exports specified in its package.json.
+ ❯ ../../packages/codecamp-knowledge/dist/contracts.js:1:1
+      1| import { knowledgeSpaceSchema, } from "@reading-advantage/knowledge-sp…
+       | ^
+      2| import { z } from "zod";
+      3| /** Instructional clusters used to organize Codecamp objectives withou…
+ ❯ ../../packages/codecamp-knowledge/dist/index.js:1:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/59]⎯
+
+ FAIL  actions/__tests__/preview-write-guard.test.ts [ actions/__tests__/preview-write-guard.test.ts ]
+Error: Failed to resolve entry for package "@reading-advantage/srs-engine". The package may have incorrect main/module/exports specified in its package.json.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/59]⎯
+
+ FAIL  components/__tests__/component-deduplication-behavior.test.tsx [ components/__tests__/component-deduplication-behavior.test.tsx ]
+Error: Failed to resolve import "@reading-advantage/srs-engine" from "../../packages/domain/dist/activity/activity-mastery-projection.js". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/packages/domain/dist/activity/activity-mastery-projection.js:2:31
+  1  |  import { createHash } from "node:crypto";
+  2  |  import { processReview } from "@reading-advantage/srs-engine";
+     |                                 ^
+  3  |  import { commitMasteryEvidence } from "../mastery/commit-evidence.js";
+  4  |  import { MASTERY_PERSISTENCE_CONTRACT_VERSION, } from "../mastery/persistence-contracts.js";
+ ❯ TransformPluginContext._formatLog ../../node_modules/vite/dist/node/chunks/node.js:30585:39
+ ❯ TransformPluginContext.error ../../node_modules/vite/dist/node/chunks/node.js:30582:14
+ ❯ normalizeUrl ../../node_modules/vite/dist/node/chunks/node.js:27607:18
+ ❯ ../../node_modules/vite/dist/node/chunks/node.js:27675:30
+ ❯ TransformPluginContext.transform ../../node_modules/vite/dist/node/chunks/node.js:27643:4
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/vite/dist/node/chunks/node.js:30370:14
+ ❯ loadAndTransform ../../node_modules/vite/dist/node/chunks/node.js:20290:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/59]⎯
+
+ FAIL  components/__tests__/loading-state-flow.behavior.test.tsx [ components/__tests__/loading-state-flow.behavior.test.tsx ]
+ FAIL  components/__tests__/structural-alignment-i18n.test.tsx [ components/__tests__/structural-alignment-i18n.test.tsx ]
+Error: Failed to resolve import "@reading-advantage/srs-engine" from "../../packages/domain/dist/activity/activity-mastery-projection.js". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/packages/domain/dist/activity/activity-mastery-projection.js:2:31
+  1  |  import { createHash } from "node:crypto";
+  2  |  import { processReview } from "@reading-advantage/srs-engine";
+     |                                 ^
+  3  |  import { commitMasteryEvidence } from "../mastery/commit-evidence.js";
+  4  |  import { MASTERY_PERSISTENCE_CONTRACT_VERSION, } from "../mastery/persistence-contracts.js";
+ ❯ TransformPluginContext._formatLog ../../node_modules/vite/dist/node/chunks/node.js:30585:39
+ ❯ TransformPluginContext.error ../../node_modules/vite/dist/node/chunks/node.js:30582:14
+ ❯ normalizeUrl ../../node_modules/vite/dist/node/chunks/node.js:27607:18
+ ❯ ../../node_modules/vite/dist/node/chunks/node.js:27675:30
+ ❯ TransformPluginContext.transform ../../node_modules/vite/dist/node/chunks/node.js:27643:4
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/vite/dist/node/chunks/node.js:30370:14
+ ❯ loadAndTransform ../../node_modules/vite/dist/node/chunks/node.js:20290:26
+ ❯ fetchModule ../../node_modules/vite/dist/node/chunks/node.js:33753:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/59]⎯
+
+ FAIL  lib/__tests__/student-login-handlers.test.ts [ lib/__tests__/student-login-handlers.test.ts ]
+Error: [vitest] There was an error when mocking a module. If you are using "vi.mock" factory, make sure there are no top level variables inside, since this call is hoisted to top of the file. Read more: https://vitest.dev/api/vi.html#vi-mock
+ ❯ lib/__tests__/student-login-handlers.test.ts:30:1
+     28| });
+     29|
+     30| import { studentLogin } from "@reading-advantage/domain";
+       | ^
+     31| import { startClass, enterCode, pictureSignIn, qrSignIn, rotateCard, i…
+     32|
+
+Caused by: Error: Failed to resolve entry for package "@reading-advantage/knowledge-space-core". The package may have incorrect main/module/exports specified in its package.json.
+ ❯ ../../packages/codecamp-knowledge/dist/contracts.js:1:1
+ ❯ ../../packages/codecamp-knowledge/dist/index.js:1:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/59]⎯
+
+ FAIL  lib/__tests__/student-login-lifetime-handlers.adversarial.test.ts [ lib/__tests__/student-login-lifetime-handlers.adversarial.test.ts ]
+Error: [vitest] There was an error when mocking a module. If you are using "vi.mock" factory, make sure there are no top level variables inside, since this call is hoisted to top of the file. Read more: https://vitest.dev/api/vi.html#vi-mock
+ ❯ lib/student-login/handlers.ts:2:1
+      1| import { db } from "@reading-advantage/db";
+      2| import { studentLogin as sl } from "@reading-advantage/domain";
+       | ^
+      3| import { signInResponse, studentHandler, studentLoginStore as store, t…
+      4|
+
+Caused by: Error: Failed to resolve entry for package "@reading-advantage/knowledge-space-core". The package may have incorrect main/module/exports specified in its package.json.
+ ❯ ../../packages/codecamp-knowledge/dist/contracts.js:1:1
+ ❯ ../../packages/codecamp-knowledge/dist/index.js:1:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/59]⎯
+
+ FAIL  app/api/upload/csv/__tests__/student-login.test.ts [ app/api/upload/csv/__tests__/student-login.test.ts ]
+Error: [vitest] There was an error when mocking a module. If you are using "vi.mock" factory, make sure there are no top level variables inside, since this call is hoisted to top of the file. Read more: https://vitest.dev/api/vi.html#vi-mock
+ ❯ app/api/upload/csv/route.ts:9:1
+      7| import type { DB } from '@reading-advantage/domain';
+      8| import { users, schools, roles, classrooms, classroomStudents, classro…
+      9| import { getTenantDB, getUnscopedDB, studentLogin } from '@reading-adv…
+       | ^
+     10| import { assertCan, AuthError } from '@reading-advantage/auth';
+     11| import { getCurrentUser } from "@/lib/session";
+
+Caused by: Error: Failed to resolve entry for package "@reading-advantage/knowledge-space-core". The package may have incorrect main/module/exports specified in its package.json.
+ ❯ ../../packages/codecamp-knowledge/dist/contracts.js:1:1
+ ❯ ../../packages/codecamp-knowledge/dist/index.js:1:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/59]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 36 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/__tests__/api-no-direct-db.test.ts > AC-1: no direct @reading-advantage/db imports in app/api routes > fails a NEW direct @reading-advantage/db import in a route.ts
+AssertionError: Direct db-client import count: 1. Routes must reach the database through createTenantDB (see measure/archive/primary_structural_alignment_20260912 AC-1): app/api/v1/help/events/route.ts: expected [ 'app/api/v1/help/events/route.ts' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "app/api/v1/help/events/route.ts",[39m
+[31m+ ][39m
+
+ ❯ lib/__tests__/api-no-direct-db.test.ts:97:7
+     95|         `(see measure/archive/primary_structural_alignment_20260912 AC…
+     96|         `${offenders.join(", ")}`,
+     97|     ).toEqual([]);
+       |       ^
+     98|   });
+     99|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/59]⎯
+
+ FAIL  lib/__tests__/preview-guard-coverage.test.ts > preview guard coverage > guards every non-GET handler under the student API folders
+AssertionError: expected [ 'articles/[articleId]/route.ts' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "articles/[articleId]/route.ts",[39m
+[31m+ ][39m
+
+ ❯ lib/__tests__/preview-guard-coverage.test.ts:82:49
+     80|
+     81|   it("guards every non-GET handler under the student API folders", () …
+     82|     expect(unguardedWriteRoutes(files, EXEMPT)).toEqual([]);
+       |                                                 ^
+     83|   });
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/59]⎯
+
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as TEACHER > v1/apk/complete POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as TEACHER > v1/apk/rpg PATCH gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as TEACHER > flashcard decks sentences-for-matching POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as TEACHER > flashcard decks sentences-for-ordering POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as TEACHER > flashcard decks sentences-for-cloze POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as TEACHER > flashcard decks words-for-ordering POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as TEACHER > flashcard cards review POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as TEACHER > flashcard save POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as ADMIN > v1/apk/complete POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as ADMIN > v1/apk/rpg PATCH gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as ADMIN > flashcard decks sentences-for-matching POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as ADMIN > flashcard decks sentences-for-ordering POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as ADMIN > flashcard decks sentences-for-cloze POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as ADMIN > flashcard decks words-for-ordering POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as ADMIN > flashcard cards review POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as ADMIN > flashcard save POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as SYSTEM > v1/apk/complete POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as SYSTEM > v1/apk/rpg PATCH gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as SYSTEM > flashcard decks sentences-for-matching POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as SYSTEM > flashcard decks sentences-for-ordering POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as SYSTEM > flashcard decks sentences-for-cloze POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as SYSTEM > flashcard decks words-for-ordering POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as SYSTEM > flashcard cards review POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as SYSTEM > flashcard save POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as INTERN > v1/apk/complete POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as INTERN > v1/apk/rpg PATCH gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as INTERN > flashcard decks sentences-for-matching POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as INTERN > flashcard decks sentences-for-ordering POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as INTERN > flashcard decks sentences-for-cloze POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as INTERN > flashcard decks words-for-ordering POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as INTERN > flashcard cards review POST gives 403 PREVIEW_READ_ONLY and writes nothing
+ FAIL  app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as INTERN > flashcard save POST gives 403 PREVIEW_READ_ONLY and writes nothing
+Error: Failed to resolve entry for package "@reading-advantage/knowledge-space-core". The package may have incorrect main/module/exports specified in its package.json.
+ ❯ ../../packages/codecamp-knowledge/dist/contracts.js:1:1
+      1| import { knowledgeSpaceSchema, } from "@reading-advantage/knowledge-sp…
+       | ^
+      2| import { z } from "zod";
+      3| /** Instructional clusters used to organize Codecamp objectives withou…
+ ❯ ../../packages/codecamp-knowledge/dist/index.js:1:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/59]⎯
+
+ FAIL  components/nav/__tests__/app-nav.test.tsx > nav item lists per role > keeps the current admin and SYSTEM menu items
+AssertionError: expected [ 'systemdashboard', 'schools', …(2) ] to deeply equal [ 'systemdashboard', 'schools', …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "systemdashboard",[22m
+[2m    "schools",[22m
+[2m    "licenses",[22m
+[31m+   "helpreport",[39m
+[2m  ][22m
+
+ ❯ components/nav/__tests__/app-nav.test.tsx:74:70
+     72|       "schoollicense",
+     73|     ]);
+     74|     expect(areaConfigs.system.sidebarNav?.map((item) => item.title)).t…
+       |                                                                      ^
+     75|       "systemdashboard",
+     76|       "schools",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/59]⎯
+
+ FAIL  app/[locale]/(student)/student/read/stories/[storyId]/[chapterNumber]/__tests__/chapter-page.test.tsx > chapter page > shows the chapter number, the title, the passage, and the player
+Error: [2mexpect([22m[31melement[39m[2m).toHaveAttribute([22m[32m[32m"src"[32m[39m[2m, [22m[32m[32mStringContaining "images/story/cl123.png"[32m[39m[2m) // element.getAttribute("src") === StringContaining "images/story/cl123.png"[22m
+
+Expected the element to have attribute:
+[32m  src=StringContaining "images/story/cl123.png"[39m
+Received:
+[31m  src="http://localhost:3000/_next/image?url=https%3A%2F%2Fstorage.googleapis.com%2Fprimary-app-storage%2Fimages%2Fstory%2Fcl123.png&w=2048&q=75"[39m
+ ❯ app/[locale]/(student)/student/read/stories/[storyId]/[chapterNumber]/__tests__/chapter-page.test.tsx:119:66
+    117|     expect(audio.getAttribute("src")).toContain("audios/story/chapter/…
+    118|     expect(screen.getByRole("button", { name: "Listen and read along" …
+    119|     expect(screen.getByRole("img", { name: "Chapter picture" })).toHav…
+       |                                                                  ^
+    120|       "src",
+    121|       expect.stringContaining("images/story/cl123.png"),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/59]⎯
+
+
+ Test Files  28 failed | 374 passed (402)
+      Tests  36 failed | 2568 passed (2604)
+   Start at  07:30:27
+   Duration  435.75s (transform 9.67s, setup 0ms, import 183.65s, tests 106.71s, environment 88.48s)
+
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/apps/primary-advantage:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] primary-advantage@0.1.0 test: `vitest run`
+Exit status 1

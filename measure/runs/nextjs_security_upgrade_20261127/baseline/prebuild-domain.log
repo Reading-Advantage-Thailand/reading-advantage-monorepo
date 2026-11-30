@@ -1,0 +1,302 @@
+$ tsc
+src/activity/__tests__/activity-drizzle-integration.test.ts(1,61): error TS2307: Cannot find module '@reading-advantage/activity-runtime' or its corresponding type declarations.
+src/activity/__tests__/activity-drizzle-integration.test.ts(2,41): error TS2307: Cannot find module '@reading-advantage/activity-runtime/server' or its corresponding type declarations.
+src/activity/__tests__/activity-drizzle-integration.test.ts(3,33): error TS2307: Cannot find module '@reading-advantage/activity-tutorial' or its corresponding type declarations.
+src/activity/__tests__/activity-drizzle-integration.test.ts(4,68): error TS2307: Cannot find module '@reading-advantage/codecamp-knowledge/apk-unit' or its corresponding type declarations.
+src/activity/__tests__/activity-drizzle-integration.test.ts(21,61): error TS7006: Parameter 'check' implicitly has an 'any' type.
+src/activity/__tests__/activity-drizzle-integration.test.ts(29,53): error TS7006: Parameter 'check' implicitly has an 'any' type.
+src/activity/__tests__/activity-drizzle-integration.test.ts(86,31): error TS7006: Parameter 'path' implicitly has an 'any' type.
+src/activity/__tests__/activity-mastery-projection.test.ts(1,32): error TS2307: Cannot find module '@reading-advantage/activity-runtime' or its corresponding type declarations.
+src/activity/__tests__/activity-mastery-projection.test.ts(2,41): error TS2307: Cannot find module '@reading-advantage/activity-runtime/server' or its corresponding type declarations.
+src/activity/activity-mastery-projection.ts(2,57): error TS2307: Cannot find module '@reading-advantage/activity-runtime' or its corresponding type declarations.
+src/activity/activity-mastery-projection.ts(3,50): error TS2307: Cannot find module '@reading-advantage/srs-engine' or its corresponding type declarations.
+src/activity/activity-mastery-projection.ts(50,43): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/activity/activity-mastery-projection.ts(50,48): error TS7006: Parameter 'part' implicitly has an 'any' type.
+src/activity/activity-mastery-projection.ts(51,45): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/activity/activity-mastery-projection.ts(51,50): error TS7006: Parameter 'part' implicitly has an 'any' type.
+src/activity/activity-mastery-projection.ts(96,45): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/activity/activity-mastery-projection.ts(96,50): error TS7006: Parameter 'part' implicitly has an 'any' type.
+src/activity/activity-mastery-projection.ts(97,47): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+src/activity/activity-mastery-projection.ts(97,52): error TS7006: Parameter 'part' implicitly has an 'any' type.
+src/activity/codecamp-activity-service.ts(2,81): error TS2307: Cannot find module '@reading-advantage/activity-runtime/transport' or its corresponding type declarations.
+src/activity/codecamp-activity-service.ts(3,45): error TS2307: Cannot find module '@reading-advantage/activity-runtime' or its corresponding type declarations.
+src/activity/codecamp-activity-service.ts(4,36): error TS2307: Cannot find module '@reading-advantage/activity-runtime/server' or its corresponding type declarations.
+src/activity/codecamp-activity-service.ts(5,116): error TS2307: Cannot find module '@reading-advantage/codecamp-knowledge' or its corresponding type declarations.
+src/activity/codecamp-activity-service.ts(68,37): error TS7006: Parameter 'activityId' implicitly has an 'any' type.
+src/activity/codecamp-activity-service.ts(68,49): error TS7006: Parameter 'activityVersion' implicitly has an 'any' type.
+src/activity/codecamp-activity-service.ts(76,25): error TS7006: Parameter 'schoolId' implicitly has an 'any' type.
+src/activity/codecamp-activity-service.ts(76,35): error TS7006: Parameter 'learnerId' implicitly has an 'any' type.
+src/activity/codecamp-activity-service.ts(76,46): error TS7006: Parameter 'sessionId' implicitly has an 'any' type.
+src/activity/codecamp-activity-service.ts(77,80): error TS7031: Binding element 'checkpointId' implicitly has an 'any' type.
+src/activity/codecamp-activity-service.ts(79,33): error TS7006: Parameter 'learnerId' implicitly has an 'any' type.
+src/activity/codecamp-activity-service.ts(79,44): error TS7006: Parameter 'sessionId' implicitly has an 'any' type.
+src/activity/codecamp-activity-service.ts(80,70): error TS7031: Binding element 'checkpointId' implicitly has an 'any' type.
+src/activity/codecamp-activity-service.ts(82,22): error TS7006: Parameter 'actor' implicitly has an 'any' type.
+src/activity/codecamp-activity-service.ts(82,29): error TS7006: Parameter 'input' implicitly has an 'any' type.
+src/activity/codecamp-activity-service.ts(88,23): error TS7006: Parameter 'actor' implicitly has an 'any' type.
+src/activity/codecamp-activity-service.ts(88,30): error TS7006: Parameter 'input' implicitly has an 'any' type.
+src/activity/codecamp-activity-service.ts(92,33): error TS7006: Parameter 'actor' implicitly has an 'any' type.
+src/activity/codecamp-activity-service.ts(92,40): error TS7006: Parameter 'input' implicitly has an 'any' type.
+src/activity/drizzle-activity-persistence.ts(12,8): error TS2307: Cannot find module '@reading-advantage/activity-runtime' or its corresponding type declarations.
+src/activity/drizzle-activity-persistence.ts(13,36): error TS2307: Cannot find module '@reading-advantage/activity-runtime/server' or its corresponding type declarations.
+src/activity/drizzle-activity-persistence.ts(14,83): error TS2307: Cannot find module '@reading-advantage/activity-runtime/transport' or its corresponding type declarations.
+src/activity/drizzle-activity-persistence.ts(130,47): error TS7031: Binding element 'event' implicitly has an 'any' type.
+src/activity/drizzle-activity-persistence.ts(132,71): error TS7031: Binding element 'clientSequence' implicitly has an 'any' type.
+src/activity/drizzle-activity-persistence.ts(132,87): error TS7031: Binding element 'event' implicitly has an 'any' type.
+src/activity/drizzle-activity-persistence.ts(132,96): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/activity/tutorial-reporting.ts(2,42): error TS2307: Cannot find module '@reading-advantage/activity-runtime' or its corresponding type declarations.
+src/activity/tutorial-reporting.ts(3,56): error TS2307: Cannot find module '@reading-advantage/activity-runtime/server' or its corresponding type declarations.
+src/activity/tutorial-reporting.ts(4,252): error TS2307: Cannot find module '@reading-advantage/activity-tutorial' or its corresponding type declarations.
+src/activity/tutorial-reporting.ts(5,68): error TS2307: Cannot find module '@reading-advantage/codecamp-knowledge/apk-unit' or its corresponding type declarations.
+src/activity/tutorial-reporting.ts(80,68): error TS1064: The return type of an async function or method must be the global Promise<T> type. Did you mean to write 'Promise<any>'?
+src/activity/tutorial-reporting.ts(81,68): error TS18046: 'input' is of type 'unknown'.
+src/activity/tutorial-reporting.ts(86,129): error TS18046: 'input' is of type 'unknown'.
+src/activity/tutorial-reporting.ts(86,157): error TS18046: 'input' is of type 'unknown'.
+src/activity/tutorial-reporting.ts(86,233): error TS18046: 'input' is of type 'unknown'.
+src/activity/tutorial-reporting.ts(92,51): error TS18046: 'input' is of type 'unknown'.
+src/activity/tutorial-reporting.ts(96,83): error TS18046: 'input' is of type 'unknown'.
+src/activity/tutorial-reporting.ts(96,129): error TS18046: 'input' is of type 'unknown'.
+src/activity/tutorial-reporting.ts(159,31): error TS7006: Parameter 'filePath' implicitly has an 'any' type.
+src/activity/tutorial-reporting.ts(196,123): error TS7031: Binding element 'stepId' implicitly has an 'any' type.
+src/activity/tutorial-reporting.ts(202,88): error TS7006: Parameter 'filePath' implicitly has an 'any' type.
+src/activity/tutorial-reporting.ts(224,166): error TS7031: Binding element 'stepId' implicitly has an 'any' type.
+src/activity/tutorial-reporting.ts(253,26): error TS7006: Parameter 'activityId' implicitly has an 'any' type.
+src/activity/tutorial-reporting.ts(257,48): error TS7006: Parameter 'check' implicitly has an 'any' type.
+src/activity/tutorial-reporting.ts(274,7): error TS7006: Parameter 'check' implicitly has an 'any' type.
+src/challenges/contributions.ts(13,8): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/challenges/contributions.ts(183,40): error TS7031: Binding element 'selectionAttempts' implicitly has an 'any' type.
+src/challenges/contributions.ts(184,34): error TS7031: Binding element 'completedQuestion' implicitly has an 'any' type.
+src/challenges/mutations.ts(10,83): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/challenges/mutations.ts(11,49): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/challenges/mutations.ts(12,77): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/challenges/mutations.ts(48,31): error TS18046: 'parsed.content' is of type 'unknown'.
+src/challenges/mutations.ts(54,47): error TS2769: No overload matches this call.
+  Overload 1 of 4, '(value: string | number | Date): Date', gave the following error.
+    Argument of type 'unknown' is not assignable to parameter of type 'string | number | Date'.
+  Overload 2 of 4, '(value: string | number): Date', gave the following error.
+    Argument of type 'unknown' is not assignable to parameter of type 'string | number'.
+src/challenges/mutations.ts(55,48): error TS2769: No overload matches this call.
+  Overload 1 of 4, '(value: string | number | Date): Date', gave the following error.
+    Argument of type 'unknown' is not assignable to parameter of type 'string | number | Date'.
+  Overload 2 of 4, '(value: string | number): Date', gave the following error.
+    Argument of type 'unknown' is not assignable to parameter of type 'string | number'.
+src/challenges/mutations.ts(129,14): error TS2769: No overload matches this call.
+  Overload 1 of 3, '(left: PgColumn<{ name: "id"; tableName: "classrooms"; dataType: "string"; columnType: "PgUUID"; data: string; driverParam: string; notNull: true; hasDefault: true; isPrimaryKey: true; isAutoincrement: false; ... 4 more ...; generated: undefined; }, {}, {}>, right: string | SQLWrapper): SQL<...>', gave the following error.
+    Argument of type 'unknown' is not assignable to parameter of type 'string | SQLWrapper'.
+  Overload 2 of 3, '(left: Aliased<unknown>, right: unknown): SQL<unknown>', gave the following error.
+    Argument of type 'PgColumn<{ name: "id"; tableName: "classrooms"; dataType: "string"; columnType: "PgUUID"; data: string; driverParam: string; notNull: true; hasDefault: true; isPrimaryKey: true; isAutoincrement: false; ... 4 more ...; generated: undefined; }, {}, {}>' is not assignable to parameter of type 'Aliased<unknown>'.
+      Type 'PgColumn<{ name: "id"; tableName: "classrooms"; dataType: "string"; columnType: "PgUUID"; data: string; driverParam: string; notNull: true; hasDefault: true; isPrimaryKey: true; isAutoincrement: false; ... 4 more ...; generated: undefined; }, {}, {}>' is missing the following properties from type 'Aliased<unknown>': sql, fieldAlias
+  Overload 3 of 3, '(left: never, right: unknown): SQL<unknown>', gave the following error.
+    Argument of type 'PgColumn<{ name: "id"; tableName: "classrooms"; dataType: "string"; columnType: "PgUUID"; data: string; driverParam: string; notNull: true; hasDefault: true; isPrimaryKey: true; isAutoincrement: false; ... 4 more ...; generated: undefined; }, {}, {}>' is not assignable to parameter of type 'never'.
+src/challenges/mutations.ts(141,20): error TS18046: 'parsed.content' is of type 'unknown'.
+src/challenges/mutations.ts(147,26): error TS2769: No overload matches this call.
+  Overload 1 of 4, '(value: string | number | Date): Date', gave the following error.
+    Argument of type 'unknown' is not assignable to parameter of type 'string | number | Date'.
+  Overload 2 of 4, '(value: string | number): Date', gave the following error.
+    Argument of type 'unknown' is not assignable to parameter of type 'string | number'.
+src/challenges/mutations.ts(148,27): error TS2769: No overload matches this call.
+  Overload 1 of 4, '(value: string | number | Date): Date', gave the following error.
+    Argument of type 'unknown' is not assignable to parameter of type 'string | number | Date'.
+  Overload 2 of 4, '(value: string | number): Date', gave the following error.
+    Argument of type 'unknown' is not assignable to parameter of type 'string | number'.
+src/challenges/mutations.ts(153,77): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { schoolId: string | SQL<unknown> | Placeholder<string, any>; expiresAt: Date | SQL<unknown> | Placeholder<string, any>; title: string | SQL<unknown> | Placeholder<...>; ... 15 more ...; creationKey?: string | ... 3 more ... | undefined; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{ schoolId: string; classId: unknown; createdByUserId: string; creationKey: {} | null; title: unknown; gameId: unknown; gameVersion: unknown; contentMode: any; contentLocale: unknown; contentJson: unknown; seed: unknown; difficulty: unknown; modalityJson: unknown; startsAt: Date; expiresAt: Date; target: unknown; te...' is not assignable to parameter of type '{ schoolId: string | SQL<unknown> | Placeholder<string, any>; expiresAt: Date | SQL<unknown> | Placeholder<string, any>; title: string | SQL<unknown> | Placeholder<...>; ... 15 more ...; creationKey?: string | ... 3 more ... | undefined; }'.
+      Types of property 'title' are incompatible.
+        Type 'unknown' is not assignable to type 'string | SQL<unknown> | Placeholder<string, any>'.
+  Overload 2 of 2, '(values: { schoolId: string | SQL<unknown> | Placeholder<string, any>; expiresAt: Date | SQL<unknown> | Placeholder<string, any>; title: string | SQL<unknown> | Placeholder<...>; ... 15 more ...; creationKey?: string | ... 3 more ... | undefined; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{ schoolId: string; classId: unknown; createdByUserId: string; creationKey: {} | null; title: unknown; gameId: unknown; gameVersion: unknown; contentMode: any; contentLocale: unknown; contentJson: unknown; seed: unknown; difficulty: unknown; modalityJson: unknown; startsAt: Date; expiresAt: Date; target: unknown; te...' is not assignable to parameter of type '{ schoolId: string | SQL<unknown> | Placeholder<string, any>; expiresAt: Date | SQL<unknown> | Placeholder<string, any>; title: string | SQL<unknown> | Placeholder<...>; ... 15 more ...; creationKey?: string | ... 3 more ... | undefined; }[]'.
+      Type '{ schoolId: string; classId: unknown; createdByUserId: string; creationKey: {} | null; title: unknown; gameId: unknown; gameVersion: unknown; contentMode: any; contentLocale: unknown; contentJson: unknown; seed: unknown; difficulty: unknown; modalityJson: unknown; startsAt: Date; expiresAt: Date; target: unknown; te...' is missing the following properties from type '{ schoolId: string | SQL<unknown> | Placeholder<string, any>; expiresAt: Date | SQL<unknown> | Placeholder<string, any>; title: string | SQL<unknown> | Placeholder<...>; ... 15 more ...; creationKey?: string | ... 3 more ... | undefined; }[]': length, pop, push, concat, and 29 more.
+src/challenges/mutations.ts(157,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(value: { schoolId: string | SQL<unknown> | Placeholder<string, any>; expiresAt: Date | SQL<unknown> | Placeholder<string, any>; title: string | SQL<unknown> | Placeholder<...>; ... 15 more ...; creationKey?: string | ... 3 more ... | undefined; }): PgInsertBase<...>', gave the following error.
+    Argument of type '{ schoolId: string; classId: unknown; createdByUserId: string; creationKey: {} | null; title: unknown; gameId: unknown; gameVersion: unknown; contentMode: any; contentLocale: unknown; contentJson: unknown; seed: unknown; difficulty: unknown; modalityJson: unknown; startsAt: Date; expiresAt: Date; target: unknown; te...' is not assignable to parameter of type '{ schoolId: string | SQL<unknown> | Placeholder<string, any>; expiresAt: Date | SQL<unknown> | Placeholder<string, any>; title: string | SQL<unknown> | Placeholder<...>; ... 15 more ...; creationKey?: string | ... 3 more ... | undefined; }'.
+      Types of property 'title' are incompatible.
+        Type 'unknown' is not assignable to type 'string | SQL<unknown> | Placeholder<string, any>'.
+  Overload 2 of 2, '(values: { schoolId: string | SQL<unknown> | Placeholder<string, any>; expiresAt: Date | SQL<unknown> | Placeholder<string, any>; title: string | SQL<unknown> | Placeholder<...>; ... 15 more ...; creationKey?: string | ... 3 more ... | undefined; }[]): PgInsertBase<...>', gave the following error.
+    Argument of type '{ schoolId: string; classId: unknown; createdByUserId: string; creationKey: {} | null; title: unknown; gameId: unknown; gameVersion: unknown; contentMode: any; contentLocale: unknown; contentJson: unknown; seed: unknown; difficulty: unknown; modalityJson: unknown; startsAt: Date; expiresAt: Date; target: unknown; te...' is not assignable to parameter of type '{ schoolId: string | SQL<unknown> | Placeholder<string, any>; expiresAt: Date | SQL<unknown> | Placeholder<string, any>; title: string | SQL<unknown> | Placeholder<...>; ... 15 more ...; creationKey?: string | ... 3 more ... | undefined; }[]'.
+      Type '{ schoolId: string; classId: unknown; createdByUserId: string; creationKey: {} | null; title: unknown; gameId: unknown; gameVersion: unknown; contentMode: any; contentLocale: unknown; contentJson: unknown; seed: unknown; difficulty: unknown; modalityJson: unknown; startsAt: Date; expiresAt: Date; target: unknown; te...' is missing the following properties from type '{ schoolId: string | SQL<unknown> | Placeholder<string, any>; expiresAt: Date | SQL<unknown> | Placeholder<string, any>; title: string | SQL<unknown> | Placeholder<...>; ... 15 more ...; creationKey?: string | ... 3 more ... | undefined; }[]': length, pop, push, concat, and 29 more.
+src/challenges/mutations.ts(170,7): error TS2769: No overload matches this call.
+  Overload 1 of 3, '(left: PgColumn<{ name: "creation_key"; tableName: "game_challenge_definitions"; dataType: "string"; columnType: "PgUUID"; data: string; driverParam: string; notNull: false; hasDefault: false; isPrimaryKey: false; ... 5 more ...; generated: undefined; }, {}, {}>, right: string | SQLWrapper): SQL<...>', gave the following error.
+    Argument of type '{}' is not assignable to parameter of type 'string | SQLWrapper'.
+  Overload 2 of 3, '(left: Aliased<{}>, right: {} | SQLWrapper): SQL<unknown>', gave the following error.
+    Argument of type 'PgColumn<{ name: "creation_key"; tableName: "game_challenge_definitions"; dataType: "string"; columnType: "PgUUID"; data: string; driverParam: string; notNull: false; hasDefault: false; isPrimaryKey: false; ... 5 more ...; generated: undefined; }, {}, {}>' is not assignable to parameter of type 'Aliased<{}>'.
+      Type 'PgColumn<{ name: "creation_key"; tableName: "game_challenge_definitions"; dataType: "string"; columnType: "PgUUID"; data: string; driverParam: string; notNull: false; hasDefault: false; isPrimaryKey: false; ... 5 more ...; generated: undefined; }, {}, {}>' is missing the following properties from type 'Aliased<{}>': sql, fieldAlias
+  Overload 3 of 3, '(left: never, right: unknown): SQL<unknown>', gave the following error.
+    Argument of type 'PgColumn<{ name: "creation_key"; tableName: "game_challenge_definitions"; dataType: "string"; columnType: "PgUUID"; data: string; driverParam: string; notNull: false; hasDefault: false; isPrimaryKey: false; ... 5 more ...; generated: undefined; }, {}, {}>' is not assignable to parameter of type 'never'.
+src/challenges/queries.ts(10,85): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/challenges/schema.ts(5,8): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/challenges/schema.ts(25,18): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+src/challenges/schema.ts(25,48): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+src/codecamp/curriculum-assignments.ts(2,38): error TS2307: Cannot find module '@reading-advantage/codecamp-knowledge' or its corresponding type declarations.
+src/codecamp/curriculum-assignments.ts(11,60): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(predicate: (value: unknown, index: number, array: unknown[]) => value is unknown, thisArg?: any): this is S[]', gave the following error.
+    Argument of type '({ status, reviewedAt }: { status: any; reviewedAt: any; }) => boolean' is not assignable to parameter of type '(value: unknown, index: number, array: unknown[]) => value is unknown'.
+      Types of parameters '__0' and 'value' are incompatible.
+        Type 'unknown' is not assignable to type '{ status: any; reviewedAt: any; }'.
+  Overload 2 of 2, '(predicate: (value: unknown, index: number, array: unknown[]) => unknown, thisArg?: any): boolean', gave the following error.
+    Argument of type '({ status, reviewedAt }: { status: any; reviewedAt: any; }) => boolean' is not assignable to parameter of type '(value: unknown, index: number, array: unknown[]) => unknown'.
+      Types of parameters '__0' and 'value' are incompatible.
+        Type 'unknown' is not assignable to type '{ status: any; reviewedAt: any; }'.
+src/codecamp/github-issues.ts(1,36): error TS2307: Cannot find module '@reading-advantage/integrations-github' or its corresponding type declarations.
+src/codecamp/github-issues.ts(13,19): error TS2307: Cannot find module '@reading-advantage/integrations-github' or its corresponding type declarations.
+src/codecamp/github-issues.ts(16,7): error TS2307: Cannot find module '@reading-advantage/integrations-github' or its corresponding type declarations.
+src/codecamp/index.ts(86,36): error TS2307: Cannot find module '@reading-advantage/integrations-github' or its corresponding type declarations.
+src/codecamp/intern-accounts.ts(17,48): error TS2307: Cannot find module '@reading-advantage/types' or its corresponding type declarations.
+src/codecamp/pr-review-attempts.ts(10,53): error TS2307: Cannot find module '@reading-advantage/codecamp-knowledge' or its corresponding type declarations.
+src/codecamp/pr-review-attempts.ts(11,32): error TS2307: Cannot find module '@reading-advantage/activity-runtime' or its corresponding type declarations.
+src/codecamp/pr-review-attempts.ts(12,41): error TS2307: Cannot find module '@reading-advantage/activity-runtime/server' or its corresponding type declarations.
+src/codecamp/pr-review-attempts.ts(132,14): error TS7006: Parameter 'binding' implicitly has an 'any' type.
+src/codecamp/pr-review-attempts.ts(139,15): error TS7006: Parameter 'binding' implicitly has an 'any' type.
+src/codecamp/pr-review-attempts.ts(139,53): error TS7006: Parameter 'objectiveId' implicitly has an 'any' type.
+src/codecamp/pr-reviews.ts(9,45): error TS2307: Cannot find module '@reading-advantage/activity-runtime' or its corresponding type declarations.
+src/codecamp/pr-reviews.ts(10,41): error TS2307: Cannot find module '@reading-advantage/activity-runtime/server' or its corresponding type declarations.
+src/codecamp/pr-reviews.ts(11,71): error TS2307: Cannot find module '@reading-advantage/codecamp-knowledge' or its corresponding type declarations.
+src/codecamp/pr-reviews.ts(18,48): error TS2307: Cannot find module '@reading-advantage/types' or its corresponding type declarations.
+src/codecamp/pr-reviews.ts(294,79): error TS7031: Binding element 'objectiveId' implicitly has an 'any' type.
+src/codecamp/pr-reviews.ts(294,92): error TS7031: Binding element 'variantKey' implicitly has an 'any' type.
+src/codecamp/pr-reviews.ts(294,104): error TS7031: Binding element 'afterDays' implicitly has an 'any' type.
+src/codecamp/review-exercise.ts(7,53): error TS2307: Cannot find module '@reading-advantage/codecamp-knowledge' or its corresponding type declarations.
+src/codecamp/review-exercise.ts(328,136): error TS7031: Binding element 'dimensionId' implicitly has an 'any' type.
+src/codecamp/review-exercise.ts(330,122): error TS7006: Parameter 'check' implicitly has an 'any' type.
+src/codecamp/review-exercise.ts(331,140): error TS7031: Binding element 'dimensionId' implicitly has an 'any' type.
+src/codecamp/review-exercise.ts(429,14): error TS7006: Parameter 'binding' implicitly has an 'any' type.
+src/codecamp/review-exercise.ts(435,15): error TS7006: Parameter 'binding' implicitly has an 'any' type.
+src/codecamp/review-exercise.ts(435,53): error TS7006: Parameter 'objectiveId' implicitly has an 'any' type.
+src/codecamp/review-exercise.ts(535,122): error TS7006: Parameter 'check' implicitly has an 'any' type.
+src/codecamp/tutor.ts(12,31): error TS2307: Cannot find module '@reading-advantage/activity-runtime' or its corresponding type declarations.
+src/codecamp/tutor.ts(17,8): error TS2307: Cannot find module '@reading-advantage/codecamp-knowledge' or its corresponding type declarations.
+src/codecamp/tutor.ts(264,127): error TS2366: Function lacks ending return statement and return type does not include 'undefined'.
+src/codecamp/tutor.ts(321,40): error TS7006: Parameter 'checkpoint' implicitly has an 'any' type.
+src/codecamp/tutor.ts(322,42): error TS7006: Parameter 'step' implicitly has an 'any' type.
+src/codecamp/tutor.ts(330,40): error TS7006: Parameter 'checkpoint' implicitly has an 'any' type.
+src/codecamp/tutor.ts(331,46): error TS7006: Parameter 'step' implicitly has an 'any' type.
+src/codecamp/tutor.ts(331,72): error TS7006: Parameter 'check' implicitly has an 'any' type.
+src/codecamp/tutor.ts(355,46): error TS7006: Parameter 'resource' implicitly has an 'any' type.
+src/games/__tests__/lesson-results.test.ts(121,52): error TS2339: Property 'articleId' does not exist on type '{}'.
+src/games/__tests__/practice-input.test.ts(3,37): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/games/host-proof.ts(7,8): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/games/host-proof.ts(169,4): error TS7006: Parameter 'binding' implicitly has an 'any' type.
+src/games/host-proof.ts(384,7): error TS2322: Type '{ limit?: {} | null | undefined; gameType?: {} | undefined; gameTypes: any; }' is not assignable to type 'GameCompletionHistoryQuery'.
+  Types of property 'gameType' are incompatible.
+    Type '{} | undefined' is not assignable to type 'string | undefined'.
+      Type '{}' is not assignable to type 'string'.
+src/games/learning-content.ts(11,8): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/games/learning-content.ts(40,58): error TS2339: Property 'targetLocale' does not exist on type '{}'.
+src/games/learning-content.ts(76,9): error TS18046: 'result.selectedTargetLocales' is of type 'unknown'.
+src/games/learning-content.ts(76,49): error TS18046: 'result.content' is of type 'unknown'.
+src/games/learning-content.ts(85,34): error TS2339: Property 'targetLocale' does not exist on type '{}'.
+src/games/learning-content.ts(96,10): error TS18046: 'result.selectedTargetLocales' is of type 'unknown'.
+src/games/learning-content.ts(96,45): error TS7006: Parameter 'locale' implicitly has an 'any' type.
+src/games/learning-content.ts(225,14): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'number | Placeholder<string, any>'.
+src/games/learning-content.ts(229,66): error TS2345: Argument of type 'unknown' is not assignable to parameter of type '"th" | "en" | "cn" | "tw" | "vi"'.
+src/games/learning-content.ts(241,7): error TS2345: Argument of type 'unknown' is not assignable to parameter of type '"th" | "en" | "cn" | "tw" | "vi"'.
+src/games/learning-content.ts(261,12): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'number | Placeholder<string, any>'.
+src/games/learning-content.ts(264,59): error TS2345: Argument of type 'unknown' is not assignable to parameter of type '"th" | "en" | "cn" | "tw" | "vi"'.
+src/games/learning-content.ts(275,5): error TS2345: Argument of type 'unknown' is not assignable to parameter of type '"sentence" | "vocabulary"'.
+src/games/mutations.ts(8,54): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/games/mutations.ts(89,22): error TS2339: Property 'learningEvidence' does not exist on type '{}'.
+src/games/mutations.ts(136,9): error TS2769: No overload matches this call.
+  Overload 2 of 2, '(values: { schoolId: string | SQL<unknown> | Placeholder<string, any>; duration: number | SQL<unknown> | Placeholder<string, any>; userId: string | SQL<unknown> | Placeholder<...>; ... 12 more ...; metadata?: unknown; }[]): PgInsertBase<...>', gave the following error.
+    Object literal may only specify known properties, and 'schoolId' does not exist in type '{ schoolId: string | SQL<unknown> | Placeholder<string, any>; duration: number | SQL<unknown> | Placeholder<string, any>; userId: string | SQL<unknown> | Placeholder<...>; ... 12 more ...; metadata?: unknown; }[]'.
+src/games/mutations.ts(208,11): error TS2322: Type '{}' is not assignable to type 'string'.
+src/games/practice-input.ts(16,8): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/games/primary-saved-items.ts(16,8): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/games/schema.ts(2,42): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/games/speech-preparation-batch.ts(3,38): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/games/speech-preparation.ts(15,8): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/games/xp.ts(27,20): error TS18046: 'input.correctAnswers' is of type 'unknown'.
+src/games/xp.ts(27,43): error TS18046: 'input.totalAttempts' is of type 'unknown'.
+src/games/xp.ts(33,7): error TS18046: 'input.duration' is of type 'unknown'.
+src/games/xp.ts(35,23): error TS18046: 'base' is of type 'unknown'.
+src/primary-avatar/__tests__/avatar.test.ts(4,80): error TS2307: Cannot find module '@reading-advantage/avatar-kit' or its corresponding type declarations.
+src/primary-avatar/__tests__/avatar.test.ts(5,110): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/primary-avatar/__tests__/avatar.test.ts(17,79): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/primary-avatar/__tests__/avatar.test.ts(54,39): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/primary-avatar/__tests__/avatar.test.ts(55,31): error TS7006: Parameter 'itemId' implicitly has an 'any' type.
+src/primary-avatar/__tests__/avatar.test.ts(55,39): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/primary-avatar/__tests__/avatar.test.ts(62,37): error TS7006: Parameter 'piece' implicitly has an 'any' type.
+src/primary-avatar/__tests__/shop.test.ts(4,46): error TS2307: Cannot find module '@reading-advantage/avatar-kit' or its corresponding type declarations.
+src/primary-avatar/__tests__/shop.test.ts(15,35): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/primary-avatar/__tests__/shop.test.ts(17,34): error TS18046: 'i' is of type 'unknown'.
+src/primary-avatar/__tests__/shop.test.ts(17,50): error TS18046: 'i' is of type 'unknown'.
+src/primary-avatar/__tests__/shop.test.ts(17,89): error TS18046: 'i' is of type 'unknown'.
+src/primary-avatar/__tests__/shop.test.ts(18,33): error TS18046: 'i' is of type 'unknown'.
+src/primary-avatar/__tests__/shop.test.ts(19,37): error TS18046: 'i' is of type 'unknown'.
+src/primary-avatar/__tests__/shop.test.ts(19,62): error TS18046: 'i' is of type 'unknown'.
+src/primary-avatar/__tests__/shop.test.ts(20,37): error TS18046: 'i' is of type 'unknown'.
+src/primary-avatar/__tests__/shop.test.ts(20,63): error TS18046: 'i' is of type 'unknown'.
+src/primary-avatar/__tests__/shop.test.ts(21,35): error TS18046: 'i' is of type 'unknown'.
+src/primary-avatar/__tests__/shop.test.ts(27,40): error TS7006: Parameter 'itemId' implicitly has an 'any' type.
+src/primary-avatar/__tests__/shop.test.ts(27,48): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/primary-avatar/__tests__/shop.test.ts(28,81): error TS7006: Parameter 'g' implicitly has an 'any' type.
+src/primary-avatar/__tests__/shop.test.ts(37,92): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/primary-avatar/__tests__/shop.test.ts(59,149): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(59,182): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(61,51): error TS18046: 'i' is of type 'unknown'.
+src/primary-avatar/__tests__/shop.test.ts(63,36): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(64,37): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(67,44): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(79,91): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(80,92): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(92,36): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(93,65): error TS2339: Property 'price' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(94,105): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(95,53): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(98,55): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(99,55): error TS2339: Property 'price' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(103,66): error TS2339: Property 'price' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(104,93): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(107,93): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(110,93): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(128,102): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(129,106): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(134,109): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(135,110): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(135,168): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(139,108): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(140,105): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(141,105): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(141,162): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(141,214): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(142,110): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(174,67): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/__tests__/shop.test.ts(179,50): error TS2339: Property 'id' does not exist on type '{}'.
+src/primary-avatar/avatar.ts(6,78): error TS2307: Cannot find module '@reading-advantage/avatar-kit' or its corresponding type declarations.
+src/primary-avatar/avatar.ts(7,114): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/primary-avatar/index.ts(3,59): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/primary-avatar/index.ts(8,167): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/primary-avatar/shop.ts(10,86): error TS2307: Cannot find module '@reading-advantage/avatar-kit' or its corresponding type declarations.
+src/primary-avatar/shop.ts(26,8): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/primary-avatar/shop.ts(92,29): error TS7006: Parameter 'itemId' implicitly has an 'any' type.
+src/primary-avatar/shop.ts(174,64): error TS18046: 'item' is of type 'unknown'.
+src/primary-avatar/shop.ts(175,9): error TS18046: 'item' is of type 'unknown'.
+src/primary-avatar/shop.ts(176,11): error TS18046: 'item' is of type 'unknown'.
+src/primary-avatar/shop.ts(177,11): error TS18046: 'item' is of type 'unknown'.
+src/primary-avatar/shop.ts(178,30): error TS18046: 'item' is of type 'unknown'.
+src/primary-avatar/shop.ts(179,12): error TS18046: 'item' is of type 'unknown'.
+src/primary-avatar/shop.ts(180,16): error TS18046: 'item' is of type 'unknown'.
+src/primary-avatar/shop.ts(181,20): error TS18046: 'item' is of type 'unknown'.
+src/primary-avatar/shop.ts(182,47): error TS18046: 'item' is of type 'unknown'.
+src/primary-avatar/shop.ts(183,53): error TS18046: 'item' is of type 'unknown'.
+src/primary-avatar/shop.ts(184,34): error TS18046: 'item' is of type 'unknown'.
+src/primary-mastery/evidence-sources.ts(9,41): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/primary-mastery/evidence-sources.ts(183,39): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/primary-mastery/record-evidence.ts(9,57): error TS2307: Cannot find module '@reading-advantage/activity-runtime' or its corresponding type declarations.
+src/primary-quest/__tests__/battle.test.ts(118,28): error TS7006: Parameter 'h' implicitly has an 'any' type.
+src/primary-quest/__tests__/battle.test.ts(119,31): error TS7006: Parameter 'h' implicitly has an 'any' type.
+src/primary-quest/__tests__/season.test.ts(4,37): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/primary-quest/battle.ts(17,8): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/primary-quest/goals.ts(9,38): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/primary-quest/index.ts(20,109): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/primary-quest/index.ts(22,102): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/primary-quest/season.ts(25,8): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/rpg/definitions.ts(5,8): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/rpg/definitions.ts(72,62): error TS7031: Binding element 'selectionAttempts' implicitly has an 'any' type.
+src/rpg/mutations.ts(8,8): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/rpg/mutations.ts(14,53): error TS2307: Cannot find module '@reading-advantage/avatar-kit' or its corresponding type declarations.
+src/rpg/queries.ts(8,8): error TS2307: Cannot find module '@reading-advantage/game-contracts' or its corresponding type declarations.
+src/sales-mastery.ts(12,41): error TS2307: Cannot find module '@reading-advantage/sales-knowledge' or its corresponding type declarations.
+src/sales-mastery.ts(363,6): error TS7006: Parameter 'binding' implicitly has an 'any' type.
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/packages/domain:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @reading-advantage/domain@0.1.0 build: `tsc`
+Exit status 2

@@ -1,0 +1,25 @@
+$ tsc --noEmit
+app/[locale]/activity-runtime-demo/runtime-demo.tsx(3,191): error TS2307: Cannot find module '@reading-advantage/activity-react' or its corresponding type declarations.
+app/[locale]/activity-runtime-demo/runtime-demo.tsx(92,22): error TS2339: Property 'destroy' does not exist on type 'YouTubePlayer'.
+app/[locale]/activity-runtime-demo/runtime-demo.tsx(134,54): error TS7006: Parameter 'snapshot' implicitly has an 'any' type.
+app/[locale]/activity-runtime-demo/runtime-demo.tsx(227,27): error TS7031: Binding element 'video' implicitly has an 'any' type.
+app/[locale]/activity-runtime-demo/runtime-demo.tsx(230,30): error TS7031: Binding element 'resource' implicitly has an 'any' type.
+app/[locale]/activity-runtime-demo/runtime-demo.tsx(246,30): error TS7031: Binding element 'answer' implicitly has an 'any' type.
+app/[locale]/activity-runtime-demo/runtime-demo.tsx(269,29): error TS7006: Parameter 'stepId' implicitly has an 'any' type.
+app/[locale]/activity-runtime-demo/runtime-demo.tsx(278,98): error TS7031: Binding element 'checkId' implicitly has an 'any' type.
+app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx(10,8): error TS2307: Cannot find module '@reading-advantage/activity-react' or its corresponding type declarations.
+app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx(144,26): error TS7006: Parameter 'positionSeconds' implicitly has an 'any' type.
+app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx(145,35): error TS7006: Parameter 'ranges' implicitly has an 'any' type.
+app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx(146,27): error TS7031: Binding element 'video' implicitly has an 'any' type.
+app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx(152,30): error TS7031: Binding element 'resource' implicitly has an 'any' type.
+app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx(153,30): error TS7031: Binding element 'answer' implicitly has an 'any' type.
+app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx(231,85): error TS7006: Parameter '_endpoint' implicitly has an 'any' type.
+app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx(231,96): error TS7006: Parameter 'body' implicitly has an 'any' type.
+app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx(233,28): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'SetStateAction<{ sessionId: string; activityId: string; completed: boolean; playback: "error" | "paused" | "idle" | "ended" | "playing"; positionSeconds: number; watchedRanges: { startSeconds: number; endSeconds: number; }[]; ... 6 more ...; support: { ...; }; } | null>'.
+app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx(235,17): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx(293,25): error TS7006: Parameter 'stepId' implicitly has an 'any' type.
+app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx(297,78): error TS7006: Parameter 'step' implicitly has an 'any' type.
+app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx(297,126): error TS7031: Binding element 'checkId' implicitly has an 'any' type.
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/apps/codecamp-advantage:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] codecamp-advantage@0.1.0 check-types: `tsc --noEmit`
+Exit status 2

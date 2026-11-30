@@ -1,0 +1,376 @@
+$ next build && node scripts/strip-nomodule-polyfill.mjs
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 36ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+  Creating an optimized production build ...
+Turbopack build encountered 2 warnings:
+./packages/domain/dist/codecamp/github-issues.js:10:43
+Warning: Module not found: Can't resolve '@reading-advantage/integrations-github'
+  [90m 8 |[0m [36mexport[0m [36masync[0m [36mfunction[0m getPracticeIssues(repoOwner, repoName) {
+  [90m 9 |[0m     [36mtry[0m {
+[33m[1m>[0m [90m10 |[0m         [36mconst[0m { getGitHubClient } = [36mawait[0m [36mimport[0m([32m"@reading-advantage/integrations-github"[0m);
+  [90m   |[0m                                           [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m11 |[0m         [36mconst[0m client = getGitHubClient();
+  [90m12 |[0m         [36mreturn[0m [36mawait[0m client.getPracticeIssues(repoOwner, repoName, {
+  [90m13 |[0m             state: [32m"open"[0m,
+
+
+
+Import trace:
+  App Route:
+    ./packages/domain/dist/codecamp/github-issues.js
+    ./packages/api/dist/routers/codecamp.js
+    ./packages/api/dist/codecamp-root.js
+    ./apps/codecamp-advantage/app/api/trpc/[trpc]/route.ts
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./packages/codecamp-knowledge/dist/cli.js:48:35
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m46 |[0m ...
+  [90m47 |[0m ...dFileSync(resolve(repoRoot, curriculumSourceProvenance.sourcePath));
+[33m[1m>[0m [90m48 |[0m ...eadFileSync(resolve(currentDirectory, [32m"../"[0m, curriculumSourceProvenance.sourceArtifact));
+  [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m49 |[0m ...ileSync([32m"git"[0m, [
+  [90m50 |[0m ...
+  [90m51 |[0m ...Provenance.originBaseRevision[32m}:[0m${curriculumSourceProvenance.sourcePath[32m}`[0m,
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  App Route:
+    ./packages/codecamp-knowledge/dist/cli.js
+    ./packages/codecamp-knowledge/dist/index.js
+    ./packages/domain/dist/codecamp/tutor.js
+    ./apps/codecamp-advantage/app/api/tutor/intervention/route.ts
+
+  Middleware:
+    ./packages/codecamp-knowledge/dist/cli.js
+    ./packages/codecamp-knowledge/dist/index.js
+    ./packages/domain/dist/activity/codecamp-activity-service.js
+    ./packages/domain/dist/activity/index.js
+    ./packages/domain/dist/index.js
+    ./apps/codecamp-advantage/lib/company-oidc.ts
+    ./apps/codecamp-advantage/proxy.ts
+
+
+
+> Build error occurred
+Error: Turbopack build failed with 10 errors:
+./apps/codecamp-advantage/app/[locale]/activity-runtime-demo/runtime-demo.tsx:3:1
+Error: Module not found: Can't resolve '@reading-advantage/activity-react'
+  [90m1 |[0m ...
+  [90m2 |[0m ...
+[31m[1m>[0m [90m3 |[0m ...[33morialActivityPanel[0m, [36mtype[0m [33mMediaController[0m, [36mtype[0m [33mMediaSnapshot[0m, [36mtype[0m [33mYouTubeMediaControlle.[0m..
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m ...KTutorialActivity } [36mfrom[0m [32m"@reading-advantage/codecamp-knowledge/apk-unit"[0m;
+  [90m5 |[0m ...[32mact"[0m;
+  [90m6 |[0m ...
+
+
+
+Import traces:
+  Server Component:
+    ./apps/codecamp-advantage/app/[locale]/activity-runtime-demo/runtime-demo.tsx
+    ./apps/codecamp-advantage/app/[locale]/activity-runtime-demo/page.tsx
+
+  App Route:
+    ./apps/codecamp-advantage/app/[locale]/activity-runtime-demo/runtime-demo.tsx
+    ./packages/codecamp-knowledge/dist/cli.js
+    ./packages/codecamp-knowledge/dist/index.js
+    ./packages/domain/dist/codecamp/tutor.js
+    ./apps/codecamp-advantage/app/api/tutor/intervention/route.ts
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./apps/codecamp-advantage/app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx:6:1
+Error: Module not found: Can't resolve '@reading-advantage/activity-react'
+  [90m 4 |[0m [36mimport[0m { trpc } [36mfrom[0m [32m"@/lib/trpc"[0m;
+  [90m 5 |[0m [36mimport[0m { [33mTutorCoach[0m } [36mfrom[0m [32m"@/components/tutor-coach"[0m;
+[31m[1m>[0m [90m 6 |[0m [36mimport[0m {
+  [90m   |[0m [31m[1m^^^^^^^[0m
+[31m[1m>[0m [90m 7 |[0m   [33mInteractiveActivityPlayer[0m,
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m 8 |[0m   [33mTutorialActivityPanel[0m,
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m 9 |[0m   [36mtype[0m [33mTutorialSupportUsage[0m,
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[31m[1m>[0m [90m10 |[0m } [36mfrom[0m [32m"@reading-advantage/activity-react"[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m11 |[0m [36mimport[0m { [33mDemoController[0m, [33mYouTubeMediaHost[0m } [36mfrom[0m [32m"../../activity-runtime-demo/runtime-demo"[0m;
+  [90m12 |[0m [36mimport[0m [36mtype[0m { [33mActivity[0m } [36mfrom[0m [32m"@reading-advantage/activity-runtime"[0m;
+  [90m13 |[0m [36mimport[0m { activityEventSchema } [36mfrom[0m [32m"@reading-advantage/activity-runtime/core"[0m;
+
+
+
+Import traces:
+  Server Component:
+    ./apps/codecamp-advantage/app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx
+    ./apps/codecamp-advantage/app/[locale]/apk-unit/[stage]/page.tsx
+
+  App Route:
+    ./apps/codecamp-advantage/app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx
+    ./packages/codecamp-knowledge/dist/cli.js
+    ./packages/codecamp-knowledge/dist/index.js
+    ./packages/domain/dist/codecamp/tutor.js
+    ./apps/codecamp-advantage/app/api/tutor/intervention/route.ts
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./packages/domain/dist/activity/tutorial-reporting.js:4:1
+Error: Module not found: Can't resolve '@reading-advantage/activity-tutorial'
+  [90m2 |[0m ...[32meading-advantage/activity-runtime"[0m;
+  [90m3 |[0m ...[32m-advantage/activity-runtime/server"[0m;
+[31m[1m>[0m [90m4 |[0m ...rialResult, runTutorialStep, tutorialReportRequestSchema, verifiedTutorialReportSchema }.[36m..[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m ...codecampAPKUnit } [36mfrom[0m [32m"@reading-advantage/codecamp-knowledge/apk-unit"[0m;
+  [90m6 |[0m ...torialRepositoryStates } [36mfrom[0m [32m"@reading-advantage/db"[0m;
+  [90m7 |[0m ...
+
+
+
+Import traces:
+  App Route:
+    ./packages/domain/dist/activity/tutorial-reporting.js
+    ./packages/api/dist/routers/activity.js
+    ./packages/api/dist/codecamp-root.js
+    ./apps/codecamp-advantage/app/api/trpc/[trpc]/route.ts
+
+  Middleware:
+    ./packages/domain/dist/activity/tutorial-reporting.js
+    ./packages/domain/dist/activity/index.js
+    ./packages/domain/dist/index.js
+    ./apps/codecamp-advantage/lib/company-oidc.ts
+    ./apps/codecamp-advantage/proxy.ts
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./packages/codecamp-knowledge/dist/apk-unit.js:2:1
+Error: Module not found: Can't resolve '@reading-advantage/activity-tutorial/contracts'
+  [90m1 |[0m [36mimport[0m { activitySchema } [36mfrom[0m [32m"@reading-advantage/activity-runtime/core"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { tutorialManifestSchema } [36mfrom[0m [32m"@reading-advantage/activity-tutorial/contracts"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { z } [36mfrom[0m [32m"zod"[0m;
+  [90m4 |[0m [36mimport[0m { apkLearningBlueprint } [36mfrom[0m [32m"./apk-blueprint-data.js"[0m;
+  [90m5 |[0m [36mconst[0m [33mREQUIRED_MANIFEST_FIELDS[0m = [[32m"id"[0m, [32m"title"[0m, [32m"description"[0m, [32m"version"[0m, [32m"runtimeApiVersi...[0m
+
+
+
+Import traces:
+  App Route:
+    ./packages/codecamp-knowledge/dist/apk-unit.js
+    ./packages/domain/dist/codecamp/tutor.js
+    ./apps/codecamp-advantage/app/api/tutor/intervention/route.ts
+
+  Client Component Browser:
+    ./packages/codecamp-knowledge/dist/apk-unit.js [Client Component Browser]
+    ./apps/codecamp-advantage/app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx [Client Component Browser]
+    ./apps/codecamp-advantage/app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx [Server Component]
+    ./apps/codecamp-advantage/app/[locale]/apk-unit/[stage]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./packages/codecamp-knowledge/dist/apk-unit.js [Client Component SSR]
+    ./apps/codecamp-advantage/app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx [Client Component SSR]
+    ./apps/codecamp-advantage/app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx [Server Component]
+    ./apps/codecamp-advantage/app/[locale]/apk-unit/[stage]/page.tsx [Server Component]
+
+  Middleware:
+    ./packages/codecamp-knowledge/dist/apk-unit.js
+    ./packages/domain/dist/activity/codecamp-activity-service.js
+    ./packages/domain/dist/activity/index.js
+    ./packages/domain/dist/index.js
+    ./apps/codecamp-advantage/lib/company-oidc.ts
+    ./apps/codecamp-advantage/proxy.ts
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./packages/codecamp-knowledge/dist/tutorial-offline.js:2:1
+Error: Module not found: Can't resolve '@reading-advantage/activity-tutorial/offline'
+  [90m1 |[0m ...[90mdurable Codecamp tutorial report delivery. */[0m
+[31m[1m>[0m [90m2 |[0m ...alReportQueue, enqueueTutorialReport, flushTutorialReportQueue } [36mfrom[0m [32m"@reading-advantag...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m ...
+
+
+
+Import traces:
+  Client Component Browser:
+    ./packages/codecamp-knowledge/dist/tutorial-offline.js [Client Component Browser]
+    ./apps/codecamp-advantage/app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx [Client Component Browser]
+    ./apps/codecamp-advantage/app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx [Server Component]
+    ./apps/codecamp-advantage/app/[locale]/apk-unit/[stage]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./packages/codecamp-knowledge/dist/tutorial-offline.js [Client Component SSR]
+    ./apps/codecamp-advantage/app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx [Client Component SSR]
+    ./apps/codecamp-advantage/app/[locale]/apk-unit/[stage]/apk-unit-lesson.tsx [Server Component]
+    ./apps/codecamp-advantage/app/[locale]/apk-unit/[stage]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./packages/api/dist/routers/activity.js:2:1
+Error: Module not found: Can't resolve '@reading-advantage/activity-tutorial/reporting'
+  [90m1 |[0m ...tivityEventsInputSchema, assessActivityCheckpointInputSchema, assessActivityTutorialInpu...
+[31m[1m>[0m [90m2 |[0m ...ReportRequestSchema, verifiedTutorialReportSchema } [36mfrom[0m [32m"@reading-advantage/activity-tu...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m ...utorialReportInputSchema, prepareTutorialReportResponseSchema, reissueTutorialReportCred...
+  [90m4 |[0m ... [32m"zod"[0m;
+  [90m5 |[0m ...[33mr[0m } [36mfrom[0m [32m"@trpc/server"[0m;
+
+
+
+Import trace:
+  App Route:
+    ./packages/api/dist/routers/activity.js
+    ./packages/api/dist/codecamp-root.js
+    ./apps/codecamp-advantage/app/api/trpc/[trpc]/route.ts
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./packages/codecamp-knowledge/dist/contracts.js:1:1
+Error: Module not found: Can't resolve '@reading-advantage/knowledge-space-core'
+[31m[1m>[0m [90m1 |[0m [36mimport[0m { knowledgeSpaceSchema, } [36mfrom[0m [32m"@reading-advantage/knowledge-space-core"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m [36mimport[0m { z } [36mfrom[0m [32m"zod"[0m;
+  [90m3 |[0m [90m/** Instructional clusters used to organize Codecamp objectives without changing their IDs. */[0m
+  [90m4 |[0m [36mexport[0m [36mconst[0m [33mCodeClusterSchema[0m = z.[36menum[0m([
+
+
+
+Import traces:
+  App Route:
+    ./packages/codecamp-knowledge/dist/contracts.js
+    ./packages/codecamp-knowledge/dist/index.js
+    ./packages/domain/dist/codecamp/tutor.js
+    ./apps/codecamp-advantage/app/api/tutor/intervention/route.ts
+
+  Middleware:
+    ./packages/codecamp-knowledge/dist/contracts.js
+    ./packages/codecamp-knowledge/dist/index.js
+    ./packages/domain/dist/activity/codecamp-activity-service.js
+    ./packages/domain/dist/activity/index.js
+    ./packages/domain/dist/index.js
+    ./apps/codecamp-advantage/lib/company-oidc.ts
+    ./apps/codecamp-advantage/proxy.ts
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./packages/codecamp-knowledge/dist/validation.js:1:1
+Error: Module not found: Can't resolve '@reading-advantage/knowledge-space-core'
+[31m[1m>[0m [90m1 |[0m ...[33mHOLDS_DEFAULT[0m, getPrerequisiteCycles, validateKnowledgeSpace, } [36mfrom[0m [32m"@reading-advantage...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m ...[33m_CLUSTERS[0m, [33mCodeKnowledgeGraphSchema[0m, } [36mfrom[0m [32m"./contracts.js"[0m;
+  [90m3 |[0m ...[90mich the imported mastery engine treats a prerequisite as non-compensatory. */[0m
+  [90m4 |[0m ...[33m_THRESHOLD[0m = [33mMASTERY_THRESHOLDS_DEFAULT[0m.hardGateThreshold;
+
+
+
+Import traces:
+  App Route:
+    ./packages/codecamp-knowledge/dist/validation.js
+    ./packages/codecamp-knowledge/dist/index.js
+    ./packages/domain/dist/codecamp/tutor.js
+    ./apps/codecamp-advantage/app/api/tutor/intervention/route.ts
+
+  Middleware:
+    ./packages/codecamp-knowledge/dist/validation.js
+    ./packages/codecamp-knowledge/dist/index.js
+    ./packages/domain/dist/codecamp/pr-review-attempts.js
+    ./packages/domain/dist/codecamp/index.js
+    ./packages/domain/dist/index.js
+    ./apps/codecamp-advantage/lib/company-oidc.ts
+    ./apps/codecamp-advantage/proxy.ts
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./packages/domain/dist/sales-mastery.js:3:1
+Error: Module not found: Can't resolve '@reading-advantage/sales-knowledge'
+  [90m1 |[0m [36mimport[0m { createHash } [36mfrom[0m [32m"node:crypto"[0m;
+  [90m2 |[0m [36mimport[0m { and, eq, salesMasteryProjectionOutbox, salesMasteryProjectionReceipts, salesMaster...
+[31m[1m>[0m [90m3 |[0m [36mimport[0m { salesCurriculumBindings } [36mfrom[0m [32m"@reading-advantage/sales-knowledge"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m { commitMasteryEvidenceResultSchema } [36mfrom[0m [32m"./mastery/persistence-contracts.js"[0m;
+  [90m5 |[0m [36mimport[0m { [33mMasteryPersistenceError[0m, } [36mfrom[0m [32m"./mastery/persistence-ports.js"[0m;
+  [90m6 |[0m [36mimport[0m { salesPrincipalLocalId } [36mfrom[0m [32m"./company-identity-principal.js"[0m;
+
+
+
+Import traces:
+  App Route:
+    ./packages/domain/dist/sales-mastery.js
+    ./packages/domain/dist/index.js
+    ./apps/codecamp-advantage/app/api/chat/route.ts
+
+  Middleware:
+    ./packages/domain/dist/sales-mastery.js
+    ./packages/domain/dist/index.js
+    ./apps/codecamp-advantage/lib/company-oidc.ts
+    ./apps/codecamp-advantage/proxy.ts
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./packages/domain/dist/activity/activity-mastery-projection.js:2:1
+Error: Module not found: Can't resolve '@reading-advantage/srs-engine'
+  [90m1 |[0m [36mimport[0m { createHash } [36mfrom[0m [32m"node:crypto"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { processReview } [36mfrom[0m [32m"@reading-advantage/srs-engine"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { commitMasteryEvidence } [36mfrom[0m [32m"../mastery/commit-evidence.js"[0m;
+  [90m4 |[0m [36mimport[0m { [33mMASTERY_PERSISTENCE_CONTRACT_VERSION[0m, } [36mfrom[0m [32m"../mastery/persistence-contracts.js"[0m;
+  [90m5 |[0m [36mfunction[0m uuidFor(value) {
+
+
+
+Import traces:
+  App Route:
+    ./packages/domain/dist/activity/activity-mastery-projection.js
+    ./packages/domain/dist/codecamp/pr-review-attempts.js
+    ./packages/domain/dist/codecamp/index.js
+    ./apps/codecamp-advantage/app/api/chat/route.ts
+
+  Middleware:
+    ./packages/domain/dist/activity/activity-mastery-projection.js
+    ./packages/domain/dist/codecamp/pr-review-attempts.js
+    ./packages/domain/dist/codecamp/index.js
+    ./packages/domain/dist/index.js
+    ./apps/codecamp-advantage/lib/company-oidc.ts
+    ./apps/codecamp-advantage/proxy.ts
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/apps/codecamp-advantage:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] codecamp-advantage@0.1.0 build: `next build && node scripts/strip-nomodule-polyfill.mjs`
+Exit status 1

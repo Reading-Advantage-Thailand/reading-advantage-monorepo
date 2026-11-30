@@ -1,0 +1,5 @@
+$ tsc --noEmit
+src/lib/apk/content-route.ts(211,13): error TS2322: Type 'unknown' is not assignable to type 'readonly { term: string; translation: string; }[]'.
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/apps/advantage-games:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] vocabulary-games@0.1.0 check-types: `tsc --noEmit`
+Exit status 2

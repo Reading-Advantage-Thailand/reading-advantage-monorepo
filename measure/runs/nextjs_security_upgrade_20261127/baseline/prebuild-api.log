@@ -1,0 +1,8 @@
+$ tsc
+src/routers/activity.ts(10,75): error TS2307: Cannot find module '@reading-advantage/activity-tutorial/reporting' or its corresponding type declarations.
+src/routes/apk-challenges/index.ts(175,67): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+src/routes/apk-challenges/index.ts(176,101): error TS18046: 'parsed.data.content' is of type 'unknown'.
+src/routes/apk-challenges/index.ts(176,161): error TS18046: 'parsed.data.modality' is of type 'unknown'.
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/packages/api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @reading-advantage/api@0.1.0 build: `tsc`
+Exit status 2

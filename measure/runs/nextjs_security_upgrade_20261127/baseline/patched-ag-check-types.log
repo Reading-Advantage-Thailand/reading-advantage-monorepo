@@ -1,0 +1,327 @@
+$ tsc --noEmit
+src/app/[locale]/(student)/student/games/apk/[cartridgeId]/page.tsx(1,42): error TS2307: Cannot find module '@reading-advantage/game-cartridges' or its corresponding type declarations.
+src/app/[locale]/(student)/student/games/page.tsx(6,70): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/react' or its corresponding type declarations.
+src/app/[locale]/(student)/student/games/page.tsx(7,76): error TS2307: Cannot find module '@reading-advantage/game-cartridges' or its corresponding type declarations.
+src/app/[locale]/(student)/student/games/page.tsx(52,61): error TS18046: 'capability' is of type 'unknown'.
+src/app/[locale]/student/arcade/[cartridgeId]/page.tsx(1,42): error TS2307: Cannot find module '@reading-advantage/game-cartridges' or its corresponding type declarations.
+src/app/[locale]/teacher/game-challenges/page.tsx(1,39): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/react' or its corresponding type declarations.
+src/app/[locale]/teacher/game-challenges/page.tsx(4,76): error TS2307: Cannot find module '@reading-advantage/game-cartridges' or its corresponding type declarations.
+src/app/[locale]/teacher/game-challenges/page.tsx(22,57): error TS18046: 'capability' is of type 'unknown'.
+src/app/api/v1/apk/challenges/classes/route.ts(2,10): error TS2305: Module '"@/lib/apk/challenge-route"' has no exported member 'createApkChallengeClassesRoute'.
+src/app/api/v1/apk/challenges/route.ts(2,10): error TS2305: Module '"@/lib/apk/challenge-route"' has no exported member 'createApkChallengeRoute'.
+src/app/api/v1/apk/challenges/runs/route.ts(2,10): error TS2305: Module '"@/lib/apk/challenge-route"' has no exported member 'createApkChallengeRunRoute'.
+src/app/api/v1/apk/challenges/teacher-classes/route.ts(2,10): error TS2305: Module '"@/lib/apk/challenge-route"' has no exported member 'createApkChallengeTeacherClassesRoute'.
+src/app/login/page.tsx(2,42): error TS2307: Cannot find module '@reading-advantage/game-cartridges' or its corresponding type declarations.
+src/components/apk/AdvantageGamesAuthoringQc.tsx(7,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/scaffolding' or its corresponding type declarations.
+src/components/apk/AdvantageGamesAuthoringQc.tsx(10,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/assets' or its corresponding type declarations.
+src/components/apk/AdvantageGamesAuthoringQc.tsx(15,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/responsive' or its corresponding type declarations.
+src/components/apk/AdvantageGamesAuthoringQc.tsx(27,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+src/components/apk/AdvantageGamesAuthoringQc.tsx(28,33): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/qc' or its corresponding type declarations.
+src/components/apk/AdvantageGamesAuthoringQc.tsx(366,47): error TS7006: Parameter 'overlay' implicitly has an 'any' type.
+src/components/apk/AdvantageGamesAuthoringQc.tsx(366,115): error TS7006: Parameter 'overlay' implicitly has an 'any' type.
+src/components/apk/AdvantageGamesAuthoringQc.tsx(488,50): error TS7006: Parameter 'requirement' implicitly has an 'any' type.
+src/components/apk/AdvantageGamesAuthoringQc.tsx(489,80): error TS7006: Parameter 'candidate' implicitly has an 'any' type.
+src/components/apk/AssetContractV2Qc.tsx(6,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/scaffolding' or its corresponding type declarations.
+src/components/apk/AssetContractV2Qc.tsx(7,51): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/qc' or its corresponding type declarations.
+src/components/apk/AssetContractV2Qc.tsx(83,50): error TS7006: Parameter 'clip' implicitly has an 'any' type.
+src/components/apk/AssetContractV2Qc.tsx(98,69): error TS7006: Parameter 'direction' implicitly has an 'any' type.
+src/components/apk/AuthenticatedCartridgeHost.tsx(6,80): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+src/components/apk/AuthenticatedCartridgeHost.tsx(7,55): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/react' or its corresponding type declarations.
+src/components/apk/AuthenticatedCartridgeHost.tsx(22,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+src/components/apk/AuthenticatedCartridgeHost.tsx(26,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/runtime' or its corresponding type declarations.
+src/components/apk/AuthenticatedCartridgeHost.tsx(31,8): error TS2307: Cannot find module '@reading-advantage/game-cartridges' or its corresponding type declarations.
+src/components/apk/AuthenticatedCartridgeHost.tsx(78,16): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/react' or its corresponding type declarations.
+src/components/apk/AuthenticatedCartridgeHost.tsx(527,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(props: {}, context?: any): string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | Promise<...> | Component<...> | null | undefined', gave the following error.
+    Type '{ "aria-label": string; createAnswerAudioSession: (() => any) | undefined; cartridge: any; edition: any; input: any; launchPhase: string; seed: any; responsive: ResponsiveRuntimeOptions; standardExperience: any; className: string; ... 5 more ...; onNavigate: (destination: any) => void; }' is not assignable to type 'IntrinsicAttributes'.
+      Property 'createAnswerAudioSession' does not exist on type 'IntrinsicAttributes'.
+  Overload 2 of 2, '(props: {}): string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | Promise<...> | Component<...> | null | undefined', gave the following error.
+    Type '{ "aria-label": string; createAnswerAudioSession: (() => any) | undefined; cartridge: any; edition: any; input: any; launchPhase: string; seed: any; responsive: ResponsiveRuntimeOptions; standardExperience: any; className: string; ... 5 more ...; onNavigate: (destination: any) => void; }' is not assignable to type 'IntrinsicAttributes'.
+      Property 'createAnswerAudioSession' does not exist on type 'IntrinsicAttributes'.
+src/components/apk/AuthenticatedCartridgeHost.tsx(548,29): error TS7006: Parameter 'cosmeticId' implicitly has an 'any' type.
+src/components/apk/AuthenticatedCartridgeHost.tsx(558,81): error TS7006: Parameter 'unlocked' implicitly has an 'any' type.
+src/components/apk/AuthenticatedCartridgeHost.tsx(559,50): error TS7031: Binding element 'id' implicitly has an 'any' type.
+src/components/apk/AuthenticatedCartridgeHost.tsx(565,29): error TS7006: Parameter 'cosmeticId' implicitly has an 'any' type.
+src/components/apk/AuthenticatedCartridgeHost.tsx(570,39): error TS7006: Parameter 'transition' implicitly has an 'any' type.
+src/components/apk/AuthenticatedCartridgeHost.tsx(590,28): error TS7006: Parameter 'destination' implicitly has an 'any' type.
+src/components/apk/ExistingCoreCartridgeQc.tsx(7,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/assets' or its corresponding type declarations.
+src/components/apk/ExistingCoreCartridgeQc.tsx(11,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/responsive' or its corresponding type declarations.
+src/components/apk/ExistingCoreCartridgeQc.tsx(14,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/qc' or its corresponding type declarations.
+src/components/apk/ExistingCoreCartridgeQc.tsx(17,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/systems' or its corresponding type declarations.
+src/components/apk/ExistingCoreCartridgeQc.tsx(27,8): error TS2307: Cannot find module '@reading-advantage/game-cartridges/qc' or its corresponding type declarations.
+src/components/apk/ExistingCoreCartridgeQc.tsx(117,56): error TS7006: Parameter 'key' implicitly has an 'any' type.
+src/components/apk/ExistingCoreCartridgeQc.tsx(150,14): error TS7006: Parameter 'loaded' implicitly has an 'any' type.
+src/components/apk/ExistingCoreCartridgeQc.tsx(243,49): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/components/apk/PublicCartridgeHost.tsx(6,80): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+src/components/apk/PublicCartridgeHost.tsx(7,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+src/components/apk/PublicCartridgeHost.tsx(8,64): error TS2307: Cannot find module '@reading-advantage/game-cartridges' or its corresponding type declarations.
+src/components/apk/PublicCartridgeHost.tsx(35,12): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/react' or its corresponding type declarations.
+src/components/apk/PublicCartridgeHost.tsx(194,15): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(props: {}, context?: any): string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | Promise<...> | Component<...> | null | undefined', gave the following error.
+    Type '{ key: string; createAnswerAudioSession: (() => any) | undefined; "aria-label": string; cartridge: any; edition: any; input: readonly (Readonly<{ term: "The dragon crosses the bridge"; translation: "มังกรข้ามสะพาน"; }> | Readonly<...>)[] | readonly (Readonly<...> | ... 2 more ... | Readonly<...>)[]; ... 7 more ...; ...' is not assignable to type 'IntrinsicAttributes'.
+      Property 'createAnswerAudioSession' does not exist on type 'IntrinsicAttributes'.
+  Overload 2 of 2, '(props: {}): string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | Promise<...> | Component<...> | null | undefined', gave the following error.
+    Type '{ key: string; createAnswerAudioSession: (() => any) | undefined; "aria-label": string; cartridge: any; edition: any; input: readonly (Readonly<{ term: "The dragon crosses the bridge"; translation: "มังกรข้ามสะพาน"; }> | Readonly<...>)[] | readonly (Readonly<...> | ... 2 more ... | Readonly<...>)[]; ... 7 more ...; ...' is not assignable to type 'IntrinsicAttributes'.
+      Property 'createAnswerAudioSession' does not exist on type 'IntrinsicAttributes'.
+src/components/apk/PublicCartridgeHost.tsx(205,39): error TS7006: Parameter 'transition' implicitly has an 'any' type.
+src/components/apk/PublicCartridgeHost.tsx(211,28): error TS7006: Parameter 'destination' implicitly has an 'any' type.
+src/components/apk/StandardPackSuitabilityQc.tsx(5,52): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/qc' or its corresponding type declarations.
+src/components/apk/StandardPackSuitabilityQc.tsx(38,35): error TS7006: Parameter 'candidate' implicitly has an 'any' type.
+src/components/apk/StandardPackSuitabilityQc.tsx(226,80): error TS7006: Parameter 'candidate' implicitly has an 'any' type.
+src/components/apk/StandardPackSuitabilityQc.tsx(235,113): error TS2322: Type 'unknown' is not assignable to type 'ReactNode'.
+src/components/apk/StandardPackSuitabilityQc.tsx(265,48): error TS7006: Parameter 'limitation' implicitly has an 'any' type.
+src/components/apk/StandardPackSuitabilityQc.tsx(279,80): error TS7006: Parameter 'candidate' implicitly has an 'any' type.
+src/components/apk/apk-host-layout.ts(1,47): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/runtime' or its corresponding type declarations.
+src/components/apk/apk-host-layout.ts(2,80): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/responsive' or its corresponding type declarations.
+src/lib/apk/challenge-dependencies.ts(5,68): error TS2307: Cannot find module '@reading-advantage/game-cartridges' or its corresponding type declarations.
+src/lib/apk/challenge-dependencies.ts(7,15): error TS2305: Module '"./challenge-route"' has no exported member 'ApkChallengeRouteDependencies'.
+src/lib/apk/challenge-dependencies.ts(12,21): error TS7006: Parameter 'token' implicitly has an 'any' type.
+src/lib/apk/challenge-dependencies.ts(13,20): error TS7006: Parameter 'schoolId' implicitly has an 'any' type.
+src/lib/apk/challenge-dependencies.ts(19,33): error TS7006: Parameter 'gameId' implicitly has an 'any' type.
+src/lib/apk/challenge-route.ts(1,15): error TS2307: Cannot find module '@reading-advantage/api/routes/apk-challenges' or its corresponding type declarations.
+src/lib/apk/content-route.ts(211,13): error TS2322: Type 'unknown' is not assignable to type 'readonly { term: string; translation: string; }[]'.
+src/lib/apk/legacy-game-redirect.ts(1,42): error TS2307: Cannot find module '@reading-advantage/game-cartridges' or its corresponding type declarations.
+src/lib/auth/server.ts(5,8): error TS2307: Cannot find module '@reading-advantage/api/routes/auth' or its corresponding type declarations.
+../../packages/game-cartridges/src/abyssal-well.ts(22,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/abyssal-well.ts(23,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/abyssal-well.ts(549,40): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/abyssal-well.ts(550,36): error TS7006: Parameter 'sentence' implicitly has an 'any' type.
+../../packages/game-cartridges/src/abyssal-well.ts(973,58): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/abyssal-well.ts(1117,55): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/abyssal-well.ts(1368,59): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/abyssal-well.ts(1374,42): error TS7006: Parameter 'code' implicitly has an 'any' type.
+../../packages/game-cartridges/src/abyssal-well.ts(1375,16): error TS7006: Parameter 'action' implicitly has an 'any' type.
+../../packages/game-cartridges/src/abyssal-well.ts(1376,40): error TS7006: Parameter 'code' implicitly has an 'any' type.
+../../packages/game-cartridges/src/alchemists-synthesis.ts(22,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/alchemists-synthesis.ts(23,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/alchemists-synthesis.ts(308,40): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/alchemists-synthesis.ts(308,46): error TS7006: Parameter 'roundIndex' implicitly has an 'any' type.
+../../packages/game-cartridges/src/alchemists-synthesis.ts(310,55): error TS7006: Parameter 'candidate' implicitly has an 'any' type.
+../../packages/game-cartridges/src/alchemists-synthesis.ts(738,55): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/alchemists-synthesis.ts(893,59): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/alchemists-synthesis.ts(974,14): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/archers-revenge.ts(23,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/archers-revenge.ts(24,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/archers-revenge.ts(843,58): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/archers-revenge.ts(1380,55): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/archers-revenge.ts(1546,57): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/castle-defense.ts(21,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/castle-defense.ts(24,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/castle-defense.ts(774,40): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/castle-defense.ts(777,41): error TS7006: Parameter 'total' implicitly has an 'any' type.
+../../packages/game-cartridges/src/castle-defense.ts(777,48): error TS7006: Parameter 'sentence' implicitly has an 'any' type.
+../../packages/game-cartridges/src/castle-defense.ts(783,58): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/castle-defense.ts(1477,55): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/castle-defense.ts(1637,57): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/devourer-slime.ts(23,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/devourer-slime.ts(24,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/devourer-slime.ts(425,62): error TS2366: Function lacks ending return statement and return type does not include 'undefined'.
+../../packages/game-cartridges/src/devourer-slime.ts(598,41): error TS7006: Parameter 'count' implicitly has an 'any' type.
+../../packages/game-cartridges/src/devourer-slime.ts(598,48): error TS7006: Parameter 'sentence' implicitly has an 'any' type.
+../../packages/game-cartridges/src/devourer-slime.ts(623,14): error TS7006: Parameter 'count' implicitly has an 'any' type.
+../../packages/game-cartridges/src/devourer-slime.ts(623,21): error TS7006: Parameter 'sentence' implicitly has an 'any' type.
+../../packages/game-cartridges/src/devourer-slime.ts(1368,55): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/devourer-slime.ts(1644,14): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/dungeon-liberator.ts(21,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/dungeon-liberator.ts(22,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/dungeon-liberator.ts(635,58): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/dungeon-liberator.ts(1352,55): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/dungeon-liberator.ts(1564,59): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/enchanted-library.ts(23,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/enchanted-library.ts(24,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/enchanted-library.ts(578,50): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/enchanted-library.ts(579,26): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/enchanted-library.ts(586,65): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/enchanted-library.ts(863,25): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/enchanted-library.ts(1422,59): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/enchanted-library.ts(1439,32): error TS7006: Parameter 'code' implicitly has an 'any' type.
+../../packages/game-cartridges/src/enchanted-library.ts(1579,14): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/flight-parallax.ts(1,80): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/griffin-sky-joust.ts(24,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/griffin-sky-joust.ts(25,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/griffin-sky-joust.ts(396,26): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/griffin-sky-joust.ts(396,32): error TS7006: Parameter 'sentenceIndex' implicitly has an 'any' type.
+../../packages/game-cartridges/src/griffin-sky-joust.ts(397,45): error TS7006: Parameter 'word' implicitly has an 'any' type.
+../../packages/game-cartridges/src/griffin-sky-joust.ts(397,51): error TS7006: Parameter 'wordIndex' implicitly has an 'any' type.
+../../packages/game-cartridges/src/griffin-sky-joust.ts(494,58): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/griffin-sky-joust.ts(1022,55): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/griffin-sky-joust.ts(1291,59): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/griffin-sky-joust.ts(1293,24): error TS7006: Parameter 'code' implicitly has an 'any' type.
+../../packages/game-cartridges/src/gryphon-patrol.ts(24,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/gryphon-patrol.ts(25,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/gryphon-patrol.ts(524,42): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/gryphon-patrol.ts(524,48): error TS7006: Parameter 'sentenceIndex' implicitly has an 'any' type.
+../../packages/game-cartridges/src/gryphon-patrol.ts(525,57): error TS7006: Parameter 'word' implicitly has an 'any' type.
+../../packages/game-cartridges/src/gryphon-patrol.ts(525,63): error TS7006: Parameter 'wordIndex' implicitly has an 'any' type.
+../../packages/game-cartridges/src/gryphon-patrol.ts(534,37): error TS7006: Parameter 'target' implicitly has an 'any' type.
+../../packages/game-cartridges/src/gryphon-patrol.ts(661,58): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/gryphon-patrol.ts(1233,55): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/gryphon-patrol.ts(1336,57): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/haunted-library.ts(23,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/haunted-library.ts(24,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/haunted-library.ts(715,57): error TS7031: Binding element 'term' implicitly has an 'any' type.
+../../packages/game-cartridges/src/haunted-library.ts(715,63): error TS7031: Binding element 'translation' implicitly has an 'any' type.
+../../packages/game-cartridges/src/haunted-library.ts(742,58): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/haunted-library.ts(1277,50): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/haunted-library.ts(1464,59): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/magic-defense.ts(21,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/magic-defense.ts(22,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/magic-defense.ts(763,30): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/magic-defense.ts(768,58): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/magic-defense.ts(1225,50): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/magic-defense.ts(1383,57): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/paladins-twin-soul.ts(24,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/paladins-twin-soul.ts(25,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/paladins-twin-soul.ts(547,55): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/paladins-twin-soul.ts(550,57): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/paladins-twin-soul.ts(856,32): error TS7006: Parameter '_item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/paladins-twin-soul.ts(856,39): error TS7006: Parameter 'index' implicitly has an 'any' type.
+../../packages/game-cartridges/src/paladins-twin-soul.ts(860,58): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/potion-rush.ts(22,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/potion-rush.ts(23,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/potion-rush.ts(427,39): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/potion-rush.ts(428,41): error TS7006: Parameter 'request' implicitly has an 'any' type.
+../../packages/game-cartridges/src/potion-rush.ts(429,47): error TS7006: Parameter 'count' implicitly has an 'any' type.
+../../packages/game-cartridges/src/potion-rush.ts(429,54): error TS7006: Parameter 'words' implicitly has an 'any' type.
+../../packages/game-cartridges/src/potion-rush.ts(431,42): error TS7006: Parameter 'request' implicitly has an 'any' type.
+../../packages/game-cartridges/src/potion-rush.ts(431,51): error TS7006: Parameter 'sentenceIndex' implicitly has an 'any' type.
+../../packages/game-cartridges/src/potion-rush.ts(440,49): error TS7006: Parameter 'words' implicitly has an 'any' type.
+../../packages/game-cartridges/src/potion-rush.ts(440,56): error TS7006: Parameter 'sentenceIndex' implicitly has an 'any' type.
+../../packages/game-cartridges/src/potion-rush.ts(440,85): error TS7006: Parameter 'word' implicitly has an 'any' type.
+../../packages/game-cartridges/src/potion-rush.ts(446,66): error TS2345: Argument of type '({ word, sentenceIndex }: { word: any; sentenceIndex: any; }, index: number) => PotionRushIngredient' is not assignable to parameter of type '(value: unknown, index: number, array: unknown[]) => PotionRushIngredient'.
+  Types of parameters '__0' and 'value' are incompatible.
+    Type 'unknown' is not assignable to type '{ word: any; sentenceIndex: any; }'.
+../../packages/game-cartridges/src/potion-rush.ts(464,58): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/potion-rush.ts(743,24): error TS7006: Parameter 'word' implicitly has an 'any' type.
+../../packages/game-cartridges/src/potion-rush.ts(743,30): error TS7006: Parameter 'index' implicitly has an 'any' type.
+../../packages/game-cartridges/src/potion-rush.ts(1154,55): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/potion-rush.ts(1398,59): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/realm-carver.ts(21,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/realm-carver.ts(22,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/realm-carver.ts(550,26): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/realm-carver.ts(550,32): error TS7006: Parameter 'sentenceIndex' implicitly has an 'any' type.
+../../packages/game-cartridges/src/realm-carver.ts(552,28): error TS7006: Parameter 'term' implicitly has an 'any' type.
+../../packages/game-cartridges/src/realm-carver.ts(552,34): error TS7006: Parameter 'wordIndex' implicitly has an 'any' type.
+../../packages/game-cartridges/src/realm-carver.ts(1219,55): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/realm-carver.ts(1419,59): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/realm-carver.ts(1428,42): error TS7006: Parameter 'code' implicitly has an 'any' type.
+../../packages/game-cartridges/src/realm-carver.ts(1429,16): error TS7006: Parameter 'action' implicitly has an 'any' type.
+../../packages/game-cartridges/src/realm-carver.ts(1430,40): error TS7006: Parameter 'code' implicitly has an 'any' type.
+../../packages/game-cartridges/src/realm-carver.ts(1653,14): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rpg-battle.ts(21,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/rpg-battle.ts(22,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/rpg-battle.ts(549,49): error TS7006: Parameter '_item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rpg-battle.ts(549,56): error TS7006: Parameter 'index' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rpg-battle.ts(550,32): error TS7006: Parameter '_item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rpg-battle.ts(550,39): error TS7006: Parameter 'index' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rpg-battle.ts(553,6): error TS7006: Parameter 'total' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rpg-battle.ts(553,13): error TS7006: Parameter 'power' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rpg-battle.ts(553,20): error TS7006: Parameter 'index' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rpg-battle.ts(576,58): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rpg-battle.ts(1178,55): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rpg-battle.ts(1383,59): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rune-forge-chamber.ts(21,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/rune-forge-chamber.ts(22,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/rune-forge-chamber.ts(393,77): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rune-forge-chamber.ts(915,55): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rune-forge-chamber.ts(1081,59): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rune-forge-chamber.ts(1178,14): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rune-match.ts(24,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/rune-match.ts(25,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/rune-match.ts(978,54): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rune-match.ts(979,32): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rune-match.ts(1000,21): error TS7006: Parameter '_item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rune-match.ts(1000,28): error TS7006: Parameter 'index' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rune-match.ts(1548,55): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rune-match.ts(1708,59): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/rune-match.ts(1809,14): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/standard-experience.ts(8,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/storm-castle-tower.ts(17,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/storm-castle-tower.ts(23,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/storm-castle-tower.ts(441,42): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../../packages/game-cartridges/src/storm-castle-tower.ts(441,48): error TS7006: Parameter 'sentenceIndex' implicitly has an 'any' type.
+../../packages/game-cartridges/src/storm-castle-tower.ts(462,41): error TS7006: Parameter '_' implicitly has an 'any' type.
+../../packages/game-cartridges/src/storm-castle-tower.ts(462,44): error TS7006: Parameter 'index' implicitly has an 'any' type.
+../../packages/game-cartridges/src/storm-castle-tower.ts(468,56): error TS7006: Parameter 'target' implicitly has an 'any' type.
+../../packages/game-cartridges/src/storm-castle-tower.ts(468,64): error TS7006: Parameter 'index' implicitly has an 'any' type.
+../../packages/game-cartridges/src/storm-castle-tower.ts(945,55): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/storm-castle-tower.ts(987,18): error TS2339: Property 'destroy' does not exist on type 'PhaserTileSpriteLike'.
+../../packages/game-cartridges/src/storm-castle-tower.ts(993,19): error TS2339: Property 'setOrigin' does not exist on type 'PhaserTileSpriteLike'.
+../../packages/game-cartridges/src/storm-castle-tower.ts(994,19): error TS2339: Property 'setDepth' does not exist on type 'PhaserTileSpriteLike'.
+../../packages/game-cartridges/src/storm-castle-tower.ts(1094,16): error TS2339: Property 'destroy' does not exist on type 'PhaserTileSpriteLike'.
+../../packages/game-cartridges/src/storm-castle-tower.ts(1145,59): error TS7006: Parameter 'key' implicitly has an 'any' type.
+../../packages/game-cartridges/src/storm-castle-tower.ts(1147,42): error TS7006: Parameter 'code' implicitly has an 'any' type.
+../../packages/game-cartridges/src/storm-castle-tower.ts(1149,42): error TS7006: Parameter 'code' implicitly has an 'any' type.
+../../packages/game-cartridges/src/storm-castle-tower.ts(1150,16): error TS7006: Parameter 'action' implicitly has an 'any' type.
+../../packages/game-cartridges/src/storm-castle-tower.ts(1261,14): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/village-guardian.ts(22,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/village-guardian.ts(23,50): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/village-guardian.ts(629,58): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/village-guardian.ts(1295,50): error TS7006: Parameter 'deltaMs' implicitly has an 'any' type.
+../../packages/game-cartridges/src/village-guardian.ts(1525,23): error TS7031: Binding element 'action' implicitly has an 'any' type.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(29,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit' or its corresponding type declarations.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(34,8): error TS2307: Cannot find module '@reading-advantage/advantage-play-kit/presentation' or its corresponding type declarations.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(716,58): error TS7006: Parameter 'result' implicitly has an 'any' type.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1462,39): error TS2339: Property 'x' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1463,40): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1464,44): error TS2339: Property 'width' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1465,45): error TS2339: Property 'height' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1468,33): error TS2339: Property 'x' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1469,33): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1470,37): error TS2339: Property 'width' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1471,38): error TS2339: Property 'height' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1477,20): error TS2339: Property 'x' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1478,20): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1479,20): error TS2339: Property 'width' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1480,20): error TS2339: Property 'height' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1489,20): error TS2339: Property 'x' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1489,35): error TS2339: Property 'width' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1490,20): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1490,35): error TS2339: Property 'height' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1492,20): error TS2339: Property 'width' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1493,20): error TS2339: Property 'height' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1509,30): error TS2339: Property 'x' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1510,30): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1537,22): error TS2339: Property 'x' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1538,22): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1553,18): error TS2339: Property 'x' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1554,18): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1666,19): error TS2339: Property 'x' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1667,19): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1671,30): error TS2339: Property 'x' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1672,30): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1723,26): error TS7006: Parameter 'next' implicitly has an 'any' type.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1772,69): error TS2339: Property 'x' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1772,83): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1772,97): error TS2339: Property 'width' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1772,115): error TS2339: Property 'height' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1773,69): error TS2339: Property 'x' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1773,83): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1773,97): error TS2339: Property 'width' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1773,115): error TS2339: Property 'height' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1774,69): error TS2339: Property 'x' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1774,83): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1774,98): error TS2339: Property 'height' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1774,124): error TS2339: Property 'width' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1774,142): error TS2339: Property 'height' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1825,69): error TS2339: Property 'x' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1825,83): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1825,97): error TS2339: Property 'width' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1825,115): error TS2339: Property 'height' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1827,20): error TS2339: Property 'x' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1827,35): error TS2339: Property 'width' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1828,20): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1828,35): error TS2339: Property 'height' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1829,20): error TS2339: Property 'width' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1830,20): error TS2339: Property 'height' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1851,75): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1940,20): error TS2339: Property 'width' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1955,20): error TS2339: Property 'x' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1955,35): error TS2339: Property 'width' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1956,29): error TS2339: Property 'x' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1960,78): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1960,93): error TS2339: Property 'height' does not exist on type 'WizardArenaProjection'.
+../../packages/game-cartridges/src/wizard-vs-zombie.ts(1962,31): error TS2339: Property 'y' does not exist on type 'WizardArenaProjection'.
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/apps/advantage-games:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] vocabulary-games@0.1.0 check-types: `tsc --noEmit`
+Exit status 2
