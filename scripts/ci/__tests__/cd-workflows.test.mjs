@@ -386,6 +386,20 @@ describe("W: per-app CD workflows", () => {
     execFileSync("bash", ["scripts/ci/__tests__/ensure-traffic.test.sh"], { stdio: "pipe" });
   });
 
+  it("W-13b the www deploy job serializes on one concurrency group", () => {
+    const deploy = workflow(WWW).jobs.deploy;
+    must(deploy, `missing deploy job in .github/workflows/${WWW}`);
+    must(deploy.concurrency, `missing concurrency on the www deploy job`);
+    must(
+      deploy.concurrency.group === "deploy-www-reading-advantage",
+      `www concurrency group=${deploy.concurrency.group}`,
+    );
+    must(
+      deploy.concurrency["cancel-in-progress"] === false,
+      "the www deploy must not cancel in progress",
+    );
+  });
+
   it("W-14 the workflows use exactly the two measured secrets", () => {
     const names = new Set();
     for (const { text } of workflowTexts()) {

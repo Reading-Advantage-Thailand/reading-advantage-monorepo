@@ -28,14 +28,40 @@ case "$1 $2 $3" in
       echo '{"status":{}}'
     elif [[ "$FIXTURE" == missing-created ]]; then
       printf '{"status":{"latestReadyRevisionName":"%s","traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$new" "$old" "$new"
+    elif [[ "$FIXTURE" == empty-created ]]; then
+      printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"","traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$new" "$old" "$new"
+    elif [[ "$FIXTURE" == numeric-created ]]; then
+      printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":123,"traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$new" "$old" "$new"
     elif [[ "$FIXTURE" == created-changes && "$svccount" -ge 1 ]]; then
       printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$old" "$newer" "$old" "$newer"
+    elif [[ "$FIXTURE" == created-changes-midwait && "$svccount" -ge 2 ]]; then
+      printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$old" "$newer" "$old" "$newer"
+    elif [[ "$FIXTURE" == created-changes-midwait ]]; then
+      printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$old" "$new" "$old" "$new"
+    elif [[ "$FIXTURE" == created-changes-final && "$svccount" -ge 3 ]]; then
+      printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$new" "$newer" "$old" "$newer"
+    elif [[ "$FIXTURE" == created-changes-final ]]; then
+      printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$old" "$new" "$old" "$new"
+    elif [[ "$FIXTURE" == late-split && "$svccount" -ge 2 ]]; then
+      printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","percent":50},{"revisionName":"%s","percent":50}]}}\n' "$new" "$new" "$old" "$new"
+    elif [[ "$FIXTURE" == late-split ]]; then
+      printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$new" "$new" "$old" "$new"
+    elif [[ "$FIXTURE" == late-ready-regression && "$svccount" -ge 2 ]]; then
+      printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$old" "$new" "$old" "$new"
+    elif [[ "$FIXTURE" == late-ready-regression ]]; then
+      printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$new" "$new" "$old" "$new"
     elif [[ "$FIXTURE" == ready-transitions && -f "$CALLS.updated" ]]; then
       printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","latestRevision":true,"percent":100}]}}\n' "$new" "$new" "$new"
-    elif [[ "$FIXTURE" == ready-transitions && "$svccount" -ge 2 ]]; then
-      printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$new" "$new" "$old" "$new"
-    elif [[ "$FIXTURE" == not-ready || "$FIXTURE" == retired-pinned || "$FIXTURE" == retired-held || "$FIXTURE" == old-latest-named || "$FIXTURE" == created-changes ]]; then
+    elif [[ "$FIXTURE" == ready-transitions ]]; then
+      if [[ "$svccount" -ge 2 ]]; then
+        printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$new" "$new" "$old" "$new"
+      else
+        printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$old" "$new" "$old" "$new"
+      fi
+    elif [[ "$FIXTURE" == not-ready || "$FIXTURE" == retired-pinned || "$FIXTURE" == retired-held || "$FIXTURE" == created-changes ]]; then
       printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$old" "$new" "$old" "$new"
+    elif [[ "$FIXTURE" == old-latest-named ]]; then
+      printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"revisionName":"%s","latestRevision":true,"percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$old" "$new" "$old" "$new"
     elif [[ "$FIXTURE" == old-latest-alias ]]; then
       printf '{"status":{"latestReadyRevisionName":"%s","latestCreatedRevisionName":"%s","traffic":[{"latestRevision":true,"percent":100},{"revisionName":"%s","tag":"candidate"}]}}\n' "$old" "$new" "$new"
     elif [[ "$FIXTURE" == latest-alias ]]; then
@@ -75,7 +101,7 @@ case "$1 $2 $3" in
       echo '{"status":{"conditions":[{"type":"Ready","status":"Unknown","reason":"Progressing"}]}}'
     elif [[ "$FIXTURE" == becomes-ready && "$count" -lt 1 ]]; then
       echo '{"status":{"conditions":[{"type":"Ready","status":"Unknown","reason":"Progressing"}]}}'
-    elif [[ "$FIXTURE" == not-ready || "$FIXTURE" == retired-pinned || "$FIXTURE" == retired-held || "$FIXTURE" == old-latest-named || "$FIXTURE" == created-changes ]]; then
+    elif [[ "$FIXTURE" == not-ready || "$FIXTURE" == retired-pinned || "$FIXTURE" == retired-held || "$FIXTURE" == old-latest-named || "$FIXTURE" == created-changes || "$FIXTURE" == created-changes-midwait || "$FIXTURE" == created-changes-final ]]; then
       echo '{"status":{"conditions":[{"type":"Ready","status":"True","reason":"Retired"}]}}'
     else
       echo '{"status":{"conditions":[{"type":"Ready","status":"True","reason":"ServiceReady"}]}}'
@@ -163,6 +189,27 @@ run_case created-changes "$www" direct 1 0 "latest created revision changed" 5 0
 [[ "$(sort -u "$CALLS.revnames")" == "$www-00003-abc" ]]
 run_case ready-transitions "$www" direct 0 1 "traffic: ok" 10 0.2
 [[ "$(sort -u "$CALLS.revnames")" == "$www-00003-abc" ]]
+[[ "$(grep -c 'run services describe' "$CALLS")" == 5 ]]
+run_case created-changes-midwait "$www" direct 1 0 "latest created revision changed" 5 0.5
+run_case created-changes-final "$www" direct 1 0 "latest created revision changed" 10 0.2
+run_case late-split "$www" direct 1 0 "unexpected traffic split"
+run_case late-ready-regression "$www" direct 1 0 "refusing --to-latest"
+run_case empty-created "$www" direct 1 0 "no latest created revision"
+run_case numeric-created "$www" direct 1 0 "no latest created revision"
+for envcase in "ENSURE_TRAFFIC_WAIT_SECONDS=nan" "ENSURE_TRAFFIC_WAIT_SECONDS=abc" "ENSURE_TRAFFIC_WAIT_SECONDS=-1" "ENSURE_TRAFFIC_POLL_SECONDS=inf" "ENSURE_TRAFFIC_POLL_SECONDS=0"; do
+  export FIXTURE=pinned SERVICE="$www"
+  rm -f "$CALLS.updated" "$CALLS.revcount" "$CALLS.svccount" "$CALLS.revnames"
+  : > "$CALLS"
+  : > "$GITHUB_STEP_SUMMARY"
+  status=0
+  output="$(env "$envcase" bash "$root/scripts/ci/ensure-traffic.sh" "$SERVICE" test-region test-project direct 2>&1)" || status=$?
+  if [[ "$status" != 1 || "$output" != *"invalid traffic wait configuration"* ]]; then
+    printf 'FAIL env %s: exit %s, output: %s\n' "$envcase" "$status" "$output" >&2
+    exit 1
+  fi
+  [[ "$(grep -c 'run services' "$CALLS" || true)" == 0 ]]
+  printf 'PASS env %s\n' "$envcase"
+done
 run_case malformed-revision "$www" direct 1 0 "invalid revision data"
 run_case missing-condition "$www" direct 1 0 "timed out waiting for revision" 2 0.5
 [[ "$(grep -c 'run revisions describe' "$CALLS")" -ge 2 ]]

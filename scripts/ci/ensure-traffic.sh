@@ -143,7 +143,7 @@ def describe():
         fail(f"{service}: invalid service traffic data: {error}")
 
 
-def evaluate(ready, created, serving, follows_latest):
+def evaluate(created, serving):
     if serving == {created: 100}:
         return "ok"
     if hold and created not in serving:
@@ -204,7 +204,7 @@ ready, created_now, serving, follows_latest = describe()
 if created_now != created:
     fail(f"{service}: latest created revision changed from {created} to {created_now} "
          f"during the readiness wait; refusing --to-latest")
-action = evaluate(ready, created, serving, follows_latest)
+action = evaluate(created, serving)
 if action == "ok":
     report_ok(created)
 elif action == "held":
@@ -229,7 +229,7 @@ else:
     if ready != created:
         fail(f"{service}: latestReady {ready} differs from created {created}; "
              f"refusing --to-latest")
-    action = evaluate(ready, created, serving, follows_latest)
+    action = evaluate(created, serving)
     if action == "restore":
         gcloud(
             ["run", "services", "update-traffic", service, *scope, "--to-latest", "--quiet"],
