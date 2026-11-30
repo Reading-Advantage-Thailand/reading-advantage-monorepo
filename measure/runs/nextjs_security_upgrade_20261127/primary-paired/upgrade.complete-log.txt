@@ -1,0 +1,732 @@
+----------------------------- REMOTE BUILD OUTPUT ------------------------------
+starting build "3a11c49b-8419-4b95-bebb-21845a4add82" using release legacy
+FETCHSOURCE
+Fetching storage object: gs://primary-advantage_cloudbuild/source/1796026244.893922-7bec30cbef7f46b0b7a4dfce1e263079.gz#1796026703563088
+BUILD
+Already have image (with digest): gcr.io/cloud-builders/docker
+Sending build context to Docker daemon  138.2MB
+Step 1/30 : FROM node:22-alpine AS base
+22-alpine: Pulling from library/node
+881fc932939e: Already exists
+87aaee1f6667: Pulling fs layer
+e868d1035e50: Pulling fs layer
+177fffbd7f51: Pulling fs layer
+177fffbd7f51: Download complete
+e868d1035e50: Verifying Checksum
+e868d1035e50: Download complete
+87aaee1f6667: Verifying Checksum
+87aaee1f6667: Download complete
+87aaee1f6667: Pull complete
+e868d1035e50: Pull complete
+177fffbd7f51: Pull complete
+Digest: sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+Status: Downloaded newer image for node:22-alpine
+ ---> 8049382e2048
+Step 2/30 : ENV NEXT_TELEMETRY_DISABLED=1
+ ---> Running in eb49f9bdb872
+Removing intermediate container eb49f9bdb872
+ ---> cc1a23022dbb
+Step 3/30 : ENV PNPM_HOME="/pnpm"
+ ---> Running in ab22fdbf5430
+Removing intermediate container ab22fdbf5430
+ ---> 64d2b120dd80
+Step 4/30 : ENV PATH="$PNPM_HOME:$PATH"
+ ---> Running in 3147f0c2ee4c
+Removing intermediate container 3147f0c2ee4c
+ ---> e1f299946b07
+Step 5/30 : RUN corepack enable && corepack prepare pnpm@11.8.0 --activate
+ ---> Running in d7b87dc9c09f
+Preparing pnpm@11.8.0 for immediate activation...
+Removing intermediate container d7b87dc9c09f
+ ---> d061fc3e5c99
+Step 6/30 : WORKDIR /app
+ ---> Running in 370d36442003
+Removing intermediate container 370d36442003
+ ---> 9583229c7123
+Step 7/30 : FROM base AS deps
+ ---> 9583229c7123
+Step 8/30 : COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs ./
+ ---> 28ed7c63a6ef
+Step 9/30 : COPY apps ./apps
+ ---> 511c02bb33a7
+Step 10/30 : COPY packages ./packages
+ ---> ecb55db0b74f
+Step 11/30 : RUN pnpm install --frozen-lockfile
+ ---> Running in 614915cef59b
+Scope: all 47 workspace projects
+? Verifying lockfile against supply-chain policies (2318 entries)...
+Lockfile is up to date, resolution step is skipped
+Packages: +2112
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+   ╭───────────────────────────────────────────────╮
+   │                                               │
+   │      Update available! 11.8.0 → 12.23.0.      │
+   │     Changelog: https://pnpm.io/v/12.23.0      │
+   │   To update, run: corepack use pnpm@12.23.0   │
+   │                                               │
+   ╰───────────────────────────────────────────────╯
+Progress: resolved 0, reused 0, downloaded 1, added 0
+Progress: resolved 0, reused 0, downloaded 82, added 4
+Progress: resolved 0, reused 0, downloaded 178, added 12
+Progress: resolved 0, reused 0, downloaded 252, added 20
+Progress: resolved 0, reused 0, downloaded 362, added 28
+Progress: resolved 0, reused 0, downloaded 468, added 36
+Progress: resolved 0, reused 0, downloaded 588, added 45
+Progress: resolved 0, reused 0, downloaded 735, added 57
+Progress: resolved 0, reused 0, downloaded 898, added 71
+Progress: resolved 0, reused 0, downloaded 1054, added 83
+[WARN] Request took 11319ms: https://registry.npmjs.org/@firebase%2Fdatabase
+Progress: resolved 0, reused 0, downloaded 1323, added 106
+Progress: resolved 0, reused 0, downloaded 1505, added 121
+Progress: resolved 0, reused 0, downloaded 1789, added 153
+Progress: resolved 0, reused 0, downloaded 2006, added 186
+[WARN] Request took 10035ms: https://registry.npmjs.org/@typescript-eslint%2Ftypes
+[WARN] Request took 10367ms: https://registry.npmjs.org/@typescript-eslint%2Fvisitor-keys
+[WARN] Request took 10704ms: https://registry.npmjs.org/@typescript-eslint%2Fscope-manager
+Progress: resolved 0, reused 0, downloaded 2007, added 469
+[WARN] Request took 11191ms: https://registry.npmjs.org/@typescript-eslint%2Fparser
+[WARN] Request took 11224ms: https://registry.npmjs.org/@typescript-eslint%2Ftypescript-estree
+[WARN] Request took 11429ms: https://registry.npmjs.org/@typescript-eslint%2Feslint-plugin
+Progress: resolved 0, reused 0, downloaded 2007, added 816
+✓ Lockfile passes supply-chain policies (2318 entries in 20.1s)
+Progress: resolved 0, reused 0, downloaded 2007, added 1340
+Progress: resolved 0, reused 0, downloaded 2007, added 2112
+Progress: resolved 0, reused 0, downloaded 2007, added 2112, done
+node_modules/@swc/core postinstall$ node postinstall.js
+node_modules/protobufjs postinstall$ node scripts/postinstall
+node_modules/@parcel/watcher install$ node scripts/build-from-source.js
+node_modules/unrs-resolver postinstall$ node postinstall.js
+node_modules/esbuild postinstall$ node install.js
+node_modules/protobufjs postinstall: Done
+node_modules/@parcel/watcher install: Done
+node_modules/@swc/core postinstall: Done
+node_modules/@ffmpeg-installer/linux-x64 postinstall$ chmod u+x ffmpeg
+.../@ffprobe-installer/linux-x64 postinstall$ chmod u+x ffprobe
+node_modules/@ffmpeg-installer/linux-x64 postinstall: Done
+.../@ffprobe-installer/linux-x64 postinstall: Done
+node_modules/unrs-resolver postinstall: Done
+node_modules/@sentry/cli postinstall$ node ./scripts/install.js
+node_modules/esbuild postinstall: Done
+node_modules/@revideo/telemetry postinstall$ node src/postinstall.js
+node_modules/puppeteer postinstall$ node install.mjs
+node_modules/@revideo/telemetry postinstall: Done
+node_modules/@firebase/util postinstall$ node ./postinstall.js
+node_modules/@sentry/cli postinstall: Done
+.../core-utils/node_modules/esbuild postinstall$ node install.js
+node_modules/@firebase/util postinstall: Done
+node_modules/tsup/node_modules/esbuild postinstall$ node install.js
+.../core-utils/node_modules/esbuild postinstall: Done
+.../drizzle-kit/node_modules/esbuild postinstall$ node install.js
+node_modules/tsup/node_modules/esbuild postinstall: Done
+.../drizzle-kit/node_modules/esbuild postinstall: Done
+node_modules/puppeteer postinstall: **INFO** Skipping Firefox download as instructed.
+node_modules/puppeteer postinstall: chrome-headless-shell (131.0.6778.204) downloaded to /root/.cache/puppeteer/chrome-headless-shell/linux-131.0.6778.204
+node_modules/puppeteer postinstall: chrome (131.0.6778.204) downloaded to /root/.cache/puppeteer/chrome/linux-131.0.6778.204
+node_modules/puppeteer postinstall: Done
+[WARN] Failed to create bin at /app/packages/api/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/app/packages/api/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+[WARN] Failed to create bin at /app/packages/domain/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/app/packages/domain/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+[WARN] Failed to create bin at /app/packages/codecamp-knowledge/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/app/packages/codecamp-knowledge/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+. prepare$ husky
+. prepare: .git can't be found
+. prepare: Done
+Done in 41.5s using pnpm v11.8.0
+Removing intermediate container 614915cef59b
+ ---> 30086a339c0d
+Step 12/30 : FROM deps AS builder
+ ---> 30086a339c0d
+Step 13/30 : ENV NODE_ENV=production
+ ---> Running in ab419da237f3
+Removing intermediate container ab419da237f3
+ ---> 0c312b61e1d5
+Step 14/30 : ARG NEXT_PUBLIC_STORAGE_BUCKET_NAME
+ ---> Running in ff683473ec71
+Removing intermediate container ff683473ec71
+ ---> c6a2c984f4fa
+Step 15/30 : ENV NEXT_PUBLIC_STORAGE_BUCKET_NAME=${NEXT_PUBLIC_STORAGE_BUCKET_NAME}
+ ---> Running in 613e3744600c
+Removing intermediate container 613e3744600c
+ ---> f258e3f8e1af
+Step 16/30 : RUN pnpm turbo run build --filter=primary-advantage
+ ---> Running in 509f86ea043a
+[91m
+Attention:
+Turborepo now collects completely anonymous telemetry regarding usage.
+This information is used to shape the Turborepo roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://turborepo.dev/docs/telemetry
+[0m[91m• turbo 2.9.18
+[0m
+   • Packages in scope: primary-advantage
+   • Running build in 1 packages
+   • Remote caching disabled
+@reading-advantage/storage:build: cache miss, executing 010703665b0a5d8f
+@reading-advantage/knowledge-space-core:build: cache miss, executing 344665acbb22fad4
+@reading-advantage/db:build: cache miss, executing 5776222734d32d61
+@reading-advantage/integrations-github:build: cache miss, executing b1f4fa994da05706
+@reading-advantage/types:build: cache miss, executing acde13dd939c0483
+@reading-advantage/game-contracts:build: cache miss, executing b923e9491de78dc8
+@reading-advantage/activity-tutorial:build: cache miss, executing e07be67aed07678f
+@reading-advantage/practice-core:build: cache miss, executing 27e660398ff85b50
+@reading-advantage/utils:build: cache miss, executing ba37afa3f1d0cc16
+@reading-advantage/avatar-kit:build: cache miss, executing c0dc3267cba7622f
+@reading-advantage/types:build: $ tsc
+@reading-advantage/avatar-kit:build: $ tsup src/index.ts --format esm --dts
+@reading-advantage/activity-tutorial:build: $ tsc
+@reading-advantage/storage:build: $ tsc
+@reading-advantage/game-contracts:build: $ tsup src/index.ts --format esm --dts
+@reading-advantage/integrations-github:build: $ tsc
+@reading-advantage/practice-core:build: $ tsc
+@reading-advantage/utils:build: $ tsup src/index.ts src/cn.ts src/ffmpeg-process.ts src/hooks/index.ts src/structured-error.ts --format esm --dts
+@reading-advantage/db:build: $ tsc --project tsconfig.build.json
+@reading-advantage/knowledge-space-core:build: $ tsc
+@reading-advantage/avatar-kit:build: CLI Building entry: src/index.ts
+@reading-advantage/avatar-kit:build: CLI Using tsconfig: tsconfig.json
+@reading-advantage/avatar-kit:build: CLI tsup v8.5.1
+@reading-advantage/avatar-kit:build: CLI Target: es2022
+@reading-advantage/avatar-kit:build: ESM Build start
+@reading-advantage/game-contracts:build: CLI Building entry: src/index.ts
+@reading-advantage/game-contracts:build: CLI Using tsconfig: tsconfig.json
+@reading-advantage/game-contracts:build: CLI tsup v8.5.1
+@reading-advantage/game-contracts:build: CLI Target: es2022
+@reading-advantage/game-contracts:build: ESM Build start
+@reading-advantage/avatar-kit:build: ESM dist/index.js 84.91 KB
+@reading-advantage/avatar-kit:build: ESM ⚡️ Build success in 160ms
+@reading-advantage/game-contracts:build: ESM dist/index.js 59.97 KB
+@reading-advantage/game-contracts:build: ESM ⚡️ Build success in 163ms
+@reading-advantage/utils:build: CLI Building entry: src/cn.ts, src/ffmpeg-process.ts, src/index.ts, src/structured-error.ts, src/hooks/index.ts
+@reading-advantage/utils:build: CLI Using tsconfig: tsconfig.json
+@reading-advantage/utils:build: CLI tsup v8.5.1
+@reading-advantage/utils:build: CLI Target: es2022
+@reading-advantage/utils:build: ESM Build start
+@reading-advantage/utils:build: ESM dist/cn.js               61.00 B
+@reading-advantage/utils:build: ESM dist/hooks/index.js      2.75 KB
+@reading-advantage/utils:build: ESM dist/ffmpeg-process.js   1.92 KB
+@reading-advantage/utils:build: ESM dist/index.js            143.00 B
+@reading-advantage/utils:build: ESM dist/chunk-XLMR5Y6E.js   161.00 B
+@reading-advantage/utils:build: ESM dist/structured-error.js 93.00 B
+@reading-advantage/utils:build: ESM dist/chunk-EXLYIKGK.js   433.00 B
+@reading-advantage/utils:build: ESM ⚡️ Build success in 138ms
+@reading-advantage/game-contracts:build: DTS Build start
+@reading-advantage/avatar-kit:build: DTS Build start
+@reading-advantage/utils:build: DTS Build start
+@reading-advantage/ai:build: cache miss, executing 3fa375f6dea89117
+@reading-advantage/ai:build: $ tsc
+@reading-advantage/activity-runtime:build: cache miss, executing e4d65eeccefe27b9
+@reading-advantage/activity-runtime:build: $ node scripts/clean-dist.mjs && tsc
+@reading-advantage/sales-knowledge:build: cache miss, executing 22ce69a1646e8de7
+@reading-advantage/srs-engine:build: cache miss, executing b58eeccc93c3f19a
+@reading-advantage/avatar-kit:build: DTS ⚡️ Build success in 11066ms
+@reading-advantage/avatar-kit:build: DTS dist/index.d.ts 13.26 KB
+@reading-advantage/sales-knowledge:build: $ tsc && node scripts/copy-data.mjs
+@reading-advantage/srs-engine:build: $ tsc
+@reading-advantage/auth-client:build: cache miss, executing 22f4384c7b4cfc71
+@reading-advantage/auth-client:build: $ tsup src/index.ts --format esm --dts
+@reading-advantage/auth-client:build: CLI Building entry: src/index.ts
+@reading-advantage/auth-client:build: CLI Using tsconfig: tsconfig.json
+@reading-advantage/auth-client:build: CLI tsup v8.5.1
+@reading-advantage/auth-client:build: CLI Using tsup config: /app/packages/auth-client/tsup.config.ts
+@reading-advantage/auth-client:build: CLI Target: es2022
+@reading-advantage/auth-client:build: ESM Build start
+@reading-advantage/auth-client:build: ESM dist/index.js 4.73 KB
+@reading-advantage/auth-client:build: ESM ⚡️ Build success in 62ms
+@reading-advantage/auth-client:build: DTS Build start
+@reading-advantage/game-contracts:build: DTS ⚡️ Build success in 18935ms
+@reading-advantage/game-contracts:build: DTS dist/index.d.ts 248.77 KB
+@reading-advantage/advantage-play-kit:build: cache miss, executing 6de352f599f04a2a
+@reading-advantage/advantage-play-kit:build: $ tsc
+@reading-advantage/utils:build: DTS ⚡️ Build success in 20002ms
+@reading-advantage/utils:build: DTS dist/index.d.ts            173.00 B
+@reading-advantage/utils:build: DTS dist/ffmpeg-process.d.ts   942.00 B
+@reading-advantage/utils:build: DTS dist/cn.d.ts               292.00 B
+@reading-advantage/utils:build: DTS dist/structured-error.d.ts 1.05 KB
+@reading-advantage/utils:build: DTS dist/hooks/index.d.ts      781.00 B
+@reading-advantage/ui:build: cache miss, executing 1914957ba89181d2
+@reading-advantage/ui:build: $ tsup
+@reading-advantage/ui:build: CLI Building entry: {"index":"src/index.ts"}
+@reading-advantage/ui:build: CLI Using tsconfig: tsconfig.json
+@reading-advantage/ui:build: CLI Building entry: {"client":"src/client.ts"}
+@reading-advantage/ui:build: CLI Using tsconfig: tsconfig.json
+@reading-advantage/ui:build: CLI tsup v8.5.1
+@reading-advantage/ui:build: CLI Using tsup config: /app/packages/ui/tsup.config.ts
+@reading-advantage/ui:build: CLI tsup v8.5.1
+@reading-advantage/ui:build: CLI Using tsup config: /app/packages/ui/tsup.config.ts
+@reading-advantage/ui:build: CLI Target: es2022
+@reading-advantage/ui:build: ESM Build start
+@reading-advantage/ui:build: CLI Target: es2022
+@reading-advantage/ui:build: ESM Build start
+@reading-advantage/ui:build: ESM dist/client.js 1.52 KB
+@reading-advantage/ui:build: ESM ⚡️ Build success in 43ms
+@reading-advantage/ui:build: ESM dist/index.js 25.73 KB
+@reading-advantage/ui:build: ESM ⚡️ Build success in 131ms
+@reading-advantage/ui:build: DTS Build start
+@reading-advantage/ui:build: DTS Build start
+@reading-advantage/auth-client:build: DTS ⚡️ Build success in 7375ms
+@reading-advantage/auth-client:build: DTS dist/index.d.ts 2.49 KB
+@reading-advantage/auth:build: cache miss, executing 32cb59708484cb5e
+@reading-advantage/ui:build: DTS ⚡️ Build success in 4888ms
+@reading-advantage/ui:build: DTS dist/client.d.ts 923.00 B
+@reading-advantage/auth:build: $ tsc
+@reading-advantage/ui:build: DTS ⚡️ Build success in 6920ms
+@reading-advantage/ui:build: DTS dist/index.d.ts 15.13 KB
+@reading-advantage/codecamp-knowledge:build: cache miss, executing 81ce8feca95ceb0e
+@reading-advantage/advantage-play-kit-3d:build: cache miss, executing 0c71e6baa7c03001
+@reading-advantage/codecamp-knowledge:build: $ tsc && node scripts/copy-data.mjs
+@reading-advantage/advantage-play-kit-3d:build: $ tsc -p tsconfig.build.json
+@reading-advantage/backend:build: cache miss, executing b059cfc26d5d9aea
+@reading-advantage/backend:build: $ tsc
+@reading-advantage/domain:build: cache miss, executing 34b0e27adebfa298
+@reading-advantage/domain:build: $ tsc
+@reading-advantage/game-cartridges-3d:build: cache miss, executing 2dd82e4664e88f1b
+@reading-advantage/game-cartridges-3d:build: $ tsc -p tsconfig.build.json
+@reading-advantage/api:build: cache miss, executing 555ab5f0d52bc228
+@reading-advantage/api:build: $ tsc
+primary-advantage:build: cache miss, executing bcf9689019bdfbd6
+primary-advantage:build: $ pnpm sync:3d-assets
+primary-advantage:build: $ node ../../packages/game-cartridges-3d/scripts/sync-assets.mjs public
+primary-advantage:build: synced 3D game assets into /app/apps/primary-advantage/public
+primary-advantage:build: $ NODE_OPTIONS=--max-old-space-size=4096 next build
+primary-advantage:build: ▲ Next.js 16.4.6 (Turbopack)
+primary-advantage:build: ✓ Running next.config.ts took 506ms
+primary-advantage:build:
+primary-advantage:build:   Creating an optimized production build ...
+primary-advantage:build: ✓ Compiled successfully in 38.9s
+primary-advantage:build:   Running TypeScript ...
+primary-advantage:build:   Finished TypeScript in 49s ...
+primary-advantage:build:   Collecting page data using 7 workers ...
+primary-advantage:build: [FSRS-6]auto fill w from 19 to 21 length
+primary-advantage:build: [FSRS-6]auto fill w from 19 to 21 length
+primary-advantage:build: [FSRS-6]auto fill w from 19 to 21 length
+primary-advantage:build: [FSRS-6]auto fill w from 19 to 21 length
+primary-advantage:build:   Generating static pages using 7 workers (0/62) ...
+primary-advantage:build:   Generating static pages using 7 workers (15/62)
+primary-advantage:build:   Generating static pages using 7 workers (30/62)
+primary-advantage:build:   Generating static pages using 7 workers (46/62)
+primary-advantage:build: ✓ Generating static pages using 7 workers (62/62) in 395ms
+primary-advantage:build: Turbopack build encountered 4 warnings:
+primary-advantage:build: ./packages/codecamp-knowledge/dist/cli.js:48:35
+primary-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+primary-advantage:build:   [90m46 |[0m ...
+primary-advantage:build:   [90m47 |[0m ...dFileSync(resolve(repoRoot, curriculumSourceProvenance.sourcePath));
+primary-advantage:build: [33m[1m>[0m [90m48 |[0m ...eadFileSync(resolve(currentDirectory, [32m"../"[0m, curriculumSourceProvenance.sourceArtifact));
+primary-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+primary-advantage:build:   [90m49 |[0m ...ileSync([32m"git"[0m, [
+primary-advantage:build:   [90m50 |[0m ...
+primary-advantage:build:   [90m51 |[0m ...Provenance.originBaseRevision[32m}:[0m${curriculumSourceProvenance.sourcePath[32m}`[0m,
+primary-advantage:build:
+primary-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+primary-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+primary-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+primary-advantage:build: To resolve this, you can
+primary-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+primary-advantage:build: - only use them in development, or
+primary-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+primary-advantage:build: - remove them.
+primary-advantage:build:
+primary-advantage:build: Import traces:
+primary-advantage:build:   App Route:
+primary-advantage:build:     ./packages/codecamp-knowledge/dist/cli.js
+primary-advantage:build:     ./packages/codecamp-knowledge/dist/index.js
+primary-advantage:build:     ./packages/domain/dist/activity/codecamp-activity-service.js
+primary-advantage:build:     ./packages/domain/dist/activity/index.js
+primary-advantage:build:     ./packages/domain/dist/index.js
+primary-advantage:build:     ./apps/primary-advantage/app/api/users/me/school/admins/route.ts
+primary-advantage:build:
+primary-advantage:build:   Server Component:
+primary-advantage:build:     ./packages/codecamp-knowledge/dist/cli.js
+primary-advantage:build:     ./packages/codecamp-knowledge/dist/index.js
+primary-advantage:build:     ./packages/domain/dist/activity/codecamp-activity-service.js
+primary-advantage:build:     ./packages/domain/dist/activity/index.js
+primary-advantage:build:     ./packages/domain/dist/index.js
+primary-advantage:build:     ./apps/primary-advantage/app/[locale]/(student)/student/read/[articleId]/page.tsx
+primary-advantage:build:
+primary-advantage:build:
+primary-advantage:build: ./packages/sales-knowledge/dist/evidence.js:80:32
+primary-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+primary-advantage:build:   [90m78 |[0m ...ytes() {
+primary-advantage:build:   [90m79 |[0m ...
+primary-advantage:build: [33m[1m>[0m [90m80 |[0m ...c(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m, [36mimport[0m....
+primary-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+primary-advantage:build:   [90m81 |[0m ...ePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.meta.url))),
+primary-advantage:build:   [90m82 |[0m ...kagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.url))),
+primary-advantage:build:   [90m83 |[0m ...
+primary-advantage:build:
+primary-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+primary-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+primary-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+primary-advantage:build: To resolve this, you can
+primary-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+primary-advantage:build: - only use them in development, or
+primary-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+primary-advantage:build: - remove them.
+primary-advantage:build:
+primary-advantage:build: Import traces:
+primary-advantage:build:   #1 [App Route]:
+primary-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+primary-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+primary-advantage:build:     ./packages/domain/dist/sales-mastery.js
+primary-advantage:build:     ./packages/domain/dist/index.js
+primary-advantage:build:     ./apps/primary-advantage/app/api/v1/apk/rpg/route.ts
+primary-advantage:build:
+primary-advantage:build:   #2 [App Route]:
+primary-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+primary-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+primary-advantage:build:     ./packages/sales-knowledge/dist/index.js
+primary-advantage:build:     ./packages/domain/dist/sales-mastery.js
+primary-advantage:build:     ./packages/domain/dist/index.js
+primary-advantage:build:     ./apps/primary-advantage/app/api/users/[id]/route.ts
+primary-advantage:build:
+primary-advantage:build:   #3 [Server Component]:
+primary-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+primary-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+primary-advantage:build:     ./packages/domain/dist/sales-mastery.js
+primary-advantage:build:     ./packages/domain/dist/index.js
+primary-advantage:build:     ./apps/primary-advantage/actions/flashcard.ts
+primary-advantage:build:     ./apps/primary-advantage/app/[locale]/(student)/student/sentences/page.tsx
+primary-advantage:build:
+primary-advantage:build:
+primary-advantage:build: ./packages/sales-knowledge/dist/evidence.js:81:24
+primary-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+primary-advantage:build:   [90m79 |[0m ...
+primary-advantage:build:   [90m80 |[0m ...adFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m..[36m.[0m
+primary-advantage:build: [33m[1m>[0m [90m81 |[0m ...nc(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.me...
+primary-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+primary-advantage:build:   [90m82 |[0m ...esolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.ur...
+primary-advantage:build:   [90m83 |[0m ...
+primary-advantage:build:   [90m84 |[0m ...
+primary-advantage:build:
+primary-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+primary-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+primary-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+primary-advantage:build: To resolve this, you can
+primary-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+primary-advantage:build: - only use them in development, or
+primary-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+primary-advantage:build: - remove them.
+primary-advantage:build:
+primary-advantage:build: Import traces:
+primary-advantage:build:   #1 [App Route]:
+primary-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+primary-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+primary-advantage:build:     ./packages/domain/dist/sales-mastery.js
+primary-advantage:build:     ./packages/domain/dist/index.js
+primary-advantage:build:     ./apps/primary-advantage/app/api/v1/apk/rpg/route.ts
+primary-advantage:build:
+primary-advantage:build:   #2 [App Route]:
+primary-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+primary-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+primary-advantage:build:     ./packages/sales-knowledge/dist/index.js
+primary-advantage:build:     ./packages/domain/dist/sales-mastery.js
+primary-advantage:build:     ./packages/domain/dist/index.js
+primary-advantage:build:     ./apps/primary-advantage/app/api/users/[id]/route.ts
+primary-advantage:build:
+primary-advantage:build:   #3 [Server Component]:
+primary-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+primary-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+primary-advantage:build:     ./packages/domain/dist/sales-mastery.js
+primary-advantage:build:     ./packages/domain/dist/index.js
+primary-advantage:build:     ./apps/primary-advantage/actions/flashcard.ts
+primary-advantage:build:     ./apps/primary-advantage/app/[locale]/(student)/student/sentences/page.tsx
+primary-advantage:build:
+primary-advantage:build:
+primary-advantage:build: ./packages/sales-knowledge/dist/evidence.js:82:20
+primary-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+primary-advantage:build:   [90m80 |[0m ...s: readFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate....[0m
+primary-advantage:build:   [90m81 |[0m ...ileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimpo..[0m.
+primary-advantage:build: [33m[1m>[0m [90m82 |[0m ...ync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.me...
+primary-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+primary-advantage:build:   [90m83 |[0m ...
+primary-advantage:build:   [90m84 |[0m ...
+primary-advantage:build:   [90m85 |[0m ...
+primary-advantage:build:
+primary-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+primary-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+primary-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+primary-advantage:build: To resolve this, you can
+primary-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+primary-advantage:build: - only use them in development, or
+primary-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+primary-advantage:build: - remove them.
+primary-advantage:build:
+primary-advantage:build: Import traces:
+primary-advantage:build:   #1 [App Route]:
+primary-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+primary-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+primary-advantage:build:     ./packages/domain/dist/sales-mastery.js
+primary-advantage:build:     ./packages/domain/dist/index.js
+primary-advantage:build:     ./apps/primary-advantage/app/api/v1/apk/rpg/route.ts
+primary-advantage:build:
+primary-advantage:build:   #2 [App Route]:
+primary-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+primary-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+primary-advantage:build:     ./packages/sales-knowledge/dist/index.js
+primary-advantage:build:     ./packages/domain/dist/sales-mastery.js
+primary-advantage:build:     ./packages/domain/dist/index.js
+primary-advantage:build:     ./apps/primary-advantage/app/api/users/[id]/route.ts
+primary-advantage:build:
+primary-advantage:build:   #3 [Server Component]:
+primary-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+primary-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+primary-advantage:build:     ./packages/domain/dist/sales-mastery.js
+primary-advantage:build:     ./packages/domain/dist/index.js
+primary-advantage:build:     ./apps/primary-advantage/actions/flashcard.ts
+primary-advantage:build:     ./apps/primary-advantage/app/[locale]/(student)/student/sentences/page.tsx
+primary-advantage:build:
+primary-advantage:build:
+primary-advantage:build:   Finalizing page optimization ...
+primary-advantage:build:
+primary-advantage:build: Route (app)
+primary-advantage:build: ┌ ○ /_not-found
+primary-advantage:build: ├ ƒ /[locale]
+primary-advantage:build: ├ ƒ /[locale]/[...not-found]
+primary-advantage:build: ├ ƒ /[locale]/about
+primary-advantage:build: ├ ƒ /[locale]/admin
+primary-advantage:build: ├ ƒ /[locale]/admin/dashboard
+primary-advantage:build: ├ ƒ /[locale]/admin/import-data
+primary-advantage:build: ├ ƒ /[locale]/admin/reedy
+primary-advantage:build: ├ ƒ /[locale]/admin/students
+primary-advantage:build: ├ ƒ /[locale]/admin/students/add
+primary-advantage:build: ├ ƒ /[locale]/admin/students/classrooms
+primary-advantage:build: ├ ƒ /[locale]/admin/teachers
+primary-advantage:build: ├ ƒ /[locale]/admin/teachers/add
+primary-advantage:build: ├ ƒ /[locale]/auth/card
+primary-advantage:build: ├ ƒ /[locale]/auth/error
+primary-advantage:build: ├ ƒ /[locale]/auth/forgot-password
+primary-advantage:build: ├ ƒ /[locale]/auth/signin
+primary-advantage:build: ├ ƒ /[locale]/auth/signup
+primary-advantage:build: ├ ƒ /[locale]/authors
+primary-advantage:build: ├ ƒ /[locale]/b/[book]/[n]
+primary-advantage:build: ├ ƒ /[locale]/b/[book]/[n]/[...rest]
+primary-advantage:build: ├ ƒ /[locale]/b/[book]/[n]/writing
+primary-advantage:build: ├ ƒ /[locale]/books
+primary-advantage:build: ├ ƒ /[locale]/contact
+primary-advantage:build: ├ ƒ /[locale]/privacy-policy
+primary-advantage:build: ├ ƒ /[locale]/settings/school-profile
+primary-advantage:build: ├ ƒ /[locale]/settings/user-profile
+primary-advantage:build: ├ ƒ /[locale]/student/assignments
+primary-advantage:build: ├ ƒ /[locale]/student/avatar
+primary-advantage:build: ├ ƒ /[locale]/student/avatar/poses
+primary-advantage:build: ├ ƒ /[locale]/student/avatar/shop
+primary-advantage:build: ├ ƒ /[locale]/student/books/[classBookId]
+primary-advantage:build: ├ ƒ /[locale]/student/games
+primary-advantage:build: ├ ƒ /[locale]/student/games/apk/[cartridgeId]
+primary-advantage:build: ├ ƒ /[locale]/student/games/sentences/[gameId]
+primary-advantage:build: ├ ƒ /[locale]/student/games/story
+primary-advantage:build: ├ ƒ /[locale]/student/games/vocabulary/[gameId]
+primary-advantage:build: ├ ƒ /[locale]/student/history
+primary-advantage:build: ├ ƒ /[locale]/student/home
+primary-advantage:build: ├ ƒ /[locale]/student/lesson/[id]
+primary-advantage:build: ├ ƒ /[locale]/student/quest/battle
+primary-advantage:build: ├ ƒ /[locale]/student/read
+primary-advantage:build: ├ ƒ /[locale]/student/read/[articleId]
+primary-advantage:build: ├ ƒ /[locale]/student/read/[articleId]/writing
+primary-advantage:build: ├ ƒ /[locale]/student/read/stories
+primary-advantage:build: ├ ƒ /[locale]/student/read/stories/[storyId]
+primary-advantage:build: ├ ƒ /[locale]/student/read/stories/[storyId]/[chapterNumber]
+primary-advantage:build: ├ ƒ /[locale]/student/reedy
+primary-advantage:build: ├ ƒ /[locale]/student/reports
+primary-advantage:build: ├ ƒ /[locale]/student/sentences
+primary-advantage:build: ├ ƒ /[locale]/student/stories/[[...path]]
+primary-advantage:build: ├ ƒ /[locale]/student/vocabulary
+primary-advantage:build: ├ ƒ /[locale]/system/dashboard
+primary-advantage:build: ├ ƒ /[locale]/system/help
+primary-advantage:build: ├ ƒ /[locale]/system/licenses
+primary-advantage:build: ├ ƒ /[locale]/system/licenses/create-licenses
+primary-advantage:build: ├ ƒ /[locale]/system/schools
+primary-advantage:build: ├ ƒ /[locale]/teacher/assignments
+primary-advantage:build: ├ ƒ /[locale]/teacher/assignments/[id]
+primary-advantage:build: ├ ƒ /[locale]/teacher/class-roster
+primary-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]
+primary-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]/avatars
+primary-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]
+primary-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]
+primary-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/print
+primary-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/projector
+primary-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/rehearsal
+primary-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/progress
+primary-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/progress/[studentId]
+primary-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]/class-sheet
+primary-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]/enrollment
+primary-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]/qr-cards
+primary-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]/reedy
+primary-advantage:build: ├ ƒ /[locale]/teacher/dashboard
+primary-advantage:build: ├ ƒ /[locale]/teacher/game-challenges
+primary-advantage:build: ├ ƒ /[locale]/teacher/help
+primary-advantage:build: ├ ƒ /[locale]/teacher/manual
+primary-advantage:build: ├ ƒ /[locale]/teacher/my-classes
+primary-advantage:build: ├ ƒ /[locale]/teacher/my-students
+primary-advantage:build: ├ ƒ /[locale]/teacher/quest
+primary-advantage:build: ├ ƒ /[locale]/teacher/quest/[questId]/live
+primary-advantage:build: ├ ƒ /[locale]/teacher/reports
+primary-advantage:build: ├ ƒ /[locale]/teacher/student-progress/[id]
+primary-advantage:build: ├ ƒ /[locale]/terms
+primary-advantage:build: ├ ƒ /[locale]/unauthorized
+primary-advantage:build: ├ ƒ /api/articles
+primary-advantage:build: ├ ƒ /api/articles/[articleId]
+primary-advantage:build: ├ ƒ /api/articles/questions/[articleId]
+primary-advantage:build: ├ ƒ /api/articles/questions/feedback
+primary-advantage:build: ├ ƒ /api/assignments
+primary-advantage:build: ├ ƒ /api/assignments/[id]
+primary-advantage:build: ├ ƒ /api/assignments/[id]/progress
+primary-advantage:build: ├ ƒ /api/assignments/activity/[id]
+primary-advantage:build: ├ ƒ /api/assistant/lesson-chatbot
+primary-advantage:build: ├ ƒ /api/auth/impersonate
+primary-advantage:build: ├ ƒ /api/auth/login
+primary-advantage:build: ├ ƒ /api/auth/logout
+primary-advantage:build: ├ ƒ /api/auth/register
+primary-advantage:build: ├ ƒ /api/auth/reset-password
+primary-advantage:build: ├ ƒ /api/auth/session
+primary-advantage:build: ├ ƒ /api/auth/student/card-token/issue
+primary-advantage:build: ├ ƒ /api/auth/student/card-token/rotate
+primary-advantage:build: ├ ƒ /api/auth/student/class-passwords/reset
+primary-advantage:build: ├ ƒ /api/auth/student/class-session/end
+primary-advantage:build: ├ ƒ /api/auth/student/class-session/start
+primary-advantage:build: ├ ƒ /api/auth/student/code
+primary-advantage:build: ├ ƒ /api/auth/student/code-only
+primary-advantage:build: ├ ƒ /api/auth/student/lockouts
+primary-advantage:build: ├ ƒ /api/auth/student/picture
+primary-advantage:build: ├ ƒ /api/auth/student/picture-password/assign
+primary-advantage:build: ├ ƒ /api/auth/student/picture-password/reset
+primary-advantage:build: ├ ƒ /api/auth/student/picture-password/setting
+primary-advantage:build: ├ ƒ /api/auth/student/qr
+primary-advantage:build: ├ ƒ /api/auth/student/roster
+primary-advantage:build: ├ ƒ /api/auth/student/student-password/reset
+primary-advantage:build: ├ ƒ /api/auth/temporary-password
+primary-advantage:build: ├ ƒ /api/class-books/[classBookId]/progress
+primary-advantage:build: ├ ƒ /api/classroom
+primary-advantage:build: ├ ƒ /api/classroom/[id]
+primary-advantage:build: ├ ƒ /api/classroom/[id]/available-students
+primary-advantage:build: ├ ƒ /api/classroom/[id]/enroll
+primary-advantage:build: ├ ƒ /api/classroom/[id]/generate-code
+primary-advantage:build: ├ ƒ /api/classroom/[id]/unenroll
+primary-advantage:build: ├ ƒ /api/classroom/students
+primary-advantage:build: ├ ƒ /api/classrooms
+primary-advantage:build: ├ ƒ /api/flashcard/cards/[cardId]/review
+primary-advantage:build: ├ ƒ /api/flashcard/deck-id
+primary-advantage:build: ├ ƒ /api/flashcard/decks/[deckId]/due
+primary-advantage:build: ├ ƒ /api/flashcard/decks/[deckId]/sentences-for-cloze
+primary-advantage:build: ├ ƒ /api/flashcard/decks/[deckId]/sentences-for-matching
+primary-advantage:build: ├ ƒ /api/flashcard/decks/[deckId]/sentences-for-ordering
+primary-advantage:build: ├ ƒ /api/flashcard/decks/[deckId]/words-for-ordering
+primary-advantage:build: ├ ƒ /api/flashcard/save/[id]
+primary-advantage:build: ├ ƒ /api/lessons/[articleId]
+primary-advantage:build: ├ ƒ /api/lessons/[articleId]/activity
+primary-advantage:build: ├ ƒ /api/lessons/[articleId]/progress
+primary-advantage:build: ├ ƒ /api/licenses
+primary-advantage:build: ├ ƒ /api/licenses/[id]
+primary-advantage:build: ├ ƒ /api/schools
+primary-advantage:build: ├ ƒ /api/schools/ranking
+primary-advantage:build: ├ ƒ /api/send
+primary-advantage:build: ├ ƒ /api/students
+primary-advantage:build: ├ ƒ /api/students/[id]
+primary-advantage:build: ├ ƒ /api/students/[id]/assignments
+primary-advantage:build: ├ ƒ /api/students/leaderboard
+primary-advantage:build: ├ ƒ /api/teachers
+primary-advantage:build: ├ ƒ /api/teachers/[id]
+primary-advantage:build: ├ ƒ /api/teachers/[id]/move
+primary-advantage:build: ├ ƒ /api/teachers/assignments
+primary-advantage:build: ├ ƒ /api/upload/classes
+primary-advantage:build: ├ ƒ /api/upload/csv
+primary-advantage:build: ├ ƒ /api/upload/csv/cleanup
+primary-advantage:build: ├ ƒ /api/users/[id]
+primary-advantage:build: ├ ƒ /api/users/[id]/activity
+primary-advantage:build: ├ ƒ /api/users/[id]/article-records
+primary-advantage:build: ├ ƒ /api/users/[id]/reminder-reread
+primary-advantage:build: ├ ƒ /api/users/activitylog/[id]
+primary-advantage:build: ├ ƒ /api/users/me
+primary-advantage:build: ├ ƒ /api/users/me/school
+primary-advantage:build: ├ ƒ /api/users/me/school/admins
+primary-advantage:build: ├ ƒ /api/users/me/school/admins/[adminId]
+primary-advantage:build: ├ ƒ /api/users/me/school/seat-holders
+primary-advantage:build: ├ ƒ /api/users/search
+primary-advantage:build: ├ ƒ /api/v1/apk/challenges
+primary-advantage:build: ├ ƒ /api/v1/apk/challenges/classes
+primary-advantage:build: ├ ƒ /api/v1/apk/challenges/runs
+primary-advantage:build: ├ ƒ /api/v1/apk/challenges/teacher-classes
+primary-advantage:build: ├ ƒ /api/v1/apk/complete
+primary-advantage:build: ├ ƒ /api/v1/apk/content
+primary-advantage:build: ├ ƒ /api/v1/apk/practice
+primary-advantage:build: ├ ƒ /api/v1/apk/rpg
+primary-advantage:build: ├ ƒ /api/v1/avatar
+primary-advantage:build: ├ ƒ /api/v1/avatar/catalog
+primary-advantage:build: ├ ƒ /api/v1/avatar/loadout
+primary-advantage:build: ├ ƒ /api/v1/avatar/purchase
+primary-advantage:build: ├ ƒ /api/v1/avatar/shop
+primary-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/avatars
+primary-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/avatars/[userId]/reset
+primary-advantage:build: ├ ƒ /api/v1/help/events
+primary-advantage:build: ├ ƒ /api/v1/quest
+primary-advantage:build: ├ ƒ /api/v1/quest/[questId]
+primary-advantage:build: ├ ƒ /api/v1/quest/[questId]/state
+primary-advantage:build: ├ ƒ /api/v1/quest/[questId]/status
+primary-advantage:build: ├ ƒ /api/v1/quest/battle
+primary-advantage:build: ├ ƒ /api/v1/quest/heartbeat
+primary-advantage:build: ├ ƒ /api/voice/entitlement
+primary-advantage:build: ├ ƒ /api/voice/sessions
+primary-advantage:build: ├ ƒ /api/voice/sessions/[sessionId]/connected
+primary-advantage:build: ├ ƒ /api/voice/sessions/[sessionId]/end
+primary-advantage:build: └ ○ /manifest.webmanifest
+primary-advantage:build:
+primary-advantage:build:
+primary-advantage:build: ƒ Proxy (Middleware)
+primary-advantage:build:
+primary-advantage:build: ○  (Static)   prerendered as static content
+primary-advantage:build: ƒ  (Dynamic)  server-rendered on demand
+primary-advantage:build:
+ Tasks:    25 successful, 25 total
+Cached:    0 cached, 25 total
+  Time:    3m2.389s
+Removing intermediate container 509f86ea043a
+ ---> 98da6c7d15ce
+Step 17/30 : RUN rm -rf /app/apps/primary-advantage/.next/standalone/apps/advantage-games/public/assets/apk/standard-pack-qc /app/apps/primary-advantage/.next/standalone/apps/reading-advantage/public/assets/apk/standard-pack-qc /app/apps/primary-advantage/.next/standalone/apps/advantage-games/scripts/generate-standard-pack-qc-preview.mjs /app/apps/primary-advantage/.next/standalone/apps/advantage-games/src/lib/apk/standard-pack-qc-preview.json
+ ---> Running in 2e3b69b99700
+Removing intermediate container 2e3b69b99700
+ ---> b81fd0702e50
+Step 18/30 : FROM node:22-alpine AS runner
+ ---> 8049382e2048
+Step 19/30 : ENV HOSTNAME=0.0.0.0
+ ---> Running in 5e67e5d9021d
+Removing intermediate container 5e67e5d9021d
+ ---> 39fa7fcd58b1
+Step 20/30 : ENV NODE_ENV=production
+ ---> Running in 96cf8c31bb05
+Removing intermediate container 96cf8c31bb05
+ ---> bb0020292d9e
+Step 21/30 : ENV NEXT_TELEMETRY_DISABLED=1
+ ---> Running in a6dfa2a1a80e
+Removing intermediate container a6dfa2a1a80e
+ ---> 422a4e8be8e4
+Step 22/30 : ENV PORT=8080
+ ---> Running in ddcd2dc69855
+Removing intermediate container ddcd2dc69855
+ ---> 2db0e6be1e15
+Step 23/30 : WORKDIR /app
+ ---> Running in bf012afd5430
+Removing intermediate container bf012afd5430
+ ---> 2bfe94d78888
+Step 24/30 : RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
+ ---> Running in 212a955976d3
+Removing intermediate container 212a955976d3
+ ---> f97527608542
+Step 25/30 : COPY --from=builder --chown=nextjs:nodejs /app/apps/primary-advantage/.next/standalone ./
+ ---> bf6700746729
+Step 26/30 : COPY --from=builder --chown=nextjs:nodejs /app/apps/primary-advantage/.next/static ./apps/primary-advantage/.next/static
+ ---> d3296a1d3f26
+Step 27/30 : COPY --from=builder --chown=nextjs:nodejs /app/apps/primary-advantage/public ./apps/primary-advantage/public
+ ---> 7b872d3bbebc
+Step 28/30 : USER nextjs
+ ---> Running in 0a0fe253aa89
+Removing intermediate container 0a0fe253aa89
+ ---> 9546fb1687bf
+Step 29/30 : EXPOSE 8080
+ ---> Running in ec6a27838564
+Removing intermediate container ec6a27838564
+ ---> 1ada802c9bfe
+Step 30/30 : CMD ["node", "apps/primary-advantage/server.js"]
+ ---> Running in 472f43edfe17
+Removing intermediate container 472f43edfe17
+ ---> 1bca7d44bef9
+Successfully built 1bca7d44bef9
+Successfully tagged primary-next-paired:local
+PUSH
+DONE
+--------------------------------------------------------------------------------

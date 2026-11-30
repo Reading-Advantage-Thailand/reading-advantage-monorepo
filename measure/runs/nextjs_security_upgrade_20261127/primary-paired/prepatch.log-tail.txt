@@ -1,0 +1,100 @@
+primary-advantage:build: ├ ƒ /api/users/[id]/reminder-reread
+primary-advantage:build: ├ ƒ /api/users/activitylog/[id]
+primary-advantage:build: ├ ƒ /api/users/me
+primary-advantage:build: ├ ƒ /api/users/me/school
+primary-advantage:build: ├ ƒ /api/users/me/school/admins
+primary-advantage:build: ├ ƒ /api/users/me/school/admins/[adminId]
+primary-advantage:build: ├ ƒ /api/users/me/school/seat-holders
+primary-advantage:build: ├ ƒ /api/users/search
+primary-advantage:build: ├ ƒ /api/v1/apk/challenges
+primary-advantage:build: ├ ƒ /api/v1/apk/challenges/classes
+primary-advantage:build: ├ ƒ /api/v1/apk/challenges/runs
+primary-advantage:build: ├ ƒ /api/v1/apk/challenges/teacher-classes
+primary-advantage:build: ├ ƒ /api/v1/apk/complete
+primary-advantage:build: ├ ƒ /api/v1/apk/content
+primary-advantage:build: ├ ƒ /api/v1/apk/practice
+primary-advantage:build: ├ ƒ /api/v1/apk/rpg
+primary-advantage:build: ├ ƒ /api/v1/avatar
+primary-advantage:build: ├ ƒ /api/v1/avatar/catalog
+primary-advantage:build: ├ ƒ /api/v1/avatar/loadout
+primary-advantage:build: ├ ƒ /api/v1/avatar/purchase
+primary-advantage:build: ├ ƒ /api/v1/avatar/shop
+primary-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/avatars
+primary-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/avatars/[userId]/reset
+primary-advantage:build: ├ ƒ /api/v1/help/events
+primary-advantage:build: ├ ƒ /api/v1/quest
+primary-advantage:build: ├ ƒ /api/v1/quest/[questId]
+primary-advantage:build: ├ ƒ /api/v1/quest/[questId]/state
+primary-advantage:build: ├ ƒ /api/v1/quest/[questId]/status
+primary-advantage:build: ├ ƒ /api/v1/quest/battle
+primary-advantage:build: ├ ƒ /api/v1/quest/heartbeat
+primary-advantage:build: ├ ƒ /api/voice/entitlement
+primary-advantage:build: ├ ƒ /api/voice/sessions
+primary-advantage:build: ├ ƒ /api/voice/sessions/[sessionId]/connected
+primary-advantage:build: ├ ƒ /api/voice/sessions/[sessionId]/end
+primary-advantage:build: └ ○ /manifest.webmanifest
+primary-advantage:build:
+primary-advantage:build:
+primary-advantage:build: ƒ Proxy (Middleware)
+primary-advantage:build:
+primary-advantage:build: ○  (Static)   prerendered as static content
+primary-advantage:build: ƒ  (Dynamic)  server-rendered on demand
+primary-advantage:build:
+ Tasks:    25 successful, 25 total
+Cached:    0 cached, 25 total
+  Time:    3m7.196s
+Removing intermediate container ff8591082855
+ ---> 90255688c4e2
+Step 17/30 : RUN rm -rf /app/apps/primary-advantage/.next/standalone/apps/advantage-games/public/assets/apk/standard-pack-qc /app/apps/primary-advantage/.next/standalone/apps/reading-advantage/public/assets/apk/standard-pack-qc /app/apps/primary-advantage/.next/standalone/apps/advantage-games/scripts/generate-standard-pack-qc-preview.mjs /app/apps/primary-advantage/.next/standalone/apps/advantage-games/src/lib/apk/standard-pack-qc-preview.json
+ ---> Running in a2d1771ff71a
+Removing intermediate container a2d1771ff71a
+ ---> bb4921c6649f
+Step 18/30 : FROM node:22-alpine AS runner
+ ---> 8049382e2048
+Step 19/30 : ENV HOSTNAME=0.0.0.0
+ ---> Running in fe1b01cf3621
+Removing intermediate container fe1b01cf3621
+ ---> 12f32b1abade
+Step 20/30 : ENV NODE_ENV=production
+ ---> Running in 4cf92b373bf4
+Removing intermediate container 4cf92b373bf4
+ ---> b511b228c81e
+Step 21/30 : ENV NEXT_TELEMETRY_DISABLED=1
+ ---> Running in b1249b9d8c6a
+Removing intermediate container b1249b9d8c6a
+ ---> 89d2ce801ac0
+Step 22/30 : ENV PORT=8080
+ ---> Running in e4469891bffd
+Removing intermediate container e4469891bffd
+ ---> f4ec7ea77e16
+Step 23/30 : WORKDIR /app
+ ---> Running in 59f3088a745b
+Removing intermediate container 59f3088a745b
+ ---> 2438ce9e60f0
+Step 24/30 : RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
+ ---> Running in 87907f8cf9e7
+Removing intermediate container 87907f8cf9e7
+ ---> aa20dd2968ae
+Step 25/30 : COPY --from=builder --chown=nextjs:nodejs /app/apps/primary-advantage/.next/standalone ./
+ ---> abd5db7fee11
+Step 26/30 : COPY --from=builder --chown=nextjs:nodejs /app/apps/primary-advantage/.next/static ./apps/primary-advantage/.next/static
+ ---> 736781589472
+Step 27/30 : COPY --from=builder --chown=nextjs:nodejs /app/apps/primary-advantage/public ./apps/primary-advantage/public
+ ---> 6a06747dd34f
+Step 28/30 : USER nextjs
+ ---> Running in 7d236e53caee
+Removing intermediate container 7d236e53caee
+ ---> 4ae0db829be7
+Step 29/30 : EXPOSE 8080
+ ---> Running in 3d75217d9081
+Removing intermediate container 3d75217d9081
+ ---> e18390bb2586
+Step 30/30 : CMD ["node", "apps/primary-advantage/server.js"]
+ ---> Running in 73056a3c7961
+Removing intermediate container 73056a3c7961
+ ---> 8248450aebf1
+Successfully built 8248450aebf1
+Successfully tagged primary-next-paired:local
+PUSH
+DONE
+--------------------------------------------------------------------------------

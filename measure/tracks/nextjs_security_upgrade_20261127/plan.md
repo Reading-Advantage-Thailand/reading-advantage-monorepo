@@ -93,6 +93,21 @@ Run the guards and record the failing pin guard and the behavior-guard baseline.
   - Verification attempts are recorded verbatim, including multiple nonzero exits and the Primary build refusal (exit 65). No browser runtime was available, so no normal-render browser check ran. AC5 and the aggregate suite are not claimed passed. Failure attribution requires exact baseline evidence and the review pass; an untouched file alone does not prove a check is unaffected by the patch. No failure was suppressed.
   - Controlled baseline comparison: clean detached worktree at pre-patch Red HEAD `00db249a385216b14ee9ac94bfbf500b554b2707`, frozen install under `corepack pnpm@11.8.0`, same commands and prerequisites. Full per-app table, exact identifiers, raw logs, and the standing Primary build deny policy are in `measure/runs/nextjs_security_upgrade_20261127/baseline/comparison-report.md`. No patch-only regression identified; two first-run differences were dist-state artifacts resolved by matched-precondition re-runs. No tech-debt row added: the file is at 54 lines, over the 50-line cap, and these failures are already recorded in the 2026-10-28 row.
 
+  - Primary paired build, PM run `6829` (2026-11-30): project `primary-advantage` ran two build-only Cloud Builds.
+    - Prepatch `00db249a385216b14ee9ac94bfbf500b554b2707` = build `751b220c-8611-4514-8e2a-339d9cb53864`: `SUCCESS`.
+    - Upgrade `38619e4cba70191cdc7cc31e9033658246ab6ff6` = build `3a11c49b-8419-4b95-bebb-21845a4add82`: `SUCCESS`.
+    - Both complete logs contain the same 30-step list. The configuration has one Docker build step and no image output.
+    - No image push or deploy ran. Production service `primary-advantage-app` is identical before and after.
+    - Traffic remains 100% on `primary-advantage-app-00141-q2d`; latest ready remains `primary-advantage-app-00155-xah`. `primary-service.diff.txt` is empty.
+    - Evidence: `measure/runs/nextjs_security_upgrade_20261127/primary-paired/`. Runbook commit: `00aa2293e8e560e1821f1379451e6a6e042e027c`.
+    - This result closes F1 in `phase-acceptance-38619e4`.
+  - PM decision, 2026-11-30 10:15 and 16:05: 20 per-app commands have matched baseline failures after matched-precondition reruns. They are NON-REGRESSION evidence under the PM 08:05 rule, not passes.
+    - AC-6 is read as "no patch-only failure; matched failures accepted".
+    - The Reading OOM is check-types exit 134, not the build. The Reading build exits 1 on matching missing workspace dists.
+    - No browser runtime was available. AC-7 remains conditional and is not claimed.
+    - Doctor and CI architecture drift match on both trees and predate the patch. Semantic parity is unproven because the checker stops on "Analyzer report hashes do not match current byte-identical reports".
+    - Evidence: `baseline/comparison-report.md`, `doctor-comparison/comparison.md`, and the Primary paired folder. AC-5 and AC-6 are not claimed as all pass.
+
 ### P1 final CD impact and handoff record
 
 - [x] P1 final CD impact and handoff record: report that the pin and lock change triggers `cd-apps` and `cd-www`, list the affected services and their gated or direct mode, and note that no traffic moves. Hand the passing branch to the PM. No merge, no push, and no deploy. Master push stays held until P4.8. Evidence commits: `4a9e04a09c41fd727c00ff3b6c1d929727d35175` (CD impact record) and `a4803dbab0f7941098d46acb26ca21f850615125` (doctor note).

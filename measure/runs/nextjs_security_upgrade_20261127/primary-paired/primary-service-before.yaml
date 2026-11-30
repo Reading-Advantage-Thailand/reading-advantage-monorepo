@@ -1,0 +1,11 @@
+metadata:
+  name: primary-advantage-app
+status:
+  latestReadyRevisionName: primary-advantage-app-00155-xah
+  traffic:
+  - percent: 100
+    revisionName: primary-advantage-app-00141-q2d
+  - revisionName: primary-advantage-app-00155-xah
+    tag: pa-9b983104
+    url: https://pa-9b983104---primary-advantage-app-kxpqzttnmq-as.a.run.app
+  url: https://primary-advantage-app-kxpqzttnmq-as.a.run.app
