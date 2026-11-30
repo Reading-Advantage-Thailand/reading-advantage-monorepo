@@ -1,0 +1,146 @@
+Phase acceptance log - Next.js security upgrade (2026-11-30)
+
+Role: phase-acceptance. Track nextjs_security_upgrade_20261127.
+Phase: Phase 1: Next.js security patch and verification.
+Immutable phase_base_sha 7a4be820bba63408dda48b7ccf3308f5d468aa34.
+Immutable role_base_sha 38619e4cba70191cdc7cc31e9033658246ab6ff6.
+Audited HEAD 38619e4cba70191cdc7cc31e9033658246ab6ff6 equals the supplied audited_head_sha.
+Route claude-agent/sonnet#xhigh. The worktree was clean at start and at end.
+This pass is a gate. It edited no source, plan, test, or registry file and made no commit.
+It wrote only this log and phase-acceptance-38619e4.json.
+
+Verdict
+
+Status fail. One blocker. The delivered patch is correct and in scope. The mandatory
+Primary build gate has no result. A PM decision is needed before acceptance can pass.
+
+Prerequisites
+
+Review A, Review B, and adversarial-testing all target HEAD 38619e4. No commit sits
+between their HEAD and the audited HEAD, so no test-only commit allowance applies.
+Review C and ux-browser-review artifacts do not exist. test-strategy.md line 14 marks
+UX and API review not applicable. No UX-relevant file changed. No browser was available.
+No remediation round ran. All six plan tasks carry [x] with commit evidence.
+
+What holds on re-check
+
+AC-1. The Red pin guard failed on 16.4.1 with 'key=next expected=16.4.6 actual=16.4.1'
+and 'package=next locked=16.4.1 fixed=16.4.6'. Both failures are gone.
+
+AC-2. I re-ran the narrow gate through heavy-run with HEAVY_MIN_AVAIL_MB=1500 and
+HEAVY_PRIORITY=p2. It exited 0 with 2 passed and 28 skipped. The full pin guard exits 1
+once, on the pre-existing missing_line=image-size 2 row. Adversarial-testing traced that
+row to the phase base lock. The eleven apps and packages/api hold next 16.4.6. The
+packages/api peer range at line 73 stays broad. overrides.next is 16.4.6 under overrides.
+
+AC-3. The test diff holds only live next expectations and one labeled fixture.
+
+AC-4. The lock diff is 107 insertions and 107 deletions. Every line is a Next resolution
+string or a Next-family integrity line. No React, TypeScript, or pnpm change appears.
+
+AC-5. I resolved next/package.json from each of the eleven app directories and from
+packages/api. All twelve give 16.4.6. The lock holds only next@16.4.6 keys. The frozen
+install exited 0. It was a no-op, because an earlier non-frozen install resolved the graph.
+
+AC-8. No merge, push, deploy, gcloud call, production check, or public claim appears.
+The registry row stays [~].
+
+A5. The plan makes no false pass claim. It says the full guard fails once and that the
+aggregate suite is not claimed. The patched and baseline test summaries match for
+Primary (36 failed, 2568 passed), reading (1, 1066), www (1, 1516), and Storytime (10, 2018).
+
+A3, A4, A6, and A7. Not applicable. The diff touches no registry, doctor, contract-test,
+or filter file.
+
+What does not hold
+
+F1 Blocker. The Primary build has no result. heavy-run refused it with exit 65 under
+standing PM rule 11-10 03:20. The baseline Primary build did not run. The PM 08:05
+baseline rule needs one run on each tree, so it cannot classify this gate. No recorded
+waiver exists. The route approval waives nothing.
+
+AC-6 is not met as written. Of 33 per-app commands, 12 exit 0, 20 exit nonzero, and 1
+did not run. Each of the 20 matches an identical prepatch failure after matched re-runs.
+Under the PM 08:05 rule they are known baseline debt and not regressions. They are not
+passes. Five of the 20 never completed on either tree: the codecamp-advantage,
+reading-advantage, sales-advantage, and workbooks builds, and the reading-advantage type
+check. They give no proof for Next 16.4.6 itself.
+
+AC-7 is unproven. No browser check ran.
+
+Doctor drift. The patch changed 13 analyzer input files: pnpm-workspace.yaml, eleven
+apps/*/package.json, and packages/api/package.json. The input snapshot pin hashes them
+(v2-manifest-validation.ts:880-910). Green called the drift pre-existing, with no baseline
+pair. CI runs the check with --skip-input-snapshot-pin (.github/workflows/ci.yml:213), and
+no role ran that command on this patch. Doctor is not a named gate, so this does not block.
+
+Four of the eight new guards assert source strings and pass the same on 16.4.1. They prove
+no Next runtime behavior.
+
+Findings
+
+F1 [Blocker] phase-acceptance: The Primary build gate of spec.md FR-5 and AC-6 has no
+result. See above. Rationale: spec.md makes the build mandatory. The result is unknown.
+
+F2 [Major] phase-acceptance: AC-6 is not met as written. 20 baseline-matched failures and
+5 commands that never completed. The PM must confirm the 08:05 rule as the AC-6 standard.
+
+F3 [Major] phase-acceptance: Doctor drift is not proven pre-existing.
+
+F4 [Major] phase-acceptance: Four new guards are source-string artifact tests that the
+plan calls behavior guards.
+
+F5 [Nit] phase-acceptance: No browser check ran. AC-7 is unproven.
+
+F6 [Nit] phase-acceptance: plan.md:78, plan.md:93, and comparison-report.md:72-73 call
+the per-app gate AC5. The spec calls it AC-6.
+
+F7 [Nit] phase-acceptance: Five record-accuracy gaps (omitted non-frozen install, stale
+first-run numbers and a 'two' versus three count, P1.2 'all pass' text, six unchanged
+spec 3.1 fixture lines without a stated reason, an earlier 'status: pass' block in the
+Green log).
+
+F8 [Nit] phase-acceptance: The adversarial-testing Nits F1 to F5 stay open.
+
+Remaining decision and gates
+
+The PM owns both decisions. The audit JSON holds the full finding text.
+
+Q1. Does the PM 08:05 baseline rule satisfy AC-6 for the 20 baseline-matched commands?
+Option A: yes. Record in spec.md AC-6 and plan.md P1.5 that AC-6 means no patch-only
+regression against prepatch 00db249a3 on identical commands.
+Option B: no. AC-6 stays 'pass' as written. The baseline debt must clear first, which is
+outside this track.
+
+Q2. How does the Primary build gate close?
+Option 1: the PM records the Primary build as a [b] deferred:pm line. The substitute
+evidence is the gated cd-apps build of primary-advantage at rollout, with traffic held.
+The PM exempts the local build from AC-6.
+Option 2: the PM grants a written one-time exception to the deny rule. One foreground
+Primary build runs on the patched tree and one on the prepatch tree through heavy-run.
+The 08:05 rule classes the pair.
+Option 3: the Primary build runs off the tower in an approved environment, paired with
+the prepatch tree.
+
+Recommendation: A and 1. Option 1 needs no deny-rule change and no push in this track.
+
+After the decision, commit the record and rerun acceptance on the new HEAD. A plan.md or
+spec.md edit is not a test-only or measure/runs commit. The orchestrator decides whether
+Review A, Review B, and adversarial-testing rerun. Also run one paired doctor.sh in the
+baseline worktree, or 'pnpm architecture:check --skip-input-snapshot-pin --policy v2' on
+HEAD, to classify the doctor drift.
+
+Facts changed. None for the company. No price, date, status, number, or name moved.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: nextjs_security_upgrade_20261127
+phase: Phase 1: Next.js security patch and verification
+commits: none; this pass is a gate and wrote only phase-acceptance-38619e4.json and phase-acceptance-38619e4.log
+tests_run: narrow pin gate through heavy-run (HEAVY_MIN_AVAIL_MB=1500, HEAVY_PRIORITY=p2) exit 0, 2 passed and 28 skipped; node require.resolve of next in 11 apps and packages/api all 16.4.6; read-only checks of pins, lock diff, test diff, baseline logs, and plan claims; no build, install, browser, or full suite was run
+files_changed: measure/runs/nextjs_security_upgrade_20261127/phase-acceptance-38619e4.json, measure/runs/nextjs_security_upgrade_20261127/phase-acceptance-38619e4.log
+plan_updates: none; plan.md was read only and no marker, task state, or evidence line changed
+known_failures: F1 Blocker: Primary build not run (heavy-run exit 65, standing PM rule 11-10 03:20, no baseline pair, no recorded waiver); AC-6 not met as written (12 of 33 per-app commands pass, 20 fail with identical prepatch failures, 1 not run; five of the 20 never completed on either tree); AC-7 no browser check; doctor.sh exits 1 at the architecture step with no paired baseline run; pre-existing missing_line=image-size 2 in the full pin guard; Nits F6 to F8
+handoff: Acceptance fails on F1 and needs two PM decisions. Q1: does the PM 08:05 baseline rule satisfy AC-6 for the 20 baseline-matched commands? Option A yes, record it in spec.md AC-6 and plan.md P1.5; Option B no, AC-6 stays pass as written. Q2: how does the Primary build gate close? Option 1 record a [b] deferred:pm line with the gated cd-apps build as substitute evidence and exempt the local build; Option 2 grant a written one-time exception to the deny rule and run one paired build per tree through heavy-run; Option 3 run the build off the tower in an approved environment, paired with the prepatch tree. Recommendation: A and 1. The delivered patch is correct and in scope, so no code or test change is needed. After the decision, commit the record, rerun acceptance on the new HEAD, and add one paired doctor.sh in the baseline worktree or the CI command 'pnpm architecture:check --skip-input-snapshot-pin --policy v2'. A plan.md or spec.md edit is not a test-only or measure/runs commit, so the orchestrator decides whether the three prerequisite audits rerun. Both artifacts sit under the ignored path measure/runs/, so the orchestrator needs git add -f. No merge, push, deploy, gcloud call, production check, or public claim was made. Master push stays held until P4.8.
+END_MEASURE_AGENT_RESULT

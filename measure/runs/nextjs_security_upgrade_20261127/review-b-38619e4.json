@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "agent": "measure-review-b",
+  "role": "security_and_data_handling",
+  "track_id": "nextjs_security_upgrade_20261127",
+  "phase": "Phase 1: Next.js security patch and verification",
+  "phase_base_sha": "7a4be820bba63408dda48b7ccf3308f5d468aa34",
+  "role_base_sha": "38619e4cba70191cdc7cc31e9033658246ab6ff6",
+  "audited_head_sha": "38619e4cba70191cdc7cc31e9033658246ab6ff6",
+  "head_is_current": true,
+  "focus_range": "7a4be820bba63408dda48b7ccf3308f5d468aa34..38619e4cba70191cdc7cc31e9033658246ab6ff6",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "Dependency-only patch: pnpm-workspace.yaml overrides.next, eleven app hard pins, packages/api hard pin, and pnpm-lock.yaml all move from 16.4.1 to 16.4.6; the packages/api peer range stays broad (>=15.0.0 || >=16.0.0). React, TypeScript, pnpm, and other deps are unchanged. The lock diff is Next-family only. Installed next resolves to 16.4.6 at the hoisted root and in standalone builds. No application source, auth, cookie, cache, image, secret, or data-handling code changed; only guard/test files and Measure evidence. The narrow pin gate passes (2/2); the full version guard still fails only on the pre-existing missing_line=image-size 2 advisory. Aggregate suite is not green: every remaining failure matches the prepatch baseline (00db249a3, 16.4.1) by exact test names and diagnostic codes; the 2026-10-28 security_upgrade_20261026 baseline covers pre-existing unrelated failures only. Primary build is a standing PM policy refusal (baseline build was not run) and no browser runtime was available, so those two gates remain unproven.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 low: Primary build is a standing PM policy refusal (heavy-run.sh exits 65, rule in heavy-deny.txt); P1.5 records check-types and tests for Primary but no build. Not patch-caused; needs a PM policy decision for any local Primary build.",
+    "F2 low: No browser runtime was available, so the normal-render browser checks in P1.5 were not run; normal render is unproven for all eleven apps.",
+    "F3 low: Full version guard tests/security-upgrade-version-guard.test.ts still fails on the pre-existing advisory missing_line=image-size 2 (29 passed / 1 failed); the narrow gate (-t 'keeps the ten override pins exact|every direct next/react/react-dom entry') passes 2/2. This failure predates the phase base and is unrelated to the Next patch.",
+    "F4 low: Aggregate suite is not green (12 failed / 172 passed vs Red 18 / 166); comparison-report.md classifies every remaining failure as identical to the prepatch baseline (00db249a3, 16.4.1) by exact test names and diagnostic codes, with zero new failures after matched preconditions. The 2026-10-28 security_upgrade_20261026 baseline covers pre-existing unrelated failures only.",
+    "F5 info: pnpm-workspace.yaml sets verifyDepsBeforeRun: false, so installed-version evidence is mandatory; root node_modules/next/package.json and standalone build node_modules resolve to 16.4.6. Apps share one hoisted root, so per-app resolution is the same root version.",
+    "F6 info: eslint-config-next and @next/eslint-plugin-next remain 16.0.0 (separate packages, not the framework); out of scope for this pin."
+  ],
+  "security_points": [
+    "1 pass: overrides.next moved from 16.4.1 to 16.4.6 in pnpm-workspace.yaml (line 118); it is an override, not a catalog entry.",
+    "2 pass: eleven app hard pins (www-reading-advantage, accounting, accounts, advantage-games, codecamp-advantage, reading-advantage, sales-advantage, science-advantage, storytime, workbooks, primary-advantage) and packages/api/package.json line 67 all equal 16.4.6.",
+    "3 pass: packages/api peerDependencies next range remains >=15.0.0 || >=16.0.0, unchanged from the phase base.",
+    "4 pass: pnpm-lock.yaml changes are Next-family only (next, @next/env, @next/swc-*, plus peer dependency strings); no React, TypeScript, pnpm, or other dependency changed.",
+    "5 pass: frozen install succeeded with corepack pnpm@11.8.0 (exit 0, Already up to date); installed next resolves to 16.4.6.",
+    "6 pass: no application source, route, API, auth, cookie, cache, image, secret, or data-handling code changed; only package manifests, lockfile, guard tests, and Measure evidence.",
+    "7 pass: narrow pin gate exits 0 (2 passed / 28 skipped) after the patch.",
+    "8 pass_with_note: auth/cookie/account-access/cache/image regression guards are unchanged source assertions; new guards assert ordinary cache headers and image handling only, with no exploit or payload content.",
+    "9 pass: no deployment, push, merge, or traffic move occurred; master push stays held until P4.8."
+  ],
+  "evidence": [
+    "HEAD is 38619e4cba70191cdc7cc31e9033658246ab6ff6 and the worktree is clean; git rev-parse HEAD matches the audited HEAD.",
+    "git diff --stat 7a4be820..38619e4 shows 101 files: package manifests, pnpm-workspace.yaml, pnpm-lock.yaml, guard tests, new ordinary cache/image tests, Measure plan and run artifacts. No app source outside tests.",
+    "grep '\"next\":' over apps/*/package.json and packages/api/package.json returns 16.4.6 for all eleven apps and packages/api line 67; line 73 keeps >=15.0.0 || >=16.0.0.",
+    "pnpm-workspace.yaml overrides.next = 16.4.6; catalog next is absent (override is under overrides).",
+    "lock diff (107 insertions / 107 deletions) contains only Next-family version strings and integrity hashes; no other package version changed.",
+    "node_modules/next/package.json version is 16.4.6; standalone build node_modules (www, accounts, storytime, accounting) also resolve to 16.4.6.",
+    "pnpm exec vitest run tests/security-upgrade-version-guard.test.ts -t 'keeps the ten override pins exact|every direct next/react/react-dom entry' -> exit 0, 2 passed / 28 skipped.",
+    "pnpm exec vitest run tests/security-upgrade-version-guard.test.ts -> exit 1, 29 passed / 1 failed, sole failure missing_line=image-size 2 (pre-existing).",
+    "comparison-report.md: per-app Green vs prepatch baseline (00db249a3, 16.4.1) exits match by exact failing test names and diagnostic codes; no patch-only regression. Primary build baseline was NOT run because of the standing PM policy refusal (exit 65) on both trees, so no Primary build comparison exists. No browser check ran.",
+    "No auth cookie config, secret, or tenant scoping code is in the diff.",
+    "Inspected (not changed by this audit): pnpm-workspace.yaml, pnpm-lock.yaml, eleven apps/*/package.json, packages/api/package.json, tests/security-upgrade-version-guard.test.ts, tests/security-upgrade-guard-list.ts, tests/security-upgrade-adversarial.test.ts, tests/security-upgrade-p2-adversarial.test.ts, the eight new ordinary cache/image tests, and measure/tracks/nextjs_security_upgrade_20261127/plan.md."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 38619e4cba70191cdc7cc31e9033658246ab6ff6",
+    "git status -> clean, branch security/nextjs-16-4-6-20261130",
+    "git diff --stat 7a4be820bba63408dda48b7ccf3308f5d468aa34..38619e4cba70191cdc7cc31e9033658246ab6ff6",
+    "grep -rn '\"next\":' apps/*/package.json packages/api/package.json -> all 16.4.6 plus broad peer range",
+    "diff of lock package keys before/after -> only next-family changes",
+    "cat node_modules/next/package.json -> version 16.4.6",
+    "find .../standalone/node_modules/next/package.json -> 16.4.6",
+    "pnpm exec vitest run tests/security-upgrade-version-guard.test.ts -t 'keeps the ten override pins exact|every direct next/react/react-dom entry' -> exit 0, 2 passed",
+    "pnpm exec vitest run tests/security-upgrade-version-guard.test.ts -> exit 1, 29 passed / 1 failed (missing_line=image-size 2, pre-existing)"
+  ],
+  "changed_files": [
+    "measure/runs/nextjs_security_upgrade_20261127/review-b-38619e4.json",
+    "measure/runs/nextjs_security_upgrade_20261127/review-b-38619e4.log"
+  ],
+  "confidence": "high",
+  "retry_recommendation": "none",
+  "route": "opencode/beam-free",
+  "data_flow_notes": [
+    "No data flow, auth, session, cookie, tenant, organization, secret, or persistence code changed; the diff is dependency metadata plus guard assertions.",
+    "Auth cookie configuration and ordinary cache/image behavior are unchanged in source; new tests assert the existing ordinary contracts only.",
+    "No migration or schema change exists.",
+    "Installed-version evidence (root and standalone next 16.4.6) is the live proof that the frozen lockfile resolved to the patched version; manifest text alone would not suffice.",
+    "verifyDepsBeforeRun: false makes stale-tree risk real; the evidence above closes that risk for the root and standalone builds."
+  ],
+  "consent_gate_a2": "not_applicable: no draft-to-published status transition for a named subject (school, person) is in scope; this track changes only dependency metadata and ordinary cache/image behavior assertions. No publish, deploy, or traffic move occurs.",
+  "registry_check_a6": "no overstatement: measure/tracks.md lists this track as [~] in progress, not resolved; no active registry claim of a resolved security state exists for this track. The archived security_upgrade_20261026 track is separate and not touched.",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "all eleven app pins, packages/api pin, and overrides.next equal 16.4.6; peer range and other deps unchanged; lock diff is Next-family only; installed next is 16.4.6."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "narrow pin gate passes 2/2; full version guard is 29/30 with one pre-existing failure (missing_line=image-size 2); aggregate suite still has 12 baseline failures and no browser check ran."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "the diff contains only dependency metadata, lock resolution, guard tests, ordinary cache/image assertions, and Measure evidence; no source, API, or contract change."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "installed-version evidence exists for the root and standalone builds, but Primary build and browser render checks are unproven due to policy refusal and absent browser."
+    }
+  ],
+  "notes": "Audit only; no repository file was edited. Primary build refusal and absent browser are documented limitations, not patch-caused defects. The aggregate suite is not claimed green. No merge, push, deploy, gcloud, production check, or public claim was made."
+}

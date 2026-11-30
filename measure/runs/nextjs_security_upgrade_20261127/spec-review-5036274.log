@@ -1,0 +1,39 @@
+Round 2 spec review
+status: pass
+audited_head_sha: 5036274b50c4071934f1ec66ac1360da76aad452
+retry_recommendation: none
+
+### What this track proposes
+The track changes Next.js from 16.4.1 to 16.4.6 in the workspace override, eleven apps, and packages/api. It reuses the version guards, adds or reuses normal behavior guards, and regenerates the lockfile. It verifies the installed version and runs app checks in sequence, with Primary last. The PM retains control of rollout.
+
+### How the current system works, per this spec
+The workspace override and the direct pins currently select Next.js 16.4.1. The packages/api manifest also declares a broad peer range. Existing version guards record the baseline, and the apps use their own test runners. The CD workflows monitor the workspace and lockfile but do not run as part of this track.
+
+### Findings
+- F4 [Major] spec.md FR-2 and §5; plan.md P1.1: The revised table names existing files, new files, and N/A categories, but it still omits named boundary cases for the eight new guards. Rationale: All eight new guard descriptions name normal behavior only. The accounts and sales N/A entries also cite browser checks rather than source evidence.
+
+Evidence:
+- F1 withdrawn: spec.md:33,64,66,70 and plan.md:28,52,60 specify overrides.next. The workspace and lockfile override locations match.
+- F2 withdrawn: spec.md:48-53 and plan.md:28 name six existing guard files. The named version locations contain 16.4.1. Only version metadata was inspected.
+- F3 withdrawn: plan.md:28,32-44 names the pin guard and app guard files. All 48 existing test paths and the one documentation path exist in Git. The eight new test paths do not exist.
+- F4 partially resolved: the table names the test locations and N/A categories. Named boundary cases and source evidence for accounts and sales N/A entries remain absent.
+- F5 withdrawn: spec.md:67-68,96 and plan.md:56,64 require a frozen install and installed version evidence before heavy checks. The workspace disables verifyDepsBeforeRun.
+- All eleven app manifests have an exact 16.4.1 pin and check-types, test, and build scripts. The packages/api dev pin and peer range match the spec.
+- The Primary-last order and the hold on merge, push, deploy, and production actions remain explicit.
+- The review checked the root problem, reuse, placement, scope, schema, API, dependency, edge behavior, and file locations. It found no remaining blocker.
+- No tests, builds, installs, browser checks, or network requests ran. No reproduction test content was inspected.
+- The audited HEAD matches the supplied baseline. The tracked worktree has no changes.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: nextjs_security_upgrade_20261127
+phase: track setup
+commits: none
+tests_run: none (read-only specification review)
+files_changed: measure/runs/nextjs_security_upgrade_20261127/spec-review-5036274.json and .log
+plan_updates: none
+known_failures: F4 remains Major; no blocking findings
+handoff: Final review passes the blocker gate. Route F4 to the owner under the round limit. No third review.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

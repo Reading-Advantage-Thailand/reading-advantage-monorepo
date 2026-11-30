@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "nextjs_security_upgrade_20261127",
+  "phase": "Phase 1: Next.js security patch and verification",
+  "baseline_sha": "7a4be820bba63408dda48b7ccf3308f5d468aa34",
+  "phase_base_sha": "7a4be820bba63408dda48b7ccf3308f5d468aa34",
+  "role_base_sha": "2dbb1840580ca06e367ed53c25808e5bcbab34fb",
+  "audited_head_sha": "2dbb1840580ca06e367ed53c25808e5bcbab34fb",
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "Narrow defensive re-run after the F1 record. The delta from the prior pass at 38619e4 holds only measure/ files: no product, manifest, lock, or test file changed, so the five prior coverage Nits stand unchanged. The safe narrow gate ran once through the heavy wrapper and exited 0 with 2 passed and 28 skipped, which matches plan.md:62. The new plan and spec amendments contain no overstatement: no 'all pass' claim, AC-5 and AC-6 are explicitly not claimed as all pass, AC-7 is explicitly not claimed, and semantic parity is explicitly unproven. The amendment facts check out against the recorded evidence: both Primary build-only Cloud Builds are SUCCESS, the 30-step lists are identical, the production service snapshot is byte-identical before and after, and traffic and latest-ready revisions are unchanged. The claim that this closes F1 of phase-acceptance-38619e4 is supported because F1 was the missing Primary build result and the paired run now supplies one SUCCESS on each tree. No blocking finding and no pending question. retry_recommendation is escalate_human by role rule; the PM may accept the open Nits without a remediation round.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit, carried from adversarial-testing-38619e4 F1] adversarial-testing: tests/security-upgrade-version-guard.test.ts:615 the direct manifest check is presence conditional, so a removed next pin stays invisible. The delta 38619e4..2dbb184 holds no test file, so the finding stands unchanged. Probes m4, m8b, and m8 of the prior pass showed one, eleven, or all twelve removed next pins keep the two target tests green. The workspace override still forces 16.4.6 at install time, so the delivered value stays correct. Rationale: the gap hides a future regression, not a wrong delivered result, so it is a Nit and needs no fix round.",
+    "F2 [Nit, carried from adversarial-testing-38619e4 F2] adversarial-testing: no committed assertion ties the packages/api peer range to the spec requirement that it stays broad. The version guard reads only dependencies and devDependencies at line 626, so peerDependencies at packages/api/package.json line 73 is outside its reach. Prior probe m6 narrowed that peer range to the exact string 16.4.6 and the two target tests still passed. The delivered peer range is unchanged at >=15.0.0 || >=16.0.0. Rationale: the AC-2 peer clause rests on reading the diff and not on a live guard, which is a coverage limit and not a wrong delivered value.",
+    "F3 [Nit, carried from adversarial-testing-38619e4 F3] adversarial-testing: the lockfile check is a floor and not an equality, so a lock that resolves above the declared pin passes. Prior probe m7 set the lock key to next@16.4.7 and the version guard reported only the pre-existing missing_line=image-size 2 row. The delivered lock resolves next at 16.4.6, and the frozen install with pnpm 11.8.0 fails when the lock does not match the manifests. Rationale: the guard proves a floor, and the exact equality is covered by the frozen install evidence and the diff inspection.",
+    "F4 [Nit, carried from adversarial-testing-38619e4 F4] adversarial-testing: the prefix filter of a guard row hides an older line of the same package when a floored line is also present. The react row uses the prefix 19.2., so prior probe m12 with react@19.1.0 beside react@19.2.9 produced no react failure. The next row uses an empty prefix, so prior probe m11 with next@16.4.1 beside next@16.4.6 did report package=next locked=16.4.1 fixed=16.4.6. Rationale: the next patch is not at risk, and the limit sits in a row outside this phase scope.",
+    "F5 [Nit, carried from adversarial-testing-38619e4 F5] adversarial-testing: the phase gate rests on a filtered subset of a red file. The full guard file exits 1 with 29 passed and 1 failed, and the only failure is the pre-existing missing_line=image-size 2. The narrow gate command that plan.md:62 records exits 0 with 2 passed and 28 skipped, so two of thirty tests carry the pin gate. The plan discloses this at plan.md:60, plan.md:62, and plan.md:93. Rationale: the disclosure is present and the failure is not patch caused, so this is a record of the gate shape and not a new defect.",
+    "F6 [Nit, new this pass] adversarial-testing: AC-6 as written at spec.md:97 still reads 'pass one at a time', and the satisfaction of AC-6 rests on the PM re-reading of 2026-11-30 recorded in the amendment sub-lines. The amendment discloses this beside the AC and states the 20 matched failures are NON-REGRESSION evidence, not passes, so nothing is hidden. Rationale: a reader of the AC line alone could over-read the result, but the attached amendment prevents the overstatement, so this is a record note and not a defect."
+  ],
+  "evidence": [
+    "The audited HEAD is 2dbb1840580ca06e367ed53c25808e5bcbab34fb and it equals the supplied audited_head_sha and role_base_sha. This pass wrote only the two files under measure/runs/ and made no commit. git status --porcelain shows only the two ignored artifact paths.",
+    "Check (a): git diff --name-only 38619e4cba70191cdc7cc31e9033658246ab6ff6..HEAD lists 21 paths, all under measure/. The paths are primary-build-runbook.md, the 18 files of the primary-paired folder, plan.md, and spec.md. No product, manifest, lock, or test file changed. The committed guard files and the eleven app manifests are identical to the prior pass, so the five prior Nits stand unchanged.",
+    "Check (b): the narrow gate command ran once through the foreground heavy wrapper with HEAVY_MIN_AVAIL_MB=1500 and HEAVY_PRIORITY=p2. It exited 0 with 2 passed and 28 skipped of 30 tests in 709 ms. The slot did not refuse and did not stall. The result matches the claim at plan.md:62 and the prior pass.",
+    "Check (c): the new amendments sit in the plan.md Primary paired build block and PM decision block and in the spec.md AC-6 and AC-7 amendment sub-lines. A grep for 'all pass', 'all checks pass', 'PASS=N', 'FAIL=0', 'semantic parity', and 'AC-7' over plan.md and spec.md found no overstatement. plan.md:109 and spec.md:103 state AC-5 and AC-6 are not claimed as all pass. spec.md:105 and plan.md:107 state AC-7 is not claimed. plan.md:108 and spec.md:102 state semantic parity is unproven.",
+    "The only 'all pass' strings in plan.md predate this delta. plan.md:54 claims the 8 new behavior guards all pass at HEAD, which the prior pass verified. plan.md:60 says 'Re-run the guards; all pass' and the same bullet discloses 'not all guards pass' for the pre-existing image-size row.",
+    "The quoted checker stop line 'Analyzer report hashes do not match current byte-identical reports' in plan.md:108 and spec.md:102 matches doctor-comparison/comparison.md:120-123 exactly. Both trees stop on the same stderr line, so semantic parity is unproven on both trees and the amendment says so.",
+    "primary-paired/prepatch.result.txt holds build_id=751b220c-8611-4514-8e2a-339d9cb53864 status=SUCCESS stream_exit=0. primary-paired/upgrade.result.txt holds build_id=3a11c49b-8419-4b95-bebb-21845a4add82 status=SUCCESS stream_exit=0. paired-build-ids.txt ties these ids to the prepatch and upgrade labels.",
+    "The claim 'Both complete logs contain the same 30-step list' holds. A diff of the step names extracted from prepatch.complete-log.txt and upgrade.complete-log.txt is empty, and each log holds 30 step lines.",
+    "The claim 'Production service primary-advantage-app is identical before and after' holds. primary-service.diff.txt is empty (0 lines), and a direct diff of primary-service-before.yaml and primary-service-after.yaml is empty.",
+    "The claim 'Traffic remains 100% on primary-advantage-app-00141-q2d; latest ready remains primary-advantage-app-00155-xah' holds in primary-service-before.yaml, and the empty diff extends it to the after snapshot.",
+    "The runbook commit 00aa2293e8e560e1821f1379451e6a6e042e027c exists in the branch history between 38619e4 and HEAD.",
+    "The claim 'This result closes F1 in phase-acceptance-38619e4' is supported. F1 was the blocker that the Primary build gate of FR-5 and AC-6 had no result on either tree after the heavy-run refusal at exit 65. The paired run supplies one build-only Cloud Build SUCCESS on the prepatch tree 00db249 and one on the upgrade tree 38619e4, which is the one-run-per-tree shape of the PM 08:05 baseline rule. The build now has a result on each tree and the result is SUCCESS on each tree.",
+    "The amendments record the PM decision of 2026-11-30 10:15 and 16:05 as the source of the AC-6 re-reading. This pass cannot verify the PM decision itself from the repository. The record is attributed and the amendment sits beside the AC, so the re-reading is transparent.",
+    "No probe ran in this pass. The delta holds no test or product change, so the prior probe results at 38619e4 carry over unchanged. No exploit, vulnerability reproduction, payload, crafted request, bypass test, attack payload, external probe, or app runtime check ran.",
+    "No source file, test file, manifest, lockfile, or plan file was edited. No merge, push, deploy, gcloud call, production check, or browser ran. The two artifacts sit under the ignored path measure/runs/, so the orchestrator needs a forced add to place them in git."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 2dbb1840580ca06e367ed53c25808e5bcbab34fb",
+    "git diff --name-only 38619e4cba70191cdc7cc31e9033658246ab6ff6..HEAD -> 21 paths, all under measure/",
+    "git log --oneline -5 -> 2dbb18405 record Primary build evidence; 00aa2293e update Primary paired build runbook; 38619e4cb prior pass base",
+    "git diff 38619e4c..HEAD -- measure/tracks/nextjs_security_upgrade_20261127/plan.md measure/tracks/nextjs_security_upgrade_20261127/spec.md -> the amendment text",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm exec vitest run tests/security-upgrade-version-guard.test.ts -t \"keeps the ten override pins exact|every direct next/react/react-dom entry\"' -> exit 0, 2 passed, 28 skipped",
+    "cat primary-paired/prepatch.result.txt primary-paired/upgrade.result.txt -> both SUCCESS, stream_exit=0",
+    "diff of the step names of prepatch.complete-log.txt and upgrade.complete-log.txt -> empty, 30 step lines each",
+    "wc -l primary-paired/primary-service.diff.txt -> 0; diff primary-service-before.yaml primary-service-after.yaml -> empty",
+    "grep -A3 traffic primary-service-before.yaml -> percent 100 on primary-advantage-app-00141-q2d, latestReadyRevisionName primary-advantage-app-00155-xah",
+    "grep -niE 'all pass|all checks pass|PASS=[0-9]+|FAIL=0|semantic parity|AC-7' plan.md spec.md -> only the qualified and disclosing lines",
+    "grep 'Analyzer report hashes' doctor-comparison/comparison.md -> lines 120-123 match the amendment quote",
+    "python3 read of phase-acceptance-38619e4.json -> F1 blocker text on the missing Primary build result",
+    "git status --porcelain; git check-ignore -> only the two artifact paths, both ignored"
+  ],
+  "tests_run": [
+    "narrow pin gate in the repository through the foreground heavy wrapper: exit 0, 2 passed, 28 skipped, 30 tests in the file, duration 709 ms"
+  ],
+  "changed_files": [
+    "measure/runs/nextjs_security_upgrade_20261127/adversarial-testing-2dbb184.json",
+    "measure/runs/nextjs_security_upgrade_20261127/adversarial-testing-2dbb184.log"
+  ],
+  "files_changed": [
+    "measure/runs/nextjs_security_upgrade_20261127/adversarial-testing-2dbb184.json",
+    "measure/runs/nextjs_security_upgrade_20261127/adversarial-testing-2dbb184.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "known_failures": [
+    "the full version guard file exits 1 with 29 passed and 1 failed, and the failure is the pre-existing missing_line=image-size 2 row that also fails at the phase base",
+    "20 per-app commands hold matched baseline failures after matched-precondition reruns; the amendments record them as NON-REGRESSION evidence under the PM 08:05 rule, not passes",
+    "no browser runtime was available, so no normal render browser check ran for any app and AC-7 stays unclaimed",
+    "semantic parity is unproven because the doctor checker stops on 'Analyzer report hashes do not match current byte-identical reports' on both trees",
+    "the pre-existing failures recorded by Green stay open, including the www drift guard, the unbuilt workspace dist chains, the reading check-types heap limit exit 134, the reading build exit 1 on missing workspace dists, the science database refusal, the storytime missing generated assets, and the codecamp session expiry, cold start, and Cloud Run contract tests"
+  ],
+  "handoff": "The audited HEAD 2dbb1840580ca06e367ed53c25808e5bcbab34fb equals the supplied audited_head_sha and role_base_sha. Check (a): the delta from the prior pass holds only measure/ files, with no product, manifest, lock, or test file, so the implementation findings of the prior pass stand unchanged. Check (b): the safe narrow gate ran once through the foreground heavy wrapper and exited 0 with 2 passed and 28 skipped, matching plan.md:62. Check (c): the new amendments overstate nothing. No 'all pass' claim exists. AC-5 and AC-6 are explicitly not claimed as all pass. AC-7 is explicitly not claimed. Semantic parity is explicitly unproven, and the quoted checker stop line matches doctor-comparison/comparison.md:120-123. The amendment facts verify: both Primary build-only Cloud Builds are SUCCESS, the 30-step lists are identical, the production service snapshot is byte-identical before and after, traffic stays 100% on primary-advantage-app-00141-q2d, and latest ready stays primary-advantage-app-00155-xah. The claim that the paired run closes F1 of phase-acceptance-38619e4 is supported because F1 was the missing Primary build result and each tree now holds one SUCCESS. No blocking finding and no pending question. Six Nits stay open: the five carried coverage Nits (removed direct pin invisible, no live peer range assertion, lock floor not equality, react row prefix filter width, two-of-thirty gate shape) and one new record note that AC-6 is satisfied only under the recorded PM re-reading. retry_recommendation is escalate_human by role rule; the PM may accept the Nits without a remediation round. No merge, push, deploy, gcloud call, production check, browser run, or public claim was made, and the master push stays held until P4.8. Both artifacts sit under the ignored path measure/runs/, so the orchestrator needs a forced add to place them in git.",
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The delivered metadata stayed at next 16.4.6 across twelve manifests, the override, and the lock since the prior pass, and the narrow gate at HEAD exits 0 with 2 passed and 28 skipped; the presence-conditional direct pin check at tests/security-upgrade-version-guard.test.ts:615 and the floor-only lock check keep the edges open."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The two pin tests fail first on a wrong version (prior pass probe m1: key=next expected=16.4.6 actual=16.4.1) and pass at HEAD, but a removed direct pin and a narrowed peer range still produce exit 0 (prior probes m4, m6, m8)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only 38619e4..HEAD lists 21 paths, all under measure/, with no product, manifest, lock, or test file, exactly the docs and records scope the re-run brief states."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every amendment claim ties to a recorded artifact: prepatch.result.txt and upgrade.result.txt hold status=SUCCESS, primary-service.diff.txt is empty, the step-list diff is empty, and the checker stop quote matches doctor-comparison/comparison.md:120-123."
+    }
+  ]
+}

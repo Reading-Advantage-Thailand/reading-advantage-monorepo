@@ -1,0 +1,32 @@
+# Green evidence log — Doctor comparison (2026-11-30)
+
+Role: jr-green. Scope: Phase acceptance F3 evidence only. No patch remediation ran.
+
+Immutable `phase_base_sha=7a4be820bba63408dda48b7ccf3308f5d468aa34`.
+Immutable `role_base_sha=38619e4cba70191cdc7cc31e9033658246ab6ff6`.
+Patched HEAD stayed `38619e4cba70191cdc7cc31e9033658246ab6ff6`.
+Baseline HEAD stayed `00db249a385216b14ee9ac94bfbf500b554b2707`.
+
+Both doctor commands exited 1 with the same analyzer input snapshot mismatch. Their four structural guard steps passed. The baseline result proves the mismatch predates the patch.
+
+The patch changes thirteen analyzer-scoped manifests. The snapshot mismatch is a byte-identity result, not a semantic architecture finding.
+
+Both skip-pin architecture commands exited 1 before analysis. The nested script selected pnpm 11.28.12 against the repository pin 11.8.0. No semantic verdict was produced. No retry ran.
+
+No commit was made. Evidence stays under `measure/runs/nextjs_security_upgrade_20261127/doctor-comparison/`.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: nextjs_security_upgrade_20261127
+phase: Phase 1: Next.js security patch and verification
+phase_base_sha: 7a4be820bba63408dda48b7ccf3308f5d468aa34
+role_base_sha: 38619e4cba70191cdc7cc31e9033658246ab6ff6
+commits: none; audited HEAD unchanged
+tests_run: patched doctor exit 1; baseline doctor exit 1; both show the same analyzer input snapshot hash mismatch and four structural PASS lines; patched skip-pin architecture check exit 1 before analysis; baseline skip-pin architecture check exit 1 before analysis; both architecture attempts stop on pnpm 11.28.12 versus the 11.8.0 repository pin
+files_changed: measure/runs/nextjs_security_upgrade_20261127/doctor-comparison/environment.txt; patched-doctor.log; baseline-doctor.log; patched-architecture-skip-pin.log; baseline-architecture-skip-pin.log; comparison.md; green-38619e4.log
+plan_updates: none
+known_failures: doctor exits 1 on the same snapshot identity mismatch at both HEADs; semantic architecture isolation is unavailable because both skip-pin commands stop at pnpm version validation; no semantic findings count exists
+dispositions: F3=CONTEST(patched-doctor.log:13 and baseline-doctor.log:11 show the identical snapshot mismatch at both HEADs; v2-manifest-validation.ts:889-898 includes pnpm-workspace.yaml and all twelve changed workspace manifests)
+handoff: F3 has direct baseline evidence. The snapshot mismatch predates the patch and is not a semantic finding. The skip-pin checker produced no semantic result because both attempts stopped at pnpm version validation. Do not infer semantic parity. No FIX item exists, so no Green commit ran. An authorized record role can stage these files later.
+END_MEASURE_AGENT_RESULT

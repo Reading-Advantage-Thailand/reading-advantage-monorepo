@@ -1,0 +1,32 @@
+Phase acceptance rerun. Route openai/gpt-6.2-sol#high.
+Phase base 7a4be820bba63408dda48b7ccf3308f5d468aa34.
+Role base and audited HEAD 2dbb1840580ca06e367ed53c25808e5bcbab34fb.
+
+Verdict: pass under the recorded PM amendments. F1 closes with paired build SUCCESS
+on prepatch 00db249a3 and upgrade 38619e4cb. Both full logs have equal ordered 30-step
+lists and the expected Next versions. The captured production fields match.
+F2 closes only under the amended AC-6 standard, not the literal all-pass standard.
+13 of 33 required app commands have successful results; 20 have matched failures.
+F3: both doctor and direct architecture checker failures match. Semantic parity
+remains unproven. The strategy does not name doctor or CI architecture as a gate.
+F5: no browser runtime was available; AC-7 is conditional and unclaimed.
+F4/F6/F7/F8 remain record notes. The full guard remains red on its baseline failure.
+The narrow gate passed (2 passed, 28 skipped). All twelve installed and direct
+Next pins are 16.4.6. The peer range stays broad. The lock diff is patch-only.
+Fresh applicable reviews identify the audited HEAD. Review C does not apply.
+No test-only commit allowance applies. A5 has no unqualified false pass claim.
+No source, plan, test, or registry file changed in this role.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: nextjs_security_upgrade_20261127
+phase: Phase 1: Next.js security patch and verification
+commits: none
+tests_run: foreground heavy-run narrow pin gate exit 0 (2 passed, 28 skipped); twelve manifest and installed Next versions are 16.4.6; read-only phase diff, paired build and production snapshot checks passed
+files_changed: measure/runs/nextjs_security_upgrade_20261127/phase-acceptance-2dbb184.json, measure/runs/nextjs_security_upgrade_20261127/phase-acceptance-2dbb184.log
+plan_updates: none
+known_failures: 20 matched required app failures are non-regression evidence, not passes; full pin guard has one pre-existing image-size failure; browser unavailable; doctor and architecture checker fail identically, semantic parity unproven; record notes F4/F6/F7/F8 remain
+handoff: Acceptance passes on 2dbb1840580ca06e367ed53c25808e5bcbab34fb under the recorded PM AC-6 amendment. Both authorized Primary build-only builds succeeded and captured production fields match. Fresh applicable reviews target this HEAD. AC-7 is conditional and not claimed. No outstanding mandatory gate or decision. Preserve the ignored doctor evidence and audit artifacts. No merge, push, or deploy is authorized; master push stays held until P4.8.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
