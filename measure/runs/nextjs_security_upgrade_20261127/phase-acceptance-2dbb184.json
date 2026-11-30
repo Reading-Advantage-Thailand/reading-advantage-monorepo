@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "Phase 1 passes under the recorded PM amendments. Both Primary build-only Cloud Builds succeeded. The 20 matched required command failures are non-regression evidence, not passes. The narrow pin gate passes. Browser checks remain conditional and unclaimed. Architecture failures match, but semantic parity remains unproven.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F3 [Nit] phase-acceptance: The doctor and direct architecture checker fail on both trees. Neither checker produces a semantic architecture verdict. Doctor is not a named phase gate.",
+    "F4 [Nit] phase-acceptance: Four of eight new behavior guards inspect source text. These are artifact checks, not Next runtime proof. The other four call app code.",
+    "F6 [Nit] phase-acceptance: Older plan and comparison lines use AC5 for the per-app gate. The spec calls it AC-6. The frozen install and installed version evidence satisfy AC-5.",
+    "F7 [Nit] phase-acceptance: Older records retain an omitted non-frozen install, superseded first-run counts, two versus three dist-state cases, qualified all-pass task wording, six unchanged synthetic fixtures, and an earlier noncanonical Green block. The final evidence and amendments disclose the actual results.",
+    "F8 [Nit] phase-acceptance: The prior adversarial coverage notes remain. They concern removed pins, the peer range, lock equality, the React filter, and the narrow test selection. Direct inspection confirms the delivered values. The full guard has one baseline failure.",
+    "Record note: Review B uses role=security_and_data_handling and track_id, and omits baseline_sha. Its agent, phase, track ID, exact SHA fields, and canonical log identify the review. The installed audit schema validator accepts the result shape."
+  ],
+  "evidence": [
+    "HEAD 2dbb1840580ca06e367ed53c25808e5bcbab34fb equals the supplied role base and audited HEAD. The phase base is an ancestor. The worktree is clean. Review A, Review B, and adversarial-testing all pass on this HEAD with empty blocker and violation arrays. Their final log blocks are complete. No test-only HEAD allowance applies.",
+    "Review C is not applicable to unchanged UX/API contracts per test-strategy.md:14. The spec AC-7 amendment records no browser runtime. No UX, API, or app source changed.",
+    "The phase diff contains 121 paths, including 26 outside measure/: 14 manifest and lock paths, eight new guard tests, and four root guard files. The 21 paths since 38619e4 are records only. No framework contract-test, filter, or registry surface changed. A3, A4, A6, and A7 do not apply.",
+    "F1 withdrawn: primary-paired submit and archive-proof files identify prepatch 00db249a385216b14ee9ac94bfbf500b554b2707 and upgrade 38619e4cba70191cdc7cc31e9033658246ab6ff6. Build IDs are 751b220c-8611-4514-8e2a-339d9cb53864 and 3a11c49b-8419-4b95-bebb-21845a4add82. Both result and describe files report SUCCESS. Both stream exits are 0. Prepatch finished before upgrade started. Full logs have equal ordered 30-step lists, expected Next versions and successful local image tags. The runbook config has no image output. The captured production service fields match byte for byte, and primary-service.diff.txt is empty. F1 closes by the authorized off-tower paired build, not by ignoring the local exit 65 refusal.",
+    "F2 withdrawn: spec.md AC-6 and plan.md P1.5 record the PM 10:15 and 16:05 reading of the 08:05 rule. This changes acceptance to no patch-only failure. The prior literal all-pass standard is not met. baseline/summary.txt and comparison-report.md record matched failures after reruns. The advantage-games test passes after a matched-precondition rerun. With the Primary pair, 13 of 33 required commands have successful results and 20 have matched failures. The supplemental science unit run is outside the 33. Five failures do not reach completion on either tree. This meets the amended standard only.",
+    "F3 withdrawn as to missing baseline attribution: both doctor logs show the same input snapshot mismatch. Both direct-retry stderr logs show Analyzer report hashes do not match current byte-identical reports. Both doctor runs exit 1, and the direct retries produce no architecture findings. The strategy names pin, install, per-app checks, rollback, CD proof, and applicable reviews as gates. It names no doctor or CI architecture gate. Semantic parity remains unproven.",
+    "F5 withdrawn as a gate concern: AC-7 and the strategy require normal render where a browser is available. The amended spec and plan record no runtime and do not claim the browser checks passed. Browser proof remains absent.",
+    "P1.1 and AC-1: mid-red-7a4be82.log records the pin failure on 16.4.1 and the eight new guard results. git diff 7a4be820..2d04adaf5 shows only tests and the plan. The older image-size failure also appears in baseline evidence. P1.2 and AC-2: this role ran the narrow pin gate once through foreground heavy-run. Exit 0, two passed, 28 skipped. The full file is not claimed green.",
+    "AC-2 to AC-4: node inspection resolves Next 16.4.6 from eleven apps and packages/api. All twelve manifests declare 16.4.6. The packages/api peer range remains >=15.0.0 || >=16.0.0. pnpm-workspace.yaml:118 sets overrides.next, not catalog. The lock diff has 107 insertions and 107 deletions, in Next version or integrity lines. Its Next keys name only 16.4.6. The root test diff changes live expectations and their related fixture. The six unchanged fixture references remain synthetic or historical.",
+    "P1.3 and AC-5: f2741a3f and the Green log record frozen install success with pnpm 11.8.0, then per-app installed version evidence. The current resolution check confirms all twelve versions. The frozen run was a no-op after the earlier non-frozen resolution.",
+    "P1.4: the plan lists the two Green reverts and the frozen install rollback without executing it. P1.5: baseline and Primary paired evidence account for every required command under the amended standard. Reading check-types exits 134 on both trees. Its build exits 1 on matching missing dists.",
+    "P1 final and AC-8: 4a9e04a09 records affected-apps output and gated, direct, and excluded modes. No deployment, merge, or push appears in the phase range. The separate authorized build-only run captures production fields read-only and does not authorize traffic changes. All six tasks have [x] and commit evidence.",
+    "A5: plan.md:60 uses prospective all-pass task wording, but the same line explicitly states not all guards pass. Lines 62, 78, 93, and 109 disclose nonzero exits, selection, and non-regression rather than all-pass. The narrow gate independently exits 0. The older wording is a record note, not an unqualified claim that the full file passed.",
+    "Only the supplied result and log were written. No browser, full suite, app build, install, network, vulnerability reproduction, or production request ran in this acceptance role. No commit or implementation change was made."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git merge-base --is-ancestor 7a4be820 HEAD; git log and git diff --name-status 7a4be820..HEAD; git diff --name-status 38619e4..HEAD",
+    "Read current spec, plan, test-strategy, earlier acceptance F1-F8, Red and Green logs, and fresh review A, review B, and adversarial results and logs",
+    "Read primary-paired submit, archive proof, result, describe and full log evidence; Python ordered step comparison: 30/30 equal, service snapshots equal, service diff 0 bytes, expected version lines",
+    "Read baseline/comparison-report.md, summary.txt, comparison.txt and doctor-comparison/comparison.md; compare direct retry stderr and doctor diagnostics",
+    "git diff 7a4be820..HEAD for manifest, lock, and guard changes; lock numstat 107/107; inspect override and lock keys; node require.resolve from eleven apps and packages/api",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm exec vitest run tests/security-upgrade-version-guard.test.ts -t \"keeps the ten override pins exact|every direct next/react/react-dom entry\"' : exit 0, 2 passed, 28 skipped",
+    "grep A5 plan claims and task markers; inspect installed audit schema validator"
+  ],
+  "changed_files": [
+    "measure/runs/nextjs_security_upgrade_20261127/phase-acceptance-2dbb184.json",
+    "measure/runs/nextjs_security_upgrade_20261127/phase-acceptance-2dbb184.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "role": "phase-acceptance",
+  "track": "nextjs_security_upgrade_20261127",
+  "phase": "Phase 1: Next.js security patch and verification",
+  "phase_base_sha": "7a4be820bba63408dda48b7ccf3308f5d468aa34",
+  "role_base_sha": "2dbb1840580ca06e367ed53c25808e5bcbab34fb",
+  "audited_head_sha": "2dbb1840580ca06e367ed53c25808e5bcbab34fb",
+  "head_is_current": true,
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "All twelve installed and direct Next values are 16.4.6, and both Primary result files report SUCCESS; matched failures limit runtime proof."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The narrow gate exits 0 with two tests, but source-string guards and the full guard baseline failure limit behavior proof."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff has 26 non-Measure paths, all manifests, lockfile, or named tests."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Primary result files, ordered step lists, and equal service snapshots corroborate the amendments; browser and semantic architecture evidence remain absent."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The ordered-step comparison, version inspection, and production snapshot comparison agree with Review A."},
+    {"reviewer_role": "review-b", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding", "agreed": true, "score": 4, "evidence": "The records-only diff and build evidence agree with Review B, but its JSON has noncanonical identity fields."},
+    {"reviewer_role": "adversarial", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding", "agreed": true, "score": 5, "evidence": "The narrow gate independently exits 0 with two tests, and the recorded coverage limits remain disclosed."}
+  ],
+  "baseline_sha": "2dbb1840580ca06e367ed53c25808e5bcbab34fb"
+}

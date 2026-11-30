@@ -1,0 +1,8 @@
+$ tsc --noEmit
+app/[locale]/entry/entry-art.tsx(1,27): error TS2307: Cannot find module '../../look/places/path-p.webp' or its corresponding type declarations.
+app/[locale]/entry/entry-art.tsx(6,28): error TS2307: Cannot find module '../../look/places/path-d.webp' or its corresponding type declarations.
+app/[locale]/entry/entry-logo.tsx(1,23): error TS2307: Cannot find module '../../look/logo/storytime-advantage.svg' or its corresponding type declarations.
+app/[locale]/frame.tsx(1,23): error TS2307: Cannot find module '../look/logo/storytime-advantage.svg' or its corresponding type declarations.
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/apps/storytime:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] storytime@0.1.0 check-types: `tsc --noEmit`
+Exit status 2

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "status": "fail",
+  "summary": "Acceptance fails on one blocker. The delivered patch is correct and in scope. The pin, lock, install, and guard work holds up on re-check. spec.md FR-5 and AC-6 also require the Primary build, and it has no result. heavy-run refused it with exit 65 under standing PM rule 11-10 03:20, and no baseline Primary build exists. Twenty other per-app commands exit nonzero. Each matches an identical prepatch failure, so the PM 08:05 rule classes them as known baseline debt and not as regressions. They are not passes, and AC-6 is not met as written. Doctor drift is not proven pre-existing. No browser check ran. The PM must record two decisions. Then acceptance reruns on the new HEAD.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: The Primary build gate of spec.md FR-5 (line 68) and AC-6 (line 97) has no result. heavy-run refused the command with exit 65 under standing PM rule 11-10 03:20 (fourth rule in /home/daniebo/.config/ra-slots/heavy-deny.txt). The baseline Primary build did not run either. The PM 08:05 baseline rule needs one run on each tree, so it cannot classify this gate. No recorded PM waiver exists, and the route approval waives nothing. Rationale: spec.md makes the build mandatory, and Primary is the last and largest app. The gate result is unknown. It is not a pass."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] phase-acceptance: AC-6 is not met as written. Of 33 per-app commands, 12 exit 0, 20 exit nonzero, and 1 did not run. Each of the 20 matches an identical prepatch failure on the same command, after matched re-runs. The PM 08:05 rule classes them as known baseline debt and not as regressions. Five of the 20 never completed on either tree: the codecamp-advantage, reading-advantage, sales-advantage, and workbooks builds stop on unbuilt workspace dists, and the reading-advantage type check exits 134 on heap exhaustion. Those five commands give no proof for Next 16.4.6 itself. Rationale: Baseline debt is not a pass. The PM must confirm that the 08:05 rule is the AC-6 standard before acceptance can pass.",
+    "F3 [Major] phase-acceptance: Doctor drift is not proven pre-existing. Green recorded that bash measure/doctor.sh exits 1 at the architecture step with 'Analyzer input snapshot hash does not match current bytes'. Green called this unrelated and pre-existing, with no paired baseline run. packages/architecture-enforcement/src/v2-manifest-validation.ts:880-910 shows that the snapshot hashes pnpm-workspace.yaml, apps/*/package.json, and packages/*/package.json. This patch changed 13 of those files, so the pin cannot match HEAD whatever its state at the phase base. CI runs 'pnpm architecture:check --skip-input-snapshot-pin --policy v2' (.github/workflows/ci.yml:213), and no role ran that command on this patch. Rationale: The PM 08:05 rule needs the same command on both trees. Doctor is not a named gate in spec.md or test-strategy.md, so this finding does not block.",
+    "F4 [Major] phase-acceptance: Four of the eight new guards read source text and assert strings. They are apps/www-reading-advantage/src/__tests__/next-cache-behavior.test.ts, apps/reading-advantage/__tests__/cache-behavior.test.ts, apps/reading-advantage/__tests__/image-handling.test.ts, and apps/primary-advantage/lib/__tests__/cache-behavior.test.ts. They pass the same on 16.4.1 and 16.4.6 by design. They guard app source and prove no Next runtime behavior. plan.md calls all eight 'ordinary behavior guards'. The other four call real code: the accounting session route, the accounting public-url helper, the Storytime proxy, and the workbooks editions route. Rationale: test-strategy.md (lines 46-48) separates artifact tests from live behavior tests. These four are artifact tests.",
+    "F5 [Nit] phase-acceptance: No normal-render browser check ran for any of the eleven apps. spec.md AC-7 (line 98) says 'where available'. This gate did not run a browser. It relies on the Green, Review A, and Review B records for the unavailability. AC-7 is unproven. It is not passed.",
+    "F6 [Nit] phase-acceptance: plan.md:78, plan.md:93, and baseline/comparison-report.md:72-73 call the per-app gate 'AC5'. spec.md numbers that gate AC-6. Spec AC-5 is the frozen install and installed-version proof, and it is met. Fix the label so 'AC5 not claimed' does not read as AC-5 failing.",
+    "F7 [Nit] phase-acceptance: Five record-accuracy gaps remain. (a) plan.md:68 omits the 'pnpm install --no-frozen-lockfile' run (06:11-06:18) that resolved the graph. The recorded frozen install was a no-op (Review A F1). (b) plan.md:82-83 keep first-run numbers for accounts and advantage-games, and the matched re-runs changed them. plan.md:94 and comparison-report.md:67 say two dist-state artifacts, and the table lists three. (c) The P1.2 task text still says 'all pass', and its evidence says 29 of 30. (d) spec.md 3.1 lists six fixture lines that stayed at 16.4.1: adversarial lines 855, 859, 867 and p2-adversarial lines 111, 1122, 1192. plan.md gives no reason. They are synthetic or historical inputs and their tests pass. (e) green-00db249.log keeps an earlier block with 'status: pass', written before the baseline pairing. The last block is the canonical one.",
+    "F8 [Nit] phase-acceptance: The adversarial-testing Nits F1 to F5 stay open. The pin guard cannot see a removed direct pin. No test guards the packages/api peer range. The lock check is a floor and not an equality. A prefix filter hides an older react line. The pin gate rests on 2 of 30 tests. I re-checked the delivered values and they are correct today. These gaps hide future regressions only."
+  ],
+  "evidence": [
+    "HEAD is 38619e4cba70191cdc7cc31e9033658246ab6ff6 and equals the supplied audited_head_sha. git status shows a clean worktree. Review A, Review B, and adversarial-testing all name this HEAD. No commit sits between their HEAD and the audited HEAD, so no test-only commit allowance applies.",
+    "The phase diff 7a4be820..38619e4 holds 101 files. 26 sit outside measure/: 14 manifest and lock paths, 8 new guard tests, and 4 root guard tests. No app source, route, API, or UX file changed. The diff touches no measure/tracks.md, doctor, contract-test, or filter file. A3, A4, A6, and A7 do not apply to this diff.",
+    "Review C and ux-browser-review artifacts do not exist. test-strategy.md (line 14) marks UX/API review not applicable, and no UX-relevant file changed. Browser review is not applicable for lack of a browser.",
+    "Pins re-checked: grep of apps/*/package.json and packages/api/package.json shows next 16.4.6 in all eleven apps and at packages/api/package.json:67. Line 73 keeps the peer range '>=15.0.0 || >=16.0.0'. pnpm-workspace.yaml overrides.next is 16.4.6 under overrides, not catalog. verifyDepsBeforeRun stays false at line 140.",
+    "Installed version re-checked: require.resolve of next/package.json from each of the eleven app directories and from packages/api returns version 16.4.6, all at the hoisted root node_modules/next. pnpm-lock.yaml holds only next@16.4.6 keys at lines 12150, 24033, and 24060. AC-5 holds.",
+    "Lock diff re-checked: git diff 00db249a3 9613f5f8f -- pnpm-lock.yaml is 107 insertions and 107 deletions. Every changed line outside a next string is a resolution integrity line of the Next family, which Review A confirmed one by one. AC-4 holds.",
+    "Narrow gate re-run by this role: 'pnpm exec vitest run tests/security-upgrade-version-guard.test.ts -t \"keeps the ten override pins exact|every direct next/react/react-dom entry\"' through heavy-run exited 0 with 2 passed and 28 skipped. This matches plan.md:62. AC-2 holds. The full pin guard still fails once on the pre-existing missing_line=image-size 2 row, which adversarial-testing re-ran and traced to the phase base lock.",
+    "Red check: mid-red-7a4be82.log and plan.md:53 record two failures on 16.4.1: 'key=next expected=16.4.6 actual=16.4.1' and 'package=next locked=16.4.1 fixed=16.4.6'. Both are gone after the patch. AC-1 holds. The test diff holds only live next expectations and one labeled fixture. AC-3 holds.",
+    "A5 check: plan.md makes no 'all checks pass' claim that fails against reality. plan.md:62, 78, 93, and 94 state that the full guard fails once, that outcomes are attempts, and that the aggregate suite is not claimed. Primary, reading, www, and storytime test summaries in the patched and baseline logs match exactly: 36 failed and 2568 passed; 1 and 1066; 1 and 1516; 10 and 2018.",
+    "Per-app tally from plan.md:80-90 and summary.txt after matched re-runs: check-types 6 pass and 5 fail, test 1 pass and 10 fail, build 5 pass and 5 fail and 1 refused. Total 12 pass, 20 fail, 1 not run. All 20 failures have a baseline pair with the same identifiers in comparison.txt. The storytime pair differs only by checkout path.",
+    "Primary build: plan.md:90 and comparison-report.md:53-61 record exit 65 with 'PM rule 11-10 03:20: no local Primary Next build on this machine (tower)'. heavy-deny.txt holds the rule. The heavy-run log at /home/daniebo/.local/state/heavy-run.log shows the same refusal text. No bypass was tried, and the baseline build was not run.",
+    "New guard review: the accounting session and public-url guards, the Storytime proxy guard, and the workbooks editions guard call real code. The www cache, reading cache, reading image, and primary cache guards assert strings in route or page source. Their file headers say so. Each file holds 2 cases, which gives the 16 recorded passes.",
+    "Doctor attribution: bash measure/doctor.sh was not re-run by this role. The known-drift line in measure/doctor.sh:15 differs from the message Green recorded, so doctor exits 1 as a tool failure. The 13 analyzer input files changed by this patch are pnpm-workspace.yaml, eleven apps/*/package.json, and packages/api/package.json.",
+    "Policy check: no merge, push, deploy, gcloud call, production check, or public claim appears in the range. The registry row at measure/tracks.md:48 stays [~]. All six plan tasks carry [x] with commit evidence. No task is incomplete.",
+    "This role did not create an exploit, a payload, or a probe, and did not edit source, plan, test, or registry files. It wrote only the two artifacts under measure/runs/. Those paths are ignored by git, so the orchestrator needs 'git add -f' to commit them."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --format='%H %s' 7a4be820..HEAD; git diff --stat and --name-only 7a4be820..38619e4",
+    "node -e require.resolve('next/package.json') from each of eleven app directories and packages/api",
+    "grep -n '\"next\":' apps/*/package.json packages/api/package.json; sed -n 114,122p pnpm-workspace.yaml; grep -n 'verifyDepsBeforeRun' pnpm-workspace.yaml; grep -nE '^  next@' pnpm-lock.yaml",
+    "git diff 00db249a3 9613f5f8f -- pnpm-lock.yaml (shortstat and lines outside next strings)",
+    "git diff 7a4be820..HEAD -- tests/ (changed lines only)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm exec vitest run tests/security-upgrade-version-guard.test.ts -t \"keeps the ten override pins exact|every direct next/react/react-dom entry\"' -> exit 0, 2 passed, 28 skipped",
+    "grep summary lines in baseline/patched-{primary,reading,www,storytime}-test.log and baseline-*-test.log; read baseline/comparison-report.md, summary.txt, comparison.txt",
+    "read spec.md, plan.md, test-strategy.md, mid-red-7a4be82.log, green-00db249.log, review-a, review-b, and adversarial-testing JSON and logs at 38619e4",
+    "read the eight new guard test files; read measure/doctor.sh, .github/workflows/ci.yml:213, v2-manifest-validation.ts:128-136 and 880-910, heavy-deny.txt",
+    "git diff --name-only 7a4be820..HEAD -- measure/tracks.md measure/doctor.sh tests/orchestrator_*.sh scripts skills .agents (empty)"
+  ],
+  "changed_files": [
+    "measure/runs/nextjs_security_upgrade_20261127/phase-acceptance-38619e4.json",
+    "measure/runs/nextjs_security_upgrade_20261127/phase-acceptance-38619e4.log"
+  ],
+  "test_strategy_violations": [
+    "test-strategy.md P1.2 Green gate (line 34) requires each app's build, with Primary last. The Primary build did not run (exit 65 policy refusal). See F1."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "role": "phase-acceptance",
+  "track": "nextjs_security_upgrade_20261127",
+  "phase": "Phase 1: Next.js security patch and verification",
+  "phase_base_sha": "7a4be820bba63408dda48b7ccf3308f5d468aa34",
+  "role_base_sha": "38619e4cba70191cdc7cc31e9033658246ab6ff6",
+  "audited_head_sha": "38619e4cba70191cdc7cc31e9033658246ab6ff6",
+  "head_is_current": true,
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The pins, lock, and install are right (pnpm-workspace.yaml:118 and twelve manifests at 16.4.6), but spec.md AC-6 and FR-5 are unmet for 20 failing commands and the unrun Primary build."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "The narrow pin gate exits 0 with 2 passed, but four of the eight new guards assert source strings that pass the same on 16.4.1 (for example apps/primary-advantage/lib/__tests__/cache-behavior.test.ts)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only 7a4be820..38619e4 shows 26 files outside measure/: manifests, lock, and test files only, with no app source change."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every claim ties to a log or exit in baseline/summary.txt and comparison.txt, but plan.md:68 omits the non-frozen install and doctor drift has no baseline pair."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Its pin, lock-diff, and installed-version claims matched my re-check (107/107 lock lines, twelve manifests at 16.4.6), but it did not raise the unrun mandatory Primary build as an acceptance gap."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "opencode/beam-free",
+      "agreed": true,
+      "score": 3,
+      "evidence": "The security verdict is right and the narrow gate matched my run (exit 0, 2 passed), but it rated the Primary build and browser gaps low and gave less line-level proof than review-a."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Its gate claims matched my re-run (narrow exit 0 with 2 passed and 28 skipped, pre-existing image-size row, Primary refusal), and its five Nits are real coverage limits."
+    }
+  ]
+}

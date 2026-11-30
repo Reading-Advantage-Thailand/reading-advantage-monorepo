@@ -1,0 +1,5 @@
+$ NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit
+app/api/v1/apk/complete/route.ts(79,50): error TS2339: Property 'learningEvidence' does not exist on type '{}'.
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/apps/primary-advantage:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] primary-advantage@0.1.0 check-types: `NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit`
+Exit status 2

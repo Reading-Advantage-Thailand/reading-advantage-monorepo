@@ -1,0 +1,15 @@
+STARTED_AT=2026-11-30T09:58:00+07:00
+WORKTREE=/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade
+HEAD=38619e4cba70191cdc7cc31e9033658246ab6ff6
+GIT_STATUS_BEFORE=
+COMMAND=HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade && corepack pnpm@11.8.0 architecture:check --skip-input-snapshot-pin --policy v2'
+$ pnpm --filter @reading-advantage/architecture-enforcement exec tsx src/architecture-check-cli.ts --skip-input-snapshot-pin --policy v2
+[ERROR] This project is configured to use 11.8.0 of pnpm. Your current pnpm is v11.28.12
+Corepack invoked pnpm with this version, and pnpm does not switch versions when running under corepack.
+Align the "packageManager" field in package.json with "devEngines.packageManager", or invoke pnpm directly (without corepack) so it can switch versions automatically.
+If you want to bypass this version check, you can set the "pmOnFail" configuration to "warn" or "ignore" (e.g. via --pm-on-fail=ignore). If using "devEngines.packageManager", you can set its "onFail" to "warn" or "ignore"
+[ELIFECYCLE] Command failed with exit code 1.
+COMMAND_EXIT=1
+FINISHED_AT=2026-11-30T09:58:30+07:00
+HEAD_AFTER=38619e4cba70191cdc7cc31e9033658246ab6ff6
+GIT_STATUS_AFTER=

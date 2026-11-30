@@ -1,0 +1,11 @@
+STARTED_AT=2026-11-30T10:10:56+07:00
+WORKTREE=/home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline
+HEAD=00db249a385216b14ee9ac94bfbf500b554b2707
+GIT_STATUS_BEFORE=
+COMMAND=HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline && timeout 900 env COREPACK_ENABLE_STRICT=1 corepack pnpm@11.8.0 --filter @reading-advantage/architecture-enforcement exec tsx src/architecture-check-cli.ts --skip-input-snapshot-pin --policy v2'
+COMMAND_EXIT=1
+FINISHED_AT=2026-11-30T10:11:58+07:00
+HEAD_AFTER=00db249a385216b14ee9ac94bfbf500b554b2707
+GIT_STATUS_AFTER=
+STDOUT_FILE=/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/measure/runs/nextjs_security_upgrade_20261127/doctor-comparison/baseline-architecture-direct-retry.stdout.log
+STDERR_FILE=/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/measure/runs/nextjs_security_upgrade_20261127/doctor-comparison/baseline-architecture-direct-retry.stderr.log

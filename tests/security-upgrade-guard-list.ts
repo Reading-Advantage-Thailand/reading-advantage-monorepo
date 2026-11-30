@@ -40,7 +40,7 @@ export const GUARD_ENTRIES: GuardEntry[] = [
     ],
     packageName: "next",
     linePrefix: "",
-    fixedVersion: "16.4.1",
+    fixedVersion: "16.4.6",
     requirePresent: true,
   },
   {

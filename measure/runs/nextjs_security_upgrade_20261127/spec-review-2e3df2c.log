@@ -1,0 +1,37 @@
+status: inconclusive
+retry_recommendation: infrastructure_retry
+Provisional result. HEAD matches the supplied commit. Review is in progress.
+
+status: fail
+retry_recommendation: escalate_human
+Round 1. HEAD: 2e3df2ccfe125eb6ece68a73a3cde550fe7c7bcf.
+The review used the canonical standard and contracts. It did not read the author review.
+
+### What this track proposes
+The track proposes one Next.js patch from 16.4.1 to 16.4.6 without changes to other tool versions. One managed phase adds guards, changes the pins and lockfile, and verifies each app in sequence, with Primary last. The track leaves production rollout to a separate PM decision.
+
+### How the current system works, per this spec
+The spec describes a shared Next.js catalog pin and matching hard pins in eleven apps and packages/api. It describes a broad Next.js peer range in packages/api and a shared lockfile. The two CD workflows use existing service traffic modes. The repository confirms the hard pins but places the workspace Next.js pin in overrides, not the catalog.
+
+### Findings
+- F1 [Blocker] spec.md §3.1, FR-1, FR-3, FR-6 and plan.md P1.1–P1.3: Change the workspace pin location from catalog.next to overrides.next, including the rollback. Rationale: pnpm-workspace.yaml:118 and pnpm-lock.yaml:321 place the exact 16.4.1 pin in overrides. The catalog has no next entry. A catalog change alone does not change the existing resolution override.
+- F2 [Blocker] spec.md §3.1–3.2 and plan.md P1.1: Name the existing version guard files and permit the necessary updates to their live Next.js contract. Rationale: tests/security-upgrade-version-guard.test.ts defines REQUIRED_OVERRIDE_PINS.next as 16.4.1 and checks live overrides and manifests. A correct patch would fail that contract unless the guard changes. Related guard expectations also need review for compatibility with the patch.
+- F3 [Blocker] plan.md P1.1: Name the files for the pin guard and the app behavior guards, including the existing tests that Red will reuse. Rationale: The plan gives Red no guard file locations. The standard requires these locations before implementation.
+- F4 [Major] spec.md FR-2 and plan.md P1.1: Name the normal and edge test cases per app and identify the guard categories that do not apply. Rationale: apps/www-reading-advantage/docs/releases/v1.0.0-auth-removal.md records the removal of user authentication. A mandatory account-access guard has no defined expected result for that app.
+- F5 [Major] spec.md FR-3–FR-4 and plan.md P1.2–P1.4: Require evidence that the local app checks use the target Next.js version after lockfile regeneration. Rationale: pnpm-workspace.yaml sets verifyDepsBeforeRun to false. A lockfile-only regeneration can leave previously installed dependencies in use during the behavior checks.
+
+The eleven app pins and packages/api pin match the baseline. The peer range remains a broad range. pnpm 11.8.0 is pinned, and all eleven apps have the three specified verification scripts. The order, Primary-last constraint, and one managed phase are clear. Both CD workflows filter on the workspace and lockfile paths on master pushes. No network or runtime check took place.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: nextjs_security_upgrade_20261127
+phase: track setup
+commits: none
+tests_run: none; read-only inspection
+files_changed: spec-review-2e3df2c.json and spec-review-2e3df2c.log
+plan_updates: none
+known_failures: F1–F3 Blocker; F4–F5 Major
+handoff: Spec gate failed. Correct the workspace override location, existing guard contract, and named guard files before Red. See the JSON for exact findings.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

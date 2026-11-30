@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "nextjs_security_upgrade_20261127",
+  "phase": "Phase 1: Next.js security patch and verification",
+  "baseline_sha": "7a4be820bba63408dda48b7ccf3308f5d468aa34",
+  "phase_base_sha": "7a4be820bba63408dda48b7ccf3308f5d468aa34",
+  "role_base_sha": "38619e4cba70191cdc7cc31e9033658246ab6ff6",
+  "audited_head_sha": "38619e4cba70191cdc7cc31e9033658246ab6ff6",
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "Narrow defensive guard review of the committed pin guard only. The guard rejects a wrong override version, a missing override, a range override, a wrong direct pin, a below-floor lock version, an older lock line beside the patched one, and a next entry placed in the catalog. The guard does not detect a removed direct pin, and it holds no assertion on the packages/api peer range text. The delivered work is correct: twelve manifests declare next 16.4.6, the override is 16.4.6, the lock resolves 16.4.6, and the peer range stays broad. The four gaps are future regression detection limits, not wrong delivered values. The narrow gate claim, the full guard claim, the pre-existing image-size failure, the Primary build refusal, the absent browser, and the matched baseline all check out against the recorded evidence. No blocking finding and no pending question. retry_recommendation is escalate_human by role rule; the PM may accept the four Nits without a remediation round.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] adversarial-testing: tests/security-upgrade-version-guard.test.ts:615 the direct manifest check is presence conditional, so a removed next pin stays invisible. The loop skips an absent entry at line 630, and the count floor at line 639 counts react and react-dom too. Probe m4 removed the next entry from apps/reading-advantage and the two target tests still passed with exit 0. Probe m8b removed eleven of twelve next pins and the two target tests still passed with exit 0. Probe m8 removed all twelve next pins and the two target tests still passed with exit 0 because react entries satisfy the count floor. The workspace override still forces 16.4.6 at install time, so the resolved version stays patched and the delivered value is correct today. Rationale: the gap hides a future regression, not a wrong delivered result, so it is a Nit and needs no fix round. A future guard change could assert that every in-scope app manifest declares next.",
+    "F2 [Nit] adversarial-testing: no committed assertion ties the packages/api peer range to the spec requirement that it stays broad. The version guard reads only dependencies and devDependencies at line 626, so peerDependencies at packages/api/package.json line 73 is outside its reach. Probe m6 narrowed that peer range to the exact string 16.4.6 and the two target tests still passed with exit 0. The delivered peer range is correct and unchanged at >=15.0.0 || >=16.0.0, so AC-2 holds today by inspection in review A and review B. Rationale: the AC-2 peer clause rests on reading the diff and not on a live guard, which is a coverage limit and not a wrong delivered value.",
+    "F3 [Nit] adversarial-testing: the lockfile check is a floor and not an equality, so a lock that resolves above the declared pin passes. Probe m7 set the lock key to next@16.4.7 and the version guard reported only the pre-existing missing_line=image-size 2 row, with no next failure. The version guard also does not compare a locked version to the manifest pin. The delivered lock resolves next at 16.4.6, and the frozen install with pnpm 11.8.0 fails when the lock does not match the manifests, so the gap stays closed in practice. Rationale: the guard proves a floor, and the exact equality is covered by the frozen install evidence and the diff inspection.",
+    "F4 [Nit] adversarial-testing: the prefix filter of a guard row hides an older line of the same package when a floored line is also present. The react row at tests/security-upgrade-guard-list.ts uses the prefix 19.2., so probe m12 with react@19.1.0 beside react@19.2.9 produced no react failure. The next row uses an empty prefix, so probe m11 with next@16.4.1 beside next@16.4.6 did report package=next locked=16.4.1 fixed=16.4.6. The delivered lock holds only react@19.2.9, and this row belongs to the earlier track. Rationale: the next patch is not at risk, and the limit sits in a row outside this phase scope.",
+    "F5 [Nit] adversarial-testing: the phase gate rests on a filtered subset of a red file. The full guard file exits 1 with 29 passed and 1 failed, and the only failure is missing_line=image-size 2. The narrow gate command that plan.md:62 records exits 0 with 2 passed and 28 skipped, so two of thirty tests carry the pin gate. The image-size failure is pre-existing and structurally independent of the patch, because the phase base lockfile holds the image-size override at line 331 and no image-size package key. The plan discloses this at plan.md:60, plan.md:62, and plan.md:93. Rationale: the disclosure is present and the failure is not patch caused, so this is a record of the gate shape and not a new defect."
+  ],
+  "evidence": [
+    "The audited HEAD is 38619e4cba70191cdc7cc31e9033658246ab6ff6 and it equals the supplied audited_head_sha. The worktree is clean. This pass wrote only the two files under measure/runs/ and made no commit.",
+    "The narrow gate command ran through the heavy wrapper with HEAVY_MIN_AVAIL_MB=1500 and HEAVY_PRIORITY=p2. It exited 0 with 2 passed and 28 skipped, which matches the claim at plan.md:62.",
+    "The full guard file ran through the same wrapper. It exited 1 with 29 passed and 1 failed. The single failure is missing_line=image-size 2., which matches plan.md:62.",
+    "The image-size failure is pre-existing and not patch caused. The phase base lockfile holds the image-size override at line 331 and no image-size package key, so the floor row cannot pass at the phase base either. The phase base guard list held the next floor at 16.4.1, so the Red failure was real.",
+    "A read only enumeration of the 52 tracked manifests found 50 next, react, or react-dom entries. Twelve manifests declare next and every one of them declares 16.4.6: the eleven apps and packages/api. No other manifest declares next.",
+    "The probe harness runs the committed guard file verbatim against a scratch tree at /tmp/opencode/adv-probe. The scratch tree holds copies of pnpm-workspace.yaml, pnpm-lock.yaml, the eleven app manifests, and the packages/api manifest. The scratch node_modules is a symlink to the repository node_modules. The repository was never written to, and git status stayed empty through the whole pass.",
+    "The control run in the scratch tree reproduced the repository result exactly, with exit 0, 2 passed, and 28 skipped. Every probe changed one scratch file and rebuilt the scratch tree afterwards.",
+    "Probe m1 set the override to 16.4.1. The guard exited 1 and reported key=next expected=16.4.6 actual=16.4.1 with twelve manifest mismatches. The guard rejects a wrong override version.",
+    "Probe m2 removed the next key from the overrides block. The guard exited 1 and reported key=next expected=16.4.6 actual=missing. The guard rejects a missing override.",
+    "Probe m10 set the override to the range ^16.4.6. The guard exited 1 and reported key=next expected=16.4.6 actual=^16.4.6. The guard rejects a range override.",
+    "Probe m3 set the apps/reading-advantage next pin to 16.4.1. The guard exited 1 and reported package=next file=apps/reading-advantage/package.json declared=16.4.1 override=16.4.6. The guard rejects a wrong direct pin and names the file.",
+    "Probe m9 added a next entry to the catalog block. The catalog map test failed and reported a deep equal mismatch against the expected catalog. The guard rejects a next entry placed in the catalog.",
+    "Probe m5 set the lock key to next@16.4.1. The version guard exited 1 and reported package=next locked=16.4.1 fixed=16.4.6. The guard rejects a below floor lock version.",
+    "Probe m11 held next@16.4.1 beside next@16.4.6 in the lock. The version guard exited 1 and reported package=next locked=16.4.1 fixed=16.4.6. The next row uses an empty prefix, so the older line is not filtered out.",
+    "Probe m7 set the lock key to next@16.4.7. The version guard reported only the pre-existing missing_line=image-size 2 row and no next failure. The lock check is a floor and not an equality.",
+    "Probe m4 removed the next entry from the apps/reading-advantage manifest. The two target tests passed with exit 0. Probe m8b removed eleven of twelve next pins and the two target tests passed with exit 0. Probe m8 removed all twelve next pins and the two target tests passed with exit 0. A removed direct pin is invisible to the guard.",
+    "Probe m6 narrowed the packages/api peer range to the exact string 16.4.6. The two target tests passed with exit 0, and the lock test reported only the pre-existing image-size row. The guard holds no peer range assertion.",
+    "Probe m12 held react@19.1.0 beside react@19.2.9 in the lock. The version guard reported only the pre-existing image-size row. The prefix filter of the react row hides the older line.",
+    "Every probe used a benign version string and a read only artifact. No exploit, vulnerability reproduction, payload, crafted request, bypass test, attack payload, external probe, or app runtime check ran. The two files that hold exploit cases were read and never executed.",
+    "No hidden pass claim was found in plan.md. The phrase about the guards passing at plan.md:22 and plan.md:60 is qualified in the same bullet at plan.md:60 with the statement that not all guards pass, and plan.md:93 states that the aggregate suite is not claimed passed.",
+    "The Primary build limitation is real and disclosed. The heavy runner refused the Primary build with exit 65 under the PM rule of 2026-11-10 at 03:20, and the deny file at /home/daniebo/.config/ra-slots/heavy-deny.txt holds the rule that matches the primary-advantage build command. The heavy runner log holds the refusal messages. The baseline Primary build was not run, so no Primary build comparison exists on either tree.",
+    "The browser limitation is real and disclosed. plan.md:78 and plan.md:93 state that no browser runtime was available and that no normal render browser check ran. No browser result is claimed anywhere in the phase.",
+    "The matched baseline claim is honest. baseline/comparison-report.md lists one row per command with the Green exit, the baseline exit, and the compared identifiers. It states that no patch only regression was identified and that it does not claim AC5 or the aggregate suite passed.",
+    "The registry row for this track reads [~] in measure/tracks.md line 48. No commit in the audited range claims phase completion before the acceptance gate.",
+    "The audited range holds 101 changed files. The files outside measure/ are the 14 manifest and lock paths, the 8 new ordinary behavior guard files, and the 4 root guard files. No application source, route, API, or configuration file changed.",
+    "The role gate for this role passes with the gate command supplied. The command measure_interphase_checks.py role-gate --role adversarial-testing with PROJECT_TESTS set to the narrow pin guard command printed PASS: adversarial-testing gate passed. Without that variable the checker prints only PROJECT_TESTS is required but unset, because the environment holds no value and the repository holds no measure/gates.json. The artifact shape itself produced no other message."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain; git log --oneline 7a4be820..38619e4c",
+    "git diff --stat 7a4be820bba63408dda48b7ccf3308f5d468aa34..38619e4cba70191cdc7cc31e9033658246ab6ff6",
+    "git diff 7a4be820..38619e4c -- tests/ pnpm-workspace.yaml packages/api/package.json",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 heavy-run.sh -c 'pnpm exec vitest run tests/security-upgrade-version-guard.test.ts -t \"keeps the ten override pins exact|every direct next/react/react-dom entry\"' -> exit 0, 2 passed, 28 skipped",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 heavy-run.sh -c 'pnpm exec vitest run tests/security-upgrade-version-guard.test.ts' -> exit 1, 29 passed, 1 failed, missing_line=image-size 2.",
+    "bash /tmp/opencode/probe-mutations.sh -> probes m1, m2, m3, m4, m5, m6, m7 with the exact target filter and the lock filter",
+    "bash /tmp/opencode/probe-m8.sh -> probes m8b and m8 on the count floor of the direct manifest check",
+    "bash /tmp/opencode/probe-m9m12.sh -> probes m9, m10, m11, m12 on catalog placement, range override, and lock filter width",
+    "git show 7a4be820:pnpm-lock.yaml | grep image-size; git show 7a4be820:tests/security-upgrade-guard-list.ts | sed -n 40,48p",
+    "node enumeration of the 52 tracked package.json files for next, react, and react-dom entries in dependencies and devDependencies",
+    "read of measure/tracks/nextjs_security_upgrade_20261127/plan.md, spec.md, test-strategy.md, and the baseline comparison report",
+    "grep of /home/daniebo/.config/ra-slots/heavy-deny.txt and /home/daniebo/.local/state/heavy-run.log for the Primary build refusal"
+  ],
+  "tests_run": [
+    "narrow pin gate in the repository: exit 0, 2 passed, 28 skipped, 30 tests in the file",
+    "full version guard file in the repository: exit 1, 29 passed, 1 failed, the failure is missing_line=image-size 2.",
+    "scratch control run: exit 0, 2 passed, 28 skipped, the same result as the repository",
+    "probe m1 override 16.4.1: exit 1, key=next expected=16.4.6 actual=16.4.1",
+    "probe m2 override key removed: exit 1, key=next expected=16.4.6 actual=missing",
+    "probe m10 override range ^16.4.6: exit 1, key=next expected=16.4.6 actual=^16.4.6",
+    "probe m3 direct pin 16.4.1 in one app: exit 1, package=next file=apps/reading-advantage/package.json declared=16.4.1 override=16.4.6",
+    "probe m9 next entry in the catalog: exit 1, catalog map deep equal mismatch",
+    "probe m5 lock next 16.4.1: exit 1, package=next locked=16.4.1 fixed=16.4.6",
+    "probe m11 lock next 16.4.1 beside 16.4.6: exit 1, package=next locked=16.4.1 fixed=16.4.6",
+    "probe m7 lock next 16.4.7: exit 1 with only the pre-existing missing_line=image-size 2 row",
+    "probe m4 one direct pin removed: exit 0, 2 passed",
+    "probe m8b eleven direct pins removed: exit 0, 2 passed",
+    "probe m8 all direct pins removed: exit 0, 2 passed",
+    "probe m6 peer range narrowed to 16.4.6: exit 0, 2 passed",
+    "probe m12 react 19.1.0 beside react 19.2.9 in the lock: exit 1 with only the pre-existing missing_line=image-size 2 row"
+  ],
+  "changed_files": [
+    "measure/runs/nextjs_security_upgrade_20261127/adversarial-testing-38619e4.json",
+    "measure/runs/nextjs_security_upgrade_20261127/adversarial-testing-38619e4.log"
+  ],
+  "files_changed": [
+    "measure/runs/nextjs_security_upgrade_20261127/adversarial-testing-38619e4.json",
+    "measure/runs/nextjs_security_upgrade_20261127/adversarial-testing-38619e4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "known_failures": [
+    "the full version guard file exits 1 with 29 passed and 1 failed, and the failure is the pre-existing missing_line=image-size 2 row that also fails at the phase base",
+    "the Primary build is a policy refusal at exit 65 under the PM rule of 2026-11-10 at 03:20, and the baseline Primary build was not run, so no Primary build comparison exists",
+    "no browser runtime was available, so no normal render browser check ran for any app and AC7 stays unproven",
+    "the aggregate suite is not green and AC5 is not claimed, as plan.md:78 and plan.md:93 state",
+    "the pre-existing failures recorded by Green stay open, including the www drift guard, the unbuilt workspace dist chains, the reading heap limit exit 134, the science database refusal, the storytime missing generated assets, and the codecamp session expiry, cold start, and Cloud Run contract tests"
+  ],
+  "handoff": "The audited HEAD 38619e4cba70191cdc7cc31e9033658246ab6ff6 equals the supplied audited_head_sha. The committed pin guard rejects a wrong override version, a missing override, a range override, a wrong direct pin, a catalog placement, a below floor lock version, and an older lock line beside the patched one. The delivered metadata is correct, with twelve manifests, the override, and the lock all at 16.4.6 and the peer range unchanged. The narrow gate claim and the full guard claim at plan.md:62 match the observed exits, and the image-size failure is pre-existing and structurally independent of the patch. No blocking finding was raised and no question is pending. Five Nits stay open: the direct manifest check is presence conditional, the peer range has no live assertion, the lock check is a floor, the prefix filter hides an older line of a floored package, and the phase gate rests on two of thirty tests because the file stays red on the pre-existing row. They are coverage limits and record notes, so the PM may accept them without a remediation round under the one review pass rule. The Primary build refusal, the absent browser, and the matched baseline with no patch only failure are disclosed and verified. The role gate for this role also needs PROJECT_TESTS, which is unset in the environment and has no measure/gates.json in the repository, so the orchestrator must set it. No merge, push, deploy, gcloud call, production check, browser run, or public claim was made, and the master push stays held until P4.8. Both artifacts sit under the ignored path measure/runs/, so the orchestrator needs a forced add to place them in git.",
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The twelve manifests, the override, and the lock resolve next 16.4.6 and the probes show the guard rejects a wrong override, a missing override, a range override, a wrong direct pin, a below floor lock, and a catalog placement, while a removed direct pin and a narrowed peer range stay invisible in tests/security-upgrade-version-guard.test.ts:615 and :626."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The pin guard failed first with key=next expected=16.4.6 actual=16.4.1 and passes after the patch, and every probe produced a real labeled hit, but two coverage gaps remain and the full file still exits 1 on the pre-existing missing_line=image-size 2 row."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only 7a4be820..38619e4c lists 26 files outside measure/, the 14 manifest and lock paths, the 8 new behavior guards, and the 4 root guard files, with no application source or configuration change."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every claim ties to a command exit or a file and line, and the scratch control run reproduces the repository result, but the Primary build and the browser render stay unproven under a policy refusal and an absent browser."
+    }
+  ]
+}

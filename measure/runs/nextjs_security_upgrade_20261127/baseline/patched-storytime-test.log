@@ -1,0 +1,480 @@
+$ vitest run
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/apps/storytime
+
+ ❯ __tests__/phase5-adversarial.test.ts (36 tests | 3 failed) 4976ms
+     × names the hand-off package, the week file, and the media list document 16ms
+     × holds no duplicated file row in the media list 1ms
+     × kills a media list that duplicates a file row (mutant document) 0ms
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's play() method
+ ❯ __tests__/phase5-media-list.test.ts (8 tests | 7 failed) 17ms
+     × holds the media list document 6ms
+     × counts every media file of the receiver output once 5ms
+     × counts the audio, the picture, and the video files of the list 1ms
+     × gives every media row its kind, its rule, its size, and its type 1ms
+     × names the six label items that hold no file 1ms
+     × shows the bitrate deviation of the received phoneme bank 1ms
+     × holds every media file that sits under 192 kbps 0ms
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's play() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's play() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's play() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  __tests__/phase5-adversarial.test.ts > Phase 5 adversarial preconditions (A4) > names the hand-off package, the week file, and the media list document
+AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ __tests__/phase5-adversarial.test.ts:683:59
+    681|     expect(existsSync(MEDIA_ROOT), `Missing the hand-off package ${MED…
+    682|     expect(existsSync(WEEK_PATH), `Missing ${WEEK_PATH}`).toBe(true);
+    683|     expect(existsSync(LIST_PATH), `Missing ${LIST_PATH}`).toBe(true);
+       |                                                           ^
+    684|   });
+    685| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  __tests__/phase5-adversarial.test.ts > Phase 5 adversarial media list and week contract > holds no duplicated file row in the media list
+Error: ENOENT: no such file or directory, open '/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md'
+ ❯ __tests__/phase5-adversarial.test.ts:874:39
+    872| describe("Phase 5 adversarial media list and week contract", () => {
+    873|   it("holds no duplicated file row in the media list", () => {
+    874|     const violations = listViolations(readFileSync(LIST_PATH, "utf8"));
+       |                                       ^
+    875|     expect(violations, `the media list fails its check: ${violations.j…
+    876|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  __tests__/phase5-adversarial.test.ts > Phase 5 adversarial media list and week contract > kills a media list that duplicates a file row (mutant document)
+Error: ENOENT: no such file or directory, open '/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md'
+ ❯ __tests__/phase5-adversarial.test.ts:879:18
+    877|
+    878|   it("kills a media list that duplicates a file row (mutant document)"…
+    879|     const text = readFileSync(LIST_PATH, "utf8");
+       |                  ^
+    880|     const lines = text.split("\n");
+    881|     const tableLines = lines.filter((line) => line.trim().startsWith("…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  __tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > holds the media list document
+AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ __tests__/phase5-media-list.test.ts:199:59
+    197|
+    198|   it("holds the media list document", () => {
+    199|     expect(existsSync(LIST_PATH), `Missing ${LIST_PATH}`).toBe(true);
+       |                                                           ^
+    200|   });
+    201|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  __tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > counts every media file of the receiver output once
+AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ readList __tests__/phase5-media-list.test.ts:156:57
+    154|   counts: Map<string, number>;
+    155| } {
+    156|   expect(existsSync(LIST_PATH), `Missing ${LIST_PATH}`).toBe(true);
+       |                                                         ^
+    157|   const text = readFileSync(LIST_PATH, "utf8");
+    158|   const counts = new Map<string, number>();
+ ❯ __tests__/phase5-media-list.test.ts:205:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  __tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > counts the audio, the picture, and the video files of the list
+AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ readList __tests__/phase5-media-list.test.ts:156:57
+    154|   counts: Map<string, number>;
+    155| } {
+    156|   expect(existsSync(LIST_PATH), `Missing ${LIST_PATH}`).toBe(true);
+       |                                                         ^
+    157|   const text = readFileSync(LIST_PATH, "utf8");
+    158|   const counts = new Map<string, number>();
+ ❯ __tests__/phase5-media-list.test.ts:217:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  __tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > gives every media row its kind, its rule, its size, and its type
+AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ readList __tests__/phase5-media-list.test.ts:156:57
+    154|   counts: Map<string, number>;
+    155| } {
+    156|   expect(existsSync(LIST_PATH), `Missing ${LIST_PATH}`).toBe(true);
+       |                                                         ^
+    157|   const text = readFileSync(LIST_PATH, "utf8");
+    158|   const counts = new Map<string, number>();
+ ❯ __tests__/phase5-media-list.test.ts:231:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  __tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > names the six label items that hold no file
+AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ readList __tests__/phase5-media-list.test.ts:156:57
+    154|   counts: Map<string, number>;
+    155| } {
+    156|   expect(existsSync(LIST_PATH), `Missing ${LIST_PATH}`).toBe(true);
+       |                                                         ^
+    157|   const text = readFileSync(LIST_PATH, "utf8");
+    158|   const counts = new Map<string, number>();
+ ❯ __tests__/phase5-media-list.test.ts:269:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  __tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > shows the bitrate deviation of the received phoneme bank
+AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ readList __tests__/phase5-media-list.test.ts:156:57
+    154|   counts: Map<string, number>;
+    155| } {
+    156|   expect(existsSync(LIST_PATH), `Missing ${LIST_PATH}`).toBe(true);
+       |                                                         ^
+    157|   const text = readFileSync(LIST_PATH, "utf8");
+    158|   const counts = new Map<string, number>();
+ ❯ __tests__/phase5-media-list.test.ts:288:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  __tests__/phase5-media-list.test.ts > Phase 5 media list of the milestone week (task 5.1) > holds every media file that sits under 192 kbps
+AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ readList __tests__/phase5-media-list.test.ts:156:57
+    154|   counts: Map<string, number>;
+    155| } {
+    156|   expect(existsSync(LIST_PATH), `Missing ${LIST_PATH}`).toBe(true);
+       |                                                         ^
+    157|   const text = readFileSync(LIST_PATH, "utf8");
+    158|   const counts = new Map<string, number>();
+ ❯ __tests__/phase5-media-list.test.ts:318:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  2 failed | 170 passed (172)
+      Tests  10 failed | 2018 passed | 4 expected fail (2032)
+   Start at  07:18:47
+   Duration  277.46s (transform 4.57s, setup 0ms, import 21.53s, tests 189.87s, environment 43.41s)
+
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/apps/storytime:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] storytime@0.1.0 test: `vitest run`
+Exit status 1

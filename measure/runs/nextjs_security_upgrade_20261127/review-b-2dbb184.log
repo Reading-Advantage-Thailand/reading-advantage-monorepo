@@ -1,0 +1,65 @@
+Measure review B (security and data handling) — nextjs_security_upgrade_20261127
+Re-review after the F1 record (docs-only delta since the prior pass)
+Audited HEAD: 2dbb1840580ca06e367ed53c25808e5bcbab34fb
+Phase base: 7a4be820bba63408dda48b7ccf3308f5d468aa34
+Role base: 2dbb1840580ca06e367ed53c25808e5bcbab34fb
+Focus range: 38619e4cba70191cdc7cc31e9033658246ab6ff6..2dbb1840580ca06e367ed53c25808e5bcbab34fb
+Verdict: pass
+Route: kimi-code-plan-cn/kimi-for-coding
+
+provenance:
+  - git rev-parse HEAD -> 2dbb1840580ca06e367ed53c25808e5bcbab34fb (equals the audited HEAD)
+  - git log 38619e4..HEAD -> exactly 00aa2293e (runbook) and 2dbb18405 (evidence + plan/spec), both chore(measure) with the track_id tag
+  - security_applicability: applicable (the phase diff is the Next.js dependency security patch; the delta since the prior pass is records-only)
+
+delta scope (records-only, verified):
+  - git diff --name-only 38619e4..HEAD -> 21 files: primary-build-runbook.md, 18 files under primary-paired/, plan.md, spec.md
+  - git diff --stat 38619e4..HEAD -- '**/package.json' '**/pnpm-lock.yaml' '**/*.test.*' apps/ packages/ -> empty (NO_PRODUCT_DIFF)
+  - pins unchanged: overrides.next = 16.4.6 (pnpm-workspace.yaml:118); primary and packages/api pins 16.4.6; peer range >=15.0.0 || >=16.0.0 unchanged
+
+secret scan (copied evidence and runbook):
+  - grep -rniE 'BEGIN|ghp_|ya29\.|AIza|client_email|private_key|refresh_token|access_token|DATABASE_URL|postgres://|postgresql://' over the run folder -> no secret values
+  - grep for key/secret/token/password/credential over primary-paired/ and the runbook -> only Next.js route names (forgot-password, reset-password, card-token, picture-password) in the two complete build logs
+  - primary-service-before.yaml / primary-service-after.yaml record only metadata.name, status.url, latestReadyRevisionName, and traffic
+  - runbook line 346: 'It does not record environment values or secret values.'
+  - project IDs and the public bucket name primary-app-storage appear and are allowed
+
+build-only verification (Primary pair, PM run 6829):
+  - runbook section 2 configuration: one step (gcr.io/cloud-builders/docker, args build -t primary-next-paired:local); no images, artifacts, push, deploy, or gcloud step
+  - prepatch.result.txt / upgrade.result.txt -> status=SUCCESS stream_exit=0; paired-build-ids.txt matches both describe files
+  - both complete logs contain exactly 30 'Step N/30' lines; the ordered step lists are identical (diff empty)
+  - grep for docker push, gcloud run deploy, gcloud builds submit in the logs, log tails, and prune stdout -> no matches
+  - primary-service.diff.txt is 0 bytes; traffic stays 100% on primary-advantage-app-00141-q2d; latest ready stays primary-advantage-app-00155-xah
+
+record accuracy and non-overstatement:
+  - plan.md quotes runbook commit 00aa2293e8e560e1821f1379451e6a6e042e027c; git rev-parse 00aa2293e returns exactly that SHA
+  - plan.md and spec.md: the 20 matched per-app failures are NON-REGRESSION evidence, not passes; Reading OOM is check-types exit 134, not the build; browser unavailable and AC-7 not claimed; semantic parity unproven; AC-5 and AC-6 not claimed as all pass
+  - plan.md 'closes F1 in phase-acceptance-38619e4' names the correct finding (Primary build gate blocker)
+  - A2: not_applicable — no draft-to-published transition for a named subject; records-only delta, no publish, deploy, or traffic move
+  - A6: no overstatement — measure/tracks.md unchanged since the prior pass and lists this track [~] in progress, not resolved
+
+late-finding stop rule:
+  - This re-review is round 3 of the phase (A/B/C on 38619e4 = round 1, adversarial on 38619e4 = round 2, this re-review after the docs-only remediation = round 3)
+  - No new finding raised; the changed lines (records only) contain no defect; kept routed findings: none (no CONTEST items were routed to review-b)
+
+blocking_findings: none
+nonblocking_findings: none
+
+changed_files:
+  measure/runs/nextjs_security_upgrade_20261127/review-b-2dbb184.json
+  measure/runs/nextjs_security_upgrade_20261127/review-b-2dbb184.log
+
+notes: Audit only; read-only verification with no test suite run (no code changed). No heavy commands, no network, no gcloud, no edits outside the two result artifacts, no commit. The prior pass at 38619e4 remains the basis for the product diff.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: nextjs_security_upgrade_20261127
+phase: Phase 1: Next.js security patch and verification
+commits: none
+tests_run: read-only verification only: git diff --name-only 38619e4..HEAD (21 files, records only); product/manifest/lock/test diff empty (NO_PRODUCT_DIFF); secret grep over the run folder clean (route names only); both complete logs have identical 30-step lists; primary-service.diff.txt is 0 bytes; no test suite run because no code changed
+files_changed: measure/runs/nextjs_security_upgrade_20261127/review-b-2dbb184.json, measure/runs/nextjs_security_upgrade_20261127/review-b-2dbb184.log
+plan_updates: none
+known_failures: none new; prior limitations stand (no browser runtime, AC-7 not claimed; 20 matched per-app failures are non-regression evidence, not passes; semantic architecture parity unproven)
+handoff: verdict pass; docs-only delta verified against HEAD 2dbb184; pins and peer range unchanged; copied evidence and runbook contain no secret values; Primary pair was build-only (single docker build step, no push, no deploy) with an empty production service diff; records do not overstate; F1 record is accurate
+END_MEASURE_AGENT_RESULT

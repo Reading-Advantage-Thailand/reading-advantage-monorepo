@@ -1,0 +1,51 @@
+$ vitest run
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/apps/science-advantage
+
+[vitest.integration] Migrating test DB → postgresql://postgres:postgres@localhost:5432/science_advantage_test
+[migrate] DIRECT_DATABASE_URL is not set; falling back to DATABASE_URL.
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error: connect ECONNREFUSED 127.0.0.1:5432
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 5432
+}
+
+Node.js v24.19.0
+No test files found, exiting with code 1
+
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  **/node_modules/**, **/.git/**, e2e/**, **/*.e2e.spec.{ts,tsx}, lib/ci-gates/**
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: Drizzle migrate exited with status 1 (DATABASE_URL=postgresql://postgres:postgres@localhost:5432/science_advantage_test).
+ ❯ runDrizzleMigrate lib/test/run-drizzle-migrate.ts:46:11
+     44|   }
+     45|   if (result.status !== 0) {
+     46|     throw new Error(
+       |           ^
+     47|       `Drizzle migrate exited with status ${result.status} (DATABASE_U…
+     48|     );
+ ❯ Object.globalSetup [as setup] vitest.integration.global-setup.ts:22:3
+ ❯ TestProject._initializeGlobalSetup ../../node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:10730:50
+ ❯ Vitest.initializeGlobalSetup ../../node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:13729:35
+ ❯ ../../node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:13572:6
+ ❯ ../../node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:13601:11
+ ❯ ../../node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:13463:19
+ ❯ startVitest ../../node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:14538:8
+ ❯ start ../../node_modules/vitest/dist/chunks/cac.C9xsMMkH.js:2340:15
+ ❯ CAC.run ../../node_modules/vitest/dist/chunks/cac.C9xsMMkH.js:2318:2
+
+
+
+
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/apps/science-advantage:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] science-advantage@0.1.0 test: `vitest run`
+Exit status 1

@@ -103,7 +103,7 @@
     "lodash": "^4.17.21",
     "lucide-react": "catalog:",
     "nanoid": "catalog:",
-    "next": "16.4.1",
+    "next": "16.4.6",
     "next-connect": "^1.0.0",
     "next-intl": "catalog:",
     "next-themes": "catalog:",

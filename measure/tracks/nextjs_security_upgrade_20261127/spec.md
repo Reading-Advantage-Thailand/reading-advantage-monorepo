@@ -95,7 +95,14 @@ The PM scope covers four categories. Each app lists the category as applicable o
 - AC-4: The lockfile diff contains only the resolution change for this patch. No React, TypeScript, pnpm, or framework major change appears.
 - AC-5: Frozen install succeeds and each app proves installed `next` 16.4.6 before the heavy checks.
 - AC-6: Per-app type check, tests, and build pass one at a time with the heavy-run settings in FR-5.
+  - **Amendment 2026-11-30, PM 10:15 and 16:05:** AC-6 is read as "no patch-only failure; matched failures accepted".
+  - The 20 per-app commands with matched baseline failures are NON-REGRESSION evidence under the PM 08:05 baseline rule. They are not passes.
+  - The Reading OOM is check-types exit 134, not the build. The Reading build exits 1 on matching missing workspace dists.
+  - Both Primary build-only Cloud Builds succeeded. The 30-step lists match, and production remained unchanged.
+  - Doctor and CI architecture drift match on both trees and predate the patch. Semantic parity is unproven because the checker stops on "Analyzer report hashes do not match current byte-identical reports".
+  - Evidence: `measure/runs/nextjs_security_upgrade_20261127/primary-paired/`, `baseline/comparison-report.md`, and `doctor-comparison/comparison.md`. AC-5 and AC-6 are not claimed as all pass.
 - AC-7: Normal-render browser checks pass where available.
+  - **Amendment 2026-11-30, PM 10:15 and 16:05:** No browser runtime was available. AC-7 remains conditional and is not claimed.
 - AC-8: No merge, push, or deploy happens in this track. PM decides production rollout after the branch passes. Master push stays held until P4.8 on a separate implementation branch.
 
 ## 7. CD impact
