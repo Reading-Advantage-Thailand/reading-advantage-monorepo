@@ -126,30 +126,41 @@ Agents run no traffic-changing `gcloud` commands.
 Stop at the first failure.
 Promote services in the listed order.
 Run `primary-advantage` LAST.
+Gated promotion blocks use --update-tags, never --set-tags (set-tags replaces all tags). Each app is independent: a failed or pre-existing-broken app is recorded and skipped, the others still go (PM 2026-11-30 17:05). CodeCamp: if its candidate 500 also occurs on the live revision it is pre-existing and skipped; if new, it stays on the live revision with a tech-debt row.
 
-- [~] 2.1 www-reading-advantage: promote `www-reading-advantage-00277-gqj` via `cd-www`.
-  - Evidence: `cd-www` run `46388627261` created `www-reading-advantage-00277-gqj` but failed at `Check Cloud Run traffic`.
-  - The failure says `latest created revision is not ready`.
+- [x] 2.1 www-reading-advantage: promoted `www-reading-advantage-00277-gqj` to 100% via `cd-www`.
+  - Evidence: PM 2026-11-30 17:05 reports task 2.1 done.
+  - Preflight showed 100% traffic on `www-reading-advantage-00274-pp5`.
+  - `cd-www` run `46388627261` created `www-reading-advantage-00277-gqj` at 09:27:36Z (image `sha256:16520b86...`).
+  - The run failed at `Check Cloud Run traffic` with `latest created revision is not ready`.
   - The service `latestReady` stayed on the rejected cost-card revision `www-reading-advantage-costfix`.
-  - Revision `www-reading-advantage-00277-gqj` reports `Ready=True` with `reason=Retired`.
-  - Live traffic stayed 100% on `www-reading-advantage-00274-pp5`, tagged `www-review-fr05`.
-  - Production is still on Next.js 16.4.1.
-  - The PM tags `www-reading-advantage-00277-gqj` as `next1646` with no traffic change.
-  - Smoke the home page, two content pages, and a missing page against the live tag.
-  - The PM switches 100% traffic to `www-reading-advantage-00277-gqj` by revision name.
-  - The PM returns the service to `LATEST` only after `latestReady` equals `www-reading-advantage-00277-gqj`.
-  - The PM removes the stale `www-reading-advantage-costfix` tag.
+  - Revision `www-reading-advantage-00277-gqj` reported `Ready=True` with `reason=Retired`.
+  - Before promotion, production was still on Next.js 16.4.1.
+  - The PM tagged `www-reading-advantage-00277-gqj` as `next1646` with `--set-tags`.
+  - `--set-tags` replaced all tags, so `www-review-fr05` and `costfix` were removed.
+  - Later blocks use `--update-tags`.
+  - Codes and titles matched between the live URL and tag: `/` 307, `/en` 200, blog 200, products 200, and missing page 404.
+  - The missing page title was 'This page could not be found'; `bad=0`.
+  - The PM promoted `www-reading-advantage-00277-gqj` to 100% by revision name.
+  - Live paths returned 200/307.
+  - `www.reading-advantage.com/en` returned 200.
+  - No ERROR logs for `00277` appeared in 10 minutes.
+  - `latestCreated == latestReady == www-reading-advantage-00277-gqj`.
+  - The PM then ran `--to-latest`; traffic is 100% `LATEST` on `www-reading-advantage-00277-gqj`.
+  - Tags are now `www-rollback` = `www-reading-advantage-00274-pp5` and `next1646` = `www-reading-advantage-00277-gqj`.
   - Rollback target: `www-reading-advantage-00274-pp5`.
 
     ```bash
     gcloud run services update-traffic www-reading-advantage --project www-reading-advantage --region asia-southeast1 --to-revisions=www-reading-advantage-00274-pp5=100
     ```
 
-  - The PM runs that rollback command only after a failed promotion.
-  - The PM checks pages at widths 390, 980, and 1280.
-  - Done when: the revision name, tag smoke curl codes, 100% traffic result, rollback target, and page-check results are recorded.
+  - PM page checks at 390/980/1280 covered `/en` and `/en/products/primary-advantage`.
+  - All photos were shown. None were hidden or blank.
+  - Page-check evidence: `/tmp/opencode/pagecheck-next1646/summary.txt`.
+  - Done when: the revision name, smoke curl codes, 100% traffic result, rollback target, and page-check results are recorded.
 
-- [ ] 2.2 marketing: promote the no-traffic candidate from `cd-apps` run `46388627136` after an app-home smoke check.
+- [~] 2.2 marketing: promote the no-traffic candidate from `cd-apps` run `46388627136` after an app-home smoke check.
+  - This is next in order.
   - Evidence: `cd-apps` run `46388627136` created a no-traffic candidate. Revision name, smoke result, traffic result, and rollback target: (pending).
   - Done when: the revision name, app-home curl code `200`, 100% traffic result, and rollback target are recorded.
 
