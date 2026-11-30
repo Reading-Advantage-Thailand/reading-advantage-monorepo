@@ -92,3 +92,18 @@ handoff: Green is complete. Exact Next failures are gone; no new failure exists.
   residual separately and do not claim the aggregate suite green.
 
 END_MEASURE_AGENT_RESULT
+
+## MEASURE_AGENT_RESULT
+
+role: jr-green
+status: complete
+track: nextjs_security_upgrade_20261127
+phase: Phase 1: Next.js security patch and verification
+commits: 2d04adaf553d7bfcbacb95c5b14ceb155f9e6bcc (Red guards); 9613f5f8ffb223aa0a4c04d9d713b5f73c7147b9 (patch); a6fe894b07ab364ae6cd02fa46f637b1228935a4 (two live guard expectations); f2741a3fc271ecbf48da9b33226b9010aa4ac2b4 (P1.2-P1.4 evidence); 4a9e04a09c41fd727c00ff3b6c1d929727d35175 (P1.5 and CD evidence); a4803dbab0f7941098d46acb26ca21f850615125 (doctor note)
+tests_run: narrow gate exit 0 (2 pass / 28 skip); full pin guard exit 1 with 29 pass and the pre-existing missing_line=image-size failure, not all guards pass; five guard files 12 failed / 172 passed vs Red 18 failed / 166 passed with zero new failures by exact set compare; frozen install exit 0 under corepack pnpm@11.8.0; installed next 16.4.6 proved for twelve workspaces; eight new guards 16 pass; named samples pass except known drift guard; P1.5 per-app check-types/test/build attempted one at a time for all eleven apps with multiple nonzero exits, Primary build refused exit 65, no browser check
+files_changed: pnpm-workspace.yaml, pnpm-lock.yaml, eleven apps/*/package.json, packages/api/package.json, tests/security-upgrade-adversarial.test.ts, tests/security-upgrade-p2-adversarial.test.ts, measure/tracks/nextjs_security_upgrade_20261127/plan.md, measure/runs/nextjs_security_upgrade_20261127/green-00db249.log
+plan_updates: P1.1 flipped to [x] with Red commit 2d04adaf5 and Green evidence; P1.2 [x] with 9613f5f8f and a6fe894b0; P1.3 [x] with f2741a3fc; P1.4 [x] with corrected coherent rollback and f2741a3fc plus a6fe894b0; P1.5 [x] with 4a9e04a09 and a4803dbab; P1 final [x] with 4a9e04a09 and a4803dbab; inline SHA added to every completed task; no archive move or closeout metadata change
+known_failures: pre-existing missing_line=image-size 2; www drift guard; codecamp baseline session-expiry/cold-start/Cloud-Run tests; reading heap-limit OOM; science DB ECONNREFUSED and 11 audit failures; storytime missing generated assets; unbuilt domain/api/codecamp-knowledge/knowledge-space-core dist chains and their source errors; accounts and workbooks collection blocks; primary learningEvidence type error and PM build-policy refusal exit 65; measure/doctor.sh exits 1 on unrelated architecture snapshot-hash mismatch; guard-suite historical fixtures and missing phase-2 logs. Attribution to the patch requires exact baseline evidence and review; an untouched file alone does not prove no regression. Full-suite residual is reported separately; the aggregate suite is not claimed green.
+handoff: branch ready for review, not passed and not production-ready. Exact Next-specific pin failures are gone and no new guard failure exists by exact set compare, but P1.5 verification has nonzero exits and a policy-refused Primary build. One review pass may proceed on final Green HEAD. Immutable phase_base_sha=7a4be820bba63408dda48b7ccf3308f5d468aa34; final Green HEAD a4803dbab0f7941098d46acb26ca21f850615125. No browser check ran. No merge, push, deploy, gcloud, production check, or public claim; master push stays held until P4.8. PM mandates controlled baseline comparison before review; next needed command is the clean baseline install and per-app comparison in a dedicated worktree.
+
+END_MEASURE_AGENT_RESULT
