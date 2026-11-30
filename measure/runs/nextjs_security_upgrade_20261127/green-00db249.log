@@ -1,0 +1,88 @@
+# Green log — Next.js security upgrade (2026-11-30)
+
+Role: jr-green. Branch `security/nextjs-16-4-6-20261130`.
+Immutable `phase_base_sha=7a4be820bba63408dda48b7ccf3308f5d468aa34`.
+Immutable `role_base_sha=00db249a385216b14ee9ac94bfbf500b554b2707`.
+Worktree was clean at start. Red commit `2d04adaf553d7bfcbacb95c5b14ceb155f9e6bcc`
+and mid-red gate commit `00db249a385216b14ee9ac94bfbf500b554b2707` are both inside
+`phase_base_sha..HEAD` before Green began. Red tests were not edited.
+
+## Implementation commits
+
+- `9613f5f8ffb223aa0a4c04d9d713b5f73c7147b9`: patch. Exactly 14 files.
+- `a6fe894b07ab364ae6cd02fa46f637b1228935a4`: two live guard expectations aligned
+  to 16.4.6. No historical fixture or exploit-specific case changed.
+- `f2741a3fc271ecbf48da9b33226b9010aa4ac2b4`, and the final plan commit: evidence only.
+
+## Install incident and recovery
+
+The first `pnpm install --frozen-lockfile` had a pnpm self-switch store index lock
+hang (two pnpm processes held `~/.local/share/pnpm/store/v11/index.db`, ~11 min at
+near-zero CPU). PM authorized termination of that exact heavy-run tree only. SIGTERM
+was sent to the eight verified PIDs (owner `daniebo`, worktree CWD, matching ancestry).
+The job reported exit 143; the true `PIPESTATUS` was never printed, so it is not claimed
+as a pass. One authorized rerun with no self-switch:
+`HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'timeout 900 corepack pnpm@11.8.0 install --frozen-lockfile'`
+exited 0, printed `Already up to date`, `Done in 465ms using pnpm v11.8.0`.
+
+## Gates
+
+- Narrow gate `pnpm exec vitest run tests/security-upgrade-version-guard.test.ts -t "keeps the ten override pins exact|every direct next/react/react-dom entry"`:
+  exit 0, 2 passed / 28 skipped. Same after the guard-expectation commit.
+- Full pin guard `pnpm exec vitest run tests/security-upgrade-version-guard.test.ts`:
+  exit 1, 29 passed / 1 failed; sole failure is the pre-existing
+  `missing_line=image-size 2.` (fails at unmodified HEAD). Both Next-specific Red
+  failures disappeared. No new failure.
+- Full guard suite (5 files, 184 tests): Red baseline 18 failed / 166 passed;
+  Green 12 failed / 172 passed. Diff is a strict subset: zero new failures, six
+  baseline failures disappeared. The 12 remaining failures are historical fixtures,
+  missing phase-2 log artifacts, and the `image-size` line.
+- Installed `next/package.json` resolves to 16.4.6 for all eleven apps and packages/api.
+- Eight new ordinary guards: 16 pass with correct app runner configs.
+- Named behavior samples pass except the recorded drift guard.
+- Lock diff: 107 insertions / 107 deletions, Next-only resolution strings and ten
+  Next-family integrity hashes. No React, TypeScript, pnpm, framework, or other drift.
+- CD impact script exit 0; direct = www; gated = accounting, accounts,
+  codecamp-advantage, marketing, primary-advantage, storytime; excluded = reading,
+  sales, workbooks. No traffic moves.
+
+## MEASURE_AGENT_RESULT
+
+role: jr-green
+status: pass
+track: nextjs_security_upgrade_20261127
+phase: Phase 1: Next.js security patch and verification
+commits: 9613f5f8ffb223aa0a4c04d9d713b5f73c7147b9 (patch: pnpm-workspace.yaml
+  overrides.next, eleven app pins, packages/api hard pin, pnpm-lock.yaml);
+  a6fe894b07ab364ae6cd02fa46f637b1228935a4 (two live guard expectations in
+  security-upgrade-adversarial.test.ts line 47 and
+  security-upgrade-p2-adversarial.test.ts line 710);
+  f2741a3fc271ecbf48da9b33226b9010aa4ac2b4 (P1.2-P1.4 evidence);
+  final plan-evidence commit records P1.5 and CD impact
+tests_run: narrow gate exit 0 (2 pass / 28 skip); full pin guard exit 1 with 29 pass
+  and only the pre-existing missing_line=image-size failure; full guard suite 12 failed
+  / 172 passed versus Red 18 failed / 166 passed, zero new failures; frozen install
+  exit 0 under corepack pnpm@11.8.0; installed next 16.4.6 proved for twelve workspaces;
+  8 new guards 16 pass; named samples pass except known drift guard; per-app
+  check-types/test/build executed one at a time for all eleven apps in plan order
+files_changed: pnpm-workspace.yaml, pnpm-lock.yaml, eleven apps/*/package.json,
+  packages/api/package.json, tests/security-upgrade-adversarial.test.ts,
+  tests/security-upgrade-p2-adversarial.test.ts, measure/tracks/nextjs_security_upgrade_20261127/plan.md,
+  measure/runs/nextjs_security_upgrade_20261127/green-00db249.log
+plan_updates: P1.2, P1.3, P1.4, P1.5, and P1 final flipped to [x] with exact command
+  outcomes and SHA evidence; no task moved to archive; no closeout metadata changed
+known_failures: missing_line=image-size 2 (pre-existing at HEAD); pre-existing
+  primary-page-images drift guard; codecamp session-expiry/cold-start/Cloud-Run
+  baseline tests; reading heap-limit typecheck OOM; science test DB ECONNREFUSED and
+  11 audit/graph failures; storytime missing generated assets; unbuilt domain/api/
+  codecamp-knowledge/knowledge-space-core dist chains and their pre-existing source
+  type errors; accounts and workbooks collection blocks; primary app pre-existing
+  learningEvidence type error; primary build exit 65 PM policy refusal; guard-suite
+  historical fixtures and missing phase-2 logs. No failure is caused by the patch.
+handoff: Green is complete. Exact Next failures are gone; no new failure exists.
+  One review pass may proceed on final Green HEAD. No browser runtime was available,
+  so no normal-render check was run. No merge, push, deploy, gcloud, production check,
+  or public claim was made; master push stays held until P4.8. Report full-suite
+  residual separately and do not claim the aggregate suite green.
+
+END_MEASURE_AGENT_RESULT

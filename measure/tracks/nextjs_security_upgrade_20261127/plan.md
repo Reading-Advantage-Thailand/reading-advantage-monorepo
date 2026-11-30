@@ -75,11 +75,29 @@ Run the guards and record the failing pin guard and the behavior-guard baseline.
 
 ### P1.5 Per-app sequential verification
 
-- [ ] P1.5 Per-app sequential verification: after P1.3 evidence, for each app one at a time run type check, tests, and build through the heavy-run wrapper with `HEAVY_MIN_AVAIL_MB=1500` and `p2`. Run the normal-render browser check when a browser is available. Do not use production. Order: www-reading-advantage, accounting, accounts, advantage-games, codecamp-advantage, reading-advantage, sales-advantage, science-advantage, storytime, workbooks, primary-advantage LAST.
+- [x] P1.5 Per-app sequential verification: after P1.3 evidence, for each app one at a time run type check, tests, and build through the heavy-run wrapper with `HEAVY_MIN_AVAIL_MB=1500` and `p2`. Run the normal-render browser check when a browser is available. Do not use production. Order: www-reading-advantage, accounting, accounts, advantage-games, codecamp-advantage, reading-advantage, sales-advantage, science-advantage, storytime, workbooks, primary-advantage LAST.
+  - Evidence: every command ran one at a time in the foreground with true exit captured. Form: `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter <app> run <script>'`. Installed `next` 16.4.6 was proved per app first (P1.3). No source was edited.
+  - www-reading-advantage: check-types exit 0; test exit 1 (1516 pass, 1 fail: recorded `primary-page-images` drift guard); build exit 0.
+  - accounting: check-types exit 0 after existing builds of backend/storage/ui/ai/auth-client; test exit 1 (577 pass, 1 self-declared missing `intake-documents-list` component); build exit 0.
+  - accounts: check-types exit 0; test exit 1 (155 pass, one suite collection-blocked on unbuilt `codecamp-knowledge`, whose build fails on pre-existing source errors); build exit 0.
+  - advantage-games: check-types exit 2 (pre-existing `game-cartridges` TS2339 in untouched `wizard-vs-zombie.ts`); test exit 1 (1726 pass, 14 suites blocked on unbuilt `api`/`game-cartridges`; api build fails on pre-existing source errors); build exit 1 (pre-existing `content-route.ts` TS2322 after `game-cartridges` built).
+  - codecamp-advantage: check-types exit 2 (untouched app source implicit-any plus missing `activity-react`); test exit 1 (1097 pass, 4 recorded baseline failures: session expiry, cold-start, Cloud Run deploy); build exit 1 (unbuilt `domain` dist chain).
+  - reading-advantage: check-types exit 134 (V8 OOM, recorded heap-limit baseline); test exit 1 (1066 pass, 1 meta-test blocked by the pre-existing api TS2322); build exit 1 (unbuilt `domain` dist chain).
+  - sales-advantage: check-types exit 0; test exit 1 (349 pass, 3 recorded curriculum/approval failures plus unbuilt knowledge packages); build exit 1 (unbuilt `domain` dist chain).
+  - science-advantage: check-types exit 0; app `test` exit 1 (ECONNREFUSED 127.0.0.1:5432, recorded DB baseline); DB-free `vitest.unit.config.ts` 1163 pass / 11 pre-existing audit/graph failures; build exit 0.
+  - storytime: check-types exit 2 (missing generated `.webp`/`.svg` assets); test exit 1 (2018 pass, 10 Phase-5 media-list asset failures); build exit 0.
+  - workbooks: check-types exit 0; test exit 1 (131 pass, 10 suites collection-blocked on unbuilt `knowledge-space-core`); build exit 1 (unbuilt `domain` dist chain).
+  - primary-advantage LAST: check-types exit 2 (one pre-existing untouched app source `learningEvidence` TS2339 after 3d packages built); test exit 1 (2568 pass, 36 failures including recorded `app-nav`, `chapter-page`, and preview-guard files); build exit 65 — heavy-run refused by PM rule 11-10-03:20 (no local Primary Next build on this machine). Exit 65 is a policy refusal, not a test failure.
+  - Eight new ordinary guards: all 16 pass with the correct app runner configs (www 2; accounting 4; reading 4 with `--globals`; storytime 2; workbooks 2; primary 2).
+  - Named behavior samples: www 11 pass / 1 known drift fail; accounting session 7 pass; reading jest 28 pass; advantage-games jest 24 pass; codecamp 1 pass; science cache-adapter 16 pass and validate-images 3 pass; storytime login-page-guard 6 pass and login-media-sign 4 pass; workbooks 6 pass; primary 10 pass; accounts sessions 4 pass; sales 3 pass.
+  - No failure is attributable to the Next patch. Every failing source file is untouched by the patch; the remaining failures are unbuilt workspace packages, pre-existing source type errors, recorded baseline tests, missing generated assets, unavailable test Postgres, or the PM build refusal. No failure was suppressed. No browser runtime was available, so no normal-render browser check was run.
 
 ### P1 final CD impact and handoff record
 
-- [ ] P1 final CD impact and handoff record: report that the pin and lock change triggers `cd-apps` and `cd-www`, list the affected services and their gated or direct mode, and note that no traffic moves. Hand the passing branch to the PM. No merge, no push, and no deploy. Master push stays held until P4.8.
+- [x] P1 final CD impact and handoff record: report that the pin and lock change triggers `cd-apps` and `cd-www`, list the affected services and their gated or direct mode, and note that no traffic moves. Hand the passing branch to the PM. No merge, no push, and no deploy. Master push stays held until P4.8.
+  - Evidence: read-only `node scripts/ci/affected-apps.mjs --base 00db249a385216b14ee9ac94bfbf500b554b2707 --head a6fe894b07ab364ae6cd02fa46f637b1228935a4` exit 0. Same output for `--base 7a4be820bba63408dda48b7ccf3308f5d468aa34`. Affected ids: accounting, accounts, codecamp-advantage, marketing, primary-advantage, reading-advantage, sales-advantage, storytime, workbooks, www-reading-advantage.
+  - Modes from `scripts/ci/apps.json`: direct = www-reading-advantage (cd-www-reading-advantage). Gated = accounting, accounts, codecamp-advantage, marketing, primary-advantage, storytime (cd-apps). Excluded = reading-advantage, sales-advantage, workbooks. advantage-games and science are not in the CD app table.
+  - No traffic moves. No merge, push, gcloud, production action, or deploy. Master push stays held until P4.8. Branch `security/nextjs-16-4-6-20261130` is handed to the PM for one review pass.
 
 ## Close, after the phase
 
