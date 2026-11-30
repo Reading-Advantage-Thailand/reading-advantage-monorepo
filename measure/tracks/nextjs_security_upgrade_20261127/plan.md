@@ -127,6 +127,7 @@ Stop at the first failure.
 Promote services in the listed order.
 Run `primary-advantage` LAST.
 Gated promotion blocks use --update-tags, never --set-tags (set-tags replaces all tags). Each app is independent: a failed or pre-existing-broken app is recorded and skipped, the others still go (PM 2026-11-30 17:05). CodeCamp: if its candidate 500 also occurs on the live revision it is pre-existing and skipped; if new, it stays on the live revision with a tech-debt row.
+Migration analysis (orchestrator, 2026-11-30): no .sql/drizzle/schema file changed since 2026-11-10. The newest migration is 0074 (2026-10-23), which predates every live revision. The traffic builds' migrate and doctor steps were no-ops. A plain update-traffic was safe.
 
 - [x] 2.1 www-reading-advantage: promoted `www-reading-advantage-00277-gqj` to 100% via `cd-www`.
   - Evidence: PM 2026-11-30 17:05 reports task 2.1 done.
@@ -159,32 +160,43 @@ Gated promotion blocks use --update-tags, never --set-tags (set-tags replaces al
   - Page-check evidence: `/tmp/opencode/pagecheck-next1646/summary.txt`.
   - Done when: the revision name, smoke curl codes, 100% traffic result, rollback target, and page-check results are recorded.
 
-- [~] 2.2 marketing: promote the no-traffic candidate from `cd-apps` run `46388627136` after an app-home smoke check.
-  - This is next in order.
-  - Evidence: `cd-apps` run `46388627136` created a no-traffic candidate. Revision name, smoke result, traffic result, and rollback target: (pending).
+- [x] 2.2 marketing: promoted `marketing-00033-hip` to 100%.
+  - Evidence: candidate smoke returned the expected codes with `bad=0`. Live codes were re-checked after promotion. No ERROR logs for the new revision appeared in 10 minutes.
+  - Codes: `/` 200 and `/login` 200.
+  - Rollback tag target: `marketing-00030-siz`.
   - Done when: the revision name, app-home curl code `200`, 100% traffic result, and rollback target are recorded.
 
 - [b] 2.3 codecamp-advantage: SKIPPED by PM 2026-11-30 17:30: live revision also returns 500 on / (PUBLIC_ORIGIN_INVALID), pre-existing; stays on 16.4.1; promotion moves to card codecamp_public_origin_fix_20261130; deferred:codecamp_fix.
   - Evidence: live revision `codecamp-advantage-min0c` and candidate `codecamp-advantage-00029-jir` return HTTP 500 on `/` with `PUBLIC_ORIGIN_INVALID`. `/en`, `/api/auth/session`, and `/api/auth/mode` return 200.
   - Done when: `codecamp_public_origin_fix_20261130` records the fix and the Next.js 16.4.6 promotion.
 
-- [ ] 2.4 accounting: promote the no-traffic candidate from `cd-apps` run `46388627136` after an app-home smoke check.
-  - Evidence: `cd-apps` run `46388627136` created a no-traffic candidate. Revision name, smoke result, traffic result, and rollback target: (pending).
+- [x] 2.4 accounting: promoted `accounting-00025-giy` to 100%.
+  - Evidence: candidate smoke returned the expected codes with `bad=0`. Live codes were re-checked after promotion. No ERROR logs for the new revision appeared in 10 minutes.
+  - Codes: `/` 307 and `/login` 200.
+  - Rollback tag target: `accounting-min0a`.
+  - PM upload check: live image `sha256:47eaa8af...` was created at `2026-11-27T06:30:17Z`.
+  - The artifacts list `createTime` is after the 2026-11-14 grants change. A plain promote was safe.
   - Done when: the revision name, app-home curl code `200`, 100% traffic result, and rollback target are recorded.
 
-- [ ] 2.5 storytime: promote the no-traffic candidate for service `storytime-app` from `cd-apps` run `46388627136` after an app-home smoke check.
-  - Evidence: `cd-apps` run `46388627136` created a no-traffic candidate. Revision name, smoke result, traffic result, and rollback target: (pending).
+- [x] 2.5 storytime-app: promoted `storytime-app-00051-sam` to 100%.
+  - Evidence: candidate smoke returned the expected codes with `bad=0`. Live codes were re-checked after promotion. No ERROR logs for the new revision appeared in 10 minutes.
+  - Codes: `/` 307 and `/en/sign-in` 200.
+  - Rollback tag target: `storytime-app-00048-xel`.
   - Done when: the revision name, app-home curl code `200`, 100% traffic result, and rollback target are recorded.
 
-- [ ] 2.6 accounts: promote the no-traffic candidate from `cd-apps` run `46388627136` after a sign-in page smoke check.
-  - Evidence: `cd-apps` run `46388627136` created a no-traffic candidate. Revision name, smoke result, traffic result, and rollback target: (pending).
+- [x] 2.6 accounts: promoted `accounts-00028-pit` to 100%.
+  - Evidence: candidate smoke returned the expected codes with `bad=0`. Live codes were re-checked after promotion. No ERROR logs for the new revision appeared in 10 minutes.
+  - Codes: `/` 200 and `/api/health` 200.
+  - Rollback tag target: `accounts-00021-qox`.
   - Done when: the revision name, sign-in curl code, 100% traffic result, and rollback target are recorded.
 
-- [ ] 2.7 primary-advantage: promote the no-traffic candidate for service `primary-advantage-app` from `cd-apps` run `46388627136` after an app-home smoke check. Run this service LAST.
-  - Evidence: `cd-apps` run `46388627136` created a no-traffic candidate. Revision name, smoke result, traffic result, and rollback target: (pending).
+- [x] 2.7 primary-advantage-app: promoted `primary-advantage-app-00157-yit` to 100% LAST.
+  - Evidence: candidate smoke returned the expected codes with `bad=0`. Live codes were re-checked after promotion. No ERROR logs for the new revision appeared in 10 minutes.
+  - Codes: `/` 307, `/en` 200, and `primary.reading-advantage.com/en` 200.
+  - Rollback tag target: `primary-advantage-app-00141-q2d`.
   - Done when: the revision name, app-home curl code `200`, 100% traffic result, and rollback target are recorded.
 
-- [ ] 2.8 ensure-traffic: fix `cd-www`, and fix `cd-apps` if the same check applies.
+- [~] 2.8 ensure-traffic: fix `cd-www`, and fix `cd-apps` if the same check applies.
   - Name the revision that the run created.
   - Wait for that revision's `Ready` condition.
   - Never move traffic with `--to-latest` unless the service `latestReady` equals that revision.
@@ -192,14 +204,15 @@ Gated promotion blocks use --update-tags, never --set-tags (set-tags replaces al
   - `scripts/ci` is not in the CD path filters, so pushing it deploys nothing.
   - IAM granted by PM 2026-11-30 17:30: `roles/run.viewer` for the CI service account on projects `reading-advantage` and `primary-advantage`.
   - The missing role caused the six `cd-apps` `PERMISSION_DENIED` failures.
-  - The ensure-traffic fix has a review with 3 blockers. Round 2 is with the coder.
+  - The ensure-traffic fix has a review with 3 blockers.
+  - PM 2026-11-30 18:05: accepted: manual traffic commands by humans can race a CD run; CD-vs-CD races removed by the cd-www concurrency group. Lands after the round 3 review passes. Round 2 commit 3f9799e3d (33 shell tests); independent re-review: B2 and B3 fixed, B1 stale-read fixed; residual B1 accepted above; cd-apps IAM gap fixed by PM (roles/run.viewer) 2026-11-30 17:30.
   - Evidence: (pending).
   - Done when: the tests pass, and the task line records the fix commit SHA.
 
-- [ ] 2.9 reading-advantage, sales-advantage, and workbooks: record each as "Next.js 16.4.6 in code, production still 16.4.1 until their own rollout".
+- [x] 2.9 reading-advantage, sales-advantage, and workbooks: record each as "Next.js 16.4.6 in code, production still 16.4.1 until their own rollout".
   - CD does not deploy these apps from a push because their mode is `excluded`.
   - Reading's rollout comes after P4.8.
-  - Evidence: merge `9e863f4f785e290d1c5d94590e8689513c3d0693` contains the 16.4.6 pins. CD mode is `excluded` for all three apps.
+  - Evidence: the exact status is recorded for all three apps. `scripts/ci/apps.json` marks all three as `excluded`. Reading's rollout comes after P4.8.
   - Done when: the exact status is recorded for all three apps, and Reading's P4.8 dependency is recorded.
 
 Closeout: when 2.1 to 2.9 are [x], archive the card and move typescript7_native_migration_20260710 back to Active [~] (Phase 5 first).
