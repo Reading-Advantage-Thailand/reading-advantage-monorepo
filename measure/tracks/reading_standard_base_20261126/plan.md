@@ -596,7 +596,8 @@ Target `reading_advantage_v2` on the same instance, built by the monorepo migrat
   - Rehearsal additions: a Google sign-in on the tag URL with a test account; email plus password sign-in for a migrated hashed user and a migrated plain-text user (synthetic users in the rehearsal DB only).
   - P5.2 owns the mechanical transform tests. The auth transform tests move here.
   - Done when the Red list fails before Green, passes after, and the review pass records no High or Critical finding.
-  - Evidence: (pending)
+  - Red evidence (mid-red e1ca65893): `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="signin-parity"'` exits 1 with Test Suites: 1 failed, 1 total and Tests: 10 failed, 7 passed, 17 total. Each Red failure is an assertion on missing behavior: `google_route_present=0`, `google_adapter_present=0`, `google_callback_get_present=0` on 7 tests, and email sign-in 401 vs 200 (the login looks up `users.username` only). Already-satisfied behavior recorded as characterization: username sign-in 200 with session cookie, plain text to Argon2id through `hashPassword`, bcrypt `$2b$12$` and `$2y$` verify, bcrypt rehash to `$argon2id$` on sign-in, Argon2id verify, no password in any log line, `auth:login` audit on success. `eslint` on the new file exits 0 with 0 errors. No production source changed.
+  - Evidence: (pending Green + review)
 
 - [ ] Task: P5.2 Red: transform tests
   - Write fixture legacy rows and assert the expected target rows per table, the enum maps, the accounts link, the username rule, and the row-count and XP-per-user invariants. Tests fail before the transform script exists.
