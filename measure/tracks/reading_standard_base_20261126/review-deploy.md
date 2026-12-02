@@ -1226,50 +1226,94 @@ echo 'child-closeout passes; the orchestrator fills the record later'
 
 Task P4.8b changed the app source. The review service still runs the image built from the subject SHA, so the P4.8b fix is not live until this section runs. This section rebuilds the review image from the new app SHA and updates the review service only. The production service never appears in a mutating command here.
 
-### 10.1 Derive the new app SHA and prove the migration state
+### 10.1 Prove the new app SHA and the migration state
 
-The new app SHA is the last commit that changed one of the exact P4.8b paths. The list below holds every file this round changed under `apps/` and `packages/`. Any other path stops the check.
+The new app SHA is a merge commit. It merges `origin/master` (Next.js 16.4.6, commit `9613f5f8ffb223aa0a4c04d9d713b5f73c7147b9`) into the reviewed head of `reading/standard-base`. The review image must build from that merge, because Next.js 16.4.1 refuses to build. The block below proves seven facts. Any failed check stops the PM.
+
+1. The reviewed head changed exactly the approved app paths since the round base.
+2. `APP_SHA` has exactly two parents.
+3. Parent 1 is the reviewed head `984d093bf7c14035561f075910a13cc5639d307c`.
+4. Parent 2 is the `origin/master` commit `367b628ee4a6c3c2d5e45a966b094f0c194f6720`. It holds `9613f5f8f`.
+5. The only conflict resolutions are `measure/tech-debt.md` and `measure/tracks.md`. No code file was resolved by hand.
+6. Every later commit touches only `measure/`.
+7. The merge brings no migration. The review DB keeps the journal it already applied.
+
+The commit that records this SHA comes after the merge. A commit cannot hold its own SHA, so `APP_SHA` is a fixed value here.
 
 ```bash
 set -euo pipefail
 cd "$REPO"
 test "$(git branch --show-current)" = "reading/standard-base"
+git --version
+APP_SHA=056df364568be4aaeba3bb9e8abb4f7de1e99685
+REVIEWED_HEAD=984d093bf7c14035561f075910a13cc5639d307c
+MASTER_PARENT=367b628ee4a6c3c2d5e45a966b094f0c194f6720
+NEXT_FIX=9613f5f8ffb223aa0a4c04d9d713b5f73c7147b9
 ROUND_BASE=b648e88ebc1dbf62aadc93580764af4599b5c06d
+CODE_PATHS=(apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs)
 APP_PATHS=(
+  apps/reading-advantage/__tests__/controllers/user-xp-logs-cross-user-red.test.ts
   apps/reading-advantage/__tests__/controllers/user-xp-logs-ledger-keys-red.test.ts
+  apps/reading-advantage/__tests__/questions/mc-question-card-answered-stays-red.test.tsx
   apps/reading-advantage/app/api/v1/apk/complete/route.ts
   apps/reading-advantage/app/api/v1/apk/routes.test.ts
   apps/reading-advantage/components/apk/StudentCartridgeHost.refresh.test.tsx
   apps/reading-advantage/components/apk/StudentCartridgeHost.test.tsx
   apps/reading-advantage/components/apk/StudentCartridgeHost.tsx
+  apps/reading-advantage/components/questions/mc-question-card.tsx
   apps/reading-advantage/jest.config.ts
   apps/reading-advantage/jest.setup.ts
   apps/reading-advantage/server/controllers/user-controller.ts
   packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts
   packages/domain/package.json
 )
-# APP_SHA is the last commit that changed any approved path.
-APP_SHA="$(git log -1 --format=%H -- "${APP_PATHS[@]}")"
-: "${APP_SHA:?STOP: no commit holds the P4.8b paths}"
+git cat-file -e "$APP_SHA^{commit}"
 git merge-base --is-ancestor "$APP_SHA" HEAD
-# The round changed exactly the approved paths.
-ROUND_DIFF="$(git diff --name-only "$ROUND_BASE" "$APP_SHA" -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs | sort)"
+
+# 1. The reviewed head changed exactly the approved paths since the round base.
+ROUND_DIFF="$(git diff --name-only "$ROUND_BASE" "$REVIEWED_HEAD" -- "${CODE_PATHS[@]}" | sort)"
 EXPECTED_DIFF="$(printf '%s\n' "${APP_PATHS[@]}" | sort)"
 test "$ROUND_DIFF" = "$EXPECTED_DIFF" || { echo "STOP: the round changed other paths:"; echo "$ROUND_DIFF"; exit 1; }
-# Every later commit touches only measure/.
+
+# 2. Exactly two parents: the output holds the commit and two parent ids.
+test "$(git rev-list --parents -n 1 "$APP_SHA" | wc -w)" = 3 || { echo "STOP: APP_SHA is not a two-parent merge"; exit 1; }
+# 3. Parent 1 is the reviewed head.
+test "$(git rev-parse "$APP_SHA^1")" = "$REVIEWED_HEAD" || { echo "STOP: parent 1 is not the reviewed head"; exit 1; }
+# 4. Parent 2 is the named origin/master commit, and it holds the Next.js fix.
+test "$(git rev-parse "$APP_SHA^2")" = "$MASTER_PARENT" || { echo "STOP: parent 2 is not the named master commit"; exit 1; }
+git merge-base --is-ancestor "$NEXT_FIX" "$APP_SHA^2" || { echo "STOP: parent 2 lacks the Next.js 16.4.6 fix"; exit 1; }
+git show "$APP_SHA:apps/reading-advantage/package.json" | grep -q '"next": "16.4.6"' || { echo "STOP: the app does not pin next 16.4.6"; exit 1; }
+
+# 5. The conflict resolutions. --remerge-diff (git 2.36 or later) redoes the merge and shows only the
+# hand-resolved changes. A failure of this command is a STOP, not a skipped check.
+RESOLVED="$(git show --remerge-diff --name-only --format= "$APP_SHA" | sort)"
+EXPECTED_RESOLVED="$(printf '%s\n' measure/tech-debt.md measure/tracks.md | sort)"
+test "$RESOLVED" = "$EXPECTED_RESOLVED" || { echo "STOP: the resolved paths differ from the approved list:"; echo "$RESOLVED"; exit 1; }
+# The merge changed no code path except what master brought. Every code path that differs from
+# parent 1 is a path that master changed since the merge base.
+MERGE_BASE="$(git merge-base "$APP_SHA^1" "$APP_SHA^2")"
+BROUGHT="$(git diff --name-only "$MERGE_BASE" "$APP_SHA^2" -- "${CODE_PATHS[@]}" | sort)"
+TAKEN="$(git diff --name-only "$APP_SHA^1" "$APP_SHA" -- "${CODE_PATHS[@]}" | sort)"
+EXTRA="$(printf '%s\n' "$TAKEN" | grep -vxFf <(printf '%s\n' "$BROUGHT") || true)"
+test -z "$EXTRA" || { echo "STOP: the merge changed code paths that master did not bring:"; echo "$EXTRA"; exit 1; }
+
+# 6. Every later commit touches only measure/.
 LATER_DIFF="$(git diff --name-only "$APP_SHA" HEAD | grep -v '^measure/' || true)"
 test -z "$LATER_DIFF" || { echo "STOP: a commit after the app SHA touches code: $LATER_DIFF"; exit 1; }
 echo "APP_SHA=$APP_SHA"
 
-# Migration state. A test file under packages/db/src/__tests__ is not migration source.
+# 7. Migration state. A test file under packages/db/src/__tests__ is not migration source.
+MASTER_DB_DIFF="$(git diff --name-only "$MERGE_BASE" "$APP_SHA^2" -- packages/db/drizzle packages/db/scripts packages/db/src)"
+test -z "$MASTER_DB_DIFF" || { echo "STOP: master brings a database change:"; echo "$MASTER_DB_DIFF"; exit 1; }
 MIGRATION_DIFF="$(git diff --name-only "$ROUND_BASE" "$APP_SHA" -- packages/db/drizzle packages/db/scripts packages/db/src)"
 printf '%s\n' "$MIGRATION_DIFF"
 MIGRATION_SOURCE_DIFF="$(printf '%s\n' "$MIGRATION_DIFF" | grep -Ev '^packages/db/src/__tests__/' || true)"
 test -z "$MIGRATION_SOURCE_DIFF" || { echo "STOP: the migration source changed:"; echo "$MIGRATION_SOURCE_DIFF"; exit 1; }
-echo 'no migration change: the review DB keeps the journal it already applied'
+test -z "$(git diff --name-only "$ROUND_BASE" "$APP_SHA" -- packages/db/drizzle)" || { echo "STOP: the migration journal changed"; exit 1; }
+echo 'no migration change: master brings none, and the review DB keeps the journal it already applied'
 ```
 
-The review DB already holds the journal that section 6.3 applied. No migration job runs for this rebuild. The migrate image of section 6.2 stays as it is.
+The review DB already holds the journal that section 6.3 applied. Master brings no migration, so no migration job runs for this rebuild. The migrate image of section 6.2 stays as it is. The sections 0, 1, 3.2, and 6.1 checks compare against the old subject SHA. They stop at this merge, because master added files. Do not rerun them for this rebuild.
 
 ### 10.2 Build the review image from the new app SHA
 

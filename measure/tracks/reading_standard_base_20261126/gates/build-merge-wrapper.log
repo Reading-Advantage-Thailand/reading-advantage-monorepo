@@ -1,0 +1,4 @@
+2026-12-02T17:03:47 heavy-run[2565501]: next build detected: floor=1500 wait=3600 heap=2048: pnpm --filter reading-advantage build
+2026-12-02T17:03:47 heavy-run[2565631]: priority p2 took the lock at 2026-12-02T17:03:47 (slot 2): pnpm --filter reading-advantage build
+2026-12-02T17:03:47 heavy-run[2565631]: vitest workers: 1: pnpm --filter reading-advantage build
+2026-12-02T17:04:56 heavy-run[2565631]: job ended exit 0 after 69 s, job: pnpm --filter reading-advantage build, caller: ses_dc9cf1fe6ffeubpnC5cTETY4tI
