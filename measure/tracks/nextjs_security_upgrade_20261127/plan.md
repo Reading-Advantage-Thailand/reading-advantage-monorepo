@@ -166,7 +166,7 @@ Migration analysis (orchestrator, 2026-11-30): no .sql/drizzle/schema file chang
   - Rollback tag target: `marketing-00030-siz`.
   - Done when: the revision name, app-home curl code `200`, 100% traffic result, and rollback target are recorded.
 
-- [b] 2.3 codecamp-advantage: SKIPPED by PM 2026-11-30 17:30: live revision also returns 500 on / (PUBLIC_ORIGIN_INVALID), pre-existing; stays on 16.4.1; promotion moves to card codecamp_public_origin_fix_20261130; deferred:codecamp_fix.
+- [x] 2.3 codecamp-advantage: Skipped by PM decision 2026-11-30 17:30 (pre-existing PUBLIC_ORIGIN_INVALID 500 on the live revision). Promotion moves to card codecamp_public_origin_fix_20261130.
   - Evidence: live revision `codecamp-advantage-min0c` and candidate `codecamp-advantage-00029-jir` return HTTP 500 on `/` with `PUBLIC_ORIGIN_INVALID`. `/en`, `/api/auth/session`, and `/api/auth/mode` return 200.
   - Done when: `codecamp_public_origin_fix_20261130` records the fix and the Next.js 16.4.6 promotion.
 

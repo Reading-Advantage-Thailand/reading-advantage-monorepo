@@ -6,7 +6,7 @@ No spec, review, or phase gates apply. The PM runs every production traffic comm
 
 ## Phase 1
 
-- [ ] 1.1 Find the expected public-origin setting. Read `apps/codecamp-advantage` for `PUBLIC_ORIGIN_INVALID`. Record the file, line, and validated env var or secret. Write the required value shape.
+- [~] 1.1 Find the expected public-origin setting. Read `apps/codecamp-advantage` for `PUBLIC_ORIGIN_INVALID`. Record the file, line, and validated env var or secret. Write the required value shape.
   - Evidence: (pending).
 
 - [ ] 1.2 Compare the live service config by env and secret names only. Do not record values. Find why the check rejects.
