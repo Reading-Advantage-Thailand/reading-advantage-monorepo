@@ -20,6 +20,11 @@ import { ActivityType as ModelActivityType, UserXpEarned } from "@/components/mo
 import { getCurrentUser } from "@/lib/session";
 import { recordAuditEventSafe } from "@/server/utils/audit-recorder";
 
+// user_activity.id is a UUID column. xp_logs.activity_id is text and can hold a
+// non-UUID ledger key, so a lookup must keep only UUID-shaped values.
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 // ──────────────────────────────────────────────────────────────────────────────
 // XP idempotency: per-key serialization guard.
 // Production note: this is the application-level equivalent of a PG advisory
@@ -1360,9 +1365,23 @@ export async function getUserXpLogs(
       .where(eq(xpLogs.userId, id))
       .orderBy(desc(xpLogs.createdAt));
 
-    const activityIds = allXpLogs.map((log) => log.activityId);
+    // Keep only UUID-shaped keys: a game id or raw target is not a UUID and would
+    // fail the user_activity.id lookup with 22P02. Non-UUID rows still appear below
+    // with their own ledger data and no activity join. The lookup is scoped to the
+    // route user so a foreign ledger key cannot disclose another user's activity.
+    const activityIds = allXpLogs
+      .map((log) => log.activityId)
+      .filter((activityId) => UUID_PATTERN.test(activityId));
     const activities = activityIds.length > 0
-      ? await db.select().from(userActivity).where(inArray(userActivity.id, activityIds))
+      ? await db
+          .select()
+          .from(userActivity)
+          .where(
+            and(
+              inArray(userActivity.id, activityIds),
+              eq(userActivity.userId, id),
+            ),
+          )
       : [];
 
     const activityMap = new Map(activities.map((activity) => [activity.id, activity]));
