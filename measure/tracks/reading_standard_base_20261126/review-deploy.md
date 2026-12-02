@@ -9,7 +9,7 @@ This runbook is a bounded documentation record for a non-production review deplo
 
 All commands are pasteable, ordered, and carry safe stops and assertions. Variables with unknown values are collected in section 0. The PM must fill every variable and confirm each discovery step before any mutating command. No secret value appears in this file or in any transcript the PM pastes. Never enable `set -x` where a credential exists. Never print a credential.
 
-**Revision 2026-12-02 (task P4.8a).** The first migrate job run `reading-advantage-review-db-migrate-d6l8p` failed with `PostgresError 42501`, `must be able to SET ROLE "durable_job_audit_owner"`. Migration `0054` runs `SET ROLE` on a production role that the review login must never join. The design is in `review-db-owner-design.md` (Option R). The repository SQL stays byte-identical. The job now runs `pnpm --filter @reading-advantage/db review-migrate`. That script copies `packages/db/drizzle` to a temporary folder, renames `durable_job_audit_owner` to `review_audit_owner` and `durable_job_queue_runtime` to `review_queue_runtime` in the copy only, and migrates from the copy. No step in this file creates or grants a production role. The PM-built names are: service account `reading-review-run`, database `reading_advantage_demo_review`, login `reading_review_runtime`, job `reading-advantage-review-db-migrate`, secrets `reading-review-database-url` and `reading-review-next-public-base-url`, project `primary-advantage`, region `asia-southeast1`.
+**Revision 2026-12-02 (task P4.8a).** The first migrate job run `reading-advantage-review-db-migrate-d6l8p` failed with `PostgresError 42501`, `must be able to SET ROLE "durable_job_audit_owner"`. Migration `0054` runs `SET ROLE` on a production role that the review login must never join. The design is in `review-db-owner-design.md` (Option R). The repository SQL stays byte-identical. The job now runs `pnpm --filter @reading-advantage/db review-migrate`. That script copies `packages/db/drizzle` to a temporary folder, renames `durable_job_audit_owner` to `review_audit_owner` and `durable_job_queue_runtime` to `review_queue_runtime` in the copy only, and migrates from the copy. No step in this file creates or grants a production role. The PM-built names are: service account `reading-review-run`, database `reading_advantage_demo_review`, login `reading_review_runtime`, job `reading-advantage-review-db-migrate`, secrets `reading-review-database-url` and `reading-review-next-public-base-url`, region `asia-southeast1`. The review service, the job, the two secrets, and the service account `reading-review-run@reading-advantage.iam.gserviceaccount.com` live in project `reading-advantage`. Only the Artifact Registry repository `primary-advantage-repo` and the builds are in project `primary-advantage`.
 
 ## Source citations (read-only facts)
 
@@ -44,8 +44,8 @@ The PM ran a read-only preflight. These are observations, not claims of a comple
 
 - The Artifact Registry repository `primary-advantage-repo` exists **only** in project `primary-advantage`. It does **not** exist in `reading-advantage`.
 - New PM decision: keep the exact source SHA `f687dc627717dc8d60c739c00582d1d6c49330c2` for the app image. Set `BUILD_PROJECT=primary-advantage`. The review YAML uses `$PROJECT_ID/primary-advantage-repo`, so submit it in `BUILD_PROJECT`. The built image is `asia-southeast1-docker.pkg.dev/primary-advantage/primary-advantage-repo/reading-advantage-review:$BUILD_ID`.
-- PM names of 2026-12-02: the review service account, job, and secrets sit in project `primary-advantage`. So `APP_PROJECT=primary-advantage`. The production service `reading-advantage-web` and the Cloud SQL instance stay in project `reading-advantage` (`PROD_PROJECT` and `SQL_PROJECT`). The review runtime service account holds `roles/cloudsql.client` on `SQL_PROJECT`.
-- Build and status commands (submit, log, describe, artifact describe) use `BUILD_PROJECT`. Deploy, service, job, secrets, and runtime IAM use `APP_PROJECT`. Production reads use `PROD_PROJECT`.
+- PM record 2026-11-30 18:40 and PM names of 2026-12-02: the review service, the migrate job, the two review secrets, and the runtime service account `reading-review-run` live in project `reading-advantage`, so `APP_PROJECT=reading-advantage`. The same project holds the production service `reading-advantage-web` and the Cloud SQL instance (`SQL_PROJECT`). Only the Artifact Registry repository and the builds are in `primary-advantage`. The PM already granted `roles/artifactregistry.reader` on `primary-advantage-repo` to the `reading-advantage` serverless robot, and `roles/cloudsql.client` to `reading-review-run` on `reading-advantage` (that grant needed `--condition=None`, because the project policy has conditions).
+- Build and status commands (submit, log, describe, artifact describe) use `BUILD_PROJECT`. Deploy, service, job, secrets, and runtime IAM use `APP_PROJECT`. Commands on the production service `$PROD_SERVICE` are READ ONLY.
 - Cloud SQL instance confirmed: `reading-advantage:asia-southeast1:cloud-sql`, `POSTGRES_17`, `db-g1-small`. It holds 14 databases including production `reading_advantage`. The review DB `reading_advantage_demo_review` was absent at preflight.
 - Production service revision at preflight: `reading-advantage-web-00794-sdj`, traffic `100%`. The PM will capture the before state again when ready, and the PM runs all mutating sections in daytime after GCP cost cleanup ends. No simultaneous infrastructure changes. The PM uses the approved admin credential supplied through a private card.
 - Before-state evidence from preflight is recorded here as an observation. Section 2.2 recaptures it before any mutation; the recaptured file is the authoritative comparison.
@@ -68,8 +68,7 @@ test -z "$APP_DIFF" || { echo "STOP: app source differs from subject SHA: $APP_D
 echo "source check: subject SHA is ancestor and app source is unchanged"
 
 BUILD_PROJECT=primary-advantage     # Artifact Registry repo lives here (PM preflight)
-APP_PROJECT=primary-advantage       # review service, job, secrets, runtime SA (PM names 2026-12-02)
-PROD_PROJECT=reading-advantage      # production service project; READ ONLY
+APP_PROJECT=reading-advantage       # review service, job, secrets, runtime SA, AND the production service (read only)
 REGION=asia-southeast1              # from cloudbuild-review.yaml
 AR_REPO=primary-advantage-repo      # from cloudbuild-review.yaml
 SERVICE=reading-advantage-review    # NEW distinct review service
@@ -88,7 +87,7 @@ REVIEW_RUNTIME_SA="${REVIEW_SA_NAME}@${APP_PROJECT}.iam.gserviceaccount.com"
 REVIEW_DB_URL_SECRET=reading-review-database-url
 REVIEW_BASE_URL_SECRET=reading-review-next-public-base-url
 
-echo "BUILD_PROJECT=$BUILD_PROJECT APP_PROJECT=$APP_PROJECT PROD_PROJECT=$PROD_PROJECT REGION=$REGION AR_REPO=$AR_REPO"
+echo "BUILD_PROJECT=$BUILD_PROJECT APP_PROJECT=$APP_PROJECT REGION=$REGION AR_REPO=$AR_REPO"
 echo "SERVICE=$SERVICE JOB=$JOB PROD_SERVICE=$PROD_SERVICE REVIEW_DB=$REVIEW_DB"
 echo "SQL_CONNECTION=$FULL_CONNECTION REVIEW_RUNTIME_SA=$REVIEW_RUNTIME_SA"
 ```
@@ -146,7 +145,7 @@ echo "STOP CHECK: confirm this exact instance with the owner before continuing: 
 set -euo pipefail
 BEFORE_DIR=/tmp/opencode/review-before-$(date +%Y%m%d%H%M%S)
 mkdir -p "$BEFORE_DIR"
-gcloud run services describe "$PROD_SERVICE" --project="$PROD_PROJECT" --region="$REGION" \
+gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
   --format='yaml(status.url,status.latestReadyRevisionName,status.traffic,spec.template.metadata.name)' \
   | tee "$BEFORE_DIR/prod-service.yaml"
 gcloud sql databases list --instance="$SQL_INSTANCE" --project="$SQL_PROJECT" \
@@ -454,7 +453,7 @@ echo "review DB URL secret version added; value not printed"
 Existing vs newly created:
 
 - **New:** `reading-advantage-review` service, the roles `review_audit_owner` and `review_queue_runtime` (section 6.0), and the migrate image `reading-review-migrate:$MIGRATE_SHA` (section 6.2). The service account, DB, login, secrets, and job already exist from the PM build.
-- **Existing, PM-built (2026-12-02):** review login `reading_review_runtime`, review DB `reading_advantage_demo_review`, service account `reading-review-run`, job `reading-advantage-review-db-migrate`, and both review secrets, all in project `primary-advantage`. Each block here is idempotent and skips a create that already exists.
+- **Existing, PM-built (2026-12-02):** review login `reading_review_runtime`, review DB `reading_advantage_demo_review`, service account `reading-review-run`, job `reading-advantage-review-db-migrate`, and both review secrets, all in project `reading-advantage`. Each block here is idempotent and skips a create that already exists.
 - **Existing, read only:** production project `reading-advantage`, build project `primary-advantage`, region `asia-southeast1`, Artifact Registry `primary-advantage-repo` (in `primary-advantage` only), Cloud SQL `reading-advantage:asia-southeast1:cloud-sql`, production service `reading-advantage-web`, production secrets and production `DATABASE_URL`.
 
 The PM runs all mutating sections in daytime, after GCP cost cleanup ends, with the approved admin credential supplied through a private card. Do not run simultaneous infrastructure changes. No agent executes these commands.
@@ -475,29 +474,32 @@ gcloud secrets add-iam-policy-binding "$REVIEW_DB_URL_SECRET" \
   --project="$APP_PROJECT" --member="serviceAccount:${REVIEW_RUNTIME_SA}" \
   --role="roles/secretmanager.secretAccessor"
 
-# The image lives in BUILD_PROJECT. When APP_PROJECT equals BUILD_PROJECT (PM names
-# of 2026-12-02) the Cloud Run service agent already reads that repository: skip.
-# When they differ, grant Artifact Registry reader ONLY at the repository level.
-if [ "$APP_PROJECT" != "$BUILD_PROJECT" ]; then
-  READING_PROJECT_NUMBER="$(gcloud projects describe "$APP_PROJECT" --format='value(projectNumber)')"
-  : "${READING_PROJECT_NUMBER:?STOP: could not derive the app project number}"
-  RUNTIME_ARTIFACT_SA="service-${READING_PROJECT_NUMBER}@serverless-robot-prod.iam.gserviceaccount.com"
-  echo "artifact reader member: $RUNTIME_ARTIFACT_SA"
-  # Inspect existing repo IAM BEFORE any grant. Do not use project-wide grants.
-  gcloud artifacts repositories get-iam-policy "$AR_REPO" \
-    --location="$REGION" --project="$BUILD_PROJECT"
-  gcloud artifacts repositories add-iam-policy-binding "$AR_REPO" \
-    --location="$REGION" --project="$BUILD_PROJECT" \
-    --member="serviceAccount:${RUNTIME_ARTIFACT_SA}" \
-    --role="roles/artifactregistry.reader"
-fi
+# The image lives in BUILD_PROJECT (primary-advantage). The PM already granted Artifact
+# Registry reader on the repository to the reading-advantage serverless robot. This is a
+# READ-ONLY check of that grant. Never add a project-wide grant.
+READING_PROJECT_NUMBER="$(gcloud projects describe "$APP_PROJECT" --format='value(projectNumber)')"
+: "${READING_PROJECT_NUMBER:?STOP: could not derive the reading-advantage project number}"
+RUNTIME_ARTIFACT_SA="service-${READING_PROJECT_NUMBER}@serverless-robot-prod.iam.gserviceaccount.com"
+echo "artifact reader member: $RUNTIME_ARTIFACT_SA"
+gcloud artifacts repositories get-iam-policy "$AR_REPO" \
+  --location="$REGION" --project="$BUILD_PROJECT" --format=json > "${BUILD_TMP:-/tmp}/ar-iam.json"
+python3 - "$RUNTIME_ARTIFACT_SA" "${BUILD_TMP:-/tmp}/ar-iam.json" <<'PY'
+import json, sys
+member, path = sys.argv[1:3]
+policy = json.load(open(path, encoding="utf-8"))
+ok = any(b.get("role") == "roles/artifactregistry.reader" and f"serviceAccount:{member}" in b.get("members", []) for b in policy.get("bindings", []))
+assert ok, "STOP: the reading-advantage serverless robot lacks roles/artifactregistry.reader on the repository; the PM adds it at repository level only"
+print("artifact registry reader grant present for the reading-advantage serverless robot")
+PY
 
-# Cloud SQL Client on the project that owns the instance. Check before granting.
+# Cloud SQL Client on the project that owns the instance. The PM already granted it.
+# The project policy has conditions, so the add command needs --condition=None.
+# Check before granting.
 gcloud projects get-iam-policy "$SQL_PROJECT" \
   --flatten='bindings[].members' --filter="bindings.members:serviceAccount:${REVIEW_RUNTIME_SA}" \
   --format='table(bindings.role)' || true
 gcloud projects add-iam-policy-binding "$SQL_PROJECT" \
-  --member="serviceAccount:${REVIEW_RUNTIME_SA}" --role="roles/cloudsql.client"
+  --member="serviceAccount:${REVIEW_RUNTIME_SA}" --role="roles/cloudsql.client" --condition=None
 
 gcloud run deploy "$SERVICE" \
   --project="$APP_PROJECT" --region="$REGION" \
@@ -951,7 +953,7 @@ set -euo pipefail
 : "${BEFORE_DIR:?STOP: set BEFORE_DIR from section 2.2}"
 AFTER_DIR=/tmp/opencode/review-after-$(date +%Y%m%d%H%M%S)
 mkdir -p "$AFTER_DIR"
-gcloud run services describe "$PROD_SERVICE" --project="$PROD_PROJECT" --region="$REGION" \
+gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
   --format='yaml(status.url,status.latestReadyRevisionName,status.traffic,spec.template.metadata.name)' \
   | tee "$AFTER_DIR/prod-service.yaml"
 diff -u "$BEFORE_DIR/prod-service.yaml" "$AFTER_DIR/prod-service.yaml" \
@@ -1013,7 +1015,7 @@ Keep `--min 0 --max 1` after acceptance. Cloud SQL and Artifact Registry storage
 
 ## Required inputs the PM must supply
 
-- `BUILD_PROJECT=primary-advantage` and `APP_PROJECT=primary-advantage`: fixed by the PM names of 2026-12-02. `PROD_PROJECT=reading-advantage`, `SQL_PROJECT=reading-advantage`, `SQL_INSTANCE=cloud-sql` are confirmed; recheck identity before mutation.
+- `BUILD_PROJECT=primary-advantage` and `APP_PROJECT=reading-advantage`: fixed by the PM record. `SQL_PROJECT=reading-advantage`, `SQL_INSTANCE=cloud-sql` are confirmed; recheck identity before mutation.
 - Approved Cloud SQL admin login through the Auth Proxy, supplied through a private card; no default superuser login is created here.
 - `REVIEW_DB_USER`: the PM-built `reading_review_runtime` (`NOSUPERUSER NOCREATEDB NOCREATEROLE`).
 - Review role password set with `\password`, read securely, and used only to build the review URL and verify the DB.
