@@ -1257,12 +1257,14 @@ Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]`.
 
 ## Phase 5: Tooling exceptions (future, 1 to 2 working days)
 
+Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence lives on that branch.
+
 > All tasks `[ ]`. Starts only after the TS7 track takes the in-progress slot and one review pass is
 > assigned per phase. See the conditional named-tool table in `spec.md`.
 > Trial state through Phase 8: use a separate trial or candidate TypeScript 7 install and an actual
 > TypeScript 5.9.3 control. The root/default pin and CI stay on TypeScript 5.9.3 until Phase 9.
 
-- [~] Task: Confirm each named tool against current code and decide pin or no pin.
+- [x] Task: Confirm each named tool against current code and decide pin or no pin. [commit: e16446a]
   - What: for each row (typescript-eslint, architecture-enforcement analyzer, domain print sync,
     marketing phase-7-i18n checker, activity-tutorial checker, ts-node, tsup/.d.ts), read the
     current-code consumer from JA-1 and name the exact TypeScript 7 API or feature it needs.
@@ -1271,7 +1273,7 @@ Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]`.
   - Done when: each row has a consumer proof, a supported-replacement decision, and a narrow pin or
     no pin. No root/default TypeScript resolution changes. No silent global fallback. AST-only is
     rejected for any host/program/checker/symbol/signature consumer.
-- [ ] Task: Pin and verify the isolated tool dependencies and the candidate TypeScript 7 CLI.
+- [x] Task: Pin and verify the isolated tool dependencies and the candidate TypeScript 7 CLI. [commit: 6691b29]
   - What: apply only the approved tool-local pins on the trial or candidate tree; set the loader,
     emit, and lint integrations to TypeScript 7 where supported. Prove each scoped tool resolution
     and the candidate `tsc --version`. Do not change the root/default pin or CI.
@@ -1285,7 +1287,7 @@ Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]`.
 > architecture-enforcement. One review pass per phase. Use the trial or candidate TypeScript 7
 > install and the actual TypeScript 5.9.3 control. Root/default pin and CI stay on TypeScript 5.9.3.
 
-- [ ] Task: Fix package regressions in the named order.
+- [~] Task: Fix package regressions in the named order.
   - What: apply the Phase 3 fix set and the Phase 5 tool decisions to packages, one package at a
     time. Red/Green and applicable gates run per package against the actual 5.9.3 control.
   - Done when: each package's `check-types` and tests pass under the trial TypeScript 7 candidate
