@@ -3,7 +3,7 @@
 ## Scope
 
 - Track: reading_standard_base_20261126. Phase: Phase P5: Production data migration and cutover (light gates). Task: P5.0.
-- phase_base_sha: 1ac18ad6ccb32d14ab3f8f034647cd4948f51c15
+- phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15
 - role_base_sha: aefffef68cd7ea2052c9ed8ff64c710dd8225815
 - Red commits inside the phase range: 839111a2c, 9cadfb2b3, aefffef68. No Red test was edited.
 - No gcloud, push, network, opencode, or background shell used. Heavy commands ran in the foreground through heavy-run.sh.

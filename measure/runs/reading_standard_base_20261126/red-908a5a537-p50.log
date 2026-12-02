@@ -11,7 +11,7 @@ through heavy-run.sh, one at a time.
 - Track: reading_standard_base_20261126 (short: reading_standard_base).
   Phase: Phase P5: Production data migration and cutover (light gates).
   Task: P5.0 Sign-in parity with the legacy app (PM 2026-12-02).
-- phase_base_sha: 1ac18ad6ccb32d14ab3f8f034647cd4948f51c15 (resolves; the
+- phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 (resolves; the
   commit that added the Phase P5 heading; used for phase scope).
 - role_base_sha: 908a5a5371497e725a9529fb3a3669ba5bf07ed6 (resolves; HEAD
   when this role committed. Work started at e1ca65893; a concurrent P4

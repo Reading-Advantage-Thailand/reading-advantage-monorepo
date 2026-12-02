@@ -96,7 +96,7 @@ Open point 1: legacy has no username. Default: email local part when
 
 | Legacy | Type | Target | Type | Transform |
 | --- | --- | --- | --- | --- |
-| id | text | id | text | keep |
+| id | text | id | text | Google rows: `google_<provider_account_id>` (the subject binding). Other providers: `map(accounts, legacyId)` |
 | user_id | text | user_id | text | keep |
 | access_token | text | access_token | text | keep |
 | refresh_token | text | refresh_token | text | keep |
@@ -106,7 +106,7 @@ Open point 1: legacy has no username. Default: email local part when
 | — | — | password | text | per auth decision (OPEN) |
 | — | — | temporary_password_issued_at | timestamp | default null |
 | — | — | created_at / updated_at | timestamp NOT NULL | default now() |
-| provider_account_id | text | — | — | OPEN (no target column; see auth section) |
+| provider_account_id | text | — | — | Google rows: carried in `id` as the subject binding. Other providers: dropped |
 | type, token_type, id_token, scope, session_state | — | — | — | drop |
 
 ### 3. sessions: not migrated (rule: zero rows)
@@ -378,10 +378,20 @@ Added columns follow the per-table rows above. The 12 new Reading tables:
 PM decision 2026-12-02: option A. Google sign-in joins the monorepo app.
 Rules: `signin-parity-spec.md` in this track folder.
 
-- `accounts.provider` (`google`) maps to `provider_id`. The
-  `(provider, provider_account_id)` pair links the sign-in; the provider
-  account id stays in the migration audit. `sessions` rows still do not
-  carry.
+- `accounts.provider` (`google`) maps to `provider_id`. A migrated Google
+  row keeps the subject binding. The target `id` is
+  `google_<legacy provider_account_id>` and the target `provider_id` is
+  `google`. The target `accounts` table has no `provider_account_id`
+  column, so the subject rides in `id`. The random legacy row `id` is not
+  carried. `sessions` rows still do not carry.
+- The transform validates the binding and stops on a conflict. One target
+  account exists per `(provider, subject)`. No subject is shared by two
+  users. No user holds two Google subjects. The transform reports the
+  conflict and stops when a check fails.
+- Legacy non-Google account rows, if any, keep a mapped id:
+  `map(accounts, legacyId)`. A Google row without a `provider_account_id`
+  is a conflict. The transform reports it and stops, because that row
+  carries no subject to bind.
 - Plain-text legacy passwords become Argon2id in the transform
   (`hashPassword`, `packages/auth/src/password.ts`). Kept bcrypt hashes
   (`$2` prefix) verify through `verifyPassword` and rehash on first

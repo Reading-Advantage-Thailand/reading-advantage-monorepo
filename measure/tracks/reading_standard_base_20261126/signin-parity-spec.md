@@ -44,6 +44,32 @@ the migration audit) or whose verified Google email matches `users.email`
   CSRF `state` and uses PKCE (S256). Login creates audit events (login,
   and account linking when an email match links).
 
+## Email-match linking: takeover risk
+
+The legacy app links a Google account to an existing user whose email
+matches the Google verified email. The legacy NextAuth configuration
+sets `allowDangerousEmailAccountLinking: true`. The monorepo keeps that
+rule for sign-in parity.
+
+The risk is a takeover. Google's `email_verified` proves that the Google
+account controls the address at Google. It does not prove continued
+authority over every external address. It does not prove ownership of
+the local user. The flow can bind an existing privileged or school-scoped
+account to a Google account that holds the same email address.
+
+The policy kept for parity (PM 2026-12-02) applies only to an eligible
+match. The match must be unique on a case-insensitive email comparison.
+The Google profile must carry `email_verified` true. An ambiguous match
+is refused before any link or a session is created. Every link writes an
+`auth:account_linked` audit event.
+
+Residual risk accepted for parity: PM decision 2026-12-02 (sign-in parity
+requirement).
+
+A subject-bound linked account signs in only with `email_verified` true.
+The subject binding alone does not open the session. A link created by the
+email-match rule carries the same rule on every later sign-in.
+
 ## 2. Email and password sign-in
 
 The sign-in form accepts an email as well as a username, matching the
@@ -74,6 +100,8 @@ decision D9).
 - A linked Google account signs in (migrated `accounts` row).
 - A verified Google email matching `users.email` links and signs in.
 - An unverified Google email is refused.
+- A subject-bound linked account with an unverified Google email is refused.
+- An ambiguous email match is refused. No link and no session are created.
 - A new Google user is created with the map defaults.
 - Sign-in accepts an email and accepts a username.
 - A migrated plain-text password verifies after the transform hash.
@@ -96,7 +124,7 @@ decision D9).
 `cutover-auth-env.md`. No `NEXTAUTH_*` name is needed.
 
 Open points with defaults: the exact new-user school match rule (default:
-no school, decision D9 reserved row only when sign-in requires one); the
-account-linking audit event shape (default: the existing login audit with
-a link flag). P5.2 ownership of the auth transform tests moves to this
-task; the mechanical P5.2 tests stay where they are.
+no school, decision D9 reserved row only when sign-in requires one). The
+account-linking audit event shape is decided: every link writes an
+`auth:account_linked` audit event. P5.2 ownership of the auth transform
+tests moves to this task; the mechanical P5.2 tests stay where they are.
