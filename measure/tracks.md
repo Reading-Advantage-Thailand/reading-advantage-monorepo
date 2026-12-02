@@ -45,9 +45,6 @@ This file tracks all major tracks for the project.
 - [~] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
   *Description: Reading Phase 1 (light card) — created 2026-11-27. Board mirror set to [~] to match its plan, which already holds P4 as [~] (PM 2026-11-30).*
 
-- [~] **Track: CodeCamp public origin fix (light card)** — *created 2026-11-30, QUEUED; starts after nextjs_security_upgrade closes (PM 2026-11-30 17:30)* *Link: [./tracks/codecamp_public_origin_fix_20261130/](./tracks/codecamp_public_origin_fix_20261130/)*
-  *Active since 2026-12-02 (PM order: second In-progress slot after nextjs_security_upgrade closes); 1.1 in progress*
-
 - [ ] **Track: Vitest 5.1 upgrade (light card)** — *created 2026-11-29; starts after the TypeScript 7 card* *Link: [./tracks/vitest_5_1_upgrade_20261129/](./tracks/vitest_5_1_upgrade_20261129/)*
 - [ ] **Track: Explicit state machines** — *created 2026-11-29; starts after the In progress tracks and the Vitest card* *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
 - [ ] **Track: GCR containers-only cleanup (light card)** — *created 2026-11-30, QUEUED; starts after Reading P4.8 review deploy* *Link: [./tracks/gcr_containers_cleanup_20261130/](./tracks/gcr_containers_cleanup_20261130/)*
@@ -806,6 +803,10 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: CodeCamp public origin fix (light card)** — *created 2026-11-30, archived 2026-12-02; done* *Link: [./archive/codecamp_public_origin_fix_20261130/](./archive/codecamp_public_origin_fix_20261130/)*
+  *CodeCamp promoted to Next.js 16.4.6; the 500 was run.app-host-only by design.*
+  *Evidence: promoted `codecamp-advantage-00029-jir` to 100%; rollback target `codecamp-advantage-min0c`; root cause in `apps/codecamp-advantage/lib/public-url.ts:79-103,146` (fail-closed on unapproved hosts). Tech-debt row added for the 500-vs-4xx choice.*
 
 - [x] **Track: Next.js security upgrade** *(nextjs_security_upgrade_20261127)* — *created 2026-11-27, archived 2026-12-02; done* *Link: [./archive/nextjs_security_upgrade_20261127/](./archive/nextjs_security_upgrade_20261127/)*
   *Next.js 16.4.6 shipped: www, marketing, accounting, storytime, accounts, primary promoted; codecamp moved to codecamp_public_origin_fix_20261130; reading, sales, workbooks code-only until their own rollouts.*
