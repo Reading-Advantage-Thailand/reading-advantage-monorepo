@@ -38,6 +38,21 @@ describe("review-migrate entry point guards", () => {
     ).toThrow();
   });
 
+  it("refuses a reversed pair of approved names", () => {
+    expect(() =>
+      resolveReviewTargets({
+        REVIEW_AUDIT_OWNER_ROLE: "review_queue_runtime",
+        REVIEW_QUEUE_RUNTIME_ROLE: "review_audit_owner",
+      }),
+    ).toThrow(/REVIEW_AUDIT_OWNER_ROLE/);
+    expect(() =>
+      resolveReviewTargets({ REVIEW_QUEUE_RUNTIME_ROLE: "review_audit_owner" }),
+    ).toThrow(/REVIEW_QUEUE_RUNTIME_ROLE/);
+    expect(() =>
+      resolveReviewTargets({ REVIEW_AUDIT_OWNER_ROLE: "review_queue_runtime" }),
+    ).toThrow(/REVIEW_AUDIT_OWNER_ROLE/);
+  });
+
   it("holds the approved counts against the real drizzle copy", () => {
     const target = mkdtempSync(join(tmpdir(), "review-entry-"));
     tempDirs.push(target);

@@ -546,9 +546,18 @@ The `deps` stage has manifests only. It cannot run migrations or seed. Use the *
 
 The review login `reading_review_runtime` has no `CREATEROLE`. It cannot create the two review roles. The approved admin creates them once. No step here creates a production role, and no step links a production role to any login. The roles are `NOLOGIN NOINHERIT` and carry no elevated attribute, so the check inside migration `0052` accepts them. `INHERIT FALSE` keeps the login from holding the owner privileges by default. `SET TRUE` lets migration `0054` run `SET ROLE review_audit_owner` and `RESET ROLE`.
 
-The setup runs as ONE transaction in this order: (a) create both review roles if absent; (b) verify that both review roles carry no elevated attribute and no membership, that the login is not in a production role, directly or through any chain of memberships, and that the login holds no elevated role; (c) only then the membership grant; (d) verify the resulting row exactly and re-check the login. `ON_ERROR_STOP` ends the session on the first error, and the open transaction rolls back, so a failed check never leaves the grant in place.
+The setup runs as ONE transaction in this order: (a) create both review roles if absent; (b) verify the EXACT approved membership set; (c) only then the membership grant; (d) verify the exact set again. `ON_ERROR_STOP` ends the session on the first error, and the open transaction rolls back, so a failed check never leaves a role or the grant in place. A second run is safe: the checks accept the rows of the first run.
 
-Before you run it, edit the `prod_roles` array in both verification blocks: add every role that owns production objects and that you can name (for example the owner role of the production tables). The two durable-job production roles are already listed.
+**The creator row.** On PostgreSQL 16 and later, a role that a non-superuser `CREATEROLE` admin creates is granted to that admin automatically with `ADMIN TRUE, INHERIT FALSE, SET FALSE`. The Cloud SQL admin is not a superuser, so each review role holds this one row after creation. The checks accept exactly this row, for the setup session's `current_user`, and reject a creator row that carries `SET` or `INHERIT`. A superuser admin has no creator row, and the checks accept that too. Run a rerun as the same admin that created the roles.
+
+**The exact approved set.**
+- Each review role holds the six attributes `NOLOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS` and is a member of no role.
+- `review_queue_runtime` is held by nobody except the creator row.
+- `review_audit_owner` is held by nobody except the creator row and, after the grant, the one runtime row (`reading_review_runtime`, `ADMIN FALSE, INHERIT FALSE, SET TRUE`).
+- The login `reading_review_runtime` is a member of no role at all, except that one runtime row. The check counts ALL memberships of the login. After the grant it requires exactly one row.
+- The login reaches no production or elevated role through any chain of memberships.
+
+Before you run it, edit the `prod_roles` array in the check function: add every role that owns production objects and that you can name (for example the owner role of the production tables). The two durable-job production roles are already listed.
 
 Run this in terminal 2 with the Auth Proxy from section 2.3 running. The admin password comes from `read -s`, never from argv.
 
@@ -571,12 +580,22 @@ BEGIN
   END IF;
 END
 $$;
--- (b) Verify both review roles and the login BEFORE any membership change.
-DO $$
+-- The check function lives in the session's temporary schema and is dropped at the end.
+CREATE FUNCTION pg_temp.review_setup_check(after_membership boolean) RETURNS void
+LANGUAGE plpgsql AS $fn$
 DECLARE
   r text;
   prod_roles text[] := ARRAY['durable_job_audit_owner', 'durable_job_queue_runtime'];
+  login_oid oid;
+  audit_oid oid;
 BEGIN
+  SELECT oid INTO login_oid FROM pg_roles
+   WHERE rolname = 'reading_review_runtime'
+     AND NOT rolsuper AND NOT rolcreatedb AND NOT rolcreaterole;
+  IF login_oid IS NULL THEN
+    RAISE EXCEPTION 'the review login is missing or holds an elevated attribute';
+  END IF;
+  SELECT oid INTO audit_oid FROM pg_roles WHERE rolname = 'review_audit_owner';
   FOREACH r IN ARRAY ARRAY['review_audit_owner', 'review_queue_runtime'] LOOP
     IF NOT EXISTS (
       SELECT 1 FROM pg_roles
@@ -587,30 +606,44 @@ BEGIN
       RAISE EXCEPTION 'review role % is missing or holds an elevated attribute', r;
     END IF;
     IF EXISTS (
-      SELECT 1 FROM pg_auth_members m JOIN pg_roles x ON x.oid = m.member WHERE x.rolname = r
+      SELECT 1 FROM pg_auth_members m
+       WHERE m.member = (SELECT oid FROM pg_roles WHERE rolname = r)
     ) THEN
       RAISE EXCEPTION 'review role % is a member of another role', r;
     END IF;
+    -- Holder set: the creator row (this session, ADMIN only) and, for the audit owner,
+    -- the exact runtime row. Nothing else.
     IF EXISTS (
       SELECT 1 FROM pg_auth_members m
-        JOIN pg_roles x ON x.oid = m.roleid
-        JOIN pg_roles y ON y.oid = m.member
-       WHERE x.rolname = r AND y.rolname <> 'reading_review_runtime'
+        JOIN pg_roles h ON h.oid = m.member
+       WHERE m.roleid = (SELECT oid FROM pg_roles WHERE rolname = r)
+         AND NOT (
+           (h.rolname = current_user
+            AND m.admin_option AND NOT m.inherit_option AND NOT m.set_option)
+           OR (r = 'review_audit_owner' AND h.oid = login_oid
+               AND NOT m.admin_option AND NOT m.inherit_option AND m.set_option)
+         )
     ) THEN
-      RAISE EXCEPTION 'review role % has a member other than the review login', r;
+      RAISE EXCEPTION 'review role % has a holder outside the approved set', r;
     END IF;
   END LOOP;
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_roles
-     WHERE rolname = 'reading_review_runtime'
-       AND NOT rolsuper AND NOT rolcreatedb AND NOT rolcreaterole
+  -- The login: no membership except the one exact runtime row.
+  IF EXISTS (
+    SELECT 1 FROM pg_auth_members m
+     WHERE m.member = login_oid
+       AND NOT (m.roleid = audit_oid
+                AND NOT m.admin_option AND NOT m.inherit_option AND m.set_option)
   ) THEN
-    RAISE EXCEPTION 'the review login is missing or holds an elevated attribute';
+    RAISE EXCEPTION 'the review login holds a membership outside the approved set';
+  END IF;
+  IF (SELECT count(*) FROM pg_auth_members m WHERE m.member = login_oid) > 1
+     OR (after_membership
+         AND (SELECT count(*) FROM pg_auth_members m WHERE m.member = login_oid) <> 1) THEN
+    RAISE EXCEPTION 'the review login must hold exactly the approved membership rows';
   END IF;
   IF EXISTS (
     WITH RECURSIVE closure(roleid) AS (
-      SELECT m.roleid FROM pg_auth_members m
-       WHERE m.member = (SELECT oid FROM pg_roles WHERE rolname = 'reading_review_runtime')
+      SELECT m.roleid FROM pg_auth_members m WHERE m.member = login_oid
       UNION
       SELECT m.roleid FROM pg_auth_members m JOIN closure c ON m.member = c.roleid
     )
@@ -620,40 +653,13 @@ BEGIN
     RAISE EXCEPTION 'the review login reaches a production or elevated role through its memberships';
   END IF;
 END
-$$;
+$fn$;
+-- (b) Verify BEFORE any membership change. A rerun may already hold the exact runtime row.
+SELECT pg_temp.review_setup_check(false);
 -- (c) Only now the membership.
 GRANT review_audit_owner TO reading_review_runtime WITH INHERIT FALSE, SET TRUE;
--- (d) Verify the resulting row exactly and re-check the login.
-DO $$
-DECLARE
-  prod_roles text[] := ARRAY['durable_job_audit_owner', 'durable_job_queue_runtime'];
-BEGIN
-  IF (
-    SELECT count(*) FROM pg_auth_members m
-     WHERE m.roleid = (SELECT oid FROM pg_roles WHERE rolname = 'review_audit_owner')
-       AND m.member = (SELECT oid FROM pg_roles WHERE rolname = 'reading_review_runtime')
-  ) <> 1 OR (
-    SELECT count(*) FROM pg_auth_members m
-     WHERE m.roleid = (SELECT oid FROM pg_roles WHERE rolname = 'review_audit_owner')
-       AND m.member = (SELECT oid FROM pg_roles WHERE rolname = 'reading_review_runtime')
-       AND NOT m.admin_option AND NOT m.inherit_option AND m.set_option
-  ) <> 1 THEN
-    RAISE EXCEPTION 'the membership row must be exactly admin_option false, inherit_option false, set_option true';
-  END IF;
-  IF EXISTS (
-    WITH RECURSIVE closure(roleid) AS (
-      SELECT m.roleid FROM pg_auth_members m
-       WHERE m.member = (SELECT oid FROM pg_roles WHERE rolname = 'reading_review_runtime')
-      UNION
-      SELECT m.roleid FROM pg_auth_members m JOIN closure c ON m.member = c.roleid
-    )
-    SELECT 1 FROM closure c JOIN pg_roles x ON x.oid = c.roleid
-     WHERE x.rolname = ANY (prod_roles) OR x.rolsuper OR x.rolcreatedb OR x.rolcreaterole
-  ) THEN
-    RAISE EXCEPTION 'the review login reaches a production or elevated role after the membership';
-  END IF;
-END
-$$;
+-- (d) Verify the exact set again: the login holds exactly one row.
+SELECT pg_temp.review_setup_check(true);
 COMMIT;
 -- Read-only proof after the commit. Expected: both roles f/f/f/f/f/f/f; the login holds
 -- review_audit_owner with inherit_option f and set_option t.

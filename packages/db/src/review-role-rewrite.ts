@@ -226,7 +226,8 @@ export function prepareReviewMigrationFolder(
 
 /**
  * The only role names the review job accepts as rewrite targets.
- * The pure rewrite validates any safe name; the job path accepts these two only.
+ * The pure rewrite validates any safe name; the job path accepts these two only,
+ * and each name only in its own position (see `resolveReviewTargets`).
  */
 export const REVIEW_ROLE_ALLOWLIST: readonly string[] = [
   DEFAULT_AUDIT_OWNER_TARGET,
@@ -257,9 +258,12 @@ export interface ReviewRoleTargets {
 
 /**
  * Reads the review target names from the environment and checks the allowlist.
+ * The check is positional: the audit-owner variable accepts only
+ * `review_audit_owner`, and the queue-runtime variable accepts only
+ * `review_queue_runtime`. A reversed pair fails.
  * @param env The environment, with the optional override names.
  * @returns The two approved target names.
- * @throws When a configured name is not in the review-only allowlist.
+ * @throws When a configured name is not the approved name for its position.
  */
 export function resolveReviewTargets(
   env: Readonly<Record<string, string | undefined>>,
@@ -268,13 +272,17 @@ export function resolveReviewTargets(
     env.REVIEW_AUDIT_OWNER_ROLE ?? DEFAULT_AUDIT_OWNER_TARGET;
   const queueRuntimeTarget =
     env.REVIEW_QUEUE_RUNTIME_ROLE ?? DEFAULT_QUEUE_RUNTIME_TARGET;
-  for (const [label, target] of [
-    ["REVIEW_AUDIT_OWNER_ROLE", auditOwnerTarget],
-    ["REVIEW_QUEUE_RUNTIME_ROLE", queueRuntimeTarget],
+  for (const [label, target, approved] of [
+    ["REVIEW_AUDIT_OWNER_ROLE", auditOwnerTarget, DEFAULT_AUDIT_OWNER_TARGET],
+    [
+      "REVIEW_QUEUE_RUNTIME_ROLE",
+      queueRuntimeTarget,
+      DEFAULT_QUEUE_RUNTIME_TARGET,
+    ],
   ] as const) {
-    if (!REVIEW_ROLE_ALLOWLIST.includes(target)) {
+    if (target !== approved) {
       throw new Error(
-        `${label} "${target}" is not an approved review role (${REVIEW_ROLE_ALLOWLIST.join(", ")}).`,
+        `${label} "${target}" must be the approved review role ${approved}.`,
       );
     }
   }
