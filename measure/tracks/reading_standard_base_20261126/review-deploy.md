@@ -47,7 +47,7 @@ The PM ran a read-only preflight. These are observations, not claims of a comple
 - PM record 2026-11-30 18:40 and PM names of 2026-12-02: the review service, the migrate job, the two review secrets, and the runtime service account `reading-review-run` live in project `reading-advantage`, so `APP_PROJECT=reading-advantage`. The same project holds the production service `reading-advantage-web` and the Cloud SQL instance (`SQL_PROJECT`). Only the Artifact Registry repository and the builds are in `primary-advantage`. The PM already granted `roles/artifactregistry.reader` on `primary-advantage-repo` to the `reading-advantage` serverless robot, and `roles/cloudsql.client` to `reading-review-run` on `reading-advantage` (that grant needed `--condition=None`, because the project policy has conditions).
 - Build and status commands (submit, log, describe, artifact describe) use `BUILD_PROJECT`. Deploy, service, job, secrets, and runtime IAM use `APP_PROJECT`. Commands on the production service `$PROD_SERVICE` are READ ONLY.
 - Cloud SQL instance confirmed: `reading-advantage:asia-southeast1:cloud-sql`, `POSTGRES_17`, `db-g1-small`. It holds 14 databases including production `reading_advantage`. The review DB `reading_advantage_demo_review` was absent at preflight.
-- Production service revision at preflight: `reading-advantage-web-00794-sdj`, traffic `100%`. The PM will capture the before state again when ready, and the PM runs all mutating sections in daytime after GCP cost cleanup ends. No simultaneous infrastructure changes. The PM uses the approved admin credential supplied through a private card.
+- Production service revision at preflight: `reading-advantage-web-00794-sdj`, traffic `100%` on that revision, URL `https://reading-advantage-web-hxamzdhgwa-as.a.run.app`. The PM will capture the before state again when ready, and the PM runs all mutating sections in daytime after GCP cost cleanup ends. No simultaneous infrastructure changes. The PM uses the approved admin credential supplied through a private card.
 - Before-state evidence from preflight is recorded here as an observation. No before-state file is kept on disk. Section 2.2 reads the live production state, and section 8 compares it with this preflight record.
 
 ## 0. Variables the PM must set or confirm
@@ -75,9 +75,11 @@ APPROVED_EXCLUDES=(
   ':(exclude)apps/reading-advantage/__tests__/controllers/user-xp-logs-ledger-keys-red.test.ts'
   ':(exclude)apps/reading-advantage/app/api/v1/apk/complete/route.ts'
   ':(exclude)apps/reading-advantage/app/api/v1/apk/routes.test.ts'
+  ':(exclude)apps/reading-advantage/components/apk/StudentCartridgeHost.refresh.test.tsx'
   ':(exclude)apps/reading-advantage/components/apk/StudentCartridgeHost.test.tsx'
   ':(exclude)apps/reading-advantage/components/apk/StudentCartridgeHost.tsx'
   ':(exclude)apps/reading-advantage/jest.config.ts'
+  ':(exclude)apps/reading-advantage/jest.setup.ts'
   ':(exclude)apps/reading-advantage/server/controllers/user-controller.ts'
   ':(exclude)packages/domain/package.json'
 )
@@ -131,9 +133,11 @@ APPROVED_EXCLUDES=(
   ':(exclude)apps/reading-advantage/__tests__/controllers/user-xp-logs-ledger-keys-red.test.ts'
   ':(exclude)apps/reading-advantage/app/api/v1/apk/complete/route.ts'
   ':(exclude)apps/reading-advantage/app/api/v1/apk/routes.test.ts'
+  ':(exclude)apps/reading-advantage/components/apk/StudentCartridgeHost.refresh.test.tsx'
   ':(exclude)apps/reading-advantage/components/apk/StudentCartridgeHost.test.tsx'
   ':(exclude)apps/reading-advantage/components/apk/StudentCartridgeHost.tsx'
   ':(exclude)apps/reading-advantage/jest.config.ts'
+  ':(exclude)apps/reading-advantage/jest.setup.ts'
   ':(exclude)apps/reading-advantage/server/controllers/user-controller.ts'
   ':(exclude)packages/domain/package.json'
 )
@@ -176,28 +180,45 @@ echo "STOP CHECK: confirm this exact instance with the owner before continuing: 
 
 ### 2.2 Confirm the production state against the preflight record
 
-The PM preflight recorded the production state in this file. The record holds the production revision `reading-advantage-web-00794-sdj` with 100 percent traffic on it. It also holds 14 Cloud SQL databases, including production `reading_advantage`.
+The PM preflight recorded the production state in this file. The record holds the production revision `reading-advantage-web-00794-sdj` with 100 percent traffic on that revision. It also holds the service URL `https://reading-advantage-web-hxamzdhgwa-as.a.run.app` and 14 Cloud SQL databases, including production `reading_advantage`.
 
-No before-state file is kept on disk. Section 8 compares the live state with that preflight record. Read the live production state now and confirm it still matches the record. A different revision name, traffic split, or database count is a stop condition.
+No before-state file is kept on disk. Section 8 compares the live state with that preflight record. Read the live production state now and confirm it still matches the record. A different revision name, traffic target, traffic percent, URL, or database count is a stop condition.
 
 ```bash
 set -euo pipefail
 PREFLIGHT_REVISION=reading-advantage-web-00794-sdj
+PREFLIGHT_TRAFFIC_REVISION=reading-advantage-web-00794-sdj
+PREFLIGHT_TRAFFIC_PERCENT=100
+PREFLIGHT_URL=https://reading-advantage-web-hxamzdhgwa-as.a.run.app
 LIVE_REVISION="$(gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
   --format='value(status.latestReadyRevisionName)')"
-LIVE_TRAFFIC="$(gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
+LIVE_TRAFFIC_REVISION="$(gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
+  --format='value(status.traffic[0].revisionName)')"
+LIVE_TRAFFIC_PERCENT="$(gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
   --format='value(status.traffic[0].percent)')"
-echo "live production revision: $LIVE_REVISION"
-echo "live production traffic:  $LIVE_TRAFFIC"
+LIVE_URL="$(gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
+  --format='value(status.url)')"
+echo "live production revision:         $LIVE_REVISION"
+echo "live production traffic revision: $LIVE_TRAFFIC_REVISION"
+echo "live production traffic percent:  $LIVE_TRAFFIC_PERCENT"
+echo "live production URL:              $LIVE_URL"
 if [ "$LIVE_REVISION" != "$PREFLIGHT_REVISION" ]; then
   echo "STOP: the production revision differs from the preflight record $PREFLIGHT_REVISION"
   exit 1
 fi
-if [ "$LIVE_TRAFFIC" != "100" ]; then
-  echo "STOP: the production traffic differs from the preflight record 100: $LIVE_TRAFFIC"
+if [ "$LIVE_TRAFFIC_REVISION" != "$PREFLIGHT_TRAFFIC_REVISION" ]; then
+  echo "STOP: the traffic target revision differs from the preflight record $PREFLIGHT_TRAFFIC_REVISION"
   exit 1
 fi
-echo 'production revision and traffic match the preflight record'
+if [ "$LIVE_TRAFFIC_PERCENT" != "$PREFLIGHT_TRAFFIC_PERCENT" ]; then
+  echo "STOP: the traffic percent differs from the preflight record $PREFLIGHT_TRAFFIC_PERCENT"
+  exit 1
+fi
+if [ "$LIVE_URL" != "$PREFLIGHT_URL" ]; then
+  echo "STOP: the service URL differs from the preflight record $PREFLIGHT_URL"
+  exit 1
+fi
+echo 'production revision, traffic target, traffic percent, and URL match the preflight record'
 ```
 
 ### 2.3 Create the dedicated review role and DB with approved admin access
@@ -391,9 +412,11 @@ APPROVED_EXCLUDES=(
   ':(exclude)apps/reading-advantage/__tests__/controllers/user-xp-logs-ledger-keys-red.test.ts'
   ':(exclude)apps/reading-advantage/app/api/v1/apk/complete/route.ts'
   ':(exclude)apps/reading-advantage/app/api/v1/apk/routes.test.ts'
+  ':(exclude)apps/reading-advantage/components/apk/StudentCartridgeHost.refresh.test.tsx'
   ':(exclude)apps/reading-advantage/components/apk/StudentCartridgeHost.test.tsx'
   ':(exclude)apps/reading-advantage/components/apk/StudentCartridgeHost.tsx'
   ':(exclude)apps/reading-advantage/jest.config.ts'
+  ':(exclude)apps/reading-advantage/jest.setup.ts'
   ':(exclude)apps/reading-advantage/server/controllers/user-controller.ts'
   ':(exclude)packages/domain/package.json'
 )
@@ -1117,28 +1140,45 @@ Open `http://127.0.0.1:31881/en/auth/signin` in Chromium. Sign in with the demo 
 
 ## 8. Production revision and traffic: after-state proof
 
-The comparison base is the preflight record in this file, not a file on disk. The record holds the production revision `reading-advantage-web-00794-sdj` with 100 percent traffic on it. It also holds 14 Cloud SQL databases, including production `reading_advantage`. This review added the database `reading_advantage_demo_review` and the login `reading_review_runtime`. The PM also used the throwaway admin login `pm_review_admin` for the section 6.0 grants.
+The comparison base is the preflight record in this file, not a file on disk. The record holds the production revision `reading-advantage-web-00794-sdj` with 100 percent traffic on that revision. It also holds the service URL `https://reading-advantage-web-hxamzdhgwa-as.a.run.app` and 14 Cloud SQL databases, including production `reading_advantage`. This review added the database `reading_advantage_demo_review` and the login `reading_review_runtime`. The PM also used the throwaway admin login `pm_review_admin` for the section 6.0 grants.
 
-Read the live production state now and compare it with that preflight record. A different revision name, traffic split, or URL is a stop condition. A change to any existing database row is a stop condition.
+Read the live production state now and compare it with that preflight record. A different revision name, traffic target, traffic percent, or URL is a stop condition. A change to any existing database row is a stop condition.
 
 ```bash
 set -euo pipefail
 PREFLIGHT_REVISION=reading-advantage-web-00794-sdj
+PREFLIGHT_TRAFFIC_REVISION=reading-advantage-web-00794-sdj
+PREFLIGHT_TRAFFIC_PERCENT=100
+PREFLIGHT_URL=https://reading-advantage-web-hxamzdhgwa-as.a.run.app
 LIVE_REVISION="$(gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
   --format='value(status.latestReadyRevisionName)')"
-LIVE_TRAFFIC="$(gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
+LIVE_TRAFFIC_REVISION="$(gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
+  --format='value(status.traffic[0].revisionName)')"
+LIVE_TRAFFIC_PERCENT="$(gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
   --format='value(status.traffic[0].percent)')"
-echo "production revision: $LIVE_REVISION"
-echo "production traffic:  $LIVE_TRAFFIC"
+LIVE_URL="$(gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
+  --format='value(status.url)')"
+echo "production revision:         $LIVE_REVISION"
+echo "production traffic revision: $LIVE_TRAFFIC_REVISION"
+echo "production traffic percent:  $LIVE_TRAFFIC_PERCENT"
+echo "production URL:              $LIVE_URL"
 if [ "$LIVE_REVISION" != "$PREFLIGHT_REVISION" ]; then
   echo "STOP: the production revision differs from the preflight record $PREFLIGHT_REVISION"
   exit 1
 fi
-if [ "$LIVE_TRAFFIC" != "100" ]; then
-  echo "STOP: the production traffic differs from the preflight record 100: $LIVE_TRAFFIC"
+if [ "$LIVE_TRAFFIC_REVISION" != "$PREFLIGHT_TRAFFIC_REVISION" ]; then
+  echo "STOP: the traffic target revision differs from the preflight record $PREFLIGHT_TRAFFIC_REVISION"
   exit 1
 fi
-echo 'PASS: the production revision and traffic match the preflight record'
+if [ "$LIVE_TRAFFIC_PERCENT" != "$PREFLIGHT_TRAFFIC_PERCENT" ]; then
+  echo "STOP: the traffic percent differs from the preflight record $PREFLIGHT_TRAFFIC_PERCENT"
+  exit 1
+fi
+if [ "$LIVE_URL" != "$PREFLIGHT_URL" ]; then
+  echo "STOP: the service URL differs from the preflight record $PREFLIGHT_URL"
+  exit 1
+fi
+echo 'PASS: the production revision, traffic target, traffic percent, and URL match the preflight record'
 
 # The review database and the review login are the only additions. No other row changed.
 gcloud sql databases list --instance="$SQL_INSTANCE" --project="$SQL_PROJECT" \
@@ -1168,7 +1208,7 @@ The PM records a signed-in browser run against the review service. Paste the tra
 5. Narration scope: the seed sets `audioUrl` only for the Fiction, Non-Fiction, and Fantasy topics. The Mystery article `395cb390-ad91-4bf4-9ade-bce1223f0dee` has no seeded narration, so its listen button is disabled and its audio falls back to a storage URL that answers 403. Do not use that article for the audio proof.
 6. Signed-in legitimate game completion: start, answer correctly, finish; record the award and HTTP status. The page must not show `The game-progress response is invalid.`, and the header XP total must rise by the awarded amount.
 7. Signed-in Start-then-answer flow: a `completed:false` Start followed by a paid answer, and a retry returning `duplicate:true` with no second award. This is the P3 waiver requirement (plan.md line 216).
-8. The production revision and traffic comparison with the preflight record from section 8.
+8. The production revision, traffic target, traffic percent, and URL comparison with the preflight record from section 8.
 9. The authenticated curl outputs from section 7 and confirmation that every direct request carried an identity token.
 10. The XP ledger route `GET /api/v1/users/<id>/xp-logs` for the signed-in student: the status is 200 and every ledger row appears with its own XP amount.
 
@@ -1199,9 +1239,11 @@ APP_PATHS=(
   apps/reading-advantage/__tests__/controllers/user-xp-logs-ledger-keys-red.test.ts
   apps/reading-advantage/app/api/v1/apk/complete/route.ts
   apps/reading-advantage/app/api/v1/apk/routes.test.ts
+  apps/reading-advantage/components/apk/StudentCartridgeHost.refresh.test.tsx
   apps/reading-advantage/components/apk/StudentCartridgeHost.test.tsx
   apps/reading-advantage/components/apk/StudentCartridgeHost.tsx
   apps/reading-advantage/jest.config.ts
+  apps/reading-advantage/jest.setup.ts
   apps/reading-advantage/server/controllers/user-controller.ts
   packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts
   packages/domain/package.json
@@ -1270,6 +1312,8 @@ for path in \
   apps/reading-advantage/cloudbuild-review.yaml \
   apps/reading-advantage/Dockerfile \
   apps/reading-advantage/components/apk/StudentCartridgeHost.tsx \
+  apps/reading-advantage/components/apk/StudentCartridgeHost.refresh.test.tsx \
+  apps/reading-advantage/jest.setup.ts \
   apps/reading-advantage/app/api/v1/apk/complete/route.ts \
   apps/reading-advantage/server/controllers/user-controller.ts \
   packages/domain/package.json \
@@ -1321,6 +1365,8 @@ echo "pushed review image: $REVIEW_IMAGE"
 
 The update touches the review service in `APP_PROJECT=reading-advantage` only. The service stays private, keeps `--min 0 --max 1`, and keeps the section 5 flags. The update creates a new Cloud Run revision of an existing service, so the platform stays managed.
 
+`gcloud run services update` does not accept `--allow-unauthenticated` or `--no-allow-unauthenticated`. The installed SDK registers that flag for `gcloud run deploy` only, and the update command changes no IAM binding. The service therefore stays private because the block below never grants a public invoker. The read-only IAM check after the update proves that.
+
 ```bash
 set -euo pipefail
 : "${APP_PROJECT:?STOP: set APP_PROJECT from section 0}"
@@ -1339,30 +1385,34 @@ gcloud run services update "$SERVICE" \
   --project="$APP_PROJECT" --region="$REGION" \
   --image="$REVIEW_IMAGE" \
   --service-account="$REVIEW_RUNTIME_SA" \
-  --no-allow-unauthenticated \
   --add-cloudsql-instances="${SQL_PROJECT}:${REGION}:${SQL_INSTANCE}" \
   --set-secrets="DATABASE_URL=${REVIEW_DB_URL_SECRET}:latest,NEXT_PUBLIC_BASE_URL=${REVIEW_BASE_URL_SECRET}:latest" \
   --set-env-vars="NODE_ENV=production,DATABASE_POOL_MAX=3" \
   --min=0 --max=1 --cpu-throttling --cpu=1 --memory=1Gi \
   --timeout=60m
 
-# Read-only proof of the new revision and of the private access.
+# Read-only proof of the new revision.
 gcloud run services describe "$SERVICE" --project="$APP_PROJECT" --region="$REGION" \
-  --format='value(status.url,status.latestReadyRevisionName,spec.template.spec.containers[0].image,spec.template.spec.containers[0].resources.limits)' \
+  --format='value(status.url,status.latestReadyRevisionName,spec.template.spec.containers[0].image)' \
   | tee "${BUILD_TMP:-/tmp}/review-service-after.txt"
+
+# Read-only proof that the service is still private. The check fails closed.
 gcloud run services get-iam-policy "$SERVICE" --project="$APP_PROJECT" --region="$REGION" \
   --format=json > "${BUILD_TMP:-/tmp}/review-service-iam.json"
 python3 - "${BUILD_TMP:-/tmp}/review-service-iam.json" <<'PY'
 import json, sys
 policy = json.load(open(sys.argv[1], encoding="utf-8"))
-members = [
+public = {"allUsers", "allAuthenticatedUsers"}
+invokers = [
     member
     for binding in policy.get("bindings", [])
     if binding.get("role") == "roles/run.invoker"
     for member in binding.get("members", [])
 ]
-assert "allUsers" not in members, "STOP: the review service is public"
-print("review service is private: no allUsers invoker binding")
+print("roles/run.invoker members:", invokers)
+offenders = sorted(public.intersection(invokers))
+assert not offenders, f"STOP: the review service is public; remove {offenders} from roles/run.invoker"
+print("review service is private: no allUsers and no allAuthenticatedUsers invoker binding")
 PY
 echo "review service updated with $REVIEW_IMAGE"
 ```
@@ -1408,7 +1458,8 @@ Keep `--min 0 --max 1` after acceptance. Cloud SQL and Artifact Registry storage
 - `--set-secrets` would replace `DATABASE_URL`: use `--update-secrets` or the complete list.
 - Demo seed would point at production: stop.
 - Any direct `run.app` request lacks an identity token, or cookie is dropped over HTTP: stop and fix transport.
-- The production revision or traffic differs from the preflight record: stop and report.
+- The production revision, traffic target, traffic percent, or URL differs from the preflight record: stop and report.
+- The review service shows an `allUsers` or `allAuthenticatedUsers` binding for `roles/run.invoker`: stop. The service must stay private.
 - The new app SHA, the round path list, or the migration source check of section 10.1 fails: stop. Do not build or deploy an image from an unproven SHA.
 - Browser evidence cannot prove image, audio, translation, questions, game completion, or Start-then-answer: record as a finding; do not claim P4.8 passed.
 - A credential would be printed or written to a transcript: stop.
