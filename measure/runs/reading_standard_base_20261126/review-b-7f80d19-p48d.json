@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "P4.8d",
+  "baseline_sha": "7f80d19835fef24d2888f31c041dee72c045ea46",
+  "phase_base_sha": "367b628ee4a6c3c2d5e45a966b094f0c194f6720",
+  "role_base_sha": "7f80d19835fef24d2888f31c041dee72c045ea46",
+  "audited_head_sha": "7f80d19835fef24d2888f31c041dee72c045ea46",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "No Blocker or Major findings. The port preserves ledger rows and prevents activity reads outside the route user. All six targeted tests passed independently.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD 7f80d19835fef24d2888f31c041dee72c045ea46 equals the requested commit. Origin/master is 367b628ee4a6c3c2d5e45a966b094f0c194f6720.",
+    "Security applies: source track test-strategy.md:297 requires P4 security review; the committed diff modifies an authorized read of student activity details.",
+    "user-controller.ts:1355-1408 retains the ledger owner filter, filters UUID-shaped keys, and adds the route-user constraint to the activity lookup. All ledger rows stay in the response.",
+    "auth-controller.ts:17-33,123-164 and xp-logs/route.ts are unchanged. Staff scope is a school match for admins and a classroom link for teachers.",
+    "The Red log records three expected failures. The test fakes compile SQL and validate only parameters for user_activity.id. Green did not change the tests.",
+    "The six paths match the brief. git diff --check passed. No secret, write path, migration, publish gate, or registry claim changed.",
+    "The student and no-session tests call the controller directly. The route middleware and staff branches are verified by inspection, not by these tests.",
+    "The independent heavy-run command completed: 3 suites passed, 6 tests passed, 0 snapshots, Jest time 0.738 s.",
+    "HEAD remained 7f80d19835fef24d2888f31c041dee72c045ea46 after the test. The final git diff --check reported no errors.",
+    "The schema declares xp_logs.activity_id as non-null text and user_activity.id as UUID (analytics.ts:9-17 and progress.ts:8-12). Both user ID columns are text foreign keys.",
+    "Drizzle eq, and, and inArray bind query values. The existing error response sends a generic 500 message. There is no write or migration change.",
+    "A2 does not apply to this read-only route. A6 does not apply to this port: the base-to-HEAD diff has no registry change or security resolution claim.",
+    "The port reaches production only at the planned monorepo cutover, per the brief. This review did not test the live legacy app."
+  ],
+  "commands": [
+    "git rev-parse HEAD 7f80d1983 origin/master",
+    "git diff --name-status 367b628ee..HEAD",
+    "git diff --check 367b628ee..HEAD",
+    "git log --format=%h --name-only 367b628ee..HEAD",
+    "git show reading/standard-base:measure/tracks/reading_standard_base_20261126/test-strategy.md",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/xplogs-master && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"user-xp-logs-ledger-keys-red|user-xp-logs-cross-user-red|user-xp-logs-authorization\"' (completed: 3 suites passed, 6 tests passed)"
+  ],
+  "changed_files": [
+    "apps/reading-advantage/__tests__/controllers/user-xp-logs-authorization.test.ts",
+    "apps/reading-advantage/__tests__/controllers/user-xp-logs-cross-user-red.test.ts",
+    "apps/reading-advantage/__tests__/controllers/user-xp-logs-ledger-keys-red.test.ts",
+    "apps/reading-advantage/server/controllers/user-controller.ts",
+    "measure/runs/reading_standard_base_20261126/green-57a5dbc-p48d.log",
+    "measure/runs/reading_standard_base_20261126/red-367b628ee-p48d.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "user-controller.ts:1362-1408 covers mixed keys, absent UUID keys, foreign data, and valid own activity without changing the response shape."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The Red log records three expected failures, and the independent run passed six tests; the staff scope and protect middleware were inspected only."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-status 367b628ee..HEAD lists exactly the six requested paths."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The independent command returned three passing suites and six passing tests, and the final git rev-parse HEAD confirmed the audited commit."
+    }
+  ]
+}
