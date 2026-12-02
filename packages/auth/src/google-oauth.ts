@@ -174,13 +174,16 @@ async function deriveUsername(db: DB, email: string, userId: string): Promise<st
   return taken.length > 0 ? fallback : local;
 }
 
-const USER_COLUMNS = {
-  id: users.id,
-  username: users.username,
-  name: users.name,
-  role: users.role,
-  schoolId: users.schoolId,
-};
+/** Read at call time: a consumer may mock the schema module without the `users` table. */
+function userColumns() {
+  return {
+    id: users.id,
+    username: users.username,
+    name: users.name,
+    role: users.role,
+    schoolId: users.schoolId,
+  };
+}
 
 /**
  * Resolves a Google profile to a user: linked account first, then a verified email match
@@ -202,7 +205,7 @@ export async function resolveGoogleSignIn(
     .where(and(eq(accounts.id, accountId), eq(accounts.providerId, GOOGLE_PROVIDER_ID)))
     .limit(1);
   if (linked) {
-    const [user] = await db.select(USER_COLUMNS).from(users).where(eq(users.id, linked.userId)).limit(1);
+    const [user] = await db.select(userColumns()).from(users).where(eq(users.id, linked.userId)).limit(1);
     return user ? { kind: "signed_in", user, origin: "linked" } : { kind: "refused", reason: "user_missing" };
   }
 
@@ -212,7 +215,7 @@ export async function resolveGoogleSignIn(
   const email = profile.email.toLowerCase();
 
   const [existing] = await db
-    .select(USER_COLUMNS)
+    .select(userColumns())
     .from(users)
     .where(sql`lower(${users.email}) = ${email}`)
     .limit(1);
