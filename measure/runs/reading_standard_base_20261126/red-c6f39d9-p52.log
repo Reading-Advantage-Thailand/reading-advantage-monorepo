@@ -1,0 +1,95 @@
+# Red log: P5.2 legacy transform tests (role base c6f39d950)
+
+Red tests for task P5.2 (data-migration-map.md, PM 2026-12-02). Green
+(P5.3) implements packages/db/src/legacy-reading-transform/ pure
+functions plus the packages/db/scripts/legacy-reading-transform.ts
+runner. Write scope kept: the 6 test files, 2 support files, the P5.2
+plan evidence line, this log. No production source changed. No gcloud,
+push, network, or background shell used. All heavy commands ran in the
+foreground through heavy-run.sh, one at a time.
+
+## Scope
+
+- Track: reading_standard_base_20261126 (short: reading_standard_base).
+  Phase: Phase P5: Production data migration and cutover (light gates).
+  Task: P5.2 Red: transform tests.
+- phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 (resolves; the
+  commit that added the Phase P5 heading; used for phase scope).
+- role_base_sha: c6f39d95067657b170cf55e96b490e671906b73d (resolves; HEAD
+  when this role started and committed; used only to prove new Red work).
+- RED_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform
+- Legacy shapes read (read-only, no file entered the monorepo): cols-*.txt,
+  enums-*.txt, summary-columns.txt, tables-*.txt under
+  /home/daniebo/review-p48/prodcheck/; packages/db/src/schema targets;
+  packages/auth/src/password.ts (hasher contract only; the transform
+  takes an injected hashPassword so packages/db never imports
+  @reading-advantage/auth).
+- An unfiltered `vitest run` was attempted once and ran the whole db
+  suite (106 s, pre-existing environment failures in company-identity
+  integration and migration sentinel tests, unrelated to this task). The
+  canonical Red command above filters to the 6 new files.
+
+## New tests
+
+- packages/db/src/__tests__/legacy-transform-contract.ts (seam: loaders,
+  fake hasher, presence assertions; not a test file).
+- packages/db/src/__tests__/legacy-transform-fixtures.ts (full legacy
+  rows for all 35 mapped tables; not a test file).
+- packages/db/src/__tests__/legacy-transform-tables.test.ts (24 tests).
+- packages/db/src/__tests__/legacy-transform-coverage.test.ts (2 tests).
+- packages/db/src/__tests__/legacy-transform-enums-ids.test.ts (4 tests).
+- packages/db/src/__tests__/legacy-transform-auth.test.ts (6 tests).
+- packages/db/src/__tests__/legacy-transform-open-points.test.ts (7 tests).
+- packages/db/src/__tests__/legacy-transform-invariants-runner.test.ts (4 tests).
+
+## Red run
+
+- Result: exit 1 with Test Files: 6 failed, 6 total and Tests: 47
+  failed, 47 total. Every failure is a labeled presence assertion on the
+  missing module (`transform_module_loaded=0`, `runner_present=0`),
+  never a setup error: all modules import cleanly and eslint on the 8
+  new files exits 0 with errors=0, warnings=0.
+- Coverage pinned for Green: 35 mapped tables (8 renamed, sessions and
+  _prisma_migrations excluded with reasons); every legacy column read
+  (Proxy-tracked) or explicitly dropped (users.onborda; accounts type,
+  token_type, id_token, scope, session_state); all 92 enum labels
+  identity-mapped (Role holds all five incl. USER per the v2 enum;
+  ActivityType and GameType kept as stored incl. WIZARD_VS_ZOMBIE) with
+  unknown labels failing closed; cast-if-uuid else mint, stable across
+  FKs, missing-parent FK failing closed; Google rows to
+  `google_<provider_account_id>` with one-subject-per-user and
+  one-user-per-subject conflicts failing closed; non-Google rows keep a
+  mapped id; username rule (email local part, else user-<8-char-prefix>,
+  mirrored displayUsername, collision fails closed); plain text to
+  Argon2id via the injected hasher, `$2` bcrypt kept, empty/null to
+  null, Argon2id kept, no password in thrown messages or log lines;
+  MCQ correct_answer index with absent answers failing closed; options
+  stay a JSON array; assignment teacher_id/name from the linked
+  classroom teacher with type default article and missing classrooms
+  failing closed; completed derivation; xp_earned backfill from the
+  xp_logs sums per (user, activity), else 0; game_completions backfill
+  with `game:<gameType>:cutover-<id>` and the reserved-school fallback;
+  invariant compares naming the tampered table; runner writes landing
+  on the target, reruns changing no row, unmapped values failing closed
+  with no partial writes, and zero writes to the source.
+
+## Commits
+
+- Red commit efcac19620e14733fd4cb3fb5662edb7f0d84acb: the 8 new files
+  plus the P5.2 Red evidence line in plan.md. Staged by explicit
+  pathspec; the untracked gates outputs were preserved and untouched.
+
+RED_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform
+
+MEASURE_AGENT_RESULT
+role: red
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: efcac1962
+tests_run: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform exit 1 with Test Files: 6 failed, 6 total and Tests: 47 failed, 47 total
+files_changed: packages/db/src/__tests__/legacy-transform-contract.ts, packages/db/src/__tests__/legacy-transform-fixtures.ts, packages/db/src/__tests__/legacy-transform-tables.test.ts, packages/db/src/__tests__/legacy-transform-coverage.test.ts, packages/db/src/__tests__/legacy-transform-enums-ids.test.ts, packages/db/src/__tests__/legacy-transform-auth.test.ts, packages/db/src/__tests__/legacy-transform-open-points.test.ts, packages/db/src/__tests__/legacy-transform-invariants-runner.test.ts, measure/tracks/reading_standard_base_20261126/plan.md, measure/runs/reading_standard_base_20261126/red-c6f39d9-p52.log
+plan_updates: P5.2 Red evidence (mid-red c6f39d950): the Red command exits 1 with 47 failed, 47 total; each failure asserts the missing module; coverage pins 35 mapped tables, no silent drops, 92 enum labels, id mapping, subject binding, username rule, passwords, open-point defaults, invariants, and runner idempotency; eslint 0 errors; no production source changed
+known_failures: transform registry maps 35 tables except sessions; runner script exports run; users id keeps text with derived username and dropped onborda; cast-or-mint ids; Google subject binding; non-Google mapped ids; licenses; license_on_users; verification tokens; classroom renames; joined_at; article derivation; question indexes; story links; story children; assignment teacher; completion derivation; xp backfill; xp_logs keys; game rankings; word/sentence records; goals; insights; taxonomy; no-silent-drop table coverage; no-silent-drop column coverage; 92 enum labels; unknown labels fail closed; id stability; missing-parent FK fails closed; subject conflicts fail closed; subject-link mapping; username rule; username collision fails closed; password mapping; password leak guard; MCQ index; assignment teacher fields; missing classroom fails closed; xp sums; xp backfill reads; cutover activity id; reserved school fallback; invariant compares; runner target writes; runner rerun idempotency; runner fail-closed
+handoff: Green implements packages/db/src/legacy-transform/index.ts (tables registry with legacyTable, targetTable, drops, mapRow; createTransformContext with mapId, requireMapped, registerUsername, linkGoogleSubject, linkClassroomTeacher, userName, userSchool, xpByUserActivity; mapEnumLabel; deriveUsername; transformPassword; sumXpByUserActivity; computeInvariants; compareInvariants) plus packages/db/scripts/legacy-reading-transform.ts exporting runLegacyReadingTransform with import-time side-effect freedom; the runner wires the real auth hasher and the reserved school row; rename cookies or keys only with a test update and a review note
+END_MEASURE_AGENT_RESULT
