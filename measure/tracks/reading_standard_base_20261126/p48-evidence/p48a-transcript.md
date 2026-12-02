@@ -65,3 +65,17 @@ Review DB rows written by the browser run (b1, all on 395cb390): one quiz Start,
 - Item 10 (F3): PASS. GET /api/v1/users/<id>/xp-logs 200 for a2 (GAME_COMPLETION 10 and SA_QUESTION 3, each once), 200 for b1 (500 in round 1), 200 for c1.
 - Sign-in a2, b1, c1: PASS (Secure cookie kept). Fiction audio /demo-lesson/demo-lesson-1.mp3: PASS (play() resolved, time 0.77 s).
 - Review DB rows written for a2: one game completion and its retry; one Start, one answer and one retry on Article 1.
+
+## Section 10 rerun and browser round 4 (2026-12-02 21:00-22:40 ICT, PM)
+- Script: /home/daniebo/review-p48/run-s10b.sh (runbook 10.1-10.3 blocks byte for byte), log s10b.log, exit 0.
+- 10.1: APP_SHA=056df364568be4aaeba3bb9e8abb4f7de1e99685; all seven checks pass; migration diff only packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts; "no migration change". No migration job ran.
+- 10.2: archive 159,365,301 bytes; Cloud Build 4017634b-4f28-47ca-abd3-9cb1f2ddb7dd SUCCESS; image .../reading-advantage-review:4017634b-4f28-47ca-abd3-9cb1f2ddb7dd, digest sha256:3b201da5a738bc4d536bf61d6a36c778633778bc03aa4a17bf86d32dae5aae6d.
+- 10.3: revision reading-advantage-review-00004-nkn serves 100 %; roles/run.invoker members []; production reading-advantage-web-00794-sdj 100 %, before/after describe identical (PASS: production unchanged).
+- Browser round 4 (evidence s9/evidence-round4.md, screenshots s9/round4/), proxy 127.0.0.1:31881, Next build id dO4Yz_DaOhIytBonB5VBN (round 3: s7MQefsWiFvtNKlGzSb07), student demo-student-b2:
+  1. Cover image: PASS on Fiction 8d82198b and Mystery 395cb390 (naturalWidth 640, complete).
+  2. Thai translation: PASS on both, 0 raw selectType.types.* keys.
+  3. Questions: PASS on both. Fiction wrong answer (POST 200 correct:false xpEarned 0), Mystery right answer (POST 200 correct:true xpEarned 2). The card stays on question 1 with its own result at 2 s and 6 s; after Next, question 2 shows clean (no result lines, all options enabled). F-R3.1 closed.
+  4. Magic Defense completion: +10 once; retry duplicate:true, 0 XP.
+  5. GET /api/v1/users/<own id>/xp-logs: 200.
+  Observation: the article-page header XP bar did not refresh after the +2 MCQ answer (API value correct); same as the P4.8b tech-debt row (header XP updates only after the rating step).
+  Review-DB rows (b2 only): 2 MCQ Start logs, 2 MCQ answers, 1 game completion, 2 xp-log rows (30 -> 32), users.xp 105481 -> 105493.
