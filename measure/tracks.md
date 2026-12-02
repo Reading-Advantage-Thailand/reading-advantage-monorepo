@@ -43,10 +43,10 @@ This file tracks all major tracks for the project.
 ## Active Tracks (created 2026-09-19)
 
 - [~] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
-  *Description: Reading Phase 1 (light card) — created 2026-11-27. Board mirror set to [~] to match its plan, which already holds P4 as [~] (PM 2026-11-30).*
+  *Description: Board mirror of reading_standard_base_20261126 (branch reading/standard-base, unpushed). P1 to P4 accepted (P4 at 908a5a537). P5 cutover to the new database reading_advantage_v2: sign-in parity and the legacy transform are reviewed; next is the P5.5 rehearsal on the PM dump.*
 
 - [~] **Track: TypeScript 7 Native Compiler Migration** *(typescript7_native_migration_20260710)* — *created 2026-07-10; activated 2026-12-02* *Link: [./tracks/typescript7_native_migration_20260710/](./tracks/typescript7_native_migration_20260710/)*
-  *Status: Phase 5 accepted 2026-12-02 at 93bfd165a on branch ts7/phase5-20261202 (candidate ts7/candidate-p5, never pushed; root stays TypeScript 5.9.3 until Phase 9). Phase 6 package regressions in progress.*
+  *Status: Phase 5 accepted 2026-12-02 at 93bfd165a. Phase 6 (package regressions): all 8 tasks done on branch ts7/phase5-20261202 (candidate ts7/candidate-p6, never pushed); Review A and Review B pass at bdbb91e94; two test-guard risks (ADV3-F4, ADV3-F5) accepted by orchestrator decision 2026-12-03 under the PM board rule; phase acceptance rerun next. Root stays TypeScript 5.9.3 until Phase 9.*
   Historical context: Daniel decided 2026-11-30 to move to TypeScript 7 when no blockers remain and then evaluate Rust and Go implementations. The decision supersedes the PM stay-5.9.3 and product decision of 2026-11-30 04:50. The failed Phase 3 audit and the DO NOT USE FOR ROLLOUT warning stay as historical evidence. Resolve only actual blockers, pin one TypeScript 7 version, update CI, check apps in sequence with Primary Advantage last, and do not deploy without the PM's word. Queue a separate light card for Rust and Go evaluation after TypeScript 7 is live.
 
 - [ ] **Track: Vitest 5.1 upgrade (light card)** — *created 2026-11-29; starts after the TypeScript 7 card* *Link: [./tracks/vitest_5_1_upgrade_20261129/](./tracks/vitest_5_1_upgrade_20261129/)*
