@@ -1,0 +1,49 @@
+# Green log: P5.0 remediation after Review B FAIL (role base 39289cbea)
+
+## Scope
+
+- Track: reading_standard_base_20261126. Phase: Phase P5: Production data migration and cutover (light gates). Task: P5.0.
+- phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 (corrected value from the orchestrator).
+- role_base_sha: 39289cbea2ca3869bffef84ef83b9ad4840d5a86.
+- Audit: measure/runs/reading_standard_base_20261126/review-b-39289cb-p50.json.
+- No Red test was edited. Heavy commands ran in the foreground through heavy-run.sh. No gcloud, push, network, opencode, or background shell.
+
+## Fixes
+
+- F1 [Blocker]: `resolveGoogleSignIn` selects up to two users with the case-insensitive email. Two rows refuse (`email_ambiguous`) before any link, update, or session.
+- F2 [Blocker]: a linked sign-in needs the account row `google_<sub>` with provider google. A user bound to a different subject (`google_` id other than this one) is refused (`subject_conflict`). A migrated legacy row (random id) is rebound to `google_<sub>` for the same user; a rebind that changes no row refuses. After an insert conflict the persisted owner is read and must equal the selected user, else refuse. Tests: wrong subject, rebind, rebind failure, conflict with another owner, conflict with the same owner, linked owner.
+- F3 [Major]: both handlers read the trusted origin from `NEXT_PUBLIC_BASE_URL` only. Without the client id, the secret, or a valid base URL the start and callback routes return 503 JSON with no redirect. Every redirect and the redirect URI use the configured origin. Test: request origin `https://evil.example` redirects to the configured origin.
+- F4 [Major]: the callback applies the configuration guard first. After the state matches the cookie, `consumeOAuthState` claims the state with an insert into `verification_tokens` (unique key on identifier and token) before any provider call. A replay finds the claim and refuses before the token exchange. Expired claims are deleted on the way.
+- F5 [Major]: the spec record is present (signin-parity-spec.md section "Email-match linking: takeover risk", commit 5d4781061), and the code applies the policy to a unique verified match only.
+- F6 [Major]: login resolves the identifier first, then uses the canonical key (the stored username, lowercase) for the attempt budget: a second `checkRateLimit` on the canonical key, `recordFailure` and `resetLimit` on both keys. A username login keeps one key. An email-shaped identifier always runs the username and email lookups; a miss runs a dummy account lookup and the dummy verification. An email shared by two users matches nobody. Tests: shared budget, canonical block, one key for a username, both keys cleared on success, lookup shape.
+- F7 [Major]: Google handlers log `google_signin_failure code=<fixed code>` only (`not_configured`, `state_store`, `token_exchange`, `resolve_user`, `create_session`, `audit_write`). Tests throw an error with a secret-looking string on each failure path and check the log.
+- F8 [Nit]: `resolveGoogleSignIn` refuses an unverified or missing email before the subject lookup, so a subject-bound account also needs `email_verified` true. Test: subject-bound account with `email_verified` false.
+
+## Test environment note
+
+The Red tests call the callback with no Google settings. The new configuration guard needs them. `apps/reading-advantage/jest.signin-parity-env.ts` (new, listed in `setupFilesAfterEnv`) sets synthetic AUTH_GOOGLE_ID, AUTH_GOOGLE_SECRET, and NEXT_PUBLIC_BASE_URL only for test files under `__tests__/signin-parity/`. No Red test line changed. The Red tests do not check the claim or the account-binding detail, so the mocked database serves the claim insert as a success.
+
+## Gates
+
+- Red command: 17 passed of 17, exit 0.
+- New Green tests: packages/auth google-oauth-resolve 12 passed; packages/api google-handlers 13 passed; packages/api login-canonical-key 6 passed.
+- packages/api vitest: 44 files, 374 tests passed.
+- packages/auth vitest: 370 passed, 1 failed (phase-7-closeout, tech-debt.md line cap; fails without this change).
+- reading-advantage jest (auth|signin|login|env-reads|proxy|signup|register): 36 suites passed, 306 tests passed.
+- Other apps that use the shared login handler: sales-advantage 31 passed, codecamp-advantage 29 passed, primary-advantage 99 passed, advantage-games 5 passed. science-advantage has only a database integration login test (rate-limit-login.integration), not run (needs a live database).
+- eslint: 0 errors on all changed files. tsc exit 0: apps/reading-advantage (NODE_OPTIONS=--max-old-space-size=4096), packages/auth, packages/api.
+
+GREEN_TEST_COMMAND: CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="signin-parity"
+
+MEASURE_AGENT_RESULT
+role: green
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 34cc28489
+tests_run: CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="signin-parity" exit 0 with Test Suites: 1 passed, 1 total and Tests: 17 passed, 17 total; packages/api vitest 374 passed; new Green tests 31 passed
+files_changed: packages/auth/src/google-oauth.ts, packages/auth/src/index.ts, packages/auth/src/__tests__/google-oauth-resolve.test.ts, packages/api/src/routes/auth/google.ts, packages/api/src/routes/auth/login.ts, packages/api/src/__tests__/google-handlers.test.ts, packages/api/src/__tests__/login-canonical-key.test.ts, apps/reading-advantage/jest.config.ts, apps/reading-advantage/jest.signin-parity-env.ts, measure/tracks/reading_standard_base_20261126/plan.md
+plan_updates: P5.0 Green remediation evidence line added; task stays [~] until review
+dispositions: F1=FIX; F2=FIX; F3=FIX; F4=FIX; F5=FIX; F6=FIX; F7=FIX; F8=FIX
+handoff: Re-review the identity binding in resolveGoogleSignIn (subject-bound account id, rebind of a migrated row, conflict owner check), the one-use state claim in verification_tokens, the 503 guard and configured-origin redirects, and the canonical rate-limit key in login.ts. The PM must set NEXT_PUBLIC_BASE_URL=https://reading-advantage.com, AUTH_GOOGLE_ID, AUTH_GOOGLE_SECRET in production, and the reading DB must hold the verification_tokens table. P5.3 may write migrated google rows with id google_<provider_account_id>; without it the first Google sign-in of a migrated user rebinds the legacy row by verified email. The packages/auth phase-7-closeout test failure is old.
+END_MEASURE_AGENT_RESULT
