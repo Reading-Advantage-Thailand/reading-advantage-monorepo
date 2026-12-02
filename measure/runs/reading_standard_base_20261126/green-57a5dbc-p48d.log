@@ -1,0 +1,29 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: reading_standard_base_20261126
+phase: P4.8d master port (xp-logs fixes to master)
+task: P4.8d make the xp-logs Red tests pass on master
+status: complete
+phase_base_sha: 367b628ee4a6c3c2d5e45a966b094f0c194f6720
+role_base_sha: 57a5dbcd9
+red_commits: f2b4b900d2418d9f1be463f315807ed2edb0cbcb (tests), 57a5dbcd9 (red log)
+implementation_commit: 5f4834239b30c370b308d632446c77354bd4aa2f fix(reading): xp-logs uuid keys and owner scope (track_id: reading_standard_base_20261126)
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/xplogs-master && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="user-xp-logs-ledger-keys-red|user-xp-logs-cross-user-red|user-xp-logs-authorization"'
+green_exit: 0
+suites_passed=3
+suites_total=3
+tests_passed=6
+tests_failed=0
+tests_total=6
+files_changed:
+- apps/reading-advantage/server/controllers/user-controller.ts
+change: getUserXpLogs keeps only UUID-shaped ledger keys (UUID_PATTERN) for the user_activity.id lookup and scopes that lookup with and(inArray(userActivity.id, ids), eq(userActivity.userId, id)). Non-UUID and foreign ledger rows stay in the log with their own data and no joined activity details. Authorization (assertSelfOrAllowedStaff) is unchanged.
+other_gates:
+- reading-advantage controllers suite (--testPathPatterns="__tests__/controllers"): 3 suites failed, 21 passed; 1 test failed, 117 passed. The 3 failing suites also fail on the base 367b628ee without this change (assignment-status-enum-red check-types test; zod-validation-red and admin-license-scope-red cannot resolve @reading-advantage/db/accounting/schema). Base run with the Green change stashed: 5 suites failed (those 3 plus the 2 Red xp-logs suites), 4 tests failed. No new failure.
+- eslint apps/reading-advantage/server/controllers/user-controller.ts: 0 errors, 27 warnings (all pre-existing kinds: no-explicit-any, unused vars).
+- reading-advantage tsc --noEmit with NODE_OPTIONS=--max-old-space-size=4096, after turbo build of the workspace packages (dist is gitignored): 9 errors, all TS2307 for image modules (public/*.jpg, *.webp, *.svg) because next-env.d.ts is absent in the worktree. 0 errors in user-controller.ts.
+tasks_marked: none (the plan was not edited per the PM order)
+deferred: none
+notes: the requested commit subject was 111 characters and commitlint caps the header at 100, so the subject was shortened and keeps the track_id. No push, no gcloud, no opencode/openchamber, no background shell.
+handoff: Review the one commit on fix/xp-logs-scope. After review, the orchestrator lands it.
+END_MEASURE_AGENT_RESULT
