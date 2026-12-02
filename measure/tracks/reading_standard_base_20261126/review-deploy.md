@@ -9,13 +9,15 @@ This runbook is a bounded documentation record for a non-production review deplo
 
 All commands are pasteable, ordered, and carry safe stops and assertions. Variables with unknown values are collected in section 0. The PM must fill every variable and confirm each discovery step before any mutating command. No secret value appears in this file or in any transcript the PM pastes. Never enable `set -x` where a credential exists. Never print a credential.
 
+**Revision 2026-12-02 (task P4.8a).** The first migrate job run `reading-advantage-review-db-migrate-d6l8p` failed with `PostgresError 42501`, `must be able to SET ROLE "durable_job_audit_owner"`. Migration `0054` runs `SET ROLE` on a production role that the review login must never join. The design is in `review-db-owner-design.md` (Option R). The repository SQL stays byte-identical. The job now runs `pnpm --filter @reading-advantage/db review-migrate`. That script copies `packages/db/drizzle` to a temporary folder, renames `durable_job_audit_owner` to `review_audit_owner` and `durable_job_queue_runtime` to `review_queue_runtime` in the copy only, and migrates from the copy. No step in this file creates or grants a production role. The PM-built names are: service account `reading-review-run`, database `reading_advantage_demo_review`, login `reading_review_runtime`, job `reading-advantage-review-db-migrate`, secrets `reading-review-database-url` and `reading-review-next-public-base-url`, project `primary-advantage`, region `asia-southeast1`.
+
 ## Source citations (read-only facts)
 
 Facts read from the repository. Recheck with the preflight in section 1.
 
 | Fact | Source |
 | --- | --- |
-| Subject SHA `f687dc627717dc8d60c739c00582d1d6c49330c2` is an ancestor of HEAD. The app source (`apps/reading-advantage`, `packages/db`, `package.json`, lockfile) has no diff between that SHA and HEAD. HEAD adds only this document. | `git merge-base --is-ancestor`, `git diff --stat f687dc62..HEAD -- apps/reading-advantage packages/db package.json pnpm-lock.yaml` (empty) |
+| Subject SHA `f687dc627717dc8d60c739c00582d1d6c49330c2` is an ancestor of HEAD. The app source (`apps/reading-advantage`, `packages/db`, `package.json`, lockfile) has no diff between that SHA and HEAD. HEAD adds this document and the three P4.8a files `packages/db/package.json` (one script line), `packages/db/src/review-role-rewrite.ts`, and `packages/db/scripts/review-migrate.ts`. The app image is still built from the exact SHA; the migrate image is built from the commit that adds `review-migrate.ts` (section 6.1). | `git merge-base --is-ancestor`, `git diff --stat f687dc62..HEAD -- apps/reading-advantage packages/db package.json pnpm-lock.yaml` (only the three P4.8a files) |
 | Review build: two Docker steps (build then push). Build-time flag `DOCKER_BUILDKIT=1` on the build step only. Tag `reading-advantage-review:$BUILD_ID` in `primary-advantage-repo`, region `asia-southeast1`. No deploy step, no service env, no `gcloud`, no `--set-env-vars`. | `apps/reading-advantage/cloudbuild-review.yaml` lines 1-23 |
 | Production build tags `web/reading-advantage-web` and deploys service `reading-advantage-web` with `--allow-unauthenticated` and `--add-cloudsql-instances`. Read only. | `apps/reading-advantage/cloudbuild.yaml` lines 68-95, 110-111 |
 | Dockerfile stages: `base` (node:22-alpine, pnpm 11.8.0 via corepack), `pruner` (copies root manifests plus `apps` and `packages`, runs `pnpm dlx turbo prune reading-advantage --docker`), `deps` (copies only `/app/out/json/` plus `.pnpmfile.cjs`, runs `pnpm install --frozen-lockfile`), `builder` (FROM deps, copies `/app/out/full/`, runs `pnpm turbo run build --filter=reading-advantage`), `runner` (standalone server, copies `public` and `docker-entrypoint.sh`, `PORT=8080`, `USER nextjs`). **The `deps` stage has manifests only; it has no migration files and no seed source.** | `apps/reading-advantage/Dockerfile` lines 18-48 |
@@ -23,7 +25,9 @@ Facts read from the repository. Recheck with the preflight in section 1.
 | DB client reads `DATABASE_URL`; in production it throws when unset. Socket URL support: `getDatabaseSocketPath` reads the `host` query param; `buildPostgresOptions` passes `{ path: "<socket>/.s.PGSQL.<port>" }` to postgres.js; `normalizePostgresConnectionString` strips the `host` param before handing the URL to postgres.js. Pool default `max: 3`, override `DATABASE_POOL_MAX`. | `packages/db/src/client.ts` lines 6-24; `packages/db/src/connection-options.ts` lines 8-99 |
 | Migration `migrateProductDatabase` uses `normalizePostgresConnectionString` plus `buildPostgresOptions` on the direct URL. The socket form works for migrations. | `packages/db/scripts/migrate.ts` lines 4-21; `packages/db/src/migration.ts` lines 184-190 |
 | Socket URL shape: `postgresql://USER:PASSWORD@localhost/DB_NAME?host=/cloudsql/PROJECT:REGION:INSTANCE`. The `host` value is the full connection name with the `/cloudsql/` prefix. Without it: `ECONNREFUSED 127.0.0.1:5432` or `unrecognized configuration parameter "host"`. | `docs/deployment/gcp-cloud-run-monorepo-deployment.md` lines 168-198; `connection-options.ts` |
-| Migrations: `pnpm --filter @reading-advantage/db migrate` runs `tsx scripts/migrate.ts`. It uses `DIRECT_DATABASE_URL` or falls back to `DATABASE_URL`. Latest migration is `0076_xp_ledger_activity_type_key.sql` (index-only). | `packages/db/package.json`; `packages/db/scripts/migrate.ts`; `packages/db/drizzle/` listing |
+| Migrations: `pnpm --filter @reading-advantage/db migrate` runs `tsx scripts/migrate.ts`. It uses `DIRECT_DATABASE_URL` or falls back to `DATABASE_URL`. Latest migration is `0076_xp_ledger_activity_type_key.sql` (index-only). The REVIEW DB uses `review-migrate` (`tsx scripts/review-migrate.ts`) and never the plain `migrate`. | `packages/db/package.json`; `packages/db/scripts/migrate.ts`; `packages/db/scripts/review-migrate.ts`; `packages/db/drizzle/` listing |
+| `review-migrate` copies `packages/db/drizzle` to a new `mkdtemp` folder under the system temporary directory, rewrites both production role names in the copy only (exact token, fail closed on a surviving name, a wrong expected count, or an unsafe target), calls `migrateProductDatabase` with `migrationsFolder`, and deletes the folder in `finally`. Targets default to `review_audit_owner` and `review_queue_runtime`. `REVIEW_AUDIT_OWNER_ROLE` and `REVIEW_QUEUE_RUNTIME_ROLE` override them. | `packages/db/src/review-role-rewrite.ts`; `packages/db/scripts/review-migrate.ts`; `packages/db/src/migration.ts` lines 174-179 |
+| `migrateProductDatabase` applies the whole journal inside ONE transaction (`client.begin`). A failed migration rolls back every earlier migration of that run and the ledger rows with it. The job runs the seeds only after `review-migrate` exits 0 (`&&`). | `packages/db/src/migration.ts` lines 192-230 |
 | Seed entrypoints: `db:seed:small` = `SEED_SIZE=small tsx scripts/seed/seed.ts`; `db:seed:demo` = `tsx scripts/seed/demo-seed.ts`. `tsx` and `typescript` are workspace dependencies. Run `seed.ts` before `demo-seed.ts`: the demo seed updates articles that the base seed inserts. Both run from the full workspace with source present. | `apps/reading-advantage/package.json` scripts; root `package.json`; `apps/reading-advantage/scripts/seed/demo-seed.ts` |
 | Demo seed refuses a remote target unless `ALLOW_DEMO_SEED_REMOTE=1`. A Cloud SQL socket URL has a `localhost` hostname plus a `host` query param and is refused by default. Never run the demo seed against production. | `apps/reading-advantage/scripts/seed/demo-seed-guard.ts`; `apps/reading-advantage/scripts/seed/demo-seed.ts` lines 1557-1564 |
 | Login endpoint is `POST /api/auth/login` with JSON `{"username":...,"password":...}`. Article routes are `/api/v1/articles` and `/api/v1/articles/<id>` plus `/questions/mcq`, `/questions/sa`, `/questions/laq`. The working local check uses exactly these. The demo login and password are defined in the seed source; the PM reads them there and supplies them securely, never from this file or a shell argument. | `apps/reading-advantage/app/api/auth/login/route.ts`; `apps/reading-advantage/app/api/v1/articles/route.ts`; `apps/reading-advantage/scripts/seed/demo-seed.ts` lines 76-110, 332-337; `checks/seed-acceptance.sh` lines 1158-1233 |
@@ -39,8 +43,9 @@ Facts read from the repository. Recheck with the preflight in section 1.
 The PM ran a read-only preflight. These are observations, not claims of a completed deploy:
 
 - The Artifact Registry repository `primary-advantage-repo` exists **only** in project `primary-advantage`. It does **not** exist in `reading-advantage`.
-- New PM decision: keep the exact source SHA `f687dc627717dc8d60c739c00582d1d6c49330c2`. Set `BUILD_PROJECT=primary-advantage` and `APP_PROJECT=reading-advantage`. The review YAML uses `$PROJECT_ID/primary-advantage-repo`, so submit it in `BUILD_PROJECT`. The built image is `asia-southeast1-docker.pkg.dev/primary-advantage/primary-advantage-repo/reading-advantage-review:$BUILD_ID`.
-- Build and status commands (submit, log, describe, artifact describe) use `BUILD_PROJECT`. Deploy, service, job, secrets, and runtime IAM use `APP_PROJECT`.
+- New PM decision: keep the exact source SHA `f687dc627717dc8d60c739c00582d1d6c49330c2` for the app image. Set `BUILD_PROJECT=primary-advantage`. The review YAML uses `$PROJECT_ID/primary-advantage-repo`, so submit it in `BUILD_PROJECT`. The built image is `asia-southeast1-docker.pkg.dev/primary-advantage/primary-advantage-repo/reading-advantage-review:$BUILD_ID`.
+- PM names of 2026-12-02: the review service account, job, and secrets sit in project `primary-advantage`. So `APP_PROJECT=primary-advantage`. The production service `reading-advantage-web` and the Cloud SQL instance stay in project `reading-advantage` (`PROD_PROJECT` and `SQL_PROJECT`). The review runtime service account holds `roles/cloudsql.client` on `SQL_PROJECT`.
+- Build and status commands (submit, log, describe, artifact describe) use `BUILD_PROJECT`. Deploy, service, job, secrets, and runtime IAM use `APP_PROJECT`. Production reads use `PROD_PROJECT`.
 - Cloud SQL instance confirmed: `reading-advantage:asia-southeast1:cloud-sql`, `POSTGRES_17`, `db-g1-small`. It holds 14 databases including production `reading_advantage`. The review DB `reading_advantage_demo_review` was absent at preflight.
 - Production service revision at preflight: `reading-advantage-web-00794-sdj`, traffic `100%`. The PM will capture the before state again when ready, and the PM runs all mutating sections in daytime after GCP cost cleanup ends. No simultaneous infrastructure changes. The PM uses the approved admin credential supplied through a private card.
 - Before-state evidence from preflight is recorded here as an observation. Section 2.2 recaptures it before any mutation; the recaptured file is the authoritative comparison.
@@ -58,15 +63,17 @@ cd "$REPO"
 git merge-base --is-ancestor "$EXACT_SHA" HEAD || { echo "STOP: subject SHA is not an ancestor"; exit 1; }
 test "$(git branch --show-current)" = "reading/standard-base" || { echo "STOP: wrong branch"; exit 1; }
 # Prove the app source has not changed since the subject SHA. Only measure/ docs may differ.
-APP_DIFF="$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml turbo.json .pnpmfile.cjs)"
+APP_DIFF="$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml turbo.json .pnpmfile.cjs ':(exclude)packages/db/package.json' ':(exclude)packages/db/src/review-role-rewrite.ts' ':(exclude)packages/db/scripts/review-migrate.ts')"
 test -z "$APP_DIFF" || { echo "STOP: app source differs from subject SHA: $APP_DIFF"; exit 1; }
 echo "source check: subject SHA is ancestor and app source is unchanged"
 
 BUILD_PROJECT=primary-advantage     # Artifact Registry repo lives here (PM preflight)
-APP_PROJECT=reading-advantage       # service, job, secrets, Cloud SQL project
+APP_PROJECT=primary-advantage       # review service, job, secrets, runtime SA (PM names 2026-12-02)
+PROD_PROJECT=reading-advantage      # production service project; READ ONLY
 REGION=asia-southeast1              # from cloudbuild-review.yaml
 AR_REPO=primary-advantage-repo      # from cloudbuild-review.yaml
 SERVICE=reading-advantage-review    # NEW distinct review service
+JOB=reading-advantage-review-db-migrate  # PM-built migrate and seed job
 PROD_SERVICE=reading-advantage-web  # production service; READ ONLY
 REVIEW_DB=reading_advantage_demo_review  # distinct DB; never production
 MAINT_DB=postgres                   # maintenance DB for admin psql; read only
@@ -75,13 +82,18 @@ MAINT_DB=postgres                   # maintenance DB for admin psql; read only
 SQL_PROJECT=reading-advantage
 SQL_INSTANCE=cloud-sql
 FULL_CONNECTION="${SQL_PROJECT}:${REGION}:${SQL_INSTANCE}"
-REVIEW_DB_USER="${REVIEW_DB_USER:-}"  # NEW NOSUPERUSER review role
-REVIEW_RUNTIME_SA="${SERVICE}-cloud-run@${APP_PROJECT}.iam.gserviceaccount.com"
+REVIEW_DB_USER="${REVIEW_DB_USER:-reading_review_runtime}"  # PM-built NOSUPERUSER review login
+REVIEW_SA_NAME=reading-review-run   # PM-built review runtime service account
+REVIEW_RUNTIME_SA="${REVIEW_SA_NAME}@${APP_PROJECT}.iam.gserviceaccount.com"
+REVIEW_DB_URL_SECRET=reading-review-database-url
+REVIEW_BASE_URL_SECRET=reading-review-next-public-base-url
 
-echo "BUILD_PROJECT=$BUILD_PROJECT APP_PROJECT=$APP_PROJECT REGION=$REGION AR_REPO=$AR_REPO"
-echo "SERVICE=$SERVICE PROD_SERVICE=$PROD_SERVICE REVIEW_DB=$REVIEW_DB"
+echo "BUILD_PROJECT=$BUILD_PROJECT APP_PROJECT=$APP_PROJECT PROD_PROJECT=$PROD_PROJECT REGION=$REGION AR_REPO=$AR_REPO"
+echo "SERVICE=$SERVICE JOB=$JOB PROD_SERVICE=$PROD_SERVICE REVIEW_DB=$REVIEW_DB"
 echo "SQL_CONNECTION=$FULL_CONNECTION REVIEW_RUNTIME_SA=$REVIEW_RUNTIME_SA"
 ```
+
+Every later block that runs in a new shell must set the variables it uses again or stop with `: "${VAR:?STOP}"`. Section 6 does this.
 
 Cost note: the service uses `--min 0 --max 1` and `--cpu-throttling`, so idle compute is not billed. Cloud SQL and Artifact Registry storage still incur cost while the review DB and image exist. Keep min 0 after acceptance. Do not claim the review is free.
 
@@ -91,7 +103,7 @@ Cost note: the service uses `--min 0 --max 1` and `--cpu-throttling`, so idle co
 set -euo pipefail
 cd "$REPO"
 git merge-base --is-ancestor "$EXACT_SHA" HEAD
-[ -z "$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml turbo.json .pnpmfile.cjs)" ]
+[ -z "$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml turbo.json .pnpmfile.cjs ':(exclude)packages/db/package.json' ':(exclude)packages/db/src/review-role-rewrite.ts' ':(exclude)packages/db/scripts/review-migrate.ts')" ]
 git status --short   # untracked gate files are expected; preserve them
 python3 - <<'PY'
 from pathlib import Path
@@ -115,6 +127,8 @@ Stop if any assertion fails. Note the `.gcloudignore` trap: use the `.tar.gz` so
 
 Do not skip confirmation. A wrong instance touches a shared production database. The PM preflight already identified `reading-advantage:asia-southeast1:cloud-sql` (`POSTGRES_17`, `db-g1-small`, 14 databases including production `reading_advantage`). Recheck the identity before mutation.
 
+PM status 2026-12-02: the PM already created the login `reading_review_runtime` and the database `reading_advantage_demo_review`. Section 2.3 is then a record of how they were created: skip its `CREATE ROLE` and `CREATE DATABASE` and run the section 2.5 proofs. The review roles `review_audit_owner` and `review_queue_runtime` come from section 6.0, not from section 2.3.
+
 ### 2.1 Reconfirm the instance from preflight
 
 ```bash
@@ -132,7 +146,7 @@ echo "STOP CHECK: confirm this exact instance with the owner before continuing: 
 set -euo pipefail
 BEFORE_DIR=/tmp/opencode/review-before-$(date +%Y%m%d%H%M%S)
 mkdir -p "$BEFORE_DIR"
-gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
+gcloud run services describe "$PROD_SERVICE" --project="$PROD_PROJECT" --region="$REGION" \
   --format='yaml(status.url,status.latestReadyRevisionName,status.traffic,spec.template.metadata.name)' \
   | tee "$BEFORE_DIR/prod-service.yaml"
 gcloud sql databases list --instance="$SQL_INSTANCE" --project="$SQL_PROJECT" \
@@ -322,7 +336,7 @@ set -euo pipefail
 cd "$REPO"
 git merge-base --is-ancestor "$EXACT_SHA" HEAD
 test "$(git branch --show-current)" = "reading/standard-base"
-APP_DIFF="$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs)"
+APP_DIFF="$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs ':(exclude)packages/db/package.json' ':(exclude)packages/db/src/review-role-rewrite.ts' ':(exclude)packages/db/scripts/review-migrate.ts')"
 test -z "$APP_DIFF" || { echo "STOP: app source differs from subject SHA: $APP_DIFF"; exit 1; }
 
 BUILD_TMP="$(mktemp -d -p /home/daniebo review-build.XXXXXX)"
@@ -439,8 +453,9 @@ echo "review DB URL secret version added; value not printed"
 
 Existing vs newly created:
 
-- **New:** `reading-advantage-review` service, `reading_advantage_demo_review` DB, review role, `reading-review-database-url`, `reading-review-next-public-base-url`, review runtime service account, review migration/seed job (section 6), the repo-level `roles/artifactregistry.reader` binding on `BUILD_PROJECT` repo.
-- **Existing, read only:** project `reading-advantage`, build project `primary-advantage`, region `asia-southeast1`, Artifact Registry `primary-advantage-repo` (in `primary-advantage` only), Cloud SQL `reading-advantage:asia-southeast1:cloud-sql`, production service `reading-advantage-web`, production secrets and production `DATABASE_URL`.
+- **New:** `reading-advantage-review` service, the roles `review_audit_owner` and `review_queue_runtime` (section 6.0), and the migrate image `reading-review-migrate:$MIGRATE_SHA` (section 6.2). The service account, DB, login, secrets, and job already exist from the PM build.
+- **Existing, PM-built (2026-12-02):** review login `reading_review_runtime`, review DB `reading_advantage_demo_review`, service account `reading-review-run`, job `reading-advantage-review-db-migrate`, and both review secrets, all in project `primary-advantage`. Each block here is idempotent and skips a create that already exists.
+- **Existing, read only:** production project `reading-advantage`, build project `primary-advantage`, region `asia-southeast1`, Artifact Registry `primary-advantage-repo` (in `primary-advantage` only), Cloud SQL `reading-advantage:asia-southeast1:cloud-sql`, production service `reading-advantage-web`, production secrets and production `DATABASE_URL`.
 
 The PM runs all mutating sections in daytime, after GCP cost cleanup ends, with the approved admin credential supplied through a private card. Do not run simultaneous infrastructure changes. No agent executes these commands.
 
@@ -451,7 +466,7 @@ Private IAM by default: no `--allow-unauthenticated`. Access uses an authenticat
 ```bash
 set -euo pipefail
 gcloud iam service-accounts describe "$REVIEW_RUNTIME_SA" --project="$APP_PROJECT" >/dev/null 2>&1 ||
-  gcloud iam service-accounts create "${SERVICE}-cloud-run" \
+  gcloud iam service-accounts create "${REVIEW_SA_NAME:-reading-review-run}" \
     --display-name="Reading review Cloud Run runtime" --project="$APP_PROJECT"
 
 # Grant ONLY the secrets this service uses. Verify current IAM before asserting.
@@ -460,21 +475,22 @@ gcloud secrets add-iam-policy-binding "$REVIEW_DB_URL_SECRET" \
   --project="$APP_PROJECT" --member="serviceAccount:${REVIEW_RUNTIME_SA}" \
   --role="roles/secretmanager.secretAccessor"
 
-# The image lives in BUILD_PROJECT. Grant Artifact Registry reader ONLY at the
-# repository level to the reading-advantage compute runtime service account.
-# Derive the project number from reading-advantage, never hardcode it.
-READING_PROJECT_NUMBER="$(gcloud projects describe "$APP_PROJECT" --format='value(projectNumber)')"
-: "${READING_PROJECT_NUMBER:?STOP: could not derive reading-advantage project number}"
-RUNTIME_ARTIFACT_SA="service-${READING_PROJECT_NUMBER}@serverless-robot-prod.iam.gserviceaccount.com"
-echo "artifact reader member: $RUNTIME_ARTIFACT_SA"
-
-# Inspect existing repo IAM BEFORE any grant. Do not use project-wide grants.
-gcloud artifacts repositories get-iam-policy "$AR_REPO" \
-  --location="$REGION" --project="$BUILD_PROJECT"
-gcloud artifacts repositories add-iam-policy-binding "$AR_REPO" \
-  --location="$REGION" --project="$BUILD_PROJECT" \
-  --member="serviceAccount:${RUNTIME_ARTIFACT_SA}" \
-  --role="roles/artifactregistry.reader"
+# The image lives in BUILD_PROJECT. When APP_PROJECT equals BUILD_PROJECT (PM names
+# of 2026-12-02) the Cloud Run service agent already reads that repository: skip.
+# When they differ, grant Artifact Registry reader ONLY at the repository level.
+if [ "$APP_PROJECT" != "$BUILD_PROJECT" ]; then
+  READING_PROJECT_NUMBER="$(gcloud projects describe "$APP_PROJECT" --format='value(projectNumber)')"
+  : "${READING_PROJECT_NUMBER:?STOP: could not derive the app project number}"
+  RUNTIME_ARTIFACT_SA="service-${READING_PROJECT_NUMBER}@serverless-robot-prod.iam.gserviceaccount.com"
+  echo "artifact reader member: $RUNTIME_ARTIFACT_SA"
+  # Inspect existing repo IAM BEFORE any grant. Do not use project-wide grants.
+  gcloud artifacts repositories get-iam-policy "$AR_REPO" \
+    --location="$REGION" --project="$BUILD_PROJECT"
+  gcloud artifacts repositories add-iam-policy-binding "$AR_REPO" \
+    --location="$REGION" --project="$BUILD_PROJECT" \
+    --member="serviceAccount:${RUNTIME_ARTIFACT_SA}" \
+    --role="roles/artifactregistry.reader"
+fi
 
 # Cloud SQL Client on the project that owns the instance. Check before granting.
 gcloud projects get-iam-policy "$SQL_PROJECT" \
@@ -516,24 +532,111 @@ echo "review URL: $REVIEW_URL"
 
 ## 6. Migrate and seed the REVIEW DB with a separate Cloud Run Job
 
-The `deps` stage has manifests only. It cannot run migrations or seed. Use the **existing** `builder` stage of the exact `apps/reading-advantage/Dockerfile`, which contains the full pruned workspace with migration and seed source. Verify every source path in the archive before building.
+The `deps` stage has manifests only. It cannot run migrations or seed. Use the **existing** `builder` stage of the exact `apps/reading-advantage/Dockerfile`, which contains the full pruned workspace with migration and seed source. The `COPY packages ./packages` line of the `pruner` stage copies all of `packages/db`, so the `review-migrate` script and the rewrite module reach the image. Verify every source path in the archive before building.
 
-### 6.1 Verify source paths in the exact archive
+**Source of the migrate image.** The app image stays on the review subject `$EXACT_SHA`. The migrate image is built from the commit that added `packages/db/scripts/review-migrate.ts` (`MIGRATE_SHA`). That commit adds only three files under `packages/db`: `package.json` (one script line), `src/review-role-rewrite.ts`, and `scripts/review-migrate.ts`. Section 6.1 proves the difference from `$EXACT_SHA` is exactly those three files and that `apps/` has no difference. The PM-built job `reading-advantage-review-db-migrate` still holds the old image (`11e31dab`) and the old command. Section 6.3 replaces both before any execute.
 
-Recheck the exact SHA and regenerate the tar listing. Use the same restricted archive from section 3. Do not substitute a directory or a new archive.
+**The review DB ledger holds rewritten hashes (design O3).** `review-migrate` migrates from a rewritten copy. The ledger of `reading_advantage_demo_review` therefore stores the rewritten hashes for `0052` and `0054`. Run only `review-migrate` against this database. The plain `migrate` command and the `doctor` command fail closed there with `Migration ledger hash mismatch`. Never run either one against the review DB.
+
+**Partial state from the failed run `reading-advantage-review-db-migrate-d6l8p`.** `migrateProductDatabase` runs the whole journal inside one transaction (`client.begin`, `packages/db/src/migration.ts` lines 192-230). The `0054` failure rolled back every earlier migration and the ledger rows of that run. The job command joins the steps with `&&`, so the seeds never ran. The review DB must be empty. Section 6.3.0 proves that with a read-only check. If it shows tables or ledger rows, stop: dropping a database is a deletion, and it needs the owner's approval (section 10).
+
+### 6.0 Review-DB role setup (PM, approved admin, BEFORE the job)
+
+The review login `reading_review_runtime` has no `CREATEROLE`. It cannot create the two review roles. The approved admin creates them once. No step here creates a production role, and no step grants a production role to any login. The roles are `NOLOGIN NOINHERIT` and carry no elevated attribute, so the check inside migration `0052` accepts them. `INHERIT FALSE` keeps the login from holding the owner privileges by default. `SET TRUE` lets migration `0054` run `SET ROLE review_audit_owner` and `RESET ROLE`.
+
+Run this in terminal 2 with the Auth Proxy from section 2.3 running. The admin password comes from `read -s`, never from argv.
 
 ```bash
 set -euo pipefail
-: "${ARCHIVE:?STOP: set ARCHIVE from section 3}"
+: "${SQL_ADMIN_USER:?STOP: set the approved admin user from section 2.3}"
+: "${MAINT_DB:?STOP: set MAINT_DB from section 0}"
+read -r -s -p "Approved Cloud SQL admin password: " ADMIN_PASS; echo
+PGPASSWORD="$ADMIN_PASS" psql "host=127.0.0.1 port=15433 dbname=${MAINT_DB} user=${SQL_ADMIN_USER} sslmode=disable" \
+  -v ON_ERROR_STOP=1 <<'SQL'
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'review_audit_owner') THEN
+    CREATE ROLE review_audit_owner NOLOGIN NOINHERIT;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'review_queue_runtime') THEN
+    CREATE ROLE review_queue_runtime NOLOGIN NOINHERIT;
+  END IF;
+END
+$$;
+GRANT review_audit_owner TO reading_review_runtime WITH INHERIT FALSE, SET TRUE;
+-- Read-only proof. Expected: both roles f/f/f/f/f/f and rolinherit f; the login holds
+-- exactly one membership, review_audit_owner, with inherit_option f and set_option t.
+SELECT rolname, rolcanlogin, rolinherit, rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolbypassrls
+  FROM pg_roles WHERE rolname IN ('review_audit_owner', 'review_queue_runtime') ORDER BY rolname;
+SELECT r.rolname AS member_of, m.inherit_option, m.set_option
+  FROM pg_auth_members m JOIN pg_roles r ON r.oid = m.roleid
+ WHERE m.member = (SELECT oid FROM pg_roles WHERE rolname = 'reading_review_runtime')
+ ORDER BY r.rolname;
+SQL
+unset ADMIN_PASS
+```
+
+Stop if the first query shows any `t` value, or if the second query shows a membership that is not `review_audit_owner` with `inherit_option=f` and `set_option=t`. The `WITH INHERIT FALSE, SET TRUE` form needs PostgreSQL 16 or later. The instance is `POSTGRES_17`.
+
+**Optional PM check, read-only: `PUBLIC` holds `CONNECT` on the instance databases by default.** This check is not a step. It does not change anything. The design does not depend on a revoke. Run it as the approved admin to record the state.
+
+```sql
+SELECT datname,
+       datacl,
+       has_database_privilege('public', datname, 'CONNECT') AS public_can_connect
+  FROM pg_database
+ WHERE datistemplate = false
+ ORDER BY datname;
+
+SELECT d.datname,
+       CASE WHEN a.grantee = 0 THEN 'PUBLIC' ELSE pg_get_userbyid(a.grantee) END AS grantee,
+       a.privilege_type
+  FROM pg_database d
+  CROSS JOIN LATERAL aclexplode(coalesce(d.datacl, acldefault('d', d.datdba))) a
+ WHERE a.privilege_type = 'CONNECT'
+ ORDER BY d.datname, grantee;
+```
+
+A `NULL` `datacl` means the default ACL applies, and the default grants `CONNECT` to `PUBLIC`. A revoke is a production change and belongs to the PM and Daniel (design note section 5).
+
+### 6.1 Verify source paths in a fresh archive of the migrate commit
+
+Create a NEW restricted archive from `MIGRATE_SHA`. Do not reuse the section 3 archive: it is built from `$EXACT_SHA` and lacks the two new files. Use the same pathspec as section 3.
+
+```bash
+set -euo pipefail
 : "${BUILD_TMP:?STOP: set BUILD_TMP from section 3}"
 cd "$REPO"
+test "$(git branch --show-current)" = "reading/standard-base"
 git merge-base --is-ancestor "$EXACT_SHA" HEAD
-APP_DIFF="$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs)"
-test -z "$APP_DIFF" || { echo "STOP: app source differs from subject SHA: $APP_DIFF"; exit 1; }
-test -f "$ARCHIVE"
+MIGRATE_SHA="$(git log -1 --format=%H -- packages/db/scripts/review-migrate.ts)"
+: "${MIGRATE_SHA:?STOP: no commit holds packages/db/scripts/review-migrate.ts}"
+git merge-base --is-ancestor "$MIGRATE_SHA" HEAD
+# The migrate commit differs from the subject SHA by exactly the three review-migrate files, and not in apps/.
+DIFF_FILES="$(git diff --name-only "$EXACT_SHA" "$MIGRATE_SHA" -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs | sort)"
+EXPECTED_FILES="$(printf '%s\n' packages/db/package.json packages/db/scripts/review-migrate.ts packages/db/src/review-role-rewrite.ts | sort)"
+test "$DIFF_FILES" = "$EXPECTED_FILES" || { echo "STOP: unexpected difference between the subject SHA and the migrate SHA:"; echo "$DIFF_FILES"; exit 1; }
+# Nothing in apps/ or packages/ changed after the migrate commit.
+LATER_DIFF="$(git diff --name-only "$MIGRATE_SHA" HEAD -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs)"
+test -z "$LATER_DIFF" || { echo "STOP: source changed after the migrate commit: $LATER_DIFF"; exit 1; }
+
+MIGRATE_ARCHIVE="${BUILD_TMP}/migrate-source-${MIGRATE_SHA}.tar.gz"
+ARCHIVE_PATHS=(
+  package.json
+  pnpm-lock.yaml
+  pnpm-workspace.yaml
+  turbo.json
+  .pnpmfile.cjs
+  packages
+  apps/reading-advantage
+  ':(glob)apps/*/package.json'
+  ':(exclude)packages/advantage-play-kit/assets'
+  ':(exclude)packages/game-cartridges-3d/assets'
+)
+git archive --format=tar.gz --output="$MIGRATE_ARCHIVE" "$MIGRATE_SHA" "${ARCHIVE_PATHS[@]}"
 TAR_LIST="${BUILD_TMP}/tar-list-migrate.txt"
-tar -tzf "$ARCHIVE" > "$TAR_LIST"
-ARCHIVE_BYTES="$(stat -c %s "$ARCHIVE")"
+tar -tzf "$MIGRATE_ARCHIVE" > "$TAR_LIST"
+ARCHIVE_BYTES="$(stat -c %s "$MIGRATE_ARCHIVE")"
 test "$ARCHIVE_BYTES" -lt 200000000 || { echo "STOP: archive is not under 200 MB: $ARCHIVE_BYTES"; exit 1; }
 for path in \
   package.json \
@@ -544,7 +647,12 @@ for path in \
   packages/config/tsconfig/base.json \
   apps/reading-advantage/Dockerfile \
   packages/db/scripts/migrate.ts \
+  packages/db/scripts/review-migrate.ts \
   packages/db/src/migration.ts \
+  packages/db/src/review-role-rewrite.ts \
+  packages/db/drizzle/0052_durable_jobs.sql \
+  packages/db/drizzle/0054_chunky_dazzler.sql \
+  packages/db/drizzle/meta/_journal.json \
   apps/reading-advantage/scripts/seed/seed.ts \
   apps/reading-advantage/scripts/seed/demo-seed.ts; do
   grep -Fxq "$path" "$TAR_LIST" || { echo "STOP: missing $path"; exit 1; }
@@ -556,19 +664,28 @@ test ! -s "$UNEXPECTED" || { echo 'STOP: another app has more than package.json'
 if grep -Eq '^packages/(advantage-play-kit|game-cartridges-3d)/assets/' "$TAR_LIST"; then
   echo 'STOP: excluded package assets are present'; exit 1
 fi
-echo "all build, migration, and seed sources present in the restricted exact archive"
+echo "MIGRATE_SHA=$MIGRATE_SHA"
+echo "MIGRATE_ARCHIVE=$MIGRATE_ARCHIVE"
+echo "all build, migration, rewrite, and seed sources present in the restricted migrate archive"
 ```
+
+Set `MIGRATE_SHA` and `MIGRATE_ARCHIVE` in the shell that runs 6.2 with the two values printed above.
 
 ### 6.2 Build a migration/seed image with the EXISTING Dockerfile builder stage
 
-Do not generate a custom Dockerfile. The `builder` stage of the exact `apps/reading-advantage/Dockerfile` already contains the full pruned workspace, migration files, and seed source. Submit the same restricted `.tar.gz` from section 3 as the positional source. The Cloud Build config is a real file created in a local temp directory; `gcloud builds submit` uploads the config itself. Set `DOCKER_BUILDKIT=1` in the build step's `env`.
+Do not generate a custom Dockerfile. The `builder` stage of the exact `apps/reading-advantage/Dockerfile` already contains the full pruned workspace, migration files, the rewrite module, and seed source. Submit `MIGRATE_ARCHIVE` from section 6.1 as the positional source. The Cloud Build config is a real file created in a local temp directory; `gcloud builds submit` uploads the config itself. Set `DOCKER_BUILDKIT=1` in the build step's `env`. The image tag carries `MIGRATE_SHA`, so it differs from the old image `11e31dab`.
 
 ```bash
 set -euo pipefail
-: "${ARCHIVE:?STOP: set ARCHIVE from section 3}"
-test -f "$ARCHIVE"
+: "${BUILD_TMP:?STOP: set BUILD_TMP from section 3}"
+: "${MIGRATE_SHA:?STOP: set MIGRATE_SHA from section 6.1}"
+: "${MIGRATE_ARCHIVE:?STOP: set MIGRATE_ARCHIVE from section 6.1}"
+: "${BUILD_PROJECT:?STOP: set BUILD_PROJECT from section 0}"
+: "${AR_REPO:?STOP: set AR_REPO from section 0}"
+: "${REGION:?STOP: set REGION from section 0}"
+test -f "$MIGRATE_ARCHIVE"
 MIGRATE_CONFIG="${BUILD_TMP}/cloudbuild-review-migrate.yaml"
-MIGRATE_IMAGE="asia-southeast1-docker.pkg.dev/${BUILD_PROJECT}/${AR_REPO}/reading-review-migrate:${BUILD_ID}"
+MIGRATE_IMAGE="asia-southeast1-docker.pkg.dev/${BUILD_PROJECT}/${AR_REPO}/reading-review-migrate:${MIGRATE_SHA}"
 cat > "$MIGRATE_CONFIG" <<EOF
 steps:
   - name: gcr.io/cloud-builders/docker
@@ -594,7 +711,7 @@ cat "$MIGRATE_CONFIG"
 MIGRATE_BUILD_ID="$(gcloud builds submit \
   --project="$BUILD_PROJECT" --region="$REGION" \
   --async --format='value(id)' \
-  --config="$MIGRATE_CONFIG" "$ARCHIVE" | tee "${BUILD_TMP}/migrate-submit.log" | tail -1)"
+  --config="$MIGRATE_CONFIG" "$MIGRATE_ARCHIVE" | tee "${BUILD_TMP}/migrate-submit.log" | tail -1)"
 : "${MIGRATE_BUILD_ID:?STOP: set MIGRATE_BUILD_ID from submit output}"
 # Stream logs for THIS build, then poll the SAME ID to a terminal state.
 gcloud builds log --stream "$MIGRATE_BUILD_ID" --project="$BUILD_PROJECT" --region="$REGION" \
@@ -620,22 +737,59 @@ If the migration image build or any path verification fails, stop. Do not substi
 
 ### 6.3 Create and run the review job
 
-The job uses the review socket URL from the review secret. It exports `DIRECT_DATABASE_URL` from `DATABASE_URL`, runs migrations, then the canonical seed, then the demo seed with `ALLOW_DEMO_SEED_REMOTE=1` only on this job.
+Section 6.0 must have run first. The job uses the review socket URL from the review secret. It exports `DIRECT_DATABASE_URL` from `DATABASE_URL`, runs `review-migrate`, then the canonical seed, then the demo seed with `ALLOW_DEMO_SEED_REMOTE=1` only on this job. The job sets `REVIEW_AUDIT_OWNER_ROLE=review_audit_owner` and `REVIEW_QUEUE_RUNTIME_ROLE=review_queue_runtime`, the names that section 6.0 created.
 
-The job guard parses `DATABASE_URL` with the `postgres` client already present in the builder image. It asserts the URL pathname is exactly `/reading_advantage_demo_review`, the user is exactly `REVIEW_DB_USER`, and the `host` query parameter is exactly `/cloudsql/$FULL_CONNECTION`. It fails closed before any write. Section 2.5 already proved the role and DB identity through `psql`; this guard protects the job at execute time.
+The job guard parses `DATABASE_URL` with the `node` runtime already present in the builder image. It asserts the URL pathname is exactly `/reading_advantage_demo_review`, the user is exactly `REVIEW_DB_USER`, and the `host` query parameter is exactly `/cloudsql/$FULL_CONNECTION`. It fails closed before any write. Section 2.5 already proved the role and DB identity through `psql`; this guard protects the job at execute time.
+
+#### 6.3.0 Prove the review DB is empty (read-only, PM, through the Auth Proxy)
 
 ```bash
 set -euo pipefail
-JOB="${SERVICE}-db-migrate"
+: "${REVIEW_DB:?STOP: set REVIEW_DB}"
+: "${REVIEW_DB_USER:?STOP: set REVIEW_DB_USER}"
+read -r -s -p "Review role password for verification: " VERIFY_PASS; echo
+PGPASSWORD="$VERIFY_PASS" psql "host=127.0.0.1 port=15433 dbname=${REVIEW_DB} user=${REVIEW_DB_USER} sslmode=disable" \
+  -v ON_ERROR_STOP=1 <<'SQL'
+SELECT current_database(), current_user;
+SELECT count(*) AS public_tables FROM pg_tables WHERE schemaname = 'public';
+SELECT to_regclass('drizzle.__drizzle_migrations') AS ledger_table;
+SQL
+unset VERIFY_PASS
+```
+
+Required: `current_database` is `reading_advantage_demo_review`, `public_tables` is `0`, and `ledger_table` is empty. A first run of this job on a clean DB then starts at migration `0000`. If the output differs, stop. A non-empty review DB needs the owner's deletion approval before a drop and recreate (section 10).
+
+#### 6.3.1 Update or create the job, verify the resource, execute
+
+```bash
+set -euo pipefail
+: "${SQL_PROJECT:?STOP: set SQL_PROJECT from section 0}"
+: "${SQL_INSTANCE:?STOP: set SQL_INSTANCE from section 0}"
+: "${REGION:?STOP: set REGION from section 0}"
+: "${APP_PROJECT:?STOP: set APP_PROJECT from section 0}"
+: "${BUILD_PROJECT:?STOP: set BUILD_PROJECT from section 0}"
+: "${AR_REPO:?STOP: set AR_REPO from section 0}"
+: "${REVIEW_DB:?STOP: set REVIEW_DB from section 0}"
+: "${REVIEW_DB_USER:?STOP: set REVIEW_DB_USER from section 0}"
+: "${REVIEW_RUNTIME_SA:?STOP: set REVIEW_RUNTIME_SA from section 0}"
+: "${REVIEW_DB_URL_SECRET:?STOP: set REVIEW_DB_URL_SECRET from section 0}"
+: "${MIGRATE_SHA:?STOP: set MIGRATE_SHA from section 6.1}"
+: "${BUILD_TMP:?STOP: set BUILD_TMP from section 3}"
+# Set and export FULL_CONNECTION in THIS shell. A new shell has it unset, and set -u would abort.
+export FULL_CONNECTION="${SQL_PROJECT}:${REGION}:${SQL_INSTANCE}"
+MIGRATE_IMAGE="asia-southeast1-docker.pkg.dev/${BUILD_PROJECT}/${AR_REPO}/reading-review-migrate:${MIGRATE_SHA}"
+JOB=reading-advantage-review-db-migrate
 GUARD="node -e \"const u=new URL(process.env.DATABASE_URL);if(u.pathname!=='/${REVIEW_DB}'||u.username!=='${REVIEW_DB_USER}'||u.searchParams.get('host')!=='/cloudsql/${FULL_CONNECTION}'){console.error('STOP: review URL identity mismatch');process.exit(3)}\""
-ARGS="-lc,export DIRECT_DATABASE_URL=\"\$DATABASE_URL\" && ${GUARD} && pnpm --filter @reading-advantage/db migrate && pnpm --filter reading-advantage db:seed:small && pnpm --filter reading-advantage db:seed:demo"
+ARGS="-lc,export DIRECT_DATABASE_URL=\"\$DATABASE_URL\" && ${GUARD} && pnpm --filter @reading-advantage/db review-migrate && pnpm --filter reading-advantage db:seed:small && pnpm --filter reading-advantage db:seed:demo"
+JOB_ENV="NODE_ENV=production,ALLOW_DEMO_SEED_REMOTE=1,REVIEW_AUDIT_OWNER_ROLE=review_audit_owner,REVIEW_QUEUE_RUNTIME_ROLE=review_queue_runtime"
 echo "$ARGS"   # contains no credential; safe to display
 
-# Idempotent create/update. Never silently execute a pre-existing stale job.
+# The PM already created $JOB with the OLD image and the OLD command. Inspect it, then replace both.
+# Never silently execute a pre-existing stale job.
 if gcloud run jobs describe "$JOB" --project="$APP_PROJECT" --region="$REGION" >/dev/null 2>&1; then
   echo "JOB EXISTS: inspect before update; stale config is a stop condition"
   gcloud run jobs describe "$JOB" --project="$APP_PROJECT" --region="$REGION" --format=json \
-    | python3 -c 'import json,sys; d=json.load(sys.stdin); s=d.get("spec",{}); t=s.get("template",{}).get("spec",{}); tpl=t.get("template",{}).get("spec",t); c=tpl.get("containers",[{}])[0]; print("image:",c.get("image")); print("serviceAccount:",t.get("serviceAccountName")); print("args:"," ".join(c.get("args",[])))'
+    | python3 -c 'import json,sys; d=json.load(sys.stdin); ts=d.get("spec",{}).get("template",{}).get("spec",{}); task=ts.get("template",{}).get("spec",ts); c=task.get("containers",[{}])[0]; print("image:",c.get("image")); print("serviceAccount:",task.get("serviceAccountName")); print("args:"," ".join(c.get("args",[])))'
   read -r -p "Type UPDATE to replace this job with the verified config: " CONFIRM
   test "$CONFIRM" = UPDATE || { echo 'STOP: stale job not updated'; exit 1; }
   gcloud run jobs update "$JOB" \
@@ -644,7 +798,7 @@ if gcloud run jobs describe "$JOB" --project="$APP_PROJECT" --region="$REGION" >
     --service-account="$REVIEW_RUNTIME_SA" \
     --set-cloudsql-instances="$FULL_CONNECTION" \
     --set-secrets="DATABASE_URL=${REVIEW_DB_URL_SECRET}:latest" \
-    --set-env-vars="NODE_ENV=production,ALLOW_DEMO_SEED_REMOTE=1" \
+    --set-env-vars="$JOB_ENV" \
     --command=sh --args="$ARGS"
 else
   gcloud run jobs create "$JOB" \
@@ -653,44 +807,45 @@ else
     --service-account="$REVIEW_RUNTIME_SA" \
     --set-cloudsql-instances="$FULL_CONNECTION" \
     --set-secrets="DATABASE_URL=${REVIEW_DB_URL_SECRET}:latest" \
-    --set-env-vars="NODE_ENV=production,ALLOW_DEMO_SEED_REMOTE=1" \
+    --set-env-vars="$JOB_ENV" \
     --command=sh --args="$ARGS"
 fi
 
 # Verify the ACTUAL job resource config before execute. Fail on any mismatch.
-# Cloud Run Jobs v1 nests the container under
-# spec.template.spec.template.spec.containers[0]; v2 task templates put it under
-# spec.template.spec.containers[0]. Read FULL json and resolve both shapes.
+# Cloud Run Jobs JSON nests the container and the service account under
+# spec.template.spec.template.spec (the task spec). Read both from that one spec.
 # Print only selected non-secret fields; secret values are never printed.
 gcloud run jobs describe "$JOB" --project="$APP_PROJECT" --region="$REGION" --format=json \
-  | tee "${BUILD_TMP}/job-config.json"
+  | tee "${BUILD_TMP}/job-config.json" >/dev/null
 python3 - "$MIGRATE_IMAGE" "$REVIEW_DB" "$REVIEW_DB_USER" "$FULL_CONNECTION" "$REVIEW_DB_URL_SECRET" "$REVIEW_RUNTIME_SA" "${BUILD_TMP}/job-config.json" <<'PY'
 import json, sys
 image, dbname, dbuser, conn, secret, sa, path = sys.argv[1:8]
 d = json.load(open(path, encoding="utf-8"))
-spec = d.get("spec", {})
-tplspec = spec.get("template", {}).get("spec", {})
-# v1: nested execution template; v2: task template directly under template.spec.
-nested = tplspec.get("template", {}).get("spec")
-task = nested if isinstance(nested, dict) and "containers" in nested else tplspec
+jobspec = d.get("spec", {}).get("template", {}).get("spec", {})
+# The task spec holds the containers and the service account. A flat shape is the fallback.
+nested = jobspec.get("template", {}).get("spec")
+task = nested if isinstance(nested, dict) and "containers" in nested else jobspec
 c = task.get("containers", [{}])[0]
 args = " ".join(c.get("args", []))
-env = c.get("env", [])
-names = {e.get("name") for e in env if isinstance(e, dict)}
-print("resolved shape:", "v1-nested" if nested else "v2-task")
+env = [e for e in c.get("env", []) if isinstance(e, dict)]
+names = {e.get("name") for e in env}
 print("image:", c.get("image"))
-print("serviceAccount:", tplspec.get("serviceAccountName"))
+print("serviceAccount:", task.get("serviceAccountName"))
 print("env names:", sorted(names))
 assert c.get("image") == image, "STOP: job image mismatch"
-assert tplspec.get("serviceAccountName") == sa, "STOP: job service account mismatch"
+assert task.get("serviceAccountName") == sa, "STOP: job service account mismatch"
+assert "review-migrate" in args, "STOP: job command does not run review-migrate"
+assert "db migrate" not in args, "STOP: job command still runs the plain migrate"
 assert f"u.pathname!=='/{dbname}'" in args, "STOP: job DB guard mismatch"
 assert f"u.username!=='{dbuser}'" in args, "STOP: job user guard mismatch"
 assert f"/cloudsql/{conn}" in args, "STOP: job socket guard mismatch"
 assert "ALLOW_DEMO_SEED_REMOTE" in names, "STOP: seed opt-in missing"
 assert "DATABASE_URL" in names, "STOP: DATABASE_URL binding missing"
-assert any(e.get("name") == "DATABASE_URL" and "valueFrom" in e and "secretKeyRef" in e.get("valueFrom", {}).get("secretRef", {}) and e["valueFrom"]["secretRef"].get("name") == secret for e in env if isinstance(e, dict)), "STOP: DATABASE_URL must reference the review secret"
-assert not any(e.get("name") == "DATABASE_URL" and "value" in e for e in env if isinstance(e, dict)), "STOP: literal DATABASE_URL value present"
-print("job image, service account, DB/socket/user guard, secret ref, and seed opt-in verified")
+assert any(e.get("name") == "REVIEW_AUDIT_OWNER_ROLE" and e.get("value") == "review_audit_owner" for e in env), "STOP: audit owner role env mismatch"
+assert any(e.get("name") == "REVIEW_QUEUE_RUNTIME_ROLE" and e.get("value") == "review_queue_runtime" for e in env), "STOP: queue runtime role env mismatch"
+assert any(e.get("name") == "DATABASE_URL" and e.get("valueFrom", {}).get("secretKeyRef", {}).get("name") == secret for e in env), "STOP: DATABASE_URL must reference the review secret"
+assert not any(e.get("name") == "DATABASE_URL" and "value" in e for e in env), "STOP: literal DATABASE_URL value present"
+print("job image, service account, review-migrate command, DB/socket/user guard, secret ref, role env, and seed opt-in verified")
 PY
 echo 'execute only now'
 
@@ -700,6 +855,8 @@ gcloud logging read \
   --project="$APP_PROJECT" --limit=120 \
   --format='value(timestamp,severity,textPayload,jsonPayload.message)'
 ```
+
+The first log line of the run is a JSON object with `"operation":"review_migrate"`. It lists `changedFiles` (`0052_durable_jobs.sql`, `0054_chunky_dazzler.sql`) and `counts`. The counts come from the copy: audit owner 13 and queue runtime 6 at the review subject. A different count fails closed before any migration runs.
 
 Migration 0076 is index-only and must run before the new app code serves awards. If the seed fails on the socket URL, stop. Do not point at production. Do not remove the seed guard.
 
@@ -794,7 +951,7 @@ set -euo pipefail
 : "${BEFORE_DIR:?STOP: set BEFORE_DIR from section 2.2}"
 AFTER_DIR=/tmp/opencode/review-after-$(date +%Y%m%d%H%M%S)
 mkdir -p "$AFTER_DIR"
-gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
+gcloud run services describe "$PROD_SERVICE" --project="$PROD_PROJECT" --region="$REGION" \
   --format='yaml(status.url,status.latestReadyRevisionName,status.traffic,spec.template.metadata.name)' \
   | tee "$AFTER_DIR/prod-service.yaml"
 diff -u "$BEFORE_DIR/prod-service.yaml" "$AFTER_DIR/prod-service.yaml" \
@@ -847,7 +1004,7 @@ Keep `--min 0 --max 1` after acceptance. Cloud SQL and Artifact Registry storage
 ```bash
 # OPTIONAL / OWNER APPROVAL REQUIRED. Do not run without a written owner decision.
 # gcloud run services delete "$SERVICE" --project="$APP_PROJECT" --region="$REGION"
-# gcloud run jobs delete "${SERVICE}-db-migrate" --project="$APP_PROJECT" --region="$REGION"
+# gcloud run jobs delete "$JOB" --project="$APP_PROJECT" --region="$REGION"
 # gcloud sql databases delete "$REVIEW_DB" --instance="$SQL_INSTANCE" --project="$SQL_PROJECT"
 # Drop the review role from the maintenance DB via approved admin psql, then:
 # gcloud secrets delete "$REVIEW_DB_URL_SECRET" --project="$APP_PROJECT"
@@ -856,9 +1013,9 @@ Keep `--min 0 --max 1` after acceptance. Cloud SQL and Artifact Registry storage
 
 ## Required inputs the PM must supply
 
-- `BUILD_PROJECT=primary-advantage` and `APP_PROJECT=reading-advantage`: fixed by PM preflight decision. `SQL_PROJECT=reading-advantage`, `SQL_INSTANCE=cloud-sql` are confirmed; recheck identity before mutation.
+- `BUILD_PROJECT=primary-advantage` and `APP_PROJECT=primary-advantage`: fixed by the PM names of 2026-12-02. `PROD_PROJECT=reading-advantage`, `SQL_PROJECT=reading-advantage`, `SQL_INSTANCE=cloud-sql` are confirmed; recheck identity before mutation.
 - Approved Cloud SQL admin login through the Auth Proxy, supplied through a private card; no default superuser login is created here.
-- `REVIEW_DB_USER`: new `NOSUPERUSER NOCREATEDB NOCREATEROLE` role name.
+- `REVIEW_DB_USER`: the PM-built `reading_review_runtime` (`NOSUPERUSER NOCREATEDB NOCREATEROLE`).
 - Review role password set with `\password`, read securely, and used only to build the review URL and verify the DB.
 - Demo student username and password from the seed source, supplied to `read -s`, never in argv or a transcript.
 - `BUILD_ID`: read from this submit's output (section 3).
@@ -872,7 +1029,10 @@ Keep `--min 0 --max 1` after acceptance. Cloud SQL and Artifact Registry storage
 - Cloud SQL instance not explicitly confirmed: stop before any DB create.
 - No approved admin path exists, or role already has elevated flags: stop. Do not alter production grants.
 - Review URL lacks `/cloudsql/` socket prefix, or `current_database`/`current_user`/role privileges differ: stop.
-- Migration source absent from the exact archive, or migration image build fails: stop. Do not use the standalone runner.
+- Migration source or the two review-migrate files absent from the migrate archive, or the migration image build fails: stop. Do not use the standalone runner.
+- A step would grant `durable_job_audit_owner` or `durable_job_queue_runtime` to any login, or create a production role: stop. The review job uses only `review_audit_owner` and `review_queue_runtime`.
+- The plain `migrate` or `doctor` command would run against the review DB: stop. The ledger holds rewritten hashes for `0052` and `0054` (section 6).
+- The review DB is not empty before the first `review-migrate` run: stop and ask for the owner's deletion approval before a drop.
 - `--set-secrets` would replace `DATABASE_URL`: use `--update-secrets` or the complete list.
 - Demo seed would point at production: stop.
 - Any direct `run.app` request lacks an identity token, or cookie is dropped over HTTP: stop and fix transport.
