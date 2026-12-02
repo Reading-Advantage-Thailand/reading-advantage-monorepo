@@ -2,7 +2,8 @@ Pass
 Date: 2026-12-02
 Verifier: PM
 
-PM, 2026-12-02 16:20 ICT: Pass
+PM, 2026-12-02 15:29 ICT: Pass
+Time corrected by the PM on 2026-12-02.
 
 > Pass. I accept Phase P4 as verified on the evidence I ran: P4.8a migration (6.0-6.3, 8), P4.8b rebuild and redeploy (section 10), browser rounds 1 and 2 (all items pass on reading-advantage-review-00003-425), production reading-advantage-web-00794-sdj 100 % unchanged before and after.
 

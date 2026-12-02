@@ -1,0 +1,43 @@
+2026-12-02T15:58:35 heavy-run[1516816]: next build detected: floor=1500 wait=3600 heap=2048: pnpm --filter reading-advantage build
+2026-12-02T16:03:51 heavy-run[1465338]: job ended exit 0 after 569 s, job: GUILD_VALE_E2E_API_PORT=3120 CI=true timeout 1800 pnpm test:e2e --workers=1, caller: ses_dca0e571cffeRWiruNFfhEz3b1
+2026-12-02T16:03:52 heavy-run[1647241]: priority p2 took the lock at 2026-12-02T16:03:52 (slot 2): cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBan
+2026-12-02T16:03:52 heavy-run[1647241]: vitest workers: 1: cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBan
+2026-12-02T16:03:57 heavy-run[1647241]: job ended exit 0 after 5 s, job: cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBan, caller: ses_dca0e57d0ffe99v6vXJknJkvM7
+2026-12-02T16:03:58 heavy-run[1650084]: priority p2 took the lock at 2026-12-02T16:03:58 (slot 2): python3 '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probes.py'
+2026-12-02T16:03:59 heavy-run[1650084]: vitest workers: 1: python3 '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probes.py'
+2026-12-02T16:04:09 heavy-run[1650084]: job ended exit 0 after 10 s, job: python3 '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probes.py', caller: ses_dca382778ffe465fDPPxWlMx0E
+2026-12-02T16:04:11 heavy-run[1656143]: priority p2 took the lock at 2026-12-02T16:04:11 (slot 2): cd /home/daniebo/Desktop/verbal && export TMPDIR=/home/daniebo/.cache/verbal-tmp; npm run e2e 2>&1 | tail -14
+2026-12-02T16:04:11 heavy-run[1656143]: vitest workers: 1: cd /home/daniebo/Desktop/verbal && export TMPDIR=/home/daniebo/.cache/verbal-tmp; npm run e2e 2>&1 | tail -14
+2026-12-02T16:04:54 heavy-run[1656143]: job ended exit 0 after 43 s, job: cd /home/daniebo/Desktop/verbal && export TMPDIR=/home/daniebo/.cache/verbal-tmp; npm run e2e 2>&1 | tail -14, caller: ses_dcaf64cfcffeFeSzVa53ULWJuD
+2026-12-02T16:04:55 heavy-run[1675113]: priority p2 took the lock at 2026-12-02T16:04:55 (slot 2): timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/bot.test.ts --maxWorkers=1
+2026-12-02T16:04:56 heavy-run[1675113]: vitest workers: command sets its own limit: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/bot.test.ts --maxWorkers=1
+2026-12-02T16:04:56 heavy-run[1675113]: job ended exit 0 after 0 s, job: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/bot.test.ts --maxWorkers=1, caller: ses_dca106decffeY4YEHbjBUAh1GV
+2026-12-02T16:04:56 heavy-run[1675384]: light pass-through: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/driver.test.ts --maxWorkers=1
+2026-12-02T16:04:56 heavy-run[1675384]: vitest workers: command sets its own limit: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/driver.test.ts --maxWorkers=1
+2026-12-02T16:04:57 heavy-run[1675737]: light pass-through: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/manifest.test.ts --maxWorkers=1
+2026-12-02T16:04:57 heavy-run[1675737]: vitest workers: command sets its own limit: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/manifest.test.ts --maxWorkers=1
+2026-12-02T16:04:58 heavy-run[1676090]: priority p2 took the lock at 2026-12-02T16:04:58 (slot 2): pnpm --filter reading-advantage build
+2026-12-02T16:04:58 heavy-run[1676090]: vitest workers: 1: pnpm --filter reading-advantage build
+2026-12-02T16:04:58 heavy-run[1676161]: light pass-through: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/replay.test.ts --maxWorkers=1
+2026-12-02T16:04:58 heavy-run[1676161]: vitest workers: command sets its own limit: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/replay.test.ts --maxWorkers=1
+2026-12-02T16:04:59 heavy-run[1676533]: light pass-through: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/rules.adversarial.test.ts --maxWorkers=1
+2026-12-02T16:04:59 heavy-run[1676533]: vitest workers: command sets its own limit: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/rules.adversarial.test.ts --maxWorkers=1
+2026-12-02T16:04:59 heavy-run[1677070]: light pass-through: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/rules.test.ts --maxWorkers=1
+2026-12-02T16:04:59 heavy-run[1677070]: vitest workers: command sets its own limit: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/rules.test.ts --maxWorkers=1
+2026-12-02T16:05:01 heavy-run[1677645]: light pass-through: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/scene.test.ts --maxWorkers=1
+2026-12-02T16:05:01 heavy-run[1677645]: vitest workers: command sets its own limit: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/scene.test.ts --maxWorkers=1
+2026-12-02T16:05:02 heavy-run[1678193]: light pass-through: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-access.test.ts --maxWorkers=1
+2026-12-02T16:05:02 heavy-run[1678193]: vitest workers: command sets its own limit: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-access.test.ts --maxWorkers=1
+2026-12-02T16:05:02 heavy-run[1678596]: light pass-through: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-adversarial.test.ts --maxWorkers=1
+2026-12-02T16:05:02 heavy-run[1678596]: vitest workers: command sets its own limit: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-adversarial.test.ts --maxWorkers=1
+2026-12-02T16:05:04 heavy-run[1679007]: light pass-through: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-overlay.test.ts --maxWorkers=1
+2026-12-02T16:05:04 heavy-run[1679007]: vitest workers: command sets its own limit: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-overlay.test.ts --maxWorkers=1
+2026-12-02T16:05:05 heavy-run[1679465]: light pass-through: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-rail-frame-unit.test.ts --maxWorkers=1
+2026-12-02T16:05:05 heavy-run[1679465]: vitest workers: command sets its own limit: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-rail-frame-unit.test.ts --maxWorkers=1
+2026-12-02T16:05:06 heavy-run[1680071]: light pass-through: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-regress.test.ts --maxWorkers=1
+2026-12-02T16:05:06 heavy-run[1680071]: vitest workers: command sets its own limit: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-regress.test.ts --maxWorkers=1
+2026-12-02T16:05:12 heavy-run[1681790]: light pass-through: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-review.test.ts --maxWorkers=1
+2026-12-02T16:05:12 heavy-run[1681790]: vitest workers: command sets its own limit: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-review.test.ts --maxWorkers=1
+2026-12-02T16:05:13 heavy-run[1682443]: light pass-through: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-browser-teardown.test.ts --maxWorkers=1
+2026-12-02T16:05:13 heavy-run[1682443]: vitest workers: command sets its own limit: timeout -k 10 300 node_modules/.bin/vitest run tests/games/magic-defense/views-browser-teardown.test.ts --maxWorkers=1
+2026-12-02T16:05:22 heavy-run[1676090]: job ended exit 1 after 24 s, job: pnpm --filter reading-advantage build, caller: ses_dca172db2ffer2JHzPLQNPZaVP

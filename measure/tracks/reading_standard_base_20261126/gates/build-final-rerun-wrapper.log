@@ -1,0 +1,22 @@
+2026-12-02T15:41:42 heavy-run[1347115]: next build detected: floor=1500 wait=3600 heap=2048: pnpm --filter reading-advantage build
+2026-12-02T15:41:42 heavy-run[1346834]: job ended exit 0 after 2 s, job: CI=true pnpm exec jest --runInBand components/apk/StudentCartridgeHost.test.tsx components/apk/StudentCartridgeHost.refr, caller: ses_dca16d2e8ffecnEhg2ySWdFy0r
+2026-12-02T15:41:44 heavy-run[1347631]: priority p2 took the lock at 2026-12-02T15:41:44 (slot 0): cd /home/daniebo/Desktop/verbal && export TMPDIR=/home/daniebo/.cache/verbal-tmp; npm run e2e 2>&1 | tail -30
+2026-12-02T15:41:44 heavy-run[1347631]: vitest workers: 1: cd /home/daniebo/Desktop/verbal && export TMPDIR=/home/daniebo/.cache/verbal-tmp; npm run e2e 2>&1 | tail -30
+2026-12-02T15:42:05 heavy-run[1347631]: leftover killed — pid 1355289 MainThread 78 MB, job: cd /home/daniebo/Desktop/verbal && export TMPDIR=/home/daniebo/.cache/verbal-tmp; npm run e2e 2>&1 | tail -30
+2026-12-02T15:42:05 heavy-run[1347631]: job ended exit 0 after 21 s, job: cd /home/daniebo/Desktop/verbal && export TMPDIR=/home/daniebo/.cache/verbal-tmp; npm run e2e 2>&1 | tail -30, caller: ses_dcaf64cfcffeFeSzVa53ULWJuD
+2026-12-02T15:42:05 heavy-run[1355539]: priority p2 took the lock at 2026-12-02T15:42:05 (slot 0): pnpm --filter reading-advantage build
+2026-12-02T15:42:05 heavy-run[1355539]: vitest workers: 1: pnpm --filter reading-advantage build
+2026-12-02T15:42:18 heavy-run[1345241]: job ended exit 0 after 51 s, job: bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase, caller: ses_dca932941ffeQHfyQvtn1jkHWd
+2026-12-02T15:42:19 heavy-run[1358780]: priority p2 took the lock at 2026-12-02T15:42:19 (slot 2): timeout -k 10 300 node measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-probe.mjs phaser 390x844 normal
+2026-12-02T15:42:19 heavy-run[1358780]: vitest workers: 1: timeout -k 10 300 node measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-probe.mjs phaser 390x844 normal
+2026-12-02T15:42:34 heavy-run[1358780]: job ended exit 0 after 15 s, job: timeout -k 10 300 node measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-probe.mjs phaser 390x844 normal, caller: ses_dca191c8affeMHASpf31gvIdgn
+2026-12-02T15:42:36 heavy-run[1361787]: priority p2 took the lock at 2026-12-02T15:42:36 (slot 2): build-graph inspect graph.db gameCompletionResultSchema; build-graph callers graph.db gameCompletionResultSchema
+2026-12-02T15:42:36 heavy-run[1361787]: vitest workers: 1: build-graph inspect graph.db gameCompletionResultSchema; build-graph callers graph.db gameCompletionResultSchema
+2026-12-02T15:42:38 heavy-run[1361787]: job ended exit 1 after 2 s, job: build-graph inspect graph.db gameCompletionResultSchema; build-graph callers graph.db gameCompletionResultSchema, caller: ses_dca16edeeffe0I06HY1H1wHAKS
+2026-12-02T15:42:38 heavy-run[1362485]: priority p2 took the lock at 2026-12-02T15:42:38 (slot 2): CI=true pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/games.test.ts
+2026-12-02T15:42:38 heavy-run[1362485]: vitest workers: 1: CI=true pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/games.test.ts
+2026-12-02T15:42:44 heavy-run[1362485]: job ended exit 0 after 6 s, job: CI=true pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/games.test.ts, caller: ses_dca16d2e8ffecnEhg2ySWdFy0r
+2026-12-02T15:42:46 heavy-run[1363845]: priority p2 took the lock at 2026-12-02T15:42:46 (slot 2): timeout -k 10 300 node measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-probe.mjs phaser 844x390 cover
+2026-12-02T15:42:46 heavy-run[1363845]: vitest workers: 1: timeout -k 10 300 node measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-probe.mjs phaser 844x390 cover
+2026-12-02T15:42:51 heavy-run[1363845]: job ended exit 0 after 5 s, job: timeout -k 10 300 node measure/runs/game_magic_defense_rebuild_20261029/ux/ux-0d670aad-probe.mjs phaser 844x390 cover, caller: ses_dca191c8affeMHASpf31gvIdgn
+2026-12-02T15:42:51 heavy-run[1355539]: job ended exit 1 after 46 s, job: pnpm --filter reading-advantage build, caller: ses_dca172db2ffer2JHzPLQNPZaVP
