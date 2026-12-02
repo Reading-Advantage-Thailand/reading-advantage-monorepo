@@ -34,8 +34,8 @@ export interface RunArgs {
   hashPassword: PasswordHasher;
   /**
    * Verifies a plain-text legacy password against a stored hash. A rerun uses it to check retained
-   * credentials by verification, never by comparing freshly salted hashes. Without it, a stored
-   * credential must at least be an Argon2id hash.
+   * credentials by verification, never by comparing freshly salted hashes. Without it, a retained
+   * credential must be identical to the mapped one.
    */
   verifyPassword?: (plain: string, hash: string) => Promise<boolean>;
   /** School id for users without a school (decision D9). The runner writes this school row. */
@@ -179,8 +179,10 @@ function compareProps(rows: LegacyRow[]): string[] {
 
 /**
  * Checks a retained credential of an existing user or credential account. A kept bcrypt or
- * Argon2id hash must be equal; a hashed plain text must verify (never compared byte for byte);
- * a missing or divergent credential fails closed. Messages hold table names only.
+ * Argon2id hash must be equal; a hashed plain text must verify (never compared byte for byte; an
+ * identical hash passes, a non-identical one needs a verifier); a missing or divergent credential
+ * fails closed, and so does a stored password on a row whose legacy password is absent.
+ * Messages hold table names only.
  */
 async function checkCredential(
   table: string,
@@ -189,21 +191,26 @@ async function checkCredential(
   legacyPasswords: ReadonlyMap<string, string | null>,
   verifyPassword: RunArgs["verifyPassword"],
 ): Promise<void> {
-  if (typeof mapped["password"] !== "string") return;
-  const owner = String(table === "users" ? mapped["id"] : mapped["userId"]);
   const stored = existing["password"];
+  if (typeof mapped["password"] !== "string") {
+    // The legacy row has no password: the target row must hold none either.
+    if (typeof stored === "string" && stored !== "") throw new LegacyTransformError(`divergent credential in ${table}`);
+    return;
+  }
+  const owner = String(table === "users" ? mapped["id"] : mapped["userId"]);
   if (typeof stored !== "string" || stored === "") {
     throw new LegacyTransformError(`missing credential in ${table}`);
   }
   const legacy = legacyPasswords.get(owner) ?? null;
   const kept = legacy !== null && (legacy.startsWith("$2") || legacy.startsWith("$argon2id$"));
   let ok: boolean;
-  if (legacy === null || kept) {
+  if (legacy === null || kept || stored === mapped["password"]) {
     ok = stored === mapped["password"];
   } else if (verifyPassword) {
     ok = await verifyPassword(legacy, stored);
   } else {
-    ok = stored.startsWith("$argon2id$");
+    // A retained non-identical credential cannot be trusted without a verifier.
+    ok = false;
   }
   if (!ok) throw new LegacyTransformError(`divergent credential in ${table}`);
 }

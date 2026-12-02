@@ -109,39 +109,83 @@ const TARGETS_BY_ACTIVITY_TYPE: Readonly<Record<string, readonly string[]>> = {
   LA_QUESTION: ["long_answer_questions", "articles", "chapters"],
 };
 
+const CHAPTER_KEY = /^(.+)_(\d+)$/;
+const MCQ_KEY = /^(.+)_(\d+)_mcq_(\d+)$/;
+
 /**
- * Remaps the composite story key the readers build: `<storyId>_<chapterNumber>` and
- * `<storyId>_<chapterNumber>_mcq_<questionNumber>` (stories-question-controller, stories-controller).
- * The story part becomes the mapped story id; the rest stays. Returns null when no mapped story owns the prefix.
+ * Remaps the composite story keys the readers build, parsed from the suffix end:
+ * `<storyId>_<chapterNumber>` and `<storyId>_<chapterNumber>_mcq_<questionNumber>`
+ * (stories-question-controller, stories-controller). A story id may hold underscores and digits.
+ * Each valid reading (the story part names a mapped story) is a candidate; the caller rejects two.
  */
-function resolveCompositeKey(value: string, ctx: TransformContext): string | null {
-  const match = /^(.+?)_(\d+)(_.+)?$/.exec(value);
-  if (!match) return null;
-  const story = ctx.resolveReference(["stories"], match[1] ?? "");
-  return story === null ? null : `${story}_${match[2] ?? ""}${match[3] ?? ""}`;
+function compositeCandidates(value: string, ctx: TransformContext): string[] {
+  const out: string[] = [];
+  const mcq = MCQ_KEY.exec(value);
+  if (mcq) {
+    const story = ctx.resolveReference(["stories"], mcq[1] ?? "");
+    if (story !== null) out.push(`${story}_${mcq[2] ?? ""}_mcq_${mcq[3] ?? ""}`);
+  }
+  const chapter = CHAPTER_KEY.exec(value);
+  if (chapter) {
+    const story = ctx.resolveReference(["stories"], chapter[1] ?? "");
+    if (story !== null) out.push(`${story}_${chapter[2] ?? ""}`);
+  }
+  return out;
+}
+
+/** True when an unresolved value is certainly a story composite key: an `_mcq_` key, or a chapter key of a chapter activity. */
+function isCertainStoryKey(value: string, activityType: unknown): boolean {
+  if (MCQ_KEY.test(value)) return true;
+  return (activityType === "CHAPTER_READ" || activityType === "CHAPTER_RATING") && CHAPTER_KEY.test(value);
+}
+
+/** Options of `resolveActivityReference`. */
+interface ReferenceOptions {
+  /** Tables searched for a type the map does not list, and for an unlisted value. */
+  fallbackTables: readonly string[];
+  /** Ledger and goal references: an existing activity row id is authoritative first, and an id owned outside the type tables fails closed. */
+  ledger: boolean;
 }
 
 /**
- * Remaps an activity or ledger reference: the composite story key first, then a direct id among the
- * tables the activity type points at (or the given default tables). Any other value stays.
- * An id owned by two candidate tables fails closed.
+ * Remaps an activity, ledger, or goal reference. Order: (ledger only) an existing activity row id;
+ * then every valid reading, namely the composite story key and a direct id among the tables the
+ * activity type points at. Two different readings, or an id owned by two tables, fail closed. A
+ * composite key whose story is not mapped fails closed; any other unknown value (a game id) stays.
  */
 function resolveActivityReference(
   value: unknown,
   ctx: TransformContext,
   activityType: unknown,
-  fallbackTables: readonly string[],
+  options: ReferenceOptions,
 ): unknown {
   if (typeof value !== "string" || value === "") return value;
-  const composite = resolveCompositeKey(value, ctx);
-  if (composite !== null) return composite;
-  const tablesForType = typeof activityType === "string" ? TARGETS_BY_ACTIVITY_TYPE[activityType] : undefined;
-  return ctx.resolveReference(tablesForType ?? fallbackTables, value) ?? ctx.resolveReference(fallbackTables, value) ?? value;
+  if (options.ledger) {
+    const activity = ctx.resolveReference(["user_activity"], value);
+    if (activity !== null) return activity;
+  }
+  const readings = new Set<string>(compositeCandidates(value, ctx));
+  const typeTables = typeof activityType === "string" ? TARGETS_BY_ACTIVITY_TYPE[activityType] : undefined;
+  const direct = ctx.resolveReference(typeTables ?? options.fallbackTables, value);
+  if (direct !== null) readings.add(direct);
+  if (readings.size > 1) {
+    throw new LegacyTransformError("ambiguous reference: more than one valid reading");
+  }
+  const [only] = readings;
+  if (only !== undefined) return only;
+  if (typeTables !== undefined && ctx.resolveReference(options.fallbackTables, value) !== null) {
+    if (options.ledger) throw new LegacyTransformError("reference names a row outside the tables of its activity type");
+    return ctx.resolveReference(options.fallbackTables, value);
+  }
+  if (isCertainStoryKey(value, activityType)) {
+    throw new LegacyTransformError("composite story key names no mapped story");
+  }
+  return value;
 }
 
 /** Remaps an activity target id. */
 function resolveTarget(value: unknown, activityType: unknown, ctx: TransformContext): unknown {
-  return resolveActivityReference(value, ctx, activityType, POLYMORPHIC_TARGETS);
+  return resolveActivityReference(value, ctx, activityType, { fallbackTables: POLYMORPHIC_TARGETS, ledger: false });
 }
 
 /**
@@ -150,11 +194,14 @@ function resolveTarget(value: unknown, activityType: unknown, ctx: TransformCont
  */
 function remapDetails(details: unknown, ctx: TransformContext): unknown {
   if (typeof details === "string") {
+    let parsed: unknown;
     try {
-      return JSON.stringify(remapDetails(JSON.parse(details) as unknown, ctx));
+      parsed = JSON.parse(details);
     } catch {
-      return details;
+      return details; // not JSON: nothing to remap
     }
+    // A reference error (an ambiguous id) must propagate, so only the parse is guarded.
+    return JSON.stringify(remapDetails(parsed, ctx));
   }
   if (details === null || typeof details !== "object" || Array.isArray(details)) return details;
   const out: Record<string, unknown> = { ...(details as Record<string, unknown>) };
@@ -202,7 +249,7 @@ async function mapXpLog(row: LegacyRow, ctx: TransformContext): Promise<MappedRo
     id: ctx.mapId("xp_logs", legacyId),
     userId,
     // An activity row id or a raw target id: both are remapped PKs now. Any other key (a game id) stays.
-    activityId: resolveActivityReference(activityId, ctx, row["activity_type"], LEDGER_TARGETS) as string,
+    activityId: resolveActivityReference(activityId, ctx, row["activity_type"], { fallbackTables: LEDGER_TARGETS, ledger: true }) as string,
     activityType: mapEnumLabel("ActivityType", required("XPLogs", row, "activity_type")),
     xpEarned: row["xp_earned"],
     ...copy(row, CAMEL_TS_COPY),
@@ -1010,7 +1057,7 @@ export const tables: TableTransform[] = [
           note: "note",
           created_at: "createdAt",
         }),
-        activityId: resolveActivityReference(row["activity_id"], ctx, row["activity_type"], LEDGER_TARGETS),
+        activityId: resolveActivityReference(row["activity_id"], ctx, row["activity_type"], { fallbackTables: LEDGER_TARGETS, ledger: true }),
       };
     },
   },
