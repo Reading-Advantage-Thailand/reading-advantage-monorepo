@@ -17,6 +17,7 @@ import {
   expectTransformLoaded,
   fakeHashPassword,
   loadTransform,
+  type LegacyRow,
   type TransformApi,
   type TransformContext,
 } from "./legacy-transform-contract.js";
@@ -32,24 +33,29 @@ function setupCtx(api: TransformApi): TransformContext {
   return api.createTransformContext({ hashPassword: fakeHashPassword });
 }
 
+async function mapped(
+  api: TransformApi,
+  legacyTable: string,
+  row: LegacyRow,
+  ctx: TransformContext,
+): Promise<Record<string, unknown>> {
+  const out: unknown = await expectTable(api, legacyTable).mapRow(row, ctx);
+  expect(out !== null && typeof out === "object" ? 1 : 0).toBe(1);
+  return out as Record<string, unknown>;
+}
+
 describe("P5.3 F1 chapter references", () => {
   it("RED: question chapter ids reference the mapped chapter", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
     await F.mapStandardParents(api, ctx);
-    const chapter = await expectTable(api, "chapters").mapRow(
-      F.chapterRow(),
-      ctx,
-    );
+    const chapter = await mapped(api, "chapters", F.chapterRow(), ctx);
     for (const [legacy, row] of [
       ["MultipleChoiceQuestion", F.mcqRow({ chapter_id: F.IDS.chapter1 })],
       ["ShortAnswerQuestion", F.saqRow({ chapter_id: F.IDS.chapter1 })],
       ["LongAnswerQuestion", F.laqRow({ chapter_id: F.IDS.chapter1 })],
     ] as const) {
-      const out = (await expectTable(api, legacy).mapRow(row, ctx)) as Record<
-        string,
-        unknown
-      >;
+      const out = await mapped(api, legacy, row, ctx);
       expect(out["chapterId"]).toBe(chapter["id"]);
     }
   });
@@ -60,21 +66,22 @@ describe("P5.3 F1 activity and ledger references", () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
     await F.mapStandardParents(api, ctx);
-    const article = await expectTable(api, "article").mapRow(
-      F.articleRow(),
-      ctx,
-    );
-    const mcq = await expectTable(api, "MultipleChoiceQuestion").mapRow(
+    const article = await mapped(api, "article", F.articleRow(), ctx);
+    const mcq = await mapped(
+      api,
+      "MultipleChoiceQuestion",
       F.mcqRow(),
       ctx,
     );
-    const out = (await expectTable(api, "UserActivity").mapRow(
+    const out = await mapped(
+      api,
+      "UserActivity",
       F.userActivityRow({
         target_id: F.IDS.article1,
         details: { articleId: F.IDS.article1, questionId: F.IDS.mcq1, pages: 3, isCorrect: true },
       }),
       ctx,
-    )) as Record<string, unknown>;
+    );
     expect(out["targetId"]).toBe(article["id"]);
     const details = out["details"] as Record<string, unknown>;
     expect(details["articleId"]).toBe(article["id"]);
@@ -87,14 +94,8 @@ describe("P5.3 F1 activity and ledger references", () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
     await F.mapStandardParents(api, ctx);
-    const activity = (await expectTable(api, "UserActivity").mapRow(
-      F.userActivityRow(),
-      ctx,
-    )) as Record<string, unknown>;
-    const out = (await expectTable(api, "XPLogs").mapRow(
-      F.xpLogRow(),
-      ctx,
-    )) as Record<string, unknown>;
+    const activity = await mapped(api, "UserActivity", F.userActivityRow(), ctx);
+    const out = await mapped(api, "XPLogs", F.xpLogRow(), ctx);
     expect(out["activityId"]).toBe(activity["id"]);
   });
 });
@@ -104,22 +105,23 @@ describe("P5.3 F1 flashcard and insight references", () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
     await F.mapStandardParents(api, ctx);
-    const story = await expectTable(api, "stories").mapRow(
-      F.storyRow(),
-      ctx,
-    );
-    const word = (await expectTable(api, "user_word_records").mapRow(
+    const story = await mapped(api, "stories", F.storyRow(), ctx);
+    const word = await mapped(
+      api,
+      "user_word_records",
       F.wordRecordRow({ story_id: F.IDS.story1 }),
       ctx,
-    )) as Record<string, unknown>;
+    );
     expect(word["storyId"]).toBe(story["id"]);
     expect((word["word"] as Record<string, unknown>)["vocabulary"]).toBe(
       "classroom",
     );
-    const sentence = (await expectTable(api, "user_sentence_records").mapRow(
+    const sentence = await mapped(
+      api,
+      "user_sentence_records",
       F.sentenceRecordRow({ story_id: F.IDS.story1 }),
       ctx,
-    )) as Record<string, unknown>;
+    );
     expect(sentence["storyId"]).toBe(story["id"]);
     expect(sentence["sentence"]).toBe("Once upon a time.");
   });
@@ -128,20 +130,25 @@ describe("P5.3 F1 flashcard and insight references", () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
     await F.mapStandardParents(api, ctx);
-    const classroom = await expectTable(api, "classrooms").mapRow(
-      F.classroomRow(),
+    const classroom = await mapped(api, "classrooms", F.classroomRow(), ctx);
+    const license = await mapped(api, "licenses", F.licenseRow(), ctx);
+    const out = await mapped(
+      api,
+      "ai_insights",
+      F.aiInsightRow({ license_id: F.IDS.license1, user_id: F.IDS.user1 }),
       ctx,
     );
-    const license = await expectTable(api, "licenses").mapRow(
-      F.licenseRow(),
-      ctx,
-    );
-    const out = (await expectTable(api, "ai_insights").mapRow(
-      F.aiInsightRow(),
-      ctx,
-    )) as Record<string, unknown>;
     expect(out["classroomId"]).toBe(classroom["id"]);
     expect(out["licenseId"]).toBe(license["id"]);
     expect(out["userId"]).toBe(F.IDS.user1);
+  });
+
+  it("RED: a null insight license stays null", async () => {
+    const api = await setupApi();
+    const ctx = setupCtx(api);
+    await F.mapStandardParents(api, ctx);
+    const out = await mapped(api, "ai_insights", F.aiInsightRow(), ctx);
+    expect(out["licenseId"]).toBe(null);
+    expect(out["classroomId"]).toBeDefined();
   });
 });

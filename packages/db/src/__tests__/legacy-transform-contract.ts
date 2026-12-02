@@ -87,6 +87,7 @@ export interface RunnerApi {
     target: TableAdapter;
     hashPassword: (plain: string) => Promise<string>;
     reservedSchoolId?: string;
+    log?: (line: string) => void;
   }) => Promise<{ tablesWritten: string[] }>;
 }
 

@@ -80,11 +80,11 @@ describe("P5.2 username rule", () => {
       { id: F.IDS.user2, email: "p52t1@other.org" },
       ctx,
     );
-    expect(second.username).toBe("user-beta-user-0");
-    expect(second.displayUsername).toBe("user-beta-user-0");
+    expect(second.username).toBe("user-beta-user-02");
+    expect(second.displayUsername).toBe("user-beta-user-02");
     const third = api.deriveUsername({ id: F.IDS.user3, email: null }, ctx);
-    expect(third.username).toBe("user-gamma-user");
-    expect(third.displayUsername).toBe("user-gamma-user");
+    expect(third.username).toBe("user-gamma-user-0");
+    expect(third.displayUsername).toBe("user-gamma-user-0");
   });
 
   it("RED: shared id prefixes get distinct longer fallbacks with a numeric suffix", async () => {
@@ -102,6 +102,8 @@ describe("P5.2 username rule", () => {
     expect(clashB.username).toBe("user-collision-aa-2");
     const clashC = api.deriveUsername({ id: "collision-aaaa-3", email: null }, ctx);
     expect(clashC.username).toBe("user-collision-aa-3");
+    const short = api.deriveUsername({ id: "u7", email: null }, ctx);
+    expect(short.username).toBe("user-u7");
   });
 
   it("RED: a username collision fails closed", async () => {

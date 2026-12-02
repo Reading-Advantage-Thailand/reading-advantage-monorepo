@@ -9,6 +9,7 @@
  * id. The game_rankings row keeps the legacy uppercase label.
  */
 import { describe, expect, it } from "vitest";
+import { gameTypeEnum } from "../../../domain/dist/games/schema.js";
 import {
   expectTable,
   expectTransformLoaded,
@@ -27,21 +28,6 @@ async function setupApi(): Promise<TransformApi> {
 
 function setupCtx(api: TransformApi): TransformContext {
   return api.createTransformContext({ hashPassword: fakeHashPassword });
-}
-
-async function loadGameTypeEnum(): Promise<{
-  safeParse: (value: unknown) => { success: boolean };
-} | null> {
-  try {
-    const mod: unknown = await import("@reading-advantage/domain/games/schema");
-    if (mod === null || typeof mod !== "object") return null;
-    const candidate = (mod as Record<string, unknown>)["gameTypeEnum"] as
-      | { safeParse?: (value: unknown) => { success: boolean } }
-      | undefined;
-    return typeof candidate?.safeParse === "function" ? candidate : null;
-  } catch {
-    return null;
-  }
 }
 
 const LEGACY_TO_CURRENT: Array<[string, string]> = [
@@ -87,10 +73,6 @@ describe("P5.3 F4 game completion ids", () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
     await F.mapStandardParents(api, ctx);
-    const gameTypeEnum = await loadGameTypeEnum();
-    const domain_schema_loaded = gameTypeEnum === null ? 0 : 1;
-    expect(domain_schema_loaded).toBe(1);
-    if (gameTypeEnum === null) throw new Error("unreachable");
     const out = (await expectTable(api, "game_completions").mapRow(
       F.gameRankingRow(),
       ctx,
