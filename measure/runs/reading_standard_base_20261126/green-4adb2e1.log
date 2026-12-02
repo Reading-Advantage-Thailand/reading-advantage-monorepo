@@ -1,0 +1,62 @@
+Green role record for task P4.8a
+Track: reading_standard_base_20261126. Phase: P4. Task: P4.8a (plan.md line 512).
+Design: measure/tracks/reading_standard_base_20261126/review-db-owner-design.md (Option R).
+Red commits 6eb91df0b (tests) and 4adb2e137 (plan, log) sit inside phase_base_sha..HEAD.
+The Red tests were not changed.
+
+Orchestrator decisions applied: both production role names rewritten in a scratch copy only;
+targets review_audit_owner and review_queue_runtime; override by REVIEW_AUDIT_OWNER_ROLE and
+REVIEW_QUEUE_RUNTIME_ROLE; repo SQL byte-identical; no role created by the job; no grant of any
+production role. No hashing in production code.
+
+Implementation commit: 3e587db2c.
+New files: packages/db/src/review-role-rewrite.ts, packages/db/scripts/review-migrate.ts.
+Changed files: packages/db/package.json (script review-migrate), review-deploy.md.
+
+Partial state of the failed run reading-advantage-review-db-migrate-d6l8p: migrateProductDatabase
+applies the whole journal inside one transaction (client.begin, migration.ts lines 192-230). The
+0054 failure rolled back every earlier migration and the ledger rows. The job joins steps with &&,
+so the seeds never ran. The review DB must be empty. The runbook adds a read-only emptiness check
+(6.3.0). It adds no drop step: a drop is a deletion and needs owner approval.
+
+Runbook decisions to confirm:
+- APP_PROJECT is primary-advantage (PM names), PROD_PROJECT=reading-advantage is added for the
+  read-only production service checks, SQL_PROJECT stays reading-advantage.
+- The migrate image is built from MIGRATE_SHA = the commit that added review-migrate.ts
+  (git log -1 -- packages/db/scripts/review-migrate.ts). The app image stays on f687dc62.
+  The app-diff checks against f687dc62 exclude the three P4.8a files; 6.1 proves the diff is
+  exactly those three files and that nothing changed in apps/ or packages/ after the commit.
+- Section 6.1 builds a fresh migrate archive (section 3 archive lacks the new files).
+
+Gates:
+red_command exit 0: Test Files 2 passed (2), Tests 25 passed (25).
+packages/db full suite: 16 failed files, 40 failed tests, 1286 passed. 31 failures need
+COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL. 9 failures in 6 files are stale migration-count
+checks. The same 6 files give 9 failed and 84 passed with the P4.8a change removed (same count).
+tsc --noEmit -p packages/db/tsconfig.json: exit 0.
+eslint on the two new files: exit 0.
+bash -n on all 26 bash blocks of review-deploy.md: 0 errors.
+
+MEASURE_AGENT_RESULT
+role: green
+status: pass
+track: reading_standard_base_20261126
+phase: P4 (Proxy, final gates, and the final review deploy)
+task: P4.8a Review-DB migration without the production audit-owner role
+phase_base_sha: 8c87632de125057e93da7706eb0c8bd1b9809750
+role_base_sha: 4adb2e137
+implementation_commit: 3e587db2c88b2e8857736fa2a536f1d750cdd3dd
+red_command: pnpm --filter @reading-advantage/db exec vitest run src/__tests__/review-role-rewrite.test.ts src/__tests__/review-deploy-runbook.test.ts
+red_exit: 0
+tests_passed: 25
+tests_failed: 0
+check_types: exit 0
+lint: exit 0 on the two new files
+suite: 16 failed files and 40 failed tests in the full packages/db suite; the 9 non-env failures match the base (6 files, same 9)
+tasks_flipped_x: none (P4.8a stays [~] until the orchestrator accepts the live gate)
+tasks_flipped_b: none
+files_added: packages/db/src/review-role-rewrite.ts; packages/db/scripts/review-migrate.ts
+plan_updates: Green evidence line under P4.8a
+handoff: Review the rewrite module and the runbook sections 0, 6.0 to 6.3. Confirm the APP_PROJECT and MIGRATE_SHA decisions above.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
