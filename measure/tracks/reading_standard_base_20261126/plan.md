@@ -541,7 +541,8 @@ Red/Green grouping: Red writes the proxy behavior test through a stable entry po
   - Review: one pass after Green.
   - Evidence: PM live gate 2026-12-02 (`measure/tracks/reading_standard_base_20261126/phase-p4-review.md`, `p48-evidence/evidence-round2.md`): section 10 ran at `b70b8dbfd` with `APP_SHA` `c2330c2`, no migration change, Cloud Build `3da666c0` SUCCESS, review revision `reading-advantage-review-00003-425` at 100 %, private (invoker members `[]`). Round 2 browser check: the game completion passes (200, `xpEarned` 10 with `completionId`, no error text, header and `users.xp` +10 once, retry `duplicate:true` with no second rise); Start-then-answer on the Fiction article passes (Start 0, answer +3, retry `duplicate:true`); `xp-logs` returns 200 for `a2`, `b1`, and `c1`; sign-in and Fiction audio pass.
 
-- [ ] Task: P4.9 Measure - User Manual Verification 'Phase P4: Proxy, final gates, and the final review deploy' (Protocol in workflow.md)
+- [x] Task: P4.9 Measure - User Manual Verification 'Phase P4: Proxy, final gates, and the final review deploy' (Protocol in workflow.md) [commit: 2253fe248]
   - Test-first note: no Red phase. The owner checks the gates and the acceptance record.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/phase-p4-verification.md && grep -q 'Pass' measure/tracks/reading_standard_base_20261126/phase-p4-verification.md`
   - Record the owner answer. Closeout waits for P2.10, P4.8, and this answer.
+  - PM 2026-12-02 16:20 ICT: Pass. Evidence (`2253fe248`): `measure/tracks/reading_standard_base_20261126/phase-p4-verification.md` holds the record line and the exact PM quote, with links to `phase-p4-review.md` and `p48-evidence/`. The plan verification command exits 0. The two child registry rows in `measure/tracks.md` (Reading QA Lesson Page Code Defects, Lesson Seed Completeness) are `[x]` in the same commit.
