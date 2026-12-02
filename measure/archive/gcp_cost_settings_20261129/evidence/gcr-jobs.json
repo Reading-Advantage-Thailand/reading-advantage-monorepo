@@ -1,0 +1,37 @@
+[
+  {
+    "project": "reading-advantage",
+    "job": "tutor-advantage-db-inspect",
+    "images": [
+      "postgres:16-alpine"
+    ]
+  },
+  {
+    "project": "reading-advantage",
+    "job": "tutor-advantage-db-migrate",
+    "images": [
+      "asia-southeast1-docker.pkg.dev/reading-advantage/tutor-advantage/database-migrate:edc99439876bf7e9afdbbb82c22c33f45200ccfe"
+    ]
+  },
+  {
+    "project": "reading-advantage",
+    "job": "tutor-advantage-db-recover",
+    "images": [
+      "asia-southeast1-docker.pkg.dev/reading-advantage/tutor-advantage/database-migrate@sha256:0640272cca51533ba1df1083af35def21ad9c3de2ffd7397916dfbb0f882d36c"
+    ]
+  },
+  {
+    "project": "codecamp-advantage",
+    "job": "codecamp-bootstrap-admin",
+    "images": [
+      "asia-southeast1-docker.pkg.dev/codecamp-advantage/codecamp/codecamp-migrate:20260516172014"
+    ]
+  },
+  {
+    "project": "codecamp-advantage",
+    "job": "codecamp-db-migrate",
+    "images": [
+      "asia-southeast1-docker.pkg.dev/codecamp-advantage/codecamp/codecamp-migrate:20260518121743"
+    ]
+  }
+]

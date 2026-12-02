@@ -1,0 +1,28 @@
+WS=packages/advantage-play-kit-3d
+RUNNER=vitest
+TEST_FILES_GIT=17
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/advantage-play-kit-3d exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=4.00
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16539
+SWAPFREE_KIB_START=5116168
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/advantage-play-kit-3d
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+
+ Test Files  17 passed (17)
+      Tests  175 passed (175)
+   Start at  18:13:52
+   Duration  5.94s (transform 1.04s, setup 0ms, import 2.18s, tests 561ms, environment 1.56s)
+
+WS_EXIT=0
+PEAK_RSS_KIB=239296
+ELAPSED_MS=8650
+LOAD1_START=4.00
+LOAD1_END=3.85
+SWAPFREE_KIB_END=5116492

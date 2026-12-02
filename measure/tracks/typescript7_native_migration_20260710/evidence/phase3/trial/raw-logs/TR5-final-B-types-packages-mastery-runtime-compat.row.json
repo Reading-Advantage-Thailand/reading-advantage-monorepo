@@ -1,0 +1,26 @@
+{
+  "workspace": "packages/mastery-runtime-compat",
+  "package_name": "@reading-advantage/mastery-runtime-compat",
+  "script": "tsc --noEmit",
+  "command": "pnpm --filter @reading-advantage/mastery-runtime-compat run check-types",
+  "compiler": "7.0.2",
+  "exit_status": 0,
+  "timed_out": false,
+  "diagnostic_count": 0,
+  "diagnostics": [],
+  "peak_rss_kib": 181872,
+  "elapsed_ms": 3520,
+  "load1_start": 5.92,
+  "load_wait_s": 10,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "pnpm --filter @reading-advantage/mastery-runtime-compat exec tsc --noEmit",
+      "exit_status": 0,
+      "diagnostic_count": 0
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-packages-mastery-runtime-compat.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-packages-mastery-runtime-compat.time"
+}

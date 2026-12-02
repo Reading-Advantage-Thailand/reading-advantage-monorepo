@@ -1,0 +1,7 @@
+=== TR8 end isolation snapshot repeat (Jr Green, read-only) ===
+=== Snapshot = git -C <dir> diff -- pnpm-lock.yaml package.json pnpm-workspace.yaml ===
+=== Before logs are frozen from role_base 0fe5ab187; after logs captured live now ===
+before_main_bytes=0 after_main_bytes=0
+before_role_bytes=0 after_role_bytes=0
+MAIN_SNAPSHOT_EQUAL=1
+ROLE_SNAPSHOT_EQUAL=1

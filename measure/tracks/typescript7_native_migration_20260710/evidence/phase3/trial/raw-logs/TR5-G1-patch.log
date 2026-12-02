@@ -1,0 +1,2 @@
+PATCH_PATHS=apps/sales-advantage/tsconfig.json,apps/science-advantage/tsconfig.json,packages/advantage-play-kit-3d/tsconfig.json,packages/auth-client/tsconfig.json,packages/auth/tsconfig.json,packages/codecamp-knowledge/tsconfig.json,packages/db/tsconfig.json,packages/game-cartridges/tsconfig.json,packages/game-contracts/tsconfig.json,packages/integrations/github/tsconfig.json,packages/mastery-runtime-compat/tsconfig.json,packages/types/tsconfig.json,packages/webhooks/tsconfig.json
+PATCH_APPLIES=1

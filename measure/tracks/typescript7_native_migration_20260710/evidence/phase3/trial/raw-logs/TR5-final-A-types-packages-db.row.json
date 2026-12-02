@@ -1,0 +1,26 @@
+{
+  "workspace": "packages/db",
+  "package_name": "@reading-advantage/db",
+  "script": "tsc --noEmit",
+  "command": "/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit",
+  "compiler": "5.9.3",
+  "exit_status": 0,
+  "timed_out": false,
+  "diagnostic_count": 0,
+  "diagnostics": [],
+  "peak_rss_kib": 866840,
+  "elapsed_ms": 6360,
+  "load1_start": 4.99,
+  "load_wait_s": 0,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit",
+      "exit_status": 0,
+      "diagnostic_count": 0
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-types-packages-db.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-types-packages-db.time"
+}

@@ -1,0 +1,116 @@
+$ vitest run
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/apps/www-reading-advantage
+
+ ❯ src/lib/__tests__/primary-page-images.test.ts (9 tests | 1 failed) 324ms
+     × finds every fixture string in the brief and the image list 8ms
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/primary-page-images.test.ts > drift guard > finds every fixture string in the brief and the image list
+AssertionError: fixture strings that are not a cell of the brief: expected [ …(2) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "Three series lead students from Pre-A1 to A2: Origins, Quest, and Adventure. Primary Advantage is CEFR-aligned. Primary Advantage Origins 3.2 and Primary Advantage Quest 4 reach schools in May 2027.",[39m
+[31m+   "หนังสือสามชุด ได้แก่ Origins, Quest และ Adventure พานักเรียนจากระดับ Pre-A1 ถึง A2 Primary Advantage สอดคล้องกับ CEFR Primary Advantage Origins 3.2 และ Primary Advantage Quest 4 จะถึงโรงเรียนในเดือนพฤษภาคม 2027",[39m
+[31m+ ][39m
+
+ ❯ src/lib/__tests__/primary-page-images.test.ts:321:80
+    319|     expect(strings.length, "brief strings: more than 60").toBeGreaterT…
+    320|     const missingInBrief = strings.filter((text) => !briefCells.has(te…
+    321|     expect(missingInBrief, "fixture strings that are not a cell of the…
+       |                                                                                ^
+    322|     const alts = IMAGES.flatMap(({ altEn, altTh }) => [altEn, altTh]);
+    323|     expect(alts.length, "alt texts: 32").toBe(32);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 99 passed (100)
+      Tests  1 failed | 1516 passed (1517)
+   Start at  08:10:33
+   Duration  106.96s (transform 1.72s, setup 4.84s, import 18.24s, tests 29.40s, environment 44.75s)
+
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/apps/www-reading-advantage:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] www-reading-advantage@0.1.0 test: `vitest run`
+Exit status 1

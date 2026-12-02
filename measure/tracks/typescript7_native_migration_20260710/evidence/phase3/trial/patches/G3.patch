@@ -1,0 +1,46 @@
+From f08a0339ad25c80ceaf014afa93c82dfae9f1884 Mon Sep 17 00:00:00 2001
+From: Daniel Bo <bodangren@gmail.com>
+Date: Sun, 29 Nov 2026 09:17:59 +0700
+Subject: [PATCH] chore(trial): fix G3 diagnostic-change (track_id: typescript7_native_migration_20260710)
+
+---
+ apps/marketing/app/__tests__/phase-1-boot.test.ts            | 2 +-
+ .../__tests__/scaffold-runtime.integration.test.ts           | 5 ++---
+ 2 files changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/apps/marketing/app/__tests__/phase-1-boot.test.ts b/apps/marketing/app/__tests__/phase-1-boot.test.ts
+index 6d2d01d17..ea45adef7 100644
+--- a/apps/marketing/app/__tests__/phase-1-boot.test.ts
++++ b/apps/marketing/app/__tests__/phase-1-boot.test.ts
+@@ -64,7 +64,7 @@ describe("Phase 1: Vinext Scaffold + Monorepo Integration boot smoke", () => {
+       expect(plugins.some((p) => p.name === "vinext")).toBe(true);
+       const paths = (tsconfig.compilerOptions as Record<string, unknown>)
+         .paths as Record<string, string[]>;
+-      expect(paths["@/*"]).toEqual(["app/*"]);
++      expect(paths["@/*"]).toEqual(["./app/*"]);
+     });
+   });
+ 
+diff --git a/packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts b/packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts
+index ac3a5919c..e1ed57b2c 100644
+--- a/packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts
++++ b/packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts
+@@ -34,13 +34,12 @@ describe("generated cartridge runtime", () => {
+       }
+       writeFileSync(join(outputDirectory, "tsconfig.json"), JSON.stringify({
+         compilerOptions: {
+-          baseUrl: REPO_ROOT,
+           jsx: "react-jsx",
+           module: "ESNext",
+           moduleResolution: "Bundler",
+           paths: {
+-            "@reading-advantage/advantage-play-kit/*": ["packages/advantage-play-kit/src/*/index.ts"],
+-            "@reading-advantage/game-contracts": ["packages/game-contracts/src/index.ts"],
++            "@reading-advantage/advantage-play-kit/*": ["../packages/advantage-play-kit/src/*/index.ts"],
++            "@reading-advantage/game-contracts": ["../packages/game-contracts/src/index.ts"],
+           },
+           skipLibCheck: true,
+           strict: true,
+-- 
+2.53.0
+

@@ -1,0 +1,242 @@
+{
+  "workspace": "packages/activity-tutorial",
+  "package_name": "@reading-advantage/activity-tutorial",
+  "script": "tsc --noEmit -p tsconfig.test.json",
+  "command": "pnpm --filter @reading-advantage/activity-tutorial run check-types",
+  "compiler": "7.0.2",
+  "exit_status": 1,
+  "timed_out": false,
+  "diagnostic_count": 43,
+  "diagnostics": [
+    [
+      "src/checker.ts",
+      23,
+      "TS2694"
+    ],
+    [
+      "src/checker.ts",
+      24,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      28,
+      "TS2694"
+    ],
+    [
+      "src/checker.ts",
+      29,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      36,
+      "TS2694"
+    ],
+    [
+      "src/checker.ts",
+      38,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      41,
+      "TS2694"
+    ],
+    [
+      "src/checker.ts",
+      50,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      54,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      55,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      56,
+      "TS7006"
+    ],
+    [
+      "src/checker.ts",
+      57,
+      "TS2694"
+    ],
+    [
+      "src/checker.ts",
+      63,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      64,
+      "TS2694"
+    ],
+    [
+      "src/checker.ts",
+      67,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      67,
+      "TS7031"
+    ],
+    [
+      "src/checker.ts",
+      69,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      71,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      72,
+      "TS2694"
+    ],
+    [
+      "src/checker.ts",
+      74,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      87,
+      "TS2694"
+    ],
+    [
+      "src/checker.ts",
+      88,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      88,
+      "TS2694"
+    ],
+    [
+      "src/checker.ts",
+      89,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      90,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      93,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      97,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      98,
+      "TS2694"
+    ],
+    [
+      "src/checker.ts",
+      100,
+      "TS2694"
+    ],
+    [
+      "src/checker.ts",
+      101,
+      "TS2694"
+    ],
+    [
+      "src/checker.ts",
+      103,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      103,
+      "TS7031"
+    ],
+    [
+      "src/checker.ts",
+      107,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      107,
+      "TS7031"
+    ],
+    [
+      "src/checker.ts",
+      108,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      108,
+      "TS7006"
+    ],
+    [
+      "src/checker.ts",
+      110,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      117,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      121,
+      "TS2694"
+    ],
+    [
+      "src/checker.ts",
+      123,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      126,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      131,
+      "TS2339"
+    ],
+    [
+      "src/checker.ts",
+      132,
+      "TS2339"
+    ]
+  ],
+  "peak_rss_kib": 181512,
+  "elapsed_ms": 19110,
+  "load1_start": 17.16,
+  "load_wait_s": 60,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "pnpm --filter @reading-advantage/activity-tutorial exec tsc --noEmit -p tsconfig.test.json",
+      "exit_status": 1,
+      "diagnostic_count": 43
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-packages-activity-tutorial.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-packages-activity-tutorial.time"
+}

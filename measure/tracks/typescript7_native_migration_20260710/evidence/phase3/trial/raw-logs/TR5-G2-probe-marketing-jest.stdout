@@ -1,0 +1,8 @@
+WS=apps/marketing
+SIDE=B
+TRIAL_HEAD=dd3764fdcca4fa25464e51c49f9df3ad986a4f9e
+TSC_VERSION=Version 7.0.2
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-g2.py
+SCRIPT_EXIT=1
+DIAGNOSTICS=512
+ROW=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-probe-apps-marketing-probe1.row.json

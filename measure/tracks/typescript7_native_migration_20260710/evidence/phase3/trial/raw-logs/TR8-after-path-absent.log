@@ -1,0 +1,4 @@
+=== TR8 after state: trial path existence check (Jr Green, read-only) ===
+TRIAL_PATH_ABSENT
+=== git branch -a --list '*trial-p3*' ===
+(no branch listed above means the trial branch is gone)

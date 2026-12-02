@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "nextjs_security_upgrade_20261127",
+  "phase": "track setup",
+  "baseline_sha": "2e3df2ccfe125eb6ece68a73a3cde550fe7c7bcf",
+  "audited_head_sha": "2e3df2ccfe125eb6ece68a73a3cde550fe7c7bcf",
+  "status": "fail",
+  "summary": "The patch target and app order are clear. The workspace pin location is incorrect, and the plan omits existing guard changes and the locations of new guards.",
+  "paraphrase": {
+    "proposes": "The track proposes one Next.js patch from 16.4.1 to 16.4.6 without changes to other tool versions. One managed phase adds guards, changes the pins and lockfile, and verifies each app in sequence, with Primary last. The track leaves production rollout to a separate PM decision.",
+    "current_system": "The spec describes a shared Next.js catalog pin and matching hard pins in eleven apps and packages/api. It describes a broad Next.js peer range in packages/api and a shared lockfile. The two CD workflows use existing service traffic modes. The repository confirms the hard pins but places the workspace Next.js pin in overrides, not the catalog."
+  },
+  "blocking_findings": [
+    "F1 [Blocker] spec.md §3.1, FR-1, FR-3, FR-6 and plan.md P1.1–P1.3: Change the workspace pin location from catalog.next to overrides.next, including the rollback. Rationale: pnpm-workspace.yaml:118 and pnpm-lock.yaml:321 place the exact 16.4.1 pin in overrides. The catalog has no next entry. A catalog change alone does not change the existing resolution override.",
+    "F2 [Blocker] spec.md §3.1–3.2 and plan.md P1.1: Name the existing version guard files and permit the necessary updates to their live Next.js contract. Rationale: tests/security-upgrade-version-guard.test.ts defines REQUIRED_OVERRIDE_PINS.next as 16.4.1 and checks live overrides and manifests. A correct patch would fail that contract unless the guard changes. Related guard expectations also need review for compatibility with the patch.",
+    "F3 [Blocker] plan.md P1.1: Name the files for the pin guard and the app behavior guards, including the existing tests that Red will reuse. Rationale: The plan gives Red no guard file locations. The standard requires these locations before implementation."
+  ],
+  "nonblocking_findings": [
+    "F4 [Major] spec.md FR-2 and plan.md P1.1: Name the normal and edge test cases per app and identify the guard categories that do not apply. Rationale: apps/www-reading-advantage/docs/releases/v1.0.0-auth-removal.md records the removal of user authentication. A mandatory account-access guard has no defined expected result for that app.",
+    "F5 [Major] spec.md FR-3–FR-4 and plan.md P1.2–P1.4: Require evidence that the local app checks use the target Next.js version after lockfile regeneration. Rationale: pnpm-workspace.yaml sets verifyDepsBeforeRun to false. A lockfile-only regeneration can leave previously installed dependencies in use during the behavior checks."
+  ],
+  "evidence": [
+    "HEAD and the supplied baseline both equal 2e3df2ccfe125eb6ece68a73a3cde550fe7c7bcf.",
+    "The eleven listed app manifests contain exact Next.js 16.4.1 pins. packages/api/package.json:67 contains the exact pin, and line 73 contains the broad peer range.",
+    "pnpm-workspace.yaml:7 starts the catalog. Lines 116–118 show the overrides block and its Next.js pin. pnpm-lock.yaml:319–321 records the same override.",
+    "package.json:5 pins pnpm@11.8.0. All eleven app manifests have check-types, test, and build scripts. The app order and the heavy-run settings are explicit in P1.4.",
+    "tests/security-upgrade-version-guard.test.ts:161–163 defines the existing exact override contract. Its workspace contract checks live overrides and direct manifest entries. tests/security-upgrade-guard-list.ts:41–43 records a prior Next.js minimum version.",
+    "tests/security-upgrade-adversarial.test.ts:960 also checks the existing override expectations. This review examined version metadata references only.",
+    "apps/www-reading-advantage/docs/releases/v1.0.0-auth-removal.md documents the site's public-only user experience.",
+    "Both CD workflow files list pnpm-workspace.yaml and pnpm-lock.yaml as path filters on master pushes. The spec holds all production actions.",
+    "The plan has one managed implementation phase with Red, Green, review, and acceptance. No extra feature or optimization is proposed.",
+    "The PM supplied advisory and release metadata. No network check, exploit check, or runtime verification took place."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git branch --show-current",
+    "git status --short",
+    "Read the canonical spec review standard, audit contracts, spec.md, plan.md, metadata.json, and Measure product, stack, and workflow files.",
+    "git grep for Next.js pins and verification scripts in workspace manifests",
+    "sed and git grep for workspace override and lockfile metadata",
+    "Read existing version guard contract and public website authentication removal documentation.",
+    "git grep for existing guard version expectations and CD workflow path filters"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}

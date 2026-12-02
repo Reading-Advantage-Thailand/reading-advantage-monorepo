@@ -1,0 +1,32 @@
+{
+  "workspace": "packages/codecamp-knowledge",
+  "package_name": "@reading-advantage/codecamp-knowledge",
+  "script": "tsc --noEmit && tsc -p tsconfig.test.json",
+  "command": "pnpm --filter @reading-advantage/codecamp-knowledge run check-types",
+  "compiler": "7.0.2",
+  "exit_status": 0,
+  "timed_out": false,
+  "diagnostic_count": 0,
+  "diagnostics": [],
+  "peak_rss_kib": 195972,
+  "elapsed_ms": 8300,
+  "load1_start": 9.08,
+  "load_wait_s": 60,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "pnpm --filter @reading-advantage/codecamp-knowledge exec tsc --noEmit",
+      "exit_status": 0,
+      "diagnostic_count": 0
+    },
+    {
+      "index": 2,
+      "command": "pnpm --filter @reading-advantage/codecamp-knowledge exec tsc -p tsconfig.test.json",
+      "exit_status": 0,
+      "diagnostic_count": 0
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-packages-codecamp-knowledge.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-packages-codecamp-knowledge.time"
+}

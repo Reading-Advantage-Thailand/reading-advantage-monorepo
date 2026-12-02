@@ -1,0 +1,23 @@
+$ tsc --noEmit
+
+<--- Last few GCs --->
+
+[726687:0xc53c000]    13756 ms: Mark-Compact 2040.1 (2053.0) -> 2031.5 (2053.3) MB, pooled: 0 MB, 374.37 / 0.00 ms  (average mu = 0.218, current mu = 0.140) allocation failure; scavenge might not succeed
+[726687:0xc53c000]    14113 ms: Mark-Compact 2035.8 (2053.3) -> 2032.2 (2049.3) MB, pooled: 9 MB, 348.33 / 0.00 ms  (average mu = 0.129, current mu = 0.024) allocation failure; scavenge might not succeed
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x75356c node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]
+ 2: 0xc52cd0  [node]
+ 3: 0xc52dbf  [node]
+ 4: 0xef6695  [node]
+ 5: 0xef66c2  [node]
+ 6: 0xef69ba  [node]
+ 7: 0xf076ba  [node]
+ 8: 0xf0ba60  [node]
+ 9: 0x199e0d1  [node]
+Aborted (core dumped)
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/apps/reading-advantage:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] reading-advantage@0.1.0 check-types: `tsc --noEmit`
+Exit status 134

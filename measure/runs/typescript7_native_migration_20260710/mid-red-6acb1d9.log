@@ -1,0 +1,57 @@
+Mid Red retry-4 log: TR5 round R4 (group G2 baseurl-removed) routed G3 test pair.
+Role: Measure Mid Red. Model: muse-spark-1.3-contributor.
+Track: typescript7_native_migration_20260710. Phase: Phase 3: TypeScript 7 trial (PM step 1), task TR5.
+Date: 2026-11-29. Worktree branch: ts7/phase3. Repo root: /home/daniebo/Desktop/rama-worktrees/ts7-phase3.
+Session: same Red session (run_id 6229) retry 4 after the Green final retry.
+
+Bases (immutable, supplied by the orchestrator):
+- phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e (resolves; never recomputed).
+- role_base_sha: 6acb1d9d7bfd1e6a6f541c6b0bcda828105fc07f (pre-role HEAD on ts7/phase3).
+- P3_TR5_BASE: 28742976da03bd8c677087996fe7bab828b3f2b1 (resolves; passes the three checks of test-strategy.md 5c.3).
+- Records commits kept: tooling only, not records evidence. Trial commit 22f80cb65 (six G2 tsconfigs) stands in ts7-trial.
+- Current HEAD at this commit: see the commit SHA below. Green's commits are ancestors; none was changed.
+
+Green block (green-p3t-tr5-g2-5a2c791.log, final retry): G2 passes 21 of 22 tests. Only test_no_new_test_failures (line 7119) fails: the marketing rerun adds one deterministic pair, app/__tests__/phase-1-boot.test.ts asserting paths["@/*"] equals ["app/*"] (line 67). G2 must make paths relative (test_baseurl_gone_paths_relative), TS7 rejects app/* without baseUrl (TS5090), and G2 fix paths are the six tsconfigs only.
+
+Orchestrator decision (in force, recorded in plan.md): route that test-file assertion update to G3 (G3 already holds test-file literal edits). G3 Red must require that edit.
+
+Changed files (this role only):
+- measure/tests/test_typescript7_native_migration_phase3_trial.py (G2_ROUTED_G3_REASON and G2_ROUTED_G3_CHANGE constants; _g2_routed_pair_ok helper requiring workspace, group G2, file, test name, the relative-paths reason, and the G3 test-file assertion update; test_no_new_test_failures allows a new pair only when routed; synthetic guard test_g2_routed_pair_guard_cases: listed pair passes, unlisted fails; positive control extended with the boot pair routed entry).
+- measure/tracks/typescript7_native_migration_20260710/plan.md (one note line: G2 routes the marketing phase-1-boot paths assertion to G3, orchestrator 2026-11-29; G3 Red must require that edit).
+- this log file.
+
+Dirty-tree check: git status shows only the files above plus untracked Green work files (untouched). No tracked Green commit was changed. No production source, manifest, or lockfile changed. No install, build, type check, or heavy job ran.
+
+RED_TEST_COMMAND (expanded, as run):
+PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG2Tests
+
+Red result: exit non-zero. Ran 66 tests. FAILED (failures=15). The run has no errors part. All 15 failures cite missing committed G2 records evidence (patches/G2.patch, the G2 group, its entries, its gates). No failure cites the late gate, the proof rule, or the routed pair. No test fails on an import or syntax error.
+
+Failing test names (all in P3TrialFixG2Tests):
+test_entry_per_regression, test_patch_applies_to_base, test_fix_results_recomputed, test_rerun_logs_content_recomputed, test_dual_green_recorded, test_commit_hygiene, test_gate_entries_valid, test_no_deploy_or_push_in_logs, test_install_command_form, test_rerun_on_patched_tree, test_second_segment_ran, test_unmasked_rows_classified, test_no_new_test_failures, test_vinext_builds_before_and_after, test_gate_driver_scripts_committed, test_rerun_logs_name_committed_driver.
+
+Passing guards: all P3TrialHelperTests cases (with test_late_regressions_checker_cases, test_late_vitest_globals_needs_follow_up_reference, test_g2_routed_pair_guard_cases, test_g2_full_record_positive_control, test_g2_full_record_negative_variants), all P3TrialScopeTests cases, and the six G2 patch-shape guards.
+
+Earlier gates stay exit 0 with the full Green list:
+- TR1 to TR4 classes plus G1 (Helper, Scope, Worktree, Typecheck, TestRunParser, TestRun, Regression, FixG1): Ran 117 tests, OK.
+- Vinext module test_typescript7_native_migration_phase3_vinext: Ran 29 tests, OK (skipped=21).
+
+G1 side-A compiler proof: none of the committed TR5-G1 side-A logs carries a TS_MODULE= proof line (they hold TSC_VERSION=Version 5.9.3 only). The proof rule applies to G2 side-A logs from round R4 on. The G1 gap stays a finding for the orchestrator; no G1 test fails retroactively.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 Fix the regression list found by the trial
+round: R4 group G2 baseurl-removed retry 4 (routed G3 test pair)
+baseline_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: 6acb1d9d7bfd1e6a6f541c6b0bcda828105fc07f
+tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
+resulting_head: this retry-4 commit (first line of git log on ts7/phase3)
+new_tests: _g2_routed_pair_ok with reason and change checks; test_no_new_test_failures allows only listed routed pairs; guard test_g2_routed_pair_guard_cases (listed passes, unlisted fails); positive control extended with the boot pair routed entry
+red_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG2Tests
+red_result: exit non-zero, Ran 66 tests, FAILED (failures=15), no errors part; every failure cites missing committed G2 records evidence, none cites the late gate, the proof rule, or the routed pair
+earlier_classes: TR1-TR4 plus G1 exit 0 (117 tests); vinext exit 0 (29 tests, 21 skipped)
+remaining_failures: the 15 G2 test names above; patches/G2.patch, the G2 group and entries, the late_regressions rows, the routed_to_g3 entry for the boot pair, the TS_MODULE proof lines in the A logs, and all committed G2 rerun/build/probe/test gates unwritten
+handoff: Green R5 retry owns the routed_to_g3 entry for the marketing phase-1-boot pair, the late_regressions rows, the TS_MODULE proof lines, the fixes.json entries and gates, and review R6; G3 Red must require the boot assertion test-file edit
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,87 @@
+Mid Red G4 round-2 log: TR5 F1 member detector (Review A on cb5ce93bb).
+Role: Measure Mid Red. Model: muse-spark-1.3-contributor.
+Track: typescript7_native_migration_20260710. Phase: Phase 3: TypeScript 7 trial (PM step 1), task TR5.
+Date: 2026-11-29. Worktree branch: ts7/phase3. Repo root: /home/daniebo/Desktop/rama-worktrees/ts7-phase3.
+
+Bases (immutable, supplied by the orchestrator):
+- phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e (resolves; never recomputed).
+- role_base_sha: cb5ce93bb152067882d190f7ba19cd0296b53749 (resolves; the records HEAD under review).
+- P3_TR5_BASE: 28742976da03bd8c677087996fe7bab828b3f2b1 (resolves).
+
+Finished work (this role only):
+- Kept the prior uncommitted _g4_source_members rewrite. It was correct.
+  It counts a member only when TypeScript-API-derived: ts.<member> alias
+  accesses, named imports from typescript or typescript/*, and calls on
+  values that flow from a TypeScript API call in the same file. It never
+  counts built-in roots (console, Set, Map, and similar) or members of
+  values not derived from TypeScript. The rule now lives in the helper
+  docstring.
+- Fixed and extended the G4 controls in
+  measure/tests/test_typescript7_native_migration_phase3_trial.py.
+  The synthetic derived chain now builds program from ts.createProgram
+  before program.getTypeChecker. A mixed file with console.log,
+  new Set().has, and one ts.createSourceFile yields exactly
+  createSourceFile. The marketing i18n checker chain yields
+  getTypeChecker, getSymbolAtLocation, getResolvedSignature, and
+  getTypeAtLocation. The log/has negative variant fails the consumer
+  rule. No earlier assertion weakened.
+- No production source, manifest, lockfile, trial file, or patch changed.
+  No install, build, type check, or heavy job ran. No push ran.
+
+Dirty-tree check: `git status --short` shows only the test module and
+this log before the commit. Both paths belong to this role.
+
+RED_TEST_COMMAND (expanded, as run):
+PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="8dd980472 724e2881e 97a0452b9 dd1671fd2 560421297 437840cce 9273170df b8e7af09e 1f4434dac 481d9050 38ac8110b aed8f7d29 53fd35dbc 3018355fb 2cee602d1 1e27e6b0b e553b475e 1e37a1765 6a8a3f1dd 16838e98f cb5ce93bb" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG4Tests
+
+Red result: exit non-zero. Ran 60 tests. FAILED (failures=1). No errors part.
+The only failure is test_consumer_members_recomputed. It proves the
+records still hold built-in members. First failure:
+G4 consumer apps/accounts/lib/server/company-identity-route-bindings.test.ts
+api_members differ: missing=[] extra=['get', 'has'].
+
+Passing guards: test_positive_control_exact_consumers,
+test_negative_variants_exact_consumers, all P3TrialHelperTests and
+P3TrialScopeTests cases.
+
+Full mismatch list (recomputed, 29 consumers, extras only):
+- apps/accounts tests :: company-identity-route-bindings.test.ts extra=[get, has]
+- apps/marketing tests :: phase-7-i18n-contract.ts extra=[delete, get, has, set]
+- apps/marketing tests :: route-handler-inventory.ts extra=[has]
+- apps/storytime tests :: look-2d-sound.test.ts extra=[has]
+- apps/storytime tests :: look-brand-chrome.test.ts extra=[forEach, get, has, set]
+- apps/storytime tests :: look-frame.test.tsx extra=[has]
+- apps/storytime types :: same three files, same extras
+- apps/www-reading-advantage tests+types :: phase-3-group-b-types.test.ts extra=[has]
+- packages/activity-react tests+types :: package-boundaries.test.ts extra=[getLineAndCharacterOfPosition, getStart]
+- packages/activity-tutorial tests+types :: checker.ts extra=[get, has, set, update]
+- packages/architecture-enforcement tests+types :: cost test extra=[clear, get, has, set, update]; analyzer.ts extra=[delete, get, has, set]; counterexample-fixtures.ts extra=[strict]; inventory.ts extra=[has, strict]
+- packages/config tests :: wave2 guard extra=[error, has]
+- packages/domain tests+types :: sync.ts extra=[error, log]
+- apps/accounts types :: same as tests; apps/marketing types :: same as tests.
+
+Earlier classes stay exit 0 with the same env: P3TrialHelperTests plus
+P3TrialScopeTests (Ran 45 tests, OK). The vinext module stays exit 0
+(Ran 29 tests, OK, skipped=21).
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 Fix the regression list found by the trial (G4 F1 member detector, Red round 2)
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: cb5ce93bb152067882d190f7ba19cd0296b53749
+baseline_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+result_head: pending-this-commit
+commits: pending-this-commit (test module plus this log only)
+tests: P3TrialFixG4Tests in measure/tests/test_typescript7_native_migration_phase3_trial.py (16 G4 tests: 1 red, 15 guards green; full Red command Ran 60 tests, FAILED failures=1)
+files: measure/tests/test_typescript7_native_migration_phase3_trial.py, measure/runs/typescript7_native_migration_20260710/mid-red-cb5ce93.log
+red_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="8dd980472 724e2881e 97a0452b9 dd1671fd2 560421297 437840cce 9273170df b8e7af09e 1f4434dac 481d9050 38ac8110b aed8f7d29 53fd35dbc 3018355fb 2cee602d1 1e27e6b0b e553b475e 1e37a1765 6a8a3f1dd 16838e98f cb5ce93bb" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG4Tests
+red_result: exit non-zero, Ran 60 tests, FAILED (failures=1), no errors part
+failing: test_consumer_members_recomputed (records still hold built-in members; first: apps/accounts tests extra get, has; full list of 29 consumers above)
+guards_passing: test_positive_control_exact_consumers, test_negative_variants_exact_consumers, all P3TrialHelperTests and P3TrialScopeTests cases
+earlier_classes: P3TrialHelperTests plus P3TrialScopeTests exit 0 (Ran 45 tests, OK); vinext exit 0 (Ran 29 tests, OK, skipped=21)
+remaining_failures: test_consumer_members_recomputed only — expected Red state; Green removes the built-in extras from the 20 G4 entries
+handoff: defaults taken, orchestrator can reverse — (1) member counts only TypeScript-API-derived calls per the helper docstring; (2) built-in roots never count even when the name exists in the declarations; (3) Green reshapes fixes.json api_members to the recomputed sets. No user question needed.
+status: complete
+END_MEASURE_AGENT_RESULT

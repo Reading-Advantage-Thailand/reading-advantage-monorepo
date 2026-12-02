@@ -1,0 +1,80 @@
+Mid Red G4 remediation-1 follow-up log: TR5 round R10 (group G4 js-api-consumer, Review A F1-F3 on 6a8a3f1dd; records HEAD d2261b3ec).
+Role: Measure Mid Red. Model: muse-spark-1.3-contributor.
+Track: typescript7_native_migration_20260710. Phase: Phase 3: TypeScript 7 trial (PM step 1), task TR5.
+Date: 2026-11-29. Worktree branch: ts7/phase3. Repo root: /home/daniebo/Desktop/rama-worktrees/ts7-phase3.
+
+Bases (immutable, supplied by the orchestrator):
+- phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e (resolves; never recomputed).
+- role_base_sha: d2261b3ecfc21a50670b37e45b19b4c3fdb25b68 (resolves; the pre-role HEAD).
+- P3_TR5_BASE: 28742976da03bd8c677087996fe7bab828b3f2b1 (resolves).
+
+Finished work (this role only):
+- Fixed the contradiction Review A F3 implies and the follow-up prompt orders: an
+  empty-consumer row is now legal in the decision file when its recomputed
+  consumer set is empty and the row carries a non-empty indirect_via.
+- Unified the indirect rule in _g4_indirect_problems: the value must appear in a
+  raw log or be a declared dependency AND name an importing package or file
+  (a base file importing TypeScript, a declared workspace whose tree imports it,
+  or an installed package whose files import it).
+- New helpers _g4_workspace_imports_ts and _g4_names_importer. The installed-package
+  detector runs rg with --no-ignore (plain rg skips node_modules descent) and -e
+  fixed-string patterns (multiple positional patterns make rg treat extras as paths).
+- Extended the positive control with a two-row decision fence (direct plus indirect
+  rows) and mirror checks. Added negative variants: empty consumers without
+  indirect_via, empty consumers on a direct row, and an indirect value naming no
+  importing package. Also unified the other helpers that assumed a non-empty
+  consumer list (entry shape, decision rows, row-vs-entry mirror).
+- No earlier class changed; G4 helpers and G4 tests only.
+
+Dirty-tree check: `git status --short` shows only the test module and this log.
+No tracked Green commit was changed. No production source, manifest, or lockfile
+changed. No install, build, type check, or heavy job ran. No push and no deploy ran.
+
+RED_TEST_COMMAND (expanded, as run):
+PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 56042129748565599c98459bf579b2e432d8a3a4 437840ccef267bae442fcdf2b47c0d92382db939 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 b8e7af09e9fa69702a4da92f49abc4bfa20cfc2e 1f4434dacf7b9f6f82cb53414fe3f4b78eef4268 481d9050e3d2d7bfd1fbc83bbcf975e076d82a2f 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 2cee602d16dab7db99b0da452fadc8848eb0023a 1e27e6b0b1589f4abe30b343b9b79bbd4e089694 e553b475eaf6ec893a0f7a5b36ff0177d2a9797b 1e37a176580da15c2722460eeb70c15c94b54a0e be578b6d0b9c18307da789c780373c20345b84e5 6a8a3f1dd921f51103e6157e8ec064acba3c620a" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG4Tests
+
+Red result: exit non-zero. Ran 60 tests. FAILED (failures=7). The run has no errors part.
+Every failure cites a current-record defect under the strengthened rules, never an
+import or syntax error. The indirect rows themselves pass the new shape: the three
+empty-set rows accept consumers [] with a valid indirect_via, and the failure is
+only that the current records name unrelated consumers and no consumers list.
+
+Failing tests (all in P3TrialFixG4Tests):
+- test_rows_equal_class: all 20 entries name no consumers list.
+- test_consumers_recomputed: omissions of recomputed consumers (storytime 6 files each row, arch 3-4 files, marketing route-inventory, www group-b) and unrelated consumers (www i18n-update, backend/codecamp/science test files with no TypeScript import).
+- test_decision_file_complete: decision rows name no consumers list.
+- test_consumer_members_recomputed: recorded member lists differ from the recomputed sets (checker-method calls included).
+- test_consumer_candidates_plausible: oxc-parser on phase1-boundary (resolveModuleName family) and arch analyzer (parseConfigFileTextToJson); domain sync needs transpileModule.
+- test_unstable_members_exported: marketing members (createProgram, TypeChecker, Node, SourceFile, forEachChild and the rest) are not exported under 7.0.2 unstable/*.
+- test_none_yet_has_reason: science, backend, codecamp, and both domain rows name none-yet with no reason.
+
+Passing guards: test_positive_control_exact_consumers, test_negative_variants_exact_consumers,
+test_green_commits_after_tr5_base, test_late_sets_covered, test_cover_codes_valid,
+test_candidates_in_closed_set, test_default_is_not_second_compiler, test_no_code_change,
+all P3TrialHelperTests and P3TrialScopeTests cases.
+
+Earlier classes stay exit 0 with the same env: Worktree, Typecheck, TestRunParser,
+TestRun, Regression, FixG1, FixG2, FixG3 (Ran 125 tests, OK). The vinext module stays
+exit 0 (OK, skipped=21). The Phase 2 module shows only the known stale 5b.10 set,
+unchanged by this round.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 Fix the regression list found by the trial (G4 remediation round 1 follow-up, indirect-row contradiction)
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: d2261b3ecfc21a50670b37e45b19b4c3fdb25b68
+result_head: d2261b3ecfc21a50670b37e45b19b4c3fdb25b68
+commits: pending-this-log-commit (test module plus this log only)
+tests: P3TrialFixG4Tests in measure/tests/test_typescript7_native_migration_phase3_trial.py (17 tests: 7 red, 10 guards green)
+files: measure/tests/test_typescript7_native_migration_phase3_trial.py, measure/runs/typescript7_native_migration_20260710/mid-red-d2261b3.log
+red_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 56042129748565599c98459bf579b2e432d8a3a4 437840ccef267bae442fcdf2b47c0d92382db939 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 b8e7af09e9fa69702a4da92f49abc4bfa20cfc2e 1f4434dacf7b9f6f82cb53414fe3f4b78eef4268 481d9050e3d2d7bfd1fbc83bbcf975e076d82a2f 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 2cee602d16dab7db99b0da452fadc8848eb0023a 1e27e6b0b1589f4abe30b343b9b79bbd4e089694 e553b475eaf6ec893a0f7a5b36ff0177d2a9797b 1e37a176580da15c2722460eeb70c15c94b54a0e be578b6d0b9c18307da789c780373c20345b84e5 6a8a3f1dd921f51103e6157e8ec064acba3c620a" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG4Tests
+red_result: exit non-zero, Ran 60 tests, FAILED (failures=7), no errors part
+failing: test_rows_equal_class, test_consumers_recomputed, test_decision_file_complete, test_consumer_members_recomputed, test_consumer_candidates_plausible, test_unstable_members_exported, test_none_yet_has_reason
+guards_passing: test_positive_control_exact_consumers, test_negative_variants_exact_consumers, test_green_commits_after_tr5_base, test_late_sets_covered, test_cover_codes_valid, test_candidates_in_closed_set, test_default_is_not_second_compiler, test_no_code_change, all P3TrialHelperTests and P3TrialScopeTests cases
+earlier_classes: Worktree, Typecheck, TestRunParser, TestRun, Regression, FixG1, FixG2, FixG3 exit 0 (Ran 125 tests, OK); vinext exit 0 (OK, skipped=21); Phase 2 shows only the known stale 5b.10 set
+remaining_failures: the 7 G4 tests above — expected Red state; Green remediation reshapes entries and decision rows to the consumers-list contract with reasons
+handoff: defaults taken, orchestrator can reverse — (1) empty consumers allowed only with a non-empty indirect_via naming an importing package or file, verified against base and installed packages; (2) backend and codecamp indirect values must resolve to an importing file or declared importing package (current dist path and bare test files fail); (3) the three empty-set rows are science (typescript-estree), backend, codecamp. No user question needed.
+status: complete
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,263 @@
+Mid Red TR6 run log — typescript7_native_migration_20260710
+role: measure-mid-red (muse-spark-1.3-contributor); session: Red · P3 TR6 · typescript7_native_migration
+phase: Phase 3: TypeScript 7 trial (PM step 1); task TR6 (marked [~])
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e -> 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: b2526500e -> b2526500eddbf49e1a7489c0c03fd3737732c908
+dirty before edits:
+ M measure/tests/test_typescript7_native_migration_phase3_trial.py
+ M measure/tracks/typescript7_native_migration_20260710/plan.md
+--- RED_TEST_COMMAND (expanded) ---
+PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 437840ccef267bae442fcdf2b47c0d92382db939 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 be578b6d0b9c18307da789c780373c20345b84e5 727cacca44f62eaf714f8f0469feaed97930a059 b2526500eddbf49e1a7489c0c03fd3737732c908" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests
+--- output ---
+test_apply_patch_to_base_applies_in_temp (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_apply_patch_to_base_applies_in_temp)
+A patch built from base content applies without touching the tree. ... ok
+test_check_segments_splits_accounts_script (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_check_segments_splits_accounts_script)
+The accounts check script splits into two `tsc` segments. ... ok
+test_check_segments_splits_tsc_calls (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_check_segments_splits_tsc_calls)
+Each `&&` part that starts with tsc gives one argument list. ... ok
+test_classify_invalid_control_stays_invalid (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_classify_invalid_control_stays_invalid)
+An out-of-memory control row never becomes a regression. ... ok
+test_classify_regression_on_new_triple (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_classify_regression_on_new_triple)
+A trial triple outside the control set is a regression. ... ok
+test_classify_subset_needs_parity (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_classify_subset_needs_parity)
+A smaller trial set is improved only with equal file lists. ... ok
+test_classify_swapped_code_is_regression (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_classify_swapped_code_is_regression)
+The same count with another code is a regression, not equal. ... ok
+test_classify_test_flake_rule (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_classify_test_flake_rule)
+A rerun pass makes a new test failure flaky, not a regression. ... ok
+test_command_builds_vitest_jest_and_node (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_command_builds_vitest_jest_and_node)
+The builder maps each known script form to a pinned command. ... ok
+test_config_scope_g1_allows_only_narrow_types (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_config_scope_g1_allows_only_narrow_types)
+G1 allows a closed-set types list and forbids every other change. ... ok
+test_config_scope_g1_rejects_empty_and_narrowed_types (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_config_scope_g1_rejects_empty_and_narrowed_types)
+An empty list, a removed list, and a narrowed list all violate. ... ok
+test_config_scope_g2_allows_baseurl_removal (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_config_scope_g2_allows_baseurl_removal)
+A G2 edit removes `baseUrl` and relativizes `paths` only. ... ok
+test_diag_bucket_maps_baseurl_lines (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_diag_bucket_maps_baseurl_lines)
+Real `baseUrl` removal lines map to the baseurl bucket. ... ok
+test_diag_bucket_maps_importmeta_dirname_to_node (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_diag_bucket_maps_importmeta_dirname_to_node)
+Real `ImportMeta` node-prop lines map to the node bucket. ... ok
+test_diag_bucket_maps_node_lines (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_diag_bucket_maps_node_lines)
+Node globals and the NodeJS namespace map to the node bucket. ... ok
+test_diag_bucket_maps_test_and_api_lines (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_diag_bucket_maps_test_and_api_lines)
+Test globals, the JS API, option, asset, and follow-on lines map. ... ok
+test_driver_head_rule_rejects_constant_head (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_driver_head_rule_rejects_constant_head)
+A driver with a hard-coded head fails; a git reader passes. ... ok
+test_escape_added_finds_anchored_escapes (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_escape_added_finds_anchored_escapes)
+Added escape lines match; plain words and context do not. ... ok
+test_g1_expected_paths_exclude_mixed_tsconfig (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_g1_expected_paths_exclude_mixed_tsconfig)
+The G1 path set holds no mixed file; the whole row stays G4. ... ok
+test_g2_consumer_files_import_typescript (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_g2_consumer_files_import_typescript)
+Each known consumer file exists and imports typescript. ... ok
+test_g2_full_record_negative_variants (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_g2_full_record_negative_variants)
+One broken rule per variant fails the G2 late gate. ... ok
+test_g2_full_record_positive_control (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_g2_full_record_positive_control)
+A contract-exact record passes every G2 check function. ... ok
+test_g2_routed_pair_guard_cases (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_g2_routed_pair_guard_cases)
+A listed pair passes; an unlisted pair fails. ... ok
+test_js_api_members_lists_used_members (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_js_api_members_lists_used_members)
+Default, namespace, and named typescript imports give members. ... ok
+test_late_regressions_checker_cases (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_late_regressions_checker_cases)
+A listed late triple passes; an unlisted or node triple fails. ... ok
+test_late_vitest_globals_needs_follow_up_reference (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_late_vitest_globals_needs_follow_up_reference)
+A listed vitest-globals triple passes only with the reference. ... ok
+test_latest_stable_picks_numeric_max (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_latest_stable_picks_numeric_max)
+The helper picks 7.0.10 over 7.0.2 by numeric order. ... ok
+test_latest_stable_rejects_empty (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_latest_stable_rejects_empty)
+An empty stable list raises instead of passing by default. ... ok
+test_latest_stable_rejects_prerelease_pick (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_latest_stable_rejects_prerelease_pick)
+A pre-release never wins over a stable patch. ... ok
+test_lock_peer_consumers_lists_typescript_peers (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_lock_peer_consumers_lists_typescript_peers)
+The scanner names each package block with a typescript peer. ... ok
+test_parse_diagnostics_reads_both_forms (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_parse_diagnostics_reads_both_forms)
+The helper reads tsc and tsgo diagnostic line forms. ... ok
+test_parse_diagnostics_skips_banner (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_parse_diagnostics_skips_banner)
+Lines without a diagnostic code give no triple. ... ok
+test_parse_time_v_reads_labels (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_parse_time_v_reads_labels)
+The helper reads RSS, wall time, and exit status by label. ... ok
+test_parse_time_v_rejects_unlabeled (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_parse_time_v_rejects_unlabeled)
+Output without the labels raises instead of guessing. ... ok
+test_patch_paths_lists_diff_paths (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_patch_paths_lists_diff_paths)
+Each `diff --git` line gives its `b/` side path in order. ... ok
+test_rerun_log_content_checker_rejects_mutated_a_log (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_rerun_log_content_checker_rejects_mutated_a_log)
+A failing A log from the wrong commit fails the content check. ... ok
+test_rerun_log_content_checker_rejects_mutated_b_log (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_rerun_log_content_checker_rejects_mutated_b_log)
+A B log from the wrong commit or with a dropped segment fails. ... ok
+test_verdict_counts_classes (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_verdict_counts_classes)
+The verdict follows the classified rows. ... ok
+test_verdict_rejects_beta_compiler (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests.test_verdict_rejects_beta_compiler)
+A beta compiler row raises instead of deciding the verdict. ... ok
+test_denied_paths_untouched (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests.test_denied_paths_untouched)
+No Green commit touches an explicitly denied path. ... ok
+test_green_commits_in_scope (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests.test_green_commits_in_scope)
+Every Green commit touches only the allowed trial paths. ... ok
+test_scope_helper_accepts_allowed_paths (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests.test_scope_helper_accepts_allowed_paths)
+Evidence, plan, the flat Green log, and tech debt pass. ... ok
+test_scope_helper_rejects_product_paths (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests.test_scope_helper_rejects_product_paths)
+Manifests, configs, code folders, and baselines fail. ... ok
+test_summary_invalid_key_counts_invalid_measurement_rows (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests.test_summary_invalid_key_counts_invalid_measurement_rows)
+The invalid summary key counts invalid-measurement rows. ... ok
+test_tech_debt_diff_rule (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests.test_tech_debt_diff_rule)
+An append-only row with the track id passes; edits fail. ... ok
+test_beta_log_version (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_beta_log_version)
+Each beta log shows the registry beta compiler version. ... FAIL
+test_beta_rows_exact_set (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_beta_rows_exact_set)
+Beta rows cover exactly the three workspaces as extra data. ... FAIL
+test_gate_entries_valid (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_gate_entries_valid)
+TR6 gates are labeled, timed without clipping, and use drivers. ... FAIL
+test_negative_variants (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_negative_variants)
+Each broken variant fails exactly one TR6 rule. ... ok
+test_no_deploy_or_push_in_logs (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_no_deploy_or_push_in_logs)
+No TR6 gate log holds a deploy or push command. ... FAIL
+test_paired_stable_rerun (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_paired_stable_rerun)
+Each beta row has a stable row from the same job and tree. ... FAIL
+test_positive_control (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_positive_control)
+An exact-contract record passes every TR6 rule. ... ok
+test_side_install_isolated (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_side_install_isolated)
+The beta comes from a side directory; the lockfiles do not move. ... FAIL
+test_state_restored (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_state_restored)
+The trial returns to 7.0.2 with a single TypeScript after the beta. ... FAIL
+test_verdict_ignores_beta (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_verdict_ignores_beta)
+The stable verdict equals the regressions verdict; beta raises. ... FAIL
+
+======================================================================
+FAIL: test_beta_log_version (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_beta_log_version)
+Each beta log shows the registry beta compiler version.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 14473, in test_beta_log_version
+    context = self._beta_context()
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 14238, in _beta_context
+    record = _beta_record(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 13966, in _beta_record
+    test.fail(f"TR6 beta record is missing: {BETA_EXTRA_REL}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: TR6 beta record is missing: evidence/phase3/trial/beta-extra.json
+
+======================================================================
+FAIL: test_beta_rows_exact_set (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_beta_rows_exact_set)
+Beta rows cover exactly the three workspaces as extra data.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 14446, in test_beta_rows_exact_set
+    context = self._beta_context()
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 14238, in _beta_context
+    record = _beta_record(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 13966, in _beta_record
+    test.fail(f"TR6 beta record is missing: {BETA_EXTRA_REL}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: TR6 beta record is missing: evidence/phase3/trial/beta-extra.json
+
+======================================================================
+FAIL: test_gate_entries_valid (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_gate_entries_valid)
+TR6 gates are labeled, timed without clipping, and use drivers.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 14620, in test_gate_entries_valid
+    context = self._beta_context()
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 14238, in _beta_context
+    record = _beta_record(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 13966, in _beta_record
+    test.fail(f"TR6 beta record is missing: {BETA_EXTRA_REL}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: TR6 beta record is missing: evidence/phase3/trial/beta-extra.json
+
+======================================================================
+FAIL: test_no_deploy_or_push_in_logs (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_no_deploy_or_push_in_logs)
+No TR6 gate log holds a deploy or push command.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 14675, in test_no_deploy_or_push_in_logs
+    context = self._beta_context()
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 14238, in _beta_context
+    record = _beta_record(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 13966, in _beta_record
+    test.fail(f"TR6 beta record is missing: {BETA_EXTRA_REL}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: TR6 beta record is missing: evidence/phase3/trial/beta-extra.json
+
+======================================================================
+FAIL: test_paired_stable_rerun (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_paired_stable_rerun)
+Each beta row has a stable row from the same job and tree.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 14491, in test_paired_stable_rerun
+    context = self._beta_context()
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 14238, in _beta_context
+    record = _beta_record(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 13966, in _beta_record
+    test.fail(f"TR6 beta record is missing: {BETA_EXTRA_REL}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: TR6 beta record is missing: evidence/phase3/trial/beta-extra.json
+
+======================================================================
+FAIL: test_side_install_isolated (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_side_install_isolated)
+The beta comes from a side directory; the lockfiles do not move.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 14572, in test_side_install_isolated
+    context = self._beta_context()
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 14238, in _beta_context
+    record = _beta_record(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 13966, in _beta_record
+    test.fail(f"TR6 beta record is missing: {BETA_EXTRA_REL}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: TR6 beta record is missing: evidence/phase3/trial/beta-extra.json
+
+======================================================================
+FAIL: test_state_restored (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_state_restored)
+The trial returns to 7.0.2 with a single TypeScript after the beta.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 14596, in test_state_restored
+    context = self._beta_context()
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 14238, in _beta_context
+    record = _beta_record(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 13966, in _beta_record
+    test.fail(f"TR6 beta record is missing: {BETA_EXTRA_REL}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: TR6 beta record is missing: evidence/phase3/trial/beta-extra.json
+
+======================================================================
+FAIL: test_verdict_ignores_beta (measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests.test_verdict_ignores_beta)
+The stable verdict equals the regressions verdict; beta raises.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 14518, in test_verdict_ignores_beta
+    context = self._beta_context()
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 14238, in _beta_context
+    record = _beta_record(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tests/test_typescript7_native_migration_phase3_trial.py", line 13966, in _beta_record
+    test.fail(f"TR6 beta record is missing: {BETA_EXTRA_REL}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: TR6 beta record is missing: evidence/phase3/trial/beta-extra.json
+
+----------------------------------------------------------------------
+Ran 55 tests in 0.133s
+
+FAILED (failures=8)
+--- earlier classes and vinext (same env plus P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1) ---
+earlier TR1-TR4 plus FixG1-FixG4: Ran 185 tests, OK
+vinext module: Ran 29 tests, OK (skipped=21)
+P3TrialFixFinalTests (TR5 GF, not edited by this round): 10 failures, all through _gf_context() on the closeout evidence; identical 10 fail on the pristine HEAD file (git stash proof); documented late findings TR5-GF-1..5, closed per the PM cap of 2026-11-29 17:35; not counted as new
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR6 Run the 7.1 beta as one extra data point
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: b2526500eddbf49e1a7489c0c03fd3737732c908
+baseline_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+result_head: pending-this-commit
+commits: pending-this-commit (test module, plan.md, and this log only)
+tests: P3TrialBetaTests in measure/tests/test_typescript7_native_migration_phase3_trial.py (10 TR6 tests: 8 red, 2 guards; full Red command Ran 55 tests, FAILED failures=8, no errors part)
+files: measure/tests/test_typescript7_native_migration_phase3_trial.py, measure/tracks/typescript7_native_migration_20260710/plan.md, measure/runs/typescript7_native_migration_20260710/mid-red-b252650.log
+red_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 437840ccef267bae442fcdf2b47c0d92382db939 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 be578b6d0b9c18307da789c780373c20345b84e5 727cacca44f62eaf714f8f0469feaed97930a059 b2526500eddbf49e1a7489c0c03fd3737732c908" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests
+red_result: exit 1, Ran 55 tests, FAILED (failures=8), no errors part
+failing: test_beta_rows_exact_set, test_beta_log_version, test_paired_stable_rerun, test_verdict_ignores_beta, test_side_install_isolated, test_state_restored, test_gate_entries_valid, test_no_deploy_or_push_in_logs; each cites the missing TR6 record evidence/phase3/trial/beta-extra.json
+guards_passing: test_positive_control, test_negative_variants, all P3TrialHelperTests and P3TrialScopeTests cases
+earlier_classes: Helper, Scope, Worktree, Typecheck, TestRunParser, TestRun, Regression, FixG1, FixG2, FixG3, FixG4 exit 0 (Ran 185 tests, OK); vinext exit 0 (Ran 29 tests, OK, skipped=21); FixFinal shows the 10 documented pre-existing GF failures, proven identical on pristine HEAD, not counted as new
+remaining_failures: the 8 Red tests above; Green writes beta-extra.json, the TR6 side-install/pair/restore gate logs, and the committed gate drivers
+handoff: defaults taken, orchestrator can reverse — Green implements exactly the P3TrialBetaTests contract in the test module and plan; no user question needed
+status: complete
+END_MEASURE_AGENT_RESULT

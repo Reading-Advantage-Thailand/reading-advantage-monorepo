@@ -1,0 +1,16 @@
+TR7 review A, picker run 6534. Independent audit at immutable HEAD.
+Targeted gate: 60 tests OK. Whole trial: 229 tests, 10 known GF failures. Phase 2: 36 tests, 5 known stale failures. No heavy run.
+Independent table and summary recomputation matches. All recorded probe counts match. The peer inventory and JA-1 migration plan do not match their source contracts.
+Late-finding handling: F1 and F2 concern the report that the PM receives, and meet the wrong-result exception. Request one bounded TR7 record correction, subject to the orchestrator round limit. Do not reopen capped TR5. F3 and F4 are late nonblocking matters for tech debt.
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+commits: none
+tests_run: targeted committed command plus Green SHA: 60 OK; whole trial: 229, 10 known GF failures; Phase 2: 36, 5 known failures; independent JSON, YAML, static probe, missing-record checks; no heavy run
+files_changed: measure/runs/typescript7_native_migration_20260710/review-a-tr7-682c266.json, measure/runs/typescript7_native_migration_20260710/review-a-tr7-682c266.log
+plan_updates: none
+known_failures: 10 known GF record-shape failures, 5 known stale Phase 2 failures; TR7 report findings F1 and F2
+handoff: FAIL. Route F1 and F2 to Green for one bounded TR7 report correction, subject to the phase late-finding and base-track round limits. Correct peer inventory and JA-1 plan before TR8. Do not reopen TR5. Route F3 and F4 to tech debt. See JSON for exact proof.
+END_MEASURE_AGENT_RESULT

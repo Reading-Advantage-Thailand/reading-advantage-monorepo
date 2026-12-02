@@ -1,0 +1,101 @@
+Mid Red R13 log (GF, the final re-run): TR5 P3TrialFixFinalTests.
+Role: Measure Mid Red. Model: opencode-go/hy4-flash-free#high (ra-quota pick red, run_id 6393).
+Track: typescript7_native_migration_20260710. Phase: Phase 3: TypeScript 7 trial (PM step 1), task TR5 (marked [~]).
+Date: 2026-11-29. Worktree branch: ts7/phase3. Repo root: /home/daniebo/Desktop/rama-worktrees/ts7-phase3.
+Session name if started: Red · P3 TR5 · typescript7_native_migration.
+
+Bases (immutable, supplied by the orchestrator; each resolves by git rev-parse):
+- phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e (phase scope; never recomputed).
+- role_base_sha: 65b3fe360029184fffce709d39ac7d582ad9a5cb (pre-role HEAD; proves this role's new Red work).
+- P3_TR5_BASE: 28742976da03bd8c677087996fe7bab828b3f2b1.
+- All three resolve before any edit. role_base_sha is used only to prove new Red work.
+
+Dirty-tree check: `git status --short` was empty before any edit. No unrelated user work exists. All edits are this role's test module, the track plan.md, and this log.
+
+Finished work (this role only):
+- Added module-level GF helpers and the class P3TrialFixFinalTests (19 tests) to
+  measure/tests/test_typescript7_native_migration_phase3_trial.py. No earlier
+  assertion changed. No production source, manifest, lockfile, trial file,
+  patch, or evidence record was edited or created by this role.
+- The GF contract follows test-strategy.md 5c.11 and the brief: one shared rule
+  per check, a positive control plus one negative variant per rule, labeled log
+  lines only, TRIAL_HEAD validated against git, DIRTY=0, PROBE=0, and unclipped
+  elapsed_s / wall_total_s / retries. A committed driver must print the
+  measured head. Gate drivers are required in DRIVER=.
+- 5b.8: gf_classify relabels a passing test row with no control row as
+  unchanged-pass. The 27 missing-row names are recomputed from the frozen TR4
+  record. TR4 stays frozen (test_tr4_frozen).
+- G1 side-A gap: every side-A log, including the G1 reruns, must carry
+  CONTROL_CONFIG=committed and TS_MODULE=<path> VERSION=5.9.3.
+- Fixed rows are dual-green on 7.0.2 and 5.9.3 with the committed-config
+  control. pm-decision rows carry JA-1 or Q7 and a decision file. Late rows
+  from fixes.json are listed with residuals. The verdict is recomputed with
+  verdict(). TR8 needs G1, G2, G3 patches plus patches/install.patch for
+  b345d890f.
+- Late finding added to plan.md: TR5-G4-RA3-F1 (activity-react member lists miss
+  getLineAndCharacterOfPosition and getStart; G4 closed by orchestrator decision
+  2026-11-29 under the cap rule; TR7 treats the lists as a lower bound).
+- The trial base, fixes.json, patches, decision file, and TR4 records are
+  unchanged. No install, build, type check, heavy job, push, or deploy ran.
+
+P3_GREEN_COMMITS (24 SHAs, every G1-G4 Green SHA from the brief, each resolved
+by git rev-parse): 8dd980472 724e2881e 97a0452b9 dd1671fd2 560421297 437840cce
+9273170df b8e7af09e 1f4434dac 481d9050 38ac8110b aed8f7d29 53fd35dbc 3018355fb
+2cee602d1 1e27e6b0b e553b475e 1e37a1765 be578b6d0 6a8a3f1dd 16838e98f cb5ce93bb
+eea941739 65b3fe360.
+
+RED_TEST_COMMAND (expanded, as run):
+PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="8dd980472 724e2881e 97a0452b9 dd1671fd2 560421297 437840cce 9273170df b8e7af09e 1f4434dac 481d9050 38ac8110b aed8f7d29 53fd35dbc 3018355fb 2cee602d1 1e27e6b0b e553b475e 1e37a1765 be578b6d0 6a8a3f1dd 16838e98f cb5ce93bb eea941739 65b3fe360" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixFinalTests
+
+Red result: exit 1. Ran 64 tests. FAILED (failures=15). No errors= part.
+All 15 failures cite one reason:
+  TR5 GF record is missing: evidence/phase3/trial/regressions-after.json.
+No test fails on an import or a syntax error.
+
+Failing (15, all P3TrialFixFinalTests):
+- test_after_rows_cover_regressions
+- test_after_classes_recomputed
+- test_no_open_regression
+- test_summary_recomputed
+- test_reading_advantage_stays_invalid
+- test_dual_green_recorded
+- test_pm_decision_rows_cited
+- test_late_regressions_listed
+- test_labels_5b8_unchanged_pass
+- test_patch_stack_applies
+- test_patch_stack_complete_for_tr8
+- test_state_restored
+- test_rerun_logs_labeled
+- test_gate_entries_valid
+- test_known_red_set_unchanged
+
+Guards passing at base: test_positive_control, test_negative_variants,
+test_green_commits_after_tr5_base, test_tr4_frozen, all P3TrialHelperTests cases,
+all P3TrialScopeTests cases. The Green-commit guard checks ancestry only for
+commits touching TR5 evidence paths, so the TR4 commit 560421297 is skipped by
+design.
+
+Earlier classes and the vinext module stay exit 0 with the same environment:
+earlier classes Ran 185 tests, OK; vinext Ran 29 tests, OK (skipped=21).
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 Fix the regression list found by the trial (R13 GF final re-run)
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: 65b3fe360029184fffce709d39ac7d582ad9a5cb
+baseline_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+result_head: pending-this-commit
+commits: pending-this-commit (test module, plan.md, and this log only)
+tests: P3TrialFixFinalTests in measure/tests/test_typescript7_native_migration_phase3_trial.py (19 GF tests; full Red command Ran 64 tests, FAILED failures=15, no errors part)
+files: measure/tests/test_typescript7_native_migration_phase3_trial.py, measure/tracks/typescript7_native_migration_20260710/plan.md, measure/runs/typescript7_native_migration_20260710/mid-red-65b3fe3.log
+red_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="8dd980472 724e2881e 97a0452b9 dd1671fd2 560421297 437840cce 9273170df b8e7af09e 1f4434dac 481d9050 38ac8110b aed8f7d29 53fd35dbc 3018355fb 2cee602d1 1e27e6b0b e553b475e 1e37a1765 be578b6d0 6a8a3f1dd 16838e98f cb5ce93bb eea941739 65b3fe360" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixFinalTests
+red_result: exit 1, Ran 64 tests, FAILED (failures=15), no errors part
+failing: the 15 P3TrialFixFinalTests named above; each cites the missing GF record evidence/phase3/trial/regressions-after.json
+guards_passing: test_positive_control, test_negative_variants, test_green_commits_after_tr5_base, test_tr4_frozen, all P3TrialHelperTests and P3TrialScopeTests cases
+earlier_classes: Helper, Scope, Worktree, Typecheck, TestRunParser, TestRun, Regression, FixG1, FixG2, FixG3, FixG4 exit 0 (Ran 185 tests, OK); vinext exit 0 (Ran 29 tests, OK, skipped=21)
+remaining_failures: the 15 Red tests above; Green R14 writes regressions-after.json, the TR5-final-* logs, the install patch, and the committed final driver
+handoff: defaults taken, orchestrator can reverse — Green R14 produces the GF evidence contract described in the plan and test module; no user question needed
+status: complete
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,93 @@
+From 22f80cb65cc8573da9a491b95b68f8bf1e481df4 Mon Sep 17 00:00:00 2001
+From: Daniel Bo <bodangren@gmail.com>
+Date: Sun, 29 Nov 2026 02:14:47 +0700
+Subject: [PATCH] chore(trial): fix G2 baseurl-removed (track_id: typescript7_native_migration_20260710)
+
+---
+ apps/accounts/tsconfig.json                | 1 -
+ apps/activity-vinext-fixture/tsconfig.json | 2 +-
+ apps/marketing/tsconfig.json               | 4 ++--
+ apps/workbooks/tsconfig.json               | 1 -
+ packages/sales-knowledge/tsconfig.json     | 2 +-
+ services/worker/tsconfig.json              | 1 -
+ 6 files changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/apps/accounts/tsconfig.json b/apps/accounts/tsconfig.json
+index 4ed5f9ec4..0c8628414 100644
+--- a/apps/accounts/tsconfig.json
++++ b/apps/accounts/tsconfig.json
+@@ -4,7 +4,6 @@
+     "noEmit": true,
+     "incremental": true,
+     "plugins": [{ "name": "next" }],
+-    "baseUrl": ".",
+     "paths": { "@/*": ["./*"] }
+   },
+   "include": ["next-env.d.ts", ".next/types/**/*.ts", "**/*.ts", "**/*.tsx"],
+diff --git a/apps/activity-vinext-fixture/tsconfig.json b/apps/activity-vinext-fixture/tsconfig.json
+index db99b870c..5e4259bb2 100644
+--- a/apps/activity-vinext-fixture/tsconfig.json
++++ b/apps/activity-vinext-fixture/tsconfig.json
+@@ -1,5 +1,5 @@
+ {
+   "extends": "../../packages/config/tsconfig/base.json",
+-  "compilerOptions": { "jsx": "react-jsx", "baseUrl": "." },
++  "compilerOptions": { "jsx": "react-jsx" },
+   "include": ["app/**/*.ts", "app/**/*.tsx", "next-env.d.ts"]
+ }
+diff --git a/apps/marketing/tsconfig.json b/apps/marketing/tsconfig.json
+index d2cb12fa1..444c6d5fd 100644
+--- a/apps/marketing/tsconfig.json
++++ b/apps/marketing/tsconfig.json
+@@ -4,9 +4,9 @@
+     "noEmit": true,
+     "incremental": true,
+     "plugins": [{ "name": "vinext" }],
+-    "baseUrl": ".",
++    "types": ["vitest/globals"],
+     "paths": {
+-      "@/*": ["app/*"]
++      "@/*": ["./app/*"]
+     }
+   },
+   "include": ["**/*.ts", "**/*.tsx"],
+diff --git a/apps/workbooks/tsconfig.json b/apps/workbooks/tsconfig.json
+index 4ed5f9ec4..0c8628414 100644
+--- a/apps/workbooks/tsconfig.json
++++ b/apps/workbooks/tsconfig.json
+@@ -4,7 +4,6 @@
+     "noEmit": true,
+     "incremental": true,
+     "plugins": [{ "name": "next" }],
+-    "baseUrl": ".",
+     "paths": { "@/*": ["./*"] }
+   },
+   "include": ["next-env.d.ts", ".next/types/**/*.ts", "**/*.ts", "**/*.tsx"],
+diff --git a/packages/sales-knowledge/tsconfig.json b/packages/sales-knowledge/tsconfig.json
+index baa49e30e..3c4bb59a2 100644
+--- a/packages/sales-knowledge/tsconfig.json
++++ b/packages/sales-knowledge/tsconfig.json
+@@ -4,7 +4,7 @@
+     "outDir": "./dist",
+     "rootDir": "./src",
+     "resolveJsonModule": true,
+-    "baseUrl": ".",
++    "types": ["node"],
+     "paths": {
+       "@reading-advantage/knowledge-space-core": [
+         "../knowledge-space-core/dist/index.d.ts"
+diff --git a/services/worker/tsconfig.json b/services/worker/tsconfig.json
+index a2f15d988..b917618de 100644
+--- a/services/worker/tsconfig.json
++++ b/services/worker/tsconfig.json
+@@ -1,7 +1,6 @@
+ {
+   "extends": "../../packages/config/tsconfig/base.json",
+   "compilerOptions": {
+-    "baseUrl": ".",
+     "noEmit": true,
+     "paths": {
+       "@reading-advantage/backend/jobs": [
+-- 
+2.53.0
+

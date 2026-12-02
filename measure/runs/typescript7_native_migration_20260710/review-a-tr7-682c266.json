@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 3: TypeScript 7 trial (PM step 1)",
+  "baseline_sha": "682c266bd7beb682ddc47627969d5d6c0265fdec",
+  "phase_base_sha": "7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e",
+  "role_base_sha": "682c266bd7beb682ddc47627969d5d6c0265fdec",
+  "audited_head_sha": "682c266bd7beb682ddc47627969d5d6c0265fdec",
+  "status": "fail",
+  "summary": "The TR7 light gate passes. The memory and time values, regression dispositions, and probe counts match the source records. The report gives an incorrect peer inventory and an incomplete and partly incorrect JA-1 migration plan. The PM report needs a bounded correction before TR8.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: The delivered report misstates the lockfile peer inventory. `ts7-trial-report.md:6,925` reports 88 peers. A YAML parse of `packages.*.peerDependencies.typescript` in the immutable phase-base lockfile finds 19 distinct package names. Ten scoped names are absent as exact names, including @trpc/client and @typescript-eslint/parser. The list includes 79 non-peer entries, including importer paths and snapshot keys. `lock_peer_consumers` (test module:374-397) does not distinguish importer, package, and snapshot sections. Correct the list, count, and gate against the actual peer declarations. This changes the inventory that the PM receives, not an earlier TR5 result.",
+    "F2 [Blocker] review-a: The report claims every JA-1 row is reconciled, but its `ja1_consumers` block covers only 17 of 20 workspace-kind pairs. It omits science-advantage tests, backend tests, and codecamp-knowledge tests. JA-1 lists their indirect import paths at lines 843, 5268, and 5287. The report also names oxc-parser for the marketing type-checker consumer at report lines 1066-1158 and 1186-1278. The actual source uses createCompilerHost, createProgram, getTypeChecker, and getResolvedSignature (phase-7-i18n-contract.ts:531,559,600,1359). JA-1:23 says the unstable API lacks the marketing checker. An AST-only parser cannot replace type-checker behavior. List the indirect rows and give each unresolved type-aware or emit consumer a supported action or an explicit unresolved replacement with a Phase 5 gate. The PM needs this plan to decide on the single compiler."
+  ],
+  "nonblocking_findings": [
+    "F3 [Nit] review-a: The decision options at report lines 2076-2078 overlap. The first and second both wait for tool migration, and the third combines rollout with the existing vinext decision. Strategy 5b.8 asks for distinct rollout, stay, and conditional rollout options. Clarify these conditions in the report or carry this late prose item to tech debt.",
+    "F4 [Nit] review-a: The actual static scan counts reproduce, but a zero hit is not proof of runtime compatibility. The commitlint probe scans only root package.json, not the installed tool. The report at lines 863-868 says commitlint never calls the API. Use a qualified static inference, or cite the installed loader and its runtime contract. The Vite build has independent successful TR5-G2 build logs. Carry this late evidence item to tech debt if it is outside the report correction."
+  ],
+  "evidence": [
+    "E1: HEAD before and after audit equals 682c266bd7beb682ddc47627969d5d6c0265fdec. The phase base is an ancestor. The exact diff has 1841 paths, all under measure; the TR7 Green commit has 14 paths (report, twelve probe logs, Green log). The plan evidence is a separate commit. Product paths have no phase diff. No exported TypeScript symbol changed; no graph query applies.",
+    "E2: Independently matched all 43 type-check table rows and the Phase 1 elapsed values to the source JSON. There are 42 valid non-noisy pairs. The median time ratio is 1.389250858 and the median RSS ratio is 0.471044445. The 23 slower workspaces match exactly. Thirty historical elapsed values are non-null. The report correctly says slower and lower.",
+    "E3: Frozen regressions count 40. The exact workspace-kind-status multiset matches regressions-after.json: 18 fixed, 22 pm-decision, zero open or late. Verdict remains regressions-found. No TR5 record is changed. The six named open findings and owners match the plan at lines 277, 720 and the GF closeout log.",
+    "E4: Three beta rows match beta-extra.json: primary and types exit 0, domain exit 2 with three diagnostics. Each gate_use is false; beta_decides is false. The decision text uses stable 7.0.2 only. The vinext 1.2.0 hold matches plan:176 and 211-216. The report contains no tsrs option.",
+    "E5: All 14 ownership-matrix consumer names match exactly. The eslint row names Oxlint, tsgolint, and typescript-go. The base-lockfile YAML parse gives 19 peers; 10 exact names are missing, and 79 entries in other_peer_consumers are not peer names. This contradicts plan:460-466.",
+    "E6: JA-1 fence has 20 pairs, report has 17 pairs and 37 direct file entries. The source checker uses type information. The activity-react entry includes both missing members and marks the list a lower bound. The omitted indirect rows and marketing action are new report defects, not requests to reopen TR5.",
+    "E7: Re-ran the exact recorded rg probes on the trial. All targets exist, counts match: 156, 12, 2, 4, and seven zero counts. Nonzero counts exit 0; zeros exit 1 as allowed by strategy. No probe exits 2. The API probe returns version,versionMajorMinor and version 7.0.2. Trial HEAD f08a0339ad25c80ceaf014afa93c82dfae9f1884 and DIRTY=1 match the live state (.puppeteerrc.cjs staged, two modified generated next-env.d.ts files, two untracked control installs). No new trial commit exists since G3.",
+    "E8: The committed TR7 Red command with the Green SHA appended ran 60 tests, OK, exit 0. The whole trial module ran 229 tests, ten failures in P3TrialFixFinalTests, exactly the known names. The Phase 2 module ran 36 tests, five failures, exactly the known names. No new failure. The TR8/manual tasks remain incomplete; this is not a claim of whole-phase acceptance.",
+    "E9: In-memory missing-report fixture makes test_blocks_parse fail. The missing-JA-1 source fixture makes test_ja1_rows_reconciled pass (A4), because _ja1_fence_rows returns [] and _ja1_problems builds an empty expected set. A3 labels use exact values. A5: targeted test exit agrees with the plan, but peer and JA-1 plan claims do not agree with independent source checks."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --name-only 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e..682c266bd7beb682ddc47627969d5d6c0265fdec; git show --stat 7a71477e8",
+    "Python read-only independent JSON joins and statistics.median; PyYAML safe_load of git show <phase-base>:pnpm-lock.yaml, restricting peers to packages.*.peerDependencies; compare direct and indirect JA-1 fenced records",
+    "In trial: node -p \"Object.keys(require('typescript')).join(',')\"; node -p \"require('typescript').version\"; git status --porcelain; git log -4 --oneline; Python subprocess rg -c --no-ignore for each of the eleven committed static probes",
+    "Extract committed first TR7 RED_TEST_COMMAND from plan.md; append 7a71477e8f5774c70c916946c2fbae28eda70b02 to P3_GREEN_COMMITS; execute foreground unittest (60 OK)",
+    "Same environment plus P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1: python3 -m unittest measure.tests.test_typescript7_native_migration_phase3_trial (229, 10 known failures); python3 -m unittest measure.tests.test_typescript7_native_migration_phase2 (36, 5 known failures)",
+    "In-memory unittest.mock.patch of _read_text for REPORT_REL and JA1_DECISION_REL; missing report fails, missing JA-1 source passes"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-a-tr7-682c266.json",
+    "measure/runs/typescript7_native_migration_20260710/review-a-tr7-682c266.log"
+  ],
+  "test_strategy_violations": [
+    "5b.8 TR7: the second peer pass does not identify actual lockfile peers (F1).",
+    "5c.16 and TR7 report contract in plan.md:353-355: the JA-1 reconciliation omits indirect rows and gives an AST-only replacement for a type-aware consumer (F2). A missing JA-1 source also passes its check."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "The independent YAML parse finds 19 peer names instead of 88, and the JA-1 report omits three workspace-kind pairs."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 2,
+      "evidence": "The targeted unittest gate passes all 60 tests, but test_ja1_rows_reconciled also passes with its source missing."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only 7a71477e8^..682c266bd lists only the report, probes, Green run log and plan."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "Independent recomputation matches all table cells, regression dispositions and probe counts, but the peer count is wrong."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+WS=ai
+SIDE=A
+ATTEMPT=1
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 5.9.3
+TYPESCRIPT_PACKAGE=5.9.3
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g3.py
+DIRTY=0
+PROBE=0
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=4.10
+MEMAVAIL_MB_START=17675
+SWAPFREE_KIB_START=7168252
+$ node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json
+TS_MODULE=/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/lib/typescript.js VERSION=5.9.3
+CONTROL_CONFIG=committed
+TS_MODULE=/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/lib/typescript.js VERSION=5.9.3
+CONTROL_CONFIG=committed
+SEGMENT=1
+SEGMENT_COMMAND=node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json
+SEG_EXIT=0
+SEGMENT_DIAGNOSTICS=0
+WS_EXIT=0
+DIAGNOSTICS=0
+PEAK_RSS_KIB=573804
+ELAPSED_MS=2440
+LOAD1_END=4.10
+SWAP_GROWTH_KIB=4
+VALID=1
+TSCONFIG_CHANGED=0
+TSCONFIG_CHANGED_PATHS=apps/marketing/app/__tests__/phase-1-boot.test.ts,packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts

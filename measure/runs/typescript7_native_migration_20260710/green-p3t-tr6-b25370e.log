@@ -1,0 +1,80 @@
+Green · P3 TR6 · typescript7_native_migration
+Role: measure-jr-green. Track: typescript7_native_migration_20260710. Phase: Phase 3 trial, TR6.
+Records repo: /home/daniebo/Desktop/rama-worktrees/ts7-phase3 (branch ts7/phase3)
+Trial worktree: /home/daniebo/Desktop/rama-worktrees/ts7-trial (branch ts7/trial-p3)
+
+SHAs verified with git rev-parse before any edit:
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha:  b2526500eddbf49e1a7489c0c03fd3737732c908 (Red pre-role HEAD)
+red_commit:     b25370e3dfc102ff7d17d5f6af584e62834343da (HEAD at Green start)
+The Red commit is inside phase_base_sha..HEAD. The Red commit edits only the test module, the plan, and the mid-red log.
+Dirty check before edits: git status --short in the records repo was empty. No unrelated work was changed.
+
+Targeted Red command (rerun at Green start):
+PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 437840ccef267bae442fcdf2b47c0d92382db939 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 be578b6d0b9c18307da789c780373c20345b84e5 727cacca44f62eaf714f8f0469feaed97930a059 b2526500eddbf49e1a7489c0c03fd3737732c908" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests
+Observed: Ran 55 tests in 0.291s; FAILED (failures=8); no errors part. Every failure cites the missing evidence/phase3/trial/beta-extra.json. EXIT=1.
+
+Implementation:
+1. Wrote the committed driver gate-tr6.py with subcommands registry, install, pair, and restore. Each subcommand measures TRIAL_HEAD from git, prints DIRTY/PROBE/HEAVY labels, waits for load1 <= 6 with a 60 s cap, and writes a timing sidecar.
+2. Ran TR6-registry directly: npm view typescript dist-tags --json gave beta=7.1.0-beta. TS_BETA_TAG=7.1.0-beta. Exit 0.
+3. Ran TR6-install-beta through heavy-run.sh at p2: PUPPETEER_SKIP_DOWNLOAD=1 timeout 900 npm install --prefix $WT/.ts71-beta --no-package-lock --ignore-scripts typescript@7.1.0-beta. Exit 0. TSC_VERSION=Version 7.1.0-beta. LOCK_CHANGED=0; both lockfile lines are present in the log. Load1 was 16.00 and the driver waited 60 s.
+4. Ran three TR6-pair gates through heavy-run.sh at p2. Each ran the paired stable 7.0.2 check and the isolated beta check under /usr/bin/time -v. All three gates exited 0.
+5. Ran TR6-restore directly. TSC_VERSION=Version 7.0.2, TS_SINGLE=1, RESOLVED_TYPESCRIPT=7.0.2 from pnpm why (Found 1 version of typescript). Exit 0. The trial main install and both lockfiles are byte-equal to the pre-beta state.
+6. Wrote assemble-tr6.py and assembled beta-extra.json from the measured sidecars and logs. The beta row is labeled "extra data point" with gate_use false. The stable verdict is regressions-found, equal to regressions.json. A beta trial_compiler raises in verdict.
+
+Beta and stable rows (beta exit/diagnostics, stable exit/diagnostics, elapsed_s):
+packages/types:            0/0, 0/0, 0.653 s
+packages/domain:           2/3, 1/3, 2.883 s
+apps/primary-advantage:    0/0, 0/0, 7.119 s
+
+Green gate (the Red command with the implementation SHA appended):
+PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS="... b2526500eddbf49e1a7489c0c03fd3737732c908 a17031aa8cafa5a1a10beb899c86f321443cc38a" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialBetaTests
+Observed: Ran 55 tests in 0.134s; OK. EXIT=0.
+
+Other gates:
+Earlier classes (Helper, Scope, Worktree, Typecheck, TestRunParser, TestRun, Regression, FixG1-G4) with P3_TR5_BASE: Ran 185 tests; OK; EXIT=0.
+Vinext module: Ran 29 tests; OK (skipped=21); EXIT=0.
+P3TrialFixFinalTests: Ran 19 tests; FAILED (failures=10). The ten failures are the documented TR5-GF-1..5 record-shape failures on the closeout evidence. This round does not edit that class.
+doctor.sh: EXIT=1 on an unrelated pre-existing architecture check tool failure (Analyzer input snapshot hash mismatch). The script did not produce a boundary verdict. The strategy's documented live gate, the Green test command above, passed with EXIT=0.
+
+MEASURE_AGENT_RESULT
+status: pass
+role: measure-jr-green
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR6 Run the 7.1 beta as one extra data point
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: b2526500eddbf49e1a7489c0c03fd3737732c908
+red_commit_sha: b25370e3dfc102ff7d17d5f6af584e62834343da
+red_commit_inside_phase_base_head: yes
+tasks_flipped_x: TR6 Run the 7.1 beta as one extra data point (implementation commit a17031aa8cafa5a1a10beb899c86f321443cc38a; record measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/beta-extra.json)
+tasks_flipped_b: none
+next_task_marked_tilde: Write the one-compiler plan and the report to the PM
+red_command_exit: 1
+red_command_result: Ran 55 tests in 0.291s; FAILED (failures=8); no errors part
+green_command_exit: 0
+green_command_result: Ran 55 tests in 0.134s; OK
+implementation_commit: a17031aa8cafa5a1a10beb899c86f321443cc38a
+plan_evidence_commit: separate plan commit follows this implementation commit
+final_green_head: a17031aa8cafa5a1a10beb899c86f321443cc38a at implementation; plan commit added next
+new_files: measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/beta-extra.json, gate-tr6.py, assemble-tr6.py, and 22 raw-logs files (TR6-registry, TR6-install-beta, three TR6-pair, TR6-restore logs plus timing sidecars and the dist-tags capture)
+modified_files: measure/tracks/typescript7_native_migration_20260710/plan.md (plan-evidence commit only)
+beta_tag: 7.1.0-beta
+stable_compiler: 7.0.2
+trial_head: f08a0339ad25c80ceaf014afa93c82dfae9f1884
+side_install: npm install --prefix $WT/.ts71-beta --no-package-lock --ignore-scripts typescript@7.1.0-beta; LOCK_CHANGED=0; no pnpm for the beta
+load_gate: MAX_LOAD1 6 with a 60 s cap; install observed load 16.00 and waited 60 s; all gate sidecars carry the observed load and wait
+trial_state_restored: Version 7.0.2; TS_SINGLE=1; RESOLVED_TYPESCRIPT=7.0.2; main install and both lockfiles unchanged
+gate_results: TR6-registry exit 0; TR6-install-beta exit 0; three TR6-pair exit 0; TR6-restore exit 0
+earlier_classes: Ran 185 tests OK; vinext Ran 29 tests OK (skipped=21); FixFinal keeps the 10 documented TR5-GF-1..5 failures
+doctor_note: doctor.sh exit 1 on an unrelated architecture snapshot hash tool failure with no boundary verdict; the strategy live gate (Green test command) passed
+handoff: TR6 is complete. The beta is one extra data point. It decides no gate. The stable verdict equals regressions.json (regressions-found) and a beta trial_compiler raises. Reviewers should scope the audit to the new beta-extra.json record, the gate-tr6.py and assemble-tr6.py drivers, and the 22 TR6 raw-logs files. No committed Red test was edited. No push or deploy ran. The next task (one-compiler plan and PM report, TR7) is marked [~].
+END_MEASURE_AGENT_RESULT
+
+Progress log:
+- Reran the targeted Red command at Green start: 8 TR6 tests failed on the missing record.
+- Installed the beta as an isolated side install; verified the main install and both lockfiles stayed unchanged.
+- Ran six gates with real compiler measurements and a git-measured head in every labeled log.
+- Assembled beta-extra.json from the measured sidecars; all 10 P3TrialBetaTests pass.
+- Ran the Green gate, earlier classes, vinext, and the FixFinal record check, then committed implementation.
+- Updated plan.md with the implementation SHA and the record path; marked the next task [~].

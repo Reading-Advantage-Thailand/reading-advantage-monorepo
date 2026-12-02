@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+commits: none
+tests_run: plan target plus c4f70e9bf: 66 OK; whole trial: 235, 10 known failures; Phase 2: 36, 5 known failures; independent YAML and JSON joins; old-report and missing-source fixtures fail; missing direct gates fixture passes all 17 report tests
+files_changed: measure/runs/typescript7_native_migration_20260710/review-a-tr7-ad02118.json, measure/runs/typescript7_native_migration_20260710/review-a-tr7-ad02118.log
+plan_updates: none
+known_failures: 10 known GF record-shape failures, 5 known Phase 2 failures; F2 residual direct gate test gap
+handoff: FAIL on corrected test meaning only. F1 and the F2 report content are correct. The new test accepts a report without eight direct Phase 5 gates and actions. Record the test gap as tech debt. Do not use the report for rollout. No more TR7 remediation under the PM cap; do not reopen TR5. The retry_implementation value identifies the owner of the test defect, not approval for another round.
+END_MEASURE_AGENT_RESULT

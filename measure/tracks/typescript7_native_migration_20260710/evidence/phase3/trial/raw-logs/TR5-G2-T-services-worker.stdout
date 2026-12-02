@@ -1,0 +1,4 @@
+GATE=TR5-G2-T-services-worker
+WS=services/worker
+TRIAL_HEAD=22f80cb65cc8573da9a491b95b68f8bf1e481df4
+EXIT=0

@@ -1,0 +1,21 @@
+WS=services/worker
+TRIAL_HEAD=22f80cb65cc8573da9a491b95b68f8bf1e481df4
+DIRTY=0
+PROBE=0
+START_EPOCH=1795916454
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g2.py
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+$ CI=1 timeout 1500 pnpm --filter @reading-advantage/worker exec vitest run --maxWorkers=1
+TEST_EXIT=0
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/services/worker
+
+
+ Test Files  5 passed (5)
+      Tests  48 passed (48)
+   Start at  08:40:56
+   Duration  1.27s (transform 79ms, setup 0ms, import 152ms, tests 664ms, environment 0ms)
+
+
+END_EPOCH=1795916458

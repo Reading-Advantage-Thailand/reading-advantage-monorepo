@@ -1,0 +1,31 @@
+{
+  "gate": "TR3-B-packages-reading-advantage-scripts",
+  "row": {
+    "workspace": "packages/reading-advantage-scripts",
+    "package_name": "@reading-advantage/scripts",
+    "script": "node --test generateArticle.test.js",
+    "runner": "node-test",
+    "command": "pnpm --filter @reading-advantage/scripts exec node --test generateArticle.test.js",
+    "extra_env": {
+      "NODE_OPTIONS": "--test-reporter=tap"
+    },
+    "exit_status": 0,
+    "files_total": null,
+    "files_failed": null,
+    "tests_total": 3,
+    "tests_passed": 3,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "failures": [],
+    "shards": [],
+    "peak_rss_kib": 181584,
+    "elapsed_ms": 2490,
+    "load1_start": 2.46,
+    "load_wait_s": 0,
+    "valid": true,
+    "invalid_reason": "",
+    "no_test_files": false,
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-packages-reading-advantage-scripts-packages-reading-advantage-scripts.log",
+    "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-packages-reading-advantage-scripts-packages-reading-advantage-scripts.time"
+  }
+}

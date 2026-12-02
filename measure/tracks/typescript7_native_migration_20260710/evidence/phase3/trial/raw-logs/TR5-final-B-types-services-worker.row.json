@@ -1,0 +1,26 @@
+{
+  "workspace": "services/worker",
+  "package_name": "@reading-advantage/worker",
+  "script": "tsc --noEmit",
+  "command": "pnpm --filter @reading-advantage/worker run check-types",
+  "compiler": "7.0.2",
+  "exit_status": 0,
+  "timed_out": false,
+  "diagnostic_count": 0,
+  "diagnostics": [],
+  "peak_rss_kib": 186024,
+  "elapsed_ms": 7730,
+  "load1_start": 4.53,
+  "load_wait_s": 0,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "pnpm --filter @reading-advantage/worker exec tsc --noEmit",
+      "exit_status": 0,
+      "diagnostic_count": 0
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-services-worker.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-services-worker.time"
+}

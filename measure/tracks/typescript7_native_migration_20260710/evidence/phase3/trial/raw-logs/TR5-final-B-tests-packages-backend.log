@@ -1,0 +1,155 @@
+GATE=TR5-final-B-packages-backend
+CMD=python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py --kind tests --workspace packages/backend --side B
+START_EPOCH=1795951584
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+HEAVY_PRIORITY=p2
+HEAVY_MAX_LOAD=6
+HEAVY_LOAD_WAIT_S=60
+LOAD1_START=5.66
+MEMAVAIL_MB_START=15102
+SWAPFREE_KIB_START=2095048
+WS=packages/backend
+SIDE=B
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 7.0.2
+DIRTY=0
+PROBE=0
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/backend
+
+stderr | src/jobs/__tests__/durable-job-architecture.red.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ src/jobs/__tests__/durable-job-architecture.red.test.ts (2 tests | 1 failed) 305ms
+     × keeps durable table ownership in approved roots with reviewed exceptions 281ms
+ ❯ src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts (3 tests | 3 failed) 15ms
+     × allows exactly one of two concurrent last-admin role removals 12ms
+     × allows exactly one of two concurrent last-admin suspensions 2ms
+     × increments auth versions and revokes central and child sessions for reset and suspension 1ms
+ ❯ src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts (2 tests | 2 failed) 8ms
+     × denies list and mutation operations across organization boundaries 6ms
+     × rejects a second active internal-company organization 1ms
+real_db_skipped=1
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/jobs/__tests__/durable-job-architecture.red.test.ts > durable-job architecture Red contract > keeps durable table ownership in approved roots with reviewed exceptions
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ processSource ../architecture-enforcement/src/analyzer.ts:1037:23
+    1035|       sourcePath,
+    1036|       source,
+    1037|       ts.ScriptTarget.Latest,
+       |                       ^
+    1038|       true,
+    1039|       scriptKindFor(sourcePath),
+ ❯ loadArchitectureSourceDetails ../architecture-enforcement/src/analyzer.ts:1149:5
+ ❯ Module.analyzeArchitectureSources ../architecture-enforcement/src/analyzer.ts:2546:18
+ ❯ src/jobs/__tests__/durable-job-architecture.red.test.ts:191:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts > company-identity last-administrator and revocation safety > allows exactly one of two concurrent last-admin role removals
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl ../db/src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ Module.withCompanyIdentityScratchDatabase ../db/src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ withScratchDatabase src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:36:17
+ ❯ src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:208:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts > company-identity last-administrator and revocation safety > allows exactly one of two concurrent last-admin suspensions
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl ../db/src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ Module.withCompanyIdentityScratchDatabase ../db/src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ withScratchDatabase src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:36:17
+ ❯ src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:290:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts > company-identity last-administrator and revocation safety > increments auth versions and revokes central and child sessions for reset and suspension
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl ../db/src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ Module.withCompanyIdentityScratchDatabase ../db/src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ withScratchDatabase src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:36:17
+ ❯ src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:372:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts > company-identity organization safety > denies list and mutation operations across organization boundaries
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl ../db/src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ Module.withCompanyIdentityScratchDatabase ../db/src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ withScratchDatabase src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts:36:17
+ ❯ src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts:121:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts > company-identity organization safety > rejects a second active internal-company organization
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl ../db/src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ Module.withCompanyIdentityScratchDatabase ../db/src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ withScratchDatabase src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts:36:17
+ ❯ src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts:186:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed | 65 passed | 8 skipped (76)
+      Tests  6 failed | 1151 passed | 52 skipped (1209)
+   Start at  18:26:27
+   Duration  24.81s (transform 2.25s, setup 0ms, import 8.25s, tests 9.03s, environment 7ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/backend:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+$ pnpm --filter @reading-advantage/backend exec vitest run --maxWorkers=1
+SCRIPT_EXIT=1
+TESTS_TOTAL=1209
+TESTS_PASSED=1151
+TESTS_FAILED=6
+FAILURE=src/jobs/__tests__/durable-job-architecture.red.test.ts|durable-job architecture Red contract > keeps durable table ownership in approved roots with reviewed exceptions
+FAILURE=src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts|company-identity last-administrator and revocation safety > allows exactly one of two concurrent last-admin role removals
+FAILURE=src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts|company-identity last-administrator and revocation safety > allows exactly one of two concurrent last-admin suspensions
+FAILURE=src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts|company-identity last-administrator and revocation safety > increments auth versions and revokes central and child sessions for reset and suspension
+FAILURE=src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts|company-identity organization safety > denies list and mutation operations across organization boundaries
+FAILURE=src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts|company-identity organization safety > rejects a second active internal-company organization
+PEAK_RSS_KIB=1256148
+ELAPSED_MS=27880
+ELAPSED_S=27
+WALL_TOTAL_S=27
+RETRIES=0
+LOAD_WAIT_S=0
+SWAPFREE_KIB_END=2100924
+TSCONFIG_CHANGED=0

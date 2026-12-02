@@ -1,0 +1,1 @@
+cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 '/home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5.py' --workspace 'packages/codecamp-knowledge' --side B --trial-commit '62b3654b18503cc47c0544647e340fed38dc1869' --attempt 2

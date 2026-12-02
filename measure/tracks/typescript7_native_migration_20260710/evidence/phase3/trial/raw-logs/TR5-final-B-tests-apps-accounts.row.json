@@ -1,0 +1,41 @@
+{
+  "workspace": "apps/accounts",
+  "package_name": "accounts",
+  "script": "vitest run",
+  "command": "pnpm --filter accounts exec vitest run --maxWorkers=1",
+  "compiler": "7.0.2",
+  "exit_status": 1,
+  "timed_out": false,
+  "runner": "vitest",
+  "files_total": 26,
+  "files_failed": 1,
+  "tests_total": 162,
+  "tests_passed": 157,
+  "tests_failed": 4,
+  "tests_skipped": 1,
+  "failures": [
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      "Accounts company-identity route registry > matches the backend-owned denominator to every actual route and framework method"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      "Accounts company-identity route registry > binds every source method to its exact named operation and capability"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      "Accounts company-identity route registry > rejects a paired operation and capability swap in the route source"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      "Accounts company-identity route registry > accounts for Next automatic HEAD and OPTIONS on function and const fixtures"
+    ]
+  ],
+  "peak_rss_kib": 349488,
+  "elapsed_ms": 23550,
+  "load1_start": 4.59,
+  "load_wait_s": 0,
+  "valid": true,
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-tests-apps-accounts.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-tests-apps-accounts.time"
+}

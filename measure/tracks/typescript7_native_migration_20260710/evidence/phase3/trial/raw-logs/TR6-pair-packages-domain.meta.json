@@ -1,0 +1,15 @@
+{
+  "diag_a": 3,
+  "diag_b": 3,
+  "elapsed_s": 2.883,
+  "exit": 0,
+  "exit_a": 1,
+  "exit_b": 2,
+  "id": "TR6-pair-packages-domain",
+  "load_wait_s": 0,
+  "observed_load": 3.91,
+  "retries": 0,
+  "start_epoch": 1795962291,
+  "wall_total_s": 2.883,
+  "workspace": "packages/domain"
+}

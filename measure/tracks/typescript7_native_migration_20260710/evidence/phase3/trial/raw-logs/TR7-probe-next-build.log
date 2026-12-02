@@ -1,0 +1,5 @@
+GATE=TR7-probe-next-build
+TARGET=node_modules/next/dist/build
+CMD=rg -c --no-ignore "require\(.typescript.\)|from .typescript." <target>
+PROBE_HITS=0
+EXIT=0

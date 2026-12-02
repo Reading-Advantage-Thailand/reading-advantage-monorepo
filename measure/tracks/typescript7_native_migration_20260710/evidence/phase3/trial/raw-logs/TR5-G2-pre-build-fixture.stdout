@@ -1,0 +1,4 @@
+GATE=TR5-G2-pre-build-fixture
+WS=apps/activity-vinext-fixture
+TRIAL_HEAD=182f16a2f3aa8071c8c3dfe291a5b4554020b57f
+EXIT=0

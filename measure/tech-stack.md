@@ -53,6 +53,8 @@
 | State Management | Zustand (games), React Query (others) | App-specific; not forced into shared layer |
 | Animation | Framer Motion | Used by primary-advantage and games; available in shared UI |
 
+Candidates (not adopted): Vercel UI SDK (https://github.com/vercel-labs/ui, Apache-2.0, beta) — headless behaviors (keyboard navigation, focus, selection, dismissal, popups, drag and drop, with ARIA) as primitives of state + api + slots. All apps stay on Radix/shadcn (PM 2026-11-29). Try its createDrag and selection behaviors first for a custom interactive control that Radix does not cover (drag-and-drop word or sentence ordering, a game menu with keyboard play).
+
 ### Advantage Play Kit
 
 Track `advantage_play_kit_20260710` establishes Phaser 4 as the canonical gameplay
@@ -117,6 +119,8 @@ decision, canonical import with attribution, and a pinned successor pack before 
 | Firebase | reading-advantage functions deployment (legacy, being deprecated) |
 
 > *2026-05-22: Deployment is moving off Vercel; GCP Cloud Run vs Cloudflare is not yet decided. The connection-pooling and reactive-query-layer tracks both depend on this decision.*
+
+> *2026-11-27 (Daniel, `workbooks_sso_onboarding_20260803`): the image is the product; providers are adapters. Every app ships one provider-neutral container image. Provider build, push, and run steps live under `apps/<app>/deploy/<provider>/`. App source, dependencies, and the Dockerfile name no provider SDK or provider environment variable.*
 
 ## Workspace Structure
 

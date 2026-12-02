@@ -1,0 +1,65 @@
+{
+  "workspace": "apps/storytime",
+  "package_name": "storytime",
+  "script": "vitest run",
+  "command": "pnpm --filter storytime exec vitest run --maxWorkers=1",
+  "compiler": "5.9.3",
+  "exit_status": 1,
+  "timed_out": false,
+  "runner": "vitest",
+  "files_total": 171,
+  "files_failed": 2,
+  "tests_total": 2030,
+  "tests_passed": 2016,
+  "tests_failed": 10,
+  "tests_skipped": 0,
+  "failures": [
+    [
+      "__tests__/phase5-adversarial.test.ts",
+      "Phase 5 adversarial preconditions (A4) > names the hand-off package, the week file, and the media list document"
+    ],
+    [
+      "__tests__/phase5-adversarial.test.ts",
+      "Phase 5 adversarial media list and week contract > holds no duplicated file row in the media list"
+    ],
+    [
+      "__tests__/phase5-adversarial.test.ts",
+      "Phase 5 adversarial media list and week contract > kills a media list that duplicates a file row (mutant document)"
+    ],
+    [
+      "__tests__/phase5-media-list.test.ts",
+      "Phase 5 media list of the milestone week (task 5.1) > holds the media list document"
+    ],
+    [
+      "__tests__/phase5-media-list.test.ts",
+      "Phase 5 media list of the milestone week (task 5.1) > counts every media file of the receiver output once"
+    ],
+    [
+      "__tests__/phase5-media-list.test.ts",
+      "Phase 5 media list of the milestone week (task 5.1) > counts the audio, the picture, and the video files of the list"
+    ],
+    [
+      "__tests__/phase5-media-list.test.ts",
+      "Phase 5 media list of the milestone week (task 5.1) > gives every media row its kind, its rule, its size, and its type"
+    ],
+    [
+      "__tests__/phase5-media-list.test.ts",
+      "Phase 5 media list of the milestone week (task 5.1) > names the six label items that hold no file"
+    ],
+    [
+      "__tests__/phase5-media-list.test.ts",
+      "Phase 5 media list of the milestone week (task 5.1) > shows the bitrate deviation of the received phoneme bank"
+    ],
+    [
+      "__tests__/phase5-media-list.test.ts",
+      "Phase 5 media list of the milestone week (task 5.1) > holds every media file that sits under 192 kbps"
+    ]
+  ],
+  "peak_rss_kib": 575136,
+  "elapsed_ms": 189270,
+  "load1_start": 5.99,
+  "load_wait_s": 15,
+  "valid": true,
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-tests-apps-storytime.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-tests-apps-storytime.time"
+}

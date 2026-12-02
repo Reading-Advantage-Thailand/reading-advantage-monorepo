@@ -1,0 +1,5 @@
+GATE=TR7-probe-emit
+TARGET=packages/game-cartridges/package.json packages/game-cartridges-3d/package.json packages/advantage-play-kit-3d/package.json packages/codecamp-knowledge/package.json packages/db/tsconfig.build.json
+CMD=rg -c --no-ignore "emitDeclarationOnly|tsc -p tsconfig" <targets>
+PROBE_HITS=4
+EXIT=0

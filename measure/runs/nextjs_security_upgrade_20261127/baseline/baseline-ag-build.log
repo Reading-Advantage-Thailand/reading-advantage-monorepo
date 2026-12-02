@@ -1,0 +1,19 @@
+$ next build
+▲ Next.js 16.4.1 (Turbopack)
+✓ Running next.config.ts took 19ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 6.0s
+  Running TypeScript ...
+src/lib/apk/content-route.ts(211,13): error TS2322: Type 'unknown' is not assignable to type 'readonly { term: string; translation: string; }[]'.
+Failed to type check.
+
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/apps/advantage-games:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] vocabulary-games@0.1.0 build: `next build`
+Exit status 1

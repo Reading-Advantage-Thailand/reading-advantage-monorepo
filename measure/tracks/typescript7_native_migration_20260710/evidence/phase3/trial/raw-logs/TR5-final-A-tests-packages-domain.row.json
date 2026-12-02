@@ -1,0 +1,29 @@
+{
+  "workspace": "packages/domain",
+  "package_name": "@reading-advantage/domain",
+  "script": "vitest run",
+  "command": "pnpm --filter @reading-advantage/domain exec vitest run --maxWorkers=1",
+  "compiler": "5.9.3",
+  "exit_status": 1,
+  "timed_out": false,
+  "runner": "vitest",
+  "files_total": 188,
+  "files_failed": 1,
+  "tests_total": 2365,
+  "tests_passed": 2345,
+  "tests_failed": 1,
+  "tests_skipped": 19,
+  "failures": [
+    [
+      "src/activity/__tests__/activity-drizzle-integration.test.ts",
+      "activity Drizzle outbox and Codecamp mastery > migrates, verifies, persists, projects, and idempotently replays a tutorial report"
+    ]
+  ],
+  "peak_rss_kib": 2199796,
+  "elapsed_ms": 160450,
+  "load1_start": 5.51,
+  "load_wait_s": 0,
+  "valid": true,
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-tests-packages-domain.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-tests-packages-domain.time"
+}

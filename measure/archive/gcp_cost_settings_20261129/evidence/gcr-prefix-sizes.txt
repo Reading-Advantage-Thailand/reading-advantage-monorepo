@@ -1,0 +1,8 @@
+article-images   1535475810
+audios-words     1715149248
+audios           908766432
+containers       344903621039
+images           33707088381
+test-audios      56892136
+training-data    339793
+tts              17945550744

@@ -1,0 +1,30 @@
+$ vitest run
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/apps/accounting
+
+ ❯ app/_components/intake-documents-list.test.tsx (1 test | 1 failed) 6ms
+     × renders a year-file duplicate row with the duplicate label, no submission link, and no approve or reject action 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  app/_components/intake-documents-list.test.tsx > the year-file duplicate display in the intake list > renders a year-file duplicate row with the duplicate label, no submission link, and no approve or reject action
+AssertionError: The component apps/accounting/app/_components/intake-documents-list.tsx is missing. Plan task 7.2 creates it; the 10.3 list row fails here until then (fact Y6).: expected null not to be null
+ ❯ app/_components/intake-documents-list.test.tsx:119:11
+    117|       "The component apps/accounting/app/_components/intake-documents-…
+    118|         "Plan task 7.2 creates it; the 10.3 list row fails here until …
+    119|     ).not.toBeNull();
+       |           ^
+    120|     const component = module?.IntakeDocumentsList;
+    121|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 58 passed (59)
+      Tests  1 failed | 577 passed (578)
+   Start at  06:57:42
+   Duration  27.65s (transform 1.63s, setup 2.27s, import 8.70s, tests 4.47s, environment 6.59s)
+
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/apps/accounting:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] accounting@0.1.0 test: `vitest run`
+Exit status 1

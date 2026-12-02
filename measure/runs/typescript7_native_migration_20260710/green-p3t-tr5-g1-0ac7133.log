@@ -1,0 +1,91 @@
+Green run log: TR5 round R2 (group G1 types-default), option B.
+Role: Measure Junior Green. Model: HungerG Free.
+Track: typescript7_native_migration_20260710.
+Phase: Phase 3: TypeScript 7 trial (PM step 1), task TR5.
+Date: 2026-11-28.
+Records worktree: /home/daniebo/Desktop/rama-worktrees/ts7-phase3.
+Trial worktree: /home/daniebo/Desktop/rama-worktrees/ts7-trial.
+
+Bases:
+- phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+- P3_TR5_BASE: 28742976da03bd8c677087996fe7bab828b3f2b1
+- role_base_sha: 59de39c9549e5bd0d2b23135b1238d2a020e25dd
+- Red commit 59de39c9549e5bd0d2b23135b1238d2a020e25dd is inside P3_TR5_BASE..HEAD.
+
+Scope:
+- G1 covers 13 types-default rows.
+- packages/architecture-enforcement stays whole in G4. Its tsconfig did not change.
+- The trial commit changes 13 tsconfig files. It adds only node or vitest/globals types entries.
+- No manifest, lockfile, or production source changed.
+
+Targeted Red rerun:
+- Exit: 1.
+- Result: Ran 49 tests. FAILED (failures=17). No errors part.
+- The failures cited missing fixes.json and patches/G1.patch.
+
+Trial commit:
+- SHA: 62b3654b18503cc47c0544647e340fed38dc1869.
+- Subject: chore(trial): fix G1 types-default (track_id: typescript7_native_migration_20260710).
+- Epoch: 1795882194.
+- The staged .puppeteerrc.cjs stayed out of the commit.
+
+Heavy reruns:
+- TR5-state exited 0. It reported TypeScript 7.0.2 and TypeScript 5.9.3.
+- Every B and A rerun used heavy-run at p2 with HEAVY_MIN_AVAIL_MB=1500.
+- HEAVY_MAX_LOAD1 was 6. HEAVY_LOAD_WAIT_S was 60.
+- All 13 final B rows exited 0 with zero diagnostics.
+- All 13 final A rows exited 0 with zero diagnostics.
+- packages/codecamp-knowledge ran both tsc segments on both sides. Every segment exited 0.
+- Attempt 1 hit the load cap. Attempt 2 ran all B rows.
+- Sales and science attempt 2 reused stale incremental diagnostics.
+- Green removed their ignored tsconfig.tsbuildinfo files. Attempt 3 passed for both.
+- No install ran.
+
+Evidence:
+- fixes.json holds 13 fixed entries and 29 passing gate entries.
+- patches/G1.patch applies to trial base dd669e5f8429df04c427a8b6ec519829b0cb13c6.
+- The patch subject line is unwrapped so the required commit marks stay contiguous.
+- Residual diagnostics: 0.
+- Phase 5 follow-up: four workspaces must declare @types/node and refresh the lockfile.
+
+Gates:
+- Full pre-commit Green command: exit 0, Ran 102 tests, OK.
+- G1 class after the patch-header correction: exit 0, Ran 18 tests, OK.
+- The post-commit Green command must include the records implementation SHA.
+
+New files:
+- evidence/phase3/trial/capture-tr5.py.
+- evidence/phase3/trial/fixes.json.
+- evidence/phase3/trial/patches/G1.patch.
+- evidence/phase3/trial/raw-logs/TR5-G1-*.
+- measure/runs/typescript7_native_migration_20260710/green-p3t-tr5-g1-0ac7133.log.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 Fix the regression list found by the trial
+round: R2 group G1 types-default
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
+role_base_sha: 59de39c9549e5bd0d2b23135b1238d2a020e25dd
+status: pass
+resulting_head: reported in the final handoff
+trial_commit: 62b3654b18503cc47c0544647e340fed38dc1869
+records_commit: reported in the final handoff
+plan_commit: reported in the final handoff
+targeted_red_result: exit 1; Ran 49 tests; FAILED (failures=17); no errors part
+green_test_precommit: exit 0; Ran 102 tests; OK
+g1_rows_7_0_2: apps/sales-advantage; apps/science-advantage; packages/advantage-play-kit-3d; packages/auth; packages/auth-client; packages/codecamp-knowledge; packages/db; packages/game-cartridges; packages/game-contracts; packages/integrations/github; packages/mastery-runtime-compat; packages/types; packages/webhooks
+g1_rows_5_9_3: apps/sales-advantage; apps/science-advantage; packages/advantage-play-kit-3d; packages/auth; packages/auth-client; packages/codecamp-knowledge; packages/db; packages/game-cartridges; packages/game-contracts; packages/integrations/github; packages/mastery-runtime-compat; packages/types; packages/webhooks
+residual_diagnostics: 0
+codecamp_segments: 2 on 7.0.2 and 2 on 5.9.3; all exit 0
+architecture_enforcement: unchanged; whole row stays in G4
+tasks_completed: none; TR5 stays in progress
+new_files: evidence/phase3/trial/capture-tr5.py; evidence/phase3/trial/fixes.json; evidence/phase3/trial/patches/G1.patch; evidence/phase3/trial/raw-logs/TR5-G1-*; measure/runs/typescript7_native_migration_20260710/green-p3t-tr5-g1-0ac7133.log
+trial_changes: 13 tsconfig files only
+install: none
+push: none
+deploy: none
+handoff: G1 is ready for review R3. G2 remains next. The four missing @types/node declarations stay as Phase 5 follow-ups.
+END_MEASURE_AGENT_RESULT

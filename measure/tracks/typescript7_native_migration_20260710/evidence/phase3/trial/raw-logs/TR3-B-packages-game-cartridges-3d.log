@@ -1,0 +1,51 @@
+GATE=TR3-B-packages-game-cartridges-3d
+CMD=capture-test-runs.py --workspace packages/game-cartridges-3d --gate TR3-B-packages-game-cartridges-3d
+START_EPOCH=1795865619
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=10.05
+MEMAVAIL_MB_START=14985
+SWAPFREE_KIB_START=5395948
+DISK_FREE_MB=536048
+TSC_VERSION=Version 7.0.2
+WS=packages/game-cartridges-3d
+RUNNER=vitest
+TEST_FILES_GIT=128
+TSC_VERSION=Version 7.0.2
+WS=packages/game-cartridges-3d
+RUNNER=vitest
+TEST_FILES_GIT=128
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/game-cartridges-3d exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=5.93
+LOAD_WAIT_S=40
+MEMAVAIL_MB_START=16308
+SWAPFREE_KIB_START=5396024
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/game-cartridges-3d
+
+
+ Test Files  128 passed (128)
+      Tests  2011 passed (2011)
+   Start at  18:34:21
+   Duration  29.29s (transform 1.92s, setup 0ms, import 8.87s, tests 8.91s, environment 10ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=366636
+ELAPSED_MS=31830
+LOAD1_START=5.93
+LOAD1_END=4.70
+SWAPFREE_KIB_END=5396048
+WS_EXIT=0
+PEAK_RSS_KIB=366636
+ELAPSED_MS=31830
+LOAD1_START=5.93
+LOAD1_END=4.70
+SWAPFREE_KIB_END=5396048
+VALID=1
+SWAPFREE_KIB_END=5396048
+LOAD1_END=4.70
+EXIT=0
+ELAPSED_S=72

@@ -1,0 +1,69 @@
+WS=apps/accounts
+SIDE=A
+ATTEMPT=4
+TRIAL_HEAD=22f80cb65cc8573da9a491b95b68f8bf1e481df4
+TSC_VERSION=Version 5.9.3
+TYPESCRIPT_PACKAGE=5.9.3
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-g2.py
+DIRTY=0
+PROBE=0
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=3.45
+MEMAVAIL_MB_START=20030
+SWAPFREE_KIB_START=2247684
+$ node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json && node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.test.json
+$ node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json
+TS_MODULE=/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/lib/typescript.js VERSION=5.9.3
+$ node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.test.json
+TS_MODULE=/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/lib/typescript.js VERSION=5.9.3
+lib/server/company-identity-route-bindings.test.ts(93,25): error TS2339: Property 'createSourceFile' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(93,63): error TS2339: Property 'ScriptTarget' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(93,93): error TS2339: Property 'ScriptKind' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(95,44): error TS7006: Parameter 'statement' implicitly has an 'any' type.
+lib/server/company-identity-route-bindings.test.ts(96,12): error TS2339: Property 'isFunctionDeclaration' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(97,12): error TS2339: Property 'isVariableStatement' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(97,96): error TS7006: Parameter 'declaration' implicitly has an 'any' type.
+lib/server/company-identity-route-bindings.test.ts(97,115): error TS2339: Property 'isIdentifier' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(101,27): error TS2694: Namespace '"/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version"' has no exported member 'Node'.
+lib/server/company-identity-route-bindings.test.ts(102,12): error TS2339: Property 'isPropertyAccessExpression' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(103,12): error TS2339: Property 'isIdentifier' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(107,22): error TS2694: Namespace '"/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version"' has no exported member 'Node'.
+lib/server/company-identity-route-bindings.test.ts(115,8): error TS2339: Property 'forEachChild' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(121,35): error TS2694: Namespace '"/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version"' has no exported member 'Statement'.
+lib/server/company-identity-route-bindings.test.ts(122,32): error TS2694: Namespace '"/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version"' has no exported member 'Modifier'.
+lib/server/company-identity-route-bindings.test.ts(122,48): error TS2339: Property 'canHaveModifiers' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(123,11): error TS2339: Property 'getModifiers' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(126,19): error TS2694: Namespace '"/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version"' has no exported member 'Modifier'.
+lib/server/company-identity-route-bindings.test.ts(127,28): error TS2339: Property 'SyntaxKind' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(139,25): error TS2339: Property 'createSourceFile' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(142,8): error TS2339: Property 'ScriptTarget' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(144,8): error TS2339: Property 'ScriptKind' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(149,12): error TS2339: Property 'isFunctionDeclaration' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(154,12): error TS2339: Property 'isVariableStatement' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(156,17): error TS2339: Property 'isIdentifier' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(213,25): error TS2339: Property 'createSourceFile' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(216,8): error TS2339: Property 'ScriptTarget' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(218,8): error TS2339: Property 'ScriptKind' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(221,27): error TS2694: Namespace '"/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version"' has no exported member 'Node'.
+lib/server/company-identity-route-bindings.test.ts(222,12): error TS2339: Property 'isIdentifier' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+lib/server/company-identity-route-bindings.test.ts(225,20): error TS2339: Property 'forEachChild' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+
+SEGMENT=1
+SEGMENT_COMMAND=node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json
+SEG_EXIT=0
+SEGMENT_DIAGNOSTICS=0
+SEGMENT=2
+SEGMENT_COMMAND=node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.test.json
+SEG_EXIT=1
+SEGMENT_DIAGNOSTICS=28
+SCRIPT_EXIT=1
+DIAGNOSTICS=28
+WARNINGS=0
+PEAK_RSS_KIB=733156
+ELAPSED_MS=6090
+LOAD1_END=3.58
+SWAP_GROWTH_KIB=1332
+VALID=1
+TSCONFIG_CHANGED=0
+TSCONFIG_CHANGED_PATHS=apps/accounts/tsconfig.json,apps/activity-vinext-fixture/tsconfig.json,apps/marketing/tsconfig.json,apps/workbooks/tsconfig.json,packages/sales-knowledge/tsconfig.json,services/worker/tsconfig.json

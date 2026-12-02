@@ -1,0 +1,51 @@
+GATE=TR4-A-tests-packages-advantage-play-kit
+CMD=capture-test-runs.py --workspace packages/advantage-play-kit --gate TR4-A-tests-packages-advantage-play-kit
+START_EPOCH=1795875776
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=3.04
+MEMAVAIL_MB_START=16007
+SWAPFREE_KIB_START=2871384
+DISK_FREE_MB=495067
+TSC_VERSION=Version 5.9.3
+WS=packages/advantage-play-kit
+RUNNER=vitest
+TEST_FILES_GIT=79
+TSC_VERSION=Version 5.9.3
+WS=packages/advantage-play-kit
+RUNNER=vitest
+TEST_FILES_GIT=79
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/advantage-play-kit exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 5.9.3
+LOAD1_START=3.04
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16012
+SWAPFREE_KIB_START=2871384
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/advantage-play-kit
+
+
+ Test Files  79 passed (79)
+      Tests  755 passed (755)
+   Start at  21:23:04
+   Duration  78.48s (transform 1.16s, setup 0ms, import 4.63s, tests 30.19s, environment 36.09s)
+
+WS_EXIT=0
+PEAK_RSS_KIB=1228732
+ELAPSED_MS=86640
+LOAD1_START=3.04
+LOAD1_END=2.94
+SWAPFREE_KIB_END=2871424
+WS_EXIT=0
+PEAK_RSS_KIB=1228732
+ELAPSED_MS=86640
+LOAD1_START=3.04
+LOAD1_END=2.94
+SWAPFREE_KIB_END=2871424
+VALID=1
+SWAPFREE_KIB_END=2871424
+LOAD1_END=2.94
+EXIT=0
+ELAPSED_S=87

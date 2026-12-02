@@ -1,0 +1,654 @@
+{
+  "label": "after",
+  "region": "asia-southeast1",
+  "services": [
+    {
+      "project": "www-reading-advantage",
+      "service": "www-reading-advantage",
+      "serviceLevelMin": null,
+      "serviceLevelMinGcloud": "1",
+      "templateRevision": "www-reading-advantage-costfix",
+      "templateMinScale": "1",
+      "cpuThrottling": "true",
+      "cpu": "1",
+      "memory": "512Mi",
+      "traffic": [
+        {
+          "revision": "www-reading-advantage-00274-pp5",
+          "percent": 100,
+          "tag": "www-review-fr05"
+        },
+        {
+          "revision": "www-reading-advantage-costfix",
+          "percent": null,
+          "tag": "costfix"
+        }
+      ],
+      "revisions": {
+        "www-reading-advantage-costfix": {
+          "created": "2026-11-29T15:09:13.146666Z",
+          "minScale": "1",
+          "maxScale": "10",
+          "cpuThrottling": "true",
+          "cpu": "1",
+          "memory": "512Mi",
+          "tag": "costfix"
+        },
+        "www-reading-advantage-00274-pp5": {
+          "created": "2026-11-26T22:01:20.994171Z",
+          "minScale": "1",
+          "maxScale": "10",
+          "cpuThrottling": "false",
+          "cpu": "2",
+          "memory": "2Gi",
+          "tag": "www-review-fr05"
+        }
+      }
+    },
+    {
+      "project": "reading-advantage",
+      "service": "accounting",
+      "serviceLevelMin": null,
+      "serviceLevelMinGcloud": null,
+      "templateRevision": "accounting-min0a",
+      "templateMinScale": null,
+      "cpuThrottling": null,
+      "cpu": "1000m",
+      "memory": "512Mi",
+      "traffic": [
+        {
+          "revision": "accounting-min0a",
+          "percent": 100,
+          "tag": "min0-acc"
+        }
+      ],
+      "revisions": {
+        "accounting-min0a": {
+          "created": "2026-11-29T14:33:46.249214Z",
+          "minScale": null,
+          "maxScale": "10",
+          "cpuThrottling": null,
+          "cpu": "1000m",
+          "memory": "512Mi",
+          "tag": "min0-acc"
+        },
+        "accounting-00014-qrq": {
+          "created": "2026-11-29T14:16:47.408522Z",
+          "minScale": null,
+          "maxScale": "10",
+          "cpuThrottling": null,
+          "cpu": "1000m",
+          "memory": "512Mi",
+          "tag": null
+        }
+      }
+    },
+    {
+      "project": "reading-advantage",
+      "service": "accounts",
+      "serviceLevelMin": null,
+      "serviceLevelMinGcloud": "1",
+      "templateRevision": "accounts-00021-qox",
+      "templateMinScale": "1",
+      "cpuThrottling": null,
+      "cpu": "1000m",
+      "memory": "512Mi",
+      "traffic": [
+        {
+          "revision": "accounts-00020-kab",
+          "percent": null,
+          "tag": "ac-4aff5265"
+        },
+        {
+          "revision": "accounts-00021-qox",
+          "percent": 100,
+          "tag": "ac-be3ca676"
+        }
+      ],
+      "revisions": {
+        "accounts-00021-qox": {
+          "created": "2026-11-27T00:27:50.614135Z",
+          "minScale": "1",
+          "maxScale": "20",
+          "cpuThrottling": null,
+          "cpu": "1000m",
+          "memory": "512Mi",
+          "tag": "ac-be3ca676"
+        },
+        "accounts-00020-kab": {
+          "created": "2026-11-26T23:28:34.481325Z",
+          "minScale": "1",
+          "maxScale": "20",
+          "cpuThrottling": null,
+          "cpu": "1000m",
+          "memory": "512Mi",
+          "tag": "ac-4aff5265"
+        }
+      }
+    },
+    {
+      "project": "reading-advantage",
+      "service": "admin-console",
+      "serviceLevelMin": null,
+      "serviceLevelMinGcloud": null,
+      "templateRevision": null,
+      "templateMinScale": null,
+      "cpuThrottling": null,
+      "cpu": "1",
+      "memory": "512Mi",
+      "traffic": [
+        {
+          "revision": "admin-console-00056-dpb",
+          "percent": 100,
+          "tag": null
+        }
+      ],
+      "revisions": {
+        "admin-console-00056-dpb": {
+          "created": "2026-11-17T06:23:03.665786Z",
+          "minScale": null,
+          "maxScale": "3",
+          "cpuThrottling": null,
+          "cpu": "1",
+          "memory": "512Mi",
+          "tag": null
+        },
+        "admin-console-00055-c2n": {
+          "created": "2026-11-16T13:23:08.538809Z",
+          "minScale": null,
+          "maxScale": "3",
+          "cpuThrottling": null,
+          "cpu": "1",
+          "memory": "512Mi",
+          "tag": null
+        }
+      }
+    },
+    {
+      "project": "reading-advantage",
+      "service": "codecamp-advantage",
+      "serviceLevelMin": null,
+      "serviceLevelMinGcloud": null,
+      "templateRevision": "codecamp-advantage-min0c",
+      "templateMinScale": null,
+      "cpuThrottling": null,
+      "cpu": "1000m",
+      "memory": "512Mi",
+      "traffic": [
+        {
+          "revision": "codecamp-advantage-min0c",
+          "percent": 100,
+          "tag": "min0-codecamp"
+        }
+      ],
+      "revisions": {
+        "codecamp-advantage-min0c": {
+          "created": "2026-11-29T14:35:01.650542Z",
+          "minScale": null,
+          "maxScale": "100",
+          "cpuThrottling": null,
+          "cpu": "1000m",
+          "memory": "512Mi",
+          "tag": "min0-codecamp"
+        },
+        "codecamp-advantage-00019-lt4": {
+          "created": "2026-11-29T14:17:08.765163Z",
+          "minScale": null,
+          "maxScale": "100",
+          "cpuThrottling": null,
+          "cpu": "1000m",
+          "memory": "512Mi",
+          "tag": null
+        }
+      }
+    },
+    {
+      "project": "reading-advantage",
+      "service": "finance-mlm-service",
+      "serviceLevelMin": null,
+      "serviceLevelMinGcloud": null,
+      "templateRevision": null,
+      "templateMinScale": null,
+      "cpuThrottling": null,
+      "cpu": "1",
+      "memory": "512Mi",
+      "traffic": [
+        {
+          "revision": "finance-mlm-service-00069-22g",
+          "percent": 100,
+          "tag": null
+        }
+      ],
+      "revisions": {
+        "finance-mlm-service-00069-22g": {
+          "created": "2026-11-17T06:22:32.113021Z",
+          "minScale": null,
+          "maxScale": "3",
+          "cpuThrottling": null,
+          "cpu": "1",
+          "memory": "512Mi",
+          "tag": null
+        },
+        "finance-mlm-service-00068-2ff": {
+          "created": "2026-11-16T13:23:01.274591Z",
+          "minScale": null,
+          "maxScale": "3",
+          "cpuThrottling": null,
+          "cpu": "1",
+          "memory": "512Mi",
+          "tag": null
+        }
+      }
+    },
+    {
+      "project": "reading-advantage",
+      "service": "identity-service",
+      "serviceLevelMin": null,
+      "serviceLevelMinGcloud": null,
+      "templateRevision": null,
+      "templateMinScale": null,
+      "cpuThrottling": null,
+      "cpu": "1",
+      "memory": "512Mi",
+      "traffic": [
+        {
+          "revision": "identity-service-00066-flg",
+          "percent": 100,
+          "tag": null
+        }
+      ],
+      "revisions": {
+        "identity-service-00066-flg": {
+          "created": "2026-11-17T06:22:40.182691Z",
+          "minScale": null,
+          "maxScale": "3",
+          "cpuThrottling": null,
+          "cpu": "1",
+          "memory": "512Mi",
+          "tag": null
+        },
+        "identity-service-00065-wr8": {
+          "created": "2026-11-16T13:23:00.918830Z",
+          "minScale": null,
+          "maxScale": "3",
+          "cpuThrottling": null,
+          "cpu": "1",
+          "memory": "512Mi",
+          "tag": null
+        }
+      }
+    },
+    {
+      "project": "reading-advantage",
+      "service": "learning-service",
+      "serviceLevelMin": null,
+      "serviceLevelMinGcloud": null,
+      "templateRevision": null,
+      "templateMinScale": null,
+      "cpuThrottling": null,
+      "cpu": "1",
+      "memory": "512Mi",
+      "traffic": [
+        {
+          "revision": "learning-service-00091-r9q",
+          "percent": 100,
+          "tag": null
+        }
+      ],
+      "revisions": {
+        "learning-service-00091-r9q": {
+          "created": "2026-11-17T06:22:27.744942Z",
+          "minScale": null,
+          "maxScale": "3",
+          "cpuThrottling": null,
+          "cpu": "1",
+          "memory": "512Mi",
+          "tag": null
+        },
+        "learning-service-00090-nbj": {
+          "created": "2026-11-16T13:23:06.941498Z",
+          "minScale": null,
+          "maxScale": "3",
+          "cpuThrottling": null,
+          "cpu": "1",
+          "memory": "512Mi",
+          "tag": null
+        }
+      }
+    },
+    {
+      "project": "reading-advantage",
+      "service": "marketing",
+      "serviceLevelMin": null,
+      "serviceLevelMinGcloud": null,
+      "templateRevision": "marketing-00030-siz",
+      "templateMinScale": null,
+      "cpuThrottling": null,
+      "cpu": "1000m",
+      "memory": "512Mi",
+      "traffic": [
+        {
+          "revision": "marketing-00027-wit",
+          "percent": null,
+          "tag": "c1bebc13a"
+        },
+        {
+          "revision": "marketing-00030-siz",
+          "percent": 100,
+          "tag": "c558db86e"
+        }
+      ],
+      "revisions": {
+        "marketing-00030-siz": {
+          "created": "2026-11-26T23:33:20.430277Z",
+          "minScale": null,
+          "maxScale": "10",
+          "cpuThrottling": null,
+          "cpu": "1000m",
+          "memory": "512Mi",
+          "tag": "c558db86e"
+        },
+        "marketing-00027-wit": {
+          "created": "2026-11-26T21:58:28.965060Z",
+          "minScale": null,
+          "maxScale": "10",
+          "cpuThrottling": null,
+          "cpu": "1000m",
+          "memory": "512Mi",
+          "tag": "c1bebc13a"
+        }
+      }
+    },
+    {
+      "project": "reading-advantage",
+      "service": "reading-advantage-web",
+      "serviceLevelMin": null,
+      "serviceLevelMinGcloud": null,
+      "templateRevision": null,
+      "templateMinScale": null,
+      "cpuThrottling": null,
+      "cpu": "1",
+      "memory": "1Gi",
+      "traffic": [
+        {
+          "revision": "reading-advantage-web-00794-sdj",
+          "percent": 100,
+          "tag": null
+        }
+      ],
+      "revisions": {
+        "reading-advantage-web-00794-sdj": {
+          "created": "2026-07-02T12:15:43.028298Z",
+          "minScale": null,
+          "maxScale": "3",
+          "cpuThrottling": null,
+          "cpu": "1",
+          "memory": "1Gi",
+          "tag": null
+        },
+        "reading-advantage-web-00793-qfr": {
+          "created": "2026-06-25T06:34:11.953246Z",
+          "minScale": null,
+          "maxScale": "3",
+          "cpuThrottling": null,
+          "cpu": "1",
+          "memory": "1Gi",
+          "tag": null
+        }
+      }
+    },
+    {
+      "project": "reading-advantage",
+      "service": "sales-advantage",
+      "serviceLevelMin": null,
+      "serviceLevelMinGcloud": "1",
+      "templateRevision": "sales-advantage-00019-zir",
+      "templateMinScale": "1",
+      "cpuThrottling": null,
+      "cpu": "1000m",
+      "memory": "512Mi",
+      "traffic": [
+        {
+          "revision": "sales-advantage-00018-giv",
+          "percent": null,
+          "tag": "legacy-rollback"
+        },
+        {
+          "revision": "sales-advantage-00019-zir",
+          "percent": 100,
+          "tag": "candidate"
+        }
+      ],
+      "revisions": {
+        "sales-advantage-00019-zir": {
+          "created": "2026-09-24T16:59:38.071848Z",
+          "minScale": "1",
+          "maxScale": "100",
+          "cpuThrottling": null,
+          "cpu": "1000m",
+          "memory": "512Mi",
+          "tag": "candidate"
+        },
+        "sales-advantage-00018-giv": {
+          "created": "2026-09-24T16:57:59.878070Z",
+          "minScale": "1",
+          "maxScale": "100",
+          "cpuThrottling": null,
+          "cpu": "1000m",
+          "memory": "512Mi",
+          "tag": "legacy-rollback"
+        }
+      }
+    },
+    {
+      "project": "reading-advantage",
+      "service": "student-liff",
+      "serviceLevelMin": null,
+      "serviceLevelMinGcloud": null,
+      "templateRevision": null,
+      "templateMinScale": null,
+      "cpuThrottling": null,
+      "cpu": "1",
+      "memory": "512Mi",
+      "traffic": [
+        {
+          "revision": "student-liff-00089-hvp",
+          "percent": 100,
+          "tag": null
+        }
+      ],
+      "revisions": {
+        "student-liff-00089-hvp": {
+          "created": "2026-11-25T13:54:52.469066Z",
+          "minScale": null,
+          "maxScale": "5",
+          "cpuThrottling": null,
+          "cpu": "1",
+          "memory": "512Mi",
+          "tag": null
+        },
+        "student-liff-00088-6sk": {
+          "created": "2026-11-25T11:06:44.768992Z",
+          "minScale": null,
+          "maxScale": "5",
+          "cpuThrottling": null,
+          "cpu": "1",
+          "memory": "512Mi",
+          "tag": null
+        }
+      }
+    },
+    {
+      "project": "reading-advantage",
+      "service": "tutor-pwa",
+      "serviceLevelMin": null,
+      "serviceLevelMinGcloud": null,
+      "templateRevision": null,
+      "templateMinScale": null,
+      "cpuThrottling": null,
+      "cpu": "1000m",
+      "memory": "512Mi",
+      "traffic": [
+        {
+          "revision": "tutor-pwa-00094-vbc",
+          "percent": 100,
+          "tag": null
+        }
+      ],
+      "revisions": {
+        "tutor-pwa-00094-vbc": {
+          "created": "2026-11-17T06:23:23.714074Z",
+          "minScale": null,
+          "maxScale": "5",
+          "cpuThrottling": null,
+          "cpu": "1000m",
+          "memory": "512Mi",
+          "tag": null
+        },
+        "tutor-pwa-00093-54w": {
+          "created": "2026-11-16T13:24:26.990452Z",
+          "minScale": null,
+          "maxScale": "5",
+          "cpuThrottling": null,
+          "cpu": "1000m",
+          "memory": "512Mi",
+          "tag": null
+        }
+      }
+    },
+    {
+      "project": "codecamp-advantage",
+      "service": "codecamp-advantage",
+      "serviceLevelMin": null,
+      "serviceLevelMinGcloud": null,
+      "templateRevision": "codecamp-advantage-00033-zum",
+      "templateMinScale": "1",
+      "cpuThrottling": null,
+      "cpu": "1000m",
+      "memory": "512Mi",
+      "traffic": [
+        {
+          "revision": "codecamp-advantage-00031-yip",
+          "percent": 100,
+          "tag": null
+        },
+        {
+          "revision": "codecamp-advantage-00033-zum",
+          "percent": null,
+          "tag": "sso-candidate"
+        }
+      ],
+      "revisions": {
+        "codecamp-advantage-00033-zum": {
+          "created": "2026-09-24T18:04:34.656442Z",
+          "minScale": "1",
+          "maxScale": "100",
+          "cpuThrottling": null,
+          "cpu": "1000m",
+          "memory": "512Mi",
+          "tag": "sso-candidate"
+        },
+        "codecamp-advantage-00031-yip": {
+          "created": "2026-08-10T16:53:45.897780Z",
+          "minScale": "1",
+          "maxScale": "100",
+          "cpuThrottling": null,
+          "cpu": "1000m",
+          "memory": "512Mi",
+          "tag": null
+        }
+      }
+    },
+    {
+      "project": "primary-advantage",
+      "service": "primary-advantage-app",
+      "serviceLevelMin": null,
+      "serviceLevelMinGcloud": null,
+      "templateRevision": "primary-advantage-app-00155-xah",
+      "templateMinScale": null,
+      "cpuThrottling": null,
+      "cpu": "1000m",
+      "memory": "512Mi",
+      "traffic": [
+        {
+          "revision": "primary-advantage-app-00141-q2d",
+          "percent": 100,
+          "tag": null
+        },
+        {
+          "revision": "primary-advantage-app-00155-xah",
+          "percent": null,
+          "tag": "pa-9b983104"
+        }
+      ],
+      "revisions": {
+        "primary-advantage-app-00155-xah": {
+          "created": "2026-11-26T23:58:12.819572Z",
+          "minScale": null,
+          "maxScale": "20",
+          "cpuThrottling": null,
+          "cpu": "1000m",
+          "memory": "512Mi",
+          "tag": "pa-9b983104"
+        },
+        "primary-advantage-app-00141-q2d": {
+          "created": "2026-11-13T03:03:02.114566Z",
+          "minScale": null,
+          "maxScale": "20",
+          "cpuThrottling": null,
+          "cpu": "1000m",
+          "memory": "512Mi",
+          "tag": null
+        }
+      }
+    },
+    {
+      "project": "primary-advantage",
+      "service": "storytime-app",
+      "serviceLevelMin": null,
+      "serviceLevelMinGcloud": null,
+      "templateRevision": "storytime-app-00048-xel",
+      "templateMinScale": null,
+      "cpuThrottling": null,
+      "cpu": "1",
+      "memory": "512Mi",
+      "traffic": [
+        {
+          "revision": "storytime-app-00045-jeg",
+          "percent": null,
+          "tag": "st-6f5adc95"
+        },
+        {
+          "revision": "storytime-app-00048-xel",
+          "percent": 100,
+          "tag": "st-8d4acef9"
+        },
+        {
+          "revision": "storytime-app-00045-jeg",
+          "percent": null,
+          "tag": "st-review-launch"
+        }
+      ],
+      "revisions": {
+        "storytime-app-00048-xel": {
+          "created": "2026-11-28T21:48:51.182985Z",
+          "minScale": null,
+          "maxScale": "10",
+          "cpuThrottling": null,
+          "cpu": "1",
+          "memory": "512Mi",
+          "tag": "st-8d4acef9"
+        },
+        "storytime-app-00045-jeg": {
+          "created": "2026-11-26T01:01:41.451181Z",
+          "minScale": null,
+          "maxScale": "10",
+          "cpuThrottling": null,
+          "cpu": "1",
+          "memory": "512Mi",
+          "tag": "st-review-launch"
+        }
+      }
+    }
+  ]
+}

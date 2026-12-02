@@ -1,0 +1,51 @@
+GATE=TR3-B-packages-auth
+CMD=capture-test-runs.py --workspace packages/auth --gate TR3-B-packages-auth
+START_EPOCH=1795864657
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=5.06
+MEMAVAIL_MB_START=15626
+SWAPFREE_KIB_START=5172324
+DISK_FREE_MB=538304
+TSC_VERSION=Version 7.0.2
+WS=packages/auth
+RUNNER=vitest
+TEST_FILES_GIT=38
+TSC_VERSION=Version 7.0.2
+WS=packages/auth
+RUNNER=vitest
+TEST_FILES_GIT=38
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/auth exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=4.89
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=15611
+SWAPFREE_KIB_START=5172324
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/auth
+
+
+ Test Files  35 passed | 3 skipped (38)
+      Tests  354 passed | 9 skipped (363)
+   Start at  18:17:50
+   Duration  12.99s (transform 758ms, setup 0ms, import 6.61s, tests 2.48s, environment 3ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=307676
+ELAPSED_MS=26010
+LOAD1_START=4.89
+LOAD1_END=4.62
+SWAPFREE_KIB_END=5172120
+WS_EXIT=0
+PEAK_RSS_KIB=307676
+ELAPSED_MS=26010
+LOAD1_START=4.89
+LOAD1_END=4.62
+SWAPFREE_KIB_END=5172120
+VALID=1
+SWAPFREE_KIB_END=5172120
+LOAD1_END=4.62
+EXIT=0
+ELAPSED_S=26

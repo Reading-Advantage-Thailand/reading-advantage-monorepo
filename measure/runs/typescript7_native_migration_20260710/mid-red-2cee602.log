@@ -1,0 +1,40 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 round R7 G3 remediation round 1 Red (Review A on records HEAD 2cee602d1)
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: 2cee602d16dab7db99b0da452fadc8848eb0023a
+p3_tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
+status: red-failing-first
+red_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 56042129748565599c98459bf579b2e432d8a3a4 437840ccef267bae442fcdf2b47c0d92382db939 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 b8e7af09e 1f4434dac 481d9050 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2 2cee602d16dab7db99b0da452fadc8848eb0023a" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG3Tests
+red_result: exit non-zero with assertion failures only and no errors part
+new_tests:
+test_wrapper_records_match_sources
+test_entry_class_matches_control
+test_side_a_rows_are_type_checks
+test_routed_boot_closure_evidence
+test_boot_closure_negative_fixtures
+test_boot_closure_positive_fixture
+guards_passing_at_base:
+test_boot_closure_negative_fixtures
+test_boot_closure_positive_fixture
+test_positive_control (extended with wrapper, classify, and side-A cases)
+test_negative_variants (extended with wrapper, classify, and side-A cases)
+test_green_commits_after_tr5_base
+all P3TrialHelperTests cases
+all P3TrialScopeTests cases
+failing_rules_on_current_records:
+- wrapper: all eight rerun gates fail; each names no wrapper source record (values also differ from /tmp/opencode/g3-*.wrap for seven gates: T-apk, T-mastery, T-marketing, ai-repro, A-apk, A-mastery, A-ai).
+- class: packages/ai fails; stored unchanged-pass differs from the classify recount regression (control exit 0, new B log exit 1 with the original pair). The three fixed rows recount unchanged-pass and pass.
+- side-A kind: all four A rows fail; each runs ts59-check.mjs but is recorded as runner vitest. APK and marketing also fail dual-green true with no real matching control test rerun. Mastery and ai pass the dual-green half (not-checked with reason).
+- boot closure: the marketing boot claim fails; the rerun row test counts (None) differ from the log recount (14 passed, 0 failed). The closed marker, trial commit, command, labeled counts, exit, and workspace-relative pair all pass; the row counts are the failing lever.
+failure_cause: current Green records only; no import or syntax error; no scope or hunk rule cited
+earlier_classes: TR1-TR4 plus G1 and G2 exit 0 with the same base and Green list
+vinext_module: exit 0
+notes:
+- Nothing weakened: all prior G3 assertions unchanged; prior 24 G3 cases pass on the current records.
+- TR4 SHA correction kept: 56042129748565599c98459bf579b2e432d8a3a4 resolves; the brief string with the extra 8 never resolves.
+- No install, build, type check, or heavy job ran. No production code, manifest, or lockfile changed. No push and no deploy ran. TR5 stays [~].
+handoff: Green owns the wrapper source commits with gate wrapper pointers and corrected timing, the ai class correction, the A row shape corrections (type-check rows, dual-green not-checked or a real control test rerun), and the boot row test counts. Question for the orchestrator: keep requiring the wrapper field only on the eight rerun gates (default yes); patch, commit, and state gates stay on the existing label rules.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,3 @@
+GATE=TR4-snapshot
+SNAPSHOT_DIR=main
+MAIN_DIFF_QUIET=0

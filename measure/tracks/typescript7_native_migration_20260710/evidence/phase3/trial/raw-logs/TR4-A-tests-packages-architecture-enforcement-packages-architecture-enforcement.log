@@ -1,0 +1,82 @@
+WS=packages/architecture-enforcement
+RUNNER=vitest
+TEST_FILES_GIT=38
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/architecture-enforcement exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 5.9.3
+LOAD1_START=2.95
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16978
+SWAPFREE_KIB_START=2871820
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/architecture-enforcement
+
+ ❯ src/__tests__/architecture-reconciliation-cli.test.ts (6 tests | 1 failed) 768ms
+     × exercises repository discovery and the production default boundaries 9ms
+architecture pin refresh: step=store elapsed_s=0
+architecture pin refresh: step=projection elapsed_s=0
+architecture pin refresh: step=prelude pass=1 elapsed_s=1
+architecture pin refresh: step=modules pass=1 modules_done=72 modules_total=72 elapsed_s=3
+architecture pin refresh: step=prelude pass=2 elapsed_s=4
+architecture pin refresh: step=modules pass=2 modules_done=72 modules_total=72 elapsed_s=7
+architecture pin refresh: step=combine elapsed_s=7
+architecture pin refresh: step=input_snapshot elapsed_s=7
+architecture pin refresh: step=trees elapsed_s=7
+architecture pin refresh: analyzerInputSnapshotSha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef -> 3a91f284e42a1fa0a6034c1b216802b1a69ac4ecb3c605069f3caaac02d62e57
+architecture pin refresh: analyzerImplementationTreeSha256: cb9c1431848cd13467d3e56aac09c958a31599eb186f8c0de6904113520fc91f -> cb9c1431848cd13467d3e56aac09c958a31599eb186f8c0de6904113520fc91f
+architecture pin refresh: implementationAndTestTreeSha256: cfec934043ca48886c5f7faa085baa1ffee5f0ac7d19951f80ec930484d499cb -> cfec934043ca48886c5f7faa085baa1ffee5f0ac7d19951f80ec930484d499cb
+architecture pin refresh: reportSha256s: ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"] -> ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"]
+architecture pin refresh: step=validate elapsed_s=7
+architecture pin refresh: written
+architecture pin refresh: step=store elapsed_s=0
+architecture pin refresh: step=projection elapsed_s=0
+architecture pin refresh: step=prelude pass=1 elapsed_s=1
+architecture pin refresh: step=modules pass=1 modules_done=72 modules_total=72 elapsed_s=3
+architecture pin refresh: step=prelude pass=2 elapsed_s=4
+architecture pin refresh: step=modules pass=2 modules_done=72 modules_total=72 elapsed_s=7
+architecture pin refresh: step=combine elapsed_s=7
+architecture pin refresh: step=input_snapshot elapsed_s=7
+architecture pin refresh: step=trees elapsed_s=7
+architecture pin refresh: analyzerInputSnapshotSha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef -> 3a91f284e42a1fa0a6034c1b216802b1a69ac4ecb3c605069f3caaac02d62e57
+architecture pin refresh: analyzerImplementationTreeSha256: cb9c1431848cd13467d3e56aac09c958a31599eb186f8c0de6904113520fc91f -> cb9c1431848cd13467d3e56aac09c958a31599eb186f8c0de6904113520fc91f
+architecture pin refresh: implementationAndTestTreeSha256: cfec934043ca48886c5f7faa085baa1ffee5f0ac7d19951f80ec930484d499cb -> cfec934043ca48886c5f7faa085baa1ffee5f0ac7d19951f80ec930484d499cb
+architecture pin refresh: reportSha256s: ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"] -> ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"]
+architecture pin refresh: preview only; rerun with --acknowledge to write
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/architecture-reconciliation-cli.test.ts > architecture reconciliation CLI > exercises repository discovery and the production default boundaries
+AssertionError: expected '/home/daniebo/Desktop/rama-worktrees/…' to match /reading-advantage-monorepo$/
+
+[32m- Expected:[39m
+/reading-advantage-monorepo$/
+
+[31m+ Received:[39m
+"/home/daniebo/Desktop/rama-worktrees/ts7-trial"
+
+ ❯ src/__tests__/architecture-reconciliation-cli.test.ts:225:7
+    223|     expect(
+    224|       parseArchitectureReconciliationArguments([], packageRoot).repoRo…
+    225|     ).toMatch(/reading-advantage-monorepo$/);
+       |       ^
+    226|
+    227|     const stdout = vi
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 37 passed (38)
+      Tests  1 failed | 414 passed (415)
+   Start at  21:26:28
+   Duration  122.02s (transform 648ms, setup 0ms, import 6.42s, tests 112.35s, environment 3ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/architecture-enforcement:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=2168044
+ELAPSED_MS=130860
+LOAD1_START=2.95
+LOAD1_END=1.53
+SWAPFREE_KIB_END=2872896

@@ -1,0 +1,46 @@
+WS=apps/accounting
+RUNNER=vitest
+TEST_FILES_GIT=57
+SCRIPT=vitest run
+CMD=pnpm --filter accounting exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=5.97
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=15754
+SWAPFREE_KIB_START=2397540
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/accounting
+
+ ❯ app/_components/intake-documents-list.test.tsx (1 test | 1 failed) 10ms
+     × renders a year-file duplicate row with the duplicate label, no submission link, and no approve or reject action 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  app/_components/intake-documents-list.test.tsx > the year-file duplicate display in the intake list > renders a year-file duplicate row with the duplicate label, no submission link, and no approve or reject action
+AssertionError: The component apps/accounting/app/_components/intake-documents-list.tsx is missing. Plan task 7.2 creates it; the 10.3 list row fails here until then (fact Y6).: expected null not to be null
+ ❯ app/_components/intake-documents-list.test.tsx:119:11
+    117|       "The component apps/accounting/app/_components/intake-documents-…
+    118|         "Plan task 7.2 creates it; the 10.3 list row fails here until …
+    119|     ).not.toBeNull();
+       |           ^
+    120|     const component = module?.IntakeDocumentsList;
+    121|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 56 passed (57)
+      Tests  1 failed | 573 passed (574)
+   Start at  20:30:05
+   Duration  33.98s (transform 2.78s, setup 2.59s, import 10.03s, tests 7.10s, environment 7.81s)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/accounting:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=777720
+ELAPSED_MS=40010
+LOAD1_START=5.97
+LOAD1_END=8.21
+SWAPFREE_KIB_END=2402896

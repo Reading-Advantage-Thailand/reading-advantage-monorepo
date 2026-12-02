@@ -1,0 +1,251 @@
+{
+  "apiVersion": "serving.knative.dev/v1",
+  "kind": "Service",
+  "metadata": {
+    "annotations": {
+      "run.googleapis.com/client-name": "gcloud",
+      "run.googleapis.com/client-version": "573.0.0",
+      "run.googleapis.com/ingress": "all",
+      "run.googleapis.com/ingress-status": "all",
+      "run.googleapis.com/operation-id": "4822033a-5f77-4d20-bf7f-6ddda7c63271",
+      "run.googleapis.com/urls": "[\"https://reading-advantage-web-1090865515742.asia-southeast1.run.app\",\"https://reading-advantage-web-hxamzdhgwa-as.a.run.app\"]",
+      "serving.knative.dev/creator": "docker-service-account@reading-advantage.iam.gserviceaccount.com",
+      "serving.knative.dev/lastModifier": "docker-service-account@reading-advantage.iam.gserviceaccount.com"
+    },
+    "creationTimestamp": "2023-08-04T02:17:53.739083Z",
+    "generation": 813,
+    "labels": {
+      "cloud.googleapis.com/location": "asia-southeast1",
+      "run.googleapis.com/satisfiesPzs": "true"
+    },
+    "name": "reading-advantage-web",
+    "namespace": "1090865515742",
+    "resourceVersion": "AAZVn8feKoI",
+    "selfLink": "/apis/serving.knative.dev/v1/namespaces/1090865515742/services/reading-advantage-web",
+    "uid": "c2f9c222-515f-4fb0-a8db-7c6eca84af80"
+  },
+  "spec": {
+    "template": {
+      "metadata": {
+        "annotations": {
+          "autoscaling.knative.dev/maxScale": "3",
+          "run.googleapis.com/client-name": "gcloud",
+          "run.googleapis.com/client-version": "573.0.0",
+          "run.googleapis.com/cloudsql-instances": "reading-advantage:asia-southeast1:cloud-sql",
+          "run.googleapis.com/startup-cpu-boost": "true"
+        },
+        "labels": {
+          "client.knative.dev/nonce": "zwsnqrrilt",
+          "run.googleapis.com/startupProbeType": "Default"
+        }
+      },
+      "spec": {
+        "containerConcurrency": 80,
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "NODE_ENV",
+                "value": "production"
+              },
+              {
+                "name": "NEXTAUTH_URL",
+                "value": "https://app.reading-advantage.com"
+              },
+              {
+                "name": "NEXT_PUBLIC_BASE_URL",
+                "value": "https://app.reading-advantage.com"
+              },
+              {
+                "name": "AUTH_GOOGLE_ID",
+                "value": "1090865515742-d2lrvva9vp3n75jo1d2aetgiieuu9dpj.apps.googleusercontent.com"
+              },
+              {
+                "name": "FIREBASE_PROJECT_ID",
+                "value": "reading-advantage"
+              },
+              {
+                "name": "VERTEX_CLIENT_EMAIL",
+                "value": "vertex-ai@reading-advantage.iam.gserviceaccount.com"
+              },
+              {
+                "name": "FIREBASE_CLIENT_EMAIL",
+                "value": "firebase-adminsdk-anp0u@reading-advantage.iam.gserviceaccount.com"
+              },
+              {
+                "name": "CLASSROOM_CLIENT_ID",
+                "value": "1090865515742-net4c109nvbkc1861uubp58sskkoa6jv.apps.googleusercontent.com"
+              },
+              {
+                "name": "CLASSROOM_REDIRECT_URI",
+                "value": "https://app.reading-advantage.com/api/v1/classroom/oauth2/callback"
+              },
+              {
+                "name": "DATABASE_URL",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ra-web-database-url"
+                  }
+                }
+              },
+              {
+                "name": "NEXTAUTH_SECRET",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ra-web-nextauth-secret"
+                  }
+                }
+              },
+              {
+                "name": "AUTH_GOOGLE_SECRET",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ra-web-auth-google-secret"
+                  }
+                }
+              },
+              {
+                "name": "VERTEX_PRIVATE_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ra-web-vertex-private-key"
+                  }
+                }
+              },
+              {
+                "name": "OPENAI_API_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ra-web-openai-api-key"
+                  }
+                }
+              },
+              {
+                "name": "ACCESS_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ra-web-access-key"
+                  }
+                }
+              },
+              {
+                "name": "DISCORD_WEBHOOK_URL",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ra-web-discord-webhook-url"
+                  }
+                }
+              },
+              {
+                "name": "GOOGLE_TEXT_TO_SPEECH_API_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ra-web-google-text-to-speech-api-key"
+                  }
+                }
+              },
+              {
+                "name": "FIREBASE_PRIVATE_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ra-web-firebase-private-key"
+                  }
+                }
+              },
+              {
+                "name": "CLASSROOM_CLIENT_SECRET",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ra-web-classroom-client-secret"
+                  }
+                }
+              },
+              {
+                "name": "SERVICE_ACCOUNT_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ra-web-service-account-key"
+                  }
+                }
+              }
+            ],
+            "image": "asia-southeast1-docker.pkg.dev/reading-advantage/web/reading-advantage-web",
+            "name": "reading-advantage-web-1",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "name": "http1"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1Gi"
+              }
+            },
+            "startupProbe": {
+              "failureThreshold": 1,
+              "periodSeconds": 240,
+              "tcpSocket": {
+                "port": 8080
+              },
+              "timeoutSeconds": 240
+            }
+          }
+        ],
+        "serviceAccountName": "1090865515742-compute@developer.gserviceaccount.com",
+        "timeoutSeconds": 3600
+      }
+    },
+    "traffic": [
+      {
+        "latestRevision": true,
+        "percent": 100
+      }
+    ]
+  },
+  "status": {
+    "address": {
+      "url": "https://reading-advantage-web-hxamzdhgwa-as.a.run.app"
+    },
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-07-02T12:16:41.650818Z",
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastTransitionTime": "2026-07-02T12:16:31.398991Z",
+        "status": "True",
+        "type": "ConfigurationsReady"
+      },
+      {
+        "lastTransitionTime": "2026-07-02T12:16:41.593937Z",
+        "status": "True",
+        "type": "RoutesReady"
+      }
+    ],
+    "latestCreatedRevisionName": "reading-advantage-web-00794-sdj",
+    "latestReadyRevisionName": "reading-advantage-web-00794-sdj",
+    "observedGeneration": 813,
+    "traffic": [
+      {
+        "latestRevision": true,
+        "percent": 100,
+        "revisionName": "reading-advantage-web-00794-sdj"
+      }
+    ],
+    "url": "https://reading-advantage-web-hxamzdhgwa-as.a.run.app"
+  }
+}

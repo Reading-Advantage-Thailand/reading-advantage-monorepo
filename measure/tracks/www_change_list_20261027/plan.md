@@ -1,5 +1,7 @@
 # Implementation Plan: www change list (standing)
 
+Status: shelved, not done (PM 2026-11-27)
+
 > **Track ID:** `www_change_list_20261027` · **Spec:** [spec.md](./spec.md)
 > **Request:** Daniel, 2026-10-26, tracks page row E8. A standing track that builds PR's weekly www copy changes.
 > **Standing:** no end date. One weekly batch runs per phase.
@@ -16,7 +18,7 @@
 
 ## Phase 0: Set-up
 
-- [~] 0.1 Record the six-field entry format in spec section 4. The orchestrator sends it to the PM. This task only writes the spec. Test: AC-1.
+- [x] 0.1 Record the six-field entry format in spec section 4. The orchestrator sends it to the PM. This task only writes the spec. Test: AC-1. Evidence: measure/tracks/www_change_list_20261027/spec.md section 4
 - [ ] 0.2 Record the www locale list and the page list in spec section 10, read from `apps/www-reading-advantage`. Test: AC-2.
 - [ ] 0.3 Write the weekly approval page template in spec section 11, with the row fields. Test: AC-3.
 
@@ -56,3 +58,12 @@
 
 - Push and deploy. The push to `origin/master` stays with Daniel.
 - New design, a new page, a new image or a new feature. The batch records these and sends them to the PM orchestrator.
+
+## PM operations task 2026-11-27
+
+- [x] 1. Reduce the upload for the five manual traffic builds. Keep the source verification and the push build scope. Evidence: `.traffic-upload-ignore` contains 511 files and 23,312,882 bytes; Git and gcloud lists match. The five test files pass 117 tests. The marker lint and frozen lockfile check pass.
+- [x] 2. Restore the two Accounts deployment bindings from the serving revision. Evidence: `apps/accounts/cloudbuild.yaml` preserves the exact `DATABASE_URL` secret reference and `DEPLOY_REMARK` binding. The new test fails before the fix. Three test files pass 77 tests. Marker lint passes.
+
+## Deploy traffic guard (2026-11-27)
+
+- [x] T.1 Write stub tests, add the shared guard, and connect the deploy workflows. Keep the manual release checks. Test: AC-10. Stub tests: 16 pass. CI tests: 235 pass. Bash syntax and marker lint pass.

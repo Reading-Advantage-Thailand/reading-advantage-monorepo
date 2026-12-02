@@ -1,0 +1,430 @@
+{
+  "apiVersion": "serving.knative.dev/v1",
+  "kind": "Service",
+  "metadata": {
+    "annotations": {
+      "run.googleapis.com/client-name": "gcloud",
+      "run.googleapis.com/client-version": "592.0.0",
+      "run.googleapis.com/ingress": "all",
+      "run.googleapis.com/ingress-status": "all",
+      "run.googleapis.com/maxScale": "100",
+      "run.googleapis.com/operation-id": "556a950f-945b-43c8-a3fa-75fd59e05239",
+      "run.googleapis.com/urls": "[\"https://storytime-app-1064299189080.asia-southeast1.run.app\",\"https://storytime-app-kxpqzttnmq-as.a.run.app\"]",
+      "serving.knative.dev/creator": "1064299189080-compute@developer.gserviceaccount.com",
+      "serving.knative.dev/lastModifier": "bodangren@gmail.com"
+    },
+    "creationTimestamp": "2026-10-23T14:45:20.078959Z",
+    "generation": 49,
+    "labels": {
+      "cloud.googleapis.com/location": "asia-southeast1",
+      "run.googleapis.com/satisfiesPzs": "true"
+    },
+    "name": "storytime-app",
+    "namespace": "1064299189080",
+    "resourceVersion": "AAZhXS4tGfg",
+    "selfLink": "/apis/serving.knative.dev/v1/namespaces/1064299189080/services/storytime-app",
+    "uid": "9087adc5-3177-4879-8abb-f7ef4f432760"
+  },
+  "spec": {
+    "template": {
+      "metadata": {
+        "annotations": {
+          "autoscaling.knative.dev/maxScale": "10",
+          "run.googleapis.com/client-name": "gcloud",
+          "run.googleapis.com/client-version": "592.0.0",
+          "run.googleapis.com/cloudsql-instances": "reading-advantage:asia-southeast1:cloud-sql",
+          "run.googleapis.com/startup-cpu-boost": "true"
+        },
+        "labels": {
+          "run.googleapis.com/startupProbeType": "Default"
+        },
+        "name": "storytime-app-00048-xel"
+      },
+      "spec": {
+        "containerConcurrency": 80,
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "NODE_ENV",
+                "value": "production"
+              },
+              {
+                "name": "NEXT_PUBLIC_STORAGE_BUCKET_NAME",
+                "value": "primary-app-storage"
+              },
+              {
+                "name": "STORYTIME_MEDIA_BASE",
+                "value": "gs://storytime-app-media"
+              },
+              {
+                "name": "STORYTIME_DATABASE_URL",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "storytime-database-url"
+                  }
+                }
+              },
+              {
+                "name": "STORYTIME_STORAGE_ACCESS_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "storytime-storage-hmac-access-key"
+                  }
+                }
+              },
+              {
+                "name": "STORYTIME_STORAGE_SECRET_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "storytime-storage-hmac-secret"
+                  }
+                }
+              }
+            ],
+            "image": "asia-southeast1-docker.pkg.dev/primary-advantage/primary-advantage-repo/storytime-app:8d4acef9-6e64-4d7a-b787-b16184676447",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "name": "http1"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              }
+            },
+            "startupProbe": {
+              "failureThreshold": 1,
+              "periodSeconds": 240,
+              "tcpSocket": {
+                "port": 8080
+              },
+              "timeoutSeconds": 240
+            }
+          }
+        ],
+        "serviceAccountName": "1064299189080-compute@developer.gserviceaccount.com",
+        "timeoutSeconds": 300
+      }
+    },
+    "traffic": [
+      {
+        "percent": 100,
+        "revisionName": "storytime-app-00048-xel"
+      },
+      {
+        "revisionName": "storytime-app-00011-dut",
+        "tag": "st-4907d929"
+      },
+      {
+        "revisionName": "storytime-app-00014-quh",
+        "tag": "st-7bdbd085"
+      },
+      {
+        "revisionName": "storytime-app-00015-wih",
+        "tag": "st-a475262d"
+      },
+      {
+        "revisionName": "storytime-app-00016-xus",
+        "tag": "st-login-2b9a45a6"
+      },
+      {
+        "revisionName": "storytime-app-00017-tuv",
+        "tag": "st-74997c3b"
+      },
+      {
+        "revisionName": "storytime-app-00018-tek",
+        "tag": "st-review-2e37ba62"
+      },
+      {
+        "revisionName": "storytime-app-00019-yoc",
+        "tag": "st-95c417b1"
+      },
+      {
+        "revisionName": "storytime-app-00020-lit",
+        "tag": "st-review-66661c61"
+      },
+      {
+        "revisionName": "storytime-app-00021-bis",
+        "tag": "st-review-a690cb30"
+      },
+      {
+        "revisionName": "storytime-app-00022-fuf",
+        "tag": "st-review-7172f704"
+      },
+      {
+        "revisionName": "storytime-app-00023-dex",
+        "tag": "st-review-1b639f65"
+      },
+      {
+        "revisionName": "storytime-app-00024-duf",
+        "tag": "st-review-e650e275"
+      },
+      {
+        "revisionName": "storytime-app-00025-kex",
+        "tag": "st-review-84b4c6e7"
+      },
+      {
+        "revisionName": "storytime-app-00026-kaz",
+        "tag": "st-review-df3ee481"
+      },
+      {
+        "revisionName": "storytime-app-00027-rut",
+        "tag": "st-review-e97c4aef"
+      },
+      {
+        "revisionName": "storytime-app-00028-xib",
+        "tag": "st-review-d03e3765"
+      },
+      {
+        "revisionName": "storytime-app-00029-gip",
+        "tag": "st-review-4224c6d1"
+      },
+      {
+        "revisionName": "storytime-app-00030-nat",
+        "tag": "st-9a67c08b"
+      },
+      {
+        "revisionName": "storytime-app-00031-jek",
+        "tag": "st-178dd0fb"
+      },
+      {
+        "revisionName": "storytime-app-00032-him",
+        "tag": "st-5a082366"
+      },
+      {
+        "revisionName": "storytime-app-00033-mev",
+        "tag": "st-live-3804ab55"
+      },
+      {
+        "revisionName": "storytime-app-00035-gul",
+        "tag": "st-8cb474f6"
+      },
+      {
+        "revisionName": "storytime-app-00037-qoq",
+        "tag": "st-a71-e34aedd6"
+      },
+      {
+        "revisionName": "storytime-app-00039-jup",
+        "tag": "st-18213f29"
+      },
+      {
+        "revisionName": "storytime-app-00040-yax",
+        "tag": "st-review-9adc9007"
+      },
+      {
+        "revisionName": "storytime-app-00041-riq",
+        "tag": "st-review-6010c642"
+      },
+      {
+        "revisionName": "storytime-app-00042-ver",
+        "tag": "st-review-4837b880"
+      },
+      {
+        "revisionName": "storytime-app-00043-teg",
+        "tag": "st-0b02d4f0"
+      },
+      {
+        "revisionName": "storytime-app-00045-jeg",
+        "tag": "st-6f5adc95"
+      },
+      {
+        "revisionName": "storytime-app-00045-jeg",
+        "tag": "st-review-launch"
+      },
+      {
+        "revisionName": "storytime-app-00048-xel",
+        "tag": "st-8d4acef9"
+      }
+    ]
+  },
+  "status": {
+    "address": {
+      "url": "https://storytime-app-kxpqzttnmq-as.a.run.app"
+    },
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-28T21:51:34.823347Z",
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastTransitionTime": "2026-11-28T21:48:54.259771Z",
+        "status": "True",
+        "type": "ConfigurationsReady"
+      },
+      {
+        "lastTransitionTime": "2026-11-28T21:51:34.775067Z",
+        "status": "True",
+        "type": "RoutesReady"
+      }
+    ],
+    "latestCreatedRevisionName": "storytime-app-00048-xel",
+    "latestReadyRevisionName": "storytime-app-00048-xel",
+    "observedGeneration": 49,
+    "traffic": [
+      {
+        "revisionName": "storytime-app-00011-dut",
+        "tag": "st-4907d929",
+        "url": "https://st-4907d929---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00014-quh",
+        "tag": "st-7bdbd085",
+        "url": "https://st-7bdbd085---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00015-wih",
+        "tag": "st-a475262d",
+        "url": "https://st-a475262d---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00016-xus",
+        "tag": "st-login-2b9a45a6",
+        "url": "https://st-login-2b9a45a6---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00017-tuv",
+        "tag": "st-74997c3b",
+        "url": "https://st-74997c3b---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00018-tek",
+        "tag": "st-review-2e37ba62",
+        "url": "https://st-review-2e37ba62---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00019-yoc",
+        "tag": "st-95c417b1",
+        "url": "https://st-95c417b1---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00020-lit",
+        "tag": "st-review-66661c61",
+        "url": "https://st-review-66661c61---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00021-bis",
+        "tag": "st-review-a690cb30",
+        "url": "https://st-review-a690cb30---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00022-fuf",
+        "tag": "st-review-7172f704",
+        "url": "https://st-review-7172f704---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00023-dex",
+        "tag": "st-review-1b639f65",
+        "url": "https://st-review-1b639f65---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00024-duf",
+        "tag": "st-review-e650e275",
+        "url": "https://st-review-e650e275---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00025-kex",
+        "tag": "st-review-84b4c6e7",
+        "url": "https://st-review-84b4c6e7---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00026-kaz",
+        "tag": "st-review-df3ee481",
+        "url": "https://st-review-df3ee481---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00027-rut",
+        "tag": "st-review-e97c4aef",
+        "url": "https://st-review-e97c4aef---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00028-xib",
+        "tag": "st-review-d03e3765",
+        "url": "https://st-review-d03e3765---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00029-gip",
+        "tag": "st-review-4224c6d1",
+        "url": "https://st-review-4224c6d1---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00030-nat",
+        "tag": "st-9a67c08b",
+        "url": "https://st-9a67c08b---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00031-jek",
+        "tag": "st-178dd0fb",
+        "url": "https://st-178dd0fb---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00032-him",
+        "tag": "st-5a082366",
+        "url": "https://st-5a082366---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00033-mev",
+        "tag": "st-live-3804ab55",
+        "url": "https://st-live-3804ab55---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00035-gul",
+        "tag": "st-8cb474f6",
+        "url": "https://st-8cb474f6---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00037-qoq",
+        "tag": "st-a71-e34aedd6",
+        "url": "https://st-a71-e34aedd6---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00039-jup",
+        "tag": "st-18213f29",
+        "url": "https://st-18213f29---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00040-yax",
+        "tag": "st-review-9adc9007",
+        "url": "https://st-review-9adc9007---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00041-riq",
+        "tag": "st-review-6010c642",
+        "url": "https://st-review-6010c642---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00042-ver",
+        "tag": "st-review-4837b880",
+        "url": "https://st-review-4837b880---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00043-teg",
+        "tag": "st-0b02d4f0",
+        "url": "https://st-0b02d4f0---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00045-jeg",
+        "tag": "st-6f5adc95",
+        "url": "https://st-6f5adc95---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "percent": 100,
+        "revisionName": "storytime-app-00048-xel",
+        "tag": "st-8d4acef9",
+        "url": "https://st-8d4acef9---storytime-app-kxpqzttnmq-as.a.run.app"
+      },
+      {
+        "revisionName": "storytime-app-00045-jeg",
+        "tag": "st-review-launch",
+        "url": "https://st-review-launch---storytime-app-kxpqzttnmq-as.a.run.app"
+      }
+    ],
+    "url": "https://storytime-app-kxpqzttnmq-as.a.run.app"
+  }
+}

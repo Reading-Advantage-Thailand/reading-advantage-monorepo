@@ -1,0 +1,89 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 (Fix the regression list) round R8 group G3 diagnostic-change
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: deefe19da21021cebf288fba7a6a28954b63519e
+p3_tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
+status: pass
+records_implementation_commit: 3018355fba62b3a1c3723e3bdbf6cc797b291fc0
+records_plan_evidence_commit: see final HEAD after this commit
+trial_commit: f08a0339ad25c80ceaf014afa93c82dfae9f1884
+tr5_marker: stays [~]; no task flipped to [x]; no task flipped to [b]
+
+green_test_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 56042129748565599c98459bf579b2e432d8a3a4 437840ccef267bae442fcdf2b47c0d92382db939 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 b8e7af09e 1f4434dac 481d9050 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2 3018355fba62b3a1c3723e3bdbf6cc797b291fc0" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG3Tests
+green_test_result: exit 0; Ran 69 tests; OK
+full_test_result: all earlier Phase 3 classes exit 0 with 164 tests; vinext module exits 0 with 29 tests and 21 skips
+doctor_result: exit 1 on a pre-existing architecture-enforcement snapshot hash mismatch; the gate is a tool failure and gives no boundary verdict; the strategy live gate is the test command and the heavy reruns, both pass
+
+trial_source_edits:
+- apps/marketing/app/__tests__/phase-1-boot.test.ts: expect(paths["@/*"]) now equals ["./app/*"]
+- packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts: generated tsconfig drops baseUrl and uses ../packages relative paths
+- no packages/ai/src edit; Q7 defers the source edit to Phase 5
+
+g3_rows_on_both_compilers:
+- packages/advantage-play-kit: TypeScript 7.0.2 scaffold test passes with zero failures; 5.9.3 committed-config control passes with zero diagnostics (TR5-G3-T-advantage-play-kit-attempt1.log, TR5-G3-A-advantage-play-kit-attempt1.log)
+- packages/mastery-runtime-compat: TypeScript 7.0.2 rerun removes both diagnostic-change pairs and keeps three pre-existing fixture failures; 5.9.3 committed-config control passes (TR5-G3-T-mastery-runtime-compat-attempt1.log, TR5-G3-A-mastery-runtime-compat-attempt1.log)
+- packages/ai: TypeScript 7.0.2 build smoke stays red on the ERR_PACKAGE_PATH_NOT_EXPORTED compiler API consumer; 5.9.3 committed-config control passes; row recorded as pm-decision (TR5-G3-ai-repro.log, TR5-G3-A-ai-attempt1.log)
+- apps/marketing boot: TypeScript 7.0.2 boot test passes with 14 tests; 5.9.3 committed-config control passes (TR5-G3-T-marketing-attempt1.log, TR5-G3-A-marketing-attempt1.log)
+
+boot_test_result: PASS; 14 tests passed on 7.0.2; the routed pair is gone; the routed_to_g3 entry is closed by G3
+
+heavy_run_discipline: all G3 heavy gates ran at p2 through heavy-run.sh with HEAVY_MIN_AVAIL_MB=1500, HEAVY_MAX_LOAD=6, HEAVY_LOAD_WAIT_S=60; vitest used --maxWorkers=1; no install ran; logs carry TRIAL_HEAD, DIRTY=0, PROBE=0, HEAVY_RUN_ACTIVE=1, HEAVY_PRIORITY=p2; elapsed_s is the job interval, wall_total_s is the wrapper total, retries counts the wrapper retries; no value is clipped
+
+new_files_added:
+- measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/patches/G3.patch
+- measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g3.py
+- measure/tracks/typescript7_native_migration_20260710/evidence/phase3/pm-decisions/ai-typescript-api.md
+- measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-*.log, .meta, .row.json, .time
+- this run log
+
+handoff: G3 is ready for review R9. The records implementation commit is 3018355fba62b3a1c3723e3bdbf6cc797b291fc0. The trial commit is f08a0339ad25c80ceaf014afa93c82dfae9f1884. The immutable phase_base_sha is 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e. TR5 stays [~]. No task is [x] or [b]. Review must note the doctor tool failure as pre-existing and outside the G3 scope. G4 `js-api-consumer` remains next; the packages/ai Q7 decision is recorded there.
+END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 round R7 G3 remediation round 1 Green (Review A on records HEAD 2cee602d1)
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: 60e54b6b89dde5097712cdabfb4e82b524091bb8
+p3_tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
+status: pass
+implementation_commit: 1e27e6b0b1589f4abe30b343b9b79bbd4e089694
+trial_commit: f08a0339ad25c80ceaf014afa93c82dfae9f1884
+final_green_head: see plan evidence commit after this block
+tr5_marker: stays [~]; no task flipped to [x]; no task flipped to [b]
+red_result: exit 1; Ran 75 tests; FAILED (failures=4); exactly test_wrapper_records_match_sources, test_entry_class_matches_control, test_side_a_rows_are_type_checks, test_routed_boot_closure_evidence
+green_test_result: exit 0; Ran 75 tests; OK
+earlier_classes_result: exit 0; 170 tests; OK
+vinext_result: exit 0; 29 tests; 21 skips
+f1_fix: nine g3-*.wrap sources committed under evidence/phase3/trial/raw-logs/; nine G3 gates name their wrapper source; wrapper_start_epoch, wall_total_s and retries match the sources; elapsed_s stays the job interval; APK 1230 s and 1 retry; AI 2034 s and 8 retries
+f2_fix: packages/ai entry class is regression by classify against the TR4 control and the new B log; status stays pm-decision with the Q7 residual
+f4_fix: all four side-A rows are type checks under ts59-check.mjs with runner tsc and kind types; APK and marketing dual_green is not-checked with a reason; no control test rerun was invented
+f3_fix: marketing boot row tests_total=14, tests_passed=14, tests_failed=0 from TR5-G3-T-marketing-attempt1.log
+new_files_added: nine g3-*.wrap wrapper source records
+handoff: G3 remediation round 1 is ready for review R10. No trial source changed and no heavy rerun ran. The immutable phase_base_sha is 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e. TR5 stays [~].
+END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 G3 Review A recheck (review-a-e553b47.json) F1 embedded timing correction
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: 60e54b6b89dde5097712cdabfb4e82b524091bb8
+p3_tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
+status: pass
+tr5_marker: stays [~]; no task flipped to [x]; no task flipped to [b]
+red_recheck_result: F2, F3 and F4 withdrawn; F1 partly fixed; nine gate rows match their sources; two embedded rerun rows still differ
+green_test_result: exit 0; Ran 75 tests; OK
+earlier_classes_result: exit 0; 170 tests; OK
+vinext_result: exit 0; 29 tests; 21 skips
+corrected_fields: entries[19] packages/advantage-play-kit rerun_b wall_total_s 1229 -> 1230 and retries 0 -> 1; entries[21] packages/ai rerun_b retries 0 -> 8
+comparison: every embedded rerun row in fixes.json was compared with its matching gate row on wrapper_start_epoch, wall_total_s, retries and elapsed_s; no difference remains; gate rows continue to match the committed g3-*.wrap sources and the job logs
+trial_source_changed: false
+heavy_rerun_ran: false
+handoff: The recheck F1 correction is complete. G3 is ready for the next review. The immutable phase_base_sha is 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e. TR5 stays [~].
+END_MEASURE_AGENT_RESULT

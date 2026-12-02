@@ -1,0 +1,33 @@
+$ tsup
+[34mCLI[39m Building entry: {"index":"src/index.ts"}
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m Building entry: {"client":"src/client.ts"}
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Using tsup config: /home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/packages/ui/tsup.config.ts
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Using tsup config: /home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/packages/ui/tsup.config.ts
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[32mESM[39m [1mdist/client.js [22m[32m1.52 KB[39m
+[32mESM[39m ⚡️ Build success in 10ms
+[32mESM[39m [1mdist/index.js [22m[32m25.73 KB[39m
+[32mESM[39m ⚡️ Build success in 33ms
+[34mDTS[39m Build start
+[34mDTS[39m Build start
+src/components/AnimatedCounter.tsx(4,20): error TS2307: Cannot find module '@reading-advantage/utils' or its corresponding type declarations.
+
+[31mError: error occurred in dts build
+    at Worker.<anonymous> (/home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/node_modules/tsup/dist/index.js:1545:26)
+    at Worker.emit (node:events:509:28)
+    at MessagePort.<anonymous> (node:internal/worker:350:14)
+    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:856:20)
+    at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)[39m
+[31mDTS[39m [31mBuild error[39m
+src/components/Button.tsx(4,20): error TS2307: Cannot find module '@reading-advantage/utils' or its corresponding type declarations.
+
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/packages/ui:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @reading-advantage/ui@0.0.0 build: `tsup`
+Exit status 1

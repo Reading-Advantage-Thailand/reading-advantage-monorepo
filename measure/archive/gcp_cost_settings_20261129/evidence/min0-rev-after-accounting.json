@@ -1,0 +1,222 @@
+{
+  "apiVersion": "serving.knative.dev/v1",
+  "kind": "Service",
+  "metadata": {
+    "annotations": {
+      "run.googleapis.com/client-name": "gcloud",
+      "run.googleapis.com/client-version": "577.0.0",
+      "run.googleapis.com/ingress": "all",
+      "run.googleapis.com/ingress-status": "all",
+      "run.googleapis.com/maxScale": "100",
+      "run.googleapis.com/operation-id": "6f35dc87-b891-486b-bd37-e0d716892808",
+      "run.googleapis.com/urls": "[\"https://accounting-1090865515742.asia-southeast1.run.app\",\"https://accounting-hxamzdhgwa-as.a.run.app\"]",
+      "serving.knative.dev/creator": "1090865515742@cloudbuild.gserviceaccount.com",
+      "serving.knative.dev/lastModifier": "bodangren@gmail.com"
+    },
+    "creationTimestamp": "2026-09-02T12:17:32.977577Z",
+    "generation": 20,
+    "labels": {
+      "cloud.googleapis.com/location": "asia-southeast1",
+      "run.googleapis.com/satisfiesPzs": "true"
+    },
+    "name": "accounting",
+    "namespace": "1090865515742",
+    "resourceVersion": "AAZhavGitNY",
+    "selfLink": "/apis/serving.knative.dev/v1/namespaces/1090865515742/services/accounting",
+    "uid": "c25b6233-b5db-4182-9330-ee1196e444d1"
+  },
+  "spec": {
+    "template": {
+      "metadata": {
+        "annotations": {
+          "autoscaling.knative.dev/maxScale": "10",
+          "run.googleapis.com/client-name": "gcloud",
+          "run.googleapis.com/client-version": "577.0.0",
+          "run.googleapis.com/cloudsql-instances": "reading-advantage:asia-southeast1:cloud-sql",
+          "run.googleapis.com/startup-cpu-boost": "true"
+        },
+        "labels": {
+          "client.knative.dev/nonce": "zdgbhqvnyl",
+          "run.googleapis.com/startupProbeType": "Default"
+        }
+      },
+      "spec": {
+        "containerConcurrency": 80,
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "NODE_ENV",
+                "value": "production"
+              },
+              {
+                "name": "COMPANY_AUTH_ISSUER_URL",
+                "value": "https://accounts.reading-advantage.com"
+              },
+              {
+                "name": "COMPANY_AUTH_OIDC_CLIENT_ID",
+                "value": "accounting-web"
+              },
+              {
+                "name": "COMPANY_AUTH_OIDC_REDIRECT_URI",
+                "value": "https://accounting.reading-advantage.com/api/auth/callback"
+              },
+              {
+                "name": "COMPANY_AUTH_EXPECTED_AUDIENCE",
+                "value": "accounting"
+              },
+              {
+                "name": "COMPANY_AUTH_CLOCK_SKEW_SECONDS",
+                "value": "30"
+              },
+              {
+                "name": "ACCOUNTING_PREVIEW_ORIGINS",
+                "value": "https://candidate---accounting-1090865515742.asia-southeast1.run.app"
+              },
+              {
+                "name": "ACCOUNTING_DATABASE_URL",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ACCOUNTING_DATABASE_URL"
+                  }
+                }
+              },
+              {
+                "name": "COMPANY_AUTH_OIDC_CLIENT_SECRET",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ACCOUNTING_COMPANY_AUTH_OIDC_CLIENT_SECRET"
+                  }
+                }
+              },
+              {
+                "name": "STORAGE_ENDPOINT",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ACCOUNTING_STORAGE_ENDPOINT"
+                  }
+                }
+              },
+              {
+                "name": "STORAGE_REGION",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ACCOUNTING_STORAGE_REGION"
+                  }
+                }
+              },
+              {
+                "name": "STORAGE_BUCKET",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ACCOUNTING_STORAGE_BUCKET"
+                  }
+                }
+              },
+              {
+                "name": "STORAGE_ACCESS_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ACCOUNTING_STORAGE_ACCESS_KEY"
+                  }
+                }
+              },
+              {
+                "name": "STORAGE_SECRET_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ACCOUNTING_STORAGE_SECRET_KEY"
+                  }
+                }
+              },
+              {
+                "name": "STORAGE_PUBLIC_BASE_URL",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ACCOUNTING_STORAGE_PUBLIC_BASE_URL"
+                  }
+                }
+              }
+            ],
+            "image": "asia-southeast1-docker.pkg.dev/reading-advantage/accounting/accounting:a3254df3-05ed-4027-a698-0ed9f56d8ee0",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "name": "http1"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "cpu": "1000m",
+                "memory": "512Mi"
+              }
+            },
+            "startupProbe": {
+              "failureThreshold": 1,
+              "periodSeconds": 240,
+              "tcpSocket": {
+                "port": 8080
+              },
+              "timeoutSeconds": 240
+            }
+          }
+        ],
+        "serviceAccountName": "accounting-cloud-run@reading-advantage.iam.gserviceaccount.com",
+        "timeoutSeconds": 300
+      }
+    },
+    "traffic": [
+      {
+        "percent": 100,
+        "revisionName": "accounting-00017-qov"
+      },
+      {
+        "revisionName": "accounting-00017-qov",
+        "tag": "candidate"
+      }
+    ]
+  },
+  "status": {
+    "address": {
+      "url": "https://accounting-hxamzdhgwa-as.a.run.app"
+    },
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-29T14:16:48.568064Z",
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastTransitionTime": "2026-11-29T14:16:48.631346Z",
+        "reason": "Retired",
+        "status": "True",
+        "type": "ConfigurationsReady"
+      },
+      {
+        "lastTransitionTime": "2026-11-27T00:01:56.919878Z",
+        "status": "True",
+        "type": "RoutesReady"
+      }
+    ],
+    "latestCreatedRevisionName": "accounting-00014-qrq",
+    "latestReadyRevisionName": "accounting-00017-qov",
+    "observedGeneration": 20,
+    "traffic": [
+      {
+        "percent": 100,
+        "revisionName": "accounting-00017-qov",
+        "tag": "candidate",
+        "url": "https://candidate---accounting-hxamzdhgwa-as.a.run.app"
+      }
+    ],
+    "url": "https://accounting-hxamzdhgwa-as.a.run.app"
+  }
+}

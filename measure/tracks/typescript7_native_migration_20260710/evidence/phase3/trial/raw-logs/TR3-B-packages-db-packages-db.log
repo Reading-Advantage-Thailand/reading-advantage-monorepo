@@ -1,0 +1,513 @@
+WS=packages/db
+RUNNER=vitest
+TEST_FILES_GIT=115
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/db exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=4.97
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16276
+SWAPFREE_KIB_START=5173600
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/db
+
+ ❯ src/company-identity/__tests__/constraints.integration.test.ts (11 tests | 11 failed) 7ms
+     × rejects normalized username collisions by reviewed unique name 4ms
+     × rejects cross-organization memberships and cross-application roles 0ms
+     × rejects duplicate membership/application/role grants 0ms
+     × rejects non-future grant expiry and inconsistent membership end state 0ms
+     × rejects unknown PostgreSQL status enum values with SQLSTATE 22P02 0ms
+     × allows one company role and rejects orphan or duplicate membership roles 0ms
+     × allows membership-anchored sessions and rejects orphan SSO or application sessions 0ms
+     × allows one exact-client OIDC code and rejects orphan or cross-client codes 0ms
+     × rejects invalid SSO, application-session, and authorization-code expiry ordering 0ms
+     × enforces ACCOUNT, SERVICE, and SYSTEM audit actor rules 0ms
+     × allows one terminal idempotency result and rejects duplicate, invalid-state, and invalid-expiry rows 0ms
+ ❯ src/company-identity/__tests__/migration-upgrade.integration.test.ts (1 test | 1 failed) 5ms
+     × applies a checked-in prior prefix, preserves sentinel data, and upgrades exactly once 4ms
+6:20:38 PM [vite] [33m[2m(ssr)[22m[39m [33mwarning: invalid import "../schema/${sourceFile}". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).[39m
+  Plugin: [35mvite:dynamic-import-vars[39m
+  File: [36m/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/db/src/__tests__/drizzle045-schema-compile.test.ts[39m
+6:20:38 PM [vite] [33m[2m(ssr)[22m[39m [33mwarning: invalid import "../schema/${sourceFile}". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).[39m
+  Plugin: [35mvite:dynamic-import-vars[39m
+  File: [36m/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/db/src/__tests__/drizzle045-schema-compile.test.ts[39m
+ ❯ src/company-identity/__tests__/secret-persistence.integration.test.ts (1 test | 1 failed) 5ms
+     × persists only fixed hashes and never stores raw session/code sentinels 4ms
+ ❯ src/company-identity/__tests__/privileges-audit.integration.test.ts (7 tests | 7 failed) 6ms
+     × permits required account DML but denies runtime DDL 4ms
+     × removes pre-existing runtime CREATE, TRUNCATE, REFERENCES, and TRIGGER grants 0ms
+     × fails closed when a runtime role can inherit or SET ROLE into a parent 0ms
+     × allows runtime audit insert/select while UPDATE and DELETE return 42501 0ms
+     × allows direct DDL and migration-ledger/catalog inspection 0ms
+     × denies direct-role audit UPDATE, DELETE, and TRUNCATE through the immutable trigger 0ms
+     × runs the production identity doctor through direct credentials and reports clean 0ms
+ ❯ src/company-identity/__tests__/rollback.integration.test.ts (1 test | 1 failed) 5ms
+     × restores a real prior-prefix backup after applying the current upgrade 4ms
+ ❯ src/company-identity/__tests__/connection-topology.integration.test.ts (6 tests | 6 failed) 6ms
+     × exposes transaction-mode PgBouncer on 6432 instead of skipping topology 3ms
+     × proves direct PostgreSQL and pooled runtime URLs reach one cluster 0ms
+     × uses the runtime factory through 6432 for allowed DML and denied DDL 0ms
+     × uses the configured direct PostgreSQL port for migration DDL 0ms
+     × rejects a direct-role URL passed to the runtime factory 0ms
+     × rejects runtime credentials when the factory targets a product database 0ms
+ ❯ src/company-identity/__tests__/bootstrap.integration.test.ts (1 test | 1 failed) 4ms
+     × replays stable organization and application records without duplicate grants or evidence 3ms
+ ❯ src/company-identity/__tests__/product-isolation.integration.test.ts (1 test | 1 failed) 5ms
+     × runs real migrators against disjoint databases, catalogs, and ledgers 4ms
+ ❯ src/company-identity/__tests__/migration-fresh.integration.test.ts (1 test | 1 failed) 4ms
+     × migrates an empty PostgreSQL 16 database once without product tables 3ms
+ ❯ src/company-identity/__tests__/sentinel-table-absence.integration.test.ts (1 test | 1 failed) 5ms
+     × fails before relocation and passes after the migration drops both old tables 4ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 31 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/company-identity/__tests__/bootstrap.integration.test.ts > company identity deterministic bootstrap > replays stable organization and application records without duplicate grants or evidence
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/bootstrap.integration.test.ts:79:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/31]⎯
+
+ FAIL  src/company-identity/__tests__/connection-topology.integration.test.ts > company identity pooled and direct topology prerequisites > exposes transaction-mode PgBouncer on 6432 instead of skipping topology
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/connection-topology.integration.test.ts:146:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/31]⎯
+
+ FAIL  src/company-identity/__tests__/connection-topology.integration.test.ts > company identity production connection factories > proves direct PostgreSQL and pooled runtime URLs reach one cluster
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/connection-topology.integration.test.ts:184:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/31]⎯
+
+ FAIL  src/company-identity/__tests__/connection-topology.integration.test.ts > company identity production connection factories > uses the runtime factory through 6432 for allowed DML and denied DDL
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/connection-topology.integration.test.ts:200:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/31]⎯
+
+ FAIL  src/company-identity/__tests__/connection-topology.integration.test.ts > company identity production connection factories > uses the configured direct PostgreSQL port for migration DDL
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/connection-topology.integration.test.ts:244:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/31]⎯
+
+ FAIL  src/company-identity/__tests__/connection-topology.integration.test.ts > company identity production connection factories > rejects a direct-role URL passed to the runtime factory
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/connection-topology.integration.test.ts:282:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/31]⎯
+
+ FAIL  src/company-identity/__tests__/connection-topology.integration.test.ts > company identity production connection factories > rejects runtime credentials when the factory targets a product database
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/connection-topology.integration.test.ts:301:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/31]⎯
+
+ FAIL  src/company-identity/__tests__/constraints.integration.test.ts > company identity PostgreSQL constraints > rejects normalized username collisions by reviewed unique name
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/constraints.integration.test.ts:171:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/31]⎯
+
+ FAIL  src/company-identity/__tests__/constraints.integration.test.ts > company identity PostgreSQL constraints > rejects cross-organization memberships and cross-application roles
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/constraints.integration.test.ts:200:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/31]⎯
+
+ FAIL  src/company-identity/__tests__/constraints.integration.test.ts > company identity PostgreSQL constraints > rejects duplicate membership/application/role grants
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/constraints.integration.test.ts:238:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/31]⎯
+
+ FAIL  src/company-identity/__tests__/constraints.integration.test.ts > company identity PostgreSQL constraints > rejects non-future grant expiry and inconsistent membership end state
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/constraints.integration.test.ts:272:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/31]⎯
+
+ FAIL  src/company-identity/__tests__/constraints.integration.test.ts > company identity PostgreSQL constraints > rejects unknown PostgreSQL status enum values with SQLSTATE 22P02
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/constraints.integration.test.ts:311:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/31]⎯
+
+ FAIL  src/company-identity/__tests__/constraints.integration.test.ts > company identity PostgreSQL constraints > allows one company role and rejects orphan or duplicate membership roles
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/constraints.integration.test.ts:335:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/31]⎯
+
+ FAIL  src/company-identity/__tests__/constraints.integration.test.ts > company identity PostgreSQL constraints > allows membership-anchored sessions and rejects orphan SSO or application sessions
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/constraints.integration.test.ts:375:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/31]⎯
+
+ FAIL  src/company-identity/__tests__/constraints.integration.test.ts > company identity PostgreSQL constraints > allows one exact-client OIDC code and rejects orphan or cross-client codes
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/constraints.integration.test.ts:434:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/31]⎯
+
+ FAIL  src/company-identity/__tests__/constraints.integration.test.ts > company identity PostgreSQL constraints > rejects invalid SSO, application-session, and authorization-code expiry ordering
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/constraints.integration.test.ts:510:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/31]⎯
+
+ FAIL  src/company-identity/__tests__/constraints.integration.test.ts > company identity PostgreSQL constraints > enforces ACCOUNT, SERVICE, and SYSTEM audit actor rules
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/constraints.integration.test.ts:569:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/31]⎯
+
+ FAIL  src/company-identity/__tests__/constraints.integration.test.ts > company identity PostgreSQL constraints > allows one terminal idempotency result and rejects duplicate, invalid-state, and invalid-expiry rows
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/constraints.integration.test.ts:667:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/31]⎯
+
+ FAIL  src/company-identity/__tests__/migration-fresh.integration.test.ts > company identity fresh migration > migrates an empty PostgreSQL 16 database once without product tables
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/migration-fresh.integration.test.ts:72:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/31]⎯
+
+ FAIL  src/company-identity/__tests__/migration-upgrade.integration.test.ts > company identity upgrade migration > applies a checked-in prior prefix, preserves sentinel data, and upgrades exactly once
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/migration-upgrade.integration.test.ts:382:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/31]⎯
+
+ FAIL  src/company-identity/__tests__/privileges-audit.integration.test.ts > company identity runtime database privileges > permits required account DML but denies runtime DDL
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/privileges-audit.integration.test.ts:116:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/31]⎯
+
+ FAIL  src/company-identity/__tests__/privileges-audit.integration.test.ts > company identity runtime database privileges > removes pre-existing runtime CREATE, TRUNCATE, REFERENCES, and TRIGGER grants
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/privileges-audit.integration.test.ts:155:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/31]⎯
+
+ FAIL  src/company-identity/__tests__/privileges-audit.integration.test.ts > company identity runtime database privileges > fails closed when a runtime role can inherit or SET ROLE into a parent
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/privileges-audit.integration.test.ts:201:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/31]⎯
+
+ FAIL  src/company-identity/__tests__/privileges-audit.integration.test.ts > company identity runtime database privileges > allows runtime audit insert/select while UPDATE and DELETE return 42501
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/privileges-audit.integration.test.ts:242:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/31]⎯
+
+ FAIL  src/company-identity/__tests__/privileges-audit.integration.test.ts > company identity direct migration and doctor privileges > allows direct DDL and migration-ledger/catalog inspection
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/privileges-audit.integration.test.ts:288:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/31]⎯
+
+ FAIL  src/company-identity/__tests__/privileges-audit.integration.test.ts > company identity direct migration and doctor privileges > denies direct-role audit UPDATE, DELETE, and TRUNCATE through the immutable trigger
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/privileges-audit.integration.test.ts:320:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/31]⎯
+
+ FAIL  src/company-identity/__tests__/privileges-audit.integration.test.ts > company identity direct migration and doctor privileges > runs the production identity doctor through direct credentials and reports clean
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/privileges-audit.integration.test.ts:379:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/31]⎯
+
+ FAIL  src/company-identity/__tests__/product-isolation.integration.test.ts > product and company identity migration isolation > runs real migrators against disjoint databases, catalogs, and ledgers
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/product-isolation.integration.test.ts:156:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/31]⎯
+
+ FAIL  src/company-identity/__tests__/rollback.integration.test.ts > company identity rollback rehearsal > restores a real prior-prefix backup after applying the current upgrade
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/rollback.integration.test.ts:283:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/31]⎯
+
+ FAIL  src/company-identity/__tests__/secret-persistence.integration.test.ts > company identity secret persistence > persists only fixed hashes and never stores raw session/code sentinels
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/secret-persistence.integration.test.ts:108:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/31]⎯
+
+ FAIL  src/company-identity/__tests__/sentinel-table-absence.integration.test.ts > migration 0056 table-absence sentinel > fails before relocation and passes after the migration drops both old tables
+Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.
+ ❯ parseAdminDatabaseUrl src/company-identity/__tests__/test-postgres.ts:39:11
+     37| function parseAdminDatabaseUrl(rawValue: string | undefined): URL {
+     38|   if (!rawValue) {
+     39|     throw new Error(
+       |           ^
+     40|       `${ADMIN_ENVIRONMENT_KEY} is required for PostgreSQL tests.`,
+     41|     );
+ ❯ withCompanyIdentityScratchDatabase src/company-identity/__tests__/test-postgres.ts:118:20
+ ❯ src/company-identity/__tests__/sentinel-table-absence.integration.test.ts:12:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/31]⎯
+
+
+ Test Files  10 failed | 95 passed | 10 skipped (115)
+      Tests  31 failed | 1270 passed | 51 skipped (1352)
+   Start at  18:20:33
+   Duration  61.97s (transform 2.28s, setup 0ms, import 15.98s, tests 35.39s, environment 9ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/db:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=1255900
+ELAPSED_MS=66070
+LOAD1_START=4.97
+LOAD1_END=4.27
+SWAPFREE_KIB_END=5179400

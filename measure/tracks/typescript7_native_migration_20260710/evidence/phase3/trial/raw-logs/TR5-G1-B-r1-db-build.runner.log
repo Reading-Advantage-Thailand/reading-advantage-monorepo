@@ -1,0 +1,7 @@
+WS=packages/db
+SIDE=B
+TRIAL_HEAD=182f16a2f3aa8071c8c3dfe291a5b4554020b57f
+TSC_VERSION=Version 7.0.2
+SCRIPT_EXIT=0
+DIAGNOSTICS=0
+ROW=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G1-B-r1-db-build.row.json

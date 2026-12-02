@@ -1,0 +1,14 @@
+=== TR8 after-state artifact re-verification (Jr Green, read-only) ===
+=== Frozen before log TR8-artifact-verify.log from role_base 0fe5ab187 is preserved unchanged ===
+=== Recompute sha256sum -c over the five preclean artifacts ===
+puppeteerrc-staged.patch: OK
+next-env-activity-vinext-fixture-unstaged.patch: OK
+next-env-marketing-unstaged.patch: OK
+ts59.tar.gz: OK
+ts71-beta.tar.gz: OK
+SHA256SUM_C_EXIT=0
+=== Recompute gzip integrity of the two side-install archives ===
+ts59_gzip_OK
+GZIP_TS59_EXIT=0
+ts71beta_gzip_OK
+GZIP_TS71BETA_EXIT=0

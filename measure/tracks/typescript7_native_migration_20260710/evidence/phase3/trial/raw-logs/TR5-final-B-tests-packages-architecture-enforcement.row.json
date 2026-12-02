@@ -1,0 +1,421 @@
+{
+  "workspace": "packages/architecture-enforcement",
+  "package_name": "@reading-advantage/architecture-enforcement",
+  "script": "vitest run",
+  "command": "pnpm --filter @reading-advantage/architecture-enforcement exec vitest run --maxWorkers=1",
+  "compiler": "7.0.2",
+  "exit_status": 1,
+  "timed_out": false,
+  "runner": "vitest",
+  "files_total": 38,
+  "files_failed": 18,
+  "tests_total": 415,
+  "tests_passed": 290,
+  "tests_failed": 97,
+  "tests_skipped": 28,
+  "failures": [
+    [
+      "src/__tests__/architecture-analyzer-cost.test.ts",
+      "architecture analyzer refresh cost"
+    ],
+    [
+      "src/__tests__/architecture-ci-input-pin.test.ts",
+      "architecture CI input pin contract"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'database-alias-import' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'database-approved-postgres-job-adapter' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'database-barrel-import' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'database-direct-import' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'database-dynamic-import' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'database-raw-client-route' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'database-webhook-job-table' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'database-worker-job-port' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'database-worker-job-table' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-ai-adapter' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-ai-alias-import' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-ai-client-construction' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-ai-credential-read' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-ai-direct-import' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-ai-internal-interface' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-exact-test-exception' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-integration-adapter' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-integration-dynamic-import' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-storage-adapter' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-storage-barrel-import' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-counterexamples.red.test.ts",
+      "architecture analyzer counterexamples (expected Red in Phase 2) > 'provider-storage-internal-interface' produces its named ownership result"
+    ],
+    [
+      "src/__tests__/analyzer-hardening.test.ts",
+      "architecture analyzer evidence hardening > preserves distinct module and resource origins selected by one rule"
+    ],
+    [
+      "src/__tests__/analyzer-hardening.test.ts",
+      "architecture analyzer evidence hardening > enforces durable access forms outside the adapter and allows adapter SQL"
+    ],
+    [
+      "src/__tests__/analyzer-resolution.test.ts",
+      "architecture source loading and module resolution > resolves exact workspace package exports to repository source files"
+    ],
+    [
+      "src/__tests__/analyzer-resolution.test.ts",
+      "architecture source loading and module resolution > resolves tsconfig aliases and the aliased source re-export"
+    ],
+    [
+      "src/__tests__/analyzer-resolution.test.ts",
+      "architecture source loading and module resolution > resolves local barrels and static-string dynamic imports"
+    ],
+    [
+      "src/__tests__/analyzer-resolution.test.ts",
+      "architecture source loading and module resolution > records namespace imports and CommonJS requires without source bodies"
+    ],
+    [
+      "src/__tests__/analyzer-resolution.test.ts",
+      "architecture source loading and module resolution > fails closed for malformed source, resolver config, and internal modules"
+    ],
+    [
+      "src/__tests__/analyzer-resolution.test.ts",
+      "architecture source loading and module resolution > emits byte-identical results for reversed input order"
+    ],
+    [
+      "src/__tests__/analyzer-scale-resolution.test.ts",
+      "architecture source loading at repository scale > uses the nearest tsconfig, maps emitted .js to TypeScript, and ignores asset misses"
+    ],
+    [
+      "src/__tests__/analyzer-scale-resolution.test.ts",
+      "architecture source loading at repository scale > resolves path aliases inherited from an extended tsconfig"
+    ],
+    [
+      "src/__tests__/analyzer-scale-resolution.test.ts",
+      "architecture source loading at repository scale > resolves tracked package tsconfig aliases without node_modules bytes"
+    ],
+    [
+      "src/__tests__/analyzer-scale-resolution.test.ts",
+      "architecture source loading at repository scale > remains fail-closed for missing extensionless and emitted-code imports"
+    ],
+    [
+      "src/__tests__/analyzer-scale-resolution.test.ts",
+      "architecture source loading at repository scale > preserves logical package build targets in normal and tracked modes"
+    ],
+    [
+      "src/__tests__/analyzer-scale-resolution.test.ts",
+      "architecture source loading at repository scale > treats tracked node_modules path mappings as external dependencies"
+    ],
+    [
+      "src/__tests__/analyzer-scale-resolution.test.ts",
+      "architecture source loading at repository scale > fails closed for unsafe and cyclic tracked tsconfig extends"
+    ],
+    [
+      "src/__tests__/analyzer-scale-resolution.test.ts",
+      "architecture source loading at repository scale > reports missing tracked internal aliases as module resolution errors"
+    ],
+    [
+      "src/__tests__/analyzer-scale-resolution.test.ts",
+      "architecture source loading at repository scale > processes a shared-config source batch deterministically within a bounded interval"
+    ],
+    [
+      "src/__tests__/analyzer-scale-resolution.test.ts",
+      "architecture source loading at repository scale > propagates policy origins through cyclic barrels independent of source order"
+    ],
+    [
+      "src/__tests__/analyzer-scale-resolution.test.ts",
+      "architecture source loading at repository scale > keeps same-name client bindings isolated across lexical scopes"
+    ],
+    [
+      "src/__tests__/analyzer-scale-resolution.test.ts",
+      "architecture source loading at repository scale > keeps ordinary matching-name symbols clean"
+    ],
+    [
+      "src/__tests__/analyzer-scale-resolution.test.ts",
+      "architecture source loading at repository scale > keeps direct database table bindings detected"
+    ],
+    [
+      "src/__tests__/analyzer-scale-resolution.test.ts",
+      "architecture source loading at repository scale > keeps true database re-exports detected"
+    ],
+    [
+      "src/__tests__/analyzer-scale-resolution.test.ts",
+      "architecture source loading at repository scale > does not infer table resources from runtime contracts with matching names"
+    ],
+    [
+      "src/__tests__/architecture-check-coverage.test.ts",
+      "architecture checker branch coverage > uses default policy, tracked-source selection, and workspace discovery"
+    ],
+    [
+      "src/__tests__/architecture-check-coverage.test.ts",
+      "architecture checker branch coverage > passes resolver config and stably sorts multiple analyzer errors"
+    ],
+    [
+      "src/__tests__/architecture-check.test.ts",
+      "architecture checker reports > checks a live repository read-only and fails closed for parser and config errors"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > resume_fixture_positive_control"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac9_step_lines_for_every_step"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac9_batch_lines_count_up_to_total"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac10_store_written_after_partial_run"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac10_store_holds_no_hash_key"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac11_store_from_another_head_is_discarded"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac11_changed_candidate_root_bypasses_store"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac12_run_stops_at_budget_with_exit_3"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac12_partial_run_writes_no_manifest_with_acknowledge"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac13_resume_analyzes_only_missing_modules"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac13_last_run_writes_manifest_and_deletes_store"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac13_complete_store_makes_no_analyzer_call"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac14_split_manifest_equals_full_manifest_field_by_field"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac14_key_set_equals_v2_manifest_keys"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac15_projections_equal_run_count"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac15_each_module_analyzed_once_per_pass"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac15_unsplit_refresh_keeps_fr7_counts"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac15_validation_adds_no_projection_or_analyzer_call"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac16_store_holds_a_record_for_each_pass"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac16_pass_two_starts_after_pass_one_completes"
+    ],
+    [
+      "src/__tests__/architecture-pin-refresh-resume.test.ts",
+      "architecture pin refresh resume > ac16_changed_pass_two_finding_exits_2"
+    ],
+    [
+      "src/__tests__/architecture-reconciliation-cli.test.ts",
+      "architecture reconciliation CLI > exercises repository discovery and the production default boundaries"
+    ],
+    [
+      "src/__tests__/architecture-v2-route-14d.test.ts",
+      "v2 four-file reconcile route (41e320d9d) > preview_stages_current_delta_and_rebinds_four_files"
+    ],
+    [
+      "src/__tests__/architecture-v2-route-adversarial.test.ts",
+      "v2 ratchet: a new production finding still fails (target 2) > v2_check_fails_a_new_production_finding"
+    ],
+    [
+      "src/__tests__/architecture-v2-route-adversarial.test.ts",
+      "v2 ratchet: a new production finding still fails (target 2) > v2_check_stays_clean_for_reviewed_baselined_debt"
+    ],
+    [
+      "src/__tests__/architecture-v2-route-adversarial.test.ts",
+      "v2 ratchet: a new production finding still fails (target 2) > v2_check_fails_a_second_new_finding_besides_baselined_debt"
+    ],
+    [
+      "src/__tests__/architecture-v2-route-adversarial.test.ts",
+      "v2 ratchet: a new production finding still fails (target 2) > v2_check_ignores_a_manifest_that_stages_the_new_finding"
+    ],
+    [
+      "src/__tests__/baseline-update.test.ts",
+      "explicit architecture baseline updates > previews live debt without writing either configured baseline"
+    ],
+    [
+      "src/__tests__/baseline-update.test.ts",
+      "explicit architecture baseline updates > writes both live baselines only after acknowledged reviewed additions"
+    ],
+    [
+      "src/__tests__/baseline-update.test.ts",
+      "explicit architecture baseline updates > rejects acknowledged writes that target a protected v1 baseline"
+    ],
+    [
+      "src/__tests__/baseline-update.test.ts",
+      "explicit architecture baseline updates > preserves a baseline changed after analysis instead of overwriting it"
+    ],
+    [
+      "src/__tests__/baseline-update.test.ts",
+      "explicit architecture baseline updates > requires owner and rationale before an acknowledged live addition"
+    ],
+    [
+      "src/__tests__/baseline-update.test.ts",
+      "explicit architecture baseline updates > fails closed without writes for parser and invalid-config failures"
+    ],
+    [
+      "src/__tests__/baseline-update.test.ts",
+      "explicit architecture baseline updates > restores both original files when the second replacement fails"
+    ],
+    [
+      "src/__tests__/baseline-validation.test.ts",
+      "committed architecture baseline validation > wires tracked inventory through both expected domain baseline files"
+    ],
+    [
+      "src/__tests__/baseline-validation.test.ts",
+      "committed architecture baseline validation > fails closed before baseline reads when tracked source cannot parse"
+    ],
+    [
+      "src/__tests__/baseline-validation.test.ts",
+      "committed architecture baseline validation > fails closed when an exact test exception has not been reviewed"
+    ],
+    [
+      "src/__tests__/baseline-validation.test.ts",
+      "committed architecture baseline validation > validates analyzer-complete provenance and fails closed on live checker drift"
+    ],
+    [
+      "src/__tests__/baseline-validation.test.ts",
+      "committed architecture baseline validation > keeps production evidence stable for unrelated dirt and sensitive to Coding bytes"
+    ],
+    [
+      "src/__tests__/database-counterexamples.test.ts",
+      "database architecture counterexample fixtures > keeps every exact fixture readable and TypeScript-parseable"
+    ],
+    [
+      "src/__tests__/inventory.test.ts",
+      "deterministic architecture inventory > extracts structured import, re-export, dynamic, require, environment, and query facts"
+    ],
+    [
+      "src/__tests__/inventory.test.ts",
+      "deterministic architecture inventory > serializes byte-identically regardless of tracked-file order"
+    ],
+    [
+      "src/__tests__/inventory.test.ts",
+      "deterministic architecture inventory > ignores exact generated roots but scans tracked production nested below build-like names"
+    ],
+    [
+      "src/__tests__/inventory.test.ts",
+      "deterministic architecture inventory > reports malformed sources without source bodies or absolute paths"
+    ],
+    [
+      "src/__tests__/inventory.test.ts",
+      "deterministic architecture inventory > projects direct policy matches into reviewed, owner-specific candidates"
+    ],
+    [
+      "src/__tests__/inventory.test.ts",
+      "deterministic architecture inventory > derives accountable owners across package, integration, service, and fallback roots"
+    ],
+    [
+      "src/__tests__/inventory.test.ts",
+      "static public assets (AC-18 to AC-21) > ac18_inventory_scans_only_the_control"
+    ],
+    [
+      "src/__tests__/policy-selection-v2.red.test.ts",
+      "architecture analyzer policy selection v2 (expected Red) > preserves the Gate 1 v1 findings, diagnostics, ordering, counts, and bytes"
+    ],
+    [
+      "src/__tests__/policy-selection-v2.red.test.ts",
+      "architecture analyzer policy selection v2 (expected Red) > detects hardened analyzer cases under explicit v2 selection"
+    ],
+    [
+      "src/__tests__/provider-counterexamples.test.ts",
+      "provider architecture counterexample fixtures > keeps every exact provider fixture readable and TypeScript-parseable"
+    ]
+  ],
+  "peak_rss_kib": 435360,
+  "elapsed_ms": 33310,
+  "load1_start": 3.63,
+  "load_wait_s": 0,
+  "valid": true,
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-tests-packages-architecture-enforcement.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-tests-packages-architecture-enforcement.time"
+}

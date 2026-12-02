@@ -1,0 +1,77 @@
+GATE=TR5-final-B-packages-config
+CMD=python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py --kind tests --workspace packages/config --side B
+START_EPOCH=1795951353
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+HEAVY_PRIORITY=p2
+HEAVY_MAX_LOAD=6
+HEAVY_LOAD_WAIT_S=60
+LOAD1_START=5.71
+MEMAVAIL_MB_START=16032
+SWAPFREE_KIB_START=1934968
+WS=packages/config
+SIDE=B
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 7.0.2
+DIRTY=0
+PROBE=0
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/config
+
+ ❯ src/__tests__/wave2-observability-provider-guard.test.ts (2 tests | 2 failed) 20ms
+     × counts real calls and ignores matching text in comments and strings 3ms
+     × regression-protects against new console.error in production paths and forbids direct Sentry capture outside the observability adapter 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/wave2-observability-provider-guard.test.ts > Wave 2 Phase 2 — observability provider guard > counts real calls and ignores matching text in comments and strings
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ findHits src/__tests__/wave2-observability-provider-guard.test.ts:241:21
+    239|     fileName,
+    240|     source,
+    241|     ts.ScriptTarget.Latest,
+       |                     ^
+    242|     true,
+    243|     fileName.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ src/__tests__/wave2-observability-provider-guard.test.ts:282:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/wave2-observability-provider-guard.test.ts > Wave 2 Phase 2 — observability provider guard > regression-protects against new console.error in production paths and forbids direct Sentry capture outside the observability adapter
+TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ findHits src/__tests__/wave2-observability-provider-guard.test.ts:241:21
+    239|     fileName,
+    240|     source,
+    241|     ts.ScriptTarget.Latest,
+       |                     ^
+    242|     true,
+    243|     fileName.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+ ❯ src/__tests__/wave2-observability-provider-guard.test.ts:308:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 9 passed (11)
+   Start at  18:22:35
+   Duration  497ms (transform 37ms, setup 0ms, import 69ms, tests 39ms, environment 0ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/config:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+$ pnpm --filter @reading-advantage/config exec vitest run --maxWorkers=1
+SCRIPT_EXIT=1
+TESTS_TOTAL=11
+TESTS_PASSED=9
+TESTS_FAILED=2
+FAILURE=src/__tests__/wave2-observability-provider-guard.test.ts|Wave 2 Phase 2 — observability provider guard > counts real calls and ignores matching text in comments and strings
+FAILURE=src/__tests__/wave2-observability-provider-guard.test.ts|Wave 2 Phase 2 — observability provider guard > regression-protects against new console.error in production paths and forbids direct Sentry capture outside the observability adapter
+PEAK_RSS_KIB=180384
+ELAPSED_MS=3200
+ELAPSED_S=3
+WALL_TOTAL_S=3
+RETRIES=0
+LOAD_WAIT_S=0
+SWAPFREE_KIB_END=1935604
+TSCONFIG_CHANGED=0

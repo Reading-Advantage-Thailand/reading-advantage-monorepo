@@ -1,0 +1,49 @@
+$ vitest run
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/apps/accounts
+
+stderr | scripts/product-role-rejection.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ scripts/product-role-rejection.test.ts (0 test)
+Demo identity verified: demo-sales-rep
+Demo identity verified: demo-marketing-user
+Demo identity verified: demo-no-role
+Demo identity ready: demo-sales-rep
+Demo identity ready: demo-marketing-user
+Demo identity ready: demo-no-role
+Demo identity ready: demo-sales-rep
+Demo identity verified: demo-sales-rep
+Demo identity verified: demo-marketing-user
+Demo identity ready: demo-marketing-user
+Demo identity ready: demo-no-role
+Demo identity verified: demo-no-role
+Demo identity verified: demo-sales-rep
+Demo identity verified: demo-marketing-user
+Demo identity verified: demo-no-role
+Demo identity ready: demo-sales-rep
+Demo identity ready: demo-marketing-user
+Demo identity ready: demo-no-role
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/product-role-rejection.test.ts [ scripts/product-role-rejection.test.ts ]
+Error: Failed to resolve entry for package "@reading-advantage/knowledge-space-core". The package may have incorrect main/module/exports specified in its package.json.
+ ❯ ../../packages/codecamp-knowledge/dist/contracts.js:1:1
+      1| import { knowledgeSpaceSchema, } from "@reading-advantage/knowledge-sp…
+       | ^
+      2| import { z } from "zod";
+      3| /** Instructional clusters used to organize Codecamp objectives withou…
+ ❯ ../../packages/codecamp-knowledge/dist/index.js:1:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 24 passed | 1 skipped (26)
+      Tests  155 passed | 1 skipped (156)
+   Start at  08:41:37
+   Duration  15.21s (transform 1.93s, setup 0ms, import 8.49s, tests 1.25s, environment 1.27s)
+
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/apps/accounts:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] accounts@0.1.0 test: `vitest run`
+Exit status 1

@@ -1,0 +1,26 @@
+WS=apps/workbooks
+RUNNER=vitest
+TEST_FILES_GIT=30
+SCRIPT=vitest run
+CMD=pnpm --filter workbooks exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=4.08
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=15373
+SWAPFREE_KIB_START=5110436
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/workbooks
+
+
+ Test Files  30 passed (30)
+      Tests  266 passed (266)
+   Start at  18:10:54
+   Duration  26.70s (transform 3.44s, setup 0ms, import 14.07s, tests 2.62s, environment 7.04s)
+
+WS_EXIT=0
+PEAK_RSS_KIB=431472
+ELAPSED_MS=42550
+LOAD1_START=4.08
+LOAD1_END=4.12
+SWAPFREE_KIB_END=5110552

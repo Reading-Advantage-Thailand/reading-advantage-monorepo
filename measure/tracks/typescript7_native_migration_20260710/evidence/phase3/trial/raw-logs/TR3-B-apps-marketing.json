@@ -1,0 +1,626 @@
+{
+  "gate": "TR3-B-apps-marketing",
+  "row": {
+    "workspace": "apps/marketing",
+    "package_name": "marketing",
+    "script": "vitest run",
+    "runner": "vitest",
+    "command": "pnpm --filter marketing exec vitest run --maxWorkers=1",
+    "extra_env": {},
+    "exit_status": 1,
+    "files_total": 65,
+    "files_failed": 3,
+    "tests_total": 573,
+    "tests_passed": 424,
+    "tests_failed": 149,
+    "tests_skipped": 0,
+    "failures": [
+      [
+        "app/__tests__/company-identity-permissions.test.ts",
+        "Marketing protected-route permission inventory > maps every recursively discovered handler to the exact public or protected inventory"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: Marketing language contract > matches html lang to the explicit locale or current visible-language witness"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: Marketing language contract > requires real message data and used accessor output for every client page"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: Marketing language contract > removes visible copy from the full transitive client graph"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > finds object-property and zero-argument function copy in imported clients"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > accepts a real dictionary/accessor result and rejects an unused import"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects hardcoded home and login copy when both routes are entries"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > supports a default-exported accessor without prescribing its name"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > supports an accessor called through a namespace import"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > supports a destructured hook accessor"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > still scans inline JSX in a module that owns the dictionary"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not count unused module-level JSX or aliases"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts a returned module-level JSX alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not count evaluation without render flow: module preview used only for ignored/logging evaluation"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not count evaluation without render flow: local preview not returned"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not count evaluation without render flow: discarded createElement"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not count evaluation without render flow: discarded map expression"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not count evaluation without render flow: unused mapped local"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not treat discarded returned call arguments as rendered: discard wrapper"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not treat discarded returned call arguments as rendered: Boolean coercion"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not treat discarded returned call arguments as rendered: nested identity then discard"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not treat discarded returned call arguments as rendered: array inside Boolean coercion"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not treat discarded returned call arguments as rendered: array inside discard wrapper"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not treat discarded returned call arguments as rendered: String coercion of JSX"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts values that flow into the render root: returned local preview"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts values that flow into the render root: returned map callback"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts values that flow into the render root: returned createElement"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts values that flow into the render root: returned identity wrapper"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts values that flow into the render root: rendered child component"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts nested wrappers and composite render roots: nested identity wrapper"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts nested wrappers and composite render roots: nested arrow identity wrapper"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts nested wrappers and composite render roots: logical render root"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts nested wrappers and composite render roots: array render root"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts nested wrappers and composite render roots: array spread render root"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts nested wrappers and composite render roots: nullish logical render root"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts nested wrappers and composite render roots: false-or message root"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts nested wrappers and composite render roots: message-or fallback ReactNode"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > scans copy in composite render roots: logical hardcoded copy"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > scans copy in composite render roots: array hardcoded copy"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not count control-only logical provenance: message used as and-condition"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not count control-only logical provenance: message condition with hardcoded branch"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not count control-only logical provenance: message used as ternary condition"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts message text through a pure transform: template text"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts message text through a pure transform: uppercase text transform"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts message text through a pure transform: String text coercion"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts accessor-backed scalar React roots: direct String message root"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts accessor-backed scalar React roots: direct message ReactNode root"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > counts accessor-backed scalar React roots: template message root"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > resolves imported plain constants instead of treating them as messages"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > catches a forbidden server package through the contract graph"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects forbidden server package subpath @reading-advantage/db/client"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects forbidden server package subpath @reading-advantage/backend/secrets"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > allows the browser-safe Marketing constants export"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > traverses a static local require into the client safety graph"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects dynamic require in reachable client code"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects aliased unshadowed require and follows its static module"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not treat a locally shadowed require as a module edge"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > closes unshadowed CommonJS variant: as-cast alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > closes unshadowed CommonJS variant: mutable alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > closes unshadowed CommonJS variant: bound alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > closes unshadowed CommonJS variant: comma require"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > closes unshadowed CommonJS variant: module require"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > keeps a local require shadow separate from a real global require"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects unsupported reachable dynamic import: import(\"@reading-advantage/db/client\");"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects unsupported reachable dynamic import: const p=\"@reading-advantage/db/client\"; import(p);"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects unsupported reachable dynamic import: const p=getSpecifier(); import(p);"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > traverses a safe statically resolvable local dynamic import"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects reachable non-public environment access: dot property"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects reachable non-public environment access: quoted environment property"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects reachable non-public environment access: quoted process property"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects reachable non-public environment access: dynamic environment property"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects reachable non-public environment access: dynamic process property"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects aliased non-public environment access: env alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects aliased non-public environment access: destructured env alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects aliased non-public environment access: process alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects aliased non-public environment access: globalThis process"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects aliased non-public environment access: globalThis bracket process"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects a non-public environment read in a transitive dictionary module"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects aliased non-public environment access in a transitive module"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > allows only public environment aliases: env alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > allows only public environment aliases: destructured env alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > allows only public environment aliases: process alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > allows only public environment aliases: globalThis process"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > ignores locally shadowed process, globalThis, and env objects"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > fails closed for unsupported environment provenance: mutable env alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > fails closed for unsupported environment provenance: env reassignment"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > fails closed for unsupported environment provenance: dynamic env alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > fails closed for unsupported environment provenance: dynamic process alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > fails closed for unsupported environment provenance: unsupported process key"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects global/process provenance bypasses: globalThis destructured process"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects global/process provenance bypasses: globalThis object alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects global/process provenance bypasses: computed globalThis process alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects global/process provenance bypasses: function-return process alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > allows safe public call-return environment access: conditional process public dot"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > allows safe public call-return environment access: conditional process public bracket"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > allows safe public call-return environment access: globalThis return public"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > still rejects private call-return access: conditional process private"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > still rejects private call-return access: globalThis process private"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > still rejects private call-return access: globalThis environment object"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > allows public globalThis aliases and function-return process"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not treat shadowed globalThis destructuring as process"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects environment escape: destructured secret"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects environment escape: nested process env destructuring"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects environment escape: spread environment copy"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects environment escape: environment call escape"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects environment escape: conditional process return"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects environment escape: identity process escape"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects exported environment escape: exported env object"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > rejects exported environment escape: exported process object"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > allows public environment destructuring: public env destructuring"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > allows public environment destructuring: public nested process destructuring"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > allows public environment destructuring: public nested globalThis destructuring"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not crash on direct recursion"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not crash on mutual recursion"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > allows public environment values and ignores ordinary text or unreachable server files"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > preserves ordinary browser globals and local server-named modules"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > checks safety across the page-to-accessor graph"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > finds visible custom-component props without flagging technical props"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > only treats user-facing ARIA text as visible copy"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > resolves a layout locale imported from the message module"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > follows nested locale-keyed dictionary access to accessor output"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > ignores dictionary references in unused nested functions"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > ignores type-only witnesses and follows rendered array.map values"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not flag technical arrays or maps that never render"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > treats custom value copy as visible but keeps intrinsic input value technical"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > catches bare Node builtin imports in the runtime contract graph"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > surfaces hardcoded dangerouslySetInnerHTML copy as an unsafe sink"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > fails closed for a JSX spread carrying dangerouslySetInnerHTML"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > finds hardcoded React.createElement children"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > finds visible React.createElement props but preserves technical props"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > recognizes destructured React.createElement aliases"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > surfaces dangerous React.createElement HTML props"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > finds aliased React.createElement children: imported alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > finds aliased React.createElement children: namespace alias"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > finds visible submit input labels but not ordinary input state"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > resolves expression-valued intrinsic input types"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > resolves conditional and object-derived visible input types"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > accepts safe JSX spreads and rejects unresolved spreads"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > treats hardcoded metadata title and description as visible copy"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > finds quoted, nested, template, and generated metadata copy"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > finds aliased and indirect metadata objects"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not count unused JSX helper as rendered accessor output"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not count unused setter helper as rendered accessor output"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > does not count a side-effect imported translated component"
+      ],
+      [
+        "app/__tests__/phase-7-i18n-lang.red.test.tsx",
+        "Phase 7.4: analyzer counterexamples > resolves a namespace imported locale property"
+      ],
+      [
+        "app/__tests__/route-handler-inventory.test.ts",
+        "Marketing route-handler inventory discovery > recognizes every supported Next and vinext route export form"
+      ],
+      [
+        "app/__tests__/route-handler-inventory.test.ts",
+        "Marketing route-handler inventory discovery > recognizes named aliases and named re-exports by their exported method"
+      ],
+      [
+        "app/__tests__/route-handler-inventory.test.ts",
+        "Marketing route-handler inventory discovery > fails closed when a route module uses a wildcard re-export"
+      ],
+      [
+        "app/__tests__/route-handler-inventory.test.ts",
+        "Marketing route-handler inventory discovery > recursively discovers named and aliased handlers and fails the gate when they are unprotected"
+      ]
+    ],
+    "shards": [],
+    "peak_rss_kib": 1266376,
+    "elapsed_ms": 48530,
+    "load1_start": 3.04,
+    "load_wait_s": 0,
+    "valid": true,
+    "invalid_reason": "",
+    "no_test_files": false,
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-apps-marketing-apps-marketing.log",
+    "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-apps-marketing-apps-marketing.time"
+  }
+}

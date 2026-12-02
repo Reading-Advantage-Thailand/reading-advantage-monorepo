@@ -1,0 +1,7 @@
+$ jest
+
+Test Suites: 193 passed, 193 total
+Tests:       1868 passed, 1868 total
+Snapshots:   0 total
+Time:        7.973 s
+Ran all test suites.

@@ -1,0 +1,4 @@
+TRIAL_COMMIT=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TRIAL_COMMIT_EPOCH=1795918679
+TRIAL_COMMIT_PATHS=apps/marketing/app/__tests__/phase-1-boot.test.ts,packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts
+HEAVY_RUN_ACTIVE=0

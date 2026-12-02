@@ -1,0 +1,33 @@
+WS=advantage-play-kit
+SIDE=B
+ATTEMPT=1
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 7.0.2
+TYPESCRIPT_PACKAGE=7.0.2
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g3.py
+DIRTY=0
+PROBE=0
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=3.90
+MEMAVAIL_MB_START=19130
+SWAPFREE_KIB_START=7709320
+$ pnpm --filter @reading-advantage/advantage-play-kit exec vitest run --maxWorkers=1 src/scaffolding/__tests__/scaffold-runtime.integration.test.ts
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/advantage-play-kit
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  10:05:02
+   Duration  2.13s (transform 128ms, setup 0ms, import 181ms, tests 1.13s, environment 712ms)
+
+WS_EXIT=0
+DIAGNOSTICS=0
+PEAK_RSS_KIB=391288
+ELAPSED_MS=10300
+LOAD1_END=6.44
+SWAP_GROWTH_KIB=4788
+VALID=1
+TSCONFIG_CHANGED=0
+TSCONFIG_CHANGED_PATHS=apps/marketing/app/__tests__/phase-1-boot.test.ts,packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts

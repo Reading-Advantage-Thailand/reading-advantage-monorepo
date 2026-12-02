@@ -1,0 +1,10 @@
+www-reading-advantage        web                      50296.563
+reading-advantage            accounting               389.286
+reading-advantage            accounts                 429.467
+reading-advantage            codecamp                 729.046
+reading-advantage            marketing                10665.349
+reading-advantage            sales-advantage          5410.240
+reading-advantage            tutor-advantage          11437.086
+reading-advantage            web                      7278.777
+codecamp-advantage           codecamp                 2408.171
+primary-advantage            primary-advantage-repo   7879.134

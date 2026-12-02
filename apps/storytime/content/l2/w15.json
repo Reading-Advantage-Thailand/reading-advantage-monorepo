@@ -1,0 +1,5225 @@
+{
+  "approval": {
+    "text": {
+      "status": "approved",
+      "date": "2026-11-07",
+      "words": "Approved",
+      "source": "Daniel, Google Tasks, 2026-11-07 05:04 ICT, reply to 'Your English check: Storytime unit 2 (weeks 9-16), by 11-18', relayed by the PM session on 2026-11-07. Approved text file ~/Desktop/handoff/storytime-l2u2-english-2026-11-07-r2/Storytime-Advantage-L2-U2-weeks-9-16-English-text-r2.pdf, SHA-256 0c97aec152262ec2f8d1cb26cd74f666c8fe9daec49f302c6f0bd9f1d0a20d25. All 6 defaults of the PM note accepted: week 13 'I can ___.'; week 14 'It is ___.'; 'goes' in week 14; the unit 1 read-along question form; the week 16 test shape with 8 of 12 and 10 of 12; unit 1 card pictures for repeated words; the 'on Dad' / 'on Mom' twists."
+    },
+    "thai": {
+      "status": "approved",
+      "date": "2026-11-28",
+      "words": "\"Ok\" (2026-11-25; the unit 2 Thai check and its change list); \"Ok\" (2026-11-28; the 29 lines of the Thai fix check)",
+      "source": "Daniel, Google Tasks, 2026-11-25 12:26 UTC (19:26 ICT), reply to the Task dVJTeTd4amN6cjZ6VnFFcA 'Thai check: Storytime unit 2 (weeks 9-16), by 11-28', relayed by the orchestrator session. Drive folder https://drive.google.com/drive/folders/1A4TBifRIlbwUNJ1ypcLoD08Q9SXQDQXY: the Thai teacher book draft PDF (SHA-256 42e0114a27551d7091f9f11b0435754dd0efb48c0a295274b67b6e2e25a9a7a5), home-card-lines.md, thai-new-terms.md, share-captions-sheet.md, the hand-off MANIFEST.txt (SHA-256 82e8ed31c109a9c367e6ff1a3593b820a7cb4361426840e718501fab712bc09a), and the sound stage change list (measure/runs/storytime_l2_unit2_20261106/sound-stage-change-list.md, commit 7193a137). The approval includes the change list, applied word for word in Task 3.6 part 2. Second approval: Daniel, Google Tasks, 2026-11-28 (PM relay 07:45 ICT), reply RGVvLWptcjQ4YXV6Q3k0Ug to the Task UndWcmJBM0FlRnV2QUtnTA, folder ~/Desktop/handoff/storytime-l2u2-thai-fix-check-2026-11-27/ (MANIFEST sha256 6d51dd5e7f1ea2e39a1ab13d19f1773786d3ed855447dcd99330971eb71fc41d): the 29 lines of the Thai fix check (content commit 3720fa79) stand as written; no text change."
+    },
+    "images": {
+      "status": "approved",
+      "date": "2026-11-11",
+      "words": "Hat-pip image passes, but the w10 put on your t shirt image doesn't pass.",
+      "source": "Daniel, Google Tasks, 2026-11-11 06:27 ICT, reply to the look note 'Look: Storytime Level 2 unit 2 pictures, 228 of 229 ready', relayed by the PM session on 2026-11-11. Look package ~/Desktop/handoff/storytime-l2u2-picture-look-2026-11-11/, MANIFEST.txt SHA-256 2da72ee1e528133a057e9e45a49456e2542ccca20a9471bd4b90c3e6f516d94b. The pictures of this record are the week 15 rows of rows.tsv (SHA-256 a62a67d88f78d85d3cfbcf571e01bf58efee2822f09a5b84fa1f3ab250e671f6): the color file and the line file of each row. PM reading: Daniel named no row of week 15, so every row of the week passes."
+    },
+    "audio": {
+      "status": "approved",
+      "date": "2026-11-27",
+      "words": "PM decision, 2026-11-27, word for word: \"Audio listen check: run a transcription check of each clip against its text, and fix each mismatch. That replaces the manual listen.\" and \"Storytime unit 2 word and sentence clips: go. They cost 0 USD on the MiniMax plan, so this is not a money gate.\"",
+      "source": "PM session decision of 2026-11-27 (the transcription check replaces Daniel's manual listen check of the book audio, the word clips, and the sentence clips of weeks 9 to 15); local faster-whisper small recognizer; evidence in measure/runs/storytime_l2_unit2_20261106/ (t62b-*, t62c-*, p6-audio-audit.py) and plan Task 6.2"
+    },
+    "song": {
+      "status": "approved",
+      "date": "2026-11-10",
+      "words": "W15 r2 c3",
+      "source": "Owner answer relayed by the PM session, 2026-11-10 05:01 ICT (Tasks item aklrc1IyZ2paejVRNm0xaw): the pick of the take l2-w15-song-r2-c3.mp3 of the candidate folder storytime-l2u2-w15-candidates-r2 (Lyria 3 Pro). Take SHA-256 340a771e2a127c63967bf6788d766055053342577ae9f8ae7bf186e37d4066ac. It replaces the c2 fallback of spec D17."
+    },
+    "scripts": {
+      "status": "draft"
+    },
+    "print": {
+      "status": "draft"
+    },
+    "loops": {
+      "status": "draft"
+    }
+  },
+  "version": 1,
+  "meta": {
+    "program": "storytime",
+    "shape": "storytime-week",
+    "level": 2,
+    "week": 15,
+    "unit": 2,
+    "key": "st2/15",
+    "kind": "teach",
+    "periodMinutes": 30,
+    "openingMinutes": 6,
+    "title": "Look, a Bus!",
+    "band": "Sprout",
+    "status": "draft"
+  },
+  "focus": {
+    "element": {
+      "id": "english.phonics.gpc.g.g",
+      "graphemes": [
+        "g"
+      ],
+      "sound": "/g/",
+      "action": {
+        "en": "Gulp water from a pretend glass and say /g/, /g/, /g/. Gulp starts with /g/.",
+        "th": "ทำท่าดื่มน้ำอึก ๆ จากแก้วสมมุติ แล้วพูด /g/, /g/, /g/ คำว่า gulp (ดื่มอึก ๆ) ขึ้นต้นด้วยเสียง /g/"
+      },
+      "audio": "phonemes/daniel/07-g.mp3"
+    },
+    "paSkill": {
+      "en": "the first sound /g/; blend three sounds by ear",
+      "th": "ฟังเสียงแรก /g/ และฟังแล้วผสม 3 เสียงเป็นคำ"
+    },
+    "paStage": {
+      "stage": 2,
+      "positions": [
+        "first",
+        "last"
+      ]
+    },
+    "trickyWords": [
+      "his",
+      "no",
+      "my"
+    ],
+    "frame": "Look, a ___!",
+    "family": {
+      "name": {
+        "en": "Transport",
+        "th": "ยานพาหนะ"
+      },
+      "words": [
+        {
+          "word": "bus",
+          "image": {
+            "prompt": "One big yellow bus. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "bus"
+          }
+        },
+        {
+          "word": "car",
+          "image": {
+            "prompt": "One small red car. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "car"
+          }
+        },
+        {
+          "word": "bike",
+          "image": {
+            "prompt": "One blue bike. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "bike"
+          }
+        },
+        {
+          "word": "truck",
+          "image": {
+            "prompt": "One big green truck. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "truck"
+          }
+        },
+        {
+          "word": "train",
+          "image": {
+            "prompt": "One long red and white train. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "train"
+          }
+        },
+        {
+          "word": "boat",
+          "image": {
+            "prompt": "One small white boat on calm blue water. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "boat"
+          }
+        },
+        {
+          "word": "plane",
+          "image": {
+            "prompt": "One white plane in a blue sky. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "plane"
+          }
+        },
+        {
+          "word": "helicopter",
+          "image": {
+            "prompt": "One orange helicopter in a blue sky. One clear picture, the main thing large in the middle, a plain light background. No letters, words, or numbers anywhere.",
+            "characters": [],
+            "caption": "helicopter"
+          }
+        }
+      ],
+      "wordClips": {
+        "bike": "l2/media/w15/words/wa-bike.mp3",
+        "boat": "l2/media/w15/words/wa-boat.mp3",
+        "bus": "l2/media/w15/words/wa-bus.mp3",
+        "car": "l2/media/w15/words/wa-car.mp3",
+        "helicopter": "l2/media/w15/words/wa-helicopter.mp3",
+        "plane": "l2/media/w15/words/wa-plane.mp3",
+        "train": "l2/media/w15/words/wa-train.mp3",
+        "truck": "l2/media/w15/words/wa-truck.mp3"
+      }
+    },
+    "wordWall": [
+      "an",
+      "Nan",
+      "pan",
+      "nap",
+      "am",
+      "man",
+      "map",
+      "Pam",
+      "Sam",
+      "sat",
+      "mat",
+      "tap",
+      "Pat",
+      "on",
+      "top",
+      "pot",
+      "Tom",
+      "Mom",
+      "dad",
+      "sad",
+      "nod",
+      "dot",
+      "tan",
+      "mad",
+      "pad",
+      "ten",
+      "pen",
+      "net",
+      "set",
+      "den",
+      "men",
+      "hat",
+      "hot",
+      "hen",
+      "hop",
+      "ham",
+      "had",
+      "not",
+      "mop",
+      "pop",
+      "fan",
+      "fat",
+      "fed",
+      "dog",
+      "fog",
+      "got",
+      "tag",
+      "gap",
+      "peg"
+    ],
+    "trickyWordClips": {
+      "his": "l2/media/w15/words/wa-his.mp3",
+      "my": "l2/media/w15/words/wa-my.mp3",
+      "no": "l2/media/w15/words/wa-no.mp3"
+    }
+  },
+  "opening": {
+    "pa": [
+      {
+        "en": "\"Listen: fish. What is the first sound? Fff! Listen: ox. What is the first sound? /o/!\"",
+        "th": "\"ฟัง: fish เสียงแรกคือเสียงอะไร? Fff! ฟัง: ox เสียงแรกคือเสียงอะไร? /o/!\""
+      },
+      {
+        "en": "\"Listen: girl. What is the first sound? /g/! Listen: goat. What is the first sound? /g/!\"",
+        "th": "\"ฟัง: girl เสียงแรกคือเสียงอะไร? /g/! ฟัง: goat เสียงแรกคือเสียงอะไร? /g/!\""
+      },
+      {
+        "en": "\"Listen: /d/ - /o/ - /g/. What is the word? Dog! Listen: /g/ - /o/ - /t/. What is the word? Got!\"",
+        "th": "\"ฟัง: /d/ - /o/ - /g/ คำนี้คือคำอะไร? Dog! ฟัง: /g/ - /o/ - /t/ คำนี้คือคำอะไร? Got!\""
+      },
+      {
+        "en": "\"Listen: /t/ - /a/ - /g/. What is the word? Tag! Listen: /p/ - /e/ - /g/. What is the word? Peg!\"",
+        "th": "\"ฟัง: /t/ - /a/ - /g/ คำนี้คือคำอะไร? Tag! ฟัง: /p/ - /e/ - /g/ คำนี้คือคำอะไร? Peg!\""
+      },
+      {
+        "en": "\"Listen: fff - /o/ - /g/. What is the word? Fog! Listen: /g/ - /a/ - /p/. What is the word? Gap!\"",
+        "th": "\"ฟัง: fff - /o/ - /g/ คำนี้คือคำอะไร? Fog! ฟัง: /g/ - /a/ - /p/ คำนี้คือคำอะไร? Gap!\""
+      }
+    ],
+    "audio": [
+      [
+        "phonemes/daniel/12-f.mp3",
+        "phonemes/daniel/29-o-short.mp3"
+      ],
+      [
+        "phonemes/daniel/07-g.mp3",
+        "phonemes/daniel/07-g.mp3"
+      ],
+      [
+        "phonemes/daniel/06-d.mp3",
+        "phonemes/daniel/29-o-short.mp3",
+        "phonemes/daniel/07-g.mp3",
+        "phonemes/daniel/07-g.mp3",
+        "phonemes/daniel/29-o-short.mp3",
+        "phonemes/daniel/02-t.mp3"
+      ],
+      [
+        "phonemes/daniel/02-t.mp3",
+        "phonemes/daniel/26-a-short.mp3",
+        "phonemes/daniel/07-g.mp3",
+        "phonemes/daniel/03-p.mp3",
+        "phonemes/daniel/27-e-short.mp3",
+        "phonemes/daniel/07-g.mp3"
+      ],
+      [
+        "phonemes/daniel/12-f.mp3",
+        "phonemes/daniel/29-o-short.mp3",
+        "phonemes/daniel/07-g.mp3",
+        "phonemes/daniel/07-g.mp3",
+        "phonemes/daniel/26-a-short.mp3",
+        "phonemes/daniel/03-p.mp3"
+      ]
+    ],
+    "wordClips": {
+      "dog": "l2/media/w15/words/wa-dog.mp3",
+      "fish": "l2/media/w15/words/wa-fish.mp3",
+      "fog": "l2/media/w15/words/wa-fog.mp3",
+      "gap": "l2/media/w15/words/wa-gap.mp3",
+      "girl": "l2/media/w15/words/wa-girl.mp3",
+      "goat": "l2/media/w15/words/wa-goat.mp3",
+      "got": "l2/media/w15/words/wa-got.mp3",
+      "ox": "l2/media/w15/words/wa-ox.mp3",
+      "peg": "l2/media/w15/words/wa-peg.mp3",
+      "tag": "l2/media/w15/words/wa-tag.mp3"
+    }
+  },
+  "books": [
+    {
+      "kind": "readalong",
+      "title": "Look, a Bus!",
+      "cover": {
+        "prompt": "Sam, May, Ben, Mia, Pat, and Lily (drawn young, about five years old) and Nan walk in a line on the wide footpath of a quiet street of a small town with a wide footpath, a low bridge over a calm river, and a blue sky, two by two and hand in hand; Teacher Kim walks in front of them and smiles. A big yellow bus drives by on the street. Nan: Nan, a five-year-old girl with large dark-brown eyes, short black hair in two small bunches, an orange T-shirt with a white star, red shorts, and white sneakers. No letters, words, or numbers anywhere.",
+        "characters": [
+          "Sam",
+          "May",
+          "Ben",
+          "Mia",
+          "Pat",
+          "Lily",
+          "Nan",
+          "Teacher Kim"
+        ],
+        "caption": "Look, a Bus!",
+        "file": "l2/media/w15/books/1-look-a-bus/cover.jpg"
+      },
+      "pages": [
+        {
+          "text": "Look, a bus!",
+          "image": {
+            "prompt": "Sam (drawn young, about five years old) stands on the wide footpath of a quiet street of a small town with a wide footpath, a low bridge over a calm river, and a blue sky and points at a big yellow bus on the street, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Sam"
+            ],
+            "caption": "",
+            "file": "l2/media/w15/books/1-look-a-bus/p01.jpg"
+          }
+        },
+        {
+          "text": "Look, a car!",
+          "image": {
+            "prompt": "May (drawn young, about five years old) stands on the same footpath and points at a small red car on the street, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "May"
+            ],
+            "caption": "",
+            "file": "l2/media/w15/books/1-look-a-bus/p02.jpg"
+          }
+        },
+        {
+          "text": "Look, a bike!",
+          "image": {
+            "prompt": "Ben (drawn young, about five years old) stands on the same footpath and points at a blue bike next to a low wall, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Ben"
+            ],
+            "caption": "",
+            "file": "l2/media/w15/books/1-look-a-bus/p03.jpg"
+          }
+        },
+        {
+          "text": "Look, a truck!",
+          "image": {
+            "prompt": "Mia (drawn young, about five years old) stands on the same footpath and points at a big green truck on the street, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Mia"
+            ],
+            "caption": "",
+            "file": "l2/media/w15/books/1-look-a-bus/p04.jpg"
+          }
+        },
+        {
+          "text": "Look, a train!",
+          "image": {
+            "prompt": "Pat (drawn young, about five years old) stands on the same footpath and points at a long red and white train on a bridge far away, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Pat"
+            ],
+            "caption": "",
+            "file": "l2/media/w15/books/1-look-a-bus/p05.jpg"
+          }
+        },
+        {
+          "text": "Look, a boat!",
+          "image": {
+            "prompt": "Lily (drawn young, about five years old) stands on the same footpath behind a low fence and points at a small white boat on the calm river far away, with a big smile. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Lily"
+            ],
+            "caption": "",
+            "file": "l2/media/w15/books/1-look-a-bus/p06.jpg"
+          }
+        },
+        {
+          "text": "Look, a plane!",
+          "image": {
+            "prompt": "Nan stands on the same footpath and points up at a white plane in the blue sky, with a big smile. Down the street, a red bike comes nearer, and a floppy ear with a dark tip sticks out of its front basket. Nan: Nan, a five-year-old girl with large dark-brown eyes, short black hair in two small bunches, an orange T-shirt with a white star, red shorts, and white sneakers. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Nan"
+            ],
+            "caption": "",
+            "file": "l2/media/w15/books/1-look-a-bus/p07.jpg"
+          }
+        },
+        {
+          "text": "Look, Pip on a bike!",
+          "image": {
+            "prompt": "Grandpa rides a red bike slowly along the street next to the same footpath; Pip the puppy sits in the front basket of the bike, and his ears blow back. Sam, May, Ben, Mia, Pat, and Lily (drawn young, about five years old) and Nan point and laugh, and Lily waves at Grandpa. Nan: Nan, a five-year-old girl with large dark-brown eyes, short black hair in two small bunches, an orange T-shirt with a white star, red shorts, and white sneakers. Pip: a small puppy with golden-brown fur, a cream chest, a cream muzzle, a cream stripe on his forehead, floppy ears with darker tips, large dark-brown eyes, a black nose, a fluffy tail, and a red collar with a small round gold tag. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Grandpa",
+              "Pip",
+              "Sam",
+              "May",
+              "Ben",
+              "Mia",
+              "Pat",
+              "Lily",
+              "Nan"
+            ],
+            "caption": "",
+            "file": "l2/media/w15/books/1-look-a-bus/p08.jpg"
+          }
+        }
+      ],
+      "backWords": [
+        "look",
+        "a",
+        "bus",
+        "car",
+        "bike",
+        "truck",
+        "train",
+        "boat",
+        "plane",
+        "Pip",
+        "on"
+      ],
+      "questions": [
+        {
+          "kind": "who",
+          "ask": {
+            "en": "Who is on the bike on the last page? Point to the picture.",
+            "th": "ในหน้าสุดท้าย ใครอยู่บนจักรยาน? ให้ชี้ที่ภาพ"
+          },
+          "answer": {
+            "page": 8,
+            "word": "Pip"
+          }
+        },
+        {
+          "kind": "what",
+          "ask": {
+            "en": "What does Sam see on the first page? Point to the picture.",
+            "th": "ในหน้าแรก Sam เห็นอะไร? ให้ชี้ที่ภาพ"
+          },
+          "answer": {
+            "page": 1,
+            "word": "bus"
+          }
+        },
+        {
+          "kind": "where",
+          "ask": {
+            "en": "Where is the boat? Point to the picture.",
+            "th": "เรืออยู่ที่ไหน? ให้ชี้ที่ภาพ"
+          },
+          "answer": {
+            "page": 6,
+            "word": "boat"
+          }
+        }
+      ],
+      "audio": {
+        "voice": "English_captivating_female1",
+        "file": "l2/media/w15/books/1-look-a-bus.mp3",
+        "sentences": [
+          {
+            "sentence": "Look, a bus!",
+            "startTime": 0,
+            "endTime": 1.407,
+            "words": [
+              {
+                "word": "Look",
+                "start": 0,
+                "end": 0.26
+              },
+              {
+                "word": "a",
+                "start": 0.54,
+                "end": 0.64
+              },
+              {
+                "word": "bus",
+                "start": 0.64,
+                "end": 1.407
+              }
+            ],
+            "page": 1
+          },
+          {
+            "sentence": "Look, a car!",
+            "startTime": 2.607,
+            "endTime": 4.216,
+            "words": [
+              {
+                "word": "Look",
+                "start": 2.607,
+                "end": 2.847
+              },
+              {
+                "word": "a",
+                "start": 3.487,
+                "end": 3.707
+              },
+              {
+                "word": "car",
+                "start": 3.707,
+                "end": 4.216
+              }
+            ],
+            "page": 2
+          },
+          {
+            "sentence": "Look, a bike!",
+            "startTime": 5.416,
+            "endTime": 7.054,
+            "words": [
+              {
+                "word": "Look",
+                "start": 5.416,
+                "end": 5.736
+              },
+              {
+                "word": "a",
+                "start": 6.156,
+                "end": 6.376
+              },
+              {
+                "word": "bike",
+                "start": 6.376,
+                "end": 7.054
+              }
+            ],
+            "page": 3
+          },
+          {
+            "sentence": "Look, a truck!",
+            "startTime": 8.254,
+            "endTime": 9.537,
+            "words": [
+              {
+                "word": "Look",
+                "start": 8.254,
+                "end": 8.494
+              },
+              {
+                "word": "a",
+                "start": 8.814,
+                "end": 8.914
+              },
+              {
+                "word": "truck",
+                "start": 8.914,
+                "end": 9.537
+              }
+            ],
+            "page": 4
+          },
+          {
+            "sentence": "Look, a train!",
+            "startTime": 10.737,
+            "endTime": 12.288,
+            "words": [
+              {
+                "word": "Look",
+                "start": 10.737,
+                "end": 11.017
+              },
+              {
+                "word": "a",
+                "start": 11.357,
+                "end": 11.437
+              },
+              {
+                "word": "train",
+                "start": 11.437,
+                "end": 12.288
+              }
+            ],
+            "page": 5
+          },
+          {
+            "sentence": "Look, a boat!",
+            "startTime": 13.488,
+            "endTime": 15.065,
+            "words": [
+              {
+                "word": "Look",
+                "start": 13.488,
+                "end": 13.728
+              },
+              {
+                "word": "a",
+                "start": 14.268,
+                "end": 14.448
+              },
+              {
+                "word": "boat",
+                "start": 14.448,
+                "end": 15.065
+              }
+            ],
+            "page": 6
+          },
+          {
+            "sentence": "Look, a plane!",
+            "startTime": 16.265,
+            "endTime": 17.663,
+            "words": [
+              {
+                "word": "Look",
+                "start": 16.265,
+                "end": 16.605
+              },
+              {
+                "word": "a",
+                "start": 16.905,
+                "end": 17.045
+              },
+              {
+                "word": "plane",
+                "start": 17.045,
+                "end": 17.663
+              }
+            ],
+            "page": 7
+          },
+          {
+            "sentence": "Look, Pip on a bike!",
+            "startTime": 18.863,
+            "endTime": 20.622,
+            "words": [
+              {
+                "word": "Look",
+                "start": 18.863,
+                "end": 19.123
+              },
+              {
+                "word": "Pip",
+                "start": 19.503,
+                "end": 19.703
+              },
+              {
+                "word": "on",
+                "start": 19.703,
+                "end": 19.883
+              },
+              {
+                "word": "a",
+                "start": 19.883,
+                "end": 19.963
+              },
+              {
+                "word": "bike",
+                "start": 19.963,
+                "end": 20.622
+              }
+            ],
+            "page": 8
+          }
+        ],
+        "slowFile": "l2/media/w15/books/1-look-a-bus-slow.mp3",
+        "slowSentences": [
+          {
+            "sentence": "Look, a bus!",
+            "startTime": 0,
+            "endTime": 1.727,
+            "words": [
+              {
+                "word": "Look",
+                "start": 0,
+                "end": 0.34
+              },
+              {
+                "word": "a",
+                "start": 0.8,
+                "end": 0.9
+              },
+              {
+                "word": "bus",
+                "start": 0.9,
+                "end": 1.727
+              }
+            ],
+            "page": 1
+          },
+          {
+            "sentence": "Look, a car!",
+            "startTime": 2.927,
+            "endTime": 4.646,
+            "words": [
+              {
+                "word": "Look",
+                "start": 2.927,
+                "end": 3.227
+              },
+              {
+                "word": "a",
+                "start": 3.587,
+                "end": 3.787
+              },
+              {
+                "word": "car",
+                "start": 3.787,
+                "end": 4.646
+              }
+            ],
+            "page": 2
+          },
+          {
+            "sentence": "Look, a bike!",
+            "startTime": 5.846,
+            "endTime": 7.595,
+            "words": [
+              {
+                "word": "Look",
+                "start": 5.846,
+                "end": 6.226
+              },
+              {
+                "word": "a",
+                "start": 6.486,
+                "end": 6.626
+              },
+              {
+                "word": "bike",
+                "start": 6.626,
+                "end": 7.595
+              }
+            ],
+            "page": 3
+          },
+          {
+            "sentence": "Look, a truck!",
+            "startTime": 8.795,
+            "endTime": 10.843,
+            "words": [
+              {
+                "word": "Look",
+                "start": 8.795,
+                "end": 9.135
+              },
+              {
+                "word": "a",
+                "start": 9.695,
+                "end": 9.895
+              },
+              {
+                "word": "truck",
+                "start": 9.895,
+                "end": 10.843
+              }
+            ],
+            "page": 4
+          },
+          {
+            "sentence": "Look, a train!",
+            "startTime": 12.043,
+            "endTime": 13.84,
+            "words": [
+              {
+                "word": "Look",
+                "start": 12.043,
+                "end": 12.383
+              },
+              {
+                "word": "a",
+                "start": 12.783,
+                "end": 12.963
+              },
+              {
+                "word": "train",
+                "start": 12.963,
+                "end": 13.84
+              }
+            ],
+            "page": 5
+          },
+          {
+            "sentence": "Look, a boat!",
+            "startTime": 15.04,
+            "endTime": 17.2,
+            "words": [
+              {
+                "word": "Look",
+                "start": 15.04,
+                "end": 15.5
+              },
+              {
+                "word": "a",
+                "start": 16.14,
+                "end": 16.36
+              },
+              {
+                "word": "boat",
+                "start": 16.36,
+                "end": 17.2
+              }
+            ],
+            "page": 6
+          },
+          {
+            "sentence": "Look, a plane!",
+            "startTime": 18.4,
+            "endTime": 20.604,
+            "words": [
+              {
+                "word": "Look",
+                "start": 18.4,
+                "end": 18.76
+              },
+              {
+                "word": "a",
+                "start": 19.32,
+                "end": 19.54
+              },
+              {
+                "word": "plane",
+                "start": 19.54,
+                "end": 20.604
+              }
+            ],
+            "page": 7
+          },
+          {
+            "sentence": "Look, Pip on a bike!",
+            "startTime": 21.804,
+            "endTime": 24.667,
+            "words": [
+              {
+                "word": "Look",
+                "start": 21.804,
+                "end": 22.204
+              },
+              {
+                "word": "Pip",
+                "start": 22.764,
+                "end": 23.204
+              },
+              {
+                "word": "on",
+                "start": 23.204,
+                "end": 23.584
+              },
+              {
+                "word": "a",
+                "start": 23.584,
+                "end": 23.704
+              },
+              {
+                "word": "bike",
+                "start": 23.704,
+                "end": 24.667
+              }
+            ],
+            "page": 8
+          }
+        ],
+        "wordClips": {
+          "a": "l2/media/w15/words/wa-a.mp3",
+          "bike": "l2/media/w15/words/wa-bike.mp3",
+          "boat": "l2/media/w15/words/wa-boat.mp3",
+          "bus": "l2/media/w15/words/wa-bus.mp3",
+          "car": "l2/media/w15/words/wa-car.mp3",
+          "look": "l2/media/w15/words/wa-look.mp3",
+          "on": "l2/media/w15/words/wa-on.mp3",
+          "pip": "l2/media/w15/words/wa-pip.mp3",
+          "plane": "l2/media/w15/words/wa-plane.mp3",
+          "train": "l2/media/w15/words/wa-train.mp3",
+          "truck": "l2/media/w15/words/wa-truck.mp3"
+        },
+        "sentenceClips": [
+          {
+            "sentence": "Look, a bus!",
+            "file": "l2/media/w15/sentences/b0-s01.mp3"
+          },
+          {
+            "sentence": "Look, a car!",
+            "file": "l2/media/w15/sentences/b0-s02.mp3"
+          },
+          {
+            "sentence": "Look, a bike!",
+            "file": "l2/media/w15/sentences/b0-s03.mp3"
+          },
+          {
+            "sentence": "Look, a truck!",
+            "file": "l2/media/w15/sentences/b0-s04.mp3"
+          },
+          {
+            "sentence": "Look, a train!",
+            "file": "l2/media/w15/sentences/b0-s05.mp3"
+          },
+          {
+            "sentence": "Look, a boat!",
+            "file": "l2/media/w15/sentences/b0-s06.mp3"
+          },
+          {
+            "sentence": "Look, a plane!",
+            "file": "l2/media/w15/sentences/b0-s07.mp3"
+          },
+          {
+            "sentence": "Look, Pip on a bike!",
+            "file": "l2/media/w15/sentences/b0-s08.mp3"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decodable",
+      "title": "The Tag",
+      "cover": {
+        "prompt": "Pip the puppy sits on the small brown rug in the bright living room of Tom's home and wags his tail; the small round gold tag of his red collar shines. The bright living room of Tom's home has a green sofa, a window, a small brown rug under the window, an open toy box, a soft round blue mat on the floor, a small clay pot by the door, and a row of coat pegs on the wall next to the door. Pip: a small puppy with golden-brown fur, a cream chest, a cream muzzle, a cream stripe on his forehead, floppy ears with darker tips, large dark-brown eyes, a black nose, a fluffy tail, and a red collar with a small round gold tag. No letters, words, or numbers anywhere.",
+        "characters": [
+          "Pip"
+        ],
+        "caption": "The Tag",
+        "file": "l2/media/w15/books/2-the-tag/cover.jpg"
+      },
+      "pages": [
+        {
+          "text": "Pip has a tag.",
+          "image": {
+            "prompt": "Pip the puppy sits on the small brown rug in the bright living room of Tom's home; the small round gold tag of his red collar shines. The bright living room of Tom's home has a green sofa, a window, a small brown rug under the window, an open toy box, a soft round blue mat on the floor, a small clay pot by the door, and a row of coat pegs on the wall next to the door. Pip: a small puppy with golden-brown fur, a cream chest, a cream muzzle, a cream stripe on his forehead, floppy ears with darker tips, large dark-brown eyes, a black nose, a fluffy tail, and a red collar with a small round gold tag. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Pip"
+            ],
+            "caption": "",
+            "file": "l2/media/w15/books/2-the-tag/p01.jpg"
+          }
+        },
+        {
+          "text": "Pip has no tag!",
+          "image": {
+            "prompt": "Pip the puppy sits on the same rug, and his red collar has no tag on it; Tom (drawn young, about eight years old) kneels next to him and looks at the collar with a surprised face. Pip: a small puppy with golden-brown fur, a cream chest, a cream muzzle, a cream stripe on his forehead, floppy ears with darker tips, large dark-brown eyes, a black nose, a fluffy tail, and a red collar with a small round gold tag. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Pip",
+              "Tom"
+            ],
+            "caption": "",
+            "file": "l2/media/w15/books/2-the-tag/p02.jpg"
+          }
+        },
+        {
+          "text": "Is it on the mat?",
+          "image": {
+            "prompt": "Tom (drawn young, about eight years old) lifts the soft round blue mat in the same living room and looks under it; there is no tag. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom"
+            ],
+            "caption": "",
+            "file": "l2/media/w15/books/2-the-tag/p03.jpg"
+          }
+        },
+        {
+          "text": "No, it is not.",
+          "image": {
+            "prompt": "Tom (drawn young, about eight years old) puts the soft round blue mat back in the same living room and shakes his head; Pip the puppy watches him. Pip: a small puppy with golden-brown fur, a cream chest, a cream muzzle, a cream stripe on his forehead, floppy ears with darker tips, large dark-brown eyes, a black nose, a fluffy tail, and a red collar with a small round gold tag. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom",
+              "Pip"
+            ],
+            "caption": "",
+            "file": "l2/media/w15/books/2-the-tag/p04.jpg"
+          }
+        },
+        {
+          "text": "Is it in the pot?",
+          "image": {
+            "prompt": "Tom (drawn young, about eight years old) looks into the small clay pot by the door of the same living room. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom"
+            ],
+            "caption": "",
+            "file": "l2/media/w15/books/2-the-tag/p05.jpg"
+          }
+        },
+        {
+          "text": "No, it is not.",
+          "image": {
+            "prompt": "Tom (drawn young, about eight years old) stands next to the small clay pot in the same living room and shakes his head; the pot is empty. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom"
+            ],
+            "caption": "",
+            "file": "l2/media/w15/books/2-the-tag/p06.jpg"
+          }
+        },
+        {
+          "text": "It is on a peg!",
+          "image": {
+            "prompt": "Tom (drawn young, about eight years old) points up at the row of coat pegs next to the door of the same living room: the small round gold tag hangs on a peg next to Mom's bag, and Mom smiles in the doorway. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom",
+              "Mom"
+            ],
+            "caption": "",
+            "file": "l2/media/w15/books/2-the-tag/p07.jpg"
+          }
+        },
+        {
+          "text": "Pip got his tag!",
+          "image": {
+            "prompt": "Tom (drawn young, about eight years old) kneels and puts the small round gold tag back on the red collar of Pip the puppy in the same living room; Pip wags his tail and licks Tom's hand. Pip: a small puppy with golden-brown fur, a cream chest, a cream muzzle, a cream stripe on his forehead, floppy ears with darker tips, large dark-brown eyes, a black nose, a fluffy tail, and a red collar with a small round gold tag. No letters, words, or numbers anywhere.",
+            "characters": [
+              "Tom",
+              "Pip"
+            ],
+            "caption": "",
+            "file": "l2/media/w15/books/2-the-tag/p08.jpg"
+          }
+        }
+      ],
+      "soundsPage": {
+        "element": "g",
+        "words": [
+          "tag",
+          "peg",
+          "got",
+          "mat",
+          "pot",
+          "not"
+        ],
+        "tricky": [
+          "no",
+          "his"
+        ]
+      },
+      "backWords": [
+        "tag",
+        "peg",
+        "got",
+        "mat",
+        "pot",
+        "not",
+        "no",
+        "his"
+      ],
+      "names": [
+        "Pip"
+      ],
+      "audio": {
+        "voice": "English_captivating_female1",
+        "file": "l2/media/w15/books/2-the-tag.mp3",
+        "sentences": [
+          {
+            "sentence": "Pip has a tag.",
+            "startTime": 0,
+            "endTime": 1.12,
+            "words": [
+              {
+                "word": "Pip",
+                "start": 0,
+                "end": 0.2
+              },
+              {
+                "word": "has",
+                "start": 0.2,
+                "end": 0.46
+              },
+              {
+                "word": "a",
+                "start": 0.46,
+                "end": 0.58
+              },
+              {
+                "word": "tag",
+                "start": 0.58,
+                "end": 1.12
+              }
+            ],
+            "page": 1
+          },
+          {
+            "sentence": "Pip has no tag!",
+            "startTime": 2.32,
+            "endTime": 3.663,
+            "words": [
+              {
+                "word": "Pip",
+                "start": 2.32,
+                "end": 2.5
+              },
+              {
+                "word": "has",
+                "start": 2.5,
+                "end": 2.74
+              },
+              {
+                "word": "no",
+                "start": 2.74,
+                "end": 2.94
+              },
+              {
+                "word": "tag",
+                "start": 2.94,
+                "end": 3.663
+              }
+            ],
+            "page": 2
+          },
+          {
+            "sentence": "Is it on the mat?",
+            "startTime": 4.863,
+            "endTime": 5.897,
+            "words": [
+              {
+                "word": "Is",
+                "start": 4.863,
+                "end": 5.023
+              },
+              {
+                "word": "it",
+                "start": 5.023,
+                "end": 5.123
+              },
+              {
+                "word": "on",
+                "start": 5.123,
+                "end": 5.223
+              },
+              {
+                "word": "the",
+                "start": 5.223,
+                "end": 5.303
+              },
+              {
+                "word": "mat",
+                "start": 5.303,
+                "end": 5.897
+              }
+            ],
+            "page": 3
+          },
+          {
+            "sentence": "No, it is not.",
+            "startTime": 7.097,
+            "endTime": 8.533,
+            "words": [
+              {
+                "word": "No",
+                "start": 7.097,
+                "end": 7.397
+              },
+              {
+                "word": "it",
+                "start": 7.717,
+                "end": 7.817
+              },
+              {
+                "word": "is",
+                "start": 7.817,
+                "end": 7.957
+              },
+              {
+                "word": "not",
+                "start": 7.957,
+                "end": 8.533
+              }
+            ],
+            "page": 4
+          },
+          {
+            "sentence": "Is it in the pot?",
+            "startTime": 9.733,
+            "endTime": 10.949,
+            "words": [
+              {
+                "word": "Is",
+                "start": 9.733,
+                "end": 9.933
+              },
+              {
+                "word": "it",
+                "start": 9.933,
+                "end": 10.053
+              },
+              {
+                "word": "in",
+                "start": 10.053,
+                "end": 10.173
+              },
+              {
+                "word": "the",
+                "start": 10.173,
+                "end": 10.273
+              },
+              {
+                "word": "pot",
+                "start": 10.273,
+                "end": 10.949
+              }
+            ],
+            "page": 5
+          },
+          {
+            "sentence": "No, it is not.",
+            "startTime": 12.149,
+            "endTime": 13.585,
+            "words": [
+              {
+                "word": "No",
+                "start": 12.149,
+                "end": 12.449
+              },
+              {
+                "word": "it",
+                "start": 12.769,
+                "end": 12.869
+              },
+              {
+                "word": "is",
+                "start": 12.869,
+                "end": 13.009
+              },
+              {
+                "word": "not",
+                "start": 13.009,
+                "end": 13.585
+              }
+            ],
+            "page": 6
+          },
+          {
+            "sentence": "It is on a peg!",
+            "startTime": 14.785,
+            "endTime": 16.037,
+            "words": [
+              {
+                "word": "It",
+                "start": 14.785,
+                "end": 14.925
+              },
+              {
+                "word": "is",
+                "start": 14.925,
+                "end": 15.025
+              },
+              {
+                "word": "on",
+                "start": 15.025,
+                "end": 15.225
+              },
+              {
+                "word": "a",
+                "start": 15.225,
+                "end": 15.325
+              },
+              {
+                "word": "peg",
+                "start": 15.325,
+                "end": 16.037
+              }
+            ],
+            "page": 7
+          },
+          {
+            "sentence": "Pip got his tag!",
+            "startTime": 17.237,
+            "endTime": 18.334,
+            "words": [
+              {
+                "word": "Pip",
+                "start": 17.237,
+                "end": 17.417
+              },
+              {
+                "word": "got",
+                "start": 17.417,
+                "end": 17.637
+              },
+              {
+                "word": "his",
+                "start": 17.637,
+                "end": 17.817
+              },
+              {
+                "word": "tag",
+                "start": 17.817,
+                "end": 18.334
+              }
+            ],
+            "page": 8
+          }
+        ],
+        "slowFile": "l2/media/w15/books/2-the-tag-slow.mp3",
+        "slowSentences": [
+          {
+            "sentence": "Pip has a tag.",
+            "startTime": 0,
+            "endTime": 1.437,
+            "words": [
+              {
+                "word": "Pip",
+                "start": 0,
+                "end": 0.22
+              },
+              {
+                "word": "has",
+                "start": 0.22,
+                "end": 0.48
+              },
+              {
+                "word": "a",
+                "start": 0.48,
+                "end": 0.62
+              },
+              {
+                "word": "tag",
+                "start": 0.62,
+                "end": 1.437
+              }
+            ],
+            "page": 1
+          },
+          {
+            "sentence": "Pip has no tag!",
+            "startTime": 2.637,
+            "endTime": 4.546,
+            "words": [
+              {
+                "word": "Pip",
+                "start": 2.637,
+                "end": 2.897
+              },
+              {
+                "word": "has",
+                "start": 2.897,
+                "end": 3.177
+              },
+              {
+                "word": "no",
+                "start": 3.177,
+                "end": 3.517
+              },
+              {
+                "word": "tag",
+                "start": 3.517,
+                "end": 4.546
+              }
+            ],
+            "page": 2
+          },
+          {
+            "sentence": "Is it on the mat?",
+            "startTime": 5.746,
+            "endTime": 7.278,
+            "words": [
+              {
+                "word": "Is",
+                "start": 5.746,
+                "end": 5.966
+              },
+              {
+                "word": "it",
+                "start": 5.966,
+                "end": 6.126
+              },
+              {
+                "word": "on",
+                "start": 6.126,
+                "end": 6.266
+              },
+              {
+                "word": "the",
+                "start": 6.266,
+                "end": 6.406
+              },
+              {
+                "word": "mat",
+                "start": 6.406,
+                "end": 7.278
+              }
+            ],
+            "page": 3
+          },
+          {
+            "sentence": "No, it is not.",
+            "startTime": 8.478,
+            "endTime": 10.442,
+            "words": [
+              {
+                "word": "No",
+                "start": 8.478,
+                "end": 8.898
+              },
+              {
+                "word": "it",
+                "start": 9.318,
+                "end": 9.498
+              },
+              {
+                "word": "is",
+                "start": 9.498,
+                "end": 9.678
+              },
+              {
+                "word": "not",
+                "start": 9.678,
+                "end": 10.442
+              }
+            ],
+            "page": 4
+          },
+          {
+            "sentence": "Is it in the pot?",
+            "startTime": 11.642,
+            "endTime": 13.22,
+            "words": [
+              {
+                "word": "Is",
+                "start": 11.642,
+                "end": 11.862
+              },
+              {
+                "word": "it",
+                "start": 11.862,
+                "end": 12.022
+              },
+              {
+                "word": "in",
+                "start": 12.022,
+                "end": 12.162
+              },
+              {
+                "word": "the",
+                "start": 12.162,
+                "end": 12.282
+              },
+              {
+                "word": "pot",
+                "start": 12.282,
+                "end": 13.22
+              }
+            ],
+            "page": 5
+          },
+          {
+            "sentence": "No, it is not.",
+            "startTime": 14.42,
+            "endTime": 16.384,
+            "words": [
+              {
+                "word": "No",
+                "start": 14.42,
+                "end": 14.84
+              },
+              {
+                "word": "it",
+                "start": 15.26,
+                "end": 15.44
+              },
+              {
+                "word": "is",
+                "start": 15.44,
+                "end": 15.62
+              },
+              {
+                "word": "not",
+                "start": 15.62,
+                "end": 16.384
+              }
+            ],
+            "page": 6
+          },
+          {
+            "sentence": "It is on a peg!",
+            "startTime": 17.584,
+            "endTime": 19.15,
+            "words": [
+              {
+                "word": "It",
+                "start": 17.584,
+                "end": 17.764
+              },
+              {
+                "word": "is",
+                "start": 17.764,
+                "end": 17.944
+              },
+              {
+                "word": "on",
+                "start": 17.944,
+                "end": 18.184
+              },
+              {
+                "word": "a",
+                "start": 18.184,
+                "end": 18.284
+              },
+              {
+                "word": "peg",
+                "start": 18.284,
+                "end": 19.15
+              }
+            ],
+            "page": 7
+          },
+          {
+            "sentence": "Pip got his tag!",
+            "startTime": 20.35,
+            "endTime": 22.054,
+            "words": [
+              {
+                "word": "Pip",
+                "start": 20.35,
+                "end": 20.65
+              },
+              {
+                "word": "got",
+                "start": 20.65,
+                "end": 20.97
+              },
+              {
+                "word": "his",
+                "start": 20.97,
+                "end": 21.25
+              },
+              {
+                "word": "tag",
+                "start": 21.25,
+                "end": 22.054
+              }
+            ],
+            "page": 8
+          }
+        ],
+        "wordClips": {
+          "a": "l2/media/w15/words/wa-a.mp3",
+          "got": "l2/media/w15/words/wa-got.mp3",
+          "has": "l2/media/w15/words/wa-has.mp3",
+          "his": "l2/media/w15/words/wa-his.mp3",
+          "in": "l2/media/w15/words/wa-in.mp3",
+          "is": "l2/media/w15/words/wa-is.mp3",
+          "it": "l2/media/w15/words/wa-it.mp3",
+          "mat": "l2/media/w15/words/wa-mat.mp3",
+          "no": "l2/media/w15/words/wa-no.mp3",
+          "not": "l2/media/w15/words/wa-not.mp3",
+          "on": "l2/media/w15/words/wa-on.mp3",
+          "peg": "l2/media/w15/words/wa-peg.mp3",
+          "pip": "l2/media/w15/words/wa-pip.mp3",
+          "pot": "l2/media/w15/words/wa-pot.mp3",
+          "tag": "l2/media/w15/words/wa-tag.mp3",
+          "the": "l2/media/w15/words/wa-the.mp3"
+        },
+        "sentenceClips": [
+          {
+            "sentence": "Pip has a tag.",
+            "file": "l2/media/w15/sentences/b1-s01.mp3"
+          },
+          {
+            "sentence": "Pip has no tag!",
+            "file": "l2/media/w15/sentences/b1-s02.mp3"
+          },
+          {
+            "sentence": "Is it on the mat?",
+            "file": "l2/media/w15/sentences/b1-s03.mp3"
+          },
+          {
+            "sentence": "No, it is not.",
+            "file": "l2/media/w15/sentences/b1-s04.mp3"
+          },
+          {
+            "sentence": "Is it in the pot?",
+            "file": "l2/media/w15/sentences/b1-s05.mp3"
+          },
+          {
+            "sentence": "No, it is not.",
+            "file": "l2/media/w15/sentences/b1-s06.mp3"
+          },
+          {
+            "sentence": "It is on a peg!",
+            "file": "l2/media/w15/sentences/b1-s07.mp3"
+          },
+          {
+            "sentence": "Pip got his tag!",
+            "file": "l2/media/w15/sentences/b1-s08.mp3"
+          }
+        ]
+      }
+    }
+  ],
+  "song": {
+    "title": "Look, Look, Look!",
+    "styleBrief": "Bouncy travel song, 104 bpm, A major, the melody between E4 and E5, one warm clear female lead with an American accent sings each \"Look\" line, every word slowly and clearly sung, a small group of singers sings the three short words after it, ukulele, hand claps, glockenspiel, soft upright bass, dry and uncluttered. The song has two melodies. The verse melody walks up on each \"Look, a\" line and lands three times on the action words. The chorus melody sings one short hook, \"Look, look, look\", two times: the first line ends on \"around\" and the second line ends on \"with me\". The last line slows and settles on the home note, so the ending is clear. The singing starts after a short instrumental intro. The song is about 70 seconds long.",
+    "bpm": 104,
+    "lyricSheet": "[Verse 1]\nLook, a bus! Beep, beep, beep!\nLook, a train! Choo, choo, choo!\nLook, a car! Drive, drive, drive!\nLook, a bike! Ride, ride, ride!\n\n[Chorus]\nLook, look, look around!\nLook, look, look with me!\n\n[Verse 2]\nLook, a boat! Row, row, row!\nLook, a truck! Big, big, big!\nLook, a plane! Fly, fly, fly!\nLook, a helicopter! Up, up, up!\n\n[Chorus]\nLook, look, look around!\nLook, look, look with me!\n\n[Ending]\nWave goodbye! Time to go home!",
+    "lines": [
+      {
+        "text": "Look, a bus! Beep, beep, beep!",
+        "part": "verse",
+        "gesture": "point forward",
+        "image": {
+          "prompt": "Sam (drawn young, about five years old) points at a big yellow bus on a quiet street of a small town with a wide footpath, a low bridge over a calm river, and a blue sky. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Sam"
+          ],
+          "caption": ""
+        },
+        "note": {
+          "en": "Point forward on \"Look\", then press a pretend horn three times.",
+          "th": "ชี้ไปข้างหน้าตอนร้อง \"Look\" แล้วทำท่ากดแตรรถ 3 ครั้ง"
+        }
+      },
+      {
+        "text": "Look, a train! Choo, choo, choo!",
+        "part": "verse",
+        "gesture": "march",
+        "image": {
+          "prompt": "May (drawn young, about five years old) marches like a train on the footpath of a quiet street of a small town with a wide footpath, a low bridge over a calm river, and a blue sky; a long red and white train crosses a bridge behind May. No letters, words, or numbers anywhere.",
+          "characters": [
+            "May"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "Look, a car! Drive, drive, drive!",
+        "part": "verse",
+        "gesture": "reach",
+        "image": {
+          "prompt": "Ben (drawn young, about five years old) holds a pretend steering wheel and points at a small red car on a quiet street of a small town with a wide footpath, a low bridge over a calm river, and a blue sky. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Ben"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "Look, a bike! Ride, ride, ride!",
+        "part": "verse",
+        "gesture": "hop",
+        "image": {
+          "prompt": "Mia (drawn young, about five years old) points at a blue bike on the footpath of a quiet street of a small town with a wide footpath, a low bridge over a calm river, and a blue sky. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Mia"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "Look, look, look around!",
+        "part": "chorus",
+        "gesture": "look",
+        "imageOf": 0
+      },
+      {
+        "text": "Look, look, look with me!",
+        "part": "chorus",
+        "gesture": "point to self",
+        "imageOf": 0
+      },
+      {
+        "text": "Look, a boat! Row, row, row!",
+        "part": "verse",
+        "gesture": "sway",
+        "image": {
+          "prompt": "Pat (drawn young, about five years old) stands behind a low fence on a quiet street of a small town with a wide footpath, a low bridge over a calm river, and a blue sky and sways; a small white boat floats on the calm river far away. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Pat"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "Look, a truck! Big, big, big!",
+        "part": "verse",
+        "gesture": "hands out",
+        "image": {
+          "prompt": "Lily (drawn young, about five years old) holds her hands out wide next to a big green truck on a quiet street of a small town with a wide footpath, a low bridge over a calm river, and a blue sky. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Lily"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "Look, a plane! Fly, fly, fly!",
+        "part": "verse",
+        "gesture": "point up",
+        "image": {
+          "prompt": "Nan points up at a white plane in the blue sky over a quiet street of a small town with a wide footpath, a low bridge over a calm river, and a blue sky. Nan: Nan, a five-year-old girl with large dark-brown eyes, short black hair in two small bunches, an orange T-shirt with a white star, red shorts, and white sneakers. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Nan"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "Look, a helicopter! Up, up, up!",
+        "part": "verse",
+        "gesture": "stretch up",
+        "image": {
+          "prompt": "Sam, May, Ben, Mia, Pat, and Lily (drawn young, about five years old) and Nan stretch their arms up at an orange helicopter in the blue sky over a quiet street of a small town with a wide footpath, a low bridge over a calm river, and a blue sky; Teacher Kim smiles behind them. Nan: Nan, a five-year-old girl with large dark-brown eyes, short black hair in two small bunches, an orange T-shirt with a white star, red shorts, and white sneakers. No letters, words, or numbers anywhere.",
+          "characters": [
+            "Sam",
+            "May",
+            "Ben",
+            "Mia",
+            "Pat",
+            "Lily",
+            "Nan",
+            "Teacher Kim"
+          ],
+          "caption": ""
+        }
+      },
+      {
+        "text": "Look, look, look around!",
+        "part": "chorus",
+        "gesture": "look",
+        "imageOf": 0
+      },
+      {
+        "text": "Look, look, look with me!",
+        "part": "chorus",
+        "gesture": "point to self",
+        "imageOf": 0
+      },
+      {
+        "text": "Wave goodbye! Time to go home!",
+        "part": "verse",
+        "gesture": "wave",
+        "imageOf": 9
+      }
+    ],
+    "choreography": {
+      "outro": {
+        "en": "After the last line, the class gulps from a pretend glass: /g/, /g/, /g/ (the action of the letter g).",
+        "th": "หลังบรรทัดสุดท้าย ทั้งชั้นทำท่าดื่มน้ำอึก ๆ จากแก้วสมมุติ: /g/, /g/, /g/ (ท่าประจำเสียง g)"
+      }
+    },
+    "times": [
+      {
+        "sentence": "Look, a bus! Beep, beep, beep!",
+        "startTime": 8.48,
+        "endTime": 12.75,
+        "words": [
+          {
+            "word": "Look,",
+            "start": 8.48,
+            "end": 9.46
+          },
+          {
+            "word": "a",
+            "start": 9.76,
+            "end": 10.18
+          },
+          {
+            "word": "bus!",
+            "start": 10.18,
+            "end": 10.82
+          },
+          {
+            "word": "Beep,",
+            "start": 11.02,
+            "end": 11.68
+          },
+          {
+            "word": "beep,",
+            "start": 12.01,
+            "end": 12.29
+          },
+          {
+            "word": "beep!",
+            "start": 12.47,
+            "end": 12.75
+          }
+        ]
+      },
+      {
+        "sentence": "Look, a train! Choo, choo, choo!",
+        "startTime": 13.08,
+        "endTime": 17.94,
+        "words": [
+          {
+            "word": "Look,",
+            "start": 13.08,
+            "end": 13.98
+          },
+          {
+            "word": "a",
+            "start": 14.58,
+            "end": 14.72
+          },
+          {
+            "word": "train!",
+            "start": 14.72,
+            "end": 15.3
+          },
+          {
+            "word": "Choo,",
+            "start": 16.04,
+            "end": 16.4
+          },
+          {
+            "word": "choo,",
+            "start": 16.62,
+            "end": 17.0
+          },
+          {
+            "word": "choo!",
+            "start": 17.06,
+            "end": 17.94
+          }
+        ]
+      },
+      {
+        "sentence": "Look, a car! Drive, drive, drive!",
+        "startTime": 17.94,
+        "endTime": 22.16,
+        "words": [
+          {
+            "word": "Look,",
+            "start": 17.94,
+            "end": 18.54
+          },
+          {
+            "word": "a",
+            "start": 19.02,
+            "end": 19.32
+          },
+          {
+            "word": "car!",
+            "start": 19.32,
+            "end": 19.94
+          },
+          {
+            "word": "Drive,",
+            "start": 20.36,
+            "end": 21.04
+          },
+          {
+            "word": "drive,",
+            "start": 21.14,
+            "end": 21.5
+          },
+          {
+            "word": "drive!",
+            "start": 21.64,
+            "end": 22.16
+          }
+        ]
+      },
+      {
+        "sentence": "Look, a bike! Ride, ride, ride!",
+        "startTime": 22.16,
+        "endTime": 26.96,
+        "words": [
+          {
+            "word": "Look,",
+            "start": 22.16,
+            "end": 23.1
+          },
+          {
+            "word": "a",
+            "start": 23.6,
+            "end": 23.9
+          },
+          {
+            "word": "bike!",
+            "start": 23.9,
+            "end": 24.44
+          },
+          {
+            "word": "Ride,",
+            "start": 25.06,
+            "end": 25.54
+          },
+          {
+            "word": "ride,",
+            "start": 25.74,
+            "end": 26.18
+          },
+          {
+            "word": "ride!",
+            "start": 26.24,
+            "end": 26.96
+          }
+        ]
+      },
+      {
+        "sentence": "Look, look, look around!",
+        "startTime": 26.96,
+        "endTime": 29.42,
+        "words": [
+          {
+            "word": "Look,",
+            "start": 26.96,
+            "end": 27.74
+          },
+          {
+            "word": "look,",
+            "start": 27.94,
+            "end": 28.3
+          },
+          {
+            "word": "look",
+            "start": 28.46,
+            "end": 28.74
+          },
+          {
+            "word": "around!",
+            "start": 28.74,
+            "end": 29.42
+          }
+        ]
+      },
+      {
+        "sentence": "Look, look, look with me!",
+        "startTime": 31.88,
+        "endTime": 34.78,
+        "words": [
+          {
+            "word": "Look,",
+            "start": 31.88,
+            "end": 32.3
+          },
+          {
+            "word": "look,",
+            "start": 32.56,
+            "end": 32.92
+          },
+          {
+            "word": "look",
+            "start": 33.12,
+            "end": 33.5
+          },
+          {
+            "word": "with",
+            "start": 33.5,
+            "end": 34.1
+          },
+          {
+            "word": "me!",
+            "start": 34.1,
+            "end": 34.78
+          }
+        ]
+      },
+      {
+        "sentence": "Look, a boat! Row, row, row!",
+        "startTime": 36.0,
+        "endTime": 40.48,
+        "words": [
+          {
+            "word": "Look,",
+            "start": 36.0,
+            "end": 36.84
+          },
+          {
+            "word": "a",
+            "start": 37.36,
+            "end": 37.62
+          },
+          {
+            "word": "boat!",
+            "start": 37.62,
+            "end": 38.28
+          },
+          {
+            "word": "Row,",
+            "start": 38.42,
+            "end": 39.18
+          },
+          {
+            "word": "row,",
+            "start": 39.48,
+            "end": 39.74
+          },
+          {
+            "word": "row!",
+            "start": 39.9,
+            "end": 40.48
+          }
+        ]
+      },
+      {
+        "sentence": "Look, a truck! Big, big, big!",
+        "startTime": 40.48,
+        "endTime": 45.1,
+        "words": [
+          {
+            "word": "Look,",
+            "start": 40.48,
+            "end": 41.4
+          },
+          {
+            "word": "a",
+            "start": 42.04,
+            "end": 42.16
+          },
+          {
+            "word": "truck!",
+            "start": 42.16,
+            "end": 42.58
+          },
+          {
+            "word": "Big,",
+            "start": 43.0,
+            "end": 43.8
+          },
+          {
+            "word": "big,",
+            "start": 44.2,
+            "end": 44.42
+          },
+          {
+            "word": "big!",
+            "start": 44.44,
+            "end": 45.1
+          }
+        ]
+      },
+      {
+        "sentence": "Look, a plane! Fly, fly, fly!",
+        "startTime": 45.1,
+        "endTime": 49.52,
+        "words": [
+          {
+            "word": "Look,",
+            "start": 45.1,
+            "end": 45.98
+          },
+          {
+            "word": "a",
+            "start": 46.54,
+            "end": 46.74
+          },
+          {
+            "word": "plane!",
+            "start": 46.74,
+            "end": 47.38
+          },
+          {
+            "word": "Fly,",
+            "start": 47.88,
+            "end": 48.34
+          },
+          {
+            "word": "fly,",
+            "start": 48.56,
+            "end": 48.8
+          },
+          {
+            "word": "fly!",
+            "start": 49.0,
+            "end": 49.52
+          }
+        ]
+      },
+      {
+        "sentence": "Look, a helicopter! Up, up, up!",
+        "startTime": 49.52,
+        "endTime": 54.14,
+        "words": [
+          {
+            "word": "Look,",
+            "start": 49.52,
+            "end": 50.52
+          },
+          {
+            "word": "a",
+            "start": 51.14,
+            "end": 51.36
+          },
+          {
+            "word": "helicopter!",
+            "start": 51.36,
+            "end": 52.06
+          },
+          {
+            "word": "Up,",
+            "start": 52.6,
+            "end": 52.9
+          },
+          {
+            "word": "up,",
+            "start": 53.14,
+            "end": 53.46
+          },
+          {
+            "word": "up!",
+            "start": 53.6,
+            "end": 54.14
+          }
+        ]
+      },
+      {
+        "sentence": "Look, look, look around!",
+        "startTime": 54.14,
+        "endTime": 56.92,
+        "words": [
+          {
+            "word": "Look,",
+            "start": 54.14,
+            "end": 55.14
+          },
+          {
+            "word": "look,",
+            "start": 55.38,
+            "end": 55.72
+          },
+          {
+            "word": "look",
+            "start": 55.94,
+            "end": 56.16
+          },
+          {
+            "word": "around!",
+            "start": 56.16,
+            "end": 56.92
+          }
+        ]
+      },
+      {
+        "sentence": "Look, look, look with me!",
+        "startTime": 59.04,
+        "endTime": 62.6,
+        "words": [
+          {
+            "word": "Look,",
+            "start": 59.04,
+            "end": 59.72
+          },
+          {
+            "word": "look,",
+            "start": 60.06,
+            "end": 60.3
+          },
+          {
+            "word": "look",
+            "start": 60.54,
+            "end": 60.92
+          },
+          {
+            "word": "with",
+            "start": 60.92,
+            "end": 61.52
+          },
+          {
+            "word": "me!",
+            "start": 61.52,
+            "end": 62.6
+          }
+        ]
+      },
+      {
+        "sentence": "Wave goodbye! Time to go home!",
+        "startTime": 63.56,
+        "endTime": 66.42,
+        "words": [
+          {
+            "word": "Wave",
+            "start": 63.56,
+            "end": 64.24
+          },
+          {
+            "word": "goodbye!",
+            "start": 64.24,
+            "end": 64.84
+          },
+          {
+            "word": "Time",
+            "start": 65.14,
+            "end": 65.4
+          },
+          {
+            "word": "to",
+            "start": 65.4,
+            "end": 65.6
+          },
+          {
+            "word": "go",
+            "start": 65.6,
+            "end": 65.84
+          },
+          {
+            "word": "home!",
+            "start": 65.84,
+            "end": 66.42
+          }
+        ]
+      }
+    ],
+    "audio": "l2/media/w15/song.mp3"
+  },
+  "scripts": [
+    {
+      "share": {
+        "shots": [
+          {
+            "step": "A3",
+            "media": "video"
+          }
+        ],
+        "caption": {
+          "en": "The sound of the week is g. Your child says /g/, says goat, and writes the letter g.",
+          "th": "เสียงประจำสัปดาห์คือเสียง g ค่ะ ลูกพูดเสียง /g/ พูดคำว่า goat แล้วเขียนตัวอักษร g"
+        }
+      },
+      "id": "A",
+      "day": 1,
+      "title": {
+        "en": "Sound Lesson",
+        "th": "บทเรียนเสียง"
+      },
+      "prep": [
+        {
+          "en": "Put the picture cards in order on your table: the /g/ cards and the other cards for A1, then dog, bag, and leg for A1, and dog, tag, and peg for A4.",
+          "th": "เรียงบัตรภาพไว้บนโต๊ะครูตามลำดับ: บัตรภาพเสียง /g/ และบัตรภาพอื่นสำหรับ A1 แล้วตามด้วยบัตรภาพ dog, bag และ leg สำหรับ A1 และบัตรภาพ dog, tag และ peg สำหรับ A4"
+        }
+      ],
+      "steps": [
+        {
+          "id": "A1",
+          "title": {
+            "en": "Hear it",
+            "th": "ฟังเสียง"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "When the script says /g/, say the short sound: the back of the tongue up, then let go, with the voice on. It is close to the Thai ก, but with the voice on. Do not add \"uh\" after it.",
+              "When the script says \"the letter g\", say the letter name \"gee\".",
+              "Hold up one picture card at a time and say the word slowly.",
+              "Say the first sound two times, short and quick: /g/, /g/, goat. Keep the sound short.",
+              "Mix the /g/ words with other words."
+            ],
+            "teacherLanguage": [
+              "\"Listen. /g/, /g/, goat. Goat.\"",
+              "\"Is the first sound /g/? Thumbs up or thumbs down?\"",
+              "\"Yes! Goat starts with /g/.\"",
+              "\"Listen. Sun. Does sun start with /g/? No!\"",
+              "\"Listen. Girl. Does girl start with /g/? Yes!\""
+            ],
+            "studentActions": [
+              "Children say each word after the teacher.",
+              "Children show thumbs up for a /g/ word and thumbs down for other words."
+            ],
+            "watchFor": [
+              "Children who say \"guh\" with a long \"uh\" at the end: keep it short: /g/.",
+              "Children who say /k/ for /g/: put a hand on the throat. /g/ has a buzz, and /k/ has no buzz.",
+              "Children who copy a friend's thumbs: ask them alone with one more card."
+            ]
+          },
+          "easier": {
+            "en": "Use only four cards (goat, girl, sun, pen) and say the first sound two times.",
+            "th": "ใช้บัตรเพียง 4 ใบ (goat, girl, sun, pen) และพูดเสียงแรก 2 ครั้ง"
+          },
+          "harder": {
+            "en": "A child says the first sound alone: \"Garden. /g/!\" Then the next child: \"Guitar. /g/!\"",
+            "th": "เด็กบอกเสียงแรกด้วยตัวเองทีละคน: \"Garden. /g/!\" แล้วเด็กคนต่อไป: \"Guitar. /g/!\""
+          },
+          "group": {
+            "en": "Pairs: you hold up a card; partner A says the word, and partner B shows the thumbs.",
+            "th": "ทำเป็นคู่: ครูชูบัตร 1 ใบ คู่คนที่ 1 พูดคำ และคู่คนที่ 2 ยกนิ้วโป้งขึ้นหรือคว่ำนิ้วโป้งลง"
+          },
+          "materials": [
+            "sound picture cards: goat, girl, garden, guitar",
+            "picture cards: sun, pen, cup"
+          ],
+          "th": {
+            "teacherActions": [
+              "เมื่อบทพูดเขียนว่า /g/ ให้ออกเสียงสั้น ๆ: ยกโคนลิ้นขึ้น แล้วปล่อย พร้อมเปล่งเสียง ใกล้กับเสียง ก ในภาษาไทย แต่เปล่งเสียงด้วย ไม่มีเสียง \"uh\" (เออะ) ตามหลัง",
+              "เมื่อบทพูดเขียนว่า \"the letter g\" ให้พูดชื่อตัวอักษร \"gee\" (จี)",
+              "ชูบัตรภาพทีละใบ แล้วพูดคำช้า ๆ",
+              "พูดเสียงแรก 2 ครั้ง สั้น ๆ และเร็ว ๆ: /g/, /g/, goat ออกเสียงให้สั้น",
+              "คละคำที่ขึ้นต้นด้วย /g/ กับคำอื่น"
+            ],
+            "teacherLanguage": [
+              "\"ฟัง /g/, /g/, goat, goat (แพะ)\"",
+              "\"เสียงแรกคือ /g/ ไหม? ยกนิ้วโป้งขึ้นหรือคว่ำนิ้วโป้งลง?\"",
+              "\"ใช่! Goat ขึ้นต้นด้วย /g/\"",
+              "\"ฟัง sun คำว่า sun ขึ้นต้นด้วย /g/ ไหม? ไม่ใช่!\"",
+              "\"ฟัง girl คำว่า girl ขึ้นต้นด้วย /g/ ไหม? ใช่!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ พูดแต่ละคำตามครู",
+              "เด็ก ๆ ยกนิ้วโป้งขึ้นสำหรับคำที่มีเสียง /g/ และคว่ำนิ้วโป้งลงสำหรับคำอื่น"
+            ],
+            "watchFor": [
+              "เด็กที่ออกเสียง \"guh\" (เกอะ) โดยมีเสียง \"uh\" ยาวตามหลัง: ให้ออกเสียงสั้น ๆ: /g/",
+              "เด็กที่ออกเสียง /k/ แทน /g/: ให้วางมือที่ลำคอ เสียง /g/ มีเสียงสั่น ส่วนเสียง /k/ ไม่มีเสียงสั่น",
+              "เด็กที่ทำนิ้วโป้งตามเพื่อน: ให้เด็กคนนั้นตอบคนเดียวด้วยบัตรอีก 1 ใบ"
+            ]
+          },
+          "soundLoop": {
+            "correct": {
+              "en": "\"Listen again: /g/. Goat starts with /g/.\"",
+              "th": "\"ฟังอีกครั้ง: /g/ คำว่า Goat ขึ้นต้นด้วย /g/\""
+            },
+            "practise": {
+              "en": "\"Say it with me: /g/, /g/, /g/.\"",
+              "th": "\"พูดพร้อมครู: /g/, /g/, /g/\""
+            },
+            "retest": {
+              "en": "\"Thumbs up if it starts with /g/. Listen: girl, sun, garden.\"",
+              "th": "\"ยกนิ้วโป้งขึ้นถ้าคำขึ้นต้นด้วย /g/: girl, sun, garden\""
+            }
+          },
+          "loopMinutes": 5
+        },
+        {
+          "id": "A2",
+          "title": {
+            "en": "See it",
+            "th": "ดูตัวอักษร"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Show the sound card for the letter g and point to the letter.",
+              "Say the pure sound: the back of the tongue up, then let go, with the voice on: /g/. It is short. It is not the letter name \"gee\".",
+              "Do the action of the letter g: gulp water from a pretend glass and say /g/, /g/, /g/. Gulp starts with /g/."
+            ],
+            "teacherLanguage": [
+              "\"Look. This is the letter g. It says /g/.\"",
+              "\"Listen: /g/, /g/, /g/. Not 'gee'. /g/.\"",
+              "\"Watch me: gulp, gulp. /g/, /g/, /g/.\"",
+              "\"Your turn. Say it and do it. Three times.\""
+            ],
+            "studentActions": [
+              "Children say /g/, /g/, /g/ and gulp from a pretend glass, three times.",
+              "Children point to the letter g on the card."
+            ],
+            "watchFor": [
+              "A short sound with the voice on: not \"gee\", and not /k/.",
+              "Every child does the action, not only the front rows."
+            ]
+          },
+          "easier": {
+            "en": "Children put a hand on the throat with the teacher and feel the buzz, then say /g/.",
+            "th": "เด็ก ๆ วางมือที่ลำคอพร้อมครูเพื่อรู้สึกถึงเสียงสั่น แล้วจึงพูด /g/"
+          },
+          "harder": {
+            "en": "Show the twelve sound cards in a mixed order. Children do the action of the card.",
+            "th": "ชูบัตรเสียงทั้ง 12 ใบแบบสลับลำดับ เด็ก ๆ ทำท่าประจำเสียงของบัตรนั้น"
+          },
+          "group": {
+            "en": "Two halves: one half says the sound, and the other half does the action. Then the halves change.",
+            "th": "แบ่งชั้นเป็น 2 ฝั่ง: ฝั่งหนึ่งออกเสียง อีกฝั่งหนึ่งทำท่า แล้วสลับกัน"
+          },
+          "materials": [
+            "sound cards: g, f, h, e, d, o, t, s, m, p, a, n"
+          ],
+          "th": {
+            "teacherActions": [
+              "ชูบัตรเสียง g และชี้ที่ตัวอักษร",
+              "ออกเสียงล้วน: ยกโคนลิ้นขึ้น แล้วปล่อย พร้อมเปล่งเสียง: /g/ เป็นเสียงสั้น ไม่ใช่ชื่อตัวอักษร \"gee\" (จี)",
+              "ทำท่าประจำเสียง g: ทำท่าดื่มน้ำอึก ๆ จากแก้วสมมุติ แล้วพูด /g/, /g/, /g/ คำว่า gulp (ดื่มอึก ๆ) ขึ้นต้นด้วยเสียง /g/"
+            ],
+            "teacherLanguage": [
+              "\"ดู นี่คือตัวอักษร g ออกเสียงว่า /g/\"",
+              "\"ฟัง: /g/, /g/, /g/ ไม่ใช่ 'gee' แต่เป็น /g/\"",
+              "\"ดูครู: ดื่มอึก ๆ /g/, /g/, /g/\"",
+              "\"ถึงตาเด็ก ๆ แล้ว ออกเสียงและทำท่า 3 ครั้ง\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ พูด /g/, /g/, /g/ และทำท่าดื่มน้ำอึก ๆ 3 ครั้ง",
+              "เด็ก ๆ ชี้ที่ตัวอักษร g บนบัตร"
+            ],
+            "watchFor": [
+              "เสียงสั้นและเปล่งเสียง: ไม่ใช่ \"gee\" (จี) และไม่ใช่ /k/",
+              "เด็กทุกคนทำท่า ไม่ใช่เฉพาะแถวหน้า"
+            ]
+          },
+          "soundLoop": {
+            "correct": {
+              "en": "\"Look and listen: /g/. Tongue up at the back, voice on. /g/.\"",
+              "th": "\"ดูและฟัง: /g/ ยกโคนลิ้นขึ้น เปล่งเสียง /g/\""
+            },
+            "practise": {
+              "en": "\"Point to the letter. Say /g/ with me, three times.\"",
+              "th": "\"ชี้ที่ตัวอักษร พูด /g/ พร้อมครู 3 ครั้ง\""
+            },
+            "retest": {
+              "en": "\"Point to the letter g. What is its sound? /g/!\"",
+              "th": "\"ชี้ที่ตัวอักษร g ตัวอักษรนี้ออกเสียงอะไร? /g/!\""
+            }
+          },
+          "loopMinutes": 5
+        },
+        {
+          "id": "A3",
+          "title": {
+            "en": "Form it",
+            "th": "เขียนตัวอักษร"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Write the lower-case letter g large on the board, and say the formation words while you write.",
+              "Write the letter g in the air with your back to the class, so your hand moves the same way as theirs.",
+              "Children write the letter g in the air, then trace it in the book three times."
+            ],
+            "teacherLanguage": [
+              "\"Start at the dot. Round to the left. Up to the top. Down, down below the line, and curl to the left.\"",
+              "\"Fingers up. Write the letter g in the air with me.\"",
+              "\"Open your book. Find the letter g. Trace it three times. Start at the dot.\""
+            ],
+            "studentActions": [
+              "Children write the letter g in the air with one finger and say the formation words.",
+              "Children trace the letter g three times in the book, from the dot."
+            ],
+            "watchFor": [
+              "Children who curl the tail of the letter g to the right: curl it to the left, like a hook.",
+              "Children who stop the tail on the line: go down, below the line, as for the letter p.",
+              "Children who start at the bottom: take their hand and start at the dot."
+            ]
+          },
+          "easier": {
+            "en": "Children trace the letter g in the book with a finger first. Then they trace it with the pencil.",
+            "th": "เด็ก ๆ ใช้นิ้วลากเส้นตามตัวอักษร g ในหนังสือก่อน แล้วจึงใช้ดินสอลากเส้นตาม"
+          },
+          "harder": {
+            "en": "Write the letter g two more times on the empty line, with no dots.",
+            "th": "เขียนตัวอักษร g อีก 2 ครั้งบนบรรทัดว่าง โดยไม่มีจุดนำ"
+          },
+          "group": {
+            "en": "Pairs: one child writes the letter g on the partner's back with a finger; the partner says /g/.",
+            "th": "ทำเป็นคู่: คู่คนที่ 1 ใช้นิ้วเขียนตัวอักษร g บนหลังของคู่คนที่ 2 คู่คนที่ 2 พูด /g/"
+          },
+          "materials": [
+            "board",
+            "student book: letter box g"
+          ],
+          "th": {
+            "teacherActions": [
+              "เขียนตัวอักษร g ตัวพิมพ์เล็กขนาดใหญ่บนกระดาน และพูดคำบอกวิธีเขียนขณะเขียน",
+              "เขียนตัวอักษร g กลางอากาศโดยหันหลังให้เด็ก ๆ เพื่อให้มือของครูเคลื่อนไปทางเดียวกับมือของเด็ก ๆ",
+              "เด็ก ๆ เขียนตัวอักษร g กลางอากาศ แล้วลากเส้นตามตัวอักษร g ในหนังสือ 3 ครั้ง"
+            ],
+            "teacherLanguage": [
+              "\"เริ่มที่จุด วนไปทางซ้าย ขึ้นไปด้านบน ลง ลงไปใต้เส้นบรรทัด แล้วม้วนไปทางซ้าย\"",
+              "\"ยกนิ้วขึ้น เขียนตัวอักษร g กลางอากาศพร้อมครู\"",
+              "\"เปิดหนังสือ หาตัวอักษร g ลากเส้นตาม 3 ครั้ง เริ่มที่จุด\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ใช้นิ้ว 1 นิ้วเขียนตัวอักษร g กลางอากาศ และพูดคำบอกวิธีเขียน",
+              "เด็ก ๆ ลากเส้นตามตัวอักษร g ในหนังสือ 3 ครั้ง โดยเริ่มที่จุด"
+            ],
+            "watchFor": [
+              "เด็กที่ม้วนหางของตัวอักษร g ไปทางขวา: ให้ม้วนไปทางซ้ายเหมือนตะขอ",
+              "เด็กที่หยุดหางไว้บนเส้นบรรทัด: ให้ลากลงไปใต้เส้นบรรทัดเหมือนตัวอักษร p",
+              "เด็กที่เริ่มเขียนจากด้านล่าง: จับมือเด็กแล้วเริ่มที่จุด"
+            ]
+          },
+          "soundLoop": {
+            "correct": {
+              "en": "\"Watch my hand again: round to the left, up to the top, down below the line, and curl. It says /g/.\"",
+              "th": "\"ดูมือครูอีกครั้ง: วนไปทางซ้าย ขึ้นไปด้านบน ลงไปใต้เส้นบรรทัด แล้วม้วน ตัวอักษรนี้ออกเสียง /g/\""
+            },
+            "practise": {
+              "en": "\"Write it in the air with me. Say /g/ as you write.\"",
+              "th": "\"เขียนกลางอากาศพร้อมครู และพูด /g/ ขณะเขียน\""
+            },
+            "retest": {
+              "en": "\"Write the letter g in your book. Say its sound: /g/.\"",
+              "th": "\"เขียนตัวอักษร g ในหนังสือ แล้วพูดเสียงของมัน: /g/\""
+            }
+          },
+          "loopMinutes": 4
+        },
+        {
+          "id": "A4",
+          "title": {
+            "en": "Blend it",
+            "th": "ผสมเสียง"
+          },
+          "minutes": 6,
+          "en": {
+            "teacherActions": [
+              "First by ear: keep the picture cards dog, tag, and peg face down.",
+              "Say the three sounds with a short stop between them, then say them fast. Show the picture after the class says the word.",
+              "Then with letters: show the word cards \"dog\" and \"fog\". Put your finger under each letter and say its sound, then slide under the whole word.",
+              "Show the word cards \"got\", \"tag\", and \"peg\": the letter g is at the start of \"got\" and at the end of \"tag\" and \"peg\".",
+              "Show the word cards \"got\" and \"hot\" side by side: one letter is new, so the word is new.",
+              "Say the sounds, not the letter names: /g/, /t/, and /d/ with no \"uh\" after them."
+            ],
+            "teacherLanguage": [
+              "\"Listen. /d/ - /o/ - /g/. What is the word? Dog!\"",
+              "\"Next one. /t/ - /a/ - /g/. Tag! /p/ - /e/ - /g/. Peg!\"",
+              "\"Look at this word. /d/ - /o/ - /g/. Dog! And this one: fff - /o/ - /g/. Fog!\"",
+              "\"/g/ - /o/ - /t/. Got! /t/ - /a/ - /g/. Tag! /p/ - /e/ - /g/. Peg!\"",
+              "\"Look: hot, got. The letter h says /h/, and the letter g says /g/.\""
+            ],
+            "studentActions": [
+              "Children listen to the three sounds and say the word.",
+              "Children say the sounds of \"dog\", \"fog\", \"got\", \"tag\", and \"peg\" with the teacher, then read the words alone."
+            ],
+            "watchFor": [
+              "Children who read \"dog\" as \"dock\": put a hand on the throat and feel the buzz of /g/.",
+              "Children who say \"uh\" between the sounds: say the sounds short and join them."
+            ]
+          },
+          "easier": {
+            "en": "Read only \"dog\" and \"got\" with the class, two times each.",
+            "th": "อ่านเฉพาะ \"dog\" และ \"got\" พร้อมทั้งชั้น คำละ 2 ครั้ง"
+          },
+          "harder": {
+            "en": "Say a word; children say its three sounds: \"Peg.\" \"/p/ - /e/ - /g/.\"",
+            "th": "พูดคำ 1 คำ เด็ก ๆ พูด 3 เสียงของคำนั้น: \"Peg.\" \"/p/ - /e/ - /g/.\""
+          },
+          "group": {
+            "en": "Pairs: partner A points under the letters, partner B reads the word.",
+            "th": "ทำเป็นคู่: คู่คนที่ 1 ชี้ใต้ตัวอักษร คู่คนที่ 2 อ่านคำ"
+          },
+          "materials": [
+            "picture cards: dog, tag, peg",
+            "word cards: dog, fog, got, tag, peg, hot"
+          ],
+          "th": {
+            "teacherActions": [
+              "ขั้นแรกฝึกด้วยการฟัง: คว่ำบัตรภาพ dog, tag และ peg ไว้",
+              "พูด 3 เสียงโดยหยุดสั้น ๆ ระหว่างเสียง แล้วพูดเร็ว ๆ เปิดให้ดูภาพหลังจากทั้งชั้นพูดคำ",
+              "จากนั้นฝึกด้วยตัวอักษร: ชูบัตรคำ \"dog\" และ \"fog\" วางนิ้วใต้ตัวอักษรทีละตัวและออกเสียงของตัวอักษรนั้น แล้วลากนิ้วผ่านใต้ทั้งคำ",
+              "ชูบัตรคำ \"got\", \"tag\" และ \"peg\": ตัวอักษร g อยู่ต้นคำ \"got\" และอยู่ท้ายคำ \"tag\" และ \"peg\"",
+              "วางบัตรคำ \"got\" และ \"hot\" เคียงกัน: ตัวอักษรเปลี่ยนไป 1 ตัว คำจึงเปลี่ยนไป",
+              "ออกเสียงของตัวอักษร ไม่ใช่ชื่อตัวอักษร: /g/, /t/ และ /d/ ไม่มี \"uh\" (เออะ) ตามหลัง"
+            ],
+            "teacherLanguage": [
+              "\"ฟัง /d/ - /o/ - /g/ คำนี้คือคำอะไร? Dog! (สุนัข)\"",
+              "\"คำต่อไป /t/ - /a/ - /g/ Tag! (ป้ายชื่อ) /p/ - /e/ - /g/ Peg! (ไม้แขวน)\"",
+              "\"ดูคำนี้ /d/ - /o/ - /g/ Dog! และคำนี้: fff - /o/ - /g/ Fog! (หมอก)\"",
+              "\"/g/ - /o/ - /t/ Got! (ได้) /t/ - /a/ - /g/ Tag! /p/ - /e/ - /g/ Peg!\"",
+              "\"ดู: hot, got ตัวอักษร h ออกเสียง /h/ และตัวอักษร g ออกเสียง /g/\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ฟัง 3 เสียง แล้วพูดคำ",
+              "เด็ก ๆ ออกเสียงทีละเสียงในคำ \"dog\", \"fog\", \"got\", \"tag\" และ \"peg\" พร้อมครู แล้วอ่านคำเหล่านั้นด้วยตัวเอง"
+            ],
+            "watchFor": [
+              "เด็กที่อ่าน \"dog\" เป็น \"dock\": วางมือที่ลำคอเพื่อรู้สึกถึงเสียงสั่นของ /g/",
+              "เด็กที่ออกเสียง \"uh\" (เออะ) ระหว่างเสียง: ออกเสียงสั้น ๆ แล้วต่อเสียงเข้าด้วยกัน"
+            ]
+          },
+          "blendDrill": {
+            "words": [
+              {
+                "word": "dog",
+                "sounds": [
+                  "/d/",
+                  "/o/",
+                  "/g/"
+                ],
+                "audio": [
+                  "phonemes/daniel/06-d.mp3",
+                  "phonemes/daniel/29-o-short.mp3",
+                  "phonemes/daniel/07-g.mp3"
+                ]
+              },
+              {
+                "word": "fog",
+                "sounds": [
+                  "/f/",
+                  "/o/",
+                  "/g/"
+                ],
+                "audio": [
+                  "phonemes/daniel/12-f.mp3",
+                  "phonemes/daniel/29-o-short.mp3",
+                  "phonemes/daniel/07-g.mp3"
+                ]
+              },
+              {
+                "word": "got",
+                "sounds": [
+                  "/g/",
+                  "/o/",
+                  "/t/"
+                ],
+                "audio": [
+                  "phonemes/daniel/07-g.mp3",
+                  "phonemes/daniel/29-o-short.mp3",
+                  "phonemes/daniel/02-t.mp3"
+                ]
+              },
+              {
+                "word": "tag",
+                "sounds": [
+                  "/t/",
+                  "/a/",
+                  "/g/"
+                ],
+                "audio": [
+                  "phonemes/daniel/02-t.mp3",
+                  "phonemes/daniel/26-a-short.mp3",
+                  "phonemes/daniel/07-g.mp3"
+                ]
+              },
+              {
+                "word": "peg",
+                "sounds": [
+                  "/p/",
+                  "/e/",
+                  "/g/"
+                ],
+                "audio": [
+                  "phonemes/daniel/03-p.mp3",
+                  "phonemes/daniel/27-e-short.mp3",
+                  "phonemes/daniel/07-g.mp3"
+                ]
+              }
+            ],
+            "model": {
+              "en": "\"Listen. I say the sounds, then the word: /d/ - /o/ - /g/. Dog!\"",
+              "th": "\"ฟัง ครูพูดทีละเสียง แล้วพูดเป็นคำ: /d/ - /o/ - /g/ Dog!\""
+            },
+            "lead": {
+              "en": "\"Say it with me, three times: /d/ - /o/ - /g/. Dog!\"",
+              "th": "\"พูดตามครู 3 รอบ: /d/ - /o/ - /g/ Dog!\""
+            },
+            "test": {
+              "en": "\"Your turn. Say the sounds, then the word.\"",
+              "th": "\"ถึงตาเด็ก ๆ พูดทีละเสียง แล้วพูดเป็นคำ\""
+            },
+            "repeats": 3,
+            "correction": {
+              "en": "\"Stop. Listen again: /d/ - /o/ - /g/. Say the sounds with me, then the word.\"",
+              "th": "\"หยุดก่อน ฟังอีกครั้ง: /d/ - /o/ - /g/ พูดทีละเสียงพร้อมครู แล้วพูดเป็นคำ\""
+            }
+          },
+          "loopMinutes": 5
+        },
+        {
+          "id": "A5",
+          "title": {
+            "en": "Word wall",
+            "th": "ผนังคำศัพท์"
+          },
+          "minutes": 2,
+          "en": {
+            "teacherActions": [
+              "Put the card for the letter g on the word wall, next to the 11 sound cards.",
+              "Put the new words on the wall: \"dog\", \"fog\", \"got\", \"tag\", \"gap\", and \"peg\". The class reads the new words, then all the words on the wall."
+            ],
+            "teacherLanguage": [
+              "\"Here is the letter g. It says /g/.\"",
+              "\"Our new words! Read them with me: Dog. Fog. Got. Tag. Gap. Peg.\"",
+              "\"Now read all the words: an, Nan, pan, nap, am, man, map, Pam, Sam, sat, mat, tap, Pat, on, top, pot, Tom, Mom, dad, sad, nod, dot, tan, mad, pad, ten, pen, net, set, den, men, hat, hot, hen, hop, ham, had, not, mop, pop, fan, fat, fed, dog, fog, got, tag, gap, peg.\""
+            ],
+            "studentActions": [
+              "Children say the sounds and read the words at the wall."
+            ],
+            "watchFor": [
+              "Children who read \"dog\" with the letter name \"gee\": point to each letter and ask for its sound."
+            ]
+          },
+          "easier": {
+            "en": "Read only the 6 new words with the class, two times.",
+            "th": "อ่านเฉพาะคำใหม่ 6 คำพร้อมทั้งชั้น 2 ครั้ง"
+          },
+          "harder": {
+            "en": "A child reads one word on the wall alone, then says its first sound.",
+            "th": "เด็กคนหนึ่งอ่านคำ 1 คำบนผนังคำศัพท์ด้วยตัวเอง แล้วบอกเสียงแรกของคำนั้น"
+          },
+          "group": {
+            "en": "Whole class: one child points, and the class reads.",
+            "th": "ทั้งชั้น: เด็กคนหนึ่งชี้ และทั้งชั้นอ่าน"
+          },
+          "materials": [
+            "word wall",
+            "sound cards: g",
+            "word cards: dog, fog, got, tag, gap, peg"
+          ],
+          "th": {
+            "teacherActions": [
+              "ติดบัตรตัวอักษร g บนผนังคำศัพท์ ข้างบัตรเสียงทั้ง 11 ใบ",
+              "ติดคำใหม่บนผนังคำศัพท์: \"dog\", \"fog\", \"got\", \"tag\", \"gap\" และ \"peg\" ทั้งชั้นอ่านคำใหม่ แล้วอ่านทุกคำบนผนังคำศัพท์"
+            ],
+            "teacherLanguage": [
+              "\"นี่คือตัวอักษร g ออกเสียงว่า /g/\"",
+              "\"คำใหม่ของเรา! อ่านพร้อมครู: dog, fog, got, tag, gap, peg\"",
+              "\"ทีนี้อ่านทุกคำ: an, Nan, pan, nap, am, man, map, Pam, Sam, sat, mat, tap, Pat, on, top, pot, Tom, Mom, dad, sad, nod, dot, tan, mad, pad, ten, pen, net, set, den, men, hat, hot, hen, hop, ham, had, not, mop, pop, fan, fat, fed, dog, fog, got, tag, gap, peg\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ออกเสียงและอ่านคำที่ผนังคำศัพท์"
+            ],
+            "watchFor": [
+              "เด็กที่อ่าน \"dog\" โดยใช้ชื่อตัวอักษร \"gee\" (จี): ชี้ที่ตัวอักษรทีละตัว แล้วถามว่าออกเสียงอะไร"
+            ]
+          }
+        },
+        {
+          "id": "A6",
+          "title": {
+            "en": "New tricky words",
+            "th": "คำที่ต้องจำชุดใหม่"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Show the tricky word cards \"his\", \"no\", and \"my\". Show one card at a time.",
+              "Read the word. Show the letters that the class can sound out: the letter h in \"his\", the letter n in \"no\", and the letter m in \"my\".",
+              "The other letters are tricky. In \"his\", the letter i comes in a later week, and the letter s says \"zzz\". In \"no\", the letter o says \"oh\", its letter name, not /o/. In \"my\", the letter y says \"eye\".",
+              "Spell each word with letter names, then write it in the air."
+            ],
+            "teacherLanguage": [
+              "\"Look at this card. Read it with me: his. Pip got his tag!\"",
+              "\"Next card. Read it with me: no. No, it is not.\"",
+              "\"Next card. Read it with me: my. This is my bag!\"",
+              "\"This is a tricky word. We remember it. Say it with me.\""
+            ],
+            "studentActions": [
+              "Children read each card three times: loud, quiet, loud.",
+              "Children hold up a bag and say \"This is my bag!\"; they shake their heads and say \"No!\""
+            ],
+            "watchFor": [
+              "Children who read \"no\" as \"nod\" or with a short /o/: say \"no\" again; the letter o says \"oh\".",
+              "Children who read \"my\" as \"me\": point to the letter y; it says \"eye\"."
+            ]
+          },
+          "easier": {
+            "en": "Teach \"no\" and \"my\" today; \"his\" comes on the review strip tomorrow.",
+            "th": "สอน \"no\" และ \"my\" วันนี้ ส่วน \"his\" จะอยู่บนแถบทบทวนพรุ่งนี้"
+          },
+          "harder": {
+            "en": "Children say a sentence with a tricky word: \"This is my bag!\" or \"Pip got his tag!\"",
+            "th": "เด็ก ๆ พูดประโยคที่มีคำที่ต้องจำ: \"This is my bag!\" (นี่คือกระเป๋าของฉัน!) หรือ \"Pip got his tag!\" (Pip ได้ป้ายชื่อของเขาคืนแล้ว!)"
+          },
+          "group": {
+            "en": "Pairs: you show a card; partner A reads it to partner B. Then the partners change.",
+            "th": "ทำเป็นคู่: ครูชูบัตร 1 ใบ คู่คนที่ 1 อ่านให้คู่คนที่ 2 ฟัง แล้วสลับกัน"
+          },
+          "materials": [
+            "tricky word cards: his, no, my"
+          ],
+          "th": {
+            "teacherActions": [
+              "ชูบัตรคำที่ต้องจำ \"his\", \"no\" และ \"my\" ทีละใบ",
+              "อ่านคำนั้น ชี้ให้ดูตัวอักษรที่ทั้งชั้นสะกดออกเสียงได้: ตัวอักษร h ในคำ \"his\" ตัวอักษร n ในคำ \"no\" และตัวอักษร m ในคำ \"my\"",
+              "ตัวอักษรอื่นเป็นส่วนที่ต้องจำ ในคำ \"his\" ตัวอักษร i จะได้เรียนในสัปดาห์ต่อ ๆ ไป และตัวอักษร s ออกเสียง \"zzz\" ในคำ \"no\" ตัวอักษร o ออกเสียง \"oh\" (โอ) ตามชื่อตัวอักษร ไม่ใช่ /o/ ในคำ \"my\" ตัวอักษร y ออกเสียง \"eye\" (อาย)",
+              "สะกดแต่ละคำด้วยชื่อตัวอักษร แล้วเขียนคำนั้นกลางอากาศ"
+            ],
+            "teacherLanguage": [
+              "\"ดูบัตรใบนี้ อ่านพร้อมครู: his (ของเขา) เช่น Pip got his tag! (Pip ได้ป้ายชื่อของเขาคืนแล้ว!)\"",
+              "\"บัตรใบต่อไป อ่านพร้อมครู: no (ไม่) เช่น No, it is not. (ไม่ใช่)\"",
+              "\"บัตรใบต่อไป อ่านพร้อมครู: my (ของฉัน) เช่น This is my bag! (นี่คือกระเป๋าของฉัน!)\"",
+              "\"นี่คือคำที่ต้องจำ เราจำคำนี้ไว้ พูดพร้อมครู\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่านบัตรแต่ละใบ 3 ครั้ง: ดัง เบา ดัง",
+              "เด็ก ๆ ชูกระเป๋าแล้วพูด \"This is my bag!\" (นี่คือกระเป๋าของฉัน!) และส่ายหัวแล้วพูด \"No!\" (ไม่!)"
+            ],
+            "watchFor": [
+              "เด็กที่อ่าน \"no\" เป็น \"nod\" หรือใช้เสียง /o/ สั้น: พูดคำ \"no\" อีกครั้ง ตัวอักษร o ออกเสียง \"oh\" (โอ)",
+              "เด็กที่อ่าน \"my\" เป็น \"me\": ชี้ที่ตัวอักษร y ตัวอักษรนี้ออกเสียง \"eye\" (อาย)"
+            ]
+          },
+          "sightWords": {
+            "words": [
+              "his",
+              "no",
+              "my"
+            ],
+            "slide": {
+              "en": "Slide a finger under the word. Say: \"Read it the fast way.\"",
+              "th": "ลากนิ้วใต้คำ แล้วพูดว่า \"Read it the fast way.\" (อ่านแบบเร็ว)"
+            },
+            "check": {
+              "en": "Show one word. The class reads it in 3 seconds.",
+              "th": "ชูคำทีละคำ ให้ทั้งชั้นอ่านภายใน 3 วินาที"
+            },
+            "seconds": 3
+          },
+          "loopMinutes": 3
+        },
+        {
+          "id": "A7",
+          "title": {
+            "en": "Read it",
+            "th": "อ่าน"
+          },
+          "minutes": 1,
+          "en": {
+            "teacherActions": [
+              "Open the practice sheet in the book and point to each line once."
+            ],
+            "teacherLanguage": [
+              "\"Read the sounds with me: /g/, fff, /h/, /e/, /d/, /o/, /t/, sss, mmm, /p/, /a/, nnn.\"",
+              "\"Read the words: Dog. Fog. Got. Tag. Gap. Peg.\"",
+              "\"Read the sentences: Pip has a tag. It is on a peg!\""
+            ],
+            "studentActions": [
+              "Children read the lines and point to the tricky words \"has\" and \"a\" and \"it\"."
+            ],
+            "watchFor": [
+              "Children who look at the wrong line: show the picture at the start of the line."
+            ]
+          },
+          "easier": {
+            "en": "Read only the line of sounds.",
+            "th": "อ่านเฉพาะบรรทัดของเสียง"
+          },
+          "harder": {
+            "en": "Children read \"It is on a peg!\" alone.",
+            "th": "เด็ก ๆ อ่าน \"It is on a peg!\" ด้วยตัวเอง"
+          },
+          "group": {
+            "en": "Pairs point to the lines for each other.",
+            "th": "ทำเป็นคู่: ชี้บรรทัดให้กันและกัน"
+          },
+          "materials": [
+            "student book: practice sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "เปิดหน้าฝึกอ่านในหนังสือ และชี้แต่ละบรรทัด 1 ครั้ง"
+            ],
+            "teacherLanguage": [
+              "\"อ่านเสียงพร้อมครู: /g/, fff, /h/, /e/, /d/, /o/, /t/, sss, mmm, /p/, /a/, nnn\"",
+              "\"อ่านคำ: dog, fog, got, tag, gap, peg\"",
+              "\"อ่านประโยค: Pip has a tag. (Pip มีป้ายชื่อ) It is on a peg! (มันอยู่บนไม้แขวน!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่านแต่ละบรรทัด และชี้ที่คำที่ต้องจำ \"has\" และ \"a\" และ \"it\""
+            ],
+            "watchFor": [
+              "เด็กที่ดูผิดบรรทัด: ชี้ภาพที่ต้นบรรทัดให้ดู"
+            ]
+          },
+          "moved": "next-opening"
+        },
+        {
+          "id": "A8",
+          "title": {
+            "en": "Home card",
+            "th": "บัตรกิจกรรมที่บ้าน"
+          },
+          "minutes": 0,
+          "en": {
+            "teacherActions": [
+              "Read the Thai line on the home card to the class.",
+              "After class on day 1: tear the week 15 home card out of each student book, and put one card in each child's bag."
+            ],
+            "teacherLanguage": [
+              "\"Your home card is in your bag. Show it to your family.\"",
+              "\"Play a transport game with your family. Look out of the window: Look, a bus! Look, a car!\""
+            ],
+            "studentActions": [
+              "Children find the home card in their bag."
+            ],
+            "watchFor": [
+              "A child with no card: give the child a card at home time on day 2."
+            ]
+          },
+          "easier": {
+            "en": "Show the card to the child.",
+            "th": "ชูบัตรให้เด็กดู"
+          },
+          "harder": {
+            "en": "A child shows the card to a friend and says: \"/g/, /g/, goat! Look, a bus!\"",
+            "th": "เด็กคนหนึ่งเอาบัตรให้เพื่อนดูและพูดว่า: \"/g/, /g/, goat! Look, a bus!\" (ดูสิ รถบัส!)"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "student book: home card"
+          ],
+          "th": {
+            "teacherActions": [
+              "อ่านข้อความภาษาไทยบนบัตรกิจกรรมที่บ้านให้ทั้งชั้นฟัง",
+              "หลังเลิกเรียนวันที่ 1: ฉีกบัตรกิจกรรมที่บ้านของสัปดาห์ที่ 15 ออกจากหนังสือนักเรียนของเด็กแต่ละคน แล้วใส่บัตรในกระเป๋าของเด็กคนละ 1 ใบ"
+            ],
+            "teacherLanguage": [
+              "\"บัตรกิจกรรมที่บ้านอยู่ในกระเป๋าของหนู ๆ แล้ว เอาให้ครอบครัวดูนะ\"",
+              "\"เล่นเกมยานพาหนะกับครอบครัว มองออกไปนอกหน้าต่าง: Look, a bus! (ดูสิ รถบัส!) Look, a car! (ดูสิ รถยนต์!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ หาบัตรกิจกรรมที่บ้านในกระเป๋าของตัวเอง"
+            ],
+            "watchFor": [
+              "เด็กที่ไม่มีบัตร: ให้บัตรแก่เด็กตอนกลับบ้านในวันที่ 2"
+            ]
+          },
+          "moved": "next-opening"
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "f",
+            "week": 14,
+            "audio": "phonemes/daniel/12-f.mp3"
+          },
+          {
+            "kind": "word",
+            "text": "pot",
+            "week": 13
+          },
+          {
+            "kind": "tricky",
+            "text": "you",
+            "week": 14
+          },
+          {
+            "kind": "tricky",
+            "text": "do",
+            "week": 13
+          },
+          {
+            "kind": "frame",
+            "text": "It is ___.",
+            "week": 14
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    },
+    {
+      "share": {
+        "shots": [
+          {
+            "step": "B5",
+            "media": "video"
+          }
+        ],
+        "caption": {
+          "en": "Your child acts the story Look, a Bus! and says Look, a bus with a point.",
+          "th": "ลูกแสดงเรื่อง Look, a Bus! และพูดประโยค Look, a bus พร้อมชี้นิ้วค่ะ"
+        }
+      },
+      "id": "B",
+      "day": 2,
+      "title": {
+        "en": "Story Lesson",
+        "th": "บทเรียนนิทาน"
+      },
+      "prep": [
+        {
+          "en": "Get the book audio of \"Look, a Bus!\" ready on the tablet, or print its QR code (B3).",
+          "th": "เตรียมเสียงอ่านของหนังสือ \"Look, a Bus!\" บนแท็บเล็ต หรือพิมพ์คิวอาร์โค้ดของหนังสือไว้ (B3)"
+        }
+      ],
+      "steps": [
+        {
+          "id": "B1",
+          "title": {
+            "en": "Family words",
+            "th": "คำศัพท์ประจำหมวด"
+          },
+          "minutes": 5,
+          "en": {
+            "teacherActions": [
+              "Show each family picture card and say the word two times.",
+              "Put the cards on the board. Say a word; the class says it and acts it (drive a car, ride a bike, fly a plane with the arms out).",
+              "Point to a card; the class says the word."
+            ],
+            "teacherLanguage": [
+              "\"Look. A bus. Say it: bus. Beep, beep!\"",
+              "\"Point to the card with the train! Choo, choo!\"",
+              "\"What is this? A plane! Fly!\""
+            ],
+            "studentActions": [
+              "Children say each word two times after the teacher.",
+              "Children point to the card and act it."
+            ],
+            "watchFor": [
+              "Children who mix up \"bus\" and \"truck\": show the two cards side by side and say both words again.",
+              "Children who say the Thai word: say the English; the child says it after you."
+            ]
+          },
+          "easier": {
+            "en": "Use four cards: bus, car, bike, plane.",
+            "th": "ใช้บัตร 4 ใบ: bus, car, bike, plane"
+          },
+          "harder": {
+            "en": "A child acts one card with no word; the class says the word.",
+            "th": "เด็กคนหนึ่งทำท่าของบัตร 1 ใบโดยไม่พูด ทั้งชั้นพูดคำนั้น"
+          },
+          "group": {
+            "en": "Pairs: partner A points to a card, partner B says the word and acts it.",
+            "th": "ทำเป็นคู่: คู่คนที่ 1 ชี้ที่บัตร คู่คนที่ 2 พูดคำนั้นและทำท่า"
+          },
+          "materials": [
+            "family picture cards: bus, car, bike, truck, train, boat, plane, helicopter"
+          ],
+          "th": {
+            "teacherActions": [
+              "ชูบัตรภาพคำศัพท์แต่ละใบ แล้วพูดคำนั้น 2 ครั้ง",
+              "ติดบัตรบนกระดาน ครูพูดคำ 1 คำ ทั้งชั้นพูดคำนั้นและทำท่า (ขับรถยนต์ ปั่นจักรยาน กางแขนบินเหมือนเครื่องบิน)",
+              "ชี้ที่บัตร 1 ใบ ทั้งชั้นพูดคำนั้น"
+            ],
+            "teacherLanguage": [
+              "\"ดู A bus. (รถบัส) พูดตาม: bus. Beep, beep! (ปี๊น ปี๊น!)\"",
+              "\"Point to the card with the train! (ชี้ที่บัตรรูปรถไฟ) Choo, choo! (ปู๊น ปู๊น!)\"",
+              "\"What is this? (นี่คืออะไร) A plane! (เครื่องบิน) บิน!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ พูดแต่ละคำตามครู 2 ครั้ง",
+              "เด็ก ๆ ชี้ที่บัตร และทำท่า"
+            ],
+            "watchFor": [
+              "เด็กที่สับสนระหว่าง \"bus\" (รถบัส) กับ \"truck\" (รถบรรทุก): วางบัตร 2 ใบเคียงกันให้ดู แล้วพูดทั้ง 2 คำอีกครั้ง",
+              "เด็กที่พูดคำภาษาไทย: พูดเป็นภาษาอังกฤษ แล้วให้เด็กพูดตาม"
+            ]
+          }
+        },
+        {
+          "id": "B2",
+          "title": {
+            "en": "Picture walk",
+            "th": "ดูภาพก่อนอ่าน"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Show the cover and pages 1 to 7 of \"Look, a Bus!\". Cover the words with your hand. Keep page 8 for later.",
+              "On each page, point to the thing that the child points at and ask \"What is this?\" The class says the word.",
+              "On page 7, point to the red bike and the ear in its basket, and ask who it is."
+            ],
+            "teacherLanguage": [
+              "\"Look at the cover. Who is this? It is Teacher Kim! The class goes for a walk.\"",
+              "\"Look. What is this? A bus!\"",
+              "\"Look in the basket. What is this? Who is it?\""
+            ],
+            "studentActions": [
+              "Children say what they can see, in Thai or English.",
+              "Children say the transport word on each page."
+            ],
+            "watchFor": [
+              "Children who answer in Thai: say the English; the child says it after you.",
+              "Do not open page 8 yet: keep the surprise for the reading."
+            ]
+          },
+          "easier": {
+            "en": "Say the transport word with the class on every page.",
+            "th": "พูดคำศัพท์ยานพาหนะพร้อมทั้งชั้นในทุกหน้า"
+          },
+          "harder": {
+            "en": "Before you turn the page, ask: \"What is next?\"",
+            "th": "ก่อนพลิกหน้า ถามว่า: \"What is next?\" (หน้าต่อไปเป็นอะไร)"
+          },
+          "group": {
+            "en": "Whole class: quiet children tell a partner first, then the class.",
+            "th": "ทั้งชั้น: เด็กที่ไม่ค่อยกล้าพูดบอกคู่ก่อน แล้วจึงบอกทั้งชั้น"
+          },
+          "materials": [
+            "big book or screen: \"Look, a Bus!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "ให้ดูปกและหน้า 1 ถึง 7 ของ \"Look, a Bus!\" ใช้มือปิดคำไว้ เก็บหน้า 8 ไว้เปิดทีหลัง",
+              "ในแต่ละหน้า ชี้ที่สิ่งที่เด็กในภาพชี้ แล้วถามว่า \"What is this?\" (นี่คืออะไร) ทั้งชั้นพูดคำนั้น",
+              "ที่หน้า 7 ชี้ที่จักรยานสีแดงและหูในตะกร้า แล้วถามว่าเป็นของใคร"
+            ],
+            "teacherLanguage": [
+              "\"ดูที่ปก นี่คือใคร? It is Teacher Kim! (นี่คือครู Kim) ทั้งชั้นออกไปเดินเล่น\"",
+              "\"ดู What is this? (นี่คืออะไร) A bus! (รถบัส)\"",
+              "\"ดูในตะกร้า นี่คืออะไร? เป็นใคร?\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ บอกสิ่งที่เห็น เป็นภาษาไทยหรือภาษาอังกฤษ",
+              "เด็ก ๆ พูดคำศัพท์ยานพาหนะในแต่ละหน้า"
+            ],
+            "watchFor": [
+              "เด็กที่ตอบเป็นภาษาไทย: พูดเป็นภาษาอังกฤษ แล้วให้เด็กพูดตาม",
+              "ยังไม่เปิดหน้า 8: เก็บเซอร์ไพรส์ไว้ตอนอ่าน"
+            ]
+          }
+        },
+        {
+          "id": "B3",
+          "title": {
+            "en": "Listen",
+            "th": "ฟัง"
+          },
+          "minutes": 2,
+          "en": {
+            "teacherActions": [
+              "Play the audio of \"Look, a Bus!\" once, at 1.0 speed.",
+              "Point to the picture while the audio reads the page; turn the page with the audio."
+            ],
+            "teacherLanguage": [
+              "\"Now listen to the book. Eyes on the pictures.\"",
+              "\"Point with the children in the book: Look!\""
+            ],
+            "studentActions": [
+              "Children listen and look at the pictures.",
+              "Children point forward and say \"Look!\" on each page."
+            ],
+            "watchFor": [
+              "Children who do not look: hold the book closer to them."
+            ]
+          },
+          "easier": {
+            "en": "Play the audio at 0.75 speed.",
+            "th": "เปิดเสียงที่ความเร็ว 0.75"
+          },
+          "harder": {
+            "en": "Stop the audio before the transport word on a page; the class says the word.",
+            "th": "หยุดเสียงก่อนถึงคำศัพท์ยานพาหนะในหน้านั้น ทั้งชั้นพูดคำนั้น"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "book audio, on the tablet or by the QR code: \"Look, a Bus!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "เปิดเสียงอ่าน \"Look, a Bus!\" 1 รอบ ที่ความเร็ว 1.0",
+              "ชี้ที่ภาพขณะเสียงอ่านหน้านั้น และพลิกหน้าไปพร้อมกับเสียง"
+            ],
+            "teacherLanguage": [
+              "\"ทีนี้ฟังหนังสือ ตาดูที่ภาพ\"",
+              "\"ชี้ไปพร้อมกับเด็ก ๆ ในหนังสือ: Look! (ดูสิ!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ฟังและดูภาพ",
+              "เด็ก ๆ ชี้ไปข้างหน้าและพูด \"Look!\" ในทุกหน้า"
+            ],
+            "watchFor": [
+              "เด็กที่ไม่ดูภาพ: ถือหนังสือให้ใกล้เด็กมากขึ้น"
+            ]
+          }
+        },
+        {
+          "id": "B4",
+          "title": {
+            "en": "Read with me",
+            "th": "อ่านกับครู"
+          },
+          "minutes": 6,
+          "en": {
+            "teacherActions": [
+              "First reading: read each page and point under each word. The class says the page after you.",
+              "Second reading: read \"Look, a\" and stop. The class says the transport word and points forward.",
+              "Point to \"Look, a\" on pages 1 to 7: it is the frame of the week. Show the comma after \"Look\" and the mark \"!\" at the end. On page 8, show the change: \"Look, Pip on a bike!\" Pip is a name, so there is no \"a\" before it."
+            ],
+            "teacherLanguage": [
+              "\"My turn: Look, a bus! Your turn!\"",
+              "\"Look at the words. Look, a ...\"",
+              "\"Read the last page with me: Look, Pip on a bike!\""
+            ],
+            "studentActions": [
+              "Children say each page after the teacher and point in the air.",
+              "Children say the transport word on each page and point forward."
+            ],
+            "watchFor": [
+              "Children who say \"Look bus\" with no \"a\": say the frame again slowly and tap the table for each word.",
+              "On the last page, let the children laugh, then read it again together."
+            ]
+          },
+          "easier": {
+            "en": "Read pages 1 to 4 and pages 7 and 8 only.",
+            "th": "อ่านเฉพาะหน้า 1 ถึง 4 และหน้า 7 และ 8"
+          },
+          "harder": {
+            "en": "Children read \"Look, a\" alone; you say only the transport words.",
+            "th": "เด็ก ๆ อ่าน \"Look, a\" ด้วยตัวเอง ส่วนครูพูดเฉพาะคำศัพท์ยานพาหนะ"
+          },
+          "group": {
+            "en": "Half the class reads \"Look, a\", and the other half says the transport word.",
+            "th": "ครึ่งชั้นอ่าน \"Look, a\" อีกครึ่งชั้นพูดคำศัพท์ยานพาหนะ"
+          },
+          "materials": [
+            "big book or screen: \"Look, a Bus!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "อ่านรอบแรก: อ่านแต่ละหน้าและชี้ใต้แต่ละคำ ทั้งชั้นพูดหน้านั้นตาม",
+              "อ่านรอบที่สอง: อ่าน \"Look, a\" แล้วหยุด ทั้งชั้นพูดคำศัพท์ยานพาหนะและชี้ไปข้างหน้า",
+              "ชี้ที่ \"Look, a\" ในหน้า 1 ถึง 7: นี่คือกรอบประโยคของสัปดาห์ ชี้ให้ดูเครื่องหมายจุลภาค (comma) หลังคำว่า \"Look\" และเครื่องหมาย \"!\" ที่ท้ายประโยค ที่หน้า 8 ชี้ให้ดูว่าประโยคเปลี่ยน: \"Look, Pip on a bike!\" (ดูสิ Pip อยู่บนจักรยาน!) Pip เป็นชื่อ จึงไม่มีคำว่า \"a\" นำหน้า"
+            ],
+            "teacherLanguage": [
+              "\"ตาครู: Look, a bus! (ดูสิ รถบัส!) ถึงตาเด็ก ๆ!\"",
+              "\"ดูที่คำ Look, a ... (ดูสิ ...)\"",
+              "\"อ่านหน้าสุดท้ายพร้อมครู: Look, Pip on a bike! (ดูสิ Pip อยู่บนจักรยาน!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ พูดแต่ละหน้าตามครู และชี้ในอากาศ",
+              "เด็ก ๆ พูดคำศัพท์ยานพาหนะในแต่ละหน้า และชี้ไปข้างหน้า"
+            ],
+            "watchFor": [
+              "เด็กที่พูด \"Look bus\" โดยไม่มีคำว่า \"a\": พูดกรอบประโยคอีกครั้งช้า ๆ และเคาะโต๊ะ 1 ครั้งต่อ 1 คำ",
+              "ที่หน้าสุดท้าย ปล่อยให้เด็ก ๆ หัวเราะ แล้วอ่านอีกครั้งพร้อมกัน"
+            ]
+          }
+        },
+        {
+          "id": "B5",
+          "title": {
+            "en": "Frame practice",
+            "th": "ฝึกกรอบประโยค"
+          },
+          "minutes": 7,
+          "en": {
+            "teacherActions": [
+              "Write \"Look, a ___!\" on the board and point to each word. Show the big letter L at the start, the comma, and the mark \"!\" at the end.",
+              "Hide a family picture card behind your back, then show it fast and say \"Look, a bus!\" The class points and says it after you.",
+              "Six children come to the front, one at a time. The child hides a family picture card from B1, shows it fast, and says \"Look, a ___!\"; the class points and says it too. Then pairs play with the family picture cards."
+            ],
+            "teacherLanguage": [
+              "\"Listen: Look, a bus! Point and say it!\"",
+              "\"Your turn. Hide a card. Show it and say: Look, a ...\"",
+              "\"Now with your partner. Show a card. Say: Look, a ...\""
+            ],
+            "studentActions": [
+              "Six children show a family picture card and say \"Look, a ___!\"",
+              "Pairs: partner A shows a card and says \"Look, a ___!\"; partner B points and says it too. Then they change."
+            ],
+            "watchFor": [
+              "Children who say only the transport word: say the frame again slowly and tap the table for each word.",
+              "Children who say \"Look, a helicopters\": say \"a helicopter\" again, with no \"s\"."
+            ]
+          },
+          "easier": {
+            "en": "The child says the frame together with the teacher.",
+            "th": "เด็กพูดกรอบประโยคพร้อมกับครู"
+          },
+          "harder": {
+            "en": "The child says two things: \"Look, a bus and a car!\"",
+            "th": "เด็กพูดถึง 2 สิ่ง: \"Look, a bus and a car!\" (ดูสิ รถบัสและรถยนต์!)"
+          },
+          "group": {
+            "en": "Pairs, then two pairs together: four children show and say.",
+            "th": "ทำเป็นคู่ แล้วรวม 2 คู่เข้าด้วยกัน: เด็ก 4 คนชูบัตรและพูด"
+          },
+          "materials": [
+            "board",
+            "family picture cards: bus, car, bike, truck, train, boat, plane, helicopter"
+          ],
+          "th": {
+            "teacherActions": [
+              "เขียน \"Look, a ___!\" บนกระดาน และชี้ที่แต่ละคำ ชี้ให้ดูตัวอักษร L ตัวพิมพ์ใหญ่ที่ต้นประโยค เครื่องหมายจุลภาค (comma) และเครื่องหมาย \"!\" ที่ท้ายประโยค",
+              "ซ่อนบัตรภาพคำศัพท์ 1 ใบไว้ข้างหลัง แล้วชูออกมาเร็ว ๆ และพูดว่า \"Look, a bus!\" (ดูสิ รถบัส!) ทั้งชั้นชี้และพูดตามครู",
+              "เด็ก 6 คนออกมาหน้าชั้นทีละคน เด็กซ่อนบัตรภาพคำศัพท์ 1 ใบจาก B1 ไว้ แล้วชูออกมาเร็ว ๆ และพูดว่า \"Look, a ___!\" ทั้งชั้นชี้และพูดตาม จากนั้นให้เล่นเป็นคู่โดยใช้บัตรภาพคำศัพท์"
+            ],
+            "teacherLanguage": [
+              "\"ฟัง: Look, a bus! (ดูสิ รถบัส!) ชี้แล้วพูดตาม!\"",
+              "\"ถึงตาหนูแล้ว ซ่อนบัตร 1 ใบ ชูออกมาแล้วพูดว่า: Look, a ...\"",
+              "\"ทีนี้ทำกับคู่ ชูบัตร 1 ใบ แล้วพูดว่า: Look, a ...\""
+            ],
+            "studentActions": [
+              "เด็ก 6 คนชูบัตรภาพคำศัพท์ และพูดว่า \"Look, a ___!\"",
+              "ทำเป็นคู่: คู่คนที่ 1 ชูบัตรและพูดว่า \"Look, a ___!\" คู่คนที่ 2 ชี้และพูดตาม แล้วสลับกัน"
+            ],
+            "watchFor": [
+              "เด็กที่พูดเฉพาะคำศัพท์ยานพาหนะ: พูดกรอบประโยคอีกครั้งช้า ๆ และเคาะโต๊ะ 1 ครั้งต่อ 1 คำ",
+              "เด็กที่พูดว่า \"Look, a helicopters\": พูด \"a helicopter\" อีกครั้ง โดยไม่มี \"s\""
+            ]
+          }
+        },
+        {
+          "id": "B6",
+          "title": {
+            "en": "Act it",
+            "th": "แสดงตามเรื่อง"
+          },
+          "minutes": 1,
+          "en": {
+            "teacherActions": [
+              "The whole class acts the book. You are Teacher Kim: say each page. The class points forward and says the page after you.",
+              "On the last page, the class rides a pretend bike and says: \"Look, Pip on a bike!\""
+            ],
+            "teacherLanguage": [
+              "\"Look, a bus! Look, a car!\"",
+              "\"Now the last page! Ride the bike like Grandpa! Look, Pip on a bike!\""
+            ],
+            "studentActions": [
+              "The children point and say each page. On the last page, they ride a pretend bike."
+            ],
+            "watchFor": [
+              "Children who only watch: point and say the page with them."
+            ]
+          },
+          "easier": {
+            "en": "The class acts only; you say \"Look, a\" and the transport word.",
+            "th": "ทั้งชั้นทำท่าอย่างเดียว ส่วนครูพูด \"Look, a\" และคำศัพท์ยานพาหนะ"
+          },
+          "harder": {
+            "en": "Children say a new line: \"Look, Pip on a bus!\"",
+            "th": "เด็ก ๆ พูดประโยคใหม่ที่คิดเอง: \"Look, Pip on a bus!\" (ดูสิ Pip อยู่บนรถบัส!)"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "big book or screen: \"Look, a Bus!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "ทั้งชั้นแสดงตามหนังสือ ครูเป็นครู Kim: พูดทีละหน้า ทั้งชั้นชี้ไปข้างหน้าและพูดหน้านั้นตามครู",
+              "ที่หน้าสุดท้าย ทั้งชั้นทำท่าปั่นจักรยาน และพูดว่า: \"Look, Pip on a bike!\""
+            ],
+            "teacherLanguage": [
+              "\"Look, a bus! (ดูสิ รถบัส!) Look, a car! (ดูสิ รถยนต์!)\"",
+              "\"ทีนี้หน้าสุดท้าย! ปั่นจักรยานเหมือนคุณตา! Look, Pip on a bike! (ดูสิ Pip อยู่บนจักรยาน!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ชี้และพูดแต่ละหน้า ที่หน้าสุดท้าย เด็ก ๆ ทำท่าปั่นจักรยาน"
+            ],
+            "watchFor": [
+              "เด็กที่ดูอย่างเดียว: ชี้และพูดหน้านั้นพร้อมเด็ก"
+            ]
+          },
+          "moved": "next-opening"
+        },
+        {
+          "id": "B7",
+          "title": {
+            "en": "Sing it",
+            "th": "ร้องเพลง"
+          },
+          "minutes": 0,
+          "en": {
+            "teacherActions": [
+              "In the opening, play the karaoke video as the song of the week (item 3). The words are on the screen."
+            ],
+            "teacherLanguage": [
+              "\"Sing with the words on the screen. Point to the words!\""
+            ],
+            "studentActions": [
+              "Children sing and point to the words on the screen."
+            ],
+            "watchFor": [
+              "Children who only watch: give them the gesture to do (sway, nod)."
+            ]
+          },
+          "easier": {
+            "en": "Sing only the chorus.",
+            "th": "ร้องเฉพาะท่อนฮุก (chorus)"
+          },
+          "harder": {
+            "en": "Children sing the verse without the video.",
+            "th": "เด็ก ๆ ร้องท่อนเวิร์ส (verse) โดยไม่ใช้วิดีโอ"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "karaoke videos: \"Look, Look, Look!\""
+          ],
+          "th": {
+            "teacherActions": [
+              "ในช่วงเปิดคาบ เปิดวิดีโอคาราโอเกะเป็นเพลงประจำสัปดาห์ (ข้อ 3 ของกิจวัตรเปิดคาบ) เนื้อเพลงอยู่บนจอ"
+            ],
+            "teacherLanguage": [
+              "\"ร้องตามเนื้อเพลงบนจอ ชี้ที่คำ!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ร้องเพลงและชี้ที่คำบนจอ"
+            ],
+            "watchFor": [
+              "เด็กที่ดูอย่างเดียว: ให้เด็กทำท่าประกอบเพลง (โยกตัว พยักหน้า)"
+            ]
+          },
+          "moved": "next-opening"
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "f",
+            "week": 14,
+            "audio": "phonemes/daniel/12-f.mp3"
+          },
+          {
+            "kind": "sound",
+            "text": "e",
+            "week": 11,
+            "audio": "phonemes/daniel/27-e-short.mp3"
+          },
+          {
+            "kind": "tricky",
+            "text": "his",
+            "week": 15
+          },
+          {
+            "kind": "tricky",
+            "text": "no",
+            "week": 15
+          },
+          {
+            "kind": "frame",
+            "text": "It is ___.",
+            "week": 14
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    },
+    {
+      "share": {
+        "shots": [
+          {
+            "step": "C4",
+            "media": "video"
+          }
+        ],
+        "caption": {
+          "en": "One child reads one page of the book The Tag aloud to the class.",
+          "th": "เด็กหนึ่งคนอ่านหนังสือ The Tag หนึ่งหน้าดัง ๆ ให้เพื่อน ๆ ฟังค่ะ"
+        }
+      },
+      "id": "C",
+      "day": 3,
+      "title": {
+        "en": "Spell and Read",
+        "th": "สะกดและอ่าน"
+      },
+      "prep": [
+        {
+          "en": "Put the card for the letter g in each child's letter card set, with the eleven other letter cards.",
+          "th": "ใส่บัตรตัวอักษร g ในชุดบัตรตัวอักษรของเด็กแต่ละคน รวมกับบัตรตัวอักษรอีก 11 ใบ"
+        }
+      ],
+      "steps": [
+        {
+          "id": "C1",
+          "title": {
+            "en": "Sound review",
+            "th": "ทบทวนเสียง"
+          },
+          "minutes": 2,
+          "en": {
+            "teacherActions": [
+              "Show the 12 sound cards fast, in a mixed order.",
+              "Children say the sound and do the action of the card."
+            ],
+            "teacherLanguage": [
+              "\"What sound? /g/! Gulp, gulp!\"",
+              "\"What sound? Fff! Wave the fan!\"",
+              "\"/h/, /e/, /d/, /o/, /t/, sss, mmm, /p/, /a/, nnn: say the sound and do the action of each card.\"",
+              "\"Again, faster!\""
+            ],
+            "studentActions": [
+              "Children say the sound and do the action."
+            ],
+            "watchFor": [
+              "A short /g/ with the voice on, not \"gee\" or /k/."
+            ]
+          },
+          "easier": {
+            "en": "Show each card two times in the same order before the fast round.",
+            "th": "ชูบัตรแต่ละใบ 2 ครั้งตามลำดับเดิมก่อนรอบเร็ว"
+          },
+          "harder": {
+            "en": "Show a card for a short time only, then hide it.",
+            "th": "ชูบัตรเพียงช่วงสั้น ๆ แล้วซ่อน"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "sound cards: g, f, h, e, d, o, t, s, m, p, a, n"
+          ],
+          "th": {
+            "teacherActions": [
+              "ชูบัตรเสียงทั้ง 12 ใบอย่างรวดเร็ว แบบสลับลำดับ",
+              "เด็ก ๆ ออกเสียงและทำท่าประจำเสียงของบัตรนั้น"
+            ],
+            "teacherLanguage": [
+              "\"เสียงอะไร? /g/! ดื่มอึก ๆ!\"",
+              "\"เสียงอะไร? fff! โบกพัด!\"",
+              "\"/h/, /e/, /d/, /o/, /t/, sss, mmm, /p/, /a/, nnn: ออกเสียงและทำท่าประจำเสียงของบัตรแต่ละใบ\"",
+              "\"อีกครั้ง เร็วขึ้น!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ออกเสียงและทำท่าประจำเสียง"
+            ],
+            "watchFor": [
+              "เสียง /g/ สั้น ๆ และเปล่งเสียง ไม่ใช่ \"gee\" (จี) หรือ /k/"
+            ]
+          }
+        },
+        {
+          "id": "C2",
+          "title": {
+            "en": "Letter cards",
+            "th": "บัตรตัวอักษร"
+          },
+          "minutes": 5,
+          "en": {
+            "teacherActions": [
+              "Each child has a workmat and the twelve letter cards of the week: g, f, h, e, d, o, t, s, m, p, a, n.",
+              "Build a chain, one change at a time: the word hot, then got, then dot, then dog.",
+              "Children push one card into a box for each sound and say the sound, then read the word."
+            ],
+            "teacherLanguage": [
+              "\"Make hot. /h/ - /o/ - /t/. Push the cards.\"",
+              "\"Change the letter h to the letter g. What is the word now? Got!\"",
+              "\"Change the letter g to the letter d. /d/ - /o/ - /t/. Dot!\"",
+              "\"Now change the letter t to the letter g. /d/ - /o/ - /g/. Dog!\""
+            ],
+            "studentActions": [
+              "Children push the cards, say the sounds, and read each word."
+            ],
+            "watchFor": [
+              "Children who put the card for the letter g upside down: show the letter g on the word wall, with the tail below the line."
+            ]
+          },
+          "easier": {
+            "en": "Build only \"hot\" and \"got\", with the teacher.",
+            "th": "ต่อเฉพาะคำ \"hot\" และ \"got\" พร้อมครู"
+          },
+          "harder": {
+            "en": "The child builds \"tag\" and \"peg\" with no help, and reads both words.",
+            "th": "เด็กต่อคำ \"tag\" และ \"peg\" ด้วยตัวเอง และอ่านทั้ง 2 คำ"
+          },
+          "group": {
+            "en": "Pairs share one workmat and take turns to push the cards.",
+            "th": "ทำเป็นคู่: ใช้แผ่นรองกิจกรรมร่วมกัน 1 แผ่น และผลัดกันเลื่อนบัตร"
+          },
+          "materials": [
+            "workmats (class set)",
+            "letter cards (class set): g, f, h, e, d, o, t, s, m, p, a, n"
+          ],
+          "th": {
+            "teacherActions": [
+              "เด็กแต่ละคนมีแผ่นรองกิจกรรม 1 แผ่น และบัตรตัวอักษร 12 ใบของสัปดาห์นี้: g, f, h, e, d, o, t, s, m, p, a, n",
+              "ต่อคำทีละขั้น โดยเปลี่ยนบัตรครั้งละ 1 ใบ: คำ hot แล้ว got แล้ว dot แล้ว dog",
+              "เด็ก ๆ เลื่อนบัตรเข้าช่องทีละใบ ใบละ 1 เสียง และออกเสียงนั้น แล้วอ่านคำ"
+            ],
+            "teacherLanguage": [
+              "\"ต่อคำ hot /h/ - /o/ - /t/ เลื่อนบัตร\"",
+              "\"เปลี่ยนตัวอักษร h เป็นตัวอักษร g ตอนนี้เป็นคำอะไร? Got!\"",
+              "\"เปลี่ยนตัวอักษร g เป็นตัวอักษร d /d/ - /o/ - /t/ Dot!\"",
+              "\"ทีนี้เปลี่ยนตัวอักษร t เป็นตัวอักษร g /d/ - /o/ - /g/ Dog!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ เลื่อนบัตร ออกเสียง และอ่านแต่ละคำ"
+            ],
+            "watchFor": [
+              "เด็กที่วางบัตรตัวอักษร g กลับหัว: ชี้ให้ดูตัวอักษร g บนผนังคำศัพท์ ซึ่งมีหางอยู่ใต้เส้นบรรทัด"
+            ]
+          }
+        },
+        {
+          "id": "C3",
+          "title": {
+            "en": "Dictation",
+            "th": "เขียนตามคำบอก"
+          },
+          "minutes": 4,
+          "en": {
+            "teacherActions": [
+              "Say the sound /g/; children say it, then write the letter g in the book. Do it two times.",
+              "Say \"dog\". Children say the sounds on 3 fingers, then write the word in 3 boxes.",
+              "Then children trace the sentence \"Pip has a tag.\" on the line."
+            ],
+            "teacherLanguage": [
+              "\"When I say /g/, you write the letter g. Ready? /g/.\"",
+              "\"Listen: dog. Say the sounds on your fingers: /d/ - /o/ - /g/. Write one letter in each box.\"",
+              "\"Now trace: Pip has a tag. A big letter P in Pip at the start. A full stop at the end.\""
+            ],
+            "studentActions": [
+              "Children write the letter g two times and the word \"dog\" in the book.",
+              "Children trace \"Pip has a tag.\""
+            ],
+            "watchFor": [
+              "Children who curl the tail of the letter g to the right: show the formation again: start at the dot, round to the left, up to the top, down below the line, and curl to the left."
+            ]
+          },
+          "easier": {
+            "en": "Children trace \"dog\" before they write it.",
+            "th": "เด็ก ๆ ลากเส้นตาม \"dog\" ก่อนเขียนเอง"
+          },
+          "harder": {
+            "en": "Children write \"tag\" in 3 boxes, too.",
+            "th": "เด็ก ๆ เขียน \"tag\" ใน 3 ช่องด้วย"
+          },
+          "group": {
+            "en": "Pairs check each other's letter g: start at the dot.",
+            "th": "ทำเป็นคู่: ตรวจตัวอักษร g ของกันและกัน (เริ่มที่จุด)"
+          },
+          "materials": [
+            "student book: dictation lines"
+          ],
+          "th": {
+            "teacherActions": [
+              "ออกเสียง /g/ เด็ก ๆ พูดตาม แล้วเขียนตัวอักษร g ในหนังสือ ทำ 2 ครั้ง",
+              "พูด \"dog\" เด็ก ๆ ออกเสียงทีละเสียงพร้อมชูนิ้วเสียงละ 1 นิ้ว แล้วเขียนคำลงใน 3 ช่อง",
+              "จากนั้นเด็ก ๆ ลากเส้นตามประโยค \"Pip has a tag.\" บนบรรทัด"
+            ],
+            "teacherLanguage": [
+              "\"เมื่อครูพูด /g/ ให้เด็ก ๆ เขียนตัวอักษร g พร้อมไหม? /g/\"",
+              "\"ฟัง: dog ออกเสียงทีละเสียงและชูนิ้วทีละนิ้ว: /d/ - /o/ - /g/ เขียนตัวอักษรช่องละ 1 ตัว\"",
+              "\"ทีนี้ลากเส้นตาม: Pip has a tag. (Pip มีป้ายชื่อ) ตัวอักษร P ตัวพิมพ์ใหญ่ในคำว่า Pip ที่ต้นประโยค ใส่จุดที่ท้ายประโยค\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ เขียนตัวอักษร g 2 ครั้ง และเขียนคำ \"dog\" ในหนังสือ",
+              "เด็ก ๆ ลากเส้นตาม \"Pip has a tag.\""
+            ],
+            "watchFor": [
+              "เด็กที่ม้วนหางของตัวอักษร g ไปทางขวา: แสดงวิธีเขียนให้ดูอีกครั้ง: เริ่มที่จุด วนไปทางซ้าย ขึ้นไปด้านบน ลงไปใต้เส้นบรรทัด แล้วม้วนไปทางซ้าย"
+            ]
+          }
+        },
+        {
+          "id": "C4",
+          "title": {
+            "en": "Decodable: read together",
+            "th": "หนังสือฝึกสะกดอ่าน: อ่านด้วยกัน"
+          },
+          "minutes": 7,
+          "en": {
+            "teacherActions": [
+              "Show the cover of \"The Tag\". Read the title and ask what the book is about.",
+              "Show the \"Sounds in this book\" page: the class says /g/, sounds out \"tag\", \"peg\", \"got\", \"mat\", \"pot\", and \"not\", and reads the tricky words \"no\" and \"his\". Show the word list on the back cover: these are the main words of the book.",
+              "Read page 1 with the class: sound out \"tag\" with your finger under the letters, read \"Pip\" as a name, and read \"has\" and \"a\" as tricky words.",
+              "Then pairs read: partner A reads a page, partner B reads the next."
+            ],
+            "teacherLanguage": [
+              "\"Look. The Tag. Pip has a tag on his collar. Where is the tag?\"",
+              "\"Look at this page. These are the sounds and the words of the book. What sound? /g/!\"",
+              "\"Finger under the letters. /t/ - /a/ - /g/. Tag! /p/ - /e/ - /g/. Peg!\"",
+              "\"Your turn with your partner. Partner A reads, partner B reads, partner A reads.\""
+            ],
+            "studentActions": [
+              "Children read each page with a finger under the words.",
+              "Pairs take turns, page by page.",
+              "Each child colors their own book."
+            ],
+            "watchFor": [
+              "Children who read \"tag\" as \"tap\": point to the last letter and ask for its sound.",
+              "Children sound out \"tag\", \"on\", \"mat\", \"not\", \"pot\", \"peg\", and \"got\" with the letters. \"Pip\" is a name: read it for the class. The other words are tricky words: has, a, no, is, it, the, in, his."
+            ]
+          },
+          "easier": {
+            "en": "The child reads with the teacher, page by page.",
+            "th": "เด็กอ่านพร้อมครูทีละหน้า"
+          },
+          "harder": {
+            "en": "The child reads the whole book alone to the partner.",
+            "th": "เด็กอ่านทั้งเล่มให้คู่ฟังด้วยตัวเอง"
+          },
+          "group": {
+            "en": "Pairs; the teacher sits with one pair.",
+            "th": "ทำเป็นคู่ ครูนั่งกับ 1 คู่"
+          },
+          "materials": [
+            "small books (each child's own): \"The Tag\"",
+            "crayons"
+          ],
+          "th": {
+            "teacherActions": [
+              "ให้ดูปกของ \"The Tag\" อ่านชื่อเรื่อง แล้วถามว่าหนังสือเล่มนี้เกี่ยวกับอะไร",
+              "ให้ดูหน้า \"Sounds in this book\" (เสียงในหนังสือเล่มนี้): ทั้งชั้นพูด /g/ สะกดออกเสียง \"tag\", \"peg\", \"got\", \"mat\", \"pot\" และ \"not\" และอ่านคำที่ต้องจำ \"no\" และ \"his\" จากนั้นให้ดูรายการคำที่ปกหลัง: นี่คือคำหลักในหนังสือเล่มนี้",
+              "อ่านหน้า 1 พร้อมทั้งชั้น: สะกดออกเสียง \"tag\" โดยวางนิ้วใต้ตัวอักษร อ่าน \"Pip\" เป็นชื่อ และอ่าน \"has\" และ \"a\" เป็นคำที่ต้องจำ",
+              "จากนั้นให้อ่านเป็นคู่: คู่คนที่ 1 อ่าน 1 หน้า คู่คนที่ 2 อ่านหน้าถัดไป"
+            ],
+            "teacherLanguage": [
+              "\"ดู The Tag (ป้ายชื่อ) Pip มีป้ายชื่อที่ปลอกคอ ป้ายชื่ออยู่ที่ไหน?\"",
+              "\"ดูหน้านี้ นี่คือเสียงและคำในหนังสือ เสียงอะไร? /g/!\"",
+              "\"วางนิ้วใต้ตัวอักษร /t/ - /a/ - /g/ Tag! /p/ - /e/ - /g/ Peg!\"",
+              "\"ถึงตาเด็ก ๆ อ่านกับคู่ คู่คนที่ 1 อ่าน คู่คนที่ 2 อ่าน คู่คนที่ 1 อ่าน\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่านแต่ละหน้า โดยวางนิ้วใต้คำ",
+              "คู่ผลัดกันอ่านทีละหน้า",
+              "เด็ก ๆ ระบายสีหนังสือเล่มเล็กของตัวเอง"
+            ],
+            "watchFor": [
+              "เด็กที่อ่าน \"tag\" เป็น \"tap\": ชี้ที่ตัวอักษรตัวสุดท้าย แล้วถามว่าออกเสียงอะไร",
+              "เด็ก ๆ สะกดออกเสียง \"tag\", \"on\", \"mat\", \"not\", \"pot\", \"peg\" และ \"got\" ด้วยตัวอักษร \"Pip\" เป็นชื่อ: ครูอ่านคำนี้ให้ทั้งชั้นฟัง คำอื่นเป็นคำที่ต้องจำ: has, a, no, is, it, the, in, his"
+            ]
+          }
+        },
+        {
+          "id": "C5",
+          "title": {
+            "en": "Comprehension",
+            "th": "ตรวจความเข้าใจ"
+          },
+          "minutes": 3,
+          "en": {
+            "teacherActions": [
+              "Ask two questions about the book, one with the frame of the week. Children answer with a short sentence."
+            ],
+            "teacherLanguage": [
+              "\"Look at page 7. What is it? Look, a peg!\"",
+              "\"Look at page 8. Who got his tag? Pip!\""
+            ],
+            "studentActions": [
+              "Children answer, then say the full answer with the teacher."
+            ],
+            "watchFor": [
+              "Children who answer with one word: say the full answer; the child says it after you."
+            ]
+          },
+          "easier": {
+            "en": "Ask only yes or no questions: \"Is the tag on the mat?\"",
+            "th": "ถามเฉพาะคำถามแบบใช่หรือไม่ใช่: \"Is the tag on the mat?\" (ป้ายชื่ออยู่บนเสื่อใช่ไหม)"
+          },
+          "harder": {
+            "en": "A child asks a question about a page: \"Is it in the pot?\"",
+            "th": "เด็กคนหนึ่งถามคำถามเกี่ยวกับหน้าหนึ่ง: \"Is it in the pot?\" (มันอยู่ในหม้อใช่ไหม)"
+          },
+          "group": {
+            "en": "Pairs ask each other one question.",
+            "th": "ทำเป็นคู่: ผลัดกันถามคำถามคนละ 1 ข้อ"
+          },
+          "materials": [
+            "small books (each child's own): \"The Tag\""
+          ],
+          "th": {
+            "teacherActions": [
+              "ถามคำถาม 2 ข้อเกี่ยวกับหนังสือ โดยให้ 1 ข้อใช้กรอบประโยคของสัปดาห์ เด็ก ๆ ตอบเป็นประโยคสั้น ๆ"
+            ],
+            "teacherLanguage": [
+              "\"ดูหน้า 7 What is it? (นี่คืออะไร) Look, a peg! (ดูสิ ไม้แขวน!)\"",
+              "\"ดูหน้า 8 Who got his tag? (ใครได้ป้ายชื่อคืน) Pip!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ตอบ แล้วพูดคำตอบเต็มพร้อมครู"
+            ],
+            "watchFor": [
+              "เด็กที่ตอบด้วยคำเดียว: พูดคำตอบเต็ม แล้วให้เด็กพูดตาม"
+            ]
+          },
+          "loopMinutes": 3
+        },
+        {
+          "id": "C6",
+          "title": {
+            "en": "Favorite page",
+            "th": "หน้าที่ชอบ"
+          },
+          "minutes": 1,
+          "en": {
+            "teacherActions": [
+              "Ask two or three children to read their favorite page of \"The Tag\"."
+            ],
+            "teacherLanguage": [
+              "\"Which page do you like? Read it to us.\""
+            ],
+            "studentActions": [
+              "Two or three children read one page each."
+            ],
+            "watchFor": [
+              "Children who are not sure: let them choose a page, then read it with them."
+            ]
+          },
+          "easier": {
+            "en": "The child points to the page; the class reads it.",
+            "th": "เด็กชี้ที่หน้านั้น ทั้งชั้นอ่าน"
+          },
+          "harder": {
+            "en": "The child reads the page and says why: \"I like Pip!\"",
+            "th": "เด็กอ่านหน้านั้นและบอกเหตุผล: \"I like Pip!\" (หนูชอบ Pip!)"
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "small books (each child's own): \"The Tag\""
+          ],
+          "th": {
+            "teacherActions": [
+              "ให้เด็ก 2 หรือ 3 คนอ่านหน้าที่ชอบใน \"The Tag\""
+            ],
+            "teacherLanguage": [
+              "\"หนูชอบหน้าไหน? อ่านให้เราฟัง\""
+            ],
+            "studentActions": [
+              "เด็ก 2 หรือ 3 คนอ่านคนละ 1 หน้า"
+            ],
+            "watchFor": [
+              "เด็กที่ไม่แน่ใจ: ให้เด็กเลือกหน้า แล้วอ่านพร้อมเด็ก"
+            ]
+          },
+          "moved": "next-opening"
+        },
+        {
+          "id": "C7",
+          "title": {
+            "en": "Sticker",
+            "th": "สติกเกอร์"
+          },
+          "minutes": 3,
+          "en": {
+            "teacherActions": [
+              "Give each child the sticker of \"The Tag\".",
+              "Children put it on number 7 of the book map in their book."
+            ],
+            "teacherLanguage": [
+              "\"You read the book! Here is your sticker.\"",
+              "\"Put it on the book map, on number 7.\""
+            ],
+            "studentActions": [
+              "Children put the sticker on the book map and say the book title."
+            ],
+            "watchFor": [
+              "Children who put the sticker in the wrong place: show number 7 on the map."
+            ]
+          },
+          "easier": {
+            "en": "Put the sticker on the map with the child.",
+            "th": "ติดสติกเกอร์บนแผนที่หนังสือพร้อมกับเด็ก"
+          },
+          "harder": {
+            "en": "The child says the title and reads one page from the book.",
+            "th": "เด็กพูดชื่อหนังสือและอ่าน 1 หน้าจากหนังสือ"
+          },
+          "group": {
+            "en": "The table leader gives out the stickers.",
+            "th": "หัวหน้าโต๊ะแจกสติกเกอร์"
+          },
+          "materials": [
+            "stickers: \"The Tag\"",
+            "student book: book map"
+          ],
+          "th": {
+            "teacherActions": [
+              "แจกสติกเกอร์ \"The Tag\" ให้เด็กแต่ละคน",
+              "เด็ก ๆ ติดสติกเกอร์ที่หมายเลข 7 ของแผนที่หนังสือในหนังสือของตัวเอง"
+            ],
+            "teacherLanguage": [
+              "\"เด็ก ๆ อ่านหนังสือจบแล้ว! นี่คือสติกเกอร์ของเด็ก ๆ\"",
+              "\"ติดที่แผนที่หนังสือ ที่หมายเลข 7\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ติดสติกเกอร์บนแผนที่หนังสือ และพูดชื่อหนังสือ"
+            ],
+            "watchFor": [
+              "เด็กที่ติดสติกเกอร์ผิดที่: ชี้หมายเลข 7 บนแผนที่หนังสือให้ดู"
+            ]
+          }
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "g",
+            "week": 15,
+            "audio": "phonemes/daniel/07-g.mp3"
+          },
+          {
+            "kind": "word",
+            "text": "pot",
+            "week": 13
+          },
+          {
+            "kind": "tricky",
+            "text": "my",
+            "week": 15
+          },
+          {
+            "kind": "tricky",
+            "text": "goes",
+            "week": 14
+          },
+          {
+            "kind": "frame",
+            "text": "Look, a ___!",
+            "week": 15
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    },
+    {
+      "share": {
+        "shots": [
+          {
+            "step": "D4",
+            "media": "photo"
+          },
+          {
+            "step": "D5",
+            "media": "video"
+          }
+        ],
+        "caption": {
+          "en": "The photo shows the sentence Look, a bus in your child's hand. The video shows your child reading it to the class.",
+          "th": "ภาพถ่ายคือประโยค Look, a bus! ที่ลูกเขียนเอง ส่วนวิดีโอคือตอนที่ลูกอ่านประโยคนั้นให้เพื่อน ๆ ฟังค่ะ"
+        }
+      },
+      "id": "D",
+      "day": 4,
+      "title": {
+        "en": "Read and Write",
+        "th": "อ่านและเขียน"
+      },
+      "prep": [
+        {
+          "en": "Put crayons on each table, and mark the writing page in the student books (D4).",
+          "th": "วางสีเทียนไว้ทุกโต๊ะ และคั่นหน้ากิจกรรมเขียนในหนังสือนักเรียนไว้ (D4)"
+        }
+      ],
+      "steps": [
+        {
+          "id": "D1",
+          "title": {
+            "en": "Re-read",
+            "th": "อ่านซ้ำ"
+          },
+          "minutes": 5,
+          "en": {
+            "teacherActions": [
+              "Children read \"The Tag\" again in pairs, with a finger under the words. Partner A reads a page, partner B reads the next.",
+              "Sit with one table and listen to each child read two pages."
+            ],
+            "teacherLanguage": [
+              "\"Read the book again. Finger under the words.\"",
+              "\"Read page 7 to me. Good! It is on a peg!\""
+            ],
+            "studentActions": [
+              "Children read the book in pairs, with a finger under each word."
+            ],
+            "watchFor": [
+              "Note on the record sheet the children who cannot yet sound out \"tag\", \"peg\", and \"got\"."
+            ]
+          },
+          "easier": {
+            "en": "The child reads together with the partner.",
+            "th": "เด็กอ่านพร้อมกับคู่"
+          },
+          "harder": {
+            "en": "The child reads the book alone to the partner.",
+            "th": "เด็กอ่านหนังสือให้คู่ฟังด้วยตัวเอง"
+          },
+          "group": {
+            "en": "Pairs; the teacher listens to one table.",
+            "th": "ทำเป็นคู่ ครูฟัง 1 โต๊ะ"
+          },
+          "materials": [
+            "small books (each child's own): \"The Tag\"",
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "เด็ก ๆ อ่าน \"The Tag\" อีกครั้งเป็นคู่ โดยวางนิ้วใต้คำ คู่คนที่ 1 อ่าน 1 หน้า คู่คนที่ 2 อ่านหน้าถัดไป",
+              "นั่งกับ 1 โต๊ะ และฟังเด็กแต่ละคนอ่าน 2 หน้า"
+            ],
+            "teacherLanguage": [
+              "\"อ่านหนังสืออีกครั้ง วางนิ้วใต้คำ\"",
+              "\"อ่านหน้า 7 ให้ครูฟัง เก่งมาก! It is on a peg! (มันอยู่บนไม้แขวน!)\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่านหนังสือเป็นคู่ โดยวางนิ้วใต้แต่ละคำ"
+            ],
+            "watchFor": [
+              "จดในแบบบันทึกผล: เด็กที่ยังสะกดออกเสียง \"tag\", \"peg\" และ \"got\" ไม่ได้"
+            ]
+          }
+        },
+        {
+          "id": "D2",
+          "title": {
+            "en": "Tricky words",
+            "th": "คำที่ต้องจำ"
+          },
+          "minutes": 3,
+          "en": {
+            "teacherActions": [
+              "Show the cards a, and, can, I, in, on, the, get, is, this, saw, off, with, he, put, see, from, run, up, are, has, cannot, they, too, were, me, of, it, said, that, do, for, like, you, goes, his, no, my fast.",
+              "Write \"his\" on the board, then erase one letter; children say the missing letter."
+            ],
+            "teacherLanguage": [
+              "\"Read it fast! His. No. My. You. Goes. Do. For. Like. It. Said. That. Me. Of. They. Too. Were. Are. Has. Cannot. From. Run. Up. He. Put. See. Saw. Off. With. This. Is. The. Get. I. In. On. Can. And. A.\"",
+              "\"Close your eyes. ... Open your eyes. What is missing?\""
+            ],
+            "studentActions": [
+              "Children read the cards fast.",
+              "Children say the missing letter name."
+            ],
+            "watchFor": [
+              "Read the tricky word card a as \"uh\", as in \"a cat\".",
+              "Children who mix up \"his\" and \"has\": put the two cards side by side and point to the letters i and a."
+            ]
+          },
+          "easier": {
+            "en": "Show only the new cards: his, no, my.",
+            "th": "ชูเฉพาะบัตรใหม่: his, no, my"
+          },
+          "harder": {
+            "en": "Erase two letters of \"his\".",
+            "th": "ลบตัวอักษร 2 ตัวของ \"his\""
+          },
+          "group": {
+            "en": "Whole class.",
+            "th": "ทั้งชั้น"
+          },
+          "materials": [
+            "tricky word cards: a, and, can, I, in, on, the, get, is, this, saw, off, with, he, put, see, from, run, up, are, has, cannot, they, too, were, me, of, it, said, that, do, for, like, you, goes, his, no, my",
+            "board"
+          ],
+          "th": {
+            "teacherActions": [
+              "ชูบัตร a, and, can, I, in, on, the, get, is, this, saw, off, with, he, put, see, from, run, up, are, has, cannot, they, too, were, me, of, it, said, that, do, for, like, you, goes, his, no, my อย่างรวดเร็ว",
+              "เขียน \"his\" บนกระดาน แล้วลบตัวอักษร 1 ตัว เด็ก ๆ บอกตัวอักษรที่หายไป"
+            ],
+            "teacherLanguage": [
+              "\"อ่านเร็ว ๆ! His, no, my, you, goes, do, for, like, it, said, that, me, of, they, too, were, are, has, cannot, from, run, up, he, put, see, saw, off, with, this, is, the, get, I, in, on, can, and, a\"",
+              "\"หลับตา ... ลืมตา อะไรหายไป?\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่านบัตรอย่างรวดเร็ว",
+              "เด็ก ๆ บอกชื่อตัวอักษรที่หายไป"
+            ],
+            "watchFor": [
+              "อ่านบัตรคำที่ต้องจำ a ว่า \"uh\" (เออะ) แบบใน \"a cat\"",
+              "เด็กที่สับสนระหว่าง \"his\" กับ \"has\": วางบัตร 2 ใบเคียงกัน แล้วชี้ที่ตัวอักษร i และ a"
+            ]
+          },
+          "sightWords": {
+            "words": [
+              "his",
+              "no",
+              "my"
+            ],
+            "slide": {
+              "en": "Slide a finger under the word. Say: \"Read it the fast way.\"",
+              "th": "ลากนิ้วใต้คำ แล้วพูดว่า \"Read it the fast way.\" (อ่านแบบเร็ว)"
+            },
+            "check": {
+              "en": "Show one word. The class reads it in 3 seconds.",
+              "th": "ชูคำทีละคำ ให้ทั้งชั้นอ่านภายใน 3 วินาที"
+            },
+            "seconds": 3
+          },
+          "loopMinutes": 3
+        },
+        {
+          "id": "D3",
+          "title": {
+            "en": "Leveled reader",
+            "th": "หนังสืออ่านแบ่งระดับ"
+          },
+          "minutes": 6,
+          "en": {
+            "teacherActions": [
+              "Children take out their own small books.",
+              "Read it together once, then pairs read it page by page."
+            ],
+            "teacherLanguage": [
+              "\"Open your book. Read with me.\"",
+              "\"Now read it with your partner. Partner A reads, partner B reads.\""
+            ],
+            "studentActions": [
+              "Children read \"Look, a Bus!\" together, then in pairs.",
+              "Each child colors their own book."
+            ],
+            "watchFor": [
+              "Children who read a transport word wrong: point to the thing in the picture and ask: \"What is it?\""
+            ]
+          },
+          "easier": {
+            "en": "Pairs read only pages 1 to 4.",
+            "th": "คู่อ่านเฉพาะหน้า 1 ถึง 4"
+          },
+          "harder": {
+            "en": "The child reads the whole book to the partner.",
+            "th": "เด็กอ่านทั้งเล่มให้คู่ฟัง"
+          },
+          "group": {
+            "en": "Pairs.",
+            "th": "ทำเป็นคู่"
+          },
+          "materials": [
+            "small books (each child's own): \"Look, a Bus!\" (Sprout band)",
+            "crayons"
+          ],
+          "th": {
+            "teacherActions": [
+              "เด็ก ๆ หยิบหนังสือเล่มเล็กของตัวเองออกมา",
+              "อ่านพร้อมกัน 1 รอบ แล้วให้คู่อ่านทีละหน้า"
+            ],
+            "teacherLanguage": [
+              "\"เปิดหนังสือ อ่านพร้อมครู\"",
+              "\"ทีนี้อ่านกับคู่ คู่คนที่ 1 อ่าน คู่คนที่ 2 อ่าน\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ อ่าน \"Look, a Bus!\" พร้อมกัน แล้วอ่านเป็นคู่",
+              "เด็ก ๆ ระบายสีหนังสือเล่มเล็กของตัวเอง"
+            ],
+            "watchFor": [
+              "เด็กที่อ่านคำศัพท์ยานพาหนะผิด: ชี้ที่สิ่งนั้นในภาพ แล้วถามว่า: \"What is it?\" (นี่คืออะไร)"
+            ]
+          }
+        },
+        {
+          "id": "D4",
+          "title": {
+            "en": "Write it",
+            "th": "เขียน"
+          },
+          "minutes": 10,
+          "en": {
+            "teacherActions": [
+              "Part 1 (5 min): write \"Look, a ___!\" on the board. Show where the big letter, the comma, and the mark \"!\" go.",
+              "Children trace \"Look, a bus!\" in the book. Then they color the bus above it.",
+              "Stand-and-move break (at minute 5): all children stand up.",
+              "Act one transport with no word (drive a car, ride a bike, fly a plane). The class points and says \"Look, a ___!\" with the transport word. Do three rounds, then sit down.",
+              "Part 2 (5 min): in the second box, children draw a car, a boat, or a plane. They find the word under the box (car, boat, plane) and trace it."
+            ],
+            "teacherLanguage": [
+              "\"A big letter L at the start. A comma after Look. The mark ! at the end.\"",
+              "\"Trace the words: Look, a bus!\"",
+              "\"Color the bus.\"",
+              "\"Stand up! Look at me! What is it?\"",
+              "\"Now draw a car, a boat, or a plane. Find the word and trace it.\""
+            ],
+            "studentActions": [
+              "Children trace the frame and color the bus.",
+              "Children stand, point, and say the frame in the break.",
+              "Children draw a second transport, then find and trace its word."
+            ],
+            "watchFor": [
+              "Children who trace the wrong transport word: point to the picture and ask: \"What is it?\"",
+              "Children who forget the comma after \"Look\": show the comma on the board."
+            ]
+          },
+          "easier": {
+            "en": "Draw with the child; the child traces the words.",
+            "th": "วาดภาพพร้อมกับเด็ก แล้วให้เด็กลากเส้นตามคำ"
+          },
+          "harder": {
+            "en": "The child traces the frame again on the second line with the word of the second picture: \"Look, a boat!\"",
+            "th": "เด็กลากเส้นตามกรอบประโยคอีกครั้งบนบรรทัดที่สอง โดยใช้คำของภาพที่สอง: \"Look, a boat!\" (ดูสิ เรือ!)"
+          },
+          "group": {
+            "en": "Alone; at the end, the children make pairs and read their pages to each other.",
+            "th": "ทำคนเดียว ตอนท้ายให้เด็กจับคู่ และอ่านหน้าของตัวเองให้คู่ฟัง"
+          },
+          "materials": [
+            "student book: writing page",
+            "crayons",
+            "board"
+          ],
+          "th": {
+            "teacherActions": [
+              "ส่วนที่ 1 (5 นาที): เขียน \"Look, a ___!\" บนกระดาน ชี้ให้ดูว่าตัวพิมพ์ใหญ่ เครื่องหมายจุลภาค (comma) และเครื่องหมาย \"!\" อยู่ที่ไหน",
+              "เด็ก ๆ ลากเส้นตาม \"Look, a bus!\" ในหนังสือ จากนั้นระบายสีรถบัสที่อยู่เหนือประโยค",
+              "พักยืนขยับตัว (เมื่อครบ 5 นาที): เด็กทุกคนยืนขึ้น",
+              "ครูทำท่ายานพาหนะ 1 อย่างโดยไม่พูด (ขับรถยนต์ ปั่นจักรยาน บินเหมือนเครื่องบิน) ทั้งชั้นชี้และพูดว่า \"Look, a ___!\" พร้อมคำศัพท์ยานพาหนะนั้น ทำ 3 รอบ แล้วนั่งลง",
+              "ส่วนที่ 2 (5 นาที): ในช่องที่สอง เด็ก ๆ วาดรถยนต์ เรือ หรือเครื่องบิน แล้วหาคำใต้ช่องที่ตรงกับภาพ (car, boat, plane) และลากเส้นตามคำนั้น"
+            ],
+            "teacherLanguage": [
+              "\"ตัวอักษร L ตัวพิมพ์ใหญ่ที่ต้นประโยค ใส่เครื่องหมายจุลภาคหลังคำว่า Look และใส่เครื่องหมาย ! ที่ท้ายประโยค\"",
+              "\"ลากเส้นตามคำ: Look, a bus! (ดูสิ รถบัส!)\"",
+              "\"ระบายสีรถบัส\"",
+              "\"Stand up! (ยืนขึ้น) Look at me! (ดูครู) นี่คืออะไร?\"",
+              "\"ทีนี้วาดรถยนต์ เรือ หรือเครื่องบิน หาคำนั้นแล้วลากเส้นตาม\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ลากเส้นตามกรอบประโยค และระบายสีรถบัส",
+              "เด็ก ๆ ยืน ชี้ และพูดกรอบประโยคในช่วงพัก",
+              "เด็ก ๆ วาดยานพาหนะชิ้นที่สอง แล้วหาคำของสิ่งนั้นและลากเส้นตาม"
+            ],
+            "watchFor": [
+              "เด็กที่ลากเส้นตามคำศัพท์ยานพาหนะผิดคำ: ชี้ที่ภาพแล้วถามว่า: \"What is it?\" (นี่คืออะไร)",
+              "เด็กที่ลืมใส่เครื่องหมายจุลภาคหลังคำว่า \"Look\": ชี้ให้ดูเครื่องหมายจุลภาคบนกระดาน"
+            ]
+          }
+        },
+        {
+          "id": "D5",
+          "title": {
+            "en": "Share",
+            "th": "นำเสนอ"
+          },
+          "minutes": 1,
+          "en": {
+            "teacherActions": [
+              "Ask four children to read their page to the class. The class points and says \"Look!\" after each page."
+            ],
+            "teacherLanguage": [
+              "\"Read your page to us. Hold up your book.\""
+            ],
+            "studentActions": [
+              "Four children read \"Look, a ___!\" from their book, and the class points."
+            ],
+            "watchFor": [
+              "Children who read too quietly: stand next to them and read with them."
+            ]
+          },
+          "easier": {
+            "en": "The child reads with the teacher.",
+            "th": "เด็กอ่านพร้อมครู"
+          },
+          "harder": {
+            "en": "The child reads both lines and points to the pictures.",
+            "th": "เด็กอ่านทั้ง 2 บรรทัด และชี้ที่ภาพ"
+          },
+          "group": {
+            "en": "Whole class; the class says \"Look!\" after each page.",
+            "th": "ทั้งชั้น: ทั้งชั้นพูดว่า \"Look!\" หลังแต่ละหน้า"
+          },
+          "materials": [
+            "student book: writing page"
+          ],
+          "th": {
+            "teacherActions": [
+              "ให้เด็ก 4 คนอ่านหน้าของตัวเองให้ทั้งชั้นฟัง ทั้งชั้นชี้และพูดว่า \"Look!\" หลังแต่ละหน้า"
+            ],
+            "teacherLanguage": [
+              "\"อ่านหน้าของหนูให้เราฟัง ชูหนังสือขึ้น\""
+            ],
+            "studentActions": [
+              "เด็ก 4 คนอ่าน \"Look, a ___!\" จากหนังสือของตัวเอง และทั้งชั้นชี้ตาม"
+            ],
+            "watchFor": [
+              "เด็กที่อ่านเบาเกินไป: ยืนข้างเด็กและอ่านพร้อมเด็ก"
+            ]
+          },
+          "moved": "next-opening"
+        },
+        {
+          "id": "D6",
+          "title": {
+            "en": "Sing it: song show",
+            "th": "ร้องเพลง: การแสดงร้องเพลง"
+          },
+          "minutes": 0,
+          "en": {
+            "teacherActions": [
+              "In the day 5 opening, the song of the week (item 3) is the song show. The class sings with all the gestures; one table leads.",
+              "If the school allows it, film the song on the class tablet."
+            ],
+            "teacherLanguage": [
+              "\"Table 2, you are the leaders today. Show us the gestures!\"",
+              "\"Show time! Sing it with all the gestures!\""
+            ],
+            "studentActions": [
+              "The leaders do the gestures in front; the class sings and copies."
+            ],
+            "watchFor": [
+              "Leaders who forget a gesture: point to the screen.",
+              "Children who are shy on the film: they can stand in the back row."
+            ]
+          },
+          "easier": {
+            "en": "Sing only the chorus with the gestures.",
+            "th": "ร้องเฉพาะท่อนฮุก (chorus) พร้อมท่าประกอบเพลง"
+          },
+          "harder": {
+            "en": "The leaders sing the verse alone.",
+            "th": "ผู้นำร้องท่อนเวิร์ส (verse) เอง"
+          },
+          "group": {
+            "en": "One table leads each week.",
+            "th": "โต๊ะหนึ่งเป็นผู้นำในแต่ละสัปดาห์"
+          },
+          "materials": [
+            "karaoke videos: \"Look, Look, Look!\"",
+            "class tablet"
+          ],
+          "th": {
+            "teacherActions": [
+              "ในช่วงเปิดคาบของวันที่ 5 เพลงประจำสัปดาห์ (ข้อ 3 ของกิจวัตรเปิดคาบ) เป็นการแสดงร้องเพลง ทั้งชั้นร้องพร้อมทำท่าประกอบเพลงทุกท่า โต๊ะหนึ่งเป็นผู้นำ",
+              "ถ้าโรงเรียนอนุญาต ให้ถ่ายวิดีโอการร้องเพลงด้วยแท็บเล็ตของห้อง"
+            ],
+            "teacherLanguage": [
+              "\"โต๊ะ 2 วันนี้เป็นผู้นำ ทำท่าประกอบเพลงให้เพื่อน ๆ ดู!\"",
+              "\"ถึงเวลาแสดงแล้ว! ร้องพร้อมทำท่าประกอบเพลงทุกท่า!\""
+            ],
+            "studentActions": [
+              "ผู้นำทำท่าประกอบเพลงอยู่ด้านหน้า ทั้งชั้นร้องและทำท่าตาม"
+            ],
+            "watchFor": [
+              "ผู้นำที่ลืมท่า: ชี้ที่จอ",
+              "เด็กที่อายกล้อง: ให้ยืนแถวหลังได้"
+            ]
+          },
+          "moved": "next-opening"
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "word",
+            "text": "pot",
+            "week": 13
+          },
+          {
+            "kind": "sound",
+            "text": "e",
+            "week": 11,
+            "audio": "phonemes/daniel/27-e-short.mp3"
+          },
+          {
+            "kind": "tricky",
+            "text": "for",
+            "week": 13
+          },
+          {
+            "kind": "tricky",
+            "text": "me",
+            "week": 11
+          },
+          {
+            "kind": "frame",
+            "text": "It is ___.",
+            "week": 14
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    },
+    {
+      "share": {
+        "shots": [
+          {
+            "step": "D6",
+            "media": "video"
+          }
+        ],
+        "caption": {
+          "en": "The class sings Look, Look, Look! at the song show, and your child does the actions.",
+          "th": "ชั้นเรียนร้องเพลง Look, Look, Look! ในโชว์เพลง และลูกทำท่าประกอบค่ะ"
+        }
+      },
+      "id": "E",
+      "day": 5,
+      "title": {
+        "en": "Play and Check",
+        "th": "เล่นและตรวจสอบ"
+      },
+      "prep": [
+        {
+          "en": "Put the new cards and books of week 15 in the four centers. Make the word cards dog, fog, got, tag, gap, peg and the tricky word cards his, no, my for the game.",
+          "th": "นำบัตรและหนังสือชุดใหม่ของสัปดาห์ที่ 15 ไปวางที่มุมกิจกรรมทั้ง 4 มุม และทำบัตรคำ dog, fog, got, tag, gap, peg และบัตรคำที่ต้องจำ his, no, my สำหรับเกม"
+        }
+      ],
+      "steps": [
+        {
+          "id": "E1",
+          "title": {
+            "en": "Centers set-up",
+            "th": "จัดมุมกิจกรรม"
+          },
+          "minutes": 2,
+          "en": {
+            "teacherActions": [
+              "Show the four centers and the group signs. Send each group to its first center.",
+              "Groups 1 and 2 start at the picture sort and the book corner; groups 3 and 4 at the karaoke corner and the letter cards.",
+              "Hold up each sound picture card and say the word with the class: goat, girl, garden, guitar. Then hold up dog, bag, and leg: /g/ is at the end."
+            ],
+            "teacherLanguage": [
+              "\"Group 1, go to the picture sort. Group 2, the book corner.\"",
+              "\"Group 3, the karaoke corner. Group 4, the letter cards.\""
+            ],
+            "studentActions": [
+              "Children go to their center and sit down."
+            ],
+            "watchFor": [
+              "Groups that do not know where to go: point to the group sign at each center."
+            ]
+          },
+          "easier": {
+            "en": "Put a picture of each group on its center.",
+            "th": "ติดภาพของแต่ละกลุ่มไว้ที่มุมกิจกรรมของกลุ่มนั้น"
+          },
+          "harder": {
+            "en": "A group leader shows the center card to the group and does the first turn.",
+            "th": "หัวหน้ากลุ่มให้กลุ่มดูบัตรมุมกิจกรรม และเล่นเป็นคนแรก"
+          },
+          "group": {
+            "en": "Four groups.",
+            "th": "4 กลุ่ม"
+          },
+          "materials": [
+            "center cards",
+            "group signs",
+            "sound picture cards: goat, girl, garden, guitar",
+            "picture cards: dog, bag, leg"
+          ],
+          "th": {
+            "teacherActions": [
+              "แนะนำมุมกิจกรรม 4 มุมและป้ายกลุ่ม ส่งแต่ละกลุ่มไปที่มุมกิจกรรมแรกของกลุ่ม",
+              "กลุ่ม 1 และ 2 เริ่มที่มุมแยกภาพและมุมหนังสือ กลุ่ม 3 และ 4 เริ่มที่มุมคาราโอเกะและมุมบัตรตัวอักษร",
+              "ชูบัตรภาพประจำเสียงแต่ละใบ และพูดคำพร้อมทั้งชั้น: goat, girl, garden, guitar จากนั้นชูบัตรภาพ dog, bag และ leg: เสียง /g/ อยู่ท้ายคำ"
+            ],
+            "teacherLanguage": [
+              "\"กลุ่ม 1 ไปมุมแยกภาพ กลุ่ม 2 ไปที่มุมหนังสือ\"",
+              "\"กลุ่ม 3 ไปที่มุมคาราโอเกะ กลุ่ม 4 ไปมุมบัตรตัวอักษร\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ไปที่มุมกิจกรรมของตัวเองและนั่งลง"
+            ],
+            "watchFor": [
+              "กลุ่มที่ไม่รู้ว่าต้องไปที่ไหน: ชี้ที่ป้ายกลุ่มของแต่ละมุมกิจกรรม"
+            ]
+          }
+        },
+        {
+          "id": "E2",
+          "title": {
+            "en": "Centers, rotation 1",
+            "th": "มุมกิจกรรม รอบที่ 1"
+          },
+          "minutes": 7,
+          "en": {
+            "teacherActions": [
+              "Groups work at their center. Picture sort: sort the picture cards into \"/g/ at the start or at the end\" and \"no /g/\". Letter cards: build the words \"dog\" and \"got\", and read them. Book corner: read the fourteen books of weeks 9 to 15 and the books of unit 1. Karaoke corner: sing with the karaoke videos on the tablet, with the sound low.",
+              "Sit at the reading-record table with the first two children on the record sheet list. Each child reads \"The Tag\"; mark the record sheet."
+            ],
+            "teacherLanguage": [
+              "\"Read the book to me. Finger under the words.\"",
+              "\"Good! Sound it out: /t/ - /a/ - /g/. Tag!\""
+            ],
+            "studentActions": [
+              "Children work at the center.",
+              "Two children read to the teacher."
+            ],
+            "watchFor": [
+              "Note the children who guess the words from the picture and do not look at the letters."
+            ]
+          },
+          "easier": {
+            "en": "At the reading-record table, the child reads with the teacher.",
+            "th": "ที่โต๊ะบันทึกการอ่าน เด็กอ่านพร้อมครู"
+          },
+          "harder": {
+            "en": "At the reading-record table, the child reads the whole book alone.",
+            "th": "ที่โต๊ะบันทึกการอ่าน เด็กอ่านทั้งเล่มด้วยตัวเอง"
+          },
+          "group": {
+            "en": "Four groups; the teacher with two children.",
+            "th": "4 กลุ่ม ครูอยู่กับเด็ก 2 คน"
+          },
+          "materials": [
+            "sorting mat: /g/ / no /g/",
+            "sound picture cards: goat, girl, garden, guitar",
+            "picture cards: dog, bag, leg",
+            "picture cards: sun, pen, cup",
+            "workmats (class set)",
+            "letter cards (class set): g, f, h, e, d, o, t, s, m, p, a, n",
+            "small books (each child's own): \"Yum!\", \"Dad and the Mop\", \"Dress Up!\", \"The Tan Man\", \"Where Is Pip?\", \"The Den\", \"Open Your Book!\", \"The Hen and the Hat\", \"Look at Me!\", \"Hop on Top!\", \"Hot and Cold\", \"On Goes the Fan!\", \"Look, a Bus!\", \"The Tag\"",
+            "small books of unit 1 (book corner)",
+            "class tablet",
+            "karaoke videos: \"Yum, Yum, Yum!\", \"Put On Your Hat!\", \"Where Is the Ball?\", \"Open Your Book and Read!\", \"I Can Run and Jump!\", \"It Is Sunny!\", \"Look, Look, Look!\", and the seven songs of unit 1",
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "แต่ละกลุ่มทำกิจกรรมที่มุมของตัวเอง มุมแยกภาพ: แยกบัตรภาพเป็นกองที่มีเสียง /g/ ที่ต้นคำหรือท้ายคำ และกองที่ไม่มีเสียง /g/ มุมบัตรตัวอักษร: ต่อคำ \"dog\" และ \"got\" แล้วอ่าน มุมหนังสือ: อ่านหนังสือ 14 เล่มของสัปดาห์ที่ 9 ถึง 15 และหนังสือของหน่วยที่ 1 มุมคาราโอเกะ: ร้องเพลงตามวิดีโอคาราโอเกะบนแท็บเล็ต โดยเปิดเสียงเบา",
+              "นั่งที่โต๊ะบันทึกการอ่านกับเด็ก 2 คนแรกในรายชื่อของแบบบันทึกผล เด็กแต่ละคนอ่าน \"The Tag\" แล้วบันทึกในแบบบันทึกผล"
+            ],
+            "teacherLanguage": [
+              "\"อ่านหนังสือให้ครูฟัง วางนิ้วใต้คำ\"",
+              "\"เก่งมาก! สะกดออกเสียง: /t/ - /a/ - /g/ Tag!\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ ทำกิจกรรมที่มุมกิจกรรม",
+              "เด็ก 2 คนอ่านให้ครูฟัง"
+            ],
+            "watchFor": [
+              "จดชื่อเด็กที่เดาคำจากภาพ โดยไม่ดูตัวอักษร"
+            ]
+          }
+        },
+        {
+          "id": "E3",
+          "title": {
+            "en": "Centers, rotation 2",
+            "th": "มุมกิจกรรม รอบที่ 2"
+          },
+          "minutes": 7,
+          "en": {
+            "teacherActions": [
+              "Groups change: 1 and 2 go to the letter cards and the karaoke corner; 3 and 4 go to the book corner and the picture sort.",
+              "Listen to two more children at the reading-record table."
+            ],
+            "teacherLanguage": [
+              "\"Change! Group 1, the letter cards. Group 2, the karaoke corner. Group 3, the book corner. Group 4, the picture sort.\"",
+              "\"Read the book to me. Finger under the words.\""
+            ],
+            "studentActions": [
+              "Children change centers and work.",
+              "Two children read to the teacher."
+            ],
+            "watchFor": [
+              "Groups that change slowly: count down from five."
+            ]
+          },
+          "easier": {
+            "en": "Keep the same center for a group that needs more time.",
+            "th": "ให้กลุ่มที่ต้องการเวลามากขึ้นอยู่ที่มุมเดิม"
+          },
+          "harder": {
+            "en": "Groups that finish early read the word wall words to each other.",
+            "th": "กลุ่มที่ทำเสร็จเร็วอ่านคำบนผนังคำศัพท์ให้กันและกันฟัง"
+          },
+          "group": {
+            "en": "Four groups; the teacher with two children.",
+            "th": "4 กลุ่ม ครูอยู่กับเด็ก 2 คน"
+          },
+          "materials": [
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "กลุ่มสลับมุม: กลุ่ม 1 และ 2 ไปที่มุมบัตรตัวอักษรและมุมคาราโอเกะ กลุ่ม 3 และ 4 ไปที่มุมหนังสือและมุมแยกภาพ",
+              "ฟังเด็กอีก 2 คนอ่านที่โต๊ะบันทึกการอ่าน"
+            ],
+            "teacherLanguage": [
+              "\"เปลี่ยนมุม! กลุ่ม 1 ไปมุมบัตรตัวอักษร กลุ่ม 2 ไปที่มุมคาราโอเกะ กลุ่ม 3 ไปที่มุมหนังสือ กลุ่ม 4 ไปมุมแยกภาพ\"",
+              "\"อ่านหนังสือให้ครูฟัง วางนิ้วใต้คำ\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ เปลี่ยนมุมกิจกรรมและทำกิจกรรม",
+              "เด็ก 2 คนอ่านให้ครูฟัง"
+            ],
+            "watchFor": [
+              "กลุ่มที่เปลี่ยนมุมช้า: นับถอยหลังจาก 5"
+            ]
+          }
+        },
+        {
+          "id": "E4",
+          "title": {
+            "en": "Game",
+            "th": "เกม"
+          },
+          "minutes": 5,
+          "en": {
+            "teacherActions": [
+              "Play \"Swat the word\": put the word cards dog, fog, got, tag, gap, peg and the tricky word cards his, no, my on the board.",
+              "Say a word. Two children run to the board. The first child to touch the card reads it."
+            ],
+            "teacherLanguage": [
+              "\"Ready? Run!\"",
+              "\"Touch the word. Read it: my!\"",
+              "\"Next two. Ready?\""
+            ],
+            "studentActions": [
+              "Two children at a time touch the card and read the word.",
+              "The class reads the word with them."
+            ],
+            "watchFor": [
+              "Fast children who always win: ask them to touch with the left hand, or hop to the board.",
+              "Children who touch \"got\" for \"dog\": read both words slowly, sound by sound."
+            ]
+          },
+          "easier": {
+            "en": "Put only four cards on the board: dog, got, no, my.",
+            "th": "ติดบัตรเพียง 4 ใบบนกระดาน: dog, got, no, my"
+          },
+          "harder": {
+            "en": "Say only the first sound, /g/; the child finds a word that starts with /g/.",
+            "th": "พูดเฉพาะเสียงแรก คือ /g/ เด็กหาคำที่ขึ้นต้นด้วย /g/"
+          },
+          "group": {
+            "en": "Two teams; one child from each team at a time.",
+            "th": "2 ทีม ทีมละ 1 คนในแต่ละครั้ง"
+          },
+          "materials": [
+            "word cards: dog, fog, got, tag, gap, peg",
+            "tricky word cards: his, no, my"
+          ],
+          "th": {
+            "teacherActions": [
+              "เล่นเกม \"Swat the word\": ติดบัตรคำ dog, fog, got, tag, gap, peg และบัตรคำที่ต้องจำ his, no, my บนกระดาน",
+              "พูดคำ 1 คำ เด็ก 2 คนวิ่งไปที่กระดาน เด็กคนแรกที่แตะบัตรนั้นอ่านคำ"
+            ],
+            "teacherLanguage": [
+              "\"พร้อมไหม? run!\"",
+              "\"แตะคำนั้น อ่าน: my!\"",
+              "\"2 คนต่อไป พร้อมไหม?\""
+            ],
+            "studentActions": [
+              "เด็กครั้งละ 2 คนแตะบัตรและอ่านคำ",
+              "ทั้งชั้นอ่านคำนั้นพร้อมกับเด็ก 2 คนนั้น"
+            ],
+            "watchFor": [
+              "เด็กที่เร็วและชนะทุกครั้ง: ให้แตะด้วยมือซ้าย หรือกระโดดขาเดียวไปที่กระดาน",
+              "เด็กที่แตะ \"got\" แทน \"dog\": อ่านทั้ง 2 คำช้า ๆ ทีละเสียง"
+            ]
+          }
+        },
+        {
+          "id": "E5",
+          "title": {
+            "en": "Check",
+            "th": "ตรวจสอบ"
+          },
+          "minutes": 3,
+          "en": {
+            "teacherActions": [
+              "Children do the check page: in rows 1 and 2, circle the picture that starts with /g/; in row 3, circle the picture that starts with /d/; in rows 4 and 5, circle the word that you say. Then they write the letter g and the word \"peg\".",
+              "Collect the books and mark the check.",
+              "While the class does the written rows, the teacher calls one child at a time for row 8 and row 9 and ticks the box when the child is right."
+            ],
+            "teacherLanguage": [
+              "\"Row 1: goat, sun, cat. Which one starts with /g/? Circle it.\"",
+              "\"Row 2: bed, girl, fish. Which one starts with /g/? Circle it.\"",
+              "\"Row 3: sun, pen, dog. Which one starts with /d/? Circle it.\"",
+              "\"Row 4: dog, fog, got. Find the word fog. Circle it.\"",
+              "\"Row 5: his, no, my. Find the word my. Circle it.\"",
+              "\"Now write the letter g. Then write the word peg.\"",
+              "\"Row 8: Read this word: his.\"",
+              "\"Row 9: /t/ /a/ /g/. What is the word?\""
+            ],
+            "studentActions": [
+              "Children circle one picture in each of rows 1 to 3 and one word in each of rows 4 and 5, write the letter g, and write \"peg\"."
+            ],
+            "watchFor": [
+              "Children who circle every picture, or a wrong picture in two rows: mark /g/ as weak on the record sheet; it goes back on the review strip.",
+              "Children who circle a wrong word in row 4 or row 5: mark that word as weak; it goes back on the review strip."
+            ]
+          },
+          "easier": {
+            "en": "Sit next to the child and point to each picture while you say it.",
+            "th": "นั่งข้างเด็ก และชี้แต่ละภาพขณะพูดคำ"
+          },
+          "harder": {
+            "en": "The child writes \"tag\" too.",
+            "th": "เด็กเขียน \"tag\" ด้วย"
+          },
+          "group": {
+            "en": "Alone.",
+            "th": "ทำคนเดียว"
+          },
+          "materials": [
+            "student book: check page",
+            "record sheet"
+          ],
+          "th": {
+            "teacherActions": [
+              "เด็ก ๆ ทำหน้าตรวจสอบ: แถว 1 และ 2 วงกลมภาพที่ขึ้นต้นด้วย /g/ แถว 3 วงกลมภาพที่ขึ้นต้นด้วย /d/ แถว 4 และ 5 วงกลมคำที่ครูพูด จากนั้นเขียนตัวอักษร g และคำ \"peg\"",
+              "เก็บหนังสือ แล้วตรวจหน้าตรวจสอบ",
+              "ขณะที่ชั้นเรียนทำแถวที่ต้องเขียน ครูเรียกเด็กมาทีละคนเพื่อทำแถว 8 และแถว 9 แล้วขีดถูกเมื่อเด็กทำถูก"
+            ],
+            "teacherLanguage": [
+              "\"แถว 1: goat, sun, cat คำไหนขึ้นต้นด้วย /g/? วงกลมไว้\"",
+              "\"แถว 2: bed, girl, fish คำไหนขึ้นต้นด้วย /g/? วงกลมไว้\"",
+              "\"แถว 3: sun, pen, dog คำไหนขึ้นต้นด้วย /d/? วงกลมไว้\"",
+              "\"แถว 4: dog, fog, got หาคำว่า fog วงกลมไว้\"",
+              "\"แถว 5: his, no, my หาคำว่า my วงกลมไว้\"",
+              "\"ทีนี้เขียนตัวอักษร g แล้วเขียนคำ peg\"",
+              "\"แถว 8: อ่านคำนี้: his\"",
+              "\"แถว 9: /t/ /a/ /g/. คำนี้คือคำอะไร?\""
+            ],
+            "studentActions": [
+              "เด็ก ๆ วงกลมภาพแถวละ 1 ภาพในแถว 1 ถึง 3 และวงกลมคำแถวละ 1 คำในแถว 4 และ 5 แล้วเขียนตัวอักษร g และเขียน \"peg\""
+            ],
+            "watchFor": [
+              "เด็กที่วงกลมทุกภาพ หรือวงกลมภาพผิดใน 2 แถว: บันทึกในแบบบันทึกผลว่าเสียง /g/ ยังไม่แม่น แล้วเสียงนี้จะกลับไปอยู่บนแถบทบทวน",
+              "เด็กที่วงกลมคำผิดในแถว 4 หรือแถว 5: บันทึกว่าคำนั้นยังไม่แม่น แล้วคำนั้นจะกลับไปอยู่บนแถบทบทวน"
+            ]
+          }
+        }
+      ],
+      "recall": {
+        "items": [
+          {
+            "kind": "sound",
+            "text": "f",
+            "week": 14,
+            "audio": "phonemes/daniel/12-f.mp3"
+          },
+          {
+            "kind": "sound",
+            "text": "e",
+            "week": 11,
+            "audio": "phonemes/daniel/27-e-short.mp3"
+          },
+          {
+            "kind": "tricky",
+            "text": "like",
+            "week": 13
+          },
+          {
+            "kind": "tricky",
+            "text": "of",
+            "week": 11
+          },
+          {
+            "kind": "frame",
+            "text": "It is ___.",
+            "week": 14
+          }
+        ],
+        "ask": {
+          "en": "Show the five cards. The class says each sound or word.",
+          "th": "ชูบัตร 5 ใบ ให้ทั้งชั้นพูดเสียงหรืออ่านคำทีละใบ"
+        }
+      }
+    }
+  ],
+  "review": [
+    {
+      "day": 1,
+      "cards": [
+        {
+          "kind": "sound",
+          "text": "f",
+          "week": 14,
+          "audio": "phonemes/daniel/12-f.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "you",
+          "week": 14
+        },
+        {
+          "kind": "tricky",
+          "text": "goes",
+          "week": 14
+        },
+        {
+          "kind": "word",
+          "text": "pot",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "do",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "for",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "like",
+          "week": 13
+        },
+        {
+          "kind": "sound",
+          "text": "e",
+          "week": 11,
+          "audio": "phonemes/daniel/27-e-short.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "me",
+          "week": 11
+        },
+        {
+          "kind": "tricky",
+          "text": "of",
+          "week": 11
+        },
+        {
+          "kind": "frame",
+          "text": "It is ___.",
+          "week": 14
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "cards": [
+        {
+          "kind": "sound",
+          "text": "g",
+          "week": 15,
+          "audio": "phonemes/daniel/07-g.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "his",
+          "week": 15
+        },
+        {
+          "kind": "tricky",
+          "text": "no",
+          "week": 15
+        },
+        {
+          "kind": "tricky",
+          "text": "my",
+          "week": 15
+        },
+        {
+          "kind": "sound",
+          "text": "f",
+          "week": 14,
+          "audio": "phonemes/daniel/12-f.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "you",
+          "week": 14
+        },
+        {
+          "kind": "tricky",
+          "text": "goes",
+          "week": 14
+        },
+        {
+          "kind": "word",
+          "text": "pot",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "do",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "for",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "like",
+          "week": 13
+        },
+        {
+          "kind": "sound",
+          "text": "e",
+          "week": 11,
+          "audio": "phonemes/daniel/27-e-short.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "me",
+          "week": 11
+        },
+        {
+          "kind": "tricky",
+          "text": "of",
+          "week": 11
+        },
+        {
+          "kind": "frame",
+          "text": "It is ___.",
+          "week": 14
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "cards": [
+        {
+          "kind": "sound",
+          "text": "g",
+          "week": 15,
+          "audio": "phonemes/daniel/07-g.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "his",
+          "week": 15
+        },
+        {
+          "kind": "tricky",
+          "text": "no",
+          "week": 15
+        },
+        {
+          "kind": "tricky",
+          "text": "my",
+          "week": 15
+        },
+        {
+          "kind": "frame",
+          "text": "Look, a ___!",
+          "week": 15
+        },
+        {
+          "kind": "sound",
+          "text": "f",
+          "week": 14,
+          "audio": "phonemes/daniel/12-f.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "you",
+          "week": 14
+        },
+        {
+          "kind": "tricky",
+          "text": "goes",
+          "week": 14
+        },
+        {
+          "kind": "word",
+          "text": "pot",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "do",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "for",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "like",
+          "week": 13
+        },
+        {
+          "kind": "sound",
+          "text": "e",
+          "week": 11,
+          "audio": "phonemes/daniel/27-e-short.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "me",
+          "week": 11
+        },
+        {
+          "kind": "tricky",
+          "text": "of",
+          "week": 11
+        },
+        {
+          "kind": "frame",
+          "text": "It is ___.",
+          "week": 14
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "cards": [
+        {
+          "kind": "sound",
+          "text": "f",
+          "week": 14,
+          "audio": "phonemes/daniel/12-f.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "you",
+          "week": 14
+        },
+        {
+          "kind": "tricky",
+          "text": "goes",
+          "week": 14
+        },
+        {
+          "kind": "word",
+          "text": "pot",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "do",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "for",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "like",
+          "week": 13
+        },
+        {
+          "kind": "sound",
+          "text": "e",
+          "week": 11,
+          "audio": "phonemes/daniel/27-e-short.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "me",
+          "week": 11
+        },
+        {
+          "kind": "tricky",
+          "text": "of",
+          "week": 11
+        },
+        {
+          "kind": "frame",
+          "text": "It is ___.",
+          "week": 14
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "cards": [
+        {
+          "kind": "sound",
+          "text": "f",
+          "week": 14,
+          "audio": "phonemes/daniel/12-f.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "you",
+          "week": 14
+        },
+        {
+          "kind": "tricky",
+          "text": "goes",
+          "week": 14
+        },
+        {
+          "kind": "word",
+          "text": "pot",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "do",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "for",
+          "week": 13
+        },
+        {
+          "kind": "tricky",
+          "text": "like",
+          "week": 13
+        },
+        {
+          "kind": "sound",
+          "text": "e",
+          "week": 11,
+          "audio": "phonemes/daniel/27-e-short.mp3"
+        },
+        {
+          "kind": "tricky",
+          "text": "me",
+          "week": 11
+        },
+        {
+          "kind": "tricky",
+          "text": "of",
+          "week": 11
+        },
+        {
+          "kind": "frame",
+          "text": "It is ___.",
+          "week": 14
+        }
+      ]
+    }
+  ],
+  "check": {
+    "items": [
+      {
+        "kind": "circle-picture",
+        "sound": "/g/",
+        "pictures": [
+          "goat",
+          "sun",
+          "cat"
+        ],
+        "answer": "goat"
+      },
+      {
+        "kind": "circle-picture",
+        "sound": "/g/",
+        "pictures": [
+          "bed",
+          "girl",
+          "fish"
+        ],
+        "answer": "girl"
+      },
+      {
+        "kind": "circle-picture",
+        "sound": "/d/",
+        "position": "first",
+        "pictures": [
+          "sun",
+          "pen",
+          "dog"
+        ],
+        "answer": "dog"
+      },
+      {
+        "kind": "circle-word",
+        "words": [
+          "dog",
+          "fog",
+          "got"
+        ],
+        "answer": "fog"
+      },
+      {
+        "kind": "circle-word",
+        "words": [
+          "his",
+          "no",
+          "my"
+        ],
+        "answer": "my"
+      },
+      {
+        "kind": "write-letter",
+        "letter": "g"
+      },
+      {
+        "kind": "write-word",
+        "word": "peg"
+      }
+    ]
+  },
+  "home": {
+    "words": [
+      "goat",
+      "girl",
+      "garden"
+    ],
+    "line": {
+      "en": "This week, your child learns the sound /g/, as in \"goat\". It is short, with the voice on, and it is not the letter name \"gee\". Your child also learns to say \"Look, a ___!\" in English, for example \"Look, a bus!\"",
+      "th": "สัปดาห์นี้ บุตรหลานเรียนเสียง /g/ เหมือนในคำว่า \"goat\" เป็นเสียงสั้นที่เปล่งเสียงออกมา และไม่ใช่ชื่อตัวอักษร \"gee\" (จี) และบุตรหลานยังได้ฝึกพูดเป็นภาษาอังกฤษว่า \"Look, a ___!\" (ดูสิ ___!) เช่น \"Look, a bus!\" (ดูสิ รถบัส!)"
+    },
+    "activity": {
+      "en": "On the way to school or in the car, play a game: say in English \"Look, a bus!\" or \"Look, a car!\" when you see one. Your child says the next one. Then gulp from a pretend glass with your child and say \"/g/, /g/, goat\".",
+      "th": "ระหว่างทางไปโรงเรียนหรือขณะนั่งรถ ให้เล่นเกม: เมื่อเห็นรถ ผู้ปกครองพูดเป็นภาษาอังกฤษว่า \"Look, a bus!\" (ดูสิ รถบัส!) หรือ \"Look, a car!\" (ดูสิ รถยนต์!) แล้วให้บุตรหลานพูดคันต่อไป จากนั้นทำท่าดื่มน้ำอึก ๆ จากแก้วสมมุติพร้อมบุตรหลาน และพูดว่า \"/g/, /g/, goat\""
+    },
+    "songUrl": "/th/st/2/15?part=song",
+    "readAlongUrl": "/th/st/2/15?part=book"
+  },
+  "tags": {
+    "graphVersion": "phonics-v1",
+    "taught": [
+      "english.phonics.gpc.g.g",
+      "english.phonics.phoneme.g",
+      "english.phonics.letter.g.sound",
+      "english.phonics.letter.g.name",
+      "english.phonics.letter.g.form-lower",
+      "english.phonics.tricky.his",
+      "english.phonics.tricky.no",
+      "english.phonics.tricky.my"
+    ],
+    "reviewed": [
+      "english.phonics.gpc.f.f",
+      "english.phonics.gpc.h.h",
+      "english.phonics.gpc.e.short-e",
+      "english.phonics.gpc.d.d",
+      "english.phonics.gpc.o.short-o",
+      "english.phonics.gpc.t.t",
+      "english.phonics.gpc.s.s",
+      "english.phonics.gpc.m.m",
+      "english.phonics.gpc.p.p",
+      "english.phonics.gpc.a.short-a",
+      "english.phonics.gpc.n.n",
+      "english.phonics.pattern.rime-ot",
+      "english.phonics.pattern.rime-op",
+      "english.phonics.pattern.rime-an",
+      "english.phonics.tricky.you",
+      "english.phonics.tricky.goes",
+      "english.phonics.tricky.do",
+      "english.phonics.tricky.for",
+      "english.phonics.tricky.like",
+      "english.phonics.tricky.me",
+      "english.phonics.tricky.of",
+      "english.phonics.tricky.has",
+      "english.phonics.tricky.it",
+      "english.phonics.tricky.is",
+      "english.phonics.tricky.the",
+      "english.phonics.tricky.a",
+      "english.phonics.tricky.in",
+      "english.phonics.pattern.cvc-short-a",
+      "english.phonics.pattern.cvc-short-o",
+      "english.phonics.pattern.cvc-short-e",
+      "english.phonics.pa.initial-sound.identify",
+      "english.phonics.pa.final-sound.identify",
+      "english.phonics.pa.phoneme.blend-2-3"
+    ]
+  },
+  "print": {
+    "checkRows": {
+      "trickyWord": "his",
+      "blendWord": "tag"
+    },
+    "letterBox": {
+      "letter": "g",
+      "formationWords": "Start at the dot. Round to the left. Up to the top. Down, down below the line, and curl to the left.",
+      "startPoint": "dot"
+    },
+    "practice": [
+      {
+        "text": "g g g",
+        "pictureWord": "goat"
+      },
+      {
+        "text": "Dog. Fog. Got. Tag. Gap. Peg. Pip has a tag. It is on a peg!",
+        "pictureWord": "tag"
+      }
+    ],
+    "dictation": {
+      "letters": [
+        "g",
+        "g"
+      ],
+      "words": [
+        "dog"
+      ],
+      "traceSentence": "Pip has a tag."
+    },
+    "writing": {
+      "traceText": "Look, a bus!",
+      "line": "word",
+      "pictureBox": true,
+      "promptPicture": "bus",
+      "promptAction": "color",
+      "choiceWords": [
+        "car",
+        "boat",
+        "plane"
+      ]
+    }
+  }
+}

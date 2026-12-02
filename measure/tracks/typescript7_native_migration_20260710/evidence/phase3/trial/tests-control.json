@@ -1,0 +1,850 @@
+{
+  "schema_version": "phase3-tests-control.v1",
+  "compiler": "5.9.3",
+  "control_compiler": "5.9.3",
+  "notes": [
+    "Q3: one 5.9.3 control per workspace that fails under 7.0.2 in tests-ts7.json.",
+    "Each control ran back to back with its 7.0.2 rerun under heavy-run.sh at p2."
+  ],
+  "rows": [
+    {
+      "workspace": "apps/accounting",
+      "package_name": "accounting",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter accounting exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 1,
+      "files_total": 57,
+      "files_failed": 1,
+      "tests_total": 574,
+      "tests_passed": 573,
+      "tests_failed": 1,
+      "tests_skipped": 0,
+      "failures": [
+        [
+          "app/_components/intake-documents-list.test.tsx",
+          "the year-file duplicate display in the intake list > renders a year-file duplicate row with the duplicate label, no submission link, and no approve or reject action"
+        ]
+      ],
+      "shards": [],
+      "peak_rss_kib": 777300,
+      "elapsed_ms": 33570,
+      "load1_start": 5.19,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-accounting-apps-accounting.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-accounting-apps-accounting.time"
+    },
+    {
+      "workspace": "apps/accounts",
+      "package_name": "accounts",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter accounts exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 0,
+      "files_total": 26,
+      "files_failed": 0,
+      "tests_total": 162,
+      "tests_passed": 161,
+      "tests_failed": 0,
+      "tests_skipped": 1,
+      "failures": [],
+      "shards": [],
+      "peak_rss_kib": 422656,
+      "elapsed_ms": 24480,
+      "load1_start": 5.94,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-accounts-apps-accounts.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-accounts-apps-accounts.time"
+    },
+    {
+      "workspace": "apps/codecamp-advantage",
+      "package_name": "codecamp-advantage",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter codecamp-advantage exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 1,
+      "files_total": 70,
+      "files_failed": 1,
+      "tests_total": 1317,
+      "tests_passed": 1115,
+      "tests_failed": 2,
+      "tests_skipped": 200,
+      "failures": [
+        [
+          "lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts",
+          "Phase 10 — Long-running sessions (production) > Session-cookie attributes & expiry source contract > auth session schema pins the DB session lifetime to 7 days — source-contract detector for server-side expiry parity"
+        ],
+        [
+          "lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts",
+          "Phase 10 — P2 launch gate (single hard assertion) > all Phase 10 P2 acceptance criteria are met (launch gate)"
+        ]
+      ],
+      "shards": [],
+      "peak_rss_kib": 413308,
+      "elapsed_ms": 56300,
+      "load1_start": 5.68,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-codecamp-advantage-apps-codecamp-advantage.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-codecamp-advantage-apps-codecamp-advantage.time"
+    },
+    {
+      "workspace": "apps/marketing",
+      "package_name": "marketing",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter marketing exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 0,
+      "files_total": 65,
+      "files_failed": 0,
+      "tests_total": 573,
+      "tests_passed": 573,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "failures": [],
+      "shards": [],
+      "peak_rss_kib": 1289380,
+      "elapsed_ms": 70540,
+      "load1_start": 5.83,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-marketing-apps-marketing.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-marketing-apps-marketing.time"
+    },
+    {
+      "workspace": "apps/primary-advantage",
+      "package_name": "primary-advantage",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter primary-advantage exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 1,
+      "files_total": 401,
+      "files_failed": 6,
+      "tests_total": 2862,
+      "tests_passed": 2858,
+      "tests_failed": 4,
+      "tests_skipped": 0,
+      "failures": [
+        [
+          "components/__tests__/component-deduplication-behavior.test.tsx",
+          "suite failed to run"
+        ],
+        [
+          "components/__tests__/loading-state-flow.behavior.test.tsx",
+          "suite failed to run"
+        ],
+        [
+          "lib/__tests__/api-no-direct-db.test.ts",
+          "AC-1: no direct @reading-advantage/db imports in app/api routes > fails a NEW direct @reading-advantage/db import in a route.ts"
+        ],
+        [
+          "lib/__tests__/preview-guard-coverage.test.ts",
+          "preview guard coverage > guards every non-GET handler under the student API folders"
+        ],
+        [
+          "components/nav/__tests__/app-nav.test.tsx",
+          "nav item lists per role > keeps the current admin and SYSTEM menu items"
+        ],
+        [
+          "app/[locale]/(student)/student/read/stories/[storyId]/[chapterNumber]/__tests__/chapter-page.test.tsx",
+          "chapter page > shows the chapter number, the title, the passage, and the player"
+        ]
+      ],
+      "shards": [],
+      "peak_rss_kib": 1418088,
+      "elapsed_ms": 480180,
+      "load1_start": 5.87,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-primary-advantage-apps-primary-advantage.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-primary-advantage-apps-primary-advantage.time"
+    },
+    {
+      "workspace": "apps/sales-advantage",
+      "package_name": "sales-advantage",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter sales-advantage exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 1,
+      "files_total": 58,
+      "files_failed": 3,
+      "tests_total": 578,
+      "tests_passed": 546,
+      "tests_failed": 3,
+      "tests_skipped": 9,
+      "failures": [
+        [
+          "scripts/production-readiness.test.ts",
+          "Sales production readiness > seeds only deterministic approved curriculum and gates exact completeness"
+        ],
+        [
+          "scripts/sales-curriculum-production.test.ts",
+          "Sales production curriculum contract > has exact stable cardinalities and unique deterministic IDs"
+        ],
+        [
+          "scripts/sales-curriculum-reconciliation.test.ts",
+          "Sales curriculum predecessor reconciliation > pins and independently verifies the exact approved post-write graph"
+        ]
+      ],
+      "shards": [],
+      "peak_rss_kib": 476208,
+      "elapsed_ms": 55040,
+      "load1_start": 5.05,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-sales-advantage-apps-sales-advantage.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-sales-advantage-apps-sales-advantage.time"
+    },
+    {
+      "workspace": "apps/science-advantage",
+      "package_name": "science-advantage",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter science-advantage exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 1,
+      "files_total": 146,
+      "files_failed": 3,
+      "tests_total": 1589,
+      "tests_passed": 1581,
+      "tests_failed": 7,
+      "tests_skipped": 1,
+      "failures": [
+        [
+          "lib/__tests__/audit-phase0-setup.test.ts",
+          "AGENTS.md Compliance Audit — science-advantage (Phase 0: Setup) > Protocol §14.1 — graph.db is populated > build-graph stats reports Total files > 0"
+        ],
+        [
+          "lib/__tests__/audit-phase1-discovery.test.ts",
+          "AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph coverage of apps/science-advantage/ > build-graph indexes at least one science-advantage file"
+        ],
+        [
+          "lib/__tests__/audit-phase1-discovery.test.ts",
+          "AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph coverage of apps/science-advantage/ > build-graph route count for science-advantage matches find (RED: known coverage gap, 0 of 27 routes indexed)"
+        ],
+        [
+          "lib/__tests__/audit-phase1-discovery.test.ts",
+          "AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph file coverage (extended) > build-graph indexes every app/**/route.ts file for science-advantage (GREEN today, pins contract)"
+        ],
+        [
+          "lib/__tests__/audit-phase1-discovery.test.ts",
+          "AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph file coverage (extended) > build-graph indexes current auth, AI, and instrumentation files"
+        ],
+        [
+          "lib/__tests__/audit-phase2-static-analysis.test.ts",
+          "AGENTS.md Compliance Audit — science-advantage (Phase 2: Static Analysis) > Section 4: Auth (cross-validated with build-graph) > §4 cross-validation — rg finds bcrypt in apps/science-advantage/; build-graph indexes 2 password.ts functions"
+        ],
+        [
+          "lib/__tests__/audit-phase2-static-analysis.test.ts",
+          "AGENTS.md Compliance Audit — science-advantage (Phase 2: Static Analysis) > Section 11: Documentation > §11.6 — graph.db is non-empty and fresh (PASS per Phase 0 §14.1 + §14.2)"
+        ]
+      ],
+      "shards": [],
+      "peak_rss_kib": 460772,
+      "elapsed_ms": 151420,
+      "load1_start": 3.22,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-science-advantage-apps-science-advantage.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-science-advantage-apps-science-advantage.time"
+    },
+    {
+      "workspace": "apps/storytime",
+      "package_name": "storytime",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter storytime exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 1,
+      "files_total": 171,
+      "files_failed": 2,
+      "tests_total": 2030,
+      "tests_passed": 2016,
+      "tests_failed": 10,
+      "tests_skipped": 0,
+      "failures": [
+        [
+          "__tests__/phase5-adversarial.test.ts",
+          "Phase 5 adversarial preconditions (A4) > names the hand-off package, the week file, and the media list document"
+        ],
+        [
+          "__tests__/phase5-adversarial.test.ts",
+          "Phase 5 adversarial media list and week contract > holds no duplicated file row in the media list"
+        ],
+        [
+          "__tests__/phase5-adversarial.test.ts",
+          "Phase 5 adversarial media list and week contract > kills a media list that duplicates a file row (mutant document)"
+        ],
+        [
+          "__tests__/phase5-media-list.test.ts",
+          "Phase 5 media list of the milestone week (task 5.1) > holds the media list document"
+        ],
+        [
+          "__tests__/phase5-media-list.test.ts",
+          "Phase 5 media list of the milestone week (task 5.1) > counts every media file of the receiver output once"
+        ],
+        [
+          "__tests__/phase5-media-list.test.ts",
+          "Phase 5 media list of the milestone week (task 5.1) > counts the audio, the picture, and the video files of the list"
+        ],
+        [
+          "__tests__/phase5-media-list.test.ts",
+          "Phase 5 media list of the milestone week (task 5.1) > gives every media row its kind, its rule, its size, and its type"
+        ],
+        [
+          "__tests__/phase5-media-list.test.ts",
+          "Phase 5 media list of the milestone week (task 5.1) > names the six label items that hold no file"
+        ],
+        [
+          "__tests__/phase5-media-list.test.ts",
+          "Phase 5 media list of the milestone week (task 5.1) > shows the bitrate deviation of the received phoneme bank"
+        ],
+        [
+          "__tests__/phase5-media-list.test.ts",
+          "Phase 5 media list of the milestone week (task 5.1) > holds every media file that sits under 192 kbps"
+        ]
+      ],
+      "shards": [],
+      "peak_rss_kib": 574420,
+      "elapsed_ms": 172130,
+      "load1_start": 5.78,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-storytime-apps-storytime.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-storytime-apps-storytime.time"
+    },
+    {
+      "workspace": "apps/www-reading-advantage",
+      "package_name": "www-reading-advantage",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter www-reading-advantage exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 1,
+      "files_total": 99,
+      "files_failed": 1,
+      "tests_total": 1515,
+      "tests_passed": 1514,
+      "tests_failed": 1,
+      "tests_skipped": 0,
+      "failures": [
+        [
+          "src/lib/__tests__/primary-page-images.test.ts",
+          "drift guard > finds every fixture string in the brief and the image list"
+        ]
+      ],
+      "shards": [],
+      "peak_rss_kib": 469412,
+      "elapsed_ms": 149490,
+      "load1_start": 2.13,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-www-reading-advantage-apps-www-reading-advantage.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-www-reading-advantage-apps-www-reading-advantage.time"
+    },
+    {
+      "workspace": "packages/activity-react",
+      "package_name": "@reading-advantage/activity-react",
+      "script": "vitest run --maxWorkers=1",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter @reading-advantage/activity-react exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 0,
+      "files_total": 5,
+      "files_failed": 0,
+      "tests_total": 21,
+      "tests_passed": 21,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "failures": [],
+      "shards": [],
+      "peak_rss_kib": 252364,
+      "elapsed_ms": 6140,
+      "load1_start": 3.5,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-activity-react-packages-activity-react.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-activity-react-packages-activity-react.time"
+    },
+    {
+      "workspace": "packages/activity-tutorial",
+      "package_name": "@reading-advantage/activity-tutorial",
+      "script": "vitest run --maxWorkers=1",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter @reading-advantage/activity-tutorial exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 0,
+      "files_total": 1,
+      "files_failed": 0,
+      "tests_total": 16,
+      "tests_passed": 16,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "failures": [],
+      "shards": [],
+      "peak_rss_kib": 205952,
+      "elapsed_ms": 18560,
+      "load1_start": 2.85,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-activity-tutorial-packages-activity-tutorial.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-activity-tutorial-packages-activity-tutorial.time"
+    },
+    {
+      "workspace": "packages/advantage-play-kit",
+      "package_name": "@reading-advantage/advantage-play-kit",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter @reading-advantage/advantage-play-kit exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 0,
+      "files_total": 79,
+      "files_failed": 0,
+      "tests_total": 755,
+      "tests_passed": 755,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "failures": [],
+      "shards": [],
+      "peak_rss_kib": 1228732,
+      "elapsed_ms": 86640,
+      "load1_start": 3.04,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-advantage-play-kit-packages-advantage-play-kit.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-advantage-play-kit-packages-advantage-play-kit.time"
+    },
+    {
+      "workspace": "packages/ai",
+      "package_name": "@reading-advantage/ai",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter @reading-advantage/ai exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 0,
+      "files_total": 34,
+      "files_failed": 0,
+      "tests_total": 267,
+      "tests_passed": 264,
+      "tests_failed": 0,
+      "tests_skipped": 3,
+      "failures": [],
+      "shards": [],
+      "peak_rss_kib": 534824,
+      "elapsed_ms": 15880,
+      "load1_start": 3.85,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-ai-packages-ai.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-ai-packages-ai.time"
+    },
+    {
+      "workspace": "packages/architecture-enforcement",
+      "package_name": "@reading-advantage/architecture-enforcement",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter @reading-advantage/architecture-enforcement exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 1,
+      "files_total": 38,
+      "files_failed": 1,
+      "tests_total": 415,
+      "tests_passed": 414,
+      "tests_failed": 1,
+      "tests_skipped": 0,
+      "failures": [
+        [
+          "src/__tests__/architecture-reconciliation-cli.test.ts",
+          "architecture reconciliation CLI > exercises repository discovery and the production default boundaries"
+        ]
+      ],
+      "shards": [],
+      "peak_rss_kib": 2168044,
+      "elapsed_ms": 130860,
+      "load1_start": 2.95,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-architecture-enforcement-packages-architecture-enforcement.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-architecture-enforcement-packages-architecture-enforcement.time"
+    },
+    {
+      "workspace": "packages/backend",
+      "package_name": "@reading-advantage/backend",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter @reading-advantage/backend exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 1,
+      "files_total": 76,
+      "files_failed": 2,
+      "tests_total": 1209,
+      "tests_passed": 1152,
+      "tests_failed": 5,
+      "tests_skipped": 52,
+      "failures": [
+        [
+          "src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts",
+          "company-identity last-administrator and revocation safety > allows exactly one of two concurrent last-admin role removals"
+        ],
+        [
+          "src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts",
+          "company-identity last-administrator and revocation safety > allows exactly one of two concurrent last-admin suspensions"
+        ],
+        [
+          "src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts",
+          "company-identity last-administrator and revocation safety > increments auth versions and revokes central and child sessions for reset and suspension"
+        ],
+        [
+          "src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts",
+          "company-identity organization safety > denies list and mutation operations across organization boundaries"
+        ],
+        [
+          "src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts",
+          "company-identity organization safety > rejects a second active internal-company organization"
+        ]
+      ],
+      "shards": [],
+      "peak_rss_kib": 1270656,
+      "elapsed_ms": 30590,
+      "load1_start": 1.65,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-backend-packages-backend.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-backend-packages-backend.time"
+    },
+    {
+      "workspace": "packages/codecamp-knowledge",
+      "package_name": "@reading-advantage/codecamp-knowledge",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter @reading-advantage/codecamp-knowledge exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 0,
+      "files_total": 10,
+      "files_failed": 0,
+      "tests_total": 90,
+      "tests_passed": 90,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "failures": [],
+      "shards": [],
+      "peak_rss_kib": 501748,
+      "elapsed_ms": 20300,
+      "load1_start": 2.33,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-codecamp-knowledge-packages-codecamp-knowledge.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-codecamp-knowledge-packages-codecamp-knowledge.time"
+    },
+    {
+      "workspace": "packages/config",
+      "package_name": "@reading-advantage/config",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter @reading-advantage/config exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 0,
+      "files_total": 4,
+      "files_failed": 0,
+      "tests_total": 11,
+      "tests_passed": 11,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "failures": [],
+      "shards": [],
+      "peak_rss_kib": 183744,
+      "elapsed_ms": 5190,
+      "load1_start": 3.91,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-config-packages-config.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-config-packages-config.time"
+    },
+    {
+      "workspace": "packages/db",
+      "package_name": "@reading-advantage/db",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter @reading-advantage/db exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 1,
+      "files_total": 115,
+      "files_failed": 10,
+      "tests_total": 1352,
+      "tests_passed": 1270,
+      "tests_failed": 31,
+      "tests_skipped": 51,
+      "failures": [
+        [
+          "src/company-identity/__tests__/bootstrap.integration.test.ts",
+          "company identity deterministic bootstrap > replays stable organization and application records without duplicate grants or evidence"
+        ],
+        [
+          "src/company-identity/__tests__/connection-topology.integration.test.ts",
+          "company identity pooled and direct topology prerequisites > exposes transaction-mode PgBouncer on 6432 instead of skipping topology"
+        ],
+        [
+          "src/company-identity/__tests__/connection-topology.integration.test.ts",
+          "company identity production connection factories > proves direct PostgreSQL and pooled runtime URLs reach one cluster"
+        ],
+        [
+          "src/company-identity/__tests__/connection-topology.integration.test.ts",
+          "company identity production connection factories > uses the runtime factory through 6432 for allowed DML and denied DDL"
+        ],
+        [
+          "src/company-identity/__tests__/connection-topology.integration.test.ts",
+          "company identity production connection factories > uses the configured direct PostgreSQL port for migration DDL"
+        ],
+        [
+          "src/company-identity/__tests__/connection-topology.integration.test.ts",
+          "company identity production connection factories > rejects a direct-role URL passed to the runtime factory"
+        ],
+        [
+          "src/company-identity/__tests__/connection-topology.integration.test.ts",
+          "company identity production connection factories > rejects runtime credentials when the factory targets a product database"
+        ],
+        [
+          "src/company-identity/__tests__/constraints.integration.test.ts",
+          "company identity PostgreSQL constraints > rejects normalized username collisions by reviewed unique name"
+        ],
+        [
+          "src/company-identity/__tests__/constraints.integration.test.ts",
+          "company identity PostgreSQL constraints > rejects cross-organization memberships and cross-application roles"
+        ],
+        [
+          "src/company-identity/__tests__/constraints.integration.test.ts",
+          "company identity PostgreSQL constraints > rejects duplicate membership/application/role grants"
+        ],
+        [
+          "src/company-identity/__tests__/constraints.integration.test.ts",
+          "company identity PostgreSQL constraints > rejects non-future grant expiry and inconsistent membership end state"
+        ],
+        [
+          "src/company-identity/__tests__/constraints.integration.test.ts",
+          "company identity PostgreSQL constraints > rejects unknown PostgreSQL status enum values with SQLSTATE 22P02"
+        ],
+        [
+          "src/company-identity/__tests__/constraints.integration.test.ts",
+          "company identity PostgreSQL constraints > allows one company role and rejects orphan or duplicate membership roles"
+        ],
+        [
+          "src/company-identity/__tests__/constraints.integration.test.ts",
+          "company identity PostgreSQL constraints > allows membership-anchored sessions and rejects orphan SSO or application sessions"
+        ],
+        [
+          "src/company-identity/__tests__/constraints.integration.test.ts",
+          "company identity PostgreSQL constraints > allows one exact-client OIDC code and rejects orphan or cross-client codes"
+        ],
+        [
+          "src/company-identity/__tests__/constraints.integration.test.ts",
+          "company identity PostgreSQL constraints > rejects invalid SSO, application-session, and authorization-code expiry ordering"
+        ],
+        [
+          "src/company-identity/__tests__/constraints.integration.test.ts",
+          "company identity PostgreSQL constraints > enforces ACCOUNT, SERVICE, and SYSTEM audit actor rules"
+        ],
+        [
+          "src/company-identity/__tests__/constraints.integration.test.ts",
+          "company identity PostgreSQL constraints > allows one terminal idempotency result and rejects duplicate, invalid-state, and invalid-expiry rows"
+        ],
+        [
+          "src/company-identity/__tests__/migration-fresh.integration.test.ts",
+          "company identity fresh migration > migrates an empty PostgreSQL 16 database once without product tables"
+        ],
+        [
+          "src/company-identity/__tests__/migration-upgrade.integration.test.ts",
+          "company identity upgrade migration > applies a checked-in prior prefix, preserves sentinel data, and upgrades exactly once"
+        ],
+        [
+          "src/company-identity/__tests__/privileges-audit.integration.test.ts",
+          "company identity runtime database privileges > permits required account DML but denies runtime DDL"
+        ],
+        [
+          "src/company-identity/__tests__/privileges-audit.integration.test.ts",
+          "company identity runtime database privileges > removes pre-existing runtime CREATE, TRUNCATE, REFERENCES, and TRIGGER grants"
+        ],
+        [
+          "src/company-identity/__tests__/privileges-audit.integration.test.ts",
+          "company identity runtime database privileges > fails closed when a runtime role can inherit or SET ROLE into a parent"
+        ],
+        [
+          "src/company-identity/__tests__/privileges-audit.integration.test.ts",
+          "company identity runtime database privileges > allows runtime audit insert/select while UPDATE and DELETE return 42501"
+        ],
+        [
+          "src/company-identity/__tests__/privileges-audit.integration.test.ts",
+          "company identity direct migration and doctor privileges > allows direct DDL and migration-ledger/catalog inspection"
+        ],
+        [
+          "src/company-identity/__tests__/privileges-audit.integration.test.ts",
+          "company identity direct migration and doctor privileges > denies direct-role audit UPDATE, DELETE, and TRUNCATE through the immutable trigger"
+        ],
+        [
+          "src/company-identity/__tests__/privileges-audit.integration.test.ts",
+          "company identity direct migration and doctor privileges > runs the production identity doctor through direct credentials and reports clean"
+        ],
+        [
+          "src/company-identity/__tests__/product-isolation.integration.test.ts",
+          "product and company identity migration isolation > runs real migrators against disjoint databases, catalogs, and ledgers"
+        ],
+        [
+          "src/company-identity/__tests__/rollback.integration.test.ts",
+          "company identity rollback rehearsal > restores a real prior-prefix backup after applying the current upgrade"
+        ],
+        [
+          "src/company-identity/__tests__/secret-persistence.integration.test.ts",
+          "company identity secret persistence > persists only fixed hashes and never stores raw session/code sentinels"
+        ],
+        [
+          "src/company-identity/__tests__/sentinel-table-absence.integration.test.ts",
+          "migration 0056 table-absence sentinel > fails before relocation and passes after the migration drops both old tables"
+        ]
+      ],
+      "shards": [],
+      "peak_rss_kib": 1255124,
+      "elapsed_ms": 64360,
+      "load1_start": 3.68,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-db-packages-db.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-db-packages-db.time"
+    },
+    {
+      "workspace": "packages/domain",
+      "package_name": "@reading-advantage/domain",
+      "script": "vitest run",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter @reading-advantage/domain exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 0,
+      "files_total": 188,
+      "files_failed": 0,
+      "tests_total": 2365,
+      "tests_passed": 2346,
+      "tests_failed": 0,
+      "tests_skipped": 19,
+      "failures": [],
+      "shards": [],
+      "peak_rss_kib": 2249944,
+      "elapsed_ms": 163420,
+      "load1_start": 1.74,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-domain-packages-domain.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-domain-packages-domain.time"
+    },
+    {
+      "workspace": "packages/mastery-runtime-compat",
+      "package_name": "@reading-advantage/mastery-runtime-compat",
+      "script": "vitest run --maxWorkers=1",
+      "runner": "vitest",
+      "compiler": "5.9.3",
+      "command": "pnpm --filter @reading-advantage/mastery-runtime-compat exec vitest run --maxWorkers=1",
+      "extra_env": {},
+      "exit_status": 1,
+      "files_total": 6,
+      "files_failed": 2,
+      "tests_total": 63,
+      "tests_passed": 58,
+      "tests_failed": 5,
+      "tests_skipped": 0,
+      "failures": [
+        [
+          "src/__tests__/release-artifact.test.ts",
+          "mastery runtime packed release contract > [digest contract] binds every clean-consumer fixture byte to release provenance"
+        ],
+        [
+          "src/__tests__/release-artifact.test.ts",
+          "mastery runtime packed release contract > forces lease overlap while one process consumes a private dist snapshot"
+        ],
+        [
+          "src/__tests__/release-artifact.test.ts",
+          "mastery runtime packed release contract > reclaims a stale truncated lease owner without touching a live lease"
+        ],
+        [
+          "src/__tests__/sales-runtime-admission.red.test.ts",
+          "Sales packed consumer admission (intended red) > creates an absent repository-local root and removes its unique successful child"
+        ],
+        [
+          "src/__tests__/sales-runtime-admission.red.test.ts",
+          "Sales packed consumer admission (intended red) > uses distinct successful children concurrently and preserves the caller root sentinel"
+        ]
+      ],
+      "shards": [],
+      "peak_rss_kib": 497852,
+      "elapsed_ms": 169600,
+      "load1_start": 4.17,
+      "load_wait_s": 0,
+      "valid": true,
+      "invalid_reason": "",
+      "no_test_files": false,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-mastery-runtime-compat-packages-mastery-runtime-compat.log",
+      "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-mastery-runtime-compat-packages-mastery-runtime-compat.time"
+    }
+  ]
+}

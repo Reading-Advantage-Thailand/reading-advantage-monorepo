@@ -1,0 +1,102 @@
+Green R11 role log. TR5 round R11 (group G4 `js-api-consumer`, light round: decision file and records only).
+Role: Measure Junior Green. Model: opencode-go/hy4-flash-free#high (the orchestrator's coder model; no coder delegated).
+Track: typescript7_native_migration_20260710. Phase: Phase 3: TypeScript 7 trial (PM step 1), task TR5.
+Date: 2026-11-29. Records repo: /home/daniebo/Desktop/rama-worktrees/ts7-phase3 (branch ts7/phase3).
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 round R11 Green, group G4 js-api-consumer (decision file and records only)
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: b41dada794acefe275a54cbf63192252c47a127c
+p3_tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
+red_commit: 81fc133c7f7203f642fa9bea7863034273431e71 (inside phase_base_sha..HEAD, confirmed)
+status: pass
+implementation_commit: be578b6d0b9c18307da789c780373c20345b84e5
+records_plan_evidence_commit: see final HEAD after this commit
+final_green_head: see final HEAD after this log commit
+tr5_marker: stays [~]; no task flipped to [x]; no task flipped to [b]
+
+red_rerun: rerun of the recorded Red command before implementation exits 1 with Ran 56 tests and FAILED (failures=8), JS_API_ROWS=18, no errors part; the eight failures are test_rows_equal_class, test_late_sets_covered, test_decision_file_complete, test_consumers_recomputed, test_api_members_recomputed, test_candidates_in_closed_set, test_default_is_not_second_compiler, test_no_code_change.
+
+decision: JA-1, question 1 option A. The default routes the js-api-consumer rows to TR7 and Phase 5. No code change and no second TypeScript install.
+
+g4_entries: 20 group G4 pm-decision rows in fixes.json.
+- 18 js-api-consumer regression rows from regressions.json: 12 tests and 6 types. The whole packages/architecture-enforcement tests row and types row stay in G4.
+- 2 G2 JA-1 late sets as types rows: apps/accounts with 28 triples and apps/marketing with 503 triples.
+- candidate distribution: 13 oxc-parser, 2 typescript/unstable, 5 none-yet. All in_lockfile flags recomputed with rg -c -F on the base pnpm-lock.yaml.
+- api_members and consumer files recomputed from P3_TR5_BASE with the Red helpers. Indirect rows cite a call path from the trial log.
+- no entry lists fix_paths and no G4.patch ships.
+
+green_test_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 56042129748565599c98459bf579b2e432d8a3a4 437840ccef267bae442fcdf2b47c0d92382db939 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 b8e7af09e9fa69702a4da92f49abc4bfa20cfc2e 1f4434dacf7b9f6f82cb53414fe3f4b78eef4268 481d9050e3d2d7bfd1fbc83bbcf975e076d82a2f 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 2cee602d16dab7db99b0da452fadc8848eb0023a 1e27e6b0b1589f4abe30b343b9b79bbd4e089694 e553b475eaf6ec893a0f7a5b36ff0177d2a9797b be578b6d0b9c18307da789c780373c20345b84e5" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG4Tests
+green_test_result: exit 0; Ran 56 tests in 4.018s; OK
+full_test_result: all earlier Phase 3 classes exit 0 with 170 tests; the vinext module exits 0 with 29 tests and 21 skips
+live_gate: the strategy section 5c documented live gate is the test command; this light round starts no heavy run, install, build, or type check
+
+new_files_added:
+- measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/pm-decisions/js-api-consumer.md
+- measure/runs/typescript7_native_migration_20260710/green-p3t-tr5-g4-b41dada.log (this log, forced add)
+
+files_changed:
+- evidence/phase3/trial/fixes.json (G4 entries, G4 group, summary pm-decision count 21)
+- plan.md (this result block is in the separate plan-evidence commit)
+
+handoff: Review R12 audits the decision file and the 20 G4 entries. The decision file is the strategy path. TR5 stays [~]; review R12 follows. No user question needed.
+status: pass
+END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 G4 remediation round 1 Green (Review A F1-F3 on 6a8a3f1dd)
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: f458ede5c99e1667cc36ee6917612b12ad9d82d7e
+p3_tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
+status: pass
+implementation_commit: 16838e98f14c73c73ea9ac422e8537457f64c68a
+records_plan_evidence_commit: see final HEAD after this block
+final_green_head: see final HEAD after this block
+tr5_marker: stays [~]; no task flipped to [x]; no task flipped to [b]
+red_rerun: exit 1; Ran 60 tests; FAILED (failures=7); no errors part; failures are test_rows_equal_class, test_consumers_recomputed, test_decision_file_complete, test_consumer_members_recomputed, test_consumer_candidates_plausible, test_unstable_members_exported, test_none_yet_has_reason
+decision: JA-1, question 1 option A; no second compiler; no code change
+entry_count: 20 (18 regression rows and 2 late sets); cover sets unchanged
+consumer_count: 37 across 17 rows; 3 rows have empty consumers with valid indirect_via
+candidate_counts: entry candidates 15 oxc-parser and 5 none-yet; consumer candidates 29 oxc-parser and 8 none-yet; no typescript/unstable used
+indirect_via: apps/science-advantage uses @typescript-eslint/typescript-estree; packages/backend uses ../architecture-enforcement/src/analyzer.ts; packages/codecamp-knowledge uses @reading-advantage/activity-tutorial
+green_test_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 56042129748565599c98459bf579b2e432d8a3a4 437840ccef267bae442fcdf2b47c0d92382db939 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 b8e7af09e9fa69702a4da92f49abc4bfa20cfc2e 1f4434dacf7b9f6f82cb53414fe3f4b78eef4268 481d9050e3d2d7bfd1fbc83bbcf975e076d82a2f 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 2cee602d16dab7db99b0da452fadc8848eb0023a 1e27e6b0b1589f4abe30b343b9b79bbd4e089694 e553b475eaf6ec893a0f7a5b36ff0177d2a9797b 1e37a176580da15c2722460eeb70c15c94b54a0e be578b6d0b9c18307da789c780373c20345b84e5 6a8a3f1dd921f51103e6157e8ec064acba3c620a 16838e98f14c73c73ea9ac422e8537457f64c68a" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG4Tests
+green_test_result: exit 0; Ran 60 tests in 9.349s; OK
+full_test_result: all earlier Phase 3 classes exit 0 with 170 tests; the vinext module exits 0 with 29 tests and 21 skips
+live_gate: the strategy section 5c documented live gate is the test command; no install, build, type check, heavy run, push, or deploy in this round
+files_changed: evidence/phase3/trial/fixes.json, evidence/phase3/trial/pm-decisions/js-api-consumer.md, plan.md, this run log
+handoff: next review audits the exact consumer sets, member sets, candidate rules, reasons, and the decision mirror. TR5 stays [~]. No user question is needed.
+status: pass
+END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 G4 member-detector Green (Red round 2 on cb5ce93bb)
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: a1357ba6b017fa9d1b7c96510889610ed6477102
+p3_tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
+status: pass
+implementation_commit: eea94173903d0808b15d1ab9fa2d91d703eab290
+records_plan_evidence_commit: see final HEAD after this block
+final_green_head: see final HEAD after this block
+tr5_marker: stays [~]; no task flipped to [x]; no task flipped to [b]
+red_rerun: exit 1; Ran 60 tests; FAILED (failures=1); no errors part; only test_consumer_members_recomputed fails, first extra get/has on the accounts consumer
+red_round_2_log: measure/runs/typescript7_native_migration_20260710/mid-red-cb5ce93.log
+member_changes: 70 built-in members removed across 29 consumers; no derived member removed; marketing checker chain retained
+candidate_changes: none; no HOST status changed, so candidates stay 29 oxc-parser consumers and 8 none-yet consumers
+entry_count: 20; keys, cover sets, JA-1, and option A unchanged
+green_test_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9 56042129748565599c98459bf579b2e432d8a3a4 437840ccef267bae442fcdf2b47c0d92382db939 9273170dfa55fa51d4df0ed28f124a3bcd21a5f8 b8e7af09e9fa69702a4da92f49abc4bfa20cfc2e 1f4434dacf7b9f6f82cb53414fe3f4b78eef4268 481d9050e3d2d7bfd1fbc83bbcf975e076d82a2f 38ac8110b3a0be5122488ea244ecdf6ae08303ea aed8f7d2997a276dce29214edd9c9924df8b1f0a 53fd35dbcf60dcafe928a1d80afa9fd8ba6453b2 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 2cee602d16dab7db99b0da452fadc8848eb0023a 1e27e6b0b1589f4abe30b343b9b79bbd4e089694 e553b475eaf6ec893a0f7a5b36ff0177d2a9797b 1e37a176580da15c2722460eeb70c15c94b54a0e be578b6d0b9c18307da789c780373c20345b84e5 6a8a3f1dd921f51103e6157e8ec064acba3c620a 16838e98f14c73c73ea9ac422e8537457f64c68a cb5ce93bb152067882d190f7ba19cd0296b53749 eea94173903d0808b15d1ab9fa2d91d703eab290" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG4Tests
+green_test_result: exit 0; Ran 60 tests in 15.737s; OK
+full_test_result: all earlier Phase 3 classes exit 0 with 170 tests; the vinext module exits 0 with 29 tests and 21 skips
+live_gate: the strategy section 5c documented live gate is the test command; no install, build, type check, heavy run, push, or deploy in this round
+files_changed: evidence/phase3/trial/fixes.json, evidence/phase3/trial/pm-decisions/js-api-consumer.md, plan.md, this run log
+handoff: the next review audits the member recomputation and the decision mirror. TR5 stays [~]. No user question is needed.
+status: pass
+END_MEASURE_AGENT_RESULT

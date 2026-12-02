@@ -1,0 +1,32 @@
+{
+  "workspace": "ai",
+  "side": "A",
+  "compiler": "5.9.3",
+  "resolved_typescript": "5.9.3",
+  "exit_status": 0,
+  "timed_out": false,
+  "diagnostic_count": 0,
+  "peak_rss_kib": 573804,
+  "elapsed_ms": 2440,
+  "load1_start": 4.1,
+  "load1_end": 4.1,
+  "memavail_mb_start": 17675,
+  "swapfree_kib_start": 7168252,
+  "start_epoch": 1795925480,
+  "end_epoch": 1795925483,
+  "elapsed_s": 3,
+  "wall_total_s": 3,
+  "retries": 0,
+  "run_label": "tr5-g3-a",
+  "command": "node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json",
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-A-ai-attempt1.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G3-A-ai-attempt1.time",
+  "segments": [
+    {
+      "index": 1,
+      "command": "node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json",
+      "exit_status": 0,
+      "diagnostic_count": 0
+    }
+  ]
+}

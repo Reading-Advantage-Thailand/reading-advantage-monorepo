@@ -18,6 +18,7 @@
 - [Student-Route Memory Optimization Program (created 2026-09-18)](#student-route-memory-optimization-program-created-2026-09-18)
   - [Queued (planned — spec on pickup)](#queued-planned--spec-on-pickup)
 - [Primary Advantage UX and Security Refactor Program (created 2026-09-12)](#primary-advantage-ux-and-security-refactor-program-created-2026-09-12)
+- [Shelved Tracks](#shelved-tracks)
 - [Archived Tracks](#archived-tracks)
   - [Closed by the decisions of 2026-10-26](#closed-by-the-decisions-of-2026-10-26)
   - [Migration Queue](#migration-queue)
@@ -37,9 +38,6 @@ This file tracks all major tracks for the project.
 ---
 
 
-- [b] **Track: APK Arcade Portfolio Refactor** *Link: [./tracks/apk_arcade_portfolio_refactor_20260908/](./tracks/apk_arcade_portfolio_refactor_20260908/)*
-  Plan the complete game rebuild, shared arcade experience, listening, progression, and social play. Sol medium handoff is complete; implementation remains planned.
-  *Status: parked 2026-10-26 (Daniel, check E4): the games that shipped with the cutover are complete; this track is the larger September rebuild*
 
 
 ## Active Tracks (created 2026-09-19)
@@ -49,69 +47,29 @@ This file tracks all major tracks for the project.
   *Status: new, opened 2026-11-26 after Daniel approved all eight phases; P1 next (surface list, decisions, check baseline) | Owner: Monorepo orchestrator | Reading lane (D14). The two open reading QA lesson tracks close inside this track. Review deploy and browser check stay `deferred:pm`; no push, no gcloud, no production change.*
   *Note: Source: `/home/daniebo/Desktop/handoff/2026-11-26-reading-app-upgrade-plan.md`, Phase 1. Scope: review build config, QA closeouts, server-owned XP, proxy.ts, gate baseline, surface list, D1 to D16.*
 
-- [~] **Track: www daily blog posts of PR** — *created 2026-11-15*
-  *Link: [./tracks/www_daily_blog_posts_20261115/](./tracks/www_daily_blog_posts_20261115/)*
-  *Status: active, light lane; post 2026-11-15 (`a-five-year-old-reads-by-herself`) live; one task per post; the track stays open for later daily posts | Owner: Monorepo orchestrator | PM task A-61 follow-up*
-  *Note: PR's daily posts in en and th, written from `apps/www-reading-advantage/docs/blog-post-format.md` (track `www_blog_rich_format_20261115`, archived 2026-11-18). www-only push is standing-approved (Daniel 2026-11-15).*
+- [~] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
+  *Description: Reading Phase 1 (light card) — created 2026-11-27. Board mirror set to [~] to match its plan, which already holds P4 as [~] (PM 2026-11-30).*
 
-- [~] **Track: Security upgrade — Next.js, React, sharp and the critical and high npm fixes** — *created 2026-10-26*
-  *Link: [./tracks/security_upgrade_20261026/](./tracks/security_upgrade_20261026/)*
-  *Status: active, opened 2026-10-26; audit done; Phase 1 (version guard and upgrade) next | Owner: Monorepo orchestrator | PM assignment A-21 | Due 2026-10-27 | Priority: TOP*
-  *Note: Daniel 2026-10-26: "Somebad CVEs came out on NePM this week. We need an audit and update with redeploy ASAP." `pnpm audit --json` reports 8 critical and 93 high advisories over 32 packages. Targets: next 16.4.1, react and react-dom 19.2.9, sharp 0.35.5 or later, plus every patch and minor fix. The audit file is [audit-2026-10-26.md](./tracks/security_upgrade_20261026/audit-2026-10-26.md). The supply chain check found no hit. Push and deploy stay with Daniel's team.*
+- [~] **Track: TypeScript 7 Native Compiler Migration** *(typescript7_native_migration_20260710)* — *created 2026-07-10; activated 2026-12-02* *Link: [./tracks/typescript7_native_migration_20260710/](./tracks/typescript7_native_migration_20260710/)*
+  *Status: Active since 2026-12-02 (Daniel, Task Mm1QOFRrbDFZc01fZXJqdQ; nextjs_security_upgrade closed); Phase 5 tooling first*
+  Historical context: Daniel decided 2026-11-30 to move to TypeScript 7 when no blockers remain and then evaluate Rust and Go implementations. The decision supersedes the PM stay-5.9.3 and product decision of 2026-11-30 04:50. The failed Phase 3 audit and the DO NOT USE FOR ROLLOUT warning stay as historical evidence. Resolve only actual blockers, pin one TypeScript 7 version, update CI, check apps in sequence with Primary Advantage last, and do not deploy without the PM's word. Queue a separate light card for Rust and Go evaluation after TypeScript 7 is live.
 
-- [~] **Track: Primary In-App Help (What's New videos)** — *created 2026-10-23*
-  *Link: [./tracks/primary_in_app_help_20261023/](./tracks/primary_in_app_help_20261023/)*
-  *Status: live 2026-10-23 on revision 00141-nuh (in master); D5 open; plan approved 2026-10-23; owner decisions recorded (both hosts, all videos approved, sign-in help, plays log in the system role) | Priority: next, after the Boonyathat deploy*
-  *Note: contextual help button in the teacher and student shells; plays PR's tutorial video for the current page*
-
-- [~] **Track: Storytime app rebuild (an app in the monorepo)** — *created 2026-10-25*
-  *Link: [./tracks/storytime_app_rebuild_20261025/](./tracks/storytime_app_rebuild_20261025/)*
-  *Status: active, opened 2026-10-25; Phase 1 (app scaffold and service config) next | Owner: Monorepo orchestrator | Milestone 1: one week end to end (teacher app, at-home app, one read-along, one decodable, one song) at Daniel's quality bar | Release goal: internal release 1 on 2026-12-01 (S17 scope open until after milestone 1)*
-  *Note: Daniel 2026-10-25: "Storytime is an APP in the MONOREPO." `apps/storytime` with its own Cloud Run service and container (`storytime-app`, S30), sharing packages with primary-advantage. Printed QR paths `/th/st/<level>/<week>` must answer before about 2026-11-22. S1–S28 survival report: [docs/s1-s28-survival.md](./tracks/storytime_app_rebuild_20261025/docs/s1-s28-survival.md).*
-
-- [~] **Track: Storytime at-home release (weeks 1 to 7 in the app)** — *created 2026-11-06*
-  *Link: [./tracks/storytime_at_home_release_20261106/](./tracks/storytime_at_home_release_20261106/)*
-  *Status: active, opened 2026-11-06; Phase 1 received locally at f2989514d, not deployed | Owner: Monorepo orchestrator | Parent: storytime_app_rebuild_20261025 | Phase 1 local commits by 2026-11-14, date needed 2026-11-16; Phase 3 deploy target 2026-11-20 (`deferred:daniel`); Phase 4 Entry redesign (A-71) planned 2026-11-20, preview by 2026-11-22 12:00 ICT*
-  *Note: PM decision 2026-11-05 moved tasks 3.10 and 3.11 of the parent here. PM hand-off 2026-11-06: 7 week packages from Workbooks commit 82f88853. Dependency: Red and Green of Phase 1 start after the parent Phase 3 heading carries its checkpoint. No push and no deploy without Daniel's word.*
-
-- [ ] **Track: Remove the void Storytime code from Primary** — *created 2026-11-07*
-  *Link: [./tracks/primary_storytime_removal_20261107/](./tracks/primary_storytime_removal_20261107/)*
-  *Status: active, opened 2026-11-07; Phase 1 removed locally at ccb3ba4e7, accepted at e62a8eba7 [checkpoint], not deployed; Phase 2 is the next Primary deploy by the team (`deferred:daniel`) | Owner: Monorepo orchestrator | Parent: storytime_app_rebuild_20261025 (task 7.1, code part) | Phase 1 local commits 2026-11-07*
-  *Note: Daniel 2026-11-07: "Are we back to the Storytime app inside Primary for a third time after I have originated that?" 25 files deleted, 9 edited in apps/primary-advantage. The bucket prefix gs://primary-app-storage/storytime/ stays untouched. No push and no deploy.*
-
-- [ ] **Track: Architecture identity and provider debt** — *created 2026-11-11*
-  *Link: [./tracks/architecture_identity_provider_debt_20261111/](./tracks/architecture_identity_provider_debt_20261111/)*
-  *Description: Fix the 111 company identity isolation, company identity database, AI provider, and integration provider findings that the v1 architecture baseline accepts as debt, then remove them from the baseline.*
-  *Status: new, opened 2026-11-11; starts not before 2026-11-21 (after the 2026-11-20 Storytime release); due 2026-12-15 | Owner: Monorepo orchestrator | Depends on: task 1.4d of the architecture CI input pin track (closed 2026-11-19) | Priority: P2*
-  *Note: PM decision of 2026-11-11: the 111 findings (COMPANY_IDENTITY_PRODUCT_ISOLATION 93, COMPANY_IDENTITY_DB_BOUNDARY 5, AI_PROVIDER_BOUNDARY 11, INTEGRATION_PROVIDER_BOUNDARY 2) are accepted as debt only until this track closes. A new finding of these rules still fails CI. No push and no deploy.*
-
-- [~] **Track: Sales Advantage 2027 training — roleplay scoring repair and curriculum rebuild** — *created 2026-10-15*
-  *Link: [./tracks/sales_training_2027_20261015/](./tracks/sales_training_2027_20261015/)*
-  *Status: S1 (scoring bug fix) code done, deploy after the Primary cutover, merged into master 2026-10-23 (branch sales/training-2027 removed); S2–S11 start after the PR source-set commit and the end of the feature freeze; tutor access needs the CONTRACTOR role (Monorepo, after the cutover) | Priority: HIGH | Requested by the owner; scope agreed with PR*
-  *Note: roleplay scoring fails in production for every recording (Responses format rejects audio); models: qwen/qwen3.8-omni-flash, backup google/gemini-2.5-flash-lite.*
-  *Status: kept and re-dated 2026-10-26 (Daniel, check E5): the work starts after PR's sales training source set passes Daniel's gates; no date until that approval page.*
-
-- [ ] **Track: Real Advantage logos on the www site** — *created 2026-10-08*
-  *Link: [./tracks/www_real_logos_20261008/](./tracks/www_real_logos_20261008/)*
-  *Status: queued; starts after the Primary cutover blockers | Priority: MEDIUM | Requested by PR (logos approved by Daniel 2026-10-08)*
-  *Note: Thai lockups approved 2026-10-08 (advantage-pr e222d0e); the Primary app logo waits until after the freeze.*
-
-- [ ] **Track: Primary public pages in the RPG skin (home, about, contact, Our books)** — *created 2026-10-07*
-  *Link: [./tracks/primary_public_pages_20261007/](./tracks/primary_public_pages_20261007/)*
-  *Status: spec with the owner decisions of 2026-10-07; code waits on branch `primary/public-pages` until the cutover passes | Priority: MEDIUM | Requested by the owner through PR*
-  *Note: PR writes the English copy against the section list and string keys (spec §4); Daniel the Thai; no vi strings.*
-
-- [~] **Track: Primary RPG skin — every student page inside the Chibi Quest world** — *created 2026-10-06*
-  *Link: [./tracks/primary_rpg_skin_20261006/](./tracks/primary_rpg_skin_20261006/)*
-  *Status: Phase 0 approved 2026-10-06; Phases 1 to 3 (shell, home, picker, inventory, shop, battle, dashboard) done 2026-10-06, reports `phase1/`, `phase2/`, `phase3/index.html`; Phase 4 (remaining pages) next | Priority: CRITICAL | Design authority: `docs/primary-rpg-skin.md`*
-  *Note: Forge assets only (no ElvGames). 3D avatar approved; every 3D interaction has a 2D fallback through the games' selector. Owner gate after Phase 0 on the look.*
+- [ ] **Track: Vitest 5.1 upgrade (light card)** — *created 2026-11-29; starts after the TypeScript 7 card* *Link: [./tracks/vitest_5_1_upgrade_20261129/](./tracks/vitest_5_1_upgrade_20261129/)*
+- [ ] **Track: Explicit state machines** — *created 2026-11-29; starts after the In progress tracks and the Vitest card* *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
+- [ ] **Track: GCR containers-only cleanup (light card)** — *created 2026-11-30, QUEUED; starts after Reading P4.8 review deploy* *Link: [./tracks/gcr_containers_cleanup_20261130/](./tracks/gcr_containers_cleanup_20261130/)*
+  *No whole-bucket deletion: the legacy GCR bucket holds about 55.7 GB of publicly served live content (PM 2026-11-30). Scoped `containers/images/` cleanup only, inside Daniel's existing approval (Task aEE4V3pDNXpXYlJfdmhjWA). No new approval needed; no spec or review gates.*
 
 
 
-- [ ] **Track: ElvGames asset audit and removal (APK and the apps)** — *created 2026-10-06*
-  *Link: [./tracks/apk_elvgames_audit_20261006/](./tracks/apk_elvgames_audit_20261006/)*
-  *Status: upcoming | Priority: HIGH (license) | Owner rule 2026-10-06: Forge assets only*
-  *Note: Inventory every ElvGames file and reference (APK standard library, `standard-pack-qc`, the cartridges, `StudentCartridgeHost`), show the interim credit line, switch the cartridges to Forge packs, remove the files, add a CI gate. Tech-debt row 2026-10-06.*
+
+
+
+
+
+
+
+
+
 
 - [x] **Track: Sales Advantage Structural Alignment** *Link: [./tracks/sales_structural_alignment_20260919/](./tracks/sales_structural_alignment_20260919/)*
   Align shared authentication helpers, locale handling, keyboard access, announcements, and administrator navigation. **Implemented 2026-09-20 (5/6 tasks, 35 scoped tests green, tsc and eslint clean). Task 1 (shared `packages/auth` helper move) deferred — needs a dedicated cross-app track, registered in tech-debt; Task 6 recorded as tech-debt (App Router layout constraint); owner manual verification PASSED 2026-09-22.**
@@ -148,10 +106,6 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 
 - [x] **Track: Primary Dashboard Cumulative XP Correction** *Link: [./archive/primary_dashboard_cumulative_xp_20260728/](./archive/primary_dashboard_cumulative_xp_20260728/)*
   Extract and prove the dashboard’s cumulative XP calculation so selected ranges retain prior XP totals. **Completed 2026-07-30** — `formatCumulativeXpForDays` extracted with unit tests; local vitest and `tsc --noEmit` passed.
-- [~] **Track: Primary Proxy Role Normalization** *Link: [./tracks/primary_proxy_role_normalization_20260728/](./tracks/primary_proxy_role_normalization_20260728/)*
-  Normalize authenticated Primary role keys before access checks and keep the proxy on the Node runtime.
-- [~] **Track: Reading Remote Font Removal** *Link: [./tracks/reading_remote_font_removal_20260728/](./tracks/reading_remote_font_removal_20260728/)*
-  Remove external book-font imports from Reading’s global stylesheet for locally deterministic rendering.
 
 ---
 
@@ -165,54 +119,14 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 > in the MVP. Finance Operations is a separate P0 operational subledger and
 > evidence product.
 
-- [ ] **Track: Company Finance Operations Foundation (first draft)** *Link: [./tracks/company_finance_operations_20260729/](./tracks/company_finance_operations_20260729/)*
-  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
-
-- [~] **Track: Company Finance Operations Foundation** *Link: [./tracks/company_finance_operations_20260810/](./tracks/company_finance_operations_20260810/)*
-  Define the distinct `apps/accounting` product through policy-neutral contracts,
-  ports, schema, and Red tests for money, idempotency, immutable history,
-  authorization, audit, provenance, and source-system isolation. THB valuation
-  policy decided by the owner 2026-08-20 (settlement-derived rate, 2dp half-up);
-  close/accountant policy list and pilot data remain pending.
-  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
-
-- [ ] **Track: Accounting App Foundation** *Link: [./tracks/accounting_app_foundation_20260820/](./tracks/accounting_app_foundation_20260820/)*
-  Build `apps/accounting` on the Finance Operations foundation: Accounts SSO
-  sign-in, staff expense/bill submission with evidence, owner approval with
-  immutable audit, full double-entry ledger on a standard Thai SME chart of
-  accounts, Thai statutory support (VAT, WHT, tax invoices), and accountant
-  export. Story-shaped spec, 8 phases (S1–S8).
-  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
 
 
 
-- [~] **Track: Small-Company Admin Privilege Simplification** *Link: [./tracks/small_company_admin_privileges_20260722/](./tracks/small_company_admin_privileges_20260722/)*
-  Make `COMPANY_ADMIN` the intentional owner/operator role with exact inherited
-  administrator access to Marketing, Sales, Codecamp, and future internal apps,
-  while ordinary employees retain explicit app roles.
-  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
-- [b] **Track: Business Operations Graph Baseline Remediation** *Link: [./tracks/business_operations_graph_baseline_remediation_20260730/](./tracks/business_operations_graph_baseline_remediation_20260730/)*
-  Historical/incomplete remediation of the failed full-repository graph gate.
-  Deferred for resource safety on 2026-08-10; it is not a successor delivery
-  prerequisite and does not unblock Admin S1 or CRM. See the dated resource-
-  safety disposition in the track.
-  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
-- [b] **Track: Customer, Licensing, and Minimal CRM Control Plane** *Link: [./tracks/customer_licensing_crm_20260722/](./tracks/customer_licensing_crm_20260722/)*
-  Add leads, customers, contacts, school sites, sales ownership, shared demos,
-  school trials, subscriptions, provisioning ports, and future revenue/commission
-  attribution seams behind Company Admin; its bounded Accounts/backend safety
-  gate is not yet accepted.
-- [ ] **Track: www CRM Lead Intake** *Link: [./tracks/www_crm_lead_intake_20260722/](./tracks/www_crm_lead_intake_20260722/)*
-  Replace Contact Us `mailto:` and no-op commercial CTAs with validated,
-  attributable, spam-resistant CRM intake and operator notification. Depends on
-  the accepted lead contract from the customer/licensing track and owns Wave 5 T1.
+
+
 - [x] **Track: www bare-domain redirect to 0.0.0.0** *Link: [./archive/www_bare_domain_redirect_20261022/](./archive/www_bare_domain_redirect_20261022/)*
   Closed 2026-10-23. The www locale redirect used the container host `0.0.0.0`; `src/proxy.ts`
   now uses the forwarded public host. Deployed from master d1caf393b; live check passed.
-- [ ] **Track: Reading License Control-Plane Migration** *Link: [./tracks/reading_license_control_plane_migration_20260722/](./tracks/reading_license_control_plane_migration_20260722/)*
-  Prove production truth, import expired history without reactivation, and make
-  Company Admin the sole writer for new/renewed Reading demos, school trials,
-  and subscriptions while Reading retains local runtime enforcement.
 
 ---
 
@@ -223,31 +137,12 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 > `packages/backend` package scaffold. After that structural gate, the remaining
 > kernel work and durable queue phases may proceed in parallel. Capability-bound
 > job handlers remain blocked on full kernel acceptance. Migration is staged:
-> small/new apps first, Reading Advantage next, and Primary Advantage last. This
-> program does not authorize a big-bang rewrite or Cloudflare Workers as a
+> Reading Advantage first, then Storytime, then the back office apps
+> (accounting, workbooks, marketing, accounts), and Primary Advantage last after
+> the same change runs clean on the others. This program does not authorize a
+> big-bang rewrite or Cloudflare Workers as a
 > backend runtime.
 
-- [~] **Track: Backend Capability Kernel** *Link: [./tracks/backend_capability_kernel_20260713/](./tracks/backend_capability_kernel_20260713/)*
-  Build capability descriptors, the policy executor, deterministic catalog and
-  generated route bindings, then prove one bounded small/new-app slice. **Depends
-  on Backend Architecture Enforcement.**
-  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
-- [~] **Track: Durable Job Worker Platform** *Link: [./tracks/durable_job_worker_platform_20260713/](./tracks/durable_job_worker_platform_20260713/)*
-  Generalize the proven Postgres `review_jobs` behavior into a durable job port
-  and `services/worker`. Contract/test work under `packages/backend/src/jobs`
-  depends on enforcement plus the accepted Kernel Task 1 package scaffold; it
-  may then run alongside the remaining kernel work. Capability-bound handlers
-  depend on full kernel acceptance.
-  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
-- [~] **Track: Company Employee Identity and SSO** *Link: [./tracks/company_identity_sso_20260715/](./tracks/company_identity_sso_20260715/)*
-  Create a separate employee identity database and first-party Accounts app,
-  provide shared SSO and app-scoped roles for Marketing, Sales Advantage, and
-  Codecamp Advantage, and safely migrate existing Codecamp accounts. Coordinates
-  with the architecture-enforcement and capability-kernel tracks. The successor
-  `small_company_admin_privileges_20260722` deliberately supersedes the
-  identity-only `COMPANY_ADMIN` product-access policy for this small company.
-  *Status: ARCHIVE-PENDING — remaining graph, documentation, legacy-auth retirement, final-review, and Kimi WebBridge acceptance tasks are tracked in the plan.*
-  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
 
 ---
 
@@ -257,22 +152,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 > and cross-app workflow in the monorepo. These tracks are review/planning tracks only;
 > remediation must be opened as separate Measure tracks after findings are accepted.
 
-- [ ] **Track: Reading Advantage Full Feature Review** *Link: [./tracks/reading_advantage_full_review_20260626/](./tracks/reading_advantage_full_review_20260626/)*
-  Reviews the oldest and largest legacy app, including direct DB/domain-bypass risk,
-  Firebase remnants, student/teacher/admin workflows, AI/content/audio/flashcard flows,
-  and migration-track proposals. Supersets the existing AGENTS.md audit stub. *Planning output complete for roadmap purposes; remediation ownership is now assigned through Waves 0-6.*
 
 > Detailed implementation tracks spawned from `monorepo_review_roadmap_20260626`. Each track includes evidence references back to the line-review artifacts and should be executed in wave order unless a dependency note explicitly allows parallel work.
 
-- [ ] **Track: Wave 4 — App Security & Correctness Backlog (Medium+)** *Link: [./tracks/wave4_app_security_correctness_backlog_20260628/](./tracks/wave4_app_security_correctness_backlog_20260628/)*
-  Close remaining Medium+ security/tenant/authz/correctness tracks not in Wave 1. Evidence: Science ST-1/ST-2/ST-4; Reading SEC-6..10 / PB-4..8; CodeCamp MT-8..11/13/14; Sales T5/T8/T9; Primary M7/M9; www T9.
-  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
-- [ ] **Track: Wave 5 — Public Surface Completion** *Link: [./tracks/wave5_public_surface_completion_20260628/](./tracks/wave5_public_surface_completion_20260628/)*
-  Finish non-claims public-surface defects: www forms/SEO/assets/i18n/a11y/comparison/nav/contact/test-hygiene, marketing schema/UX/i18n, Science de-Prisma deploy. Evidence: www T1/T2/T3/T6/T8/T11..T17; marketing schema/UX/i18n; Science ST-6.
-  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
-- [ ] **Track: Wave 6 — Quality, i18n, Accessibility, Adapters & Docs Completion** *Link: [./tracks/wave6_quality_i18n_accessibility_completion_20260628/](./tracks/wave6_quality_i18n_accessibility_completion_20260628/)*
-  Close remaining Medium maintainability/adapter/i18n/a11y/test-quality/curriculum/docs tracks. Evidence: M-SF-6; Primary M10/M12/M13; Sales T10/T11; Science ST-5/ST-7/ST-8/SP-2; CodeCamp MT-C1..C4/MT-X1; Games T5-T10; marketing test backfill.
-  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
 
 > **Coverage of record:** `audit-reports/monorepo-review-roadmap_20260626/medium-plus-coverage-matrix.md` maps every Medium-and-above migration track to exactly one wave (W0–W6). Low-severity items are listed there as explicitly deferred.
 
@@ -289,8 +171,6 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 > publishes post-review, post-approval hashes. Required subagent roles, evidence
 > receipts, stop-loss gates, and a three-game pilot are mandatory.
 
-- [ ] **Track: APK Multiplayer Platform Capability** *Link: [./tracks/apk_multiplayer_platform_capability_20260804/](./tracks/apk_multiplayer_platform_capability_20260804/)*
-  *Status: parked 2026-10-26 (Daniel, check E4): the games that shipped with the cutover are complete; this track is the larger September rebuild*
 
 - [x] **Track: APK Cross-Game Requirements and Capability Ontology — FAILED/SUPERSEDED, DO NOT CONSUME** *Link: [./archive/apk_cross_game_asset_ontology_20260712/](./archive/apk_cross_game_asset_ontology_20260712/)*
   Failed after structural tests and generated assumptions were incorrectly treated as source-grounded completion. All hashes are revoked; artifacts remain only as negative/failure evidence.
@@ -354,10 +234,6 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   owner browser inspection remain explicitly open.
 
 
-
-- [~] **Track: APK Standard Game Experience** *Link: [./tracks/apk_standard_game_experience_20260810/](./tracks/apk_standard_game_experience_20260810/)*
-  Briefing, guided tutorial, and class demonstration are in the live host. S4 debrief and S5 intern workflow stay dropped. S2 owner browser verification remains for later.
-  *Status: parked 2026-10-26 (Daniel, check E4): the games that shipped with the cutover are complete; this track is the larger September rebuild*
 
 - [x] **Track: APK Legacy Catalog Completion** *Link: [./archive/apk_legacy_catalog_completion_20260818/](./archive/apk_legacy_catalog_completion_20260818/)*
   Refactored the exact 20 remaining legacy catalog games into standard APK
@@ -433,19 +309,7 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   Author the Codecamp prerequisite graph, bind the current curriculum and PR exercises to objective/variant evidence, and add a tutorial-first Phaser 4 game-creation unit built on the Advantage Play Kit and React host components. Archived 2026-07-12.
 - [x] **Track: Shared Interactive Video and Tutorial Runtime** *Link: [./archive/shared_video_tutorial_runtime_20260710/](./archive/shared_video_tutorial_runtime_20260710/)*
   Build the React/Next/Vinext-compatible I Do and We Do runtime for YouTube/hosted video, diagrams, timestamped questions, tutorial repositories, deterministic step checks, and `practice.v1` evidence. Archived 2026-07-12.
-- [~] **Track: Codecamp Targeted Intervention Tutor** *Link: [./tracks/codecamp_intervention_tutor_20260710/](./tracks/codecamp_intervention_tutor_20260710/)*
-  Replace general chat with a MiMo-V2.5 intervention coach grounded in the current objective, activity step, test failure, misconceptions, hint history, and curated lesson/video/repository resources.
-  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
-- [~] **Track: Codecamp PR Review as Mastery Evidence** *Link: [./tracks/codecamp_pr_mastery_evaluation_20260710/](./tracks/codecamp_pr_mastery_evaluation_20260710/)*
-  Route PR review explicitly to OpenRouter `~x-ai/grok-latest`, expand the structured Zod result into graph-linked rubric evidence, preserve advisory review semantics, and feed validated results into KST+SRS without equating one approval with permanent mastery.
-  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
 
-- [~] **Track: Sales Advantage Shared Mastery Consumer** *Link: [./tracks/sales_mastery_consumer_20260810/](./tracks/sales_mastery_consumer_20260810/)*
-  Bind the approved Sales course to stable objectives and variants, map each
-  verified company organization to an isolated Mastery tenant, and project
-  eligible quiz and roleplay evidence into the shared KST/SRS runtime. Sales
-  remains a course and never owns CRM, licensing, invoice, or commission data.
-  *Status: kept and re-dated 2026-10-26 (Daniel, check E5): the work starts after PR's sales training source set passes Daniel's gates; no date until that approval page.*
 
 ---
 
@@ -455,13 +319,7 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 > preserving an immutable, reproducible release snapshot. This program establishes the
 > versioning foundation before the standalone workbook dashboard is imported.
 
-- [ ] **Track: Workbooks SSO Onboarding** *Link: [./tracks/workbooks_sso_onboarding_20260803/](./tracks/workbooks_sso_onboarding_20260803/)*
-  *Status: parked 2026-10-26 (Daniel, check E9): no work since July and September*
 
-- [ ] **Track: Versioned Workbook Content and Editions** *Link: [./tracks/workbook_content_versioning_20260711/](./tracks/workbook_content_versioning_20260711/)*
-  Define the shared article-and-asset catalog contract, publish immutable workbook editions,
-  and retain the provenance needed to reproduce every rendered workbook artifact.
-  *Status: parked 2026-10-26 (Daniel, check E9): no work since July and September*
 
 ---
 
@@ -471,15 +329,6 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 > These own build/deploy/QA only; they **consume** the security remediation waves as hard
 > preconditions and do not duplicate them (see `medium-plus-coverage-matrix.md`).
 
-- [~] **Track: Sales Advantage Go-Live** *Link: [./tracks/sales_advantage_golive_20260701/](./tracks/sales_advantage_golive_20260701/)*
-  Take `apps/sales-advantage` from code-complete to a deployed MVP. Feature surface (domain,
-  router, audio-upload route, rep/admin UI, chat, quiz, seed script) already exists on HEAD;
-  `sales_advantage_mvp_20260622` Phases 3–7 are implemented (checkboxes stale). This track
-  hard-gates on Wave 1 sales security (IDOR/route-gating/tRPC role-enum/XSS/schema drift),
-  seeds + human-approves real curriculum, adds Docker/cloudbuild, provisions the cloud
-  `sales_advantage` DB, deploys to Cloud Run, and runs end-to-end QA. Successor to
-  `sales_advantage_mvp_20260622` Phase 8.
-  *Status: kept and re-dated 2026-10-26 (Daniel, check E5): the work starts after PR's sales training source set passes Daniel's gates; no date until that approval page.*
 
 - [x] **Track: Marketing Go-Live** *Link: [./archive/marketing_golive_20260701/](./archive/marketing_golive_20260701/)*
   Take `apps/marketing` (the video-production pipeline; FR-1..FR-6 met, 151 tests green in the
@@ -494,17 +343,6 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   Add a standalone Measure methodology unit after AI Integration, then shift Monorepo, Cloud/Docker, and Real-World Practice to later unit numbers without disrupting interns currently in Unit 10 or Unit 11.
   Archived 2026-07-15 after production seed, Cloud Run deployment, authenticated curriculum/diagram acceptance, and the TenantDB production regression hotfix.
 
-- [~] **Track: CodeCamp Interactive Media and Diagrams Integration** *Link: [./tracks/codecamp_interactive_media_diagrams_20260709/](./tracks/codecamp_interactive_media_diagrams_20260709/)*
-  Introduce curated YouTube tutorial embeds and 16 unit-level visual diagrams/illustrations across the CodeCamp curriculum, adapting database seed data and frontend rendering components.
-  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
-
-- [~] **Track: Codecamp PR Review Recovery** *Link: [./tracks/codecamp_pr_review_recovery_20260820/](./tracks/codecamp_pr_review_recovery_20260820/)*
-  Stop Codecamp PR reviews from dying permanently on the first contract failure. Strip generated artifacts instead of killing the review, make model-shape violations retryable with a repair prompt, widen the retry budget, and show the learner the true review state instead of a permanent "pending". Code complete and verified 2026-08-20 (baseline recorded, phases 1-4 checkpointed); production deploy and live verification pending owner timing.
-  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
-
-- [~] **Track: Codecamp SSO Redirect Repair** *Link: [./tracks/codecamp_sso_redirect_repair_20260820/](./tracks/codecamp_sso_redirect_repair_20260820/)*
-  Repair the company SSO redirect chain: carry the destination through sign-in, stop overwriting the learner's language cookie, honor the Cloud Run forwarding hop in every auth route, and surface sign-in errors.
-  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
 
 
 
@@ -516,21 +354,11 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 
 
 
-- [ ] **Track: Sales and Marketing SSO Parity and Demo Accounts** *Link: [./tracks/sales_marketing_sso_parity_20260829/](./tracks/sales_marketing_sso_parity_20260829/)*
-  Port the Codecamp SSO redirect repair to Sales and Marketing: carry the destination through sign-in, stop overwriting the language cookie, port the forwarding-origin approval with the Codecamp callback-origin handoff, fail cleanly on unsafe return paths, surface sign-in errors, deny   no-role sessions, and provision demo-only acceptance accounts with generated credentials. Part of the five-app launch program; this is the SSO hard gate. Plan reviewed and approved 2026-08-29 (reviews/plan-review-a-2026-08-29-r5.json: pass).
-  *Status: parked 2026-10-26 (Daniel, check E11b): the marketing service stays up and the code stays; no work*
 
-- [ ] **Track: Accounting Dedicated Database Launch** *Link: [./tracks/accounting_dedicated_db_launch_20260830/](./tracks/accounting_dedicated_db_launch_20260830/)*
-  Take `apps/accounting`, the only one of the five company apps with no Cloud Run deployment, to production on its own dedicated database: a separate `accounting` database on the shared Cloud SQL instance following the company-identity layout (own drizzle journal, runtime client, migration/runtime roles, secrets), SSO origin-approval and redirect parity with the Sales repair, a candidate no-traffic Cloud Build pipeline with a manual acceptance-gated promotion script, and DNS for accounting.reading-advantage.com. Status: Draft 2026-08-30.
-  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
 
-- [ ] **Track: Codecamp Tutor Consolidation** *Link: [./tracks/codecamp_tutor_consolidation_20260820/](./tracks/codecamp_tutor_consolidation_20260820/)*
-  Retire the stateless /api/chat route and extend the intervention tutor with an ask mode, so all 88 lessons gain conversation memory, lesson-content grounding, curated resources, and support telemetry.
-  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
 
-- [ ] **Track: Codecamp Mastery Evidence Projection** *Link: [./tracks/codecamp_mastery_evidence_projection_20260820/](./tracks/codecamp_mastery_evidence_projection_20260820/)*
-  Make Codecamp learner evidence trustworthy (stored exercise submissions, recorded quiz attempts, earned theory completion), then open the knowledge-space projection for every module instead of only Unit 20.
-  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
+
+
 
 ---
 
@@ -542,21 +370,6 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 > tracks 2 and 3 may run in parallel after track 1; tracks 4 and 5 are
 > sequential after 1-3 to avoid conflicts on shared components.
 
-- [~] **Track: Reading Broken UX Fixes** *Link: [./tracks/broken_ux_fixes_20260911/](./tracks/broken_ux_fixes_20260911/)*
-  Fix 404 links, broken client directives, crash-risk imports, audio leaks, and visual typos from the UX audit. One-line and small fixes only. **FR-1..9 implemented 2026-09-11 (9 commits, 13/13 static tests); FR-10 games auth policy resolved; owner manual verification PASSED 2026-09-23 (session S5.1-S5.6; three live defects hotfixed). Phase 4 docs/doctor tasks remain open.**
-  *Status: parked 2026-10-26 (Daniel, check E10): no work since 2026-09-23; the Lane G browser check shows which fixes still matter*
-- [~] **Track: Reading Audio and Highlighting Correctness** *Link: [./tracks/audio_highlight_correctness_20260911/](./tracks/audio_highlight_correctness_20260911/)*
-  Consolidate four audio/highlight implementations into one shared hook; fix speed-switch restarts, double-advance race, timer leaks, and highlight color semantics. **Implemented 2026-09-11 (11 commits, 12/12 new tests); owner manual verification PASSED 2026-09-23 (session S5.7-S5.11). Phase 4 docs/doctor tasks remain open.**
-  *Status: parked 2026-10-26 (Daniel, check E10): no work since 2026-09-23; the Lane G browser check shows which fixes still matter*
-- [~] **Track: Reading Loading and State Correctness** *Link: [./tracks/loading_state_correctness_20260911/](./tracks/loading_state_correctness_20260911/)*
-  Fix double pagination, infinite-scroll race, stuck skeletons, translate request storm, render-phase side effects, and wrong KPI labels. **Implemented 2026-09-11 (11 commits, 14/14 new tests); owner manual verification PASSED 2026-09-23 (session S5.12-S5.15; translate creds gap noted). Phase 4 docs/doctor tasks remain open.**
-  *Status: parked 2026-10-26 (Daniel, check E10): no work since 2026-09-23; the Lane G browser check shows which fixes still matter*
-- [~] **Track: Reading Component Deduplication** *Link: [./tracks/component_deduplication_20260911/](./tracks/component_deduplication_20260911/)*
-  Merge ten forked component pairs (~2,200 duplicated quiz-card lines included), extract shared helpers, delete dead code. **Implemented 2026-09-11 in two parallel parts (18+ commits; ~1,990 forked quiz lines deleted; `system-articles.tsx` retained — two real importers); owner manual verification PASSED 2026-09-23 (session S5). Phase 4 docs/doctor tasks remain open.**
-  *Status: parked 2026-10-26 (Daniel, check E10): no work since 2026-09-23; the Lane G browser check shows which fixes still matter*
-- [~] **Track: Reading Structural UX Alignment** *Link: [./tracks/structural_ux_alignment_20260911/](./tracks/structural_ux_alignment_20260911/)*
-  Server-side dashboard/goals data, remove internal self-HTTP fetches, student-progress role check, server-owned level-test XP, i18n and a11y passes, shell cleanup. **Implemented 2026-09-11 (12 commits, 984 tests green); games-catalog card a11y deferred behind APK track's uncommitted files; owner manual verification PASSED 2026-09-23 (session S5.16-S5.20; i18n gap hotfixed as 3f85a13a4; sidebar/timeline client fetches filed as findings). Phase 4 docs/doctor tasks remain open.**
-  *Status: parked 2026-10-26 (Daniel, check E10): no work since 2026-09-23; the Lane G browser check shows which fixes still matter*
 
 ---
 
@@ -603,14 +416,7 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 > does not exist in this repo, so confirm the real deploy pipeline before
 > audit item 1 or the standalone-output rewrite.
 
-- [ ] **Track: Memory — Client Quick Wins** *Link: [./tracks/reading_mem_client_quick_20260918/](./tracks/reading_mem_client_quick_20260918/)*
-  Release article audio buffers, stop the audio cache-buster, close the
-  AudioContext, release per-sound Audio objects, reset the game store
-  (audit item 8; C13, C14, C21).
 
-- [ ] **Track: Memory — Bound the Metrics Cache** *Link: [./tracks/reading_mem_metrics_cache_20260918/](./tracks/reading_mem_metrics_cache_20260918/)*
-  Bound the three unbounded Maps in `lib/cache/metrics.ts` with FIFO eviction
-  and make `clear()` complete (audit item 3; S2, S3).
 
 ### Queued (planned — spec on pickup)
 
@@ -654,25 +460,529 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 > and `reports.tsx` have zero importers — delete them rather than fix them.
 > Do not redo `primary_proxy_role_normalization_20260728` casing work.
 
-- [ ] **Track: Primary Authorization Hardening** *Link: [./tracks/primary_authorization_hardening_20260912/](./tracks/primary_authorization_hardening_20260912/)*
-  Close the write-path holes: privilege escalation on `PATCH /api/users/[id]`, five unauthenticated API routes (including unbounded AI spend and path-join `unlink`), ten unguarded server actions including `deleteAllArticles`, client-authoritative XP, and cross-tenant student reads. Blocks tracks 2-6.
-- [ ] **Track: Primary Broken UX Fixes** *Link: [./tracks/primary_broken_ux_fixes_20260912/](./tracks/primary_broken_ux_fixes_20260912/)*
-  Fix Chinese message scopes, the blank `/admin` landing page, dead admin and footer links, `captoliza` typos in live files, the stray `act` import, and two `console` module imports. One-line and small fixes only.
-- [ ] **Track: Primary Audio and Highlighting Correctness** *Link: [./tracks/primary_audio_highlight_correctness_20260912/](./tracks/primary_audio_highlight_correctness_20260912/)*
-  No shared audio hook exists here. Extract one `useAudioSegment` hook, cancel the highlight `setTimeout` chain, fix `AudioButton` `load()` and zero end time, align lesson audio field names, and stop leaked clips.
-- [ ] **Track: Primary Loading and State Correctness** *Link: [./tracks/primary_loading_state_correctness_20260912/](./tracks/primary_loading_state_correctness_20260912/)*
-  Fix stuck skeletons, the games-page hydration mismatch, unbounded article scroll, the admin search storm, components declared inside a render body, and hardcoded Thai lookups.
-- [ ] **Track: Primary Component Deduplication** *Link: [./tracks/primary_component_deduplication_20260912/](./tracks/primary_component_deduplication_20260912/)*
-  Delete nine dead files first (including `class-roster.tsx` and `reports.tsx`), then merge nine fork pairs (6,082 identical lines). About 13,900 lines are removable.
-- [ ] **Track: Primary Structural Alignment (optional)** *Link: [./tracks/primary_structural_alignment_20260912/](./tracks/primary_structural_alignment_20260912/)*
-  Long tail: migrate 33 API routes onto `createTenantDB` and `assertCan`, add `error.tsx` per route group, and close remaining i18n and a11y gaps. Optional. Run after track 5.
 
 ---
 
 
 ---
+
+## Shelved Tracks
+
+- [ ] **Track: CI green on master** — *created 2026-11-15*
+  *Link: [./tracks/ci_green_master_20261115/](./tracks/ci_green_master_20261115/)*
+  *Status: shelved, not done (PM 2026-11-28). Systemic CI capacity drift after 18 rounds; needs runner capacity (deferred:spend, Task 1.5) or a global test timeout (deferred:public, Task 1.5 deploy gate).*
+
+- [ ] **Track: APK Arcade Portfolio Refactor** *Link: [./tracks/apk_arcade_portfolio_refactor_20260908/](./tracks/apk_arcade_portfolio_refactor_20260908/)*
+  Plan the complete game rebuild, shared arcade experience, listening, progression, and social play. Sol medium handoff is complete; implementation remains planned.
+  *Status: parked 2026-10-26 (Daniel, check E4): the games that shipped with the cutover are complete; this track is the larger September rebuild*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: APK Standard Game Experience** *Link: [./tracks/apk_standard_game_experience_20260810/](./tracks/apk_standard_game_experience_20260810/)*
+  Briefing, guided tutorial, and class demonstration are in the live host. S4 debrief and S5 intern workflow stay dropped. S2 owner browser verification remains for later.
+  *Status: parked 2026-10-26 (Daniel, check E4): the games that shipped with the cutover are complete; this track is the larger September rebuild*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Primary Parity Before the Cutover: quick fixes (existing track)** *Link: [./tracks/primary_parity_quick_fixes_20261011/](./tracks/primary_parity_quick_fixes_20261011/)*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Primary print kit look sync (light card)** — *created 2026-11-27* *Link: [./tracks/primary_print_kit_look_sync_20261127/](./tracks/primary_print_kit_look_sync_20261127/)*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Lexical matcher and article profile job (light card)** — *created 2026-11-27* *Link: [./tracks/lexical_matcher_profile_job_20261127/](./tracks/lexical_matcher_profile_job_20261127/)*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: B2C Phase 0 reader decisions spike (light card)** — *created 2026-11-27* *Link: [./tracks/reader_b2c_decisions_spike_20261127/](./tracks/reader_b2c_decisions_spike_20261127/)*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Reading Phases 2 to 8 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phases_2_to_8_20261127/](./tracks/reading_phases_2_to_8_20261127/)*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Tutor page Thai, A-63 (light card)** — *created 2026-11-27* *Link: [./tracks/tutor_page_thai_a63_20261127/](./tracks/tutor_page_thai_a63_20261127/)*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: www council pages** — *created 2026-11-27* *Link: [./tracks/www_council_20261127/](./tracks/www_council_20261127/)*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Primary In-App Help (What's New videos)** — *created 2026-10-23*
+  *Link: [./tracks/primary_in_app_help_20261023/](./tracks/primary_in_app_help_20261023/)*
+  *Status: live 2026-10-23 on revision 00141-nuh (in master); D5 open; plan approved 2026-10-23; owner decisions recorded (both hosts, all videos approved, sign-in help, plays log in the system role) | Priority: next, after the Boonyathat deploy*
+  *Note: contextual help button in the teacher and student shells; plays PR's tutorial video for the current page*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Architecture identity and provider debt** — *created 2026-11-11*
+  *Link: [./tracks/architecture_identity_provider_debt_20261111/](./tracks/architecture_identity_provider_debt_20261111/)*
+  *Description: Fix the 111 company identity isolation, company identity database, AI provider, and integration provider findings that the v1 architecture baseline accepts as debt, then remove them from the baseline.*
+  *Status: new, opened 2026-11-11; starts not before 2026-11-21 (after the 2026-11-20 Storytime release); due 2026-12-15 | Owner: Monorepo orchestrator | Depends on: task 1.4d of the architecture CI input pin track (closed 2026-11-19) | Priority: P2*
+  *Note: PM decision of 2026-11-11: the 111 findings (COMPANY_IDENTITY_PRODUCT_ISOLATION 93, COMPANY_IDENTITY_DB_BOUNDARY 5, AI_PROVIDER_BOUNDARY 11, INTEGRATION_PROVIDER_BOUNDARY 2) are accepted as debt only until this track closes. A new finding of these rules still fails CI. No push and no deploy.*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Primary public pages in the RPG skin (home, about, contact, Our books)** — *created 2026-10-07*
+  *Link: [./tracks/primary_public_pages_20261007/](./tracks/primary_public_pages_20261007/)*
+  *Status: spec with the owner decisions of 2026-10-07; code waits on branch `primary/public-pages` until the cutover passes | Priority: MEDIUM | Requested by the owner through PR*
+  *Note: PR writes the English copy against the section list and string keys (spec §4); Daniel the Thai; no vi strings.*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Primary RPG skin — every student page inside the Chibi Quest world** — *created 2026-10-06*
+  *Link: [./tracks/primary_rpg_skin_20261006/](./tracks/primary_rpg_skin_20261006/)*
+  *Status: Phase 0 approved 2026-10-06; Phases 1 to 3 (shell, home, picker, inventory, shop, battle, dashboard) done 2026-10-06, reports `phase1/`, `phase2/`, `phase3/index.html`; Phase 4 (remaining pages) next | Priority: CRITICAL | Design authority: `docs/primary-rpg-skin.md`*
+  *Note: Forge assets only (no ElvGames). 3D avatar approved; every 3D interaction has a 2D fallback through the games' selector. Owner gate after Phase 0 on the look.*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: ElvGames asset audit and removal (APK and the apps)** — *created 2026-10-06*
+  *Link: [./tracks/apk_elvgames_audit_20261006/](./tracks/apk_elvgames_audit_20261006/)*
+  *Status: upcoming | Priority: HIGH (license) | Owner rule 2026-10-06: Forge assets only*
+  *Note: Inventory every ElvGames file and reference (APK standard library, `standard-pack-qc`, the cartridges, `StudentCartridgeHost`), show the interim credit line, switch the cartridges to Forge packs, remove the files, add a CI gate. Tech-debt row 2026-10-06.*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Primary Proxy Role Normalization** *Link: [./tracks/primary_proxy_role_normalization_20260728/](./tracks/primary_proxy_role_normalization_20260728/)*
+  Normalize authenticated Primary role keys before access checks and keep the proxy on the Node runtime.
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Reading Remote Font Removal** *Link: [./tracks/reading_remote_font_removal_20260728/](./tracks/reading_remote_font_removal_20260728/)*
+  Remove external book-font imports from Reading’s global stylesheet for locally deterministic rendering.
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Company Finance Operations Foundation (first draft)** *Link: [./tracks/company_finance_operations_20260729/](./tracks/company_finance_operations_20260729/)*
+  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Accounting App Foundation** *Link: [./tracks/accounting_app_foundation_20260820/](./tracks/accounting_app_foundation_20260820/)*
+  Build `apps/accounting` on the Finance Operations foundation: Accounts SSO
+  sign-in, staff expense/bill submission with evidence, owner approval with
+  immutable audit, full double-entry ledger on a standard Thai SME chart of
+  accounts, Thai statutory support (VAT, WHT, tax invoices), and accountant
+  export. Story-shaped spec, 8 phases (S1–S8).
+  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Backend Capability Kernel** *Link: [./tracks/backend_capability_kernel_20260713/](./tracks/backend_capability_kernel_20260713/)*
+  Build capability descriptors, the policy executor, deterministic catalog and
+  generated route bindings, then prove one bounded small/new-app slice. **Depends
+  on Backend Architecture Enforcement.**
+  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Durable Job Worker Platform** *Link: [./tracks/durable_job_worker_platform_20260713/](./tracks/durable_job_worker_platform_20260713/)*
+  Generalize the proven Postgres `review_jobs` behavior into a durable job port
+  and `services/worker`. Contract/test work under `packages/backend/src/jobs`
+  depends on enforcement plus the accepted Kernel Task 1 package scaffold; it
+  may then run alongside the remaining kernel work. Capability-bound handlers
+  depend on full kernel acceptance.
+  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Company Employee Identity and SSO** *Link: [./tracks/company_identity_sso_20260715/](./tracks/company_identity_sso_20260715/)*
+  Create a separate employee identity database and first-party Accounts app,
+  provide shared SSO and app-scoped roles for Marketing, Sales Advantage, and
+  Codecamp Advantage, and safely migrate existing Codecamp accounts. Coordinates
+  with the architecture-enforcement and capability-kernel tracks. The successor
+  `small_company_admin_privileges_20260722` deliberately supersedes the
+  identity-only `COMPANY_ADMIN` product-access policy for this small company.
+  *Status: ARCHIVE-PENDING — remaining graph, documentation, legacy-auth retirement, final-review, and Kimi WebBridge acceptance tasks are tracked in the plan.*
+  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Reading Advantage Full Feature Review** *Link: [./tracks/reading_advantage_full_review_20260626/](./tracks/reading_advantage_full_review_20260626/)*
+  Reviews the oldest and largest legacy app, including direct DB/domain-bypass risk,
+  Firebase remnants, student/teacher/admin workflows, AI/content/audio/flashcard flows,
+  and migration-track proposals. Supersets the existing AGENTS.md audit stub. *Planning output complete for roadmap purposes; remediation ownership is now assigned through Waves 0-6.*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Wave 4 — App Security & Correctness Backlog (Medium+)** *Link: [./tracks/wave4_app_security_correctness_backlog_20260628/](./tracks/wave4_app_security_correctness_backlog_20260628/)*
+  Close remaining Medium+ security/tenant/authz/correctness tracks not in Wave 1. Evidence: Science ST-1/ST-2/ST-4; Reading SEC-6..10 / PB-4..8; CodeCamp MT-8..11/13/14; Sales T5/T8/T9; Primary M7/M9; www T9.
+  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Wave 5 — Public Surface Completion** *Link: [./tracks/wave5_public_surface_completion_20260628/](./tracks/wave5_public_surface_completion_20260628/)*
+  Finish non-claims public-surface defects: www forms/SEO/assets/i18n/a11y/comparison/nav/contact/test-hygiene, marketing schema/UX/i18n, Science de-Prisma deploy. Evidence: www T1/T2/T3/T6/T8/T11..T17; marketing schema/UX/i18n; Science ST-6.
+  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Wave 6 — Quality, i18n, Accessibility, Adapters & Docs Completion** *Link: [./tracks/wave6_quality_i18n_accessibility_completion_20260628/](./tracks/wave6_quality_i18n_accessibility_completion_20260628/)*
+  Close remaining Medium maintainability/adapter/i18n/a11y/test-quality/curriculum/docs tracks. Evidence: M-SF-6; Primary M10/M12/M13; Sales T10/T11; Science ST-5/ST-7/ST-8/SP-2; CodeCamp MT-C1..C4/MT-X1; Games T5-T10; marketing test backfill.
+  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: APK Multiplayer Platform Capability** *Link: [./tracks/apk_multiplayer_platform_capability_20260804/](./tracks/apk_multiplayer_platform_capability_20260804/)*
+  *Status: parked 2026-10-26 (Daniel, check E4): the games that shipped with the cutover are complete; this track is the larger September rebuild*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Codecamp Targeted Intervention Tutor** *Link: [./tracks/codecamp_intervention_tutor_20260710/](./tracks/codecamp_intervention_tutor_20260710/)*
+  Replace general chat with a MiMo-V2.5 intervention coach grounded in the current objective, activity step, test failure, misconceptions, hint history, and curated lesson/video/repository resources.
+  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Codecamp PR Review as Mastery Evidence** *Link: [./tracks/codecamp_pr_mastery_evaluation_20260710/](./tracks/codecamp_pr_mastery_evaluation_20260710/)*
+  Route PR review explicitly to OpenRouter `~x-ai/grok-latest`, expand the structured Zod result into graph-linked rubric evidence, preserve advisory review semantics, and feed validated results into KST+SRS without equating one approval with permanent mastery.
+  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Sales Advantage Shared Mastery Consumer** *Link: [./tracks/sales_mastery_consumer_20260810/](./tracks/sales_mastery_consumer_20260810/)*
+  Make the deployed Sales Advantage course a tenant-safe consumer of the shared Mastery Advantage KST/SRS runtime without adding CRM responsibilities.
+  *Status: kept and re-dated 2026-10-26 (Daniel, check E5): the work starts after PR's sales training source set passes Daniel's gates; no date until that approval page.*
+  *Note: shelved by PM 2026-11-27*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Workbooks SSO Onboarding** *Link: [./tracks/workbooks_sso_onboarding_20260803/](./tracks/workbooks_sso_onboarding_20260803/)*
+  *Status: parked 2026-10-26 (Daniel, check E9): no work since July and September*
+  *Status: shelved, not done (PM 2026-11-27).*
+  *Note: S5 provider-neutral deploy next after TS7*
+
+- [ ] **Track: Versioned Workbook Content and Editions** *Link: [./tracks/workbook_content_versioning_20260711/](./tracks/workbook_content_versioning_20260711/)*
+  Define the shared article-and-asset catalog contract, publish immutable workbook editions,
+  and retain the provenance needed to reproduce every rendered workbook artifact.
+  *Status: parked 2026-10-26 (Daniel, check E9): no work since July and September*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: CodeCamp Interactive Media and Diagrams Integration** *Link: [./tracks/codecamp_interactive_media_diagrams_20260709/](./tracks/codecamp_interactive_media_diagrams_20260709/)*
+  Introduce curated YouTube tutorial embeds and 16 unit-level visual diagrams/illustrations across the CodeCamp curriculum, adapting database seed data and frontend rendering components.
+  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Codecamp PR Review Recovery** *Link: [./tracks/codecamp_pr_review_recovery_20260820/](./tracks/codecamp_pr_review_recovery_20260820/)*
+  Stop Codecamp PR reviews from dying permanently on the first contract failure. Strip generated artifacts instead of killing the review, make model-shape violations retryable with a repair prompt, widen the retry budget, and show the learner the true review state instead of a permanent "pending". Code complete and verified 2026-08-20 (baseline recorded, phases 1-4 checkpointed); production deploy and live verification pending owner timing.
+  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Codecamp SSO Redirect Repair** *Link: [./tracks/codecamp_sso_redirect_repair_20260820/](./tracks/codecamp_sso_redirect_repair_20260820/)*
+  Repair the company SSO redirect chain: carry the destination through sign-in, stop overwriting the learner's language cookie, honor the Cloud Run forwarding hop in every auth route, and surface sign-in errors.
+  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Codecamp Tutor Consolidation** *Link: [./tracks/codecamp_tutor_consolidation_20260820/](./tracks/codecamp_tutor_consolidation_20260820/)*
+  Retire the stateless /api/chat route and extend the intervention tutor with an ask mode, so all 88 lessons gain conversation memory, lesson-content grounding, curated resources, and support telemetry.
+  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Codecamp Mastery Evidence Projection** *Link: [./tracks/codecamp_mastery_evidence_projection_20260820/](./tracks/codecamp_mastery_evidence_projection_20260820/)*
+  Make Codecamp learner evidence trustworthy (stored exercise submissions, recorded quiz attempts, earned theory completion), then open the knowledge-space projection for every module instead of only Unit 20.
+  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Reading Broken UX Fixes** *Link: [./tracks/broken_ux_fixes_20260911/](./tracks/broken_ux_fixes_20260911/)*
+  Fix 404 links, broken client directives, crash-risk imports, audio leaks, and visual typos from the UX audit. One-line and small fixes only. **FR-1..9 implemented 2026-09-11 (9 commits, 13/13 static tests); FR-10 games auth policy resolved; owner manual verification PASSED 2026-09-23 (session S5.1-S5.6; three live defects hotfixed). Phase 4 docs/doctor tasks remain open.**
+  *Status: parked 2026-10-26 (Daniel, check E10): no work since 2026-09-23; the Lane G browser check shows which fixes still matter*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Reading Audio and Highlighting Correctness** *Link: [./tracks/audio_highlight_correctness_20260911/](./tracks/audio_highlight_correctness_20260911/)*
+  Consolidate four audio/highlight implementations into one shared hook; fix speed-switch restarts, double-advance race, timer leaks, and highlight color semantics. **Implemented 2026-09-11 (11 commits, 12/12 new tests); owner manual verification PASSED 2026-09-23 (session S5.7-S5.11). Phase 4 docs/doctor tasks remain open.**
+  *Status: parked 2026-10-26 (Daniel, check E10): no work since 2026-09-23; the Lane G browser check shows which fixes still matter*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Reading Loading and State Correctness** *Link: [./tracks/loading_state_correctness_20260911/](./tracks/loading_state_correctness_20260911/)*
+  Fix double pagination, infinite-scroll race, stuck skeletons, translate request storm, render-phase side effects, and wrong KPI labels. **Implemented 2026-09-11 (11 commits, 14/14 new tests); owner manual verification PASSED 2026-09-23 (session S5.12-S5.15; translate creds gap noted). Phase 4 docs/doctor tasks remain open.**
+  *Status: parked 2026-10-26 (Daniel, check E10): no work since 2026-09-23; the Lane G browser check shows which fixes still matter*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Reading Component Deduplication** *Link: [./tracks/component_deduplication_20260911/](./tracks/component_deduplication_20260911/)*
+  Merge ten forked component pairs (~2,200 duplicated quiz-card lines included), extract shared helpers, delete dead code. **Implemented 2026-09-11 in two parallel parts (18+ commits; ~1,990 forked quiz lines deleted; `system-articles.tsx` retained — two real importers); owner manual verification PASSED 2026-09-23 (session S5). Phase 4 docs/doctor tasks remain open.**
+  *Status: parked 2026-10-26 (Daniel, check E10): no work since 2026-09-23; the Lane G browser check shows which fixes still matter*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Reading Structural UX Alignment** *Link: [./tracks/structural_ux_alignment_20260911/](./tracks/structural_ux_alignment_20260911/)*
+  Server-side dashboard/goals data, remove internal self-HTTP fetches, student-progress role check, server-owned level-test XP, i18n and a11y passes, shell cleanup. **Implemented 2026-09-11 (12 commits, 984 tests green); games-catalog card a11y deferred behind APK track's uncommitted files; owner manual verification PASSED 2026-09-23 (session S5.16-S5.20; i18n gap hotfixed as 3f85a13a4; sidebar/timeline client fetches filed as findings). Phase 4 docs/doctor tasks remain open.**
+  *Status: parked 2026-10-26 (Daniel, check E10): no work since 2026-09-23; the Lane G browser check shows which fixes still matter*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Memory — Client Quick Wins** *Link: [./tracks/reading_mem_client_quick_20260918/](./tracks/reading_mem_client_quick_20260918/)*
+  Release article audio buffers, stop the audio cache-buster, close the
+  AudioContext, release per-sound Audio objects, reset the game store
+  (audit item 8; C13, C14, C21).
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Memory — Bound the Metrics Cache** *Link: [./tracks/reading_mem_metrics_cache_20260918/](./tracks/reading_mem_metrics_cache_20260918/)*
+  Bound the three unbounded Maps in `lib/cache/metrics.ts` with FIFO eviction
+  and make `clear()` complete (audit item 3; S2, S3).
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Observability Stack: Sentry + Request Context + Tracing** *Link: [./tracks/observability_stack_20260603/](./tracks/observability_stack_20260603/)*
+  Add `@sentry/nextjs`; create `sentry.client.config.ts` and `sentry.server.config.ts`. Add `instrumentation.ts` registering Sentry + `@opentelemetry/sdk-node` + `@opentelemetry/exporter-trace-otlp-http`. Introduce `AsyncLocalStorage<RequestContext>` to auto-attach `requestId`/`userId`/`latencyMs` to every log. Migrate 5 largest `route.ts` files' catch blocks from `console.error` to `logger.error`. Wrap `generateObject` calls in real OTel spans. Resolves F-902, F-903, F-904, F-905, F-906. 1 week. **Medium.** **Track 9.**
+  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Captcha Verification Integration** *Link: [./tracks/captcha_verification_20260703/](./tracks/captcha_verification_20260703/)*
+  Integrate a real captcha provider (reCAPTCHA, hCaptcha, or Cloudflare Turnstile) with the `captchaRequired` trigger added by `rate_limiter_v2_20260603`. Verifies `captchaToken` on login when `captchaRequired` is set. **Follow-up to Track 10** (`rate_limiter_v2_20260603`).
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: AGENTS.md Compliance Audit — reading-advantage** *Link: [./tracks/reading_advantage_agents_md_audit_20260610/](./tracks/reading_advantage_agents_md_audit_20260610/)*
+  **STUB — scheduled 2026-06-10.** Largest known gap: **209** `app/**/route.ts` files import `db` directly, **0** route through `@reading-advantage/domain`/`assertCan`/`TenantDB` (~8× the science pilot's F-305 surface). Produces the audit artifact set + proposed migration tracks; reconciles `audit_20260526`.
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: www change list (standing)** — *created 2026-10-27*
+  *Link: [./tracks/www_change_list_20261027/](./tracks/www_change_list_20261027/)*
+  *Status: active, standing (no end date); Phase 0 open | Priority: MEDIUM | Requested by Daniel 2026-10-26 (tracks page, row E8)*
+  *Note: PR keeps one www change list in its repository. Each Monday the PM orchestrator sends the new entries to Monorepo. This standing track builds them weekly. It replaces the two archived July www tracks.*
+  *2026-11-27: The deploy traffic guard restores LATEST for www when an older revision serves all traffic. The guard reports held traffic for gated services. The manual release checks remain in place.*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Reactive Query Layer** — **STUB**
+  *Link: [./tracks/reactive_query_layer_20260522/](./tracks/reactive_query_layer_20260522/)*
+  Reactive queries on Postgres + Drizzle + tRPC. **Stub only** — captures design decisions settled 2026-05-22 (no codegen; domain layer is the instrumentation point; read/write seam; connection model; pooler caveat). Blocked on the Prisma→Drizzle migration (Track 4) and Connection Pooling; the reactivity approach (LISTEN/NOTIFY vs sync engine vs WAL) must be chosen before it can be planned.
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Storage Hardening and Floci Verification**
+  *Link: [./tracks/storage_hardening_20260611/](./tracks/storage_hardening_20260611/)*
+  Finish `exists()` error classification, URL encoding, and safe configuration
+  diagnostics. Add pinned Floci 1.7.0 for local development and explicit storage
+  integration gates in CI. Signed GET and private-by-default uploads are complete.
+  Sales, Accounting, and Reading now consume the adapter. Legacy Reading and
+  Primary GCS cutovers remain deferred under the portfolio hold policy.
+  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Primary Core Interaction Quality** *Link: [./tracks/primary_core_interaction_quality_20261005/](./tracks/primary_core_interaction_quality_20261005/)*
+  Lane G. Browser-verify the September audio, loading, and dedup fixes; bring the reader, audio control, flashcard review, practice activities, lesson task components, and catalog copy to the Lane C quality bar. Created 2026-10-05. Re-dated 2026-10-26 (C5): Phases 1-4 after Storytime release 1 (2026-12-01); Phase 0 runs now (C6).
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Chibi Quest Reskins (wave 1, semester 2)** *Link: [./tracks/primary_quest_reskins_20261005/](./tracks/primary_quest_reskins_20261005/)*
+  RPG frame on daily activities, no schema. Program: measure/chibi-quest-primary-program.md. Created 2026-10-05. Re-dated 2026-10-26 (C5): after Storytime release 1 (2026-12-01).
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: The Expedition Loop and the World Map (wave 2, semester 2)** *Link: [./tracks/primary_expedition_loop_20261005/](./tracks/primary_expedition_loop_20261005/)*
+  Monster Encounters port as the expedition after every article; world map with 14 regions by Primary level; class spell; campaign certificate. After the APK 3D port merge. Created 2026-10-05. Re-dated 2026-10-26 (C5): after Storytime release 1 (2026-12-01).
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: The Guild Hall, Milestones, Bestiary, Familiars (wave 3, semester 2)** *Link: [./tracks/primary_guild_hall_20261005/](./tracks/primary_guild_hall_20261005/)*
+  Guild milestones replace the school leaderboard; guild hall; class bestiary; familiars. After Class Quest. Created 2026-10-05.
+  *Status: parked 2026-10-26 (Daniel): the guild lives in the 3D browser game Chibi Quest (advantage-mmorpg, a separate app on its own subdomain), not in the Chibi Quest Expansion Pack of Primary Advantage; Primary wave 3 drops the guild parts. Daniel: "Keep this information for history. We may want to expand PA further for next school year." Corrected 2026-10-27 (Daniel, answer B4): the Expansion Pack is the deep visual refresh of Primary Advantage (avatars, games, GP); the 3D game is a separate app.*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Primary Mastery Evidence (T2 of the Primary Mastery Graph Program)** (created 2026-10-06 at the owner's request; lane-h; Phases 0-4 implemented and verified on a clone of the production copy the same day, 1361 evidence rows from 1065 legacy quiz rows; merged into integration 146e46261; the per-phase owner checks are open) *Link: [./tracks/primary_mastery_evidence_20261006/](./tracks/primary_mastery_evidence_20261006/)*
+  `recordPrimaryEvidence`, the evidence policy as data (program 4.2), the question, flashcard, and game source adapters, the durable job, tenant scoping, and the evidence summary for calibration. Shadow mode: evidence only, no adaptation, no UI.
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Primary YLE-format Starters Tasks** (created 2026-10-07 after the owner approved the spec and plan; lane-h; starts after the 2026-10-11 deploy; migration in the 2026-11-09 window) *Link: [./tracks/primary_yle_starters_20261007/](./tracks/primary_yle_starters_20261007/)*
+  The five Starters reading and writing task models: item contract and JSON Schema, practice and secure importers, exact-key matcher, task screens, after-reading lesson step, level bank sets, secure test sittings, and evidence from every answer. Catalog: `measure/primary-yle-task-models.md`.
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Primary Knowledge State (T3 of the Primary Mastery Graph Program)** (created 2026-10-07 on owner decision D8; lane-h; build after the freeze, shadow mode first; move window 2026-12-14 per owner decision C1 2026-10-26) *Link: [./tracks/primary_knowledge_state_20261007/](./tracks/primary_knowledge_state_20261007/)*
+  Graph slice, `getStudentKnowledgeState` over `buildKstState`, cold-start seed, shadow log after each evidence job, level test readiness signal, projections for T5, and a SYSTEM-only admin view. No student, teacher, or parent screen changes.
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Monorepo Continuous Deployment** (created 2026-10-09; spec only; code after the Primary cutover and the end of the freeze) *Link: [./tracks/monorepo_cd_20261009/](./tracks/monorepo_cd_20261009/)*
+  A push to master deploys each changed app: one shared GitHub deploy workflow, an app gate, tagged rollout with approval for Primary, keyless auth, and rollback. Platform changes run on Reading Advantage first, then Storytime, then the back office apps (accounting, workbooks, marketing, accounts); Primary Advantage is last, after the same change runs clean on the others.
+  *Note: Daniel 2026-11-27: Primary Advantage has current users, so it is last for every platform change.*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Shared Accounts Across Apps** (created 2026-10-09; spec only; code after the Primary cutover and the end of the freeze) *Link: [./tracks/shared_accounts_20261009/](./tracks/shared_accounts_20261009/)*
+  One account for each person across all apps: a shared learner identity database and a session cookie on .reading-advantage.com for students and teachers, and the existing company identity with a role per app for staff. Reading starts on shared accounts; Primary users move after that.
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Primary Parity Before the Cutover: cleanup (System Testing page, Admin Article Creation, content generation, old game host M4 with the ElvGames copy first, old game URL redirects, AI model configuration)**
+  *Link: [./tracks/primary_parity_cleanup_20261011/](./tracks/primary_parity_cleanup_20261011/)*
+  *Set: Primary Parity Before the Cutover (`primary_parity_20261011`), order 2*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Accounting Drive intake** — *created 2026-11-09*
+  *Link: [./tracks/accounting_drive_intake_20261109/](./tracks/accounting_drive_intake_20261109/)*
+  *Status: in progress (Phases 1, 2, 3, and 4 accepted, checkpoints f7f0e0960, e592f8246, 67fd3ab0d, 09e8ba242; Phase 10 year files: third dry run a5370dcbc parsed 14 of 118; the production import waits for task 9.7 and Daniel's word; ACC434: task 9.6a (PM decision 2026-11-15) wires the runner and the PROJECT_ID and VERTEX_LOCATION job variables) | Feature, PM request A-52 | Build starts after 2026-11-20, or earlier only in a slot that Storytime does not need | Drive intake poll, Gemini on Vertex for non-text PDFs, a CEO monthly close with a lock and an audit row, a read-only Tutor settlement proposal, and a stub parsing section until the structure report of 2026-11-11 | Deferred: `deferred:pm` for the first load, the structure report, the invoice pull job, the Tutor endpoints, the Drive IAM grant, the PA-INV and Storytime sources, and the Accounts role seed; `deferred:daniel` for the deploy and the traffic move*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Master push readiness** — *created 2026-11-12*
+  *Link: [./tracks/master_push_readiness_20261112/](./tracks/master_push_readiness_20261112/)*
+  *Status: Phase 1 accepted 2026-11-13 at be528a025 (phase-acceptance pass, route opencode/minimax-m3.1-flash-free#high; nine nonblocking findings recorded in the plan; Review A and Review B pass at b7180a7f4, the adversarial run passes at a8a336ea8 with 10 of 10 mutants killed; PM decisions of 2026-11-13 07:20 recorded in the plan) | Chore, in-repo plan of PM assignment A-55 (master push of about 11-17), PM decisions 2 and 3 of 2026-11-12 | Owner chain: Daniel (owner; push word, traffic word) → Monorepo orchestrator (track owner) → PM orchestrator | Phase 1: move the codecamp scheduler step from the push file to the traffic file (default option B) | Tasks 1.7 (`deferred:pm`), 1.8 (`deferred:daniel-push`), and 1.9 (`deferred:push-list`) stay open; task 1.9 carries F602 and F701 as preconditions of the first codecamp traffic move | Phase 2 starts after the deploy word list goes to Daniel; it holds the 4 old Primary test failures and the 2 suites that do not load, not a push blocker | Deferred: `deferred:pm` for the Cloud Build scheduler IAM grant, `deferred:daniel-push` for the cd-apps run after the push (no run id yet)*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: apk_kit_defect_remediation_20260803**
+  *Link: [./tracks/apk_kit_defect_remediation_20260803/](./tracks/apk_kit_defect_remediation_20260803/)*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: game_catalog_route_repair_20260713**
+  *Link: [./tracks/game_catalog_route_repair_20260713/](./tracks/game_catalog_route_repair_20260713/)*
+  *Status: shelved, not done (PM 2026-11-27).*
+
+- [ ] **Track: Science Advantage Relaunch** *Link: [./tracks/science_advantage_relaunch_20261006/](./tracks/science_advantage_relaunch_20261006/)*
+  Review of apps/science-advantage and the Nov 2026 to May 2027 plan: Science as a program of the shared platform, workbook digital twin, Mastery tag/shadow/adaptive. All decisions approved 2026-10-06; Phase 0 in progress.
+  *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
+
+- [ ] **Track: Math Advantage Program** *Link: [./tracks/math_advantage_program_20261006/](./tracks/math_advantage_program_20261006/)*
+  Math as a program of the shared platform: P3 and P4 Book 1, generated practice on the Mastery runtime, demo 2027-03-08. All decisions approved 2026-10-06; Phase 0 in progress. Parked by Daniel.
+  *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling; Math is parked by Daniel.*
+
+- [ ] **Track: Zhongwen Advantage Program** *Link: [./tracks/zhongwen_advantage_program_20261006/](./tracks/zhongwen_advantage_program_20261006/)*
+  Zhongwen as a program of the shared platform: YCT 1 and 2, English lesson shape with a script layer, demo 2027-03-29 for May 2027 (Daniel's decision). All decisions approved 2026-10-06; Phase 0 in progress.
+  *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: CodeCamp public origin fix (light card)** — *created 2026-11-30, archived 2026-12-02; done* *Link: [./archive/codecamp_public_origin_fix_20261130/](./archive/codecamp_public_origin_fix_20261130/)*
+  *CodeCamp promoted to Next.js 16.4.6; the 500 was run.app-host-only by design.*
+  *Evidence: promoted `codecamp-advantage-00029-jir` to 100%; rollback target `codecamp-advantage-min0c`; root cause in `apps/codecamp-advantage/lib/public-url.ts:79-103,146` (fail-closed on unapproved hosts). Tech-debt row added for the 500-vs-4xx choice.*
+
+- [x] **Track: Next.js security upgrade** *(nextjs_security_upgrade_20261127)* — *created 2026-11-27, archived 2026-12-02; done* *Link: [./archive/nextjs_security_upgrade_20261127/](./archive/nextjs_security_upgrade_20261127/)*
+  *Next.js 16.4.6 shipped: www, marketing, accounting, storytime, accounts, primary promoted; codecamp moved to codecamp_public_origin_fix_20261130; reading, sales, workbooks code-only until their own rollouts.*
+  *Final acceptance: not run as a separate role; PM decision 2026-12-02 closes the card on the Phase 1 acceptance gate and the recorded Phase 2 production evidence.*
+  *Evidence: Phase 1 acceptance gate `pass` at `2dbb1840580ca06e367ed53c25808e5bcbab34fb` (`measure/runs/nextjs_security_upgrade_20261127/phase-acceptance-2dbb184.json`, committed in `f4032708e`); merge to master `9e863f4f7`; ensure-traffic fix `82618e6bc`.*
+
+- [x] **Track: GCP cost settings (light card)** — *created 2026-11-29, archived 2026-11-30* *Link: [./archive/gcp_cost_settings_20261129/](./archive/gcp_cost_settings_20261129/)*
+  Closed at `be7a116b2`; final tables commit `6d84a0c30`. Realized saving about USD 142.24 (THB 4,830) per month. 1,807 stale revisions deleted; four `_cloudbuild` buckets emptied with a 30-day lifecycle; ten Artifact Registry cleanup policies applied. www retry failed its p95 gate and stayed on `www-reading-advantage-00274-pp5`. Decision D (PM 2026-11-30): no whole-bucket deletion; the legacy GCR bucket holds about 55.7 GB of publicly served live content. Containers-only cleanup moves to the queued card `gcr_containers_cleanup_20261130`; no wait.
+
+- [x] **Track: Storytime L2 unit 2 app packages (light card)** — *created 2026-11-29, archived 2026-11-29* *Link: [./archive/storytime_l2u2_packages_20261129/](./archive/storytime_l2u2_packages_20261129/)*
+  Received weeks 9 to 16 at Workbooks commit 46ccf50c, updated the 8 pinned tests to the new receipt, and moved Storytime App traffic to revision `storytime-app-00048-xel`. Content commit `42b7711942b83a01efe2900caba398b32d888397`.
+- [x] **Track: Remove the void Storytime code from Primary** — *created 2026-11-07, archived 2026-11-27*
+  *Link: [./archive/primary_storytime_removal_20261107/](./archive/primary_storytime_removal_20261107/)*
+  *Description: Remove the void Storytime code from apps/primary-advantage (code part of task 7.1 of storytime_app_rebuild_20261025), so that Storytime lives only in apps/storytime. The route leaves production at the next Primary deploy by the team.*
+  *Status: done; Phase 1 accepted at e62a8eba7. Phase 2 closed on the serving revision 00141 and route 404. Phase 3 accepted on the recorded phase results (ccb3ba4e7), 2026-11-27.*
+  *Note: Daniel 2026-11-07: "Are we back to the Storytime app inside Primary for a third time after I have originated that?" 25 files deleted, 9 edited in apps/primary-advantage. The bucket prefix gs://primary-app-storage/storytime/ stays untouched. No push and no deploy.*
+
+- [x] **Track: Primary Authorization Hardening** — *archived 2026-11-27* *Link: [./archive/primary_authorization_hardening_20260912/](./archive/primary_authorization_hardening_20260912/)*
+  Close the write-path holes: privilege escalation on `PATCH /api/users/[id]`, five unauthenticated API routes (including unbounded AI spend and path-join `unlink`), ten unguarded server actions including `deleteAllArticles`, client-authoritative XP, and cross-tenant student reads. Blocks tracks 2-6.
+  *Status: done; all tasks closed (PM 2026-11-27).*
+  *Note: PM accepted the recorded phase results 2026-11-27 (25c925ed8); no Primary code changed.*
+
+- [x] **Track: Primary Broken UX Fixes** — *archived 2026-11-27* *Link: [./archive/primary_broken_ux_fixes_20260912/](./archive/primary_broken_ux_fixes_20260912/)*
+  Fix Chinese message scopes, the blank `/admin` landing page, dead admin and footer links, `captoliza` typos in live files, the stray `act` import, and two `console` module imports. One-line and small fixes only.
+  *Status: done; all tasks closed (PM 2026-11-27).*
+  *Note: PM accepted the recorded phase results 2026-11-27 (25c925ed8); no Primary code changed.*
+
+- [x] **Track: Primary Audio and Highlighting Correctness** — *archived 2026-11-27* *Link: [./archive/primary_audio_highlight_correctness_20260912/](./archive/primary_audio_highlight_correctness_20260912/)*
+  No shared audio hook exists here. Extract one `useAudioSegment` hook, cancel the highlight `setTimeout` chain, fix `AudioButton` `load()` and zero end time, align lesson audio field names, and stop leaked clips.
+  *Status: done; all tasks closed (PM 2026-11-27).*
+  *Note: PM accepted the recorded phase results 2026-11-27 (25c925ed8); no Primary code changed.*
+
+- [x] **Track: Primary Loading and State Correctness** — *archived 2026-11-27* *Link: [./archive/primary_loading_state_correctness_20260912/](./archive/primary_loading_state_correctness_20260912/)*
+  Fix stuck skeletons, the games-page hydration mismatch, unbounded article scroll, the admin search storm, components declared inside a render body, and hardcoded Thai lookups.
+  *Status: done; all tasks closed (PM 2026-11-27).*
+  *Note: PM accepted the recorded phase results 2026-11-27 (25c925ed8); no Primary code changed.*
+
+- [x] **Track: Primary Component Deduplication** — *archived 2026-11-27* *Link: [./archive/primary_component_deduplication_20260912/](./archive/primary_component_deduplication_20260912/)*
+  Delete nine dead files first (including `class-roster.tsx` and `reports.tsx`), then merge nine fork pairs (6,082 identical lines). About 13,900 lines are removable.
+  *Status: done; all tasks closed (PM 2026-11-27).*
+  *Note: PM accepted the recorded phase results 2026-11-27 (25c925ed8); no Primary code changed.*
+
+- [x] **Track: Primary Structural Alignment (optional)** — *archived 2026-11-27* *Link: [./archive/primary_structural_alignment_20260912/](./archive/primary_structural_alignment_20260912/)*
+  Long tail: migrate 33 API routes onto `createTenantDB` and `assertCan`, add `error.tsx` per route group, and close remaining i18n and a11y gaps. Optional. Run after track 5.
+  *Status: done; all tasks closed (PM 2026-11-27).*
+  *Note: PM accepted the recorded phase results 2026-11-27 (25c925ed8); no Primary code changed.*
+
+- [x] **Track: codecamp-advantage — Cloud Run Cold-Start Fix** — *archived 2026-11-27*
+  *Link: [./archive/codecamp_infra_cold_start_20260608/](./archive/codecamp_infra_cold_start_20260608/)*
+  *Description: Fix Cloud Run cold-start time exceeding the 5-second P0 budget. Likely fixes: container min-instances configuration, image-size reduction, or startup hook optimization.*
+  Fix Cloud Run cold-start time exceeding the 5-second P0 budget.
+  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
+  *Status: done; all tasks closed (PM 2026-11-27).*
+
+- [x] **Track: codecamp-advantage — Warm Dashboard Performance** — *archived 2026-11-27*
+  *Link: [./archive/codecamp_perf_warm_dashboard_20260608/](./archive/codecamp_perf_warm_dashboard_20260608/)*
+  *Description: Bring the warm-dashboard page load under the 1000ms P1 budget. The Phase 6 prod-smoke suite measured 1363ms (36% over budget) on a warm request to /en/. Likely fixes: server-side render caching of the dashboard shell, prefetch of getUserDashboard on the auth wall, or Cloud Run concurrency tuning.*
+  Bring the warm-dashboard page load under the 1000ms P1 budget.
+  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
+  *Status: done; all tasks closed (PM 2026-11-27).*
+
+- [x] **Track: www daily blog posts of PR** — *created 2026-11-15, archived 2026-11-26*
+  *Link: [./archive/www_daily_blog_posts_20261115/](./archive/www_daily_blog_posts_20261115/)*
+  *The daily blog posts of PR on the www blog, one task per post, written from docs/blog-post-format.md.*
+  *Status: active, light lane; post 2026-11-15 (`a-five-year-old-reads-by-herself`) live; one task per post; the track stays open for later daily posts | Owner: Monorepo orchestrator | PM task A-61 follow-up*
+  *Note: PR's daily posts in en and th, written from `apps/www-reading-advantage/docs/blog-post-format.md` (track `www_blog_rich_format_20261115`, archived 2026-11-18). www-only push is standing-approved (Daniel 2026-11-15).*
+  *Note: Closed by PM 2026-11-26: all tasks closed*
+
+- [x] **Track: Security upgrade — Next.js, React, sharp and the critical and high npm fixes** — *created 2026-10-26, archived 2026-11-26*
+  *Link: [./archive/security_upgrade_20261026/](./archive/security_upgrade_20261026/)*
+  *Upgrade next to 16.4.1, react and react-dom to 19.2.9, sharp to 0.35.5 or later, and every other critical or high npm fix that is a patch or a minor bump. Add a version-guard test that reads pnpm-lock.yaml. Verify each deployed app. Write the redeploy list. Merge to the local master. Push and deploy stay with Daniel's team.*
+  *Status: active, opened 2026-10-26; audit done; Phase 1 (version guard and upgrade) next | Owner: Monorepo orchestrator | PM assignment A-21 | Due 2026-10-27 | Priority: TOP*
+  *Note: Daniel 2026-10-26: "Somebad CVEs came out on NePM this week. We need an audit and update with redeploy ASAP." `pnpm audit --json` reports 8 critical and 93 high advisories over 32 packages. Targets: next 16.4.1, react and react-dom 19.2.9, sharp 0.35.5 or later, plus every patch and minor fix. The audit file is [audit-2026-10-26.md](./tracks/security_upgrade_20261026/audit-2026-10-26.md). The supply chain check found no hit. Push and deploy stay with Daniel's team.*
+  *Note: Closed by PM 2026-11-26: all tasks closed*
+
+- [x] **Track: Real Advantage logos on the www site** — *created 2026-10-08, archived 2026-11-26*
+  *Link: [./archive/www_real_logos_20261008/](./archive/www_real_logos_20261008/)*
+  *Replace the placeholder product wordmarks on the www site with the approved Advantage logo files from advantage-pr.*
+  *Status: queued; starts after the Primary cutover blockers | Priority: MEDIUM | Requested by PR (logos approved by Daniel 2026-10-08)*
+  *Note: Thai lockups approved 2026-10-08 (advantage-pr e222d0e); the Primary app logo waits until after the freeze.*
+  *Note: Closed by PM 2026-11-26: all tasks closed*
+
+- [x] **Track: Storytime app rebuild (an app in the monorepo)** — *created 2026-10-25, archived 2026-11-26*
+  *Link: [./archive/storytime_app_rebuild_20261025/](./archive/storytime_app_rebuild_20261025/)*
+  *Rebuild Storytime Advantage as its own app (apps/storytime) inside reading-advantage-monorepo, with its own Cloud Run service and container (S30) and native package sharing with primary-advantage: a teacher app and an at-home app. Milestone 1 is one week end to end: the teacher app, the at-home app, one read-along, one decodable, and one song at Daniel's quality bar.*
+  *Status: active, opened 2026-10-25; Phase 1 (app scaffold and service config) next | Owner: Monorepo orchestrator | Milestone 1: one week end to end (teacher app, at-home app, one read-along, one decodable, one song) at Daniel's quality bar | Release goal: internal release 1 on 2026-12-01 (S17 scope open until after milestone 1)*
+  *Note: Daniel 2026-10-25: "Storytime is an APP in the MONOREPO." `apps/storytime` with its own Cloud Run service and container (`storytime-app`, S30), sharing packages with primary-advantage. Printed QR paths `/th/st/<level>/<week>` must answer before about 2026-11-22. S1–S28 survival report: [docs/s1-s28-survival.md](./tracks/storytime_app_rebuild_20261025/docs/s1-s28-survival.md).*
+  *Note: Closed by PM 2026-11-26: done by the Storytime launch; live since 2026-11-26 on storytime-app-00045-jeg*
+
+- [x] **Track: Storytime at-home release (weeks 1 to 7 in the app)** — *created 2026-11-06, archived 2026-11-26*
+  *Link: [./archive/storytime_at_home_release_20261106/](./archive/storytime_at_home_release_20261106/)*
+  *Bring Storytime weeks 1 to 7 into the app for the at-home release of 2026-11-20: receive the Workbooks week packages of commit 82f88853 (w01 r2 in its own commit, w02 to w07 as draft), receive the approved A-42 pin after Daniel's content check of 2026-11-16, and deploy on Daniel's word.*
+  *Status: active, opened 2026-11-06; Phase 1 received locally at f2989514d, not deployed | Owner: Monorepo orchestrator | Parent: storytime_app_rebuild_20261025 | Phase 1 local commits by 2026-11-14, date needed 2026-11-16; Phase 3 deploy target 2026-11-20 (`deferred:daniel`); Phase 4 Entry redesign (A-71) planned 2026-11-20, preview by 2026-11-22 12:00 ICT*
+  *Note: PM decision 2026-11-05 moved tasks 3.10 and 3.11 of the parent here. PM hand-off 2026-11-06: 7 week packages from Workbooks commit 82f88853. Dependency: Red and Green of Phase 1 start after the parent Phase 3 heading carries its checkpoint. No push and no deploy without Daniel's word.*
+  *Note: Closed by PM 2026-11-26: done by the Storytime launch; live since 2026-11-26 on storytime-app-00045-jeg*
+
+- [x] **Track: Sales Advantage 2027 training — roleplay scoring repair and curriculum rebuild** — *created 2026-10-15, archived 2026-11-26*
+  *Link: [./archive/sales_training_2027_20261015/](./archive/sales_training_2027_20261015/)*
+  *Sales Advantage 2027 training: repair roleplay scoring (Thai and English) and rebuild the curriculum for the 2027 products and sales strategies, agreed with the PR session.*
+  *Status: S1 (scoring bug fix) code done, deploy after the Primary cutover, merged into master 2026-10-23 (branch sales/training-2027 removed); S2–S11 start after the PR source-set commit and the end of the feature freeze; tutor access needs the CONTRACTOR role (Monorepo, after the cutover) | Priority: HIGH | Requested by the owner; scope agreed with PR*
+  *Note: roleplay scoring fails in production for every recording (Responses format rejects audio); models: qwen/qwen3.8-omni-flash, backup google/gemini-2.5-flash-lite.*
+  *Status: kept and re-dated 2026-10-26 (Daniel, check E5): the work starts after PR's sales training source set passes Daniel's gates; no date until that approval page.*
+  *Note: Closed by PM 2026-11-26: shelved: no work since October or earlier, not on the retired queue (./archive/QUEUE-2026-11-27.md); becomes a new item in ./tracks.md if needed*
+
+- [x] **Track: Company Finance Operations Foundation** — *created 2026-08-10, archived 2026-11-26*
+  *Link: [./archive/company_finance_operations_20260810/](./archive/company_finance_operations_20260810/)*
+  *Create the policy-neutral foundation for the distinct apps/accounting Finance Operations product without claiming ownership of statutory books or tax filings.*
+  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
+  *Note: Closed by PM 2026-11-26: shelved: no work since October or earlier, not on the retired queue (./archive/QUEUE-2026-11-27.md); becomes a new item in ./tracks.md if needed*
+
+- [x] **Track: Small-Company Admin Privilege Simplification** — *created 2026-07-22, archived 2026-11-26*
+  *Link: [./archive/small_company_admin_privileges_20260722/](./archive/small_company_admin_privileges_20260722/)*
+  *Simplify internal authorization for a small company by making COMPANY_ADMIN the owner/operator role with automatic administrator access to internal applications.*
+  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
+  *Note: Closed by PM 2026-11-26: shelved: no work since October or earlier, not on the retired queue (./archive/QUEUE-2026-11-27.md); becomes a new item in ./tracks.md if needed*
+
+- [x] **Track: Business Operations Graph Baseline Remediation** — *created 2026-07-30, archived 2026-11-26*
+  *Link: [./archive/business_operations_graph_baseline_remediation_20260730/](./archive/business_operations_graph_baseline_remediation_20260730/)*
+  *Remediate the failed business-operations graph baseline by binding an exact dirty-tree source snapshot, closing or compensating for repo-graph audit and tsconfig coverage gaps, and requiring independent acceptance before successor work begins.*
+  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
+  *Note: Closed by PM 2026-11-26: shelved: no work since October or earlier, not on the retired queue (./archive/QUEUE-2026-11-27.md); becomes a new item in ./tracks.md if needed*
+
+- [x] **Track: Customer, Licensing, and Minimal CRM Control Plane** — *created 2026-07-22, archived 2026-11-26*
+  *Link: [./archive/customer_licensing_crm_20260722/](./archive/customer_licensing_crm_20260722/)*
+  *Build a minimal company-operations CRM and licensing control plane for leads, customers, demos, school trials, subscriptions, provisioning, and future sales attribution.*
+  *Note: Closed by PM 2026-11-26: shelved: no work since October or earlier, not on the retired queue (./archive/QUEUE-2026-11-27.md); becomes a new item in ./tracks.md if needed*
+
+- [x] **Track: www CRM Lead Intake** — *created 2026-07-22, archived 2026-11-26*
+  *Link: [./archive/www_crm_lead_intake_20260722/](./archive/www_crm_lead_intake_20260722/)*
+  *Route www-reading-advantage Contact Us and approved commercial CTA submissions into the minimal CRM with validation, attribution, anti-spam controls, notifications, and reliable UX.*
+  *Note: Closed by PM 2026-11-26: shelved: no work since October or earlier, not on the retired queue (./archive/QUEUE-2026-11-27.md); becomes a new item in ./tracks.md if needed*
+
+- [x] **Track: Reading License Control-Plane Migration** — *created 2026-07-22, archived 2026-11-26*
+  *Link: [./archive/reading_license_control_plane_migration_20260722/](./archive/reading_license_control_plane_migration_20260722/)*
+  *Make Reading Advantage the first company-operations licensing consumer by importing expired history and centrally provisioning demos, school trials, and new or renewed subscriptions into Reading's local license model.*
+  *Note: Closed by PM 2026-11-26: shelved: no work since October or earlier, not on the retired queue (./archive/QUEUE-2026-11-27.md); becomes a new item in ./tracks.md if needed*
+
+- [x] **Track: Sales Advantage Go-Live** — *created 2026-07-01, archived 2026-11-26*
+  *Link: [./archive/sales_advantage_golive_20260701/](./archive/sales_advantage_golive_20260701/)*
+  *Close authenticated production QA for the deployed Sales Advantage course. The deterministic curriculum, Cloud SQL database, and Cloud Run service are deployed. Accounts owns employee provisioning. Authenticated SALES_REP end-to-end QA remains open. The successor track sales_mastery_consumer_20260810 owns shared Mastery KST/SRS. This track does not claim shared-Mastery completion.*
+  *Status: kept and re-dated 2026-10-26 (Daniel, check E5): the work starts after PR's sales training source set passes Daniel's gates; no date until that approval page.*
+  *Note: Closed by PM 2026-11-26: shelved: no work since October or earlier, not on the retired queue (./archive/QUEUE-2026-11-27.md); becomes a new item in ./tracks.md if needed*
+
+- [x] **Track: Sales and Marketing SSO Parity and Demo Accounts** — *created 2026-08-29, archived 2026-11-26*
+  *Link: [./archive/sales_marketing_sso_parity_20260829/](./archive/sales_marketing_sso_parity_20260829/)*
+  *Port the Codecamp SSO redirect repair to Sales and Marketing, add the role-denial message, and provision demo-only acceptance accounts with generated credentials.*
+  *Status: parked 2026-10-26 (Daniel, check E11b): the marketing service stays up and the code stays; no work*
+  *Note: Closed by PM 2026-11-26: shelved: no work since October or earlier, not on the retired queue (./archive/QUEUE-2026-11-27.md); becomes a new item in ./tracks.md if needed*
+
+- [x] **Track: Accounting Dedicated Database Launch** — *created 2026-08-30, archived 2026-11-26*
+  *Link: [./archive/accounting_dedicated_db_launch_20260830/](./archive/accounting_dedicated_db_launch_20260830/)*
+  *Launch apps/accounting on its own dedicated database (separate accounting database on the shared Cloud SQL instance, company-identity layout): dedicated drizzle journal, runtime client, least-privilege roles and grants, SSO origin/redirect parity with Sales, candidate no-traffic Cloud Build pipeline with manual promotion gate, secrets, and DNS for accounting.reading-advantage.com.*
+  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
+  *Note: Closed by PM 2026-11-26: shelved: no work since October or earlier, not on the retired queue (./archive/QUEUE-2026-11-27.md); becomes a new item in ./tracks.md if needed*
+
+- [x] **Track: TypeScript 6 Major Migration** — *created 2026-06-13, archived 2026-11-26*
+  *Link: [./archive/typescript6_major_migration/](./archive/typescript6_major_migration/)*
+  *Major migration to TypeScript 6. Covers new type-checking strictness, decorator metadata, isolated declarations, and tsconfig changes. Affects all apps and packages in the monorepo.*
+  *Note: Closed by PM 2026-11-26: shelved: no work since October or earlier, not on the retired queue (./archive/QUEUE-2026-11-27.md); becomes a new item in ./tracks.md if needed*
+
+- [x] **Track: Zod 4 Major Migration** — *created 2026-06-13, archived 2026-11-26*
+  *Link: [./archive/zod4_major_migration/](./archive/zod4_major_migration/)*
+  *Major migration from Zod 3 to Zod 4. Coordinated with zod_boundary_hardening_20260603 which owns env/schema validation hardening. This track handles the version bump, API changes (z.string() refinements, .parse vs .safeParse, z.object .strict default), and schema rewrites.*
+  *Note: Closed by PM 2026-11-26: shelved: no work since October or earlier, not on the retired queue (./archive/QUEUE-2026-11-27.md); becomes a new item in ./tracks.md if needed*
+
+- [x] **Track: Zustand 5 Major Migration** — *created 2026-06-13, archived 2026-11-26*
+  *Link: [./archive/zustand5_major_migration/](./archive/zustand5_major_migration/)*
+  *Major migration to Zustand 5. Covers new store creation API, middleware changes, and TypeScript type inference updates. Affects reading-advantage (currently v4) and aligns with advantage-games (already v5).*
+  *Note: Closed by PM 2026-11-26: shelved: no work since October or earlier, not on the retired queue (./archive/QUEUE-2026-11-27.md); becomes a new item in ./tracks.md if needed*
+
+- [x] **Track: Primary Legacy Data Migration** — *created 2026-10-04, archived 2026-11-26*
+  *Link: [./archive/primary_legacy_data_migration_20261004/](./archive/primary_legacy_data_migration_20261004/)*
+  *Move the legacy Primary data into the shared schema for the cutover: ID map, ETL, Tutor compatibility views, old article links, and teacher credentials with a forced password change.*
+  *Note: Closed by PM 2026-11-26: shelved: no work since October or earlier, not on the retired queue (./archive/QUEUE-2026-11-27.md); becomes a new item in ./tracks.md if needed*
+
 
 - [x] **Track: www test audit pilot** — *created 2026-11-22, archived 2026-11-25*
   *Link: [./archive/www_test_audit_pilot_20261122/](./archive/www_test_audit_pilot_20261122/)*
@@ -1267,9 +1577,6 @@ Closed and archived on 2026-10-26 by PM assignment A-20, part 2, on Daniel's dec
 - [x] **Track: Domain Module Decomposition + Per-Module `permissions.ts`** *Link: [./archive/domain_module_decomposition_20260603/](./archive/domain_module_decomposition_20260603/)*
   *Status: COMPLETE — All 9 phases done. 14 domain modules decomposed into 7-file structure (schema/contracts/queries/mutations/permissions/errors/index). codecamp/ split into 8 sub-modules (modules/lessons/exercises/quizzes/chat/progress/pr-reviews/intern-accounts). domainModulePermissions extension point in packages/auth with registerDomainModulePermissions/lookupPermission. 5 relations() blocks added to users/classrooms/science schemas. 3 raw sql` sites resolved. 276 domain tests pass, 0 lint errors, type-check/build green.*
 
-- [ ] **Track: Observability Stack: Sentry + Request Context + Tracing** *Link: [./tracks/observability_stack_20260603/](./tracks/observability_stack_20260603/)*
-  Add `@sentry/nextjs`; create `sentry.client.config.ts` and `sentry.server.config.ts`. Add `instrumentation.ts` registering Sentry + `@opentelemetry/sdk-node` + `@opentelemetry/exporter-trace-otlp-http`. Introduce `AsyncLocalStorage<RequestContext>` to auto-attach `requestId`/`userId`/`latencyMs` to every log. Migrate 5 largest `route.ts` files' catch blocks from `console.error` to `logger.error`. Wrap `generateObject` calls in real OTel spans. Resolves F-902, F-903, F-904, F-905, F-906. 1 week. **Medium.** **Track 9.**
-  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
 
 - [x] **Track: Postgres-Backed Rate Limiter v2** *Link: [./archive/rate_limiter_v2_20260603/](./archive/rate_limiter_v2_20260603/)*
   Add `login_attempts` table in `packages/db/src/schema/auth.ts` (username, failed_count, window_start, last_attempt_at). Replace in-memory `Map` in `packages/auth/src/rate-limit.ts:9` with `SELECT ... FOR UPDATE` upsert. Add per-IP rate limit (30/15 min) alongside per-username (5/15 min). Add periodic cleanup job. Keep the in-memory `Map` as a dev-only fast-path. Resolves F-403, F-407. 1 week. **Medium.** **Track 10.** *Archived 2026-07-03. 36 of 39 tasks completed (3 deferred:infra for DB-backed integration tests pending INFRA-2). Full spec implemented: Postgres-backed store, per-IP + per-username throttling, cleanup job, captcha trigger hook, dev fast-path with dual gate. Unit + adversarial suites green (207 tests). Captcha follow-up started as separate track placeholder.***
@@ -1280,8 +1587,6 @@ Closed and archived on 2026-10-26 by PM assignment A-20, part 2, on Daniel's dec
 - [x] **Track: Audit Housekeeping Batch** *Link: [./archive/housekeeping_batch_20260603/](./archive/housekeeping_batch_20260603/)*
    Batched Low-priority cleanup: relocate `prisma/` legacy seed-data → `scripts/seed-data/` and delete `prisma/`; verify or delete 4 auth `route.ts` stubs (F-705); update `apps/science-advantage/AGENTS.md` to remove Prisma + `npm` references (F-1102); add `*.log` to `.gitignore`; backfill 5 orphan in-code `TODO`s with GH issues; re-pin 51 `^`-ranged deps; add `git notes` to 24 `refactor(science):` ports; add `docs/adr/` directory with 3 ADRs; add `commitlint` config to enforce subject-line track reference. Resolves F-205, F-503, F-705, F-1102, F-1201, F-1202, F-1207, F-1301, F-1305, F-1306. 1–2 days. **Low.** **Track 12.** *Archived 2026-06-19.*
 
-- [ ] **Track: Captcha Verification Integration** *Link: [./tracks/captcha_verification_20260703/](./tracks/captcha_verification_20260703/)*
-  Integrate a real captcha provider (reCAPTCHA, hCaptcha, or Cloudflare Turnstile) with the `captchaRequired` trigger added by `rate_limiter_v2_20260603`. Verifies `captchaToken` on login when `captchaRequired` is set. **Follow-up to Track 10** (`rate_limiter_v2_20260603`).
 
 #### Pending Audits — Next-App Rollout (scheduled 2026-06-10)
 
@@ -1289,8 +1594,6 @@ Closed and archived on 2026-10-26 by PM assignment A-20, part 2, on Daniel's dec
 > the monorepo live in apps the pilot never touched. Both are open **Critical** rows in
 > `measure/tech-debt.md` (`audit_20260526`). Run with protocol v1.1 + a fresh `graph.db`.
 
-- [ ] **Track: AGENTS.md Compliance Audit — reading-advantage** *Link: [./tracks/reading_advantage_agents_md_audit_20260610/](./tracks/reading_advantage_agents_md_audit_20260610/)*
-  **STUB — scheduled 2026-06-10.** Largest known gap: **209** `app/**/route.ts` files import `db` directly, **0** route through `@reading-advantage/domain`/`assertCan`/`TenantDB` (~8× the science pilot's F-305 surface). Produces the audit artifact set + proposed migration tracks; reconciles `audit_20260526`.
 
 
 - [x] **Track: Tech Debt Resolution** *Link: [./archive/tech_debt_resolution_20260503/](./archive/tech_debt_resolution_20260503/)*
@@ -1310,10 +1613,6 @@ Closed and archived on 2026-10-26 by PM assignment A-20, part 2, on Daniel's dec
 
 ### www-reading-advantage Website Updates (Based on Real Implementation)
 
-- [~] **Track: www change list (standing)** — *created 2026-10-27*
-  *Link: [./tracks/www_change_list_20261027/](./tracks/www_change_list_20261027/)*
-  *Status: active, standing (no end date); Phase 0 open | Priority: MEDIUM | Requested by Daniel 2026-10-26 (tracks page, row E8)*
-  *Note: PR keeps one www change list in its repository. Each Monday the PM orchestrator sends the new entries to Monorepo. This standing track builds them weekly. It replaces the two archived July www tracks.*
 
 - [x] **Track: www Tutor Advantage calculator and screens** — *created 2026-11-17, archived 2026-11-18*
   *Link: [./archive/www_tutor_calculator_20261117/](./archive/www_tutor_calculator_20261117/)*
@@ -1421,15 +1720,7 @@ Closed and archived on 2026-10-26 by PM assignment A-20, part 2, on Daniel's dec
   *Link: [./archive/codecamp_qa_local_20260517/](./archive/codecamp_qa_local_20260517/)*
   Comprehensive manual QA testing on local dev server. Covers auth, i18n, dashboard, lessons, quizzes, AI chat, PR workflow, admin panel, edge cases, and performance. *Status: COMPLETE — 41 tests passed, 0 failed, 0 partial. All 5 issues fixed: Chat AI (API key rotated), Quiz progress save (Date→ISO string), PR form (verified working), Locked module UX (tooltip added), Dashboard ARIA (role=progressbar added). Full report at measure/archive/codecamp_qa_local_20260517/qa-report.md*
 
-- [ ] **Track: codecamp-advantage — Cloud Run Cold-Start Fix**
-  *Link: [./tracks/codecamp_infra_cold_start_20260608/](./tracks/codecamp_infra_cold_start_20260608/)*
-  Fix Cloud Run cold-start time exceeding the 5-second P0 budget.
-  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
 
-- [ ] **Track: codecamp-advantage — Warm Dashboard Performance**
-  *Link: [./tracks/codecamp_perf_warm_dashboard_20260608/](./tracks/codecamp_perf_warm_dashboard_20260608/)*
-  Bring the warm-dashboard page load under the 1000ms P1 budget.
-  *Status: parked 2026-10-26 (Daniel, check E3): no interns right now; the CodeCamp work is deferred*
 
 - [x] **Track: codecamp-advantage — AI Review Visibility**
   *Link: [./archive/codecamp_ai_review_visibility_20260518/](./archive/codecamp_ai_review_visibility_20260518/)*
@@ -1477,9 +1768,6 @@ Closed and archived on 2026-10-26 by PM assignment A-20, part 2, on Daniel's dec
   *Link: [./archive/connection_pooling_20260522/](./archive/connection_pooling_20260522/)*
   Introduce a transaction-mode pooler (PgBouncer for GCP Cloud Run, or Cloudflare Hyperdrive for Cloudflare) between the app instances and the VPS Postgres; tune the `postgres-js` client (`prepare: false`, reduced `max`); split `DATABASE_URL` (pooled) from `DIRECT_DATABASE_URL` (migrations, `LISTEN/NOTIFY`). Independent of other tracks; prerequisite for the reactive query layer. *Status: COMPLETE 2026-05-25. All 4 phases done. Local docker-compose now runs PgBouncer 1.23.1 alongside postgres (port 6432). `buildPostgresOptions` sets `prepare:false` and env-tunable `max` (default 3). `drizzle.config.ts` + codecamp seed prefer DIRECT_DATABASE_URL with warning-on-fallback. Concurrency verified: 12 simulated app instances × max:3 driving 50 concurrent queries peaked at 8 backend connections (vs estimated 36 unpooled). tech-stack.md documents the topology. Production cutover (cloudbuild.yaml + DIRECT_DATABASE_URL secret) deliberately deferred — fallback keeps prod working.*
 
-- [ ] **Track: Reactive Query Layer** — **STUB**
-  *Link: [./tracks/reactive_query_layer_20260522/](./tracks/reactive_query_layer_20260522/)*
-  Reactive queries on Postgres + Drizzle + tRPC. **Stub only** — captures design decisions settled 2026-05-22 (no codegen; domain layer is the instrumentation point; read/write seam; connection model; pooler caveat). Blocked on the Prisma→Drizzle migration (Track 4) and Connection Pooling; the reactivity approach (LISTEN/NOTIFY vs sync engine vs WAL) must be chosen before it can be planned.
 
 - [x] **Track: JSDoc Comments for Shared Packages** (153 functions documented) [commit: 144b161]
   *Link: [./archive/jsdoc_shared_packages_20260530/](./archive/jsdoc_shared_packages_20260530/)*
@@ -1499,21 +1787,7 @@ Closed and archived on 2026-10-26 by PM assignment A-20, part 2, on Daniel's dec
 
 #### Backlog Major Migrations (spawned from dependency_upgrade_hardening_20260607)
 
-- [ ] **Track: TypeScript 6 Major Migration** *(typescript6_major_migration — superseded)*
-  *Link: [./tracks/typescript6_major_migration/](./tracks/typescript6_major_migration/)*
-  Superseded before implementation by the stable TypeScript 7 native-compiler track below. The TypeScript 7 track now targets one compiler (amended 2026-11-05).
-
-- [ ] **Track: TypeScript 7 Native Compiler Migration** *(typescript7_native_migration_20260710)*
-  *Link: [./tracks/typescript7_native_migration_20260710/](./tracks/typescript7_native_migration_20260710/)*
-  Move the monorepo to one compiler, TypeScript 7 (tsgo), with no second install. Amended 2026-11-05 (Daniel): vinext 1.x upgrade first, then a TypeScript 7 trial in a worktree with a regression list and memory/time table, then Cloudflare preparation (Node-only dependency inventory and adapter plan, no code moves), then a rollout phase deferred until Daniel decides.
-
-- [ ] **Track: Zod 4 Major Migration** *(zod4_major_migration)*
-  *Link: [./tracks/zod4_major_migration/](./tracks/zod4_major_migration/)*
-  Major migration from Zod 3 to Zod 4. Coordinated with `zod_boundary_hardening_20260603` which owns env/schema validation hardening. This track handles the version bump, API changes (`z.string()` refinements, `.parse` vs `.safeParse`, `z.object` `.strict` default), and schema rewrites.
-
-- [ ] **Track: Zustand 5 Major Migration** *(zustand5_major_migration)*
-  *Link: [./tracks/zustand5_major_migration/](./tracks/zustand5_major_migration/)*
-  Major migration to Zustand 5. Covers new store creation API, middleware changes, and TypeScript type inference updates. Affects reading-advantage (currently v4) and aligns with advantage-games (already v5).
+> The TypeScript 7 card is now the first card of Active Tracks (Daniel, 2026-11-27).
 
 ---
 
@@ -1586,14 +1860,6 @@ Closed and archived on 2026-10-26 by PM assignment A-20, part 2, on Daniel's dec
   **Extended 2026-06-11** with the `packages/auth-client` audit: login response missing required `AuthUser` fields hidden by `as` cast (FR-12), mount-session-check/login race (FR-13), logout swallowing server failure (FR-14), state-derivation + dependency hygiene (FR-15), and aligning `register()`/reading-advantage signup with the FR-6 gate (FR-16).
   *Closed 2026-06-12 by `post_24h_audit_remediation_20260612` Phase 2: session cap hardened (non-expired count), Session type cleaned (token removed), deleteSession uses returning(), audit events logged, handleResetPassword single requireRole + credential check, handleRegister instanceof AuthError, crypto test timeout increased, role casts replaced with typed Role.*
 
-- [~] **Track: Storage Hardening and Floci Verification**
-  *Link: [./tracks/storage_hardening_20260611/](./tracks/storage_hardening_20260611/)*
-  Finish `exists()` error classification, URL encoding, and safe configuration
-  diagnostics. Add pinned Floci 1.7.0 for local development and explicit storage
-  integration gates in CI. Signed GET and private-by-default uploads are complete.
-  Sales, Accounting, and Reading now consume the adapter. Legacy Reading and
-  Primary GCS cutovers remain deferred under the portfolio hold policy.
-  *Status: parked 2026-10-26 (Daniel, check E1): no work since July to September; the back office is outside the Tutor focus*
 
 - [x] **Track: DB Migration Ledger Integrity + Hardening** ⚠️ **Critical**
   *Link: [./archive/db_migration_ledger_20260611/](./archive/db_migration_ledger_20260611/)*
@@ -1643,47 +1909,19 @@ Closed and archived on 2026-10-26 by PM assignment A-20, part 2, on Daniel's dec
   Book-to-class assignment, progress grid, 13-step guide, rehearsal, answer keys. Phases 0-5 done on primary/lane-de-teacher-books (2026-10-05, head 437eafe5f); open: browser walk-through, teaching-game demo ports. Merge after the Lane C gates.
 
 
-- [ ] **Track: Primary Core Interaction Quality** *Link: [./tracks/primary_core_interaction_quality_20261005/](./tracks/primary_core_interaction_quality_20261005/)*
-  Lane G. Browser-verify the September audio, loading, and dedup fixes; bring the reader, audio control, flashcard review, practice activities, lesson task components, and catalog copy to the Lane C quality bar. Created 2026-10-05. Re-dated 2026-10-26 (C5): Phases 1-4 after Storytime release 1 (2026-12-01); Phase 0 runs now (C6).
-
-- [ ] **Track: Chibi Quest Reskins (wave 1, semester 2)** *Link: [./tracks/primary_quest_reskins_20261005/](./tracks/primary_quest_reskins_20261005/)*
-  RPG frame on daily activities, no schema. Program: measure/chibi-quest-primary-program.md. Created 2026-10-05. Re-dated 2026-10-26 (C5): after Storytime release 1 (2026-12-01).
-
-- [ ] **Track: The Expedition Loop and the World Map (wave 2, semester 2)** *Link: [./tracks/primary_expedition_loop_20261005/](./tracks/primary_expedition_loop_20261005/)*
-  Monster Encounters port as the expedition after every article; world map with 14 regions by Primary level; class spell; campaign certificate. After the APK 3D port merge. Created 2026-10-05. Re-dated 2026-10-26 (C5): after Storytime release 1 (2026-12-01).
-
-- [ ] **Track: The Guild Hall, Milestones, Bestiary, Familiars (wave 3, semester 2)** *Link: [./tracks/primary_guild_hall_20261005/](./tracks/primary_guild_hall_20261005/)*
-  Guild milestones replace the school leaderboard; guild hall; class bestiary; familiars. After Class Quest. Created 2026-10-05.
-  *Status: parked 2026-10-26 (Daniel): the guild lives in the 3D browser game Chibi Quest (advantage-mmorpg, a separate app on its own subdomain), not in the Chibi Quest Expansion Pack of Primary Advantage; Primary wave 3 drops the guild parts. Daniel: "Keep this information for history. We may want to expand PA further for next school year." Corrected 2026-10-27 (Daniel, answer B4): the Expansion Pack is the deep visual refresh of Primary Advantage (avatars, games, GP); the 3D game is a separate app.*
 
 
 
-- [ ] **Track: Primary Legacy Data Migration** *Link: [./tracks/primary_legacy_data_migration_20261004/](./tracks/primary_legacy_data_migration_20261004/)*
-  ID map, ETL, Tutor compatibility views, old article links, teacher credentials with a forced password change.
 
-- [~] **Track: Primary Mastery Evidence (T2 of the Primary Mastery Graph Program)** (created 2026-10-06 at the owner's request; lane-h; Phases 0-4 implemented and verified on a clone of the production copy the same day, 1361 evidence rows from 1065 legacy quiz rows; merged into integration 146e46261; the per-phase owner checks are open) *Link: [./tracks/primary_mastery_evidence_20261006/](./tracks/primary_mastery_evidence_20261006/)*
-  `recordPrimaryEvidence`, the evidence policy as data (program 4.2), the question, flashcard, and game source adapters, the durable job, tenant scoping, and the evidence summary for calibration. Shadow mode: evidence only, no adaptation, no UI.
 
-- [ ] **Track: Science Advantage Relaunch** *Link: [./tracks/science_advantage_relaunch_20261006/](./tracks/science_advantage_relaunch_20261006/)*
-  Review of apps/science-advantage and the Nov 2026 to May 2027 plan: Science as a program of the shared platform, workbook digital twin, Mastery tag/shadow/adaptive. All decisions approved 2026-10-06; Phase 0 in progress.
 
-- [ ] **Track: Math Advantage Program** *Link: [./tracks/math_advantage_program_20261006/](./tracks/math_advantage_program_20261006/)*
-  Math as a program of the shared platform: P3 and P4 Book 1, generated practice on the Mastery runtime, demo 2027-03-08. All decisions approved 2026-10-06; Phase 0 in progress.
 
-- [ ] **Track: Zhongwen Advantage Program** *Link: [./tracks/zhongwen_advantage_program_20261006/](./tracks/zhongwen_advantage_program_20261006/)*
-  Zhongwen as a program of the shared platform: YCT 1 and 2, English lesson shape with a script layer, demo 2027-03-29 for May 2027 (Daniel's decision). All decisions approved 2026-10-06; Phase 0 in progress.
 
-- [ ] **Track: Primary YLE-format Starters Tasks** (created 2026-10-07 after the owner approved the spec and plan; lane-h; starts after the 2026-10-11 deploy; migration in the 2026-11-09 window) *Link: [./tracks/primary_yle_starters_20261007/](./tracks/primary_yle_starters_20261007/)*
-  The five Starters reading and writing task models: item contract and JSON Schema, practice and secure importers, exact-key matcher, task screens, after-reading lesson step, level bank sets, secure test sittings, and evidence from every answer. Catalog: `measure/primary-yle-task-models.md`.
 
-- [ ] **Track: Primary Knowledge State (T3 of the Primary Mastery Graph Program)** (created 2026-10-07 on owner decision D8; lane-h; build after the freeze, shadow mode first; move window 2026-12-14 per owner decision C1 2026-10-26) *Link: [./tracks/primary_knowledge_state_20261007/](./tracks/primary_knowledge_state_20261007/)*
-  Graph slice, `getStudentKnowledgeState` over `buildKstState`, cold-start seed, shadow log after each evidence job, level test readiness signal, projections for T5, and a SYSTEM-only admin view. No student, teacher, or parent screen changes.
 
-- [ ] **Track: Monorepo Continuous Deployment** (created 2026-10-09; spec only; code after the Primary cutover and the end of the freeze) *Link: [./tracks/monorepo_cd_20261009/](./tracks/monorepo_cd_20261009/)*
-  A push to master deploys each changed app: one shared GitHub deploy workflow, an app gate, tagged rollout with approval for Primary, keyless auth, and rollback. Primary and www first; CodeCamp after the migration ceiling fix.
 
-- [ ] **Track: Shared Accounts Across Apps** (created 2026-10-09; spec only; code after the Primary cutover and the end of the freeze) *Link: [./tracks/shared_accounts_20261009/](./tracks/shared_accounts_20261009/)*
-  One account for each person across all apps: a shared learner identity database and a session cookie on .reading-advantage.com for students and teachers, and the existing company identity with a role per app for staff. Reading starts on shared accounts; Primary users move after that.
+
+
 
 ---
 
@@ -1693,15 +1931,8 @@ Closed and archived on 2026-10-26 by PM assignment A-20, part 2, on Daniel's dec
 
 ---
 
-- [~] **Track: Primary Parity Before the Cutover: quick fixes (ADM-02, ADM-06, TCH-05, TCH-08, STU-02, STU-03, STU-06, STU-07, STU-08, STU-16, STU-17, PUB-04, PUB-05)**
-  *Link: [./tracks/primary_parity_quick_fixes_20261011/](./tracks/primary_parity_quick_fixes_20261011/)*
-  *Set: Primary Parity Before the Cutover (`primary_parity_20261011`), order 2*
-
 ---
 
-- [~] **Track: Primary Parity Before the Cutover: cleanup (System Testing page, Admin Article Creation, content generation, old game host M4 with the ElvGames copy first, old game URL redirects, AI model configuration)**
-  *Link: [./tracks/primary_parity_cleanup_20261011/](./tracks/primary_parity_cleanup_20261011/)*
-  *Set: Primary Parity Before the Cutover (`primary_parity_20261011`), order 2*
 
 ---
 
@@ -1750,26 +1981,3 @@ Closed and archived on 2026-10-26 by PM assignment A-20, part 2, on Daniel's dec
   *Link: [./archive/sales_traffic_source_binding_20261108/](./archive/sales_traffic_source_binding_20261108/)*
   *Bind the uploaded source of the traffic files of sales-advantage (Phase 1) and of accounts, accounting, codecamp-advantage, marketing, and primary-advantage (Phase 2) to _RELEASE_COMMIT_SHA before the first source-reading step (Review B finding F4 of per_app_cicd_20261107).*
   *Status: completed (final acceptance r2 PASS at 613cba7fa, 2026-11-09; Phase 1 checkpoint 7c11aa22c, Phase 2 checkpoint 4c34987ca; adversarial Phase 1 rejected 33 of 33 mutants, Phase 2 rejected 10 of 10) | Chore, security fix of Review B finding F4 (per_app_cicd_20261107) | 2 phases: sales-advantage (Phase 1), accounts, accounting, codecamp-advantage, marketing, primary-advantage (Phase 2); shared script scripts/ci/verify-traffic-source.sh | Gates six apps: task 2.3h of per_app_cicd_20261107 for the five apps other than primary-advantage, task 2.3c for primary-advantage; the live traffic proofs stay `deferred:daniel` in per_app_cicd_20261107 tasks 2.3h and 2.3c*
-
-- [ ] **Track: Accounting Drive intake** — *created 2026-11-09*
-  *Link: [./tracks/accounting_drive_intake_20261109/](./tracks/accounting_drive_intake_20261109/)*
-  *Status: in progress (Phases 1, 2, 3, and 4 accepted, checkpoints f7f0e0960, e592f8246, 67fd3ab0d, 09e8ba242; Phase 10 year files: third dry run a5370dcbc parsed 14 of 118; the production import waits for task 9.7 and Daniel's word; ACC434: task 9.6a (PM decision 2026-11-15) wires the runner and the PROJECT_ID and VERTEX_LOCATION job variables) | Feature, PM request A-52 | Build starts after 2026-11-20, or earlier only in a slot that Storytime does not need | Drive intake poll, Gemini on Vertex for non-text PDFs, a CEO monthly close with a lock and an audit row, a read-only Tutor settlement proposal, and a stub parsing section until the structure report of 2026-11-11 | Deferred: `deferred:pm` for the first load, the structure report, the invoice pull job, the Tutor endpoints, the Drive IAM grant, the PA-INV and Storytime sources, and the Accounts role seed; `deferred:daniel` for the deploy and the traffic move*
-
-- [ ] **Track: Master push readiness** — *created 2026-11-12*
-  *Link: [./tracks/master_push_readiness_20261112/](./tracks/master_push_readiness_20261112/)*
-  *Status: Phase 1 accepted 2026-11-13 at be528a025 (phase-acceptance pass, route opencode/minimax-m3.1-flash-free#high; nine nonblocking findings recorded in the plan; Review A and Review B pass at b7180a7f4, the adversarial run passes at a8a336ea8 with 10 of 10 mutants killed; PM decisions of 2026-11-13 07:20 recorded in the plan) | Chore, in-repo plan of PM assignment A-55 (master push of about 11-17), PM decisions 2 and 3 of 2026-11-12 | Owner chain: Daniel (owner; push word, traffic word) → Monorepo orchestrator (track owner) → PM orchestrator | Phase 1: move the codecamp scheduler step from the push file to the traffic file (default option B) | Tasks 1.7 (`deferred:pm`), 1.8 (`deferred:daniel-push`), and 1.9 (`deferred:push-list`) stay open; task 1.9 carries F602 and F701 as preconditions of the first codecamp traffic move | Phase 2 starts after the deploy word list goes to Daniel; it holds the 4 old Primary test failures and the 2 suites that do not load, not a push blocker | Deferred: `deferred:pm` for the Cloud Build scheduler IAM grant, `deferred:daniel-push` for the cd-apps run after the push (no run id yet)*
-
-- [ ] **Track: CI green on master** — *created 2026-11-15*
-  *Link: [./tracks/ci_green_master_20261115/](./tracks/ci_green_master_20261115/)*
-  *Status: round 3 pushed at a54b5741a (CI run 43686964616): PC-1 www lint, PC-2 manifest
-  hashes (refreshed twice; concurrent pushes stale the report pin), and PC-3 analyzer parse
-  errors are green in CI. PC-5 fixed on branch ci/primary-lint at 39649dca8 (pushed to
-  origin, merges with the next Primary deploy); master keeps the 13 primary lint errors as
-  the one allowed job failure. PC-4 is the only remaining cause on master and is reported:
-  every baseline write route is closed by the Gate 1 v1 freeze and the v1-to-v2 mirror, and
-  the Hashing and Provenance Policy forbids the acceptedSha256 route (strategy doc Q11);
-  the ledger is debt-ledger.v1.json. PC-6 is reported: the primary and storytime page
-  revamps broke the Oct-27 ink thresholds; a threshold or page decision belongs to the www
-  owner. Track stays open for the PM route decision on PC-4 and the www owner decision on
-  PC-6 | Chore, light lane, PM order 2026-11-15 | Run 43667794723 at 8d3cb8233 |
-  Done when ci.yml passes on master except the PC-5 job (2026-11-17)*

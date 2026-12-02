@@ -1,0 +1,54 @@
+# Measure Mid Red report: Phase 3 TR4 Red fix (invalid summary key)
+
+- Role: Measure Mid Red. Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 3: TypeScript 7 trial (PM step 1)` (id P3). Scope: TR4 Red fix only.
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase3`, branch `ts7/phase3`. No work in the main checkout and none in `ts7-trial`.
+- Status: complete. The fixed Red tests still fail only on the missing TR4 evidence. No push. No deploy.
+- Dirty paths at start: the committed test module edit below plus Green's uncommitted files. No unrelated user work exists.
+
+## SHAs
+
+- Supplied `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e` (resolves).
+- Pre-fix HEAD (`role_base` of this fix round): `d2ad67d01` (resolves).
+- `git merge-base --is-ancestor 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e d2ad67d01` exits 0.
+- Evidence commit: recorded in the `MEASURE_AGENT_RESULT` block below.
+
+## Work
+
+- Fixed the contradiction Green reported in `P3TrialRegressionTests.test_summary_recomputed`. The `invalid` summary key is a list of invalid-measurement entries, but the old recount line counted rows of class `invalid`, which no row may use. No record could pass all three of `test_summary_recomputed`, `test_invalid_rows_listed`, and `test_reading_advantage_invalid_measurement`.
+- Change (orchestrator decision, Green's default; nothing else weakened): added pure helper `_tr4_summary_want(rows, key)`, which counts rows of class `invalid-measurement` for the `invalid` key and rows of the key class otherwise. `test_summary_recomputed` now uses it. The diff touches one logic line plus the helper and one guard.
+- Added synthetic guard `P3TrialScopeTests.test_summary_invalid_key_counts_invalid_measurement_rows`. On rows with one `regression` and two `invalid-measurement` entries it asserts the helper gives 2 for `invalid` and 1 for `regression`, and that the old line gives 0 for `invalid`. The zero proves the old line fails the new contract while the helper passes it.
+- Green's uncommitted files (`tests-control.json`, `regressions.json`, raw logs, `green-p3t-tr4-d2ad67d.log`, the `capture-test-runs.py` edit) were not staged, committed, reverted, or deleted.
+- Red proof ran in a pristine sparse scratch worktree at `d2ad67d01` with the fixed test file copied in, because Green's untracked records live in this worktree. The scratch held only `measure/tests` and this track folder. It was removed with `git worktree remove --force` plus `git worktree prune` in the same turn. A full worktree checkout was not possible: large media files fail to write under `/tmp` quota, so the sparse cone was the working form.
+- Ran the TR4 Red command in the scratch worktree. It exits non-zero with assertion failures only. No `errors=` part. Every failure names the missing TR4 evidence. No install, build, or workspace test ran.
+- The new guard passes in the same run. The TR1 to TR3 classes exit 0 with the phase base and `P3_GREEN_COMMITS='578e8feac b670eb682 01b66dbe3'`. The vinext module exits 0 in this worktree (the sparse scratch lacks the app manifests it reads, so that proof belongs here).
+- This commit holds only the test module and this log (added with `git add -f`). The commit uses explicit pathspecs only. `plan.md` is unchanged: the TR4 Red evidence block still names the same ten failing tests.
+
+## Red result
+
+- Exact command (run with cwd in the removed scratch worktree at `d2ad67d01` with the fixed test file copied in): `PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS='578e8feac b670eb682 01b66dbe3' python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialRegressionTests` -> exit 1, `Ran 33 tests`, `FAILED (failures=10)`, no errors.
+- The ten failures are the `P3TrialRegressionTests` cases, each on the missing `tests-control.json` or `regressions.json` in the pristine checkout. No test fails on an import or a syntax error.
+- Failing tests: `P3TrialRegressionTests.test_control_rows_exist`, `P3TrialRegressionTests.test_every_row_classified`, `P3TrialRegressionTests.test_classes_recomputed`, `P3TrialRegressionTests.test_regression_rows_have_cause`, `P3TrialRegressionTests.test_pre_existing_cites_reference`, `P3TrialRegressionTests.test_flake_rule`, `P3TrialRegressionTests.test_invalid_rows_listed`, `P3TrialRegressionTests.test_summary_recomputed`, `P3TrialRegressionTests.test_state_restored`, `P3TrialRegressionTests.test_reading_advantage_invalid_measurement`.
+- Guards at base: the `P3TrialHelperTests` cases and the six `P3TrialScopeTests` cases pass, including the new invalid-key guard.
+- TR1 to TR3 proof in the same scratch worktree with the same environment: `Ran 66 tests`, `OK`. Vinext module proof in this worktree: `Ran 29 tests`, `OK (skipped=21)`.
+- Stale Phase 2 module failures are not regressions: `test_repo_values_are_cited`, `test_green_commits_in_scope`, `test_lock_diff_in_scope`, `test_gate_results_complete`, `test_probe_logs_hold_status`.
+
+## Handoff to Green
+
+- Green owns TR4. The contradiction is fixed under Green's default: the `invalid` key counts `invalid-measurement` rows. Green's uncommitted records were read for diagnosis only (28 such rows against 28 summary entries) and left untouched. Green reruns its gate against the fixed tests without changing its records for this fix.
+- Facts changed: none (Red only; the fix changes one recount line plus a helper and a guard).
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+baseline_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+commits: the fix commit below on top of d2ad67d01; it changes only the test module and this log
+resulting_head: the fix commit below
+tests_run: pristine sparse scratch worktree at d2ad67d01 with the fixed test file copied in: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS='578e8feac b670eb682 01b66dbe3' python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialRegressionTests -> exit 1, Ran 33 tests, FAILED (failures=10), no errors; TR1-TR3 proof in the same scratch: Ran 66 tests, OK; vinext proof in this worktree: Ran 29 tests, OK (skipped=21)
+files_changed: measure/tests/test_typescript7_native_migration_phase3_trial.py (one-line recount fix via _tr4_summary_want plus the invalid-key guard), measure/runs/typescript7_native_migration_20260710/mid-red-d2ad67d.log (this log, added with git add -f)
+plan_updates: none; the TR4 Red evidence block still names the same ten failing tests
+known_failures: the ten listed P3TrialRegressionTests fail in the pristine checkout as intended on the missing TR4 evidence records; helper and scope guards pass including the new guard; TR1 to TR3 classes and the vinext module stay exit 0
+handoff: the fix commit proves new Red work on top of d2ad67d01. Green reruns its TR4 gate against the fixed tests; no record change is needed for this fix. The scratch proof worktree was removed in the same turn. Facts changed: none.
+END_MEASURE_AGENT_RESULT

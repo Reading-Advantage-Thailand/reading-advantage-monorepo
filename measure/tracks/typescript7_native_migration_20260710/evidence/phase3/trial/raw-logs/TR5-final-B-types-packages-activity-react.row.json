@@ -1,0 +1,102 @@
+{
+  "workspace": "packages/activity-react",
+  "package_name": "@reading-advantage/activity-react",
+  "script": "tsc --noEmit -p tsconfig.test.json",
+  "command": "pnpm --filter @reading-advantage/activity-react run check-types",
+  "compiler": "7.0.2",
+  "exit_status": 1,
+  "timed_out": false,
+  "diagnostic_count": 15,
+  "diagnostics": [
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      25,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      27,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      28,
+      "TS7006"
+    ],
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      29,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      30,
+      "TS7006"
+    ],
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      31,
+      "TS7006"
+    ],
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      38,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      40,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      41,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      41,
+      "TS7006"
+    ],
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      42,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      43,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      44,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      45,
+      "TS2339"
+    ],
+    [
+      "src/__tests__/package-boundaries.test.ts",
+      46,
+      "TS2339"
+    ]
+  ],
+  "peak_rss_kib": 181260,
+  "elapsed_ms": 2990,
+  "load1_start": 5.52,
+  "load_wait_s": 0,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "pnpm --filter @reading-advantage/activity-react exec tsc --noEmit -p tsconfig.test.json",
+      "exit_status": 1,
+      "diagnostic_count": 15
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-packages-activity-react.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-packages-activity-react.time"
+}

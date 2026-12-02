@@ -1,0 +1,153 @@
+$ vitest run
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/apps/workbooks
+
+stderr | app/drafts/[draftId]/actions.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ app/drafts/[draftId]/actions.test.ts (0 test)
+stderr | app/drafts/[draftId]/draft-editor-view.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ app/drafts/[draftId]/draft-editor-view.test.tsx (0 test)
+stderr | app/teacher-manual-actions.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ app/teacher-manual-actions.test.ts (0 test)
+stderr | app/drafts/[draftId]/use-draft-lesson-editor.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ app/drafts/[draftId]/use-draft-lesson-editor.test.ts (0 test)
+stderr | lib/legacy-import-manifest.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ lib/legacy-import-manifest.test.ts (0 test)
+stderr | app/drafts/actions.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ app/drafts/actions.test.ts (0 test)
+stderr | app/projects/teacher-manual-section.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ app/projects/teacher-manual-section.test.tsx (0 test)
+stderr | app/api/editions/route.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ app/api/editions/route.test.ts (0 test)
+stderr | app/drafts/page.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ app/drafts/page.test.tsx (0 test)
+stderr | app/page.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ app/page.test.tsx (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 10 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  app/page.test.tsx [ app/page.test.tsx ]
+ FAIL  lib/legacy-import-manifest.test.ts [ lib/legacy-import-manifest.test.ts ]
+ FAIL  app/drafts/page.test.tsx [ app/drafts/page.test.tsx ]
+ FAIL  app/api/editions/route.test.ts [ app/api/editions/route.test.ts ]
+Error: Failed to resolve entry for package "@reading-advantage/knowledge-space-core". The package may have incorrect main/module/exports specified in its package.json.
+ ❯ ../../packages/codecamp-knowledge/dist/contracts.js:1:1
+      1| import { knowledgeSpaceSchema, } from "@reading-advantage/knowledge-sp…
+       | ^
+      2| import { z } from "zod";
+      3| /** Instructional clusters used to organize Codecamp objectives withou…
+ ❯ ../../packages/codecamp-knowledge/dist/index.js:1:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  app/teacher-manual-actions.test.ts [ app/teacher-manual-actions.test.ts ]
+Error: [vitest] There was an error when mocking a module. If you are using "vi.mock" factory, make sure there are no top level variables inside, since this call is hoisted to top of the file. Read more: https://vitest.dev/api/vi.html#vi-mock
+ ❯ app/teacher-manual-actions.test.ts:2:1
+      1| import { beforeEach, describe, expect, it, vi } from "vitest";
+      2| import { workbooks } from "@reading-advantage/domain";
+       | ^
+      3|
+      4| vi.mock("./lib/session", () => ({
+
+Caused by: Error: Failed to resolve entry for package "@reading-advantage/knowledge-space-core". The package may have incorrect main/module/exports specified in its package.json.
+ ❯ ../../packages/codecamp-knowledge/dist/contracts.js:1:1
+ ❯ ../../packages/codecamp-knowledge/dist/index.js:1:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  app/drafts/actions.test.ts [ app/drafts/actions.test.ts ]
+Error: [vitest] There was an error when mocking a module. If you are using "vi.mock" factory, make sure there are no top level variables inside, since this call is hoisted to top of the file. Read more: https://vitest.dev/api/vi.html#vi-mock
+ ❯ app/drafts/actions.test.ts:2:1
+      1| import { beforeEach, describe, expect, it, vi } from "vitest";
+      2| import { workbooks } from "@reading-advantage/domain";
+       | ^
+      3|
+      4| vi.mock("../lib/session", () => ({
+
+Caused by: Error: Failed to resolve entry for package "@reading-advantage/knowledge-space-core". The package may have incorrect main/module/exports specified in its package.json.
+ ❯ ../../packages/codecamp-knowledge/dist/contracts.js:1:1
+ ❯ ../../packages/codecamp-knowledge/dist/index.js:1:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  app/projects/teacher-manual-section.test.tsx [ app/projects/teacher-manual-section.test.tsx ]
+ FAIL  app/drafts/[draftId]/use-draft-lesson-editor.test.ts [ app/drafts/[draftId]/use-draft-lesson-editor.test.ts ]
+Error: Failed to resolve import "@reading-advantage/knowledge-space-core" from "../../packages/codecamp-knowledge/dist/contracts.js". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/packages/codecamp-knowledge/dist/contracts.js:1:39
+  1  |  import { knowledgeSpaceSchema, } from "@reading-advantage/knowledge-space-core";
+     |                                         ^
+  2  |  import { z } from "zod";
+  3  |  /** Instructional clusters used to organize Codecamp objectives without changing their IDs. */
+ ❯ TransformPluginContext._formatLog ../../node_modules/vite/dist/node/chunks/node.js:30585:39
+ ❯ TransformPluginContext.error ../../node_modules/vite/dist/node/chunks/node.js:30582:14
+ ❯ normalizeUrl ../../node_modules/vite/dist/node/chunks/node.js:27607:18
+ ❯ ../../node_modules/vite/dist/node/chunks/node.js:27675:30
+ ❯ TransformPluginContext.transform ../../node_modules/vite/dist/node/chunks/node.js:27643:4
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/vite/dist/node/chunks/node.js:30370:14
+ ❯ loadAndTransform ../../node_modules/vite/dist/node/chunks/node.js:20290:26
+ ❯ fetchModule ../../node_modules/vite/dist/node/chunks/node.js:33753:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  app/drafts/[draftId]/actions.test.ts [ app/drafts/[draftId]/actions.test.ts ]
+Error: [vitest] There was an error when mocking a module. If you are using "vi.mock" factory, make sure there are no top level variables inside, since this call is hoisted to top of the file. Read more: https://vitest.dev/api/vi.html#vi-mock
+ ❯ app/drafts/[draftId]/actions.test.ts:2:1
+      1| import { beforeEach, describe, expect, it, vi } from "vitest";
+      2| import { workbooks } from "@reading-advantage/domain";
+       | ^
+      3|
+      4| vi.mock("../../lib/session", () => ({
+
+Caused by: Error: Failed to resolve entry for package "@reading-advantage/knowledge-space-core". The package may have incorrect main/module/exports specified in its package.json.
+ ❯ ../../packages/codecamp-knowledge/dist/contracts.js:1:1
+ ❯ ../../packages/codecamp-knowledge/dist/index.js:1:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  app/drafts/[draftId]/draft-editor-view.test.tsx [ app/drafts/[draftId]/draft-editor-view.test.tsx ]
+Error: Failed to resolve import "@reading-advantage/knowledge-space-core" from "../../packages/codecamp-knowledge/dist/contracts.js". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/packages/codecamp-knowledge/dist/contracts.js:1:39
+  1  |  import { knowledgeSpaceSchema, } from "@reading-advantage/knowledge-space-core";
+     |                                         ^
+  2  |  import { z } from "zod";
+  3  |  /** Instructional clusters used to organize Codecamp objectives without changing their IDs. */
+ ❯ TransformPluginContext._formatLog ../../node_modules/vite/dist/node/chunks/node.js:30585:39
+ ❯ TransformPluginContext.error ../../node_modules/vite/dist/node/chunks/node.js:30582:14
+ ❯ normalizeUrl ../../node_modules/vite/dist/node/chunks/node.js:27607:18
+ ❯ ../../node_modules/vite/dist/node/chunks/node.js:27675:30
+ ❯ TransformPluginContext.transform ../../node_modules/vite/dist/node/chunks/node.js:27643:4
+ ❯ EnvironmentPluginContainer.transform ../../node_modules/vite/dist/node/chunks/node.js:30370:14
+ ❯ loadAndTransform ../../node_modules/vite/dist/node/chunks/node.js:20290:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+
+ Test Files  10 failed | 21 passed (31)
+      Tests  131 passed (131)
+   Start at  08:23:21
+   Duration  20.64s (transform 2.58s, setup 0ms, import 1.25s, tests 1.50s, environment 6.62s)
+
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/apps/workbooks:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] workbooks@0.0.0 test: `vitest run`
+Exit status 1

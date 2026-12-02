@@ -1,0 +1,6 @@
+createTime: '2026-11-30T08:03:15.344006662Z'
+finishTime: '2026-11-30T08:10:28.612209Z'
+id: 751b220c-8611-4514-8e2a-339d9cb53864
+logUrl: https://console.cloud.google.com/cloud-build/builds;region=asia-southeast1/751b220c-8611-4514-8e2a-339d9cb53864?project=1064299189080
+startTime: '2026-11-30T08:04:10.182451632Z'
+status: SUCCESS

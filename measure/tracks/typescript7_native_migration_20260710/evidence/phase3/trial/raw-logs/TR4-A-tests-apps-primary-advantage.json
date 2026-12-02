@@ -1,0 +1,55 @@
+{
+  "gate": "TR4-A-tests-apps-primary-advantage",
+  "row": {
+    "workspace": "apps/primary-advantage",
+    "package_name": "primary-advantage",
+    "script": "vitest run",
+    "runner": "vitest",
+    "compiler": "5.9.3",
+    "command": "pnpm --filter primary-advantage exec vitest run --maxWorkers=1",
+    "extra_env": {},
+    "exit_status": 1,
+    "files_total": 401,
+    "files_failed": 6,
+    "tests_total": 2862,
+    "tests_passed": 2858,
+    "tests_failed": 4,
+    "tests_skipped": 0,
+    "failures": [
+      [
+        "components/__tests__/component-deduplication-behavior.test.tsx",
+        "suite failed to run"
+      ],
+      [
+        "components/__tests__/loading-state-flow.behavior.test.tsx",
+        "suite failed to run"
+      ],
+      [
+        "lib/__tests__/api-no-direct-db.test.ts",
+        "AC-1: no direct @reading-advantage/db imports in app/api routes > fails a NEW direct @reading-advantage/db import in a route.ts"
+      ],
+      [
+        "lib/__tests__/preview-guard-coverage.test.ts",
+        "preview guard coverage > guards every non-GET handler under the student API folders"
+      ],
+      [
+        "components/nav/__tests__/app-nav.test.tsx",
+        "nav item lists per role > keeps the current admin and SYSTEM menu items"
+      ],
+      [
+        "app/[locale]/(student)/student/read/stories/[storyId]/[chapterNumber]/__tests__/chapter-page.test.tsx",
+        "chapter page > shows the chapter number, the title, the passage, and the player"
+      ]
+    ],
+    "shards": [],
+    "peak_rss_kib": 1418088,
+    "elapsed_ms": 480180,
+    "load1_start": 5.87,
+    "load_wait_s": 0,
+    "valid": true,
+    "invalid_reason": "",
+    "no_test_files": false,
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-primary-advantage-apps-primary-advantage.log",
+    "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-primary-advantage-apps-primary-advantage.time"
+  }
+}

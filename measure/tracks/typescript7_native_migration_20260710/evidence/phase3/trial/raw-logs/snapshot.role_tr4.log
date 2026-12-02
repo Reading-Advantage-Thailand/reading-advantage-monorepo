@@ -1,0 +1,3 @@
+GATE=TR4-snapshot
+SNAPSHOT_DIR=role
+ROLE_DIFF_QUIET=0

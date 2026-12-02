@@ -1,0 +1,195 @@
+heavy-run: load hold — load 6.09 over 6
+GATE=TR4-flake-B-packages-mastery-runtime-compat-1
+CMD=capture-test-runs.py --workspace packages/mastery-runtime-compat --gate TR4-flake-B-packages-mastery-runtime-compat-1
+START_EPOCH=1795876870
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=5.92
+MEMAVAIL_MB_START=16046
+SWAPFREE_KIB_START=2871460
+DISK_FREE_MB=492144
+TSC_VERSION=Version 7.0.2
+WS=packages/mastery-runtime-compat
+RUNNER=vitest
+TEST_FILES_GIT=6
+TSC_VERSION=Version 7.0.2
+WS=packages/mastery-runtime-compat
+RUNNER=vitest
+TEST_FILES_GIT=6
+SCRIPT=vitest run --maxWorkers=1
+CMD=pnpm --filter @reading-advantage/mastery-runtime-compat exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=5.92
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16061
+SWAPFREE_KIB_START=2871460
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/mastery-runtime-compat
+
+(node:2070447) PromiseRejectionHandledWarning: Promise rejection was handled asynchronously (rejection id: 46)
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ src/__tests__/release-artifact.test.ts (26 tests | 4 failed) 242128ms
+     × [digest contract] binds every clean-consumer fixture byte to release provenance 458ms
+     × [digest contract] rejects replacement of copied fixtures after snapshot 240061ms
+     × forces lease overlap while one process consumes a private dist snapshot 450ms
+     × reclaims a stale truncated lease owner without touching a live lease 405ms
+ ❯ src/__tests__/sales-runtime-admission.red.test.ts (11 tests | 2 failed) 1683ms
+     × creates an absent repository-local root and removes its unique successful child 405ms
+     × uses distinct successful children concurrently and preserves the caller root sentinel 373ms
+ ❯ src/__tests__/phase0-adversarial.test.ts (3 tests | 1 failed) 301238ms
+     × rejects a valid archive substituted before clean-consumer use 301218ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/phase0-adversarial.test.ts > Sales Phase 0 adversarial contracts > rejects a valid archive substituted before clean-consumer use
+Error: Packed archive did not become visible
+ ❯ waitForPackedArchive src/__tests__/phase0-adversarial.test.ts:106:9
+    104|     await pause(100);
+    105|   }
+    106|   throw new Error("Packed archive did not become visible");
+       |         ^
+    107| }
+    108|
+ ❯ src/__tests__/phase0-adversarial.test.ts:242:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/__tests__/release-artifact.test.ts > mastery runtime packed release contract > [digest contract] binds every clean-consumer fixture byte to release provenance
+ FAIL  src/__tests__/release-artifact.test.ts > mastery runtime packed release contract > reclaims a stale truncated lease owner without touching a live lease
+ FAIL  src/__tests__/sales-runtime-admission.red.test.ts > Sales packed consumer admission (intended red) > creates an absent repository-local root and removes its unique successful child
+ FAIL  src/__tests__/sales-runtime-admission.red.test.ts > Sales packed consumer admission (intended red) > uses distinct successful children concurrently and preserves the caller root sentinel
+Error: Command failed: /home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/.bin/tsc -p /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/sales-knowledge/tsconfig.json
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/__tests__/release-artifact.test.ts > mastery runtime packed release contract > [digest contract] rejects replacement of copied fixtures after snapshot
+Error: Release artifact input snapshot did not become visible
+ ❯ waitForReleaseInputSnapshot src/__tests__/release-artifact.test.ts:287:9
+    285|     await new Promise((resolveDelay) => setTimeout(resolveDelay, 100));
+    286|   }
+    287|   throw new Error("Release artifact input snapshot did not become visi…
+       |         ^
+    288| }
+    289|
+ ❯ src/__tests__/release-artifact.test.ts:1176:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/__tests__/release-artifact.test.ts > mastery runtime packed release contract > forces lease overlap while one process consumes a private dist snapshot
+Error: Command failed: /home/daniebo/.nvm/versions/node/v24.19.0/bin/node --input-type=module -e 
+      const release = await import("file:///home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/mastery-runtime-compat/dist/release-artifact.js");
+      const result = await release.runReleaseArtifactCheck({
+        temporaryRoot: process.argv[1],
+        consumerDescriptorPaths: [process.argv[2]],
+      });
+      process.stdout.write(JSON.stringify(result.resolvedVersions) + "\n");
+     /home/daniebo/Desktop/rama-worktrees/ts7-trial/.cache/mastery-runtime-compat/release-artifact-test/two-process-2de02430-0899-423d-b495-22ed98ae9456 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/mastery-runtime-compat/fixtures/consumer/sales-advantage.json
+node:internal/errors:985
+  const err = new Error(message);
+              ^
+
+Error: Command failed: /home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/.bin/tsc -p /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/sales-knowledge/tsconfig.json
+
+    at genericNodeError (node:internal/errors:985:15)
+    at wrappedFn (node:internal/errors:539:14)
+    at ChildProcess.exithandler (node:child_process:417:12)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5) {
+  code: 2,
+  killed: false,
+  signal: null,
+  cmd: '/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/.bin/tsc -p /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/sales-knowledge/tsconfig.json',
+  stdout: "packages/sales-knowledge/tsconfig.json(7,5): error TS5102: Option 'baseUrl' has been removed. Please remove it from your configuration.\n" +
+    `  Use '"paths": {"*": ["./*"]}' instead.\n`,
+  stderr: ''
+}
+
+Node.js v24.19.0
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Command failed: /home/daniebo/.nvm/versions/node/v24.19.0/bin/node --input-type=module -e 
+      const release = await import("file:///home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/mastery-runtime-compat/dist/release-artifact.js");
+      await release.runReleaseArtifactCheck({
+        temporaryRoot: process.argv[1],
+        consumerDescriptorPaths: [process.argv[2]],
+      });
+     /home/daniebo/Desktop/rama-worktrees/ts7-trial/.cache/mastery-runtime-compat/release-artifact-test/fixture-replacement-0a193156-97c8-49ec-9215-782960b4f7b7 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/mastery-runtime-compat/fixtures/consumer/sales-advantage.json
+node:internal/errors:985
+  const err = new Error(message);
+              ^
+
+Error: Command failed: /home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/.bin/tsc -p /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/sales-knowledge/tsconfig.json
+
+    at genericNodeError (node:internal/errors:985:15)
+    at wrappedFn (node:internal/errors:539:14)
+    at ChildProcess.exithandler (node:child_process:417:12)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5) {
+  code: 2,
+  killed: false,
+  signal: null,
+  cmd: '/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/.bin/tsc -p /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/sales-knowledge/tsconfig.json',
+  stdout: "packages/sales-knowledge/tsconfig.json(7,5): error TS5102: Option 'baseUrl' has been removed. Please remove it from your configuration.\n" +
+    `  Use '"paths": {"*": ["./*"]}' instead.\n`,
+  stderr: ''
+}
+
+Node.js v24.19.0
+
+ ❯ genericNodeError node:internal/errors:985:15
+ ❯ wrappedFn node:internal/errors:539:14
+ ❯ ChildProcess.exithandler node:child_process:417:12
+ ❯ ChildProcess.emit node:events:509:28
+ ❯ maybeClose node:internal/child_process:1141:16
+ ❯ genericNodeError node:internal/errors:985:15
+ ❯ wrappedFn node:internal/errors:539:14
+ ❯ ChildProcess.exithandler node:child_process:417:12
+ ❯ ChildProcess.emit node:events:509:28
+ ❯ maybeClose node:internal/child_process:1141:16
+ ❯ Process.ChildProcess._handle.onexit node:internal/child_process:306:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 1, killed: false, signal: null, cmd: '/home/daniebo/.nvm/versions/node/v24.19.0/bin/node --input-type=module -e \n      const release = await import("file:///home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/mastery-runtime-compat/dist/release-artifact.js");\n      await release.runReleaseArtifactCheck({\n        temporaryRoot: process.argv[1],\n        consumerDescriptorPaths: [process.argv[2]],\n      });\n     /home/daniebo/Desktop/rama-worktrees/ts7-trial/.cache/mastery-runtime-compat/release-artifact-test/fixture-replacement-0a193156-97c8-49ec-9215-782960b4f7b7 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/mastery-runtime-compat/fixtures/consumer/sales-advantage.json', stdout: '', stderr: 'node:internal/errors:985\n  const err = new Error(message);\n              ^\n\nError: Command failed: /home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/.bin/tsc -p /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/sales-knowledge/tsconfig.json\n\n    at genericNodeError (node:internal/errors:985:15)\n    at wrappedFn (node:internal/errors:539:14)\n    at ChildProcess.exithandler (node:child_process:417:12)\n    at ChildProcess.emit (node:events:509:28)\n    at maybeClose (node:internal/child_process:1141:16)\n    at ChildProcess._handle.onexit (node:internal/child_process:306:5) {\n  code: 2,\n  killed: false,\n  signal: null,\n  cmd: \'/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/.bin/tsc -p /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/sales-knowledge/tsconfig.json\',\n  stdout: "packages/sales-knowledge/tsconfig.json(7,5): error TS5102: Option \'baseUrl\' has been removed. Please remove it from your configuration.\n" +\n    `  Use \'"paths": {"*": ["./*"]}\' instead.\n`,\n  stderr: \'\'\n}\n\nNode.js v24.19.0\n' }
+This error originated in "src/__tests__/release-artifact.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "[digest contract] rejects replacement of copied fixtures after snapshot". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  7 failed | 56 passed (63)
+     Errors  1 error
+   Start at  21:41:20
+   Duration  546.57s (transform 1.09s, setup 0ms, import 235ms, tests 545.75s, environment 0ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/mastery-runtime-compat:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=286796
+ELAPSED_MS=556450
+LOAD1_START=5.92
+LOAD1_END=0.43
+SWAPFREE_KIB_END=2876460
+WS_EXIT=1
+PEAK_RSS_KIB=286796
+ELAPSED_MS=556450
+LOAD1_START=5.92
+LOAD1_END=0.43
+SWAPFREE_KIB_END=2876460
+VALID=1
+SWAPFREE_KIB_END=2876460
+LOAD1_END=0.43
+EXIT=0
+ELAPSED_S=556

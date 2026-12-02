@@ -1,0 +1,65 @@
+Green remediation log: TR5 G1 remediation round 1.
+Role: Measure Junior Green. Model: HungerG Free.
+Track: typescript7_native_migration_20260710.
+Phase: Phase 3: TypeScript 7 trial (PM step 1), task TR5.
+Date: 2026-11-29.
+
+Bases:
+- phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+- P3_TR5_BASE: 28742976da03bd8c677087996fe7bab828b3f2b1
+- role_base_sha: f8e860400fc3c014478e270edd5d41420d8a9eca
+
+Changes:
+- Trial commit 62b3654b18503cc47c0544647e340fed38dc1869 holds the original 13 G1 tsconfig edits.
+- Trial commit 182f16a2f3aa8071c8c3dfe291a5b4554020b57f adds types ["node"] to packages/db/tsconfig.build.json only.
+- patches/G1.patch covers both commits and applies to trial base dd669e5f8429df04c427a8b6ec519829b0cb13c6.
+- No manifest, lockfile, or production source changed.
+
+Targeted Red rerun:
+- Exit: 1.
+- Result: Ran 54 tests. FAILED (failures=1). No errors part.
+- The single failure was test_db_build_config_reran.
+
+Reruns:
+- The db build-config check exited 0 with zero diagnostics on TypeScript 7.0.2.
+- The db build-config check exited 0 with zero diagnostics on TypeScript 5.9.3.
+- All 13 workspace checks and both codecamp segments were rerun on the latest trial commit.
+- Every heavy rerun used p2, HEAVY_MIN_AVAIL_MB=1500, MAX_LOAD1 6, and a 60 s load cap.
+- Earlier queue attempts hit the load or lock cap. The successful batch ran all checks.
+- No install ran.
+
+Prior cache delete:
+- raw-logs/TR5-G1-F4-tsbuildinfo-delete.log records the exact rm command from Green shell history.
+- The record is retrospective. No tracked file changed.
+
+New files:
+- evidence/phase3/trial/raw-logs/TR5-G1-*-r1-*.
+- evidence/phase3/trial/raw-logs/TR5-G1-F4-tsbuildinfo-delete.log.
+- measure/runs/typescript7_native_migration_20260710/green-p3t-tr5-g1r1-f8e8604.log.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 Fix the regression list found by the trial
+round: TR5 G1 remediation round 1
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
+role_base_sha: f8e860400fc3c014478e270edd5d41420d8a9eca
+status: pass
+resulting_head: reported in the final handoff
+trial_commits: 62b3654b18503cc47c0544647e340fed38dc1869 182f16a2f3aa8071c8c3dfe291a5b4554020b57f
+records_commit: reported in the final handoff
+plan_commit: reported in the final handoff
+targeted_red_result: exit 1; Ran 54 tests; FAILED (failures=1); no errors part
+db_build_7_0_2: exit 0; diagnostics 0
+db_build_5_9_3: exit 0; diagnostics 0
+workspace_reruns: 13 on 7.0.2 and 13 on 5.9.3; all exit 0; diagnostics 0
+residual_diagnostics: 0
+green_test_command: exit 0; Ran 107 tests; OK
+vinext_module: exit 0; Ran 29 tests; OK (skipped=21)
+install: none
+push: none
+deploy: none
+handoff: G1 remediation is ready for re-review. TR5 stays in progress.
+END_MEASURE_AGENT_RESULT

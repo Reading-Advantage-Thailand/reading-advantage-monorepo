@@ -1,0 +1,41 @@
+GATE=TR5-final-B-packages-advantage-play-kit
+CMD=python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py --kind tests --workspace packages/advantage-play-kit --side B
+START_EPOCH=1795953122
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+HEAVY_PRIORITY=p2
+HEAVY_MAX_LOAD=6
+HEAVY_LOAD_WAIT_S=60
+LOAD1_START=14.38
+MEMAVAIL_MB_START=15262
+SWAPFREE_KIB_START=2406140
+TEST_DATABASE_URL=unset
+WS=packages/advantage-play-kit
+SIDE=B
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 7.0.2
+DIRTY=0
+PROBE=0
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/advantage-play-kit
+
+
+ Test Files  79 passed (79)
+      Tests  755 passed (755)
+   Start at  18:53:11
+   Duration  117.30s (transform 1.83s, setup 0ms, import 7.45s, tests 42.39s, environment 55.89s)
+
+$ pnpm --filter @reading-advantage/advantage-play-kit exec vitest run --maxWorkers=1
+SCRIPT_EXIT=0
+TESTS_TOTAL=755
+TESTS_PASSED=755
+TESTS_FAILED=0
+PEAK_RSS_KIB=1169668
+ELAPSED_MS=126050
+ELAPSED_S=126
+WALL_TOTAL_S=186
+RETRIES=12
+LOAD_WAIT_S=60
+SWAPFREE_KIB_END=2428292
+TSCONFIG_CHANGED=0

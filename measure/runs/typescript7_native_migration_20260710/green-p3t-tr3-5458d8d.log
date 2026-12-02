@@ -1,0 +1,70 @@
+# Measure Junior Green report: Phase 3 TR3 (tests on the trial install)
+
+- Role: Measure Junior Green. Model: opencode-go/muse-spark-1.3-contributor.
+- Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 3: TypeScript 7 trial (PM step 1)`.
+- Task: TR3. Status: pass.
+- Role worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase3` (branch `ts7/phase3`).
+- Trial worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-trial` (branch `ts7/trial-p3`, tsc 7.0.2, install commit `b345d890f`).
+- Immutable `phase_base_sha`: `7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e`.
+- `role_base_sha`: `d6a79720d`.
+- Red commits in the phase range: `28925051b`, `5458d8db4`, `d6a79720d`. No Red test changed by Green.
+
+## Targeted Red rerun before implementation
+
+- Command: `PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS='8e988bf24450fcc4312b4690cb8ff8428a51a972 d378857133b29f6d56a1f3d2d035f4fa1944790e c1242862e4eb9d30297327e45c12725e8aaaeeb9' python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialTestRunParserTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialTestRunTests`.
+- Result: exit 1, `Ran 40 tests`, `FAILED (failures=12)`, no errors part. All 12 name the missing `tests-ts7.json`. Matches the Red evidence.
+
+## What Green did
+
+- Wrote `evidence/phase3/trial/capture-test-runs.py`: one HR job per test workspace (`CI=1 /usr/bin/time -v -o <time> timeout 1500 <test_command>` with `CI=1 TURBO_CONCURRENCY=1`, vitest and Jest with `--maxWorkers=1`), load wait (PM ceiling 6, 60 s cap), labeled header and footer, 1 MiB log cap that keeps every FAIL and summary line.
+- Wrote `evidence/phase3/trial/assemble-tests-ts7.py` (light): recomputes every count with the Red module parsers and writes `evidence/phase3/trial/tests-ts7.json` with `rows`, `gates`, and `load_policy` (`max_load1: 6`, `wait_cap_s: 60`).
+- Ran all 47 test workspaces, one at a time, each through `HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash heavy-run.sh -c "<cmd>"`. Every gate exits 0. No gate exceeds 1800 s. No two jobs overlap. No Playwright row.
+- Result: 27 pass rows, 20 fail rows, 27395 tests, 357 failed. No timeout (no exit 124, no shards). Every row is valid.
+- `phase1-pre-existing-failures.json` holds no `type: test` entry, so every failing row records `phase1_ref: no matching entry`. TR4 classifies with the 5.9.3 controls.
+
+## Red retry (Mid Red `d6a79720d`) and Green refresh
+
+- First Green round stopped as blocked: vitest 4 prints suite-collection failures as `FAIL <file> [ <file> ]` with no `> test name` title (2 such lines in the primary-advantage log, from the sales-knowledge `/@fs/` ENOENT, deterministic over two runs and unrelated to TypeScript 7). The old parser yielded no pair for them while the line counter counted them.
+- Mid Red extended `parse_test_failures`: a title-less vitest line now yields `[file, "suite failed to run"]`; the line counter is unchanged.
+- Green refresh (light, no heavy rerun): recomputed `failures` for all 47 per-gate JSON files from the immutable gate logs with the new parser. Only the primary-advantage file changed (4 pairs to 6 pairs, line count 6). Then reran `assemble-tests-ts7.py`: exit 0, 47 rows, 47 gates, no problems. The primary row is valid with 2 suite pairs and 4 named pairs.
+- Pre-commit probe without the scope variable: `Ran 41 tests`, `FAILED (failures=2)` (only the two scope tests, which need the Green commit list).
+
+## Environment notes (documented deviations, all labeled in the evidence)
+
+- `packages/reading-advantage-scripts` runs with `NODE_OPTIONS=--test-reporter=tap`. Node 24 prints the spec reporter with informational lines by default, which the Red node-test parser cannot read. The command text is unchanged. The TAP counts come from the same test run. The row `extra_env` field and the log `EXTRA_ENV=` line record it.
+- `apps/science-advantage` needs Postgres at `localhost:5432` (`science_advantage_test`). No server listened there, so the suite exited with no summary. Green started a dedicated container `ts7-science-pg` (`postgres:16-alpine`, cached image, `POSTGRES_PASSWORD=postgres`) on `127.0.0.1:5432` and created an empty `science_advantage_test` database. No other container was touched. With the database, the suite runs: 146 files, 1589 tests, 13 failures, valid row. The container keeps running for the TR4 controls. TR4 removes it after the controls.
+- `apps/reading-advantage` first ran at load 6.4 (above the PM ceiling). Green reran it at load 5.79: exit 0, 1063 tests, valid row.
+
+## Commits
+
+- Implementation commit: evidence scripts, `tests-ts7.json`, all `TR3-B-*` raw logs and sidecars, and this log.
+- Plan-evidence commit: TR3 marked `[x]` with the implementation SHA and the record path, plus the container note for TR4.
+- No push and no deploy ran.
+
+## Files for review
+
+- `measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py` (new).
+- `measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/assemble-tests-ts7.py` (new).
+- `measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/tests-ts7.json` (new).
+- `measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-*` (new: gate logs, time files, per-gate JSON, `.exit` and `.hcmd` sidecars).
+- `measure/runs/typescript7_native_migration_20260710/green-p3t-tr3-5458d8d.log` (this file).
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR3
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: d6a79720d
+red_commits: 28925051b 5458d8db4 d6a79720d
+green_commits: 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 b670eb682cbd959a65951adf14859d2f68c86ac6
+tasks: TR3 flipped to [x] with [commit: 578e8feac] and Record evidence/phase3/trial/tests-ts7.json; no task flipped to [b]
+targeted_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_GREEN_COMMITS="578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 b670eb682cbd959a65951adf14859d2f68c86ac6" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialTestRunParserTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialTestRunTests
+targeted_result: exit 0, Ran 41 tests, OK
+gates: 47 heavy gates TR3-B-<slug> all exit 0 through heavy-run.sh at p2, each under 1800 s, intervals non-overlapping; earlier TR1/TR2 classes OK (46 tests); vinext module OK (skipped=21). No push and no deploy ran.
+head: b670eb682cbd959a65951adf14859d2f68c86ac6
+external_state: container ts7-science-pg (postgres:16-alpine on 127.0.0.1:5432, database science_advantage_test) stays up for the TR4 controls; TR4 removes it after. Trial worktree ts7/trial-p3 unchanged except test side effects.
+handoff: TR3 done. Every failing row carries phase1_ref "no matching entry" (the Phase 1 file holds no test-type entry); TR4 runs the 5.9.3 controls for the 20 failing workspaces and classifies. Watch items for TR4: primary-advantage has 2 suite-collection failures from the sales-knowledge /@fs/ ENOENT (deterministic, pre-existing product quirk); marketing has 149 failures; node-tap env and science-db and reading-load notes are in the log body above.
+END_MEASURE_AGENT_RESULT

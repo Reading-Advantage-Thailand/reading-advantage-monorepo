@@ -1,0 +1,78 @@
+Green P3 TR8 retry log — typescript7_native_migration_20260710
+role: jr-green (Hy4 flash Free); no coder delegate; no question tool
+phase: Phase 3: TypeScript 7 trial (PM step 1); task TR8 (trial cleanup evidence)
+
+phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e (resolves; phase scope only; never recomputed)
+role_base_sha: 0fe5ab187059d9a853e3bc5a1904125672807710 (resolves; pre-role HEAD; tree clean at start)
+HEAD at start: 0fe5ab187059d9a853e3bc5a1904125672807710 (equals role base)
+Immutable Red commit: 976004ebce628b590793d95a4b6056386c70b04c (inside phase_base_sha..HEAD, verified by merge-base)
+Prior blocked-attempt evidence: commit 0fe5ab187, logs TR8-before-* / TR8-artifact-verify.log / TR8-removal-blocked.log (preserved unchanged)
+
+## PM owner-command recovery (attributed to PM, not run by this role)
+The frozen TR8-removal-blocked.log records a Permission denied (exit 255) from the normal
+`git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase3 worktree remove /home/daniebo/Desktop/rama-worktrees/ts7-trial`
+attempt and shows partial deregistration. The PM then performed recovery with owner commands at 04:35:
+chmod u+w on the mode-0500 trusted-work verified-archives directory; rm -rf of the exact trial path;
+git branch -d after SHA check; git worktree prune. This role ran none of those commands.
+No git worktree --force was used at any point; force_used is false and force_entries is empty.
+
+## Independent read-only verification of the PM recovery (all passed)
+- Path check: TRIAL_PATH_ABSENT for /home/daniebo/Desktop/rama-worktrees/ts7-trial.
+- git worktree list --porcelain: no ts7-trial entry; no ts7/trial-p3 branch reference.
+- git branch -a --list '*trial-p3*': empty output.
+- git rev-parse refs/tags/archive/ts7-trial-p3-20261130 = f08a0339ad25c80ceaf014afa93c82dfae9f1884.
+- All five commits above trial base dd669e5f8429df04c427a8b6ec519829b0cb13c6 are ancestors of that tag:
+  b345d890fe8dea7309685202824639cc4c8623c8, 62b3654b18503cc47c0544647e340fed38dc1869,
+  182f16a2f3aa8071c8c3dfe291a5b4554020b57f, 22f80cb65cc8573da9a491b95b68f8bf1e481df4,
+  f08a0339ad25c80ceaf014afa93c82dfae9f1884.
+- Artifact re-check (live, read-only): sha256sum -c sha256sums.txt over the five preclean artifacts,
+  all five OK; gzip -t ts59.tar.gz and gzip -t ts71-beta.tar.gz, both exit 0.
+- Patch content: each frozen commit path is a diff --git path in its mapped patch; install.patch covers
+  b345d890f, G1.patch covers both G1 commits, G2.patch covers 22f80cb65, G3.patch covers f08a0339a.
+- Patch stack (live, temp folder only): _gf_stack_applies(install, G1, G2, G3, trial base) -> STACK_APPLIES=1.
+- Isolation snapshot repeat (live, read-only): before logs from 0fe5ab187 are empty; fresh after logs
+  are empty; MAIN_SNAPSHOT_EQUAL=1 and ROLE_SNAPSHOT_EQUAL=1. No fabricated snapshot.
+
+## Exact Red command rerun (before any edit)
+PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 437840ccef267bae442fcdf2b47c0d92382db939 3018355fba62b3a1c3723e3bdbf6cc797b291fc0 be578b6d0b9c18307da789c780373c20345b84e5 727cacca44f62eaf714f8f0469feaed97930a059 a17031aa8cafa5a1a10beb899c86f321443cc38a 7a71477e8f5774c70c916946c2fbae28eda70b02 c4f70e9bff62a457b9d466d3d1c42f065dbe96e5" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialCleanupTests
+Result: exit 1, Ran 58 tests, FAILED (failures=7), no errors= part. Every failure cites
+"TR8 cleanup record is missing: evidence/phase3/trial/trial-cleanup.json". Guards pass.
+
+## Targeted Green gate (same exact command, after the evidence was written)
+Result: exit 0, Ran 58 tests, OK, no failures and no errors.
+A post-commit re-run adds the implementation SHA to P3_GREEN_COMMITS; its result is in plan.md.
+
+## Whole trial module (non-gate at TR8; gate only at phase closeout per 5b.10)
+Result: exit 1, Ran 244 tests, FAILED (failures=12), no errors= part.
+Ten failures are the known P3TrialFixFinalTests TR5-GF residual under the PM cap:
+test_after_classes_recomputed, test_after_rows_cover_regressions, test_dual_green_recorded,
+test_labels_5b8_unchanged_pass, test_late_regressions_listed, test_no_open_regression,
+test_pm_decision_rows_cited, test_rerun_logs_labeled, test_state_restored, test_summary_recomputed.
+Two failures are P3TrialFixG4Tests guards: test_positive_control_exact_consumers and
+test_negative_variants_exact_consumers. Both read the live trial TypeScript install through
+_g4_unstable_members and now fail with FileNotFoundError because the PM removed the trial path.
+These two are a consequence of the mandated trial removal, not of this evidence. No fix was applied;
+the committed Red test and all earlier tests stay untouched.
+
+## Phase 2 module (unchanged known stale failures)
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase2
+Result: exit 1, Ran 36 tests, FAILED (failures=5), no errors= part. Names:
+test_gate_results_complete, test_green_commits_in_scope, test_lock_diff_in_scope,
+test_probe_logs_hold_status, test_repo_values_are_cited. All five are the known stale names.
+
+No install, build, type check, heavy job, removal, prune, branch change, tag change, push, deploy,
+browser action, graph scan, or final closeout ran in this role. No committed Red test changed.
+No product source, manifest, lockfile, trial file, or patch file changed. TR7 do-not-use warning stays.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+commits: implementation commit holds trial-cleanup.json, six TR8-after raw logs, and this log; plan-evidence commit holds the [x] marker and implementation SHA; both SHAs are in plan.md
+tests_run: exact Red rerun exit 1 (Ran 58, failures=7, missing record, no errors); targeted Green exit 0 (Ran 58, OK); whole trial module exit 1 (Ran 244, failures=12: 10 known GF plus 2 new G4 guards that read the removed trial install); Phase 2 module exit 1 (Ran 36, 5 known stale failures); artifact sha256/gzip re-check exit 0; patch stack STACK_APPLIES=1; snapshots MAIN_SNAPSHOT_EQUAL=1 and ROLE_SNAPSHOT_EQUAL=1
+files_changed: measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/trial-cleanup.json; measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR8-after-worktree-list.log; TR8-after-branch-list.log; TR8-after-path-absent.log; TR8-after-artifact-verify.log; TR8-after-stack-verify.log; TR8-after-main-snapshot.log; TR8-after-role-snapshot.log; TR8-after-snapshot.log; measure/runs/typescript7_native_migration_20260710/green-p3t-tr8-0fe5ab1.log
+plan_updates: TR8 task flipped to [x] with the implementation commit SHA in a separate plan-evidence commit; the one manual Phase 3 user-verification task stays open; TR7 do-not-use warning preserved
+known_failures: 10 known TR5-GF P3TrialFixFinalTests failures and 5 known stale Phase 2 failures unchanged; 2 P3TrialFixG4Tests guards now fail because they read the deleted trial TypeScript install; no fabricated pass
+handoff: Immutable phase_base_sha 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e; role_base_sha 0fe5ab187059d9a853e3bc5a1904125672807710; final Green HEAD is the plan-evidence commit in plan.md. PM performed the owner-command deletion; this role only verified it and wrote evidence. force_used=false; no --force, no prune, no branch or tag change. Frozen before logs and the removal-blocked failure output stay unchanged. Targeted gate passes, so TR8 is [x]. Review roles must note the 2 G4 guard failures caused by trial removal; they are outside this TR8 contract and need a closeout decision. Manual Phase 3 verification remains.
+END_MEASURE_AGENT_RESULT

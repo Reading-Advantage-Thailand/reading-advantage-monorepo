@@ -1,0 +1,5 @@
+GATE=TR7-probe-typescript-eslint
+TARGET=node_modules/@typescript-eslint node_modules/typescript-eslint
+CMD=rg -c --no-ignore "require\(.typescript.\)|from .typescript." <target>
+PROBE_HITS=156
+EXIT=0

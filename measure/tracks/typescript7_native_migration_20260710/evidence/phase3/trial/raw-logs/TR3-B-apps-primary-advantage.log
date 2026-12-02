@@ -1,0 +1,232 @@
+GATE=TR3-B-apps-primary-advantage
+CMD=capture-test-runs.py --workspace apps/primary-advantage --gate TR3-B-apps-primary-advantage
+START_EPOCH=1795867914
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=4.14
+MEMAVAIL_MB_START=17368
+SWAPFREE_KIB_START=5462128
+DISK_FREE_MB=518749
+TSC_VERSION=Version 7.0.2
+WS=apps/primary-advantage
+RUNNER=vitest
+TEST_FILES_GIT=449
+TSC_VERSION=Version 7.0.2
+WS=apps/primary-advantage
+RUNNER=vitest
+TEST_FILES_GIT=449
+SCRIPT=vitest run
+CMD=pnpm --filter primary-advantage exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=4.14
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=17346
+SWAPFREE_KIB_START=5462128
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/primary-advantage
+
+Not implemented: navigation to another Document
+ ❯ components/nav/__tests__/app-nav.test.tsx (16 tests | 1 failed) 385ms
+     × keeps the current admin and SYSTEM menu items 5ms
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+ ❯ app/[locale]/(student)/student/read/stories/[storyId]/[chapterNumber]/__tests__/chapter-page.test.tsx (6 tests | 1 failed) 348ms
+     × shows the chapter number, the title, the passage, and the player 215ms
+ ❯ lib/__tests__/api-no-direct-db.test.ts (4 tests | 1 failed) 17ms
+     × fails a NEW direct @reading-advantage/db import in a route.ts 13ms
+ ❯ lib/__tests__/preview-guard-coverage.test.ts (4 tests | 1 failed) 8ms
+     × guards every non-GET handler under the student API folders 5ms
+stderr | components/__tests__/component-deduplication-behavior.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ components/__tests__/component-deduplication-behavior.test.tsx (0 test)
+stderr | components/__tests__/loading-state-flow.behavior.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ components/__tests__/loading-state-flow.behavior.test.tsx (0 test)
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: Window's scrollTo() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: Window's scrollTo() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: Window's scrollTo() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  components/__tests__/component-deduplication-behavior.test.tsx [ components/__tests__/component-deduplication-behavior.test.tsx ]
+ FAIL  components/__tests__/loading-state-flow.behavior.test.tsx [ components/__tests__/loading-state-flow.behavior.test.tsx ]
+Error: ENOENT: no such file or directory, open '/@fs/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/sales-knowledge/dist/data/evidence/release-candidate.json'
+ ❯ loadPackagedSalesEvidenceBytes ../../packages/sales-knowledge/dist/evidence.js:80:32
+     78| export function loadPackagedSalesEvidenceBytes() {
+     79|     return {
+     80|         releaseCandidateBytes: readFileSync(resolvePackagedEvidencePat…
+       |                                ^
+     81|         approvalBytes: readFileSync(resolvePackagedEvidencePath(new UR…
+     82|         seedBytes: readFileSync(resolvePackagedEvidencePath(new URL(".…
+ ❯ ../../packages/sales-knowledge/dist/data.js:10:8
+ ❯ ../../packages/sales-knowledge/dist/index.js:8:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/__tests__/api-no-direct-db.test.ts > AC-1: no direct @reading-advantage/db imports in app/api routes > fails a NEW direct @reading-advantage/db import in a route.ts
+AssertionError: Direct db-client import count: 1. Routes must reach the database through createTenantDB (see measure/archive/primary_structural_alignment_20260912 AC-1): app/api/v1/help/events/route.ts: expected [ 'app/api/v1/help/events/route.ts' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "app/api/v1/help/events/route.ts",[39m
+[31m+ ][39m
+
+ ❯ lib/__tests__/api-no-direct-db.test.ts:97:7
+     95|         `(see measure/archive/primary_structural_alignment_20260912 AC…
+     96|         `${offenders.join(", ")}`,
+     97|     ).toEqual([]);
+       |       ^
+     98|   });
+     99|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  lib/__tests__/preview-guard-coverage.test.ts > preview guard coverage > guards every non-GET handler under the student API folders
+AssertionError: expected [ 'articles/[articleId]/route.ts' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "articles/[articleId]/route.ts",[39m
+[31m+ ][39m
+
+ ❯ lib/__tests__/preview-guard-coverage.test.ts:82:49
+     80|
+     81|   it("guards every non-GET handler under the student API folders", () …
+     82|     expect(unguardedWriteRoutes(files, EXEMPT)).toEqual([]);
+       |                                                 ^
+     83|   });
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  components/nav/__tests__/app-nav.test.tsx > nav item lists per role > keeps the current admin and SYSTEM menu items
+AssertionError: expected [ 'systemdashboard', 'schools', …(2) ] to deeply equal [ 'systemdashboard', 'schools', …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "systemdashboard",[22m
+[2m    "schools",[22m
+[2m    "licenses",[22m
+[31m+   "helpreport",[39m
+[2m  ][22m
+
+ ❯ components/nav/__tests__/app-nav.test.tsx:74:70
+     72|       "schoollicense",
+     73|     ]);
+     74|     expect(areaConfigs.system.sidebarNav?.map((item) => item.title)).t…
+       |                                                                      ^
+     75|       "systemdashboard",
+     76|       "schools",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  app/[locale]/(student)/student/read/stories/[storyId]/[chapterNumber]/__tests__/chapter-page.test.tsx > chapter page > shows the chapter number, the title, the passage, and the player
+Error: [2mexpect([22m[31melement[39m[2m).toHaveAttribute([22m[32m[32m"src"[32m[39m[2m, [22m[32m[32mStringContaining "images/story/cl123.png"[32m[39m[2m) // element.getAttribute("src") === StringContaining "images/story/cl123.png"[22m
+
+Expected the element to have attribute:
+[32m  src=StringContaining "images/story/cl123.png"[39m
+Received:
+[31m  src="http://localhost:3000/_next/image?url=https%3A%2F%2Fstorage.googleapis.com%2Fprimary-app-storage%2Fimages%2Fstory%2Fcl123.png&w=2048&q=75"[39m
+ ❯ app/[locale]/(student)/student/read/stories/[storyId]/[chapterNumber]/__tests__/chapter-page.test.tsx:119:66
+    117|     expect(audio.getAttribute("src")).toContain("audios/story/chapter/…
+    118|     expect(screen.getByRole("button", { name: "Listen and read along" …
+    119|     expect(screen.getByRole("img", { name: "Chapter picture" })).toHav…
+       |                                                                  ^
+    120|       "src",
+    121|       expect.stringContaining("images/story/cl123.png"),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+
+ Test Files  6 failed | 395 passed (401)
+      Tests  4 failed | 2858 passed (2862)
+   Start at  19:11:57
+   Duration  464.79s (transform 12.15s, setup 0ms, import 213.44s, tests 114.17s, environment 89.48s)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/primary-advantage:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=1410392
+ELAPSED_MS=467670
+LOAD1_START=4.14
+LOAD1_END=4.19
+SWAPFREE_KIB_END=5343512
+WS_EXIT=1
+PEAK_RSS_KIB=1410392
+ELAPSED_MS=467670
+LOAD1_START=4.14
+LOAD1_END=4.19
+SWAPFREE_KIB_END=5343512
+VALID=0
+SWAPFREE_KIB_END=5343512
+LOAD1_END=4.19
+EXIT=0
+ELAPSED_S=468

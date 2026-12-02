@@ -1,0 +1,26 @@
+WS=packages/ui
+RUNNER=vitest
+TEST_FILES_GIT=9
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/ui exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=2.89
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=14730
+SWAPFREE_KIB_START=5456816
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/ui
+
+
+ Test Files  9 passed (9)
+      Tests  30 passed (30)
+   Start at  19:03:00
+   Duration  7.12s (transform 243ms, setup 382ms, import 1.14s, tests 815ms, environment 3.88s)
+
+WS_EXIT=0
+PEAK_RSS_KIB=220652
+ELAPSED_MS=15010
+LOAD1_START=2.89
+LOAD1_END=2.78
+SWAPFREE_KIB_END=5456840

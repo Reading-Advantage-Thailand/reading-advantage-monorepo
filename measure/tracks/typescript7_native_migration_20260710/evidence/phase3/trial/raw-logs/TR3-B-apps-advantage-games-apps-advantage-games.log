@@ -1,0 +1,23 @@
+WS=apps/advantage-games
+RUNNER=jest
+TEST_FILES_GIT=217
+SCRIPT=jest
+CMD=pnpm --filter vocabulary-games exec jest --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=2.23
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=17846
+SWAPFREE_KIB_START=5127308
+
+Test Suites: 193 passed, 193 total
+Tests:       1868 passed, 1868 total
+Snapshots:   0 total
+Time:        27.384 s
+Ran all test suites.
+WS_EXIT=0
+PEAK_RSS_KIB=1593720
+ELAPSED_MS=30600
+LOAD1_START=2.23
+LOAD1_END=3.88
+SWAPFREE_KIB_END=5121232

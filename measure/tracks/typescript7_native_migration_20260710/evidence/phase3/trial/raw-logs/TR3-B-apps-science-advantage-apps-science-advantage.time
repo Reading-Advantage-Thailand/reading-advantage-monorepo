@@ -1,0 +1,24 @@
+Command exited with non-zero status 1
+Command being timed: "timeout 1500 bash -c pnpm --filter science-advantage exec vitest run --maxWorkers=1"
+User time (seconds): 157.26
+System time (seconds): 34.95
+Percent of CPU this job got: 123%
+Elapsed (wall clock) time (h:mm:ss or m:ss): 2:35.03
+Average shared text size (kbytes): 0
+Average unshared data size (kbytes): 0
+Average stack size (kbytes): 0
+Average total size (kbytes): 0
+Maximum resident set size (kbytes): 458580
+Average resident set size (kbytes): 0
+Major (requiring I/O) page faults: 816
+Minor (reclaiming a frame) page faults: 10227037
+Voluntary context switches: 259000
+Involuntary context switches: 16042
+Swaps: 0
+File system inputs: 204016
+File system outputs: 176
+Socket messages sent: 0
+Socket messages received: 0
+Signals delivered: 0
+Page size (bytes): 4096
+Exit status: 1

@@ -1,0 +1,26 @@
+WS=packages/ai
+RUNNER=vitest
+TEST_FILES_GIT=35
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/ai exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 5.9.3
+LOAD1_START=3.85
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16434
+SWAPFREE_KIB_START=2871680
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/ai
+
+
+ Test Files  33 passed | 1 skipped (34)
+      Tests  264 passed | 3 skipped (267)
+   Start at  21:25:51
+   Duration  13.39s (transform 288ms, setup 0ms, import 1.38s, tests 9.04s, environment 3ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=534824
+ELAPSED_MS=15880
+LOAD1_START=3.85
+LOAD1_END=3.31
+SWAPFREE_KIB_END=2871748

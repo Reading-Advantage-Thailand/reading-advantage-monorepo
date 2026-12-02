@@ -1,0 +1,26 @@
+{
+  "workspace": "packages/advantage-play-kit-3d",
+  "package_name": "@reading-advantage/advantage-play-kit-3d",
+  "script": "tsc --noEmit",
+  "command": "pnpm --filter @reading-advantage/advantage-play-kit-3d run check-types",
+  "compiler": "7.0.2",
+  "exit_status": 0,
+  "timed_out": false,
+  "diagnostic_count": 0,
+  "diagnostics": [],
+  "peak_rss_kib": 390440,
+  "elapsed_ms": 2830,
+  "load1_start": 5.81,
+  "load_wait_s": 10,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "pnpm --filter @reading-advantage/advantage-play-kit-3d exec tsc --noEmit",
+      "exit_status": 0,
+      "diagnostic_count": 0
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-packages-advantage-play-kit-3d.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-B-types-packages-advantage-play-kit-3d.time"
+}

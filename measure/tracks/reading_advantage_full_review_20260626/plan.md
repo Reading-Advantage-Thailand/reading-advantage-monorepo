@@ -1,5 +1,7 @@
 # Implementation Plan: Reading Advantage Full Feature Review
 
+Status: shelved, not done (PM 2026-11-27)
+
 > **Track ID:** `reading_advantage_full_review_20260626`  
 > **Parent:** `monorepo_feature_review_masterplan_20260626`  
 > **Depends on:** `shared_foundation_review_20260626` inventory phase at minimum.
@@ -52,5 +54,5 @@
 
 ## Phase 7: Acceptance
 
-- [~] Task: Run Measure phase acceptance for this review track after line-review synthesis. Evidence pending: prior `phase-acceptance-result.json` predates the 51-batch line review and must be rerun or superseded.
-- [~] Task: Feed accepted findings into the final roadmap track after phase/final acceptance approves this review. Evidence pending: final roadmap must consume the line-review synthesis, not the earlier sampled pass.
+- [ ] Task: Run Measure phase acceptance for this review track after line-review synthesis. Evidence pending: prior `phase-acceptance-result.json` predates the 51-batch line review and must be rerun or superseded.
+- [ ] Task: Feed accepted findings into the final roadmap track after phase/final acceptance approves this review. Evidence pending: final roadmap must consume the line-review synthesis, not the earlier sampled pass.

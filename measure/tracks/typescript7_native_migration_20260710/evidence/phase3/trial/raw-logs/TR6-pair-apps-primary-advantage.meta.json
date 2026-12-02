@@ -1,0 +1,15 @@
+{
+  "diag_a": 0,
+  "diag_b": 0,
+  "elapsed_s": 7.119,
+  "exit": 0,
+  "exit_a": 0,
+  "exit_b": 0,
+  "id": "TR6-pair-apps-primary-advantage",
+  "load_wait_s": 0,
+  "observed_load": 4.22,
+  "retries": 0,
+  "start_epoch": 1795962305,
+  "wall_total_s": 7.119,
+  "workspace": "apps/primary-advantage"
+}

@@ -1,0 +1,65 @@
+WS=packages/ai
+SIDE=B
+ATTEMPT=1
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 7.0.2
+TYPESCRIPT_PACKAGE=7.0.2
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr5-g3.py
+DIRTY=0
+PROBE=0
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=5.27
+MEMAVAIL_MB_START=18569
+SWAPFREE_KIB_START=7138320
+$ node -e (resolve typescript/bin/tsc)
+RESOLVE_EXIT=1
+$ pnpm --filter @reading-advantage/ai exec vitest run --maxWorkers=1
+Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './bin/tsc' is not defined by "exports" in /home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/package.json
+
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/ai
+
+ ❯ src/__tests__/phase-0-setup.test.ts (9 tests | 1 failed) 247ms
+       × `pnpm -F @reading-advantage/ai build` succeeds with no tsc errors 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/phase-0-setup.test.ts > Phase 0: Setup invariants for @reading-advantage/ai > Task 4: Phase 0 build smoke (per test-strategy.md §1) > `pnpm -F @reading-advantage/ai build` succeeds with no tsc errors
+AssertionError: tsc exited 1; output:
+: expected 1 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+ ❯ src/__tests__/phase-0-setup.test.ts:116:9
+    114|         exitCode,
+    115|         `tsc exited ${exitCode}; output:\n${stderr}`
+    116|       ).toBe(0);
+       |         ^
+    117|     });
+    118|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 32 passed | 1 skipped (34)
+      Tests  1 failed | 263 passed | 3 skipped (267)
+   Start at  10:45:13
+   Duration  12.63s (transform 287ms, setup 0ms, import 1.44s, tests 8.03s, environment 3ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/ai:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+DIAGNOSTICS=0
+PEAK_RSS_KIB=413628
+ELAPSED_MS=15450
+LOAD1_END=5.04
+SWAP_GROWTH_KIB=1904
+VALID=1
+TSCONFIG_CHANGED=0
+TSCONFIG_CHANGED_PATHS=apps/marketing/app/__tests__/phase-1-boot.test.ts,packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts

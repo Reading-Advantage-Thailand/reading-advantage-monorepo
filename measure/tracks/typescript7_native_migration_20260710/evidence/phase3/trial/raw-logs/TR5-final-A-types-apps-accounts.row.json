@@ -1,0 +1,32 @@
+{
+  "workspace": "apps/accounts",
+  "package_name": "accounts",
+  "script": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+  "command": "/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit && /home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit -p tsconfig.test.json",
+  "compiler": "5.9.3",
+  "exit_status": 0,
+  "timed_out": false,
+  "diagnostic_count": 0,
+  "diagnostics": [],
+  "peak_rss_kib": 711260,
+  "elapsed_ms": 4170,
+  "load1_start": 5.15,
+  "load_wait_s": 0,
+  "valid": true,
+  "segments": [
+    {
+      "index": 1,
+      "command": "/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit",
+      "exit_status": 0,
+      "diagnostic_count": 0
+    },
+    {
+      "index": 2,
+      "command": "/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit -p tsconfig.test.json",
+      "exit_status": 0,
+      "diagnostic_count": 0
+    }
+  ],
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-types-apps-accounts.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-final-A-types-apps-accounts.time"
+}

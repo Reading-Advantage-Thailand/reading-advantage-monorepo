@@ -1,0 +1,37 @@
+GATE=TR5-final-A-types-packages-domain
+CMD=python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py --kind types --workspace packages/domain --side A
+START_EPOCH=1795956717
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+HEAVY_PRIORITY=p2
+HEAVY_MAX_LOAD=6
+HEAVY_LOAD_WAIT_S=60
+LOAD1_START=5.79
+MEMAVAIL_MB_START=16425
+SWAPFREE_KIB_START=3467628
+TEST_DATABASE_URL=unset
+WS=packages/domain
+SIDE=A
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 5.9.3
+DIRTY=0
+PROBE=0
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py
+CONTROL_CONFIG=committed
+TS_MODULE=/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/lib/typescript.js VERSION=5.9.3
+$ /home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit
+$ /home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit
+SEGMENT=1
+SEGMENT_COMMAND=/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.bin/tsc --noEmit
+SEG_EXIT=0
+SEGMENT_DIAGNOSTICS=0
+SCRIPT_EXIT=0
+DIAGNOSTICS=0
+PEAK_RSS_KIB=1166152
+ELAPSED_MS=7940
+ELAPSED_S=8
+WALL_TOTAL_S=8
+RETRIES=0
+LOAD_WAIT_S=0
+SWAPFREE_KIB_END=3467648
+TSCONFIG_CHANGED=0

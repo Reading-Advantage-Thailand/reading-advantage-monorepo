@@ -1,0 +1,364 @@
+{
+  "gates": [
+    {
+      "id": "TR4-A-tests-apps-accounting",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/accounting --gate TR4-A-tests-apps-accounting --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-accounting.log",
+      "start_epoch": 1795872505,
+      "exit": 0,
+      "elapsed_s": 34
+    },
+    {
+      "id": "TR4-flake-B-apps-accounting-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/accounting --gate TR4-flake-B-apps-accounting-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-apps-accounting-1.log",
+      "start_epoch": 1795872599,
+      "exit": 0,
+      "elapsed_s": 40
+    },
+    {
+      "id": "TR4-A-tests-apps-accounts",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/accounts --gate TR4-A-tests-apps-accounts --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-accounts.log",
+      "start_epoch": 1795872750,
+      "exit": 0,
+      "elapsed_s": 25
+    },
+    {
+      "id": "TR4-flake-B-apps-accounts-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/accounts --gate TR4-flake-B-apps-accounts-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-apps-accounts-1.log",
+      "start_epoch": 1795872775,
+      "exit": 0,
+      "elapsed_s": 21
+    },
+    {
+      "id": "TR4-A-tests-apps-codecamp-advantage",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/codecamp-advantage --gate TR4-A-tests-apps-codecamp-advantage --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-codecamp-advantage.log",
+      "start_epoch": 1795872815,
+      "exit": 0,
+      "elapsed_s": 56
+    },
+    {
+      "id": "TR4-flake-B-apps-codecamp-advantage-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/codecamp-advantage --gate TR4-flake-B-apps-codecamp-advantage-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-apps-codecamp-advantage-1.log",
+      "start_epoch": 1795872894,
+      "exit": 0,
+      "elapsed_s": 63
+    },
+    {
+      "id": "TR4-A-tests-apps-marketing",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/marketing --gate TR4-A-tests-apps-marketing --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-marketing.log",
+      "start_epoch": 1795873029,
+      "exit": 0,
+      "elapsed_s": 71
+    },
+    {
+      "id": "TR4-flake-B-apps-marketing-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/marketing --gate TR4-flake-B-apps-marketing-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-apps-marketing-1.log",
+      "start_epoch": 1795873115,
+      "exit": 0,
+      "elapsed_s": 55
+    },
+    {
+      "id": "TR4-A-tests-apps-primary-advantage",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/primary-advantage --gate TR4-A-tests-apps-primary-advantage --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-primary-advantage.log",
+      "start_epoch": 1795873175,
+      "exit": 0,
+      "elapsed_s": 480
+    },
+    {
+      "id": "TR4-flake-B-apps-primary-advantage-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/primary-advantage --gate TR4-flake-B-apps-primary-advantage-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-apps-primary-advantage-1.log",
+      "start_epoch": 1795873655,
+      "exit": 0,
+      "elapsed_s": 509
+    },
+    {
+      "id": "TR4-A-tests-apps-sales-advantage",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/sales-advantage --gate TR4-A-tests-apps-sales-advantage --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-sales-advantage.log",
+      "start_epoch": 1795874189,
+      "exit": 0,
+      "elapsed_s": 55
+    },
+    {
+      "id": "TR4-flake-B-apps-sales-advantage-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/sales-advantage --gate TR4-flake-B-apps-sales-advantage-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-apps-sales-advantage-1.log",
+      "start_epoch": 1795874249,
+      "exit": 0,
+      "elapsed_s": 53
+    },
+    {
+      "id": "TR4-A-tests-apps-science-advantage",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/science-advantage --gate TR4-A-tests-apps-science-advantage --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-science-advantage.log",
+      "start_epoch": 1795874340,
+      "exit": 0,
+      "elapsed_s": 151
+    },
+    {
+      "id": "TR4-flake-B-apps-science-advantage-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/science-advantage --gate TR4-flake-B-apps-science-advantage-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-apps-science-advantage-1.log",
+      "start_epoch": 1795874568,
+      "exit": 0,
+      "elapsed_s": 149
+    },
+    {
+      "id": "TR4-A-tests-apps-storytime",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/storytime --gate TR4-A-tests-apps-storytime --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-storytime.log",
+      "start_epoch": 1795874819,
+      "exit": 0,
+      "elapsed_s": 173
+    },
+    {
+      "id": "TR4-flake-B-apps-storytime-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/storytime --gate TR4-flake-B-apps-storytime-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-apps-storytime-1.log",
+      "start_epoch": 1795874992,
+      "exit": 0,
+      "elapsed_s": 165
+    },
+    {
+      "id": "TR4-A-tests-apps-www-reading-advantage",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/www-reading-advantage --gate TR4-A-tests-apps-www-reading-advantage --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-apps-www-reading-advantage.log",
+      "start_epoch": 1795875157,
+      "exit": 0,
+      "elapsed_s": 150
+    },
+    {
+      "id": "TR4-flake-B-apps-www-reading-advantage-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace apps/www-reading-advantage --gate TR4-flake-B-apps-www-reading-advantage-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-apps-www-reading-advantage-1.log",
+      "start_epoch": 1795875621,
+      "exit": 0,
+      "elapsed_s": 104
+    },
+    {
+      "id": "TR4-A-tests-packages-activity-react",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/activity-react --gate TR4-A-tests-packages-activity-react --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-activity-react.log",
+      "start_epoch": 1795875725,
+      "exit": 0,
+      "elapsed_s": 7
+    },
+    {
+      "id": "TR4-flake-B-packages-activity-react-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/activity-react --gate TR4-flake-B-packages-activity-react-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-packages-activity-react-1.log",
+      "start_epoch": 1795875732,
+      "exit": 0,
+      "elapsed_s": 12
+    },
+    {
+      "id": "TR4-A-tests-packages-activity-tutorial",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/activity-tutorial --gate TR4-A-tests-packages-activity-tutorial --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-activity-tutorial.log",
+      "start_epoch": 1795875744,
+      "exit": 0,
+      "elapsed_s": 19
+    },
+    {
+      "id": "TR4-flake-B-packages-activity-tutorial-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/activity-tutorial --gate TR4-flake-B-packages-activity-tutorial-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-packages-activity-tutorial-1.log",
+      "start_epoch": 1795875763,
+      "exit": 0,
+      "elapsed_s": 13
+    },
+    {
+      "id": "TR4-A-tests-packages-advantage-play-kit",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/advantage-play-kit --gate TR4-A-tests-packages-advantage-play-kit --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-advantage-play-kit.log",
+      "start_epoch": 1795875776,
+      "exit": 0,
+      "elapsed_s": 87
+    },
+    {
+      "id": "TR4-flake-B-packages-advantage-play-kit-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/advantage-play-kit --gate TR4-flake-B-packages-advantage-play-kit-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-packages-advantage-play-kit-1.log",
+      "start_epoch": 1795875863,
+      "exit": 0,
+      "elapsed_s": 85
+    },
+    {
+      "id": "TR4-A-tests-packages-ai",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/ai --gate TR4-A-tests-packages-ai --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-ai.log",
+      "start_epoch": 1795875949,
+      "exit": 0,
+      "elapsed_s": 16
+    },
+    {
+      "id": "TR4-flake-B-packages-ai-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/ai --gate TR4-flake-B-packages-ai-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-packages-ai-1.log",
+      "start_epoch": 1795875965,
+      "exit": 0,
+      "elapsed_s": 14
+    },
+    {
+      "id": "TR4-A-tests-packages-architecture-enforcement",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/architecture-enforcement --gate TR4-A-tests-packages-architecture-enforcement --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-architecture-enforcement.log",
+      "start_epoch": 1795875979,
+      "exit": 0,
+      "elapsed_s": 131
+    },
+    {
+      "id": "TR4-flake-B-packages-architecture-enforcement-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/architecture-enforcement --gate TR4-flake-B-packages-architecture-enforcement-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-packages-architecture-enforcement-1.log",
+      "start_epoch": 1795876111,
+      "exit": 0,
+      "elapsed_s": 26
+    },
+    {
+      "id": "TR4-A-tests-packages-backend",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/backend --gate TR4-A-tests-packages-backend --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-backend.log",
+      "start_epoch": 1795876138,
+      "exit": 0,
+      "elapsed_s": 30
+    },
+    {
+      "id": "TR4-flake-B-packages-backend-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/backend --gate TR4-flake-B-packages-backend-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-packages-backend-1.log",
+      "start_epoch": 1795876169,
+      "exit": 0,
+      "elapsed_s": 29
+    },
+    {
+      "id": "TR4-A-tests-packages-codecamp-knowledge",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/codecamp-knowledge --gate TR4-A-tests-packages-codecamp-knowledge --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-codecamp-knowledge.log",
+      "start_epoch": 1795876199,
+      "exit": 0,
+      "elapsed_s": 20
+    },
+    {
+      "id": "TR4-flake-B-packages-codecamp-knowledge-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/codecamp-knowledge --gate TR4-flake-B-packages-codecamp-knowledge-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-packages-codecamp-knowledge-1.log",
+      "start_epoch": 1795876219,
+      "exit": 0,
+      "elapsed_s": 11
+    },
+    {
+      "id": "TR4-A-tests-packages-config",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/config --gate TR4-A-tests-packages-config --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-config.log",
+      "start_epoch": 1795876230,
+      "exit": 0,
+      "elapsed_s": 6
+    },
+    {
+      "id": "TR4-flake-B-packages-config-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/config --gate TR4-flake-B-packages-config-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-packages-config-1.log",
+      "start_epoch": 1795876236,
+      "exit": 0,
+      "elapsed_s": 3
+    },
+    {
+      "id": "TR4-A-tests-packages-db",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/db --gate TR4-A-tests-packages-db --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-db.log",
+      "start_epoch": 1795876240,
+      "exit": 0,
+      "elapsed_s": 64
+    },
+    {
+      "id": "TR4-flake-B-packages-db-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/db --gate TR4-flake-B-packages-db-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-packages-db-1.log",
+      "start_epoch": 1795876305,
+      "exit": 0,
+      "elapsed_s": 69
+    },
+    {
+      "id": "TR4-A-tests-packages-domain",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/domain --gate TR4-A-tests-packages-domain --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-domain.log",
+      "start_epoch": 1795876374,
+      "exit": 0,
+      "elapsed_s": 164
+    },
+    {
+      "id": "TR4-flake-B-packages-domain-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/domain --gate TR4-flake-B-packages-domain-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-packages-domain-1.log",
+      "start_epoch": 1795876538,
+      "exit": 0,
+      "elapsed_s": 157
+    },
+    {
+      "id": "TR4-A-tests-packages-mastery-runtime-compat",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/mastery-runtime-compat --gate TR4-A-tests-packages-mastery-runtime-compat --expect-tsc 5.9.3\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-A-tests-packages-mastery-runtime-compat.log",
+      "start_epoch": 1795876695,
+      "exit": 0,
+      "elapsed_s": 170
+    },
+    {
+      "id": "TR4-flake-B-packages-mastery-runtime-compat-1",
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_MAX_LOAD=6 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-phase3 && python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-test-runs.py --workspace packages/mastery-runtime-compat --gate TR4-flake-B-packages-mastery-runtime-compat-1 --expect-tsc 7.0.2\"",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-packages-mastery-runtime-compat-1.log",
+      "start_epoch": 1795876870,
+      "exit": 0,
+      "elapsed_s": 556
+    }
+  ]
+}

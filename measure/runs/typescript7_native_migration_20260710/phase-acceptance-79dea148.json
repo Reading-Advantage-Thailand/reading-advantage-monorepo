@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 3: TypeScript 7 trial (PM step 1)",
+  "baseline_sha": "79dea14869c3e9aa1c1d44ab8676e783b568c8d1",
+  "phase_base_sha": "7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e",
+  "role_base_sha": "79dea14869c3e9aa1c1d44ab8676e783b568c8d1",
+  "audited_head_sha": "79dea14869c3e9aa1c1d44ab8676e783b568c8d1",
+  "status": "fail",
+  "summary": "The PM accepted the trial evidence, not the mechanical phase gate. The mandatory aggregate trial module fails with the exact 12 recorded failures. Review A remains failed and the required current-HEAD security and adversarial results are absent. No rollout is authorized. DO NOT USE FOR ROLLOUT.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: Strategy 5b.10 and 5c.13 require the entire trial module at phase closeout. It exits 1 with 12 failures (10 GF tests and two G4 guards). The PM cap records the debt but does not amend the gate.",
+    "F2 [Blocker] phase-acceptance: Review A at ad02118b8 remains fail. Its F2 test gap contradicts plan.md:507-510. The corrected report values are accurate, but the direct consumer action and gate assertion is incomplete. The PM cap stops remediation, not the acceptance requirement.",
+    "F3 [Blocker] phase-acceptance: No passing Review A, final patch-stack Review B, or required adversarial result targets 79dea1486. Strategy 5c.12 and 5c.14 require the stack review and adversarial pass. The TR8 evidence and manual record commits change more than tests or measure/runs/, so the test-only advance exception cannot apply."
+  ],
+  "nonblocking_findings": [
+    "The five Phase 2 residuals match strategy 5b.10 and the manual verification record. They do not constitute a new workspace regression.",
+    "The vinext module exits 0 with 21 explicit option-A skips. The closed vinext task records the failed 1.4.6 attempt and rollback, not delivery of spec criterion 18's bump.",
+    "The GF Green log labels its 36-test, five-failure result as vinext. Those are the Phase 2 names; the latest TR8 log and manual verification correctly identify them.",
+    "The report retains its historical conditional rollout recommendation. The later PM decision in phase-3-verification.md and plan.md supersedes that recommendation. Keep the report with the DO NOT USE FOR ROLLOUT record."
+  ],
+  "evidence": [
+    "E1: HEAD and role base equal 79dea14869c3e9aa1c1d44ab8676e783b568c8d1. The phase base is an ancestor (exit 0). The initial worktree is clean. The exact diff from 7f86c5203 has 1882 paths, all in measure/: 62 run paths, one debt file, one test module and 1818 track paths. No product, manifest, CI, lockfile, registry, framework supervisor or baseline file changes. The workspace override remains 5.9.3 and both vinext pins remain 1.2.0.",
+    "E2: All 11 current phase task markers are [x]. The two vinext tasks predate the trial phase base and close on the documented option A record. The TR1 through TR4 classes pass in the aggregate run. Trial records prove the 7.0.2 install, 43 type-check workspaces, 47 test workspaces, and 90 classified initial rows. The artifact assertions check labeled log values, not a new live compiler run.",
+    "E3: Independent JSON recount of typecheck-ts7.json yields 42 valid paired workspaces, median wall ratio 1.389250858000858 and median peak RSS ratio 0.47104444492724373. The report's slower and lower claims match. Reading Advantage lacks a valid paired measurement. The beta record has three rows labeled extra data point and beta_decides_gate=false.",
+    "E4: Independent recount of regressions-after.json yields 40 unique workspace-kind keys, 18 fixed, 22 pm-decision and zero open. This is a record recount, not proof that all GF assertions pass. The GF log records the duplicate-key, late-row, label, transitive control and mastery decision defects. Its record verdict is regressions-found.",
+    "E5: Independent YAML parse of dd669e5f8:pnpm-lock.yaml yields 19 exact peer names. The report holds 14 matrix rows, the 16 other peer names and 40 JA-1 consumer entries over 20 distinct pairs (37 direct and three indirect). The corrected report is unchanged from the last Review A. The targeted report gate passes 66 tests, exit 0.",
+    "E6: Whole trial module exits 1, Ran 244 tests, FAILED (failures=12), no errors. The 10 P3TrialFixFinalTests names exactly match green-p3t-tr5-gf-2871c96.log and green-p3t-tr8-0fe5ab1.log: test_after_classes_recomputed, test_after_rows_cover_regressions, test_dual_green_recorded, test_labels_5b8_unchanged_pass, test_late_regressions_listed, test_no_open_regression, test_pm_decision_rows_cited, test_rerun_logs_labeled, test_state_restored, test_summary_recomputed. Nine stop on duplicate ('apps/marketing', 'tests'); the labels test fails on the frozen TR4 record.",
+    "E7: The two remaining names are P3TrialFixG4Tests.test_negative_variants_exact_consumers and P3TrialFixG4Tests.test_positive_control_exact_consumers. Both fail on the absent trial install in _g4_unstable_members at line 10686. The failures match the two new debt rows and the TR8 log. No extra aggregate failure name occurs.",
+    "E8: The Phase 2 module exits 1, 36 tests, five failures: P2T1PeerNoteTests.test_repo_values_are_cited, P2T2ScopeTests.test_green_commits_in_scope, P2T2ScopeTests.test_lock_diff_in_scope, P2T3ResolvedNoteTests.test_gate_results_complete, P2T3ResolvedNoteTests.test_probe_logs_hold_status. This is the exact recorded set. The vinext module exits 0, 29 tests, 21 skips; no new failure.",
+    "E9: TR8 targeted gate exits 0, 58 tests. Live read-only checks show no trial path or refs/heads/ts7/trial-p3. The archive tag points to f08a0339ad25c80ceaf014afa93c82dfae9f1884. Git log from dd669e5f8 lists all five recorded commits. TR8-after-artifact-verify.log records five checksums and two gzip checks passing; TR8-after-stack-verify.log records STACK_APPLIES=1; both snapshot pairs match. The cleanup class verifies the recorded patch stack and snapshots.",
+    "E10: No literal PASS=N, FAIL=0 or all checks pass claim occurs in the current-phase plan. The plan discloses aggregate failures and the failed Review A. A3 checks on the trial contract use labeled parsing (test_parse_time_v_rejects_unlabeled, test_parse_counts_rejects_missing_label and test_peer_exactness_rule pass). A4 guards for empty data and unset scope pass; no framework marker contract changed. A6/A7 framework surfaces did not change. No new baseline hash field or coverage expansion; the preclean archive checksum list is explicitly requested in the PM approval.",
+    "E11: Last Review A is review-a-tr7-ad02118.json (fail, F2). It records the eight direct action/gate omissions that still pass all 17 report tests. The source rule at 15714-15756 still checks actions only for indirect entries. The phase diff after that review includes 976004ebc (test plus plan), 026b0a25a (run log), 2c0df4cd0 (cleanup record), 6d4c3695a (plan), 79dea1486 (plan, manual record, debt), and other archive/record commits. No test-only advance chain applies.",
+    "E12: Prior A/B records cover G1 through G4 at earlier HEADs (G1 A dd1671f pass, G2 A 53fd35d pass, G3 A 1e37a17 pass, G4 A 65b3fe3 fail under cap). The latest B is 2cee602 and does not review the GF stack. No adversarial JSON/log appears in the track run directory; the report mutation checks are not the required 5c.14 adversarial pass. Strategy 5c.12 makes UX/API and browser review inapplicable to the archived config and test-only patch scope. No rendered product or API type change exists.",
+    "E13: phase-3-verification.md at 79dea1486 explicitly says the PM accepts trial evidence only and does not accept the mechanical gate. Contract lines 49 and 160-176 distinguish the pass rule from the round limit. The cap can close subtasks with debt and stop further fix rounds; it cannot make a nonzero required gate or a remaining blocker pass. No test, plan, registry, or implementation edit was made in this audit. No new live trial, install, build, push, deploy, or cleanup ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git merge-base --is-ancestor 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e HEAD; git diff --name-only 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e HEAD; git log --oneline 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e..HEAD",
+    "PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS='366734bb6 8e988bf24 578e8feac 560421297 8dd980472 437840cce 3018355fb be578b6d0 727cacca4 a17031aa8 7a71477e8 c4f70e9bf 2c0df4cd0 6d4c3695a' python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial (exit 1, 244 tests, 12 failures)",
+    "Same environment: python3 -m unittest measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialReportTests (exit 0, 66 tests)",
+    "Same environment: python3 -m unittest measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialCleanupTests (exit 0, 58 tests)",
+    "Same environment, P2_GREEN_COMMITS unset: python3 -m unittest measure.tests.test_typescript7_native_migration_phase2 (exit 1, 36 tests, five failures)",
+    "Same environment: python3 -m unittest measure.tests.test_typescript7_native_migration_phase3_vinext (exit 0, 29 tests including 21 skips)",
+    "Read-only Python JSON and fenced-block parsing; statistics.median over valid source pairs; collections.Counter of final fix_status; PyYAML parse of git show dd669e5f8:pnpm-lock.yaml; exact plan marker and A5 claim scan; review result identity and status enumeration",
+    "git worktree list --porcelain; git show-ref --verify refs/heads/ts7/trial-p3 (absent); git show-ref --tags; test ! -e /home/daniebo/Desktop/rama-worktrees/ts7-trial (exit 0); git log --oneline dd669e5f8..refs/tags/archive/ts7-trial-p3-20261130; git rev-parse HEAD; git status --short"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/phase-acceptance-79dea148.json",
+    "measure/runs/typescript7_native_migration_20260710/phase-acceptance-79dea148.log"
+  ],
+  "test_strategy_violations": [
+    "5b.10 and 5c.13: required immutable aggregate trial gate exits 1. The known debt disposition does not change the required gate.",
+    "5b.7-5b.8 and plan.md:507-510: Review A F2 remains; the direct unresolved JA-1 entries lack an enforced action and Phase 5 gate check.",
+    "5b.2, 5c.12 and 5c.14: required final stack security review and adversarial result not present at the audited HEAD; no allowed test-only HEAD advance."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The independent 42-pair median and 40-row recount match the report, but the GF contract remains red."},
+    {"axis": "test_meaning", "score": 2, "evidence": "Review A F2 records the direct action/gate gap and the 244-test aggregate exits 1."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "All 1882 phase diff paths are in measure/; no product or compiler pin change exists."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The TR7 and TR8 targeted gates reproduce, but the final review prerequisites and aggregate proof are incomplete."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "review-a-1e37a17.json: current G3 wrapper comparison tests pass; the historical timing proof is not replayed."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "review-a-2cee602.json: current G3 boot closure and side-A kind checks pass after the recorded fixes."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "review-a-53fd35d.json: current G2 gate entries and rerun log checks pass."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "review-a-65b3fe3.json: the report explicitly retains the activity-react member detector lower bound."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "review-a-6a8a3f1.json: the corrected report now records direct consumer sets and the unresolved marketing candidate."},
+    {"reviewer_role": "review-a", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 3, "evidence": "review-a-724e288.json: current test_rerun_log_content_checker_rejects_mutated_a_log passes after remediation."},
+    {"reviewer_role": "review-a", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 3, "evidence": "review-a-9273170.json: current test_vinext_builds_before_and_after passes with the corrected label checks."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "review-a-aed8f7d.json: the later 53fd35d review records the correction of the clipped elapsed values."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "review-a-cb5ce93.json: the next G4 review records the built-in false positives as fixed."},
+    {"reviewer_role": "review-a", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 3, "evidence": "review-a-dd1671f.json: current G1 rerun and patch tests pass."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "review-a-e553b47.json: the subsequent 1e37a17 review records the embedded timing correction."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "review-a-tr7-682c266.json: the current exact peer and JA-1 recount confirms the corrected counts."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "review-a-tr7-ad02118.json: the 66-test gate reproduces and the incomplete direct rule remains at 15714-15756."},
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 3, "evidence": "review-b-2cee602.json: the archive G3 patch scope is two test files; no new runtime security surface exists."},
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 3, "evidence": "review-b-724e288.json: the G1 semantic scope and no-escape tests pass."},
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 3, "evidence": "review-b-9273170.json: the G2 semantic scope and vinext build record checks pass."},
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 3, "evidence": "review-b-aed8f7d.json: the G2 committed-control and patch tests pass in the current aggregate."},
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 3, "evidence": "review-b-dd1671f.json: the archive retains the G1 db build-config commit and the G1 gates pass."}
+  ]
+}

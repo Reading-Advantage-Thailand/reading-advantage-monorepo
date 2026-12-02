@@ -1,0 +1,168 @@
+Review A log - Next.js security upgrade (2026-11-30)
+
+Role: review-a. Track nextjs_security_upgrade_20261127.
+Phase: Phase 1: Next.js security patch and verification.
+Immutable phase_base_sha 7a4be820bba63408dda48b7ccf3308f5d468aa34.
+Immutable role_base_sha 38619e4cba70191cdc7cc31e9033658246ab6ff6.
+Audited HEAD 38619e4cba70191cdc7cc31e9033658246ab6ff6 equals the supplied audited_head_sha.
+Worktree was clean. This pass is read only. No file outside this log and the paired JSON was written.
+
+Scope and method
+
+I audited the exact range phase_base_sha..audited_head_sha. I read the plan, the test
+strategy, the baseline comparison report, the summary and comparison files, and every
+raw log under the baseline directory. I read the machine log of the heavy runner at
+/home/daniebo/.local/state/heavy-run.log for the Green session. I resolved the
+installed next version in both worktrees with Node. I ran no build, no test, and no
+install. I wrote no source, plan, test, or registry file.
+
+Result
+
+Status pass. No blocker. No patch-only regression was found. The baseline proof is
+comparable and it is not misleading. Three record-accuracy Nits stay open.
+
+Scope and lockfile
+
+Commit 9613f5f8f changes exactly 14 files. The pnpm-workspace.yaml diff moves
+overrides.next at line 118 and leaves the catalog block unchanged. The eleven app
+manifests move one next hard pin each. packages/api/package.json keeps the broad
+peer range at line 73 as ">=15.0.0 || >=16.0.0" and moves the hard pin at line 67.
+The lock diff is 107 insertions and 107 deletions. Every changed line is a next
+16.4.1 to 16.4.6 resolution string or one of ten integrity hashes for next and the
+@next family. No other package version changed. The plan claim at plan.md:61 and
+plan.md:63 is exact.
+
+The audited range holds 101 changed files. 26 files sit outside measure/. They are
+the 14 manifest and lock paths, the 8 new behavior guard files, and the 4 root guard
+files. The rest are plan.md and the raw run logs. No registry row changed and no
+commit merges, pushes, deploys, or calls gcloud.
+
+Baseline comparability
+
+The baseline worktree is detached at 00db249a385216b14ee9ac94bfbf500b554b2707, which
+is the exact parent of the patch commit. Its worktree is clean and its resolved root
+next is 16.4.1. The patched worktree resolves next 16.4.6 in all eleven apps and in
+packages/api.
+
+The diff between the baseline commit and the Green commit holds no app source, no app
+test, and no app configuration file. It holds the manifest and lock paths plus two
+root guard files. The root guard files sit outside every app test include pattern, so
+they cannot change an app-level result. The only variable between the two trees is
+the resolved Next version.
+
+Every one of the 22 exits in baseline/summary.txt matches its raw log. 20 logs carry
+an explicit Exit status line. The two jest style logs derive the exit from the
+result line: baseline-ag-test.log shows 193 passed suites and baseline-science-unit.log
+shows 7 failed test files.
+
+comparison.txt shows identical identifier sets for the matched rows. primary-test
+holds 65 patched identifiers and 65 baseline identifiers with no difference.
+storytime-test differs only by the checkout path inside one AssertionError, which the
+report classifies as path-only.
+
+Three rows differed on the first run and each resolves under matched preconditions.
+
+- advantage-games test. The first patched run at 07:02:36 blocked 14 suites on
+  missing api, game-cartridges, and advantage-play-kit dists. The matched patched
+  re-run at 08:16:06 and the baseline run at 08:13:55 both give 193 suites and 1868
+  tests.
+- advantage-games check-types. The first patched run held 309 identifiers from
+  missing dists. The matched patched re-run at 08:40:48 and the baseline run at
+  08:13:43 both give the single identifier src/lib/apk/content-route.ts(211,13)
+  error TS2322.
+- accounts test. The first patched run at 07:01:01 named codecamp-knowledge. The
+  matched patched re-run at 08:41:54 and the baseline run at 08:13:17 both name
+  knowledge-space-core and both give 155 passed tests.
+
+No baseline-only improvement remains after the matched preconditions.
+
+Installed version before the heavy checks
+
+The heavy runner log places the install and the checks on one timeline. The run that
+resolved the graph was pnpm install --no-frozen-lockfile from 06:11:29 to 06:18:45
+with exit 0. It linked next into node_modules at 06:18:42. The recorded frozen
+install at 06:37:20 printed Already up to date and changed nothing. The first heavy
+check of the phase, www check-types, started at 06:39:01. The resolved
+node_modules/next/package.json carries version 16.4.6 with mtime 06:18:42. The
+installed version was therefore 16.4.6 before any heavy check ran.
+
+The lockfile regeneration requirement holds. package.json line 5 pins packageManager
+pnpm@11.8.0 and the pnpm shim on this machine reports 11.8.0, so the install that
+resolved the graph used the pinned pnpm. The frozen install with corepack pnpm@11.8.0
+then exits 0, which proves the committed lockfile satisfies the frozen-lockfile check
+of pnpm 11.8.0.
+
+Primary build policy
+
+The heavy runner log records the refusal at 07:37:51 with the message no local
+Primary Next build on this machine. The deny list holds rule four as
+pnpm .*--filter[ =]primary-advantage.* (build|start|dev). The runner reads that path
+at line 1313 with no override variable. The baseline Primary build was not run, and
+comparison-report.md:60 states that. No claim says both trees executed it.
+
+CD impact
+
+The affected-apps script exits 0 and returns the ten ids that plan.md:99 lists.
+scripts/ci/apps.json gives direct mode to www-reading-advantage, gated mode to
+accounting, accounts, codecamp-advantage, marketing, primary-advantage, and
+storytime, and excluded mode to reading-advantage, sales-advantage, and workbooks.
+advantage-games and science are absent from the table. Both cd-apps.yml and
+cd-www-reading-advantage.yml filter on pnpm-lock.yaml and pnpm-workspace.yaml. No
+traffic moves. No browser check ran and the plan does not claim one.
+
+Red test meaning
+
+The pin guard failed first on the two live next expectations and both failures are
+gone after the patch. The image-size requirement at version-guard line 379 is
+unchanged from the phase base, so the remaining missing_line failure is identical on
+both trees and is disclosed in every gate record. The synthetic fixtures at
+adversarial lines 855, 859, 867 and at p2-adversarial lines 111, 1122, 1192 stay at
+16.4.1. They are historical inputs and not live expectations, so the plan instruction
+to edit only a live expectation that fails because of the patch is satisfied.
+
+The plan does not claim the aggregate suite is green. plan.md:62, plan.md:93 and
+comparison-report.md:72 state that not all guards pass and that the aggregate suite
+is not claimed.
+
+Findings
+
+F1 [Nit] review-a: plan.md:68 and comparison-report.md:11-19 omit the install that
+resolved the patched dependency graph. The heavy runner log records
+pnpm install --no-frozen-lockfile from 06:11:29 to 06:18:45 with exit 0. That run
+linked next 16.4.6 into node_modules at 06:18:42. The recorded frozen install at
+06:37:20 printed Already up to date and changed nothing. Rationale: The conclusion
+holds. The resolved node_modules/next/package.json carries version 16.4.6 with mtime
+06:18:42, before the first heavy check at 06:39:01, the frozen install exits 0, and
+the committed lock diff holds only Next changes. The record should name the run that
+resolved the graph.
+
+F2 [Nit] review-a: baseline/summary.txt has no side label and records one exit per
+command. Its values equal the baseline column and the matched re-run exits, while
+comparison-report.md:27-51 lists a separate Green exit column. For advantage-games
+test, summary.txt says EXIT=0 and the table says the Green exit was 1. Rationale: A
+reader who opens summary.txt for the patched side reads the resolved number instead
+of the original. Label the columns or add the paired patched exits.
+
+F3 [Nit] review-a: comparison-report.md:15-17 does not state that the patched-side
+logs are the Green phase P1.5 runs. Their internal timestamps run 06:39 to 07:30,
+while the baseline logs are comparison-phase runs from 08:10 to 08:35. Only the
+three re-run logs are comparison-phase. Rationale: The three matched re-runs are
+corroborated by the heavy runner log at 08:16:06, 08:40:48 and 08:41:54. One
+sentence naming the patched side as the Green run makes the pairing readable.
+
+No blocker was found. No patch-only regression was found. The branch is ready for the
+immutable acceptance gate. The PM keeps the rollout and master push decision, and the
+master push stays held until P4.8.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: nextjs_security_upgrade_20261127
+phase: Phase 1: Next.js security patch and verification
+commits: none; this pass is read only and wrote only review-a-38619e4.json and review-a-38619e4.log
+tests_run: no test, build, or install was run by this pass; read the 56 baseline and patched raw logs, the 22 summary.txt entries, comparison.txt, the heavy runner log at /home/daniebo/.local/state/heavy-run.log, and the resolved next version in both worktrees
+files_changed: measure/runs/nextjs_security_upgrade_20261127/review-a-38619e4.json, measure/runs/nextjs_security_upgrade_20261127/review-a-38619e4.log
+plan_updates: none; plan.md was read only and no marker, task state, or evidence line changed
+known_failures: three open Nits on record accuracy, F1 the omitted install record, F2 the unlabelled summary.txt exits, F3 the unstated provenance of the patched-side logs. Pre-existing failures recorded by Green remain, including the missing_line=image-size 2 guard failure, the www drift guard, the unbuilt workspace dist chains, the reading heap limit exit 134, the science database refusal, and the Primary build refusal at exit 65. This pass found no patch-only regression and no blocker.
+handoff: The audited HEAD 38619e4cba70191cdc7cc31e9033658246ab6ff6 equals the supplied audited_head_sha, and the audited range 7a4be820bba63408dda48b7ccf3308f5d468aa34..38619e4cba70191cdc7cc31e9033658246ab6ff6 is clean of source and configuration change outside the 26 planned files. The patch commit 9613f5f8f changes exactly 14 manifest and lock paths, the packages/api peer range is unchanged, and the lock diff holds only Next resolution strings and ten integrity hashes. The baseline worktree sits at the exact prepatch parent and installs next 16.4.1, and every nonzero Green command has a baseline counterpart with identical failing test names and diagnostic codes after matched-precondition re-runs. No patch-only regression was found and no blocker was raised. The immutable acceptance gate may record the phase result. The PM keeps the rollout and master push decision, the master push stays held until P4.8, no browser check ran, and no merge, push, deploy, gcloud call, or production check was made. The three Nits are record accuracy only and need no remediation round. Both artifacts sit under the ignored path measure/runs/, so the orchestrator needs a forced add to place them in git.
+END_MEASURE_AGENT_RESULT

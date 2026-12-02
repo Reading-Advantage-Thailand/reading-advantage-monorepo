@@ -1,5 +1,7 @@
 # Implementation Plan: Codecamp SSO Redirect Repair
 
+Status: shelved, not done (PM 2026-11-27)
+
 > **Browser acceptance:** Run all six acceptance cases in the live application
 > with the in-app browser. Capture a screenshot of the landing page and the full
 > redirect chain from the network panel for each case. Unit tests on `proxy.ts`
@@ -92,7 +94,7 @@ Red-phase commits contain ONLY the new test files and Measure document edits.
     - [x] Use `usePathname` and `useSearchParams` in `AuthEntry` to build the sign-in link
     - [x] Render the error message for each of the four codes on the landing page
     - [x] Add the English and Thai strings
-- [~] Task: Confirm the Green phase
+- [ ] Task: Confirm the Green phase
     - [x] Run the Codecamp suite, `check-types`, and `lint`
     - [ ] Run the top-level build, because it is the supervisor gate (blocked by a cross-track `codecamp-knowledge` regression; see the Phase 3 record)
     - [x] Confirm the legacy mode path by running the suite with `CODECAMP_AUTH_MODE=legacy`

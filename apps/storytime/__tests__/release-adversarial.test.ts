@@ -34,8 +34,8 @@ const app = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const contentDirectory = resolve(app, "content");
 const weekDirectory = resolve(contentDirectory, "l2");
 
-/** The weeks of the release, from 1 to 8. */
-const ALL_WEEKS = [1, 2, 3, 4, 5, 6, 7, 8];
+/** The weeks of the release, from 1 to 16. */
+const ALL_WEEKS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
 
 /** The published weeks that hold pictures and an approved images part, from 2 to 7. */
 const PICTURE_WEEKS = [2, 3, 4, 5, 6, 7];
@@ -431,7 +431,7 @@ describe("case 7 a hostile path in a media field of the new weeks", () => {
     }
   });
 
-  it("rejects a hostile value in every media field that the media list reads, in all eight weeks", () => {
+  it("rejects a hostile value in every media field that the media list reads, in all sixteen weeks", () => {
     let probed = 0;
     const accepted: string[] = [];
     const notRead: string[] = [];
@@ -487,19 +487,19 @@ describe("case 8 a subset run at a new commit", () => {
   it("refuses weeks 1 to 7 with exit 64 and changes nothing; a full run then moves the record", () => {
     const root = seedRoot("subset-root");
     const before = snapshot(root);
-    expect(JSON.parse(before.get("/source.json")!).files).toHaveLength(8);
+    expect(JSON.parse(before.get("/source.json")!).files).toHaveLength(16);
     const source = makeSource({});
     const refused = receive(root, source.commit, source.directory, "--weeks", "1-7");
     expect(refused.code).toBe(64);
     expect(refused.errors.join("\n")).toContain("w08.json");
     expectUnchanged(before, snapshot(root));
 
-    const full = receive(root, source.commit, source.directory, "--weeks", "1-8");
+    const full = receive(root, source.commit, source.directory, "--weeks", "1-16");
     expect(full.code).toBe(0);
     const after = snapshot(root);
     expect(JSON.parse(after.get("/source.json")!).commit).toBe(source.commit);
     for (const week of ALL_WEEKS) {
-      const name = `/l2/w0${week}.json`;
+      const name = `/l2/w${String(week).padStart(2, "0")}.json`;
       expect(after.get(name), `${name} must keep the bytes of the source`).toBe(before.get(name));
       expect(JSON.parse(after.get(name)!).meta.status, `${name} must keep its status`).toBe(
         week <= 7 ? "published" : "draft",
@@ -507,24 +507,24 @@ describe("case 8 a subset run at a new commit", () => {
     }
   });
 
-  it("reports eight week lines, seven ready weeks, and one not ready week", () => {
+  it("reports sixteen week lines, seven ready weeks, and nine not ready weeks", () => {
     const root = seedRoot("report-root");
     const source = makeSource({});
-    const run = receive(root, source.commit, source.directory);
+    const run = receive(root, source.commit, source.directory, "--weeks", "1-16");
     expect(run.code).toBe(0);
-    const wrote = run.logs.filter((line) => /^Wrote apps\/storytime\/content\/l2\/w0\d\.json /.test(line));
-    expect(wrote, "The run must write eight week lines (A4)").toHaveLength(8);
+    const wrote = run.logs.filter((line) => /^Wrote apps\/storytime\/content\/l2\/w\d\d\.json /.test(line));
+    expect(wrote, "The run must write sixteen week lines (A4)").toHaveLength(16);
     expect(wrote.filter((line) => line.endsWith("; ready)"))).toHaveLength(7);
-    expect(wrote.filter((line) => line.endsWith("; not ready)"))).toHaveLength(1);
+    expect(wrote.filter((line) => line.endsWith("; not ready)"))).toHaveLength(9);
     expect(wrote[0]).toMatch(/w01\.json .*; ready\)$/);
     const notReady = run.logs.find((line) => line.startsWith("Not ready for the at-home app:")) ?? "";
-    expect(notReady.split(",")).toHaveLength(1);
+    expect(notReady.split(",")).toHaveLength(9);
     expect(notReady, "the not-ready line must name the draft week").toContain("w08.json");
     for (const week of [1, 2, 3, 4, 5, 6, 7]) {
       expect(notReady, `the not-ready line must name no published week`).not.toContain(`w0${week}.json`);
     }
     const last = run.logs[run.logs.length - 1];
-    const totals = last.match(/record 8 weeks; this run 8 weeks, (\d+) media files, (\d+) missing pictures\)$/);
+    const totals = last.match(/record 16 weeks; this run 16 weeks, (\d+) media files, (\d+) missing pictures\)$/);
     expect(totals, `the last line is ${last}`).not.toBeNull();
     const sum = (pattern: RegExp): number =>
       wrote.reduce((count, line) => count + Number(line.match(pattern)![1]), 0);
@@ -536,7 +536,7 @@ describe("case 8 a subset run at a new commit", () => {
     const root = seedRoot("hostile-publish-root");
     const hostile = published(2, { audio: "draft", song: "draft" });
     const source = makeSource({ 2: `${JSON.stringify(hostile, null, 2)}\n` });
-    const run = receive(root, source.commit, source.directory);
+    const run = receive(root, source.commit, source.directory, "--weeks", "1-16");
     expect(run.code, run.errors.join("\n")).toBe(0);
     const received = JSON.parse(readFileSync(join(root, "apps/storytime/content/l2/w02.json"), "utf8"));
     expect(received.meta.status, "the receiver must keep the status of its source").toBe("published");
@@ -621,7 +621,7 @@ interface Run {
 }
 
 /**
- * Makes a source repository that holds the eight week files at one commit.
+ * Makes a source repository that holds the sixteen week files at one commit.
  * @param edits Replacement source text by week number.
  * @returns The repository folder and the full commit id.
  */
@@ -637,7 +637,7 @@ function makeSource(edits: Record<number, string>): { directory: string; commit:
   mkdirSync(join(directory, "content/storytime/l2"), { recursive: true });
   for (const week of ALL_WEEKS) {
     writeFileSync(
-      join(directory, `content/storytime/l2/w0${week}.json`),
+      join(directory, `content/storytime/l2/w${String(week).padStart(2, "0")}.json`),
       edits[week] ?? shippedText(week),
     );
   }

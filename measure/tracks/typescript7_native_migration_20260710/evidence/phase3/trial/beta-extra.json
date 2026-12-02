@@ -1,0 +1,147 @@
+{
+  "gates": [
+    {
+      "elapsed_s": 3.786,
+      "exit": 0,
+      "heavy": false,
+      "heavy_command": "npm view typescript dist-tags --json",
+      "id": "TR6-registry",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR6-registry.log",
+      "retries": 0,
+      "start_epoch": 1795961571,
+      "wall_total_s": 3.786
+    },
+    {
+      "driver": "evidence/phase3/trial/gate-tr6.py",
+      "elapsed_s": 30.84,
+      "exit": 0,
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"PUPPETEER_SKIP_DOWNLOAD=1 timeout 900 npm install --prefix /home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts71-beta --no-package-lock --ignore-scripts typescript@7.1.0-beta\"",
+      "id": "TR6-install-beta",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR6-install-beta.log",
+      "retries": 0,
+      "start_epoch": 1795961638,
+      "wall_total_s": 90.84
+    },
+    {
+      "driver": "evidence/phase3/trial/gate-tr6.py",
+      "elapsed_s": 0.653,
+      "exit": 0,
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"python3 /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr6.py pair packages/types packages-types\"",
+      "id": "TR6-pair-packages-types",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR6-pair-packages-types.log",
+      "retries": 0,
+      "start_epoch": 1795961833,
+      "wall_total_s": 5.653
+    },
+    {
+      "driver": "evidence/phase3/trial/gate-tr6.py",
+      "elapsed_s": 2.883,
+      "exit": 0,
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"python3 /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr6.py pair packages/domain packages-domain\"",
+      "id": "TR6-pair-packages-domain",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR6-pair-packages-domain.log",
+      "retries": 0,
+      "start_epoch": 1795962291,
+      "wall_total_s": 2.883
+    },
+    {
+      "driver": "evidence/phase3/trial/gate-tr6.py",
+      "elapsed_s": 7.119,
+      "exit": 0,
+      "heavy": true,
+      "heavy_command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"python3 /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr6.py pair apps/primary-advantage apps-primary-advantage\"",
+      "id": "TR6-pair-apps-primary-advantage",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR6-pair-apps-primary-advantage.log",
+      "retries": 0,
+      "start_epoch": 1795962305,
+      "wall_total_s": 7.119
+    },
+    {
+      "elapsed_s": 17.951,
+      "exit": 0,
+      "heavy": false,
+      "heavy_command": "python3 /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/gate-tr6.py restore --stable 7.0.2",
+      "id": "TR6-restore",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR6-restore.log",
+      "retries": 0,
+      "start_epoch": 1795962451,
+      "wall_total_s": 17.951
+    }
+  ],
+  "registry": {
+    "beta_tag": "7.1.0-beta",
+    "dist_tag": "beta",
+    "dist_tags_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR6-registry.log",
+    "source": "npm view typescript dist-tags --json"
+  },
+  "rows": [
+    {
+      "beta_diagnostics": 0,
+      "beta_exit": 0,
+      "beta_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR6-pair-packages-types.log",
+      "compiler": "7.1.0-beta",
+      "gate_use": false,
+      "label": "extra data point",
+      "script": "tsc --noEmit",
+      "stable": {
+        "compiler": "7.0.2",
+        "diagnostics": 0,
+        "exit": 0,
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR6-pair-packages-types.log"
+      },
+      "workspace": "packages/types"
+    },
+    {
+      "beta_diagnostics": 3,
+      "beta_exit": 2,
+      "beta_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR6-pair-packages-domain.log",
+      "compiler": "7.1.0-beta",
+      "gate_use": false,
+      "label": "extra data point",
+      "script": "tsc --noEmit",
+      "stable": {
+        "compiler": "7.0.2",
+        "diagnostics": 3,
+        "exit": 1,
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR6-pair-packages-domain.log"
+      },
+      "workspace": "packages/domain"
+    },
+    {
+      "beta_diagnostics": 0,
+      "beta_exit": 0,
+      "beta_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR6-pair-apps-primary-advantage.log",
+      "compiler": "7.1.0-beta",
+      "gate_use": false,
+      "label": "extra data point",
+      "script": "tsc --noEmit",
+      "stable": {
+        "compiler": "7.0.2",
+        "diagnostics": 0,
+        "exit": 0,
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR6-pair-apps-primary-advantage.log"
+      },
+      "workspace": "apps/primary-advantage"
+    }
+  ],
+  "state_restored": {
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR6-restore.log",
+    "ts_single": 1,
+    "tsc_version": "7.0.2"
+  },
+  "summary": {
+    "beta_decides_gate": false,
+    "beta_workspaces": 3,
+    "label": "extra data point",
+    "note": "The 7.1 beta is one extra data point. No gate decision uses it.",
+    "verdict_stable": "regressions-found"
+  },
+  "worktree": {
+    "branch": "ts7/trial-p3",
+    "path": "/home/daniebo/Desktop/rama-worktrees/ts7-trial",
+    "trial_head": "f08a0339ad25c80ceaf014afa93c82dfae9f1884"
+  }
+}

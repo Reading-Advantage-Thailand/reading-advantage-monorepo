@@ -1,0 +1,134 @@
+GATE=TR4-A-tests-packages-mastery-runtime-compat
+CMD=capture-test-runs.py --workspace packages/mastery-runtime-compat --gate TR4-A-tests-packages-mastery-runtime-compat
+START_EPOCH=1795876695
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=4.17
+MEMAVAIL_MB_START=16446
+SWAPFREE_KIB_START=2877712
+DISK_FREE_MB=494230
+TSC_VERSION=Version 5.9.3
+WS=packages/mastery-runtime-compat
+RUNNER=vitest
+TEST_FILES_GIT=6
+TSC_VERSION=Version 5.9.3
+WS=packages/mastery-runtime-compat
+RUNNER=vitest
+TEST_FILES_GIT=6
+SCRIPT=vitest run --maxWorkers=1
+CMD=pnpm --filter @reading-advantage/mastery-runtime-compat exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 5.9.3
+LOAD1_START=4.17
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16441
+SWAPFREE_KIB_START=2877712
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/mastery-runtime-compat
+
+ ❯ src/__tests__/release-artifact.test.ts (26 tests | 3 failed) 87004ms
+     × [digest contract] binds every clean-consumer fixture byte to release provenance 11961ms
+     × forces lease overlap while one process consumes a private dist snapshot 23982ms
+     × reclaims a stale truncated lease owner without touching a live lease 10280ms
+ ❯ src/__tests__/sales-runtime-admission.red.test.ts (11 tests | 2 failed) 36579ms
+     × creates an absent repository-local root and removes its unique successful child 10401ms
+     × uses distinct successful children concurrently and preserves the caller root sentinel 10563ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/release-artifact.test.ts > mastery runtime packed release contract > [digest contract] binds every clean-consumer fixture byte to release provenance
+Error: Command failed: npm install --offline --ignore-scripts --no-audit --no-fund --package-lock=false
+npm error code EALLOWSCRIPTS
+npm error --allow-scripts is not allowed in project-scoped installs. Add the entries to the "allowScripts" field in package.json, or to .npmrc, instead.
+npm error A complete log of this run can be found in: /home/daniebo/Desktop/rama-worktrees/ts7-trial/.cache/mastery-runtime-compat/trusted-work/.release-artifact-V3RAQE/npm-cache/_logs/2026-11-28T14_39_13_312Z-debug-0.log
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/__tests__/release-artifact.test.ts > mastery runtime packed release contract > forces lease overlap while one process consumes a private dist snapshot
+Error: Command failed: /home/daniebo/.nvm/versions/node/v24.19.0/bin/node --input-type=module -e 
+      const release = await import("file:///home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/mastery-runtime-compat/dist/release-artifact.js");
+      const result = await release.runReleaseArtifactCheck({
+        temporaryRoot: process.argv[1],
+        consumerDescriptorPaths: [process.argv[2]],
+      });
+      process.stdout.write(JSON.stringify(result.resolvedVersions) + "\n");
+     /home/daniebo/Desktop/rama-worktrees/ts7-trial/.cache/mastery-runtime-compat/release-artifact-test/two-process-195781cf-6536-4f91-b2fd-7d51a907e24f /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/mastery-runtime-compat/fixtures/consumer/sales-advantage.json
+node:internal/errors:985
+  const err = new Error(message);
+              ^
+
+Error: Command failed: npm install --offline --ignore-scripts --no-audit --no-fund --package-lock=false
+npm error code EALLOWSCRIPTS
+npm error --allow-scripts is not allowed in project-scoped installs. Add the entries to the "allowScripts" field in package.json, or to .npmrc, instead.
+npm error A complete log of this run can be found in: /home/daniebo/Desktop/rama-worktrees/ts7-trial/.cache/mastery-runtime-compat/trusted-work/.release-artifact-245QqW/npm-cache/_logs/2026-11-28T14_40_17_360Z-debug-0.log
+
+    at genericNodeError (node:internal/errors:985:15)
+    at wrappedFn (node:internal/errors:539:14)
+    at ChildProcess.exithandler (node:child_process:417:12)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5) {
+  code: 1,
+  killed: false,
+  signal: null,
+  cmd: 'npm install --offline --ignore-scripts --no-audit --no-fund --package-lock=false',
+  stdout: '',
+  stderr: 'npm error code EALLOWSCRIPTS\n' +
+    'npm error --allow-scripts is not allowed in project-scoped installs. Add the entries to the "allowScripts" field in package.json, or to .npmrc, instead.\n' +
+    'npm error A complete log of this run can be found in: /home/daniebo/Desktop/rama-worktrees/ts7-trial/.cache/mastery-runtime-compat/trusted-work/.release-artifact-245QqW/npm-cache/_logs/2026-11-28T14_40_17_360Z-debug-0.log\n'
+}
+
+Node.js v24.19.0
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/__tests__/release-artifact.test.ts > mastery runtime packed release contract > reclaims a stale truncated lease owner without touching a live lease
+Error: Command failed: npm install --offline --ignore-scripts --no-audit --no-fund --package-lock=false
+npm error code EALLOWSCRIPTS
+npm error --allow-scripts is not allowed in project-scoped installs. Add the entries to the "allowScripts" field in package.json, or to .npmrc, instead.
+npm error A complete log of this run can be found in: /home/daniebo/Desktop/rama-worktrees/ts7-trial/.cache/mastery-runtime-compat/trusted-work/.release-artifact-ipgZhO/npm-cache/_logs/2026-11-28T14_40_27_666Z-debug-0.log
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/__tests__/sales-runtime-admission.red.test.ts > Sales packed consumer admission (intended red) > creates an absent repository-local root and removes its unique successful child
+Error: Command failed: npm install --offline --ignore-scripts --no-audit --no-fund --package-lock=false
+npm error code EALLOWSCRIPTS
+npm error --allow-scripts is not allowed in project-scoped installs. Add the entries to the "allowScripts" field in package.json, or to .npmrc, instead.
+npm error A complete log of this run can be found in: /home/daniebo/Desktop/rama-worktrees/ts7-trial/.cache/mastery-runtime-compat/trusted-work/.release-artifact-jVdgie/npm-cache/_logs/2026-11-28T14_40_38_565Z-debug-0.log
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/__tests__/sales-runtime-admission.red.test.ts > Sales packed consumer admission (intended red) > uses distinct successful children concurrently and preserves the caller root sentinel
+Error: Command failed: npm install --offline --ignore-scripts --no-audit --no-fund --package-lock=false
+npm error code EALLOWSCRIPTS
+npm error --allow-scripts is not allowed in project-scoped installs. Add the entries to the "allowScripts" field in package.json, or to .npmrc, instead.
+npm error A complete log of this run can be found in: /home/daniebo/Desktop/rama-worktrees/ts7-trial/.cache/mastery-runtime-compat/trusted-work/.release-artifact-xcRJuE/npm-cache/_logs/2026-11-28T14_40_49_082Z-debug-0.log
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  5 failed | 58 passed (63)
+   Start at  21:38:19
+   Duration  166.31s (transform 1.09s, setup 0ms, import 620ms, tests 165.08s, environment 0ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/mastery-runtime-compat:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=497852
+ELAPSED_MS=169600
+LOAD1_START=4.17
+LOAD1_END=6.09
+SWAPFREE_KIB_END=2871456
+WS_EXIT=1
+PEAK_RSS_KIB=497852
+ELAPSED_MS=169600
+LOAD1_START=4.17
+LOAD1_END=6.09
+SWAPFREE_KIB_END=2871456
+VALID=1
+SWAPFREE_KIB_END=2871456
+LOAD1_END=6.09
+EXIT=0
+ELAPSED_S=170

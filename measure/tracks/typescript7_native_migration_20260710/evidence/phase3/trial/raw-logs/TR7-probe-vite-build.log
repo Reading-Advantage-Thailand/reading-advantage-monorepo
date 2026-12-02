@@ -1,0 +1,5 @@
+GATE=TR7-probe-vite-build
+TARGET=node_modules/vinext/dist
+CMD=rg -c --no-ignore "require\(.typescript.\)|from .typescript." <target>
+PROBE_HITS=0
+EXIT=0

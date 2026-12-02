@@ -1,0 +1,71 @@
+Mid Red run log: TR5 round R1 (group G1 types-default).
+Role: Measure Mid Red. Model: muse-spark-1.3-contributor.
+Track: typescript7_native_migration_20260710. Phase: Phase 3: TypeScript 7 trial (PM step 1), task TR5.
+Date: 2026-11-28. Worktree branch: ts7/phase3. Repo root: /home/daniebo/Desktop/rama-worktrees/ts7-phase3.
+
+Bases (immutable, supplied by the orchestrator):
+- phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e (resolves; never recomputed).
+- role_base_sha: 5b6dc9dbf455270d67909b82ec32e8d44d008119 (pre-role HEAD; resolves).
+- P3_TR5_BASE: 28742976da03bd8c677087996fe7bab828b3f2b1 (resolves; satisfies all
+  three checks of test-strategy.md 5c.3: differs from 8cd7c2169 and the phase
+  base, descends from 8cd7c2169, and its tree holds the 5c addendum heading).
+  Note: the brief string ended in 8283b1 and did not resolve; the strategy-round
+  commit ends in 828b3f2b1 and does resolve. The run uses the resolving commit.
+
+Changed files (this role only):
+- measure/tests/test_typescript7_native_migration_phase3_trial.py (new helpers
+  diag_bucket, config_scope_violations, check_segments, patch_paths,
+  apply_patch_to_base, js_api_members; eight guard cases in P3TrialHelperTests;
+  new class P3TrialFixG1Tests with 18 tests). No earlier assertion changed.
+- measure/tracks/typescript7_native_migration_20260710/plan.md (TR5 set to [~],
+  this R1 evidence block).
+- this log file.
+
+Dirty-tree check: git status --short showed only the two files above. No
+unrelated user work was touched. No production source, manifest, or lockfile
+changed. No install, build, type check, or heavy job ran.
+
+RED_TEST_COMMAND (expanded, as run):
+PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="366734bb6191c166845dacb8a7ede7934c163e70 8e988bf24450fcc4312b4690cb8ff8428a51a972 578e8feac7a5d68e17008f69ff5c2b2bbe9a5574 56042129748565599c98459bf579b2e432d8a3a4 8cd7c2169d8030f6b3b1d397ecf8055354d46b1a" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG1Tests
+
+Red result: exit non-zero. Ran 48 tests. FAILED (failures=17). The run has no
+errors part. Every failure cites the missing G1 evidence (fixes.json or
+patches/G1.patch). No test fails on an import or syntax error.
+
+Failing test names (P3TrialFixG1Tests):
+test_entry_per_regression, test_patch_applies_to_base, test_fix_scope,
+test_semantic_scope, test_no_escapes, test_rerun_on_patched_tree,
+test_fix_results_recomputed, test_dual_green_recorded, test_commit_hygiene,
+test_gate_entries_valid, test_no_deploy_or_push_in_logs,
+test_install_command_form, test_types_entries_are_evidenced,
+test_residual_buckets_clean, test_second_segment_ran,
+test_undeclared_types_flagged, test_dependents_same_workspace.
+
+Passing guard in the Red class: test_green_commits_after_tr5_base (validates
+the 5c.3 base capture; no commit touches TR5 evidence paths yet). All
+P3TrialHelperTests cases pass, including the eight new TR5 helper guards. All
+P3TrialScopeTests cases pass.
+
+Earlier gates stay exit 0 with the same environment:
+- TR1 to TR4 classes (Helper, Scope, Worktree, Typecheck, TestRunParser,
+  TestRun, Regression): Ran 83 tests, OK.
+- Vinext module test_typescript7_native_migration_phase3_vinext: Ran 29
+  tests, OK (skipped=21).
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 Fix the regression list found by the trial
+round: R1 group G1 types-default
+baseline_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: 5b6dc9dbf455270d67909b82ec32e8d44d008119
+tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
+resulting_head: this R1 Red evidence commit (first line of git log on ts7/phase3)
+new_tests: P3TrialFixG1Tests (18 tests), 6 pure helpers, 8 helper guard cases
+red_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="<five TR1-TR4 Green SHAs>" python3 -m unittest -v <Helper Scope FixG1 classes>
+red_result: exit non-zero, failures on missing fixes.json and patches/G1.patch, no errors part
+earlier_classes: TR1-TR4 exit 0 (83 tests); vinext exit 0 (29 tests, 21 skipped)
+remaining_failures: the 17 G1 test names above; fixes.json, patches/G1.patch, and all G1 rerun logs unwritten
+handoff: none; Green R2 owns the G1 patch, reruns, fixes.json, and review R3
+END_MEASURE_AGENT_RESULT

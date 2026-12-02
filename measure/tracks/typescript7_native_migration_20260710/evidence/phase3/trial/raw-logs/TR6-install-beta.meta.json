@@ -1,0 +1,12 @@
+{
+  "beta_tag": "7.1.0-beta",
+  "elapsed_s": 30.84,
+  "exit": 0,
+  "id": "TR6-install-beta",
+  "installed_version": "7.1.0-beta",
+  "load_wait_s": 60,
+  "observed_load": 16.0,
+  "retries": 0,
+  "start_epoch": 1795961638,
+  "wall_total_s": 90.84
+}

@@ -1,0 +1,57 @@
+WS=apps/sales-advantage
+SIDE=B
+ATTEMPT=2
+TRIAL_HEAD=62b3654b18503cc47c0544647e340fed38dc1869
+TSC_VERSION=Version 7.0.2
+TYPESCRIPT_PACKAGE=7.0.2
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=2.49
+MEMAVAIL_MB_START=16168
+SWAPFREE_KIB_START=2457220
+$ pnpm --filter sales-advantage run check-types
+$ tsc --noEmit
+components/lesson-content.test.tsx(4,1): error TS2593: Cannot find name 'describe'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig.
+components/lesson-content.test.tsx(5,3): error TS2593: Cannot find name 'it'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig.
+components/lesson-content.test.tsx(14,5): error TS2304: Cannot find name 'expect'.
+components/lesson-content.test.tsx(15,5): error TS2304: Cannot find name 'expect'.
+components/lesson-content.test.tsx(16,5): error TS2304: Cannot find name 'expect'.
+components/lesson-content.test.tsx(17,5): error TS2304: Cannot find name 'expect'.
+components/lesson-content.test.tsx(20,3): error TS2593: Cannot find name 'it'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig.
+components/lesson-content.test.tsx(29,5): error TS2304: Cannot find name 'expect'.
+components/lesson-content.test.tsx(32,5): error TS2304: Cannot find name 'expect'.
+components/lesson-content.test.tsx(33,5): error TS2304: Cannot find name 'expect'.
+components/lesson-content.test.tsx(34,5): error TS2304: Cannot find name 'expect'.
+components/lesson-content.test.tsx(37,3): error TS2593: Cannot find name 'it'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig.
+components/lesson-content.test.tsx(46,5): error TS2304: Cannot find name 'expect'.
+components/lesson-content.test.tsx(47,5): error TS2304: Cannot find name 'expect'.
+components/lesson-content.test.tsx(48,5): error TS2304: Cannot find name 'expect'.
+components/lesson-content.test.tsx(49,5): error TS2304: Cannot find name 'expect'.
+scripts/sales-runtime-contract.real-db.test.ts(50,7): error TS2593: Cannot find name 'describe'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig.
+scripts/sales-runtime-contract.real-db.test.ts(51,7): error TS2593: Cannot find name 'describe'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig.
+scripts/sales-runtime-contract.real-db.test.ts(56,5): error TS2593: Cannot find name 'it'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig.
+scripts/sales-runtime-contract.real-db.test.ts(62,7): error TS2304: Cannot find name 'expect'.
+scripts/sales-runtime-contract.real-db.test.ts(65,5): error TS2593: Cannot find name 'it'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig.
+scripts/sales-runtime-contract.real-db.test.ts(71,7): error TS2304: Cannot find name 'expect'.
+scripts/sales-runtime-contract.real-db.test.ts(77,5): error TS2593: Cannot find name 'it'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig.
+scripts/sales-runtime-contract.real-db.test.ts(83,7): error TS2304: Cannot find name 'expect'.
+scripts/sales-runtime-contract.real-db.test.ts(95,7): error TS2304: Cannot find name 'expect'.
+scripts/sales-runtime-contract.real-db.test.ts(98,5): error TS2593: Cannot find name 'it'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig.
+scripts/sales-runtime-contract.real-db.test.ts(154,7): error TS2304: Cannot find name 'expect'.
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/sales-advantage:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] sales-advantage@0.1.0 check-types: `tsc --noEmit`
+Exit status 1
+SEGMENT=1
+SEGMENT_COMMAND=pnpm --filter sales-advantage exec tsc --noEmit
+SEG_EXIT=1
+SEGMENT_DIAGNOSTICS=27
+SCRIPT_EXIT=1
+DIAGNOSTICS=27
+WARNINGS=0
+PEAK_RSS_KIB=358900
+ELAPSED_MS=2650
+LOAD1_END=2.34
+SWAP_GROWTH_KIB=840
+VALID=1
+TSCONFIG_CHANGED=0
+TSCONFIG_CHANGED_PATHS=apps/sales-advantage/tsconfig.json,apps/science-advantage/tsconfig.json,packages/advantage-play-kit-3d/tsconfig.json,packages/auth-client/tsconfig.json,packages/auth/tsconfig.json,packages/codecamp-knowledge/tsconfig.json,packages/db/tsconfig.json,packages/game-cartridges/tsconfig.json,packages/game-contracts/tsconfig.json,packages/integrations/github/tsconfig.json,packages/mastery-runtime-compat/tsconfig.json,packages/types/tsconfig.json,packages/webhooks/tsconfig.json

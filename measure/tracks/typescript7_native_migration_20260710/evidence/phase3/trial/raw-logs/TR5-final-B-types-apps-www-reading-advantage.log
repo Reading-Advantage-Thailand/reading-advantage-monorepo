@@ -1,0 +1,48 @@
+GATE=TR5-final-B-types-apps-www-reading-advantage
+CMD=python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py --kind types --workspace apps/www-reading-advantage --side B
+START_EPOCH=1795955834
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+HEAVY_PRIORITY=p2
+HEAVY_MAX_LOAD=6
+HEAVY_LOAD_WAIT_S=60
+LOAD1_START=4.47
+MEMAVAIL_MB_START=14534
+SWAPFREE_KIB_START=3705708
+TEST_DATABASE_URL=unset
+WS=apps/www-reading-advantage
+SIDE=B
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 7.0.2
+DIRTY=0
+PROBE=0
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py
+$ tsc --noEmit
+src/__tests__/phase-3-group-b-types.test.ts(122,25): error TS2339: Property 'createSourceFile' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/phase-3-group-b-types.test.ts(125,8): error TS2339: Property 'ScriptTarget' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/phase-3-group-b-types.test.ts(127,36): error TS2339: Property 'ScriptKind' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/phase-3-group-b-types.test.ts(127,56): error TS2339: Property 'ScriptKind' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/phase-3-group-b-types.test.ts(131,27): error TS2694: Namespace '"/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version"' has no exported member 'Node'.
+src/__tests__/phase-3-group-b-types.test.ts(132,12): error TS2339: Property 'isAsExpression' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/phase-3-group-b-types.test.ts(136,19): error TS2339: Property 'isTypeAssertionExpression' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/phase-3-group-b-types.test.ts(138,19): error TS2339: Property 'isNonNullExpression' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/phase-3-group-b-types.test.ts(140,19): error TS2339: Property 'isSatisfiesExpression' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+src/__tests__/phase-3-group-b-types.test.ts(144,8): error TS2339: Property 'forEachChild' does not exist on type 'typeof import("/home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/lib/version")'.
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/www-reading-advantage:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] www-reading-advantage@0.1.0 check-types: `tsc --noEmit`
+Exit status 1
+$ pnpm --filter www-reading-advantage run check-types
+SEGMENT=1
+SEGMENT_COMMAND=pnpm --filter www-reading-advantage exec tsc --noEmit
+SEG_EXIT=1
+SEGMENT_DIAGNOSTICS=9
+SCRIPT_EXIT=1
+DIAGNOSTICS=9
+PEAK_RSS_KIB=597332
+ELAPSED_MS=3570
+ELAPSED_S=12
+WALL_TOTAL_S=12
+RETRIES=0
+LOAD_WAIT_S=0
+SWAPFREE_KIB_END=3706264
+TSCONFIG_CHANGED=0

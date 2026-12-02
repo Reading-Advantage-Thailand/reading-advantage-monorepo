@@ -1,0 +1,26 @@
+WS=services/session-service
+RUNNER=vitest
+TEST_FILES_GIT=4
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/session-service exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=3.37
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=14603
+SWAPFREE_KIB_START=5456908
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/services/session-service
+
+
+ Test Files  4 passed (4)
+      Tests  26 passed | 7 skipped (33)
+   Start at  19:04:06
+   Duration  1.23s (transform 286ms, setup 0ms, import 668ms, tests 159ms, environment 0ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=181248
+ELAPSED_MS=3920
+LOAD1_START=3.37
+LOAD1_END=4.14
+SWAPFREE_KIB_END=5456908

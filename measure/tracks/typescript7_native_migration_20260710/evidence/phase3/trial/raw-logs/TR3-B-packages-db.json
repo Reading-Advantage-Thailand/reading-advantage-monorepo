@@ -1,0 +1,154 @@
+{
+  "gate": "TR3-B-packages-db",
+  "row": {
+    "workspace": "packages/db",
+    "package_name": "@reading-advantage/db",
+    "script": "vitest run",
+    "runner": "vitest",
+    "command": "pnpm --filter @reading-advantage/db exec vitest run --maxWorkers=1",
+    "extra_env": {},
+    "exit_status": 1,
+    "files_total": 115,
+    "files_failed": 10,
+    "tests_total": 1352,
+    "tests_passed": 1270,
+    "tests_failed": 31,
+    "tests_skipped": 51,
+    "failures": [
+      [
+        "src/company-identity/__tests__/bootstrap.integration.test.ts",
+        "company identity deterministic bootstrap > replays stable organization and application records without duplicate grants or evidence"
+      ],
+      [
+        "src/company-identity/__tests__/connection-topology.integration.test.ts",
+        "company identity pooled and direct topology prerequisites > exposes transaction-mode PgBouncer on 6432 instead of skipping topology"
+      ],
+      [
+        "src/company-identity/__tests__/connection-topology.integration.test.ts",
+        "company identity production connection factories > proves direct PostgreSQL and pooled runtime URLs reach one cluster"
+      ],
+      [
+        "src/company-identity/__tests__/connection-topology.integration.test.ts",
+        "company identity production connection factories > uses the runtime factory through 6432 for allowed DML and denied DDL"
+      ],
+      [
+        "src/company-identity/__tests__/connection-topology.integration.test.ts",
+        "company identity production connection factories > uses the configured direct PostgreSQL port for migration DDL"
+      ],
+      [
+        "src/company-identity/__tests__/connection-topology.integration.test.ts",
+        "company identity production connection factories > rejects a direct-role URL passed to the runtime factory"
+      ],
+      [
+        "src/company-identity/__tests__/connection-topology.integration.test.ts",
+        "company identity production connection factories > rejects runtime credentials when the factory targets a product database"
+      ],
+      [
+        "src/company-identity/__tests__/constraints.integration.test.ts",
+        "company identity PostgreSQL constraints > rejects normalized username collisions by reviewed unique name"
+      ],
+      [
+        "src/company-identity/__tests__/constraints.integration.test.ts",
+        "company identity PostgreSQL constraints > rejects cross-organization memberships and cross-application roles"
+      ],
+      [
+        "src/company-identity/__tests__/constraints.integration.test.ts",
+        "company identity PostgreSQL constraints > rejects duplicate membership/application/role grants"
+      ],
+      [
+        "src/company-identity/__tests__/constraints.integration.test.ts",
+        "company identity PostgreSQL constraints > rejects non-future grant expiry and inconsistent membership end state"
+      ],
+      [
+        "src/company-identity/__tests__/constraints.integration.test.ts",
+        "company identity PostgreSQL constraints > rejects unknown PostgreSQL status enum values with SQLSTATE 22P02"
+      ],
+      [
+        "src/company-identity/__tests__/constraints.integration.test.ts",
+        "company identity PostgreSQL constraints > allows one company role and rejects orphan or duplicate membership roles"
+      ],
+      [
+        "src/company-identity/__tests__/constraints.integration.test.ts",
+        "company identity PostgreSQL constraints > allows membership-anchored sessions and rejects orphan SSO or application sessions"
+      ],
+      [
+        "src/company-identity/__tests__/constraints.integration.test.ts",
+        "company identity PostgreSQL constraints > allows one exact-client OIDC code and rejects orphan or cross-client codes"
+      ],
+      [
+        "src/company-identity/__tests__/constraints.integration.test.ts",
+        "company identity PostgreSQL constraints > rejects invalid SSO, application-session, and authorization-code expiry ordering"
+      ],
+      [
+        "src/company-identity/__tests__/constraints.integration.test.ts",
+        "company identity PostgreSQL constraints > enforces ACCOUNT, SERVICE, and SYSTEM audit actor rules"
+      ],
+      [
+        "src/company-identity/__tests__/constraints.integration.test.ts",
+        "company identity PostgreSQL constraints > allows one terminal idempotency result and rejects duplicate, invalid-state, and invalid-expiry rows"
+      ],
+      [
+        "src/company-identity/__tests__/migration-fresh.integration.test.ts",
+        "company identity fresh migration > migrates an empty PostgreSQL 16 database once without product tables"
+      ],
+      [
+        "src/company-identity/__tests__/migration-upgrade.integration.test.ts",
+        "company identity upgrade migration > applies a checked-in prior prefix, preserves sentinel data, and upgrades exactly once"
+      ],
+      [
+        "src/company-identity/__tests__/privileges-audit.integration.test.ts",
+        "company identity runtime database privileges > permits required account DML but denies runtime DDL"
+      ],
+      [
+        "src/company-identity/__tests__/privileges-audit.integration.test.ts",
+        "company identity runtime database privileges > removes pre-existing runtime CREATE, TRUNCATE, REFERENCES, and TRIGGER grants"
+      ],
+      [
+        "src/company-identity/__tests__/privileges-audit.integration.test.ts",
+        "company identity runtime database privileges > fails closed when a runtime role can inherit or SET ROLE into a parent"
+      ],
+      [
+        "src/company-identity/__tests__/privileges-audit.integration.test.ts",
+        "company identity runtime database privileges > allows runtime audit insert/select while UPDATE and DELETE return 42501"
+      ],
+      [
+        "src/company-identity/__tests__/privileges-audit.integration.test.ts",
+        "company identity direct migration and doctor privileges > allows direct DDL and migration-ledger/catalog inspection"
+      ],
+      [
+        "src/company-identity/__tests__/privileges-audit.integration.test.ts",
+        "company identity direct migration and doctor privileges > denies direct-role audit UPDATE, DELETE, and TRUNCATE through the immutable trigger"
+      ],
+      [
+        "src/company-identity/__tests__/privileges-audit.integration.test.ts",
+        "company identity direct migration and doctor privileges > runs the production identity doctor through direct credentials and reports clean"
+      ],
+      [
+        "src/company-identity/__tests__/product-isolation.integration.test.ts",
+        "product and company identity migration isolation > runs real migrators against disjoint databases, catalogs, and ledgers"
+      ],
+      [
+        "src/company-identity/__tests__/rollback.integration.test.ts",
+        "company identity rollback rehearsal > restores a real prior-prefix backup after applying the current upgrade"
+      ],
+      [
+        "src/company-identity/__tests__/secret-persistence.integration.test.ts",
+        "company identity secret persistence > persists only fixed hashes and never stores raw session/code sentinels"
+      ],
+      [
+        "src/company-identity/__tests__/sentinel-table-absence.integration.test.ts",
+        "migration 0056 table-absence sentinel > fails before relocation and passes after the migration drops both old tables"
+      ]
+    ],
+    "shards": [],
+    "peak_rss_kib": 1255900,
+    "elapsed_ms": 66070,
+    "load1_start": 4.97,
+    "load_wait_s": 0,
+    "valid": true,
+    "invalid_reason": "",
+    "no_test_files": false,
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-packages-db-packages-db.log",
+    "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-packages-db-packages-db.time"
+  }
+}

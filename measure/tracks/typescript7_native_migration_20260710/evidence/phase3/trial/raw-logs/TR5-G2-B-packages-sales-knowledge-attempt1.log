@@ -1,0 +1,41 @@
+WS=packages/sales-knowledge
+SIDE=B
+ATTEMPT=1
+TRIAL_HEAD=10b452e90a2c7a08e7677c92e6228ee1a91801b9
+TSC_VERSION=Version 7.0.2
+TYPESCRIPT_PACKAGE=7.0.2
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-g2.py
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=3.20
+MEMAVAIL_MB_START=15366
+SWAPFREE_KIB_START=2027156
+$ pnpm --filter @reading-advantage/sales-knowledge run check-types
+$ tsc --noEmit
+src/bindings.ts(1,28): error TS2591: Cannot find name 'node:crypto'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.
+src/evidence.ts(1,28): error TS2591: Cannot find name 'node:crypto'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.
+src/evidence.ts(2,30): error TS2591: Cannot find name 'node:fs'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.
+src/evidence.ts(3,35): error TS2591: Cannot find name 'node:path'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.
+src/evidence.ts(4,31): error TS2591: Cannot find name 'node:url'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.
+src/evidence.ts(113,7): error TS2591: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.
+src/evidence.ts(114,7): error TS2591: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.
+src/evidence.ts(124,5): error TS2304: Cannot find name '__dirname'.
+src/evidence.ts(166,23): error TS2591: Cannot find name 'Buffer'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.
+src/generator.ts(1,28): error TS2591: Cannot find name 'node:crypto'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/sales-knowledge:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @reading-advantage/sales-knowledge@0.1.0 check-types: `tsc --noEmit`
+Exit status 1
+SEGMENT=1
+SEGMENT_COMMAND=pnpm --filter @reading-advantage/sales-knowledge exec tsc --noEmit
+SEG_EXIT=1
+SEGMENT_DIAGNOSTICS=10
+SCRIPT_EXIT=1
+DIAGNOSTICS=10
+WARNINGS=0
+PEAK_RSS_KIB=186296
+ELAPSED_MS=2650
+LOAD1_END=3.02
+SWAP_GROWTH_KIB=136
+VALID=1
+TSCONFIG_CHANGED=0
+TSCONFIG_CHANGED_PATHS=apps/accounts/tsconfig.json,apps/activity-vinext-fixture/tsconfig.json,apps/marketing/tsconfig.json,apps/workbooks/tsconfig.json,packages/sales-knowledge/tsconfig.json,services/worker/tsconfig.json

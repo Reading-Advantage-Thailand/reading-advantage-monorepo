@@ -1,0 +1,6 @@
+TSBUILDINFO_DELETE: stale ignored incremental cache removed before G2 reruns
+FILES=apps/accounts/tsconfig.tsbuildinfo,apps/marketing/tsconfig.tsbuildinfo,apps/workbooks/tsconfig.tsbuildinfo
+REMOVED=removed '/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/accounts/tsconfig.tsbuildinfo'
+REMOVED=removed '/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/marketing/tsconfig.tsbuildinfo'
+REMOVED=removed '/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/workbooks/tsconfig.tsbuildinfo'
+REMAINING=38

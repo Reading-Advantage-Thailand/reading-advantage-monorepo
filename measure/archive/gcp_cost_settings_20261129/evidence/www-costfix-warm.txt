@@ -1,0 +1,11 @@
+warm GETs to tag URL
+code=307 time=8.742545
+code=307 time=1.494205
+code=307 time=2.629682
+code=307 time=1.714847
+code=307 time=4.133364
+code=307 time=1.496413
+code=307 time=1.322718
+code=307 time=1.433907
+code=307 time=1.393221
+code=307 time=1.783325

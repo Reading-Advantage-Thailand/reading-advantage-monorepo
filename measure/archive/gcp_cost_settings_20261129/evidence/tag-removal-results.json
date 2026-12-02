@@ -1,0 +1,236 @@
+[
+  {
+    "project": "reading-advantage",
+    "service": "accounts",
+    "command": "gcloud run services update-traffic accounts --project reading-advantage --region asia-southeast1 --remove-tags ac-c48a9400,ac-93f72f4c,ac-c103de3f,ac-9617a284,ac-aba86de2,ac-9f1afd5b",
+    "rollback": "gcloud run services update-traffic accounts --project reading-advantage --region asia-southeast1 --update-tags ac-c48a9400=accounts-00012-fax,ac-93f72f4c=accounts-00013-qah,ac-c103de3f=accounts-00014-ziy,ac-9617a284=accounts-00015-qiz,ac-aba86de2=accounts-00016-vax,ac-9f1afd5b=accounts-00017-xic",
+    "trafficBefore": {
+      "accounts-00021-qox": 100
+    },
+    "trafficAfter": {
+      "accounts-00021-qox": 100
+    },
+    "trafficBeforeAll": {
+      "accounts-00020-kab": null,
+      "accounts-00021-qox": 100
+    },
+    "trafficAfterAll": {
+      "accounts-00020-kab": null,
+      "accounts-00021-qox": 100
+    },
+    "tagsAfter": [
+      "ac-4aff5265",
+      "ac-be3ca676"
+    ],
+    "checks": {
+      "trafficUnchanged": true,
+      "removedTagsGone": true,
+      "keptTagsPresent": true
+    }
+  },
+  {
+    "project": "reading-advantage",
+    "service": "marketing",
+    "command": "gcloud run services update-traffic marketing --project reading-advantage --region asia-southeast1 --remove-tags c008d2296,cb0d04cbd,c2a619e22,c027a7d9b,c08fd00a1,cbd883d25,c032b2903,c30d2bbc0,c509c27b8,c94e6f5ec,cec36f7c0,c71431007,c059491f8,ca1c3433b",
+    "rollback": "gcloud run services update-traffic marketing --project reading-advantage --region asia-southeast1 --update-tags c008d2296=marketing-00006-xac,cb0d04cbd=marketing-00007-tat,c2a619e22=marketing-00009-kot,c027a7d9b=marketing-00011-buf,c08fd00a1=marketing-00013-jil,cbd883d25=marketing-00015-daq,c032b2903=marketing-00017-nof,c30d2bbc0=marketing-00019-moc,c509c27b8=marketing-00021-qol,c94e6f5ec=marketing-00022-pid,cec36f7c0=marketing-00023-beg,c71431007=marketing-00024-dof,c059491f8=marketing-00025-xuj,ca1c3433b=marketing-00026-gel",
+    "trafficBefore": {
+      "marketing-00030-siz": 100
+    },
+    "trafficAfter": {
+      "marketing-00030-siz": 100
+    },
+    "trafficBeforeAll": {
+      "marketing-00006-xac": null,
+      "marketing-00007-tat": null,
+      "marketing-00009-kot": null,
+      "marketing-00011-buf": null,
+      "marketing-00013-jil": null,
+      "marketing-00015-daq": null,
+      "marketing-00017-nof": null,
+      "marketing-00019-moc": null,
+      "marketing-00021-qol": null,
+      "marketing-00022-pid": null,
+      "marketing-00023-beg": null,
+      "marketing-00024-dof": null,
+      "marketing-00025-xuj": null,
+      "marketing-00026-gel": null,
+      "marketing-00027-wit": null,
+      "marketing-00030-siz": 100
+    },
+    "trafficAfterAll": {
+      "marketing-00027-wit": null,
+      "marketing-00030-siz": 100
+    },
+    "tagsAfter": [
+      "c1bebc13a",
+      "c558db86e"
+    ],
+    "checks": {
+      "trafficUnchanged": true,
+      "removedTagsGone": true,
+      "keptTagsPresent": true
+    }
+  },
+  {
+    "project": "reading-advantage",
+    "service": "sales-advantage",
+    "command": "gcloud run services update-traffic sales-advantage --project reading-advantage --region asia-southeast1 --remove-tags cf5063222",
+    "rollback": "gcloud run services update-traffic sales-advantage --project reading-advantage --region asia-southeast1 --update-tags cf5063222=sales-advantage-00005-yas",
+    "trafficBefore": {
+      "sales-advantage-00019-zir": 100
+    },
+    "trafficAfter": {
+      "sales-advantage-00019-zir": 100
+    },
+    "trafficBeforeAll": {
+      "sales-advantage-00005-yas": null,
+      "sales-advantage-00018-giv": null,
+      "sales-advantage-00019-zir": 100
+    },
+    "trafficAfterAll": {
+      "sales-advantage-00018-giv": null,
+      "sales-advantage-00019-zir": 100
+    },
+    "tagsAfter": [
+      "candidate",
+      "legacy-rollback"
+    ],
+    "checks": {
+      "trafficUnchanged": true,
+      "removedTagsGone": true,
+      "keptTagsPresent": true
+    }
+  },
+  {
+    "project": "codecamp-advantage",
+    "service": "codecamp-advantage",
+    "command": "gcloud run services update-traffic codecamp-advantage --project codecamp-advantage --region asia-southeast1 --remove-tags pr-queue-fix",
+    "rollback": "gcloud run services update-traffic codecamp-advantage --project codecamp-advantage --region asia-southeast1 --update-tags pr-queue-fix=codecamp-advantage-00025-vaz",
+    "trafficBefore": {
+      "codecamp-advantage-00031-yip": 100
+    },
+    "trafficAfter": {
+      "codecamp-advantage-00031-yip": 100
+    },
+    "trafficBeforeAll": {
+      "codecamp-advantage-00025-vaz": null,
+      "codecamp-advantage-00031-yip": 100,
+      "codecamp-advantage-00033-zum": null
+    },
+    "trafficAfterAll": {
+      "codecamp-advantage-00031-yip": 100,
+      "codecamp-advantage-00033-zum": null
+    },
+    "tagsAfter": [
+      "sso-candidate"
+    ],
+    "checks": {
+      "trafficUnchanged": true,
+      "removedTagsGone": true,
+      "keptTagsPresent": true
+    }
+  },
+  {
+    "project": "primary-advantage",
+    "service": "primary-advantage-app",
+    "command": "gcloud run services update-traffic primary-advantage-app --project primary-advantage --region asia-southeast1 --remove-tags rehearsal1,rehearsal2,cutover,rehearsal3,cutover2,deploy4,deploy3,deploy5,approved,a35,pa-f9375c9d,pa-1d7a6031,pa-3576b6bd,pa-117e96d3,pa-d2ffcf4f,pa-a2b1c87d,pa-40f8f3eb",
+    "rollback": "gcloud run services update-traffic primary-advantage-app --project primary-advantage --region asia-southeast1 --update-tags rehearsal1=primary-advantage-app-00128-pac,rehearsal2=primary-advantage-app-00129-xin,cutover=primary-advantage-app-00130-daq,rehearsal3=primary-advantage-app-00131-suh,cutover2=primary-advantage-app-00132-qeq,deploy4=primary-advantage-app-00133-wqf,deploy3=primary-advantage-app-00134-yoj,deploy5=primary-advantage-app-00134-z27,approved=primary-advantage-app-00141-nuh,a35=primary-advantage-app-00143-zop,pa-f9375c9d=primary-advantage-app-00145-bud,pa-1d7a6031=primary-advantage-app-00146-yeg,pa-3576b6bd=primary-advantage-app-00147-qaj,pa-117e96d3=primary-advantage-app-00151-sar,pa-d2ffcf4f=primary-advantage-app-00152-mib,pa-a2b1c87d=primary-advantage-app-00153-jus,pa-40f8f3eb=primary-advantage-app-00154-nuh",
+    "trafficBefore": {
+      "primary-advantage-app-00141-q2d": 100
+    },
+    "trafficAfter": {
+      "primary-advantage-app-00141-q2d": 100
+    },
+    "trafficBeforeAll": {
+      "primary-advantage-app-00128-pac": null,
+      "primary-advantage-app-00129-xin": null,
+      "primary-advantage-app-00130-daq": null,
+      "primary-advantage-app-00131-suh": null,
+      "primary-advantage-app-00132-qeq": null,
+      "primary-advantage-app-00133-wqf": null,
+      "primary-advantage-app-00134-yoj": null,
+      "primary-advantage-app-00134-z27": null,
+      "primary-advantage-app-00141-nuh": null,
+      "primary-advantage-app-00141-q2d": 100,
+      "primary-advantage-app-00143-zop": null,
+      "primary-advantage-app-00145-bud": null,
+      "primary-advantage-app-00146-yeg": null,
+      "primary-advantage-app-00147-qaj": null,
+      "primary-advantage-app-00151-sar": null,
+      "primary-advantage-app-00152-mib": null,
+      "primary-advantage-app-00153-jus": null,
+      "primary-advantage-app-00154-nuh": null,
+      "primary-advantage-app-00155-xah": null
+    },
+    "trafficAfterAll": {
+      "primary-advantage-app-00141-q2d": 100,
+      "primary-advantage-app-00155-xah": null
+    },
+    "tagsAfter": [
+      "pa-9b983104"
+    ],
+    "checks": {
+      "trafficUnchanged": true,
+      "removedTagsGone": true,
+      "keptTagsPresent": true
+    }
+  },
+  {
+    "project": "primary-advantage",
+    "service": "storytime-app",
+    "command": "gcloud run services update-traffic storytime-app --project primary-advantage --region asia-southeast1 --remove-tags st-4907d929,st-7bdbd085,st-a475262d,st-login-2b9a45a6,st-74997c3b,st-review-2e37ba62,st-95c417b1,st-review-66661c61,st-review-a690cb30,st-review-7172f704,st-review-1b639f65,st-review-e650e275,st-review-84b4c6e7,st-review-df3ee481,st-review-e97c4aef,st-review-d03e3765,st-review-4224c6d1,st-9a67c08b,st-178dd0fb,st-5a082366,st-live-3804ab55,st-8cb474f6,st-a71-e34aedd6,st-18213f29,st-review-9adc9007,st-review-6010c642,st-review-4837b880,st-0b02d4f0",
+    "rollback": "gcloud run services update-traffic storytime-app --project primary-advantage --region asia-southeast1 --update-tags st-4907d929=storytime-app-00011-dut,st-7bdbd085=storytime-app-00014-quh,st-a475262d=storytime-app-00015-wih,st-login-2b9a45a6=storytime-app-00016-xus,st-74997c3b=storytime-app-00017-tuv,st-review-2e37ba62=storytime-app-00018-tek,st-95c417b1=storytime-app-00019-yoc,st-review-66661c61=storytime-app-00020-lit,st-review-a690cb30=storytime-app-00021-bis,st-review-7172f704=storytime-app-00022-fuf,st-review-1b639f65=storytime-app-00023-dex,st-review-e650e275=storytime-app-00024-duf,st-review-84b4c6e7=storytime-app-00025-kex,st-review-df3ee481=storytime-app-00026-kaz,st-review-e97c4aef=storytime-app-00027-rut,st-review-d03e3765=storytime-app-00028-xib,st-review-4224c6d1=storytime-app-00029-gip,st-9a67c08b=storytime-app-00030-nat,st-178dd0fb=storytime-app-00031-jek,st-5a082366=storytime-app-00032-him,st-live-3804ab55=storytime-app-00033-mev,st-8cb474f6=storytime-app-00035-gul,st-a71-e34aedd6=storytime-app-00037-qoq,st-18213f29=storytime-app-00039-jup,st-review-9adc9007=storytime-app-00040-yax,st-review-6010c642=storytime-app-00041-riq,st-review-4837b880=storytime-app-00042-ver,st-0b02d4f0=storytime-app-00043-teg",
+    "trafficBefore": {
+      "storytime-app-00048-xel": 100
+    },
+    "trafficAfter": {
+      "storytime-app-00048-xel": 100
+    },
+    "trafficBeforeAll": {
+      "storytime-app-00011-dut": null,
+      "storytime-app-00014-quh": null,
+      "storytime-app-00015-wih": null,
+      "storytime-app-00016-xus": null,
+      "storytime-app-00017-tuv": null,
+      "storytime-app-00018-tek": null,
+      "storytime-app-00019-yoc": null,
+      "storytime-app-00020-lit": null,
+      "storytime-app-00021-bis": null,
+      "storytime-app-00022-fuf": null,
+      "storytime-app-00023-dex": null,
+      "storytime-app-00024-duf": null,
+      "storytime-app-00025-kex": null,
+      "storytime-app-00026-kaz": null,
+      "storytime-app-00027-rut": null,
+      "storytime-app-00028-xib": null,
+      "storytime-app-00029-gip": null,
+      "storytime-app-00030-nat": null,
+      "storytime-app-00031-jek": null,
+      "storytime-app-00032-him": null,
+      "storytime-app-00033-mev": null,
+      "storytime-app-00035-gul": null,
+      "storytime-app-00037-qoq": null,
+      "storytime-app-00039-jup": null,
+      "storytime-app-00040-yax": null,
+      "storytime-app-00041-riq": null,
+      "storytime-app-00042-ver": null,
+      "storytime-app-00043-teg": null,
+      "storytime-app-00045-jeg": null,
+      "storytime-app-00048-xel": 100
+    },
+    "trafficAfterAll": {
+      "storytime-app-00045-jeg": null,
+      "storytime-app-00048-xel": 100
+    },
+    "tagsAfter": [
+      "st-6f5adc95",
+      "st-8d4acef9",
+      "st-review-launch"
+    ],
+    "checks": {
+      "trafficUnchanged": true,
+      "removedTagsGone": true,
+      "keptTagsPresent": true
+    }
+  }
+]

@@ -1,0 +1,161 @@
+{
+  "apiVersion": "serving.knative.dev/v1",
+  "kind": "Service",
+  "metadata": {
+    "annotations": {
+      "run.googleapis.com/client-name": "gcloud",
+      "run.googleapis.com/client-version": "591.0.0",
+      "run.googleapis.com/ingress": "all",
+      "run.googleapis.com/ingress-status": "all",
+      "run.googleapis.com/maxScale": "20",
+      "run.googleapis.com/operation-id": "1bd378ba-b3b3-4c28-9822-f0a4b4e90314",
+      "run.googleapis.com/urls": "[\"https://tutor-pwa-1090865515742.asia-southeast1.run.app\",\"https://tutor-pwa-hxamzdhgwa-as.a.run.app\"]",
+      "serving.knative.dev/creator": "wannachok.job@gmail.com",
+      "serving.knative.dev/lastModifier": "ta-deployer@reading-advantage.iam.gserviceaccount.com"
+    },
+    "creationTimestamp": "2026-05-22T10:32:27.605573Z",
+    "generation": 94,
+    "labels": {
+      "cloud.googleapis.com/location": "asia-southeast1",
+      "run.googleapis.com/satisfiesPzs": "true"
+    },
+    "name": "tutor-pwa",
+    "namespace": "1090865515742",
+    "resourceVersion": "AAZgcu8o0ts",
+    "selfLink": "/apis/serving.knative.dev/v1/namespaces/1090865515742/services/tutor-pwa",
+    "uid": "d884f380-4597-4282-afe9-74c842a0eb3f"
+  },
+  "spec": {
+    "template": {
+      "metadata": {
+        "annotations": {
+          "autoscaling.knative.dev/maxScale": "5",
+          "run.googleapis.com/client-name": "gcloud",
+          "run.googleapis.com/client-version": "591.0.0",
+          "run.googleapis.com/startup-cpu-boost": "true"
+        },
+        "labels": {
+          "client.knative.dev/nonce": "fiolgkxhlr",
+          "run.googleapis.com/startupProbeType": "Default"
+        }
+      },
+      "spec": {
+        "containerConcurrency": 80,
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "NODE_ENV",
+                "value": "production"
+              },
+              {
+                "name": "LEARNING_API_BASE_URL",
+                "value": "https://learning-service-1090865515742.asia-southeast1.run.app"
+              },
+              {
+                "name": "IDENTITY_SERVICE_URL",
+                "value": "https://identity-service-1090865515742.asia-southeast1.run.app"
+              },
+              {
+                "name": "FINANCE_API_BASE_URL",
+                "value": "https://finance-mlm-service-1090865515742.asia-southeast1.run.app"
+              },
+              {
+                "name": "NEXT_PUBLIC_LEARNING_SERVICE_URL",
+                "value": "https://learning-service-1090865515742.asia-southeast1.run.app"
+              },
+              {
+                "name": "NEXT_PUBLIC_FACEBOOK_CLIENT_ID"
+              },
+              {
+                "name": "NEXT_PUBLIC_GOOGLE_CLIENT_ID",
+                "value": "1090865515742-2va7ui46kpb426bqvssi7jfb40oe9eol.apps.googleusercontent.com"
+              },
+              {
+                "name": "GOOGLE_TRANSLATE_API_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ta-google_translate_api_key"
+                  }
+                }
+              },
+              {
+                "name": "JWT_SECRET",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "ta-jwt_secret"
+                  }
+                }
+              }
+            ],
+            "image": "asia-southeast1-docker.pkg.dev/reading-advantage/tutor-advantage/tutor-pwa:edc99439876bf7e9afdbbb82c22c33f45200ccfe",
+            "name": "tutor-pwa-1",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "name": "http1"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "cpu": "1000m",
+                "memory": "512Mi"
+              }
+            },
+            "startupProbe": {
+              "failureThreshold": 1,
+              "periodSeconds": 240,
+              "tcpSocket": {
+                "port": 8080
+              },
+              "timeoutSeconds": 240
+            }
+          }
+        ],
+        "serviceAccountName": "ta-tutor-pwa-run@reading-advantage.iam.gserviceaccount.com",
+        "timeoutSeconds": 300
+      }
+    },
+    "traffic": [
+      {
+        "latestRevision": true,
+        "percent": 100
+      }
+    ]
+  },
+  "status": {
+    "address": {
+      "url": "https://tutor-pwa-hxamzdhgwa-as.a.run.app"
+    },
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-17T06:23:35.230047Z",
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastTransitionTime": "2026-11-17T06:23:30.282544Z",
+        "status": "True",
+        "type": "ConfigurationsReady"
+      },
+      {
+        "lastTransitionTime": "2026-11-17T06:23:35.158519Z",
+        "status": "True",
+        "type": "RoutesReady"
+      }
+    ],
+    "latestCreatedRevisionName": "tutor-pwa-00094-vbc",
+    "latestReadyRevisionName": "tutor-pwa-00094-vbc",
+    "observedGeneration": 94,
+    "traffic": [
+      {
+        "latestRevision": true,
+        "percent": 100,
+        "revisionName": "tutor-pwa-00094-vbc"
+      }
+    ],
+    "url": "https://tutor-pwa-hxamzdhgwa-as.a.run.app"
+  }
+}

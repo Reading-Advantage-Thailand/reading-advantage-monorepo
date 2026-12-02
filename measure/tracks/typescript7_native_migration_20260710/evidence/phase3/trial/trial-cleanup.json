@@ -1,0 +1,115 @@
+{
+  "before": {
+    "worktree_list": "worktree /home/daniebo/Desktop/reading-advantage-monorepo\nHEAD e4210965fada556f50ba5eab11823a9816e42f0d\nbranch refs/heads/master\n\nworktree /home/daniebo/Desktop/rama-worktrees/accounting-intake-p7\nHEAD f54d045fb29b3477645a7303e087e1e39d3d287c\nbranch refs/heads/accounting/drive-intake-p7\n\nworktree /home/daniebo/Desktop/rama-worktrees/reading-standard-base\nHEAD dd49eec0418121d7de4fe431cb9db8dffaa9133d\nbranch refs/heads/reading/standard-base\n\nworktree /home/daniebo/Desktop/rama-worktrees/sales-january-course\nHEAD 965b39c70bc179fd6cefbd47cce37f390040b392\nbranch refs/heads/sales/january-course\n\nworktree /home/daniebo/Desktop/rama-worktrees/sales-seed-1c531677\nHEAD 5d8c0ac61d5d49fdd5ec79e1c4fa76a89570cfc6\nbranch refs/heads/sales/seed-1c531677-20261124\n\nworktree /home/daniebo/Desktop/rama-worktrees/storytime-media-fixture\nHEAD 9c51ad668cb66a5ddbc837d763f1f30fce87c50b\nbranch refs/heads/storytime/media-list-fixture\n\nworktree /home/daniebo/Desktop/rama-worktrees/ts7-phase3\nHEAD 026b0a25acd337c1e599d371c74244bdd9300c09\nbranch refs/heads/ts7/phase3\n\nworktree /home/daniebo/Desktop/rama-worktrees/ts7-trial\nHEAD f08a0339ad25c80ceaf014afa93c82dfae9f1884\nbranch refs/heads/ts7/trial-p3\n\nworktree /home/daniebo/Desktop/rama-worktrees/www-launch-post-20261126\nHEAD 99acf536a4f66a62f7432ad196c9f3a62b8a501a\nbranch refs/heads/www/launch-post-20261126\n\n",
+    "branch_list": "+ accounting/drive-intake-p7\n  chore/ci-green\n  chore/dependency-refresh-20261121\n  chore/monorepo-boundaries\n  chore/prompt-audit-push\n  codex/reading-advantage-refactor\n  forge/filled-shelves-sync\n+ master\n  measure/primary-book-editions\n  primary/build-info\n+ reading/standard-base\n+ sales/january-course\n+ sales/seed-1c531677-20261124\n  security/next-16-4-6\n  storytime/home-look\n+ storytime/media-list-fixture\n  storytime/speed-20261123\n  storytime/split-ground-layer\n* ts7/phase3\n  ts7/phase3-trial\n+ ts7/trial-p3\n  www/daily-posts-1116-1117\n+ www/launch-post-20261126\n  www/real-logos\n  www/real-logos-release\n  remotes/origin/HEAD -> origin/master\n  remotes/origin/chore/prompt-audit-push\n  remotes/origin/codex/typescript7-native-migration\n  remotes/origin/master\n  remotes/origin/pilot/cloud-accounting-app-coverage\n  remotes/origin/pilot/cloud-accounts-app-coverage\n  remotes/origin/pilot/cloud-api-coverage-tests\n  remotes/origin/pilot/cloud-auth-coverage-tests\n  remotes/origin/pilot/cloud-authz-codecamp\n  remotes/origin/pilot/cloud-authz-codecamp-fix\n  remotes/origin/pilot/cloud-authz-primary\n  remotes/origin/pilot/cloud-authz-primary-fix\n  remotes/origin/pilot/cloud-backend-coverage-tests\n  remotes/origin/pilot/cloud-backend-tests\n  remotes/origin/pilot/cloud-codecamp-app-coverage\n  remotes/origin/pilot/cloud-codecamp-tests\n  remotes/origin/pilot/cloud-coverage-gaps\n  remotes/origin/pilot/cloud-db-contracts\n  remotes/origin/pilot/cloud-dead-code\n  remotes/origin/pilot/cloud-dead-code-games3d\n  remotes/origin/pilot/cloud-dead-code-safe-96\n  remotes/origin/pilot/cloud-domain-coverage-tests\n  remotes/origin/pilot/cloud-domain-coverage-tests-2\n  remotes/origin/pilot/cloud-game-cartridges-coverage\n  remotes/origin/pilot/cloud-games-small\n  remotes/origin/pilot/cloud-integration-gate\n  remotes/origin/pilot/cloud-primary-app-coverage\n  remotes/origin/pilot/cloud-primary-i18n-th\n  remotes/origin/pilot/cloud-primary-lint-tests\n  remotes/origin/pilot/cloud-reading-advantage-app\n  remotes/origin/pilot/cloud-sales-app-coverage\n  remotes/origin/pilot/cloud-srs-practice-coverage\n  remotes/origin/pilot/cloud-storytime-a11y\n  remotes/origin/pilot/cloud-storytime-content-trace\n  remotes/origin/pilot/cloud-storytime-standalone-content\n  remotes/origin/pilot/cloud-turbo-check-types-proof\n  remotes/origin/pilot/cloud-turbo-tooling\n  remotes/origin/pilot/cloud-workbooks-app-tests\n  remotes/origin/pilot/cloud-zod-compat\n  remotes/origin/security/next-16-4-6\n  remotes/origin/www/real-logos-release\n",
+    "unmerged_commits": [
+      "f08a0339ad25c80ceaf014afa93c82dfae9f1884",
+      "22f80cb65cc8573da9a491b95b68f8bf1e481df4",
+      "182f16a2f3aa8071c8c3dfe291a5b4554020b57f",
+      "62b3654b18503cc47c0544647e340fed38dc1869",
+      "b345d890fe8dea7309685202824639cc4c8623c8"
+    ]
+  },
+  "after": {
+    "worktree_list": "=== TR8 after state: git worktree list --porcelain (Jr Green, read-only verification) ===\n=== NOTE: trial worktree/branch removal was performed by the PM via owner commands at 04:35; this role ran no removal ===\nworktree /home/daniebo/Desktop/reading-advantage-monorepo\nHEAD e4210965fada556f50ba5eab11823a9816e42f0d\nbranch refs/heads/master\n\nworktree /home/daniebo/Desktop/rama-worktrees/accounting-intake-p7\nHEAD f54d045fb29b3477645a7303e087e1e39d3d287c\nbranch refs/heads/accounting/drive-intake-p7\n\nworktree /home/daniebo/Desktop/rama-worktrees/reading-standard-base\nHEAD dd49eec0418121d7de4fe431cb9db8dffaa9133d\nbranch refs/heads/reading/standard-base\n\nworktree /home/daniebo/Desktop/rama-worktrees/sales-january-course\nHEAD 965b39c70bc179fd6cefbd47cce37f390040b392\nbranch refs/heads/sales/january-course\n\nworktree /home/daniebo/Desktop/rama-worktrees/sales-seed-1c531677\nHEAD 5d8c0ac61d5d49fdd5ec79e1c4fa76a89570cfc6\nbranch refs/heads/sales/seed-1c531677-20261124\n\nworktree /home/daniebo/Desktop/rama-worktrees/storytime-media-fixture\nHEAD 9c51ad668cb66a5ddbc837d763f1f30fce87c50b\nbranch refs/heads/storytime/media-list-fixture\n\nworktree /home/daniebo/Desktop/rama-worktrees/ts7-phase3\nHEAD 0fe5ab187059d9a853e3bc5a1904125672807710\nbranch refs/heads/ts7/phase3\n\nworktree /home/daniebo/Desktop/rama-worktrees/www-launch-post-20261126\nHEAD 99acf536a4f66a62f7432ad196c9f3a62b8a501a\nbranch refs/heads/www/launch-post-20261126\n\n",
+    "branch_list": "=== TR8 after state: git branch -a (Jr Green, read-only verification) ===\n+ accounting/drive-intake-p7\n  chore/ci-green\n  chore/dependency-refresh-20261121\n  chore/monorepo-boundaries\n  chore/prompt-audit-push\n  codex/reading-advantage-refactor\n  forge/filled-shelves-sync\n+ master\n  measure/primary-book-editions\n  primary/build-info\n+ reading/standard-base\n+ sales/january-course\n+ sales/seed-1c531677-20261124\n  security/next-16-4-6\n  storytime/home-look\n+ storytime/media-list-fixture\n  storytime/speed-20261123\n  storytime/split-ground-layer\n* ts7/phase3\n  ts7/phase3-trial\n  www/daily-posts-1116-1117\n+ www/launch-post-20261126\n  www/real-logos\n  www/real-logos-release\n  remotes/origin/HEAD -> origin/master\n  remotes/origin/chore/prompt-audit-push\n  remotes/origin/codex/typescript7-native-migration\n  remotes/origin/master\n  remotes/origin/pilot/cloud-accounting-app-coverage\n  remotes/origin/pilot/cloud-accounts-app-coverage\n  remotes/origin/pilot/cloud-api-coverage-tests\n  remotes/origin/pilot/cloud-auth-coverage-tests\n  remotes/origin/pilot/cloud-authz-codecamp\n  remotes/origin/pilot/cloud-authz-codecamp-fix\n  remotes/origin/pilot/cloud-authz-primary\n  remotes/origin/pilot/cloud-authz-primary-fix\n  remotes/origin/pilot/cloud-backend-coverage-tests\n  remotes/origin/pilot/cloud-backend-tests\n  remotes/origin/pilot/cloud-codecamp-app-coverage\n  remotes/origin/pilot/cloud-codecamp-tests\n  remotes/origin/pilot/cloud-coverage-gaps\n  remotes/origin/pilot/cloud-db-contracts\n  remotes/origin/pilot/cloud-dead-code\n  remotes/origin/pilot/cloud-dead-code-games3d\n  remotes/origin/pilot/cloud-dead-code-safe-96\n  remotes/origin/pilot/cloud-domain-coverage-tests\n  remotes/origin/pilot/cloud-domain-coverage-tests-2\n  remotes/origin/pilot/cloud-game-cartridges-coverage\n  remotes/origin/pilot/cloud-games-small\n  remotes/origin/pilot/cloud-integration-gate\n  remotes/origin/pilot/cloud-primary-app-coverage\n  remotes/origin/pilot/cloud-primary-i18n-th\n  remotes/origin/pilot/cloud-primary-lint-tests\n  remotes/origin/pilot/cloud-reading-advantage-app\n  remotes/origin/pilot/cloud-sales-app-coverage\n  remotes/origin/pilot/cloud-srs-practice-coverage\n  remotes/origin/pilot/cloud-storytime-a11y\n  remotes/origin/pilot/cloud-storytime-content-trace\n  remotes/origin/pilot/cloud-storytime-standalone-content\n  remotes/origin/pilot/cloud-turbo-check-types-proof\n  remotes/origin/pilot/cloud-turbo-tooling\n  remotes/origin/pilot/cloud-workbooks-app-tests\n  remotes/origin/pilot/cloud-zod-compat\n  remotes/origin/security/next-16-4-6\n  remotes/origin/www/real-logos-release\n",
+    "path_exists": false
+  },
+  "archived_patches": [
+    {
+      "commit": "f08a0339ad25c80ceaf014afa93c82dfae9f1884",
+      "patch": "evidence/phase3/trial/patches/G3.patch",
+      "commit_paths": [
+        "apps/marketing/app/__tests__/phase-1-boot.test.ts",
+        "packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts"
+      ]
+    },
+    {
+      "commit": "22f80cb65cc8573da9a491b95b68f8bf1e481df4",
+      "patch": "evidence/phase3/trial/patches/G2.patch",
+      "commit_paths": [
+        "apps/accounts/tsconfig.json",
+        "apps/activity-vinext-fixture/tsconfig.json",
+        "apps/marketing/tsconfig.json",
+        "apps/workbooks/tsconfig.json",
+        "packages/sales-knowledge/tsconfig.json",
+        "services/worker/tsconfig.json"
+      ]
+    },
+    {
+      "commit": "182f16a2f3aa8071c8c3dfe291a5b4554020b57f",
+      "patch": "evidence/phase3/trial/patches/G1.patch",
+      "commit_paths": [
+        "packages/db/tsconfig.build.json"
+      ]
+    },
+    {
+      "commit": "62b3654b18503cc47c0544647e340fed38dc1869",
+      "patch": "evidence/phase3/trial/patches/G1.patch",
+      "commit_paths": [
+        "apps/sales-advantage/tsconfig.json",
+        "apps/science-advantage/tsconfig.json",
+        "packages/advantage-play-kit-3d/tsconfig.json",
+        "packages/auth-client/tsconfig.json",
+        "packages/auth/tsconfig.json",
+        "packages/codecamp-knowledge/tsconfig.json",
+        "packages/db/tsconfig.json",
+        "packages/game-cartridges/tsconfig.json",
+        "packages/game-contracts/tsconfig.json",
+        "packages/integrations/github/tsconfig.json",
+        "packages/mastery-runtime-compat/tsconfig.json",
+        "packages/types/tsconfig.json",
+        "packages/webhooks/tsconfig.json"
+      ]
+    },
+    {
+      "commit": "b345d890fe8dea7309685202824639cc4c8623c8",
+      "patch": "evidence/phase3/trial/patches/install.patch",
+      "commit_paths": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    }
+  ],
+  "force_used": false,
+  "force_entries": [],
+  "snapshot": {
+    "main_before": "",
+    "main_after": "",
+    "role_before": "",
+    "role_after": "",
+    "snapshot_log": "evidence/phase3/trial/raw-logs/TR8-after-snapshot.log"
+  },
+  "gates": [
+    {
+      "id": "TR8-after-worktree-list",
+      "log": "evidence/phase3/trial/raw-logs/TR8-after-worktree-list.log",
+      "exit": 0
+    },
+    {
+      "id": "TR8-after-branch-list",
+      "log": "evidence/phase3/trial/raw-logs/TR8-after-branch-list.log",
+      "exit": 0
+    },
+    {
+      "id": "TR8-after-path-absent",
+      "log": "evidence/phase3/trial/raw-logs/TR8-after-path-absent.log",
+      "exit": 0
+    },
+    {
+      "id": "TR8-artifact-reverify",
+      "log": "evidence/phase3/trial/raw-logs/TR8-after-artifact-verify.log",
+      "exit": 0
+    },
+    {
+      "id": "TR8-stack-reverify",
+      "log": "evidence/phase3/trial/raw-logs/TR8-after-stack-verify.log",
+      "exit": 0
+    },
+    {
+      "id": "TR8-snapshot-repeat",
+      "log": "evidence/phase3/trial/raw-logs/TR8-after-snapshot.log",
+      "exit": 0
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+GATE=TR5-final-A-tests-packages-codecamp-knowledge
+CMD=python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py --kind tests --workspace packages/codecamp-knowledge --side A
+START_EPOCH=1795959634
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+HEAVY_PRIORITY=p2
+HEAVY_MAX_LOAD=6
+HEAVY_LOAD_WAIT_S=60
+LOAD1_START=5.96
+MEMAVAIL_MB_START=17267
+SWAPFREE_KIB_START=2947340
+TEST_DATABASE_URL=unset
+WS=packages/codecamp-knowledge
+SIDE=A
+TRIAL_HEAD=f08a0339ad25c80ceaf014afa93c82dfae9f1884
+TSC_VERSION=Version 5.9.3
+DIRTY=0
+PROBE=0
+DRIVER=measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/capture-tr5-gf.py
+CONTROL_CONFIG=committed
+TS_MODULE=/home/daniebo/Desktop/rama-worktrees/ts7-trial/.ts59/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/lib/typescript.js VERSION=5.9.3
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/codecamp-knowledge
+
+ ❯ src/__tests__/apk-unit.test.ts (3 tests | 1 failed) 22ms
+     × ships distinct guided and independent repository fixtures 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/apk-unit.test.ts > Codecamp APK game-creation unit > ships distinct guided and independent repository fixtures
+AssertionError: promise rejected "TypeError: Cannot read properties of unde…" instead of resolving
+ ❯ src/__tests__/apk-unit.test.ts:27:238
+
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ verifiesTypescriptObjectShape ../activity-tutorial/dist/checker.js:51:77
+ ❯ runTutorialStep ../activity-tutorial/dist/checker.js:158:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 9 passed (10)
+      Tests  1 failed | 89 passed (90)
+   Start at  20:41:27
+   Duration  4.61s (transform 756ms, setup 0ms, import 1.89s, tests 1.78s, environment 1ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/codecamp-knowledge:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+$ pnpm --filter @reading-advantage/codecamp-knowledge exec vitest run --maxWorkers=1
+SCRIPT_EXIT=1
+TESTS_TOTAL=90
+TESTS_PASSED=89
+TESTS_FAILED=1
+FAILURE=src/__tests__/apk-unit.test.ts|Codecamp APK game-creation unit > ships distinct guided and independent repository fixtures
+PEAK_RSS_KIB=181288
+ELAPSED_MS=7360
+ELAPSED_S=7
+WALL_TOTAL_S=57
+RETRIES=10
+LOAD_WAIT_S=50
+SWAPFREE_KIB_END=2947560
+TSCONFIG_CHANGED=0

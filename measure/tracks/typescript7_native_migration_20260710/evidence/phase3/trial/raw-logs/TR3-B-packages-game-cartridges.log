@@ -1,0 +1,52 @@
+heavy-run: lock wait over 600 s — priority p2 — holder PID 4113325: flock -n -E 201 /home/daniebo/Desktop/primary-parity-progress/heavy.lock.1 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --locked -c env PORT=3292 HOME=/home/daniebo/.cache/verbal-demo/home XDG_DATA_HOME=/home/daniebo/.cache/verbal-demo/share VERBAL_ASR=local VERBAL_WHISPER_BIN=/home/daniebo/tools/whisper.cpp/build/bin/whisper-cli VERBAL_WHISPER_MODEL=/home/daniebo/tools/whisper-models/ggml-small.bin node dist/standalone/server.js 
+GATE=TR3-B-packages-game-cartridges
+CMD=capture-test-runs.py --workspace packages/game-cartridges --gate TR3-B-packages-game-cartridges
+START_EPOCH=1795866399
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=3.93
+MEMAVAIL_MB_START=15565
+SWAPFREE_KIB_START=5450208
+DISK_FREE_MB=535567
+TSC_VERSION=Version 7.0.2
+WS=packages/game-cartridges
+RUNNER=vitest
+TEST_FILES_GIT=62
+TSC_VERSION=Version 7.0.2
+WS=packages/game-cartridges
+RUNNER=vitest
+TEST_FILES_GIT=62
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/game-cartridges exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=3.93
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=15572
+SWAPFREE_KIB_START=5450208
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/game-cartridges
+
+
+ Test Files  62 passed (62)
+      Tests  800 passed (800)
+   Start at  18:46:42
+   Duration  26.90s (transform 7.02s, setup 0ms, import 17.73s, tests 2.62s, environment 5ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=1840632
+ELAPSED_MS=29970
+LOAD1_START=3.93
+LOAD1_END=3.76
+SWAPFREE_KIB_END=5454484
+WS_EXIT=0
+PEAK_RSS_KIB=1840632
+ELAPSED_MS=29970
+LOAD1_START=3.93
+LOAD1_END=3.76
+SWAPFREE_KIB_END=5454484
+VALID=1
+SWAPFREE_KIB_END=5454484
+LOAD1_END=3.76
+EXIT=0
+ELAPSED_S=30

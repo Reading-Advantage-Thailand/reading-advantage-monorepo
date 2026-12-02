@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "nextjs_security_upgrade_20261127",
+  "phase": "track setup",
+  "baseline_sha": "5036274b50c4071934f1ec66ac1360da76aad452",
+  "audited_head_sha": "5036274b50c4071934f1ec66ac1360da76aad452",
+  "status": "pass",
+  "summary": "The revision resolves the three blockers and the installed-version finding. One Major finding remains because the plan does not name boundary cases for the new behavior guards.",
+  "paraphrase": {
+    "proposes": "The track changes Next.js from 16.4.1 to 16.4.6 in the workspace override, eleven apps, and packages/api. It reuses the version guards, adds or reuses normal behavior guards, and regenerates the lockfile. It verifies the installed version and runs app checks in sequence, with Primary last. The PM retains control of rollout.",
+    "current_system": "The workspace override and the direct pins currently select Next.js 16.4.1. The packages/api manifest also declares a broad peer range. Existing version guards record the baseline, and the apps use their own test runners. The CD workflows monitor the workspace and lockfile but do not run as part of this track."
+  },
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F4 [Major] spec.md FR-2 and §5; plan.md P1.1: The revised table names existing files, new files, and N/A categories, but it still omits named boundary cases for the eight new guards. Rationale: All eight new guard descriptions name normal behavior only. The accounts and sales N/A entries also cite browser checks rather than source evidence."
+  ],
+  "evidence": [
+    "HEAD and the supplied baseline equal 5036274b50c4071934f1ec66ac1360da76aad452. The branch is security/nextjs-16-4-6-20261130. The tracked worktree has no changes.",
+    "F1 withdrawn: spec.md:33,64,66,70 and plan.md:28,52,60 name overrides.next for the pin, guard, and rollback. pnpm-workspace.yaml:116-118 and pnpm-lock.yaml:319-321 confirm the location.",
+    "F2 withdrawn: spec.md:48-53 and plan.md:28 name six existing guard files and restrict edits to live version metadata. The named version locations contain 16.4.1. The two inspection-only files exist. No reproduction test content was inspected.",
+    "F3 withdrawn: plan.md:28,32-44 names the existing pin guard and the app behavior files. All 48 existing test paths and the www auth-removal document exist in Git. The eight new test paths do not exist. The relevant runner configurations include the new test locations.",
+    "F4 partially resolved: plan.md:34-44 names app guard files and N/A entries. The www N/A entries cite apps/www-reading-advantage/docs/releases/v1.0.0-auth-removal.md:13,25. The eight new cases name ordinary behavior only. The accounts and sales N/A entries do not cite source evidence.",
+    "F5 withdrawn: spec.md:67-68,96 and plan.md:56,64 require frozen install and resolved Next.js 16.4.6 evidence for each app before heavy checks. pnpm-workspace.yaml:140 confirms verifyDepsBeforeRun: false.",
+    "All eleven app manifests contain a Next.js 16.4.1 dependency and check-types, test, and build scripts. packages/api/package.json contains the exact development pin and broad peer range. package.json pins pnpm@11.8.0.",
+    "Spec.md:27,57-60,71,99 and plan.md:14,22,52,64,68 retain the patch-only scope, Primary-last sequence, and the hold on merge, push, deploy, and production actions.",
+    "The two CD workflow files list pnpm-workspace.yaml and pnpm-lock.yaml as path filters. The plan records impact only and preserves the rollout hold.",
+    "The specification addresses the root problem with a dependency patch. It requires no new schema, API, feature, or optimization. The single managed phase specifies Red and Green, verification, rollback evidence, and acceptance.",
+    "Advisory and release claims come from the supplied PM record. The review did not check them on the network or execute tests, builds, installs, or browser checks."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git branch --show-current; git status --short; git diff --name-only; git diff --cached --name-only",
+    "Read the canonical spec review standard and audit contracts; read the previous audit JSON and revised spec, plan, metadata, product, tech stack, and workflow.",
+    "Inspect workspace and lockfile override metadata, app and package manifest version metadata, and CD workflow path filters.",
+    "Check the named guard version metadata only at the listed line numbers.",
+    "Check named behavior test paths with git ls-files and file existence checks; inspect runner configuration includes and exclusions only.",
+    "Check public website auth-removal documentation."
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

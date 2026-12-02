@@ -1,0 +1,23 @@
+WS=apps/reading-advantage
+RUNNER=jest
+TEST_FILES_GIT=154
+SCRIPT=jest
+CMD=pnpm --filter reading-advantage exec jest --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=5.79
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=15036
+SWAPFREE_KIB_START=5009804
+
+Test Suites: 152 passed, 152 total
+Tests:       1063 passed, 1063 total
+Snapshots:   0 total
+Time:        24.18 s
+Ran all test suites.
+WS_EXIT=0
+PEAK_RSS_KIB=1530664
+ELAPSED_MS=27590
+LOAD1_START=5.79
+LOAD1_END=6.62
+SWAPFREE_KIB_END=5010376

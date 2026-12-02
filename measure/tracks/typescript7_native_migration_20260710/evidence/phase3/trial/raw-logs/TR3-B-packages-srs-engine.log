@@ -1,0 +1,51 @@
+GATE=TR3-B-packages-srs-engine
+CMD=capture-test-runs.py --workspace packages/srs-engine --gate TR3-B-packages-srs-engine
+START_EPOCH=1795867344
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=2.30
+MEMAVAIL_MB_START=16109
+SWAPFREE_KIB_START=5456740
+DISK_FREE_MB=526051
+TSC_VERSION=Version 7.0.2
+WS=packages/srs-engine
+RUNNER=vitest
+TEST_FILES_GIT=27
+TSC_VERSION=Version 7.0.2
+WS=packages/srs-engine
+RUNNER=vitest
+TEST_FILES_GIT=27
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/srs-engine exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=2.30
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16094
+SWAPFREE_KIB_START=5456740
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/srs-engine
+
+
+ Test Files  27 passed (27)
+      Tests  303 passed (303)
+   Start at  19:02:27
+   Duration  4.19s (transform 439ms, setup 0ms, import 1.03s, tests 605ms, environment 2ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=186536
+ELAPSED_MS=6820
+LOAD1_START=2.30
+LOAD1_END=2.44
+SWAPFREE_KIB_END=5456796
+WS_EXIT=0
+PEAK_RSS_KIB=186536
+ELAPSED_MS=6820
+LOAD1_START=2.30
+LOAD1_END=2.44
+SWAPFREE_KIB_END=5456796
+VALID=1
+SWAPFREE_KIB_END=5456796
+LOAD1_END=2.44
+EXIT=0
+ELAPSED_S=7

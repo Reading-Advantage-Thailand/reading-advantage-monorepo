@@ -1,0 +1,407 @@
+GATE=TR4-A-tests-apps-science-advantage
+CMD=capture-test-runs.py --workspace apps/science-advantage --gate TR4-A-tests-apps-science-advantage
+START_EPOCH=1795874340
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=3.22
+MEMAVAIL_MB_START=15906
+SWAPFREE_KIB_START=2820052
+DISK_FREE_MB=494807
+TSC_VERSION=Version 5.9.3
+WS=apps/science-advantage
+RUNNER=vitest
+TEST_FILES_GIT=164
+TSC_VERSION=Version 5.9.3
+WS=apps/science-advantage
+RUNNER=vitest
+TEST_FILES_GIT=164
+SCRIPT=vitest run
+CMD=pnpm --filter science-advantage exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 5.9.3
+LOAD1_START=3.22
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=15911
+SWAPFREE_KIB_START=2820052
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/science-advantage
+
+[vitest.integration] Migrating test DB → postgresql://postgres:postgres@localhost:5432/science_advantage_test
+[migrate] DIRECT_DATABASE_URL is not set; falling back to DATABASE_URL.
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "codecamp_chat_messages_conversation_id_codecamp_chat_conversations_id_fk" will be truncated to "codecamp_chat_messages_conversation_id_codecamp_chat_conversati"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "codecamp_pr_reviews_exercise_repo_id_codecamp_exercise_repos_id_fk" will be truncated to "codecamp_pr_reviews_exercise_repo_id_codecamp_exercise_repos_id"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "sales_roleplay_attempts_scenario_id_sales_roleplay_scenarios_id_fk" will be truncated to "sales_roleplay_attempts_scenario_id_sales_roleplay_scenarios_id"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "codecamp_tutor_resource_uses_intervention_resource_action_unique" will be truncated to "codecamp_tutor_resource_uses_intervention_resource_action_uniqu"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "codecamp_pr_review_objective_evidence_attempt_objective_variant_unique" will be truncated to "codecamp_pr_review_objective_evidence_attempt_objective_variant"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "codecamp_tutor_interventions_conversation_id_codecamp_chat_conversations_id_fk" will be truncated to "codecamp_tutor_interventions_conversation_id_codecamp_chat_conv"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "codecamp_tutor_resource_uses_intervention_id_codecamp_tutor_interventions_id_fk" will be truncated to "codecamp_tutor_resource_uses_intervention_id_codecamp_tutor_int"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "codecamp_tutor_evidence_joins_intervention_id_codecamp_tutor_interventions_id_fk" will be truncated to "codecamp_tutor_evidence_joins_intervention_id_codecamp_tutor_in"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "codecamp_pr_review_objective_evidence_attempt_id_codecamp_pr_review_attempts_id_fk" will be truncated to "codecamp_pr_review_objective_evidence_attempt_id_codecamp_pr_re"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "company_product_principals_organization_id_company_account_id_application_key_pk" will be truncated to "company_product_principals_organization_id_company_account_id_a"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "standard_pack_successor_commitments_successor_batch_digest_unique" will be truncated to "standard_pack_successor_commitments_successor_batch_digest_uniq"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "standard_pack_successor_commitments_candidate_revision_format_check" will be truncated to "standard_pack_successor_commitments_candidate_revision_format_c"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "standard_pack_successor_commitments_successor_release_progress_check" will be truncated to "standard_pack_successor_commitments_successor_release_progress_"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "standard_pack_successor_admission_receipts_actor_idempotency_unique" will be truncated to "standard_pack_successor_admission_receipts_actor_idempotency_un"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "standard_pack_successor_admission_receipts_identity_format_check" will be truncated to "standard_pack_successor_admission_receipts_identity_format_chec"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "standard_pack_successor_admission_receipts_receipt_projection_check" will be truncated to "standard_pack_successor_admission_receipts_receipt_projection_c"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "standard_pack_successor_admission_receipts_commitment_digest_standard_pack_successor_commitments_commitment_digest_fk" will be truncated to "standard_pack_successor_admission_receipts_commitment_digest_st"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "standard_pack_successor_admission_receipts_commitment_candidate_registry_fk" will be truncated to "standard_pack_successor_admission_receipts_commitment_candidate"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "standard_pack_successor_admission_receipts_receipt_contract_check" will be truncated to "standard_pack_successor_admission_receipts_receipt_contract_che"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'trigger "finance_records_validate_supersession" for relation "public.finance_records" does not exist, skipping',
+  file: 'dropcmds.c',
+  line: '528',
+  routine: 'does_not_exist_skipping'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'trigger "finance_records_append_only" for relation "public.finance_records" does not exist, skipping',
+  file: 'dropcmds.c',
+  line: '528',
+  routine: 'does_not_exist_skipping'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'trigger "finance_record_success_audit_outbox_append_only" for relation "public.finance_record_success_audit_outbox" does not exist, skipping',
+  file: 'dropcmds.c',
+  line: '528',
+  routine: 'does_not_exist_skipping'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "primary_class_book_lessons_class_book_id_primary_class_books_id_fk" will be truncated to "primary_class_book_lessons_class_book_id_primary_class_books_id"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "primary_student_lesson_steps_class_book_id_primary_class_books_id_fk" will be truncated to "primary_student_lesson_steps_class_book_id_primary_class_books_"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42622',
+  message: 'identifier "primary_active_voice_sessions_voice_session_id_primary_voice_sessions_id_fk" will be truncated to "primary_active_voice_sessions_voice_session_id_primary_voice_se"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+no such table: nodes
+no such table: nodes
+no such table: nodes
+no such table: nodes
+ ❯ lib/__tests__/audit-phase1-discovery.test.ts (38 tests | 4 failed) 1231ms
+       × build-graph indexes at least one science-advantage file 400ms
+       × build-graph route count for science-advantage matches find (RED: known coverage gap, 0 of 27 routes indexed) 228ms
+       × build-graph indexes every app/**/route.ts file for science-advantage (GREEN today, pins contract) 228ms
+       × build-graph indexes current auth, AI, and instrumentation files 247ms
+ ❯ lib/__tests__/audit-phase2-static-analysis.test.ts (71 tests | 2 failed) 883ms
+       × §4 cross-validation — rg finds bcrypt in apps/science-advantage/; build-graph indexes 2 password.ts functions 230ms
+       × §11.6 — graph.db is non-empty and fresh (PASS per Phase 0 §14.1 + §14.2) 1ms
+no such table: nodes
+ ❯ lib/__tests__/audit-phase0-setup.test.ts (9 tests | 1 failed) 226ms
+       × build-graph stats reports Total files > 0 214ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/__tests__/audit-phase0-setup.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 0: Setup) > Protocol §14.1 — graph.db is populated > build-graph stats reports Total files > 0
+Error: Command failed: build-graph stats /home/daniebo/Desktop/rama-worktrees/ts7-trial/graph.db
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase0-setup.test.ts:50:10
+     48|
+     49| function runCaptured(command: string, args: string[]): string {
+     50|   return execFileSync(command, args, { cwd: MONOREPO_ROOT, encoding: '…
+       |          ^
+     51| }
+     52|
+ ❯ lib/__tests__/audit-phase0-setup.test.ts:61:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  lib/__tests__/audit-phase1-discovery.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph coverage of apps/science-advantage/ > build-graph indexes at least one science-advantage file
+Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-trial/graph.db SELECT COUNT(*) FROM nodes WHERE file_path LIKE '%science-advantage%' AND type = 'file'
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase1-discovery.test.ts:67:10
+     65|
+     66| function runCaptured(command: string, args: string[]): string {
+     67|   return execFileSync(command, args, {
+       |          ^
+     68|     cwd: MONOREPO_ROOT,
+     69|     encoding: 'utf-8',
+ ❯ lib/__tests__/audit-phase1-discovery.test.ts:284:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  lib/__tests__/audit-phase1-discovery.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph coverage of apps/science-advantage/ > build-graph route count for science-advantage matches find (RED: known coverage gap, 0 of 27 routes indexed)
+Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-trial/graph.db SELECT COUNT(DISTINCT file_path) FROM nodes WHERE type = 'route' AND file_path LIKE '%apps/science-advantage/app/api/%/route.ts'
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase1-discovery.test.ts:67:10
+     65|
+     66| function runCaptured(command: string, args: string[]): string {
+     67|   return execFileSync(command, args, {
+       |          ^
+     68|     cwd: MONOREPO_ROOT,
+     69|     encoding: 'utf-8',
+ ❯ lib/__tests__/audit-phase1-discovery.test.ts:302:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  lib/__tests__/audit-phase1-discovery.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph file coverage (extended) > build-graph indexes every app/**/route.ts file for science-advantage (GREEN today, pins contract)
+Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-trial/graph.db SELECT DISTINCT file_path FROM nodes WHERE type = 'file' AND file_path LIKE '%science-advantage%' AND file_path LIKE '%/route.ts' ORDER BY file_path
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase1-discovery.test.ts:67:10
+     65|
+     66| function runCaptured(command: string, args: string[]): string {
+     67|   return execFileSync(command, args, {
+       |          ^
+     68|     cwd: MONOREPO_ROOT,
+     69|     encoding: 'utf-8',
+ ❯ lib/__tests__/audit-phase1-discovery.test.ts:580:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  lib/__tests__/audit-phase1-discovery.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph file coverage (extended) > build-graph indexes current auth, AI, and instrumentation files
+Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-trial/graph.db SELECT DISTINCT file_path FROM nodes WHERE type = 'file' AND file_path LIKE '%science-advantage%' AND file_path NOT LIKE '%/route.ts' ORDER BY file_path
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase1-discovery.test.ts:67:10
+     65|
+     66| function runCaptured(command: string, args: string[]): string {
+     67|   return execFileSync(command, args, {
+       |          ^
+     68|     cwd: MONOREPO_ROOT,
+     69|     encoding: 'utf-8',
+ ❯ lib/__tests__/audit-phase1-discovery.test.ts:606:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  lib/__tests__/audit-phase2-static-analysis.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 2: Static Analysis) > Section 4: Auth (cross-validated with build-graph) > §4 cross-validation — rg finds bcrypt in apps/science-advantage/; build-graph indexes 2 password.ts functions
+Error: Command failed (4): build-graph search /home/daniebo/Desktop/rama-worktrees/ts7-trial/graph.db bcrypt
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase2-static-analysis.test.ts:103:11
+    101|   if (result.error) throw result.error;
+    102|   if (result.status !== 0 && result.status !== 1) {
+    103|     throw new Error(
+       |           ^
+    104|       `Command failed (${result.status}): ${command} ${args.join(' ')}…
+    105|     );
+ ❯ lib/__tests__/audit-phase2-static-analysis.test.ts:549:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  lib/__tests__/audit-phase2-static-analysis.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 2: Static Analysis) > Section 11: Documentation > §11.6 — graph.db is non-empty and fresh (PASS per Phase 0 §14.1 + §14.2)
+AssertionError: graph.db should be > 100 KB: expected 0 to be greater than 100000
+ ❯ lib/__tests__/audit-phase2-static-analysis.test.ts:955:56
+    953|       const stat = await fs.stat(GRAPH_DB);
+    954|       expect(stat.isFile()).toBe(true);
+    955|       expect(stat.size, 'graph.db should be > 100 KB').toBeGreaterThan…
+       |                                                        ^
+    956|       const ageMs = Date.now() - stat.mtime.getTime();
+    957|       expect(ageMs, 'graph.db should be < 24h old').toBeLessThan(24 * …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  3 failed | 142 passed | 1 skipped (146)
+      Tests  7 failed | 1581 passed | 1 skipped (1589)
+   Start at  20:59:03
+   Duration  147.84s (transform 3.76s, setup 6.52s, import 23.80s, tests 36.62s, environment 65.11s)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/apps/science-advantage:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=460772
+ELAPSED_MS=151420
+LOAD1_START=3.22
+LOAD1_END=3.52
+SWAPFREE_KIB_END=2826820
+WS_EXIT=1
+PEAK_RSS_KIB=460772
+ELAPSED_MS=151420
+LOAD1_START=3.22
+LOAD1_END=3.52
+SWAPFREE_KIB_END=2826820
+VALID=1
+SWAPFREE_KIB_END=2826820
+LOAD1_END=3.52
+EXIT=0
+ELAPSED_S=151

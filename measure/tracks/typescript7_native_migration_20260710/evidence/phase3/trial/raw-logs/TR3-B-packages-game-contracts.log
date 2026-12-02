@@ -1,0 +1,51 @@
+GATE=TR3-B-packages-game-contracts
+CMD=capture-test-runs.py --workspace packages/game-contracts --gate TR3-B-packages-game-contracts
+START_EPOCH=1795866444
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=3.81
+MEMAVAIL_MB_START=15529
+SWAPFREE_KIB_START=5455300
+DISK_FREE_MB=535161
+TSC_VERSION=Version 7.0.2
+WS=packages/game-contracts
+RUNNER=vitest
+TEST_FILES_GIT=14
+TSC_VERSION=Version 7.0.2
+WS=packages/game-contracts
+RUNNER=vitest
+TEST_FILES_GIT=14
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/game-contracts exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=3.81
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=15549
+SWAPFREE_KIB_START=5455300
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/game-contracts
+
+
+ Test Files  14 passed (14)
+      Tests  290 passed (290)
+   Start at  18:47:30
+   Duration  1.98s (transform 145ms, setup 0ms, import 489ms, tests 141ms, environment 1ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=192272
+ELAPSED_MS=7420
+LOAD1_START=3.81
+LOAD1_END=3.74
+SWAPFREE_KIB_END=5455364
+WS_EXIT=0
+PEAK_RSS_KIB=192272
+ELAPSED_MS=7420
+LOAD1_START=3.81
+LOAD1_END=3.74
+SWAPFREE_KIB_END=5455364
+VALID=1
+SWAPFREE_KIB_END=5455364
+LOAD1_END=3.74
+EXIT=0
+ELAPSED_S=8

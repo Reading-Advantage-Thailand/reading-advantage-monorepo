@@ -1,0 +1,81 @@
+Measure review B (security and data handling) — nextjs_security_upgrade_20261127
+Audited HEAD: 38619e4cba70191cdc7cc31e9033658246ab6ff6
+Phase base: 7a4be820bba63408dda48b7ccf3308f5d468aa34
+Role base: 38619e4cba70191cdc7cc31e9033658246ab6ff6
+Focus range: 7a4be820..38619e4
+Verdict: pass
+
+MEASURE_AGENT_RESULT_HISTORICAL (superseded by canonical block below)
+role: measure-review-b (security and data handling)
+track_id: nextjs_security_upgrade_20261127
+phase: Phase 1: Next.js security patch and verification
+audited_head_sha: 38619e4cba70191cdc7cc31e9033658246ab6ff6
+phase_base_sha: 7a4be820bba63408dda48b7ccf3308f5d468aa34
+role_base_sha: 38619e4cba70191cdc7cc31e9033658246ab6ff6
+head_is_current: true (worktree clean; HEAD equals audited HEAD)
+security_applicability: applicable
+status: pass
+verdict: pass
+retry_recommendation: none
+route: opencode/beam-free
+
+security_points:
+  1 pass: pnpm-workspace.yaml overrides.next moved from 16.4.1 to 16.4.6 (override, not catalog)
+  2 pass: eleven app hard pins and packages/api line 67 all equal 16.4.6
+  3 pass: packages/api peer range stays >=15.0.0 || >=16.0.0, unchanged from phase base
+  4 pass: pnpm-lock.yaml changes are Next-family only; no React, TypeScript, pnpm, or other dependency changed
+  5 pass: frozen install succeeded with corepack pnpm@11.8.0 (exit 0); installed next resolves to 16.4.6
+  6 pass: no application source, route, API, auth, cookie, cache, image, secret, or data-handling code changed
+  7 pass: narrow pin gate exits 0 (2 passed / 28 skipped)
+  8 pass_with_note: auth/cookie/account/cache/image guards unchanged in source; new guards assert ordinary behavior only
+  9 pass: no deploy, push, merge, or traffic move; master push held until P4.8
+
+blocking_findings: none
+
+nonblocking_findings:
+  F1 low: Primary build is a standing PM policy refusal (heavy-run exits 65); P1.5 has no Primary build. Not patch-caused.
+  F2 low: no browser runtime available; normal-render checks not run for any app.
+  F3 low: full version guard fails only on pre-existing missing_line=image-size 2 (29/30); narrow gate passes 2/2.
+  F4 low: aggregate suite not green (12 failed / 172 passed vs Red 18 / 166); all match the 2026-10-28 baseline by exact identifiers.
+  F5 info: verifyDepsBeforeRun: false; root and standalone node_modules next resolve to 16.4.6.
+  F6 info: eslint-config-next and eslint-plugin-next remain 16.0.0 (separate packages, out of scope).
+
+gate_bypass_answer:
+  No bypass found. Overrides, hard pins, peer range, and lock resolution all move only Next. Guard tests assert exact pins and fail on mismatch. No source or contract change exists.
+
+A2: not_applicable: no draft-to-published status for a named subject; dependency metadata and ordinary behavior assertions only; no publish or traffic move.
+A6: no overstatement: measure/tracks.md row is [~] in progress, not resolved; no active registry claim of a resolved security state for this track.
+
+provenance:
+  - phase_base_sha 7a4be820, role_base_sha/audited_head_sha 38619e4 all resolve; HEAD equals audited HEAD; worktree clean
+  - git diff --stat 7a4be820..38619e4 -> 101 files, manifests + lock + tests + Measure evidence; no app source outside tests
+  - all eleven app pins and packages/api pin = 16.4.6; peer range unchanged
+  - root node_modules/next/package.json and standalone builds = 16.4.6
+  - narrow pin gate exit 0 (2/2); full guard exit 1 (29/30, pre-existing image-size only)
+  - no tenant, organization, secret, or personal data in scope
+
+test_commands:
+  - pnpm exec vitest run tests/security-upgrade-version-guard.test.ts -t 'keeps the ten override pins exact|every direct next/react/react-dom entry' -> exit 0, 2 passed
+  - pnpm exec vitest run tests/security-upgrade-version-guard.test.ts -> exit 1, 29 passed / 1 failed (missing_line=image-size 2, pre-existing)
+  - comparison-report.md per-app Green vs baseline: identical or matched-precondition; no patch-only regression
+
+changed_files:
+  pnpm-workspace.yaml, pnpm-lock.yaml, eleven apps/*/package.json, packages/api/package.json,
+  tests/security-upgrade-version-guard.test.ts, tests/security-upgrade-guard-list.ts,
+  tests/security-upgrade-adversarial.test.ts, tests/security-upgrade-p2-adversarial.test.ts,
+  eight new ordinary cache/image tests, measure/tracks/.../plan.md, Measure run artifacts
+
+notes: Audit only; no repository file edited. Primary build refusal and absent browser are limitations, not patch-caused defects. Aggregate suite not claimed green. No merge, push, deploy, gcloud, production check, or public claim.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: nextjs_security_upgrade_20261127
+phase: Phase 1: Next.js security patch and verification
+commits: none
+tests_run: narrow pin gate exit 0 (2 passed / 28 skipped); full version guard exit 1 (29 passed / 1 failed, pre-existing missing_line=image-size 2); aggregate 12 failed / 172 passed vs Red 18 / 166, all matching prepatch 00db249a3; no browser check; Primary build not run (PM policy)
+files_changed: measure/runs/nextjs_security_upgrade_20261127/review-b-38619e4.json, measure/runs/nextjs_security_upgrade_20261127/review-b-38619e4.log
+plan_updates: none
+known_failures: Primary build policy refusal (exit 65); no browser runtime; full guard pre-existing image-size advisory; aggregate baseline failures; stale-tree risk closed by installed evidence
+handoff: verdict pass; audit artifacts written; no merge, push, deploy, or public claim
+END_MEASURE_AGENT_RESULT

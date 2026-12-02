@@ -1,0 +1,26 @@
+WS=packages/knowledge-space-core
+RUNNER=vitest
+TEST_FILES_GIT=55
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/knowledge-space-core exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=5.91
+LOAD_WAIT_S=5
+MEMAVAIL_MB_START=15695
+SWAPFREE_KIB_START=5430292
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/knowledge-space-core
+
+
+ Test Files  49 passed | 6 skipped (55)
+      Tests  648 passed | 47 skipped (695)
+   Start at  18:51:23
+   Duration  8.70s (transform 586ms, setup 0ms, import 2.86s, tests 703ms, environment 5ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=196276
+ELAPSED_MS=22110
+LOAD1_START=5.91
+LOAD1_END=5.32
+SWAPFREE_KIB_END=5435832

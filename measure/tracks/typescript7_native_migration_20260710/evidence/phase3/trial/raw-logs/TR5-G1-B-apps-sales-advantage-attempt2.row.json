@@ -1,0 +1,186 @@
+{
+  "workspace": "apps/sales-advantage",
+  "package_name": "sales-advantage",
+  "script": "tsc --noEmit",
+  "command": "pnpm --filter sales-advantage run check-types",
+  "compiler": "7.0.2",
+  "resolved_typescript": "7.0.2",
+  "typescript_package_swap": false,
+  "termination_signal": null,
+  "fatal_output": false,
+  "exit_status": 1,
+  "timed_out": false,
+  "diagnostic_count": 27,
+  "diagnostics": [
+    [
+      "components/lesson-content.test.tsx",
+      4,
+      "TS2593"
+    ],
+    [
+      "components/lesson-content.test.tsx",
+      5,
+      "TS2593"
+    ],
+    [
+      "components/lesson-content.test.tsx",
+      14,
+      "TS2304"
+    ],
+    [
+      "components/lesson-content.test.tsx",
+      15,
+      "TS2304"
+    ],
+    [
+      "components/lesson-content.test.tsx",
+      16,
+      "TS2304"
+    ],
+    [
+      "components/lesson-content.test.tsx",
+      17,
+      "TS2304"
+    ],
+    [
+      "components/lesson-content.test.tsx",
+      20,
+      "TS2593"
+    ],
+    [
+      "components/lesson-content.test.tsx",
+      29,
+      "TS2304"
+    ],
+    [
+      "components/lesson-content.test.tsx",
+      32,
+      "TS2304"
+    ],
+    [
+      "components/lesson-content.test.tsx",
+      33,
+      "TS2304"
+    ],
+    [
+      "components/lesson-content.test.tsx",
+      34,
+      "TS2304"
+    ],
+    [
+      "components/lesson-content.test.tsx",
+      37,
+      "TS2593"
+    ],
+    [
+      "components/lesson-content.test.tsx",
+      46,
+      "TS2304"
+    ],
+    [
+      "components/lesson-content.test.tsx",
+      47,
+      "TS2304"
+    ],
+    [
+      "components/lesson-content.test.tsx",
+      48,
+      "TS2304"
+    ],
+    [
+      "components/lesson-content.test.tsx",
+      49,
+      "TS2304"
+    ],
+    [
+      "scripts/sales-runtime-contract.real-db.test.ts",
+      50,
+      "TS2593"
+    ],
+    [
+      "scripts/sales-runtime-contract.real-db.test.ts",
+      51,
+      "TS2593"
+    ],
+    [
+      "scripts/sales-runtime-contract.real-db.test.ts",
+      56,
+      "TS2593"
+    ],
+    [
+      "scripts/sales-runtime-contract.real-db.test.ts",
+      62,
+      "TS2304"
+    ],
+    [
+      "scripts/sales-runtime-contract.real-db.test.ts",
+      65,
+      "TS2593"
+    ],
+    [
+      "scripts/sales-runtime-contract.real-db.test.ts",
+      71,
+      "TS2304"
+    ],
+    [
+      "scripts/sales-runtime-contract.real-db.test.ts",
+      77,
+      "TS2593"
+    ],
+    [
+      "scripts/sales-runtime-contract.real-db.test.ts",
+      83,
+      "TS2304"
+    ],
+    [
+      "scripts/sales-runtime-contract.real-db.test.ts",
+      95,
+      "TS2304"
+    ],
+    [
+      "scripts/sales-runtime-contract.real-db.test.ts",
+      98,
+      "TS2593"
+    ],
+    [
+      "scripts/sales-runtime-contract.real-db.test.ts",
+      154,
+      "TS2304"
+    ]
+  ],
+  "warning_count": 0,
+  "diagnostic_line_count": 27,
+  "peak_rss_kib": 358900,
+  "peak_rss_mib": 350.5,
+  "elapsed_ms": 2650,
+  "load1_start": 2.49,
+  "load1_end": 2.34,
+  "load_wait_s": 0,
+  "memavail_mb_start": 16168,
+  "swapfree_kib_start": 2457220,
+  "swapfree_kib_end": 2458060,
+  "swap_growth_kib": 840,
+  "valid": true,
+  "invalid_reason": "",
+  "noisy": false,
+  "attempt": 2,
+  "run_label": "tr5-g1-b",
+  "start_epoch": 1795883511,
+  "end_epoch": 1795883516,
+  "tsconfig_changed": false,
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G1-B-apps-sales-advantage-attempt2.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G1-B-apps-sales-advantage-attempt2.time",
+  "baseline_elapsed_ms": 28590,
+  "baseline_valid": true,
+  "baseline_note": null,
+  "contaminated": false,
+  "attempts": 1,
+  "segments": [
+    {
+      "index": 1,
+      "command": "pnpm --filter sales-advantage exec tsc --noEmit",
+      "exit_status": 1,
+      "diagnostic_count": 27
+    }
+  ]
+}

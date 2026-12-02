@@ -1,0 +1,58 @@
+{
+  "gate": "TR3-B-packages-mastery-runtime-compat",
+  "row": {
+    "workspace": "packages/mastery-runtime-compat",
+    "package_name": "@reading-advantage/mastery-runtime-compat",
+    "script": "vitest run --maxWorkers=1",
+    "runner": "vitest",
+    "command": "pnpm --filter @reading-advantage/mastery-runtime-compat exec vitest run --maxWorkers=1",
+    "extra_env": {},
+    "exit_status": 1,
+    "files_total": 6,
+    "files_failed": 3,
+    "tests_total": 63,
+    "tests_passed": 56,
+    "tests_failed": 7,
+    "tests_skipped": 0,
+    "failures": [
+      [
+        "src/__tests__/phase0-adversarial.test.ts",
+        "Sales Phase 0 adversarial contracts > rejects a valid archive substituted before clean-consumer use"
+      ],
+      [
+        "src/__tests__/release-artifact.test.ts",
+        "mastery runtime packed release contract > [digest contract] binds every clean-consumer fixture byte to release provenance"
+      ],
+      [
+        "src/__tests__/release-artifact.test.ts",
+        "mastery runtime packed release contract > reclaims a stale truncated lease owner without touching a live lease"
+      ],
+      [
+        "src/__tests__/sales-runtime-admission.red.test.ts",
+        "Sales packed consumer admission (intended red) > creates an absent repository-local root and removes its unique successful child"
+      ],
+      [
+        "src/__tests__/sales-runtime-admission.red.test.ts",
+        "Sales packed consumer admission (intended red) > uses distinct successful children concurrently and preserves the caller root sentinel"
+      ],
+      [
+        "src/__tests__/release-artifact.test.ts",
+        "mastery runtime packed release contract > [digest contract] rejects replacement of copied fixtures after snapshot"
+      ],
+      [
+        "src/__tests__/release-artifact.test.ts",
+        "mastery runtime packed release contract > forces lease overlap while one process consumes a private dist snapshot"
+      ]
+    ],
+    "shards": [],
+    "peak_rss_kib": 200964,
+    "elapsed_ms": 581420,
+    "load1_start": 4.23,
+    "load_wait_s": 0,
+    "valid": true,
+    "invalid_reason": "",
+    "no_test_files": false,
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-packages-mastery-runtime-compat-packages-mastery-runtime-compat.log",
+    "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR3-B-packages-mastery-runtime-compat-packages-mastery-runtime-compat.time"
+  }
+}

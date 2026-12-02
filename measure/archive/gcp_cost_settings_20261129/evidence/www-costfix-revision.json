@@ -1,0 +1,135 @@
+{
+  "apiVersion": "serving.knative.dev/v1",
+  "kind": "Revision",
+  "metadata": {
+    "annotations": {
+      "autoscaling.knative.dev/maxScale": "10",
+      "autoscaling.knative.dev/minScale": "1",
+      "run.googleapis.com/client-name": "gcloud",
+      "run.googleapis.com/client-version": "577.0.0",
+      "run.googleapis.com/cpu-throttling": "true",
+      "run.googleapis.com/operation-id": "302ae770-220c-46e1-a33a-4620db920724",
+      "run.googleapis.com/startup-cpu-boost": "true",
+      "serving.knative.dev/creator": "bodangren@gmail.com"
+    },
+    "creationTimestamp": "2026-11-29T15:09:13.146666Z",
+    "generation": 1,
+    "labels": {
+      "cloud.googleapis.com/location": "asia-southeast1",
+      "managed-by": "gcp-cloud-build-deploy-cloud-run",
+      "run.googleapis.com/satisfiesPzs": "true",
+      "run.googleapis.com/startupProbeType": "Default",
+      "serving.knative.dev/configuration": "www-reading-advantage",
+      "serving.knative.dev/configurationGeneration": "276",
+      "serving.knative.dev/route": "www-reading-advantage",
+      "serving.knative.dev/service": "www-reading-advantage",
+      "serving.knative.dev/serviceUid": "ab081c20-571f-43d7-b703-fbbf655d092c"
+    },
+    "name": "www-reading-advantage-costfix",
+    "namespace": "909092567806",
+    "ownerReferences": [
+      {
+        "apiVersion": "serving.knative.dev/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "Configuration",
+        "name": "www-reading-advantage",
+        "uid": "fbde8b99-b58a-44fe-8b7d-e0fa2bb7ba08"
+      }
+    ],
+    "resourceVersion": "AAZha61ry9U",
+    "selfLink": "/apis/serving.knative.dev/v1/namespaces/909092567806/revisions/www-reading-advantage-costfix",
+    "uid": "08be5185-8b7c-4607-96a3-c87ba089d1c7"
+  },
+  "spec": {
+    "containerConcurrency": 80,
+    "containers": [
+      {
+        "env": [
+          {
+            "name": "NODE_ENV",
+            "value": "production"
+          },
+          {
+            "name": "NEXT_PUBLIC_APP_URL",
+            "value": "https://www.reading-advantage.com"
+          }
+        ],
+        "image": "asia-southeast1-docker.pkg.dev/www-reading-advantage/web/www-reading-advantage@sha256:4b839f59dfadf75d8f58664ac527bc411ebbc58a6b55f6ceb577f5a4d02ea9a2",
+        "name": "www-reading-advantage-1",
+        "ports": [
+          {
+            "containerPort": 8080,
+            "name": "http1"
+          }
+        ],
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "512Mi"
+          }
+        },
+        "startupProbe": {
+          "failureThreshold": 1,
+          "periodSeconds": 240,
+          "tcpSocket": {
+            "port": 8080
+          },
+          "timeoutSeconds": 240
+        }
+      }
+    ],
+    "serviceAccountName": "909092567806-compute@developer.gserviceaccount.com",
+    "timeoutSeconds": 300
+  },
+  "status": {
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-29T15:09:19.180192Z",
+        "message": "Deploying revision succeeded in 6.03s.",
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastTransitionTime": "2026-11-29T15:09:18.848565Z",
+        "severity": "Info",
+        "status": "True",
+        "type": "Active"
+      },
+      {
+        "lastTransitionTime": "2026-11-29T15:09:18.506089Z",
+        "message": "Containers became healthy in 1.45s.",
+        "status": "True",
+        "type": "ContainerHealthy"
+      },
+      {
+        "lastTransitionTime": "2026-11-29T15:09:14.070647Z",
+        "message": "Container image import completed.",
+        "status": "True",
+        "type": "ContainerReady"
+      },
+      {
+        "lastTransitionTime": "2026-11-29T15:09:19.107494Z",
+        "message": "Min instances provisioned successfully  in 498879h9m19.11s.",
+        "status": "True",
+        "type": "MinInstancesProvisioned"
+      },
+      {
+        "lastTransitionTime": "2026-11-29T15:09:16.785238Z",
+        "message": "Provisioning imported containers completed in 2.71s. Checking container health. This will wait for up to 4m for the configured startup probe, including an initial delay of 0s.",
+        "status": "True",
+        "type": "ResourcesAvailable"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "imageDigest": "asia-southeast1-docker.pkg.dev/www-reading-advantage/web/www-reading-advantage@sha256:4b839f59dfadf75d8f58664ac527bc411ebbc58a6b55f6ceb577f5a4d02ea9a2",
+        "name": "www-reading-advantage-1"
+      }
+    ],
+    "desiredReplicas": 1,
+    "imageDigest": "asia-southeast1-docker.pkg.dev/www-reading-advantage/web/www-reading-advantage@sha256:4b839f59dfadf75d8f58664ac527bc411ebbc58a6b55f6ceb577f5a4d02ea9a2",
+    "logUrl": "https://console.cloud.google.com/logs/viewer?project=www-reading-advantage&resource=cloud_run_revision/service_name/www-reading-advantage/revision_name/www-reading-advantage-costfix&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22www-reading-advantage%22%0Aresource.labels.revision_name%3D%22www-reading-advantage-costfix%22",
+    "observedGeneration": 1
+  }
+}

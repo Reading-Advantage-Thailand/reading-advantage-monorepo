@@ -1,0 +1,57 @@
+Mid Red retry-2 log: TR5 round R4 (group G2 baseurl-removed) vitest-globals late rule and 5.9.3 compiler proof.
+Role: Measure Mid Red. Model: muse-spark-1.3-contributor.
+Track: typescript7_native_migration_20260710. Phase: Phase 3: TypeScript 7 trial (PM step 1), task TR5.
+Date: 2026-11-29. Worktree branch: ts7/phase3. Repo root: /home/daniebo/Desktop/rama-worktrees/ts7-phase3.
+Session: same Red session (run_id 6229) retry 2 after the Green R5 final block.
+
+Bases (immutable, supplied by the orchestrator):
+- phase_base_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e (resolves; never recomputed).
+- role_base_sha: f8448d06611884d0426acbaad97256aee7ea6e46 (pre-role HEAD on ts7/phase3).
+- P3_TR5_BASE: 28742976da03bd8c677087996fe7bab828b3f2b1 (resolves; passes the three checks of test-strategy.md 5c.3).
+- Records commits kept: 9cdae405 (capture-tr5-g2.py), 46d41f294 (gate-tr5-g2.py), a77f3cfa65 (run-g2-gate.sh, assemble-g2.py), 935efd35, 801bf529, f8448d066 — tooling only, not records evidence. Trial commit 22f80cb65 (six G2 tsconfigs) stands in ts7-trial.
+- Current HEAD at this commit: see the commit SHA below. Green's commits are ancestors; none was changed.
+
+Green block (green-p3t-tr5-g2-5a2c791.log, final block): (a) apps/marketing after the baseUrl removal shows 9 new TS2593 beforeEach triples (bucket vitest-globals). test_unmasked_rows_classified (line 6462) wants cross_group types-default for them, but types ["vitest/globals"] does not remove them; only types ["jest"] does, and config_scope_violations restricts G2 types to node and vitest/globals. _g2_rerun_problems_recomputed (line 4572) accepts only js-api/follow-on/other. (b) The .ts59 control still resolves typescript to the TS7 stub for accounts and marketing, so those 5.9.3 rows are not a real 5.9.3 measurement.
+
+Orchestrator retry-2 decisions (recorded in plan.md): (a) new vitest-globals triples are late entries only with cross_group: types-default and the G1-FU-marketing-test-types reference; never for node or baseurl triples; no jest in G2 scope. test_unmasked_rows_classified and _g2_rerun_problems_recomputed agree on this rule. (b) every G2 side-A log proves its compiler with a TS_MODULE=<path> VERSION=5.9.3 line printed by the driver from the type-checking process; a log without it, or with 7.x, fails.
+
+Changed files (this role only):
+- measure/tests/test_typescript7_native_migration_phase3_trial.py (G2_TEST_TYPES_FOLLOW_UP_REF and G2 compiler-proof constants; _g2_compiler_proof, _g2_entry_late_ok, G2 finding text; late rule for vitest-globals in _g2_late_triples, _g2_rerun_problems_recomputed, test_fix_results_recomputed late branch, and test_rerun_logs_content_recomputed; compiler-proof check in the side-A paths of test_rerun_logs_content_recomputed and test_dual_green_recorded; new guard test_late_vitest_globals_needs_follow_up_reference: listed triple with the reference passes, the JA-1-only row fails, and the plain late checker still rejects vitest-globals).
+- measure/tracks/typescript7_native_migration_20260710/plan.md (the two retry-2 decision lines above).
+- this log file.
+
+Dirty-tree check: git status --short shows only the two files above plus untracked Green work files (G2.patch, raw-logs TR5-G2-* files, all untouched by this commit) and one pre-existing tracked modification of assemble-g2.py (restored with git checkout, not committed). No tracked Green commit was changed. No production source, manifest, or lockfile changed. No install, build, type check, or heavy job ran.
+
+RED_TEST_COMMAND (expanded, as run):
+PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG2Tests
+
+Red result: exit non-zero. Ran 63 tests. FAILED (failures=15). The run has no errors part. All 15 failures cite missing committed G2 records evidence (patches/G2.patch, the G2 group, its entries, its gates). No failure cites the new late or proof logic. No test fails on an import or syntax error.
+
+Failing test names (all in P3TrialFixG2Tests):
+test_entry_per_regression, test_patch_applies_to_base, test_fix_results_recomputed, test_rerun_logs_content_recomputed, test_dual_green_recorded, test_commit_hygiene, test_gate_entries_valid, test_no_deploy_or_push_in_logs, test_install_command_form, test_rerun_on_patched_tree, test_second_segment_ran, test_unmasked_rows_classified, test_no_new_test_failures, test_vinext_builds_before_and_after, test_gate_driver_scripts_committed, test_rerun_logs_name_committed_driver.
+
+Passing guards: all P3TrialHelperTests cases (with test_late_regressions_checker_cases and test_late_vitest_globals_needs_follow_up_reference), all P3TrialScopeTests cases, and the six G2 patch-shape guards (test_fix_scope, test_semantic_scope, test_no_escapes, test_baseurl_gone_paths_relative, test_fixture_configs_untouched, test_green_commits_after_tr5_base).
+
+Earlier gates stay exit 0 with the full Green list:
+- TR1 to TR4 classes plus G1 (Helper, Scope, Worktree, Typecheck, TestRunParser, TestRun, Regression, FixG1): Ran 114 tests, OK.
+- Vinext module test_typescript7_native_migration_phase3_vinext: Ran 29 tests, OK (skipped=21).
+
+G1 side-A compiler proof: none of the committed TR5-G1 side-A logs carries a TS_MODULE=<path> VERSION=5.9.3 line. They hold TSC_VERSION=Version 5.9.3 only. The G2 proof rule applies to G2 side-A logs from this round on. The G1 logs stay as they are; the gap is recorded as a finding for the orchestrator, and no G1 test fails retroactively.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: typescript7_native_migration_20260710
+phase: Phase 3: TypeScript 7 trial (PM step 1)
+task: TR5 Fix the regression list found by the trial
+round: R4 group G2 baseurl-removed retry 2 (vitest-globals late rule, 5.9.3 compiler proof)
+baseline_sha: 7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e
+role_base_sha: f8448d06611884d0426acbaad97256aee7ea6e46
+tr5_base_sha: 28742976da03bd8c677087996fe7bab828b3f2b1
+resulting_head: this retry-2 commit (first line of git log on ts7/phase3)
+new_tests: vitest-globals cross-group late rule in test_unmasked_rows_classified, _g2_rerun_problems_recomputed, and the fix-results late branch; TS_MODULE 5.9.3 proof check in the G2 side-A paths; guard test_late_vitest_globals_needs_follow_up_reference (passes with the reference, fails without it)
+red_command: PYTHONDONTWRITEBYTECODE=1 P3_PHASE_BASE=7f86c5203a9f2f1d0c9f0cca8c414b46f1cbd27e P3_TR5_BASE=28742976da03bd8c677087996fe7bab828b3f2b1 P3_GREEN_COMMITS="56042129748565599c98459bf579b2e432d8a3a4 8dd9804721a5771bf2b4982a77ff437032ce522d 724e2881ed68af78340ea55d9b7b708dee9d531b 97a0452b98177265d2e89547a8c0aac12bd9631b dd1671fd24cd54ac60a989960d25b7da4ff1bed9" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialHelperTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialScopeTests measure.tests.test_typescript7_native_migration_phase3_trial.P3TrialFixG2Tests
+red_result: exit non-zero, Ran 63 tests, FAILED (failures=15), no errors part; every failure cites missing committed G2 records evidence, none cites the late or proof logic
+earlier_classes: TR1-TR4 plus G1 exit 0 (114 tests); vinext exit 0 (29 tests, 21 skipped)
+remaining_failures: the 15 G2 test names above; patches/G2.patch, the G2 group and entries, the late_regressions rows for the accounts and marketing triples, the TS_MODULE proof lines in the A logs, and all committed G2 rerun/build/probe/test gates unwritten
+handoff: Green R5 retry owns the late_regressions rows (28 accounts triples with JA-1; marketing triples with G1-FU-marketing-test-types and cross_group types-default), the TS_MODULE proof line in every side-A log, the fixes.json entries and gates, and review R6
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,26 @@
+WS=packages/config
+RUNNER=vitest
+TEST_FILES_GIT=4
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/config exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 5.9.3
+LOAD1_START=3.91
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=15883
+SWAPFREE_KIB_START=2874296
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/config
+
+
+ Test Files  4 passed (4)
+      Tests  11 passed (11)
+   Start at  21:30:34
+   Duration  1.38s (transform 127ms, setup 0ms, import 330ms, tests 699ms, environment 0ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=183744
+ELAPSED_MS=5190
+LOAD1_START=3.91
+LOAD1_END=3.92
+SWAPFREE_KIB_END=2875084

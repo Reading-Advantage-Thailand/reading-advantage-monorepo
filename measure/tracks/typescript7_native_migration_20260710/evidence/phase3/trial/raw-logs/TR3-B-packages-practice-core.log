@@ -1,0 +1,51 @@
+GATE=TR3-B-packages-practice-core
+CMD=capture-test-runs.py --workspace packages/practice-core --gate TR3-B-packages-practice-core
+START_EPOCH=1795867305
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=1.76
+MEMAVAIL_MB_START=16130
+SWAPFREE_KIB_START=5457676
+DISK_FREE_MB=533044
+TSC_VERSION=Version 7.0.2
+WS=packages/practice-core
+RUNNER=vitest
+TEST_FILES_GIT=20
+TSC_VERSION=Version 7.0.2
+WS=packages/practice-core
+RUNNER=vitest
+TEST_FILES_GIT=20
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/practice-core exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=1.76
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=16089
+SWAPFREE_KIB_START=5457676
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/practice-core
+
+
+ Test Files  20 passed (20)
+      Tests  202 passed (202)
+   Start at  19:01:58
+   Duration  2.82s (transform 289ms, setup 0ms, import 726ms, tests 128ms, environment 2ms)
+
+WS_EXIT=0
+PEAK_RSS_KIB=186080
+ELAPSED_MS=15920
+LOAD1_START=1.76
+LOAD1_END=2.11
+SWAPFREE_KIB_END=5456700
+WS_EXIT=0
+PEAK_RSS_KIB=186080
+ELAPSED_MS=15920
+LOAD1_START=1.76
+LOAD1_END=2.11
+SWAPFREE_KIB_END=5456700
+VALID=1
+SWAPFREE_KIB_END=5456700
+LOAD1_END=2.11
+EXIT=0
+ELAPSED_S=16

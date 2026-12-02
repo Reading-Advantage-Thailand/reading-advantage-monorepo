@@ -1,0 +1,197 @@
+{
+  "workspace": "apps/accounts",
+  "package_name": "accounts",
+  "script": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+  "command": "node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json && node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.test.json",
+  "compiler": "5.9.3",
+  "resolved_typescript": "5.9.3",
+  "typescript_package_swap": false,
+  "termination_signal": null,
+  "fatal_output": false,
+  "exit_status": 1,
+  "timed_out": false,
+  "diagnostic_count": 28,
+  "diagnostics": [
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      93,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      95,
+      "TS7006"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      96,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      97,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      97,
+      "TS7006"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      101,
+      "TS2694"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      102,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      103,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      107,
+      "TS2694"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      115,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      121,
+      "TS2694"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      122,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      122,
+      "TS2694"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      123,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      126,
+      "TS2694"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      127,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      139,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      142,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      144,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      149,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      154,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      156,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      213,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      216,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      218,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      221,
+      "TS2694"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      222,
+      "TS2339"
+    ],
+    [
+      "lib/server/company-identity-route-bindings.test.ts",
+      225,
+      "TS2339"
+    ]
+  ],
+  "warning_count": 0,
+  "diagnostic_line_count": 31,
+  "peak_rss_kib": 731332,
+  "peak_rss_mib": 714.2,
+  "elapsed_ms": 5860,
+  "load1_start": 3.41,
+  "load1_end": 3.46,
+  "load_wait_s": 0,
+  "memavail_mb_start": 19139,
+  "swapfree_kib_start": 1774716,
+  "swapfree_kib_end": 1774724,
+  "swap_growth_kib": 8,
+  "valid": true,
+  "invalid_reason": "",
+  "noisy": false,
+  "attempt": 6,
+  "run_label": "tr5-g2-a",
+  "start_epoch": 1795906311,
+  "end_epoch": 1795906317,
+  "tsconfig_changed": false,
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-A-apps-accounts-attempt6.log",
+  "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR5-G2-A-apps-accounts-attempt6.time",
+  "baseline_elapsed_ms": null,
+  "baseline_valid": false,
+  "baseline_note": "no Phase 1 baseline row",
+  "contaminated": false,
+  "attempts": 1,
+  "segments": [
+    {
+      "index": 1,
+      "command": "node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.json",
+      "exit_status": 0,
+      "diagnostic_count": 0
+    },
+    {
+      "index": 2,
+      "command": "node /home/daniebo/Desktop/rama-worktrees/ts7-phase3/measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/ts59-check.mjs tsconfig.test.json",
+      "exit_status": 1,
+      "diagnostic_count": 28
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "gate": "TR4-flake-B-apps-storytime-1",
+  "row": {
+    "workspace": "apps/storytime",
+    "package_name": "storytime",
+    "script": "vitest run",
+    "runner": "vitest",
+    "compiler": "7.0.2",
+    "command": "pnpm --filter storytime exec vitest run --maxWorkers=1",
+    "extra_env": {},
+    "exit_status": 1,
+    "files_total": 171,
+    "files_failed": 9,
+    "tests_total": 2030,
+    "tests_passed": 2002,
+    "tests_failed": 24,
+    "tests_skipped": 0,
+    "failures": [
+      [
+        "__tests__/look-2d-sound.test.ts",
+        "2D and recorded sound only (AC-2.3) > no source file imports a 3D engine, opens WebGL, makes a synthetic tone, or speaks"
+      ],
+      [
+        "__tests__/look-2d-sound.test.ts",
+        "2D and recorded sound only (AC-2.3) > the detector flags real code and ignores comments (self-test)"
+      ],
+      [
+        "__tests__/look-brand-chrome.test.ts",
+        "the brand chrome of the source files (AC-4.4, AC-4.5, AC-4.7) > S8 the screen files hold no blue Tailwind chrome class"
+      ],
+      [
+        "__tests__/look-brand-chrome.test.ts",
+        "the brand chrome of the source files (AC-4.4, AC-4.5, AC-4.7) > S9 the screen files hold no neutral chrome class outside the inputs"
+      ],
+      [
+        "__tests__/look-brand-chrome.test.ts",
+        "the brand chrome of the source files (AC-4.4, AC-4.5, AC-4.7) > S12 the checks reject the broken copies (self-test)"
+      ],
+      [
+        "__tests__/look-frame.test.tsx",
+        "the frame of the look (AC-2.2) > F5 page.tsx renders Frame with both variants and sets data-place from placeFor"
+      ],
+      [
+        "__tests__/look-reduced-motion.test.ts",
+        "look.css motion rules (AC-2.3) > frame.tsx and layout.tsx hold no unguarded animate or transition class and no motion library"
+      ],
+      [
+        "__tests__/look-reduced-motion.test.ts",
+        "look.css motion rules (AC-2.3) > the source check flags animate and transition classes and the motion library (self-test)"
+      ],
+      [
+        "__tests__/phase1-boundary.test.ts",
+        "AC-1.3 bidirectional app boundary > detects each import form without treating comments as imports"
+      ],
+      [
+        "__tests__/phase1-boundary.test.ts",
+        "AC-1.3 bidirectional app boundary > detects bare and subpath app package names"
+      ],
+      [
+        "__tests__/phase1-boundary.test.ts",
+        "AC-1.3 bidirectional app boundary > has real app sources and no cross-app imports in either direction"
+      ],
+      [
+        "__tests__/phase2-program.test.ts",
+        "the shared program schema keeps storytime > lists the program names of the enum"
+      ],
+      [
+        "__tests__/phase2-shared-package.test.ts",
+        "the shared read-along package keeps the app boundary > holds source files and imports nothing from an app"
+      ],
+      [
+        "__tests__/phase2-shared-package.test.ts",
+        "the shared read-along package keeps the app boundary > keeps the app sources free of a relative path into the shared package"
+      ],
+      [
+        "__tests__/phase5-adversarial.test.ts",
+        "Phase 5 adversarial preconditions (A4) > names the hand-off package, the week file, and the media list document"
+      ],
+      [
+        "__tests__/phase5-adversarial.test.ts",
+        "Phase 5 adversarial media list and week contract > holds no duplicated file row in the media list"
+      ],
+      [
+        "__tests__/phase5-adversarial.test.ts",
+        "Phase 5 adversarial media list and week contract > kills a media list that duplicates a file row (mutant document)"
+      ],
+      [
+        "__tests__/phase5-media-list.test.ts",
+        "Phase 5 media list of the milestone week (task 5.1) > holds the media list document"
+      ],
+      [
+        "__tests__/phase5-media-list.test.ts",
+        "Phase 5 media list of the milestone week (task 5.1) > counts every media file of the receiver output once"
+      ],
+      [
+        "__tests__/phase5-media-list.test.ts",
+        "Phase 5 media list of the milestone week (task 5.1) > counts the audio, the picture, and the video files of the list"
+      ],
+      [
+        "__tests__/phase5-media-list.test.ts",
+        "Phase 5 media list of the milestone week (task 5.1) > gives every media row its kind, its rule, its size, and its type"
+      ],
+      [
+        "__tests__/phase5-media-list.test.ts",
+        "Phase 5 media list of the milestone week (task 5.1) > names the six label items that hold no file"
+      ],
+      [
+        "__tests__/phase5-media-list.test.ts",
+        "Phase 5 media list of the milestone week (task 5.1) > shows the bitrate deviation of the received phoneme bank"
+      ],
+      [
+        "__tests__/phase5-media-list.test.ts",
+        "Phase 5 media list of the milestone week (task 5.1) > holds every media file that sits under 192 kbps"
+      ]
+    ],
+    "shards": [],
+    "peak_rss_kib": 546968,
+    "elapsed_ms": 164800,
+    "load1_start": 2.57,
+    "load_wait_s": 0,
+    "valid": true,
+    "invalid_reason": "",
+    "no_test_files": false,
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-apps-storytime-1-apps-storytime.log",
+    "time_file": "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/raw-logs/TR4-flake-B-apps-storytime-1-apps-storytime.time"
+  }
+}

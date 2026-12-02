@@ -1,0 +1,5 @@
+f08a0339ad25c80ceaf014afa93c82dfae9f1884 chore(trial): fix G3 diagnostic-change (track_id: typescript7_native_migration_20260710)
+22f80cb65cc8573da9a491b95b68f8bf1e481df4 chore(trial): fix G2 baseurl-removed (track_id: typescript7_native_migration_20260710)
+182f16a2f3aa8071c8c3dfe291a5b4554020b57f chore(trial): fix G1 db build config types
+62b3654b18503cc47c0544647e340fed38dc1869 chore(trial): fix G1 types-default (track_id: typescript7_native_migration_20260710)
+b345d890fe8dea7309685202824639cc4c8623c8 chore(trial): typescript 7.0.2

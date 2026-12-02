@@ -1,0 +1,86 @@
+GATE=TR3-B-packages-codecamp-knowledge
+CMD=capture-test-runs.py --workspace packages/codecamp-knowledge --gate TR3-B-packages-codecamp-knowledge
+START_EPOCH=1795864727
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=4.07
+MEMAVAIL_MB_START=17214
+SWAPFREE_KIB_START=5172824
+DISK_FREE_MB=538302
+TSC_VERSION=Version 7.0.2
+WS=packages/codecamp-knowledge
+RUNNER=vitest
+TEST_FILES_GIT=11
+TSC_VERSION=Version 7.0.2
+WS=packages/codecamp-knowledge
+RUNNER=vitest
+TEST_FILES_GIT=11
+SCRIPT=vitest run
+CMD=pnpm --filter @reading-advantage/codecamp-knowledge exec vitest run --maxWorkers=1
+EXTRA_ENV=none
+TSC_VERSION=Version 7.0.2
+LOAD1_START=4.07
+LOAD_WAIT_S=0
+MEMAVAIL_MB_START=17145
+SWAPFREE_KIB_START=5172824
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/codecamp-knowledge
+
+ ❯ src/__tests__/apk-unit.test.ts (3 tests | 1 failed) 18ms
+     × ships distinct guided and independent repository fixtures 8ms
+ ❯ src/__tests__/release-artifact.test.ts (5 tests | 5 skipped) 157ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/release-artifact.test.ts > packed graph release artifact
+Error: Command failed: node /home/daniebo/Desktop/rama-worktrees/ts7-trial/node_modules/typescript/bin/tsc
+ ❯ src/__tests__/release-artifact.test.ts:58:5
+     56| describe("packed graph release artifact", () => {
+     57|   beforeAll(() => {
+     58|     execFileSync(
+       |     ^
+     59|       "node",
+     60|       [join(packageRoot, "../../node_modules/typescript/bin/tsc")],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/apk-unit.test.ts > Codecamp APK game-creation unit > ships distinct guided and independent repository fixtures
+AssertionError: promise rejected "TypeError: Cannot read properties of unde…" instead of resolving
+ ❯ src/__tests__/apk-unit.test.ts:27:238
+
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'Latest')
+ ❯ verifiesTypescriptObjectShape ../activity-tutorial/dist/checker.js:51:77
+ ❯ runTutorialStep ../activity-tutorial/dist/checker.js:158:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 8 passed (10)
+      Tests  1 failed | 84 passed | 5 skipped (90)
+   Start at  18:18:55
+   Duration  2.57s (transform 275ms, setup 0ms, import 1.34s, tests 352ms, environment 1ms)
+
+undefined
+/home/daniebo/Desktop/rama-worktrees/ts7-trial/packages/codecamp-knowledge:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run '--maxWorkers=1'
+WS_EXIT=1
+PEAK_RSS_KIB=306400
+ELAPSED_MS=10520
+LOAD1_START=4.07
+LOAD1_END=3.53
+SWAPFREE_KIB_END=5172932
+WS_EXIT=1
+PEAK_RSS_KIB=306400
+ELAPSED_MS=10520
+LOAD1_START=4.07
+LOAD1_END=3.53
+SWAPFREE_KIB_END=5172932
+VALID=1
+SWAPFREE_KIB_END=5172932
+LOAD1_END=3.53
+EXIT=0
+ELAPSED_S=11

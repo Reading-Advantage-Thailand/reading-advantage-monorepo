@@ -1,0 +1,79 @@
+$ jest
+FAIL __tests__/controllers/assignment-status-enum-red.test.ts (6.52 s)
+  ● Console
+
+    console.warn
+      DATABASE_URL is not set — database operations will fail at query time.
+
+    [0m [90m 13 |[39m   }
+     [90m 14 |[39m   [36mif[39m ([33m![39misProduction) {
+    [31m[1m>[22m[39m[90m 15 |[39m     console[33m.[39mwarn(
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 16 |[39m       [32m"DATABASE_URL is not set \u2014 database operations will fail at query time."[39m
+     [90m 17 |[39m     )[33m;[39m
+     [90m 18 |[39m   }[0m
+
+      at Object.warn (../../packages/db/src/client.ts:15:13)
+      at Object.<anonymous> (../../packages/db/src/index.ts:106:17)
+      at requireActual (__tests__/controllers/assignment-status-enum-red.test.ts:41:23)
+      at Object.<anonymous> (server/controllers/auth-controller.ts:29:13)
+      at Object.<anonymous> (server/controllers/assignment-controller.ts:32:25)
+      at Object.<anonymous> (__tests__/controllers/assignment-status-enum-red.test.ts:60:31)
+
+  ● PB-4 assignment status shared enum & lifecycle (Red) › packages/api check-types exits 0 (proves progress.ts:54 TS2322 fixed)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "exitCode": 0,
+    +   "exitCode": 2,
+        "progressTs54TS2322": false,
+      }
+
+    [0m [90m 204 |[39m       exitCode[33m,[39m
+     [90m 205 |[39m       progressTs54TS2322[33m:[39m hasProgressTs54Error[33m,[39m
+    [31m[1m>[22m[39m[90m 206 |[39m     })[33m.[39mtoEqual({
+     [90m     |[39m        [31m[1m^[22m[39m
+     [90m 207 |[39m       exitCode[33m:[39m [35m0[39m[33m,[39m
+     [90m 208 |[39m       progressTs54TS2322[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 209 |[39m     })[33m;[39m[0m
+
+      at Object.toEqual (__tests__/controllers/assignment-status-enum-red.test.ts:206:8)
+
+Summary of all failing tests
+FAIL __tests__/controllers/assignment-status-enum-red.test.ts (6.52 s)
+  ● PB-4 assignment status shared enum & lifecycle (Red) › packages/api check-types exits 0 (proves progress.ts:54 TS2322 fixed)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "exitCode": 0,
+    +   "exitCode": 2,
+        "progressTs54TS2322": false,
+      }
+
+    [0m [90m 204 |[39m       exitCode[33m,[39m
+     [90m 205 |[39m       progressTs54TS2322[33m:[39m hasProgressTs54Error[33m,[39m
+    [31m[1m>[22m[39m[90m 206 |[39m     })[33m.[39mtoEqual({
+     [90m     |[39m        [31m[1m^[22m[39m
+     [90m 207 |[39m       exitCode[33m:[39m [35m0[39m[33m,[39m
+     [90m 208 |[39m       progressTs54TS2322[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 209 |[39m     })[33m;[39m[0m
+
+      at Object.toEqual (__tests__/controllers/assignment-status-enum-red.test.ts:206:8)
+
+
+Test Suites: 1 failed, 153 passed, 154 total
+Tests:       1 failed, 1066 passed, 1067 total
+Snapshots:   0 total
+Time:        9.476 s
+Ran all test suites.
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade/apps/reading-advantage:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] reading-advantage@0.1.0 test: `jest`
+Exit status 1

@@ -1,0 +1,59 @@
+[
+  {
+    "name": "keep-used-by-live",
+    "action": {
+      "type": "KEEP"
+    },
+    "condition": {
+      "versionNamePrefixes": [
+        "sha256:053c061f004f3000cd3a285e91ce5219dcf05cb2",
+        "sha256:0640272cca51533ba1df1083af35def21ad9c3de",
+        "sha256:07dc9a018945f7d0a2f19b16f92e1c0f4e19aef8",
+        "sha256:089632021f04a69df2656ef1819383a87d4906d4",
+        "sha256:0c5dd27addd4bc1617dcd492cccd3a1cb380403c",
+        "sha256:12c3865e00eacb3552191e2f5a9675b7d7cd15b4",
+        "sha256:1b32b98420b1a077d4864b01e78b9427585af5f2",
+        "sha256:2659e9c0e18f1e374402bd728581e4c19a80c193",
+        "sha256:28e167b047beed96452fe4860349281faaaf6e4f",
+        "sha256:39f0af42219db1e5fd557c179f9bae205768a004",
+        "sha256:47eaa8af562fb6c93f07e28e9cb3e64712da7f6b",
+        "sha256:48edcaaf374432f352ada5047c0922f3c76634f0",
+        "sha256:4b839f59dfadf75d8f58664ac527bc411ebbc58a",
+        "sha256:5f30237f4391a37ed7a562842952905467e0cd48",
+        "sha256:6462d4ea70d93b6be579b4d24717d152f610be84",
+        "sha256:79c99e7fb053a2dc1c587ae2ffeddc7a47530233",
+        "sha256:7a29c564302bc77ff3d05f54c26ef3ea451f1b00",
+        "sha256:7e0a85f1e892161c5365e33b21ee6cd3322e8ad2",
+        "sha256:9fd75337f481a38341991dcb9e6165b8e822b26a",
+        "sha256:a2a3f49d64a6a7a2af2798d01aa15dc4ef0ed797",
+        "sha256:a736734ba1c9f03fdb43ced96392bcda09dc5808",
+        "sha256:abe322c6132fd562f1cae812dee38afac227efba",
+        "sha256:b40ec3706b73d2edc9611dc77029e40304f66794",
+        "sha256:c37f85d330dde20f2c606ae30ddb67a5d8f4982e",
+        "sha256:d521192c7107406d34676cb533f2edc36b97b137",
+        "sha256:f0af9eeecd31ffd66ca8660a6104e9bc06de7523",
+        "sha256:f5af5b316189453c8ad4e2e7ec251151a9ef445e",
+        "sha256:f6c08c6e3ec9fd568c1906d1306e3e1628185e1a",
+        "sha256:f9d9f7646fc3d7ead9858edc2ef46d8d15cd05cc"
+      ]
+    }
+  },
+  {
+    "name": "keep-10-newest",
+    "action": {
+      "type": "KEEP"
+    },
+    "mostRecentVersions": {
+      "keepCount": 10
+    }
+  },
+  {
+    "name": "delete-old",
+    "action": {
+      "type": "DELETE"
+    },
+    "condition": {
+      "tagState": "ANY"
+    }
+  }
+]

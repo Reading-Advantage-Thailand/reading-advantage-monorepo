@@ -1,0 +1,137 @@
+$ vitest run
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/apps/sales-advantage
+
+stderr | scripts/curriculum-repin-adversarial.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ scripts/curriculum-repin-adversarial.test.ts (0 test)
+stderr | scripts/curriculum-release.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ scripts/curriculum-release.test.ts (0 test)
+ ❯ scripts/production-readiness.test.ts (5 tests | 1 failed) 17ms
+     × seeds only deterministic approved curriculum and gates exact completeness 8ms
+stderr | app/api/chat/__tests__/route.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ app/api/chat/__tests__/route.test.ts (0 test)
+stderr | scripts/sales-release-contract.real-db.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ scripts/sales-release-contract.real-db.test.ts (0 test)
+stderr | scripts/sales-curriculum-reconciliation.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ scripts/sales-curriculum-reconciliation.test.ts (12 tests | 1 failed) 19ms
+     × pins and independently verifies the exact approved post-write graph 13ms
+stderr | lib/__tests__/proxy.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ lib/__tests__/proxy.test.ts (0 test)
+stderr | scripts/sales-curriculum-production.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ scripts/sales-curriculum-production.test.ts (2 tests | 1 failed) 10ms
+     × has exact stable cardinalities and unique deterministic IDs 7ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/curriculum-release.test.ts [ scripts/curriculum-release.test.ts ]
+ FAIL  scripts/curriculum-repin-adversarial.test.ts [ scripts/curriculum-repin-adversarial.test.ts ]
+ FAIL  scripts/sales-release-contract.real-db.test.ts [ scripts/sales-release-contract.real-db.test.ts ]
+ FAIL  app/api/chat/__tests__/route.test.ts [ app/api/chat/__tests__/route.test.ts ]
+Error: Failed to resolve entry for package "@reading-advantage/sales-knowledge". The package may have incorrect main/module/exports specified in its package.json.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  lib/__tests__/proxy.test.ts [ lib/__tests__/proxy.test.ts ]
+Error: Failed to resolve entry for package "@reading-advantage/knowledge-space-core". The package may have incorrect main/module/exports specified in its package.json.
+ ❯ ../../packages/codecamp-knowledge/dist/contracts.js:1:1
+      1| import { knowledgeSpaceSchema, } from "@reading-advantage/knowledge-sp…
+       | ^
+      2| import { z } from "zod";
+      3| /** Instructional clusters used to organize Codecamp objectives withou…
+ ❯ ../../packages/codecamp-knowledge/dist/index.js:1:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/production-readiness.test.ts > Sales production readiness > seeds only deterministic approved curriculum and gates exact completeness
+AssertionError: expected { …(6) } to match object { status: 'approved', …(2) }
+(7 matching properties omitted from actual)
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "evidenceSha256": "8b058a5b66631bbffe662a131eed5330bb0c12fa10134a096378e9a4c8bff404",[39m
+[32m-   "reviewer": "Project owner",[39m
+[32m-   "status": "approved",[39m
+[31m+   "evidenceSha256": null,[39m
+[31m+   "reviewer": null,[39m
+[31m+   "status": "awaiting_human_review",[39m
+[2m  }[22m
+
+ ❯ scripts/production-readiness.test.ts:441:39
+    439|     expect(reviewedSeed).toContain("SALES_CURRICULUM_APPROVAL_SHA256");
+    440|     expect(reviewedSeed).toContain("release-candidate.json");
+    441|     expect(releaseCandidate.approval).toMatchObject({
+       |                                       ^
+    442|       status: "approved",
+    443|       reviewer: "Project owner",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  scripts/sales-curriculum-production.test.ts > Sales production curriculum contract > has exact stable cardinalities and unique deterministic IDs
+AssertionError: expected { modules: 7, lessons: 44, …(3) } to deeply equal { modules: 6, lessons: 27, …(3) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "lessons": 27,[39m
+[32m-   "modules": 6,[39m
+[32m-   "quizQuestions": 14,[39m
+[32m-   "rubrics": 8,[39m
+[32m-   "scenarios": 8,[39m
+[31m+   "lessons": 44,[39m
+[31m+   "modules": 7,[39m
+[31m+   "quizQuestions": 29,[39m
+[31m+   "rubrics": 19,[39m
+[31m+   "scenarios": 19,[39m
+[2m  }[22m
+
+ ❯ scripts/sales-curriculum-production.test.ts:16:46
+     14| describe("Sales production curriculum contract", () => {
+     15|   it("has exact stable cardinalities and unique deterministic IDs", ()…
+     16|     expect(SALES_CURRICULUM_EXPECTED_COUNTS).toEqual({
+       |                                              ^
+     17|       modules: 6,
+     18|       lessons: 27,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  scripts/sales-curriculum-reconciliation.test.ts > Sales curriculum predecessor reconciliation > pins and independently verifies the exact approved post-write graph
+Error: SALES_CURRICULUM_APPROVED_GRAPH_DIGEST_MISMATCH actual=547e70e1ae98ae6324b1cfb80a2be388aaeb1f2b715194bed0d05e07d79c8aa2
+ ❯ assertApprovedSalesCurriculumGraph scripts/static-seed.ts:3099:11
+    3097|   const actual = curriculumRowsDigest(rows);
+    3098|   if (actual !== SALES_CURRICULUM_APPROVED_GRAPH_SHA256) {
+    3099|     throw new Error(
+       |           ^
+    3100|       `SALES_CURRICULUM_APPROVED_GRAPH_DIGEST_MISMATCH actual=${actual…
+    3101|     );
+ ❯ scripts/sales-curriculum-reconciliation.test.ts:106:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+
+ Test Files  8 failed | 47 passed | 3 skipped (58)
+      Tests  3 failed | 349 passed | 6 skipped (358)
+   Start at  08:17:15
+   Duration  36.25s (transform 4.30s, setup 2.26s, import 9.43s, tests 4.28s, environment 9.81s)
+
+/home/daniebo/Desktop/rama-worktrees/nextjs-security-baseline/apps/sales-advantage:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] sales-advantage@0.1.0 test: `vitest run`
+Exit status 1
