@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P5: Production data migration and cutover (light gates)",
+  "baseline_sha": "39289cbea2ca3869bffef84ef83b9ad4840d5a86",
+  "role_base_sha": "39289cbea2ca3869bffef84ef83b9ad4840d5a86",
+  "phase_base_sha": "1ac18ad6ccb32d14ab3f5f034647cd4948f51c15",
+  "audited_head_sha": "39289cbea2ca3869bffef84ef83b9ad4840d5a86",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "plan.md:593-598 requires a P5.0 sign-in review. The phase diff changes packages/auth/src/google-oauth.ts, packages/api/src/routes/auth/google.ts, login.ts and both app auth routes. The general test strategy has no separate P5 section."
+  ],
+  "status": "fail",
+  "summary": "Both targeted suites pass. Identity binding and redirect trust do not pass. Other findings concern state, credential lookup and error handling.",
+  "blocking_findings": [
+    "F1 [Blocker] review-b: packages/auth/src/google-oauth.ts:217-234 selects one email match. The users email column is not unique (packages/db/src/schema/users.ts:33). A duplicate email can select the wrong user, including a user in another school. Refuse ambiguous matches before linking or creating a session.",
+    "F2 [Blocker] review-b: packages/auth/src/google-oauth.ts:223-234 treats any Google account for the selected user as a migrated link. It does not confirm the provider subject. It also returns success after an account insert conflict without confirming the persisted owner. The account primary key and user-provider unique constraint can reject that insert (schema/users.ts:60,76). Require the persisted subject binding to match before session creation. The migration map currently keeps random legacy account IDs (data-migration-map.md:99,109,381-383). Preserve the subject in the target binding and validate migration conflicts."
+  ],
+  "nonblocking_findings": [
+    "F3 [Major] review-b: packages/api/src/routes/auth/google.ts:56-71,157-158 uses request.nextUrl.origin when NEXT_PUBLIC_BASE_URL is absent. The app proxy excludes API routes (proxy.ts:65-73,213-215). No trusted-origin check is present. The absolute redirect destination is not constrained to the configured app origin. Require a trusted origin for Google sign-in and use a safe error response when configuration is absent.",
+    "F4 [Major] review-b: packages/api/src/routes/auth/google.ts:129-165 clears state and verifier cookies on normal response paths, but does not atomically consume state before the exchange. Provider code consumption protects the code, not the application state value. The callback also omits the start route configuration guard. Enforce one-use state and fail closed for missing configuration before provider calls.",
+    "F5 [Major] review-b: signin-parity-spec.md:12-14,27-30 records the legacy dangerous email linking policy but does not state its takeover risk. Google verification alone does not establish continued authority over every external email address or ownership of the local user. This flow can bind an existing privileged or school-scoped account. Record the risk explicitly and apply the agreed policy only to eligible unique matches.",
+    "F6 [Major] review-b: packages/api/src/routes/auth/login.ts:147-202,221-267 keeps generic credential failure messages and dummy verification. But the new email path has different database work for known and unknown users. The rate limit also keys to the supplied identifier (lines 120-132), not a canonical account identity. Email and username can split the account attempt budget. The change applies to other apps using the shared handler. Preserve the intended account attempt limit and assess timing equivalence.",
+    "F7 [Major] review-b: packages/api/src/routes/auth/google.ts:116-118,163-165 logs arbitrary exception messages from provider, database and audit calls. The no-leak test at p50-signin-parity.test.ts:558-604 covers only two password login paths. It does not cover Google failure logging or exceptions that contain sensitive data. Use fixed safe diagnostics and extend the test to cover failure paths.",
+    "F8 [Nit] review-b: packages/auth/src/google-oauth.ts:207-213 accepts a subject-bound linked user before checking email_verified. The subject may be adequate identity proof for a previously linked account. The spec and Red unverified-email test do not distinguish these cases. Clarify the linked-account policy and verify it with a subject-aware test."
+  ],
+  "evidence": [
+    "HEAD at entry and last check: 39289cbea2ca3869bffef84ef83b9ad4840d5a86. The supplied phase base 1ac18ad6ccb32d14ab3f8f034647cd4948f51c15 does not resolve. The prefix 1ac18ad6c resolves to 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15, the P5 migration plan commit and ancestor of HEAD. The audit uses that actual commit. The orchestrator must correct the brief and copied Green provenance.",
+    "Git diff 1ac18ad6c..HEAD changes 21 paths. No DB schema or migration source changes. The P5 migration transform remains future work. The tracked product working-tree diff against HEAD is empty.",
+    "google-oauth.ts:67-96 uses random 32-byte state, random 48-byte verifier, SHA-256 base64url challenge, S256 and timingSafeEqual for equal-length states. Helper tests prove these properties. google.ts:51-54,132-140 rejects missing or oversized code and absent or mismatched state or verifier. Lines 70-71 and 160-161 clear both cookies on returned responses.",
+    "google-oauth.ts:112-131 exchanges the code at a fixed HTTPS Google endpoint with the configured client and verifier. It uses only the returned access token at the fixed Google userinfo endpoint. This is a direct OAuth userinfo flow, not local ID token validation. Google validates the code, client and access token lifetime. A non-OK response throws and the callback catches it. Neither targeted suite tests token exchange errors or malformed userinfo.",
+    "google-oauth.ts:40-48 requires a nonempty subject and boolean email verification when present. Lines 212-215 require verified email for linking and creation. SQL lower comparisons use Drizzle parameters. New user creation uses a transaction at lines 237-260 and sets STUDENT and schoolId null. Existing users retain stored role and school. The identity selection defects in F1 and F2 affect that boundary.",
+    "googleAccountId uses a fixed google_ prefix and preserves the subject verbatim. The function is injective within the Google namespace. Existing account IDs are arbitrary text and globally unique. No migration validation establishes disjoint namespaces. The Red linked-account test at lines 348-378 supplies a mock account without a persisted subject. It does not verify the predicate or the session user ID.",
+    "google.ts:34-49 uses HttpOnly, Secure in production, Lax and path /. Session creation calls the existing createSession at lines 151-159. session.ts:65-107 generates random session credentials and stores only the token hash. Session role and school derive from the stored user. No domain authorization code changes.",
+    "google.ts:96-119 records auth:login and auth:account_linked or auth:account_created for new links or users. It records provider, origin and ordinary actor metadata. Token, code, secret and password are not in the explicit audit payload. Audit failures are nonblocking, as in the existing login handler. F7 concerns exception handling, not a demonstrated leak.",
+    "App lib/env.ts:23-26,35-44 makes AUTH_GOOGLE_ID and AUTH_GOOGLE_SECRET optional and normalizes empty strings. The start route rejects an absent ID or secret. The app routes pass values via the env accessor. The Google redirect URL contains the client ID, not the secret. The secret goes in the token endpoint request body.",
+    "login.ts:159-165 rejects multiple email matches in the password path, unless the identifier already matches a username by the explicit priority rule. Credential error responses are uniform. The unknown-user and absent-password paths run dummy Argon2id verification. F6 is a static timing and rate-limit design gap, not a measured timing result.",
+    "p50-signin-parity.test.ts:435-458 asserts a nonempty username and a defined role, not exact STUDENT or null school. Lines 558-604 do not require a log line and do not call Google. The helper suite covers redirect URI construction, PKCE, randomness, state comparison and account ID. Both test commands exited 0.",
+    "A2 does not apply: the phase diff has no draft-to-published transition. A6 does not apply: git diff --name-only 1ac18ad6c..HEAD -- measure/tracks.md is empty. The track plan still records P5.0 as in progress with review pending. No network request, production operation or exploit reproduction ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse --verify 1ac18ad6c; git log -12 --oneline; git diff --name-status 1ac18ad6c..HEAD; git merge-base --is-ancestor 1ac18ad6c HEAD",
+    "git diff --name-only 1ac18ad6c..HEAD -- measure/tracks.md; git diff --name-only HEAD -- apps packages; git rev-parse HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"signin-parity\"' (exit 0; 1 suite, 17 tests)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd packages/auth && pnpm exec vitest run src/__tests__/google-oauth.test.ts' (exit 0; 1 file, 5 tests)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-b-39289cb-p50.json",
+    "measure/runs/reading_standard_base_20261126/review-b-39289cb-p50.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "google-oauth.ts:217-234 does not preserve a unique and verified provider subject binding on every successful link."},
+    {"axis": "test_meaning", "score": 3, "evidence": "Both suites pass, but p50-signin-parity.test.ts:348-378 does not prove the subject binding."},
+    {"axis": "scope_discipline", "score": 3, "evidence": "login.ts:159-165 changes the shared handler used by Reading and other apps."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Both targeted commands pass and the findings cite source lines; no live provider or database rehearsal ran."}
+  ]
+}

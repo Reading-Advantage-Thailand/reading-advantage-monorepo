@@ -1,0 +1,25 @@
+Review B, P5.0 remediation.
+HEAD and role base: d49c16aa08ed08a161cec614d522450945b8e52b.
+Phase base: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15. Git confirms it is an ancestor.
+Jest signin-parity: exit 0, 17 passed.
+Vitest packages/auth Google helper and resolve suites: exit 0, 17 passed.
+Vitest packages/api Google handlers and canonical login suites: exit 0, 19 passed.
+F1, F2, F3, F5, F7 and F8 closed. F4 one-use claim and F6 shared budget closed.
+F4 residual Nit: missing-config callback does not clear OAuth cookies.
+F6 residual Nit: full timing and response equivalence is not established.
+No Blocker or Major remains under the stated late-finding rule. The P5.3 migration must implement and verify the subject binding map.
+No production edit or remote operation ran. See JSON for source evidence.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: none
+tests_run: signin-parity Jest exit 0, 17 tests; auth Google Vitest exit 0, 17 tests; API Google and canonical login Vitest exit 0, 19 tests
+files_changed: review-b-d49c16a-p50.json and .log
+plan_updates: none
+known_failures: no Blocker or Major; F4 and F6 residual Nits
+handoff: P5.0 review passes. Record residual Nits for follow-up. Implement the subject-binding map and verify the target schema during P5.3 and rehearsal.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

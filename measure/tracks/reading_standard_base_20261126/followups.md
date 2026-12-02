@@ -37,6 +37,15 @@ Source: `measure/runs/reading_standard_base_20261126/review-b-650d8a1.json` (sta
 | N1 | The cross-user xp-logs test gives the session user and the route user the same value (`apps/reading-advantage/__tests__/controllers/user-xp-logs-cross-user-red.test.ts:137,141`). | Add a staff-request fixture for xp-logs. |
 | N2 | `packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts` does not assert section 10.1 of `review-deploy.md`. | Add a committed test for runbook section 10.1. |
 
+## P5.0 Review B residual Nits
+
+Source: `measure/runs/reading_standard_base_20261126/review-b-d49c16a-p50.json` (status pass).
+
+| Id | Gap | Next step |
+|----|-----|-----------|
+| F4 | A missing configuration returns 503 without clearing the OAuth cookies (`packages/api/src/routes/auth/google.ts:103-106,175-177`). No provider call or session occurs. The cookies expire after ten minutes. | Clear `oauth_state` and `oauth_code_verifier` in the 503 response. |
+| F6 | Full login timing equivalence is unproven (`packages/api/src/routes/auth/login.ts:173-179,190-203`). An email-shaped identifier that is a username skips the email lookup. A known alias runs one more canonical rate check. The unknown-email test counts direct select calls only. | Add a timing or response-equivalence test for known and unknown email identifiers. |
+
 ## Notes
 
 - Review A N1 (the stale Next.js 16.4.1 line in `plan.md:437`) was corrected on 2026-12-02.
