@@ -94,3 +94,41 @@ plan_updates: Green correction line under P4.8a
 handoff: Review review-deploy.md sections 0, 5, and 6.0 to 6.3 with APP_PROJECT=reading-advantage.
 END_MEASURE_AGENT_RESULT
 RESULT: PASS
+
+Remediation round after Review B (run 6953, review-b-85fd518.json). Fix commit 5e37b1a8515f24cddbfd78fcd0dc0dbdbd8afe90.
+F1: provenance checks (sections 0, 1, 3.2) exclude the exact six approved paths; 6.1 derives MIGRATE_SHA
+    as the last commit that changed them and requires an exact six-path diff and measure/-only later commits.
+    The sixth path is the Green-owned test packages/db/src/__tests__/review-migrate-entry.test.ts.
+F2: review-migrate.ts passes expectedCounts 13 and 6 (APPROVED_REVIEW_ROLE_COUNTS) before any connection.
+F3: resolveReviewTargets accepts only review_audit_owner and review_queue_runtime from the environment.
+F4: the 6.0 setup is one transaction with checks before and after the membership grant.
+F5: assertReviewDatabaseIdentity runs on a probe connection before migrateProductDatabase.
+Gates: Red command 25 passed; review-migrate-entry.test.ts 5 passed; full packages/db suite 16 failed files,
+40 failed tests, 1291 passed (same failing files as before); tsc exit 0; eslint exit 0 on the changed files;
+bash -n 26 blocks, 0 errors.
+
+MEASURE_AGENT_RESULT
+role: green
+status: pass
+track: reading_standard_base_20261126
+phase: P4 (Proxy, final gates, and the final review deploy)
+task: P4.8a Review-DB migration without the production audit-owner role
+phase_base_sha: 8c87632de125057e93da7706eb0c8bd1b9809750
+role_base_sha: 85fd51858fd1abb54509a9ae9c09fefd5c5f6408
+implementation_commit: 5e37b1a8515f24cddbfd78fcd0dc0dbdbd8afe90
+migrate_sha: 5e37b1a8515f24cddbfd78fcd0dc0dbdbd8afe90
+red_command: pnpm --filter @reading-advantage/db exec vitest run src/__tests__/review-role-rewrite.test.ts src/__tests__/review-deploy-runbook.test.ts
+red_exit: 0
+tests_passed: 25
+tests_failed: 0
+check_types: exit 0
+lint: exit 0
+suite: 16 failed files and 40 failed tests (same as the base set); 1291 passed
+tasks_flipped_x: none
+tasks_flipped_b: none
+files_added: packages/db/src/__tests__/review-migrate-entry.test.ts
+plan_updates: Green remediation line under P4.8a
+dispositions: F1=FIX; F2=FIX; F3=FIX; F4=FIX; F5=FIX
+handoff: Re-review the entry point guards and review-deploy.md sections 0, 1, 3.2, 6.0, and 6.1.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
