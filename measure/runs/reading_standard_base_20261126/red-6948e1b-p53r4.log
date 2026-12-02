@@ -1,0 +1,105 @@
+# Red log: P5.3 review-A-r3 correction round (role base 6948e1ba6)
+
+Red correction for Review A r3 FAILED at 6948e1ba6 (audit
+measure/runs/reading_standard_base_20261126/review-a-6948e1b-p53.json).
+Write scope kept: 5 new test files, the plan Red-correction evidence
+line, the metadata.json escalation string, this log. No production
+source changed. No gcloud, push, network, or background shell used. All
+heavy commands ran in the foreground through heavy-run.sh, one at a
+time.
+
+Note on naming: the task text named red-4e0e2ef-p53r3.log, but that
+path already holds the r2 round's log (commit c60abf9db, role base
+4e0e2ef). Overwriting it would destroy the prior round's record, so
+this round's log uses the role-base short SHA in the name instead:
+red-6948e1b-p53r4.log. The r2 file is restored untouched.
+
+## Scope
+
+- Track: reading_standard_base_20261126 (short: reading_standard_base).
+  Phase: Phase P5: Production data migration and cutover (light gates).
+  Task: P5.3 Red correction (Review A r3).
+- phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 (resolves; the
+  commit that added the Phase P5 heading; used for phase scope).
+- role_base_sha: 6948e1ba682f8afe256e56b214ae19bef897f7e8c58 (resolves; HEAD
+  when this role started and committed; used only to prove new Red work).
+- RED_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform
+- Runtime readers checked: stories-question-controller.ts:666-708
+  (composite targetId upsert), :720-726 (double award at activity.id),
+  :886 (mcq composite key in details), :1051 (CHAPTER_RATING key);
+  stories-controller.ts:174-207 (CHAPTER_READ upsert by composite key);
+  user-controller.ts:487-507 (activity row id authoritative, then
+  type-plus-target fallback); tables.ts:99-139 (resolveTarget,
+  type-specific resolution, fallback), :163-165 (ledger activityId),
+  :151-157 (details string catch), :799 (targetId), :969 (goal
+  activityId); context.ts:104-109 (resolveReference first-match);
+  runner.ts:185-209 (checkCredential early return); runCli and
+  executeMigration in src/legacy-reading-transform/cli.ts (post-commit
+  check removed; delegation to executeMigration); drizzle/0029
+  _activity_sessions.sql:1 (seeded school
+  c0deca00-0000-4000-8000-000000000001).
+
+## New tests (fail now for the right reasons)
+
+- legacy-transform-composite-suffix.test.ts (F1a, 4 tests): underscore-digit
+  story ids remap in chapter and mcq keys; unmapped story parts and
+  bare-vs-composite readings fail closed. First-underscore-split keeps
+  the legacy text instead.
+- legacy-transform-activity-precedence.test.ts (F1b, 3 tests): an
+  existing activity row id wins over the type target for ledger and goal
+  references; references outside the type tables fail closed instead of
+  first-matching a different table.
+- legacy-transform-string-details.test.ts (F1c, 4 tests, 1 Red): an
+  ambiguous reference inside a JSON string propagates instead of being
+  swallowed; object form, string remap parity, and unparseable passthrough
+  stay green as guards.
+- legacy-transform-cli-migration.test.ts + legacy-transform-passwordless.test.ts
+  (F2, 6 Red tests): executeMigration with transactional fakes; a null or
+  absent mapped password with a retained target password fails with zero
+  committed rows; a retained non-identical credential without a verifier
+  fails; intruder schools, missing credentials, garbage and divergent
+  bcrypt, and verify-true behavior stay green as guards, as do success,
+  corrupt-rollback, seeded-school, game-id, single-match, null-activity,
+  unparseable, and lookup-shaped cases.
+- F10 needed no test change: the bare domain specifier and the tsconfig
+  paths entry already landed at HEAD via Green (vitest resolves with no
+  domain build; tsc exits 0).
+
+## Red run
+
+- Result: exit 1 with Test Files: 5 failed, 15 passed, 20 total and
+  Tests: 12 failed, 111 passed, 123 total. Every failure is an assertion
+  on missing behavior (raw composite key kept, type table preferred over
+  the activity row, first-match instead of fail-closed, swallowed
+  ambiguity error, silent skip instead of reject), never a setup error:
+  all modules import cleanly, eslint on the touched files exits 0 with
+  errors=0, and tsc --noEmit exits 0.
+- Residual, noted for Green plus review (needs a live database, out of
+  unit-test reach): removing the CLI post-commit verifyInvariants (the
+  script already delegates to executeMigration; the separate check is
+  dead weight that fails nonzero-XP runs) and proving the full runCli
+  success path end to end. The unit-testable halves (verify before
+  commit, zero committed rows on failure, commit on success) are pinned
+  here, and the Green PGlite runner tests cover the live schema.
+
+## Commits
+
+- Red commit 55a30314fe35c3181adfa65817a07ecab79b377d: the 5 new test
+  files, the plan evidence line, and the metadata.json escalation
+  string (valid JSON). Staged by explicit pathspec; the untracked gate
+  outputs were preserved and untouched.
+
+RED_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform
+
+MEASURE_AGENT_RESULT
+role: red
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 55a30314f
+tests_run: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform exit 1 with Test Files: 5 failed, 15 passed, 20 total and Tests: 12 failed, 111 passed, 123 total
+files_changed: packages/db/src/__tests__/legacy-transform-composite-suffix.test.ts, packages/db/src/__tests__/legacy-transform-activity-precedence.test.ts, packages/db/src/__tests__/legacy-transform-string-details.test.ts, packages/db/src/__tests__/legacy-transform-cli-migration.test.ts, packages/db/src/__tests__/legacy-transform-passwordless.test.ts, measure/tracks/reading_standard_base_20261126/plan.md, measure/tracks/reading_standard_base_20261126/metadata.json, measure/runs/reading_standard_base_20261126/red-6948e1b-p53r4.log
+plan_updates: P5.3 Red-correction evidence (mid-red 6948e1ba6, Review A r3) with 12 failed / 111 passed / 123 total, F1a/F1b/F1c/F2 pins, F10 already landed, escalation appended
+known_failures: suffix-aware chapter keys; suffix-aware mcq keys; unmapped story part fails closed; bare-vs-composite ambiguity fails closed; ledger activity precedence; goal activity precedence; out-of-type first-match fails closed; ambiguous string details propagate; null mapped password with retained target; absent mapped password with retained target; non-identical credential without verifier
+handoff: Green remaps composite story keys from the suffix with the mapped story, tries the activity row before the type tables, fails closed on ambiguity and unmapped stories, propagates detail errors, checks null/absent passwords and verifies retained credentials, and removes the CLI post-commit check; F8 stays with Green
+END_MEASURE_AGENT_RESULT
