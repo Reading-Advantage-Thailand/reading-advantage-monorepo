@@ -2,9 +2,19 @@
   "extends": "@reading-advantage/config/tsconfig",
   "compilerOptions": {
     "outDir": "./dist",
-    "rootDir": "./src"
+    "paths": {
+      "@reading-advantage/domain/games/schema": [
+        "../domain/src/games/schema.ts"
+      ],
+      "@reading-advantage/game-contracts": [
+        "../game-contracts/src/index.ts"
+      ]
+    },
+    "rootDir": ".."
   },
-  "include": ["src/**/*"],
+  "include": [
+    "src/**/*"
+  ],
   "exclude": [
     "node_modules",
     "dist",

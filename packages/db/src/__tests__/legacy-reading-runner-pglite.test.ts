@@ -14,10 +14,12 @@ import { beforeAll, describe, expect, it } from "vitest";
 import * as schema from "../schema/index.js";
 import {
   RESERVED_SCHOOL_KEY,
+  SEEDED_SCHOOL_ID,
   createTargetAdapter,
   runLegacyReadingTransform,
   type TableAdapter,
 } from "../legacy-reading-transform/runner.js";
+import { executeMigration } from "../legacy-reading-transform/cli.js";
 import { mapIdValue, type LegacyRow } from "../legacy-reading-transform/index.js";
 import { fakeHashPassword } from "./legacy-transform-contract.js";
 import * as F from "./legacy-transform-fixtures.js";
@@ -96,6 +98,14 @@ function sourceDump(): Record<string, LegacyRow[]> {
       F.userActivityRow({
         target_id: F.IDS.article1,
         details: { articleId: F.IDS.article1, questionId: F.IDS.mcq1, isCorrect: true, pages: 3 },
+        createdAt: when,
+        updatedAt: when,
+      }),
+      F.userActivityRow({
+        id: "activity-2",
+        activity_type: "CHAPTER_READ",
+        target_id: `${F.IDS.story1}_3`,
+        details: { storyId: F.IDS.story1, chapter_number: 3 },
         createdAt: when,
         updatedAt: when,
       }),
@@ -193,7 +203,9 @@ describe("P5.3 runner against the real schema", () => {
   }, 120_000);
 
   it("backfills xp_earned from the ledger and keeps the user xp invariant", async () => {
-    const activity = await client.query<{ xp_earned: number }>("select xp_earned from user_activity");
+    const activity = await client.query<{ xp_earned: number }>(
+      "select xp_earned from user_activity where activity_type = 'ARTICLE_READ'",
+    );
     expect(activity.rows[0]?.xp_earned).toBe(15);
     const ledger = await client.query<{ total: number }>("select sum(xp_earned)::int as total from xp_logs");
     expect(ledger.rows[0]?.total).toBe(15);
@@ -226,6 +238,25 @@ describe("P5.3 runner against the real schema", () => {
     );
     expect(insight.rows[0]?.classroom_id).toBe(mapIdValue("classrooms", F.IDS.classroom1));
     expect(insight.rows[0]?.license_id).toBe(mapIdValue("licenses", F.IDS.license1));
+  });
+
+  it("remaps composite story keys and goal activity references (F1)", async () => {
+    const storyId = mapIdValue("stories", F.IDS.story1);
+    const chapterRead = await client.query<{ id: string; target_id: string; details: Record<string, unknown> }>(
+      "select id, target_id, details from user_activity where activity_type = 'CHAPTER_READ'",
+    );
+    expect(chapterRead.rows[0]?.target_id).toBe(`${storyId}_3`);
+    expect(chapterRead.rows[0]?.details["storyId"]).toBe(storyId);
+    expect(chapterRead.rows[0]?.details["chapter_number"]).toBe(3);
+    // The chapter-read reader looks the row up by user, type, and the composite key built from the new story id.
+    const found = await client.query<{ n: number }>(
+      "select count(*)::int as n from user_activity where user_id = $1 and activity_type = 'CHAPTER_READ' and target_id = $2",
+      [F.IDS.user1, `${storyId}_3`],
+    );
+    expect(found.rows[0]?.n).toBe(1);
+    const article = await client.query<{ id: string }>("select id from user_activity where activity_type = 'ARTICLE_READ'");
+    const progress = await client.query<{ activity_id: string }>("select activity_id from goal_progress_logs");
+    expect(progress.rows[0]?.activity_id).toBe(article.rows[0]?.id);
   });
 
   it("derives a game completion the domain game query can read (F4)", async () => {
@@ -272,6 +303,105 @@ describe("P5.3 runner against the real schema", () => {
         await runLegacyReadingTransform({ source: sourceAdapter(sourceDump()), target: txLossy, hashPassword: fakeHashPassword });
       }),
     ).rejects.toThrow(/table count differs in xp_logs/);
+    expect((await fresh.query<{ n: number }>("select count(*)::int as n from users")).rows[0]?.n).toBe(0);
+    expect((await fresh.query<{ n: number }>("select count(*)::int as n from accounts")).rows[0]?.n).toBe(0);
+  }, 120_000);
+
+  it("allows only the seeded school by identity (F2)", async () => {
+    const other = new PGlite();
+    const otherDb = drizzle(other, { schema });
+    for (const migration of migrationScripts()) await other.exec(migration);
+    const seeded = await other.query<{ id: string }>("select id from schools");
+    expect(seeded.rows.map((row) => row.id)).toEqual([SEEDED_SCHOOL_ID]);
+    await other.exec("insert into schools (id, name) values ('99999999-9999-4999-8999-999999999999', 'Intruder')");
+    await expect(
+      runLegacyReadingTransform({
+        source: sourceAdapter(sourceDump()),
+        target: await createTargetAdapter(otherDb as never),
+        hashPassword: fakeHashPassword,
+      }),
+    ).rejects.toThrow(/unexpected existing row in schools/);
+    expect((await other.query<{ n: number }>("select count(*)::int as n from users")).rows[0]?.n).toBe(0);
+  }, 120_000);
+
+  it("rejects a rerun when a retained credential no longer verifies (F2)", async () => {
+    const source = sourceAdapter(sourceDump());
+    const reservedSchoolId = mapIdValue("schools", RESERVED_SCHOOL_KEY);
+    await client.exec(`update accounts set password = 'garbage' where id = '${F.IDS.user1}_credential'`);
+    const writes: string[] = [];
+    const target = await createTargetAdapter(db as never);
+    await expect(
+      runLegacyReadingTransform({
+        source,
+        target: { ...target, writeTable: async (name, rows) => { writes.push(name); return target.writeTable(name, rows); } },
+        hashPassword: fakeHashPassword,
+        verifyPassword: async (plain, hash) => hash.startsWith("$argon2id$") && plain.length > 0,
+        reservedSchoolId,
+      }),
+    ).rejects.toThrow(/divergent credential in accounts/);
+    expect(writes.length).toBe(0);
+    await client.exec(
+      `update accounts set password = (select password from users where id = '${F.IDS.user1}') where id = '${F.IDS.user1}_credential'`,
+    );
+  });
+
+  it("the CLI entry commits a nonzero-XP run and checks nothing after the commit (F2)", async () => {
+    const fresh = new PGlite();
+    const freshDb = drizzle(fresh, { schema });
+    for (const migration of migrationScripts()) await fresh.exec(migration);
+    const events: string[] = [];
+    const lines: string[] = [];
+    const errors: string[] = [];
+    const code = await executeMigration({
+      connections: {
+        withSource: async (fn) => {
+          events.push("source-open");
+          return fn(sourceAdapter(sourceDump()));
+        },
+        withTarget: async (fn) => {
+          events.push("target-open");
+          const result = await freshDb.transaction(async (tx) => fn(await createTargetAdapter(tx as never)));
+          events.push("target-commit");
+          return result;
+        },
+      },
+      hashPassword: fakeHashPassword,
+      reservedSchoolId: mapIdValue("schools", RESERVED_SCHOOL_KEY),
+      log: (line) => lines.push(line),
+      logError: (line) => errors.push(line),
+    });
+    expect(code).toBe(0);
+    expect(errors.length).toBe(0);
+    expect(events).toEqual(["source-open", "target-open", "target-commit"]);
+    expect(lines.some((line) => line.startsWith("invariants:"))).toBe(false);
+    expect((await fresh.query<{ xp: number }>("select xp from users where id = $1", [F.IDS.user1])).rows[0]?.xp).toBe(120);
+    expect((await fresh.query<{ n: number }>("select count(*)::int as n from users")).rows[0]?.n).toBe(3);
+  }, 120_000);
+
+  it("the CLI entry exits 1 and leaves zero target rows when an invariant fails (F2)", async () => {
+    const fresh = new PGlite();
+    const freshDb = drizzle(fresh, { schema });
+    for (const migration of migrationScripts()) await fresh.exec(migration);
+    const errors: string[] = [];
+    const code = await executeMigration({
+      connections: {
+        withSource: async (fn) => fn(sourceAdapter(sourceDump())),
+        withTarget: (fn) =>
+          freshDb.transaction(async (tx) => {
+            const base = await createTargetAdapter(tx as never);
+            return fn({
+              ...base,
+              writeTable: async (name, rows) =>
+                base.writeTable(name, name === "users" ? rows.map((row) => ({ ...row, xp: 1 })) : rows),
+            });
+          }),
+      },
+      hashPassword: fakeHashPassword,
+      log: () => undefined,
+      logError: (line) => errors.push(line),
+    });
+    expect(code).toBe(1);
+    expect(errors.join(" ")).toMatch(/invariants differ in userXp/);
     expect((await fresh.query<{ n: number }>("select count(*)::int as n from users")).rows[0]?.n).toBe(0);
     expect((await fresh.query<{ n: number }>("select count(*)::int as n from accounts")).rows[0]?.n).toBe(0);
   }, 120_000);

@@ -13,8 +13,6 @@
 import { pathToFileURL } from "node:url";
 import {
   LegacyTransformError,
-  compareInvariants,
-  computeInvariants,
   mapIdValue,
   tables,
   type LegacyRow,
@@ -24,9 +22,9 @@ import {
   RESERVED_SCHOOL_KEY,
   assertSafeRehearsalTargets,
   createTargetAdapter,
-  runLegacyReadingTransform,
   type TableAdapter,
 } from "../src/legacy-reading-transform/runner.js";
+import { executeMigration } from "../src/legacy-reading-transform/cli.js";
 
 export {
   ALLOWED_TARGET_DATABASES,
@@ -50,28 +48,6 @@ const SOURCE_ORDER: Record<string, string> = {
   verification_tokens: '"identifier", "token"',
 };
 
-const INVARIANT_SOURCE_TABLES = [
-  "users",
-  "classroomTeachers",
-  "classroomStudents",
-  "UserActivity",
-  "XPLogs",
-  "MultipleChoiceQuestion",
-  "ShortAnswerQuestion",
-  "LongAnswerQuestion",
-];
-
-const INVARIANT_TARGET_QUERIES: Record<string, string> = {
-  users: "select id from users",
-  classroom_teachers: "select teacher_id from classroom_teachers",
-  classroom_students: "select classroom_id from classroom_students",
-  user_activity: "select id from user_activity",
-  xp_logs: "select user_id, xp_earned from xp_logs",
-  multiple_choice_questions: "select article_id from multiple_choice_questions",
-  short_answer_questions: "select article_id from short_answer_questions",
-  long_answer_questions: "select article_id from long_answer_questions",
-};
-
 type SqlClient = import("postgres").Sql;
 
 /** Wraps a read-only source transaction. Writes always throw. */
@@ -90,10 +66,15 @@ function createSourceAdapter(tx: import("postgres").TransactionSql): TableAdapte
 }
 
 /** Loads the real Argon2id hasher of `packages/auth` (db must not depend on auth, so the CLI loads it by path). */
-async function loadAuthHasher(): Promise<PasswordHasher> {
+async function loadAuthHasher(): Promise<{
+  hashPassword: PasswordHasher;
+  verifyPassword: (plain: string, hash: string) => Promise<boolean>;
+}> {
   try {
-    const mod = (await import("../../auth/src/password.js")) as { hashPassword: PasswordHasher };
-    return mod.hashPassword;
+    return (await import("../../auth/src/password.js")) as {
+      hashPassword: PasswordHasher;
+      verifyPassword: (plain: string, hash: string) => Promise<boolean>;
+    };
   } catch {
     throw new LegacyTransformError(
       "the auth hasher is not available: run pnpm install and pnpm --filter @reading-advantage/db build first",
@@ -101,36 +82,9 @@ async function loadAuthHasher(): Promise<PasswordHasher> {
   }
 }
 
-/** Compares source and target invariants after the write. Prints sections and counts only. */
-async function verifyInvariants(
-  src: SqlClient | import("postgres").TransactionSql,
-  targetSql: SqlClient,
-  log: (line: string) => void,
-): Promise<boolean> {
-  const sourceDump: Record<string, LegacyRow[]> = {};
-  const adapter = createSourceAdapter(src as import("postgres").TransactionSql);
-  for (const name of INVARIANT_SOURCE_TABLES) sourceDump[name] = await adapter.readTable(name);
-  const targetDump: Record<string, LegacyRow[]> = {};
-  for (const [name, query] of Object.entries(INVARIANT_TARGET_QUERIES)) {
-    targetDump[name] = (await targetSql.unsafe(query)) as unknown as LegacyRow[];
-  }
-  const mapId = (table: string, id: string) => mapIdValue(table, id);
-  const comparison = compareInvariants(
-    computeInvariants(sourceDump, { mapId }),
-    computeInvariants(targetDump),
-  );
-  if (comparison.ok) {
-    log("invariants: ok (row counts, xp per user, classes per teacher, students per class, questions per article)");
-    return true;
-  }
-  const sections = [...new Set(comparison.diffs.map((line) => line.split(".")[0]))];
-  log(`invariants: ${comparison.diffs.length} differences in ${sections.join(", ")}`);
-  return false;
-}
-
 /**
  * Runs the CLI: checks the environment and the database pair, opens the source read-only,
- * runs the transform in one target transaction, then compares the invariants.
+ * runs the transform in one target transaction. The runner verifies before the commit; nothing is checked after it.
  * @param env Environment with SOURCE_DATABASE_URL and TARGET_DATABASE_URL.
  * @returns The process exit code: 0 ok, 1 failed, 2 refused.
  */
@@ -157,37 +111,29 @@ export async function runCli(env: NodeJS.ProcessEnv): Promise<number> {
   let sourceSql: SqlClient | undefined;
   let targetSql: SqlClient | undefined;
   try {
-    const hashPassword = await loadAuthHasher();
-    const reservedSchoolId = mapIdValue("schools", RESERVED_SCHOOL_KEY);
+    const { hashPassword, verifyPassword } = await loadAuthHasher();
     sourceSql = open(sourceUrl);
     targetSql = open(targetUrl);
+    const sourceClient = sourceSql;
     const targetClient = targetSql;
-    let ok = false;
-    await sourceSql.begin("isolation level repeatable read read only", async (src) => {
-      const db = drizzle(targetClient);
-      await db.transaction(async (tx) => {
-        const result = await runLegacyReadingTransform({
-          source: createSourceAdapter(src),
-          target: await createTargetAdapter(tx as unknown as import("drizzle-orm/postgres-js").PostgresJsDatabase),
-          hashPassword,
-          reservedSchoolId,
-          log,
-        });
-        log(`tables written: ${result.tablesWritten.length}`);
-      });
-      ok = await verifyInvariants(src, targetClient, log);
+    return await executeMigration({
+      connections: {
+        withSource: (fn) =>
+          sourceClient.begin("isolation level repeatable read read only", async (src) => fn(createSourceAdapter(src))) as ReturnType<typeof fn>,
+        withTarget: (fn) =>
+          drizzle(targetClient).transaction(async (tx) =>
+            fn(await createTargetAdapter(tx as unknown as import("drizzle-orm/postgres-js").PostgresJsDatabase)),
+          ),
+      },
+      hashPassword,
+      verifyPassword,
+      reservedSchoolId: mapIdValue("schools", RESERVED_SCHOOL_KEY),
+      log,
+      logError: (line) => console.error(`[legacy-transform] ${line}`),
     });
-    return ok ? 0 : 1;
   } catch (error) {
-    if (error instanceof LegacyTransformError) {
-      console.error(`[legacy-transform] failed: ${error.message}`);
-    } else {
-      // A database error message can hold row values (a unique key, for example): print codes only.
-      const pg = error as { code?: string; table_name?: string; constraint_name?: string };
-      console.error(
-        `[legacy-transform] failed: database or runtime error (code=${pg.code ?? "none"} table=${pg.table_name ?? "none"} constraint=${pg.constraint_name ?? "none"})`,
-      );
-    }
+    // Only the hasher loader or a connection can fail here.
+    console.error(`[legacy-transform] failed: ${error instanceof LegacyTransformError ? error.message : "connection error"}`);
     return 1;
   } finally {
     await sourceSql?.end({ timeout: 5 });

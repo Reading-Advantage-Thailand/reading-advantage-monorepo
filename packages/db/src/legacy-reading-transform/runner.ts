@@ -32,6 +32,12 @@ export interface RunArgs {
   source: TableAdapter;
   target: TableAdapter;
   hashPassword: PasswordHasher;
+  /**
+   * Verifies a plain-text legacy password against a stored hash. A rerun uses it to check retained
+   * credentials by verification, never by comparing freshly salted hashes. Without it, a stored
+   * credential must at least be an Argon2id hash.
+   */
+  verifyPassword?: (plain: string, hash: string) => Promise<boolean>;
   /** School id for users without a school (decision D9). The runner writes this school row. */
   reservedSchoolId?: string;
   /** Optional progress sink. Receives table names and counts only. */
@@ -112,10 +118,13 @@ function assertKnownColumns(table: TableTransform, row: LegacyRow): void {
   }
 }
 
-/** Target tables where migrations seed a row, so existing rows that the transform does not own are allowed. */
-const EXTRA_ROWS_ALLOWED: ReadonlySet<string> = new Set(["schools"]);
+/** The one row a migration seeds that the transform does not own: `drizzle/0029_activity_sessions.sql` inserts this school. Allowed by identity. */
+export const SEEDED_SCHOOL_ID = "c0deca00-0000-4000-8000-000000000001";
 
-/** Target properties that never take part in the divergence check (a rerun hashes with a new salt). */
+/** Existing target rows the transform does not own but allows, by table and key. */
+const EXTRA_ROWS_ALLOWED: ReadonlyMap<string, ReadonlySet<string>> = new Map([["schools", new Set([SEEDED_SCHOOL_ID])]]);
+
+/** Target properties that skip the value comparison: a credential is checked by `checkCredential` (a rerun hashes with a new salt). */
 const COMPARE_EXCLUDED: ReadonlySet<string> = new Set(["password"]);
 
 /** Legacy tables, and the target properties that read back, for the source-versus-target invariants. */
@@ -166,6 +175,37 @@ function compareProps(rows: LegacyRow[]): string[] {
   const props = new Set<string>();
   for (const row of rows) for (const key of Object.keys(row)) if (!COMPARE_EXCLUDED.has(key)) props.add(key);
   return [...props];
+}
+
+/**
+ * Checks a retained credential of an existing user or credential account. A kept bcrypt or
+ * Argon2id hash must be equal; a hashed plain text must verify (never compared byte for byte);
+ * a missing or divergent credential fails closed. Messages hold table names only.
+ */
+async function checkCredential(
+  table: string,
+  existing: LegacyRow,
+  mapped: LegacyRow,
+  legacyPasswords: ReadonlyMap<string, string | null>,
+  verifyPassword: RunArgs["verifyPassword"],
+): Promise<void> {
+  if (typeof mapped["password"] !== "string") return;
+  const owner = String(table === "users" ? mapped["id"] : mapped["userId"]);
+  const stored = existing["password"];
+  if (typeof stored !== "string" || stored === "") {
+    throw new LegacyTransformError(`missing credential in ${table}`);
+  }
+  const legacy = legacyPasswords.get(owner) ?? null;
+  const kept = legacy !== null && (legacy.startsWith("$2") || legacy.startsWith("$argon2id$"));
+  let ok: boolean;
+  if (legacy === null || kept) {
+    ok = stored === mapped["password"];
+  } else if (verifyPassword) {
+    ok = await verifyPassword(legacy, stored);
+  } else {
+    ok = stored.startsWith("$argon2id$");
+  }
+  if (!ok) throw new LegacyTransformError(`divergent credential in ${table}`);
 }
 
 /**
@@ -252,6 +292,12 @@ export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResul
   const mappedCounts: Record<string, number> = {};
   const tablesWritten: string[] = [];
   const fresh = new Map<string, LegacyRow[]>();
+  const existingUsers = new Set<string>();
+  const legacyPasswords = new Map<string, string | null>();
+  for (const row of await readSource("users")) {
+    const password = row["password"];
+    legacyPasswords.set(String(row["id"]), typeof password === "string" && password !== "" ? password : null);
+  }
   for (const targetTable of WRITE_ORDER) {
     const rows = pending.get(targetTable) ?? [];
     mappedCounts[targetTable] = rows.length;
@@ -263,14 +309,15 @@ export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResul
       seen.set(key, row);
     }
     // Existing target rows: each must equal its mapped row, and none may be foreign to the transform.
-    const readProps = [...new Set([...props, ...compareProps(rows)])];
+    const credentialTable = targetTable === "users" || targetTable === "accounts";
+    const readProps = [...new Set([...props, ...compareProps(rows), ...(credentialTable ? ["password"] : [])])];
     const existing = await readTargetKeys(targetTable, readProps);
     const present = new Set<string>();
     for (const row of existing) {
       const key = keyOf(row, props);
       const mapped = seen.get(key);
       if (!mapped) {
-        if (!EXTRA_ROWS_ALLOWED.has(targetTable)) {
+        if (!EXTRA_ROWS_ALLOWED.get(targetTable)?.has(String(row["id"]))) {
           throw new LegacyTransformError(`unexpected existing row in ${targetTable}`);
         }
         continue;
@@ -280,8 +327,19 @@ export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResul
           throw new LegacyTransformError(`divergent existing row in ${targetTable} (column ${prop})`);
         }
       }
+      if (credentialTable) await checkCredential(targetTable, row, mapped, legacyPasswords, args.verifyPassword);
       present.add(key);
     }
+    // A credential account that is missing while its user already exists is a partial state.
+    if (targetTable === "accounts") {
+      for (const mapped of rows) {
+        if (mapped["providerId"] !== "credential" || typeof mapped["password"] !== "string") continue;
+        if (!present.has(keyOf(mapped, props)) && existingUsers.has(String(mapped["userId"]))) {
+          throw new LegacyTransformError("missing credential account for an existing user");
+        }
+      }
+    }
+    if (targetTable === "users") for (const row of existing) existingUsers.add(String(row["id"]));
     fresh.set(targetTable, rows.filter((row) => !present.has(keyOf(row, props))));
   }
 
@@ -320,7 +378,9 @@ async function verifyAfterWrite(args: {
   for (const targetTable of WRITE_ORDER) {
     const rows = pending.get(targetTable) ?? [];
     const written = await readKeys(targetTable, keyPropsFor(targetTable));
-    const equal = EXTRA_ROWS_ALLOWED.has(targetTable) ? written.length >= rows.length : written.length === rows.length;
+    const allowed = EXTRA_ROWS_ALLOWED.get(targetTable);
+    const owned = allowed ? written.filter((row) => !allowed.has(String(row["id"]))) : written;
+    const equal = owned.length === rows.length;
     if (!equal) throw new LegacyTransformError(`table count differs in ${targetTable}`);
   }
   const sourceDump: Record<string, LegacyRow[]> = {};

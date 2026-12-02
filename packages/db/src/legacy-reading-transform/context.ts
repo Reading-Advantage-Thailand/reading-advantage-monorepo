@@ -102,11 +102,17 @@ export function createTransformContext(options: TransformContextOptions): Transf
       return id;
     },
     resolveReference(tableNames, legacyId) {
+      let found: string | null = null;
       for (const table of tableNames) {
         const id = byTable.get(table)?.get(legacyId);
-        if (id !== undefined) return id;
+        if (id === undefined) continue;
+        if (found !== null && found !== id) {
+          // One legacy id owned by two tables must not resolve to the first one.
+          throw new LegacyTransformError("ambiguous reference: one id belongs to more than one table");
+        }
+        found = id;
       }
-      return null;
+      return found;
     },
     registerUsername(name) {
       this.takenUsernames.add(name.toLowerCase());

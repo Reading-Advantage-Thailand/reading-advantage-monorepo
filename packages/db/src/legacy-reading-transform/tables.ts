@@ -96,10 +96,52 @@ const DETAIL_REFERENCE_TABLES: Record<string, readonly string[] | string> = {
   questionId: QUESTION_TABLES,
 };
 
-/** Remaps an activity target id when a mapped row owns it; any other value stays. */
-function resolveTarget(value: unknown, ctx: TransformContext): unknown {
+/** Direct target tables by activity type. An unlisted type may point at any of the polymorphic targets. */
+const TARGETS_BY_ACTIVITY_TYPE: Readonly<Record<string, readonly string[]>> = {
+  ARTICLE_READ: ["articles"],
+  ARTICLE_RATING: ["articles"],
+  STORIES_READ: ["stories"],
+  STORIES_RATING: ["stories"],
+  CHAPTER_READ: ["chapters", "stories"],
+  CHAPTER_RATING: ["chapters", "stories"],
+  MC_QUESTION: ["multiple_choice_questions", "articles", "chapters"],
+  SA_QUESTION: ["short_answer_questions", "articles", "chapters"],
+  LA_QUESTION: ["long_answer_questions", "articles", "chapters"],
+};
+
+/**
+ * Remaps the composite story key the readers build: `<storyId>_<chapterNumber>` and
+ * `<storyId>_<chapterNumber>_mcq_<questionNumber>` (stories-question-controller, stories-controller).
+ * The story part becomes the mapped story id; the rest stays. Returns null when no mapped story owns the prefix.
+ */
+function resolveCompositeKey(value: string, ctx: TransformContext): string | null {
+  const match = /^(.+?)_(\d+)(_.+)?$/.exec(value);
+  if (!match) return null;
+  const story = ctx.resolveReference(["stories"], match[1] ?? "");
+  return story === null ? null : `${story}_${match[2] ?? ""}${match[3] ?? ""}`;
+}
+
+/**
+ * Remaps an activity or ledger reference: the composite story key first, then a direct id among the
+ * tables the activity type points at (or the given default tables). Any other value stays.
+ * An id owned by two candidate tables fails closed.
+ */
+function resolveActivityReference(
+  value: unknown,
+  ctx: TransformContext,
+  activityType: unknown,
+  fallbackTables: readonly string[],
+): unknown {
   if (typeof value !== "string" || value === "") return value;
-  return ctx.resolveReference(POLYMORPHIC_TARGETS, value) ?? value;
+  const composite = resolveCompositeKey(value, ctx);
+  if (composite !== null) return composite;
+  const tablesForType = typeof activityType === "string" ? TARGETS_BY_ACTIVITY_TYPE[activityType] : undefined;
+  return ctx.resolveReference(tablesForType ?? fallbackTables, value) ?? ctx.resolveReference(fallbackTables, value) ?? value;
+}
+
+/** Remaps an activity target id. */
+function resolveTarget(value: unknown, activityType: unknown, ctx: TransformContext): unknown {
+  return resolveActivityReference(value, ctx, activityType, POLYMORPHIC_TARGETS);
 }
 
 /**
@@ -160,7 +202,7 @@ async function mapXpLog(row: LegacyRow, ctx: TransformContext): Promise<MappedRo
     id: ctx.mapId("xp_logs", legacyId),
     userId,
     // An activity row id or a raw target id: both are remapped PKs now. Any other key (a game id) stays.
-    activityId: ctx.resolveReference(LEDGER_TARGETS, activityId) ?? activityId,
+    activityId: resolveActivityReference(activityId, ctx, row["activity_type"], LEDGER_TARGETS) as string,
     activityType: mapEnumLabel("ActivityType", required("XPLogs", row, "activity_type")),
     xpEarned: row["xp_earned"],
     ...copy(row, CAMEL_TS_COPY),
@@ -796,7 +838,7 @@ export const tables: TableTransform[] = [
         xpEarned: ctx.xpByUserActivity.get(`${userId}|${legacyId}`) ?? 0,
         completed: row["completed"],
         // A target is an article, story, chapter, question, classroom, or assignment id: all remapped PKs now.
-        targetId: resolveTarget(row["target_id"], ctx),
+        targetId: resolveTarget(row["target_id"], row["activity_type"], ctx),
         timer: row["timer"],
         details: remapDetails(row["details"], ctx),
         ...copy(row, CAMEL_TS_COPY),
@@ -966,9 +1008,9 @@ export const tables: TableTransform[] = [
           previous_value: "previousValue",
           new_value: "newValue",
           note: "note",
-          activity_id: "activityId",
           created_at: "createdAt",
         }),
+        activityId: resolveActivityReference(row["activity_id"], ctx, row["activity_type"], LEDGER_TARGETS),
       };
     },
   },
