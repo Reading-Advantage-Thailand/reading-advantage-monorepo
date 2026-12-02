@@ -1262,7 +1262,7 @@ Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]`.
 > Trial state through Phase 8: use a separate trial or candidate TypeScript 7 install and an actual
 > TypeScript 5.9.3 control. The root/default pin and CI stay on TypeScript 5.9.3 until Phase 9.
 
-- [ ] Task: Confirm each named tool against current code and decide pin or no pin.
+- [~] Task: Confirm each named tool against current code and decide pin or no pin.
   - What: for each row (typescript-eslint, architecture-enforcement analyzer, domain print sync,
     marketing phase-7-i18n checker, activity-tutorial checker, ts-node, tsup/.d.ts), read the
     current-code consumer from JA-1 and name the exact TypeScript 7 API or feature it needs.
