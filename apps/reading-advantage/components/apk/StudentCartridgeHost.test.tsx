@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import type { GameTerminalOutcome } from "@reading-advantage/advantage-play-kit/runtime";
 import type { ListeningEvidence } from "@reading-advantage/game-contracts";
 
+// The schema module only imports zod and the game contracts, so it loads in jsdom without the database client.
+import { gameCompletionResultSchema } from "../../../../packages/domain/src/games/schema";
 import { StudentCartridgeHost } from "./StudentCartridgeHost";
 
 const mockCartridgeLoader = jest.fn();
@@ -420,6 +422,92 @@ describe("StudentCartridgeHost", () => {
       }, "victory"),
     ).rejects.toThrow("The game-progress response is invalid.");
     expect(refreshAfterSavedCompletion).not.toHaveBeenCalled();
+  });
+
+  it("accepts the real server completion result, including completionId (P4.8b F1)", async () => {
+    // The shape that recordGameCompletion returns for a new paid completion, as the live
+    // route returned it in the P4.8 browser check.
+    const serverResult = {
+      xpEarned: 10,
+      activityId: "game:magic-defense:f079c4cb-8298-41a5-ae2b-542e81541506",
+      duplicate: false,
+      status: 200,
+      completionId: "6a69ff55-80e7-4d67-8428-c7da4ccd9905",
+    };
+    expect(gameCompletionResultSchema.safeParse(serverResult).success).toBe(true);
+    render(
+      <StudentCartridgeHost
+        cartridgeId="dragon-flight"
+        description="Choose the correct gate."
+        inputMode="vocabulary"
+        locale="en"
+        title="Dragon Flight"
+      />,
+    );
+    await screen.findByTestId("apk-game-host");
+    (global.fetch as jest.Mock).mockResolvedValueOnce({
+      ok: true,
+      json: jest.fn().mockResolvedValue(serverResult),
+    });
+
+    await expect(
+      mockAPKGameHost.mock.calls[0]?.[0].onComplete({
+        accuracy: 1,
+        xp: 10,
+        score: 1000,
+        correctAnswers: 10,
+        totalAttempts: 10,
+      }, "victory"),
+    ).resolves.toEqual({ xpEarned: 10, duplicate: false });
+  });
+
+  it("accepts a result built from every field of the domain result schema (P4.8b F1 contract)", async () => {
+    // A field added to gameCompletionResultSchema becomes a field of this sample. The host
+    // must accept it. When no candidate value fits a new field, this test fails loudly.
+    const candidates: readonly unknown[] = [
+      200,
+      10,
+      true,
+      "6a69ff55-80e7-4d67-8428-c7da4ccd9905",
+      "sample",
+    ];
+    const sample: Record<string, unknown> = {};
+    for (const [key, field] of Object.entries(gameCompletionResultSchema.shape)) {
+      const fits = candidates.filter((value) => field.safeParse(value).success);
+      expect({ key, hasCandidate: fits.length > 0 }).toEqual({ key, hasCandidate: true });
+      sample[key] = fits[0];
+    }
+    expect(Object.keys(sample).sort()).toEqual(
+      Object.keys(gameCompletionResultSchema.shape).sort(),
+    );
+    expect(gameCompletionResultSchema.safeParse(sample).success).toBe(true);
+    render(
+      <StudentCartridgeHost
+        cartridgeId="dragon-flight"
+        description="Choose the correct gate."
+        inputMode="vocabulary"
+        locale="en"
+        title="Dragon Flight"
+      />,
+    );
+    await screen.findByTestId("apk-game-host");
+    (global.fetch as jest.Mock).mockResolvedValueOnce({
+      ok: true,
+      json: jest.fn().mockResolvedValue(sample),
+    });
+
+    await expect(
+      mockAPKGameHost.mock.calls[0]?.[0].onComplete({
+        accuracy: 0.75,
+        xp: 25,
+        score: 80,
+        correctAnswers: 3,
+        totalAttempts: 4,
+      }, "victory"),
+    ).resolves.toEqual({
+      xpEarned: sample.xpEarned,
+      duplicate: sample.duplicate,
+    });
   });
 
   it("rejects a completion receipt after the route locale changes", async () => {
