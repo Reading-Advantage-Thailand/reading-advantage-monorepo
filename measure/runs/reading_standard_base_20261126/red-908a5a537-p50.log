@@ -66,15 +66,17 @@ through heavy-run.sh, one at a time.
   pathspec; the concurrent P4.8 files were already committed by their
   owner and untouched here.
 
+RED_TEST_COMMAND: CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="signin-parity"
+
 MEASURE_AGENT_RESULT
 role: red
-status: pass
+status: complete
 track: reading_standard_base_20261126
 phase: Phase P5: Production data migration and cutover (light gates)
-baseline_sha: 1ac18ad6ccb32d14ab3f8f034647cd4948f51c15
-role_base_sha: 908a5a5371497e725a9529fb3a3669ba5bf07ed6
-head_sha: 839111a2c664b88cba52406d1d79ad8c5d665c22
-commits: 839111a2c
-tests_run: signin-parity exit 1 with suites_failed=1 suites_total=1 tests_failed=10 tests_passed=7 tests_total=17
-files: apps/reading-advantage/__tests__/signin-parity/p50-signin-parity.test.ts, measure/tracks/reading_standard_base_20261126/plan.md
-failures_remaining: google_route_present=0; google_adapter_present=0; google_callback_get_present=0 (7 tests); email sign-in 401 vs 200
+commits: 839111a2c, 9cadfb2b3
+tests_run: CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="signin-parity" exit 1 with Test Suites: 1 failed, 1 total and Tests: 10 failed, 7 passed, 17 total
+files_changed: apps/reading-advantage/__tests__/signin-parity/p50-signin-parity.test.ts, measure/tracks/reading_standard_base_20261126/plan.md, measure/runs/reading_standard_base_20261126/red-908a5a537-p50.log
+plan_updates: P5.0 Red evidence (mid-red e1ca65893): the Red command exits 1 with 10 failed, 7 passed, 17 total; failures are google_route_present=0, google_adapter_present=0, google_callback_get_present=0 on 7 tests, and email sign-in 401 vs 200; characterization (username sign-in, hashPassword transform, bcrypt verify plus rehash, Argon2id, no password in logs, auth:login audit) recorded; eslint 0 errors; no production source changed
+known_failures: Google callback route absent at the legacy path; auth adapter google seam absent; Google callback missing state refused; Google callback wrong state refused; linked Google account sign-in; verified Google email linking; unverified Google email refused; new Google user creation with map defaults; email-identifier sign-in 401 vs 200; account-linking audit event absent
+handoff: Green implements the Google flow through the auth adapter at /api/auth/callback/google with state plus PKCE, PostgreSQL sessions, and audit events; behavior tests assume cookie names oauth_state and oauth_code_verifier, rename only with a test update and review note; email lookup tries username first then the email match; auth transform tests stay in P5.0 while mechanical row tests stay in P5.2
+END_MEASURE_AGENT_RESULT
