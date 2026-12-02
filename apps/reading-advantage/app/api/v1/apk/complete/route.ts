@@ -72,6 +72,8 @@ export async function POST(request: NextRequest) {
     user,
     tenant: { schoolId: user.schoolId },
     input: parsed.data,
+    // The header total reads users.xp; the domain command adds the award in the same transaction.
+    options: { addToUserXp: true },
   });
   const validated = gameCompletionResultSchema.safeParse(result);
   if (!validated.success) {

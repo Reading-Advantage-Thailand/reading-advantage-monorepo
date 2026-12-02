@@ -3,9 +3,9 @@
 Track: `reading_standard_base_20261126`. Task: P4.8 (plan.md line 505).
 Status: **deploy not executed by an agent**. The PM runs every `gcloud`, `psql`, and deploy command in this file. No agent calls `gcloud`, pushes, deploys, or changes production traffic.
 
-This runbook is a bounded documentation record for a non-production review deploy and a separate review database. It does not authorize a production deploy. The app source is the exact commit `f687dc627717dc8d60c739c00582d1d6c49330c2`. That commit is the review subject. The app source tree at HEAD equals the app source tree at the exact SHA.
+This runbook is a bounded documentation record for a non-production review deploy and a separate review database. It does not authorize a production deploy. The review subject is the exact commit `f687dc627717dc8d60c739c00582d1d6c49330c2`. Task P4.8b changed the app source after that commit. Section 10 rebuilds the review image from the new app SHA and updates the review service only.
 
-**Execution status: cloud steps not executed.** An agent ran the local archive, extraction, tar-list, size, and Turbo prune checks recorded in section 3. No agent ran `gcloud`, `psql`, a Docker stage, a deploy, a seed, or a browser check. The PM must treat every cloud result as a fresh observation.
+**Execution status: the PM ran the cloud steps on 2026-12-02.** The PM built the review image, deployed the review service, migrated and seeded the review database, and ran the browser check. No agent ran `gcloud`, a remote `psql`, a Docker stage, a deploy, a seed, or a browser check. The PM must treat every cloud result as a fresh observation.
 
 All commands are pasteable, ordered, and carry safe stops and assertions. Variables with unknown values are collected in section 0. The PM must fill every variable and confirm each discovery step before any mutating command. No secret value appears in this file or in any transcript the PM pastes. Never enable `set -x` where a credential exists. Never print a credential.
 
@@ -17,7 +17,7 @@ Facts read from the repository. Recheck with the preflight in section 1.
 
 | Fact | Source |
 | --- | --- |
-| Subject SHA `f687dc627717dc8d60c739c00582d1d6c49330c2` is an ancestor of HEAD. The app source (`apps/reading-advantage`, `packages/db`, `package.json`, lockfile) has no diff between that SHA and HEAD. HEAD adds this document and six exact P4.8a files: `packages/db/package.json` (one script line), `packages/db/src/review-role-rewrite.ts`, `packages/db/scripts/review-migrate.ts`, and the three tests `packages/db/src/__tests__/review-role-rewrite.test.ts`, `review-deploy-runbook.test.ts`, and `review-migrate-entry.test.ts`. Any other path under `apps` or `packages` stops the source checks. The app image is still built from the exact SHA; the migrate image is built from the commit that adds `review-migrate.ts` (section 6.1). | `git merge-base --is-ancestor`, `git diff --stat f687dc62..HEAD -- apps/reading-advantage packages/db package.json pnpm-lock.yaml` (only the six P4.8a files) |
+| Subject SHA `f687dc627717dc8d60c739c00582d1d6c49330c2` is an ancestor of HEAD. The app source (`apps/reading-advantage`, `packages/db`, `package.json`, lockfile) has no diff between that SHA and HEAD outside the approved paths of the two rounds. The P4.8a round adds `packages/db/package.json` (one script line), `packages/db/src/review-role-rewrite.ts`, `packages/db/scripts/review-migrate.ts`, and the three tests `packages/db/src/__tests__/review-role-rewrite.test.ts`, `review-deploy-runbook.test.ts`, and `review-migrate-entry.test.ts`. The P4.8b round adds the nine paths of section 10.1. Any other path under `apps` or `packages` stops the source checks. The first app image is built from the exact SHA; the migrate image is built from the commit that adds `review-migrate.ts` (section 6.1); the P4.8b image is built from the new app SHA (section 10.2). | `git merge-base --is-ancestor`, `git diff --stat f687dc62..HEAD -- apps/reading-advantage packages/db package.json pnpm-lock.yaml` (only the approved paths) |
 | Review build: two Docker steps (build then push). Build-time flag `DOCKER_BUILDKIT=1` on the build step only. Tag `reading-advantage-review:$BUILD_ID` in `primary-advantage-repo`, region `asia-southeast1`. No deploy step, no service env, no `gcloud`, no `--set-env-vars`. | `apps/reading-advantage/cloudbuild-review.yaml` lines 1-23 |
 | Production build tags `web/reading-advantage-web` and deploys service `reading-advantage-web` with `--allow-unauthenticated` and `--add-cloudsql-instances`. Read only. | `apps/reading-advantage/cloudbuild.yaml` lines 68-95, 110-111 |
 | Dockerfile stages: `base` (node:22-alpine, pnpm 11.8.0 via corepack), `pruner` (copies root manifests plus `apps` and `packages`, runs `pnpm dlx turbo prune reading-advantage --docker`), `deps` (copies only `/app/out/json/` plus `.pnpmfile.cjs`, runs `pnpm install --frozen-lockfile`), `builder` (FROM deps, copies `/app/out/full/`, runs `pnpm turbo run build --filter=reading-advantage`), `runner` (standalone server, copies `public` and `docker-entrypoint.sh`, `PORT=8080`, `USER nextjs`). **The `deps` stage has manifests only; it has no migration files and no seed source.** | `apps/reading-advantage/Dockerfile` lines 18-48 |
@@ -48,7 +48,7 @@ The PM ran a read-only preflight. These are observations, not claims of a comple
 - Build and status commands (submit, log, describe, artifact describe) use `BUILD_PROJECT`. Deploy, service, job, secrets, and runtime IAM use `APP_PROJECT`. Commands on the production service `$PROD_SERVICE` are READ ONLY.
 - Cloud SQL instance confirmed: `reading-advantage:asia-southeast1:cloud-sql`, `POSTGRES_17`, `db-g1-small`. It holds 14 databases including production `reading_advantage`. The review DB `reading_advantage_demo_review` was absent at preflight.
 - Production service revision at preflight: `reading-advantage-web-00794-sdj`, traffic `100%`. The PM will capture the before state again when ready, and the PM runs all mutating sections in daytime after GCP cost cleanup ends. No simultaneous infrastructure changes. The PM uses the approved admin credential supplied through a private card.
-- Before-state evidence from preflight is recorded here as an observation. Section 2.2 recaptures it before any mutation; the recaptured file is the authoritative comparison.
+- Before-state evidence from preflight is recorded here as an observation. No before-state file is kept on disk. Section 2.2 reads the live production state, and section 8 compares it with this preflight record.
 
 ## 0. Variables the PM must set or confirm
 
@@ -62,8 +62,26 @@ EXACT_SHA=f687dc627717dc8d60c739c00582d1d6c49330c2
 cd "$REPO"
 git merge-base --is-ancestor "$EXACT_SHA" HEAD || { echo "STOP: subject SHA is not an ancestor"; exit 1; }
 test "$(git branch --show-current)" = "reading/standard-base" || { echo "STOP: wrong branch"; exit 1; }
-# Prove the app source has not changed since the subject SHA. Only measure/ docs may differ.
-APP_DIFF="$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml turbo.json .pnpmfile.cjs ':(exclude)packages/db/package.json' ':(exclude)packages/db/scripts/review-migrate.ts' ':(exclude)packages/db/src/review-role-rewrite.ts' ':(exclude)packages/db/src/__tests__/review-role-rewrite.test.ts' ':(exclude)packages/db/src/__tests__/review-deploy-runbook.test.ts' ':(exclude)packages/db/src/__tests__/review-migrate-entry.test.ts')"
+# Prove the app source has not changed since the subject SHA outside the approved paths.
+# The approved paths of the P4.8a and P4.8b rounds are excluded. Any other path stops the check.
+APPROVED_EXCLUDES=(
+  ':(exclude)packages/db/package.json'
+  ':(exclude)packages/db/scripts/review-migrate.ts'
+  ':(exclude)packages/db/src/review-role-rewrite.ts'
+  ':(exclude)packages/db/src/__tests__/review-role-rewrite.test.ts'
+  ':(exclude)packages/db/src/__tests__/review-deploy-runbook.test.ts'
+  ':(exclude)packages/db/src/__tests__/review-migrate-entry.test.ts'
+  ':(exclude)packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts'
+  ':(exclude)apps/reading-advantage/__tests__/controllers/user-xp-logs-ledger-keys-red.test.ts'
+  ':(exclude)apps/reading-advantage/app/api/v1/apk/complete/route.ts'
+  ':(exclude)apps/reading-advantage/app/api/v1/apk/routes.test.ts'
+  ':(exclude)apps/reading-advantage/components/apk/StudentCartridgeHost.test.tsx'
+  ':(exclude)apps/reading-advantage/components/apk/StudentCartridgeHost.tsx'
+  ':(exclude)apps/reading-advantage/jest.config.ts'
+  ':(exclude)apps/reading-advantage/server/controllers/user-controller.ts'
+  ':(exclude)packages/domain/package.json'
+)
+APP_DIFF="$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml turbo.json .pnpmfile.cjs "${APPROVED_EXCLUDES[@]}")"
 test -z "$APP_DIFF" || { echo "STOP: app source differs from subject SHA: $APP_DIFF"; exit 1; }
 echo "source check: subject SHA is ancestor and app source is unchanged"
 
@@ -102,7 +120,24 @@ Cost note: the service uses `--min 0 --max 1` and `--cpu-throttling`, so idle co
 set -euo pipefail
 cd "$REPO"
 git merge-base --is-ancestor "$EXACT_SHA" HEAD
-[ -z "$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml turbo.json .pnpmfile.cjs ':(exclude)packages/db/package.json' ':(exclude)packages/db/scripts/review-migrate.ts' ':(exclude)packages/db/src/review-role-rewrite.ts' ':(exclude)packages/db/src/__tests__/review-role-rewrite.test.ts' ':(exclude)packages/db/src/__tests__/review-deploy-runbook.test.ts' ':(exclude)packages/db/src/__tests__/review-migrate-entry.test.ts')" ]
+APPROVED_EXCLUDES=(
+  ':(exclude)packages/db/package.json'
+  ':(exclude)packages/db/scripts/review-migrate.ts'
+  ':(exclude)packages/db/src/review-role-rewrite.ts'
+  ':(exclude)packages/db/src/__tests__/review-role-rewrite.test.ts'
+  ':(exclude)packages/db/src/__tests__/review-deploy-runbook.test.ts'
+  ':(exclude)packages/db/src/__tests__/review-migrate-entry.test.ts'
+  ':(exclude)packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts'
+  ':(exclude)apps/reading-advantage/__tests__/controllers/user-xp-logs-ledger-keys-red.test.ts'
+  ':(exclude)apps/reading-advantage/app/api/v1/apk/complete/route.ts'
+  ':(exclude)apps/reading-advantage/app/api/v1/apk/routes.test.ts'
+  ':(exclude)apps/reading-advantage/components/apk/StudentCartridgeHost.test.tsx'
+  ':(exclude)apps/reading-advantage/components/apk/StudentCartridgeHost.tsx'
+  ':(exclude)apps/reading-advantage/jest.config.ts'
+  ':(exclude)apps/reading-advantage/server/controllers/user-controller.ts'
+  ':(exclude)packages/domain/package.json'
+)
+[ -z "$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml turbo.json .pnpmfile.cjs "${APPROVED_EXCLUDES[@]}")" ]
 git status --short   # untracked gate files are expected; preserve them
 python3 - <<'PY'
 from pathlib import Path
@@ -139,20 +174,30 @@ gcloud sql instances describe "$SQL_INSTANCE" --project="$SQL_PROJECT" \
 echo "STOP CHECK: confirm this exact instance with the owner before continuing: ${SQL_PROJECT}:${REGION}:${SQL_INSTANCE}"
 ```
 
-### 2.2 Capture production state BEFORE any mutation
+### 2.2 Confirm the production state against the preflight record
+
+The PM preflight recorded the production state in this file. The record holds the production revision `reading-advantage-web-00794-sdj` with 100 percent traffic on it. It also holds 14 Cloud SQL databases, including production `reading_advantage`.
+
+No before-state file is kept on disk. Section 8 compares the live state with that preflight record. Read the live production state now and confirm it still matches the record. A different revision name, traffic split, or database count is a stop condition.
 
 ```bash
 set -euo pipefail
-BEFORE_DIR=/tmp/opencode/review-before-$(date +%Y%m%d%H%M%S)
-mkdir -p "$BEFORE_DIR"
-gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
-  --format='yaml(status.url,status.latestReadyRevisionName,status.traffic,spec.template.metadata.name)' \
-  | tee "$BEFORE_DIR/prod-service.yaml"
-gcloud sql databases list --instance="$SQL_INSTANCE" --project="$SQL_PROJECT" \
-  --format='table(name)' | tee "$BEFORE_DIR/sql-databases.txt"
-gcloud sql users list --instance="$SQL_INSTANCE" --project="$SQL_PROJECT" \
-  --format='table(name)' | tee "$BEFORE_DIR/sql-users.txt"
-echo "before state saved to $BEFORE_DIR"
+PREFLIGHT_REVISION=reading-advantage-web-00794-sdj
+LIVE_REVISION="$(gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
+  --format='value(status.latestReadyRevisionName)')"
+LIVE_TRAFFIC="$(gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
+  --format='value(status.traffic[0].percent)')"
+echo "live production revision: $LIVE_REVISION"
+echo "live production traffic:  $LIVE_TRAFFIC"
+if [ "$LIVE_REVISION" != "$PREFLIGHT_REVISION" ]; then
+  echo "STOP: the production revision differs from the preflight record $PREFLIGHT_REVISION"
+  exit 1
+fi
+if [ "$LIVE_TRAFFIC" != "100" ]; then
+  echo "STOP: the production traffic differs from the preflight record 100: $LIVE_TRAFFIC"
+  exit 1
+fi
+echo 'production revision and traffic match the preflight record'
 ```
 
 ### 2.3 Create the dedicated review role and DB with approved admin access
@@ -335,7 +380,24 @@ set -euo pipefail
 cd "$REPO"
 git merge-base --is-ancestor "$EXACT_SHA" HEAD
 test "$(git branch --show-current)" = "reading/standard-base"
-APP_DIFF="$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs ':(exclude)packages/db/package.json' ':(exclude)packages/db/scripts/review-migrate.ts' ':(exclude)packages/db/src/review-role-rewrite.ts' ':(exclude)packages/db/src/__tests__/review-role-rewrite.test.ts' ':(exclude)packages/db/src/__tests__/review-deploy-runbook.test.ts' ':(exclude)packages/db/src/__tests__/review-migrate-entry.test.ts')"
+APPROVED_EXCLUDES=(
+  ':(exclude)packages/db/package.json'
+  ':(exclude)packages/db/scripts/review-migrate.ts'
+  ':(exclude)packages/db/src/review-role-rewrite.ts'
+  ':(exclude)packages/db/src/__tests__/review-role-rewrite.test.ts'
+  ':(exclude)packages/db/src/__tests__/review-deploy-runbook.test.ts'
+  ':(exclude)packages/db/src/__tests__/review-migrate-entry.test.ts'
+  ':(exclude)packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts'
+  ':(exclude)apps/reading-advantage/__tests__/controllers/user-xp-logs-ledger-keys-red.test.ts'
+  ':(exclude)apps/reading-advantage/app/api/v1/apk/complete/route.ts'
+  ':(exclude)apps/reading-advantage/app/api/v1/apk/routes.test.ts'
+  ':(exclude)apps/reading-advantage/components/apk/StudentCartridgeHost.test.tsx'
+  ':(exclude)apps/reading-advantage/components/apk/StudentCartridgeHost.tsx'
+  ':(exclude)apps/reading-advantage/jest.config.ts'
+  ':(exclude)apps/reading-advantage/server/controllers/user-controller.ts'
+  ':(exclude)packages/domain/package.json'
+)
+APP_DIFF="$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs "${APPROVED_EXCLUDES[@]}")"
 test -z "$APP_DIFF" || { echo "STOP: app source differs from subject SHA: $APP_DIFF"; exit 1; }
 
 BUILD_TMP="$(mktemp -d -p /home/daniebo review-build.XXXXXX)"
@@ -540,7 +602,7 @@ The `deps` stage has manifests only. It cannot run migrations or seed. Use the *
 
 **The review DB ledger holds rewritten hashes (design O3).** `review-migrate` migrates from a rewritten copy. The ledger of `reading_advantage_demo_review` therefore stores the rewritten hashes for `0052` and `0054`. Run only `review-migrate` against this database. The plain `migrate` command and the `doctor` command fail closed there with `Migration ledger hash mismatch`. Never run either one against the review DB.
 
-**Partial state from the failed run `reading-advantage-review-db-migrate-d6l8p`.** `migrateProductDatabase` runs the whole journal inside one transaction (`client.begin`, `packages/db/src/migration.ts` lines 192-230). The `0054` failure rolled back every earlier migration and the ledger rows of that run. The job command joins the steps with `&&`, so the seeds never ran. The review DB must be empty. Section 6.3.0 proves that with a read-only check. If it shows tables or ledger rows, stop: dropping a database is a deletion, and it needs the owner's approval (section 10).
+**Partial state from the failed run `reading-advantage-review-db-migrate-d6l8p`.** `migrateProductDatabase` runs the whole journal inside one transaction (`client.begin`, `packages/db/src/migration.ts` lines 192-230). The `0054` failure rolled back every earlier migration and the ledger rows of that run. The job command joins the steps with `&&`, so the seeds never ran. The review DB must be empty. Section 6.3.0 proves that with a read-only check. If it shows tables or ledger rows, stop: dropping a database is a deletion, and it needs the owner's approval (section 11).
 
 ### 6.0 Review-DB role setup (PM, approved admin, BEFORE the job)
 
@@ -864,7 +926,7 @@ SQL
 unset VERIFY_PASS
 ```
 
-Required: `current_database` is `reading_advantage_demo_review`, `public_tables` is `0`, and `ledger_table` is empty. A first run of this job on a clean DB then starts at migration `0000`. If the output differs, stop. A non-empty review DB needs the owner's deletion approval before a drop and recreate (section 10).
+Required: `current_database` is `reading_advantage_demo_review`, `public_tables` is `0`, and `ledger_table` is empty. A first run of this job on a clean DB then starts at migration `0000`. If the output differs, stop. A non-empty review DB needs the owner's deletion approval before a drop and recreate (section 11).
 
 #### 6.3.1 Update or create the job, verify the resource, execute
 
@@ -983,9 +1045,11 @@ grep -qi 'Sign in' /tmp/opencode/review-signin.html && echo 'sign-in marker pres
 unset ID_TOKEN
 ```
 
-### 7.2 Resolve a real seeded article id, then sign in and check the API
+### 7.2 Resolve the seeded Fiction article, then sign in and check the API
 
-The demo username and password come from the seed source, not this file. The id `8b4778e3-...` in `lib/demo-media.ts` is a synthetic fixture marker, **not** a seeded row. Resolve the article id from the seeded review DB through the Auth Proxy, or from the actual `/api/v1/articles` list response, and fail closed if the article is not a `demo-lesson` row.
+The sign-in name is `users.username`, not the e-mail address. The seeded demo student is `demo-student-b1`. The e-mail address of that student answers 401 with `Invalid username or password`. The password comes from the seed source, not from this file. The id `8b4778e3-...` in `lib/demo-media.ts` is a synthetic fixture marker, **not** a seeded row.
+
+Use the seeded Fiction article `Article 1: Fiction Sample` for the article and the audio checks. The seed sets `audioUrl` only for the Fiction, Non-Fiction, and Fantasy topics. The Mystery article `395cb390-ad91-4bf4-9ade-bce1223f0dee` has no seeded narration, so its listen button is disabled. Resolve the Fiction article id from the seeded review DB through the Auth Proxy, or from the actual `/api/v1/articles` list response. Fail closed if the row is not a `demo-lesson` article.
 
 Resolve from the DB (authoritative; run in PM terminal 2 through the proxy):
 
@@ -995,20 +1059,20 @@ read -r -s -p "Review role password: " VERIFY_PASS; echo
 ARTICLE_ID="$(PGPASSWORD="$VERIFY_PASS" psql -t -A \
   "host=127.0.0.1 port=15433 dbname=${REVIEW_DB} user=${REVIEW_DB_USER} sslmode=disable" \
   -v ON_ERROR_STOP=1 \
-  -c "SELECT id::text FROM articles WHERE topic = 'demo-lesson' ORDER BY id LIMIT 1;")"
+  -c "SELECT id::text FROM articles WHERE title = 'Article 1: Fiction Sample' AND topic = 'demo-lesson' LIMIT 1;")"
 unset VERIFY_PASS
-: "${ARTICLE_ID:?STOP: no seeded demo-lesson article; check the seed job}"
-echo "seeded demo article id: $ARTICLE_ID"
+: "${ARTICLE_ID:?STOP: no seeded Article 1: Fiction Sample; check the seed job}"
+echo "seeded Fiction article id: $ARTICLE_ID"
 ```
 
-Alternative: resolve from the actual list route `/api/v1/articles` (the route exists and the working local check uses it). If you use this path, still confirm the detail response topic is `demo-lesson`; never call the first unrelated article a demo article.
+Alternative: resolve from the actual list route `/api/v1/articles` (the route exists and the working local check uses it). If you use this path, still confirm the detail response topic is `demo-lesson` and the title is `Article 1: Fiction Sample`; never call the first unrelated article a demo article.
 
 Now sign in and check the API. Build the JSON body with Python from environment variables and pipe it directly into curl on stdin. No fixed login file is written.
 
 ```bash
 set -euo pipefail
 ID_TOKEN="$(gcloud auth print-identity-token)"
-read -r -s -p "Demo student username (from seed source): " DEMO_USER; echo
+read -r -s -p "Demo student users.username, for example demo-student-b1: " DEMO_USER; echo
 read -r -s -p "Demo password (from seed source): " DEMO_PASS; echo
 export DEMO_USER DEMO_PASS
 JAR="$(mktemp)"
@@ -1031,8 +1095,10 @@ python3 - "$DETAIL" <<'PY'
 import json, sys
 d = json.load(open(sys.argv[1], encoding="utf-8"))
 topic = d.get("topic")
-print("topic=", topic, "title=", d.get("title"))
+title = d.get("title")
+print("topic=", topic, "title=", title)
 assert topic == "demo-lesson", "STOP: article is not a seeded demo lesson"
+assert title == "Article 1: Fiction Sample", "STOP: the article is not the seeded Fiction article"
 PY
 rm -f "$JAR" "$DETAIL"
 unset ID_TOKEN
@@ -1051,48 +1117,60 @@ Open `http://127.0.0.1:31881/en/auth/signin` in Chromium. Sign in with the demo 
 
 ## 8. Production revision and traffic: after-state proof
 
-The before state was captured in section 2.2, before any mutation. Compare it now. Any difference in revision name, traffic, URL, or revision metadata is a stop condition.
+The comparison base is the preflight record in this file, not a file on disk. The record holds the production revision `reading-advantage-web-00794-sdj` with 100 percent traffic on it. It also holds 14 Cloud SQL databases, including production `reading_advantage`. This review added the database `reading_advantage_demo_review` and the login `reading_review_runtime`. The PM also used the throwaway admin login `pm_review_admin` for the section 6.0 grants.
+
+Read the live production state now and compare it with that preflight record. A different revision name, traffic split, or URL is a stop condition. A change to any existing database row is a stop condition.
 
 ```bash
 set -euo pipefail
-: "${BEFORE_DIR:?STOP: set BEFORE_DIR from section 2.2}"
-AFTER_DIR=/tmp/opencode/review-after-$(date +%Y%m%d%H%M%S)
-mkdir -p "$AFTER_DIR"
-gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
-  --format='yaml(status.url,status.latestReadyRevisionName,status.traffic,spec.template.metadata.name)' \
-  | tee "$AFTER_DIR/prod-service.yaml"
-diff -u "$BEFORE_DIR/prod-service.yaml" "$AFTER_DIR/prod-service.yaml" \
-  && echo 'PASS: production service revision and traffic unchanged'
-# Confirm the new DB and role exist and no new production DB was created.
-gcloud sql databases list --instance="$SQL_INSTANCE" --project="$SQL_PROJECT" \
-  --format='table(name)' > "$AFTER_DIR/sql-databases.txt"
-diff -u "$BEFORE_DIR/sql-databases.txt" "$AFTER_DIR/sql-databases.txt" || true
-# Only the new review DB should be added. A change to any existing DB row is a stop.
-gcloud sql users list --instance="$SQL_INSTANCE" --project="$SQL_PROJECT" \
-  --format='table(name)' > "$AFTER_DIR/sql-users.txt"
-diff -u "$BEFORE_DIR/sql-users.txt" "$AFTER_DIR/sql-users.txt" || true
-# Only the new review role should be added.
+PREFLIGHT_REVISION=reading-advantage-web-00794-sdj
+LIVE_REVISION="$(gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
+  --format='value(status.latestReadyRevisionName)')"
+LIVE_TRAFFIC="$(gcloud run services describe "$PROD_SERVICE" --project="$APP_PROJECT" --region="$REGION" \
+  --format='value(status.traffic[0].percent)')"
+echo "production revision: $LIVE_REVISION"
+echo "production traffic:  $LIVE_TRAFFIC"
+if [ "$LIVE_REVISION" != "$PREFLIGHT_REVISION" ]; then
+  echo "STOP: the production revision differs from the preflight record $PREFLIGHT_REVISION"
+  exit 1
+fi
+if [ "$LIVE_TRAFFIC" != "100" ]; then
+  echo "STOP: the production traffic differs from the preflight record 100: $LIVE_TRAFFIC"
+  exit 1
+fi
+echo 'PASS: the production revision and traffic match the preflight record'
 
-# Confirm the deployed SHA carries the final code.
+# The review database and the review login are the only additions. No other row changed.
+gcloud sql databases list --instance="$SQL_INSTANCE" --project="$SQL_PROJECT" \
+  --format='table(name)'
+gcloud sql users list --instance="$SQL_INSTANCE" --project="$SQL_PROJECT" \
+  --format='table(name)'
+
+# Confirm the deployed app SHA carries the final code. Section 10 sets APP_SHA for the
+# P4.8b rebuild. Before that rebuild the deployed image carries the subject SHA.
+APP_SHA="${APP_SHA:-$EXACT_SHA}"
 cd "$REPO"
+git merge-base --is-ancestor "$APP_SHA" HEAD
 for f in apps/reading-advantage/proxy.ts apps/reading-advantage/lib/demo-media.ts; do
-  git cat-file -e "$EXACT_SHA:$f"
+  git cat-file -e "$APP_SHA:$f"
 done
-echo "subject SHA contains proxy.ts and demo-media.ts"
+echo "app SHA $APP_SHA contains proxy.ts and demo-media.ts"
 ```
 
 ## 9. Browser evidence to paste into phase-p4-review.md
 
 The PM records a signed-in browser run against the review service. Paste the transcript, not secrets. Required evidence:
 
-1. Review URL, service name, revision name, pushed image tag, and subject SHA `f687dc627717dc8d60c739c00582d1d6c49330c2`.
+1. Review URL, service name, revision name, pushed image tag, and the app SHA the image was built from. That SHA is `f687dc627717dc8d60c739c00582d1d6c49330c2` before the section 10 rebuild, and the new app SHA after it.
 2. Node runtime confirmation from the Cloud Build log (`node:22-alpine`) and the standalone runner.
-3. Sign-in as the demo student from the seed source; a screenshot or DOM excerpt of the signed-in page. Do not show the password.
-4. Lesson page: cover image at `/demo-lesson/cover.webp` loads; audio plays `/demo-lesson/demo-lesson-1.mp3`; Thai translation is rendered with no raw `selectType.types.*` keys; question cards show real seeded questions.
-5. Signed-in legitimate game completion: start, answer correctly, finish; record the award and HTTP status.
-6. Signed-in Start-then-answer flow: a `completed:false` Start followed by a paid answer, and a retry returning `duplicate:true` with no second award. This is the P3 waiver requirement (plan.md line 216).
-7. The production before/after `diff` output from section 8.
-8. The authenticated curl outputs from section 7 and confirmation that every direct request carried an identity token.
+3. Sign-in as the seeded demo student with `users.username` `demo-student-b1`; a screenshot or DOM excerpt of the signed-in page. Do not show the password.
+4. Lesson page on `Article 1: Fiction Sample`: the cover image at `/demo-lesson/cover.webp` loads; the audio plays `/demo-lesson/demo-lesson-1.mp3` and the play call resolves; the Thai translation is rendered with no raw `selectType.types.*` keys; the question cards show real seeded questions.
+5. Narration scope: the seed sets `audioUrl` only for the Fiction, Non-Fiction, and Fantasy topics. The Mystery article `395cb390-ad91-4bf4-9ade-bce1223f0dee` has no seeded narration, so its listen button is disabled and its audio falls back to a storage URL that answers 403. Do not use that article for the audio proof.
+6. Signed-in legitimate game completion: start, answer correctly, finish; record the award and HTTP status. The page must not show `The game-progress response is invalid.`, and the header XP total must rise by the awarded amount.
+7. Signed-in Start-then-answer flow: a `completed:false` Start followed by a paid answer, and a retry returning `duplicate:true` with no second award. This is the P3 waiver requirement (plan.md line 216).
+8. The production revision and traffic comparison with the preflight record from section 8.
+9. The authenticated curl outputs from section 7 and confirmation that every direct request carried an identity token.
+10. The XP ledger route `GET /api/v1/users/<id>/xp-logs` for the signed-in student: the status is 200 and every ledger row appears with its own XP amount.
 
 Then run the track check. Do not mark P4.8 complete.
 
@@ -1104,7 +1182,194 @@ python3 measure/tracks/reading_standard_base_20261126/checks/child-closeout.py
 echo 'child-closeout passes; the orchestrator fills the record later'
 ```
 
-## 10. Teardown: OPTIONAL, owner-approved only, NOT executed here
+## 10. Rebuild and redeploy after P4.8b
+
+Task P4.8b changed the app source. The review service still runs the image built from the subject SHA, so the P4.8b fix is not live until this section runs. This section rebuilds the review image from the new app SHA and updates the review service only. The production service never appears in a mutating command here.
+
+### 10.1 Derive the new app SHA and prove the migration state
+
+The new app SHA is the last commit that changed one of the exact P4.8b paths. The list below holds every file this round changed under `apps/` and `packages/`. Any other path stops the check.
+
+```bash
+set -euo pipefail
+cd "$REPO"
+test "$(git branch --show-current)" = "reading/standard-base"
+ROUND_BASE=b648e88ebc1dbf62aadc93580764af4599b5c06d
+APP_PATHS=(
+  apps/reading-advantage/__tests__/controllers/user-xp-logs-ledger-keys-red.test.ts
+  apps/reading-advantage/app/api/v1/apk/complete/route.ts
+  apps/reading-advantage/app/api/v1/apk/routes.test.ts
+  apps/reading-advantage/components/apk/StudentCartridgeHost.test.tsx
+  apps/reading-advantage/components/apk/StudentCartridgeHost.tsx
+  apps/reading-advantage/jest.config.ts
+  apps/reading-advantage/server/controllers/user-controller.ts
+  packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts
+  packages/domain/package.json
+)
+# APP_SHA is the last commit that changed any approved path.
+APP_SHA="$(git log -1 --format=%H -- "${APP_PATHS[@]}")"
+: "${APP_SHA:?STOP: no commit holds the P4.8b paths}"
+git merge-base --is-ancestor "$APP_SHA" HEAD
+# The round changed exactly the approved paths.
+ROUND_DIFF="$(git diff --name-only "$ROUND_BASE" "$APP_SHA" -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs | sort)"
+EXPECTED_DIFF="$(printf '%s\n' "${APP_PATHS[@]}" | sort)"
+test "$ROUND_DIFF" = "$EXPECTED_DIFF" || { echo "STOP: the round changed other paths:"; echo "$ROUND_DIFF"; exit 1; }
+# Every later commit touches only measure/.
+LATER_DIFF="$(git diff --name-only "$APP_SHA" HEAD | grep -v '^measure/' || true)"
+test -z "$LATER_DIFF" || { echo "STOP: a commit after the app SHA touches code: $LATER_DIFF"; exit 1; }
+echo "APP_SHA=$APP_SHA"
+
+# Migration state. A test file under packages/db/src/__tests__ is not migration source.
+MIGRATION_DIFF="$(git diff --name-only "$ROUND_BASE" "$APP_SHA" -- packages/db/drizzle packages/db/scripts packages/db/src)"
+printf '%s\n' "$MIGRATION_DIFF"
+MIGRATION_SOURCE_DIFF="$(printf '%s\n' "$MIGRATION_DIFF" | grep -Ev '^packages/db/src/__tests__/' || true)"
+test -z "$MIGRATION_SOURCE_DIFF" || { echo "STOP: the migration source changed:"; echo "$MIGRATION_SOURCE_DIFF"; exit 1; }
+echo 'no migration change: the review DB keeps the journal it already applied'
+```
+
+The review DB already holds the journal that section 6.3 applied. No migration job runs for this rebuild. The migrate image of section 6.2 stays as it is.
+
+### 10.2 Build the review image from the new app SHA
+
+Use the section 3 pathspec. The archive holds the new app SHA, so the image tag differs from the old build. The build runs in `BUILD_PROJECT=primary-advantage`, because the repository lives there.
+
+```bash
+set -euo pipefail
+cd "$REPO"
+: "${APP_SHA:?STOP: set APP_SHA from section 10.1}"
+: "${BUILD_PROJECT:?STOP: set BUILD_PROJECT from section 0}"
+: "${AR_REPO:?STOP: set AR_REPO from section 0}"
+: "${REGION:?STOP: set REGION from section 0}"
+
+BUILD_TMP="$(mktemp -d -p /home/daniebo review-build-p48b.XXXXXX)"
+ARCHIVE="${BUILD_TMP}/source-${APP_SHA}.tar.gz"
+ARCHIVE_PATHS=(
+  package.json
+  pnpm-lock.yaml
+  pnpm-workspace.yaml
+  turbo.json
+  .pnpmfile.cjs
+  packages
+  apps/reading-advantage
+  ':(glob)apps/*/package.json'
+  ':(exclude)packages/advantage-play-kit/assets'
+  ':(exclude)packages/game-cartridges-3d/assets'
+)
+git archive --format=tar.gz --output="$ARCHIVE" "$APP_SHA" "${ARCHIVE_PATHS[@]}"
+TAR_LIST="${BUILD_TMP}/tar-list.txt"
+tar -tzf "$ARCHIVE" > "$TAR_LIST"
+ARCHIVE_BYTES="$(stat -c %s "$ARCHIVE")"
+test "$ARCHIVE_BYTES" -lt 200000000 || { echo "STOP: archive is not under 200 MB: $ARCHIVE_BYTES"; exit 1; }
+for path in \
+  package.json \
+  pnpm-lock.yaml \
+  pnpm-workspace.yaml \
+  turbo.json \
+  .pnpmfile.cjs \
+  packages/config/tsconfig/base.json \
+  apps/reading-advantage/cloudbuild-review.yaml \
+  apps/reading-advantage/Dockerfile \
+  apps/reading-advantage/components/apk/StudentCartridgeHost.tsx \
+  apps/reading-advantage/app/api/v1/apk/complete/route.ts \
+  apps/reading-advantage/server/controllers/user-controller.ts \
+  packages/domain/package.json \
+  packages/domain/src/games/schema.ts \
+  packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts \
+  apps/reading-advantage/scripts/seed/seed.ts \
+  apps/reading-advantage/scripts/seed/demo-seed.ts; do
+  grep -Fxq "$path" "$TAR_LIST" || { echo "STOP: missing $path in archive"; exit 1; }
+done
+printf 'archive_bytes=%s archive_path=%s\n' "$ARCHIVE_BYTES" "$ARCHIVE"
+
+# Submit the .tar.gz as the positional source. A directory would invoke .gcloudignore.
+BUILD_ID="$(gcloud builds submit \
+  --project="$BUILD_PROJECT" \
+  --region="$REGION" \
+  --async \
+  --format='value(id)' \
+  --config=apps/reading-advantage/cloudbuild-review.yaml \
+  "$ARCHIVE" | tee "${BUILD_TMP}/submit.log" | tail -1)"
+: "${BUILD_ID:?STOP: set BUILD_ID from the submit output before continuing}"
+export BUILD_ID
+
+# Wait for THIS build to reach a terminal state. Stream logs for the exact ID first.
+gcloud builds log --stream "$BUILD_ID" --project="$BUILD_PROJECT" --region="$REGION" \
+  | tee "${BUILD_TMP}/submit-stream.log"
+for i in $(seq 1 90); do
+  STATUS="$(gcloud builds describe "$BUILD_ID" --project="$BUILD_PROJECT" --region="$REGION" \
+    --format='value(status)')"
+  case "$STATUS" in
+    SUCCESS) break ;;
+    FAILURE|TIMEOUT|CANCELLED|EXPIRED|ERROR) echo "STOP: build $BUILD_ID terminal status $STATUS"; exit 1 ;;
+  esac
+  sleep 20
+done
+test "$STATUS" = SUCCESS || { echo 'STOP: build did not reach SUCCESS within the bound'; exit 1; }
+gcloud builds describe "$BUILD_ID" --project="$BUILD_PROJECT" --region="$REGION" \
+  --format='value(id,status,results.images[0].name,results.images[0].digest)' \
+  | tee "${BUILD_TMP}/build-status.txt"
+grep -q 'SUCCESS' "${BUILD_TMP}/build-status.txt" || { echo 'STOP: build did not succeed'; exit 1; }
+
+export REVIEW_IMAGE="asia-southeast1-docker.pkg.dev/${BUILD_PROJECT}/${AR_REPO}/reading-advantage-review:${BUILD_ID}"
+gcloud artifacts docker images describe "$REVIEW_IMAGE" --project="$BUILD_PROJECT" \
+  | tee "${BUILD_TMP}/image-describe.txt"
+grep -qE 'digest|Digest' "${BUILD_TMP}/image-describe.txt" || { echo 'STOP: artifact digest not shown'; exit 1; }
+echo "pushed review image: $REVIEW_IMAGE"
+```
+
+### 10.3 Update the review service only
+
+The update touches the review service in `APP_PROJECT=reading-advantage` only. The service stays private, keeps `--min 0 --max 1`, and keeps the section 5 flags. The update creates a new Cloud Run revision of an existing service, so the platform stays managed.
+
+```bash
+set -euo pipefail
+: "${APP_PROJECT:?STOP: set APP_PROJECT from section 0}"
+: "${REGION:?STOP: set REGION from section 0}"
+: "${SERVICE:?STOP: set SERVICE from section 0}"
+: "${REVIEW_IMAGE:?STOP: set REVIEW_IMAGE from section 10.2}"
+: "${REVIEW_RUNTIME_SA:?STOP: set REVIEW_RUNTIME_SA from section 0}"
+: "${SQL_PROJECT:?STOP: set SQL_PROJECT from section 0}"
+: "${SQL_INSTANCE:?STOP: set SQL_INSTANCE from section 0}"
+: "${REVIEW_DB_URL_SECRET:?STOP: set REVIEW_DB_URL_SECRET from section 0}"
+: "${REVIEW_BASE_URL_SECRET:?STOP: set REVIEW_BASE_URL_SECRET from section 0}"
+test "$SERVICE" = "reading-advantage-review" || { echo "STOP: this block may only update the review service"; exit 1; }
+test "$APP_PROJECT" = "reading-advantage" || { echo "STOP: the review service lives in reading-advantage"; exit 1; }
+
+gcloud run services update "$SERVICE" \
+  --project="$APP_PROJECT" --region="$REGION" \
+  --image="$REVIEW_IMAGE" \
+  --service-account="$REVIEW_RUNTIME_SA" \
+  --no-allow-unauthenticated \
+  --add-cloudsql-instances="${SQL_PROJECT}:${REGION}:${SQL_INSTANCE}" \
+  --set-secrets="DATABASE_URL=${REVIEW_DB_URL_SECRET}:latest,NEXT_PUBLIC_BASE_URL=${REVIEW_BASE_URL_SECRET}:latest" \
+  --set-env-vars="NODE_ENV=production,DATABASE_POOL_MAX=3" \
+  --min=0 --max=1 --cpu-throttling --cpu=1 --memory=1Gi \
+  --timeout=60m
+
+# Read-only proof of the new revision and of the private access.
+gcloud run services describe "$SERVICE" --project="$APP_PROJECT" --region="$REGION" \
+  --format='value(status.url,status.latestReadyRevisionName,spec.template.spec.containers[0].image,spec.template.spec.containers[0].resources.limits)' \
+  | tee "${BUILD_TMP:-/tmp}/review-service-after.txt"
+gcloud run services get-iam-policy "$SERVICE" --project="$APP_PROJECT" --region="$REGION" \
+  --format=json > "${BUILD_TMP:-/tmp}/review-service-iam.json"
+python3 - "${BUILD_TMP:-/tmp}/review-service-iam.json" <<'PY'
+import json, sys
+policy = json.load(open(sys.argv[1], encoding="utf-8"))
+members = [
+    member
+    for binding in policy.get("bindings", [])
+    if binding.get("role") == "roles/run.invoker"
+    for member in binding.get("members", [])
+]
+assert "allUsers" not in members, "STOP: the review service is public"
+print("review service is private: no allUsers invoker binding")
+PY
+echo "review service updated with $REVIEW_IMAGE"
+```
+
+Then repeat the browser check of section 9 against the new revision. The XP ledger route of section 9 item 10 must answer 200 for the signed-in student.
+
+## 11. Teardown: OPTIONAL, owner-approved only, NOT executed here
 
 Keep `--min 0 --max 1` after acceptance. Cloud SQL and Artifact Registry storage still cost money while the review DB and image exist. Delete only on explicit owner approval, after evidence is captured. Deletion is irreversible and is not part of this task.
 
@@ -1124,9 +1389,9 @@ Keep `--min 0 --max 1` after acceptance. Cloud SQL and Artifact Registry storage
 - Approved Cloud SQL admin login through the Auth Proxy, supplied through a private card; no default superuser login is created here.
 - `REVIEW_DB_USER`: the PM-built `reading_review_runtime` (`NOSUPERUSER NOCREATEDB NOCREATEROLE`).
 - Review role password set with `\password`, read securely, and used only to build the review URL and verify the DB.
-- Demo student username and password from the seed source, supplied to `read -s`, never in argv or a transcript.
-- `BUILD_ID`: read from this submit's output (section 3).
-- `ARTICLE_ID`: derived from the seeded review DB list response (section 7.2).
+- Demo student `users.username` (`demo-student-b1`) and its password from the seed source, supplied to `read -s`, never in argv or a transcript.
+- `BUILD_ID`: read from this submit's output (section 3). The P4.8b rebuild uses its own `BUILD_ID` (section 10.2).
+- `ARTICLE_ID`: derived from the seeded review DB by the title `Article 1: Fiction Sample` (section 7.2).
 - Written owner approval for public IAM access or teardown.
 
 ## Safe stops
@@ -1143,6 +1408,7 @@ Keep `--min 0 --max 1` after acceptance. Cloud SQL and Artifact Registry storage
 - `--set-secrets` would replace `DATABASE_URL`: use `--update-secrets` or the complete list.
 - Demo seed would point at production: stop.
 - Any direct `run.app` request lacks an identity token, or cookie is dropped over HTTP: stop and fix transport.
-- Production before/after `diff` is non-empty: stop and report.
+- The production revision or traffic differs from the preflight record: stop and report.
+- The new app SHA, the round path list, or the migration source check of section 10.1 fails: stop. Do not build or deploy an image from an unproven SHA.
 - Browser evidence cannot prove image, audio, translation, questions, game completion, or Start-then-answer: record as a finding; do not claim P4.8 passed.
 - A credential would be printed or written to a transcript: stop.

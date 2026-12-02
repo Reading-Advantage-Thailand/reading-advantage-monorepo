@@ -21,6 +21,7 @@ import {
   type StandardExperienceCartridge,
 } from "@reading-advantage/advantage-play-kit/presentation";
 import type { GameInput, GameTerminalOutcome } from "@reading-advantage/advantage-play-kit/runtime";
+import { gameCompletionResultSchema } from "@reading-advantage/domain/games/schema";
 import {
   cartridgeLoaders,
   CARTRIDGE_CHALLENGE_CAPABILITIES,
@@ -62,12 +63,9 @@ type HostLoadError = {
   unauthenticated: boolean;
 };
 
-const completionResponseSchema = z.object({
-  xpEarned: z.number().int().min(0),
-  activityId: z.string().min(1),
-  duplicate: z.boolean(),
-  status: z.literal(200),
-}).strict();
+// The client accepts exactly the domain completion contract. The schema subpath holds only
+// zod and the game contracts, so it loads in the browser without the database client.
+const completionResponseSchema = gameCompletionResultSchema;
 
 /**
  * Reads a safe message from an untrusted JSON error payload.

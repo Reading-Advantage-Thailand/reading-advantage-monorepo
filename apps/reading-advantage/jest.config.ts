@@ -48,6 +48,7 @@ const config: Config = {
     "^@reading-advantage/api/routes/apk-challenges$": "<rootDir>/../../packages/api/src/routes/apk-challenges/index.ts",
     "^@reading-advantage/types$": "<rootDir>/../../packages/types/src/index.ts",
     "^@reading-advantage/domain$": "<rootDir>/../../packages/domain/src/index.ts",
+    "^@reading-advantage/domain/games/schema$": "<rootDir>/../../packages/domain/src/games/schema.ts",
     "^@reading-advantage/domain/games$": "<rootDir>/../../packages/domain/src/games/index.ts",
     "^@reading-advantage/domain/rpg$": "<rootDir>/../../packages/domain/src/rpg/index.ts",
     "^@reading-advantage/domain/challenges$": "<rootDir>/../../packages/domain/src/challenges/index.ts",
