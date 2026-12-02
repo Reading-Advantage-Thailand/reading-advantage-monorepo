@@ -7,7 +7,10 @@
 import {
   LegacyTransformError,
   WRITE_ORDER,
+  compareInvariants,
+  computeInvariants,
   createTransformContext,
+  mapIdValue,
   tables,
   type LegacyRow,
   type PasswordHasher,
@@ -109,13 +112,75 @@ function assertKnownColumns(table: TableTransform, row: LegacyRow): void {
   }
 }
 
+/** Target tables where migrations seed a row, so existing rows that the transform does not own are allowed. */
+const EXTRA_ROWS_ALLOWED: ReadonlySet<string> = new Set(["schools"]);
+
+/** Target properties that never take part in the divergence check (a rerun hashes with a new salt). */
+const COMPARE_EXCLUDED: ReadonlySet<string> = new Set(["password"]);
+
+/** Legacy tables, and the target properties that read back, for the source-versus-target invariants. */
+const INVARIANT_TABLES: ReadonlyArray<{ legacy: string; target: string; props: string[] }> = [
+  { legacy: "users", target: "users", props: ["id", "xp"] },
+  { legacy: "classroomTeachers", target: "classroom_teachers", props: ["teacherId"] },
+  { legacy: "classroomStudents", target: "classroom_students", props: ["classroomId"] },
+  { legacy: "UserActivity", target: "user_activity", props: ["id", "userId", "xpEarned"] },
+  { legacy: "XPLogs", target: "xp_logs", props: ["userId", "xpEarned"] },
+  { legacy: "MultipleChoiceQuestion", target: "multiple_choice_questions", props: ["articleId"] },
+  { legacy: "ShortAnswerQuestion", target: "short_answer_questions", props: ["articleId"] },
+  { legacy: "LongAnswerQuestion", target: "long_answer_questions", props: ["articleId"] },
+];
+
+/** Normalizes a value for the divergence check: dates, JSON, and numbers compare by value. */
+function normalizeValue(value: unknown): unknown {
+  if (value === undefined || value === null) return null;
+  if (value instanceof Date) return value.toISOString();
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}T/.test(value)) {
+    const time = Date.parse(value);
+    return Number.isNaN(time) ? value : new Date(time).toISOString();
+  }
+  if (typeof value === "object") return stableJson(value);
+  return value;
+}
+
+function stableJson(value: unknown): string {
+  return JSON.stringify(value, (_key, inner: unknown) => {
+    if (inner instanceof Date) return inner.toISOString();
+    if (inner !== null && typeof inner === "object" && !Array.isArray(inner)) {
+      return Object.fromEntries(Object.entries(inner as Record<string, unknown>).sort(([x], [y]) => x.localeCompare(y)));
+    }
+    return inner;
+  });
+}
+
+function sameValue(a: unknown, b: unknown): boolean {
+  const x = normalizeValue(a);
+  const y = normalizeValue(b);
+  if (typeof x === "number" && typeof y === "number") {
+    return Math.abs(x - y) <= 1e-6 * Math.max(1, Math.abs(x), Math.abs(y));
+  }
+  return x === y;
+}
+
+/** Target properties the divergence check compares for one table. */
+function compareProps(rows: LegacyRow[]): string[] {
+  const props = new Set<string>();
+  for (const row of rows) for (const key of Object.keys(row)) if (!COMPARE_EXCLUDED.has(key)) props.add(key);
+  return [...props];
+}
+
 /**
- * Runs the transform. It reads the source, maps every row in memory (any unmapped value fails
- * the run before a write), then writes only rows the target does not hold yet, in foreign-key
- * order. A rerun changes no row. The source adapter is never written.
+ * Runs the transform. It reads the source, registers every source primary key, maps every row in
+ * memory (any unmapped value or missing parent fails the run before a write), checks the existing
+ * target rows (a divergent row, or a row the transform does not own, fails the run), then writes
+ * only rows the target does not hold yet, in foreign-key order. When the target adapter can read
+ * back (`readKeys`), the runner then verifies every table count and the source-versus-target
+ * invariants (row counts, `users.xp`, `user_activity.xp_earned`, ledger XP per user, classes per
+ * teacher, students per class, questions per article); a failure throws so that the caller's
+ * transaction rolls back every write. A rerun changes no row. The source adapter is never written.
  * @param args Adapters, hasher, reserved school id, and an optional log sink.
  * @returns The target tables written and the mapped counts.
- * @throws LegacyTransformError on an unmapped column, label, parent, subject, or username.
+ * @throws LegacyTransformError on an unmapped column, label, parent, subject, username, divergent
+ * row, extra row, count, or invariant.
  */
 export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResult> {
   const { source, target, log } = args;
@@ -142,6 +207,15 @@ export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResul
     if (!migratedIds.has(String(row["id"])) && typeof username === "string") ctx.registerUsername(username);
   }
 
+  // A parent is present when its row exists in the dump: register every source key first, so the
+  // check does not depend on row order and a derived id alone never counts.
+  for (const table of tables) {
+    if (table.inRunner === false || table.idTable === undefined) continue;
+    for (const row of await readSource(table.sourceTable ?? table.legacyTable)) {
+      ctx.mapId(table.idTable, String(row["id"]));
+    }
+  }
+
   const pending = new Map<string, LegacyRow[]>();
   for (const table of tables) {
     if (table.inRunner === false) continue;
@@ -166,35 +240,103 @@ export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResul
     throw new LegacyTransformError(`no write order for ${unknownTargets.join(", ")}`);
   }
 
+  // users.license_id has no foreign key, so the runner checks the parent row here.
+  const licenseIds = new Set((pending.get("licenses") ?? []).map((row) => String(row["id"])));
+  for (const row of pending.get("users") ?? []) {
+    const licenseId = row["licenseId"];
+    if (typeof licenseId === "string" && !licenseIds.has(licenseId)) {
+      throw new LegacyTransformError("missing parent row in licenses for users.licenseId");
+    }
+  }
+
   const mappedCounts: Record<string, number> = {};
   const tablesWritten: string[] = [];
+  const fresh = new Map<string, LegacyRow[]>();
   for (const targetTable of WRITE_ORDER) {
     const rows = pending.get(targetTable) ?? [];
     mappedCounts[targetTable] = rows.length;
-    if (rows.length === 0) continue;
     const props = keyPropsFor(targetTable);
-    const seen = new Set<string>();
+    const seen = new Map<string, LegacyRow>();
     for (const row of rows) {
       const key = keyOf(row, props);
       if (seen.has(key)) throw new LegacyTransformError(`duplicate key in mapped ${targetTable}`);
-      seen.add(key);
+      seen.set(key, row);
     }
+    // Existing target rows: each must equal its mapped row, and none may be foreign to the transform.
+    const readProps = [...new Set([...props, ...compareProps(rows)])];
+    const existing = await readTargetKeys(targetTable, readProps);
+    const present = new Set<string>();
+    for (const row of existing) {
+      const key = keyOf(row, props);
+      const mapped = seen.get(key);
+      if (!mapped) {
+        if (!EXTRA_ROWS_ALLOWED.has(targetTable)) {
+          throw new LegacyTransformError(`unexpected existing row in ${targetTable}`);
+        }
+        continue;
+      }
+      for (const prop of compareProps([mapped])) {
+        if (!sameValue(row[prop], mapped[prop])) {
+          throw new LegacyTransformError(`divergent existing row in ${targetTable} (column ${prop})`);
+        }
+      }
+      present.add(key);
+    }
+    fresh.set(targetTable, rows.filter((row) => !present.has(keyOf(row, props))));
   }
+
   for (const targetTable of WRITE_ORDER) {
     const rows = pending.get(targetTable) ?? [];
+    const toWrite = fresh.get(targetTable) ?? [];
     if (rows.length === 0) continue;
-    const props = keyPropsFor(targetTable);
-    const existing = new Set((await readTargetKeys(targetTable, props)).map((row) => keyOf(row, props)));
-    const fresh = rows.filter((row) => !existing.has(keyOf(row, props)));
-    if (fresh.length === 0) {
+    if (toWrite.length === 0) {
       log?.(`wrote ${targetTable}: 0 of ${rows.length} rows (already present)`);
       continue;
     }
-    await target.writeTable(targetTable, fresh);
+    await target.writeTable(targetTable, toWrite);
     tablesWritten.push(targetTable);
-    log?.(`wrote ${targetTable}: ${fresh.length} of ${rows.length} rows`);
+    log?.(`wrote ${targetTable}: ${toWrite.length} of ${rows.length} rows`);
+  }
+
+  const readBack = target.readKeys?.bind(target);
+  if (readBack) {
+    await verifyAfterWrite({ readKeys: readBack, pending, readSource });
+    log?.("verified: table counts and invariants");
   }
   return { tablesWritten, mappedCounts };
+}
+
+/**
+ * Verifies the target after the writes: every table holds its mapped rows (a table with a seeded
+ * row may hold more), and the source-versus-target invariants match. Throws on any difference,
+ * so the caller's transaction rolls back every write.
+ */
+async function verifyAfterWrite(args: {
+  readKeys: NonNullable<TableAdapter["readKeys"]>;
+  pending: Map<string, LegacyRow[]>;
+  readSource: (name: string) => Promise<LegacyRow[]>;
+}): Promise<void> {
+  const { readKeys, pending, readSource } = args;
+  for (const targetTable of WRITE_ORDER) {
+    const rows = pending.get(targetTable) ?? [];
+    const written = await readKeys(targetTable, keyPropsFor(targetTable));
+    const equal = EXTRA_ROWS_ALLOWED.has(targetTable) ? written.length >= rows.length : written.length === rows.length;
+    if (!equal) throw new LegacyTransformError(`table count differs in ${targetTable}`);
+  }
+  const sourceDump: Record<string, LegacyRow[]> = {};
+  const targetDump: Record<string, LegacyRow[]> = {};
+  for (const entry of INVARIANT_TABLES) {
+    sourceDump[entry.legacy] = await readSource(entry.legacy);
+    targetDump[entry.target] = await readKeys(entry.target, entry.props);
+  }
+  const comparison = compareInvariants(
+    computeInvariants(sourceDump, { mapId: (table, id) => mapIdValue(table, id) }),
+    computeInvariants(targetDump),
+  );
+  if (!comparison.ok) {
+    const sections = [...new Set(comparison.diffs.map((line) => line.split(".")[0]))];
+    throw new LegacyTransformError(`invariants differ in ${sections.join(", ")}`);
+  }
 }
 
 function camelCase(name: string): string {

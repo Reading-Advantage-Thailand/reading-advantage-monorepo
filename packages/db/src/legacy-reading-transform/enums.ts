@@ -44,19 +44,3 @@ export function mapEnumLabel(enumName: string, label: string): string {
   }
   return label;
 }
-
-/**
- * Maps a legacy label that may belong to any of several enums. Legacy `chapter_trackings.status`
- * is typed `QuizStatus`, while the P5.2 fixture also uses a `Status` label there, so the transform
- * accepts the union and still fails closed on every other label.
- * @param enumNames Candidate legacy enum names.
- * @param label Stored label.
- * @returns The target label.
- * @throws LegacyTransformError when no candidate enum holds the label.
- */
-export function mapEnumLabelOneOf(enumNames: readonly string[], label: string): string {
-  for (const name of enumNames) {
-    if (LEGACY_ENUM_LABELS[name]?.includes(label)) return label;
-  }
-  throw new LegacyTransformError(`unknown label for enums ${enumNames.join(" or ")}`);
-}

@@ -5,8 +5,12 @@ import { tables } from "./tables.js";
 export interface Invariants {
   /** Row count per legacy table name. */
   rows: Record<string, number>;
-  /** Sum of `xp_earned` per user. */
+  /** Sum of the xp ledger `xp_earned` per user. */
   xpTotals: Record<string, number>;
+  /** `users.xp` per user. */
+  userXp: Record<string, number>;
+  /** Sum of `user_activity.xp_earned` per user. A legacy dump derives it from the ledger sums. */
+  activityXp: Record<string, number>;
   /** Classroom teacher rows per teacher. */
   classesPerTeacher: Record<string, number>;
   /** Classroom student rows per classroom. */
@@ -59,12 +63,30 @@ export function sumXpByUserActivity(xpLogRows: LegacyRow[]): Map<string, number>
  */
 export function computeInvariants(dump: Record<string, LegacyRow[]>, options: InvariantOptions = {}): Invariants {
   const mapId = options.mapId ?? ((_table: string, id: string) => id);
-  const out: Invariants = { rows: {}, xpTotals: {}, classesPerTeacher: {}, studentsPerClass: {}, questionsPerArticle: {} };
+  const out: Invariants = {
+    rows: {},
+    xpTotals: {},
+    userXp: {},
+    activityXp: {},
+    classesPerTeacher: {},
+    studentsPerClass: {},
+    questionsPerArticle: {},
+  };
+  const ledgerSums = sumXpByUserActivity(
+    dump["XPLogs"] ?? dump["xp_logs"] ?? [],
+  );
   for (const [name, rows] of Object.entries(dump)) {
     const legacy = TARGET_TO_LEGACY.get(name) ?? name;
     out.rows[legacy] = rows.length;
     for (const row of rows) {
-      if (legacy === "XPLogs") {
+      if (legacy === "users") {
+        out.userXp[String(pick(row, "id"))] = Number(pick(row, "xp") ?? 0);
+      } else if (legacy === "UserActivity") {
+        const user = String(pick(row, "user_id", "userId"));
+        const stored = pick(row, "xpEarned", "xp_earned");
+        const earned = stored !== undefined ? Number(stored) : (ledgerSums.get(`${user}|${String(row["id"])}`) ?? 0);
+        bump(out.activityXp, user, earned);
+      } else if (legacy === "XPLogs") {
         bump(out.xpTotals, String(pick(row, "user_id", "userId")), Number(pick(row, "xp_earned", "xpEarned") ?? 0));
       } else if (legacy === "classroomTeachers") {
         bump(out.classesPerTeacher, String(pick(row, "teacher_id", "teacherId")));

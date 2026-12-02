@@ -15,8 +15,10 @@ export interface ClassroomTeacher {
 export interface TransformContext {
   /** Maps a legacy id to a target uuid and records the parent as present. */
   mapId(table: string, legacyId: string): string;
-  /** Returns the mapped id of a parent. Throws when the parent was never mapped. */
+  /** Returns the mapped id of a parent. Throws when the parent row was never mapped (a derived id alone does not count). */
   requireMapped(table: string, legacyId: string): string;
+  /** Finds the mapped id of a legacy id among the named tables, or null when no mapped row owns the id. */
+  resolveReference(tables: readonly string[], legacyId: string): string | null;
   /** Records a username that already exists on the target. A derived name that equals it fails closed. */
   registerUsername(name: string): void;
   /** Binds one Google subject to one user. A second subject for the user or a second user for the subject throws. */
@@ -70,6 +72,7 @@ export interface TransformContextOptions {
  */
 export function createTransformContext(options: TransformContextOptions): TransformContext {
   const mapped = new Map<string, string>();
+  const byTable = new Map<string, Map<string, string>>();
   const names = new Map<string, string | null>();
   const schools = new Map<string, string | null>();
   const subjectByUser = new Map<string, string>();
@@ -83,14 +86,27 @@ export function createTransformContext(options: TransformContextOptions): Transf
     mapId(table, legacyId) {
       const id = mapIdValue(table, legacyId);
       mapped.set(`${table}:${legacyId}`, id);
+      let ids = byTable.get(table);
+      if (!ids) {
+        ids = new Map<string, string>();
+        byTable.set(table, ids);
+      }
+      ids.set(legacyId, id);
       return id;
     },
     requireMapped(table, legacyId) {
       const id = mapped.get(`${table}:${legacyId}`);
       if (id === undefined) {
-        throw new LegacyTransformError(`missing parent row in ${table} for id ${legacyId}`);
+        throw new LegacyTransformError(`missing parent row in ${table}`);
       }
       return id;
+    },
+    resolveReference(tableNames, legacyId) {
+      for (const table of tableNames) {
+        const id = byTable.get(table)?.get(legacyId);
+        if (id !== undefined) return id;
+      }
+      return null;
     },
     registerUsername(name) {
       this.takenUsernames.add(name.toLowerCase());
@@ -98,11 +114,11 @@ export function createTransformContext(options: TransformContextOptions): Transf
     linkGoogleSubject(userId, subject) {
       const knownSubject = subjectByUser.get(userId);
       if (knownSubject !== undefined && knownSubject !== subject) {
-        throw new LegacyTransformError(`user ${userId} has more than one Google subject`);
+        throw new LegacyTransformError("a user has more than one Google subject");
       }
       const knownUser = userBySubject.get(subject);
       if (knownUser !== undefined && knownUser !== userId) {
-        throw new LegacyTransformError(`a Google subject belongs to more than one user (user ${userId})`);
+        throw new LegacyTransformError("a Google subject belongs to more than one user");
       }
       subjectByUser.set(userId, subject);
       userBySubject.set(subject, userId);

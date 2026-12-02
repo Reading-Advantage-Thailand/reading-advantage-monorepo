@@ -4,7 +4,7 @@
  */
 export { LegacyTransformError } from "./errors.js";
 export { LEGACY_ID_NAMESPACE, isUuid, uuidV5, mapIdValue } from "./ids.js";
-export { LEGACY_ENUM_LABELS, mapEnumLabel, mapEnumLabelOneOf } from "./enums.js";
+export { LEGACY_ENUM_LABELS, mapEnumLabel } from "./enums.js";
 export { transformPassword, type PasswordHasher } from "./passwords.js";
 export {
   createTransformContext,

@@ -5,6 +5,7 @@
  * The source is an in-memory dump built from the P5.2 fixtures with legal column values.
  */
 import { PGlite } from "@electric-sql/pglite";
+import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/pglite";
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -78,7 +79,7 @@ function sourceDump(): Record<string, LegacyRow[]> {
     classroomStudents: [F.classroomStudentsRow({ createdAt: when })],
     classroomTeachers: [F.classroomTeachersRow({ createdAt: when })],
     article: [F.articleRow({ createdAt: when, updatedAt: when })],
-    MultipleChoiceQuestion: [F.mcqRow({ createdAt: when, updatedAt: when })],
+    MultipleChoiceQuestion: [F.mcqRow({ chapter_id: F.IDS.chapter1, createdAt: when, updatedAt: when })],
     ShortAnswerQuestion: [F.saqRow({ createdAt: when, updatedAt: when })],
     LongAnswerQuestion: [F.laqRow({ createdAt: when, updatedAt: when })],
     stories: [F.storyRow({ created_at: when, updated_at: when })],
@@ -91,7 +92,14 @@ function sourceDump(): Record<string, LegacyRow[]> {
     assignments: [F.assignmentRow({ createdAt: when, updatedAt: when })],
     student_assignments: [F.studentAssignmentRow({ completed_at: when, started_at: when, createdAt: when, updatedAt: when })],
     assignment_notifications: [F.assignmentNotificationRow({ created_at: when, updated_at: when })],
-    UserActivity: [F.userActivityRow({ createdAt: when, updatedAt: when })],
+    UserActivity: [
+      F.userActivityRow({
+        target_id: F.IDS.article1,
+        details: { articleId: F.IDS.article1, questionId: F.IDS.mcq1, isCorrect: true, pages: 3 },
+        createdAt: when,
+        updatedAt: when,
+      }),
+    ],
     XPLogs: [
       F.xpLogRow({ createdAt: when, updatedAt: when }),
       F.xpLogRow({ id: F.IDS.xp2, activity_type: "ARTICLE_RATING", xp_earned: 5, createdAt: when, updatedAt: when }),
@@ -99,10 +107,10 @@ function sourceDump(): Record<string, LegacyRow[]> {
     game_rankings: [F.gameRankingRow({ created_at: when, updated_at: when })],
     user_word_records: [F.wordRecordRow({ due: when, created_at: when, updated_at: when })],
     user_sentence_records: [F.sentenceRecordRow({ update_score: true, due: when, created_at: when, updated_at: when })],
-    learning_goals: [F.learningGoalRow({ start_date: when, target_date: when, created_at: when, updated_at: when })],
+    learning_goals: [F.learningGoalRow({ target_value: 25.5, current_value: 24.4, start_date: when, target_date: when, created_at: when, updated_at: when })],
     goal_milestones: [without(F.goalMilestoneRow({ created_at: when }), "updated_at")],
     goal_progress_logs: [F.goalProgressRow({ created_at: when })],
-    ai_insights: [F.aiInsightRow({ created_at: when, updated_at: when })],
+    ai_insights: [F.aiInsightRow({ license_id: F.IDS.license1, created_at: when, updated_at: when })],
     ai_insight_cache: [F.aiInsightCacheRow({ expires_at: when, created_at: when, updated_at: when })],
     genre_adjacencies: [F.genreAdjacencyRow({ created_at: when, updated_at: when })],
     ra_cefr_mappings: [F.raCefrRow({ created_at: when, updated_at: when })],
@@ -190,6 +198,83 @@ describe("P5.3 runner against the real schema", () => {
     const ledger = await client.query<{ total: number }>("select sum(xp_earned)::int as total from xp_logs");
     expect(ledger.rows[0]?.total).toBe(15);
   });
+
+  it("keeps every reference readable by the runtime readers (F1)", async () => {
+    const chapterId = mapIdValue("chapters", F.IDS.chapter1);
+    const articleId = mapIdValue("articles", F.IDS.article1);
+    const questions = await client.query<{ n: number }>(
+      "select count(*)::int as n from multiple_choice_questions where chapter_id = $1",
+      [chapterId],
+    );
+    expect(questions.rows[0]?.n).toBe(1);
+    // question-controller: the activity of an article is found by details.articleId, its XP by the activity id.
+    const activity = await client.query<{ id: string; target_id: string; details: Record<string, unknown> }>(
+      "select id, target_id, details from user_activity where details->>'articleId' = $1",
+      [articleId],
+    );
+    expect(activity.rows.length).toBe(1);
+    expect(activity.rows[0]?.target_id).toBe(articleId);
+    expect(activity.rows[0]?.details["questionId"]).toBe(mapIdValue("multiple_choice_questions", F.IDS.mcq1));
+    expect(activity.rows[0]?.details["pages"]).toBe(3);
+    const ledger = await client.query<{ total: number }>(
+      "select sum(xp_earned)::int as total from xp_logs where activity_id = $1",
+      [activity.rows[0]?.id],
+    );
+    expect(ledger.rows[0]?.total).toBe(15);
+    const insight = await client.query<{ classroom_id: string; license_id: string }>(
+      "select classroom_id, license_id from ai_insights",
+    );
+    expect(insight.rows[0]?.classroom_id).toBe(mapIdValue("classrooms", F.IDS.classroom1));
+    expect(insight.rows[0]?.license_id).toBe(mapIdValue("licenses", F.IDS.license1));
+  });
+
+  it("derives a game completion the domain game query can read (F4)", async () => {
+    const rows = await db
+      .select({ gameType: schema.gameCompletions.gameType, activityId: schema.gameCompletions.activityId })
+      .from(schema.gameCompletions)
+      .where(eq(schema.gameCompletions.gameType, "dragon-flight"));
+    expect(rows.length).toBe(1);
+    expect(rows[0]?.activityId).toBe(`game:dragon-flight:cutover-${F.IDS.ranking1}`);
+    const ranking = await client.query<{ game_type: string }>("select game_type from game_rankings");
+    expect(ranking.rows[0]?.game_type).toBe("DRAGON_FLIGHT");
+  });
+
+  it("stores fractional goal values as integers (F5)", async () => {
+    const goal = await client.query<{ target_value: number; current_value: number }>(
+      "select target_value, current_value from learning_goals",
+    );
+    expect(goal.rows[0]?.target_value).toBe(26);
+    expect(goal.rows[0]?.current_value).toBe(24);
+  });
+
+  it("rejects a divergent existing row with no new write (F2)", async () => {
+    await client.exec("update users set xp = 9999 where id = 'alpha-user-01'");
+    const source = sourceAdapter(sourceDump());
+    const target = await createTargetAdapter(db as never);
+    const writes: string[] = [];
+    const watching = { ...target, writeTable: async (name: string, rows: LegacyRow[]) => { writes.push(name); return target.writeTable(name, rows); } };
+    await expect(
+      runLegacyReadingTransform({ source, target: watching, hashPassword: fakeHashPassword, reservedSchoolId: mapIdValue("schools", RESERVED_SCHOOL_KEY) }),
+    ).rejects.toThrow(/divergent existing row in users/);
+    expect(writes.length).toBe(0);
+    await client.exec("update users set xp = 120 where id = 'alpha-user-01'");
+  });
+
+  it("rolls every write back when a post-write invariant fails (F2)", async () => {
+    const fresh = new PGlite();
+    const freshDb = drizzle(fresh, { schema });
+    for (const migration of migrationScripts()) await fresh.exec(migration);
+    // A target that loses one ledger row: the post-write check must catch it.
+    await expect(
+      freshDb.transaction(async (tx) => {
+        const txTarget = await createTargetAdapter(tx as never);
+        const txLossy = { ...txTarget, writeTable: async (name: string, rows: LegacyRow[]) => txTarget.writeTable(name, name === "xp_logs" ? rows.slice(1) : rows) };
+        await runLegacyReadingTransform({ source: sourceAdapter(sourceDump()), target: txLossy, hashPassword: fakeHashPassword });
+      }),
+    ).rejects.toThrow(/table count differs in xp_logs/);
+    expect((await fresh.query<{ n: number }>("select count(*)::int as n from users")).rows[0]?.n).toBe(0);
+    expect((await fresh.query<{ n: number }>("select count(*)::int as n from accounts")).rows[0]?.n).toBe(0);
+  }, 120_000);
 
   it("fails closed on a username that exists on the target and is not migrated", async () => {
     const other = new PGlite();

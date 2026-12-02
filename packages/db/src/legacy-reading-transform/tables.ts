@@ -1,6 +1,7 @@
 import type { LegacyRow, TransformContext } from "./context.js";
 import { LegacyTransformError } from "./errors.js";
-import { mapEnumLabel, mapEnumLabelOneOf } from "./enums.js";
+import { mapEnumLabel } from "./enums.js";
+import { mapIdValue } from "./ids.js";
 import { deriveUsername } from "./usernames.js";
 
 /** Result of one row transform: one target row, several rows, or null to skip the row. */
@@ -24,6 +25,8 @@ export interface TableTransform {
   inRunner?: boolean;
   /** Target property names of the key. Defaults to `["id"]`. */
   keyProps?: string[];
+  /** Id-map table name of this table's own primary key. The runner registers every source id before mapping, so parent checks do not depend on row order. */
+  idTable?: string;
 }
 
 /** Reads a required, non-null text value. */
@@ -66,6 +69,82 @@ function optionalParent(ctx: TransformContext, table: string, row: LegacyRow, co
   return value === null ? null : ctx.requireMapped(table, value);
 }
 
+/** Derives the target id of a text reference to a remapped PK. A UUID stays as it is. Null stays null. */
+function derivedReference(table: string, row: LegacyRow, col: string): string | null {
+  const value = optional(row, col);
+  return value === null ? null : mapIdValue(table, value);
+}
+
+const POLYMORPHIC_TARGETS = [
+  "articles",
+  "stories",
+  "chapters",
+  "multiple_choice_questions",
+  "short_answer_questions",
+  "long_answer_questions",
+  "classrooms",
+  "assignments",
+] as const;
+const LEDGER_TARGETS = ["user_activity", ...POLYMORPHIC_TARGETS] as const;
+const QUESTION_TABLES = ["multiple_choice_questions", "short_answer_questions", "long_answer_questions"] as const;
+const DETAIL_REFERENCE_TABLES: Record<string, readonly string[] | string> = {
+  articleId: "articles",
+  storyId: "stories",
+  chapterId: "chapters",
+  classroomId: "classrooms",
+  assignmentId: "assignments",
+  questionId: QUESTION_TABLES,
+};
+
+/** Remaps an activity target id when a mapped row owns it; any other value stays. */
+function resolveTarget(value: unknown, ctx: TransformContext): unknown {
+  if (typeof value !== "string" || value === "") return value;
+  return ctx.resolveReference(POLYMORPHIC_TARGETS, value) ?? value;
+}
+
+/**
+ * Remaps the typed id fields of an activity `details` object. Other keys stay as they are.
+ * A JSON string stays a JSON string.
+ */
+function remapDetails(details: unknown, ctx: TransformContext): unknown {
+  if (typeof details === "string") {
+    try {
+      return JSON.stringify(remapDetails(JSON.parse(details) as unknown, ctx));
+    } catch {
+      return details;
+    }
+  }
+  if (details === null || typeof details !== "object" || Array.isArray(details)) return details;
+  const out: Record<string, unknown> = { ...(details as Record<string, unknown>) };
+  for (const [key, target] of Object.entries(DETAIL_REFERENCE_TABLES)) {
+    const value = out[key];
+    if (typeof value !== "string" || value === "") continue;
+    out[key] =
+      typeof target === "string"
+        ? mapIdValue(target, value)
+        : (ctx.resolveReference(target as readonly string[], value) ?? value);
+  }
+  return out;
+}
+
+/** Rounds a legacy double goal value to the integer the v2 column holds. Null stays undefined (default). */
+function roundGoalValue(value: unknown): number | undefined {
+  return value === null || value === undefined ? undefined : Math.round(Number(value));
+}
+
+/** Current game ids (`gameTypeEnum` in the domain package) by legacy label. game_rankings keep the legacy label. */
+const CURRENT_GAME_IDS: Readonly<Record<string, string>> = {
+  DRAGON_FLIGHT: "dragon-flight",
+  MAGIC_DEFENSE: "magic-defense",
+  RPG_BATTLE: "rpg-battle",
+  RUNE_MATCH: "rune-match",
+  WIZARD_VS_ZOMBIE: "wizard-vs-zombie",
+  CASTLE_DEFENSE: "castle-defense",
+  POTION_RUSH: "potion-rush",
+  ENCHANTED_LIBRARY: "enchanted-library",
+  DRAGON_RIDER: "dragon-rider",
+};
+
 const TS_COPY = { created_at: "createdAt", updated_at: "updatedAt" };
 const CAMEL_TS_COPY = { createdAt: "createdAt", updatedAt: "updatedAt" };
 
@@ -80,7 +159,8 @@ async function mapXpLog(row: LegacyRow, ctx: TransformContext): Promise<MappedRo
   return {
     id: ctx.mapId("xp_logs", legacyId),
     userId,
-    activityId,
+    // An activity row id or a raw target id: both are remapped PKs now. Any other key (a game id) stays.
+    activityId: ctx.resolveReference(LEDGER_TARGETS, activityId) ?? activityId,
     activityType: mapEnumLabel("ActivityType", required("XPLogs", row, "activity_type")),
     xpEarned: row["xp_earned"],
     ...copy(row, CAMEL_TS_COPY),
@@ -99,8 +179,8 @@ function mapRecordCommon(row: LegacyRow, ctx: TransformContext, table: string): 
     id: ctx.mapId(table, required(table, row, "id")),
     userId,
     articleId: optionalParent(ctx, "articles", row, "article_id"),
+    storyId: derivedReference("stories", row, "story_id"),
     ...copy(row, {
-      story_id: "storyId",
       chapter_number: "chapterNumber",
       save_to_flashcard: "saveToFlashcard",
       difficulty: "difficulty",
@@ -124,6 +204,7 @@ function mapRecordCommon(row: LegacyRow, ctx: TransformContext, table: string): 
 export const tables: TableTransform[] = [
   {
     legacyTable: "schools",
+    idTable: "schools",
     targetTable: "schools",
     drops: [],
     columns: ["country", "created_at", "district", "id", "name", "province", "updated_at"],
@@ -140,6 +221,7 @@ export const tables: TableTransform[] = [
   },
   {
     legacyTable: "users",
+    idTable: "users",
     targetTable: "users",
     drops: ["onborda"],
     columns: [
@@ -150,8 +232,9 @@ export const tables: TableTransform[] = [
       const id = required("users", row, "id");
       const schoolId = optionalParent(ctx, "schools", row, "school_id");
       const licenseLegacy = optional(row, "license_id");
-      // The license maps after the user (it needs its owner), so the id comes from the map, not the parent check.
-      const licenseId = licenseLegacy === null ? null : ctx.mapId("licenses", licenseLegacy);
+      // users.license_id has no foreign key and the license maps after its owner, so the id is only derived here.
+      // The runner checks that the license row exists before any write.
+      const licenseId = licenseLegacy === null ? null : mapIdValue("licenses", licenseLegacy);
       const name = optional(row, "name");
       const { username, displayUsername } = deriveUsername({ id, email: optional(row, "email") }, ctx);
       ctx.registerUser(id, name, schoolId);
@@ -198,7 +281,7 @@ export const tables: TableTransform[] = [
       };
       if (provider === "google") {
         if (typeof subject !== "string" || subject === "") {
-          throw new LegacyTransformError(`Google account ${legacyId} has no subject`);
+          throw new LegacyTransformError("a Google account has no subject");
         }
         ctx.linkGoogleSubject(userId, subject);
         return { id: `google_${subject}`, providerId: "google", ...common };
@@ -208,7 +291,7 @@ export const tables: TableTransform[] = [
         const password = (await ctx.peekPassword(userId)) ?? null;
         return { id: legacyId, providerId: "credential", password, ...common };
       }
-      throw new LegacyTransformError(`unknown account provider on account ${legacyId}`);
+      throw new LegacyTransformError("unknown account provider");
     },
   },
   {
@@ -231,6 +314,7 @@ export const tables: TableTransform[] = [
   },
   {
     legacyTable: "licenses",
+    idTable: "licenses",
     targetTable: "licenses",
     drops: [],
     columns: [
@@ -276,6 +360,7 @@ export const tables: TableTransform[] = [
   },
   {
     legacyTable: "classrooms",
+    idTable: "classrooms",
     targetTable: "classrooms",
     drops: [],
     columns: [
@@ -338,6 +423,7 @@ export const tables: TableTransform[] = [
   },
   {
     legacyTable: "article",
+    idTable: "articles",
     targetTable: "articles",
     drops: [],
     columns: [
@@ -349,7 +435,7 @@ export const tables: TableTransform[] = [
       const passage = optional(row, "passage");
       const summary = optional(row, "summary");
       const content = passage ?? summary;
-      if (content === null) throw new LegacyTransformError(`article ${String(row["id"])} has no passage or summary`);
+      if (content === null) throw new LegacyTransformError("article has no passage or summary");
       const author = optional(row, "author_id");
       if (author !== null) ctx.requireMapped("users", author);
       const isPublic = row["is_public"] ?? false;
@@ -383,19 +469,20 @@ export const tables: TableTransform[] = [
   },
   {
     legacyTable: "MultipleChoiceQuestion",
+    idTable: "multiple_choice_questions",
     targetTable: "multiple_choice_questions",
     drops: [],
     columns: ["answer", "article_id", "chapter_id", "createdAt", "id", "options", "question", "textual_evidence", "updatedAt"],
     async mapRow(row, ctx) {
       const options = row["options"];
-      if (!Array.isArray(options)) throw new LegacyTransformError(`MCQ ${String(row["id"])} options are not an array`);
+      if (!Array.isArray(options)) throw new LegacyTransformError("MultipleChoiceQuestion options are not an array");
       const answer = optional(row, "answer");
       const correctAnswer = answer === null ? -1 : options.indexOf(answer);
-      if (correctAnswer < 0) throw new LegacyTransformError(`MCQ ${String(row["id"])} answer is not in its options`);
+      if (correctAnswer < 0) throw new LegacyTransformError("MultipleChoiceQuestion answer is not in its options");
       return {
         id: ctx.mapId("multiple_choice_questions", required("MultipleChoiceQuestion", row, "id")),
         articleId: optionalParent(ctx, "articles", row, "article_id"),
-        chapterId: row["chapter_id"],
+        chapterId: derivedReference("chapters", row, "chapter_id"),
         question: required("MultipleChoiceQuestion", row, "question"),
         options,
         answer,
@@ -408,6 +495,7 @@ export const tables: TableTransform[] = [
   },
   {
     legacyTable: "ShortAnswerQuestion",
+    idTable: "short_answer_questions",
     targetTable: "short_answer_questions",
     drops: [],
     columns: ["answer", "article_id", "chapter_id", "createdAt", "id", "question", "updatedAt"],
@@ -415,7 +503,7 @@ export const tables: TableTransform[] = [
       return {
         id: ctx.mapId("short_answer_questions", required("ShortAnswerQuestion", row, "id")),
         articleId: optionalParent(ctx, "articles", row, "article_id"),
-        chapterId: row["chapter_id"],
+        chapterId: derivedReference("chapters", row, "chapter_id"),
         question: required("ShortAnswerQuestion", row, "question"),
         answer: row["answer"],
         order: 0,
@@ -425,6 +513,7 @@ export const tables: TableTransform[] = [
   },
   {
     legacyTable: "LongAnswerQuestion",
+    idTable: "long_answer_questions",
     targetTable: "long_answer_questions",
     drops: [],
     columns: ["article_id", "chapter_id", "createdAt", "id", "question", "updatedAt"],
@@ -432,7 +521,7 @@ export const tables: TableTransform[] = [
       return {
         id: ctx.mapId("long_answer_questions", required("LongAnswerQuestion", row, "id")),
         articleId: optionalParent(ctx, "articles", row, "article_id"),
-        chapterId: row["chapter_id"],
+        chapterId: derivedReference("chapters", row, "chapter_id"),
         question: required("LongAnswerQuestion", row, "question"),
         ...copy(row, CAMEL_TS_COPY),
       };
@@ -440,6 +529,7 @@ export const tables: TableTransform[] = [
   },
   {
     legacyTable: "stories",
+    idTable: "stories",
     targetTable: "stories",
     drops: [],
     columns: [
@@ -471,6 +561,7 @@ export const tables: TableTransform[] = [
   },
   {
     legacyTable: "chapters",
+    idTable: "chapters",
     targetTable: "chapters",
     drops: [],
     columns: [
@@ -555,7 +646,7 @@ export const tables: TableTransform[] = [
         id: ctx.mapId("chapter_trackings", required("chapter_trackings", row, "id")),
         userId,
         storyId: ctx.requireMapped("stories", required("chapter_trackings", row, "story_id")),
-        status: mapEnumLabelOneOf(["QuizStatus", "Status"], required("chapter_trackings", row, "status")),
+        status: mapEnumLabel("QuizStatus", required("chapter_trackings", row, "status")),
         ...copy(row, {
           chapter_number: "chapterNumber",
           title: "title",
@@ -607,6 +698,7 @@ export const tables: TableTransform[] = [
   },
   {
     legacyTable: "assignments",
+    idTable: "assignments",
     targetTable: "assignments",
     drops: [],
     columns: ["article_id", "classroom_id", "createdAt", "description", "due_date", "id", "title", "updatedAt"],
@@ -614,7 +706,7 @@ export const tables: TableTransform[] = [
       const classroomLegacy = required("assignments", row, "classroom_id");
       const classroomId = ctx.requireMapped("classrooms", classroomLegacy);
       const teacher = ctx.teacherOf(classroomLegacy);
-      if (!teacher) throw new LegacyTransformError(`classroom ${classroomLegacy} has no linked teacher`);
+      if (!teacher) throw new LegacyTransformError("classroom has no linked teacher");
       return {
         id: ctx.mapId("assignments", required("assignments", row, "id")),
         title: required("assignments", row, "title"),
@@ -689,6 +781,7 @@ export const tables: TableTransform[] = [
   },
   {
     legacyTable: "UserActivity",
+    idTable: "user_activity",
     targetTable: "user_activity",
     drops: [],
     columns: ["activity_type", "completed", "createdAt", "details", "id", "target_id", "timer", "updatedAt", "user_id"],
@@ -702,9 +795,10 @@ export const tables: TableTransform[] = [
         activityType: mapEnumLabel("ActivityType", required("UserActivity", row, "activity_type")),
         xpEarned: ctx.xpByUserActivity.get(`${userId}|${legacyId}`) ?? 0,
         completed: row["completed"],
-        targetId: row["target_id"],
+        // A target is an article, story, chapter, question, classroom, or assignment id: all remapped PKs now.
+        targetId: resolveTarget(row["target_id"], ctx),
         timer: row["timer"],
-        details: row["details"],
+        details: remapDetails(row["details"], ctx),
         ...copy(row, CAMEL_TS_COPY),
       };
     },
@@ -735,10 +829,12 @@ export const tables: TableTransform[] = [
     async mapRow(row, ctx) {
       const legacyId = required("game_rankings", row, "id");
       const userId = required("game_rankings", row, "user_id");
-      const gameType = mapEnumLabel("GameType", required("game_rankings", row, "game_type"));
+      const legacyGame = mapEnumLabel("GameType", required("game_rankings", row, "game_type"));
+      const gameType = CURRENT_GAME_IDS[legacyGame];
+      if (gameType === undefined) throw new LegacyTransformError("no current game id for a legacy game type");
       const schoolId = ctx.userSchool(userId) ?? ctx.reservedSchoolId;
       if (schoolId === undefined) {
-        throw new LegacyTransformError(`game completion for user ${userId} has no school and no reserved school`);
+        throw new LegacyTransformError("game completion has no school and no reserved school");
       }
       return {
         id: ctx.mapId("game_completions", legacyId),
@@ -796,6 +892,7 @@ export const tables: TableTransform[] = [
   },
   {
     legacyTable: "learning_goals",
+    idTable: "learning_goals",
     targetTable: "learning_goals",
     drops: [],
     columns: [
@@ -814,11 +911,12 @@ export const tables: TableTransform[] = [
         status: mapEnumLabel("GoalStatus", required("learning_goals", row, "status")),
         priority: mapEnumLabel("GoalPriority", required("learning_goals", row, "priority")),
         recurringPeriod: period === null ? null : mapEnumLabel("RecurringPeriod", period),
+        // The v2 columns are integers; the legacy values are doubles. Half rounds up.
+        targetValue: roundGoalValue(row["target_value"]),
+        currentValue: roundGoalValue(row["current_value"]),
         ...copy(row, {
           title: "title",
           description: "description",
-          target_value: "targetValue",
-          current_value: "currentValue",
           unit: "unit",
           start_date: "startDate",
           target_date: "targetDate",
@@ -838,7 +936,7 @@ export const tables: TableTransform[] = [
     async mapRow(row, ctx) {
       return {
         id: ctx.mapId("goal_milestones", required("goal_milestones", row, "id")),
-        goalId: ctx.mapId("learning_goals", required("goal_milestones", row, "goal_id")),
+        goalId: ctx.requireMapped("learning_goals", required("goal_milestones", row, "goal_id")),
         title: required("goal_milestones", row, "title"),
         ...copy(row, {
           description: "description",
@@ -861,7 +959,7 @@ export const tables: TableTransform[] = [
       const activityType = optional(row, "activity_type");
       return {
         id: ctx.mapId("goal_progress_logs", required("goal_progress_logs", row, "id")),
-        goalId: ctx.mapId("learning_goals", required("goal_progress_logs", row, "goal_id")),
+        goalId: ctx.requireMapped("learning_goals", required("goal_progress_logs", row, "goal_id")),
         activityType: activityType === null ? null : mapEnumLabel("ActivityType", activityType),
         ...copy(row, {
           value: "value",
@@ -887,6 +985,8 @@ export const tables: TableTransform[] = [
       return {
         id: ctx.mapId("ai_insights", required("ai_insights", row, "id")),
         insightType: mapEnumLabel("AIInsightType", required("ai_insights", row, "insight_type")),
+        classroomId: derivedReference("classrooms", row, "classroom_id"),
+        licenseId: derivedReference("licenses", row, "license_id"),
         scope: mapEnumLabel("AIInsightScope", required("ai_insights", row, "scope")),
         priority: mapEnumLabel("AIInsightPriority", required("ai_insights", row, "priority")),
         ...copy(row, {
@@ -895,8 +995,6 @@ export const tables: TableTransform[] = [
           confidence: "confidence",
           data: "data",
           user_id: "userId",
-          classroom_id: "classroomId",
-          license_id: "licenseId",
           generated_by: "generatedBy",
           model_version: "modelVersion",
           dismissed: "dismissed",

@@ -80,6 +80,34 @@ describe("runner fail-closed behavior", () => {
     expect(Object.keys(target.store).length).toBe(0);
   });
 
+  it("refuses a user license that no license row owns, before any write (F3)", async () => {
+    const source = adapter({
+      schools: [F.schoolRow()],
+      users: [F.userRow({ license_id: "ghost-license" })],
+    });
+    const target = adapter({});
+    await expect(
+      runLegacyReadingTransform({ source, target, hashPassword: fakeHashPassword }),
+    ).rejects.toThrow(/missing parent row in licenses/);
+    expect(Object.keys(target.store).length).toBe(0);
+  });
+
+  it("refuses a divergent existing row and a row the transform does not own, with no write (F2)", async () => {
+    const dump = () => ({ schools: [F.schoolRow()], users: [F.userRow()] });
+    const target = adapter({});
+    await runLegacyReadingTransform({ source: adapter(dump()), target, hashPassword: fakeHashPassword });
+    const users = target.store["users"] ?? [];
+    users[0] = { ...(users[0] as LegacyRow), level: 99 };
+    await expect(
+      runLegacyReadingTransform({ source: adapter(dump()), target, hashPassword: fakeHashPassword }),
+    ).rejects.toThrow(/divergent existing row in users \(column level\)/);
+    users[0] = { ...(users[0] as LegacyRow), level: 3 };
+    target.store["users"] = [...users, { id: "intruder", username: "intruder" }];
+    await expect(
+      runLegacyReadingTransform({ source: adapter(dump()), target, hashPassword: fakeHashPassword }),
+    ).rejects.toThrow(/unexpected existing row in users/);
+  });
+
   it("refuses two users that share one Google subject", async () => {
     const source = adapter({
       schools: [F.schoolRow()],
