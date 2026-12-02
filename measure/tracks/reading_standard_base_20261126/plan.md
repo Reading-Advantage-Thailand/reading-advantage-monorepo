@@ -576,3 +576,50 @@ Red/Green grouping: Red writes the proxy behavior test through a stable entry po
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/phase-p4-verification.md && grep -q 'Pass' measure/tracks/reading_standard_base_20261126/phase-p4-verification.md`
   - Record the owner answer. Closeout waits for P2.10, P4.8, and this answer.
   - PM 2026-12-02 16:20 ICT: Pass. Evidence (`2253fe248`): `measure/tracks/reading_standard_base_20261126/phase-p4-verification.md` holds the record line and the exact PM quote, with links to `phase-p4-review.md` and `p48-evidence/`. The plan verification command exits 0. The two child registry rows in `measure/tracks.md` (Reading QA Lesson Page Code Defects, Lesson Seed Completeness) are `[x]` in the same commit.
+
+## Phase P5: Production data migration and cutover (light gates)
+
+PM decision 2026-12-02: 'the cutover becomes a data migration INTO A NEW DATABASE. Never change reading_advantage in place.'
+
+Target `reading_advantage_v2` on the same instance, built by the monorepo migrations 0000-0076 through plain migrate on a fresh DB. A transform script (code with tests) copies rows from a restored dump of the legacy DB into the target: table and column renames, enum label maps, the accounts transform that keeps each Google sign-in link, a `users.username` rule, and defaults for new tables and added columns. Sessions do not carry; users sign in once again. Proof: a rehearsal on a fresh dump into `reading_advantage_cutover_rehearsal` plus a check list (row counts per table equal, XP total per user equal, a teacher class roster, a Google sign-in on the tag URL, an MCQ answer, a game completion, xp-logs). Night cutover: final dump, transform, deploy of the monorepo build no-traffic against the new DB, smoke, move of traffic; rollback returns traffic to `reading-advantage-web-00794-sdj` with the untouched legacy DB. The PM takes the dump (`gcloud sql export`, PM only) when the transform is ready. No agent runs `gcloud`, `psql` against cloud, migrate against cloud, or a deploy. This phase uses light gates: one Red, one Green, one review pass.
+
+- [~] Task: P5.1 Mapping spec (new file `data-migration-map.md`)
+  - Write `measure/tracks/reading_standard_base_20261126/data-migration-map.md`. Map every legacy table and column to the monorepo table and column, from `cols-*.txt` and `summary-columns.txt`. Map every enum label from `enums-*.txt`. Record the accounts decision and the sessions decision. Record the `users.username` rule. Record defaults for the 12 new tables and the added columns. List every unmapped or ambiguous item as an open point with a default.
+  - Open points with defaults: (1) legacy text PKs (`schools.id`, `classrooms.id`, `licenses.id`) feed monorepo `uuid` columns; default: cast when the value parses as UUID, else mint a fresh UUID and carry a legacy-to-new id map through every FK. (2) `accounts.provider_account_id` has no monorepo column; default: keep the legacy row `id` in `id`, map `provider` to `provider_id`, and keep the `(provider, provider_account_id)` pair in a migration map table for audit. (3) legacy `users` has no `username`; default: use the email local part when `email` exists and is unique, else `user-<id-prefix>`; mirror it into `display_username`. (4) legacy `users.onborda` has no target; default: drop it after the rehearsal proves no behavior reads it. (5) legacy `classroomStudents.createdAt` maps to monorepo `joined_at`. (6) legacy `classrooms.classroom_name` maps to monorepo `name`. (7) legacy `GameType.WIZARD_VS_ZOMBIE` maps to monorepo text `game_type` as stored (game completions keep the paid `game:` key rule from P3). (8) `ActivityType` PascalCase labels map to lowercase `activity_type` labels; `Role`, `LicenseType`, `QuizStatus`, `Status`, `Goal*`, `TeacherRole`, `AnswerStatus` map label for label where the sets match.
+  - Done when `data-migration-map.md` names every table, column, and enum label pair or an open point with a default.
+  - Evidence: (pending)
+
+- [ ] Task: P5.2 Red: transform tests
+  - Write fixture legacy rows and assert the expected target rows per table, the enum maps, the accounts link, the username rule, and the row-count and XP-per-user invariants. Tests fail before the transform script exists.
+  - Done when the Red command fails on missing behavior and passes after P5.3 with no weakened assertion.
+  - Evidence: (pending)
+
+- [ ] Task: P5.3 Green: the transform script
+  - Add the script under `packages/db/scripts` (or `apps/reading-advantage/scripts` if the repo convention puts app data scripts there). Input: a restored dump of the legacy DB in a scratch DB. Output: `reading_advantage_cutover_rehearsal` or `reading_advantage_v2`. Idempotent reruns. Fail closed on an unmapped value. No write to the source DB.
+  - Done when the script plus the P5.2 tests pass and a rerun changes no row.
+  - Evidence: (pending)
+
+- [ ] Task: P5.4 Review pass
+  - One reviewer checks the map, the script, and the tests for a lost row, a wrong FK, or a paid-XP change. Record findings with severity and the fix for each.
+  - Done when no High or Critical finding remains open.
+  - Evidence: (pending)
+
+- [ ] Task: P5.5 Rehearsal (PM: dump, restore, migrate 0000-0076, transform, check list)
+  - The PM dumps the legacy DB, restores it to scratch, migrates the rehearsal DB, and runs the transform. Then the check list: row counts per table equal, XP total per user equal, a teacher class roster intact, a Google sign-in on the tag URL, an MCQ answer, a game completion, and xp-logs present.
+  - Done when every check-list item passes on the rehearsal DB.
+  - Evidence: (pending)
+
+- [ ] Task: P5.6 Production build and deploy plan for `reading-advantage-web` from the monorepo
+  - Write the plan from `apps/reading-advantage/cloudbuild.yaml` and `review-deploy.md`: Secret Manager names (no build-arg secrets), the current env and secret NAMES from a read-only describe, the same Cloud SQL instance, service account, scaling, and a no-traffic tag release.
+  - Done when the plan names every secret and flag and changes no production state.
+  - Evidence: (pending)
+
+- [ ] Task: P5.7 Night cutover runbook with rollback
+  - Write the ordered steps: final dump, transform, deploy of the monorepo build no-traffic against the new DB, smoke, move of traffic. Rollback: traffic returns to `reading-advantage-web-00794-sdj` with the untouched legacy DB. Each step states its stop condition.
+  - Done when the runbook covers every step and the rollback path.
+  - Evidence: (pending)
+
+- [ ] Task: P5.8 Post-cutover checks
+  - Sign-in, lesson read, question answer, game completion, XP ledger write, and the row-count and XP-per-user compares against the legacy DB. Record each result.
+  - Done when every check passes or its failure has an owner decision.
+  - Evidence: (pending)

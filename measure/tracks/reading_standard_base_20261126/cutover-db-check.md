@@ -104,7 +104,10 @@ COMMIT;
 SQL
 ```
 
-If `prisma_table` is present, read its last rows (read only).
+If `prisma_table` is present, read its last rows (read only). If the read
+fails with `permission denied for schema public` (SQLSTATE 42501), record
+the denial and use the `est_rows` estimate from the section 1 output. Never
+grant USAGE and never change table ownership to fix a read.
 
 ```bash
 psql "host=127.0.0.1 port=15433 dbname=reading_advantage user=${SQL_ADMIN_USER} sslmode=disable" -v ON_ERROR_STOP=1 -o "$OUT_DIR/prod-prisma.txt" <<'SQL'
@@ -138,20 +141,25 @@ flashcard_progress.
 ```bash
 psql "host=127.0.0.1 port=15433 dbname=reading_advantage user=${SQL_ADMIN_USER} sslmode=disable" -v ON_ERROR_STOP=1 -o "$OUT_DIR/prod-tablediff.txt" <<'SQL'
 BEGIN READ ONLY;
-WITH expected(table_name) AS (VALUES ('users'), ('accounts'), ('schools'), ('articles'), ('lessons'), ('assignments'), ('student_assignments'), ('multiple_choice_questions'), ('short_answer_questions'), ('long_answer_questions'), ('student_answers'), ('user_activity'), ('user_word_records'), ('user_sentence_records'), ('xp_logs'), ('game_completions'), ('classrooms'), ('classroom_students'), ('classroom_teachers'), ('flashcard_decks'), ('flashcard_cards'), ('flashcard_progress')) SELECT table_name AS missing_from_production FROM expected LEFT JOIN information_schema.tables i ON i.table_schema = 'public' AND i.table_name = expected.table_name WHERE i.table_name IS NULL ORDER BY 1;
-SELECT table_name AS extra_in_production FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE' AND table_name NOT IN ('users', 'accounts', 'schools', 'articles', 'lessons', 'assignments', 'student_assignments', 'multiple_choice_questions', 'short_answer_questions', 'long_answer_questions', 'student_answers', 'user_activity', 'user_word_records', 'user_sentence_records', 'xp_logs', 'game_completions', 'classrooms', 'classroom_students', 'classroom_teachers', 'flashcard_decks', 'flashcard_cards', 'flashcard_progress', '_prisma_migrations') ORDER BY 1;
+SELECT expected.table_name AS missing_from_production FROM (VALUES ('users'), ('accounts'), ('schools'), ('articles'), ('lessons'), ('assignments'), ('student_assignments'), ('multiple_choice_questions'), ('short_answer_questions'), ('long_answer_questions'), ('student_answers'), ('user_activity'), ('user_word_records'), ('user_sentence_records'), ('xp_logs'), ('game_completions'), ('classrooms'), ('classroom_students'), ('classroom_teachers'), ('flashcard_decks'), ('flashcard_cards'), ('flashcard_progress')) AS expected(table_name) WHERE NOT EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relname = expected.table_name AND c.relkind IN ('r', 'p')) ORDER BY 1;
+SELECT c.relname AS extra_in_production FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind IN ('r', 'p') AND c.relname NOT IN ('users', 'accounts', 'schools', 'articles', 'lessons', 'assignments', 'student_assignments', 'multiple_choice_questions', 'short_answer_questions', 'long_answer_questions', 'student_answers', 'user_activity', 'user_word_records', 'user_sentence_records', 'xp_logs', 'game_completions', 'classrooms', 'classroom_students', 'classroom_teachers', 'flashcard_decks', 'flashcard_cards', 'flashcard_progress', '_prisma_migrations') ORDER BY 1;
 COMMIT;
 SQL
 ```
 
 Column-level diff for the core tables, then diff locally against the same
 query on the review database (which holds the full monorepo schema).
+`information_schema` hides objects from a login without USAGE on the schema
+(section 5 fault). Use `pg_catalog`, the exact read-only form of
+`/home/daniebo/review-p48/prodcheck/run.sh` with `schema.sql`:
+`pg_class` joined to `pg_namespace`, `pg_attribute` with `format_type`,
+and `pg_type` joined to `pg_enum` for labels.
 
 ```bash
 psql "host=127.0.0.1 port=15433 dbname=reading_advantage user=${SQL_ADMIN_USER} sslmode=disable" -v ON_ERROR_STOP=1 -o "$OUT_DIR/prod-columns.txt" <<'SQL'
 BEGIN READ ONLY;
-SELECT table_name, column_name, data_type, is_nullable FROM information_schema.columns WHERE table_schema = 'public' AND table_name IN ('users', 'accounts', 'schools', 'articles', 'lessons', 'assignments', 'student_assignments', 'multiple_choice_questions', 'short_answer_questions', 'long_answer_questions', 'student_answers', 'user_activity', 'user_word_records', 'user_sentence_records', 'xp_logs', 'game_completions', 'classrooms', 'classroom_students', 'classroom_teachers', 'flashcard_decks', 'flashcard_cards', 'flashcard_progress') ORDER BY table_name, ordinal_position;
-SELECT t.typname AS enum_name, e.enumlabel AS label FROM pg_type t JOIN pg_enum e ON e.enumtypid = t.oid JOIN pg_namespace n ON n.oid = t.typnamespace WHERE n.nspname = 'public' ORDER BY 1, e.enumsortorder;
+SELECT n.nspname || '.' || c.relname AS tbl, a.attname AS col, format_type(a.atttypid, a.atttypmod) AS type, a.attnotnull AS notnull FROM pg_attribute a JOIN pg_class c ON c.oid = a.attrelid JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relname IN ('users', 'accounts', 'schools', 'articles', 'lessons', 'assignments', 'student_assignments', 'multiple_choice_questions', 'short_answer_questions', 'long_answer_questions', 'student_answers', 'user_activity', 'user_word_records', 'user_sentence_records', 'xp_logs', 'game_completions', 'classrooms', 'classroom_students', 'classroom_teachers', 'flashcard_decks', 'flashcard_cards', 'flashcard_progress') AND c.relkind IN ('r', 'p') AND a.attnum > 0 AND NOT a.attisdropped ORDER BY 1, 2;
+SELECT n.nspname || '.' || t.typname AS enum_name, string_agg(e.enumlabel, ',' ORDER BY e.enumsortorder) AS labels FROM pg_type t JOIN pg_enum e ON e.enumtypid = t.oid JOIN pg_namespace n ON n.oid = t.typnamespace WHERE n.nspname = 'public' GROUP BY 1 ORDER BY 1;
 COMMIT;
 SQL
 ```
@@ -175,3 +183,30 @@ No write. No migrate. No DDL. This step runs only `SELECT` statements inside
 the password read by `read -s` and never stored. Query outputs go to the local
 `$OUT_DIR` files only, never into the repository. Any other result stops the
 cutover until the owner decides.
+
+## 5. Fault record (2026-12-02, PM run)
+
+Fault: the draft used `information_schema` for the missing-table and column
+queries. That view shows only objects the login may use. The admin login has
+no USAGE on prod schema `public` (postgres owns every table), so the draft
+queries reported every table as missing.
+
+Fix: the `pg_catalog` form in sections 1 and 2, copied from the PM script
+`/home/daniebo/review-p48/prodcheck/run.sh` with `schema.sql`. It reads
+`pg_class` joined to `pg_namespace`, `pg_attribute` with `format_type`, and
+`pg_type` joined to `pg_enum`. It sets
+`PGOPTIONS='-c default_transaction_read_only=on'` and wraps every block in
+`BEGIN READ ONLY`. Read only. No write, no DDL, no grant, no ownership change.
+A `permission denied for schema public` (42501) on a ledger read is a recorded
+result, not a reason to grant access; use the `est_rows` estimate instead.
+
+PM result: outcome C, a mechanical data migration. The prod DB holds 37
+tables (36 app tables); every one has a monorepo counterpart and 8 are
+renamed. Most columns match after camelCase to snake_case. Real differences:
+`accounts` and `sessions` need a transform, and sessions do not carry.
+Fifteen PascalCase prod enums need label maps. Twelve monorepo Reading tables
+are new. Size estimates: users 1,966; article 15,451; MultipleChoiceQuestion
+152,937; ShortAnswerQuestion 77,473; LongAnswerQuestion 13,869; UserActivity
+10,038; XPLogs 7,579; classroomStudents 1,645; license_on_users 1,730. Full
+record: `/home/daniebo/review-p48/prodcheck/RESULT.md` with `tables-*.txt`,
+`cols-*.txt`, `enums-*.txt`, `ledger-prod.txt`, and `summary-columns.txt`.
