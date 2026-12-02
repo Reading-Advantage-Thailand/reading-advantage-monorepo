@@ -509,6 +509,12 @@ Red/Green grouping: Red writes the proxy behavior test through a stable entry po
   - The deployed revision must include the final `proxy.ts`, the server-owned XP fixes, the seed fixes, and the media adapter. The team confirms that no production service revision or traffic changed. Only then mark the two QA tracks `[x]` in `measure/tracks.md`.
   - Browser check (orchestrator decision 2026-11-29): record a signed-in completion of one legitimate game and one signed-in Start-then-answer flow on the review service in `measure/tracks/reading_standard_base_20261126/phase-p4-review.md`.
 
+- [~] Task: P4.8a Review-DB migration without the production audit-owner role (PM 2026-12-02)
+  - The review migrate job fails with PostgresError 42501. The review login cannot SET ROLE to the production role. The design is Option R in `measure/tracks/reading_standard_base_20261126/review-db-owner-design.md`.
+  - Red: write tests that fail now. The rewrite is exact-token. It fails closed on a leftover production name or a wrong count. It refuses a production role name as a target. The repository SQL stays byte-identical. The runbook checks cover the three P4.8 bugs.
+  - Green: add the rewrite step to the review migrate image or job. Update `review-deploy.md` section 6.3 and the setup SQL for the review-only role. Fix the three runbook bugs (nested task service account, `valueFrom.secretKeyRef.name`, `FULL_CONNECTION` before 6.3). Use the PM-built names.
+  - Evidence: (pending)
+
 - [ ] Task: P4.9 Measure - User Manual Verification 'Phase P4: Proxy, final gates, and the final review deploy' (Protocol in workflow.md)
   - Test-first note: no Red phase. The owner checks the gates and the acceptance record.
   - Verification: `test -f measure/tracks/reading_standard_base_20261126/phase-p4-verification.md && grep -q 'Pass' measure/tracks/reading_standard_base_20261126/phase-p4-verification.md`
