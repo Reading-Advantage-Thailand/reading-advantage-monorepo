@@ -62,6 +62,7 @@ export {
   googleAccountId,
   createGoogleAuthorization,
   isMatchingOAuthState,
+  consumeOAuthState,
   fetchGoogleProfile,
   resolveGoogleSignIn,
   type GoogleOAuthConfig,
@@ -69,6 +70,7 @@ export {
   type GoogleProfile,
   type GoogleSignInUser,
   type GoogleSignInOrigin,
+  type GoogleSignInRefusal,
   type GoogleSignInResult,
 } from "./google-oauth.js";
 

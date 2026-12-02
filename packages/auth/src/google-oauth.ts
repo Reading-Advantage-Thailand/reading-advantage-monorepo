@@ -1,7 +1,7 @@
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, lt, sql } from "drizzle-orm";
 import { z } from "zod";
-import { accounts, users, type DB } from "@reading-advantage/db";
+import { accounts, users, verificationTokens, type DB } from "@reading-advantage/db";
 import type { Role } from "./roles.js";
 
 /** Cookie that carries the OAuth CSRF `state` between the start and the callback. */
@@ -80,6 +80,39 @@ export function createGoogleAuthorization(config: GoogleOAuthConfig): GoogleAuth
   return { url: `${GOOGLE_AUTHORIZE_URL}?${params.toString()}`, state, codeVerifier };
 }
 
+/** `verification_tokens.identifier` for a used OAuth state. */
+const GOOGLE_STATE_IDENTIFIER = "google_oauth_state";
+
+/** How long a used state stays on record, in milliseconds. Equal to the cookie lifetime. */
+const GOOGLE_STATE_TTL_MS = 10 * 60 * 1000;
+
+/**
+ * Consumes an OAuth `state` once. The insert is the claim: the unique key on
+ * (identifier, token) refuses a second claim, so a replayed state with the same cookie fails.
+ * Expired records are removed on the way.
+ * @param db Database client.
+ * @param state The `state` value that already matched the cookie.
+ * @returns True for the first use of the state, false for a replay.
+ */
+export async function consumeOAuthState(db: DB, state: string): Promise<boolean> {
+  const now = new Date();
+  await db
+    .delete(verificationTokens)
+    .where(
+      and(eq(verificationTokens.identifier, GOOGLE_STATE_IDENTIFIER), lt(verificationTokens.expires, now)),
+    );
+  const claimed = await db
+    .insert(verificationTokens)
+    .values({
+      identifier: GOOGLE_STATE_IDENTIFIER,
+      token: state,
+      expires: new Date(now.getTime() + GOOGLE_STATE_TTL_MS),
+    })
+    .onConflictDoNothing()
+    .returning({ token: verificationTokens.token });
+  return claimed.length === 1;
+}
+
 /**
  * Compares the callback `state` with the cookie value in constant time.
  * @param queryState The `state` query parameter, if any.
@@ -143,10 +176,17 @@ export interface GoogleSignInUser {
 /** How a Google sign-in found its user. */
 export type GoogleSignInOrigin = "linked" | "migrated_link" | "email_link" | "created";
 
+/** Why a Google sign-in was refused. */
+export type GoogleSignInRefusal =
+  | "email_unverified"
+  | "email_ambiguous"
+  | "subject_conflict"
+  | "user_missing";
+
 /** Outcome of `resolveGoogleSignIn`. */
 export type GoogleSignInResult =
   | { kind: "signed_in"; user: GoogleSignInUser; origin: GoogleSignInOrigin }
-  | { kind: "refused"; reason: "email_unverified" | "user_missing" };
+  | { kind: "refused"; reason: GoogleSignInRefusal };
 
 /**
  * Builds the `accounts.id` for a Google link. The id holds the Google subject, because
@@ -186,9 +226,11 @@ function userColumns() {
 }
 
 /**
- * Resolves a Google profile to a user: linked account first, then a verified email match
- * (which creates the link), then a new user. An unverified email never links or creates.
- * The caller opens the session and writes the audit events.
+ * Resolves a Google profile to a user. The profile needs a verified email in every case.
+ * Order: the account row bound to this Google subject (`accounts.id` = `google_<sub>`), then a
+ * unique verified email match (which binds the subject to that user), then a new user.
+ * An ambiguous email, a different subject already bound to the user, or a binding owned by
+ * another user refuses the sign-in. The caller opens the session and writes the audit events.
  * @param db Database client.
  * @param profile Google profile returned by `fetchGoogleProfile`.
  * @returns The user and how it was found, or a refusal.
@@ -197,6 +239,10 @@ export async function resolveGoogleSignIn(
   db: DB,
   profile: GoogleProfile,
 ): Promise<GoogleSignInResult> {
+  if (!profile.email || profile.email_verified !== true) {
+    return { kind: "refused", reason: "email_unverified" };
+  }
+  const email = profile.email.toLowerCase();
   const accountId = googleAccountId(profile.sub);
 
   const [linked] = await db
@@ -209,28 +255,49 @@ export async function resolveGoogleSignIn(
     return user ? { kind: "signed_in", user, origin: "linked" } : { kind: "refused", reason: "user_missing" };
   }
 
-  if (!profile.email || profile.email_verified !== true) {
-    return { kind: "refused", reason: "email_unverified" };
-  }
-  const email = profile.email.toLowerCase();
-
-  const [existing] = await db
+  // users.email is not unique: more than one match means no safe owner.
+  const matches = await db
     .select(userColumns())
     .from(users)
     .where(sql`lower(${users.email}) = ${email}`)
-    .limit(1);
+    .limit(2);
+  if (matches.length > 1) return { kind: "refused", reason: "email_ambiguous" };
+  const existing = matches[0];
+
   if (existing) {
-    // A migrated legacy Google row has no subject in its id: it already links this user.
-    const [migrated] = await db
+    const [userGoogle] = await db
       .select({ id: accounts.id })
       .from(accounts)
       .where(and(eq(accounts.userId, existing.id), eq(accounts.providerId, GOOGLE_PROVIDER_ID)))
       .limit(1);
-    if (migrated) return { kind: "signed_in", user: existing, origin: "migrated_link" };
-    await db
+    // A different Google subject is already bound to this user.
+    if (userGoogle && userGoogle.id.startsWith(`${GOOGLE_PROVIDER_ID}_`)) {
+      return { kind: "refused", reason: "subject_conflict" };
+    }
+    if (userGoogle) {
+      // A migrated legacy row has a random id and no subject: bind this subject to it.
+      const rebound = await db
+        .update(accounts)
+        .set({ id: accountId })
+        .where(and(eq(accounts.id, userGoogle.id), eq(accounts.userId, existing.id)))
+        .returning({ id: accounts.id });
+      if (rebound.length !== 1) return { kind: "refused", reason: "subject_conflict" };
+      return { kind: "signed_in", user: existing, origin: "email_link" };
+    }
+    const inserted = await db
       .insert(accounts)
       .values({ id: accountId, userId: existing.id, providerId: GOOGLE_PROVIDER_ID })
-      .onConflictDoNothing();
+      .onConflictDoNothing()
+      .returning({ id: accounts.id });
+    if (inserted.length !== 1) {
+      // A conflict: read the persisted owner of this subject and require it to be this user.
+      const [owner] = await db
+        .select({ userId: accounts.userId })
+        .from(accounts)
+        .where(and(eq(accounts.id, accountId), eq(accounts.providerId, GOOGLE_PROVIDER_ID)))
+        .limit(1);
+      if (owner?.userId !== existing.id) return { kind: "refused", reason: "subject_conflict" };
+    }
     return { kind: "signed_in", user: existing, origin: "email_link" };
   }
 
