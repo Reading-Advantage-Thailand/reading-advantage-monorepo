@@ -1165,7 +1165,15 @@ export async function getUserXpLogs(
       .map((log) => log.activityId)
       .filter((activityId) => UUID_PATTERN.test(activityId));
     const activities = activityIds.length > 0
-      ? await db.select().from(userActivity).where(inArray(userActivity.id, activityIds))
+      ? await db
+          .select()
+          .from(userActivity)
+          .where(
+            and(
+              inArray(userActivity.id, activityIds),
+              eq(userActivity.userId, id),
+            ),
+          )
       : [];
 
     const activityMap = new Map(activities.map((activity) => [activity.id, activity]));
