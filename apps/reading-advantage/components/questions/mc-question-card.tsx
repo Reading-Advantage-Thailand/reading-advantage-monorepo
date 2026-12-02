@@ -597,15 +597,10 @@ function MCQeustion({
   const [currentResp, setCurrentResp] = useState(resp);
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Initialize currentIndex to the first unanswered question when data loads
   useEffect(() => {
-    if (progress && progress.length > 0) {
-      const firstUnanswered = progress.findIndex(p => p === AnswerStatus.UNANSWERED);
-      if (firstUnanswered !== -1) {
-        setCurrentIndex(firstUnanswered);
-      }
-    }
-  }, [fullResults, progress]);
+    setSelectedOption(-1);
+    setCorrectAnswer("");
+  }, [currentIndex]);
 
   React.useEffect(() => {
     setFullResults(resp.results || []);
@@ -625,6 +620,7 @@ function MCQeustion({
     // Server state is the source of truth; cached progress only fills in
     // answers given since the last server response.
     const initialProgress = resp.progress || [];
+    let loadedProgress = initialProgress;
     try {
       const savedProgress = loadProgress();
       if (
@@ -634,16 +630,20 @@ function MCQeustion({
           (status) =>
             status === AnswerStatus.CORRECT ||
             status === AnswerStatus.INCORRECT ||
-            status === AnswerStatus.UNANSWERED
+          status === AnswerStatus.UNANSWERED
         )
       ) {
-        setProgress(savedProgress);
-      } else {
-        setProgress(initialProgress);
+        loadedProgress = savedProgress;
       }
     } catch (e) {
       console.error("Failed to load progress from sessionStorage:", e);
-      setProgress(initialProgress);
+    }
+    setProgress(loadedProgress);
+    const firstUnanswered = loadedProgress.findIndex(
+      (status) => status === AnswerStatus.UNANSWERED
+    );
+    if (firstUnanswered !== -1) {
+      setCurrentIndex(firstUnanswered);
     }
 
     setSelectedOption(-1);
