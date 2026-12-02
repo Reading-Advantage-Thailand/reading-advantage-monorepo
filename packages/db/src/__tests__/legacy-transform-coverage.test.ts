@@ -148,18 +148,7 @@ describe("P5.2 no silent drop", () => {
     const ctx: TransformContext = api.createTransformContext({
       hashPassword: fakeHashPassword,
     });
-    for (const legacy of Object.keys(FULL_ROWS)) ctx.mapId(legacy, "pre-map");
-    ctx.mapId("schools", F.IDS.school1);
-    ctx.mapId("users", F.IDS.user1);
-    ctx.mapId("classrooms", F.IDS.classroom1);
-    ctx.mapId("articles", F.IDS.article1);
-    ctx.mapId("stories", F.IDS.story1);
-    ctx.mapId("licenses", F.IDS.license1);
-    ctx.mapId("assignments", F.IDS.assignment1);
-    ctx.mapId("user_activity", F.IDS.activity1);
-    ctx.linkClassroomTeacher(F.IDS.classroom1, F.IDS.user1, "P52 Teacher");
-    const usersTable = expectTable(api, "users");
-    await usersTable.mapRow(F.userRow(), ctx);
+    await F.mapStandardParents(api, ctx);
     const uncovered: string[] = [];
     const phantomDrops: string[] = [];
     for (const [legacy, cols] of Object.entries(LEGACY_COLUMNS)) {

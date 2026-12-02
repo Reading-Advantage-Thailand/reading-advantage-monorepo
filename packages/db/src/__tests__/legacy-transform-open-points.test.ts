@@ -31,25 +31,15 @@ function setupCtx(api: TransformApi): TransformContext {
   return api.createTransformContext({ hashPassword: fakeHashPassword });
 }
 
-function premap(api: TransformApi, ctx: TransformContext): void {
-  const ids: Array<[string, string]> = [
-    ["schools", F.IDS.school1],
-    ["users", F.IDS.user1],
-    ["licenses", F.IDS.license1],
-    ["classrooms", F.IDS.classroom1],
-    ["articles", F.IDS.article1],
-    ["assignments", F.IDS.assignment1],
-    ["user_activity", F.IDS.activity1],
-  ];
-  expect(ids.length).toBe(7);
-  for (const [table, id] of ids) ctx.mapId(table, id);
+async function premap(api: TransformApi, ctx: TransformContext): Promise<void> {
+  await F.mapStandardParents(api, ctx);
 }
 
 describe("P5.2 MCQ correct_answer", () => {
   it("RED: the answer index derives from options, absent fails closed", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premap(api, ctx);
+    await premap(api, ctx);
     const table = expectTable(api, "MultipleChoiceQuestion");
     const out = (await table.mapRow(F.mcqRow(), ctx)) as Record<string, unknown>;
     expect(out["correctAnswer"]).toBe(1);
@@ -65,7 +55,7 @@ describe("P5.2 assignment teacher fields", () => {
   it("RED: teacher derives from the classroom with the type default", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premap(api, ctx);
+    await premap(api, ctx);
     await expectTable(api, "users").mapRow(F.userRow(), ctx);
     await expectTable(api, "classrooms").mapRow(F.classroomRow(), ctx);
     ctx.linkClassroomTeacher(F.IDS.classroom1, F.IDS.user1, "P52 Teacher");
@@ -82,7 +72,7 @@ describe("P5.2 assignment teacher fields", () => {
   it("RED: a missing classroom fails closed", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premap(api, ctx);
+    await premap(api, ctx);
     await expect(
       expectTable(api, "assignments").mapRow(
         F.assignmentRow({ classroom_id: "ghost-class" }),
@@ -115,7 +105,7 @@ describe("P5.2 xp_earned backfill", () => {
   it("RED: user_activity reads the backfilled sum, else zero", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premap(api, ctx);
+    await premap(api, ctx);
     await expectTable(api, "xp_logs").mapRow(F.xpLogRow(), ctx);
     await expectTable(api, "xp_logs").mapRow(
       F.xpLogRow({ id: F.IDS.xp2, xp_earned: 5 }),
@@ -138,7 +128,7 @@ describe("P5.2 game_completions backfill", () => {
   it("RED: one row per ranking with the cutover activity id", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premap(api, ctx);
+    await premap(api, ctx);
     await expectTable(api, "users").mapRow(F.userRow(), ctx);
     await expectTable(api, "game_rankings").mapRow(F.gameRankingRow(), ctx);
     const table = expectTable(api, "game_completions");
@@ -147,7 +137,7 @@ describe("P5.2 game_completions backfill", () => {
       unknown
     >;
     expect(out["activityId"]).toBe(
-      `game:DRAGON_FLIGHT:cutover-${F.IDS.ranking1}`,
+      `game:dragon-flight:cutover-${F.IDS.ranking1}`,
     );
     expect(out["userId"]).toBe(F.IDS.user1);
     expect(typeof out["schoolId"] === "string" ? 1 : 0).toBe(1);

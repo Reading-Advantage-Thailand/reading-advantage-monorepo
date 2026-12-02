@@ -45,27 +45,6 @@ async function mapRow(
   return out as Record<string, unknown>;
 }
 
-/** Pre-maps every shared fixture id so FKs resolve in mapRow tests. */
-function premapSharedIds(api: TransformApi, ctx: TransformContext): void {
-  const ids: Array<[string, string]> = [
-    ["schools", F.IDS.school1],
-    ["schools", F.IDS.schoolUuid],
-    ["users", F.IDS.user1],
-    ["users", F.IDS.user2],
-    ["users", F.IDS.user3],
-    ["licenses", F.IDS.license1],
-    ["classrooms", F.IDS.classroom1],
-    ["articles", F.IDS.article1],
-    ["stories", F.IDS.story1],
-    ["chapters", F.IDS.chapter1],
-    ["multiple_choice_questions", F.IDS.mcq1],
-    ["assignments", F.IDS.assignment1],
-    ["user_activity", F.IDS.activity1],
-  ];
-  expect(ids.length >= 10 ? 1 : 0).toBe(1);
-  for (const [table, id] of ids) ctx.mapId(table, id);
-}
-
 describe("P5.2 transform registry", () => {
   it("RED: the transform module maps every legacy app table except sessions", async () => {
     const api = await setupApi();
@@ -116,7 +95,7 @@ describe("P5.2 users, accounts, and auth-adjacent tables", () => {
   it("RED: text ids feed uuid columns by cast or mint", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     const school = await mapRow(api, "schools", F.schoolRow(), ctx);
     const schoolId = school["id"];
     expect(typeof schoolId === "string" ? 1 : 0).toBe(1);
@@ -136,7 +115,7 @@ describe("P5.2 users, accounts, and auth-adjacent tables", () => {
   it("RED: Google accounts bind the subject in the row id", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     const out = await mapRow(api, "accounts", F.googleAccountRow(), ctx);
     expect(out["id"]).toBe("google_goog-sub-123");
     expect(out["providerId"]).toBe("google");
@@ -148,7 +127,7 @@ describe("P5.2 users, accounts, and auth-adjacent tables", () => {
   it("RED: non-Google accounts keep a mapped id", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     const out = await mapRow(api, "accounts", F.credentialAccountRow(), ctx);
     expect(out["id"]).toBe("acc-c1");
     expect(out["providerId"]).toBe("credential");
@@ -157,7 +136,7 @@ describe("P5.2 users, accounts, and auth-adjacent tables", () => {
   it("RED: licenses map every column with the enum and date derivations", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     const out = await mapRow(api, "licenses", F.licenseRow(), ctx);
     expect(out["key"]).toBe("LIC-KEY-1");
     expect(out["maxUsers"]).toBe(30);
@@ -170,7 +149,7 @@ describe("P5.2 users, accounts, and auth-adjacent tables", () => {
   it("RED: license_on_users keeps the text user id with the mapped license", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     const license = await mapRow(api, "licenses", F.licenseRow(), ctx);
     const out = await mapRow(api, "license_on_users", F.licenseOnUsersRow(), ctx);
     expect(out["userId"]).toBe(F.IDS.user1);
@@ -195,7 +174,7 @@ describe("P5.2 classrooms and content", () => {
   it("RED: classrooms rename classroom_name to name", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     const out = await mapRow(api, "classrooms", F.classroomRow(), ctx);
     expect(out["name"]).toBe("Math 1");
     expect("classroom_name" in out ? 0 : 1).toBe(1);
@@ -205,7 +184,7 @@ describe("P5.2 classrooms and content", () => {
   it("RED: classroomStudents rename createdAt to joined_at", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     const classroom = await mapRow(api, "classrooms", F.classroomRow(), ctx);
     const out = await mapRow(
       api,
@@ -222,7 +201,7 @@ describe("P5.2 classrooms and content", () => {
   it("RED: articles derive content from passage and publish flags", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     const out = await mapRow(api, "article", F.articleRow(), ctx);
     expect(out["title"]).toBe("P52 Article");
     expect(out["content"]).toBe("Once upon a time in a classroom.");
@@ -234,7 +213,7 @@ describe("P5.2 classrooms and content", () => {
   it("RED: questions map with the correct-answer index and order default", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     const article = await mapRow(api, "article", F.articleRow(), ctx);
     const mcq = await mapRow(api, "MultipleChoiceQuestion", F.mcqRow(), ctx);
     expect(mcq["articleId"]).toBe(article["id"]);
@@ -250,7 +229,7 @@ describe("P5.2 classrooms and content", () => {
   it("RED: stories and chapters keep the parent link", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     const story = await mapRow(api, "stories", F.storyRow(), ctx);
     expect(story["title"]).toBe("P52 Story");
     const chapter = await mapRow(api, "chapters", F.chapterRow(), ctx);
@@ -260,7 +239,7 @@ describe("P5.2 classrooms and content", () => {
   it("RED: story child tables map with stable parent ids", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     const story = await mapRow(api, "stories", F.storyRow(), ctx);
     for (const legacy of [
       "story_timepoints",
@@ -284,7 +263,7 @@ describe("P5.2 classrooms and content", () => {
   it("RED: assignments derive the teacher from the classroom", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     await mapRow(api, "users", F.userRow(), ctx);
     await mapRow(api, "classrooms", F.classroomRow(), ctx);
     ctx.linkClassroomTeacher(F.IDS.classroom1, F.IDS.user1, "P52 Teacher");
@@ -298,7 +277,7 @@ describe("P5.2 classrooms and content", () => {
   it("RED: student assignments derive completion from status", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     const done = await mapRow(
       api,
       "student_assignments",
@@ -324,7 +303,7 @@ describe("P5.2 activity, xp, and records", () => {
   it("RED: user_activity backfills xp_earned from the ledger sums", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     await mapRow(api, "xp_logs", F.xpLogRow(), ctx);
     await mapRow(
       api,
@@ -340,10 +319,11 @@ describe("P5.2 activity, xp, and records", () => {
   it("RED: xp_logs keep the text keys with minted row ids", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
+    const activity = await mapRow(api, "UserActivity", F.userActivityRow(), ctx);
     const out = await mapRow(api, "XPLogs", F.xpLogRow(), ctx);
     expect(out["userId"]).toBe(F.IDS.user1);
-    expect(out["activityId"]).toBe(F.IDS.activity1);
+    expect(out["activityId"]).toBe(activity["id"]);
     expect(out["xpEarned"]).toBe(10);
     expect(UUID_RE.test(out["id"] as string) ? 1 : 0).toBe(1);
   });
@@ -351,7 +331,7 @@ describe("P5.2 activity, xp, and records", () => {
   it("RED: game rankings carry the kept game labels", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     const out = await mapRow(api, "game_rankings", F.gameRankingRow(), ctx);
     expect(out["gameType"]).toBe("DRAGON_FLIGHT");
     expect(out["userId"]).toBe(F.IDS.user1);
@@ -361,7 +341,7 @@ describe("P5.2 activity, xp, and records", () => {
   it("RED: word and sentence records keep the learner data", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     const word = await mapRow(api, "user_word_records", F.wordRecordRow(), ctx);
     expect(word["userId"]).toBe(F.IDS.user1);
     expect((word["word"] as Record<string, unknown>)["vocabulary"]).toBe(
@@ -379,7 +359,7 @@ describe("P5.2 activity, xp, and records", () => {
   it("RED: goals, milestones, and progress logs keep the enum labels", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     const goal = await mapRow(api, "learning_goals", F.learningGoalRow(), ctx);
     expect(goal["goalType"]).toBe("XP_TOTAL");
     expect(goal["status"]).toBe("ACTIVE");
@@ -392,7 +372,7 @@ describe("P5.2 activity, xp, and records", () => {
   it("RED: ai insights keep labels and the confidence value", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    premapSharedIds(api, ctx);
+    await F.mapStandardParents(api, ctx);
     const insight = await mapRow(api, "ai_insights", F.aiInsightRow(), ctx);
     expect(insight["insightType"]).toBe("TREND");
     expect(insight["scope"]).toBe("CLASSROOM");

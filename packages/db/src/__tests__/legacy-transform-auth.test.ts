@@ -4,9 +4,10 @@
  * Per the P5.0 decision carried in plan P5.2 open point (2): a Google
  * row becomes id `google_<provider_account_id>` with provider_id
  * `google`; one subject per user and one user per subject, conflicts
- * fail closed. Username rule: the email local part when email exists
- * and is unique, else `user-<id-prefix>` (first 8 id chars), mirrored
- * to display_username, collision fails closed. Passwords: plain text
+ * fail closed. Username rule (F7): the email local part when email exists
+ * and is unique, else `user-<first-12-id-chars>`, mirrored
+ * to displayUsername; a taken 12-char fallback grows a numeric suffix
+ * (`-2`, `-3`); collision with an existing target name fails closed. Passwords: plain text
  * becomes Argon2id through the injected hasher, `$2` bcrypt is kept as
  * is, empty or null stays null, and no password value ever enters a
  * thrown message or a log line.
@@ -48,8 +49,7 @@ describe("P5.2 accounts subject binding", () => {
   it("RED: Google rows map through the subject link", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
-    for (const id of [F.IDS.user1, F.IDS.school1]) ctx.mapId("users", id);
-    ctx.mapId("schools", F.IDS.school1);
+    await F.mapStandardParents(api, ctx);
     const accounts = (api.tables.find(
       (t) => t.legacyTable === "accounts",
     )?.mapRow ?? null) as
@@ -67,7 +67,7 @@ describe("P5.2 accounts subject binding", () => {
 });
 
 describe("P5.2 username rule", () => {
-  it("RED: email local part when unique, else user-<id-prefix>", async () => {
+  it("RED: email local part when unique, else user-<12-char-prefix>", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
     const first = api.deriveUsername(
@@ -80,11 +80,28 @@ describe("P5.2 username rule", () => {
       { id: F.IDS.user2, email: "p52t1@other.org" },
       ctx,
     );
-    expect(second.username).toBe("user-beta-use");
-    expect(second.displayUsername).toBe("user-beta-use");
+    expect(second.username).toBe("user-beta-user-0");
+    expect(second.displayUsername).toBe("user-beta-user-0");
     const third = api.deriveUsername({ id: F.IDS.user3, email: null }, ctx);
-    expect(third.username).toBe("user-gamma-us");
-    expect(third.displayUsername).toBe("user-gamma-us");
+    expect(third.username).toBe("user-gamma-user");
+    expect(third.displayUsername).toBe("user-gamma-user");
+  });
+
+  it("RED: shared id prefixes get distinct longer fallbacks with a numeric suffix", async () => {
+    const api = await setupApi();
+    const ctx = setupCtx(api);
+    const first = api.deriveUsername({ id: "shared-px-01", email: null }, ctx);
+    expect(first.username).toBe("user-shared-px-01");
+    const second = api.deriveUsername({ id: "shared-px-02", email: null }, ctx);
+    expect(second.username).toBe("user-shared-px-02");
+    expect(second.username === first.username ? 0 : 1).toBe(1);
+    const clashA = api.deriveUsername({ id: "collision-aaaa-1", email: null }, ctx);
+    expect(clashA.username).toBe("user-collision-aa");
+    const clashB = api.deriveUsername({ id: "collision-aaaa-2", email: null }, ctx);
+    expect(clashB.username).not.toBe(clashA.username);
+    expect(clashB.username).toBe("user-collision-aa-2");
+    const clashC = api.deriveUsername({ id: "collision-aaaa-3", email: null }, ctx);
+    expect(clashC.username).toBe("user-collision-aa-3");
   });
 
   it("RED: a username collision fails closed", async () => {

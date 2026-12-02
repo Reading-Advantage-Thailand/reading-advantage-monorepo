@@ -8,6 +8,11 @@
  * each fixture id with ctx.mapId before calling mapRow.
  */
 import type { LegacyRow } from "./legacy-transform-contract.js";
+import {
+  expectTable,
+  type TransformApi,
+  type TransformContext,
+} from "./legacy-transform-contract.js";
 
 export const TS = "2026-01-15T10:00:00.000Z";
 
@@ -352,7 +357,7 @@ export function chapterTrackingRow(
     level: 2,
     rated: false,
     scores: [80],
-    status: "IN_PROGRESS",
+    status: "COMPLETED",
     created_at: TS,
     updated_at: TS,
     ...overrides,
@@ -680,4 +685,37 @@ export function verificationTokenRow(
     expires: TS,
     ...overrides,
   };
+}
+
+/**
+ * Maps the parent rows every other fixture needs, in dependency order, so
+ * foreign keys resolve no matter how Green separates id derivation from
+ * parent presence (F3). classrooms.mapRow links its teacher internally,
+ * so assignments resolve after this pipeline runs.
+ */
+export async function mapStandardParents(
+  api: TransformApi,
+  ctx: TransformContext,
+): Promise<void> {
+  await expectTable(api, "schools").mapRow(schoolRow(), ctx);
+  await expectTable(api, "schools").mapRow(
+    schoolRow({ id: IDS.schoolUuid, name: "Uuid School" }),
+    ctx,
+  );
+  await expectTable(api, "users").mapRow(userRow(), ctx);
+  await expectTable(api, "users").mapRow(
+    userRow({ id: IDS.user2, email: "p52t1@other.org", password: "x" }),
+    ctx,
+  );
+  await expectTable(api, "users").mapRow(
+    userRow({ id: IDS.user3, email: null, password: null }),
+    ctx,
+  );
+  await expectTable(api, "licenses").mapRow(licenseRow(), ctx);
+  await expectTable(api, "classrooms").mapRow(classroomRow(), ctx);
+  await expectTable(api, "article").mapRow(articleRow(), ctx);
+  await expectTable(api, "stories").mapRow(storyRow(), ctx);
+  await expectTable(api, "chapters").mapRow(chapterRow(), ctx);
+  await expectTable(api, "learning_goals").mapRow(learningGoalRow(), ctx);
+  await expectTable(api, "assignments").mapRow(assignmentRow(), ctx);
 }

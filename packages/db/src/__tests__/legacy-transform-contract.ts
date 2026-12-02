@@ -92,7 +92,7 @@ export interface RunnerApi {
 
 const TRANSFORM_PATH = resolve(
   import.meta.dirname,
-  "../../legacy-reading-transform/index.js",
+  "../legacy-reading-transform/index.js",
 );
 const RUNNER_PATH = resolve(
   import.meta.dirname,
