@@ -223,3 +223,82 @@ export function prepareReviewMigrationFolder(
   });
   return { ...result, targetDir };
 }
+
+/**
+ * The only role names the review job accepts as rewrite targets.
+ * The pure rewrite validates any safe name; the job path accepts these two only.
+ */
+export const REVIEW_ROLE_ALLOWLIST: readonly string[] = [
+  DEFAULT_AUDIT_OWNER_TARGET,
+  DEFAULT_QUEUE_RUNTIME_TARGET,
+];
+
+/**
+ * The approved per-role token counts of `packages/db/drizzle/0052_durable_jobs.sql`
+ * and `0054_chunky_dazzler.sql`. A new migration that adds or removes a production
+ * role name changes the counts and fails the review job until a review approves them.
+ */
+export const APPROVED_REVIEW_ROLE_COUNTS: ReviewRoleCounts = {
+  durableJobAuditOwner: 13,
+  durableJobQueueRuntime: 6,
+};
+
+/** The database the review job may migrate. */
+export const REVIEW_DATABASE_NAME = "reading_advantage_demo_review";
+
+/** The login the review job may connect as. */
+export const REVIEW_DATABASE_USER = "reading_review_runtime";
+
+/** The target names the review job rewrites to. */
+export interface ReviewRoleTargets {
+  readonly auditOwnerTarget: string;
+  readonly queueRuntimeTarget: string;
+}
+
+/**
+ * Reads the review target names from the environment and checks the allowlist.
+ * @param env The environment, with the optional override names.
+ * @returns The two approved target names.
+ * @throws When a configured name is not in the review-only allowlist.
+ */
+export function resolveReviewTargets(
+  env: Readonly<Record<string, string | undefined>>,
+): ReviewRoleTargets {
+  const auditOwnerTarget =
+    env.REVIEW_AUDIT_OWNER_ROLE ?? DEFAULT_AUDIT_OWNER_TARGET;
+  const queueRuntimeTarget =
+    env.REVIEW_QUEUE_RUNTIME_ROLE ?? DEFAULT_QUEUE_RUNTIME_TARGET;
+  for (const [label, target] of [
+    ["REVIEW_AUDIT_OWNER_ROLE", auditOwnerTarget],
+    ["REVIEW_QUEUE_RUNTIME_ROLE", queueRuntimeTarget],
+  ] as const) {
+    if (!REVIEW_ROLE_ALLOWLIST.includes(target)) {
+      throw new Error(
+        `${label} "${target}" is not an approved review role (${REVIEW_ROLE_ALLOWLIST.join(", ")}).`,
+      );
+    }
+  }
+  return { auditOwnerTarget, queueRuntimeTarget };
+}
+
+/**
+ * Checks that the connection points at the review database as the review login.
+ * @param identity The `current_database()` and `current_user` values of the connection.
+ * @returns Nothing.
+ * @throws When the database or the login is not the review one.
+ */
+export function assertReviewDatabaseIdentity(identity: {
+  readonly database: string;
+  readonly user: string;
+}): void {
+  if (identity.database !== REVIEW_DATABASE_NAME) {
+    throw new Error(
+      `The connection database must be ${REVIEW_DATABASE_NAME}, not ${identity.database}.`,
+    );
+  }
+  if (identity.user !== REVIEW_DATABASE_USER) {
+    throw new Error(
+      `The connection login must be ${REVIEW_DATABASE_USER}, not ${identity.user}.`,
+    );
+  }
+}

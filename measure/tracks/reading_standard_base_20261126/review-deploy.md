@@ -17,7 +17,7 @@ Facts read from the repository. Recheck with the preflight in section 1.
 
 | Fact | Source |
 | --- | --- |
-| Subject SHA `f687dc627717dc8d60c739c00582d1d6c49330c2` is an ancestor of HEAD. The app source (`apps/reading-advantage`, `packages/db`, `package.json`, lockfile) has no diff between that SHA and HEAD. HEAD adds this document and the three P4.8a files `packages/db/package.json` (one script line), `packages/db/src/review-role-rewrite.ts`, and `packages/db/scripts/review-migrate.ts`. The app image is still built from the exact SHA; the migrate image is built from the commit that adds `review-migrate.ts` (section 6.1). | `git merge-base --is-ancestor`, `git diff --stat f687dc62..HEAD -- apps/reading-advantage packages/db package.json pnpm-lock.yaml` (only the three P4.8a files) |
+| Subject SHA `f687dc627717dc8d60c739c00582d1d6c49330c2` is an ancestor of HEAD. The app source (`apps/reading-advantage`, `packages/db`, `package.json`, lockfile) has no diff between that SHA and HEAD. HEAD adds this document and six exact P4.8a files: `packages/db/package.json` (one script line), `packages/db/src/review-role-rewrite.ts`, `packages/db/scripts/review-migrate.ts`, and the three tests `packages/db/src/__tests__/review-role-rewrite.test.ts`, `review-deploy-runbook.test.ts`, and `review-migrate-entry.test.ts`. Any other path under `apps` or `packages` stops the source checks. The app image is still built from the exact SHA; the migrate image is built from the commit that adds `review-migrate.ts` (section 6.1). | `git merge-base --is-ancestor`, `git diff --stat f687dc62..HEAD -- apps/reading-advantage packages/db package.json pnpm-lock.yaml` (only the six P4.8a files) |
 | Review build: two Docker steps (build then push). Build-time flag `DOCKER_BUILDKIT=1` on the build step only. Tag `reading-advantage-review:$BUILD_ID` in `primary-advantage-repo`, region `asia-southeast1`. No deploy step, no service env, no `gcloud`, no `--set-env-vars`. | `apps/reading-advantage/cloudbuild-review.yaml` lines 1-23 |
 | Production build tags `web/reading-advantage-web` and deploys service `reading-advantage-web` with `--allow-unauthenticated` and `--add-cloudsql-instances`. Read only. | `apps/reading-advantage/cloudbuild.yaml` lines 68-95, 110-111 |
 | Dockerfile stages: `base` (node:22-alpine, pnpm 11.8.0 via corepack), `pruner` (copies root manifests plus `apps` and `packages`, runs `pnpm dlx turbo prune reading-advantage --docker`), `deps` (copies only `/app/out/json/` plus `.pnpmfile.cjs`, runs `pnpm install --frozen-lockfile`), `builder` (FROM deps, copies `/app/out/full/`, runs `pnpm turbo run build --filter=reading-advantage`), `runner` (standalone server, copies `public` and `docker-entrypoint.sh`, `PORT=8080`, `USER nextjs`). **The `deps` stage has manifests only; it has no migration files and no seed source.** | `apps/reading-advantage/Dockerfile` lines 18-48 |
@@ -63,7 +63,7 @@ cd "$REPO"
 git merge-base --is-ancestor "$EXACT_SHA" HEAD || { echo "STOP: subject SHA is not an ancestor"; exit 1; }
 test "$(git branch --show-current)" = "reading/standard-base" || { echo "STOP: wrong branch"; exit 1; }
 # Prove the app source has not changed since the subject SHA. Only measure/ docs may differ.
-APP_DIFF="$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml turbo.json .pnpmfile.cjs ':(exclude)packages/db/package.json' ':(exclude)packages/db/src/review-role-rewrite.ts' ':(exclude)packages/db/scripts/review-migrate.ts')"
+APP_DIFF="$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml turbo.json .pnpmfile.cjs ':(exclude)packages/db/package.json' ':(exclude)packages/db/scripts/review-migrate.ts' ':(exclude)packages/db/src/review-role-rewrite.ts' ':(exclude)packages/db/src/__tests__/review-role-rewrite.test.ts' ':(exclude)packages/db/src/__tests__/review-deploy-runbook.test.ts' ':(exclude)packages/db/src/__tests__/review-migrate-entry.test.ts')"
 test -z "$APP_DIFF" || { echo "STOP: app source differs from subject SHA: $APP_DIFF"; exit 1; }
 echo "source check: subject SHA is ancestor and app source is unchanged"
 
@@ -102,7 +102,7 @@ Cost note: the service uses `--min 0 --max 1` and `--cpu-throttling`, so idle co
 set -euo pipefail
 cd "$REPO"
 git merge-base --is-ancestor "$EXACT_SHA" HEAD
-[ -z "$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml turbo.json .pnpmfile.cjs ':(exclude)packages/db/package.json' ':(exclude)packages/db/src/review-role-rewrite.ts' ':(exclude)packages/db/scripts/review-migrate.ts')" ]
+[ -z "$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml turbo.json .pnpmfile.cjs ':(exclude)packages/db/package.json' ':(exclude)packages/db/scripts/review-migrate.ts' ':(exclude)packages/db/src/review-role-rewrite.ts' ':(exclude)packages/db/src/__tests__/review-role-rewrite.test.ts' ':(exclude)packages/db/src/__tests__/review-deploy-runbook.test.ts' ':(exclude)packages/db/src/__tests__/review-migrate-entry.test.ts')" ]
 git status --short   # untracked gate files are expected; preserve them
 python3 - <<'PY'
 from pathlib import Path
@@ -335,7 +335,7 @@ set -euo pipefail
 cd "$REPO"
 git merge-base --is-ancestor "$EXACT_SHA" HEAD
 test "$(git branch --show-current)" = "reading/standard-base"
-APP_DIFF="$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs ':(exclude)packages/db/package.json' ':(exclude)packages/db/src/review-role-rewrite.ts' ':(exclude)packages/db/scripts/review-migrate.ts')"
+APP_DIFF="$(git diff --name-only "$EXACT_SHA" HEAD -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs ':(exclude)packages/db/package.json' ':(exclude)packages/db/scripts/review-migrate.ts' ':(exclude)packages/db/src/review-role-rewrite.ts' ':(exclude)packages/db/src/__tests__/review-role-rewrite.test.ts' ':(exclude)packages/db/src/__tests__/review-deploy-runbook.test.ts' ':(exclude)packages/db/src/__tests__/review-migrate-entry.test.ts')"
 test -z "$APP_DIFF" || { echo "STOP: app source differs from subject SHA: $APP_DIFF"; exit 1; }
 
 BUILD_TMP="$(mktemp -d -p /home/daniebo review-build.XXXXXX)"
@@ -536,7 +536,7 @@ echo "review URL: $REVIEW_URL"
 
 The `deps` stage has manifests only. It cannot run migrations or seed. Use the **existing** `builder` stage of the exact `apps/reading-advantage/Dockerfile`, which contains the full pruned workspace with migration and seed source. The `COPY packages ./packages` line of the `pruner` stage copies all of `packages/db`, so the `review-migrate` script and the rewrite module reach the image. Verify every source path in the archive before building.
 
-**Source of the migrate image.** The app image stays on the review subject `$EXACT_SHA`. The migrate image is built from the commit that added `packages/db/scripts/review-migrate.ts` (`MIGRATE_SHA`). That commit adds only three files under `packages/db`: `package.json` (one script line), `src/review-role-rewrite.ts`, and `scripts/review-migrate.ts`. Section 6.1 proves the difference from `$EXACT_SHA` is exactly those three files and that `apps/` has no difference. The PM-built job `reading-advantage-review-db-migrate` still holds the old image (`11e31dab`) and the old command. Section 6.3 replaces both before any execute.
+**Source of the migrate image.** The app image stays on the review subject `$EXACT_SHA`. The migrate image is built from the commit that added `packages/db/scripts/review-migrate.ts` (`MIGRATE_SHA`). `MIGRATE_SHA` is the LAST commit that changed any of the six approved P4.8a files: `packages/db/package.json` (one script line), `src/review-role-rewrite.ts`, `scripts/review-migrate.ts`, and the three tests `src/__tests__/review-role-rewrite.test.ts`, `review-deploy-runbook.test.ts`, and `review-migrate-entry.test.ts`. Section 6.1 proves the difference from `$EXACT_SHA` is exactly those six paths (an exact list, not a pattern) and that every later commit touches only `measure/`. The PM-built job `reading-advantage-review-db-migrate` still holds the old image (`11e31dab`) and the old command. Section 6.3 replaces both before any execute.
 
 **The review DB ledger holds rewritten hashes (design O3).** `review-migrate` migrates from a rewritten copy. The ledger of `reading_advantage_demo_review` therefore stores the rewritten hashes for `0052` and `0054`. Run only `review-migrate` against this database. The plain `migrate` command and the `doctor` command fail closed there with `Migration ledger hash mismatch`. Never run either one against the review DB.
 
@@ -544,7 +544,11 @@ The `deps` stage has manifests only. It cannot run migrations or seed. Use the *
 
 ### 6.0 Review-DB role setup (PM, approved admin, BEFORE the job)
 
-The review login `reading_review_runtime` has no `CREATEROLE`. It cannot create the two review roles. The approved admin creates them once. No step here creates a production role, and no step grants a production role to any login. The roles are `NOLOGIN NOINHERIT` and carry no elevated attribute, so the check inside migration `0052` accepts them. `INHERIT FALSE` keeps the login from holding the owner privileges by default. `SET TRUE` lets migration `0054` run `SET ROLE review_audit_owner` and `RESET ROLE`.
+The review login `reading_review_runtime` has no `CREATEROLE`. It cannot create the two review roles. The approved admin creates them once. No step here creates a production role, and no step links a production role to any login. The roles are `NOLOGIN NOINHERIT` and carry no elevated attribute, so the check inside migration `0052` accepts them. `INHERIT FALSE` keeps the login from holding the owner privileges by default. `SET TRUE` lets migration `0054` run `SET ROLE review_audit_owner` and `RESET ROLE`.
+
+The setup runs as ONE transaction in this order: (a) create both review roles if absent; (b) verify that both review roles carry no elevated attribute and no membership, that the login is not in a production role, directly or through any chain of memberships, and that the login holds no elevated role; (c) only then the membership grant; (d) verify the resulting row exactly and re-check the login. `ON_ERROR_STOP` ends the session on the first error, and the open transaction rolls back, so a failed check never leaves the grant in place.
+
+Before you run it, edit the `prod_roles` array in both verification blocks: add every role that owns production objects and that you can name (for example the owner role of the production tables). The two durable-job production roles are already listed.
 
 Run this in terminal 2 with the Auth Proxy from section 2.3 running. The admin password comes from `read -s`, never from argv.
 
@@ -555,22 +559,107 @@ set -euo pipefail
 read -r -s -p "Approved Cloud SQL admin password: " ADMIN_PASS; echo
 PGPASSWORD="$ADMIN_PASS" psql "host=127.0.0.1 port=15433 dbname=${MAINT_DB} user=${SQL_ADMIN_USER} sslmode=disable" \
   -v ON_ERROR_STOP=1 <<'SQL'
+BEGIN;
+-- (a) Create both review roles if absent.
 DO $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'review_audit_owner') THEN
-    CREATE ROLE review_audit_owner NOLOGIN NOINHERIT;
+    CREATE ROLE review_audit_owner NOLOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'review_queue_runtime') THEN
-    CREATE ROLE review_queue_runtime NOLOGIN NOINHERIT;
+    CREATE ROLE review_queue_runtime NOLOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
   END IF;
 END
 $$;
+-- (b) Verify both review roles and the login BEFORE any membership change.
+DO $$
+DECLARE
+  r text;
+  prod_roles text[] := ARRAY['durable_job_audit_owner', 'durable_job_queue_runtime'];
+BEGIN
+  FOREACH r IN ARRAY ARRAY['review_audit_owner', 'review_queue_runtime'] LOOP
+    IF NOT EXISTS (
+      SELECT 1 FROM pg_roles
+       WHERE rolname = r
+         AND NOT rolcanlogin AND NOT rolinherit AND NOT rolsuper AND NOT rolcreatedb
+         AND NOT rolcreaterole AND NOT rolreplication AND NOT rolbypassrls
+    ) THEN
+      RAISE EXCEPTION 'review role % is missing or holds an elevated attribute', r;
+    END IF;
+    IF EXISTS (
+      SELECT 1 FROM pg_auth_members m JOIN pg_roles x ON x.oid = m.member WHERE x.rolname = r
+    ) THEN
+      RAISE EXCEPTION 'review role % is a member of another role', r;
+    END IF;
+    IF EXISTS (
+      SELECT 1 FROM pg_auth_members m
+        JOIN pg_roles x ON x.oid = m.roleid
+        JOIN pg_roles y ON y.oid = m.member
+       WHERE x.rolname = r AND y.rolname <> 'reading_review_runtime'
+    ) THEN
+      RAISE EXCEPTION 'review role % has a member other than the review login', r;
+    END IF;
+  END LOOP;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_roles
+     WHERE rolname = 'reading_review_runtime'
+       AND NOT rolsuper AND NOT rolcreatedb AND NOT rolcreaterole
+  ) THEN
+    RAISE EXCEPTION 'the review login is missing or holds an elevated attribute';
+  END IF;
+  IF EXISTS (
+    WITH RECURSIVE closure(roleid) AS (
+      SELECT m.roleid FROM pg_auth_members m
+       WHERE m.member = (SELECT oid FROM pg_roles WHERE rolname = 'reading_review_runtime')
+      UNION
+      SELECT m.roleid FROM pg_auth_members m JOIN closure c ON m.member = c.roleid
+    )
+    SELECT 1 FROM closure c JOIN pg_roles x ON x.oid = c.roleid
+     WHERE x.rolname = ANY (prod_roles) OR x.rolsuper OR x.rolcreatedb OR x.rolcreaterole
+  ) THEN
+    RAISE EXCEPTION 'the review login reaches a production or elevated role through its memberships';
+  END IF;
+END
+$$;
+-- (c) Only now the membership.
 GRANT review_audit_owner TO reading_review_runtime WITH INHERIT FALSE, SET TRUE;
--- Read-only proof. Expected: both roles f/f/f/f/f/f and rolinherit f; the login holds
--- exactly one membership, review_audit_owner, with inherit_option f and set_option t.
+-- (d) Verify the resulting row exactly and re-check the login.
+DO $$
+DECLARE
+  prod_roles text[] := ARRAY['durable_job_audit_owner', 'durable_job_queue_runtime'];
+BEGIN
+  IF (
+    SELECT count(*) FROM pg_auth_members m
+     WHERE m.roleid = (SELECT oid FROM pg_roles WHERE rolname = 'review_audit_owner')
+       AND m.member = (SELECT oid FROM pg_roles WHERE rolname = 'reading_review_runtime')
+  ) <> 1 OR (
+    SELECT count(*) FROM pg_auth_members m
+     WHERE m.roleid = (SELECT oid FROM pg_roles WHERE rolname = 'review_audit_owner')
+       AND m.member = (SELECT oid FROM pg_roles WHERE rolname = 'reading_review_runtime')
+       AND NOT m.admin_option AND NOT m.inherit_option AND m.set_option
+  ) <> 1 THEN
+    RAISE EXCEPTION 'the membership row must be exactly admin_option false, inherit_option false, set_option true';
+  END IF;
+  IF EXISTS (
+    WITH RECURSIVE closure(roleid) AS (
+      SELECT m.roleid FROM pg_auth_members m
+       WHERE m.member = (SELECT oid FROM pg_roles WHERE rolname = 'reading_review_runtime')
+      UNION
+      SELECT m.roleid FROM pg_auth_members m JOIN closure c ON m.member = c.roleid
+    )
+    SELECT 1 FROM closure c JOIN pg_roles x ON x.oid = c.roleid
+     WHERE x.rolname = ANY (prod_roles) OR x.rolsuper OR x.rolcreatedb OR x.rolcreaterole
+  ) THEN
+    RAISE EXCEPTION 'the review login reaches a production or elevated role after the membership';
+  END IF;
+END
+$$;
+COMMIT;
+-- Read-only proof after the commit. Expected: both roles f/f/f/f/f/f/f; the login holds
+-- review_audit_owner with inherit_option f and set_option t.
 SELECT rolname, rolcanlogin, rolinherit, rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolbypassrls
   FROM pg_roles WHERE rolname IN ('review_audit_owner', 'review_queue_runtime') ORDER BY rolname;
-SELECT r.rolname AS member_of, m.inherit_option, m.set_option
+SELECT r.rolname AS member_of, m.admin_option, m.inherit_option, m.set_option
   FROM pg_auth_members m JOIN pg_roles r ON r.oid = m.roleid
  WHERE m.member = (SELECT oid FROM pg_roles WHERE rolname = 'reading_review_runtime')
  ORDER BY r.rolname;
@@ -578,7 +667,7 @@ SQL
 unset ADMIN_PASS
 ```
 
-Stop if the first query shows any `t` value, or if the second query shows a membership that is not `review_audit_owner` with `inherit_option=f` and `set_option=t`. The `WITH INHERIT FALSE, SET TRUE` form needs PostgreSQL 16 or later. The instance is `POSTGRES_17`.
+Stop if any check raises an error: nothing is committed. The membership form with `INHERIT FALSE, SET TRUE` needs PostgreSQL 16 or later. The instance is `POSTGRES_17`.
 
 **Optional PM check, read-only: `PUBLIC` holds `CONNECT` on the instance databases by default.** This check is not a step. It does not change anything. The design does not depend on a revoke. Run it as the approved admin to record the state.
 
@@ -603,7 +692,7 @@ A `NULL` `datacl` means the default ACL applies, and the default grants `CONNECT
 
 ### 6.1 Verify source paths in a fresh archive of the migrate commit
 
-Create a NEW restricted archive from `MIGRATE_SHA`. Do not reuse the section 3 archive: it is built from `$EXACT_SHA` and lacks the two new files. Use the same pathspec as section 3.
+Create a NEW restricted archive from `MIGRATE_SHA`. Do not reuse the section 3 archive: it is built from `$EXACT_SHA` and lacks the new files. Use the same pathspec as section 3.
 
 ```bash
 set -euo pipefail
@@ -611,16 +700,26 @@ set -euo pipefail
 cd "$REPO"
 test "$(git branch --show-current)" = "reading/standard-base"
 git merge-base --is-ancestor "$EXACT_SHA" HEAD
-MIGRATE_SHA="$(git log -1 --format=%H -- packages/db/scripts/review-migrate.ts)"
-: "${MIGRATE_SHA:?STOP: no commit holds packages/db/scripts/review-migrate.ts}"
+# The exact approved P4.8a file list. Any other path fails the checks below.
+APPROVED_FILES=(
+  packages/db/package.json
+  packages/db/scripts/review-migrate.ts
+  packages/db/src/review-role-rewrite.ts
+  packages/db/src/__tests__/review-role-rewrite.test.ts
+  packages/db/src/__tests__/review-deploy-runbook.test.ts
+  packages/db/src/__tests__/review-migrate-entry.test.ts
+)
+# MIGRATE_SHA is the last commit that changed any approved file.
+MIGRATE_SHA="$(git log -1 --format=%H -- "${APPROVED_FILES[@]}")"
+: "${MIGRATE_SHA:?STOP: no commit holds the approved P4.8a files}"
 git merge-base --is-ancestor "$MIGRATE_SHA" HEAD
-# The migrate commit differs from the subject SHA by exactly the three review-migrate files, and not in apps/.
+# The migrate commit differs from the subject SHA by exactly the approved files.
 DIFF_FILES="$(git diff --name-only "$EXACT_SHA" "$MIGRATE_SHA" -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs | sort)"
-EXPECTED_FILES="$(printf '%s\n' packages/db/package.json packages/db/scripts/review-migrate.ts packages/db/src/review-role-rewrite.ts | sort)"
+EXPECTED_FILES="$(printf '%s\n' "${APPROVED_FILES[@]}" | sort)"
 test "$DIFF_FILES" = "$EXPECTED_FILES" || { echo "STOP: unexpected difference between the subject SHA and the migrate SHA:"; echo "$DIFF_FILES"; exit 1; }
-# Nothing in apps/ or packages/ changed after the migrate commit.
-LATER_DIFF="$(git diff --name-only "$MIGRATE_SHA" HEAD -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs)"
-test -z "$LATER_DIFF" || { echo "STOP: source changed after the migrate commit: $LATER_DIFF"; exit 1; }
+# Every later commit touches only measure/.
+LATER_DIFF="$(git diff --name-only "$MIGRATE_SHA" HEAD | grep -v '^measure/' || true)"
+test -z "$LATER_DIFF" || { echo "STOP: a commit after the migrate commit touches code: $LATER_DIFF"; exit 1; }
 
 MIGRATE_ARCHIVE="${BUILD_TMP}/migrate-source-${MIGRATE_SHA}.tar.gz"
 ARCHIVE_PATHS=(
@@ -858,7 +957,7 @@ gcloud logging read \
   --format='value(timestamp,severity,textPayload,jsonPayload.message)'
 ```
 
-The first log line of the run is a JSON object with `"operation":"review_migrate"`. It lists `changedFiles` (`0052_durable_jobs.sql`, `0054_chunky_dazzler.sql`) and `counts`. The counts come from the copy: audit owner 13 and queue runtime 6 at the review subject. A different count fails closed before any migration runs.
+The first log line of the run is a JSON object with `"operation":"review_migrate"`. It lists `changedFiles` (`0052_durable_jobs.sql`, `0054_chunky_dazzler.sql`) and `counts`. The counts come from the copy: audit owner 13 and queue runtime 6 at the review subject. A different count fails closed before any database connection. The entry point also refuses a role name outside the review allowlist (`review_audit_owner`, `review_queue_runtime`) before any connection, and it stops before the first migration statement unless `current_database()` is `reading_advantage_demo_review` and `current_user` is `reading_review_runtime`.
 
 Migration 0076 is index-only and must run before the new app code serves awards. If the seed fails on the socket URL, stop. Do not point at production. Do not remove the seed guard.
 
