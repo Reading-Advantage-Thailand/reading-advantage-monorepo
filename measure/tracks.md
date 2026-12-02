@@ -45,9 +45,6 @@ This file tracks all major tracks for the project.
 - [~] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
   *Description: Reading Phase 1 (light card) — created 2026-11-27. Board mirror set to [~] to match its plan, which already holds P4 as [~] (PM 2026-11-30).*
 
-- [~] **Track: Next.js security upgrade** *(nextjs_security_upgrade_20261127)* — *created 2026-11-27; activated 2026-11-30* *Link: [./tracks/nextjs_security_upgrade_20261127/](./tracks/nextjs_security_upgrade_20261127/)*
-  *Status: in progress (PM approval 2026-11-30 at 05:20 and 05:35). Promoted from the Shelved light card to a minimal managed Red/Green workflow. Patch Next.js 16.4.1 to 16.4.6. Implementation on branch `security/nextjs-16-4-6-20261130` in worktree `/home/daniebo/Desktop/rama-worktrees/nextjs-security-upgrade`. Original light-card intent superseded and retained in plan.md. No merge, push, or deploy; master push held until P4.8.*
-
 - [~] **Track: CodeCamp public origin fix (light card)** — *created 2026-11-30, QUEUED; starts after nextjs_security_upgrade closes (PM 2026-11-30 17:30)* *Link: [./tracks/codecamp_public_origin_fix_20261130/](./tracks/codecamp_public_origin_fix_20261130/)*
   *Active since 2026-12-02 (PM order: second In-progress slot after nextjs_security_upgrade closes); 1.1 in progress*
 
@@ -809,6 +806,11 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Next.js security upgrade** *(nextjs_security_upgrade_20261127)* — *created 2026-11-27, archived 2026-12-02; done* *Link: [./archive/nextjs_security_upgrade_20261127/](./archive/nextjs_security_upgrade_20261127/)*
+  *Next.js 16.4.6 shipped: www, marketing, accounting, storytime, accounts, primary promoted; codecamp moved to codecamp_public_origin_fix_20261130; reading, sales, workbooks code-only until their own rollouts.*
+  *Final acceptance: not run as a separate role; PM decision 2026-12-02 closes the card on the Phase 1 acceptance gate and the recorded Phase 2 production evidence.*
+  *Evidence: Phase 1 acceptance gate `pass` at `2dbb1840580ca06e367ed53c25808e5bcbab34fb` (`measure/runs/nextjs_security_upgrade_20261127/phase-acceptance-2dbb184.json`, committed in `f4032708e`); merge to master `9e863f4f7`; ensure-traffic fix `82618e6bc`.*
 
 - [x] **Track: GCP cost settings (light card)** — *created 2026-11-29, archived 2026-11-30* *Link: [./archive/gcp_cost_settings_20261129/](./archive/gcp_cost_settings_20261129/)*
   Closed at `be7a116b2`; final tables commit `6d84a0c30`. Realized saving about USD 142.24 (THB 4,830) per month. 1,807 stale revisions deleted; four `_cloudbuild` buckets emptied with a 30-day lifecycle; ten Artifact Registry cleanup policies applied. www retry failed its p95 gate and stayed on `www-reading-advantage-00274-pp5`. Decision D (PM 2026-11-30): no whole-bucket deletion; the legacy GCR bucket holds about 55.7 GB of publicly served live content. Containers-only cleanup moves to the queued card `gcr_containers_cleanup_20261130`; no wait.

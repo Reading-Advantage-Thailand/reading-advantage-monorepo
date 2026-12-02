@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "role": "measure-closeout",
+  "track": "nextjs_security_upgrade_20261127",
+  "phase": "closeout",
+  "status": "pass",
+  "pre_closeout_head_sha": "8dba4f7f328b58cb04ddcea23fae5801bf2d52c2",
+  "audited_head_sha": "8dba4f7f328b58cb04ddcea23fae5801bf2d52c2",
+  "final_acceptance_audited_head_sha": null,
+  "final_acceptance_note": "Final acceptance: not run as a separate role; PM decision 2026-12-02 closes the card on the Phase 1 acceptance gate and the recorded Phase 2 production evidence.",
+  "archive_path": "measure/archive/nextjs_security_upgrade_20261127",
+  "registry_section": "Archived Tracks",
+  "metadata_status": "done",
+  "completion_date": "2026-12-02",
+  "plan_tasks": {
+    "total": 15,
+    "done": 15,
+    "in_progress": 0,
+    "space": 0,
+    "human_gated": 0
+  },
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "No separate final-acceptance role ran; the closeout records the PM decision and does not claim a final-acceptance pass.",
+    "scripts/jobs/heavy-run.sh is not present in this checkout, so no heavy wrapper test gate ran after the archive move.",
+    "The archived plan asks the orchestrator to move typescript7_native_migration_20260710 back to Active [~]; this closeout does not touch that row."
+  ],
+  "evidence": [
+    "measure/runs/nextjs_security_upgrade_20261127/phase-acceptance-2dbb184.json",
+    "measure/runs/nextjs_security_upgrade_20261127/phase-acceptance-38619e4.json",
+    "measure/runs/nextjs_security_upgrade_20261127/spec-review-5036274.json",
+    "measure/runs/nextjs_security_upgrade_20261127/review-a-2dbb184.json",
+    "measure/runs/nextjs_security_upgrade_20261127/review-b-2dbb184.json",
+    "measure/runs/nextjs_security_upgrade_20261127/adversarial-testing-2dbb184.json",
+    "measure/archive/nextjs_security_upgrade_20261127/automation-supervisor-closeout-manifest.json"
+  ],
+  "commands": [
+    "python3 plan task count -> 15 [x], 0 [~], 0 [ ], 0 [b]",
+    "bash tests/orchestrator_marker_vocabulary.sh -> PASS (75 plans checked)",
+    "grep -rln 'nextjs_security_upgrade_20261127' tests/ scripts/ .github/ -> no hit",
+    "git mv measure/tracks/nextjs_security_upgrade_20261127 measure/archive/nextjs_security_upgrade_20261127 -> exit 0"
+  ],
+  "anti_patterns": {
+    "a5": "clean",
+    "a6": "clean",
+    "a9": "not triggered",
+    "a13": "clean",
+    "a16": "no worktree created by this closeout"
+  },
+  "retry_recommendation": "none",
+  "confidence": "high"
+}
