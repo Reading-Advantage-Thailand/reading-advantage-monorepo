@@ -581,12 +581,12 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 > log hits, and 0 rows in every question table. L2 fixes code; L1 fixes data.
 > Execute L2 first.
 
-- [ ] **Track: Reading QA — Lesson Page Code Defects** *Link: [./tracks/reading_qa_lesson_page_20260918/](./tracks/reading_qa_lesson_page_20260918/)*
+- [x] **Track: Reading QA — Lesson Page Code Defects** *Link: [./tracks/reading_qa_lesson_page_20260918/](./tracks/reading_qa_lesson_page_20260918/)*
   Fix the questions-endpoint 500s, the translate 404, the lesson activitylog
   400, the missing `selectType.types.*` keys, and graceful states for absent
   image/audio/translation.
 
-- [ ] **Track: Reading QA — Lesson Seed Completeness** *Link: [./tracks/reading_qa_lesson_seed_20260918/](./tracks/reading_qa_lesson_seed_20260918/)*
+- [x] **Track: Reading QA — Lesson Seed Completeness** *Link: [./tracks/reading_qa_lesson_seed_20260918/](./tracks/reading_qa_lesson_seed_20260918/)*
   Make the demo seed complete and idempotent: fix the `xp_logs` crash and seed
   readable passages, image descriptions, MCQ/SA/LA questions, and Thai
   translations.
