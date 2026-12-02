@@ -1,0 +1,98 @@
+Green role record: merge of master (Next.js 16.4.6) into reading/standard-base
+Track: reading_standard_base_20261126. Phase: P4. Orchestrator-approved integration step (PM 2026-12-02).
+
+Order: the MCQ card fix went to master first, then the branch merge.
+
+Master push (step 5, done first):
+  - Temp worktree from local master db16b5820, branch fix/mcq-card-answered-stays. The card hunks of
+    612802e45 applied cleanly. The test mc-question-card-answered-stays-red.test.tsx came from 984d093bf
+    unchanged. Name kept.
+  - Tests in the temp worktree: 3 suites and 24 tests passed (the new test, quiz-cards-progress,
+    component-dedup-static).
+  - Commit 367b628ee4a6c3c2d5e45a966b094f0c194f6720. The subject dropped "the" so that the header stays
+    under 100 characters (commitlint header-max-length).
+  - affected-apps (base origin/master c500bded7, head the fix branch): ["reading-advantage"]. Its mode in
+    scripts/ci/apps.json is "excluded". No CD deploy.
+  - Main checkout was at db16b5820 with nothing staged. git merge --ff-only moved master to 367b628ee.
+    Push: c500bded7..367b628ee master -> master (no force). That push carried the four approved
+    chore(measure) commits and the fix. Dirty and untracked paths of the main checkout were not touched.
+  - Temp worktree and branch removed.
+
+Branch merge (step 1):
+  - Merge commit 056df364568be4aaeba3bb9e8abb4f7de1e99685 (APP_SHA).
+    Parent 1 984d093bf7c14035561f075910a13cc5639d307c. Parent 2 367b628ee4a6c3c2d5e45a966b094f0c194f6720.
+  - Conflicted paths: measure/tech-debt.md (1 hunk), measure/tracks.md (2 hunks). Nothing else.
+    pnpm-lock.yaml and apps/reading-advantage/package.json merged without conflict. The MCQ card file and
+    its test merged without conflict (same change on both sides).
+  - tech-debt.md: both sides kept, no duplicate rows.
+  - tracks.md: master's registry kept for every row except this track. This track's row and its two
+    child rows (reading_qa_lesson_page, reading_qa_lesson_seed, both [x]) come from the branch. Master's
+    "shelved" copies of the two child rows were removed to avoid a duplicate. The www daily blog row of
+    the branch side was dropped, because master archived that track.
+  - git show --remerge-diff 056df3645 --name-only lists exactly the two measure/ paths.
+
+Step 2:
+  - Install with the frozen lockfile and x64/glibc flags: exit 0.
+  - next resolved from apps/reading-advantage: 16.4.6.
+  - Migration journal: git diff b648e88eb..HEAD -- packages/db/drizzle is empty. Master brings no file
+    under packages/db (drizzle, scripts, src). No new migration, so no 6.x block.
+
+Step 3 (all through heavy-run):
+  - P4.8a (db vitest: review-role-rewrite, review-deploy-runbook, review-deploy-runbook-p48b,
+    review-migrate-entry), run after the 10.1 rewrite: exit 0, 4 files, 36 tests. gates/merge-p48a.log
+  - P4.8b command of green-4818ae3.log: exit 0, Jest 4 suites and 84 tests, Vitest 1 file and 5 tests.
+    gates/merge-p48b.log
+  - P4.8c command of green-633ceb6-p48c.log: exit 0, 3 suites and 9 tests. gates/merge-p48c.log
+  - Build gate: HEAVY_MEMORY_MAX=8G pnpm --filter reading-advantage build: exit 0.
+    gate-status: FINISHED exit=0 marker=1 reason=ok. Failure names: 0. subset.py against
+    gates/baseline-build.txt: baseline_names=0 final_names=0 new_names=0 missing_names=0 exit_code=0.
+    Files: gates/build-merge.log, .exit, .txt, -wrapper.log
+
+Step 4:
+  - review-deploy.md section 10.1 rewritten (heading line 1229, bash block lines 1243 to 1314). It proves
+    the two parents, parent 1 = reviewed head 984d093bf, parent 2 = 367b628ee holding 9613f5f8f, the
+    remerge-diff resolution list, later commits only under measure/, and an empty migration diff.
+  - The block ran at the final HEAD: exit 0. Four mutated copies each stopped with a STOP line.
+  - bash -n over all 29 bash blocks: 0 errors.
+  - Sections 0, 1, 3.2, and 6.1 compare against the old subject SHA and stop at the merge. A note in
+    10.1 tells the PM not to rerun them for this rebuild.
+
+Tasks: no task flipped. The [b] "Clear the current-HEAD P4.6 build failure (deferred:repo-owner)" stays
+as [b]; the plan holds the passing rerun as evidence, for the owner to close.
+
+Master getUserXpLogs (read-only, origin/master 367b628ee):
+  - apps/reading-advantage/server/controllers/user-controller.ts:1346. It selects all xp_logs rows of the
+    route user, then passes every activityId, with no UUID filter, to inArray(userActivity.id, ...).
+    xp_logs.activity_id is text. user_activity.id is a uuid column.
+  - A non-UUID ledger key (a game-completion key or a level-test key) makes the user_activity query fail
+    with invalid input syntax for type uuid. The catch returns HTTP 500 "Internal server error". The
+    whole xp-logs list fails for that user.
+  - A foreign activity id has no userId filter. If the id is another user's user_activity row, the join
+    returns that row, and the response shows its targetId, timer, and details under the route user's
+    log. That is a cross-user disclosure.
+  - The branch fix (612802e45, P4.8b UUID filter and the userId scope) is not on master.
+
+MEASURE_AGENT_RESULT
+role: green
+status: pass
+track: reading_standard_base_20261126
+phase: P4 (Proxy, final gates, and the final review deploy)
+task: integration of master (Next.js 16.4.6) into reading/standard-base
+phase_base_sha: f90dd15b5745799a2bf1a32b99a60208fd8a1102
+role_base_sha: 984d093bf7c14035561f075910a13cc5639d307c
+implementation_commit: 056df364568be4aaeba3bb9e8abb4f7de1e99685
+new_app_sha: 056df364568be4aaeba3bb9e8abb4f7de1e99685
+master_mcq_fix_commit: 367b628ee4a6c3c2d5e45a966b094f0c194f6720
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 HEAVY_MEMORY_MAX=8G bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage build'
+green_exit: 0
+tests_passed: P4.8a 36 vitest; P4.8b 84 jest plus 5 vitest; P4.8c 9 jest
+tests_failed: 0
+build_gate: exit 0, FINISHED, subset exit 0
+conflicted_paths: measure/tech-debt.md; measure/tracks.md
+next_version: 16.4.6
+migrations_from_master: none
+tasks_flipped: none
+tasks_deferred: none new; the existing [b] P4.6 build block stays (deferred:repo-owner) with passing rerun evidence
+new_files: gates/merge-p48a|b|c.log and .exit, gates/build-merge.log, .exit, .txt, -wrapper.log, this log
+handoff: Review the merge proof in review-deploy.md section 10.1. The PM rebuilds the review image from APP_SHA 056df3645 (section 10.2) and updates the review service only (10.3). Decide on the master getUserXpLogs follow-up (non-UUID keys give HTTP 500; foreign activity ids leak another user's activity row).
+END_MEASURE_AGENT_RESULT
