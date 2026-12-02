@@ -1,0 +1,92 @@
+# Red log: P5.3 review-fix round (role base bda920d4f, Review A run 7181)
+
+Red correction for Review A FAILED at bda920d4f (audit
+measure/runs/reading_standard_base_20261126/review-a-bda920d-p53.json).
+New failing tests pin F1-F7 and F9; wrong Red expectations are
+corrected (F10 import path, F6 fixture, F1 ledger pin, F4 activity key
+case, F7 fallback rule). F8 stays with Green (plan migration-count and
+suite-count wording). Write scope kept: the 7 new test files, 6
+corrected test files, the P5.3 Red-correction evidence line, this log.
+No production source changed (the `packages/db/legacy-reading-transform`
+shim stays for Green to remove). No gcloud, push, network, or
+background shell used. All heavy commands ran in the foreground through
+heavy-run.sh, one at a time.
+
+## Scope
+
+- Track: reading_standard_base_20261126 (short: reading_standard_base).
+  Phase: Phase P5: Production data migration and cutover (light gates).
+  Task: P5.3 Green (Red-correction round after Review A FAILED).
+- phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 (resolves; the
+  commit that added the Phase P5 heading; used for phase scope).
+- role_base_sha: bda920d4f0ce1358f2aae06a2d19b5354ebafc4b (resolves; HEAD
+  when this role started and committed; used only to prove new Red work).
+- RED_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform
+- Runtime readers checked: stories-question-controller.ts:171 (questions
+  by chapter id), question-controller.ts:295-322,338-340 and
+  user-controller.ts:477-507 (details.articleId, details.questionId,
+  targetId, ledger ids), domain gameTypeEnum (lowercase ids;
+  queries.ts:77,142 filter gameCompletions.gameType), v2 integers for
+  learning_goals target_value and current_value (migration 0001,
+  prodcheck target columns).
+
+## New and corrected tests
+
+- legacy-transform-references.test.ts (F1, 5 tests): question
+  chapterIds, activity targetId, typed detail ids, ledger activityId,
+  flashcard storyIds, insight classroomId/licenseId reference mapped
+  uuids; non-reference keys and kept-text user ids stay.
+- legacy-transform-runner-verify.test.ts (F2, 9 tests): divergent
+  users.xp, user_activity.xpEarned, account ownership, and derivations
+  reject with zero new writes; extra-row negatives for row counts, XP
+  per user, classes per teacher, students per class, questions per
+  article; sessions and the ledger stay excluded.
+- legacy-transform-parents.test.ts (F3, 4 tests): license and goal
+  parents validated before write; derivation alone does not satisfy
+  requireMapped.
+- legacy-transform-game-ids.test.ts (F4, 3 tests): completions carry
+  the current game id in gameType and the activity key; rankings keep
+  the legacy label; the derived id satisfies the domain gameTypeEnum
+  while the legacy label does not.
+- legacy-transform-goal-rounding.test.ts (F5, 2 tests): Math.round half
+  up to integers; milestones and progress values stay real.
+- legacy-transform-quizstatus.test.ts (F6, 2 tests): Status-only labels
+  fail closed on chapter_trackings; every QuizStatus label maps.
+- legacy-transform-auth.test.ts (F7, 2 corrected + 1 new): 12-char
+  fallback with numeric suffix; same-first-8 ids stay distinct.
+- legacy-transform-error-codes.test.ts (F9, 4 tests): missing-parent
+  and collision errors name tables without legacy ids or values;
+  unknown-enum and log-line guards pin the clean paths.
+- Corrected: contract F10 path loads packages/db/src/
+  legacy-reading-transform; chapter_trackings fixture COMPLETED;
+  xp_logs activityId relational to the mapped activity; cutover
+  activity key lowercase; pipeline row-mapping setups so parent
+  presence holds under the F3 separation.
+
+## Red run
+
+- Result: exit 1 with Test Files: 10 failed, 3 passed, 13 total and
+  Tests: 27 failed, 50 passed, 77 total. Every new or corrected failure
+  is an assertion on missing behavior (raw text where a mapped uuid
+  belongs, uppercase game id, unrounded double, accepted Status label,
+  8-char username, legacy id in an error, silent skip instead of
+  reject), never a setup error: all modules import cleanly and eslint
+  on the 15 touched files exits 0 with errors=0, warnings=0.
+- Passing guards kept: game_rankings keep legacy labels; milestones
+  and progress stay real; unknown-enum and runner-log cleanliness;
+  sessions excluded; all 47 P5.2 pins that already hold.
+
+RED_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform
+
+MEASURE_AGENT_RESULT
+role: red
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 4bf59934c
+tests_run: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform exit 1 with Test Files: 10 failed, 3 passed, 13 total and Tests: 27 failed, 50 passed, 77 total
+files_changed: packages/db/src/__tests__/legacy-transform-contract.ts, packages/db/src/__tests__/legacy-transform-fixtures.ts, packages/db/src/__tests__/legacy-transform-tables.test.ts, packages/db/src/__tests__/legacy-transform-open-points.test.ts, packages/db/src/__tests__/legacy-transform-auth.test.ts, packages/db/src/__tests__/legacy-transform-coverage.test.ts, packages/db/src/__tests__/legacy-transform-references.test.ts, packages/db/src/__tests__/legacy-transform-runner-verify.test.ts, packages/db/src/__tests__/legacy-transform-parents.test.ts, packages/db/src/__tests__/legacy-transform-game-ids.test.ts, packages/db/src/__tests__/legacy-transform-goal-rounding.test.ts, packages/db/src/__tests__/legacy-transform-quizstatus.test.ts, packages/db/src/__tests__/legacy-transform-error-codes.test.ts, measure/tracks/reading_standard_base_20261126/plan.md, measure/runs/reading_standard_base_20261126/red-bda920d-p53r.log
+plan_updates: P5.3 Red-correction evidence (mid-red bda920d4f, Review A run 7181) with 27 failed / 50 passed / 77 total, F1-F7 and F9 pins, corrected F10 path, F6 fixture, F1 ledger pin, F4 key case, F7 rule, and pipeline setups; eslint 0 errors; no production source changed
+known_failures: username 12-char fallback; username suffix collision; error message legacy ids x2; game completion current ids; domain gameTypeEnum contract; goal rounding; open-points cutover key; license presence; license_on_users ghost; goal milestone ghost; goal progress ghost; chapter_trackings Status labels; question chapterIds; activity target and details; ledger activityId; flashcard storyIds; insight classroom and license; divergent users xp; divergent activity xp; divergent account owner; divergent derivation; extra user counts; extra teacher counts; extra student counts; extra question counts; tables xp ledger pin (27 total)
+handoff: Green fixes the remaps (chapter, target, details, ledger, flashcard, insight ids), runner verification before commit with rollback, parent presence separated from id derivation, lowercase game ids in completions, Math.round goal integers, QuizStatus-only acceptance, 12-char usernames with numeric suffix, id-free error messages, and removes the packages/db/legacy-reading-transform shim; F8 plan wording stays with Green
+END_MEASURE_AGENT_RESULT
