@@ -60,3 +60,37 @@ plan_updates: Green evidence line under P4.8a
 handoff: Review the rewrite module and the runbook sections 0, 6.0 to 6.3. Confirm the APP_PROJECT and MIGRATE_SHA decisions above.
 END_MEASURE_AGENT_RESULT
 RESULT: PASS
+
+Correction round (orchestrator, 2026-12-02): the first brief named the wrong project.
+The review service, the migrate job, the two secrets, and reading-review-run live in project
+reading-advantage. Only the Artifact Registry repository and the builds are in primary-advantage.
+review-deploy.md: APP_PROJECT=reading-advantage; PROD_PROJECT removed (the production service
+checks use APP_PROJECT and are READ ONLY); the Artifact Registry reader step for the reading-advantage
+serverless robot is a read-only check of the PM's grant; cloudsql.client carries --condition=None.
+The Red runbook test does not assert a project, so it needed no change.
+Red command exit 0: Test Files 2 passed (2), Tests 25 passed (25). bash -n: 26 blocks, 0 errors.
+
+MEASURE_AGENT_RESULT
+role: green
+status: pass
+track: reading_standard_base_20261126
+phase: P4 (Proxy, final gates, and the final review deploy)
+task: P4.8a Review-DB migration without the production audit-owner role
+phase_base_sha: 8c87632de125057e93da7706eb0c8bd1b9809750
+role_base_sha: 4adb2e137
+implementation_commit: 3e587db2c88b2e8857736fa2a536f1d750cdd3dd
+correction_commit: 6abde7e9a751d0cd49177b4e6d183075df1ce2e1
+red_command: pnpm --filter @reading-advantage/db exec vitest run src/__tests__/review-role-rewrite.test.ts src/__tests__/review-deploy-runbook.test.ts
+red_exit: 0
+tests_passed: 25
+tests_failed: 0
+check_types: exit 0 (unchanged by the correction)
+lint: exit 0 on the two new files (unchanged by the correction)
+suite: unchanged by the correction; the 9 non-env failures match the base
+tasks_flipped_x: none
+tasks_flipped_b: none
+files_added: none in the correction round
+plan_updates: Green correction line under P4.8a
+handoff: Review review-deploy.md sections 0, 5, and 6.0 to 6.3 with APP_PROJECT=reading-advantage.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
