@@ -1,0 +1,51 @@
+Review B, final P4 security review after the master merge. Route: volcengine-agent-plan/glm-5.4#high. PM override 2026-12-02 19:15, Ark GLM-5.4 (one-off; DeepSeek free failed its 21:05 client test; the GLM family wrote none of this work).
+Audited HEAD and role base: 650d8a1748db486dac344aac943e659f822c93f9.
+Previous Review B base: 7d569f2cae6c4408b9cc0b0110e4fb45919545c5.
+Phase base: f90dd15b5745799a2bf1a32b99a60208fd8a1102.
+Git confirms the phase base, 7d569f2ca and 612802e45 are ancestors of the audited HEAD. The audited HEAD matches the checkout.
+The product tree equals HEAD. Only untracked gate files under measure/ differ.
+
+F1 (Major, review-b-7d569f2) is fixed in 612802e45.
+user-controller.ts:1150 enforces assertSelfOrAllowedStaff for the route user.
+Lines 1168-1177 select user_activity with inArray(id, keys) and eq(userId, route user).
+A foreign activity key stays in the response with empty target, details and timer.
+The route still applies protect. auth-controller.ts:123-164 permits self, SYSTEM, same-school ADMIN and linked TEACHER only.
+The route, auth controller, proxy, session and packages/auth did not change in the range.
+
+Cross-user test: user-xp-logs-cross-user-red.test.ts.
+red-81b244da3-p48c-r2.log records it as failing before the fix (5 of 9 failed).
+The test asserts no U2 secret text or target id in the response and that the U1 row keeps its ledger fields.
+
+Targeted command:
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="questions|controllers"'
+Exit 0.
+Jest: Test Suites 27 passed, 27 total. Tests 143 passed, 143 total.
+
+Master merge 056df3645: parents 984d093bf and 367b628ee (on master).
+Hand-resolved paths: measure/tech-debt.md and measure/tracks.md only.
+Master brings no change under packages/db/drizzle, packages/db/scripts, packages/db/src, packages/auth or the reading auth, proxy and session paths.
+Commits after the merge touch only measure/.
+Next.js: all eleven apps pin and resolve 16.4.6. The lockfile holds no next@16.4.1.
+
+MCQ card: client state only. No new fetch, storage, HTML injection or environment read.
+Runbook 10.1: local Git checks only, with fixed SHAs and STOP exits. Its assertions hold at this HEAD.
+Sections 10.2 and 10.3 did not change. The section 10 rebuild is pending. The review service keeps its earlier private state.
+Secret scan of the range diff: secret names and Secret Manager references only. No value found.
+A2 does not apply. The track row claims no resolved security state (A6).
+
+Nonblocking: N1 Minor (no staff-request fixture in the cross-user test), N2 Minor (no committed test asserts runbook 10.1), N3 Nit (fake binds the owner by any param), N4 Nit (plan.md:437 still names 16.4.1).
+See review-b-650d8a1.json for the evidence.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P4: Proxy, final gates, and the final review deploy
+commits: none
+tests_run: P4.8c targeted command via heavy-run: exit 0, 27 Jest suites and 143 tests passed
+files_changed: review-b-650d8a1.json and review-b-650d8a1.log
+plan_updates: none
+known_failures: none; F1 at 7d569f2 is fixed in 612802e45; four nonblocking notes N1 to N4
+handoff: Pass the security gate at 650d8a1748db486dac344aac943e659f822c93f9. No Blocker or Major finding. The PM runs runbook section 10 next; this audit ran no cloud command.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

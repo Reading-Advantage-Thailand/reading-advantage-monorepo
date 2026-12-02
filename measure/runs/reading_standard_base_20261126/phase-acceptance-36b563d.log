@@ -1,0 +1,32 @@
+Audit HEAD and role base: 36b563d7899fed4b0c398c383f2ba11891d97e45. Branch reading/standard-base.
+Phase base: f90dd15b5745799a2bf1a32b99a60208fd8a1102. Baseline (prior acceptance): 7d569f2cae6c4408b9cc0b0110e4fb45919545c5.
+The seven untracked gates/ files are pre-existing and unchanged.
+
+Audit binding: git diff --name-only 650d8a174..36b563d78 lists measure/tech-debt.md, the track followups.md and the track plan.md only. These are measure records. The 650d8a1 audits (review-a, adversarial, review-b) bind to the audited HEAD.
+
+Final audits: review-a-650d8a1.json, adversarial-testing-650d8a1.json and review-b-650d8a1.json all pass at 650d8a1748db486dac344aac943e659f822c93f9 with no blocking findings. review-c-7d569f2.json passes at 7d569f2cae6c4408b9cc0b0110e4fb45919545c5; the product commits 612802e45 (P4.8c) and 056df3645 (master merge) fall after it, so no passing Review C covers the final HEAD (F2).
+
+F4 closure verified: gates/build-merge.exit holds 0, build-merge.txt holds 0 names, and the wrapper log records exit 0 on the merged tree. gates/merge-p48a.exit, merge-p48b.exit and merge-p48c.exit all hold 0. The P4.6 task [x] at 056df3645 is supported.
+
+P4.8c targeted command rerun by this role: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="mc-question-card-answered-stays-red|user-xp-logs-cross-user-red|user-xp-logs-ledger-keys-red"'. Result: exit 0, 3 suites and 9 tests passed.
+
+Exact phase diff f90dd15b..36b563d78: 138 non-measure paths, 44514 insertions, mostly the master merge (parents 984d093bf and 367b628ee). server/middleware.ts and packages/db/drizzle unchanged. proxy.ts unchanged since 7d569f2. Proxy static checks exit 0.
+
+P4.8 and P4.9 verification: child-closeout.py exits 0 with child_closeout_failed=0; grep 'Pass' passes on phase-p4-review.md and phase-p4-verification.md. Surface check: 332 rows, zero defect counts. P4.8d traceability: the review JSON exists on master only.
+
+F1 (live gate): phase-p4-review.md binds revision reading-advantage-review-00003-425 to app SHA c2330c2. The final product tree is 056df3645 (P4.8c plus the master merge, Next.js 16.4.6). Round 3 evidence proves image and Thai on 00003-425 and records the questions defect F-R3.1 that P4.8c fixed; the fix has no live proof. plan.md:563 records the pending section 10 rebuild and re-check. No rebuild record exists.
+
+A5: the build, review PASS and P4.8c Green claims match their records. The 'Live: pending' claim is true. The phase-p4-review.md verdict claim does not match the final code. A6: no resolved-state claim in tracks.md. A3, A4, A7: no framework surface changed.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: reading_standard_base_20261126
+phase: Phase P4: Proxy, final gates, and the final review deploy
+commits: none
+tests_run: P4.8c targeted command at HEAD exit 0 (3 suites, 9 tests); child-closeout exit 0; surface check 332 rows clean; proxy static checks exit 0; build-merge gate exit 0 with 0 failure names
+files_changed: phase-acceptance-36b563d.json, phase-acceptance-36b563d.log
+plan_updates: none
+known_failures: F1 no live browser evidence on the final revision, the deployed revision runs pre-P4.8c code and the questions item fails live on it; F2 no passing Review C result covers the final HEAD after the P4.8c and merge product commits
+handoff: The PM must run review-deploy.md section 10 (10.1 APP_SHA 056df3645, 10.2 Cloud Build, 10.3 review-service update) and record the questions, image and Thai re-check on the new revision into phase-p4-review.md, then rerun acceptance. For Review C, choose one: A rerun Review C at the final HEAD after the rebuild (it can then also reconcile the new revision evidence); B ask the owner for an explicit scope decision that the Review A, adversarial and Review B coverage at 650d8a1 substitutes for the C dimension. Production deployment stays restricted until the merge tree is the deployed review revision.
+END_MEASURE_AGENT_RESULT

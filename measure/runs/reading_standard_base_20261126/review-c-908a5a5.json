@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P4: Proxy, final gates, and the final review deploy",
+  "baseline_sha": "7d569f2cae6c4408b9cc0b0110e4fb45919545c5",
+  "phase_base_sha": "f90dd15b5745799a2bf1a32b99a60208fd8a1102",
+  "role_base_sha": "908a5a5371497e725a9529fb3a3669ba5bf07ed6",
+  "audited_head_sha": "908a5a5371497e725a9529fb3a3669ba5bf07ed6",
+  "contract_applicability": "applicable",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": []
+  },
+  "status": "pass",
+  "summary": "The final P4 implementation passes the UX and API contract at 908a5a537. The P4.8c change holds the MCQ card on the answered question and opens a clean next question, and it scopes the xp-logs activity join to the route user. Every response shape and error shape is unchanged. The PM browser round 4 on revision 00004-nkn proves the questions, cover, Thai, game completion, and xp-logs on the final revision. The header XP delay stays recorded debt, and the P4-FU1 sign-in message deferral stays valid.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Entry provenance: git rev-parse verified 908a5a5371497e725a9529fb3a3669ba5bf07ed6 in the history. The worktree HEAD moved to later P5 Red commits during this audit; those commits are out of scope, so this review read the pinned SHA with git show and git diff, not the working tree.",
+    "The product diff 7d569f2cae6c4408b9cc0b0110e4fb45919545c5..908a5a537 outside measure/ changes two reading-advantage product files: components/questions/mc-question-card.tsx and server/controllers/user-controller.ts. The package.json change bumps next 16.4.1 to 16.4.6 only. proxy.ts, signin-error-handler.tsx, user-signin-form.tsx, and every file under app/ have an empty diff in the range, so route parity and the sign-in contract are unchanged.",
+    "mc-question-card.tsx at 908a5a537 holds the answered question: onSubmitted writes progress[currentIndex] and does not change the index; an effect on [currentIndex] clears selectedOption and correctAnswer on each index change; the load effect on [resp, articleId] sets the index to the first unanswered question from server progress or cached sessionStorage progress.",
+    "The answered view keeps the Correct Answer box and the Your Answer box, disables every option, marks the chosen option red and the correct option green, and shows the next-question button. handleNext advances to the next unanswered question, so the next card opens clean.",
+    "The red suite mc-question-card-answered-stays-red.test.tsx asserts each card state: the card stays on question 1 after the answer, the wrong answer colors the chosen option red and the correct option green, question 2 is clean after next, and the initial load with saved progress opens at the first unanswered question (question 3).",
+    "getUserXpLogs at 908a5a537 keeps the contract: assertSelfOrAllowedStaff returns the 403 envelope, success returns {results, message:\"success\"}, and the catch returns the 500 {message:\"Internal server error\"} envelope. The only change adds eq(userActivity.userId, id) to the UUID-filtered join. Foreign UUID rows and non-UUID keys such as game:magic-defense:... now return their ledger row without joined details, with the existing fallback fields.",
+    "The xp-logs ledger query stays scoped by eq(xpLogs.userId, id), and the route file under app/ is unchanged. The 81b244da3 fake fix applies the 22P02 UUID rule only to values bound to user_activity.id; the route user id may be text, as the schema allows, and the new cross-user test uses a text user id.",
+    "The PM browser round 4 record (p48-evidence/evidence-round4.md and phase-p4-review.md) binds revision 00004-nkn to app SHA 056df364568be4aaeba3bb9e8abb4f7de1e99685 with Next.js build id dO4Yz_DaOhIytBonB5VBN. git merge-base --is-ancestor 612802e45 056df3645 exits 0, so the deployed revision contains the P4.8c fix. The card-hold behavior marker confirms it live.",
+    "Round 4 records for the audited contract: the card holds on question 1 at 2 s and 6 s on both articles (wrong answer red and green, right answer green, all options disabled); question 2 is clean after the next click; the MCQ POST responses keep the prior shape {correct, correctAnswer, textualEvidence, xpEarned, userXp, duplicate}; the game completion pays once and the retry returns duplicate:true with 0 XP; GET /api/v1/users/<id>/xp-logs returns 200 with the game row and the MC row once; the cover image and Thai translation pass on both articles.",
+    "This role ran no browser runtime. Every browser fact above comes from the PM round 4 record read by this review; the record was checked for revision binding and internal coherence.",
+    "The header XP bar does not refresh after the +2 MCQ answer (the page shows 105481 while users.xp reaches 105483). Round 4 line 70 records the same observation as the P4.8b row in measure/tech-debt.md:50, and phase-p4-review.md line 138 adds no new row. The API value is correct, so this review accepts it for the review service and raises no new finding.",
+    "P4-FU1 stays valid: plan.md:435 holds the blocked task with deferred:thai, and the sign-in files did not change in the range. The reason values in proxy.ts and the signin-error-handler.tsx consumer gap are unchanged from 7d569f2.",
+    "The prior Review C Nits recorded at plan.md:450-453 concern files that did not change in this diff. They stay recorded debt; this review raises no new finding, and no CONTEST items were routed to this run.",
+    "The targeted P4.8c command passed once on a clean detached checkout of 908a5a537 at /home/daniebo/Desktop/rama-worktrees/rsb-revc-scratch, with node_modules linked read-only from the main worktree. The scratch worktree was removed after the run (git worktree remove, then git worktree prune)."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/rama-worktrees/reading-standard-base rev-parse HEAD (9cadfb2b3 at entry, 089f87819 at exit; the P5 Red commits are out of scope); git rev-parse 7d569f2ca 612802e45 056df3645 (all resolved)",
+    "git diff --name-status 7d569f2cae6c4408b9cc0b0110e4fb45919545c5..908a5a537 -- apps/reading-advantage packages/domain packages/api (two product files plus tests and the next version bump); git diff --name-only over proxy.ts, the sign-in components, and app/ (empty)",
+    "git show 908a5a537:apps/reading-advantage/components/questions/mc-question-card.tsx; git show 908a5a537:apps/reading-advantage/server/controllers/user-controller.ts (read at the pinned SHA); git show 612802e45 and 367b628ee for the exact P4.8c change",
+    "git merge-base --is-ancestor 612802e45 056df3645 (exit 0)",
+    "git worktree add --detach /home/daniebo/Desktop/rama-worktrees/rsb-revc-scratch 908a5a5371497e725a9529fb3a3669ba5bf07ed6; read-only node_modules symlinks from the main worktree; git worktree remove --force and git worktree prune after the run",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/rsb-revc-scratch && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"mc-question-card-answered-stays-red|user-xp-logs-cross-user-red|user-xp-logs-ledger-keys-red\"' (exit 0; Test Suites: 3 passed, 3 total; Tests: 9 passed, 9 total)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-c-908a5a5.json",
+    "measure/runs/reading_standard_base_20261126/review-c-908a5a5.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode-go/glm-5.3#high; PM override 2026-12-02 20:50, GLM family (Ark GLM-5.4 is not an approved review-c route; picker gave only opencode/beam-free, not available; GLM authored none of P4)",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Round 4 proves the card hold, the clean question 2, and the unchanged MCQ and xp-logs responses on the final revision 00004-nkn."},
+    {"axis": "test_meaning", "score": 4, "evidence": "mc-question-card-answered-stays-red.test.tsx and the two xp-log red suites pass 9 tests at the audited SHA; the header refresh claim stays untested recorded debt."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The range changes only the two P4.8c product files plus the master merge and test files; proxy, sign-in, and app routes show an empty diff."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Every claim cites a command result or a file:line; the browser proof is the PM round 4 record, not a run by this role."}
+  ]
+}

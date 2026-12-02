@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P4: Proxy, final gates, and the final review deploy",
+  "baseline_sha": "14d818b52f154a64e9bcae4b57e159d72b68942b",
+  "role_base_sha": "14d818b52f154a64e9bcae4b57e159d72b68942b",
+  "phase_base_sha": "8c87632de125057e93da7706eb0c8bd1b9809750",
+  "audited_head_sha": "14d818b52f154a64e9bcae4b57e159d72b68942b",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "test-strategy.md:71-83,295-311 requires a P4 security review. The phase diff adds the review migration entry point, database role rewrite, tests, and deployment instructions."
+  ],
+  "status": "fail",
+  "summary": "F1, F2, F3 and F5 are closed. F4 remains incomplete. The new pre-grant check also rejects the automatic membership PostgreSQL 17 creates for a non-superuser role creator.",
+  "blocking_findings": [
+    "F4 [Major] review-b: measure/tracks/reading_standard_base_20261126/review-deploy.md:594-621,631-654. The transaction and parent-role checks fix the grant-before-verification defect. The exact membership boundary remains incomplete. The post-grant count restricts rows to the audit-owner role instead of counting all memberships of the review login. The pre-grant check also permits the login as a member of the queue role. An unexpected non-elevated membership can pass. Enforce the approved membership set before commit.",
+    "F6 [Blocker] review-b: measure/tracks/reading_standard_base_20261126/review-deploy.md:563-573,594-601. PostgreSQL 16 and later automatically grants a new role to its non-superuser creator with ADMIN TRUE, INHERIT FALSE and SET FALSE. The new check rejects that creator membership. An ordinary Cloud SQL administrator is not a PostgreSQL superuser. On that admin path, a fresh role setup rolls back before the review grant. Account for the legitimate creator membership without allowing unapproved runtime access. Prove the setup against the approved administrator's privilege model before running the review job."
+  ],
+  "nonblocking_findings": [
+    "F7 [Minor] review-b: packages/db/src/review-role-rewrite.ts:264-281. Both environment variables accept either approved review role. The runbook sets the correct pair. A positional allowlist would reject a reversed pair before migration."
+  ],
+  "evidence": [
+    "HEAD at entry and exit: 14d818b52f154a64e9bcae4b57e159d72b68942b. Branch: reading/standard-base. The phase base is an ancestor.",
+    "F1 closed: review-deploy.md:66,105,338 excludes precisely the six approved file paths. Lines 704-722 derive MIGRATE_SHA from these paths and compare the sorted exact path list. The read-only comparison selected 5e37b1a8515f24cddbfd78fcd0dc0dbdbd8afe90 and printed six-path exact comparison passes. The only later tree differences are the plan and Green log under measure/. The archive pathspec includes the migration entry point and role rewrite module.",
+    "F2 closed: review-migrate.ts:40-47 passes APPROVED_REVIEW_ROLE_COUNTS before any connection. review-role-rewrite.ts:128-144 rejects count drift; lines 241-244 set the approved counts to 13 and 6. review-migrate-entry.test.ts:41-61 checks the real copy and count drift.",
+    "F3 closed: review-role-rewrite.ts:231-234,264-281 limits the job targets to the two approved review roles. review-migrate.ts:40 calls that guard before scratch preparation or a database connection. review-migrate-entry.test.ts:29-39 checks rejection of names outside the allowlist.",
+    "F4 partial: review-deploy.md:560-562 starts psql with ON_ERROR_STOP=1 and opens a transaction. Lines 580-593 validate attributes and parent memberships before the grant at 625. Lines 631-655 perform post-grant assertions before COMMIT at 657. A raised exception aborts the transaction; psql exits and disconnects without committing. The two SELECT statements after COMMIT are observation only. They cannot roll back the committed transaction.",
+    "F4 recursive CTE: review-deploy.md:611-618,644-651 follows pg_auth_members.member to roleid at each level. UNION deduplicates OIDs and terminates. It conservatively follows all memberships, independent of INHERIT and SET options. It rejects named production roles and three elevated role attributes. It does not prove the full approved membership set.",
+    "F4 catalog compatibility: post-grant assertions read pg_auth_members.roleid, member, admin_option, inherit_option and set_option at lines 631-639. PostgreSQL 16 introduced inherit_option and set_option and the per-membership GRANT syntax. The runbook records Cloud SQL POSTGRES_17 at lines 49 and 670. These columns and syntax exist in that version.",
+    "F6 is a defect in lines added by the remediation. PostgreSQL 16/17 CREATE ROLE semantics give a non-superuser CREATEROLE creator an automatic administrative membership in each role it creates. The predicate at review-deploy.md:598 excludes every member except the review login. No live administrator identity or SQL execution was available for this review.",
+    "F5 closed: review-migrate.ts:56-70 opens a probe with the same normalized URL and socket options as migration.ts:184-190. It awaits SELECT current_database(), current_user and validates the result before migrateProductDatabase at 72. review-role-rewrite.ts:290-303 enforces the exact database and login. review-migrate-entry.test.ts:63-82 checks both mismatches. The probe closes before migration.",
+    "The phase and working-tree diffs for packages/db/drizzle are empty. The leaf rewrite guard and scratch-only path remain intact. The new roles carry NOLOGIN NOINHERIT and all other unprivileged attributes at review-deploy.md:567,570. The CREATE grant and ownership transfers in migration 0052:245-251 require a valid SET membership, which PostgreSQL 17 supports inside a transaction. The queue role receives only the INSERT and SELECT grants at 0052:216-217.",
+    "No production durable-job membership grant occurs in the audited code or runbook. The production service remains read-only. The optional PUBLIC CONNECT check at review-deploy.md:674-689 reads only. Production REVOKE remains a PM decision. Review resources remain in reading-advantage; builds and AR in primary-advantage. The AR check, --condition=None, secretKeyRef binding and fixed socket guard are unchanged from the first review.",
+    "migration.ts:192-230 retains the single transaction and ledger rollback behavior. The empty review database check remains read-only. A2 does not apply. A6: no registry change or new resolved claim.",
+    "Targeted Vitest: 3 files and 30 tests passed. bash -n: all 26 runbook Bash blocks passed. These checks do not execute the PostgreSQL role setup. No cloud, SQL, network or deployment command ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git branch --show-current; git status --short; git merge-base --is-ancestor 8c87632de HEAD",
+    "git diff --name-status 8c87632de..HEAD; git diff 85fd51858..HEAD -- packages/db/scripts/review-migrate.ts packages/db/src/review-role-rewrite.ts measure/tracks/reading_standard_base_20261126/review-deploy.md",
+    "git diff --exit-code 8c87632de..HEAD -- packages/db/drizzle; git diff --exit-code -- packages/db/drizzle (both exit 0)",
+    "Runbook section 6.1 git log and exact sorted six-path comparison; git diff --name-only MIGRATE_SHA HEAD (two measure/ paths only)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && pnpm --filter @reading-advantage/db exec vitest run src/__tests__/review-role-rewrite.test.ts src/__tests__/review-deploy-runbook.test.ts src/__tests__/review-migrate-entry.test.ts' (exit 0, 30 tests)",
+    "Python extracted each fenced Bash block and passed its text to bash -n via subprocess stdin (26 exit 0)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-b-14d818b.json",
+    "measure/runs/reading_standard_base_20261126/review-b-14d818b.log"
+  ],
+  "test_strategy_violations": [
+    "F4/F6: The static runbook tests do not prove that role setup succeeds with a PostgreSQL 17 non-superuser administrator or rejects an unexpected login membership."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The six-path provenance comparison passes, but review-deploy.md:594-601 rejects the PostgreSQL 17 automatic creator membership."},
+    {"axis": "test_meaning", "score": 3, "evidence": "All 30 tests pass, but the runbook tests do not execute the role authorization transaction."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation diff contains only the migration entry point, rewrite module, targeted test, runbook and role records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The exact six-path Git comparison, 30 Vitest tests and 26 Bash syntax checks pass; SQL proof remains static."}
+  ]
+}

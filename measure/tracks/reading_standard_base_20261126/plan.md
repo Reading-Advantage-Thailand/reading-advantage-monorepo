@@ -430,6 +430,7 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 
 Red/Green grouping: Red writes the proxy behavior test through a stable entry point. Green renames the file and uses the auth adapter. Then run four gates in sequence and write the acceptance record. The deploy gate sits after all code is final.
 - Production note (PM decision 2026-12-02): Reading production runs the legacy repository (`Reading-Advantage-Thailand/reading-advantage`, Cloud Build trigger `Main`). PM decision 2026-12-02: production moves to the monorepo build (cutover tasks to follow after P4 acceptance); the legacy repository stays unchanged.
+- Phase P4 accepted 2026-12-02 at 908a5a5371497e725a9529fb3a3669ba5bf07ed6 (phase-acceptance-908a5a5; PM override 2026-12-02 20:50, GLM opencode-go/glm-5.3#high). Final acceptance and closeout wait for Phase P5 (PM 2026-12-02: the cutover data migration is Phase P5 of this track).
 
 - Orchestrator decision (2026-11-29): Review C F1 non-blocking: the sign-in page shows no message for reason=expired/error; the base sent no reason, so this is not a regression; a localized message needs new Thai text (Daniel's gate). Follow-up task added.
 - [b] Task: Show a localized, accessible sign-in message for reason=expired and reason=error — deferred:thai Task P4-FU1
@@ -566,6 +567,7 @@ Red/Green grouping: Red writes the proxy behavior test through a stable entry po
   - Final Review A: PASS at `650d8a174` (`measure/runs/reading_standard_base_20261126/review-a-650d8a1.json`). PM override 2026-12-02 19:15, Ark GLM-5.4.
   - Final adversarial: PASS (`measure/runs/reading_standard_base_20261126/adversarial-testing-650d8a1.json`). PM override 2026-12-02 19:15, Ark GLM-5.4.
   - Final Review B: PASS (`measure/runs/reading_standard_base_20261126/review-b-650d8a1.json`). PM override 2026-12-02 19:15, Ark GLM-5.4.
+  - Final Review C: PASS at `908a5a537` (`measure/runs/reading_standard_base_20261126/review-c-908a5a5.json`). PM override 2026-12-02 20:50, GLM opencode-go/glm-5.3#high.
 
 - [x] Task: P4.8d Port the xp-logs fixes to master (PM 2026-12-02) [commit: 5f4834239]
   - Evidence: master fix `5f4834239` (non-UUID keys skipped, activity lookup scoped to the route user); master HEAD `c7a143cc8`; Red Muse run 7068 (`f2b4b900d`); Green Claude run 7069; Review B OpenAI run 7070 PASS (`measure/runs/reading_standard_base_20261126/review-b-7f80d19-p48d.json` on master).

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P4: Proxy, final gates, and the final review deploy",
+  "baseline_sha": "4818ae3227d931ff7f0e3f0cc828f6548b3c3787",
+  "phase_base_sha": "4818ae3227d931ff7f0e3f0cc828f6548b3c3787",
+  "role_base_sha": "c0db0c6695d01d2e377d88ec91bfa27d2b97a501",
+  "audited_head_sha": "c0db0c6695d01d2e377d88ec91bfa27d2b97a501",
+  "status": "fail",
+  "summary": "The three targeted server and client contract fixes pass their tests. Two defects remain in the PM's run: the service update command has an unsupported flag, and the game result does not refresh the XP header.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: review-deploy.md:1338-1342 passes --no-allow-unauthenticated to gcloud run services update. The installed GA SDK registers that flag for deploy.py:145, not for services/update.py:103-166. Update.Run at line 221 explicitly excludes IAM changes. The PM's update command will fail at argument parsing. Use the supported update flags and preserve the private IAM policy. Verify the invoker IAM check and the absence of public invoker bindings.",
+    "F2 [Blocker] review-a: review-deploy.md:1169 requires the header XP total to rise after the game. StudentCartridgeHost.tsx:358-369 returns the confirmed XP and refreshes RPG cosmetics only. AppLayout at components/shared/app-layout.tsx:36,82 takes XP from server props, and ProgressBar at components/progress-bar-xp.tsx:114 displays that prop. Neither the host nor APKGameHost refreshes the server layout after completion. The PM's result-screen check will still show the old XP until navigation or reload. Refresh the server layout after a valid save and cover that call in the host test."
+  ],
+  "nonblocking_findings": [
+    "F3 [Nit] review-a: review-deploy.md:188-200 and 1129-1147 check the latest ready revision and the first traffic percentage. They do not check the traffic target revision or the URL. Section 8 prints database and user lists for manual comparison. The PM must compare those fields to the preflight record; the command alone does not prove them.",
+    "F4 [Nit] review-a: packages/domain/src/games/mutations.ts:231-236 increments XP but does not recalculate level and CEFR level as apps/reading-advantage/server/xp-authority.ts:261-269 does. The new route satisfies the requested XP increment. A game award that crosses a level boundary can leave stored level fields stale. Address the level contract separately."
+  ],
+  "evidence": [
+    "HEAD was c0db0c6695d01d2e377d88ec91bfa27d2b97a501 at entry and at exit. The exact supplied range 4818ae3..c0db0c6 contains five app/package paths and three Measure paths. The four Red test paths precede that range; I inspected them at HEAD.",
+    "F1 from the PM transcript is fixed at the response contract. StudentCartridgeHost.tsx:68,358 uses the same gameCompletionResultSchema as the route. The client accepts completionId and rejects invalid known fields. Zod strips unknown keys. The direct Jest mapper at jest.config.ts:51 matches the package export and does not alter test selection.",
+    "packages/domain/package.json:159 maps ./games/schema to dist/games/schema.js and its declaration. Both the source and built schema import only zod and @reading-advantage/game-contracts. I checked all game-contracts barrel exports and their imports, including listening, evidence, story-input, RPG and class-quest. No database or server-only import is reachable.",
+    "Node ESM resolution from the Reading app resolves the subpath to packages/domain/dist/games/schema.js and imports the six expected exports. The domain build is tsc; the game-contracts build emits ESM. Dockerfile runs turbo build with ^build dependency order. Next config already transpiles game-contracts; the domain export points at compiled JavaScript. No new transpile entry is needed. I did not run a new Next build in this read-only review.",
+    "F2 from the PM transcript is fixed at the database award. complete/route.ts:64-76 consumes the rate limit before the domain call and passes addToUserXp:true with the same tenant and user. packages/domain/src/games/mutations.ts:125-289 checks prior completion, inserts the completion and ledger, and increments XP inside the transaction. Conflict and duplicate branches perform no second increment.",
+    "The ledger partial unique index at packages/db/drizzle/0076_xp_ledger_activity_type_key.sql:8 provides a shared game key across the legacy and APK awards. awardXpOnce uses that same key and the user row lock. The host calls only the APK completion POST and a read-only RPG GET; it has no second XP award endpoint.",
+    "The domain games suite passes all 97 tests across five files. games.test.ts:403-449 asserts the SQL increment expression, no increment without the option, and no increment for a duplicate. The route test asserts the new option is present.",
+    "F3 from the PM transcript is fixed at the ledger lookup. user-controller.ts:205-208 and 1161-1170 restrict the parameterized inArray lookup to canonical UUID-shaped keys. Every ledger row still returns; only the optional activity lookup changes. The mixed-row and non-UUID-only tests pass and preserve the UUID join when present.",
+    "The exact Green command exits 0: Jest 3 suites and 82 tests passed; Vitest 1 file and 5 tests passed. The plan's targeted claim matches the independent run. The separate proxy-session test passes 21 tests; its three static checks pass.",
+    "Section 10.1 executed locally with no cloud command. It exits 0 and derives APP_SHA=5ed6f45d7bd8eff1cd68b84140cc58e9778b208b. The nine-path diff from b648e88eb matches exactly. The only later commit c0db0c669 changes two Measure paths.",
+    "The migration diff from b648e88eb to 5ed6f45d over packages/db/drizzle, packages/db/scripts and packages/db/src contains only packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts. The PM transcript records 77 applied migrations. The no-migration judgment is correct. Section 6 preserves the review-migrate-only rule and section 10 runs no migration.",
+    "Section 7.2 now selects the seeded Fiction title and uses users.username. The seed's emailToHandle at demo-seed.ts:116-118 and audio map at 1072-1074 support that change. The PM transcript confirms the Fiction audio and the Mystery article's lack of narration.",
+    "All 29 bash blocks parse with bash -n. Syntax does not validate CLI options. I inspected the installed SDK source without running gcloud. services/update.py:103-166 registers AddInvokerIamCheckFlag at line 127 and does not register AddAllowUnauthenticatedFlag, which deploy.py:145 registers.",
+    "Section 10.2 uses BUILD_PROJECT from section 0, primary-advantage, and the review build config. Section 10.3 asserts SERVICE=reading-advantage-review and APP_PROJECT=reading-advantage. All production service reads are read-only. The update has the two review secrets, min 0 and max 1. No production mutation appears in the new block.",
+    "The PM's source transcript and s9/evidence.md:90-93 record both the database total and the result-screen header. The new DB award fixes the former. The latter has no refresh path on completion; the only navigation in StudentCartridgeHost.tsx is the explicit return to catalog at line 494. Article completion uses router.refresh in components/questions/sa-question-card.tsx:577,609.",
+    "build-graph inspect resolves the host and getUserXpLogs. The bounded graph has no recordGameCompletion caller match and no resolved caller edge for the controller. I verified the direct callers by source: the game page, the XP logs route, and the APK completion route. No graph utility defect is established.",
+    "The Green log records the older lint, type and wider suite results, and the existing doctor failure. I independently verified the targeted, domain and proxy test results; I did not rerun lint, type checks, the full suite, or the build. P4.8b remains in progress and the live gate is not claimed."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --name-status 4818ae3227d931ff7f0e3f0cc828f6548b3c3787..c0db0c6695d01d2e377d88ec91bfa27d2b97a501; git diff --check 4818ae3..c0db0c6",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage && pnpm exec jest components/apk/StudentCartridgeHost.test.tsx app/api/v1/apk/routes.test.ts __tests__/controllers/user-xp-logs-ledger-keys-red.test.ts; j=$?; cd ../../packages/db && pnpm exec vitest run src/__tests__/review-deploy-runbook-p48b.test.ts; v=$?; [ $j -eq 0 ] && [ $v -eq 0 ]'",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base/packages/domain && pnpm exec vitest run src/__tests__/games.test.ts src/games/__tests__ src/__tests__/game-learning-content.test.ts src/__tests__/game-practice-input.test.ts && cd ../../apps/reading-advantage && CI=true pnpm exec jest --runInBand --testPathPatterns=proxy-session'",
+    "test -f apps/reading-advantage/proxy.ts && test ! -e apps/reading-advantage/middleware.ts && ! rg -n 'export const runtime' apps/reading-advantage/proxy.ts",
+    "Python subprocess: extract all 29 bash blocks from review-deploy.md, bash -n each on stdin, then execute section 10.1 only with REPO set to the worktree",
+    "git diff --name-only b648e88eb..5ed6f45d -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs; git diff --name-only b648e88eb..5ed6f45d -- packages/db/drizzle packages/db/scripts packages/db/src; git log --name-only --format='%h %s' 5ed6f45d..HEAD",
+    "cd apps/reading-advantage && node --input-type=module -e 'console.log(import.meta.resolve(\"@reading-advantage/domain/games/schema\")); const m = await import(\"@reading-advantage/domain/games/schema\"); console.log(Object.keys(m));'",
+    "heavy-run.sh: build-graph inspect graph.db StudentCartridgeHost; build-graph callers graph.db recordGameCompletion; build-graph inspect graph.db getUserXpLogs; build-graph callers graph.db getUserXpLogs; build-graph deps graph.db apps/reading-advantage/components/apk/StudentCartridgeHost.tsx --depth 1",
+    "Read installed SDK lib/surface/run/services/update.py and lib/surface/run/deploy.py; read command_lib/run/flags.py. No gcloud invocation."
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The domain and targeted tests pass, but review-deploy.md:1342 has an unsupported CLI flag and the header has no completion refresh."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The targeted tests prove the contract fixes, but the host tests do not cover the header refresh and the runbook tests do not cover section 10.3 flags."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The section 10.1 check derives the supplied app commit and matches the exact nine approved paths."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Independent targeted, domain and proxy tests pass, and all 29 bash blocks parse; the new Next build and live gate remain pending."}
+  ]
+}

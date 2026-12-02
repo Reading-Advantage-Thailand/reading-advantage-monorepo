@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P4: Proxy, final gates, and the final review deploy",
+  "baseline_sha": "8736db84b0789188710e4c967a7686394b01cf3c",
+  "role_base_sha": "8736db84b0789188710e4c967a7686394b01cf3c",
+  "phase_base_sha": "8c87632de125057e93da7706eb0c8bd1b9809750",
+  "audited_head_sha": "8736db84b0789188710e4c967a7686394b01cf3c",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "test-strategy.md:71-83,295-311 requires a P4 security review. The phase diff adds the review migration entry point, role rewrite, tests, and database deployment instructions."
+  ],
+  "status": "pass",
+  "summary": "F4, F6 and F7 are closed. The local PostgreSQL 17 proof supports the approved membership and migration design. No Blocker or Major remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD at entry and exit: 8736db84b0789188710e4c967a7686394b01cf3c. Branch: reading/standard-base. The phase base is an ancestor.",
+    "F4 closed: review-deploy.md:599-643 checks both role attributes, forbids parent memberships, rejects unapproved holders, and counts ALL login membership rows. The login can hold zero or one approved row before the grant. It must hold exactly one row after the grant. Lines 645-654 retain a recursive membership check. UNION deduplicates OIDs and the member-to-roleid join follows the membership chain.",
+    "F6 closed: review-deploy.md:616-628 permits the current admin's automatic ADMIN-only creator membership and rejects SET and INHERIT. The runtime row is permissible only for the audit owner. p48a-local-proof.txt:54-118 records a non-superuser CREATEROLE admin, successful first setup, the three approved rows, and a successful idempotent rerun.",
+    "F7 closed: review-role-rewrite.ts:268-289 compares each configured role with its approved positional value. review-migrate-entry.test.ts:41-54 rejects reversed and individually incorrect pairs. p48a-local-proof.txt:210-212 records rejection at the entry point.",
+    "Exact proof binding: p48a-local-proof.txt:6 states extraction from the section 6.0 heredoc. The retained /tmp/opencode/p48a/setup.sql exists. A read-only Python comparison of its complete text with the current committed section 6.0 SQL heredoc returned exact equality True. The runbook diff from b648e88eb to HEAD is empty. The exception line numbers 28, 43 and 53 also match the current function body.",
+    "Proof version: p48a-local-proof.txt:53 records PostgreSQL 17.12; lines 54-58 show the stand-in admin has CREATEROLE and is not a superuser. This matches the Cloud SQL major version POSTGRES_17 at review-deploy.md:49,676. The per-membership admin_option, inherit_option and set_option columns and the GRANT syntax require PostgreSQL 16 or later.",
+    "Transaction: review-deploy.md:569-571 uses ON_ERROR_STOP and BEGIN. Lines 658-663 check the approved set before and after the grant, then commit. An exception aborts the transaction and psql disconnects without commit. The read-only observations at 666-671 occur after COMMIT and cannot roll it back.",
+    "Negative proof: p48a-local-proof.txt:60-65 records exit 3 and zero created review roles after a failed fresh setup. Lines 119-123 record rejection of an extra login membership after a successful setup. Lines 160-180 record four further rejections and a successful clean rerun. These failures occur before the grant; the proof does not independently force a post-grant assertion failure.",
+    "Proof flaw 1 handled: p48a-local-proof.txt:124-133 explicitly invalidates the first creator SET case because its fixture command has a syntax error. Lines 139-143,161-165 repeat the case with valid syntax, show SET TRUE in the fixture, and record setup exit 3.",
+    "Proof flaw 2 handled: p48a-local-proof.txt:214,230-231 records the missing first-migration exit code. Lines 255-289 record rerun exit 0, 77 ledger rows, correct audit table and function ownership, queue INSERT/SELECT only, the 0054 constraints, and zero relation ownership by the production roles. The current journal has 77 entries, ending at 0076_xp_ledger_activity_type_key. migration.ts:192-230 applies migrations and ledger writes in a single transaction. The complete ledger and successful hash-validated rerun support first-run success despite the missing exit code.",
+    "Identity proof: review-migrate.ts:56-76 checks the actual database and login before calling migrateProductDatabase. p48a-local-proof.txt:200-209 records an exit status of 1 for the wrong database and zero drizzle schemas there. This is a local proof, not a Cloud SQL verification.",
+    "F1 remains closed: review-deploy.md:710-728 selects the latest commit touching the six exact paths. The read-only Git comparison selected b648e88ebc1dbf62aadc93580764af4599b5c06d and returned six-path exact comparison passes. The later diff contains only the Green log, local proof and plan under measure/. F2 and F3 remain closed at review-migrate.ts:40-47 and review-role-rewrite.ts:241-244,268-289.",
+    "The phase-base and working-tree diffs for packages/db/drizzle both exit 0. The migration source folder stays unchanged. The scratch copy and approved count checks remain intact. The local proof confirms 0052 passes and 0054 SET ROLE and RESET ROLE work with the permitted runtime membership.",
+    "No production durable-job role membership grant occurs in the runbook or migration entry point. The production service remains read-only; the PUBLIC CONNECT check reads only. The revoke remains a PM decision. Review resources stay in reading-advantage; builds and AR stay in primary-advantage. The AR check, --condition=None, secretKeyRef binding and fixed socket guard are unchanged.",
+    "A2 does not apply. No registry change or new resolved claim exists. A6 does not apply to this phase diff.",
+    "Targeted Vitest: 3 files and 31 tests passed. bash -n: 26 of 26 Bash blocks passed. No remote SQL, gcloud, network, cloud deployment or production operation ran in this re-review."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git branch --show-current; git status --short; git merge-base --is-ancestor 8c87632de HEAD",
+    "git diff --name-status 8c87632de..HEAD; git diff 14d818b52..HEAD -- measure/tracks/reading_standard_base_20261126/review-deploy.md packages/db/src/review-role-rewrite.ts packages/db/src/__tests__/review-migrate-entry.test.ts",
+    "git diff --exit-code 8c87632de..HEAD -- packages/db/drizzle; git diff --exit-code -- packages/db/drizzle (both exit 0)",
+    "Runbook section 6.1 git log and exact sorted six-path comparison; git diff --name-only MIGRATE_SHA HEAD; git diff --exit-code MIGRATE_SHA HEAD -- measure/tracks/reading_standard_base_20261126/review-deploy.md",
+    "Python read section 6.0 SQL heredoc and compared its exact text with /tmp/opencode/p48a/setup.sql (True); verified the reported function exception line numbers",
+    "Python read packages/db/drizzle/meta/_journal.json (77 entries; last tag 0076_xp_ledger_activity_type_key)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && pnpm --filter @reading-advantage/db exec vitest run src/__tests__/review-role-rewrite.test.ts src/__tests__/review-deploy-runbook.test.ts src/__tests__/review-migrate-entry.test.ts' (exit 0, 31 tests)",
+    "Python extracted each fenced Bash block and passed its text to bash -n via subprocess stdin (26 exit 0)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-b-8736db8.json",
+    "measure/runs/reading_standard_base_20261126/review-b-8736db8.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "review-deploy.md:616-662 implements the exact membership check, and p48a-local-proof.txt:54-180 verifies the local PostgreSQL behavior."},
+    {"axis": "test_meaning", "score": 4, "evidence": "All 31 tests pass and the exact SQL has local PostgreSQL proof; the proof does not force a failure after the grant."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation diff contains only the runbook, role validation, targeted test and evidence records."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The retained setup.sql equals the audited heredoc exactly, and the recorded PostgreSQL version and journal count match the target contract."}
+  ]
+}

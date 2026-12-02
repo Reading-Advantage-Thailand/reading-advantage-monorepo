@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P4: Proxy, final gates, and the final review deploy",
+  "baseline_sha": "7d569f2cae6c4408b9cc0b0110e4fb45919545c5",
+  "role_base_sha": "650d8a1748db486dac344aac943e659f822c93f9",
+  "phase_base_sha": "f90dd15b5745799a2bf1a32b99a60208fd8a1102",
+  "audited_head_sha": "650d8a1748db486dac344aac943e659f822c93f9",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "The range 7d569f2ca..650d8a174 changes apps/reading-advantage/server/controllers/user-controller.ts, the XP log response controller, and merges origin/master into the branch (056df3645).",
+    "test-strategy.md requires a P4 security review. Review B at 7d569f2 failed on F1 (Major), and 612802e45 is the routed fix. Git confirms the phase base and 7d569f2ca are ancestors of the audited HEAD."
+  ],
+  "status": "pass",
+  "summary": "F1 is fixed and has a failing-first cross-user test. The authorization path of the XP log route did not change. The master merge changes no auth, session, proxy or migration source, and resolves conflicts only in two Measure files. Runbook 10.1 is read-only and its Git assertions hold at this HEAD. Next.js 16.4.6 is installed for every app. No Blocker or Major finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Minor] review-b: apps/reading-advantage/__tests__/controllers/user-xp-logs-cross-user-red.test.ts:137,141 gives the session user and the route user the same value. A join scoped to the session user instead of the route user would pass this test and hide activity details from a teacher or admin who views a student. The shipped code at user-controller.ts:1175 scopes to the route user, so no defect exists. Add a staff-request fixture with a different session user. Same observation as the adversarial pass F2 at 650d8a1.",
+    "N2 [Minor] review-b: packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts does not assert section 10.1 of review-deploy.md (added in a16042aed). The section is proven by the PM run and by this audit's read-only Git checks, not by a committed test.",
+    "N3 [Nit] review-b: apps/reading-advantage/__tests__/controllers/user-xp-logs-cross-user-red.test.ts:108-110 treats a query as user-scoped when any bound param equals the row owner. It does not bind the param to the user_id column. The Red record red-81b244da3-p48c-r2.log (5 failed, 2 passed before the fix) shows the test fails on the unscoped controller, so the test is meaningful at this SHA. Same observation as Review A N4 at 650d8a1.",
+    "N4 [Nit] review-b: plan.md:437 still says the review image runs Next.js 16.4.1. The merge note on the next line supersedes it. The section 10 rebuild is pending, so the review service still runs the earlier private image."
+  ],
+  "evidence": [
+    "HEAD at entry and at the last check: 650d8a1748db486dac344aac943e659f822c93f9. git status shows only untracked gate files under measure/tracks/reading_standard_base_20261126/gates. The product tree equals HEAD (git diff --exit-code over . excluding measure exits 0).",
+    "F1 fix: git show 612802e45 -- apps/reading-advantage/server/controllers/user-controller.ts adds eq(userActivity.userId, id) to the userActivity lookup. user-controller.ts:1150 enforces assertSelfOrAllowedStaff(req, routeId) and sets id = routeId. Lines 1168-1177 select userActivity with and(inArray(userActivity.id, activityIds), eq(userActivity.userId, id)). A foreign activity key stays in the response with empty targetId, details and timer (lines 1186-1201).",
+    "Route authorization: app/api/v1/users/[id]/xp-logs/route.ts:15-17 applies logRequest and protect before getUserXpLogs. auth-controller.ts:123-164 permits self, SYSTEM, a same-school ADMIN, and a TEACHER with a classroom link. All other callers get 403. git diff --exit-code 7d569f2ca..650d8a174 over the route, auth-controller.ts, proxy.ts, server/middleware.ts, lib/session.ts, lib/auth-guard.ts and packages/auth exits 0.",
+    "Cross-user test: user-xp-logs-cross-user-red.test.ts:146-153 seeds a U1 ledger row whose key names a U2 activity. Lines 162-176 assert that the response holds neither the U2 secret text nor the U2 target id, and that the row stays with its ledger fields. Lines 178-193 assert that the route user's own activity still joins. red-81b244da3-p48c-r2.log records this test as failing before the fix (tests_failed=5 of 9, the cross-user case named) and passing with the scratch fix.",
+    "Targeted command exit 0: Jest 27 suites and 143 tests passed with --testPathPatterns=\"questions|controllers\". This covers the cross-user, ledger-keys and MCQ card tests.",
+    "MCQ card: git diff 7d569f2ca..650d8a174 over components/questions/mc-question-card.tsx changes only client state (selected option, correct answer, current index) inside two effects. No new fetch, storage, HTML injection or environment read. The six fetch calls in the file are outside the diff.",
+    "Master merge: 056df3645 has parents 984d093bf (reviewed head) and 367b628ee (on master). git show --remerge-diff --name-only lists only measure/tech-debt.md and measure/tracks.md as hand-resolved paths. The merge base is 36782787ee. git diff --name-only from the merge base to 367b628ee over packages/db/drizzle, packages/db/scripts and packages/db/src is empty. The same diff over packages/auth, the auth routes, proxy.ts, middleware, session, auth-guard and auth-controller.ts is empty. The range diff under apps/reading-advantage, packages/db, packages/domain and packages/api holds only tests, package.json files and the two product files of 612802e45.",
+    "Commits after the merge: git diff --name-only 056df3645..HEAD outside measure/ is empty.",
+    "Next.js: apps/*/package.json pins \"next\": \"16.4.6\" for all eleven apps. node require.resolve('next/package.json') from each app folder returns 16.4.6 (hoisted to the root node_modules). pnpm-lock.yaml holds next@16.4.6 and zero matches for next@16.4.1.",
+    "Runbook 10.1 (review-deploy.md:1229-1316) adds only local Git and grep checks with fixed SHAs and STOP exits. No gcloud, IAM, traffic, credential or deploy command appears in the 10.1 diff. Sections 10.2 and 10.3 did not change (no added or removed gcloud, IAM or traffic line in the range). This audit ran the 10.1 assertions read-only at HEAD and each holds.",
+    "Review service privacy: the deploy commands and the earlier private deploy (--no-allow-unauthenticated, empty invoker list) are unchanged since review-b-7d569f2. plan.md marks the section 10 rebuild as pending, so no new cloud state exists to audit. No cloud command ran in this audit.",
+    "Secret scan: a regex scan over the added lines of the range diff (without images and storytime content) matched only secret names and Secret Manager references (--set-secrets NAME:latest, secretKeyRef names, secrets.GCP_PROJECT_ID). No value, key body, token, connection string or password value matched. The files named accounting-web-secret-rotation-20260831.md and the K8s-style key names are unchanged master content under their own tracks.",
+    "A2 does not apply: the range holds no draft-to-published transition for a named school or person. The new www blog post today-the-stories-open.md names no school or person (grep over the en and th files). A6: the tracks.md row for this track claims no resolved security state.",
+    "No remote request, exploit reproduction, cloud operation, production change, edit, commit or push was performed."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git merge-base --is-ancestor f90dd15b5745799a2bf1a32b99a60208fd8a1102 650d8a174; git merge-base --is-ancestor 7d569f2ca 650d8a174; git merge-base --is-ancestor 612802e45 650d8a174 (all exit 0)",
+    "git log --oneline f90dd15b5..650d8a174; git log --first-parent --oneline 7d569f2ca..650d8a174; git cat-file -p 056df3645",
+    "git diff --stat 7d569f2ca..650d8a174 -- . ':!measure'; git diff --name-status 7d569f2ca..650d8a174 -- apps/reading-advantage packages/db packages/domain packages/auth packages/api",
+    "git show 612802e45 -- apps/reading-advantage/server/controllers/user-controller.ts; sed -n 1140,1205p apps/reading-advantage/server/controllers/user-controller.ts; cat apps/reading-advantage/app/api/v1/users/[id]/xp-logs/route.ts; sed -n 115,170p apps/reading-advantage/server/controllers/auth-controller.ts",
+    "git diff --exit-code 7d569f2ca..650d8a174 -- 'apps/reading-advantage/app/api/v1/users/[id]/xp-logs/route.ts' apps/reading-advantage/server/controllers/auth-controller.ts apps/reading-advantage/actions/rating.ts packages/domain/src/games apps/reading-advantage/proxy.ts apps/reading-advantage/server/middleware.ts apps/reading-advantage/lib/session.ts apps/reading-advantage/lib/auth-guard.ts packages/auth 'apps/reading-advantage/app/api/v1/apk' (exit 0)",
+    "git show --remerge-diff --name-only --format= 056df3645; git diff --name-only 36782787ee 367b628ee -- packages/db/drizzle packages/db/scripts packages/db/src (empty); same over packages/auth and the reading auth, proxy and session paths (empty); git diff --name-only 056df3645 HEAD outside measure/ (empty)",
+    "node require.resolve('next/package.json') from each of the eleven app folders (16.4.6 each); grep next@16.4.1 pnpm-lock.yaml (0 matches)",
+    "git diff 7d569f2ca..650d8a174 -- measure/tracks/reading_standard_base_20261126/review-deploy.md; grep for gcloud, IAM and traffic lines in that diff (none changed)",
+    "Regex secret scan over the added lines of git diff 7d569f2ca..650d8a174 (names and references only); grep for named schools and persons in the two blog post files (none)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"questions|controllers\"' (exit 0; 27 suites, 143 tests)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-b-650d8a1.json",
+    "measure/runs/reading_standard_base_20261126/review-b-650d8a1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high. PM override 2026-12-02 19:15, Ark GLM-5.4 (one-off; DeepSeek free failed its 21:05 client test; the GLM family wrote none of this work)",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "user-controller.ts:1175 scopes the activity join to the authorized route user and keeps foreign ledger rows; the staff path uses the same route user id."},
+    {"axis": "test_meaning", "score": 4, "evidence": "red-81b244da3-p48c-r2.log records the cross-user test as failing before the fix, and the targeted command passes 143 tests; no staff-request fixture exists."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show --remerge-diff on 056df3645 lists only measure/tech-debt.md and measure/tracks.md; the track's own product diff outside measure/ is two files plus tests."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each claim names a file:line, a Git command result, the heavy-run test output or the installed package version read from disk."}
+  ]
+}

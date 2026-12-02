@@ -1,0 +1,26 @@
+Review C (UX and API end-to-end contract), final P4 implementation.
+Audited HEAD: 908a5a5371497e725a9529fb3a3669ba5bf07ed6. Diff base: 7d569f2cae6c4408b9cc0b0110e4fb45919545c5.
+Scope: the product diff outside measure/ (P4.8c 612802e45, the master merge 056df3645, and the record commits up to 908a5a537).
+Method: git show and git diff at the pinned SHA; one targeted P4.8c test run on a clean detached checkout; the PM browser round 4 record read, not rerun.
+
+Checked:
+1. The card states in mc-question-card.tsx at 908a5a537: the answered question holds, the next question opens clean, and the initial load opens at the first unanswered question from saved progress.
+2. The xp-logs contract in user-controller.ts at 908a5a537: the 403, 200, and 500 envelopes are unchanged; the join now also requires eq(userActivity.userId, id); foreign UUID rows and non-UUID keys return ledger rows without joined details.
+3. The MCQ POST response shape at round 4 matches the prior rounds. No route file under app/ changed in the range.
+4. The PM browser round 4 record binds revision 00004-nkn to app SHA 056df364568be4aaeba3bb9e8abb4f7de1e99685, which contains 612802e45 (ancestor check passed). Questions, cover, Thai, game completion, and xp-logs pass on that revision.
+5. The header XP bar delay after an MCQ answer matches the recorded P4.8b debt row (measure/tech-debt.md:50). No new finding.
+6. P4-FU1 stays deferred:thai at plan.md:435; the sign-in files did not change in the range.
+7. Targeted P4.8c command on the clean checkout: 3 suites, 9 tests, exit 0.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P4: Proxy, final gates, and the final review deploy
+commits: none (audit at 908a5a537; the worktree HEAD held later P5 Red commits that are out of scope)
+tests_run: Targeted P4.8c command once on a clean checkout of 908a5a537 via heavy-run (HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2): 3 suites, 9 tests, exit 0. PM browser round 4 record reviewed; no browser run by this role.
+files_changed: review-c-908a5a5.json, review-c-908a5a5.log
+plan_updates: none
+known_failures: None in Review C scope. The header XP bar delay after an MCQ answer stays recorded debt (measure/tech-debt.md:50). P4-FU1 stays deferred:thai (plan.md:435). The prior Nits at plan.md:450-453 concern files that did not change in this diff.
+handoff: Review C passes at 908a5a537. F-R3.1 is closed by P4.8c on revision 00004-nkn. Pass the phase for the P4.8c scope; keep the P4-FU1 Thai gate and the standing debt rows open.
+END_MEASURE_AGENT_RESULT
