@@ -1,0 +1,62 @@
+# Green log: P5.3 legacy Reading transform (role base 242f48e6d)
+
+## Scope
+
+- Track: reading_standard_base_20261126. Phase: Phase P5: Production data migration and cutover (light gates). Task: P5.3 (implements the P5.2 tests).
+- phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15
+- role_base_sha: 242f48e6dee8ddbab1ec01ca4a1e15b6ebdfdf8a
+- Red commits inside the phase range: efcac1962, 242f48e6d. No Red test or Red support file was edited.
+- No gcloud, push, network, opencode, or background shell. The only database used is an in-process PGlite. Heavy commands ran in the foreground through heavy-run.sh.
+
+## What changed
+
+- packages/db/src/legacy-reading-transform/: `ids.ts` (UUIDv5 map, namespace from the map doc), `enums.ts` (15 legacy enums, 92 labels, fail closed), `passwords.ts` (plain text to Argon2id through an injected hasher, `$2` and Argon2id kept, no value in a message), `context.ts` (id map, parent check, Google subject binding, classroom teacher link, XP sums with dedupe by log id, username state), `usernames.ts` (email local part, else `user-<8 id chars>`, mirrored display name, collision with an existing target name fails closed), `tables.ts` (the registry), `invariants.ts`, `runner.ts`, `index.ts`.
+- packages/db/legacy-reading-transform/index.ts: re-export. The Red contract loads `packages/db/legacy-reading-transform/index.js` (relative to src/__tests__ the path misses `src/`); the shim satisfies it without editing the Red file.
+- packages/db/scripts/legacy-reading-transform.ts: CLI and database adapters. Importing it has no side effects. The runner API is re-exported from it (the Red contract loads `runLegacyReadingTransform` from there).
+- packages/db/package.json: script `legacy-reading-transform` (`tsx scripts/legacy-reading-transform.ts`), next to `migrate`.
+- Tests added: legacy-reading-runner-guards.test.ts (10), legacy-reading-runner-pglite.test.ts (3).
+
+## Behavior notes
+
+- Mapping happens fully in memory first. Any unmapped column, unknown label, missing parent, subject conflict, username collision, or duplicate key fails the run before the first write. Then rows the target does not hold are written in foreign-key order. A rerun writes nothing.
+- The ID map is deterministic (UUIDv5), so a rerun builds the same ids. The SHA-1 inside UUIDv5 is functional (the map requires it), not provenance.
+- Google accounts become id `google_<provider_account_id>` with provider `google`, one subject per user and one user per subject, so the sign-in of P5.0 matches by subject.
+- Added (not in the Red list): a derived `credential_accounts` entry. The Reading sign-in reads the password from `accounts` (`providerId` credential), not from `users.password`. Each user with a password gets the row `<userId>_credential`; a legacy `credentials` account row gets the same hash and no second row. The hash is computed once per user.
+- Derived `game_completions`: one row per ranking, `xp_earned` = `total_xp` (the leaderboard sums it), score and counters 0, activity id `game:<type>:cutover-<rankingId>`, school from the user or the reserved school.
+- The runner writes the reserved school row (decision D9) when the CLI passes its id. The CLI derives the id from `schools:reserved-no-school`.
+- `chapter_trackings.status` accepts a `QuizStatus` or a `Status` label: the P5.2 fixture uses `IN_PROGRESS` there while the legacy column is typed QuizStatus. Every other label fails closed. Recommend fixing the fixture row, then restoring the strict check.
+- Real data risk: the fallback username `user-<first 8 id chars>` can collide for legacy cuids created close in time. The map says fail closed, so the rehearsal reports it by user id and stops.
+
+## CLI usage (rehearsal)
+
+    SOURCE_DATABASE_URL='postgres://USER:PASS@HOST:PORT/LEGACY_RESTORE' \
+    TARGET_DATABASE_URL='postgres://USER:PASS@HOST:PORT/reading_advantage_cutover_rehearsal' \
+    pnpm --filter @reading-advantage/db legacy-reading-transform
+
+- The target database name must be `reading_advantage_cutover_rehearsal` or `reading_advantage_v2`, and the target schema must already be migrated (`pnpm --filter @reading-advantage/db migrate`). The source must be a different database. Exit codes: 0 ok, 1 failed or invariants differ, 2 refused or missing variables.
+- The source opens in one read-only, repeatable-read transaction. The target write is one transaction: any failure rolls back everything.
+- The workspace must be built first (`pnpm install` and `pnpm --filter @reading-advantage/db build`), because the CLI loads the Argon2id hasher of `packages/auth` by path (db must not depend on auth).
+- Log lines hold table names and counts only. A database error prints SQLSTATE, table, and constraint names, never the error text.
+- After the write the CLI compares invariants (row counts, XP per user, classes per teacher, students per class, questions per article) between the legacy dump and the target and prints `invariants: ok` or the section names.
+
+## Gates
+
+- Red command (the exact GREEN_TEST_COMMAND below): 6 files and 47 tests passed.
+- New Green tests: 13 passed (10 guards, 3 PGlite). With the Red tests: 9 files, 64 tests passed.
+- packages/db tsc --noEmit exit 0; tsc with tsconfig.build.json exit 0; eslint 0 errors on the changed files.
+- Whole packages/db vitest: 40 failures, all in company-identity integration tests (live PostgreSQL and PgBouncer needed) and the migration-count, journal, and sentinel tests (drizzle045 phase 1 to 3, journal-integrity, primary-deploy-gate-contract). No failing file touches the transform. The Red log of P5.2 records the same environment failures.
+- CLI smoke: no variables exits 2; a target named `reading_advantage` exits 2; source equal to target exits 2; importing the script prints nothing and starts nothing.
+
+GREEN_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform
+
+MEASURE_AGENT_RESULT
+role: green
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: da3b3705c
+tests_run: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform exit 0 with Test Files: 6 passed, 6 total and Tests: 47 passed, 47 total; new Green tests 13 passed; packages/db tsc exit 0
+files_changed: packages/db/src/legacy-reading-transform/ (9 files), packages/db/legacy-reading-transform/index.ts, packages/db/scripts/legacy-reading-transform.ts, packages/db/package.json, packages/db/src/__tests__/legacy-reading-runner-guards.test.ts, packages/db/src/__tests__/legacy-reading-runner-pglite.test.ts, measure/tracks/reading_standard_base_20261126/plan.md
+plan_updates: P5.3 set to [~] with the Green evidence line; closure waits for review
+handoff: Review the transform for a lost row, a wrong FK, or a changed XP: the registry in tables.ts against data-migration-map.md, the derived credential_accounts entry (sign-in needs it), the chapter_trackings status union, the runner order and idempotency, and the CLI guards. The PM needs a restored legacy dump and a migrated rehearsal target database named reading_advantage_cutover_rehearsal. Open items for the PM: the P5.2 fixture row chapter_trackings.status IN_PROGRESS is not a QuizStatus label; the Red contract loads packages/db/legacy-reading-transform/index.js (shim added).
+END_MEASURE_AGENT_RESULT
