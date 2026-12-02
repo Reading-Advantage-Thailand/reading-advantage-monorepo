@@ -1287,7 +1287,8 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
 > architecture-enforcement. One review pass per phase. Use the trial or candidate TypeScript 7
 > install and the actual TypeScript 5.9.3 control. Root/default pin and CI stay on TypeScript 5.9.3.
 
-- [~] Task: Fix package regressions in the named order.
+- [x] Task: Fix package regressions in the named order. [commit: 6584875]
+  - Evidence: Phase 6 accepted 2026-12-03 at 6584875dc on branch ts7/phase5-20261202 (Review A, Review B, adversarial and phase acceptance pass; PM accepted ADV3-F4 and ADV3-F5 as tech-debt); full evidence lives on that branch.
   - What: apply the Phase 3 fix set and the Phase 5 tool decisions to packages, one package at a
     time. Red/Green and applicable gates run per package against the actual 5.9.3 control.
   - Done when: each package's `check-types` and tests pass under the trial TypeScript 7 candidate
@@ -1299,7 +1300,8 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
 > TypeScript 7 install and the actual TypeScript 5.9.3 control. Root/default pin and CI stay on
 > TypeScript 5.9.3.
 
-- [ ] Task: Fix app regressions in the named order, Primary Advantage last.
+- [~] Task: Fix app regressions in the named order, Primary Advantage last.
+  - Progress: P7.0 setup, P7.1 accounts and P7.2 Storytime done on branch ts7/phase5-20261202; P7.3 www in progress; marketing and Primary Advantage next.
   - What: apply the Phase 3 fix set and Phase 5 decisions to each app against the actual 5.9.3
     control. Prove the candidate `next build` uses the TypeScript 7 candidate.
   - Done when: each app's type check, tests, and build pass under the TypeScript 7 candidate; no
