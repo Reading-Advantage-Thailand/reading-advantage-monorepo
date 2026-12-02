@@ -9,7 +9,8 @@
  * user's target id, timer, and details.
  *
  * The fake database below returns a `user_activity` row for each id in the where clause. It also
- * applies a `user_id` condition when the where clause holds one, as PostgreSQL does. Falsification
+ * applies a `user_id` condition when the where clause holds one, as PostgreSQL does. It rejects a
+ * non-UUID value bound to `user_activity.id` (22P02), the same rule as the P4.8b test. Falsification
  * conditions:
  *  - If the controller keeps the unscoped lookup, the U2 activity joins and the U1 response holds
  *    the U2 target id, timer, and details: the "does not disclose" test fails.
@@ -21,6 +22,8 @@ import { NextRequest } from "next/server";
 import { PgDialect } from "drizzle-orm/pg-core";
 import type { SQL } from "drizzle-orm";
 import { userActivity, xpLogs } from "@reading-advantage/db/schema";
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const U1 = "u-p48c-route-user";
 const U2 = "u-p48c-other-user";
@@ -64,20 +67,47 @@ function queryFor(table: unknown) {
 }
 
 /**
- * Runs one query against the fake rows.
+ * Returns the parameters that the where clause compares against `user_activity.id`.
+ * Only this column is a UUID column. `user_activity.user_id` is text, so a user id is not one of them.
+ * @param query The compiled where clause.
+ * @returns The values bound to `user_activity.id` by `=` or `in`.
+ */
+function activityIdParams(query: { sql: string; params: unknown[] }): unknown[] {
+  const found: unknown[] = [];
+  const pattern = /"user_activity"\."id"\s+(?:in\s*\(([^)]*)\)|=\s*(\$\d+))/g;
+  for (const match of query.sql.matchAll(pattern)) {
+    for (const placeholder of (match[1] ?? match[2]).match(/\$\d+/g) ?? []) {
+      found.push(query.params[Number(placeholder.slice(1)) - 1]);
+    }
+  }
+  return found;
+}
+
+/**
+ * Runs one query against the fake rows, with the PostgreSQL UUID rule for `user_activity.id`.
  * @param table The queried table.
  * @param condition The where clause.
  * @returns The rows for the table. A `user_activity` query matches ids from the where clause. A
  * `user_id` condition in the where clause also limits the rows to the owner named by its param.
+ * @throws An error with code 22P02 when a non-UUID value reaches the UUID column.
  */
 function runQuery(table: unknown, condition: SQL | undefined): unknown[] {
   if (table === xpLogs) return mockState.xpLogRows.filter((row) => row.userId === U1);
   if (table === userActivity) {
     const query = condition ? new PgDialect().sqlToQuery(condition) : { sql: "", params: [] };
     mockState.activityConditions.push(query);
+    const idParams = activityIdParams(query);
+    for (const value of idParams) {
+      if (typeof value === "string" && !UUID_RE.test(value)) {
+        throw Object.assign(
+          new Error(`invalid input syntax for type uuid: "${value}"`),
+          { code: "22P02" },
+        );
+      }
+    }
     const scopedToUser = /"user_id"/.test(query.sql);
     return mockState.activityRows.filter(
-      (row) => query.params.includes(row.id) && (!scopedToUser || query.params.includes(row.userId)),
+      (row) => idParams.includes(row.id) && (!scopedToUser || query.params.includes(row.userId)),
     );
   }
   return [];

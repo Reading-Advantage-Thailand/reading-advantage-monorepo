@@ -64,18 +64,36 @@ function queryFor(table: unknown) {
 }
 
 /**
+ * Returns the parameters that the where clause compares against `user_activity.id`.
+ * Only this column is a UUID column. `user_activity.user_id` is text, so a user id is not one of them.
+ * @param query The compiled where clause.
+ * @returns The values bound to `user_activity.id` by `=` or `in`.
+ */
+function activityIdParams(query: { sql: string; params: unknown[] }): unknown[] {
+  const found: unknown[] = [];
+  const pattern = /"user_activity"\."id"\s+(?:in\s*\(([^)]*)\)|=\s*(\$\d+))/g;
+  for (const match of query.sql.matchAll(pattern)) {
+    for (const placeholder of (match[1] ?? match[2]).match(/\$\d+/g) ?? []) {
+      found.push(query.params[Number(placeholder.slice(1)) - 1]);
+    }
+  }
+  return found;
+}
+
+/**
  * Runs one query against the fake rows, with the PostgreSQL UUID rule for `user_activity.id`.
  * @param table The queried table.
  * @param condition The where clause.
- * @returns The rows for the table.
+ * @returns The rows for the table. A `user_id` condition in the where clause limits the rows to its owner.
  * @throws An error with code 22P02 when a non-UUID value reaches the UUID column.
  */
 function runQuery(table: unknown, condition: SQL | undefined): unknown[] {
   if (table === xpLogs) return mockState.xpLogRows;
   if (table === userActivity) {
-    const params = condition ? new PgDialect().sqlToQuery(condition).params : [];
-    mockState.activityLookups.push(params);
-    for (const value of params) {
+    const query = condition ? new PgDialect().sqlToQuery(condition) : { sql: "", params: [] };
+    const idParams = activityIdParams(query);
+    mockState.activityLookups.push(idParams);
+    for (const value of idParams) {
       if (typeof value === "string" && !UUID_RE.test(value)) {
         throw Object.assign(
           new Error(`invalid input syntax for type uuid: "${value}"`),
@@ -83,7 +101,10 @@ function runQuery(table: unknown, condition: SQL | undefined): unknown[] {
         );
       }
     }
-    return mockState.activityRows.filter((row) => params.includes(row.id));
+    const scopedToUser = /"user_id"/.test(query.sql);
+    return mockState.activityRows.filter(
+      (row) => idParams.includes(row.id) && (!scopedToUser || query.params.includes(row.userId)),
+    );
   }
   return [];
 }
