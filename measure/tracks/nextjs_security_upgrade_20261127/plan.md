@@ -196,7 +196,7 @@ Migration analysis (orchestrator, 2026-11-30): no .sql/drizzle/schema file chang
   - Rollback tag target: `primary-advantage-app-00141-q2d`.
   - Done when: the revision name, app-home curl code `200`, 100% traffic result, and rollback target are recorded.
 
-- [~] 2.8 ensure-traffic: fix `cd-www`, and fix `cd-apps` if the same check applies.
+- [x] 2.8 ensure-traffic: fix `cd-www`, and fix `cd-apps` if the same check applies.
   - Name the revision that the run created.
   - Wait for that revision's `Ready` condition.
   - Never move traffic with `--to-latest` unless the service `latestReady` equals that revision.
@@ -206,7 +206,7 @@ Migration analysis (orchestrator, 2026-11-30): no .sql/drizzle/schema file chang
   - The missing role caused the six `cd-apps` `PERMISSION_DENIED` failures.
   - The ensure-traffic fix has a review with 3 blockers.
   - PM 2026-11-30 18:05: accepted: manual traffic commands by humans can race a CD run; CD-vs-CD races removed by the cd-www concurrency group. Lands after the round 3 review passes. Round 2 commit 3f9799e3d (33 shell tests); independent re-review: B2 and B3 fixed, B1 stale-read fixed; residual B1 accepted above; cd-apps IAM gap fixed by PM (roles/run.viewer) 2026-11-30 17:30.
-  - Evidence: (pending).
+  - Evidence: landed on master at merge commit 82618e6bccb908cd2b8ee2ad3cfd5cc8d49f06d3 and pushed (9e863f4f7..82618e6bc). `scripts/ci/__tests__/ensure-traffic.test.sh` passed 44 of 44. The merged paths are `cd-www-reading-advantage.yml`, `ensure-traffic.sh`, and the two test files. The `cd-www` and `cd-apps` path filters do not include `.github/workflows` or `scripts/ci`, so no deploy started.
   - Done when: the tests pass, and the task line records the fix commit SHA.
 
 - [x] 2.9 reading-advantage, sales-advantage, and workbooks: record each as "Next.js 16.4.6 in code, production still 16.4.1 until their own rollout".
