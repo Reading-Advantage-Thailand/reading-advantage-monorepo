@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P5: Production data migration and cutover (light gates)",
+  "baseline_sha": "bda920d4f0ce1358f2aae06a2d19b5354ebafc4b",
+  "role_base_sha": "bda920d4f0ce1358f2aae06a2d19b5354ebafc4b",
+  "phase_base_sha": "1ac18ad6ccb32d14ab3f5f034647cd4948f51c15",
+  "audited_head_sha": "bda920d4f0ce1358f2aae06a2d19b5354ebafc4b",
+  "status": "fail",
+  "summary": "The transform can disconnect migrated references and approve incorrect data. Do not rehearse until Green fixes these defects. The shell tool denied the independent test command.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: tables.ts:73-87,95-115,385-437,695-708,860-874,886-907 keep old text references while the referenced PKs change to UUIDs. Reading stories-question-controller.ts:171 reads questions by the new chapter ID. question-controller.ts:295-322,338-340 and user-controller.ts:477-507 resolve activity details and ledger IDs. Migrated questions, flashcards, insights, activity and XP history can become disconnected. Remap logical references, including typed ID fields in activity details, while preserving non-reference keys. Add tests with non-UUID IDs through the runtime readers. Correct Red expectations that pin the old IDs.",
+    "F2 [Blocker] review-a: scripts/legacy-reading-transform.ts:48-65,99-123,157-170 checks only eight tables and commits before verification. invariants.ts:69-91 compares neither users.xp nor user_activity.xp_earned. runner.ts:177-189 skips existing keys without verifying their values. A target with wrong account ownership, changed XP, or missing rows in unverified tables can pass. Verify all table counts, exclusions, derivations, per-user XP and activity allocations before commit. Reject divergent existing rows. Add negative tests for each invariant and transaction rollback.",
+    "F3 [Blocker] review-a: tables.ts:152-154 registers a license ID before it reads the license row. schema/users.ts:39 stores license_id as text without an FK. A missing license can pass the transform and its invariants. Separate ID derivation from parent presence. Validate all parent references, including goal parents at tables.ts:841,864, before writing."
+  ],
+  "nonblocking_findings": [
+    "F4 [Major] review-a: tables.ts:738-756 copies uppercase legacy game labels into game_completions. packages/domain/src/games/queries.ts:77,142 filters by the current game ID, such as dragon-flight. The derived row cannot contribute to that game query. Keep legacy labels in game_rankings and use the current game ID in game_completions and its activity key. Test the actual query against a derived row.",
+    "F5 [Major] review-a: tables.ts:817-821 passes legacy double-precision goal values unchanged. The migrated schema has integer columns (0001_thick_santa_claus.sql:97-98; prodcheck target columns 637,648). The map requires rounding. Fractional values can fail the insert or differ from the specified result. Implement explicit rounding and test fractional values against the migrated schema.",
+    "F6 [Major] review-a: tables.ts:558 accepts Status labels in the QuizStatus source column. The production schema excludes IN_PROGRESS. Correct the invalid Red fixture and remove the union to restore the fail-closed rule. The Green PGlite test also uses the incorrect fixture.",
+    "F7 [Nit] review-a: usernames.ts:30 uses eight characters of the legacy ID. The rule fails closed, but shared CUID prefixes can stop the rehearsal. Use a longer deterministic fallback and a collision fixture before rehearsal.",
+    "F8 [Nit] review-a: plan.md:617 claims all 77 migrations ran in PGlite. legacy-reading-runner-pglite.test.ts:30-38 skips 0019_session_token_hash.sql and strips extension statements. Record the actual migration subset. The Green log also reports 64 combined tests although 47 plus 13 is 60. Cite the runner output instead of pinned counts.",
+    "F9 [Nit] review-a: context.ts:93 and usernames.ts:34 include legacy IDs in error messages, which runCli prints at scripts/legacy-reading-transform.ts:175-176. No password is exposed by these paths, but they exceed the counts/table-only log contract. Use fixed codes and table names in the ordinary log.",
+    "F10 [Nit] review-a: packages/db/legacy-reading-transform/index.ts exists only to repair the relative path in legacy-transform-contract.ts:95. Fix the Red import path instead and remove the unnecessary shim."
+  ],
+  "evidence": [
+    "HEAD matched bda920d4f0ce1358f2aae06a2d19b5354ebafc4b at entry and last check. The phase range includes P5.0 and P5.2/P5.3. P5.0 has a passing review-b-d49c16a-p50.json; no later auth implementation change appears in the phase log.",
+    "The source schema inventory lists 37 tables, including sessions and _prisma_migrations. Red covers 35 mapped tables. The registry adds credential_accounts, game_completions and the xp_logs alias. The source reader requests registry tables but does not inventory unexpected tables.",
+    "ids.ts:24-44 uses UUIDv5 with the specified namespace and table prefix for non-UUID values. Existing UUIDs pass through per map; uniqueness is local to each target table. Text references must follow the same map when their referenced IDs change.",
+    "legacy-transform-fixtures.ts:45-56,443-471 uses non-UUID article and activity IDs, and users.xp=120. The PGlite XP test at lines 182-189 checks only activity and ledger sums of 15. It does not check the user balance, per-user allocation or reference integrity. Reconcile unmatched ledger rows without minting new XP.",
+    "Auth: tables.ts:186-229 checks source Google subject conflicts and derives credential rows. schema/users.ts defines user/provider uniqueness. login.ts:228-252 reads the credential provider by user ID. passwords.ts:16-25 keeps bcrypt and Argon2id and sanitizes hasher failures. No explicit password leakage found. Existing target account data is not compared; see F2.",
+    "cols-reading_advantage.txt:129 types chapter_trackings.status as QuizStatus. enums-reading_advantage.txt:12 lists READ, COMPLETED, COMPLETED_MCQ, COMPLETED_SAQ and COMPLETED_LAQ. IN_PROGRESS is illegal in the actual source.",
+    "The CLI checks the target database URL name, opens a read-only repeatable-read source transaction, and uses one target transaction for writes (script lines 145-170). The source adapter refuses writes. Invariants run after the target commit.",
+    "No Red test or support file changed between 242f48e6d and bda920d4f. The test strategy covers P1-P4 only; P5.2/P5.3 and the map give the current phase contract.",
+    "The exact requested heavy-run test command was denied twice by the shell tool. No independent test result exists. The Green results are historical evidence only.",
+    "build-graph inspect/callers returned no matches for runLegacyReadingTransform and getSchoolLeaderboard. The graph covers 61 files. Direct source reads established the caller contracts. Skill checkpoint: no-report-warranted; the graph scope is the limitation.",
+    "No framework orchestration script, framework contract test or registry changed. Framework-wide A3/A4/A5 checks do not apply. F8 records a current-phase evidence discrepancy. No cloud, database or network operation ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD bda920d4f; git status --short; git diff --stat 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..bda920d4f; git log --oneline 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..bda920d4f",
+    "git diff --check 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..bda920d4f (runner.ts:262 blank line at EOF)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner' (permission denied twice; no test exit)",
+    "HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'build-graph callers graph.db runLegacyReadingTransform; build-graph inspect graph.db getSchoolLeaderboard; build-graph stats graph.db' (no matches; 61 files)",
+    "rg -n 'chapter_trackings.*status' /home/daniebo/review-p48/prodcheck/cols-*.txt; rg -n QuizStatus /home/daniebo/review-p48/prodcheck/enums-*.txt; rg -l 'digest\\s*\\(' packages/db/drizzle/*.sql (0019)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-a-bda920d-p53.json",
+    "measure/runs/reading_standard_base_20261126/review-a-bda920d-p53.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 1, "evidence": "tables.ts:73-87 and 695-708 change IDs but keep logical references unchanged."},
+    {"axis": "test_meaning", "score": 2, "evidence": "legacy-reading-runner-pglite.test.ts:182-189 compares aggregate sums but omits users.xp and logical linkage."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The P5.3 diff contains the transform, CLI, test files, shim and evidence."},
+    {"axis": "evidence_quality", "score": 2, "evidence": "The independent test command was denied and PGlite omits migration 0019."}
+  ]
+}

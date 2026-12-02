@@ -46,6 +46,14 @@ Source: `measure/runs/reading_standard_base_20261126/review-b-d49c16a-p50.json` 
 | F4 | A missing configuration returns 503 without clearing the OAuth cookies (`packages/api/src/routes/auth/google.ts:103-106,175-177`). No provider call or session occurs. The cookies expire after ten minutes. | Clear `oauth_state` and `oauth_code_verifier` in the 503 response. |
 | F6 | Full login timing equivalence is unproven (`packages/api/src/routes/auth/login.ts:173-179,190-203`). An email-shaped identifier that is a username skips the email lookup. A known alias runs one more canonical rate check. The unknown-email test counts direct select calls only. | Add a timing or response-equivalence test for known and unknown email identifiers. |
 
+## P5.3 Review A r4 follow-up
+
+Source: `measure/runs/reading_standard_base_20261126/review-a-3008a10-p53.json` (status pass).
+
+| Id | Gap | Next step |
+|----|-----|-----------|
+| F11 | `tables.ts:136-140,174-183`: an unmapped chapter-shaped key (`<id>_<digits>`) is treated as certainly a story key only for `CHAPTER_READ` and `CHAPTER_RATING`. A chapter-shaped `SA_QUESTION` or `LA_QUESTION` reference with no mapped story can stay unchanged. The shape alone does not prove a story reference. Row counts and per-user XP sums do not catch it, and an MCQ smoke test does not open SA or LA history. | P5.5 check: count `user_activity.target_id` and `xp_logs.activity_id` values that are chapter-shaped and name no mapped story (0 expected), and open one migrated SA and one LA history if such rows exist. Tech debt, not a Green defect. |
+
 ## Notes
 
 - Review A N1 (the stale Next.js 16.4.1 line in `plan.md:437`) was corrected on 2026-12-02.
