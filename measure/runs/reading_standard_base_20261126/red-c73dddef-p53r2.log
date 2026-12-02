@@ -1,0 +1,77 @@
+# Red log: P5.3 test-defect round (role base c73dddef5, gap_closing)
+
+Gap-closing round on the role's own Red tests. Green fixed all ten
+Review A findings at 8280ca2d1 and c73dddef5 (HEAD; log
+green-b949a96-p53.log). This round fixes 2 wrong Red tests and 12 tsc
+errors in Red test files; every test already passes at HEAD. Write
+scope kept: 4 corrected test files, the plan gap-closing evidence line,
+this log. No production source changed (the shim deletion and the F10
+contract path were already Green's at HEAD). No gcloud, push, network,
+or background shell used. All heavy commands ran in the foreground
+through heavy-run.sh, one at a time.
+
+## Scope
+
+- Track: reading_standard_base_20261126 (short: reading_standard_base).
+  Phase: Phase P5: Production data migration and cutover (light gates).
+  Task: P5.3 test-defect round (gap_closing on the role's own tests).
+- phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 (resolves; the
+  commit that added the Phase P5 heading; used for phase scope).
+- role_base_sha: c73dddef5fa71d5362003e502abb291cf8d5914c (resolves; HEAD
+  when this role started and committed; used only to prove new Red work).
+- RED_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform
+- Type gate: pnpm --filter @reading-advantage/db exec tsc --noEmit
+  exits 0 (12 errors before the fix, listed in the tsc section below).
+
+## Corrections
+
+- Username rule (F7, briefed decision): `user-` plus the first 12
+  chars of the legacy id (the whole id when shorter), then `-2`, `-3`
+  in deterministic order on collision. `beta-user-02` gives
+  `user-beta-user-02`; `gamma-user-03` gives `user-gamma-user-0`. The
+  shared-prefix and numeric-suffix cases stay.
+- Insight license (task brief): the references test sets license_id to
+  the mapped license id and keeps a second case where a null license
+  stays null.
+- tsc (12 errors, 0 after): RunnerApi gains the optional `log` line so
+  the runner test compiles; references tests narrow `unknown` through a
+  `mapped` helper; the domain gameTypeEnum comes through the typed
+  relative path `../../../domain/dist/games/schema.js`, which both tsc
+  and vitest resolve. No tsconfig change was needed; none made.
+- tsc errors before the fix: TS2353 `log` x1; TS2307 domain import x1;
+  TS2322 safeParse assignability x1 (follows the import); TS18046
+  unknown narrowing x9.
+
+## Green run
+
+- Result: exit 0 with Test Files: 13 passed, 13 total and Tests: 78
+  passed, 78 total.
+- eslint on the touched files exits 0 with errors=0, warnings=0.
+
+RED_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform
+
+MEASURE_AGENT_RESULT
+role: red
+status: complete
+red_kind: gap_closing
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 6a1bc2d13
+tests_run: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform exit 0 with Test Files: 13 passed, 13 total and Tests: 78 passed, 78 total
+files_changed: packages/db/src/__tests__/legacy-transform-auth.test.ts, packages/db/src/__tests__/legacy-transform-contract.ts, packages/db/src/__tests__/legacy-transform-game-ids.test.ts, packages/db/src/__tests__/legacy-transform-references.test.ts, measure/tracks/reading_standard_base_20261126/plan.md, measure/runs/reading_standard_base_20261126/red-c73dddef-p53r2.log
+plan_updates: P5.3 test-defect evidence (mid-red c73dddef5, gap_closing) with 78 passed / 78 total, the F7 rule correction, the insight license correction, and the 12 tsc fixes; tsc exit 0; eslint 0 errors; no production source changed
+known_failures: none (all 78 pass)
+gaps: F7 12-char fallback expectation; F7 shared-prefix and numeric-suffix expectations; F1 insight classroom and license remap expectations; F1 null license stays null; F4 derived game id satisfies the domain gameTypeEnum; F10 contract loads the real module path; RunnerApi log line type-checks; references unknown narrowing type-checks; domain import resolves under tsc
+breakage_proof: M1 usernames slice(0,12)->slice(0,8): 12-char and suffix tests fail with user-beta-use and user-shared-p (5 pass), reverted
+breakage_proof: M2 derivedReference returns raw value: chapter, flashcard, insight tests fail (3 pass), reverted
+breakage_proof: M2b resolveReference returns null: activity target, detail, and ledger tests fail (4 pass), reverted
+breakage_proof: M3 completions use the legacy game label: current-id and domain-contract tests fail with DRAGON_FLIGHT (rankings guard passes), reverted
+breakage_proof: M4 roundGoalValue without Math.round: fractional test fails with 25.5 (milestone guard passes), reverted
+breakage_proof: M5b chapter_trackings pass-through status: Status-only labels accepted instead of failing closed (QuizStatus guard passes), reverted
+breakage_proof: M6 id-bearing requireMapped and collision messages: both F9 tests fail with 2 marker hits each (guards pass), reverted
+breakage_proof: M7 neutralized divergent and unexpected-row throws: all 8 runner-verify tests fail (exclusions guard passes), reverted
+breakage_proof: M8 requireMapped falls back to derivation: all 4 parents tests fail, reverted
+breakage_proof: M9 contract path restored to the deleted shim: loaders return null and presence assertions fail, reverted
+breakage_proof: tsc before the fix reports the 12 errors (TS2353, TS2307, TS2322, TS18046 x9); after the fix tsc --noEmit exits 0
+handoff: Green owns the F8 plan wording (77-migration subset, 60-vs-64 counts); no test changes needed for the shim removal since the F10 path already loads src
+END_MEASURE_AGENT_RESULT
