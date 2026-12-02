@@ -1,0 +1,96 @@
+# Red log: P5.3 review-A-r2 correction round (role base 4e0e2ef)
+
+Red correction for Review A r2 FAILED at 4e0e2ef (audit
+measure/runs/reading_standard_base_20261126/review-a-4e0e2ef-p53.json).
+Write scope kept: 2 new test files, 2 corrected test files plus the
+contract seam, the plan Red-correction evidence line, the metadata.json
+escalation string, this log. No production source changed. No gcloud,
+push, network, or background shell used. All heavy commands ran in the
+foreground through heavy-run.sh, one at a time.
+
+## Scope
+
+- Track: reading_standard_base_20261126 (short: reading_standard_base).
+  Phase: Phase P5: Production data migration and cutover (light gates).
+  Task: P5.3 Red correction (Review A r2).
+- phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 (resolves; the
+  commit that added the Phase P5 heading; used for phase scope).
+- role_base_sha: 4e0e2efa5461fac2cf5b024ae19bef897f7e8c58 (resolves; HEAD
+  when this role started and committed; used only to prove new Red work).
+- RED_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform
+- Readers checked: stories-question-controller.ts:666-708 (composite
+  targetId, SA upsert), :720-726 (double-award path), :886
+  (mcq composite key in details), :1051 (CHAPTER_RATING key);
+  stories-controller.ts:174-207 (CHAPTER_READ upsert by composite key);
+  question-controller.ts:295-322,338-340 and user-controller.ts:477-507
+  (details.articleId/questionId, targetId, ledger activityId reads);
+  tables.ts:99-103,163,799,969 (resolveTarget, ledger, details,
+  goal activity); context.ts:104-109 (resolveReference);
+  scripts/legacy-reading-transform.ts:65,168-180 (CLI users query and
+  post-commit check); drizzle/0029_activity_sessions.sql:1 (seeded
+  school c0deca00-0000-4000-8000-000000000001).
+
+## New and corrected tests
+
+- legacy-transform-composite-keys.test.ts (F1, 9 tests): chapter and
+  mcq composite target ids, composite ledger ids, goal activity ids,
+  and ambiguous references fail closed; direct detail ids, game-id
+  passthrough, null activity ids, and single-table matches stay green.
+  Fixtures use the non-UUID legacy story id `story-1`; expectations
+  reuse the readers' key builders (`${storyId}_${chapterNumber}`,
+  `${storyId}_${chapterNumber}_mcq_${questionNumber}`).
+- legacy-transform-cli-verify.test.ts (F2, 10 tests): the script
+  module's exported runner binding with readKeys-capable fakes and a
+  two-phase commit model; nonzero-XP success commits users.xp,
+  user_activity.xpEarned, and ledger rows; corrupt writes reject before
+  the caller commits; runCli refuses without databases; the schools
+  exemption passes only the seeded row by identity; missing, wrong-hash,
+  and divergent-bcrypt credentials fail closed with zero writes while
+  verify-true and equal-bcrypt hashes stay accepted; plain-text legacy
+  passwords verify against the stored Argon2id hash (verify, not byte
+  compare) via the proposed `verifyPassword` run arg.
+- legacy-transform-game-ids.test.ts (F10): the domain gameTypeEnum now
+  loads through the configured test-only source alias (vitest resolves
+  it; no domain build needed). tsc reports only the expected TS2307
+  because tsconfig has no matching paths entry (untouched per the
+  brief; Green adds the entry, following the app tsconfig precedent).
+- legacy-transform-references.test.ts: insight case now sets license_id
+  (was null) plus a null-stays-null case; narrowing helper added.
+- legacy-transform-contract.ts: RunnerApi gains optional `log` and
+  `verifyPassword`; resolveReference added to the context seam.
+
+## Red run
+
+- Result: exit 1 with Test Files: 2 failed, 13 passed, 15 total and
+  Tests: 9 failed, 87 passed, 96 total. Every new failure is an
+  assertion on missing behavior (raw composite key kept, unknown
+  label, silent skip instead of reject), never a setup error. eslint on
+  the touched files exits 0. tsc --noEmit reports only the TS2307 on
+  the alias import.
+- Residual, stated for Green plus review (needs a live database, not
+  reachable from these unit tests): removing the CLI post-commit
+  verifyInvariants, and proving the full runCli success path with
+  nonzero XP. The unit-testable halves (pre-commit verification, zero
+  writes on failure, commit on success) are pinned here.
+
+## Commits
+
+- Red commit 4462472c297e43d5e3614d8f8dcc9f23baf80aa3: the 2 new test
+  files, the 3 corrected test files, the plan evidence line, and the
+  metadata.json escalation string (valid JSON). Staged by explicit
+  pathspec; the untracked gate outputs were preserved and untouched.
+
+RED_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform
+
+MEASURE_AGENT_RESULT
+role: red
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 4462472c2
+tests_run: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform exit 1 with Test Files: 2 failed, 13 passed, 15 total and Tests: 9 failed, 87 passed, 96 total
+files_changed: packages/db/src/__tests__/legacy-transform-composite-keys.test.ts, packages/db/src/__tests__/legacy-transform-cli-verify.test.ts, packages/db/src/__tests__/legacy-transform-game-ids.test.ts, packages/db/src/__tests__/legacy-transform-references.test.ts, packages/db/src/__tests__/legacy-transform-contract.ts, measure/tracks/reading_standard_base_20261126/plan.md, measure/tracks/reading_standard_base_20261126/metadata.json, measure/runs/reading_standard_base_20261126/red-4e0e2ef-p53r3.log
+plan_updates: P5.3 Red-correction evidence (mid-red 4e0e2ef, Review A r2) with 9 failed / 87 passed / 96 total, F1 composite and ambiguity pins, F2 school exemption and credential pins, F10 alias switch with the tsconfig report, escalation string appended
+known_failures: composite chapter target ids; composite mcq target ids; composite ledger ids; goal progress activity ids; ambiguous references fail closed; seeded-only school exemption; missing credential rerun; wrong credential hash rerun; divergent bcrypt rerun
+handoff: Green remaps composite activity, ledger, and goal references by splitting the story part, rejects ambiguous references, verifies before commit with the seeded-school-only exemption and verify-not-byte-compare credentials, removes the CLI post-commit check, and adds the tsconfig paths entry for the domain alias; F8 wording stays with Green
+END_MEASURE_AGENT_RESULT
