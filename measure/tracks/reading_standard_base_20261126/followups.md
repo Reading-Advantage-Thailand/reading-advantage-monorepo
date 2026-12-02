@@ -1,0 +1,44 @@
+# Follow-up Items: Reading Standard Base, Phase P4
+
+- Date: 2026-12-02
+- Track: reading_standard_base_20261126
+- Owner: Monorepo orchestrator (Reading lane)
+- Reason for this file: `measure/tech-debt.md` keeps one pointer row because its own header caps it at 50 lines.
+
+No item below blocks the P4 acceptance or the review deploy. Each item names the source record, the gap, and the next step.
+
+## P4.8a and P4.8b adversarial gaps
+
+Source: `measure/runs/reading_standard_base_20261126/adversarial-testing-7d569f2.json` (status pass).
+
+| Id | Gap | Next step |
+|----|-----|-----------|
+| F1 | The entry tests exercise the migration helpers, not the entry script. The count-guard and identity-guard integration mutants pass all 36 database tests. | Add an entry-script integration test of `packages/db/scripts/review-migrate.ts`. |
+| F2 | The runbook tests detect a changed role attribute, but not a replaced final verification statement in section 6.0. | Add a committed assertion runner for the 6.0 setup SQL final check. |
+| F3 | The explicit production-target rejection mutant passes all 36 database tests. The independent leftover-name guard still rejects those targets. | Add distinct assertions for each target-name validation stage. |
+| F4 | The APK route tests pass all 84 tests when the response omits `completionId`. | Add a route receipt-body assertion for `completionId`. |
+| F5 | The 6.0 proof scripts print results for inspection. An exit-code check on the shell script alone does not prove every stated assertion. | Make the 6.0 proof script exit machine-enforced. |
+
+## P4.8c adversarial gaps
+
+Source: `measure/runs/reading_standard_base_20261126/adversarial-testing-650d8a1.json` (status pass).
+
+| Id | Gap | Next step |
+|----|-----|-----------|
+| F1 | The reset effect on index change (`apps/reading-advantage/components/questions/mc-question-card.tsx:604-607`) has no test of its own. Its removal passes all 9 P4.8c tests. | Add a test that changes the index without the next-button reset. |
+| F2 | The cross-user xp-logs test gives the session user and the route user the same value. A join scoped to the session user passes all 9 tests. | Add a fixture with different session and route users, and assert the collected activity conditions. |
+
+## Review B findings
+
+Source: `measure/runs/reading_standard_base_20261126/review-b-650d8a1.json` (status pass).
+
+| Id | Gap | Next step |
+|----|-----|-----------|
+| N1 | The cross-user xp-logs test gives the session user and the route user the same value (`apps/reading-advantage/__tests__/controllers/user-xp-logs-cross-user-red.test.ts:137,141`). | Add a staff-request fixture for xp-logs. |
+| N2 | `packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts` does not assert section 10.1 of `review-deploy.md`. | Add a committed test for runbook section 10.1. |
+
+## Notes
+
+- Review A N1 (the stale Next.js 16.4.1 line in `plan.md:437`) was corrected on 2026-12-02.
+- Review A N4 and Review B N3 name the same fake-scoping weakness. A stronger cross-user fixture fixes both.
+- Review A N3 (no test for a response object that changes after the first mount) is not routed here. It stays in the review record.

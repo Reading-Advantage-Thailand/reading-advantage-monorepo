@@ -429,12 +429,13 @@ Red/Green grouping: Red inventories the trust surface from `surface.tsv` and wri
 ## Phase P4: Proxy, final gates, and the final review deploy
 
 Red/Green grouping: Red writes the proxy behavior test through a stable entry point. Green renames the file and uses the auth adapter. Then run four gates in sequence and write the acceptance record. The deploy gate sits after all code is final.
+- Production note (PM decision 2026-12-02): Reading production runs the legacy repository (`Reading-Advantage-Thailand/reading-advantage`, Cloud Build trigger `Main`). PM decision 2026-12-02: production moves to the monorepo build (cutover tasks to follow after P4 acceptance); the legacy repository stays unchanged.
 
 - Orchestrator decision (2026-11-29): Review C F1 non-blocking: the sign-in page shows no message for reason=expired/error; the base sent no reason, so this is not a regression; a localized message needs new Thai text (Daniel's gate). Follow-up task added.
 - [b] Task: Show a localized, accessible sign-in message for reason=expired and reason=error — deferred:thai Task P4-FU1
 - Orchestrator decision (2026-11-29): Adversarial run 1 (openai) ran defensive cases only; run 2 (claude) completed the crafted families and passed; guards 48cdf80b5 added.
 - Orchestrator decision (2026-11-29): Review A F6 (Major): the P4.6 build log flags Next.js 16.4.1 for a known security advisory; NFR-2 forbids the upgrade here; a separate Next.js upgrade track must land before any production deploy of Reading; the P4.8 review deploy (not production) may proceed.
-- Version note (2026-12-02): the review image runs Next.js 16.4.1. This branch predates master commit `9613f5f8f`, which pins 16.4.6. Production rollout of Reading must merge master's 16.4.6 first. The private review deploy used the PM exception.
+- Version note (2026-12-02): the review image now builds from `APP_SHA` `056df3645` (the master merge) on Next.js 16.4.6. The earlier review image (Cloud Build `3da666c0`, revision `reading-advantage-review-00003-425`) ran Next.js 16.4.1 under the PM exception. Production rollout of Reading uses the merged 16.4.6 tree.
 - Merge note (2026-12-02): master (Next.js 16.4.6, `9613f5f8f`, and the MCQ card fix `367b628ee`) merged into this branch as `056df3645` (parents `984d093bf` and `367b628ee`). The textual merge conflicted only in `measure/tech-debt.md` and `measure/tracks.md`; `pnpm-lock.yaml` and `apps/reading-advantage/package.json` merged without conflict. The installed `next` resolves 16.4.6. Master brings no migration. The new APP_SHA for section 10 of `review-deploy.md` is `056df3645`.
 - [x] Task: Clear the current-HEAD P4.6 build failure [commit: 056df3645]
   - Closed (orchestrator decision, PM-agreed order 2026-12-02): the build gate passes on the merged tree. Evidence: `gates/build-merge.log`, `gates/build-merge.exit` (0), `gates/build-merge.txt` (0 failure names), `gates/build-merge-wrapper.log`. The build exits 0 and the subset check exits 0. Next.js 16.4.6 comes from the master merge.
@@ -560,7 +561,15 @@ Red/Green grouping: Red writes the proxy behavior test through a stable entry po
   - Implementation: the card now selects the first unanswered question only when server data loads and clears answer feedback when the index changes. The XP-log activity lookup now scopes UUID activity ids to the route user. No committed Red test changed.
   - Verification: `CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="questions|controllers"`; `pnpm --filter reading-advantage exec eslint components/questions/mc-question-card.tsx server/controllers/user-controller.ts`; `NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types`.
   - Live: PM section 10 rebuild and questions/image/Thai re-check (pending).
-  - Review: (pending)
+  - Review: PASS (the final records follow).
+  - Final Review A: PASS at `650d8a174` (`measure/runs/reading_standard_base_20261126/review-a-650d8a1.json`). PM override 2026-12-02 19:15, Ark GLM-5.4.
+  - Final adversarial: PASS (`measure/runs/reading_standard_base_20261126/adversarial-testing-650d8a1.json`). PM override 2026-12-02 19:15, Ark GLM-5.4.
+  - Final Review B: PASS (`measure/runs/reading_standard_base_20261126/review-b-650d8a1.json`). PM override 2026-12-02 19:15, Ark GLM-5.4.
+
+- [x] Task: P4.8d Port the xp-logs fixes to master (PM 2026-12-02) [commit: 5f4834239]
+  - Evidence: master fix `5f4834239` (non-UUID keys skipped, activity lookup scoped to the route user); master HEAD `c7a143cc8`; Red Muse run 7068 (`f2b4b900d`); Green Claude run 7069; Review B OpenAI run 7070 PASS (`measure/runs/reading_standard_base_20261126/review-b-7f80d19-p48d.json` on master).
+  - Authorization finding: the route uses `protect` and `assertSelfOrAllowedStaff`. A student gets 403 for another student. A teacher sees only their own classes. An admin sees only their own school.
+  - The MCQ fix is on master as `367b628ee`.
 
 - [x] Task: P4.9 Measure - User Manual Verification 'Phase P4: Proxy, final gates, and the final review deploy' (Protocol in workflow.md) [commit: 2253fe248]
   - Test-first note: no Red phase. The owner checks the gates and the acceptance record.
