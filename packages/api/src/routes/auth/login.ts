@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { db } from "@reading-advantage/db";
 import { users, accounts } from "@reading-advantage/db/schema";
 import {
@@ -84,7 +84,7 @@ export interface LoginHandlerOptions {
 export const PASSWORD_CHANGE_REQUIRED = "PASSWORD_CHANGE_REQUIRED";
 
 /**
- * Handles user login with username/password authentication.
+ * Handles user login with an email-or-username identifier and a password.
  * Implements rate limiting and creates a session on success.
  * The legacy `users.password` fallback is off.
  *
@@ -144,7 +144,7 @@ async function loginWithOptions(request: NextRequest, options: LoginHandlerOptio
       );
     }
 
-    // Find user by username — wrap DB operations so that connection/query
+    // Find user by username, then by email — wrap DB operations so that connection/query
     // failures surface as 503 (infrastructure) rather than 401 (credential).
     let user: { id: string; username: string; name: string | null; role: Role; schoolId: string | null; password?: string | null } | undefined;
     try {
@@ -154,6 +154,16 @@ async function loginWithOptions(request: NextRequest, options: LoginHandlerOptio
         .where(eq(users.username, lowerUsername))
         .limit(1);
       user = result[0];
+      // Legacy parity: the identifier may be an email. The username rule runs first.
+      // An email shared by two users matches nobody, so one account never opens by mistake.
+      if (!user && lowerUsername.includes("@")) {
+        const byEmail = await db
+          .select()
+          .from(users)
+          .where(sql`lower(${users.email}) = ${lowerUsername}`)
+          .limit(2);
+        user = byEmail.length === 1 ? byEmail[0] : undefined;
+      }
     } catch (dbErr) {
       // FR-5: DB errors return 503, do NOT call recordFailure
       console.error("Login DB error (user lookup):", dbErr instanceof Error ? dbErr.message : "Unknown");

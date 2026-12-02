@@ -45,6 +45,7 @@ const config: Config = {
     "^@reading-advantage/db/seed$": "<rootDir>/../../packages/db/src/seed/index.ts",
     "^@reading-advantage/storage$": "<rootDir>/../../packages/storage/src/index.ts",
     "^@reading-advantage/api$": "<rootDir>/../../packages/api/src/index.ts",
+    "^@reading-advantage/api/routes/auth$": "<rootDir>/../../packages/api/src/routes/auth/index.ts",
     "^@reading-advantage/api/routes/apk-challenges$": "<rootDir>/../../packages/api/src/routes/apk-challenges/index.ts",
     "^@reading-advantage/types$": "<rootDir>/../../packages/types/src/index.ts",
     "^@reading-advantage/domain$": "<rootDir>/../../packages/domain/src/index.ts",

@@ -52,6 +52,26 @@ export {
   type CreatedCredentialAccount,
 } from "./credential-account.js";
 
+// Google sign-in provider seam (OAuth code flow with PKCE; the app never calls Google directly)
+export {
+  GOOGLE_STATE_COOKIE,
+  GOOGLE_VERIFIER_COOKIE,
+  GOOGLE_PROVIDER_ID,
+  GOOGLE_CALLBACK_PATH,
+  googleRedirectUri,
+  googleAccountId,
+  createGoogleAuthorization,
+  isMatchingOAuthState,
+  fetchGoogleProfile,
+  resolveGoogleSignIn,
+  type GoogleOAuthConfig,
+  type GoogleAuthorizationRequest,
+  type GoogleProfile,
+  type GoogleSignInUser,
+  type GoogleSignInOrigin,
+  type GoogleSignInResult,
+} from "./google-oauth.js";
+
 // Sessions
 export {
   createSession,
