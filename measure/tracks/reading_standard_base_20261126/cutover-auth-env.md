@@ -68,8 +68,8 @@ and `review-deploy.md` line 36. Names only, never values.
 | `DATABASE_POOL_MAX` | no | yes, optional | db `client.ts` |
 | `NEXTAUTH_URL` | yes | no | cloudbuild.yaml:94 only |
 | `NEXTAUTH_SECRET` | yes | no | cloudbuild.yaml:94 only |
-| `AUTH_GOOGLE_ID` | yes | no | cloudbuild.yaml:94 only |
-| `AUTH_GOOGLE_SECRET` | yes | no | cloudbuild.yaml:94 only |
+| `AUTH_GOOGLE_ID` | yes | yes | cloudbuild.yaml:94; signin-parity-spec.md |
+| `AUTH_GOOGLE_SECRET` (from `ra-web-auth-google-secret`) | yes | yes | cloudbuild.yaml:94; signin-parity-spec.md |
 | `FIREBASE_CLIENT_EMAIL` | yes | no direct read found | cloudbuild.yaml:94 only |
 | `FIREBASE_PRIVATE_KEY` | yes | no direct read found | cloudbuild.yaml:94 only |
 | `NEXT_PUBLIC_FIREBASE_*` | yes, build args | no direct read found | cloudbuild.yaml:40-52 only |

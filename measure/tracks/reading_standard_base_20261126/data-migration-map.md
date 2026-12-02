@@ -373,25 +373,21 @@ Added columns follow the per-table rows above. The 12 new Reading tables:
 - `student_assignments` count equal with the `completed` derivation spot
   checked on ten rows.
 
-## ACCOUNTS AND AUTH: OPEN DECISION
+## ACCOUNTS AND AUTH: DECIDED (P5.0, option A)
 
-The PM decides between:
+PM decision 2026-12-02: option A. Google sign-in joins the monorepo app.
+Rules: `signin-parity-spec.md` in this track folder.
 
-- A: add Google sign-in to the monorepo app.
-- B: password set through an emailed one-time link or a teacher reset.
-- C: keep Google-only users on the legacy app.
-
-Per option, the column map:
-
-- A: `accounts.provider` (`google`) maps to `provider_id`; the
-  `(provider, provider_account_id)` pair links the sign-in; `sessions`
-  rows still do not carry. Password columns follow P5.0.
-- B: accounts rows copy as in section 2, but Google-only users get a
-  `temporary_password_issued_at` row and a reset flow instead of a Google
-  link. `provider_account_id` stays in the migration audit only.
-- C: Google-linked accounts do not sign in to v2. The transform marks
-  them (open: a `settings` key or a report list; default a report list,
-  no v2 row change).
+- `accounts.provider` (`google`) maps to `provider_id`. The
+  `(provider, provider_account_id)` pair links the sign-in; the provider
+  account id stays in the migration audit. `sessions` rows still do not
+  carry.
+- Plain-text legacy passwords become Argon2id in the transform
+  (`hashPassword`, `packages/auth/src/password.ts`). Kept bcrypt hashes
+  (`$2` prefix) verify through `verifyPassword` and rehash on first
+  sign-in (`rehashOnLogin`). No password enters any log or report.
+- The sign-in form accepts an email or a username. New Google users are
+  created as in the legacy `signIn` callback, with the map defaults.
 
 Affected users: the schema files hold no row data, so no count exists
 here. Count read-only on the restored dump (PM or scratch DB, never prod):
@@ -409,5 +405,5 @@ COMMIT;
 
 Open points kept with defaults: open point 1 (username rule), 2 (MCQ
 `correct_answer`), 3 (assignment teacher), 4 (`xp_earned` backfill), 5
-(`game_completions` backfill). The auth decision does not block the
-mechanical map; it blocks the accounts transform tests in P5.2.
+(`game_completions` backfill). The auth rules are decided in P5.0; the
+auth transform tests move to the P5.0 task.
