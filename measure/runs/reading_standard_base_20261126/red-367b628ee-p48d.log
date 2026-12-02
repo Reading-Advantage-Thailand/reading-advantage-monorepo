@@ -1,0 +1,38 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: reading_standard_base_20261126
+phase: P4.8d master port (xp-logs fixes to master, read-only route authorization check)
+task: P4.8d port xp-logs Red tests to master; record route authorization for GET /api/v1/users/:id/xp-logs
+baseline_sha: 367b628ee4a6c3c2d5e45a966b094f0c194f6720
+phase_base_sha: 367b628ee4a6c3c2d5e45a966b094f0c194f6720
+role_base_sha: 367b628ee4a6c3c2d5e45a966b094f0c194f6720
+head_sha: f2b4b900d2418d9f1be463f315807ed2edb0cbcb
+commits:
+- f2b4b900d2418d9f1be463f315807ed2edb0cbcb test(reading): xp-logs ledger keys and owner scope (track_id: reading_standard_base_20261126)
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/xplogs-master && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="user-xp-logs-ledger-keys-red|user-xp-logs-cross-user-red|user-xp-logs-authorization"'
+red_command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/xplogs-master && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="user-xp-logs-ledger-keys-red|user-xp-logs-cross-user-red|user-xp-logs-authorization"'
+red_exit: 1
+suites_failed=2
+suites_total=3
+tests_failed=3
+tests_passed=3
+tests_total=6
+failing_tests:
+- getUserXpLogs ledger keys (P4.8b F3) > answers 200 and keeps every ledger row when a key is a game id or a raw target
+- getUserXpLogs ledger keys (P4.8b F3) > answers 200 for a user whose ledger holds no UUID key at all
+- getUserXpLogs cross-user activity join (P4.8c F1) > does not disclose another user's activity details for a ledger key that names it
+passing_guards:
+- getUserXpLogs route authorization (P4.8d guard) > answers 403 when a student reads another student's id
+- getUserXpLogs route authorization (P4.8d guard) > answers 403 when no session user is present
+expected_failures: ledger-keys file returns 500 not 200 because getUserXpLogs passes every xp_logs.activity_id (text, e.g. game:magic-defense:... and raw targets) into inArray(userActivity.id, ...) on the uuid column user_activity.id, so the fake throws 22P02 as Postgres does; cross-user file discloses u2-private-answer-text and the U2 target id because the user_activity lookup has no user_id condition
+unexpected_failures: none
+proof_right_reason: ledger run shows Expected 200 Received 500 on both ledger tests; cross-user run shows the response text holds u2-private-answer-text and U2 target 123e4567-e89b-42d3-a456-426614174404 for a U1 ledger key; the authorization guard passes 2 of 2 with 403, so the 403 path is intact and the failures are data defects, not auth
+files:
+- apps/reading-advantage/__tests__/controllers/user-xp-logs-ledger-keys-red.test.ts
+- apps/reading-advantage/__tests__/controllers/user-xp-logs-cross-user-red.test.ts
+- apps/reading-advantage/__tests__/controllers/user-xp-logs-authorization.test.ts
+production_code_changed: none
+authorization_finding: correct on master (read-only). Route apps/reading-advantage/app/api/v1/users/[id]/xp-logs/route.ts uses logRequest then protect then getUserXpLogs. protect (server/controllers/auth-controller.ts:17) answers 403 when getCurrentUser() is null. getUserXpLogs (server/controllers/user-controller.ts:1352) calls assertSelfOrAllowedStaff(req, routeId) (auth-controller.ts:123) before any query and answers 403 otherwise. Rule: self always passes; SYSTEM passes globally; ADMIN passes only when caller school_id matches target schoolId; TEACHER passes only with a classroomStudents/classroomTeachers link for that student; STUDENT reading another student's id falls through to false, so 403. A signed-in STUDENT may not read another student's xp-logs by passing that id. No authorization test failed, so no new failing auth test was needed; the passing guard file above locks the 403 behavior.
+notes: worktree /home/daniebo/Desktop/rama-worktrees/xplogs-master on branch fix/xp-logs-scope from origin/master 367b628ee4a6c3c2d5e45a966b094f0c194f6720. phase_base_sha and role_base_sha are both origin/master; both resolve via git cat-file -e. The track plan in reading_standard_base_20261126 was not edited per the PM order; the P4.8d record belongs to the orchestrator. Main-repo dirty paths were left untouched; this worktree held only the three new test files before the test commit. Install ran via the heavy wrapper (pnpm 11.8.0 frozen lockfile, exit 0). No production source changed. No gcloud, network push, opencode/openchamber, or background shell was used.
+handoff: Green fixes getUserXpLogs on master exactly as on reading/standard-base: filter non-UUID ledger keys out of the user_activity.id lookup (keep every ledger row in the response) and scope the activity lookup to the route user (and(eq(userActivity.userId, id))). Keep the two Red files unchanged and keep the authorization guard green. No question for the orchestrator.
+END_MEASURE_AGENT_RESULT
