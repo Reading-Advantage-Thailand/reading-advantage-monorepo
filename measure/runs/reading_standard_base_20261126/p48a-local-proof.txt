@@ -1,0 +1,296 @@
+P4.8a local proof for the 6.0 setup SQL and the review-migrate path
+Date: 2026-12-02. Track: reading_standard_base_20261126. Task: P4.8a.
+Cloud SQL major version: POSTGRES_17 (review-deploy.md). The repo docker Postgres (port 5432) is 16-alpine, so a throwaway container of the right major version was used:
+  docker run --rm -d --name p48a-pg17 -p 55432:5432 -e POSTGRES_PASSWORD=<generated local-only value, not recorded> postgres:17
+  (PostgreSQL 17.12). The container was stopped and removed after the proof.
+The setup SQL was extracted from the heredoc of section 6.0 of review-deploy.md at the commit that holds this file, then run with psql as the stand-in admin.
+Stand-in admin: stand_in_admin LOGIN CREATEROLE CREATEDB NOSUPERUSER. Login: reading_review_runtime LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE.
+The scratch cluster also holds durable_job_audit_owner and durable_job_queue_runtime (NOLOGIN NOINHERIT) to model production roles.
+No password appears below. The login password is a generated local-only value.
+
+##### Part 1: commands (proof1.sh)
+set -u
+P="docker exec -i p48a-pg17 psql -X -v ON_ERROR_STOP=1 -q"
+ADM="$P -U stand_in_admin -d postgres"
+echo "== version"; docker exec p48a-pg17 psql -U postgres -Atc "select version()" 2>/dev/null
+echo "== scratch cluster fixtures (superuser postgres)"
+$P -U postgres -d postgres <<'SQL'
+CREATE ROLE durable_job_audit_owner NOLOGIN NOINHERIT;
+CREATE ROLE durable_job_queue_runtime NOLOGIN NOINHERIT;
+CREATE ROLE stand_in_admin LOGIN CREATEROLE CREATEDB NOSUPERUSER;
+CREATE ROLE reading_review_runtime LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
+SELECT rolname, rolsuper, rolcreaterole FROM pg_roles WHERE rolname='stand_in_admin';
+SQL
+echo "== negative A (fresh): extra role pre-granted to the login; expect rollback of everything"
+$P -U postgres -d postgres -c "CREATE ROLE extra_role NOLOGIN; GRANT extra_role TO reading_review_runtime;"
+$ADM < /tmp/opencode/p48a/setup.sql 2>&1 | tail -3; echo "exit=${PIPESTATUS[0]}"
+$P -U postgres -d postgres -Atc "select 'review roles after negative A: '||count(*) from pg_roles where rolname like 'review_%_%' and rolname in ('review_audit_owner','review_queue_runtime')"
+$P -U postgres -d postgres -Atc "select 'login memberships after negative A: '||string_agg(r.rolname,',') from pg_auth_members m join pg_roles r on r.oid=m.roleid where m.member=(select oid from pg_roles where rolname='reading_review_runtime')"
+$P -U postgres -d postgres -c "REVOKE extra_role FROM reading_review_runtime;"
+echo "== run 1 (commit)"
+$ADM < /tmp/opencode/p48a/setup.sql 2>&1 | tail -20; echo "exit=${PIPESTATUS[0]}"
+echo "== membership state after run 1"
+$P -U postgres -d postgres <<'SQL'
+SELECT r.rolname AS role, h.rolname AS holder, m.admin_option, m.inherit_option, m.set_option
+  FROM pg_auth_members m JOIN pg_roles r ON r.oid=m.roleid JOIN pg_roles h ON h.oid=m.member
+ WHERE r.rolname LIKE 'review_%' ORDER BY 1,2;
+SQL
+echo "== run 2 (idempotent)"
+$ADM < /tmp/opencode/p48a/setup.sql 2>&1 | tail -20; echo "exit=${PIPESTATUS[0]}"
+$P -U postgres -d postgres -Atc "select 'membership rows after run 2: '||count(*) from pg_auth_members m join pg_roles r on r.oid=m.roleid where r.rolname like 'review_%'"
+echo "== negative B (after commit): extra role pre-granted to the login; expect rollback, state unchanged"
+$P -U postgres -d postgres -c "GRANT extra_role TO reading_review_runtime;"
+$ADM < /tmp/opencode/p48a/setup.sql 2>&1 | tail -3; echo "exit=${PIPESTATUS[0]}"
+$P -U postgres -d postgres -Atc "select 'login memberships after negative B: '||string_agg(r.rolname,',' order by r.rolname) from pg_auth_members m join pg_roles r on r.oid=m.roleid where m.member=(select oid from pg_roles where rolname='reading_review_runtime')"
+$P -U postgres -d postgres -c "REVOKE extra_role FROM reading_review_runtime;"
+echo "== negative C: creator row carrying SET; expect rejection"
+$P -U postgres -d postgres -c "GRANT review_queue_runtime TO stand_in_admin WITH SET TRUE, GRANTED BY postgres;" 2>&1 | tail -2
+$ADM < /tmp/opencode/p48a/setup.sql 2>&1 | tail -3; echo "exit=${PIPESTATUS[0]}"
+$P -U postgres -d postgres -c "GRANT review_queue_runtime TO stand_in_admin WITH SET FALSE, INHERIT FALSE;" 2>&1 | tail -2
+
+##### Part 1: output
+== version
+PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+== scratch cluster fixtures (superuser postgres)
+    rolname     | rolsuper | rolcreaterole 
+----------------+----------+---------------
+ stand_in_admin | f        | t
+(1 row)
+
+== negative A (fresh): extra role pre-granted to the login; expect rollback of everything
+ERROR:  the review login holds a membership outside the approved set
+CONTEXT:  PL/pgSQL function pg_temp_4.review_setup_check(boolean) line 53 at RAISE
+exit=3
+review roles after negative A: 0
+login memberships after negative A: extra_role
+== run 1 (commit)
+--------------------
+ 
+(1 row)
+
+ review_setup_check 
+--------------------
+ 
+(1 row)
+
+       rolname        | rolcanlogin | rolinherit | rolsuper | rolcreatedb | rolcreaterole | rolreplication | rolbypassrls 
+----------------------+-------------+------------+----------+-------------+---------------+----------------+--------------
+ review_audit_owner   | f           | f          | f        | f           | f             | f              | f
+ review_queue_runtime | f           | f          | f        | f           | f             | f              | f
+(2 rows)
+
+     member_of      | admin_option | inherit_option | set_option 
+--------------------+--------------+----------------+------------
+ review_audit_owner | f            | f              | t
+(1 row)
+
+exit=0
+== membership state after run 1
+         role         |         holder         | admin_option | inherit_option | set_option 
+----------------------+------------------------+--------------+----------------+------------
+ review_audit_owner   | reading_review_runtime | f            | f              | t
+ review_audit_owner   | stand_in_admin         | t            | f              | f
+ review_queue_runtime | stand_in_admin         | t            | f              | f
+(3 rows)
+
+== run 2 (idempotent)
+ 
+(1 row)
+
+ review_setup_check 
+--------------------
+ 
+(1 row)
+
+       rolname        | rolcanlogin | rolinherit | rolsuper | rolcreatedb | rolcreaterole | rolreplication | rolbypassrls 
+----------------------+-------------+------------+----------+-------------+---------------+----------------+--------------
+ review_audit_owner   | f           | f          | f        | f           | f             | f              | f
+ review_queue_runtime | f           | f          | f        | f           | f             | f              | f
+(2 rows)
+
+     member_of      | admin_option | inherit_option | set_option 
+--------------------+--------------+----------------+------------
+ review_audit_owner | f            | f              | t
+(1 row)
+
+NOTICE:  role "reading_review_runtime" has already been granted membership in role "review_audit_owner" by role "stand_in_admin"
+exit=0
+membership rows after run 2: 3
+== negative B (after commit): extra role pre-granted to the login; expect rollback, state unchanged
+ERROR:  the review login holds a membership outside the approved set
+CONTEXT:  PL/pgSQL function pg_temp_13.review_setup_check(boolean) line 53 at RAISE
+exit=3
+login memberships after negative B: extra_role,review_audit_owner
+== negative C: creator row carrying SET; expect rejection
+LINE 1: ..._runtime TO stand_in_admin WITH SET TRUE, GRANTED BY postgre...
+                                                             ^
+ review_audit_owner | f            | f              | t
+(1 row)
+
+exit=0
+NOTICE:  role "stand_in_admin" has already been granted membership in role "review_queue_runtime" by role "postgres"
+
+NOTE: the negative C command in Part 1 had a SQL syntax error (GRANTED BY after a comma), so Part 1 negative C proves nothing. Part 2 repeats it correctly.
+
+##### Part 2: commands (proof2.sh)
+set -u
+P="docker exec -i p48a-pg17 psql -X -v ON_ERROR_STOP=1 -q"
+ADM="$P -U stand_in_admin -d postgres"
+echo "== negative C: the creator row carries SET TRUE; expect rejection and no change"
+$P -U postgres -d postgres -c "GRANT review_queue_runtime TO stand_in_admin WITH SET TRUE GRANTED BY postgres;"
+$P -U postgres -d postgres -Atc "select r.rolname||' -> '||h.rolname||' admin='||m.admin_option||' inherit='||m.inherit_option||' set='||m.set_option from pg_auth_members m join pg_roles r on r.oid=m.roleid join pg_roles h on h.oid=m.member where r.rolname='review_queue_runtime'"
+$ADM < /tmp/opencode/p48a/setup.sql 2>&1 | tail -3; echo "exit=${PIPESTATUS[0]}"
+$P -U postgres -d postgres -c "GRANT review_queue_runtime TO stand_in_admin WITH SET FALSE GRANTED BY postgres;"
+echo "== negative D: creator row carrying INHERIT TRUE on the audit owner"
+$P -U postgres -d postgres -c "GRANT review_audit_owner TO stand_in_admin WITH INHERIT TRUE GRANTED BY postgres;"
+$ADM < /tmp/opencode/p48a/setup.sql 2>&1 | tail -3; echo "exit=${PIPESTATUS[0]}"
+$P -U postgres -d postgres -c "GRANT review_audit_owner TO stand_in_admin WITH INHERIT FALSE GRANTED BY postgres;"
+echo "== negative E: login also holds the queue role"
+$P -U postgres -d postgres -c "GRANT review_queue_runtime TO reading_review_runtime;"
+$ADM < /tmp/opencode/p48a/setup.sql 2>&1 | tail -3; echo "exit=${PIPESTATUS[0]}"
+$P -U postgres -d postgres -c "REVOKE review_queue_runtime FROM reading_review_runtime;"
+echo "== negative F: the login reaches a production role through the audit owner"
+$P -U postgres -d postgres -c "GRANT durable_job_audit_owner TO review_audit_owner;"
+$ADM < /tmp/opencode/p48a/setup.sql 2>&1 | tail -3; echo "exit=${PIPESTATUS[0]}"
+$P -U postgres -d postgres -c "REVOKE durable_job_audit_owner FROM review_audit_owner;"
+echo "== run 3 (clean again, commits)"
+$ADM < /tmp/opencode/p48a/setup.sql >/dev/null 2>&1; echo "exit=$?"
+$P -U postgres -d postgres -Atc "select 'production role memberships held by review roles or the login: '||count(*) from pg_auth_members m join pg_roles r on r.oid=m.roleid where r.rolname like 'durable_job_%'"
+
+##### Part 2: output
+== negative C: the creator row carries SET TRUE; expect rejection and no change
+review_queue_runtime -> stand_in_admin admin=true inherit=false set=true
+ERROR:  review role review_queue_runtime has a holder outside the approved set
+CONTEXT:  PL/pgSQL function pg_temp_21.review_setup_check(boolean) line 43 at RAISE
+exit=3
+== negative D: creator row carrying INHERIT TRUE on the audit owner
+ERROR:  review role review_audit_owner has a holder outside the approved set
+CONTEXT:  PL/pgSQL function pg_temp_24.review_setup_check(boolean) line 43 at RAISE
+exit=3
+== negative E: login also holds the queue role
+ERROR:  review role review_queue_runtime has a holder outside the approved set
+CONTEXT:  PL/pgSQL function pg_temp_27.review_setup_check(boolean) line 43 at RAISE
+exit=3
+== negative F: the login reaches a production role through the audit owner
+ERROR:  review role review_audit_owner is a member of another role
+CONTEXT:  PL/pgSQL function pg_temp_30.review_setup_check(boolean) line 28 at RAISE
+exit=3
+== run 3 (clean again, commits)
+exit=0
+production role memberships held by review roles or the login: 0
+
+##### Part 3: commands (proof3.sh); password read from a local file, redacted in output
+set -u
+P="docker exec -i p48a-pg17 psql -X -v ON_ERROR_STOP=1 -q -U postgres -d postgres"
+PW="$(cat /tmp/opencode/p48a/.pw)"
+echo "== review DB owned by the login (created by the superuser; the PM did this step already)"
+$P -c "ALTER ROLE reading_review_runtime PASSWORD '$PW';"  >/dev/null
+$P -c "CREATE DATABASE reading_advantage_demo_review OWNER reading_review_runtime;"
+export REVIEW_PW="$PW"
+echo "== negative: wrong database (postgres) as the login; expect the identity probe to stop before any migration"
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && DATABASE_URL="postgresql://reading_review_runtime:${REVIEW_PW}@127.0.0.1:55432/postgres" pnpm --filter @reading-advantage/db review-migrate 2>&1 | sed "s/${REVIEW_PW}/<redacted>/g" | tail -8' 2>&1 | grep -v 'heavy-run: load'
+$P -Atc "select 'drizzle schema present in postgres db: '||count(*) from information_schema.schemata where schema_name='drizzle'"
+echo "== negative: reversed role env pair; expect failure before any connection"
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && REVIEW_AUDIT_OWNER_ROLE=review_queue_runtime REVIEW_QUEUE_RUNTIME_ROLE=review_audit_owner DATABASE_URL="postgresql://reading_review_runtime:${REVIEW_PW}@127.0.0.1:55432/reading_advantage_demo_review" pnpm --filter @reading-advantage/db review-migrate 2>&1 | sed "s/${REVIEW_PW}/<redacted>/g" | grep -E "Error|must be" | head -3' 2>&1 | grep -v 'heavy-run: load'
+echo "== review-migrate as reading_review_runtime in reading_advantage_demo_review"
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && DATABASE_URL="postgresql://reading_review_runtime:${REVIEW_PW}@127.0.0.1:55432/reading_advantage_demo_review" pnpm --filter @reading-advantage/db review-migrate 2>&1 | sed "s/${REVIEW_PW}/<redacted>/g" | tail -15; echo "review-migrate exit=${PIPESTATUS[0]}"' 2>&1 | grep -v 'heavy-run: load'
+
+##### Part 3: output
+== review DB owned by the login (created by the superuser; the PM did this step already)
+== negative: wrong database (postgres) as the login; expect the identity probe to stop before any migration
+    at assertReviewDatabaseIdentity (/home/daniebo/Desktop/rama-worktrees/reading-standard-base/packages/db/src/review-role-rewrite.ts:303:11)
+    at <anonymous> (/home/daniebo/Desktop/rama-worktrees/reading-standard-base/packages/db/scripts/review-migrate.ts:64:7)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.19.0
+/home/daniebo/Desktop/rama-worktrees/reading-standard-base/packages/db:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @reading-advantage/db@0.1.0 review-migrate: `tsx scripts/review-migrate.ts`
+Exit status 1
+drizzle schema present in postgres db: 0
+== negative: reversed role env pair; expect failure before any connection
+      throw new Error(
+Error: REVIEW_AUDIT_OWNER_ROLE "review_queue_runtime" must be the approved review role review_audit_owner.
+== review-migrate as reading_review_runtime in reading_advantage_demo_review
+Invalid environment variable name evaluates to an empty string: PIPESTATUS[0]
+  code: '42622',
+  message: 'identifier "primary_active_voice_sessions_voice_session_id_primary_voice_sessions_id_fk" will be truncated to "primary_active_voice_sessions_voice_session_id_primary_voice_se"',
+  file: 'scansup.c',
+  line: '99',
+  routine: 'truncate_identifier'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'constraint "xp_logs_user_activity_unique" of relation "xp_logs" does not exist, skipping',
+  file: 'tablecmds.c',
+  line: '13288',
+  routine: 'ATExecDropConstraint'
+}
+review-migrate exit=
+NOTE: in Part 3 the shell reported 'Invalid environment variable name' for the PIPESTATUS echo inside the wrapper string, so the exit code of the first migration was not printed. Part 4 reruns the command and prints its exit code; the ledger holds 77 rows after the first run.
+
+##### Part 4: commands (proof4.sh)
+set -u
+export REVIEW_PW="$(cat /tmp/opencode/p48a/.pw)"
+echo "== rerun of review-migrate (idempotent through the ledger); exit code of the command itself"
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && DATABASE_URL="postgresql://reading_review_runtime:${REVIEW_PW}@127.0.0.1:55432/reading_advantage_demo_review" pnpm --filter @reading-advantage/db review-migrate > /tmp/opencode/p48a/migrate-rerun.txt 2>&1; echo review-migrate-exit=$?; grep -c "review_migrate" /tmp/opencode/p48a/migrate-rerun.txt; grep -o "\"operation\":\"review_migrate\".*" /tmp/opencode/p48a/migrate-rerun.txt | head -1' 2>&1 | grep -v 'heavy-run: load'
+Q="docker exec -i p48a-pg17 psql -X -v ON_ERROR_STOP=1 -q -U postgres -d reading_advantage_demo_review"
+echo "== ledger rows (journal has 77 entries)"
+$Q -Atc "select count(*) from drizzle.__drizzle_migrations"
+echo "== owners set by 0052 (expect review_audit_owner), function owner"
+$Q -c "select c.relname, pg_get_userbyid(c.relowner) as owner from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname in ('durable_job_audit_events','review_job_adoption_audit_events') order by 1;"
+$Q -c "select p.proname, pg_get_userbyid(p.proowner) as owner from pg_proc p where p.proname='durable_job_reject_audit_mutation';"
+echo "== table privileges for the queue runtime role (0052 grants INSERT and SELECT to the review name)"
+$Q -c "select grantee, table_name, string_agg(privilege_type,',' order by privilege_type) as privileges from information_schema.role_table_grants where table_name in ('durable_job_audit_events','review_job_adoption_audit_events') and grantee='review_queue_runtime' group by 1,2 order by 2;"
+echo "== 0054 re-added the audit-event constraints (the SET ROLE blocks ran)"
+$Q -Atc "select conname from pg_constraint where conrelid='durable_job_audit_events'::regclass and conname like '%_check' order by 1"
+echo "== no production role touched or used"
+$Q -Atc "select 'objects owned by durable_job_audit_owner in the review db: '||count(*) from pg_class c where pg_get_userbyid(c.relowner)='durable_job_audit_owner'"
+$Q -Atc "select 'objects owned by durable_job_queue_runtime in the review db: '||count(*) from pg_class c where pg_get_userbyid(c.relowner)='durable_job_queue_runtime'"
+echo "== the login can SET ROLE but does not inherit"
+$Q -Atc "select rolname||' inherit_via_login='||(select inherit_option from pg_auth_members m where m.roleid=r.oid and m.member=(select oid from pg_roles where rolname='reading_review_runtime')) from pg_roles r where rolname='review_audit_owner'"
+
+##### Part 4: output
+== rerun of review-migrate (idempotent through the ledger); exit code of the command itself
+review-migrate-exit=0
+1
+"operation":"review_migrate","changedFiles":["0052_durable_jobs.sql","0054_chunky_dazzler.sql"],"counts":{"durableJobAuditOwner":13,"durableJobQueueRuntime":6}}
+== ledger rows (journal has 77 entries)
+77
+== owners set by 0052 (expect review_audit_owner), function owner
+             relname              |       owner        
+----------------------------------+--------------------
+ durable_job_audit_events         | review_audit_owner
+ review_job_adoption_audit_events | review_audit_owner
+(2 rows)
+
+              proname              |       owner        
+-----------------------------------+--------------------
+ durable_job_reject_audit_mutation | review_audit_owner
+(1 row)
+
+== table privileges for the queue runtime role (0052 grants INSERT and SELECT to the review name)
+       grantee        |            table_name            |  privileges   
+----------------------+----------------------------------+---------------
+ review_queue_runtime | durable_job_audit_events         | INSERT,SELECT
+ review_queue_runtime | review_job_adoption_audit_events | INSERT,SELECT
+(2 rows)
+
+== 0054 re-added the audit-event constraints (the SET ROLE blocks ran)
+durable_job_audit_events_actor_check
+durable_job_audit_events_authorization_decision_check
+durable_job_audit_events_correlation_check
+durable_job_audit_events_reason_check
+== no production role touched or used
+objects owned by durable_job_audit_owner in the review db: 0
+objects owned by durable_job_queue_runtime in the review db: 0
+== the login can SET ROLE but does not inherit
+review_audit_owner inherit_via_login=false
+
+##### Summary
+1. First run of the 6.0 SQL as the non-superuser stand-in admin: exit 0, committed. The creator rows exist (admin true, inherit false, set false) on both review roles; the runtime row is admin false, inherit false, set true.
+2. Second run: exit 0, idempotent (3 membership rows before and after).
+3. Negative cases, each exit 3 with the whole transaction rolled back: extra role on the login before the first run (review roles absent afterwards), extra role on the login after commit (memberships unchanged), creator row with SET TRUE, creator row with INHERIT TRUE, login also holding the queue role, review_audit_owner member of a production role.
+4. review-migrate as reading_review_runtime in reading_advantage_demo_review: ledger 77 rows; the audit tables and the function are owned by review_audit_owner; review_queue_runtime holds INSERT, SELECT; the four 0054 audit constraints exist (the SET ROLE review_audit_owner blocks ran); nothing in the review DB is owned by a production role; the rerun exits 0.
+5. The identity probe stopped a run against the postgres database before any migration (no drizzle schema was created there). A reversed role pair failed before any connection.
