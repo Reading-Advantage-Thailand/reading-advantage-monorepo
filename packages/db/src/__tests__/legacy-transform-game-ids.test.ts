@@ -9,7 +9,7 @@
  * id. The game_rankings row keeps the legacy uppercase label.
  */
 import { describe, expect, it } from "vitest";
-import { gameTypeEnum } from "../../../domain/dist/games/schema.js";
+import { gameTypeEnum } from "@reading-advantage/domain/games/schema";
 import {
   expectTable,
   expectTransformLoaded,

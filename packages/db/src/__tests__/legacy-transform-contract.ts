@@ -31,6 +31,11 @@ export type LegacyRow = Record<string, unknown>;
 export interface TransformContext {
   mapId(table: string, legacyId: string): string;
   requireMapped(table: string, legacyId: string): string;
+  /** Finds the mapped id of a legacy id among the named tables, or null. */
+  resolveReference(
+    tableNames: readonly string[],
+    legacyId: string,
+  ): string | null;
   registerUsername(name: string): void;
   linkGoogleSubject(userId: string, subject: string): void;
   linkClassroomTeacher(
@@ -88,6 +93,7 @@ export interface RunnerApi {
     hashPassword: (plain: string) => Promise<string>;
     reservedSchoolId?: string;
     log?: (line: string) => void;
+    verifyPassword?: (plain: string, hash: string) => Promise<boolean>;
   }) => Promise<{ tablesWritten: string[] }>;
 }
 
