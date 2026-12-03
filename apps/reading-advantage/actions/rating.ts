@@ -42,8 +42,9 @@ async function readServerArticle(articleId: string) {
  * be an integer from 1 to 5, the shared XP rate limit applies before any
  * write, and the rating write, the read-activity write, and the XP award run
  * in one transaction. The XP authority runs on both the first and the update
- * branch, and idempotency keeps one award. A unique-violation race with a
- * parallel submit maps to a normal duplicate result.
+ * branch, and idempotency keeps one award. The ledger key is the persisted
+ * rating row id, shared with the activity-log route. A unique-violation race
+ * with a parallel submit maps to a normal duplicate result.
  * @param userId Owner of the rating; must match the signed-in user.
  * @param articleId Rated article id; checked against the server database.
  * @param rating Integer rating from 1 to 5.
@@ -100,7 +101,7 @@ export async function submitRating(userId: string, articleId: string, rating: nu
       ) => Promise<XpAwardResult>)(async (tx) => {
       // Check if user has already rated
       const [oldRatingActivity] = await tx
-        .select({ details: userActivity.details })
+        .select({ id: userActivity.id, details: userActivity.details })
         .from(userActivity)
         .where(
           and(
@@ -113,22 +114,35 @@ export async function submitRating(userId: string, articleId: string, rating: nu
 
       const hasOldRating = (oldRatingActivity?.details as any)?.rating > 0;
 
+      // The XP key is the persisted rating row id, shared with the
+      // activity-log route: both routes reuse the one unique
+      // (user, type, canonical target) row and its single ledger key.
+      let ratingRowId: string;
       if (!hasOldRating) {
         // Create rating activity from the server article row only.
-        await tx.insert(userActivity).values({
-          userId,
-          activityType: ActivityType.ARTICLE_RATING,
-          targetId: canonicalId,
-          completed: true,
-          details: {
-            title: serverArticle.title,
-            raLevel: serverArticle.raLevel,
-            cefr_level: serverArticle.cefrLevel,
-            rating,
-          },
-        });
+        const [created] = await tx
+          .insert(userActivity)
+          .values({
+            userId,
+            activityType: ActivityType.ARTICLE_RATING,
+            targetId: canonicalId,
+            completed: true,
+            details: {
+              title: serverArticle.title,
+              raLevel: serverArticle.raLevel,
+              cefr_level: serverArticle.cefrLevel,
+              rating,
+            },
+          })
+          .returning({ id: userActivity.id });
+        if (!created) throw new Error("Rating activity was not created");
+        ratingRowId = created.id;
       } else {
         // Update existing rating
+        if (!oldRatingActivity) {
+          throw new Error("Rating activity not found");
+        }
+        ratingRowId = oldRatingActivity.id;
         await tx
           .update(userActivity)
           .set({
@@ -188,12 +202,13 @@ export async function submitRating(userId: string, articleId: string, rating: nu
 
       // Server-owned XP through the atomic award authority inside the same
       // transaction, on both branches: the first submit pays, a re-rating
-      // recovers an absent award, and idempotency keeps one award.
+      // recovers an absent award, and idempotency keeps one award. The key
+      // is the persisted rating row id, shared with the activity-log route.
       return awardXpOnce({
         req: xpRequest,
         userId,
         activityType: ActivityType.ARTICLE_RATING,
-        targetId: canonicalId,
+        targetId: ratingRowId,
         xpEarned: xpForActivityType(ActivityType.ARTICLE_RATING, true),
         tx,
       });

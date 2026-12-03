@@ -19,7 +19,7 @@ import { ActivityType, LicenseType, Role } from "@/lib/enums";
 import { ActivityType as ModelActivityType, UserXpEarned } from "@/components/models/user-activity-log-model";
 import { getCurrentUser } from "@/lib/session";
 import { recordAuditEventSafe } from "@/server/utils/audit-recorder";
-import { verifyActivityTarget } from "@/server/activity-target";
+import { verifyActivityTarget, resolveCanonicalActivityTarget } from "@/server/activity-target";
 import {
   awardXpOnce,
   consumeXpRateLimit,
@@ -356,6 +356,13 @@ async function processActivityLog(
     if (!(await verifyActivityTarget(activityType, finalTargetId, id))) {
       return invalidXpEvidence("Unknown activity target");
     }
+    // Canonicalize before any row lookup or insert: a case-variant input
+    // must reuse the unique (user, type, canonical target) activity row,
+    // and the award below keys on that persisted row id.
+    const canonicalTargetId = await resolveCanonicalActivityTarget(activityType, finalTargetId, id);
+    if (!canonicalTargetId) {
+      return invalidXpEvidence("Unknown activity target");
+    }
 
     let articleMetadata = {};
     if (
@@ -396,7 +403,7 @@ async function processActivityLog(
     const activityId = await writeActivityRecord({
       userId: id,
       activityType,
-      targetId: finalTargetId,
+      targetId: canonicalTargetId,
       timer: data.timeTaken || 0,
       details: { ...articleMetadata, ...data.details },
       completed,
@@ -405,7 +412,7 @@ async function processActivityLog(
       req,
       userId: id,
       activityType,
-      targetId: isPlainMockDb() ? finalTargetId : (activityId ?? finalTargetId),
+      targetId: isPlainMockDb() ? canonicalTargetId : (activityId ?? canonicalTargetId),
       xpEarned,
     });
     return NextResponse.json({
