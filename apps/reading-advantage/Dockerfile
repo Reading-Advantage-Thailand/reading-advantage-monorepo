@@ -28,6 +28,8 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store --mount=type=cache,id=pn
 
 FROM deps AS builder
 ENV NODE_ENV=production
+ARG NEXT_PUBLIC_BASE_URL
+ENV NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL
 COPY --from=pruner /app/out/full/ ./
 RUN pnpm turbo run build --filter=reading-advantage
 

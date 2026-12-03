@@ -238,8 +238,9 @@ export async function submitRating(userId: string, articleId: string, rating: nu
 
 /**
  * Recomputes the article average from every stored article rating.
+ * Only integers from 1 to 5 count; a stored outlier cannot skew the mean.
  * @param articleId The rated article id.
- * @returns The mean of all positive ratings, or 0 when none exist.
+ * @returns The mean of all valid ratings, or 0 when none exist.
  */
 async function computeAverageRating(articleId: string): Promise<number> {
   const rows = await db
@@ -256,7 +257,10 @@ async function computeAverageRating(articleId: string): Promise<number> {
     .map((row) => (row.details as { rating?: unknown } | null)?.rating)
     .filter(
       (rating): rating is number =>
-        typeof rating === "number" && rating > 0
+        typeof rating === "number" &&
+        Number.isInteger(rating) &&
+        rating >= 1 &&
+        rating <= 5
     );
 
   if (ratings.length === 0) return 0;

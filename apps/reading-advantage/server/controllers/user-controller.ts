@@ -130,6 +130,30 @@ interface RequestContext {
 }
 
 /**
+ * Checks that an article rating is an integer from 1 to 5.
+ * Only explicit rating evidence is validated; a missing rating keeps the
+ * legacy behavior for completed rows that carry no rating.
+ * @param details The submitted activity details.
+ * @returns True when no rating is present or it is an integer 1 to 5.
+ */
+function isAcceptedArticleRating(details: unknown): boolean {
+  if (
+    details === null ||
+    typeof details !== "object" ||
+    !Object.prototype.hasOwnProperty.call(details, "rating")
+  ) {
+    return true;
+  }
+  const rating = (details as { rating?: unknown }).rating;
+  return (
+    typeof rating === "number" &&
+    Number.isInteger(rating) &&
+    rating >= 1 &&
+    rating <= 5
+  );
+}
+
+/**
  * Normalizes an external activity type after validating its input shape.
  * Accepts the lowercase snake_case strings clients send and legacy uppercase
  * enum values, and returns the canonical uppercase enum casing stored in the
@@ -374,6 +398,12 @@ async function processActivityLog(
     }
     const activityType = parseActivityType(data.activityType);
     if (!activityType) return invalidXpEvidence("Invalid activity type");
+    if (
+      activityType === ActivityType.ARTICLE_RATING &&
+      !isAcceptedArticleRating(data.details)
+    ) {
+      return invalidXpEvidence("Rating must be an integer from 1 to 5");
+    }
     const finalTargetId = resolveActivityTarget(data, activityType);
     if (!finalTargetId) return invalidXpEvidence("Target ID is required");
     if (finalTargetId === LEVEL_TEST_PENDING_TARGET_ID) {

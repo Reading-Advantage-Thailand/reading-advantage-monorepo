@@ -1,3 +1,4 @@
+# retired: do not use; see cloudbuild-web.yaml
 steps:
   # build the container images
   - name: "gcr.io/cloud-builders/docker"
