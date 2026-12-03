@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 9554f47bb135a24062b740dd9e4b6c4a7073b393
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="submit-rating-xp-red"' ; exit=1; suites_failed=1; tests_failed=5; tests_passed=1; tests_total=6
+files_changed: apps/reading-advantage/__tests__/actions/submit-rating-xp-red.test.ts; measure/tracks/reading_standard_base_20261126/plan.md; measure/runs/reading_standard_base_20261126/red-0cd60d0-p56a.log
+plan_updates: P5.6a inserted after P5.6 and before P5.7 as [~]; records exact Red command and expected assertion failures.
+known_failures: expected Red failures: nonexistent article accepted and writes activity/XP; award bypasses awardXpOnce, so user XP remains unchanged; rating 6 accepted; sixth rating within 15 minutes accepted; client-supplied article establishes existence. Caller identity rejection passes. The run logs a DATABASE_URL warning but uses the stateful DB mock.
+handoff: Green must preserve the Red tests. Validate the article from the server, reject ratings outside 1-5, use consumeXpRateLimit with DEFAULT_RATE_LIMIT_CONFIG (5 attempts/15 minutes), and route XP through awardXpOnce. Ignore client-supplied article fields for existence and XP. No production source changed in Red.
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="submit-rating-xp-red"'
