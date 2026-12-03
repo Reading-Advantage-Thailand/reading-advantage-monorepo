@@ -148,7 +148,7 @@ describe("P5.6c activity-log canonical XP key", () => {
     expect(canonicalTargetCases).toHaveLength(19);
   });
 
-  test("an uppercase article target reuses the lower-case rating and award", async () => {
+  test("an uppercase article target reuses the lower-case activity row and award", async () => {
     const first = (await postRatingActivity(USER_ID, ARTICLE_ID)) as Response;
     const second = (await postRatingActivity(
       USER_ID,
@@ -174,10 +174,10 @@ describe("P5.6c activity-log canonical XP key", () => {
     expect(ratings).toHaveLength(1);
     expect(ratings[0].targetId).toBe(ARTICLE_ID);
     expect(logs).toHaveLength(1);
-    expect(logs[0].activityId).toBe(ARTICLE_ID);
+    expect(logs[0].activityId).toBe(ratings[0].id);
   });
 
-  test("activity-log rating after submitRating shares one article ledger key", async () => {
+  test("activity-log rating after submitRating reuses its activity row ledger key", async () => {
     const direct = await rateArticle(USER_ID, ARTICLE_ID);
     const throughLog = (await postRatingActivity(USER_ID, ARTICLE_ID)) as Response;
     const logBody = await throughLog.json();
@@ -199,11 +199,11 @@ describe("P5.6c activity-log canonical XP key", () => {
     expect(logBody.xpEarned).toBe(0);
     expect(ratings).toHaveLength(1);
     expect(logs).toHaveLength(1);
-    expect(logs[0].activityId).toBe(ARTICLE_ID);
+    expect(logs[0].activityId).toBe(ratings[0].id);
     expect(user?.xp).toBe(10);
   });
 
-  test("submitRating after activity-log rating shares one article ledger key", async () => {
+  test("submitRating after activity-log rating reuses its activity row ledger key", async () => {
     const throughLog = (await postRatingActivity(USER_ID, ARTICLE_ID)) as Response;
     const direct = await rateArticle(USER_ID, ARTICLE_ID);
     const ratings = dbRows("user_activity").filter(
@@ -223,12 +223,12 @@ describe("P5.6c activity-log canonical XP key", () => {
     expect(direct).toMatchObject({ success: true, xpEarned: 0 });
     expect(ratings).toHaveLength(1);
     expect(logs).toHaveLength(1);
-    expect(logs[0].activityId).toBe(ARTICLE_ID);
+    expect(logs[0].activityId).toBe(ratings[0].id);
     expect(user?.xp).toBe(10);
   });
 
   test.each(canonicalTargetCases)(
-    "%s stores the canonical server target and uses it for a positive XP key",
+    "%s stores the canonical server target and uses its activity row for a positive XP key",
     async (_label, activityType, rawTarget, canonicalTarget, targetKind) => {
       const userId = `p56c-${String(_label).toLowerCase()}`;
       seedUser(userId);
@@ -256,13 +256,13 @@ describe("P5.6c activity-log canonical XP key", () => {
       );
 
       expect(response.status).toBe(200);
+      expect(activity?.targetId).toBe(canonicalTarget);
       if (responseBody.xpEarned > 0) {
         expect(logs).toHaveLength(1);
-        expect(logs[0].activityId).toBe(canonicalTarget);
+        expect(logs[0].activityId).toBe(activity?.id);
       } else {
         expect(logs).toHaveLength(0);
       }
-      expect(activity?.targetId).toBe(canonicalTarget);
     },
   );
 

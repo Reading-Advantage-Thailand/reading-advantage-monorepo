@@ -84,14 +84,16 @@ describe("P5.6a submitRating XP guard", () => {
   test("rating XP uses the atomic authority and pays once per user and article", async () => {
     const first = await submitRating(USER_ID, ARTICLE_ID, 4, SERVER_ARTICLE);
     const second = await submitRating(USER_ID, ARTICLE_ID, 5, SERVER_ARTICLE);
-    const logs = dbRows("xp_logs").filter(
-      (row) => row.userId === USER_ID && row.activityId === ARTICLE_ID,
-    );
     const activities = dbRows("user_activity").filter(
       (row) =>
         row.userId === USER_ID &&
         row.targetId === ARTICLE_ID &&
         row.activityType === ActivityType.ARTICLE_RATING,
+    );
+    const logs = dbRows("xp_logs").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityId === activities[0]?.id,
     );
     const [user] = dbRows("users").filter((row) => row.id === USER_ID);
 
@@ -178,8 +180,10 @@ describe("P5.6a submitRating XP guard", () => {
         row.targetId === ARTICLE_ID &&
         row.activityType === ActivityType.ARTICLE_RATING,
     );
-    const [log] = dbRows("xp_logs").filter(
-      (row) => row.activityId === ARTICLE_ID,
+    const logs = dbRows("xp_logs").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING,
     );
 
     expect(missing.success).toBe(false);
@@ -190,7 +194,9 @@ describe("P5.6a submitRating XP guard", () => {
       raLevel: 3,
       cefr_level: "A2",
     });
-    expect(log.xpEarned).toBe(10);
+    expect(logs).toHaveLength(1);
+    expect(logs[0].activityId).toBe(ratingActivity.id);
+    expect(logs[0].xpEarned).toBe(10);
     expect(dbRows("xp_logs")).toHaveLength(1);
   });
 
@@ -232,7 +238,7 @@ describe("P5.6a submitRating XP guard", () => {
     expect(ratings[0].targetId).toBe(ARTICLE_ID);
     expect(ratings[0].details).toMatchObject({ rating: 5 });
     expect(logs).toHaveLength(1);
-    expect(logs[0].activityId).toBe(ARTICLE_ID);
+    expect(logs[0].activityId).toBe(ratings[0].id);
     expect(activities).toHaveLength(2);
     expect(pathCalls.length).toBeGreaterThan(0);
     expect(pathCalls.every(
@@ -283,8 +289,16 @@ describe("P5.6a submitRating XP guard", () => {
     ).toBe(0);
 
     const retry = await submitRating(USER_ID, ARTICLE_ID, 4, SERVER_ARTICLE);
+    const [ratingActivity] = dbRows("user_activity").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING &&
+        row.targetId === ARTICLE_ID,
+    );
     const logs = dbRows("xp_logs").filter(
-      (row) => row.userId === USER_ID && row.activityId === ARTICLE_ID,
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityId === ratingActivity?.id,
     );
 
     expect(retry).toMatchObject({ success: true, xpEarned: 10 });
@@ -302,8 +316,16 @@ describe("P5.6a submitRating XP guard", () => {
     });
 
     const result = await submitRating(USER_ID, ARTICLE_ID, 4, SERVER_ARTICLE);
+    const [ratingActivity] = dbRows("user_activity").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING &&
+        row.targetId === ARTICLE_ID,
+    );
     const logs = dbRows("xp_logs").filter(
-      (row) => row.userId === USER_ID && row.activityId === ARTICLE_ID,
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityId === ratingActivity?.id,
     );
 
     expect(result).toMatchObject({ success: true, xpEarned: 10 });
@@ -327,7 +349,7 @@ describe("P5.6a submitRating XP guard", () => {
       (row) =>
         row.userId === USER_ID &&
         row.activityType === ActivityType.ARTICLE_RATING &&
-        row.activityId === ARTICLE_ID,
+        row.activityId === ratings[0]?.id,
     );
 
     expect(results.every((result) => result.status === "fulfilled")).toBe(true);
