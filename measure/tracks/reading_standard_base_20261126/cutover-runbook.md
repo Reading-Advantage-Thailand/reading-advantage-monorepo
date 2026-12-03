@@ -292,7 +292,7 @@ gcloud run deploy reading-advantage-web \
   --image="$WEB_IMAGE_DIGEST" \
   --no-traffic --tag="mono-${APP_SHA:0:7}" \
   --add-cloudsql-instances=reading-advantage:asia-southeast1:cloud-sql \
-  --set-env-vars="NODE_ENV=production,NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com,NEXT_PUBLIC_APP_URL=https://app.reading-advantage.com,TRUST_PROXY_COUNT=1,DATABASE_POOL_MAX=3,..." \
+  --set-env-vars="NODE_ENV=production,NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com,NEXT_PUBLIC_APP_URL=https://app.reading-advantage.com,TRUST_PROXY_COUNT=1,CLIENT_IP_FROM=xff-rightmost,DATABASE_POOL_MAX=3,..." \
   --set-secrets="DATABASE_URL=ra-web-database-url-v2:latest,AUTH_GOOGLE_SECRET=ra-web-auth-google-secret:latest,..."
 ```
 
@@ -312,13 +312,11 @@ Elapsed estimate: 15 minutes with proofs.
 - Sign-in page 200; article read with Thai translation; questions render; an
   MCQ answer; a game completion once with `xpEarned` and a `duplicate:true`
   retry; `xp-logs` 200; a rating (P5.6a/c).
-- Forged-header probe (blocking): send `X-Forwarded-For: 1.2.3.4` with a
-  login attempt and show the rate-limit key and the audit log client IP. They
-  must not be `1.2.3.4`: with `TRUST_PROXY_COUNT=1` the app takes the entry
-  left of the single Google-appended rightmost entry (the client IP as
-  observed by the front end). If the logged IP is `1.2.3.4`, the append-count
-  assumption is wrong: stop, keep traffic at 0 %, and revisit the value
-  before any traffic move.
+- Forged-header probe (blocking): send
+  `X-Forwarded-For: 1.2.3.4, 203.0.113.9` with a login attempt. Show the
+  rate-limit key and audit log client IP. Both must use `203.0.113.9`, the
+  rightmost entry appended by Google's front end. If either uses `1.2.3.4`,
+  stop, keep traffic at 0 %, and review the setting before any traffic move.
 - Writes go to v2 only. Google sign-in cannot run here: the redirect URI
   points at `https://app.reading-advantage.com`, so it moves to step 11. Do not
   register the tag URL with the OAuth client.

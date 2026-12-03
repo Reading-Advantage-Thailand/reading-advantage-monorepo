@@ -86,10 +86,9 @@ options:
 ```
 
 Note: the committed `apps/reading-advantage/cloudbuild-web.yaml` still carries
-`NEXT_PUBLIC_BASE_URL=https://reading-advantage.com` because the immutable
-P5.6b Red check pins that exact string. Flipping the build arg to the app
-host needs a Red update before the image build; do not hand-edit the file
-for the host.
+`NEXT_PUBLIC_BASE_URL=https://reading-advantage.com`. The P5.6e Red check now
+requires `https://app.reading-advantage.com`. Green must update the build
+argument before the image build.
 
 `_AR_REPO` and `_APP_SHA` are non-secret substitutions. The build project and the repository are open values (PV-1).
 The review build ran in project `primary-advantage` because the repository `primary-advantage-repo` lives only there.
@@ -136,7 +135,8 @@ validation requires it. The app starts and serves without it.
 | Name | Default in this plan | Note |
 | --- | --- | --- |
 | `DATABASE_POOL_MAX` | `3`, decided: new revision min 0, max 4 instances | At most 12 pooled connections, inside the tier default `max_connections` 50 (PV-3) shared with the other apps on the instance. Unset means 3 (`packages/db/src/connection-options.ts`). |
-| `TRUST_PROXY_COUNT` | `1`, decided (PM 2026-12-03 decision 6) | One trusted proxy hop: Google's front end (Cloud Run domain mapping, no load balancer, PV-5). `getClientIp` (`packages/api/src/routes/auth/client-ip.ts:61-64`) skips the 1 rightmost X-Forwarded-For entry the front end appended and takes the entry to its left: the client IP as observed by Google. Without it, the login rate limiter trusts the leftmost entry, which a client can forge. The code has no mode that returns the rightmost entry itself; the tag-URL forged-header smoke (runbook step 9) proves the assumption — if the logged IP is the forged one, the append count differs and the traffic move stops. |
+| `TRUST_PROXY_COUNT` | `1`, decided (PM 2026-12-03 decision 6) | Keep the existing proxy-count setting for Reading. `CLIENT_IP_FROM=xff-rightmost` selects the rightmost X-Forwarded-For entry for this deployment. |
+| `CLIENT_IP_FROM` | `xff-rightmost`, selected for Reading | Explicit opt-in to use the rightmost XFF entry appended by Google's front end. Other apps omit this value and keep the existing `TRUST_PROXY_COUNT` positional behavior. The tag-URL forged-header smoke (runbook step 9) must prove the rate-limit key and audit IP use the front-end entry. |
 | `NEXT_PUBLIC_APP_URL` | `https://app.reading-advantage.com`, decided (equals `NEXT_PUBLIC_BASE_URL`) | Two reads in the app (`actions/flashcard.ts:289`, `actions/pratice.ts:61`) fall back to `http://localhost:3000` when unset. |
 | `RESEND_API_KEY`, `RESEND_FROM` | unset until a mail feature needs them | Validated by `lib/env.ts` as optional. |
 | `GOOGLE_CLOUD_PROJECT_ID`, `GOOGLE_PROJECT_ID`, `GOOGLE_APPLICATION_CREDENTIALS` | unset | Validated as optional. A file credential does not fit Cloud Run. |

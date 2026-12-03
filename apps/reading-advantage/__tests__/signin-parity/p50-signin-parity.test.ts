@@ -278,7 +278,7 @@ function googleCallbackRequest(query: string, cookie: string): NextRequest {
   const headers: Record<string, string> = {};
   if (cookie) headers.cookie = cookie;
   return new NextRequest(
-    `https://reading-advantage.com/api/auth/callback/google${query}`,
+    `https://app.reading-advantage.com/api/auth/callback/google${query}`,
     { headers },
   );
 }

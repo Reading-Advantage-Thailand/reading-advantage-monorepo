@@ -82,7 +82,7 @@ def one_public_build_arg():
     value_index = arg_positions[0] + 1
     assert value_index < len(lines), "build argument value is missing"
     argument_value = lines[value_index].strip()
-    assert argument_value == "- NEXT_PUBLIC_BASE_URL=https://reading-advantage.com", (
+    assert argument_value == "- NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com", (
         "the sole build argument must be the plan's exact public base URL"
     )
 

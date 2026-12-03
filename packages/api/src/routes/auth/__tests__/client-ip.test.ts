@@ -15,6 +15,7 @@ describe("getClientIp", () => {
   beforeEach(() => {
     process.env = { ...originalEnv };
     delete process.env.TRUST_PROXY_COUNT;
+    delete process.env.CLIENT_IP_FROM;
   });
 
   afterEach(() => {
@@ -71,5 +72,24 @@ describe("getClientIp", () => {
   it("trims whitespace from IP values", async () => {
     const req = makeRequest({ "x-forwarded-for": "  1.2.3.4  " });
     expect(getClientIp(req)).toBe("1.2.3.4");
+  });
+
+  // Reading opts in to the rightmost XFF entry without changing count semantics elsewhere.
+  it("uses the rightmost XFF entry for the Reading production opt-in", () => {
+    process.env.TRUST_PROXY_COUNT = "1";
+    process.env.CLIENT_IP_FROM = "xff-rightmost";
+    const req = makeRequest({
+      "x-forwarded-for": "1.2.3.4, 203.0.113.9",
+    });
+
+    expect(getClientIp(req)).toBe("203.0.113.9");
+  });
+
+  it("uses the only XFF entry for the Reading production opt-in", () => {
+    process.env.TRUST_PROXY_COUNT = "1";
+    process.env.CLIENT_IP_FROM = "xff-rightmost";
+    const req = makeRequest({ "x-forwarded-for": "203.0.113.9" });
+
+    expect(getClientIp(req)).toBe("203.0.113.9");
   });
 });
