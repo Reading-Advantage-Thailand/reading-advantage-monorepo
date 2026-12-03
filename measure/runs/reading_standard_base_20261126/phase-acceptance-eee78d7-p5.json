@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P5: Production data migration and cutover (light gates)",
+  "phase_base_sha": "1ac18ad6ccb32d14ab3f5f034647cd4948f51c15",
+  "role_base_sha": "eee78d7acb4dfe026f7ed4187b0a7e84a011dce8",
+  "baseline_sha": "eee78d7acb4dfe026f7ed4187b0a7e84a011dce8",
+  "audited_head_sha": "eee78d7acb4dfe026f7ed4187b0a7e84a011dce8",
+  "status": "fail",
+  "summary": "Do not release eee78d7ac as APP_SHA. Required review evidence does not cover this HEAD. The cutover instructions also contain unsafe or contradictory steps.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: No required independent review targets eee78d7ac. The prior review passes precede product changes, not test-only commits. P5.5 still says Review pending. P5.6d, P5.6e, and the smoke-user script change production-facing behavior without a subsequent review. Obtain the applicable reviews and test evidence on the final HEAD before acceptance.",
+    "F2 [Blocker] phase-acceptance: cutover-runbook.md:42-44 requires final acceptance before the build, but pv-answers.md:19 requires P5 phase acceptance and final acceptance after P5.8. production-deploy-plan.md:124-125,143-145 also excludes two live environment names despite the decision at pv-answers.md:25 to keep every live name. Correct both instructions to the recorded PM decisions.",
+    "F3 [Blocker] phase-acceptance: cutover-runbook.md:203-216 places a DROP OWNED operation in the ownership step after the target restore. The rehearsal record at rehearsal-p55.md:22-24 places that operation before the restore. The written order can remove restored objects. Correct the order and state the precise rehearsal procedure.",
+    "F4 [Blocker] phase-acceptance: The tag-URL smoke cannot yet establish the asserted environment isolation. cutover-runbook.md:284-285,310-323 keeps legacy traffic on the public host during smoke. The new build pins that host, and utils/fetch-data.ts:9-14 and lib/fetchMoreArticles.ts:63-69 send requests there. Review the affected callers and demonstrate that the tag smoke reads and writes the selected revision only.",
+    "F5 [Blocker] phase-acceptance: cutover-runbook.md:146-168 does not provide the executable source-load procedure. The container command specifies a password file without a mount. The migration command does not specify the local target connection. The plan claims exact commands for all steps. Supply the rehearsed local procedure with an explicit target guard before release."
+  ],
+  "nonblocking_findings": [
+    "N1 [Nit] phase-acceptance: rehearsal-p55.md:167-171 distinguishes SQL reader comparisons from HTTP route tests. P5.5 records MCQ, xp-logs, and game checks as passing. These establish historical data compatibility only, not live app smoke. Preserve the blocking pre-traffic smoke and make the evidence class explicit in the plan.",
+    "N2 [Nit] phase-acceptance: git diff --check reports a new blank line at EOF in packages/db/src/legacy-reading-transform/runner.ts:478."
+  ],
+  "evidence": [
+    "git rev-parse HEAD at entry returned eee78d7acb4dfe026f7ed4187b0a7e84a011dce8. The phase diff covers 172 files. Initial status showed seven untracked gate artifacts, not app or package edits.",
+    "plan.md:583-694 specifies light gates and marks P5.0 through P5.7 complete. P5.8 is intentionally outside this release decision.",
+    "The last P5.0 Review B pass targets d49c16aa08ed08a161cec614d522450945b8e52b. The last transform Review A pass targets 3008a10f45325596acc7d5f3147ef3bb229d9d15. The P5.6a and P5.6c Review B passes target 50c5a1f20c987ae14f854cb492acc894b875b398 and 7948a3f066a4ee5d227e9be3a34a42cc7078b953. None binds to the release HEAD.",
+    "git log lists 6c4d07024 (transform changes after Review A), 46feadc50 (build and rating clamp), and 45b9492ef (shared client-IP helper and build host). No test-only exception applies to these commits. No P5 Review C, adversarial-testing, or browser result at this HEAD appears in the supplied result directory. The light lane does not remove the need for its applicable independent review.",
+    "P5.1-P5.4: the plan and review-a-3008a10-p53.json record the mapping, Red rounds, test coverage, and the final scoped review. metadata.json records the bounded escalations. The historical transform tests were recorded as passing; the final review could not independently rerun them.",
+    "P5.5: rehearsal-p55.md:20-47 and 60-89 record a real CLI run, idempotent rerun, Cloud restore, 77 journal entries, and zero differences for the specified XP comparisons. Google smoke moves to the production host by PM decision. SQL replay does not prove HTTP writes.",
+    "P5.6b: cloudbuild-web.yaml:1-20 has two Docker steps, one non-secret build argument, and one image tag. The static check is an artifact check. It does not prove a built image or runtime.",
+    "P5.6e: client-ip.ts:53-74 implements the opt-in mode and preserves the existing count-based branches. green-f11fe1e-p56e.log:7 records a prior successful build-contract, API, and sign-in test run. The live proxy behavior still needs the recorded smoke.",
+    "git diff --name-only fd25d28e4..f11fe1e09 lists eight paths but not apps/reading-advantage/jest.signin-parity-env.ts. The reported Red touch-and-restore has no net change in that range. It does not excuse later product changes.",
+    "P5.7: create-smoke-user.ts:164-185 checks the database name; lines 92-147 handle the school and user writes. create-smoke-user.test.ts:57-141 exercises mock rejection, rerun, and expiration. The script has no reviewed live proof in this run.",
+    "I read all 29 lines of pv-answers.md. They contain service identifiers, secret names, public URLs, counts, and decisions. I found no literal secret value, credential connection string, or private key in that file.",
+    "A5: plan.md records historical Green counts and command exits. I did not verify their current-HEAD execution because the required review gate is incomplete. No framework contract test, filter, or tracks registry appears in the exact phase stat; A3, A4, A6, and A7 framework checks do not apply.",
+    "The requested independent heavy-run tests did not run. The prerequisite gate failed. Additional read-only shell commands were also denied. The last successful HEAD check was at entry; no command moved HEAD."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --stat 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..HEAD; git log --oneline 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..HEAD (initial identity and phase scope verified)",
+    "git diff --name-only fd25d28e4..f11fe1e09 (Jest setup absent from net diff)",
+    "git diff --check 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..HEAD (reports runner.ts:478 blank line)",
+    "git diff --name-only 3008a10f4..eee78d7ac -- packages/db/src/legacy-reading-transform; git diff --name-only 7948a3f06..eee78d7ac -- apps packages; git rev-parse HEAD (shell permission denied)",
+    "Requested transform, XP/sign-in, build check, and client-IP Vitest commands: not run because the prerequisite review gate failed."
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/phase-acceptance-eee78d7-p5.json",
+    "measure/runs/reading_standard_base_20261126/phase-acceptance-eee78d7-p5.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [
+    "F4: the configured public base URL reaches the legacy revision while the tag smoke runs."
+  ],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "cutover-runbook.md:203-216 places a destructive ownership operation after the restore."},
+    {"axis": "test_meaning", "score": 3, "evidence": "rehearsal-p55.md:167-171 describes real login calls and SQL replay, not full app route execution."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The phase stat covers the planned migration, auth, XP, build, and runbook work."},
+    {"axis": "evidence_quality", "score": 2, "evidence": "The latest review-b-7948a3f-p56c.json targets an earlier product HEAD, and no current acceptance command ran."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "review-a-3008a10-p53.json documents the scoped historical pass and explicitly records that independent execution was denied."},
+    {"reviewer_role": "review-b", "reviewer_route": "unknown", "agreed": true, "score": 3, "evidence": "review-b-d49c16a-p50.json records the historical scope and passing commands, but this run does not reproduce them."},
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 3, "evidence": "review-b-50c5a1f-p56a.json records the scoped historical pass and its residual findings, subsequently addressed by P5.6c."},
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 3, "evidence": "review-b-7948a3f-p56c.json records the scoped historical pass and the later rating-clamp finding; it does not review that fix."}
+  ]
+}

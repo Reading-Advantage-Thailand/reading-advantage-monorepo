@@ -1,0 +1,21 @@
+Review B, short re-review of 20dc54c53..e15b35250 (fixes for F17 to F25).
+HEAD and audited head: e15b35250afbd59deb34e68cdae9512820ac5942 (same at entry and at exit).
+The phase base 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 stays in the ancestry.
+Heavy-run, one call: vitest run scripts/ci exit 0 (14 files, 238 tests); build check script exit 0 (5 of 5 PASS); jest create-smoke-user|rating-popup exit 0 (2 suites, 8 tests). It was not denied.
+Closed: F17 (apps.json row and the scripts/ci suite), F18 (disable clears the credential password; the row stays), F19 (images field; no deploy, no secret), F20 (instance flags and trigger check), F24 (whole stars), F21 steps 2 and 4 (download, PGPORT and PGHOST guard).
+No Blocker or Major. Nits: F26 the step 6 emptiness check runs after the drop, so it does not gate it, and the traffic precondition has no command; F27 the ACL compare reads the v2 database, not the live one; F28 the disable target comes from an environment email with no smoke-account check; F29 PV-10 cannot show scale or env names and the trigger check lists global triggers only; F30 the YAML anchor is untested against Cloud Build (fail-safe); F31 whole stars also apply to chapter ratings. F22, F23, F25 recorded as routed; F13, F14, F16, F5, F6, F8 carried.
+I ran no gcloud, build, or database command. No edit, commit, push, network, or background shell ran. See JSON for file:line evidence.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: none
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set +e; CI=true pnpm exec vitest run scripts/ci; bash measure/tracks/reading_standard_base_20261126/checks/p5-6b-build-contract-red.sh; CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="create-smoke-user|rating-popup"' exit 0, scripts/ci 14 files and 238 tests, build check 5 of 5, jest 2 suites and 8 tests; check-types, eslint, and Cloud Build not run
+files_changed: measure/runs/reading_standard_base_20261126/review-b-e15b352-p5final.json and .log only
+plan_updates: none
+known_failures: none blocking; nonblocking Nits: F26 cutover-runbook.md:279-280 says the emptiness output gates the drop but the SQL runs after DROP OWNED (lines 268-272) and the traffic precondition has no command; F27 the datacl compare (lines 255,285) reads reading_advantage_v2 and not the live reading_advantage; F28 create-smoke-user.ts:104-106,193 targets the disable by an environment email with no smoke-account check; F29 PV-10 command (production-deploy-plan.md:261) cannot show scale or env names and the trigger check (runbook line 392) lists global triggers only; F30 YAML anchor in cloudbuild-web.yaml untested against Cloud Build (fail-safe); F31 whole stars also apply to chapter ratings; carried F22, F23, F25 (recorded), F13, F14, F16, F5, F6, F8
+handoff: The fixes pass the Review B re-review: F17, F18, F19, F20, F24 and the guard parts of F21 are closed, and no fix mints XP, writes across users by an input, leaks a secret, breaks production or CI, or loses data by itself. Before the night, the PM or Green should fix four text items, none of which needs code: put a DO block before DROP OWNED that raises when public.users holds a row, and add the describe command for the traffic precondition (F26); read datacl for every database, not only v2 (F27); refuse a smoke address that does not end in @reading-advantage.invalid in the script (F28, a two-line code change); add gcloud run revisions describe fields for min and max scale and env names, and --region=asia-southeast1 for the trigger list (F29). F30 and F31 are optional. No product decision blocks the pass. HEAD was e15b35250afbd59deb34e68cdae9512820ac5942 at entry and at exit. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

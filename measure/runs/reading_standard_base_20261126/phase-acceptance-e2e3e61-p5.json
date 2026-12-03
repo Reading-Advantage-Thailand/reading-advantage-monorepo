@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P5: Production data migration and cutover (light gates)",
+  "phase_base_sha": "1ac18ad6ccb32d14ab3f5f034647cd4948f51c15",
+  "role_base_sha": "e2e3e618d0a7022cc02df8af6e2f6cee6832549d",
+  "baseline_sha": "e2e3e618d0a7022cc02df8af6e2f6cee6832549d",
+  "audited_head_sha": "e2e3e618d0a7022cc02df8af6e2f6cee6832549d",
+  "status": "fail",
+  "summary": "Do not release e2e3e618d. The latest Review B pass precedes a product and deployment change. The test-only exception does not apply.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: review-b-e15b352-p5final.json binds its pass to e15b35250afbd59deb34e68cdae9512820ac5942, not e2e3e618d0a7022cc02df8af6e2f6cee6832549d. Commit 986f7e546 changes create-smoke-user.ts, cloudbuild-web.yaml, and the restore procedure. These are not test files or run artifacts. Obtain the applicable independent review on the release HEAD before acceptance."
+  ],
+  "nonblocking_findings": [
+    "N3 [Nit] phase-acceptance: Include cutover-runbook.md:294 in the required review. The post-drop SELECT references public.users even when the table is absent. PostgreSQL resolves relation names before evaluating CASE, so the claimed empty-target confirmation can fail. This is an unexecuted static finding; no database command ran."
+  ],
+  "evidence": [
+    "git rev-parse HEAD at entry and the second check returned e2e3e618d0a7022cc02df8af6e2f6cee6832549d. git status --short -- apps packages scripts returned no output. No command moved HEAD.",
+    "The earlier review passes are real historical scoped results: review-b-20dc54c-p5final.json:9-10,16 and review-b-e15b352-p5final.json:9-10,16 bind each verdict to its own HEAD. The latter reports passing CI, build-check, smoke-user, and rating-popup tests on that earlier tree.",
+    "git show --stat 986f7e546 lists both the smoke-user implementation and the production build file; git diff e15b35250..HEAD confirms an executable account-write guard and new literal image entries. The runbook also changes the SQL before the drop. These changes need a review, even if their tests pass.",
+    "Commit 3f2cace51 changes a build contract check and its Red log. Commit e2e3e618d changes plan.md. No set of permitted test-only commits can account for the intervening product change. The final review does not cover that change.",
+    "F2 withdrawn: cutover-runbook.md:40-47 now states P5 phase acceptance before build and final acceptance after P5.8. production-deploy-plan.md:124-125 carries both live NEXTAUTH names.",
+    "F3 withdrawn: cutover-runbook.md:235-323 now separates the empty step before restore from the ownership step after restore. The latest commit adds a pre-drop guard and records all database ACLs. The original wrong order is removed. N3 identifies an item for the next review.",
+    "F4 withdrawn for the pre-release scope: cutover-runbook.md:455-509 explicitly limits the tag smoke to same-origin flows and lists the absolute-URL callers. The post-move smoke covers the excluded flows under the recorded orchestrator decision. Actual revision isolation still requires the planned live smoke before the traffic move.",
+    "F5 withdrawn: cutover-runbook.md:151-218 specifies the local container password, load and tail helpers, local connection guards, and explicit target migration URL. The required review at 20dc54c53 inspected the committed helpers.",
+    "N1: the rehearsal evidence remains a data comparison and direct login check, not a full HTTP smoke. The runbook retains the later live smoke. N2 withdrawn: git diff --check 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..HEAD returned no output.",
+    "P5.0-P5.7 remains the release scope; plan.md:693 leaves P5.8 open by design. Earlier review and test evidence remains historical only.",
+    "A5: plan.md:691 records passing build, smoke-user, and CI checks for the latest remediation. The phase diff check independently returned no output. I cannot confirm current-HEAD test exits because the mandatory review prerequisite is incomplete.",
+    "No framework contract test, framework filter, or tracks registry appears in the phase file list. The product build contract check and CI inventory are not Measure framework surfaces. A3, A4, A6, and A7 framework checks do not apply."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline eee78d7ac..HEAD; git diff --stat e15b35250..HEAD; git diff --name-only 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..HEAD (identity and scope confirmed)",
+    "git show --stat 986f7e546; git diff e15b35250..HEAD -- apps/reading-advantage/scripts/create-smoke-user.ts apps/reading-advantage/cloudbuild-web.yaml; git diff --check 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..HEAD; git rev-parse HEAD (product change confirmed; diff check clean; HEAD unchanged)",
+    "git diff eee78d7ac..HEAD -- measure/tracks/reading_standard_base_20261126/cutover-runbook.md measure/tracks/reading_standard_base_20261126/production-deploy-plan.md (prior finding remediations inspected)",
+    "git diff e15b35250..HEAD -- measure/tracks/reading_standard_base_20261126/cutover-runbook.md; git show --name-only --format=oneline 3f2cace51; git show --name-only --format=oneline e2e3e618d; git status --short -- apps packages scripts (latest operational changes inspected; tracked product tree clean)",
+    "Requested transform, XP/sign-in, build check, client-IP Vitest, scripts/ci, and smoke-user commands: not run; the prerequisite independent review does not cover the audited HEAD."
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/phase-acceptance-e2e3e61-p5.json",
+    "measure/runs/reading_standard_base_20261126/phase-acceptance-e2e3e61-p5.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "cutover-runbook.md:275-294 now guards the drop before execution, but the empty-table confirmation still needs review."},
+    {"axis": "test_meaning", "score": 3, "evidence": "Commit 3f2cace51 strengthens the build contract test before the subsequent product change."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat e15b35250..HEAD lists only the planned pre-night fixes and records."},
+    {"axis": "evidence_quality", "score": 2, "evidence": "review-b-e15b352-p5final.json:10 binds the pass to the earlier HEAD, before 986f7e546."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 3, "evidence": "review-b-20dc54c-p5final.json:37 confirms the original runbook corrections; the CI failure is explicitly recorded."},
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 3, "evidence": "review-b-e15b352-p5final.json:20-25 identifies the remaining pre-night changes, which the subsequent product commit addresses."}
+  ]
+}
