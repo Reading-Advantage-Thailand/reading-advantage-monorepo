@@ -79,7 +79,11 @@ const GAME_KEY_PREFIX = "game:";
 
 const DEFS: TableDef[] = [
   def(users, "users"),
+  // Mirrors user_activity_type_target_unique on (userId, activityType,
+  // targetId), packages/db/src/schema/progress.ts:23-25.
   def(userActivity, "user_activity", [["userId", "activityType", "targetId"]], [], true),
+  // Mirrors xp_logs_user_activity_unique on (userId, activityId,
+  // activityType), packages/db/src/schema/analytics.ts:20-27.
   def(xpLogs, "xp_logs", [["userId", "activityId", "activityType"]], [], true, [
     {
       columns: ["userId", "activityId"],
@@ -382,10 +386,22 @@ export function extractConds(where: unknown): Cond[] {
   return extractWhere(where).and;
 }
 
+function sameValue(table: object, key: string, left: unknown, right: unknown): boolean {
+  if (
+    defByTable.get(table)?.uuidKeys.has(key) &&
+    typeof left === "string" &&
+    typeof right === "string"
+  ) {
+    return left.toLowerCase() === right.toLowerCase();
+  }
+  return left === right;
+}
+
 function matchCond(row: Row, c: Cond): boolean {
-  if (c.type === "eq") return row[c.key] === c.value;
+  if (c.type === "eq") return sameValue(c.table, c.key, row[c.key], c.value);
   if (c.type === "in") {
-    return row[c.key] !== undefined && c.values.includes(row[c.key]);
+    return row[c.key] !== undefined &&
+      c.values.some((value) => sameValue(c.table, c.key, row[c.key], value));
   }
   const value = row[c.key];
   return typeof value === "string" && c.pattern.test(value);

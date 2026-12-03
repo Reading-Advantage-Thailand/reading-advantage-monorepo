@@ -18,8 +18,10 @@ jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
 import { ActivityType } from "@/lib/enums";
 import { getCurrentUser } from "@/lib/session";
 import { submitRating } from "@/actions/rating";
+import { revalidatePath } from "next/cache";
 import {
   dbRows,
+  failNextWriteOn,
   resetStatefulDb,
   seedRow,
 } from "../xp-authority/helpers/stateful-db";
@@ -190,5 +192,147 @@ describe("P5.6a submitRating XP guard", () => {
     });
     expect(log.xpEarned).toBe(10);
     expect(dbRows("xp_logs")).toHaveLength(1);
+  });
+
+  test("uppercase UUID re-rates the canonical article without a second rating or XP row", async () => {
+    const first = await submitRating(USER_ID, ARTICLE_ID, 4, SERVER_ARTICLE);
+    const second = await submitRating(
+      USER_ID,
+      ARTICLE_ID.toUpperCase(),
+      5,
+      SERVER_ARTICLE,
+    );
+    const ratings = dbRows("user_activity").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING,
+    );
+    const logs = dbRows("xp_logs").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING,
+    );
+    const activities = dbRows("user_activity").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.targetId === ARTICLE_ID &&
+        [ActivityType.ARTICLE_RATING, ActivityType.ARTICLE_READ].includes(
+          row.activityType as ActivityType,
+        ),
+    );
+    const pathCalls = (revalidatePath as jest.Mock).mock.calls.map(
+      ([path]) => path,
+    );
+
+    expect(first.success).toBe(true);
+    expect(second.success).toBe(true);
+    expect(second.xpEarned).toBe(0);
+    expect(second.averageRating).toBe(5);
+    expect(ratings).toHaveLength(1);
+    expect(ratings[0].targetId).toBe(ARTICLE_ID);
+    expect(ratings[0].details).toMatchObject({ rating: 5 });
+    expect(logs).toHaveLength(1);
+    expect(logs[0].activityId).toBe(ARTICLE_ID);
+    expect(activities).toHaveLength(2);
+    expect(pathCalls.length).toBeGreaterThan(0);
+    expect(pathCalls.every(
+      (path) => path === `/[locale]/student/read/${ARTICLE_ID}`,
+    )).toBe(true);
+  });
+
+  test("a preexisting reader activity is completed instead of inserted twice", async () => {
+    seedRow("user_activity", {
+      userId: USER_ID,
+      activityType: ActivityType.ARTICLE_READ,
+      targetId: ARTICLE_ID,
+      completed: false,
+      details: { title: "Server article", level: 3 },
+    });
+    let result: Awaited<ReturnType<typeof submitRating>> | undefined;
+    let thrown: unknown;
+    try {
+      result = await submitRating(USER_ID, ARTICLE_ID, 4, SERVER_ARTICLE);
+    } catch (error) {
+      thrown = error;
+    }
+    const reads = dbRows("user_activity").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_READ &&
+        row.targetId === ARTICLE_ID,
+    );
+
+    expect(thrown).toBeUndefined();
+    expect(result).toMatchObject({ success: true, xpEarned: 10 });
+    expect(reads).toHaveLength(1);
+    expect(reads[0].completed).toBe(true);
+    expect(dbRows("xp_logs")).toHaveLength(1);
+  });
+
+  test("a failed first award rolls back rating state and a retry pays once", async () => {
+    failNextWriteOn("users");
+    await expect(
+      submitRating(USER_ID, ARTICLE_ID, 4, SERVER_ARTICLE),
+    ).rejects.toThrow();
+    expect(
+      dbRows("user_activity").filter((row) => row.userId === USER_ID),
+    ).toHaveLength(0);
+    expect(dbRows("xp_logs")).toHaveLength(0);
+    expect(
+      dbRows("users").find((row) => row.id === USER_ID)?.xp,
+    ).toBe(0);
+
+    const retry = await submitRating(USER_ID, ARTICLE_ID, 4, SERVER_ARTICLE);
+    const logs = dbRows("xp_logs").filter(
+      (row) => row.userId === USER_ID && row.activityId === ARTICLE_ID,
+    );
+
+    expect(retry).toMatchObject({ success: true, xpEarned: 10 });
+    expect(logs).toHaveLength(1);
+    expect(logs[0].xpEarned).toBe(10);
+  });
+
+  test("a retry with an existing rating still asks the XP authority to recover an absent award", async () => {
+    seedRow("user_activity", {
+      userId: USER_ID,
+      activityType: ActivityType.ARTICLE_RATING,
+      targetId: ARTICLE_ID,
+      completed: true,
+      details: { title: "Server article", rating: 2 },
+    });
+
+    const result = await submitRating(USER_ID, ARTICLE_ID, 4, SERVER_ARTICLE);
+    const logs = dbRows("xp_logs").filter(
+      (row) => row.userId === USER_ID && row.activityId === ARTICLE_ID,
+    );
+
+    expect(result).toMatchObject({ success: true, xpEarned: 10 });
+    expect(logs).toHaveLength(1);
+    expect(logs[0].activityType).toBe(ActivityType.ARTICLE_RATING);
+    expect(logs[0].xpEarned).toBe(10);
+  });
+
+  test("parallel first submits return clean results and persist one rating and one XP row", async () => {
+    const results = await Promise.allSettled([
+      submitRating(USER_ID, ARTICLE_ID, 4, SERVER_ARTICLE),
+      submitRating(USER_ID, ARTICLE_ID, 5, SERVER_ARTICLE),
+    ]);
+    const ratings = dbRows("user_activity").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING &&
+        row.targetId === ARTICLE_ID,
+    );
+    const logs = dbRows("xp_logs").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING &&
+        row.activityId === ARTICLE_ID,
+    );
+
+    expect(results.every((result) => result.status === "fulfilled")).toBe(true);
+    expect(ratings).toHaveLength(1);
+    expect(logs).toHaveLength(1);
+    expect(logs[0].xpEarned).toBe(10);
   });
 });
