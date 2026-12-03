@@ -121,15 +121,20 @@ describe("runner fail-closed behavior", () => {
     ).rejects.toThrow(/unexpected existing row in users/);
   });
 
-  it("refuses two users that share one Google subject", async () => {
+  it("drops the Google rows of two users that share one Google subject instead of refusing (P5.9)", async () => {
     const source = adapter({
       schools: [F.schoolRow()],
       users: [F.userRow(), F.userRow({ id: F.IDS.user2, email: "other@example.com" })],
       accounts: [F.googleAccountRow(), F.googleAccountRow({ id: "acc-g2", user_id: F.IDS.user2 })],
     });
-    await expect(
-      runLegacyReadingTransform({ source, target: adapter({}), hashPassword: fakeHashPassword }),
-    ).rejects.toThrow(/Google subject/);
+    const target = adapter({});
+    const outcome = await runLegacyReadingTransform({ source, target, hashPassword: fakeHashPassword }).then(
+      () => "ran",
+      () => "refused",
+    );
+    expect(`outcome=${outcome}`).toBe("outcome=ran");
+    const providers = (target.store["accounts"] ?? []).map((row) => String(row["providerId"])).sort();
+    expect(`target_providers=${providers.join(",")}`).toBe("target_providers=credential,credential");
   });
 
   it("gives each user with a password one credential account and none for a legacy credentials row", async () => {

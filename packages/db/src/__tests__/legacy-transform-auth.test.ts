@@ -1,10 +1,10 @@
 /**
  * P5.2 Red: accounts subject binding, the username rule, passwords.
  *
- * Per the P5.0 decision carried in plan P5.2 open point (2): a Google
- * row becomes id `google_<provider_account_id>` with provider_id
- * `google`; one subject per user and one user per subject, conflicts
- * fail closed. Username rule (F7): the email local part when email exists
+ * P5.9 replaced the accounts subject binding. Daniel 2026-12-04: "No
+ * advantage apps support Google. Reading Advantage is supposed to move to
+ * the new Auth package which is only user/pass." A legacy Google account row
+ * is dropped: no `google_<sub>` row, no subject link. Username rule (F7): the email local part when email exists
  * and is unique, else `user-<first-12-id-chars>`, mirrored
  * to displayUsername; a taken 12-char fallback grows a numeric suffix
  * (`-2`, `-3`); collision with an existing target name fails closed. Passwords: plain text
@@ -32,37 +32,109 @@ function setupCtx(api: TransformApi): TransformContext {
   return api.createTransformContext({ hashPassword: fakeHashPassword });
 }
 
-describe("P5.2 accounts subject binding", () => {
-  it("RED: one subject per user and one user per subject", async () => {
+describe("P5.9 legacy Google accounts are dropped", () => {
+  async function accountsRows(
+    api: TransformApi,
+    ctx: TransformContext,
+    row: Record<string, unknown>,
+  ): Promise<unknown> {
+    const table = api.tables.find((t) => t.legacyTable === "accounts");
+    expect(table === undefined ? 0 : 1).toBe(1);
+    if (table === undefined) throw new Error("unreachable");
+    return table.mapRow(row, ctx);
+  }
+
+  it("RED: the context has no Google subject link", async () => {
     const api = await setupApi();
-    const ctx = setupCtx(api);
-    ctx.linkGoogleSubject(F.IDS.user1, "goog-sub-123");
-    expect(() =>
-      ctx.linkGoogleSubject(F.IDS.user1, "goog-sub-999"),
-    ).toThrow();
-    expect(() =>
-      ctx.linkGoogleSubject(F.IDS.user2, "goog-sub-123"),
-    ).toThrow();
-    ctx.linkGoogleSubject(F.IDS.user1, "goog-sub-123");
+    const ctx = setupCtx(api) as unknown as Record<string, unknown>;
+    expect(`link_google_subject=${"linkGoogleSubject" in ctx ? 1 : 0}`).toBe("link_google_subject=0");
   });
 
-  it("RED: Google rows map through the subject link", async () => {
+  it("RED: a Google account row maps to no target row", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
     await F.mapStandardParents(api, ctx);
-    const accounts = (api.tables.find(
-      (t) => t.legacyTable === "accounts",
-    )?.mapRow ?? null) as
-      | ((row: Record<string, unknown>, ctx: TransformContext) => unknown)
-      | null;
-    expect(accounts === null ? 0 : 1).toBe(1);
-    if (accounts === null) throw new Error("unreachable");
-    const out = (await accounts(F.googleAccountRow(), ctx)) as Record<
-      string,
-      unknown
-    >;
-    expect(out["id"]).toBe("google_goog-sub-123");
-    expect(out["providerId"]).toBe("google");
+    const out = await accountsRows(api, ctx, F.googleAccountRow());
+    expect(out).toBe(null);
+  });
+
+  it("RED: two users that share one Google subject are both dropped, not refused", async () => {
+    const api = await setupApi();
+    const ctx = setupCtx(api);
+    await F.mapStandardParents(api, ctx);
+    const outcome = async (row: Record<string, unknown>): Promise<string> => {
+      try {
+        return (await accountsRows(api, ctx, row)) === null ? "dropped" : "mapped";
+      } catch {
+        return "refused";
+      }
+    };
+    const first = await outcome(F.googleAccountRow());
+    const second = await outcome(F.googleAccountRow({ id: "acc-g2", user_id: F.IDS.user2 }));
+    expect(`first=${first} second=${second}`).toBe("first=dropped second=dropped");
+  });
+
+  it("GUARD: an unknown account provider still fails closed", async () => {
+    const api = await setupApi();
+    const ctx = setupCtx(api);
+    await F.mapStandardParents(api, ctx);
+    await expect(
+      accountsRows(api, ctx, F.googleAccountRow({ provider: "github" })),
+    ).rejects.toThrow();
+  });
+
+  it("GUARD: a legacy credentials row still maps to a credential account", async () => {
+    const api = await setupApi();
+    const ctx = setupCtx(api);
+    await F.mapStandardParents(api, ctx);
+    const out = (await accountsRows(api, ctx, F.credentialAccountRow())) as Record<string, unknown>;
+    expect(out["providerId"]).toBe("credential");
+    expect(out["userId"]).toBe(F.IDS.user2);
+  });
+});
+
+describe("P5.9 users with and without a credential", () => {
+  function tableOf(api: TransformApi, name: string) {
+    const table = api.tables.find((t) => t.legacyTable === name);
+    expect(table === undefined ? 0 : 1).toBe(1);
+    if (table === undefined) throw new Error("unreachable");
+    return table;
+  }
+
+  it("RED: a Google-only user migrates with no password and no credential account", async () => {
+    const api = await setupApi();
+    const ctx = setupCtx(api);
+    await F.mapStandardParents(api, ctx);
+    const row = F.userRow({ id: "google-only-01", email: "gonly@example.com", password: null });
+    const user = (await tableOf(api, "users").mapRow(row, ctx)) as Record<string, unknown>;
+    expect(user["id"]).toBe("google-only-01");
+    expect(user["password"] ?? null).toBe(null);
+    const google = await tableOf(api, "accounts").mapRow(
+      F.googleAccountRow({ id: "acc-go1", user_id: "google-only-01", provider_account_id: "goog-sub-go1" }),
+      ctx,
+    );
+    const credential = await tableOf(api, "credential_accounts").mapRow(row, ctx);
+    expect(`google=${google === null ? "none" : "row"} credential=${credential === null ? "none" : "row"}`).toBe(
+      "google=none credential=none",
+    );
+  });
+
+  it("RED: a mixed user keeps the credential and loses the Google row", async () => {
+    const api = await setupApi();
+    const ctx = setupCtx(api);
+    await F.mapStandardParents(api, ctx);
+    const row = F.userRow({ id: "mixed-user-01", email: "mixed@example.com", password: "P59-Mixed-Pass!" });
+    const user = (await tableOf(api, "users").mapRow(row, ctx)) as Record<string, unknown>;
+    expect((user["password"] as string).startsWith("$argon2id$")).toBe(true);
+    const google = await tableOf(api, "accounts").mapRow(
+      F.googleAccountRow({ id: "acc-mx1", user_id: "mixed-user-01", provider_account_id: "goog-sub-mx1" }),
+      ctx,
+    );
+    expect(google).toBe(null);
+    const credential = (await tableOf(api, "credential_accounts").mapRow(row, ctx)) as Record<string, unknown>;
+    expect(credential["id"]).toBe("mixed-user-01_credential");
+    expect(credential["providerId"]).toBe("credential");
+    expect((credential["password"] as string).startsWith("$argon2id$")).toBe(true);
   });
 });
 

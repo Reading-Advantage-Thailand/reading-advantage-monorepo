@@ -112,16 +112,15 @@ describe("P5.2 users, accounts, and auth-adjacent tables", () => {
     expect(user["schoolId"]).toBe(schoolId);
   });
 
-  it("RED: Google accounts bind the subject in the row id", async () => {
+  it("RED: Google accounts map to no target row (P5.9)", async () => {
     const api = await setupApi();
     const ctx = setupCtx(api);
     await F.mapStandardParents(api, ctx);
-    const out = await mapRow(api, "accounts", F.googleAccountRow(), ctx);
-    expect(out["id"]).toBe("google_goog-sub-123");
-    expect(out["providerId"]).toBe("google");
-    expect(out["userId"]).toBe(F.IDS.user1);
-    expect("provider_account_id" in out ? 0 : 1).toBe(1);
-    expect("session_state" in out ? 0 : 1).toBe(1);
+    const table = api.tables.find((t) => t.legacyTable === "accounts");
+    expect(table === undefined ? 0 : 1).toBe(1);
+    if (table === undefined) throw new Error("unreachable");
+    const out = await table.mapRow(F.googleAccountRow(), ctx);
+    expect(out).toBe(null);
   });
 
   it("RED: non-Google accounts keep a mapped id", async () => {

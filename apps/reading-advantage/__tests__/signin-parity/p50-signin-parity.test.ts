@@ -1,24 +1,18 @@
 /** @jest-environment node */
 /**
- * P5.0 Red: sign-in parity with the legacy app (signin-parity-spec.md).
+ * P5.0 sign-in parity suite, rewritten for P5.9 (Google sign-in removed).
  *
- * Each spec Red item maps to one test below. Tests that fail at the Red
- * HEAD are marked RED. Tests that pass at the Red HEAD guard behavior that
- * already exists and are marked CHARACTERIZATION (or GUARD). The suite as
- * a whole exits non-zero until Green lands.
+ * Daniel 2026-12-04: "No advantage apps support Google. Reading Advantage is
+ * supposed to move to the new Auth package which is only user/pass."
+ * This reverses P5.0 option A. The Google cases of the P5.0 Red list are
+ * removed here; `p59-google-removal.test.ts` asserts the absence. The
+ * password cases stay: username or email sign-in, plain text to Argon2id,
+ * bcrypt verify and rehash, no password in logs, the login audit event.
  *
- * Google behavior tests use fake token/userinfo responses through the
- * global fetch mock. No test performs network I/O: any unexpected URL
- * throws. Password values below are synthetic test credentials, never
- * real accounts.
+ * No test performs network I/O. Password values below are synthetic test
+ * credentials, never real accounts.
  */
-import fs from "node:fs";
-import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
-
-/* App root (this file lives at __tests__/signin-parity/) and repo root. */
-const APP_ROOT = path.join(__dirname, "..", "..");
-const REPO_ROOT = path.join(APP_ROOT, "..", "..");
 
 /* ------------------------------------------------------------------ */
 /* Mocked database: table-aware queues consumed in call order.        */
@@ -202,87 +196,6 @@ const LEGACY_BCRYPT_HASH =
   "$2b$12$dJ/mrx77/7QX6GEU5kkoPuuCNoSDdZKkbX9X2e/eOAWfPLu2VO8eC";
 const LEGACY_BCRYPT_HASH_Y = LEGACY_BCRYPT_HASH.replace("$2b$", "$2y$");
 
-const GOOGLE_ROUTE_PATH = path.join(
-  APP_ROOT,
-  "app",
-  "api",
-  "auth",
-  "callback",
-  "google",
-  "route.ts",
-);
-
-function googleRoutePresent(): number {
-  return fs.existsSync(GOOGLE_ROUTE_PATH) ? 1 : 0;
-}
-
-function googleAdapterPresent(): number {
-  const srcDir = path.join(REPO_ROOT, "packages", "auth", "src");
-  const names = fs.readdirSync(srcDir);
-  if (names.length === 0) return 0;
-  const hits = names.filter(
-    (n) => n.includes("google") && !n.includes("__tests__") && !n.includes(".test."),
-  );
-  return hits.length >= 1 ? 1 : 0;
-}
-
-async function loadGoogleCallback(): Promise<{ GET?: unknown } | null> {
-  try {
-    const mod: unknown = await import(GOOGLE_ROUTE_PATH);
-    if (mod !== null && typeof mod === "object") {
-      return mod as { GET?: unknown };
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-const FAKE_GOOGLE_USERINFO = {
-  sub: "google-sub-p50-001",
-  email: "p50google@example.com",
-  email_verified: true,
-  name: "P50 Google User",
-  picture: "https://example.test/p50.png",
-};
-
-let fakeUserinfo: Record<string, unknown> = { ...FAKE_GOOGLE_USERINFO };
-
-function installFakeGoogleFetch(): jest.Mock {
-  const spy = jest.fn(async (input: unknown) => {
-    const url = String(input);
-    if (url.includes("token")) {
-      return new Response(
-        JSON.stringify({
-          access_token: "fake-access-token",
-          token_type: "Bearer",
-          expires_in: 3600,
-          id_token: "fake-id-token",
-        }),
-        { status: 200, headers: { "content-type": "application/json" } },
-      );
-    }
-    if (url.includes("userinfo")) {
-      return new Response(JSON.stringify(fakeUserinfo), {
-        status: 200,
-        headers: { "content-type": "application/json" },
-      });
-    }
-    throw new Error(`unexpected network call in P5.0 Red: ${url}`);
-  });
-  global.fetch = spy as unknown as typeof fetch;
-  return spy;
-}
-
-function googleCallbackRequest(query: string, cookie: string): NextRequest {
-  const headers: Record<string, string> = {};
-  if (cookie) headers.cookie = cookie;
-  return new NextRequest(
-    `https://app.reading-advantage.com/api/auth/callback/google${query}`,
-    { headers },
-  );
-}
-
 function responseSessionCookie(res: NextResponse): string | undefined {
   const setCookie = res.headers.get("set-cookie");
   if (!setCookie) return undefined;
@@ -293,10 +206,9 @@ function responseSessionCookie(res: NextResponse): string | undefined {
   return found;
 }
 
-describe("P5.0 sign-in parity Red", () => {
+describe("P5.0 sign-in parity (password cases)", () => {
   beforeEach(() => {
     resetP50Mocks();
-    fakeUserinfo = { ...FAKE_GOOGLE_USERINFO };
   });
 
   afterEach(() => {
@@ -309,161 +221,7 @@ describe("P5.0 sign-in parity Red", () => {
     );
   });
 
-  it("RED: Google callback route exists at the legacy path", () => {
-    const google_route_present = googleRoutePresent();
-    expect(google_route_present).toBe(1);
-  });
-
-  it("RED: auth adapter holds a Google provider seam", () => {
-    const google_adapter_present = googleAdapterPresent();
-    expect(google_adapter_present).toBe(1);
-  });
-
-  it("RED: Google callback refuses a missing state", async () => {
-    const mod = await loadGoogleCallback();
-    const google_callback_get_present =
-      mod !== null && typeof mod.GET === "function" ? 1 : 0;
-    expect(google_callback_get_present).toBe(1);
-    const GET = (mod as { GET: (req: NextRequest) => Promise<NextResponse> }).GET;
-    installFakeGoogleFetch();
-    const res = await GET(googleCallbackRequest("?code=fake-code", ""));
-    const sessionCalls = mockAuthModule.createSession.mock.calls.length;
-    expect(sessionCalls).toBe(0);
-    const cookie = responseSessionCookie(res);
-    expect(cookie).toBeUndefined();
-    expect([400, 401, 403, 302].includes(res.status) ? 1 : 0).toBe(1);
-  });
-
-  it("RED: Google callback refuses a wrong state", async () => {
-    const mod = await loadGoogleCallback();
-    const google_callback_get_present =
-      mod !== null && typeof mod.GET === "function" ? 1 : 0;
-    expect(google_callback_get_present).toBe(1);
-    const GET = (mod as { GET: (req: NextRequest) => Promise<NextResponse> }).GET;
-    installFakeGoogleFetch();
-    const res = await GET(
-      googleCallbackRequest(
-        "?code=fake-code&state=wrong-state",
-        "oauth_state=right-state; oauth_code_verifier=p50-verifier",
-      ),
-    );
-    expect(mockAuthModule.createSession.mock.calls.length).toBe(0);
-    expect(responseSessionCookie(res)).toBeUndefined();
-  });
-
-  it("RED: a linked Google account signs in", async () => {
-    const mod = await loadGoogleCallback();
-    const google_callback_get_present =
-      mod !== null && typeof mod.GET === "function" ? 1 : 0;
-    expect(google_callback_get_present).toBe(1);
-    const GET = (mod as { GET: (req: NextRequest) => Promise<NextResponse> }).GET;
-    installFakeGoogleFetch();
-    const st = p50state();
-    st.users = [
-      [
-        {
-          id: "u-google-1",
-          username: "p50google",
-          name: "P50 Google User",
-          role: "STUDENT",
-          schoolId: null,
-        },
-      ],
-    ];
-    st.accounts = [
-      [{ userId: "u-google-1", providerId: "google", password: null }],
-    ];
-    const res = await GET(
-      googleCallbackRequest(
-        "?code=fake-code&state=p50-state",
-        "oauth_state=p50-state; oauth_code_verifier=p50-verifier",
-      ),
-    );
-    expect(mockAuthModule.createSession.mock.calls.length).toBe(1);
-    expect(responseSessionCookie(res)).toBeDefined();
-  });
-
-  it("RED: a verified Google email links to the existing user", async () => {
-    const mod = await loadGoogleCallback();
-    const google_callback_get_present =
-      mod !== null && typeof mod.GET === "function" ? 1 : 0;
-    expect(google_callback_get_present).toBe(1);
-    const GET = (mod as { GET: (req: NextRequest) => Promise<NextResponse> }).GET;
-    installFakeGoogleFetch();
-    const st = p50state();
-    st.users = [
-      [
-        {
-          id: "u-google-2",
-          username: "p50mailuser",
-          email: "p50google@example.com",
-          name: "P50 Mail User",
-          role: "STUDENT",
-          schoolId: null,
-        },
-      ],
-    ];
-    st.accounts = [[]];
-    const res = await GET(
-      googleCallbackRequest(
-        "?code=fake-code&state=p50-state",
-        "oauth_state=p50-state; oauth_code_verifier=p50-verifier",
-      ),
-    );
-    expect(mockAuthModule.createSession.mock.calls.length).toBe(1);
-    expect(responseSessionCookie(res)).toBeDefined();
-    const linkedInserts = st.insertedRows.filter((row) => row.table === "accounts");
-    expect(linkedInserts.length >= 1 ? 1 : 0).toBe(1);
-  });
-
-  it("RED: an unverified Google email is refused", async () => {
-    const mod = await loadGoogleCallback();
-    const google_callback_get_present =
-      mod !== null && typeof mod.GET === "function" ? 1 : 0;
-    expect(google_callback_get_present).toBe(1);
-    const GET = (mod as { GET: (req: NextRequest) => Promise<NextResponse> }).GET;
-    fakeUserinfo = { ...FAKE_GOOGLE_USERINFO, email_verified: false };
-    installFakeGoogleFetch();
-    const st = p50state();
-    st.users = [[]];
-    st.accounts = [[]];
-    const res = await GET(
-      googleCallbackRequest(
-        "?code=fake-code&state=p50-state",
-        "oauth_state=p50-state; oauth_code_verifier=p50-verifier",
-      ),
-    );
-    expect(mockAuthModule.createSession.mock.calls.length).toBe(0);
-    expect(responseSessionCookie(res)).toBeUndefined();
-    expect([400, 401, 403, 302].includes(res.status) ? 1 : 0).toBe(1);
-  });
-
-  it("RED: a new Google user is created with the map defaults", async () => {
-    const mod = await loadGoogleCallback();
-    const google_callback_get_present =
-      mod !== null && typeof mod.GET === "function" ? 1 : 0;
-    expect(google_callback_get_present).toBe(1);
-    const GET = (mod as { GET: (req: NextRequest) => Promise<NextResponse> }).GET;
-    installFakeGoogleFetch();
-    const st = p50state();
-    st.users = [[]];
-    st.accounts = [[]];
-    const res = await GET(
-      googleCallbackRequest(
-        "?code=fake-code&state=p50-state",
-        "oauth_state=p50-state; oauth_code_verifier=p50-verifier",
-      ),
-    );
-    expect(mockAuthModule.createSession.mock.calls.length).toBe(1);
-    expect(responseSessionCookie(res)).toBeDefined();
-    const createdUsers = st.insertedRows.filter((row) => row.table === "users");
-    expect(createdUsers.length >= 1 ? 1 : 0).toBe(1);
-    const created = createdUsers[0]?.values as Record<string, unknown>;
-    expect(typeof created["username"] === "string" && created["username"] !== "").toBe(true);
-    expect(created["role"]).toBeDefined();
-  });
-
-  it("RED: sign-in accepts an email identifier", async () => {
+  it("GUARD: sign-in accepts an email identifier", async () => {
     const st = p50state();
     /* Username rule first (miss), then the email match (hit), then enrich. */
     st.users = [
@@ -630,46 +388,5 @@ describe("P5.0 sign-in parity Red", () => {
       (call) => (call[1] as { action: string }).action,
     );
     expect(actions.includes("auth:login") ? 1 : 0).toBe(1);
-  });
-
-  it("RED: an account-linking audit event exists", async () => {
-    const mod = await loadGoogleCallback();
-    const google_callback_get_present =
-      mod !== null && typeof mod.GET === "function" ? 1 : 0;
-    expect(google_callback_get_present).toBe(1);
-    const GET = (mod as { GET: (req: NextRequest) => Promise<NextResponse> }).GET;
-    installFakeGoogleFetch();
-    const st = p50state();
-    st.users = [
-      [
-        {
-          id: "u-google-3",
-          username: "p50linkuser",
-          email: "p50google@example.com",
-          name: "P50 Link User",
-          role: "STUDENT",
-          schoolId: null,
-        },
-      ],
-    ];
-    st.accounts = [[]];
-    await GET(
-      googleCallbackRequest(
-        "?code=fake-code&state=p50-state",
-        "oauth_state=p50-state; oauth_code_verifier=p50-verifier",
-      ),
-    );
-    const calls = mockAuthModule.recordAuditEvent.mock.calls.map((call) => ({
-      action: (call[1] as { action: string }).action,
-      metadata: (call[1] as { metadata?: Record<string, unknown> }).metadata ?? {},
-    }));
-    const linkEvidence = calls.filter(
-      (c) =>
-        c.action.toLowerCase().includes("link") ||
-        Object.entries(c.metadata).some(
-          ([k, v]) => k.toLowerCase().includes("link") && v !== false && v != null,
-        ),
-    );
-    expect(linkEvidence.length >= 1 ? 1 : 0).toBe(1);
   });
 });

@@ -74,7 +74,12 @@ function sourceDump(): Record<string, LegacyRow[]> {
         email_verified: null,
       }),
     ],
-    accounts: [F.googleAccountRow(), F.credentialAccountRow()],
+    // user1 is a mixed user (Google row + password); user3 is Google-only (no password); user2 has a legacy credentials row.
+    accounts: [
+      F.googleAccountRow(),
+      F.googleAccountRow({ id: "acc-g3", user_id: F.IDS.user3, provider_account_id: "goog-sub-456" }),
+      F.credentialAccountRow(),
+    ],
     licenses: [F.licenseRow({ createdAt: when, updatedAt: when, expiresAt: when })],
     license_on_users: [F.licenseOnUsersRow({ activateAt: when })],
     classrooms: [F.classroomRow({ createdAt: when, updatedAt: when })],
@@ -155,6 +160,7 @@ describe("P5.3 runner against the real schema", () => {
   }, 120_000);
 
   it("writes every mapped table in foreign-key order, then a rerun changes nothing", async () => {
+    const reportLines: string[] = [];
     const reservedSchoolId = mapIdValue("schools", RESERVED_SCHOOL_KEY);
     const source = sourceAdapter(sourceDump());
     const target = await createTargetAdapter(db as never);
@@ -163,6 +169,7 @@ describe("P5.3 runner against the real schema", () => {
       target,
       hashPassword: fakeHashPassword,
       reservedSchoolId,
+      log: (line) => reportLines.push(line),
     });
     expect(first.tablesWritten.includes("users") ? 1 : 0).toBe(1);
     expect(await count("users")).toBe(3);
@@ -175,16 +182,32 @@ describe("P5.3 runner against the real schema", () => {
     expect(await count("game_completions")).toBe(1);
     expect(source.writes).toBe(0);
 
-    // The Google row carries the subject; the credential rows carry the password hash.
+    // P5.9: no Google row lands; the credential rows carry the password hash; a Google-only user has none.
     const accounts = await client.query<{ id: string; provider_id: string; has_password: boolean }>(
       "select id, provider_id, password is not null as has_password from accounts order by id",
     );
     const ids = accounts.rows.map((row) => row.id);
-    expect(ids.includes("google_goog-sub-123") ? 1 : 0).toBe(1);
+    expect(`google_account_rows=${accounts.rows.filter((row) => row.provider_id === "google").length}`).toBe(
+      "google_account_rows=0",
+    );
+    expect(`google_prefixed_ids=${ids.filter((id) => id.startsWith("google_")).length}`).toBe("google_prefixed_ids=0");
     expect(ids.includes("acc-c1") ? 1 : 0).toBe(1);
     expect(ids.includes(`${F.IDS.user1}_credential`) ? 1 : 0).toBe(1);
     expect(accounts.rows.find((row) => row.id === `${F.IDS.user1}_credential`)?.has_password).toBe(true);
     expect(ids.includes(`${F.IDS.user3}_credential`) ? 1 : 0).toBe(0);
+    expect(`account_rows_of_google_only_user=${(await client.query("select 1 from accounts where user_id = $1", [F.IDS.user3])).rows.length}`).toBe(
+      "account_rows_of_google_only_user=0",
+    );
+    const noPassword = await client.query<{ id: string }>("select id from users where password is null order by id");
+    expect(`users_without_password=${noPassword.rows.map((row) => row.id).join(",")}`).toBe(
+      `users_without_password=${F.IDS.user3}`,
+    );
+    // The report states the two counts and holds no user data.
+    const dropped = reportLines.filter((line) => /expected difference: accounts dropped 2 google rows/.test(line));
+    const passwordless = reportLines.filter((line) => /expected difference: 1 users have no password/.test(line));
+    expect(`dropped_report_lines=${dropped.length} passwordless_report_lines=${passwordless.length}`).toBe(
+      "dropped_report_lines=1 passwordless_report_lines=1",
+    );
     const bcrypt = await client.query<{ password: string }>(
       "select password from accounts where id = 'acc-c1'",
     );

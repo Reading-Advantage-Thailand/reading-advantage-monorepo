@@ -60,7 +60,7 @@ const LEGACY_COLUMNS: Record<string, string[]> = {
 
 const EXPECTED_DROPS: Record<string, string[]> = {
   users: ["onborda"],
-  accounts: ["id_token", "scope", "session_state", "token_type", "type"],
+  accounts: ["id_token", "provider_account_id", "scope", "session_state", "token_type", "type"],
 };
 
 const EXCLUDED_TABLES: Record<string, string> = {
@@ -74,7 +74,7 @@ const FULL_ROWS: Record<string, () => LegacyRow> = {
   ShortAnswerQuestion: () => F.saqRow(),
   UserActivity: () => F.userActivityRow(),
   XPLogs: () => F.xpLogRow(),
-  accounts: () => F.googleAccountRow(),
+  accounts: () => F.credentialAccountRow(),
   ai_insight_cache: () => F.aiInsightCacheRow(),
   ai_insights: () => F.aiInsightRow(),
   article: () => F.articleRow(),

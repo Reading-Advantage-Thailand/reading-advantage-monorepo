@@ -37,7 +37,6 @@ export interface TransformContext {
     legacyId: string,
   ): string | null;
   registerUsername(name: string): void;
-  linkGoogleSubject(userId: string, subject: string): void;
   linkClassroomTeacher(
     classroomId: string,
     teacherId: string,
