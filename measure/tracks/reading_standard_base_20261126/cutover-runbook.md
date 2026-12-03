@@ -93,7 +93,24 @@ rehearsal database removal.
   `https://app.reading-advantage.com/api/auth/callback/google` listed in the
   console.
 - The image is built with `apps/reading-advantage/cloudbuild-web.yaml` from the
-  `APP_SHA` archive (deploy plan section 3, gate G2). Expected output:
+  repo root (deploy plan section 3, gate G2). The PM runs it; the running
+  build `3d2b603b-03bd-43e1-9fa2-a960307a661e` used the git-archive form,
+  which is the reproducible form (clean archive of APP_SHA, no worktree
+  state):
+
+```bash
+git archive --format=tar.gz -o /tmp/reading-app-sha.tar.gz e2e3e618d0a7022cc02df8af6e2f6cee6832549d
+gcloud builds submit /tmp/reading-app-sha.tar.gz --config=apps/reading-advantage/cloudbuild-web.yaml --substitutions=_AR_REPO=web,_APP_SHA=e2e3e618d0a7022cc02df8af6e2f6cee6832549d --project=reading-advantage --region=asia-southeast1
+```
+
+- Plain repo-root form (same result and substitutions; works now that the
+  root `.gcloudignore` re-includes `apps/reading-advantage`):
+
+```bash
+gcloud builds submit --config=apps/reading-advantage/cloudbuild-web.yaml --substitutions=_AR_REPO=web,_APP_SHA=e2e3e618d0a7022cc02df8af6e2f6cee6832549d --project=reading-advantage --region=asia-southeast1 .
+```
+
+- Expected output:
   `gcloud builds describe` reports `SUCCESS`,
   `value(substitutions,results.images)` shows the tag
   `asia-southeast1-docker.pkg.dev/$PROJECT_ID/$_AR_REPO/reading-advantage-web:$_APP_SHA`
@@ -247,18 +264,20 @@ Elapsed estimate: 11 s (rehearsal).
   and no revision serves v2 yet (this step runs before the step 8 deploy):
 
 ```bash
-gcloud run services describe reading-advantage-web --region=asia-southeast1 --format='value(status.traffic)'
+gcloud run services describe reading-advantage-web --project=reading-advantage --region=asia-southeast1 --format='value(status.traffic)'
 ```
 
-- Expected output: 100 % on `reading-advantage-web-00794-sdj` only. Stop
-  condition: any other traffic split. A repeat after the traffic move
-  would empty live v2, so the drop runs only under this output.
+- Expected output: either a pin of 100 % on `reading-advantage-web-00794-sdj`,
+  or the latest rule (`latestRevision: true` per PV-2) whose latest revision
+  is `reading-advantage-web-00794-sdj`. Stop condition: any other split, or
+  a latest revision that is not the legacy revision. A repeat after the
+  traffic move would empty live v2, so the drop runs only under this output.
 - `DROP OWNED BY` also revokes the load role's grants on shared objects
   such as databases, so record every database ACL before and after
   the empty step and paste both into the night record:
 
 ```bash
-PGPASSWORD="$ADMIN_PASS" psql "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=${LOAD_ROLE} sslmode=disable" -tAc "SELECT datname, datacl FROM pg_database ORDER BY 1" | tee datacl-before.txt
+PGPASSWORD="$ADMIN_PASS" psql -X "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=${LOAD_ROLE} sslmode=disable" -tAc "SELECT datname, datacl FROM pg_database ORDER BY 1" | tee datacl-before.txt
 ```
 
 - Empty the target FIRST, exactly in this rehearsed order (round 3):
@@ -268,7 +287,7 @@ PGPASSWORD="$ADMIN_PASS" psql "host=127.0.0.1 port=15433 dbname=reading_advantag
   `pgcrypto` still works and that no users row (and no table) remains:
 
 ```bash
-PGPASSWORD="$ADMIN_PASS" psql "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=${LOAD_ROLE} sslmode=disable" -v ON_ERROR_STOP=1 -v load_role="$LOAD_ROLE" <<'SQL'
+PGPASSWORD="$ADMIN_PASS" psql -X "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=${LOAD_ROLE} sslmode=disable" -v ON_ERROR_STOP=1 -v load_role="$LOAD_ROLE" <<'SQL'
 SELECT current_database() AS db, current_user AS usr;
 BEGIN;
 SET LOCAL ROLE durable_job_audit_owner;
@@ -306,7 +325,7 @@ SQL
   paste both into the night record:
 
 ```bash
-PGPASSWORD="$ADMIN_PASS" psql "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=${LOAD_ROLE} sslmode=disable" -tAc "SELECT datname, datacl FROM pg_database ORDER BY 1" | tee datacl-after.txt
+PGPASSWORD="$ADMIN_PASS" psql -X "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=${LOAD_ROLE} sslmode=disable" -tAc "SELECT datname, datacl FROM pg_database ORDER BY 1" | tee datacl-after.txt
 diff datacl-before.txt datacl-after.txt
 ```
 
@@ -414,13 +433,17 @@ gcloud run deploy reading-advantage-web \
   no Cloud Build trigger may redeploy the legacy build after the move.
 
 ```bash
+gcloud builds triggers list --project=reading-advantage --region=global --format='value(name,filename,disabled)' | grep -i -E 'reading-advantage|web' || echo "no reading-advantage triggers listed"
+gcloud builds triggers list --project=reading-advantage --region=global --format='value(name,filename,disabled)'
 gcloud builds triggers list --project=reading-advantage --region=asia-southeast1 --format='value(name,filename,disabled)' | grep -i -E 'reading-advantage|web' || echo "no reading-advantage triggers listed"
 gcloud builds triggers list --project=reading-advantage --region=asia-southeast1 --format='value(name,filename,disabled)'
 ```
 
-- Expected output: the filtered listing plus the full regional listing,
+- Expected output: the filtered plus the full listing for each region,
   every trigger named, with its config file and disabled flag pasted into
-  the night record.
+  the night record. The global pair matters: `gcloud` lists global triggers
+  when `--region` is unset, so a global trigger such as the legacy Main
+  appears only here.
 - Stop condition: disable or note any trigger that would redeploy the legacy
   build after the move (PM action: a trigger pointing at the retired
   `cloudbuild.yaml`, the legacy repo, or a `latest`-traffic deploy of
@@ -526,7 +549,7 @@ gcloud run services update-traffic reading-advantage-web --project=reading-advan
 - Expected output: `describe` shows 100 % on the new revision.
 - Stop condition: any other percent, the revision name differs, or a
   legacy-deploy trigger is still armed without a note (re-run the step 8
-  trigger check before moving traffic).
+  global and regional trigger checks before moving traffic).
 - Watch window: 30 minutes before sign-off.
 
 Elapsed estimate: 5 minutes plus the 30-minute watch.

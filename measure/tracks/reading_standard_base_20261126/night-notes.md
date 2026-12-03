@@ -6,6 +6,9 @@ applies each item below at run time and pastes the output into the night
 record. Source: `measure/runs/reading_standard_base_20261126/review-b-e2e3e61-p5final.json:20-23`
 and `phase-acceptance-e2e3e61-p5-r2.json` (N3).
 
+Folded into the runbook (PM accepted 2026-12-03 20:50). This file stays as
+the source; the runbook carries the folded commands.
+
 ## F32: list global triggers too (PM action at run time)
 
 - The runbook trigger check lists only `asia-southeast1` triggers. `gcloud`
