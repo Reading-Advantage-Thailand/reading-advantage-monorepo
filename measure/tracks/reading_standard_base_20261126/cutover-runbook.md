@@ -36,6 +36,26 @@ Add the image build (about 10 minutes), the no-traffic deploy and proofs (about
 watch window (about 15 minutes). Night window: 3 hours with buffer. The rollback
 decision window after the traffic move is 30 minutes of watch before sign-off.
 
+## Orchestrator defaults (2026-12-03, PM board rule "Never write deferred:pm. Decide and continue."; the PM may reverse each)
+
+1. Release source: the `reading/standard-base` branch at the HEAD that passes
+   the track's final acceptance; `APP_SHA` is that HEAD. No merge to master is
+   part of the cutover (merging and pushing stay the PM's call).
+2. Freeze method: a short night write gap with the final export after it. Data
+   written on the legacy app during the gap is in the export. Data written on
+   v2 after the traffic move is lost on rollback unless exported first
+   (step 12).
+3. Export bucket: `gs://backupsqldatabase/reading-cutover/` (same bucket as
+   the rehearsal, new folder).
+4. Smoke account: a dedicated smoke user created on v2 by the PM right after
+   the restore, disabled (not deleted; deletion is Daniel's gate) after P5.8.
+5. Connection budget: `DATABASE_POOL_MAX` and instance min/max keep the live
+   service's values from PV-2 until PV-3 shows a limit.
+
+Kept as PM/Daniel gates: PV-1 to PV-8 answers, G1 secrets and IAM, G5 traffic
+move, G6 public statements, G7 rollback execution, rehearsal grant revoke,
+rehearsal database removal.
+
 ## 0. Prerequisites (who: PM)
 
 - P5.6a/b/c/d merged into the release branch. The PM decides the merge or the
