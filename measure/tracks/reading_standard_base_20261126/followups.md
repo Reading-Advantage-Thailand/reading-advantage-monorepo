@@ -54,6 +54,15 @@ Source: `measure/runs/reading_standard_base_20261126/review-a-3008a10-p53.json` 
 |----|-----|-----------|
 | F11 | `tables.ts:136-140,174-183`: an unmapped chapter-shaped key (`<id>_<digits>`) is treated as certainly a story key only for `CHAPTER_READ` and `CHAPTER_RATING`. A chapter-shaped `SA_QUESTION` or `LA_QUESTION` reference with no mapped story can stay unchanged. The shape alone does not prove a story reference. Row counts and per-user XP sums do not catch it, and an MCQ smoke test does not open SA or LA history. | P5.5 check: count `user_activity.target_id` and `xp_logs.activity_id` values that are chapter-shaped and name no mapped story (0 expected), and open one migrated SA and one LA history if such rows exist. Tech debt, not a Green defect. |
 
+## P5.5 rehearsal follow-ups
+
+Source: `rehearsal-p55.md`, rounds 2 and 3.
+
+| Id | Gap | Next step |
+| --- | --- | --- |
+| F-I | 141 users carry an empty-string `license_id`. The transform nulls them like a missing license, and the report line prints a blank id for them (cosmetic). | Print `(empty)` for a blank id and count the empty-string users apart from the missing-license ids. |
+| F-H | A transform rerun reads the existing target rows and needs a large Node heap (`NODE_OPTIONS=--max-old-space-size=8192`; the default heap ran out of memory). The runbook command sets the option. | Stream or page the existing-row comparison so the default heap suffices. |
+
 ## Notes
 
 - Review A N1 (the stale Next.js 16.4.1 line in `plan.md:437`) was corrected on 2026-12-02.

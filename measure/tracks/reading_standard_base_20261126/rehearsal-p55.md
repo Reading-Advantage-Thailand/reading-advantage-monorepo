@@ -8,12 +8,50 @@ login `reading_rehearsal`, proxy `127.0.0.1:15434`. Production `reading_advantag
 never touched. No password, URL with a password, token, or real personal value is in this file; real users appear
 only as counts. The dump stayed in `/home/daniebo/review-p48/p55/` and nothing from it is in the repo.
 
-## Status after Green `6c4d07024` (round 2): the real CLI passes the rehearsal locally. The Cloud restore is the open step. P5.5 stays `[~]`.
+## Status: P5.5 passes. Every check passed on the Cloud rehearsal copy, and Google sign-in is MOVED to the P5.7 smoke.
 
-Round 1 (above, kept below as history) found four data findings in the real transform. Green `6c4d07024` fixed them under the
-orchestrator decisions (plan P5.5 Red line; the PM may reverse). Round 2 reran the whole local rehearsal with the real CLI
-(no exploratory copy). The proxy was closed at that time (about 08:50), so the dump of the transformed target is ready
-and the restore into the Cloud target waits for the PM to open the proxy.
+Round 1 found four data findings in the real transform. Green `6c4d07024` fixed them (orchestrator decisions in the plan P5.5
+Red line; the PM may reverse). Round 2 reran the rehearsal local to local with the real CLI. Round 3 (2026-12-03,
+12:41 to 13:01 ICT, proxy reopened by the PM at 12:38) restored the real-CLI dump into the Cloud target and ran the checks
+there. Ownership step done: the audit objects are owned by `durable_job_audit_owner` on the Cloud copy.
+
+## Round 3: Cloud restore and checks
+
+| Step | Result | Time |
+| --- | --- | --- |
+| Empty the Cloud target (audit objects through `SET ROLE durable_job_audit_owner`, then `DROP OWNED BY reading_rehearsal`) | PASS: 0 tables, 0 extra schemas, pgcrypto present | 8 s |
+| `pg_restore -j 4 --no-owner --role=reading_rehearsal` of `target-local.dump` (116,908,902 bytes, real-CLI dump taken before any sign-in), extension entries removed | PASS: 0 errors, log clean | 848 s |
+| Ownership and privilege step | PASS: audit tables and `durable_job_reject_audit_mutation()` owned by `durable_job_audit_owner`; `INSERT, SELECT` for `durable_job_queue_runtime`; `EXECUTE` revoked from PUBLIC on the 9 reject and sync functions | 17 s |
+| Owners and ACLs versus the local reference | PASS: the only differences are the grantor label of the 9 function ACLs (`postgres` locally, `reading_rehearsal` on Cloud) and the Cloud SQL default entry `cloudsqlsuperuser` on schema `public`; the audit objects match | 1 s |
+| Schema shape | PASS: 164 tables, 404 indexes, 645 constraints; drizzle journal 77 rows (max id 77) | 1 s |
+| Repo `migrate` on the Cloud copy | PASS: no-op, ledger stays 77 | 15 s |
+| Cloud checks (below), counts and XP and references | all PASS | 58 s |
+| Cloud reader checks (MCQ, xp-logs, game) | all PASS | 39 s |
+| Sign-in checks on the Cloud copy, last | PASS | 56 s |
+
+Cloud checks (identical to the local results of round 2):
+
+| Check | Result | Detail |
+| --- | --- | --- |
+| Row counts per table (34 tables) | PASS | equal except the stated differences: `schools` +2, `xp_logs` -39, `ai_insights` -115; `accounts` 176; `game_completions` 27 |
+| `users.xp` equals the legacy value, per user | PASS | 1,968 users, 0 differences |
+| Per-user ledger sum equals the legacy ledger sum | PASS | 467 users, 0 differences |
+| `user_activity.xp_earned` per user | PASS | 478 users, 0 differences |
+| `users.license_id` nulls | PASS | 257 null = 109 legacy + 148 missing-license users |
+| Classes per teacher, students per class, questions per article | PASS | 0 differences each |
+| F11 | PASS | 10 chapter-shaped values (all `CHAPTER_READ`), 0 unresolved; 0 in `xp_logs` |
+| MCQ answer history and `correct_answer` | PASS | 128 activities resolve; 156,092 questions, 0 mismatches |
+| xp-logs reader | PASS | by id 217, by target 6,942, unresolved 387 (same as local) |
+| Game completion | PASS | 27 rows, 9 game ids, XP 337, leaderboard row present |
+| Password sign-in, plain-text and bcrypt synthetic users (email), wrong password, username | PASS | 200 with a session cookie; wrong password 401; bcrypt rehashed to Argon2id on Cloud |
+| Google sign-in | MOVED | to the P5.7 cutover smoke on reading-advantage.com |
+
+Cloud timings for the cutover estimate: empty 8 s, restore 848 s, ownership 17 s, no-op migrate 15 s, checks about 2 minutes,
+sign-in 1 minute. With the local steps of round 2 (load 10 s, migrate 3 s, CLI 44 s, dump 11 s) the rehearsed chain from a
+loaded legacy copy to a checked Cloud target is about 20 minutes. The legacy export is not part of that (about 6 minutes
+in the rehearsal, from the file times of the export). The restore is the long step and grows with the data size.
+
+The PM revokes the rehearsal grant now (`~/review-p48/p55/grant.sh revoke`).
 
 ## Round 2: real CLI, local to local (2026-12-03, 10:08 to 10:20 ICT)
 
@@ -54,7 +92,7 @@ New findings: F-H, the CLI needs a larger Node heap for a rerun (the first run f
 existing target rows and needs about 8 GB; the run command must set `NODE_OPTIONS=--max-old-space-size=8192`; streaming
 would remove the need). F-I, cosmetic: 141 users carry an empty-string license id; the report line shows it with a blank id.
 
-Expected Cloud restore, once the proxy is open: `pg_restore -j 4` 796 s last time (it included a heavy-run lock wait;
+Expected Cloud restore (the measured value is in round 3): `pg_restore -j 4` 796 s last time (it included a heavy-run lock wait;
 plan on 13 to 15 minutes), plus the empty step 7 s, the ownership and privilege step under 1 s, the Cloud checks about 35 s
 and the no-op migrate 11 s: about 15 minutes in total, up to 25 minutes if the lock is busy. The Cloud copy then needs the
 sign-in checks again (a Cloud rehash changes only the Cloud copy).
