@@ -1301,7 +1301,7 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
 > TypeScript 5.9.3.
 
 - [~] Task: Fix app regressions in the named order, Primary Advantage last.
-  - Progress: P7.0 to P7.4 done; P7.5 Primary Advantage local gates pass; the first Cloud Build (28568cf6) failed on the musl oxc-parser addon; the fix (serverExternalPackages) built in fb6b4d9b; the probe correction d03c52304 waits for the PM build; phase closeout and reviews follow.
+  - Progress: P7.0 to P7.5 done (P7.5 Cloud Build 6b1874be on d03c52304; Stage B 87 tests); phase closeout gates running; reviews and acceptance follow.
   - What: apply the Phase 3 fix set and Phase 5 decisions to each app against the actual 5.9.3
     control. Prove the candidate `next build` uses the TypeScript 7 candidate.
   - Done when: each app's type check, tests, and build pass under the TypeScript 7 candidate; no
