@@ -1,73 +1,325 @@
-# Reading cutover runbook (P5.7 draft)
+# Reading night cutover runbook (P5.7)
 
-Track: `reading_standard_base_20261126`. This file starts with the prerequisites and the rehearsed procedure.
-The night schedule and the rollback steps are still to be written in P5.7.
+Track: `reading_standard_base_20261126`. Status: complete. Document only.
+No agent runs `gcloud`, `psql` against Cloud, a migration against Cloud, or a
+deploy. No production state changes when this file is committed. The PM runs
+every `gcloud` and `psql` block below; an agent runs only the local transform
+commands in step 4, in the foreground, one at a time.
 
-## Prerequisites
+Target `reading_advantage_v2` on instance `reading-advantage:asia-southeast1:cloud-sql`
+(PostgreSQL 17), built by monorepo migrations 0000-0076 plus the transform.
+The legacy database `reading_advantage` is never changed in place.
 
-- Migration 0054 needs a login that can `SET ROLE durable_job_audit_owner`. PM, 2026-12-03 05:30: 'production needs no
-  new grant for migration 0054 (checked 05:35: reading-advantage-production has SET on durable_job_audit_owner). The
-  production login has no membership in durable_job_queue_runtime, and 0052 does not need it.'
-- The Cloud SQL role used for the load must own the target database. `pgcrypto` must already exist in it (the role
-  cannot create extensions); the restore skips the extension entries.
-- Production data stays untouched: the transform reads a restored copy, never `reading_advantage`.
+## One-page checklist
 
-## Procedure (rehearsed 2026-12-03, three steps)
+- [ ] 0 Prerequisites: release merge decided; PV-1 to PV-8 answered; image built (PV-9); v2 URL secret exists; v2 empty with pgcrypto; 0054 grant state confirmed (PM)
+- [ ] 1 Freeze announced; method chosen (default: short night write gap) (PM)
+- [ ] 2 Fresh export of `reading_advantage` + sha256 recorded (PM)
+- [ ] 3 Local load in Postgres 17, counts match the dump count file (agent + PM)
+- [ ] 4 Local migrate 0000-0076, real CLI transform with 8 GB heap, idempotent rerun writes nothing, local checks pass (agent)
+- [ ] 5 `pg_dump -Fc` of the local target recorded with sha256 (agent)
+- [ ] 6 Restore into `reading_advantage_v2` through the proxy, ownership and privilege step, schema and journal check, repo migrate no-op (PM)
+- [ ] 7 Data checks on v2 pass (the P5.5 list) (PM, agent reads the outputs)
+- [ ] 8 No-traffic tagged revision of `reading-advantage-web` against v2 deployed, PV-10 proof recorded (PM, G4)
+- [ ] 9 Tag-URL smoke passes, no Google (PM)
+- [ ] 10 Traffic moved to the new revision (Daniel/PM gate, G5)
+- [ ] 11 Production smoke passes including Google sign-in (PM)
+- [ ] 12 Rollback path ready at every step after 8; v2 export taken before any rollback (PM, G7)
+- [ ] 13 After cutover: rehearsal grant revoked if present; rehearsal databases removed only on the PM's word; P5.8 checks (PM; deletion gate: Daniel)
 
-1. Fresh export and local source. Dump the legacy database, start a local Postgres 17 container bound to 127.0.0.1,
-   and load the dump into a database there. Filter the `GRANT`, `REVOKE` and `ALTER DEFAULT PRIVILEGES` lines that name
-   production roles, then run the materialized view refresh tail. Compare the counts with the dump's own count file.
-   Also filter `ALTER DEFAULT PRIVILEGES` lines, so one pass runs to the end and refreshes the views.
-   Rehearsal time: 10 s for the whole load (dump of 112 MB, 1,966 users; 17 views populated).
-2. Local transform. Create the target database in the same container (name `reading_advantage_cutover_rehearsal` or
-   `reading_advantage_v2`, as the CLI allowlist requires), migrate 0000-0076 as the local superuser (3 s), and run
-   `NODE_OPTIONS=--max-old-space-size=8192 SOURCE_DATABASE_URL=... TARGET_DATABASE_URL=... pnpm --filter @reading-advantage/db legacy-reading-transform`
-   local to local (44 s for a full run: 30 tables written, verified). Keep the heap option on every run: the rerun reads
-   the existing target rows and stopped with a Node out-of-memory error at the default heap (finding F-H). Run the idempotent rerun here (it must write nothing) and run the check list
-   before any sign-in test, because a sign-in rehashes a bcrypt credential.
-3. Restore into Cloud SQL. Empty the target (audit objects through `SET ROLE durable_job_audit_owner`, then `DROP OWNED
-   BY` the load role; check that pgcrypto still works). `pg_dump -Fc --no-owner --no-privileges` the local target
-   (117 MB, 11 s), then `pg_restore -j 4 --no-owner --role=<load role>` with the extension entries removed from the
-   list, through the proxy (796 s including a lock wait; 0 errors). Then run the ownership and privilege step: grant
-   `INSERT, SELECT` on the two audit tables to `durable_job_queue_runtime` and revoke from PUBLIC (grant `CREATE` on
-   schema `public` to `durable_job_audit_owner` for the owner change, then revoke it), revoke `EXECUTE` from PUBLIC on
-   the 9 reject and sync functions, and `ALTER ... OWNER TO durable_job_audit_owner` on the two audit tables and
-   `durable_job_reject_audit_mutation()`. Compare owners and ACLs with the local target (the only differences were the
-   Cloud SQL default ACL entry and the grantor name). Compare schema counts (tables, indexes, constraints, triggers,
-   functions, enums, ledger rows). Run the repo `migrate` once: it must be a no-op (11 s).
-4. Ownership step, then the checks on the Cloud copy: the P5.5 check list (see `rehearsal-p55.md`), then Google sign-in on reading-advantage.com.
+Total time estimate: data steps about 26 minutes from the rehearsal (export 6 min,
+load 10 s, migrate 3 s, transform 44 s, rerun 20 s, local checks 40 s, dump 11 s,
+empty target 8 s, restore 848 s, ownership 17 s, migrate no-op 15 s, Cloud checks
+3 min). The restore is 70 percent and scales with data growth since 2026-12-02.
+Add the image build (about 10 minutes), the no-traffic deploy and proofs (about
+15 minutes), the two smokes (about 20 minutes), and the traffic move with its
+watch window (about 15 minutes). Night window: 3 hours with buffer. The rollback
+decision window after the traffic move is 30 minutes of watch before sign-off.
 
-Do not read the legacy source through the proxy row by row: a single long read-only transaction over the Cloud SQL
-Auth Proxy failed with `CONNECTION_CLOSED` (article table 118 MB took 246 to 533 s per attempt, and resets happened).
+## 0. Prerequisites (who: PM)
 
-## Open items before the cutover
+- P5.6a/b/c/d merged into the release branch. The PM decides the merge or the
+  release branch name; agents do not merge. `APP_SHA` follows the deploy-plan
+  rule: a fixed value written into the evidence; every commit after it touches
+  `measure/` only; it holds the P5.6a fix and Next.js 16.4.6 or later; no
+  migration change since the rehearsal journal 0000-0076.
+- PV-1 to PV-8 answered and pasted into the night record: PV-1 image
+  repository project; PV-2 live service settings and traffic rule; PV-3
+  `max_connections` and the connection budget (`max instances x
+  DATABASE_POOL_MAX` plus the legacy revision and the other apps stays below
+  it); PV-4 load, runtime, and owner logins; PV-5 domain path and
+  `TRUST_PROXY_COUNT`; PV-6 the v2 database-URL secret (proposed name
+  `ra-web-database-url-v2`); PV-7 every section 4 secret name and the service
+  account read grant; PV-8 `CLASSROOM_REDIRECT_URI`, `NEXT_PUBLIC_APP_URL`,
+  `FIREBASE_PROJECT_ID`, and the Google OAuth redirect URI
+  `https://reading-advantage.com/api/auth/callback/google` listed in the
+  console.
+- The image is built with `apps/reading-advantage/cloudbuild-web.yaml` from the
+  `APP_SHA` archive (deploy plan section 3, gate G2). Expected output:
+  `gcloud builds describe` reports `SUCCESS`,
+  `value(substitutions,results.images)` shows the tag
+  `asia-southeast1-docker.pkg.dev/$PROJECT_ID/$_AR_REPO/reading-advantage-web:$_APP_SHA`
+  with a digest, and no secret in the build record (PV-9). Stop condition: any
+  other status, a missing digest, or a secret name in the record.
+- The v2 database-URL secret exists (socket form to `reading_advantage_v2`)
+  and the service account can read it (G1).
+- `reading_advantage_v2` exists empty on the same instance, owned by the load
+  login (PV-4). `pgcrypto` already exists in it (the load login cannot create
+  extensions). Expected output: `\dx` lists pgcrypto; `pg_class` count in
+  `public` is 0. Stop condition: a non-empty target (empty it only by the
+  documented step 6 path, never by dropping the database without the PM).
+- Grant state (PM, 2026-12-03 05:30): 'production needs no new grant for
+  migration 0054 (checked 05:35: reading-advantage-production has SET on
+  durable_job_audit_owner). The production login has no membership in
+  durable_job_queue_runtime, and 0052 does not need it.'
+- Expected output: this section pasted into the night record with every value
+  filled. Stop condition: any unanswered PV item or a missing secret, grant,
+  or redirect URI.
 
-- Findings F-A to F-E are fixed (Green `6c4d07024`) under three orchestrator defaults that the PM may reverse: duplicate
-  ledger rows merge by summing (33 groups, 39 surplus rows in the rehearsal data), users with a license that has no
-  license row get a null license (148 users), insights of users that are not in `users` are left out (115 rows).
-- The rehearsal passed on the Cloud copy (P5.5): counts, XP, references, sign-in, MCQ, xp-logs, game completion. Google
-  sign-in moves to the P5.7 smoke on reading-advantage.com.
-- Cosmetic follow-ups are in `followups.md` (F-I). The production build, deploy plan, and the night schedule with the
-  rollback steps are P5.6 and P5.7.
+Elapsed estimate: 30 minutes of reads (all read-only).
 
-## Rehearsed timings (2026-12-03)
+## 1. Announce and freeze writes (who: PM)
 
-| Step | Local or Cloud | Time |
-| --- | --- | --- |
-| Legacy export (dump to a file) | Cloud SQL | about 6 min (file times of the rehearsal export) |
-| Load into the local container, 17 views refreshed | local | 10 s |
-| Migrate 0000-0076 | local | 3 s |
-| `legacy-reading-transform` first run | local | 44 s |
-| Idempotent rerun (heap 8 GB) | local | 20 s |
-| Local checks | local | about 40 s |
-| `pg_dump -Fc` (117 MB) | local | 11 s |
-| Empty the Cloud target | Cloud | 8 s |
-| `pg_restore -j 4` | Cloud through the proxy | 848 s |
-| Ownership and privilege step | Cloud | 17 s |
-| Repo `migrate` no-op | Cloud | 15 s |
-| Cloud checks, readers, sign-in | Cloud | about 3 min |
+- Options: (a) a maintenance banner on the legacy app, (b) Cloud Run ingress
+  restriction for the duration, (c) accept a short write gap at night with the
+  final export taken after it.
+- Default: (c), a short write gap at night with the final export after it.
+  Data written to the legacy app during the gap lands in the export; data
+  written to v2 after the traffic move is lost on rollback (see step 12).
+- Expected output: the announcement timestamp and the chosen method recorded.
+- Stop condition: writes are still possible under method (a) or (b) when
+  tested, or no announcement went out.
 
-Total estimate for the data steps, from a loaded legacy copy to a checked target: about 20 minutes. With the export
-about 26 minutes. The restore is 70 percent of it and scales with the data volume; the rehearsal data is the production
-copy of 2026-12-02, so the estimate stands unless the data grows a lot before the cutover. The estimate leaves out
-the build and deploy of the app (P5.6), DNS or traffic switching, the Google sign-in smoke, and the rollback decision.
+Elapsed estimate: 10 minutes.
+
+## 2. Fresh export of `reading_advantage` (who: PM)
+
+```bash
+gcloud sql export sql CLOUD_SQL_INSTANCE "gs://EXPORT_BUCKET/reading_advantage-YYYYMMDD-HHMM.sql.gz" --project=reading-advantage --database=reading_advantage
+sha256sum "reading_advantage-YYYYMMDD-HHMM.sql.gz" | tee export.sha256
+```
+
+- `EXPORT_BUCKET` is a PM-decided bucket in project `reading-advantage`.
+- Expected output: the export operation reports SUCCESS; the local `.gz`
+  downloads with the recorded sha256.
+- Stop condition: export failure, a checksum mismatch on download, or a file
+  far smaller than the rehearsal 117 MB without an explained reason.
+
+Elapsed estimate: about 6 minutes (rehearsal file times).
+
+## 3. Local load in a Postgres 17 container (who: agent, PM watches)
+
+```bash
+docker run -d --name cutover-pg -p 127.0.0.1:55432:5432 -e POSTGRES_PASSWORD_FILE=/run/secrets/pgpass postgres:17.12
+gunzip -c "reading_advantage-YYYYMMDD-HHMM.sql.gz" | grep -v -E '^(GRANT|REVOKE|ALTER DEFAULT PRIVILEGES).* (production roles)' > source.sql
+```
+
+- Filter the `GRANT`, `REVOKE`, and `ALTER DEFAULT PRIVILEGES` lines that name
+  production roles, then run the materialized view refresh tail (rehearsed).
+- Expected output: load finishes; row counts equal the dump's own count file
+  (rehearsal: users 1966, XPLogs 7585, MCQ 156092, articles 15766,
+  UserActivity 10044); all 17 materialized views populated.
+- Stop condition: any count mismatch or an unpopulated view.
+
+Elapsed estimate: 10 s load (rehearsal) plus count comparison.
+
+## 4. Local migrate and the real CLI transform (who: agent)
+
+```bash
+createdb -h 127.0.0.1 -p 55432 -U postgres reading_advantage_v2
+pnpm --filter @reading-advantage/db migrate
+NODE_OPTIONS=--max-old-space-size=8192 SOURCE_DATABASE_URL=postgresql://postgres@localhost:55432/reading_advantage_source TARGET_DATABASE_URL=postgresql://postgres@localhost:55432/reading_advantage_v2 pnpm --filter @reading-advantage/db legacy-reading-transform
+```
+
+- Keep the 8 GB heap on every run: the rerun reads the existing target rows
+  and stopped with a Node out-of-memory error at the default heap (finding F-H).
+- Then run the idempotent rerun (it must write nothing) and the local check
+  list before any sign-in test, because a sign-in rehashes a bcrypt credential.
+- Expected output: migrate 0000-0076 as the local superuser; first run writes
+  30 tables and passes its own verification; rerun writes nothing; local
+  checks pass (the P5.5 list in step 7).
+- Stop condition: a failed verification, a rerun that writes, or any local
+  check red.
+
+Elapsed estimate: migrate 3 s; first run 44 s; rerun 20 s; local checks 40 s.
+
+## 5. `pg_dump -Fc` of the local target (who: agent)
+
+```bash
+pg_dump -h 127.0.0.1 -p 55432 -U postgres -Fc --no-owner --no-privileges -f target-v2.dump reading_advantage_v2
+sha256sum target-v2.dump | tee target-v2.sha256
+```
+
+- Expected output: a dump near the rehearsal 117 MB with its sha256 recorded.
+- Stop condition: checksum cannot be reproduced by a second dump of the same
+  target, or the size collapses without reason.
+
+Elapsed estimate: 11 s (rehearsal).
+
+## 6. Restore into `reading_advantage_v2` through the proxy (who: PM)
+
+- Start the proxy in its own terminal (v2 `cloud-sql-proxy`; the v1
+  `cloud_sql_proxy -instances=` form is obsolete):
+  `cloud-sql-proxy --address 127.0.0.1 --port 15433 "$FULL_CONNECTION"`,
+  where `FULL_CONNECTION` is `reading-advantage:asia-southeast1:cloud-sql`.
+- Empty-check first: count tables in `public` on `reading_advantage_v2`; stop
+  if the count is not 0.
+- Restore with the extension entries removed from the list (rehearsed):
+  `pg_restore -j 4 --no-owner --role="$LOAD_ROLE"` against
+  `host=127.0.0.1 port=15433 dbname=reading_advantage_v2`.
+- Expected output: 0 errors (rehearsal: 848 s including a lock wait).
+- Then the ownership and privilege step (rehearsed): audit objects through
+  `SET ROLE durable_job_audit_owner`, then `DROP OWNED BY` the load role with
+  pgcrypto kept working; grant `INSERT, SELECT` on the two audit tables to
+  `durable_job_queue_runtime` and revoke from PUBLIC (grant `CREATE` on schema
+  `public` to `durable_job_audit_owner` for the owner change, then revoke it);
+  revoke `EXECUTE` from PUBLIC on the 9 reject and sync functions; `ALTER ...
+  OWNER TO durable_job_audit_owner` on the two audit tables and
+  `durable_job_reject_audit_mutation()`. Expected output: owners and ACLs match
+  the local target except the Cloud SQL default ACL entry and the grantor name
+  (rehearsal: 17 s).
+- Then the schema and journal check: 164 tables, 404 indexes, 645 constraints,
+  12 triggers, 12 functions, 21 enums, and 77 journal rows, all equal to local.
+  Run the repo `migrate` once: it must be a no-op (rehearsal: 11 to 15 s).
+- Stop condition: any restore error, an owner or ACL difference beyond the two
+  stated ones, a schema or journal mismatch, or a migrate that is not a no-op.
+
+Elapsed estimate: restore about 15 minutes; ownership and checks about 5 minutes.
+
+## 7. Data checks on v2 (who: PM runs, agent reads the outputs)
+
+The P5.5 list, each with 0 unexplained differences:
+
+- Row counts per table equal, with the stated filters (schools +2, xp_logs
+  -39, ai_insights -115; `accounts` 176; `game_completions` 27; sessions and
+  `_prisma_migrations` excluded).
+- `users.xp` equals the legacy value per user; the per-user ledger sum equals
+  the legacy ledger sum; `user_activity.xp_earned` per user matches.
+- Classes per teacher, students per class, questions per article: 0 differences.
+- F11: 0 unresolved chapter-shaped references (`user_activity.target_id` and
+  `xp_logs.activity_id`); open one migrated SA and one LA history if such rows
+  exist.
+- A teacher class roster intact; an MCQ answer with `correct_answer`;
+  a game completion; the xp-logs reader (by id, then type and target).
+- Password sign-in for a migrated plain-text user and a migrated bcrypt user
+  (synthetic users in the rehearsal DB only; on the night use the PM test
+  account): 200 with a session cookie, wrong password 401, username sign-in 200.
+- Grant check as the runtime login: one `SELECT` on `users`; one `INSERT` and
+  `DELETE` on a scratch `verification_tokens` row inside a rolled-back
+  transaction; a refused `CREATE TABLE`.
+
+Expected output: every line PASS with its counts pasted. Stop condition: any
+red line.
+
+Elapsed estimate: about 3 minutes (rehearsal Cloud checks).
+
+## 8. No-traffic tagged deploy of the monorepo image (who: PM, gate G4)
+
+- Pin traffic first if the service follows the latest revision: pin 100 % to
+  `reading-advantage-web-00794-sdj` (deploy plan section 7 step 1, gate G3).
+- Deploy (deploy plan section 6; human gate, shown for review, not run by an
+  agent):
+
+```bash
+gcloud run deploy reading-advantage-web \
+  --project=reading-advantage --region=asia-southeast1 \
+  --image="$WEB_IMAGE_DIGEST" \
+  --no-traffic --tag="mono-${APP_SHA:0:7}" \
+  --add-cloudsql-instances=reading-advantage:asia-southeast1:cloud-sql \
+  --set-env-vars="NODE_ENV=production,NEXT_PUBLIC_BASE_URL=https://reading-advantage.com,..." \
+  --set-secrets="DATABASE_URL=ra-web-database-url-v2:latest,AUTH_GOOGLE_SECRET=ra-web-auth-google-secret:latest,..."
+```
+
+- `--set-env-vars` and `--set-secrets` replace the whole set with exactly the
+  section 4 names; no legacy name carries over; no `--update-*` flags.
+- Expected output (PV-10): the new revision has 0 % traffic and the tag
+  `mono-<sha7>`; its environment names equal the section 4 list exactly; no
+  section 4.3 name is present; the image digest equals the PV-9 build digest.
+  Read the tag URL from `describe`.
+- Stop condition: any traffic on the new revision, a missing or extra
+  environment name, or a digest mismatch.
+
+Elapsed estimate: 15 minutes with proofs.
+
+## 9. Tag-URL smoke, no Google (who: PM)
+
+- Sign-in page 200; article read with Thai translation; questions render; an
+  MCQ answer; a game completion once with `xpEarned` and a `duplicate:true`
+  retry; `xp-logs` 200; a rating (P5.6a/c).
+- Writes go to v2 only. Google sign-in cannot run here: the redirect URI
+  points at `https://reading-advantage.com`, so it moves to step 11. Do not
+  register the tag URL with the OAuth client.
+- Record every smoke-write account and row so P5.8 compares account for them.
+- Expected output: each item PASS with its transcript. Stop condition: any
+  smoke item red.
+
+Elapsed estimate: 10 minutes.
+
+## 10. Move traffic (who: Daniel with the PM, gate G5)
+
+```bash
+gcloud run services update-traffic reading-advantage-web --project=reading-advantage --region=asia-southeast1 --to-revisions=NEW_REVISION=100
+```
+
+- Expected output: `describe` shows 100 % on the new revision.
+- Stop condition: any other percent, or the revision name differs.
+- Watch window: 30 minutes before sign-off.
+
+Elapsed estimate: 5 minutes plus the 30-minute watch.
+
+## 11. Production smoke including Google sign-in (who: PM)
+
+- On `https://reading-advantage.com`: Google sign-in with a test account (the
+  MOVED P5.5 item); email plus password sign-in; lesson read; question answer;
+  game completion; XP ledger write; a rating (P5.6a/c).
+- Expected output: each item PASS. Stop condition: any red item triggers the
+  rollback decision (step 12, gate G7).
+
+Elapsed estimate: 10 minutes.
+
+## 12. Rollback path (who: PM decides and executes, gate G7)
+
+- Rollback covers every step after step 8. For a failure at step 8 or 9,
+  before any traffic moved, the rollback is to delete the tag revision or
+  leave it at 0 % traffic; the legacy revision never lost traffic. From step
+  10 on, rollback returns traffic to `reading-advantage-web-00794-sdj` with
+  the untouched legacy database:
+
+```bash
+gcloud run services update-traffic reading-advantage-web --project=reading-advantage --region=asia-southeast1 --to-revisions=reading-advantage-web-00794-sdj=100
+```
+
+- Expected output: 100 % on `reading-advantage-web-00794-sdj`, verified by two
+  consecutive `describe` reads.
+- Data written on v2 after the move (new sign-ups, ratings, activity, XP) is
+  lost on rollback. Export it first through the proxy before moving traffic
+  back:
+
+```bash
+pg_dump "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=${SQL_ADMIN_USER} sslmode=disable" -Fc --no-owner --no-privileges -f v2-postmove.dump
+```
+
+- Stop conditions that trigger rollback: any step 11 smoke item red; 5xx rate
+  above the legacy baseline in the watch window; traffic percent not exactly
+  100 % on the intended revision; a data check that turns red after the move;
+  a severed Cloud SQL attachment on the new revision.
+- Rollback is available until the P5.8 sign-off; after sign-off the legacy
+  database stays read-only for 7 days before any deletion discussion (Daniel's
+  deletion gate).
+
+Elapsed estimate: export time scales with post-move writes; traffic move 5 minutes.
+
+## 13. After cutover (who: PM; deletion gate: Daniel)
+
+- Revoke the rehearsal grant if still present.
+- Remove the rehearsal databases only on the PM's word (deletion gate: Daniel).
+- P5.8 checks: sign-in, lesson read, question answer, game completion, XP
+  ledger write, and the row-count and XP-per-user compares against the legacy
+  DB, accounting for the recorded smoke writes. Record each result.
+- Expected output: P5.8 lines all PASS or carry an owner decision.
+- Stop condition: a P5.8 failure without an owner decision.
+
+## Scheduled-job note
+
+No scheduler step runs on the night. The legacy trigger `Main` stays as is;
+the monorepo build ships no Cloud Scheduler change in this track.
