@@ -1,0 +1,40 @@
+# Green log: P5.5 rehearsal findings F-A to F-G (role base 1be3f57e5)
+
+## Scope
+
+- Track: reading_standard_base_20261126. Phase: Phase P5: Production data migration and cutover (light gates). Task: P5.5 (findings of the rehearsal in `rehearsal-p55.md`).
+- phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15
+- role_base_sha: 1be3f57e532ff0a9d8380007c6696d321fa99665
+- Red commits inside the phase range: fe38802c9, 1be3f57e5. No Red test was edited.
+- No gcloud, push, network use beyond the local container, or background shell. Heavy commands ran in the foreground through heavy-run.sh.
+
+## Fixes (decisions from the plan P5.5 Red line)
+
+- F-A: a story id is an accepted target for `MC_QUESTION`, `SA_QUESTION`, and `LA_QUESTION` (ledger and goal references). The activity-row-id-first rule and the ambiguity rule stay: one id owned by two candidate tables still fails closed, and a ledger id owned by a table outside the type tables still fails closed.
+- F-B: a user whose legacy `license_id` has no `licenses` row gets a null `license_id`. The runner reports one line per missing legacy license id with the user count (license ids and counts only, no user data). A missing license in `license_on_users` still fails closed. The runner's old parent check for `users.licenseId` is removed.
+- F-C: `xp_logs` rows that share (user, activity, type) merge into one row: `xp_earned` is the group sum, `created_at` and the id come from the earliest row, `updated_at` is the latest. The run reports the group count and the surplus row count. The source side of the invariants merges the legacy ledger the same way, so the compare stays strict (`xpTotals` per user, `activityXp`, row counts).
+- F-D: an `ai_insights` row whose `user_id` is not in `users` is left out and counted (the target has a foreign key on it). The legacy database keeps the row.
+- F-E: the CLI prints the PostgreSQL code, table, and constraint from the first error with a code in the `cause` chain (depth 4), never the message text. A thrown transform error still prints its own message.
+- F-G: `data-migration-map.md` states the row-count filters for `xp_logs` and `ai_insights`, the null license rule, and the XP wording (no check compares `users.xp` with a ledger sum); the plan P5.5 wording matches. The invariant itself was already strict and is unchanged.
+- `metadata.json` `escalation` gets the orchestrator default of 2026-12-03 for this round (valid JSON).
+
+## Gates (runner output, run via heavy-run.sh)
+
+- GREEN_TEST_COMMAND exits 0: `Test Files 28 passed (28)`, `Tests 167 passed (167)`.
+- `packages/db` `tsc --noEmit`: exit 0. `tsc --project tsconfig.build.json --noEmit`: exit 0. eslint on the transform files and the script: exit 0.
+- Whole `packages/db` suite: `Test Files 16 failed | 121 passed | 10 skipped (147)`, `Tests 40 failed | 1464 passed | 51 skipped (1555)`. The 40 failures are the base set (company-identity integration, drizzle045 phases 1 to 3, journal-integrity, primary-deploy-gate-contract, wave2-migration-seed-governance).
+
+GREEN_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner
+
+MEASURE_AGENT_RESULT
+role: green
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 6c4d07024
+tests_run: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner exit 0 with Test Files: 28 passed (28) and Tests: 167 passed (167); packages/db tsc --noEmit exit 0; build tsconfig exit 0; eslint exit 0
+files_changed: packages/db/src/legacy-reading-transform/ (cli, context, merge, runner, tables), measure/tracks/reading_standard_base_20261126/data-migration-map.md, measure/tracks/reading_standard_base_20261126/plan.md, measure/tracks/reading_standard_base_20261126/metadata.json
+plan_updates: P5.5 Green evidence line added; task stays [~]
+dispositions: F-A=FIX; F-B=FIX; F-C=FIX; F-D=FIX; F-E=FIX; F-G=FIX
+handoff: Review the story-id rule (ambiguity kept), the null-license report, the ledger merge and its invariants, the insight exclusion, and the CLI error cause. The local rehearsal rerun with the real CLI follows in rehearsal-p55.md.
+END_MEASURE_AGENT_RESULT

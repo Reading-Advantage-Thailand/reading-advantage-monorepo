@@ -74,7 +74,7 @@ Conventions: `keep` (same name and type), `rename a>b`, `cast`,
 | image | text | image | text | keep |
 | role | Role | role | role | enum, label for label |
 | school_id | text | school_id | uuid | idmap(schools) |
-| license_id | text | license_id | text | idmap(licenses), stored as text |
+| license_id | text | license_id | text | idmap(licenses), stored as text; a license id with no `licenses` row becomes null (rehearsal finding F-B), and the run reports the count per missing license id, no user data |
 | expired_date | timestamp | expired_date | timestamp | rename |
 | level | integer | level | integer | keep |
 | cefr_level | text | cefr_level | text | rename |
@@ -269,12 +269,18 @@ New uuid PK through idmap (legacy text id feeds the map, not the row).
 of matching `xp_logs` rows per (user, activity), else 0 (open point 4).
 New `metadata` default null.
 
-### 26. XPLogs to xp_logs (est 7,579; rule: equal)
+### 26. XPLogs to xp_logs (est 7,579; rule: legacy count minus the surplus rows of merged duplicate groups)
 
 New uuid PK through idmap. `user_id` keep. `activity_id` keep text NOT
 NULL. `activity_type` keep text. `xp_earned` keep. Target unique is
 `(user_id, activity_id, activity_type)` plus the partial game index on
-`game:` ids; fail closed on duplicates.
+`game:` ids. A legacy duplicate group (rehearsal finding F-C: 33 groups, 39
+surplus rows) merges into one row: `xp_earned` is the group sum, `created_at`
+the earliest, the id and key come from the earliest row, so the per-user ledger
+sum does not change. The run reports the group count and the surplus row count.
+`activity_id` references to remapped PKs are remapped (activity row id first,
+then the target of the activity type; a story id is a target of the three
+question types); any other value, such as a game key, stays.
 
 ### 27. game_rankings to game_rankings (rule: equal)
 
@@ -314,11 +320,15 @@ New uuid PK through idmap. `goal_id` idmap(learning_goals, NOT NULL).
 `value`, `previous_value`, `new_value` double to real cast. `note`,
 `activity_id` keep, nullable. `activity_type` enum to text, nullable.
 
-### 33. ai_insights to ai_insights (rule: equal)
+### 33. ai_insights to ai_insights (rule: legacy count minus the rows of users that are not in `users`)
 
 New uuid PK through idmap. `insight_type`, `scope`, `priority` enums to
 text, labels kept. `confidence` double to real cast. `classroom_id`,
-`license_id`, `user_id` keep text, nullable. Rest keeps.
+`license_id`, `user_id` keep text, nullable. The target has a foreign key on
+`user_id`: an insight whose `user_id` is not in `users` is left out (rehearsal
+finding F-D: 115 of 367 rows) and the run reports the count; the legacy
+database keeps it. `classroom_id` and `license_id` are remapped (no foreign
+key, so a missing parent stays a dangling reference). Rest keeps.
 
 ### 34. ai_insight_cache to ai_insight_cache (rule: equal)
 
@@ -362,9 +372,15 @@ Added columns follow the per-table rows above. The 12 new Reading tables:
 ## Invariants for the rehearsal check list
 
 - Row counts per table equal between the dump and the target, per the
-  rules above (sessions excluded by design; verification tokens optional).
-- XP total per user equal: `sum(xp_logs.xp_earned)` grouped by `user_id`
-  matches, and `users.xp` matches.
+  rules above (sessions excluded by design; verification tokens optional;
+  `xp_logs` and `ai_insights` carry the stated filters; `schools` also holds
+  the reserved school and the migration-seeded school).
+- XP: `users.xp` equals the legacy `users.xp` for every user. The per-user
+  `sum(xp_logs.xp_earned)` equals the legacy ledger sum per user (merged
+  duplicates keep the sum). `user_activity.xp_earned` per user equals the
+  ledger sums matched by activity. The legacy data does not hold
+  `users.xp` = ledger sum (rehearsal finding F-G: 60,551,243 against
+  29,220,634), so no check compares `users.xp` with a ledger sum.
 - Classes per teacher equal: `classroom_teachers` grouped by `teacher_id`;
   students per class equal: `classroom_students` grouped by `classroom_id`.
 - Questions per article equal: MCQ, SAQ, LAQ counts grouped by `article_id`.
