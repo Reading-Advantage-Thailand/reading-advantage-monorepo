@@ -17,15 +17,17 @@ The night schedule and the rollback steps are still to be written in P5.7.
 1. Fresh export and local source. Dump the legacy database, start a local Postgres 17 container bound to 127.0.0.1,
    and load the dump into a database there. Filter the `GRANT`, `REVOKE` and `ALTER DEFAULT PRIVILEGES` lines that name
    production roles, then run the materialized view refresh tail. Compare the counts with the dump's own count file.
-   Rehearsal time: load 28 s, tail 3 s (dump of 112 MB, 1,966 users).
+   Also filter `ALTER DEFAULT PRIVILEGES` lines, so one pass runs to the end and refreshes the views.
+   Rehearsal time: 10 s for the whole load (dump of 112 MB, 1,966 users; 17 views populated).
 2. Local transform. Create the target database in the same container (name `reading_advantage_cutover_rehearsal` or
    `reading_advantage_v2`, as the CLI allowlist requires), migrate 0000-0076 as the local superuser (3 s), and run
-   `pnpm --filter @reading-advantage/db legacy-reading-transform` local to local (14 s up to the first fail-closed
-   stop; about 25 s for a full run). Run the idempotent rerun here (it must write nothing) and run the check list
+   `pnpm --filter @reading-advantage/db legacy-reading-transform` local to local (44 s for a full run: 30 tables written,
+   verified). Set `NODE_OPTIONS=--max-old-space-size=8192` for every run after the first: the rerun reads the existing
+   target rows and stopped with a Node out-of-memory error at the default heap. Run the idempotent rerun here (it must write nothing) and run the check list
    before any sign-in test, because a sign-in rehashes a bcrypt credential.
 3. Restore into Cloud SQL. Empty the target (audit objects through `SET ROLE durable_job_audit_owner`, then `DROP OWNED
    BY` the load role; check that pgcrypto still works). `pg_dump -Fc --no-owner --no-privileges` the local target
-   (117 MB, 170 s), then `pg_restore -j 4 --no-owner --role=<load role>` with the extension entries removed from the
+   (117 MB, 11 s), then `pg_restore -j 4 --no-owner --role=<load role>` with the extension entries removed from the
    list, through the proxy (796 s including a lock wait; 0 errors). Then run the ownership and privilege step: grant
    `INSERT, SELECT` on the two audit tables to `durable_job_queue_runtime` and revoke from PUBLIC (grant `CREATE` on
    schema `public` to `durable_job_audit_owner` for the owner change, then revoke it), revoke `EXECUTE` from PUBLIC on
@@ -40,6 +42,8 @@ Auth Proxy failed with `CONNECTION_CLOSED` (article table 118 MB took 246 to 533
 
 ## Open items before the cutover
 
-- The real transform fails closed on four data findings (F-A to F-D in `rehearsal-p55.md`); they need a Red/Green round.
-- The three decisions inside them: duplicate ledger rows (merge or keep first), users with an unknown license (keep or
-  null), insights with an unknown user (drop or null).
+- Findings F-A to F-E are fixed (Green `6c4d07024`) under three orchestrator defaults that the PM may reverse: duplicate
+  ledger rows merge by summing (33 groups, 39 surplus rows in the rehearsal data), users with a license that has no
+  license row get a null license (148 users), insights of users that are not in `users` are left out (115 rows).
+- The local rehearsal with the real CLI passed every check; the restore into the Cloud target and the Cloud checks wait
+  for the proxy (expected about 15 minutes).

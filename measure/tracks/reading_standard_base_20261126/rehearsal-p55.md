@@ -8,16 +8,58 @@ login `reading_rehearsal`, proxy `127.0.0.1:15434`. Production `reading_advantag
 never touched. No password, URL with a password, token, or real personal value is in this file; real users appear
 only as counts. The dump stayed in `/home/daniebo/review-p48/p55/` and nothing from it is in the repo.
 
-## Status: the real transform fails closed on four data findings. P5.5 stays `[~]`.
+## Status after Green `6c4d07024` (round 2): the real CLI passes the rehearsal locally. The Cloud restore is the open step. P5.5 stays `[~]`.
 
-The repo's `legacy-reading-transform` CLI, run local to local on the restored dump, stops with
-`failed: reference names a row outside the tables of its activity type` (exit 1, nothing written). Three more
-findings show up behind it (below). To learn the full set in one pass, an exploratory copy of the transform code
-(outside the repo, `/home/daniebo/review-p48/p55/explore/`, four relaxations, listed in the findings) was run
-local to local. It completed, passed its own pre-commit verification, and its output was dumped and restored into
-the Cloud rehearsal target to rehearse the procedure, the ownership step, and the checks. Every check below ran
-on that exploratory copy. The checks are therefore not a pass of the repo code. They show what the data looks like
-and that the procedure works. A Red/Green round on the findings has to come before P5.5 can close.
+Round 1 (above, kept below as history) found four data findings in the real transform. Green `6c4d07024` fixed them under the
+orchestrator decisions (plan P5.5 Red line; the PM may reverse). Round 2 reran the whole local rehearsal with the real CLI
+(no exploratory copy). The proxy was closed at that time (about 08:50), so the dump of the transformed target is ready
+and the restore into the Cloud target waits for the PM to open the proxy.
+
+## Round 2: real CLI, local to local (2026-12-03, 10:08 to 10:20 ICT)
+
+| Step | Result | Time |
+| --- | --- | --- |
+| Local Postgres 17.12 container `p55-local` on 127.0.0.1:55447 | started, databases `reading_advantage_legacy_local` and `reading_advantage_cutover_rehearsal` | few seconds |
+| Load of the dump (one pass, incl. the 17 materialized views) | PASS: users 1966, XPLogs 7585, MCQ 156092, article 15766, UserActivity 10044 equal to `legacy-rehearsal-counts.txt`; 17 of 17 views populated | 10 s |
+| Two synthetic users into the LOCAL source only | inserted (source then holds 1,968 users) | 1 s |
+| Local migrate 0000-0076 | PASS: 77 applied, 164 tables | 3 s |
+| Real `legacy-reading-transform`, first run | PASS, exit 0: 30 tables written, `verified: table counts and invariants` | 44 s |
+| Idempotent rerun of the real CLI (before any sign-in) | PASS, exit 0: 0 tables written, 30 already present, verified. It needed `NODE_OPTIONS=--max-old-space-size=8192`: with the default heap the rerun stopped with a Node out-of-memory error after 26 s (finding F-H) | 20 s |
+| Local checks (below) | all PASS | about 40 s |
+| Sign-in checks (after the dump) | PASS | 3 s |
+| `pg_dump -Fc --no-owner --no-privileges` of the local target | PASS: `/home/daniebo/review-p48/p55/target-local.dump`, 116,908,902 bytes (111.5 MiB), 1,054 restore entries without the extension entries (`restore-list-noext.txt`) | 11 s |
+
+Expected differences the run reported (counts only, no user data): merged duplicate `xp_logs` rows: 33 groups, 39 surplus rows;
+`users.license_id` set to null for 148 users (141 users with an empty license id, and 1, 3 and 3 users on three license ids
+with no license row); `ai_insights` excluded 115 rows (the user is not in `users`).
+
+Round 2 checks (local copy; the code is the real CLI):
+
+| Check | Result | Detail |
+| --- | --- | --- |
+| Row counts per table (34 tables) | PASS | all equal except the stated filters: `schools` +2 (reserved school, migration-seeded school), `xp_logs` -39 (merge), `ai_insights` -115 (exclusion). `accounts` 176 = 50 + 126 credential accounts. `game_completions` 27 = `game_rankings` 27 |
+| `users.xp` equals the legacy value, per user | PASS | 1,968 users, 0 differences |
+| Sum of `xp_logs` per user equals the legacy ledger sum | PASS | 467 users, 0 differences; the merge keeps the sums (total ledger 29,402,693) |
+| Sum of `user_activity.xp_earned` per user equals the ledger sums matched by activity | PASS | 478 users, 0 differences |
+| `users.license_id` | PASS | null for the 109 legacy nulls plus 148 missing-license users (257); no non-null license without a row |
+| Classes per teacher, students per class, questions per article | PASS | 0 differences each |
+| F11 chapter-shaped references that name no mapped story | PASS | 10 shaped values (all `CHAPTER_READ`), 0 unresolved; 0 in `xp_logs.activity_id`; no SA or LA history of that shape exists |
+| Sign-in, migrated plain-text user and migrated bcrypt user (email), wrong password, username | PASS | status 200 with a session cookie; wrong password 401; the bcrypt credential is rehashed to Argon2id |
+| MCQ answer history and `correct_answer` | PASS | 128 activities resolve in both copies; 156,092 questions, 0 mismatches |
+| xp-logs reader (id, then type and target) | PASS | by id 217, by target 6,942, unresolved 387 in both copies |
+| Game completion | PASS | 27 rows, 9 current game ids, XP 337; the leaderboard query returns a row |
+| Google sign-in | MOVED | to the P5.7 cutover smoke (PM default) |
+
+New findings: F-H, the CLI needs a larger Node heap for a rerun (the first run fits the default heap, the rerun reads all
+existing target rows and needs about 8 GB; the run command must set `NODE_OPTIONS=--max-old-space-size=8192`; streaming
+would remove the need). F-I, cosmetic: 141 users carry an empty-string license id; the report line shows it with a blank id.
+
+Expected Cloud restore, once the proxy is open: `pg_restore -j 4` 796 s last time (it included a heavy-run lock wait;
+plan on 13 to 15 minutes), plus the empty step 7 s, the ownership and privilege step under 1 s, the Cloud checks about 35 s
+and the no-op migrate 11 s: about 15 minutes in total, up to 25 minutes if the lock is busy. The Cloud copy then needs the
+sign-in checks again (a Cloud rehash changes only the Cloud copy).
+
+## Round 1 (history)
 
 ## Steps and timings
 
@@ -40,7 +82,7 @@ and that the procedure works. A Red/Green round on the findings has to come befo
 | Schema comparison local versus Cloud | PASS: 164 tables, 404 indexes, 645 constraints, 12 triggers, 12 functions, 21 enums, ledger 77 rows, all equal | 1 s |
 | Repo `migrate` on the restored Cloud copy | PASS: no-op, ledger stays 77 | 11 s |
 
-## Findings for the next Red/Green round (counts only)
+## Findings of round 1 (closed by Green `6c4d07024`, decisions per the plan P5.5 Red line)
 
 - F-A (blocks the real transform). 182 xp ledger rows (`MC_QUESTION` 76, `SA_QUESTION` 75, `LA_QUESTION` 31) carry a
   story id as `activity_id`, the raw target the story question readers write. The ledger precedence rule fails closed
@@ -109,7 +151,9 @@ rehearsal grant when P5.5 ends (`~/review-p48/p55/grant.sh revoke`).
 
 ## Cleanup
 
-The local container `p55-local` was removed (`docker rm -f p55-local`, own container only). The local row cache, the
+Round 2: the local container was removed again (`docker rm -f p55-local`, own container only; none remain) and the local superuser password file was deleted. The dump of the transformed target (`target-local.dump`) stays in `/home/daniebo/review-p48/p55/` for the Cloud restore (not in the repo).
+
+Round 1: the local container `p55-local` was removed (`docker rm -f p55-local`, own container only). The local row cache, the
 local dump of the transformed target, and the local superuser password file were deleted. The exploratory code copy,
 the logs, and the helper scripts stay in `/home/daniebo/review-p48/p55/` (no dump content). No second proxy was started and no
 `gcloud` was run.
