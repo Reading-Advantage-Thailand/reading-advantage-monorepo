@@ -673,10 +673,10 @@ Target `reading_advantage_v2` on the same instance, built by the monorepo migrat
   - Red evidence (`role_base_sha=39190536e774623023d49a2027369a8e55405f84`): `CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="p5-6d-rating-clamp-red"` exits 1 with 6 expected failures and 6 passes. The route returns 200 for invalid ratings, and outliers change the average from 3 to 3.625. No setup or runtime errors occurred.
   - Green evidence (`46feadc50`): the Red command exits 0 with 5 build checks passed and 12 rating-clamp tests passed. The route accepts an explicit ARTICLE_RATING details.rating only as an integer 1 to 5 (else 400, no write); an absent rating keeps legacy behavior. `computeAverageRating` counts only integers 1 to 5, so stored outliers cannot skew the mean. Regression: `rating` 31 passed; `actions` 23 passed; `xp-authority` 192 passed with 14 skipped; `questions|controllers` 143 passed. `check-types` exits 0; `eslint` on the changed files exits 0 errors. No Red test or check changed. Green log: `measure/runs/reading_standard_base_20261126/green-d25b862-p56bd.log`.
 
-- [ ] Task: P5.7 Night cutover runbook with rollback
+- [x] Task: P5.7 Night cutover runbook with rollback [commit: 8de68b763]
   - Write the ordered steps: final dump, transform, deploy of the monorepo build no-traffic against the new DB, smoke, move of traffic. Rollback: traffic returns to `reading-advantage-web-00794-sdj` with the untouched legacy DB. Each step states its stop condition.
   - Done when the runbook covers every step and the rollback path.
-  - Evidence: (pending)
+  - Evidence (`8de68b763`): `cutover-runbook.md` holds the one-page checklist, the 26-minute data-step total with a 3-hour night window, numbered steps 0 to 13 each with owner, exact command, expected output, stop condition, and rehearsed elapsed time, and step 12 covers rollback at every step after the deploy (tag-revision removal at 0 % before the move; traffic back to `reading-advantage-web-00794-sdj` with a prior v2 export after it). No production change; no `gcloud` ran.
 
 - [ ] Task: P5.8 Post-cutover checks
   - Sign-in, lesson read, question answer, game completion, XP ledger write, and the row-count and XP-per-user compares against the legacy DB. Record each result.
