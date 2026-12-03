@@ -1,12 +1,48 @@
 "use server";
 
 import { db, and, eq } from "@reading-advantage/db";
-import { userActivity, xpLogs } from "@reading-advantage/db/schema";
+import { articles, userActivity } from "@reading-advantage/db/schema";
 import { ActivityType } from "@/lib/enums";
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/session";
+import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
+import { xpForActivityType } from "@/server/controllers/user-controller";
+import { awardXpOnce, consumeXpRateLimit } from "@/server/xp-authority";
 
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Reads the server-stored article row a rating targets.
+ * The client-supplied article argument never establishes existence: only a
+ * row read from the server database counts, and every stored detail is built
+ * from that row.
+ * @param articleId Rated article id.
+ * @returns The stored article row, or null when the id is malformed or absent.
+ */
+async function readServerArticle(articleId: string) {
+  if (typeof articleId !== "string" || !UUID_RE.test(articleId)) return null;
+  const [row] = await db
+    .select()
+    .from(articles)
+    .where(eq(articles.id, articleId))
+    .limit(1);
+  return row ?? null;
+}
+
+/**
+ * Records a 1-to-5 article rating and awards the server-owned rating XP once
+ * per user and article. The article must exist on the server, the rating must
+ * be an integer from 1 to 5, the shared XP rate limit applies before any
+ * write, and the XP goes through the atomic award authority.
+ * @param userId Owner of the rating; must match the signed-in user.
+ * @param articleId Rated article id; checked against the server database.
+ * @param rating Integer rating from 1 to 5.
+ * @param article Client-supplied article object; ignored for existence and XP.
+ * @returns Success with the awarded XP and average, or a zero-XP failure.
+ */
 export async function submitRating(userId: string, articleId: string, rating: number, article: any) {
+  void article;
   // Reject unauthenticated callers — server actions must enforce a real session.
   const sessionUser = await getCurrentUser();
   if (!sessionUser) {
@@ -17,6 +53,24 @@ export async function submitRating(userId: string, articleId: string, rating: nu
   // XP/rating writes to other users' accounts.
   if (sessionUser.id !== userId) {
     return { success: false, error: "Forbidden - cannot rate for another user", xpEarned: 0 };
+  }
+
+  // Ratings outside 1 to 5 are refused without writes.
+  if (typeof rating !== "number" || !Number.isInteger(rating) || rating < 1 || rating > 5) {
+    return { success: false, error: "Rating must be an integer from 1 to 5", xpEarned: 0 };
+  }
+
+  // A nonexistent article returns an error with no activity or XP write.
+  const serverArticle = await readServerArticle(articleId);
+  if (!serverArticle) {
+    return { success: false, error: "Article not found", xpEarned: 0 };
+  }
+
+  // Shared XP rate limit (5 attempts per 15 minutes) before any write.
+  const xpRequest = { session: { user: sessionUser } } as unknown as ExtendedNextRequest;
+  const limited = await consumeXpRateLimit(xpRequest, ActivityType.ARTICLE_RATING);
+  if (limited) {
+    return { success: false, error: "Rate limit exceeded", xpEarned: 0 };
   }
 
   // Check if user has already rated
@@ -35,41 +89,43 @@ export async function submitRating(userId: string, articleId: string, rating: nu
   const hasOldRating = (oldRatingActivity?.details as any)?.rating > 0;
 
   if (!hasOldRating) {
-    // Create rating activity
+    // Create rating activity from the server article row only.
     await db.insert(userActivity).values({
       userId,
       activityType: ActivityType.ARTICLE_RATING,
       targetId: articleId,
       completed: true,
       details: {
-        title: article.title,
-        raLevel: article.ra_level,
-        cefr_level: article.cefr_level,
+        title: serverArticle.title,
+        raLevel: serverArticle.raLevel,
+        cefr_level: serverArticle.cefrLevel,
         rating,
       },
     });
 
-    // Create XP log for rating
-    await db.insert(xpLogs).values({
+    // Server-owned XP through the atomic award authority: idempotent per
+    // user and article, and the only writer of the XP ledger row.
+    const award = await awardXpOnce({
+      req: xpRequest,
       userId,
-      xpEarned: 10,
-      activityId: articleId,
       activityType: ActivityType.ARTICLE_RATING,
+      targetId: articleId,
+      xpEarned: xpForActivityType(ActivityType.ARTICLE_RATING, true),
     });
 
-    // Create read activity
+    // Create read activity from the server article row only.
     await db.insert(userActivity).values({
       userId,
       activityType: ActivityType.ARTICLE_READ,
       targetId: articleId,
       completed: true,
       details: {
-        title: article.title,
-        level: article.ra_level,
-        cefr_level: article.cefr_level,
-        type: article.type,
-        genre: article.genre,
-        subgenre: article.subgenre,
+        title: serverArticle.title,
+        level: serverArticle.raLevel,
+        cefr_level: serverArticle.cefrLevel,
+        type: serverArticle.type,
+        genre: serverArticle.genre,
+        subgenre: serverArticle.subGenre,
       },
     });
 
@@ -78,7 +134,7 @@ export async function submitRating(userId: string, articleId: string, rating: nu
 
     const averageRating = await computeAverageRating(articleId);
 
-    return { success: true, xpEarned: 10, averageRating };
+    return { success: true, xpEarned: award.xpEarned, averageRating };
   } else {
     // Update existing rating
     if (!oldRatingActivity) {
@@ -95,7 +151,7 @@ export async function submitRating(userId: string, articleId: string, rating: nu
       .where(
         and(
           eq(userActivity.userId, userId),
-          eq(userActivity.activityType, ActivityType.ARTICLE_RATING),
+          eq(userActivity.activityType, "ARTICLE_RATING"),
           eq(userActivity.targetId, articleId)
         )
       );
@@ -118,7 +174,7 @@ async function computeAverageRating(articleId: string): Promise<number> {
     .where(
       and(
         eq(userActivity.targetId, articleId),
-        eq(userActivity.activityType, ActivityType.ARTICLE_RATING)
+        eq(userActivity.activityType, "ARTICLE_RATING")
       )
     );
 
