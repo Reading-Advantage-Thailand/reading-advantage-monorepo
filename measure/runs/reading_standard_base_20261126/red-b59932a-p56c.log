@@ -1,0 +1,14 @@
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="xp-activity-log-canonical-id-red|submit-rating-xp-red|xp-ledger-key"'
+
+MEASURE_AGENT_RESULT
+role: Measure Mid Red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates), task P5.6c
+commits: 8fd386faebcb303233c7b9d1b7181593171d38d1
+tests_run: command above at HEAD 8fd386faebcb303233c7b9d1b7181593171d38d1; exit=1; test_suites_failed=2; test_suites_passed=1; tests_failed=28; tests_passed=14; tests_total=42; failures are expected assertions; no setup errors
+files_changed: apps/reading-advantage/__tests__/xp-authority/xp-activity-log-canonical-id-red.test.ts; apps/reading-advantage/__tests__/actions/submit-rating-xp-red.test.ts; measure/tracks/reading_standard_base_20261126/plan.md
+plan_updates: P5.6c remains [~]; recorded the P3 persisted activity-row ledger-key decision and Red evidence; phase_base_sha=1ac18ad6ccb32d14ab3f5f034647cd4948f51c15; role_base_sha=b59932aeae7e4d52c0998749edad85bc5918a3cf
+known_failures: P5.6c has 22 assertion failures: uppercase article target awards again; activity-log and submitRating pay twice in either order; 19 target cases fail canonical-target assertions. P5.6a has 6 assertion failures in rating XP once, client article data, uppercase UUID, rollback retry, existing-rating recovery, and parallel first submits; each fails because submitRating still keys XP by article id instead of the persisted rating activity row id. The unchanged xp-ledger-key suite passes. Caller and tenant denial, foreign-card rejection, unknown-target rejection, and matrix coverage pass.
+handoff: Green must canonicalize each accepted target before activity-row lookup, reuse the unique (user, activity type, canonical target) row, and pass that row id to awardXpOnce from both submitRating and activity-log. Keep the P3 ledger-key contract and the existing authorization and fail-closed checks.
+END_MEASURE_AGENT_RESULT
