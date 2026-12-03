@@ -3,7 +3,7 @@ role: measure-mid-red
 status: pass
 track: reading_standard_base_20261126
 phase: Phase P5: Production data migration and cutover (light gates)
-commits: 9554f47bb135a24062b740dd9e4b6c4a7073b393
+commits: 9554f47bb52c874b8697857c53f272b27919f53f
 tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="submit-rating-xp-red"' ; exit=1; suites_failed=1; tests_failed=5; tests_passed=1; tests_total=6
 files_changed: apps/reading-advantage/__tests__/actions/submit-rating-xp-red.test.ts; measure/tracks/reading_standard_base_20261126/plan.md; measure/runs/reading_standard_base_20261126/red-0cd60d0-p56a.log
 plan_updates: P5.6a inserted after P5.6 and before P5.7 as [~]; records exact Red command and expected assertion failures.
