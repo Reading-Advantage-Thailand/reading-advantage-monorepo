@@ -116,6 +116,14 @@ gcloud builds submit --config=apps/reading-advantage/cloudbuild-web.yaml --subst
   `asia-southeast1-docker.pkg.dev/$PROJECT_ID/$_AR_REPO/reading-advantage-web:$_APP_SHA`
   with a digest, and no secret in the build record (PV-9). Stop condition: any
   other status, a missing digest, or a secret name in the record.
+- Recorded release result (PM 21:20 2026-12-03): build
+  `3d2b603b-03bd-43e1-9fa2-a960307a661e` SUCCEEDED; image
+  `asia-southeast1-docker.pkg.dev/reading-advantage/web/reading-advantage-web:e2e3e618d0a7022cc02df8af6e2f6cee6832549d`
+  with digest
+  `sha256:5dbf5d6d0c89d61e6e8de40981439bb9b788cea06c873fcdf40df1909dfc990a`;
+  PV-9 holds: the build record carries only `_AR_REPO` and `_APP_SHA`.
+  Transcript: `evidence/release-build-3d2b603b.log` (908 lines, secret-grep
+  clean). The night stays Friday 2026-12-04, write gap from 23:00 ICT.
 - The v2 database-URL secret exists (socket form to `reading_advantage_v2`)
   and the service account can read it (G1).
 - `reading_advantage_v2` exists empty on the same instance, owned by the load
@@ -421,7 +429,7 @@ Elapsed estimate: 1 minute.
 ```bash
 gcloud run deploy reading-advantage-web \
   --project=reading-advantage --region=asia-southeast1 \
-  --image="$WEB_IMAGE_DIGEST" \
+  --image=asia-southeast1-docker.pkg.dev/reading-advantage/web/reading-advantage-web@sha256:5dbf5d6d0c89d61e6e8de40981439bb9b788cea06c873fcdf40df1909dfc990a \
   --no-traffic --tag="mono-${APP_SHA:0:7}" \
   --min-instances=0 --max-instances=4 \
   --add-cloudsql-instances=reading-advantage:asia-southeast1:cloud-sql \
@@ -468,7 +476,9 @@ gcloud run revisions describe NEW_REVISION --project=reading-advantage --region=
 - Expected output: the autoscaling annotations show min 0 and max 4; the
   env names equal the section 4 list exactly with no section 4.3 name.
 - Stop condition: any traffic on the new revision, a missing or extra
-  environment name, a digest mismatch, or a scale other than min 0 max 4.
+  environment name, a digest other than the recorded release digest
+  `sha256:5dbf5d6d0c89d61e6e8de40981439bb9b788cea06c873fcdf40df1909dfc990a`,
+  or a scale other than min 0 max 4.
 
 Elapsed estimate: 15 minutes with proofs.
 

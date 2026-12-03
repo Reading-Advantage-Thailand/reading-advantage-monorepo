@@ -9,6 +9,17 @@ and `phase-acceptance-e2e3e61-p5-r2.json` (N3).
 Folded into the runbook (PM accepted 2026-12-03 20:50). This file stays as
 the source; the runbook carries the folded commands.
 
+## Release image (PM 21:20 2026-12-03; build SUCCEEDED)
+
+- Build id: `3d2b603b-03bd-43e1-9fa2-a960307a661e`, from a clean git archive
+  of APP_SHA `e2e3e618d`.
+- Image: `asia-southeast1-docker.pkg.dev/reading-advantage/web/reading-advantage-web:e2e3e618d0a7022cc02df8af6e2f6cee6832549d`.
+- Digest: `sha256:5dbf5d6d0c89d61e6e8de40981439bb9b788cea06c873fcdf40df1909dfc990a`.
+- PV-9: the build record carries only `_AR_REPO` and `_APP_SHA`.
+- Transcript: `evidence/release-build-3d2b603b.log` (908 lines).
+- Step 8 deploys by this digest. The night stays Friday 2026-12-04, write
+  gap from 23:00 ICT.
+
 ## F32: list global triggers too (PM action at run time)
 
 - The runbook trigger check lists only `asia-southeast1` triggers. `gcloud`
