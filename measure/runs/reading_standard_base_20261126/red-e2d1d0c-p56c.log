@@ -1,0 +1,14 @@
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="xp-activity-log-canonical-id-red|submit-rating-xp-red|xp-ledger-key"'
+
+MEASURE_AGENT_RESULT
+role: Measure Mid Red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates), task P5.6c
+commits: a07710a87092f32ed9c1f9fc6bab968e975b258e
+tests_run: command above at role_base_sha e2d1d0c05ed65a2f29bd813f32fe9a416286ee8b; exit=1; test_suites_failed=2; test_suites_passed=1; tests_failed=5; tests_passed=43; tests_total=48; failures are expected assertions; no setup or runtime errors
+files_changed: apps/reading-advantage/__tests__/actions/submit-rating-xp-red.test.ts; apps/reading-advantage/__tests__/xp-authority/xp-activity-log-canonical-id-red.test.ts; measure/tracks/reading_standard_base_20261126/plan.md
+plan_updates: P5.6c reopened and marked [~]; recorded F11/F12 Red contracts and outcomes, including the P3 persisted-row ledger decision; phase_base_sha=1ac18ad6ccb32d14ab3f5f034647cd4948f51c15; role_base_sha=e2d1d0c05ed65a2f29bd813f32fe9a416286ee8b
+known_failures: F11a popup open creates an in-progress ARTICLE_RATING row that submitRating fails to complete, rate, or award; F11b reopening overwrites the saved rating/completed state and the next rating is not stored; F11c a unique violation without a persisted rating still returns success; F12 submitRating and activity-log each pay again when only the legacy canonical-article-keyed ledger row exists. The competing-writer unique-violation case passes with one persisted rating and one row-id ledger award. All earlier P5.6a/P5.6c assertions pass; unchanged xp-ledger-key.test.ts passes.
+handoff: Green must preserve and upsert the popup-created rating row, avoid overwriting rating/completed state on in-progress reopen, report success after a unique violation only when the rating is stored, and recognize legacy article-keyed ARTICLE_RATING awards in both routes without adding a second award. Keep the ledger key on the persisted activity row id.
+END_MEASURE_AGENT_RESULT
