@@ -1,56 +1,115 @@
 # P5.5 cutover rehearsal evidence
 
 Track: `reading_standard_base_20261126`. Task: P5.5. Repo HEAD at start: `77b7bf496`.
-Run date: 2026-12-03, 02:50 to 03:00 ICT (about 10 minutes of work).
-Databases: legacy copy `reading_advantage_legacy_rehearsal` (read-only use so far), empty target
-`reading_advantage_cutover_rehearsal`, login role `reading_rehearsal`, Cloud SQL Auth Proxy at
-`127.0.0.1:15434`. Production `reading_advantage` was never touched. No password, URL with a password,
-token, or personal value appears in this file. Real users appear only as counts.
+Dates: 2026-12-03, 02:50 to 08:11 ICT (about 2 h 40 min of work after the PM grant at 05:30; about 45 min of
+that was waiting for the shared heavy-run lock). Databases: Cloud SQL `reading_advantage_legacy_rehearsal`
+(source copy, read only except 2 synthetic inserts), Cloud SQL `reading_advantage_cutover_rehearsal` (target),
+login `reading_rehearsal`, proxy `127.0.0.1:15434`. Production `reading_advantage` and every other database were
+never touched. No password, URL with a password, token, or real personal value is in this file; real users appear
+only as counts. The dump stayed in `/home/daniebo/review-p48/p55/` and nothing from it is in the repo.
 
-## Status: BLOCKED at step 2 (migrate). Steps 3 to 6 not run. P5.5 stays `[~]`.
+## Status: the real transform fails closed on four data findings. P5.5 stays `[~]`.
 
-| Step | Result | Duration |
+The repo's `legacy-reading-transform` CLI, run local to local on the restored dump, stops with
+`failed: reference names a row outside the tables of its activity type` (exit 1, nothing written). Three more
+findings show up behind it (below). To learn the full set in one pass, an exploratory copy of the transform code
+(outside the repo, `/home/daniebo/review-p48/p55/explore/`, four relaxations, listed in the findings) was run
+local to local. It completed, passed its own pre-commit verification, and its output was dumped and restored into
+the Cloud rehearsal target to rehearse the procedure, the ownership step, and the checks. Every check below ran
+on that exploratory copy. The checks are therefore not a pass of the repo code. They show what the data looks like
+and that the procedure works. A Red/Green round on the findings has to come before P5.5 can close.
+
+## Steps and timings
+
+| Step | Result | Time |
 | --- | --- | --- |
-| 1. Build `packages/db` and `packages/auth` | PASS (`tsc` exit 0, `dist` present) | 13 s |
-| 2. Migrate the target 0000 to 0076 (`pnpm --filter @reading-advantage/db migrate`) | FAIL, exit 1, target rolled back to zero tables | 391 s |
-| 3. Synthetic sign-in users in the legacy copy | not run (the target is not ready; the source stays at 1966 users) | - |
-| 4. Transform | not run | - |
-| 5. Check list | not run | - |
-| 6. Idempotent rerun | not run | - |
+| Build `packages/db` and `packages/auth` | PASS | 13 s |
+| Cloud migrate 0000-0076, repo migrations unchanged, as `reading_rehearsal` with SET on `durable_job_audit_owner` (PM grant 05:30) | PASS: 77 applied, last `0076_xp_ledger_activity_type_key`, 164 public tables, audit tables owned by `durable_job_audit_owner`, pgcrypto kept | 415 s |
+| Cloud migrate from a scratch copy without `SET ROLE` (orchestrator interim plan, before the grant arrived) | ran once, then discarded: the target was reset (`DROP OWNED BY reading_rehearsal`, pgcrypto checked) before the real migrate. Not part of the final state | 394 s |
+| Cloud transform, CLI against Cloud source | FAIL twice: `CONNECTION_CLOSED` after about 590 s, then the heavy-run watchdog stopped an idle job. The proxy resets long reads (article table 118 MB took 246 to 533 s per attempt with retries, MCQ 110 MB 326 to 635 s). A paged, retrying reader loaded the source in 855 s | - |
+| Local Postgres 17.12 container `p55-local` (127.0.0.1, own port), load of the dump | PASS: counts match `legacy-rehearsal-counts.txt` (users 1966, XPLogs 7585, MCQ 156092, article 15766, UserActivity 10044) | 28 s |
+| Local matview tail (17 materialized views) | PASS, all populated (the dump's `ALTER DEFAULT PRIVILEGES` line for the production role is filtered with the GRANT lines) | 3 s |
+| Local migrate 0000-0076 as superuser | PASS: 77 applied, 164 tables, audit tables owned by `durable_job_audit_owner` | 3 s |
+| Real CLI `legacy-reading-transform`, local to local (first use of the real connection wiring) | reads and maps 23 tables, then fails closed (finding F-A), exit 1, 0 rows written | 14 s |
+| Exploratory transform, local to local (four relaxations) | PASS: 30 tables written, pre-commit verification passed | about 25 s |
+| Idempotent rerun of the exploratory transform | PASS: 0 tables written, 30 tables already present, verification passed, exit 0 (this must run before any sign-in test: a sign-in rehashes a bcrypt credential, which the rerun check rightly reports as divergent afterwards) | about 25 s |
+| `pg_dump -Fc` of the local target (117 MB) | PASS | 170 s (includes lock wait) |
+| Empty the Cloud target (audit objects through `SET ROLE durable_job_audit_owner`, then `DROP OWNED BY reading_rehearsal`) | PASS: 0 tables, pgcrypto present and working | 7 s |
+| `pg_restore -j 4 --no-owner --role=reading_rehearsal`, extension entries skipped, through the proxy | PASS: 0 errors | 796 s (includes lock wait) |
+| Ownership and privilege step on the Cloud copy | PASS: audit tables and the audit function owned by `durable_job_audit_owner`, `INSERT, SELECT` for `durable_job_queue_runtime`, `EXECUTE` revoked from PUBLIC on the 9 reject functions | under 1 s |
+| Schema comparison local versus Cloud | PASS: 164 tables, 404 indexes, 645 constraints, 12 triggers, 12 functions, 21 enums, ledger 77 rows, all equal | 1 s |
+| Repo `migrate` on the restored Cloud copy | PASS: no-op, ledger stays 77 | 11 s |
 
-Applied migrations: 0. Last applied migration: none. After the failure the target holds 0 public
-tables and no `drizzle` schema (checked with a count query).
+## Findings for the next Red/Green round (counts only)
 
-## Finding for the next round
+- F-A (blocks the real transform). 182 xp ledger rows (`MC_QUESTION` 76, `SA_QUESTION` 75, `LA_QUESTION` 31) carry a
+  story id as `activity_id`, the raw target the story question readers write. The ledger precedence rule fails closed
+  on them because stories are not among the tables of a question type. Stories must be accepted for the three
+  question types.
+- F-B. 148 users point at 4 license ids that have no `licenses` row. `users.license_id` has no foreign key. The runner
+  rejects this (F3 rule). A decision is needed: keep the text, or set null. The exploratory copy skipped the check.
+- F-C. The ledger holds 33 duplicate groups on (user, activity, type): 72 rows, 39 surplus rows, surplus XP 189,178.
+  The target unique key `xp_logs_user_activity_unique` refuses them (`23505`, rolled back). A decision is needed:
+  merge by summing, or keep the first row. The exploratory copy kept the first row. `users.xp` is stored separately
+  and is not changed by either choice.
+- F-D. 115 of 367 `ai_insights` rows name a `user_id` that is not in `users`; the target has a foreign key on it
+  (`23503`). The same table has 25 classroom and 41 license references without a parent (no foreign key). A decision
+  is needed: drop, or set null. The exploratory copy dropped the 115 rows.
+- F-E (CLI). A database error that Drizzle wraps shows `code=none`: the PostgreSQL code sits on `error.cause`. The CLI
+  should print `cause.code`, `table_name` and `constraint_name`.
+- F-F (CLI and procedure). Reading the source through the Cloud SQL proxy in one long read-only transaction fails. The
+  PM procedure (local to local, then restore) avoids it. A paged reader would still help.
+- F-G (baseline, not a defect). In the legacy data `users.xp` and the ledger disagree: total `users.xp` 60,551,243
+  against ledger 29,220,634 (after the stated duplicate drop); `users.xp` equals the ledger sum for 1,539 of 1,968
+  users. The transform keeps `users.xp` equal to the legacy value for every user, as required. The plan wording
+  "users.xp = sum xp_logs" cannot hold for the legacy data.
 
-- Error: PostgreSQL `42501`, routine `check_can_set_role`, message "must be able to SET ROLE
-  durable_job_audit_owner".
-- Statement: migration `drizzle/0054_chunky_dazzler.sql` line 29, `SET ROLE durable_job_audit_owner;`
-  (four `SET ROLE` and `RESET ROLE` pairs in that file; no other migration uses `SET ROLE`).
-- Cause: roles are cluster-wide. `durable_job_audit_owner` already exists on the instance (created by
-  migration 0052 in production). The login `reading_rehearsal` is not a member of it, and it has no
-  `CREATEROLE`. The role list on the instance shows `durable_job_audit_owner` granted with the SET option to
-  `postgres`, `reading-advantage-production`, `sales_migration`, and `marketing_migration`.
-- The repository's review path (`pnpm --filter @reading-advantage/db review-migrate`) rewrites those role
-  names, but it only accepts the database `reading_advantage_demo_review` and the login
-  `reading_review_runtime` (`review-role-rewrite.ts`), so it cannot run on the rehearsal database without a code change.
-- Nothing was patched in the database or the repository.
+## Check list (exploratory copy; local and Cloud copies give the same result)
 
-## What the PM or an admin can do (one of)
+| Check | Result | Detail |
+| --- | --- | --- |
+| Row counts per table, source versus target (34 tables) | PASS | all equal. Stated differences: `schools` +2 (reserved school and the migration-seeded school), `xp_logs` -39 (duplicates, F-C), `ai_insights` -115 (F-D). `accounts` 176 = 50 legacy + 126 credential accounts for users with a password. `game_completions` 27 = `game_rankings` 27. Excluded by design: `sessions`, `_prisma_migrations` |
+| `users.xp` equals the legacy value, per user | PASS | 1,968 users (1,966 legacy + 2 synthetic), 0 differences |
+| Sum of `xp_logs` per user equals the legacy ledger sum | PASS | 467 users with a ledger, 0 differences (after F-C) |
+| Sum of `user_activity.xp_earned` per user equals the ledger sums matched by activity | PASS | 478 users with activity, 0 differences |
+| Classes per teacher | PASS | 0 differences |
+| Students per class | PASS | 0 differences |
+| Questions per article (MCQ, SAQ, LAQ) | PASS | 0 differences |
+| F11: chapter-shaped references that name no mapped story | PASS | 10 chapter-shaped `user_activity.target_id` values (all `CHAPTER_READ`), 0 unresolved; 0 in `xp_logs.activity_id`. No chapter-shaped SA or LA reference exists in this data, so there was no SA or LA history of that shape to open |
+| Email and password sign-in, migrated plain-text user | PASS | through the shared login handler (`packages/api`) against the target: status 200 with a session cookie; wrong password 401; sign-in by username 200 |
+| Email and password sign-in, migrated bcrypt user | PASS | 200 with a session cookie; wrong password 401; the credential is rehashed to Argon2id afterwards |
+| MCQ answer history | PASS | 128 MC activities found by `details.articleId` in both copies, articles and questions resolve; `correct_answer` index equals the stored answer for 156,092 questions |
+| xp-logs reader (activity id, then type and target) | PASS | by id 217, by target 6,942, unresolved 387 in both copies |
+| Game completion | PASS | 27 rows in 9 current game ids, XP 337, equal to the rankings; the leaderboard query returns a row for a migrated user |
+| Idempotent rerun | PASS | 0 tables written (exploratory copy) |
+| Google sign-in | MOVED | per the PM default: Google rejects an unregistered redirect URI on localhost, so this item moves to the P5.7 cutover smoke on reading-advantage.com |
 
-1. As `postgres` (or `sales_migration`, which holds the admin option), run on the instance:
-   `GRANT durable_job_audit_owner TO reading_rehearsal WITH SET TRUE;` Then rerun step 2. After the
-   rehearsal, `REVOKE durable_job_audit_owner FROM reading_rehearsal;`. This grants no table rights; the
-   role owns only the two durable-job audit tables of the rehearsal database.
-2. Run the migration as `postgres` against the rehearsal database (the production deploy also needs a
-   login that can `SET ROLE durable_job_audit_owner`, so this rehearses the real prerequisite).
-3. Or ask for a code change so the review role rewrite accepts the rehearsal database (a Green task).
+Method note for the app checks: the sign-in checks call the repo's shared login handler directly with the target
+database; the MCQ, xp-logs and game checks replay the reader lookups of `question-controller`, `user-controller`
+and the domain leaderboard query in SQL and compare legacy with target. The HTTP routes and the full app were not
+started. The synthetic users (`rehearsal-plain@example.invalid`, `rehearsal-bcrypt@example.invalid`) exist in both
+legacy copies; their passwords are only in a mode-600 file under `/home/daniebo/review-p48/p55/`.
 
-Also record for P5.6 and P5.7: the production migration login must be able to `SET ROLE
-durable_job_audit_owner` (`reading-advantage-production` has the SET option), or migration 0054 fails the
-same way.
+## What differs between the local and the Cloud copy
 
-## Proxy
+- Nothing in row data or schema (checks identical, schema counts equal).
+- Cloud `public` schema has the extra ACL entry `cloudsqlsuperuser=UC` (a Cloud SQL default).
+- Function ACL grantors read `postgres` locally and `reading_rehearsal` on Cloud (the migrating login); the model
+  (owner only, no PUBLIC execute) is the same.
+- pgcrypto is owned by `pm_review_admin` on Cloud and was kept; the restore skipped the extension entries.
 
-The proxy is needed again after the grant. It is open until about 08:55 ICT; the remaining steps need about
-60 to 90 minutes (migrate about 6.5 minutes, transform and checks longer).
+## Rehearsal-only deviation: audit-owner role
+
+The migration into the Cloud target ran unchanged after the PM grant (SET on `durable_job_audit_owner`, INHERIT
+false, the same grant `reading-advantage-production` holds), so the audit tables were owned by `durable_job_audit_owner`
+in the first Cloud migrate. The interim scratch-copy migration (audit objects owned by `reading_rehearsal`) ran once
+and was discarded; it is not in the final state. The final Cloud state came from the dump restore plus the
+ownership and privilege step, which gives the same owners and ACLs as the local migrate. The PM revokes the
+rehearsal grant when P5.5 ends (`~/review-p48/p55/grant.sh revoke`).
+
+## Cleanup
+
+The local container `p55-local` was removed (`docker rm -f p55-local`, own container only). The local row cache, the
+local dump of the transformed target, and the local superuser password file were deleted. The exploratory code copy,
+the logs, and the helper scripts stay in `/home/daniebo/review-p48/p55/` (no dump content). No second proxy was started and no
+`gcloud` was run.

@@ -631,7 +631,7 @@ Target `reading_advantage_v2` on the same instance, built by the monorepo migrat
   - The PM dumps the legacy DB, restores it to scratch, migrates the rehearsal DB, and runs the transform. Then the check list: row counts per table equal, XP total per user equal, a teacher class roster intact, a Google sign-in on the tag URL, an MCQ answer, a game completion, and xp-logs present.
   - Check-list item (P53-RA4-F11): unresolved chapter-shaped references in user_activity and xp_logs against mapped stories: 0 expected; open one migrated SA and one LA history if such rows exist.
   - Done when every check-list item passes on the rehearsal DB.
-  - Evidence: (pending)
+  - Evidence (2026-12-03, not closed): `rehearsal-p55.md` and `cutover-runbook.md` in this track folder. The real transform fails closed on data findings F-A to F-D (ledger story ids on question rows, users with an unknown license, duplicate ledger rows, insights with an unknown user); an exploratory copy of the transform passed the full check list on the Cloud rehearsal copy (Google sign-in MOVED to P5.7). A Red/Green round on the findings comes next.
 
 - [ ] Task: P5.6 Production build and deploy plan for `reading-advantage-web` from the monorepo
   - Write the plan from `apps/reading-advantage/cloudbuild.yaml` and `review-deploy.md`: Secret Manager names (no build-arg secrets), the current env and secret NAMES from a read-only describe, the same Cloud SQL instance, service account, scaling, and a no-traffic tag release.
