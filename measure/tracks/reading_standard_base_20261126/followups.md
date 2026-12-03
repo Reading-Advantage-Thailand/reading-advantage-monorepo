@@ -85,6 +85,12 @@ Source: `measure/runs/reading_standard_base_20261126/review-b-7948a3f-p56c.json`
 | F6 | Carried, unchanged: `rateArticle` (question-controller.ts:1261-1301) has no article existence check and no route imports it. | None (deferred: outside the rating-popup path). |
 | F8 | Partly closed: the unique-violation catch now has two mock-transaction tests; a real race on the update branch is still untested because the fake serializes submits. | None (accepted test gap). |
 
+## P5.7 cutover follow-ups
+
+| Id | Gap | Next step |
+|----|-----|-----------|
+| F4-ABS | Tag-URL smoke cannot cover flows that build absolute `NEXT_PUBLIC_BASE_URL`/`NEXT_PUBLIC_APP_URL` self-calls (they reach the public host). Server: `utils/fetch-data.ts`, `lib/fetchMoreArticles.ts`, `lib/classroom-utils.ts`, `actions/flashcard.ts`, `actions/pratice.ts`, server pages (schooldashboard, class-roster, create-new-student, admin, reports, passages), OAuth callbacks. Client (baked at build): `useClassroomActions`, `classroom-store`, `user-role-management`, `handle-article`, teacher/admin/dashboard components, `create-firestore-service`. | After the cutover, replace absolute self-calls with direct domain calls or relative URLs. Until then the post-move smoke (runbook step 11) covers them with the rollback ready. |
+
 ## Notes
 
 - Review A N1 (the stale Next.js 16.4.1 line in `plan.md:437`) was corrected on 2026-12-02.

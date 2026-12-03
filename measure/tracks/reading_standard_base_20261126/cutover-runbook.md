@@ -40,8 +40,10 @@ decision window after the traffic move is 30 minutes of watch before sign-off.
 ## Orchestrator defaults (2026-12-03, PM board rule "Never write deferred:pm. Decide and continue."; the PM may reverse each)
 
 1. Release source: the `reading/standard-base` branch at the HEAD that passes
-   the track's final acceptance; `APP_SHA` is that HEAD. No merge to master is
-   part of the cutover (merging and pushing stay the PM's call).
+   P5 phase acceptance (P5.0-P5.7); `APP_SHA` is that HEAD. The image builds
+   after that acceptance. Final acceptance and closeout follow P5.8 (PM
+   decision, pv-answers.md:19). No merge to master is part of the cutover
+   (merging and pushing stay the PM's call).
 2. Freeze method: a short night write gap with the final export after it. Data
    written on the legacy app during the gap is in the export. Data written on
    v2 after the traffic move is lost on rollback unless exported first
@@ -146,34 +148,68 @@ Elapsed estimate: about 6 minutes (rehearsal file times).
 ## 3. Local load in a Postgres 17 container (who: agent, PM watches)
 
 ```bash
-docker run -d --name cutover-pg -p 127.0.0.1:55432:5432 -e POSTGRES_PASSWORD_FILE=/run/secrets/pgpass postgres:17.12
-gunzip -c "reading_advantage-YYYYMMDD-HHMM.sql.gz" | grep -v -E '^(GRANT|REVOKE|ALTER DEFAULT PRIVILEGES).* (production roles)' > source.sql
+read -r -s -p "Local Postgres superuser password: " PGPASSWORD
+export PGPASSWORD
+export PGPORT=55432 PGUSER=postgres
+docker run -d --name cutover-pg -p 127.0.0.1:55432:5432 \
+  -e POSTGRES_PASSWORD="$PGPASSWORD" postgres:17.12
 ```
 
-- Filter the `GRANT`, `REVOKE`, and `ALTER DEFAULT PRIVILEGES` lines that name
-  production roles, then run the materialized view refresh tail (rehearsed).
-- Expected output: load finishes; row counts equal the dump's own count file
-  (rehearsal: users 1966, XPLogs 7585, MCQ 156092, articles 15766,
+- Target guard: every command in steps 3 to 5 touches only the loopback
+  container (`127.0.0.1:55432`, container `cutover-pg`) and the databases
+  named below. No Cloud URL appears in any command.
+- Then load the dump and replay the materialized-view refresh tail with the
+  copied helpers (`measure/tracks/reading_standard_base_20261126/scripts/`):
+
+```bash
+export DUMP_GZ="reading_advantage-YYYYMMDD-HHMM.sql.gz"
+export PG_CONTAINER=cutover-pg LEGACY_DB=reading_advantage_legacy_local
+bash measure/tracks/reading_standard_base_20261126/scripts/local-load.sh
+grep -n 'REFRESH MATERIALIZED VIEW' "$DUMP_GZ" | head -2
+export TAIL_FROM_LINE=<first refresh-tail line of the night dump>
+bash measure/tracks/reading_standard_base_20261126/scripts/local-tail.sh
+```
+
+- The load filters the `GRANT`, `REVOKE`, and `ALTER DEFAULT PRIVILEGES`
+  lines that name production roles, then replays the refresh tail (rehearsed).
+- Expected output: `LOAD_OK`, then `TAIL_OK`; row counts equal the dump's own
+  count file (rehearsal: users 1966, XPLogs 7585, MCQ 156092, articles 15766,
   UserActivity 10044); all 17 materialized views populated.
-- Stop condition: any count mismatch or an unpopulated view.
+- Stop condition: a `LOAD_FAIL`/`TAIL_FAIL` line, any count mismatch, or an
+  unpopulated view.
 
 Elapsed estimate: 10 s load (rehearsal) plus count comparison.
 
 ## 4. Local migrate and the real CLI transform (who: agent)
 
 ```bash
-createdb -h 127.0.0.1 -p 55432 -U postgres reading_advantage_v2
-pnpm --filter @reading-advantage/db migrate
-NODE_OPTIONS=--max-old-space-size=8192 SOURCE_DATABASE_URL=postgresql://postgres@localhost:55432/reading_advantage_source TARGET_DATABASE_URL=postgresql://postgres@localhost:55432/reading_advantage_v2 pnpm --filter @reading-advantage/db legacy-reading-transform
+export PGPORT=55432
+createdb -h 127.0.0.1 -p "$PGPORT" -U postgres reading_advantage_v2
+DATABASE_URL="postgresql://postgres:${PGPASSWORD}@127.0.0.1:${PGPORT}/reading_advantage_v2" pnpm --filter @reading-advantage/db migrate
+export SRC_DB=reading_advantage_legacy_local TGT_DB=reading_advantage_v2
+NODE_OPTIONS=--max-old-space-size=8192 \
+  SOURCE_DATABASE_URL="postgresql://postgres:${PGPASSWORD}@127.0.0.1:${PGPORT}/reading_advantage_legacy_local" \
+  TARGET_DATABASE_URL="postgresql://postgres:${PGPASSWORD}@127.0.0.1:${PGPORT}/reading_advantage_v2" \
+  pnpm --filter @reading-advantage/db legacy-reading-transform
+NODE_OPTIONS=--max-old-space-size=8192 \
+  SOURCE_DATABASE_URL="postgresql://postgres:${PGPASSWORD}@127.0.0.1:${PGPORT}/reading_advantage_legacy_local" \
+  TARGET_DATABASE_URL="postgresql://postgres:${PGPASSWORD}@127.0.0.1:${PGPORT}/reading_advantage_v2" \
+  pnpm --filter @reading-advantage/db legacy-reading-transform
+PGPASSWORD="$PGPASSWORD" node measure/tracks/reading_standard_base_20261126/scripts/checks-local.mjs
+PGPASSWORD="$PGPASSWORD" node measure/tracks/reading_standard_base_20261126/scripts/readers-local.mjs
 ```
 
+- The migrate `DATABASE_URL` names the local target exactly
+  (`reading_advantage_v2` on `127.0.0.1:55432`); the transform CLI allowlist
+  accepts only `reading_advantage_v2` and
+  `reading_advantage_cutover_rehearsal`, so a wrong name fails closed.
 - Keep the 8 GB heap on every run: the rerun reads the existing target rows
   and stopped with a Node out-of-memory error at the default heap (finding F-H).
-- Then run the idempotent rerun (it must write nothing) and the local check
+- Run the idempotent rerun (it must write nothing) and the local check
   list before any sign-in test, because a sign-in rehashes a bcrypt credential.
 - Expected output: migrate 0000-0076 as the local superuser; first run writes
   30 tables and passes its own verification; rerun writes nothing; local
-  checks pass (the P5.5 list in step 7).
+  checks print `PASS` on every P5.5 line in step 7.
 - Stop condition: a failed verification, a rerun that writes, or any local
   check red.
 
@@ -182,11 +218,11 @@ Elapsed estimate: migrate 3 s; first run 44 s; rerun 20 s; local checks 40 s.
 ## 5. `pg_dump -Fc` of the local target (who: agent)
 
 ```bash
-pg_dump -h 127.0.0.1 -p 55432 -U postgres -Fc --no-owner --no-privileges -f target-v2.dump reading_advantage_v2
-sha256sum target-v2.dump | tee target-v2.sha256
+export PG_CONTAINER=cutover-pg TARGET_DB=reading_advantage_v2 OUT=target-v2.dump
+bash measure/tracks/reading_standard_base_20261126/scripts/dump-local.sh
 ```
 
-- Expected output: a dump near the rehearsal 117 MB with its sha256 recorded.
+- Expected output: `DUMP_OK` with a dump near the rehearsal 117 MB and its sha256 recorded (`target-v2.dump.sha256`).
 - Stop condition: checksum cannot be reproduced by a second dump of the same
   target, or the size collapses without reason.
 
@@ -194,26 +230,44 @@ Elapsed estimate: 11 s (rehearsal).
 
 ## 6. Restore into `reading_advantage_v2` through the proxy (who: PM)
 
+- Target guard: every psql and `pg_restore` command in this step connects
+  only to `reading_advantage_v2` on `127.0.0.1:15433`. No other database
+  name appears in any command.
 - Start the proxy in its own terminal (v2 `cloud-sql-proxy`; the v1
   `cloud_sql_proxy -instances=` form is obsolete):
   `cloud-sql-proxy --address 127.0.0.1 --port 15433 "$FULL_CONNECTION"`,
   where `FULL_CONNECTION` is `reading-advantage:asia-southeast1:cloud-sql`.
-- Empty-check first: count tables in `public` on `reading_advantage_v2`; stop
-  if the count is not 0.
+- Empty the target FIRST, exactly in this rehearsed order (round 3):
+  set the audit-owner role, drop what the load login owns, then check that
+  `pgcrypto` still works and the table count is 0:
+
+```bash
+PGPASSWORD="$ADMIN_PASS" psql "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=${LOAD_ROLE} sslmode=disable" -v ON_ERROR_STOP=1 -v load_role="$LOAD_ROLE" <<'SQL'
+BEGIN;
+SET LOCAL ROLE durable_job_audit_owner;
+DROP OWNED BY :"load_role";
+SELECT CASE WHEN count(*) = 1 THEN 'pgcrypto ok' ELSE 'pgcrypto MISSING' END FROM pg_extension WHERE extname = 'pgcrypto';
+SELECT count(*) AS public_tables FROM pg_tables WHERE schemaname = 'public';
+COMMIT;
+SQL
+```
+
+- Expected output: `pgcrypto ok`, `public_tables = 0`. Stop condition: any
+  other output (a non-empty target stops the night here; never drop the
+  database itself).
 - Restore with the extension entries removed from the list (rehearsed):
   `pg_restore -j 4 --no-owner --role="$LOAD_ROLE"` against
   `host=127.0.0.1 port=15433 dbname=reading_advantage_v2`.
 - Expected output: 0 errors (rehearsal: 848 s including a lock wait).
-- Then the ownership and privilege step (rehearsed): audit objects through
-  `SET ROLE durable_job_audit_owner`, then `DROP OWNED BY` the load role with
-  pgcrypto kept working; grant `INSERT, SELECT` on the two audit tables to
-  `durable_job_queue_runtime` and revoke from PUBLIC (grant `CREATE` on schema
-  `public` to `durable_job_audit_owner` for the owner change, then revoke it);
-  revoke `EXECUTE` from PUBLIC on the 9 reject and sync functions; `ALTER ...
-  OWNER TO durable_job_audit_owner` on the two audit tables and
-  `durable_job_reject_audit_mutation()`. Expected output: owners and ACLs match
-  the local target except the Cloud SQL default ACL entry and the grantor name
-  (rehearsal: 17 s).
+- Then the ownership and privilege step (rehearsed: no drop here — the drop
+  happened in the empty step above): grant `INSERT, SELECT` on the two audit
+  tables to `durable_job_queue_runtime` and revoke from PUBLIC (grant `CREATE`
+  on schema `public` to `durable_job_audit_owner` for the owner change, then
+  revoke it); revoke `EXECUTE` from PUBLIC on the 9 reject and sync
+  functions; `ALTER ... OWNER TO durable_job_audit_owner` on the two audit
+  tables and `durable_job_reject_audit_mutation()`. Expected output: owners
+  and ACLs match the local target except the Cloud SQL default ACL entry and
+  the grantor name (rehearsal: 17 s).
 - Then the schema and journal check: 164 tables, 404 indexes, 645 constraints,
   12 triggers, 12 functions, 21 enums, and 77 journal rows, all equal to local.
   Run the repo `migrate` once: it must be a no-op (rehearsal: 11 to 15 s).
@@ -309,9 +363,26 @@ Elapsed estimate: 15 minutes with proofs.
 
 ## 9. Tag-URL smoke, no Google (who: PM)
 
-- Sign-in page 200; article read with Thai translation; questions render; an
-  MCQ answer; a game completion once with `xpEarned` and a `duplicate:true`
-  retry; `xp-logs` 200; a rating (P5.6a/c).
+Decision (orchestrator 2026-12-03; the PM may reverse): the tag-URL smoke is
+limited to same-origin flows. Callers that build an absolute URL from
+`NEXT_PUBLIC_BASE_URL` or `NEXT_PUBLIC_APP_URL` reach the public host, which
+still serves the legacy app during the smoke, so the tag smoke never mounts
+or submits through them. The full list lives below; the post-move smoke
+(step 11) covers those flows with the rollback ready.
+
+Same-origin tag-smoke list (each stays on the tag revision and its v2 data):
+
+- Sign-in page 200; email plus password sign-in for the smoke user
+  (relative `/api/auth/login`, `/api/auth/session` in
+  `packages/auth-client/src/provider.tsx`).
+- Article read with Thai translation; questions render (server components
+  read through `server/services/article-service.ts`, direct database, no HTTP).
+- An MCQ answer (relative `/api/v1/articles/...` in the question cards).
+- A game completion once with `xpEarned` and a `duplicate:true` retry
+  (relative `/api/v1/apk/content` and `/api/v1/apk/complete`).
+- `xp-logs` 200 (relative GET on `/api/v1/users/[id]/xp-logs`, direct database).
+- A rating through the `submitRating` server action (runs on the tag
+  revision, writes v2).
 - Forged-header probe (blocking): send
   `X-Forwarded-For: 1.2.3.4, 203.0.113.9` with a login attempt. Show the
   rate-limit key and audit log client IP. Both must use `203.0.113.9`, the
@@ -323,6 +394,32 @@ Elapsed estimate: 15 minutes with proofs.
 - Record every smoke-write account and row so P5.8 compares account for them.
 - Expected output: each item PASS with its transcript. Stop condition: any
   smoke item red.
+
+Flows that reach the public host (absolute `NEXT_PUBLIC_BASE_URL` or
+`NEXT_PUBLIC_APP_URL` self-calls; not testable on the tag URL):
+
+- Server-side: `utils/fetch-data.ts` (teacher student-progress and
+  class-roster history, student stories and history pages, handle-passages);
+  `lib/fetchMoreArticles.ts` (`/api/v1/passage` on teacher passage pages);
+  `lib/classroom-utils.ts` (classroom roster, students, teachers reads and an
+  `activitylog` POST); `actions/flashcard.ts` and `actions/pratice.ts`
+  (flashcard decks, sentences-for-ordering); system `schooldashboard`
+  (licenses, users, activity); teacher class-roster history and student pages;
+  teacher create-new-student (classroom and classroom/students POSTs); admin
+  management, dashboard, and reports pages; Google OAuth start/callback and
+  the classroom OAuth callback redirect (OAuth only completes on the
+  registered app host).
+- Client-side (baked at build time, so they call the public host from any
+  page that mounts them): `hooks/teacher/useClassroomActions.ts` (classroom
+  reads and the reset-all-progress POST); `store/classroom-store.ts`;
+  `components/user-role-management.tsx` (admin user writes);
+  `components/handle-article.tsx` (passage list on teacher/system pages);
+  teacher components (`my-students`, `edit-student`, `assignment-page`,
+  `stories-select`), dashboard and license components, and
+  `client/services/create-firestore-service.ts`.
+- The tag smoke must not write through these callers: a write would land on
+  the legacy database, not v2. The post-move smoke (step 11) covers them,
+  with the rollback ready.
 
 Elapsed estimate: 10 minutes.
 

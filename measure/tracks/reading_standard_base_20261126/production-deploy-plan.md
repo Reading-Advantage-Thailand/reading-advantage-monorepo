@@ -118,11 +118,11 @@ value holds only a non-secret. The deploy command replaces the whole set (sectio
 | `VERTEX_CLIENT_EMAIL` | plain | live plain value (PV-7) | AI paths in the app and `packages/ai`. |
 | `VERTEX_PRIVATE_KEY` | secret | `ra-web-vertex-private-key` | AI paths in the app and `packages/ai`. |
 | `FIREBASE_PROJECT_ID` | plain | `reading-advantage` | Read by the app. |
-| `FIREBASE_CLIENT_EMAIL` | plain | live plain value (PV-7) | Carried from the live env; no direct read found in the app. |
-| `FIREBASE_PRIVATE_KEY` | secret | `ra-web-firebase-private-key` | Carried from the live env; no direct read found in the app. |
+| `FIREBASE_CLIENT_EMAIL` | plain | live plain value (PV-7) | Carried, unused by the monorepo app (no direct read found). |
+| `FIREBASE_PRIVATE_KEY` | secret | `ra-web-firebase-private-key` | Carried, unused by the monorepo app (no direct read found). |
 | `SERVICE_ACCOUNT_KEY` | secret | `ra-web-service-account-key` | Read by the app (`process.env.SERVICE_ACCOUNT_KEY`). |
-| `NEXTAUTH_URL` | legacy only, do not set | live plain value (PV-7) | No source reads it. Kept out of the new revision. |
-| `NEXTAUTH_SECRET` | legacy only, do not set | live secret `ra-web-nextauth-secret` | No source reads it. Do not create `AUTH_SECRET`. Kept out of the new revision. |
+| `NEXTAUTH_URL` | plain, `https://app.reading-advantage.com` | Carried, unused by the monorepo app (no source reads it). |
+| `NEXTAUTH_SECRET` | secret `ra-web-nextauth-secret` | Carried, unused by the monorepo app. Do not create `AUTH_SECRET`. |
 
 `GOOGLE_GENERATIVE_AI_API_KEY` is not set on the live service and is not
 carried: its only app reference (`apps/reading-advantage/utils/google.ts:5`)
@@ -142,8 +142,8 @@ validation requires it. The app starts and serves without it.
 
 ### 4.3 Must stay unset or absent
 
-- `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_PUBLIC_URL`, `NEXT_PUBLIC_URL`: no source reads them. Do not create `AUTH_SECRET`. The live names stay documented in section 4.1 as not-set.
-- `NEXT_PUBLIC_FIREBASE_*`: no direct read found (`cutover-auth-env.md`).
+- `NEXTAUTH_PUBLIC_URL`, `NEXT_PUBLIC_URL`: not live names and no source reads them. Do not create `AUTH_SECRET` (kept out for the fabricated name, not for a live one).
+- `NEXT_PUBLIC_FIREBASE_*`: not live names; no direct read found (`cutover-auth-env.md`).
 - `HOST_PROOF_ENABLED`: the hidden host-proof surface stays off. `IMPERSONATION_ENABLED`: impersonation stays off.
 - `RATE_LIMIT_INMEMORY_FASTPATH`: it is a development switch. The production limiter uses the database.
 - `DIRECT_DATABASE_URL`: only migrate jobs use it. The service does not.
