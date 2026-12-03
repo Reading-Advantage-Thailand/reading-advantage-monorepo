@@ -303,6 +303,12 @@ describe("P5.0 sign-in parity Red", () => {
     jest.restoreAllMocks();
   });
 
+  it("uses the app host for the Reading production sign-in base URL", () => {
+    expect(process.env.NEXT_PUBLIC_BASE_URL).toBe(
+      "https://app.reading-advantage.com",
+    );
+  });
+
   it("RED: Google callback route exists at the legacy path", () => {
     const google_route_present = googleRoutePresent();
     expect(google_route_present).toBe(1);
