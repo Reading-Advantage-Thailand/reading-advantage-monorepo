@@ -216,7 +216,7 @@ describe("P5.6a submitRating XP guard", () => {
       (row) =>
         row.userId === USER_ID &&
         row.targetId === ARTICLE_ID &&
-        [ActivityType.ARTICLE_RATING, ActivityType.ARTICLE_READ].includes(
+        ([ActivityType.ARTICLE_RATING, ActivityType.ARTICLE_READ] as ActivityType[]).includes(
           row.activityType as ActivityType,
         ),
     );
