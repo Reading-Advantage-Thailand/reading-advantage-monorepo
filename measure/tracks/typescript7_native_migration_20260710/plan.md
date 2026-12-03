@@ -1281,7 +1281,7 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
     proved, and the root/default pin and CI still resolve TypeScript 5.9.3. No blanket alias. No CI
     type gate second compiler.
 
-## Phase 6: Package regressions (future, 2 to 3 working days)
+## Phase 6: Package regressions (future, 2 to 3 working days) [checkpoint: 6584875]
 
 > Sequential order only: config, ai, domain, activity-react, activity-tutorial,
 > architecture-enforcement. One review pass per phase. Use the trial or candidate TypeScript 7
@@ -1301,7 +1301,7 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
 > TypeScript 5.9.3.
 
 - [~] Task: Fix app regressions in the named order, Primary Advantage last.
-  - Progress: P7.0 setup, P7.1 accounts and P7.2 Storytime done on branch ts7/phase5-20261202; P7.3 www in progress; marketing and Primary Advantage next.
+  - Progress: P7.0 to P7.4 done; P7.5 Primary Advantage local gates done; the Primary build runs in a one-off Cloud Build (PM decision 2026-12-03 09:35); phase closeout and reviews follow.
   - What: apply the Phase 3 fix set and Phase 5 decisions to each app against the actual 5.9.3
     control. Prove the candidate `next build` uses the TypeScript 7 candidate.
   - Done when: each app's type check, tests, and build pass under the TypeScript 7 candidate; no
