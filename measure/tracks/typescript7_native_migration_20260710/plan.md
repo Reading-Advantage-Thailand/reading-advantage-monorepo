@@ -1294,14 +1294,15 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
   - Done when: each package's `check-types` and tests pass under the trial TypeScript 7 candidate
     or hold a proved named tool-only exception. No escape added.
 
-## Phase 7: App regressions (future, 1 to 2 working days)
+## Phase 7: App regressions (future, 1 to 2 working days) [checkpoint: 03ddf5e]
 
 > Order: accounts, Storytime, www, marketing, Primary Advantage last. Use the trial or candidate
 > TypeScript 7 install and the actual TypeScript 5.9.3 control. Root/default pin and CI stay on
 > TypeScript 5.9.3.
 
-- [~] Task: Fix app regressions in the named order, Primary Advantage last.
-  - Progress: P7.0 to P7.5 done (P7.5 Cloud Build 6b1874be on d03c52304; Stage B 87 tests); phase closeout passed (99 tests); Review A and Review B passed; adversarial pass passed (seven test-tooling gaps to tech debt); phase acceptance waits for a model route (the picker gives only a free route at its limit).
+- [x] Task: Fix app regressions in the named order, Primary Advantage last.
+  - Evidence: phase acceptance PASS at 03ddf5e43 on branch ts7/phase5-20261202 (phase-acceptance-03ddf5e.json).
+  - Progress: Phase 7 accepted 2026-12-04 at 03ddf5e43; Phase 8 next.
   - What: apply the Phase 3 fix set and Phase 5 decisions to each app against the actual 5.9.3
     control. Prove the candidate `next build` uses the TypeScript 7 candidate.
   - Done when: each app's type check, tests, and build pass under the TypeScript 7 candidate; no
