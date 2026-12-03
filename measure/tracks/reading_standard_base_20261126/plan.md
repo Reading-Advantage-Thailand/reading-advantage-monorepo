@@ -640,6 +640,12 @@ Target `reading_advantage_v2` on the same instance, built by the monorepo migrat
   - Done when the plan names every secret and flag and changes no production state.
   - Evidence: (pending)
 
+- [~] Task: P5.6a Fix submitRating XP minting before the production deploy (late findings RB6-F1, N2, B-F4)
+  - Red: test submitRating rejects an absent server article without writes, uses awardXpOnce with one ledger award per user/article, rejects ratings outside 1–5, applies the shared 5-per-15-minute XP limit, preserves caller identity, and ignores client article data for existence and XP.
+  - Rate limit: `consumeXpRateLimit` uses `DEFAULT_RATE_LIMIT_CONFIG` (5 attempts per 15 minutes), the existing policy for comparable XP actions.
+  - Red evidence (`0cd60d0`): `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="submit-rating-xp-red"'` exits 1. Jest reports 1 suite failed, 5 tests failed, 1 passed, 6 total. The expected assertions fail for a missing article accepted and written, direct XP ledger writing without the user XP update, rating 6 accepted, the sixth submission accepted, and a client-supplied article accepted as existence. The caller identity test passes. The app reports a `DATABASE_URL` warning, but tests execute against the stateful DB fake.
+  - Red log: `measure/runs/reading_standard_base_20261126/red-0cd60d0-p56a.log`.
+
 - [ ] Task: P5.7 Night cutover runbook with rollback
   - Write the ordered steps: final dump, transform, deploy of the monorepo build no-traffic against the new DB, smoke, move of traffic. Rollback: traffic returns to `reading-advantage-web-00794-sdj` with the untouched legacy DB. Each step states its stop condition.
   - Done when the runbook covers every step and the rollback path.

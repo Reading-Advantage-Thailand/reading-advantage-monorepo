@@ -1,0 +1,194 @@
+/** @jest-environment node */
+jest.mock("@reading-advantage/db", () => {
+  const helpers =
+    require("../xp-authority/helpers/stateful-db") as typeof import("../xp-authority/helpers/stateful-db");
+  const actual = jest.requireActual("@reading-advantage/db");
+  return { ...actual, db: helpers.installStatefulDb() };
+});
+
+jest.mock("@reading-advantage/auth", () => {
+  const helpers =
+    require("../xp-authority/helpers/rate-bucket") as typeof import("../xp-authority/helpers/rate-bucket");
+  return helpers.installFaithfulRateLimit();
+});
+
+jest.mock("@/lib/session", () => ({ getCurrentUser: jest.fn() }));
+jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
+
+import { ActivityType } from "@/lib/enums";
+import { getCurrentUser } from "@/lib/session";
+import { submitRating } from "@/actions/rating";
+import {
+  dbRows,
+  resetStatefulDb,
+  seedRow,
+} from "../xp-authority/helpers/stateful-db";
+import { resetRateBuckets } from "../xp-authority/helpers/rate-bucket";
+
+const USER_ID = "submit-rating-user";
+const ARTICLE_ID = "123e4567-e89b-42d3-a456-426614174202";
+const ARTICLE_ID_TWO = "123e4567-e89b-42d3-a456-426614174203";
+const SERVER_ARTICLE = {
+  id: ARTICLE_ID,
+  title: "Server article",
+  raLevel: 3,
+  cefrLevel: "A2",
+  type: "article",
+  genre: "fiction",
+  subgenre: "adventure",
+};
+
+function rowsFor(table: string, targetId: string) {
+  return dbRows(table).filter(
+    (row) => row.targetId === targetId || row.activityId === targetId,
+  );
+}
+
+beforeEach(() => {
+  jest.clearAllMocks();
+  resetStatefulDb();
+  resetRateBuckets();
+  (getCurrentUser as jest.Mock).mockResolvedValue({ id: USER_ID, xp: 0 });
+  seedRow("users", {
+    id: USER_ID,
+    xp: 0,
+    level: 1,
+    cefrLevel: "A1-",
+  });
+  seedRow("articles", SERVER_ARTICLE);
+  seedRow("articles", {
+    ...SERVER_ARTICLE,
+    id: ARTICLE_ID_TWO,
+    title: "Second server article",
+  });
+});
+
+describe("P5.6a submitRating XP guard", () => {
+  test("a missing server article returns an error without activity or XP writes", async () => {
+    const result = await submitRating(
+      USER_ID,
+      "123e4567-e89b-42d3-a456-426614174299",
+      4,
+      { title: "Forged article", ra_level: 1, cefr_level: "A1" },
+    );
+
+    expect(result.success).toBe(false);
+    expect(result.error).toBeTruthy();
+    expect(result.xpEarned).toBe(0);
+    expect(dbRows("user_activity")).toHaveLength(0);
+    expect(dbRows("xp_logs")).toHaveLength(0);
+  });
+
+  test("rating XP uses the atomic authority and pays once per user and article", async () => {
+    const first = await submitRating(USER_ID, ARTICLE_ID, 4, SERVER_ARTICLE);
+    const second = await submitRating(USER_ID, ARTICLE_ID, 5, SERVER_ARTICLE);
+    const logs = dbRows("xp_logs").filter(
+      (row) => row.userId === USER_ID && row.activityId === ARTICLE_ID,
+    );
+    const activities = dbRows("user_activity").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.targetId === ARTICLE_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING,
+    );
+    const [user] = dbRows("users").filter((row) => row.id === USER_ID);
+
+    expect(first.success).toBe(true);
+    expect(first.xpEarned).toBe(10);
+    expect(second.success).toBe(true);
+    expect(second.xpEarned).toBe(0);
+    expect(logs).toHaveLength(1);
+    expect(logs[0].xpEarned).toBe(10);
+    expect(logs[0].activityType).toBe(ActivityType.ARTICLE_RATING);
+    expect(activities).toHaveLength(1);
+    expect(user.xp).toBe(10);
+  });
+
+  test("a rating outside 1 to 5 is refused without writes", async () => {
+    const result = await submitRating(USER_ID, ARTICLE_ID, 6, SERVER_ARTICLE);
+
+    expect(result.success).toBe(false);
+    expect(result.xpEarned).toBe(0);
+    expect(dbRows("user_activity")).toHaveLength(0);
+    expect(dbRows("xp_logs")).toHaveLength(0);
+  });
+
+  test("the sixth rating in 15 minutes is refused without a rating or XP write", async () => {
+    const ids = [
+      ARTICLE_ID,
+      ARTICLE_ID_TWO,
+      "123e4567-e89b-42d3-a456-426614174204",
+      "123e4567-e89b-42d3-a456-426614174205",
+      "123e4567-e89b-42d3-a456-426614174206",
+      "123e4567-e89b-42d3-a456-426614174207",
+    ];
+    for (const id of ids.slice(2)) {
+      seedRow("articles", { ...SERVER_ARTICLE, id, title: `Server ${id}` });
+    }
+
+    const results = await Promise.all(
+      ids.map((id) =>
+        submitRating(USER_ID, id, 3, {
+          ...SERVER_ARTICLE,
+          id,
+          title: `Client ${id}`,
+        }),
+      ),
+    );
+
+    expect(results[5].success).toBe(false);
+    expect(results[5].xpEarned).toBe(0);
+    expect(rowsFor("xp_logs", ids[5])).toHaveLength(0);
+    expect(rowsFor("user_activity", ids[5])).toHaveLength(0);
+  });
+
+  test("a caller cannot rate on behalf of another user", async () => {
+    const result = await submitRating("other-user", ARTICLE_ID, 4, SERVER_ARTICLE);
+
+    expect(result.success).toBe(false);
+    expect(result.xpEarned).toBe(0);
+    expect(dbRows("user_activity")).toHaveLength(0);
+    expect(dbRows("xp_logs")).toHaveLength(0);
+  });
+
+  test("the client article object cannot establish existence or supply stored details", async () => {
+    const forged = {
+      ...SERVER_ARTICLE,
+      id: "123e4567-e89b-42d3-a456-426614174299",
+      title: "Forged title",
+      ra_level: 99,
+      cefr_level: "C2",
+    };
+    const missing = await submitRating(
+      USER_ID,
+      forged.id,
+      4,
+      forged,
+    );
+    const valid = await submitRating(
+      USER_ID,
+      ARTICLE_ID,
+      4,
+      { ...forged, id: ARTICLE_ID },
+    );
+    const [ratingActivity] = dbRows("user_activity").filter(
+      (row) =>
+        row.targetId === ARTICLE_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING,
+    );
+    const [log] = dbRows("xp_logs").filter(
+      (row) => row.activityId === ARTICLE_ID,
+    );
+
+    expect(missing.success).toBe(false);
+    expect(missing.xpEarned).toBe(0);
+    expect(valid.success).toBe(true);
+    expect(ratingActivity.details).toMatchObject({
+      title: "Server article",
+      raLevel: 3,
+      cefr_level: "A2",
+    });
+    expect(log.xpEarned).toBe(10);
+    expect(dbRows("xp_logs")).toHaveLength(1);
+  });
+});
