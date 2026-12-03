@@ -104,9 +104,10 @@ const TARGETS_BY_ACTIVITY_TYPE: Readonly<Record<string, readonly string[]>> = {
   STORIES_RATING: ["stories"],
   CHAPTER_READ: ["chapters", "stories"],
   CHAPTER_RATING: ["chapters", "stories"],
-  MC_QUESTION: ["multiple_choice_questions", "articles", "chapters"],
-  SA_QUESTION: ["short_answer_questions", "articles", "chapters"],
-  LA_QUESTION: ["long_answer_questions", "articles", "chapters"],
+  // A story question writes the story id as its raw ledger target, so stories belong to the question types.
+  MC_QUESTION: ["multiple_choice_questions", "articles", "chapters", "stories"],
+  SA_QUESTION: ["short_answer_questions", "articles", "chapters", "stories"],
+  LA_QUESTION: ["long_answer_questions", "articles", "chapters", "stories"],
 };
 
 const CHAPTER_KEY = /^(.+)_(\d+)$/;
@@ -321,9 +322,16 @@ export const tables: TableTransform[] = [
       const id = required("users", row, "id");
       const schoolId = optionalParent(ctx, "schools", row, "school_id");
       const licenseLegacy = optional(row, "license_id");
-      // users.license_id has no foreign key and the license maps after its owner, so the id is only derived here.
-      // The runner checks that the license row exists before any write.
-      const licenseId = licenseLegacy === null ? null : mapIdValue("licenses", licenseLegacy);
+      // users.license_id has no foreign key. A license id with no license row becomes null, and the count
+      // per missing id is reported (no user data). The runner registers every license id before mapping.
+      let licenseId: string | null = null;
+      if (licenseLegacy !== null) {
+        if (ctx.resolveReference(["licenses"], licenseLegacy) !== null) {
+          licenseId = mapIdValue("licenses", licenseLegacy);
+        } else {
+          ctx.recordMissingLicense(licenseLegacy);
+        }
+      }
       const name = optional(row, "name");
       const { username, displayUsername } = deriveUsername({ id, email: optional(row, "email") }, ctx);
       ctx.registerUser(id, name, schoolId);
@@ -1071,6 +1079,12 @@ export const tables: TableTransform[] = [
       "user_id", "valid_until",
     ],
     async mapRow(row, ctx) {
+      // An insight of a user that is not in `users` cannot keep its foreign key: it is left out and counted.
+      const insightUser = optional(row, "user_id");
+      if (insightUser !== null && ctx.resolveReference(["users"], insightUser) === null) {
+        ctx.recordExclusion("ai_insights");
+        return null;
+      }
       return {
         id: ctx.mapId("ai_insights", required("ai_insights", row, "id")),
         insightType: mapEnumLabel("AIInsightType", required("ai_insights", row, "insight_type")),

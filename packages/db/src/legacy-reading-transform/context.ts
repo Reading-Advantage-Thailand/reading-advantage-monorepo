@@ -55,6 +55,14 @@ export interface TransformContext {
   usedUsernames: Set<string>;
   /** Names registered as existing on the target. */
   takenUsernames: Set<string>;
+  /** Rows a transform left out on purpose, by target table (reported as an expected difference). */
+  exclusions: Map<string, number>;
+  /** Counts a row left out of a table on purpose. */
+  recordExclusion(table: string): void;
+  /** Users per legacy license id that has no license row (the target license becomes null). */
+  missingLicenses: Map<string, number>;
+  /** Counts one user whose legacy license id has no license row. */
+  recordMissingLicense(legacyLicenseId: string): void;
 }
 
 /** Options for `createTransformContext`. */
@@ -167,5 +175,13 @@ export function createTransformContext(options: TransformContextOptions): Transf
     derivedUsernames: new Map<string, string>(),
     usedUsernames: new Set<string>(),
     takenUsernames: new Set<string>(),
+    exclusions: new Map<string, number>(),
+    recordExclusion(table) {
+      this.exclusions.set(table, (this.exclusions.get(table) ?? 0) + 1);
+    },
+    missingLicenses: new Map<string, number>(),
+    recordMissingLicense(legacyLicenseId) {
+      this.missingLicenses.set(legacyLicenseId, (this.missingLicenses.get(legacyLicenseId) ?? 0) + 1);
+    },
   };
 }

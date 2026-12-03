@@ -24,6 +24,23 @@ export interface ExecuteMigrationArgs {
   logError: (line: string) => void;
 }
 
+/** Reads the PostgreSQL code, table, and constraint from an error or the first error in its cause chain that has a code. */
+function pgFields(error: unknown): { code?: string; table_name?: string; constraint_name?: string } {
+  let current: unknown = error;
+  for (let depth = 0; depth < 4 && current && typeof current === "object"; depth += 1) {
+    const candidate = current as { code?: unknown; table_name?: unknown; constraint_name?: unknown; cause?: unknown };
+    if (typeof candidate.code === "string") {
+      return {
+        code: candidate.code,
+        ...(typeof candidate.table_name === "string" ? { table_name: candidate.table_name } : {}),
+        ...(typeof candidate.constraint_name === "string" ? { constraint_name: candidate.constraint_name } : {}),
+      };
+    }
+    current = candidate.cause;
+  }
+  return {};
+}
+
 /**
  * Runs the transform inside the two sessions. The runner verifies the target (counts and
  * invariants) before the target transaction commits, so nothing is checked after the commit:
@@ -52,9 +69,10 @@ export async function executeMigration(args: ExecuteMigrationArgs): Promise<numb
       args.logError(`failed: ${error.message}`);
     } else {
       // A database error message can hold row values (a unique key, for example): print codes only.
-      const pg = error as { code?: string; table_name?: string; constraint_name?: string };
+      // Drizzle wraps the driver error, so the PostgreSQL fields can sit on `error.cause`.
+      const found = pgFields(error);
       args.logError(
-        `failed: database or runtime error (code=${pg.code ?? "none"} table=${pg.table_name ?? "none"} constraint=${pg.constraint_name ?? "none"})`,
+        `failed: database or runtime error (code=${found.code ?? "none"} table=${found.table_name ?? "none"} constraint=${found.constraint_name ?? "none"})`,
       );
     }
     return 1;

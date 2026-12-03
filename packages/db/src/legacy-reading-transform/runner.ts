@@ -4,6 +4,7 @@
  * adapters and the CLI live in `scripts/legacy-reading-transform.ts`.
  * The log holds table names and counts only: no password, token, or personal value.
  */
+import { mergeLedgerRows, mergeLegacyLedger } from "./merge.js";
 import {
   LegacyTransformError,
   WRITE_ORDER,
@@ -287,13 +288,18 @@ export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResul
     throw new LegacyTransformError(`no write order for ${unknownTargets.join(", ")}`);
   }
 
-  // users.license_id has no foreign key, so the runner checks the parent row here.
-  const licenseIds = new Set((pending.get("licenses") ?? []).map((row) => String(row["id"])));
-  for (const row of pending.get("users") ?? []) {
-    const licenseId = row["licenseId"];
-    if (typeof licenseId === "string" && !licenseIds.has(licenseId)) {
-      throw new LegacyTransformError("missing parent row in licenses for users.licenseId");
-    }
+  // Expected differences, stated and counted (no user data): ledger duplicates merged, users with a license
+  // that has no license row, insights of users that are not in `users`.
+  const ledger = mergeLedgerRows(pending.get("xp_logs") ?? []);
+  pending.set("xp_logs", ledger.rows);
+  if (ledger.groups > 0) {
+    log?.(`expected difference: merged duplicate xp_logs rows: ${ledger.groups} groups, ${ledger.surplus} surplus rows`);
+  }
+  for (const [licenseId, count] of [...ctx.missingLicenses].sort(([x], [y]) => x.localeCompare(y))) {
+    log?.(`expected difference: users.license_id ${licenseId} has no license row: ${count} users set to null`);
+  }
+  for (const [table, count] of ctx.exclusions) {
+    log?.(`expected difference: ${table} excluded ${count} rows (the user is not in users)`);
   }
 
   const mappedCounts: Record<string, number> = {};
@@ -393,7 +399,8 @@ async function verifyAfterWrite(args: {
   const sourceDump: Record<string, LegacyRow[]> = {};
   const targetDump: Record<string, LegacyRow[]> = {};
   for (const entry of INVARIANT_TABLES) {
-    sourceDump[entry.legacy] = await readSource(entry.legacy);
+    const legacyRows = await readSource(entry.legacy);
+    sourceDump[entry.legacy] = entry.legacy === "XPLogs" ? mergeLegacyLedger(legacyRows) : legacyRows;
     targetDump[entry.target] = await readKeys(entry.target, entry.props);
   }
   const comparison = compareInvariants(
