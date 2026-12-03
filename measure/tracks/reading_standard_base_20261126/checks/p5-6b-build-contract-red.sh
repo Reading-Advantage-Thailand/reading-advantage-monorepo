@@ -61,12 +61,66 @@ def build_pipeline():
     names = re.findall(r'(?m)^  - name:\s*"([^"]+)"\s*$', config)
     docker = "gcr.io/cloud-builders/docker"
     assert names == [docker, docker], "config must contain exactly two Docker steps"
-    assert re.search(r"(?m)^      - build\s*$", config), "build step is missing"
-    assert re.search(r"(?m)^      - push\s*$", config), "push step is missing"
     image = "asia-southeast1-docker.pkg.dev/$PROJECT_ID/$_AR_REPO/reading-advantage-web:$_APP_SHA"
-    assert config.count(image) == 2, "build and push must use the plan's image tag"
-    assert re.search(rf"(?m)^      - {re.escape(image)}\s*$", config), (
-        "image tag must be a build or push argument"
+    steps = [
+        (match.group(0), match.start())
+        for match in re.finditer(
+            r"(?ms)^  - name:.*?(?=^  - name:|^images:|\Z)",
+            config,
+        )
+    ]
+
+    def step_args(step, offset):
+        return [
+            (match.group(1), offset + match.start(1))
+            for match in re.finditer(r"(?m)^      - (.+?)\s*$", step)
+        ]
+
+    build_steps = [
+        (step, offset, step_args(step, offset))
+        for step, offset in steps
+        if step_args(step, offset)[:1] and step_args(step, offset)[0][0] == "build"
+    ]
+    push_steps = [
+        (step, offset, step_args(step, offset))
+        for step, offset in steps
+        if step_args(step, offset)[:1] and step_args(step, offset)[0][0] == "push"
+    ]
+    assert len(build_steps) == 1, "config must have exactly one build step"
+    assert len(push_steps) == 1, "config must have exactly one push step"
+
+    _, _, build_args = build_steps[0]
+    tag_flags = [index for index, (value, _) in enumerate(build_args) if value == "-t"]
+    assert len(tag_flags) == 1, "build step must have exactly one -t image value"
+    tag_index = tag_flags[0] + 1
+    assert tag_index < len(build_args) and build_args[tag_index][0] == image, (
+        "build step -t value must equal the plan's image tag"
+    )
+
+    _, _, push_args = push_steps[0]
+    assert [value for value, _ in push_args] == ["push", image], (
+        "push step argument must equal the plan's image tag"
+    )
+
+    images_section = re.search(
+        r"(?ms)^images:\s*\n(.*?)(?=^[A-Za-z_][A-Za-z0-9_-]*:|\Z)",
+        config,
+    )
+    assert images_section, "images list is missing"
+    image_entries = [
+        (match.group(1), images_section.start(1) + match.start(1))
+        for match in re.finditer(r"(?m)^  - (.+?)\s*$", images_section.group(1))
+    ]
+    assert [value for value, _ in image_entries] == [image], (
+        "images list must contain exactly the plan's image tag"
+    )
+
+    expected_uses = sorted(
+        [build_args[tag_index][1], push_args[1][1], image_entries[0][1]]
+    )
+    actual_uses = [match.start() for match in re.finditer(re.escape(image), config)]
+    assert actual_uses == expected_uses, (
+        "image tag must appear only as the build -t value, push argument, and images entry"
     )
 
 
