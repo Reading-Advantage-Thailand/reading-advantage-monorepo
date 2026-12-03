@@ -33,9 +33,10 @@ the migration audit) or whose verified Google email matches `users.email`
 (the legacy linking rule).
 
 - Callback at the same path and domain as legacy:
-  `https://reading-advantage.com/api/auth/callback/google`. Same OAuth
+  `https://app.reading-advantage.com/api/auth/callback/google`. Same OAuth
   client: env `AUTH_GOOGLE_ID` plus the Google secret (secret name
-  `ra-web-auth-google-secret`). The OAuth client needs no console change.
+  `ra-web-auth-google-secret`). The OAuth client needs no console change
+  (the legacy app already signs in through it, so the URI is registered).
 - The monorepo implements the flow through the auth adapter
   (`packages/auth`). No NextAuth dependency exists in the repo and none is
   added. Provider code sits behind the adapter per `AGENTS.md`: the app

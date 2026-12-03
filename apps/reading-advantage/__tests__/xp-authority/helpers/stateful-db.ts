@@ -22,11 +22,13 @@
 import { Column, DrizzleQueryError, Param, SQL } from "drizzle-orm";
 import { getTableColumns } from "drizzle-orm";
 import {
+  accounts,
   articles,
   chapters,
   gameRankings,
   longAnswerQuestions,
   multipleChoiceQuestions,
+  schools,
   shortAnswerQuestions,
   stories,
   storyRecords,
@@ -82,6 +84,11 @@ const DEFS: TableDef[] = [
   // Mirrors user_activity_type_target_unique on (userId, activityType,
   // targetId), packages/db/src/schema/progress.ts:23-25.
   def(userActivity, "user_activity", [["userId", "activityType", "targetId"]], [], true),
+  // Mirrors accounts_user_provider_unique on (userId, providerId),
+  // packages/db/src/schema/users.ts:76.
+  def(accounts, "accounts", [["userId", "providerId"]]),
+  // schools.id is a uuid column; smoke-user tests seed the reserved school.
+  def(schools, "schools", [], ["id"]),
   // Mirrors xp_logs_user_activity_unique on (userId, activityId,
   // activityType), packages/db/src/schema/analytics.ts:20-27.
   def(xpLogs, "xp_logs", [["userId", "activityId", "activityType"]], [], true, [

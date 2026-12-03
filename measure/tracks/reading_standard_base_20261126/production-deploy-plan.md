@@ -17,7 +17,7 @@ the live service reads `PM verify: <command>`. The agent did not guess any such 
 | The image is one Dockerfile (`apps/reading-advantage/Dockerfile`): `node:22-alpine`, Next.js standalone output, port 8080, `CMD node apps/reading-advantage/server.js`. The Dockerfile has no `ARG` and no secret. | `Dockerfile` |
 | Migration `0076_xp_ledger_activity_type_key` is the last one. The rehearsal restored a database with 77 ledger rows. | `rehearsal-p55.md` |
 | Migration 0054 needs no new grant. PM, 2026-12-03 05:30: 'production needs no new grant for migration 0054 (checked 05:35: reading-advantage-production has SET on durable_job_audit_owner). The production login has no membership in durable_job_queue_runtime, and 0052 does not need it.' | `cutover-runbook.md` |
-| Google sign-in callback path: `/api/auth/callback/google`. The redirect URI is `https://reading-advantage.com/api/auth/callback/google`, built from `NEXT_PUBLIC_BASE_URL`. | `signin-parity-spec.md`, `packages/api/src/routes/auth/google.ts` |
+| Google sign-in callback path: `/api/auth/callback/google`. The redirect URI is `https://app.reading-advantage.com/api/auth/callback/google`, built from `NEXT_PUBLIC_BASE_URL`. | `signin-parity-spec.md`, `packages/api/src/routes/auth/google.ts` |
 
 ## 2. The existing Cloud Build file must not be used
 
@@ -37,7 +37,7 @@ A follow-up code task replaces it with the file in section 3. This plan only spe
 ### 3.1 Rules
 
 - One Docker build step and one push step. No deploy step. No `gcloud run` in the build file.
-- The build argument list holds one non-secret value only: `NEXT_PUBLIC_BASE_URL=https://reading-advantage.com`.
+- The build argument list holds one non-secret value only: `NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com`.
   Next.js inlines `NEXT_PUBLIC_*` values into the client bundle at build time. The client code reads this value in
   `utils/fetch-data.ts`, `lib/fetchMoreArticles.ts`, `hooks/teacher/useClassroomActions.ts`, and
   `client/services/create-firestore-service.ts`. The review build had no such argument and used relative paths.
@@ -69,7 +69,7 @@ steps:
     args:
       - build
       - --build-arg
-      - NEXT_PUBLIC_BASE_URL=https://reading-advantage.com
+      - NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com
       - -f
       - apps/reading-advantage/Dockerfile
       - -t
@@ -84,6 +84,12 @@ options:
   diskSizeGb: 100
   logging: CLOUD_LOGGING_ONLY
 ```
+
+Note: the committed `apps/reading-advantage/cloudbuild-web.yaml` still carries
+`NEXT_PUBLIC_BASE_URL=https://reading-advantage.com` because the immutable
+P5.6b Red check pins that exact string. Flipping the build arg to the app
+host needs a Red update before the image build; do not hand-edit the file
+for the host.
 
 `_AR_REPO` and `_APP_SHA` are non-secret substitutions. The build project and the repository are open values (PV-1).
 The review build ran in project `primary-advantage` because the repository `primary-advantage-repo` lives only there.
@@ -100,35 +106,45 @@ value holds only a non-secret. The deploy command replaces the whole set (sectio
 | Name | Kind | Value or Secret Manager name | Note |
 | --- | --- | --- | --- |
 | `NODE_ENV` | plain | `production` | The image also sets it. |
-| `NEXT_PUBLIC_BASE_URL` | plain, and build argument | `https://reading-advantage.com` | Server code reads it at run time. The client bundle gets it at build time. |
-| `DATABASE_URL` | secret | new secret, proposed name `ra-web-database-url-v2` (PM verify: PV-6) | Socket form: `postgresql://USER:PASSWORD@localhost/reading_advantage_v2?host=/cloudsql/reading-advantage:asia-southeast1:cloud-sql`. The `db` client throws in production when it is unset. |
+| `NEXT_PUBLIC_BASE_URL` | plain, and build argument | `https://app.reading-advantage.com` | Server code reads it at run time. The client bundle gets it at build time. |
+| `DATABASE_URL` | secret | `ra-web-database-url-v2` (exists; the compute service account can read it) | Socket form: `postgresql://USER:PASSWORD@localhost/reading_advantage_v2?host=/cloudsql/reading-advantage:asia-southeast1:cloud-sql`. The `db` client throws in production when it is unset. |
 | `AUTH_GOOGLE_SECRET` | secret | `ra-web-auth-google-secret` | The legacy OAuth client secret. Read only through `lib/env.ts`. Never logged. |
-| `AUTH_GOOGLE_ID` | secret or plain | PM verify: PV-7 (the secret that holds the legacy client id; the id is not a secret) | Same OAuth client as the legacy app. |
-| `ACCESS_KEY` | secret | PM verify: PV-7 | Scheduler key (`lib/env.ts`). |
-| `DISCORD_WEBHOOK_URL` | secret | PM verify: PV-7 | `lib/env.ts`. |
-| `GOOGLE_TEXT_TO_SPEECH_API_KEY` | secret | PM verify: PV-7 | `lib/env.ts`. |
-| `CLASSROOM_CLIENT_ID`, `CLASSROOM_CLIENT_SECRET` | secret | PM verify: PV-7 | Google Classroom link (`utils/classroom.ts`). |
-| `CLASSROOM_REDIRECT_URI` | plain | PM verify: PV-8 | It must equal an authorized redirect URI of the Classroom OAuth client. |
-| `OPENAI_API_KEY` | secret | PM verify: PV-7 | AI paths in the app. |
-| `GOOGLE_GENERATIVE_AI_API_KEY` | secret | PM verify: PV-7 | AI paths in the app. |
-| `VERTEX_CLIENT_EMAIL`, `VERTEX_PRIVATE_KEY` | secret | PM verify: PV-7 | AI paths in the app and `packages/ai`. |
-| `FIREBASE_PROJECT_ID` | plain | PM verify: PV-7 | Read by the app. |
-| `SERVICE_ACCOUNT_KEY` | secret | PM verify: PV-7 | Read by the app (`process.env.SERVICE_ACCOUNT_KEY`). |
+| `AUTH_GOOGLE_ID` | plain | live plain value (PV-7) | Same OAuth client as the legacy app. The id is not a secret. |
+| `ACCESS_KEY` | secret | PV-7: every `ra-web-*` secret below exists | Scheduler key (`lib/env.ts`). |
+| `DISCORD_WEBHOOK_URL` | secret | `ra-web-discord-webhook-url` | `lib/env.ts`. |
+| `GOOGLE_TEXT_TO_SPEECH_API_KEY` | secret | `ra-web-google-text-to-speech-api-key` | `lib/env.ts`. |
+| `CLASSROOM_CLIENT_ID` | plain | live plain value (PV-7) | Google Classroom link (`utils/classroom.ts`). |
+| `CLASSROOM_CLIENT_SECRET` | secret | `ra-web-classroom-client-secret` | Google Classroom link (`utils/classroom.ts`). |
+| `CLASSROOM_REDIRECT_URI` | plain | `https://app.reading-advantage.com/api/v1/classroom/oauth2/callback` | Served by `app/api/v1/classroom/oauth2/callback/route.ts` through `utils/classroom.ts`; the live value host matches the app host. It must equal an authorized redirect URI of the Classroom OAuth client. |
+| `OPENAI_API_KEY` | secret | `ra-web-openai-api-key` | AI paths in the app. |
+| `VERTEX_CLIENT_EMAIL` | plain | live plain value (PV-7) | AI paths in the app and `packages/ai`. |
+| `VERTEX_PRIVATE_KEY` | secret | `ra-web-vertex-private-key` | AI paths in the app and `packages/ai`. |
+| `FIREBASE_PROJECT_ID` | plain | `reading-advantage` | Read by the app. |
+| `FIREBASE_CLIENT_EMAIL` | plain | live plain value (PV-7) | Carried from the live env; no direct read found in the app. |
+| `FIREBASE_PRIVATE_KEY` | secret | `ra-web-firebase-private-key` | Carried from the live env; no direct read found in the app. |
+| `SERVICE_ACCOUNT_KEY` | secret | `ra-web-service-account-key` | Read by the app (`process.env.SERVICE_ACCOUNT_KEY`). |
+| `NEXTAUTH_URL` | legacy only, do not set | live plain value (PV-7) | No source reads it. Kept out of the new revision. |
+| `NEXTAUTH_SECRET` | legacy only, do not set | live secret `ra-web-nextauth-secret` | No source reads it. Do not create `AUTH_SECRET`. Kept out of the new revision. |
+
+`GOOGLE_GENERATIVE_AI_API_KEY` is not set on the live service and is not
+carried: its only app reference (`apps/reading-advantage/utils/google.ts:5`)
+is commented out, it is absent from the `lib/env.ts` schema, and no startup
+validation requires it. The app starts and serves without it.
 
 ### 4.2 Optional, with a decision
 
 | Name | Default in this plan | Note |
 | --- | --- | --- |
-| `DATABASE_POOL_MAX` | `3` | The review service used 3. See the connection budget in section 6. |
-| `TRUST_PROXY_COUNT` | PM decision: PV-5 | `getClientIp` takes the entry `N` places left of the right end of `X-Forwarded-For`. The value depends on the path to the service (a domain mapping, or a load balancer). Without it, the rate limiter trusts the leftmost entry, which a client can forge. |
-| `NEXT_PUBLIC_APP_URL` | PM verify: PV-8 | Two reads in the app. Set it equal to `NEXT_PUBLIC_BASE_URL` unless the live value differs. |
+| `DATABASE_POOL_MAX` | `3`, decided: new revision min 0, max 4 instances | At most 12 pooled connections, inside the tier default `max_connections` 50 (PV-3) shared with the other apps on the instance. Unset means 3 (`packages/db/src/connection-options.ts`). |
+| `TRUST_PROXY_COUNT` | `1`, decided (PM 2026-12-03 decision 6) | One trusted proxy hop: Google's front end (Cloud Run domain mapping, no load balancer, PV-5). `getClientIp` (`packages/api/src/routes/auth/client-ip.ts:61-64`) skips the 1 rightmost X-Forwarded-For entry the front end appended and takes the entry to its left: the client IP as observed by Google. Without it, the login rate limiter trusts the leftmost entry, which a client can forge. The code has no mode that returns the rightmost entry itself; the tag-URL forged-header smoke (runbook step 9) proves the assumption — if the logged IP is the forged one, the append count differs and the traffic move stops. |
+| `NEXT_PUBLIC_APP_URL` | `https://app.reading-advantage.com`, decided (equals `NEXT_PUBLIC_BASE_URL`) | Two reads in the app (`actions/flashcard.ts:289`, `actions/pratice.ts:61`) fall back to `http://localhost:3000` when unset. |
 | `RESEND_API_KEY`, `RESEND_FROM` | unset until a mail feature needs them | Validated by `lib/env.ts` as optional. |
 | `GOOGLE_CLOUD_PROJECT_ID`, `GOOGLE_PROJECT_ID`, `GOOGLE_APPLICATION_CREDENTIALS` | unset | Validated as optional. A file credential does not fit Cloud Run. |
 
 ### 4.3 Must stay unset or absent
 
-- `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_PUBLIC_URL`, `NEXT_PUBLIC_URL`: no source reads them. Do not create `AUTH_SECRET`.
-- `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, `NEXT_PUBLIC_FIREBASE_*`: no direct read found (`cutover-auth-env.md`).
+- `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_PUBLIC_URL`, `NEXT_PUBLIC_URL`: no source reads them. Do not create `AUTH_SECRET`. The live names stay documented in section 4.1 as not-set.
+- `NEXT_PUBLIC_FIREBASE_*`: no direct read found (`cutover-auth-env.md`).
 - `HOST_PROOF_ENABLED`: the hidden host-proof surface stays off. `IMPERSONATION_ENABLED`: impersonation stays off.
 - `RATE_LIMIT_INMEMORY_FASTPATH`: it is a development switch. The production limiter uses the database.
 - `DIRECT_DATABASE_URL`: only migrate jobs use it. The service does not.
@@ -177,7 +193,7 @@ gcloud run deploy reading-advantage-web \
   --image="$WEB_IMAGE_DIGEST" \
   --no-traffic --tag="mono-${APP_SHA:0:7}" \
   --add-cloudsql-instances=reading-advantage:asia-southeast1:cloud-sql \
-  --set-env-vars="NODE_ENV=production,NEXT_PUBLIC_BASE_URL=https://reading-advantage.com,..." \
+  --set-env-vars="NODE_ENV=production,NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com,..." \
   --set-secrets="DATABASE_URL=...:latest,AUTH_GOOGLE_SECRET=ra-web-auth-google-secret:latest,..."
 ```
 
@@ -195,7 +211,7 @@ of section 4, with `...` standing for the rest of that table. Do not use `--upda
    the section 4 list exactly (a script compares the sets); no name from section 4.3 is present; the image digest equals the build digest.
 4. Smoke on the tag URL against `reading_advantage_v2`: sign-in with email and password for the two synthetic users,
    an MCQ answer, a game completion, the xp-logs page. Writes go to v2 only. The legacy database is not touched.
-5. Google sign-in cannot run on the tag URL: the redirect URI points at `https://reading-advantage.com`. It moves to the
+5. Google sign-in cannot run on the tag URL: the redirect URI points at `https://app.reading-advantage.com`. It moves to the
    P5.7 smoke after the traffic move. Do not register the tag URL with the OAuth client.
 6. The traffic move and the rollback belong to P5.7. Rollback returns 100 % to `reading-advantage-web-00794-sdj`, with the legacy database untouched.
 
@@ -206,9 +222,9 @@ of section 4, with `...` standing for the rest of that table. Do not use `--upda
 | P1 | P5.6a (the `submitRating` fix) merged, with a new `APP_SHA`. | Open: a Red role is adding P5.6a. This plan does not edit it. |
 | P2 | Migration 0054 grant. | None needed (PM 2026-12-03 05:30). |
 | P3 | `reading_advantage_v2` restored, owners and ACLs set, journal 77, checks passed (rehearsal done on the rehearsal copy). | Open until the cutover. |
-| P4 | The Google OAuth client lists `https://reading-advantage.com/api/auth/callback/google` as an authorized redirect URI. | PV-8 |
+| P4 | The Google OAuth client lists `https://app.reading-advantage.com/api/auth/callback/google` as an authorized redirect URI. | PV-8 |
 | P5 | All secrets of section 4 exist in Secret Manager and the service account can read them. | PV-7 |
-| P6 | Domain mapping or load balancer of `reading-advantage.com` points at the Cloud Run service. | PV-5 |
+| P6 | The Cloud Run domain mapping of `app.reading-advantage.com` points at the Cloud Run service (no load balancer). | PV-5 |
 | C1 | Code: the P5.6a fix. | task P5.6a |
 | C2 | Code: `ARG NEXT_PUBLIC_BASE_URL` and `ENV` in the Dockerfile `builder` stage. | to be tasked |
 | C3 | Code: add `apps/reading-advantage/cloudbuild-web.yaml` (section 3.3) and retire `cloudbuild.yaml`. | to be tasked |
@@ -233,11 +249,11 @@ Each command is read-only. Replace nothing; the values are fixed in this file.
 
 | Id | What | Command |
 | --- | --- | --- |
-| PV-1 | Artifact Registry repositories and which project holds the web image repository | `gcloud artifacts repositories list --project=reading-advantage --location=asia-southeast1` and the same with `--project=primary-advantage` |
+| PV-1 | Artifact Registry repository holding the web image: `asia-southeast1-docker.pkg.dev/reading-advantage/web/reading-advantage-web` (project `reading-advantage`, repo `web`). Build project = reading-advantage. | `gcloud artifacts repositories list --project=reading-advantage --location=asia-southeast1` |
 | PV-2 | Live service settings: service account, ingress, CPU, memory, concurrency, timeout, min and max instances, traffic rule, Cloud SQL attachment, VPC | `gcloud run services describe reading-advantage-web --project=reading-advantage --region=asia-southeast1 --format=yaml` |
 | PV-3 | Instance tier and `max_connections` flag, for the connection budget | `gcloud sql instances describe cloud-sql --project=reading-advantage --format='value(settings.tier,settings.databaseFlags)'` |
 | PV-4 | Logins on the instance, and the owner of the new database | `gcloud sql users list --instance=cloud-sql --project=reading-advantage` and `gcloud sql databases list --instance=cloud-sql --project=reading-advantage` |
-| PV-5 | How `reading-advantage.com` reaches the service (decides `TRUST_PROXY_COUNT`) | `gcloud beta run domain-mappings list --project=reading-advantage --region=asia-southeast1` and `gcloud compute forwarding-rules list --project=reading-advantage` |
+| PV-5 | How `app.reading-advantage.com` reaches the service (decides `TRUST_PROXY_COUNT`) | Cloud Run domain mapping only; `gcloud beta run domain-mappings list --project=reading-advantage` (no forwarding rules: no load balancer) |
 | PV-6 | Whether a v2 database-URL secret exists | `gcloud secrets list --project=reading-advantage --filter='name~database'` |
 | PV-7 | Names of the existing secrets for the section 4.1 values, and that the service account can read them | `gcloud secrets list --project=reading-advantage` and `gcloud secrets get-iam-policy <name> --project=reading-advantage` for each name |
 | PV-8 | Live plain values of `CLASSROOM_REDIRECT_URI`, `NEXT_PUBLIC_APP_URL`, `FIREBASE_PROJECT_ID`; the Google OAuth redirect URIs (console: APIs and Services, Credentials, the client behind `AUTH_GOOGLE_ID`; no `gcloud` command reads them) | the PV-2 output (names and non-secret values only; do not paste secret values) |

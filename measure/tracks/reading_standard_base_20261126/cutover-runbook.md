@@ -20,6 +20,7 @@ The legacy database `reading_advantage` is never changed in place.
 - [ ] 5 `pg_dump -Fc` of the local target recorded with sha256 (agent)
 - [ ] 6 Restore into `reading_advantage_v2` through the proxy, ownership and privilege step, schema and journal check, repo migrate no-op (PM)
 - [ ] 7 Data checks on v2 pass (the P5.5 list) (PM, agent reads the outputs)
+- [ ] 7b Smoke user created on v2 after the checks pass (PM)
 - [ ] 8 No-traffic tagged revision of `reading-advantage-web` against v2 deployed, PV-10 proof recorded (PM, G4)
 - [ ] 9 Tag-URL smoke passes, no Google (PM)
 - [ ] 10 Traffic moved to the new revision (Daniel/PM gate, G5)
@@ -56,6 +57,21 @@ Kept as PM/Daniel gates: PV-1 to PV-8 answers, G1 secrets and IAM, G5 traffic
 move, G6 public statements, G7 rollback execution, rehearsal grant revoke,
 rehearsal database removal.
 
+## Night decisions (PM, 2026-12-03 16:50)
+
+- Night: Friday 2026-12-04. The write gap starts 23:00 ICT (step 1).
+- The PM runs the traffic move (step 10, gate G5) and any rollback (step 12,
+  gate G7). Daniel gets the time in advance; he does not need to act.
+- The PM accepts the five orchestrator defaults above: release source and
+  `APP_SHA`, the short write gap, the export bucket
+  `gs://backupsqldatabase/reading-cutover/`, the dedicated smoke user
+  (created on v2 after the restore, disabled after P5.8, never deleted), and
+  the connection budget (new revision min 0, max 4 instances,
+  `DATABASE_POOL_MAX=3`).
+- No public announcement of the cutover (gate G6: none).
+- The rehearsal grant is revoked after the cutover. The rehearsal databases
+  stay (removal is a deletion, Daniel's gate, later).
+
 ## 0. Prerequisites (who: PM)
 
 - P5.6a/b/c/d merged into the release branch. The PM decides the merge or the
@@ -72,7 +88,7 @@ rehearsal database removal.
   `ra-web-database-url-v2`); PV-7 every section 4 secret name and the service
   account read grant; PV-8 `CLASSROOM_REDIRECT_URI`, `NEXT_PUBLIC_APP_URL`,
   `FIREBASE_PROJECT_ID`, and the Google OAuth redirect URI
-  `https://reading-advantage.com/api/auth/callback/google` listed in the
+  `https://app.reading-advantage.com/api/auth/callback/google` listed in the
   console.
 - The image is built with `apps/reading-advantage/cloudbuild-web.yaml` from the
   `APP_SHA` archive (deploy plan section 3, gate G2). Expected output:
@@ -233,6 +249,36 @@ red line.
 
 Elapsed estimate: about 3 minutes (rehearsal Cloud checks).
 
+## 7b. Create the smoke user on v2 (who: PM)
+
+Only after the step 7 checks pass, so the migrated counts stay exact. The
+script refuses any database name other than `reading_advantage_v2` or
+`reading_advantage_cutover_rehearsal`, is idempotent, never logs the password,
+and prints only the user id. After P5.8 the same script disables the user
+(no delete).
+
+```bash
+read -r -s -p "Smoke user password: " SMOKE_PASSWORD
+export SMOKE_PASSWORD
+export SMOKE_SCHOOL_ID="<reserved-school-uuid>"
+export SMOKE_EMAIL="smoke-cutover@reading-advantage.invalid"
+export SMOKE_USERNAME="smoke-cutover"
+DATABASE_URL="postgresql://USER:PASSWORD@127.0.0.1:15433/reading_advantage_v2" pnpm --filter reading-advantage smoke-user
+```
+
+Disable after P5.8 (same environment, no password needed):
+
+```bash
+DATABASE_URL="postgresql://USER:PASSWORD@127.0.0.1:15433/reading_advantage_v2" pnpm --filter reading-advantage smoke-user --disable
+```
+
+- Expected output: one printed user id; a rerun prints the same id and changes nothing.
+- Stop condition: a refusal error (wrong database name), a missing school id, or a second user or account row for the smoke email.
+- Record the printed user id in the night record: P5.8 compares account for
+  the smoke writes, and step 13 disables this exact user.
+
+Elapsed estimate: 1 minute.
+
 ## 8. No-traffic tagged deploy of the monorepo image (who: PM, gate G4)
 
 - Pin traffic first if the service follows the latest revision: pin 100 % to
@@ -246,7 +292,7 @@ gcloud run deploy reading-advantage-web \
   --image="$WEB_IMAGE_DIGEST" \
   --no-traffic --tag="mono-${APP_SHA:0:7}" \
   --add-cloudsql-instances=reading-advantage:asia-southeast1:cloud-sql \
-  --set-env-vars="NODE_ENV=production,NEXT_PUBLIC_BASE_URL=https://reading-advantage.com,..." \
+  --set-env-vars="NODE_ENV=production,NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com,NEXT_PUBLIC_APP_URL=https://app.reading-advantage.com,TRUST_PROXY_COUNT=1,DATABASE_POOL_MAX=3,..." \
   --set-secrets="DATABASE_URL=ra-web-database-url-v2:latest,AUTH_GOOGLE_SECRET=ra-web-auth-google-secret:latest,..."
 ```
 
@@ -266,8 +312,15 @@ Elapsed estimate: 15 minutes with proofs.
 - Sign-in page 200; article read with Thai translation; questions render; an
   MCQ answer; a game completion once with `xpEarned` and a `duplicate:true`
   retry; `xp-logs` 200; a rating (P5.6a/c).
+- Forged-header probe (blocking): send `X-Forwarded-For: 1.2.3.4` with a
+  login attempt and show the rate-limit key and the audit log client IP. They
+  must not be `1.2.3.4`: with `TRUST_PROXY_COUNT=1` the app takes the entry
+  left of the single Google-appended rightmost entry (the client IP as
+  observed by the front end). If the logged IP is `1.2.3.4`, the append-count
+  assumption is wrong: stop, keep traffic at 0 %, and revisit the value
+  before any traffic move.
 - Writes go to v2 only. Google sign-in cannot run here: the redirect URI
-  points at `https://reading-advantage.com`, so it moves to step 11. Do not
+  points at `https://app.reading-advantage.com`, so it moves to step 11. Do not
   register the tag URL with the OAuth client.
 - Record every smoke-write account and row so P5.8 compares account for them.
 - Expected output: each item PASS with its transcript. Stop condition: any
@@ -275,7 +328,7 @@ Elapsed estimate: 15 minutes with proofs.
 
 Elapsed estimate: 10 minutes.
 
-## 10. Move traffic (who: Daniel with the PM, gate G5)
+## 10. Move traffic (who: PM runs, Daniel gets the time in advance, gate G5)
 
 ```bash
 gcloud run services update-traffic reading-advantage-web --project=reading-advantage --region=asia-southeast1 --to-revisions=NEW_REVISION=100
@@ -289,7 +342,7 @@ Elapsed estimate: 5 minutes plus the 30-minute watch.
 
 ## 11. Production smoke including Google sign-in (who: PM)
 
-- On `https://reading-advantage.com`: Google sign-in with a test account (the
+- On `https://app.reading-advantage.com`: Google sign-in with a test account (the
   MOVED P5.5 item); email plus password sign-in; lesson read; question answer;
   game completion; XP ledger write; a rating (P5.6a/c).
 - Expected output: each item PASS. Stop condition: any red item triggers the
