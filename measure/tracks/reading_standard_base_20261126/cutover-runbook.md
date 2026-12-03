@@ -133,11 +133,14 @@ Elapsed estimate: 10 minutes.
 ## 2. Fresh export of `reading_advantage` (who: PM)
 
 ```bash
-gcloud sql export sql CLOUD_SQL_INSTANCE "gs://EXPORT_BUCKET/reading_advantage-YYYYMMDD-HHMM.sql.gz" --project=reading-advantage --database=reading_advantage
+gcloud sql export sql CLOUD_SQL_INSTANCE "gs://backupsqldatabase/reading-cutover/reading_advantage-YYYYMMDD-HHMM.sql.gz" --project=reading-advantage --database=reading_advantage
+gcloud storage cp "gs://backupsqldatabase/reading-cutover/reading_advantage-YYYYMMDD-HHMM.sql.gz" ./reading_advantage-YYYYMMDD-HHMM.sql.gz
 sha256sum "reading_advantage-YYYYMMDD-HHMM.sql.gz" | tee export.sha256
 ```
 
-- `EXPORT_BUCKET` is a PM-decided bucket in project `reading-advantage`.
+- The export bucket is fixed by PM decision 3:
+  `gs://backupsqldatabase/reading-cutover/` (same bucket as the rehearsal,
+  new folder).
 - Expected output: the export operation reports SUCCESS; the local `.gz`
   downloads with the recorded sha256.
 - Stop condition: export failure, a checksum mismatch on download, or a file
@@ -151,7 +154,8 @@ Elapsed estimate: about 6 minutes (rehearsal file times).
 read -r -s -p "Local Postgres superuser password: " PGPASSWORD
 export PGPASSWORD
 export PGPORT=55432 PGUSER=postgres
-docker run -d --name cutover-pg -p 127.0.0.1:55432:5432 \
+export PG_CONTAINER=cutover-pg LEGACY_DB=reading_advantage_legacy_local
+docker run -d --name "$PG_CONTAINER" -p 127.0.0.1:55432:5432 \
   -e POSTGRES_PASSWORD="$PGPASSWORD" postgres:17.12
 ```
 
@@ -183,7 +187,8 @@ Elapsed estimate: 10 s load (rehearsal) plus count comparison.
 ## 4. Local migrate and the real CLI transform (who: agent)
 
 ```bash
-export PGPORT=55432
+test "$PGPORT" = "55432" || { echo "STOP: PGPORT is $PGPORT, not the local container port"; exit 1; }
+test "${PGHOST:-127.0.0.1}" = "127.0.0.1" || { echo "STOP: PGHOST is $PGHOST, not the loopback host"; exit 1; }
 createdb -h 127.0.0.1 -p "$PGPORT" -U postgres reading_advantage_v2
 DATABASE_URL="postgresql://postgres:${PGPASSWORD}@127.0.0.1:${PGPORT}/reading_advantage_v2" pnpm --filter @reading-advantage/db migrate
 export SRC_DB=reading_advantage_legacy_local TGT_DB=reading_advantage_v2
@@ -237,24 +242,53 @@ Elapsed estimate: 11 s (rehearsal).
   `cloud_sql_proxy -instances=` form is obsolete):
   `cloud-sql-proxy --address 127.0.0.1 --port 15433 "$FULL_CONNECTION"`,
   where `FULL_CONNECTION` is `reading-advantage:asia-southeast1:cloud-sql`.
+- Precondition before the empty step (read-only): the live service still
+  serves 100 % from the legacy revision `reading-advantage-web-00794-sdj`
+  and no revision serves v2 yet (this step runs before the step 8 deploy).
+  A repeat after the traffic move would empty live v2, so the drop runs
+  only under this output.
+- `DROP OWNED BY` also revokes the load role's grants on shared objects
+  such as databases, so record the target database ACL before and after
+  the empty step and paste both into the night record:
+
+```bash
+PGPASSWORD="$ADMIN_PASS" psql "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=${LOAD_ROLE} sslmode=disable" -tAc "SELECT datacl FROM pg_database WHERE datname = 'reading_advantage_v2'" | tee datacl-before.txt
+```
+
 - Empty the target FIRST, exactly in this rehearsed order (round 3):
+  prove the connection lands on the empty target as the restore login,
   set the audit-owner role, drop what the load login owns, then check that
-  `pgcrypto` still works and the table count is 0:
+  `pgcrypto` still works and that no users row (and no table) remains:
 
 ```bash
 PGPASSWORD="$ADMIN_PASS" psql "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=${LOAD_ROLE} sslmode=disable" -v ON_ERROR_STOP=1 -v load_role="$LOAD_ROLE" <<'SQL'
+SELECT current_database() AS db, current_user AS usr;
 BEGIN;
 SET LOCAL ROLE durable_job_audit_owner;
 DROP OWNED BY :"load_role";
 SELECT CASE WHEN count(*) = 1 THEN 'pgcrypto ok' ELSE 'pgcrypto MISSING' END FROM pg_extension WHERE extname = 'pgcrypto';
 SELECT count(*) AS public_tables FROM pg_tables WHERE schemaname = 'public';
+SELECT CASE WHEN to_regclass('public.users') IS NULL THEN 0 ELSE (SELECT count(*) FROM users) END AS user_rows;
 COMMIT;
 SQL
 ```
 
-- Expected output: `pgcrypto ok`, `public_tables = 0`. Stop condition: any
+- Expected output: `db = reading_advantage_v2`, `usr` is the restore login,
+  `pgcrypto ok`, `public_tables = 0`, `user_rows = 0`. Stop condition: any
   other output (a non-empty target stops the night here; never drop the
-  database itself).
+  database itself). A repeat after the traffic move would empty live v2,
+  so this exact output gates the drop.
+- After the empty step, capture the ACL again and compare, then paste both
+  into the night record:
+
+```bash
+PGPASSWORD="$ADMIN_PASS" psql "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=${LOAD_ROLE} sslmode=disable" -tAc "SELECT datacl FROM pg_database WHERE datname = 'reading_advantage_v2'" | tee datacl-after.txt
+diff datacl-before.txt datacl-after.txt
+```
+
+- Stop condition: any ACL change beyond the removal of the load role's own
+  grants (the audit-owner grants from the ownership step must still match
+  the rehearsal).
 - Restore with the extension entries removed from the list (rehearsed):
   `pg_restore -j 4 --no-owner --role="$LOAD_ROLE"` against
   `host=127.0.0.1 port=15433 dbname=reading_advantage_v2`.
@@ -345,15 +379,32 @@ gcloud run deploy reading-advantage-web \
   --project=reading-advantage --region=asia-southeast1 \
   --image="$WEB_IMAGE_DIGEST" \
   --no-traffic --tag="mono-${APP_SHA:0:7}" \
+  --min-instances=0 --max-instances=4 \
   --add-cloudsql-instances=reading-advantage:asia-southeast1:cloud-sql \
   --set-env-vars="NODE_ENV=production,NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com,NEXT_PUBLIC_APP_URL=https://app.reading-advantage.com,TRUST_PROXY_COUNT=1,CLIENT_IP_FROM=xff-rightmost,DATABASE_POOL_MAX=3,..." \
   --set-secrets="DATABASE_URL=ra-web-database-url-v2:latest,AUTH_GOOGLE_SECRET=ra-web-auth-google-secret:latest,..."
 ```
 
+- Read-only trigger check (PM runs it here and again right before step 10):
+  no Cloud Build trigger may redeploy the legacy build after the move.
+
+```bash
+gcloud builds triggers list --project=reading-advantage --format='value(name,filename,disabled)' | grep -i -E 'reading-advantage|web' || echo "no reading-advantage triggers listed"
+```
+
+- Expected output: every listed trigger named, with its config file and
+  disabled flag pasted into the night record.
+- Stop condition: disable or note any trigger that would redeploy the legacy
+  build after the move (PM action: a trigger pointing at the retired
+  `cloudbuild.yaml`, the legacy repo, or a `latest`-traffic deploy of
+  `reading-advantage-web`). A trigger left armed without a note stops the
+  night here and before step 10.
+
 - `--set-env-vars` and `--set-secrets` replace the whole set with exactly the
   section 4 names; no legacy name carries over; no `--update-*` flags.
 - Expected output (PV-10): the new revision has 0 % traffic and the tag
-  `mono-<sha7>`; its environment names equal the section 4 list exactly; no
+  `mono-<sha7>`; its min instances are 0 and its max instances are 4; its
+  environment names equal the section 4 list exactly; no
   section 4.3 name is present; the image digest equals the PV-9 build digest.
   Read the tag URL from `describe`.
 - Stop condition: any traffic on the new revision, a missing or extra
@@ -429,8 +480,16 @@ Elapsed estimate: 10 minutes.
 gcloud run services update-traffic reading-advantage-web --project=reading-advantage --region=asia-southeast1 --to-revisions=NEW_REVISION=100
 ```
 
+- Data boundary: legacy writes after the step 2 export never reach v2; the
+  write gap makes the export the cutoff, and step 7 compares only with the
+  export. Anything written on the legacy app after the export is lost on
+  cutover. On rollback, the v2 dump runs before traffic returns to the
+  legacy revision, preserving post-move v2 writes for later analysis
+  (step 12).
 - Expected output: `describe` shows 100 % on the new revision.
-- Stop condition: any other percent, or the revision name differs.
+- Stop condition: any other percent, the revision name differs, or a
+  legacy-deploy trigger is still armed without a note (re-run the step 8
+  trigger check before moving traffic).
 - Watch window: 30 minutes before sign-off.
 
 Elapsed estimate: 5 minutes plus the 30-minute watch.

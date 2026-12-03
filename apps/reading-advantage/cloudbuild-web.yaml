@@ -8,12 +8,14 @@ steps:
       - -f
       - apps/reading-advantage/Dockerfile
       - -t
-      - asia-southeast1-docker.pkg.dev/$PROJECT_ID/$_AR_REPO/reading-advantage-web:$_APP_SHA
+      - &webimage asia-southeast1-docker.pkg.dev/$PROJECT_ID/$_AR_REPO/reading-advantage-web:$_APP_SHA
       - .
   - name: "gcr.io/cloud-builders/docker"
     args:
       - push
       - asia-southeast1-docker.pkg.dev/$PROJECT_ID/$_AR_REPO/reading-advantage-web:$_APP_SHA
+images:
+  - *webimage
 options:
   machineType: E2_HIGHCPU_8
   diskSizeGb: 100

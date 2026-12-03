@@ -191,6 +191,7 @@ gcloud run deploy reading-advantage-web \
   --project=reading-advantage --region=asia-southeast1 \
   --image="$WEB_IMAGE_DIGEST" \
   --no-traffic --tag="mono-${APP_SHA:0:7}" \
+  --min-instances=0 --max-instances=4 \
   --add-cloudsql-instances=reading-advantage:asia-southeast1:cloud-sql \
   --set-env-vars="NODE_ENV=production,NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com,NEXT_PUBLIC_APP_URL=https://app.reading-advantage.com,TRUST_PROXY_COUNT=1,CLIENT_IP_FROM=xff-rightmost,DATABASE_POOL_MAX=3,..." \
   --set-secrets="DATABASE_URL=...:latest,AUTH_GOOGLE_SECRET=ra-web-auth-google-secret:latest,..."
@@ -206,7 +207,7 @@ of section 4, with `...` standing for the rest of that table. Do not use `--upda
    a new revision would take traffic. Then the first gate is to pin 100 % to `reading-advantage-web-00794-sdj`.
 2. Deploy with `--no-traffic --tag=mono-<sha7>`. The tag URL is `https://mono-<sha7>---reading-advantage-web-<hash>-as.a.run.app`
    (read it from `describe`, PV-10). The legacy revision keeps 100 % of traffic.
-3. Read-only proof after the deploy (PV-9, PV-10): the new revision has 0 % traffic and a tag; its environment names equal
+3. Read-only proof after the deploy (PV-9, PV-10): the new revision has 0 % traffic and a tag; min 0 and max 4 instances; its environment names equal
    the section 4 list exactly (a script compares the sets); no name from section 4.3 is present; the image digest equals the build digest.
 4. Smoke on the tag URL against `reading_advantage_v2`: sign-in with email and password for the two synthetic users,
    an MCQ answer, a game completion, the xp-logs page. Writes go to v2 only. The legacy database is not touched.

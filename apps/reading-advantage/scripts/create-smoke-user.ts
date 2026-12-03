@@ -5,8 +5,9 @@
  * rehearsal copy). It refuses any other database name, creates one student
  * user in the reserved school with a credential account hashed through
  * `@reading-advantage/auth`, is idempotent, never logs the password, and
- * prints only the user id. `--disable` sets `expiredDate` after P5.8; it
- * never deletes the row.
+ * prints only the user id. `--disable` sets `expiredDate` and clears the
+ * credential password after P5.8 (the login handler has no expiry check);
+ * it never deletes the row.
  *
  * Usage:
  *   DATABASE_URL=... SMOKE_PASSWORD=... SMOKE_SCHOOL_ID=... pnpm --filter reading-advantage smoke-user
@@ -114,6 +115,18 @@ export async function createSmokeUser(
       .update(users)
       .set({ expiredDate: new Date(), updatedAt: new Date() })
       .where(eq(users.id, existing.id));
+    // Disabling must stop password sign-in: the login handler has no
+    // expiredDate check, so the credential password is cleared as well.
+    // The user row stays (no delete).
+    await store
+      .update(accounts)
+      .set({ password: null, updatedAt: new Date() })
+      .where(
+        and(
+          eq(accounts.userId, existing.id),
+          eq(accounts.providerId, "credential"),
+        ),
+      );
     return { userId: existing.id, created: false, disabled: true };
   }
   if (!input.password) {

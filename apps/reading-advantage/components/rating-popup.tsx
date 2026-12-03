@@ -318,10 +318,12 @@ export default function RatingPopup({
             {t("content")}
           </DialogDescription>
           <div className="flex justify-center mt-6">
+            {/* Whole stars only: submitRating and computeAverageRating accept
+                integers 1 to 5, so the dialog must not offer half stars. */}
             <Rating
               value={value}
               onChange={handleChange}
-              precision={0.5}
+              precision={1}
               size="large"
               className="dark:bg-white py-2 px-4 rounded-xl"
             />

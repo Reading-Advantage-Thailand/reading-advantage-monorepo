@@ -130,6 +130,11 @@ describe("P5.7 smoke user script", () => {
       disabled: true,
     });
     expect(user.expiredDate).toBeInstanceOf(Date);
+    expect(
+      dbRows("accounts").filter(
+        (row) => row.userId === created.userId && row.providerId === "credential",
+      ),
+    ).toMatchObject([{ password: null }]);
     expect(dbRows("users")).toHaveLength(1);
     await expect(
       runSmokeUser(
