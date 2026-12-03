@@ -342,6 +342,35 @@ export async function awardXpOnce({
 }
 
 /**
+ * Reports whether a migrated article-keyed rating award already paid.
+ * Legacy rows key the ledger on the canonical article id instead of the
+ * persisted activity row id. Either rating route treats such a row as paid
+ * and awards nothing more for the user and article.
+ * @param userId User that owns the award.
+ * @param articleId Canonical article id.
+ * @param store Database client or transaction that owns the read.
+ * @returns True when an article-keyed rating award exists.
+ */
+export async function hasLegacyArticleRatingAward(
+  userId: string,
+  articleId: string,
+  store: typeof db = db,
+): Promise<boolean> {
+  const [row] = await store
+    .select({ activityId: xpLogs.activityId })
+    .from(xpLogs)
+    .where(
+      and(
+        eq(xpLogs.userId, userId),
+        eq(xpLogs.activityType, "ARTICLE_RATING"),
+        eq(xpLogs.activityId, articleId),
+      ),
+    )
+    .limit(1);
+  return Boolean(row);
+}
+
+/**
  * Rejects request bodies that carry a client-owned XP amount.
  * @param body Parsed JSON request body.
  * @returns True when a forbidden XP field is present.

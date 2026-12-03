@@ -24,8 +24,10 @@ import {
   awardXpOnce,
   consumeXpRateLimit,
   hasForbiddenXpField,
+  hasLegacyArticleRatingAward,
   invalidXpEvidence,
   isPlainMockDb,
+  type XpAwardResult,
 } from "@/server/xp-authority";
 
 async function writeActivityRecord(values: typeof userActivity.$inferInsert) {
@@ -50,16 +52,43 @@ async function writeActivityRecord(values: typeof userActivity.$inferInsert) {
         .returning({ id: userActivity.id })
     : await insertQuery.returning({ id: userActivity.id });
   if (created) return created.id;
+  // Merge rule: an in-progress reopen must not erase a saved payload.
+  // Incoming details win key by key, except a saved rating survives when
+  // the incoming payload carries none; completed never downgrades to false.
+  const [existing] = await db
+    .select({
+      id: userActivity.id,
+      details: userActivity.details,
+      completed: userActivity.completed,
+    })
+    .from(userActivity)
+    .where(and(...conditions))
+    .limit(1);
+  const existingDetails =
+    (existing?.details as Record<string, unknown> | null) ?? {};
+  const incomingDetails =
+    (values.details as Record<string, unknown> | null) ?? {};
+  const mergedDetails = { ...existingDetails, ...incomingDetails };
+  if (incomingDetails.rating == null && existingDetails.rating != null) {
+    mergedDetails.rating = existingDetails.rating;
+  }
+  const mergedCompleted =
+    existing?.completed === true || values.completed === true;
   await db
     .update(userActivity)
-    .set({ ...values, updatedAt: new Date() })
+    .set({
+      ...values,
+      details: mergedDetails,
+      completed: mergedCompleted,
+      updatedAt: new Date(),
+    })
     .where(and(...conditions));
-  const [existing] = await db
+  const [row] = await db
     .select({ id: userActivity.id })
     .from(userActivity)
     .where(and(...conditions))
     .limit(1);
-  return existing?.id;
+  return row?.id;
 }
 
 async function getUserLicenseLevel(userId: string): Promise<LicenseType> {
@@ -408,13 +437,20 @@ async function processActivityLog(
       details: { ...articleMetadata, ...data.details },
       completed,
     });
-    const award = await awardXpOnce({
-      req,
-      userId: id,
-      activityType,
-      targetId: isPlainMockDb() ? canonicalTargetId : (activityId ?? canonicalTargetId),
-      xpEarned,
-    });
+    // A migrated article-keyed rating award counts as paid: award nothing
+    // more for the user and article.
+    const legacyPaid =
+      activityType === ActivityType.ARTICLE_RATING &&
+      (await hasLegacyArticleRatingAward(id, canonicalTargetId));
+    const award: XpAwardResult = legacyPaid
+      ? { duplicate: true, xpEarned: 0, userXp: null }
+      : await awardXpOnce({
+          req,
+          userId: id,
+          activityType,
+          targetId: isPlainMockDb() ? canonicalTargetId : (activityId ?? canonicalTargetId),
+          xpEarned,
+        });
     return NextResponse.json({
       message: method === "post" ? "Success" : "Activity log processed successfully",
       xpEarned: award.xpEarned,

@@ -10,6 +10,7 @@ import { xpForActivityType } from "@/server/controllers/user-controller";
 import {
   awardXpOnce,
   consumeXpRateLimit,
+  hasLegacyArticleRatingAward,
   isUniqueViolation,
   withAwardLock,
   type XpAwardResult,
@@ -41,8 +42,9 @@ async function readServerArticle(articleId: string) {
  * per user and article. The article must exist on the server, the rating must
  * be an integer from 1 to 5, the shared XP rate limit applies before any
  * write, and the rating write, the read-activity write, and the XP award run
- * in one transaction. The XP authority runs on both the first and the update
- * branch, and idempotency keeps one award. The ledger key is the persisted
+ * in one transaction. One upsert on the unique key completes any
+ * popup-created row and rates it, and idempotency keeps one award. The
+ * ledger key is the persisted
  * rating row id, shared with the activity-log route. A unique-violation race
  * with a parallel submit maps to a normal duplicate result.
  * @param userId Owner of the rating; must match the signed-in user.
@@ -99,9 +101,9 @@ export async function submitRating(userId: string, articleId: string, rating: nu
       (db.transaction as unknown as (
         fn: (tx: typeof db) => Promise<XpAwardResult>,
       ) => Promise<XpAwardResult>)(async (tx) => {
-      // Check if user has already rated
+      // Check the stored rating to merge its details into the upsert.
       const [oldRatingActivity] = await tx
-        .select({ id: userActivity.id, details: userActivity.details })
+        .select({ details: userActivity.details })
         .from(userActivity)
         .where(
           and(
@@ -112,53 +114,38 @@ export async function submitRating(userId: string, articleId: string, rating: nu
         )
         .limit(1);
 
-      const hasOldRating = (oldRatingActivity?.details as any)?.rating > 0;
-
       // The XP key is the persisted rating row id, shared with the
       // activity-log route: both routes reuse the one unique
       // (user, type, canonical target) row and its single ledger key.
-      let ratingRowId: string;
-      if (!hasOldRating) {
-        // Create rating activity from the server article row only.
-        const [created] = await tx
-          .insert(userActivity)
-          .values({
-            userId,
-            activityType: ActivityType.ARTICLE_RATING,
-            targetId: canonicalId,
-            completed: true,
-            details: {
-              title: serverArticle.title,
-              raLevel: serverArticle.raLevel,
-              cefr_level: serverArticle.cefrLevel,
-              rating,
-            },
-          })
-          .returning({ id: userActivity.id });
-        if (!created) throw new Error("Rating activity was not created");
-        ratingRowId = created.id;
-      } else {
-        // Update existing rating
-        if (!oldRatingActivity) {
-          throw new Error("Rating activity not found");
-        }
-        ratingRowId = oldRatingActivity.id;
-        await tx
-          .update(userActivity)
-          .set({
-            details: {
-              ...(oldRatingActivity.details as object || {}),
-              rating,
-            },
-          })
-          .where(
-            and(
-              eq(userActivity.userId, userId),
-              eq(userActivity.activityType, "ARTICLE_RATING"),
-              eq(userActivity.targetId, canonicalId)
-            )
-          );
-      }
+      // One upsert on the unique key: a popup-created in-progress row is
+      // completed and rated here instead of conflicting with the insert.
+      const ratingDetails = {
+        ...((oldRatingActivity?.details as Record<string, unknown> | null) ?? {}),
+        title: serverArticle.title,
+        raLevel: serverArticle.raLevel,
+        cefr_level: serverArticle.cefrLevel,
+        rating,
+      };
+      const [created] = await tx
+        .insert(userActivity)
+        .values({
+          userId,
+          activityType: ActivityType.ARTICLE_RATING,
+          targetId: canonicalId,
+          completed: true,
+          details: ratingDetails,
+        })
+        .onConflictDoUpdate({
+          target: [
+            userActivity.userId,
+            userActivity.activityType,
+            userActivity.targetId,
+          ],
+          set: { completed: true, details: ratingDetails, updatedAt: new Date() },
+        })
+        .returning({ id: userActivity.id });
+      if (!created) throw new Error("Rating activity was not stored");
+      const ratingRowId = created.id;
 
       // The read activity is conflict-safe: a page view may already own the
       // unique key, so merge with it instead of inserting twice.
@@ -200,10 +187,14 @@ export async function submitRating(userId: string, articleId: string, rating: nu
           set: { completed: true, details: readDetails, updatedAt: new Date() },
         });
 
-      // Server-owned XP through the atomic award authority inside the same
-      // transaction, on both branches: the first submit pays, a re-rating
-      // recovers an absent award, and idempotency keeps one award. The key
-      // is the persisted rating row id, shared with the activity-log route.
+      // Server-owned XP through the atomic award authority: the first
+      // submit pays, a re-rating recovers an absent award, and idempotency
+      // keeps one award. The key is the persisted rating row id, shared
+      // with the activity-log route. A migrated article-keyed award counts
+      // as paid and awards nothing more.
+      if (await hasLegacyArticleRatingAward(userId, canonicalId, tx)) {
+        return { duplicate: true, xpEarned: 0, userXp: null };
+      }
       return awardXpOnce({
         req: xpRequest,
         userId,
@@ -222,10 +213,24 @@ export async function submitRating(userId: string, articleId: string, rating: nu
 
     return { success: true, xpEarned: award.xpEarned, averageRating };
   } catch (error) {
-    // A parallel submit won the race and owns the award. Report a normal
-    // duplicate result instead of a raw database error. Any other failure
-    // still throws so a rolled-back attempt never reports success.
+    // A parallel submit may have won the race; report success only when
+    // the rating row is actually stored. Any other failure still throws
+    // so a rolled-back attempt never reports success.
     if (!isUniqueViolation(error)) throw error;
+    const [stored] = await db
+      .select({ id: userActivity.id })
+      .from(userActivity)
+      .where(
+        and(
+          eq(userActivity.userId, userId),
+          eq(userActivity.activityType, "ARTICLE_RATING"),
+          eq(userActivity.targetId, canonicalId)
+        )
+      )
+      .limit(1);
+    if (!stored) {
+      return { success: false, error: "Rating was not stored", xpEarned: 0 };
+    }
     const averageRating = await computeAverageRating(canonicalId);
     return { success: true, xpEarned: 0, averageRating };
   }
