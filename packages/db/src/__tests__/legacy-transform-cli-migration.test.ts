@@ -62,8 +62,10 @@ function baseSource(usersPassword: string | null | undefined): Record<string, Le
     articles: [F.articleRow()],
     UserActivity: [F.userActivityRow()],
     XPLogs: [
-      F.xpLogRow(),
-      F.xpLogRow({ id: F.IDS.xp2, xp_earned: 5 }),
+      // P5.5 F-C: two rows on (user, activity, type) merge into one row of 15
+      // with the earliest created_at.
+      F.xpLogRow({ createdAt: "2026-01-10T10:00:00.000Z" }),
+      F.xpLogRow({ id: F.IDS.xp2, xp_earned: 5, createdAt: "2026-01-15T10:00:00.000Z" }),
     ],
   };
 }
@@ -161,7 +163,14 @@ describe("P5.3 F2 executeMigration with nonzero XP", () => {
     const activities = fake.committed["user_activity"] ?? [];
     expect(activities.length).toBe(1);
     expect((activities[0] as Record<string, unknown>)["xpEarned"]).toBe(15);
-    expect(fake.committed["xp_logs"] ?? []).toHaveLength(2);
+    const ledger = fake.committed["xp_logs"] ?? [];
+    // P5.5 F-C: the duplicate ledger rows merge into one row (the old
+    // expectation kept two rows and pinned the fail-closed behaviour).
+    expect(ledger.length).toBe(1);
+    expect((ledger[0] as Record<string, unknown>)["xpEarned"]).toBe(15);
+    expect(new Date((ledger[0] as Record<string, unknown>)["createdAt"] as string).getTime()).toBe(
+      new Date("2026-01-10T10:00:00.000Z").getTime(),
+    );
   });
 
   it("RED: a corrupt write rolls back to zero committed rows", async () => {

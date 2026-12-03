@@ -1,5 +1,9 @@
 /**
  * P5.3 Green: runner safety guards and fail-closed behavior (pure, no database).
+ * P5.5 Red correction (rehearsal finding F-B): a user that names a license
+ * with no licenses row no longer fails the run. The target row gets a null
+ * license and the report gives the count per missing legacy license id.
+ * Every other missing parent still fails closed.
  */
 import { describe, expect, it } from "vitest";
 import {
@@ -80,16 +84,25 @@ describe("runner fail-closed behavior", () => {
     expect(Object.keys(target.store).length).toBe(0);
   });
 
-  it("refuses a user license that no license row owns, before any write (F3)", async () => {
+  it("writes a null license for a user that no license row owns and reports the count (F-B)", async () => {
+    const lines: string[] = [];
     const source = adapter({
       schools: [F.schoolRow()],
       users: [F.userRow({ license_id: "ghost-license" })],
     });
     const target = adapter({});
-    await expect(
-      runLegacyReadingTransform({ source, target, hashPassword: fakeHashPassword }),
-    ).rejects.toThrow(/missing parent row in licenses/);
-    expect(Object.keys(target.store).length).toBe(0);
+    await runLegacyReadingTransform({
+      source,
+      target,
+      hashPassword: fakeHashPassword,
+      log: (line: string) => lines.push(line),
+    });
+    const users = target.store["users"] ?? [];
+    expect(users.length).toBe(1);
+    expect((users[0] as LegacyRow)["licenseId"]).toBe(null);
+    const reported = lines.filter((line) => line.includes("ghost-license"));
+    expect(reported.length >= 1 ? 1 : 0).toBe(1);
+    expect(/\b1\b/.test(reported.join(" ")) ? 1 : 0).toBe(1);
   });
 
   it("refuses a divergent existing row and a row the transform does not own, with no write (F2)", async () => {
