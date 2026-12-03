@@ -88,7 +88,14 @@ function isGameTarget(targetId: string): boolean {
   return targetId.startsWith("game:");
 }
 
-function isUniqueViolation(error: unknown): boolean {
+/**
+ * Reports whether an error is a unique-constraint violation.
+ * The Drizzle wrapper leaves the outer code undefined and carries the
+ * SQLSTATE on the cause chain, so walk the chain for `23505`.
+ * @param error The caught error.
+ * @returns True when the error signals a unique violation.
+ */
+export function isUniqueViolation(error: unknown): boolean {
   let current = error;
   const seen = new Set<unknown>();
   while (current !== null && typeof current === "object" && !seen.has(current)) {

@@ -7,7 +7,13 @@ import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/session";
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
 import { xpForActivityType } from "@/server/controllers/user-controller";
-import { awardXpOnce, consumeXpRateLimit } from "@/server/xp-authority";
+import {
+  awardXpOnce,
+  consumeXpRateLimit,
+  isUniqueViolation,
+  withAwardLock,
+  type XpAwardResult,
+} from "@/server/xp-authority";
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -34,7 +40,10 @@ async function readServerArticle(articleId: string) {
  * Records a 1-to-5 article rating and awards the server-owned rating XP once
  * per user and article. The article must exist on the server, the rating must
  * be an integer from 1 to 5, the shared XP rate limit applies before any
- * write, and the XP goes through the atomic award authority.
+ * write, and the rating write, the read-activity write, and the XP award run
+ * in one transaction. The XP authority runs on both the first and the update
+ * branch, and idempotency keeps one award. A unique-violation race with a
+ * parallel submit maps to a normal duplicate result.
  * @param userId Owner of the rating; must match the signed-in user.
  * @param articleId Rated article id; checked against the server database.
  * @param rating Integer rating from 1 to 5.
@@ -65,6 +74,9 @@ export async function submitRating(userId: string, articleId: string, rating: nu
   if (!serverArticle) {
     return { success: false, error: "Article not found", xpEarned: 0 };
   }
+  // The stored row id is canonical: a case-variant input must not mint a
+  // second rating row, ledger row, or path.
+  const canonicalId = serverArticle.id;
 
   // Shared XP rate limit (5 attempts per 15 minutes) before any write.
   const xpRequest = { session: { user: sessionUser } } as unknown as ExtendedNextRequest;
@@ -73,91 +85,133 @@ export async function submitRating(userId: string, articleId: string, rating: nu
     return { success: false, error: "Rate limit exceeded", xpEarned: 0 };
   }
 
-  // Check if user has already rated
-  const [oldRatingActivity] = await db
-    .select({ details: userActivity.details })
-    .from(userActivity)
-    .where(
-      and(
-        eq(userActivity.userId, userId),
-        eq(userActivity.activityType, "ARTICLE_RATING"),
-        eq(userActivity.targetId, articleId)
-      )
-    )
-    .limit(1);
+  try {
+    // One submit per user at a time: a test double without a pooled driver
+    // cannot serialize concurrent awards itself, and a real database
+    // serializes them on the user row lock. The lock is taken before the
+    // transaction reserves its connection, so no path waits for a
+    // JavaScript lock while holding a pooled connection.
+    const award = await withAwardLock(userId, () =>
+      // The transaction client carries the award writes; type it as the
+      // database client the same way game-completion.ts does, so the award
+      // authority accepts it.
+      (db.transaction as unknown as (
+        fn: (tx: typeof db) => Promise<XpAwardResult>,
+      ) => Promise<XpAwardResult>)(async (tx) => {
+      // Check if user has already rated
+      const [oldRatingActivity] = await tx
+        .select({ details: userActivity.details })
+        .from(userActivity)
+        .where(
+          and(
+            eq(userActivity.userId, userId),
+            eq(userActivity.activityType, "ARTICLE_RATING"),
+            eq(userActivity.targetId, canonicalId)
+          )
+        )
+        .limit(1);
 
-  const hasOldRating = (oldRatingActivity?.details as any)?.rating > 0;
+      const hasOldRating = (oldRatingActivity?.details as any)?.rating > 0;
 
-  if (!hasOldRating) {
-    // Create rating activity from the server article row only.
-    await db.insert(userActivity).values({
-      userId,
-      activityType: ActivityType.ARTICLE_RATING,
-      targetId: articleId,
-      completed: true,
-      details: {
-        title: serverArticle.title,
-        raLevel: serverArticle.raLevel,
-        cefr_level: serverArticle.cefrLevel,
-        rating,
-      },
-    });
+      if (!hasOldRating) {
+        // Create rating activity from the server article row only.
+        await tx.insert(userActivity).values({
+          userId,
+          activityType: ActivityType.ARTICLE_RATING,
+          targetId: canonicalId,
+          completed: true,
+          details: {
+            title: serverArticle.title,
+            raLevel: serverArticle.raLevel,
+            cefr_level: serverArticle.cefrLevel,
+            rating,
+          },
+        });
+      } else {
+        // Update existing rating
+        await tx
+          .update(userActivity)
+          .set({
+            details: {
+              ...(oldRatingActivity.details as object || {}),
+              rating,
+            },
+          })
+          .where(
+            and(
+              eq(userActivity.userId, userId),
+              eq(userActivity.activityType, "ARTICLE_RATING"),
+              eq(userActivity.targetId, canonicalId)
+            )
+          );
+      }
 
-    // Server-owned XP through the atomic award authority: idempotent per
-    // user and article, and the only writer of the XP ledger row.
-    const award = await awardXpOnce({
-      req: xpRequest,
-      userId,
-      activityType: ActivityType.ARTICLE_RATING,
-      targetId: articleId,
-      xpEarned: xpForActivityType(ActivityType.ARTICLE_RATING, true),
-    });
-
-    // Create read activity from the server article row only.
-    await db.insert(userActivity).values({
-      userId,
-      activityType: ActivityType.ARTICLE_READ,
-      targetId: articleId,
-      completed: true,
-      details: {
+      // The read activity is conflict-safe: a page view may already own the
+      // unique key, so merge with it instead of inserting twice.
+      const [existingRead] = await tx
+        .select({ details: userActivity.details })
+        .from(userActivity)
+        .where(
+          and(
+            eq(userActivity.userId, userId),
+            eq(userActivity.activityType, "ARTICLE_READ"),
+            eq(userActivity.targetId, canonicalId)
+          )
+        )
+        .limit(1);
+      const readDetails = {
+        ...((existingRead?.details as Record<string, unknown> | null) ?? {}),
         title: serverArticle.title,
         level: serverArticle.raLevel,
         cefr_level: serverArticle.cefrLevel,
         type: serverArticle.type,
         genre: serverArticle.genre,
         subgenre: serverArticle.subGenre,
-      },
-    });
+      };
+      await tx
+        .insert(userActivity)
+        .values({
+          userId,
+          activityType: ActivityType.ARTICLE_READ,
+          targetId: canonicalId,
+          completed: true,
+          details: readDetails,
+        })
+        .onConflictDoUpdate({
+          target: [
+            userActivity.userId,
+            userActivity.activityType,
+            userActivity.targetId,
+          ],
+          set: { completed: true, details: readDetails, updatedAt: new Date() },
+        });
+
+      // Server-owned XP through the atomic award authority inside the same
+      // transaction, on both branches: the first submit pays, a re-rating
+      // recovers an absent award, and idempotency keeps one award.
+      return awardXpOnce({
+        req: xpRequest,
+        userId,
+        activityType: ActivityType.ARTICLE_RATING,
+        targetId: canonicalId,
+        xpEarned: xpForActivityType(ActivityType.ARTICLE_RATING, true),
+        tx,
+      });
+      }),
+    );
 
     // Revalidate the path to update average rating
-    revalidatePath(`/[locale]/student/read/${articleId}`);
+    revalidatePath(`/[locale]/student/read/${canonicalId}`);
 
-    const averageRating = await computeAverageRating(articleId);
+    const averageRating = await computeAverageRating(canonicalId);
 
     return { success: true, xpEarned: award.xpEarned, averageRating };
-  } else {
-    // Update existing rating
-    if (!oldRatingActivity) {
-      throw new Error("Rating activity not found");
-    }
-    await db
-      .update(userActivity)
-      .set({
-        details: {
-          ...(oldRatingActivity.details as object || {}),
-          rating,
-        },
-      })
-      .where(
-        and(
-          eq(userActivity.userId, userId),
-          eq(userActivity.activityType, "ARTICLE_RATING"),
-          eq(userActivity.targetId, articleId)
-        )
-      );
-
-    const averageRating = await computeAverageRating(articleId);
-
+  } catch (error) {
+    // A parallel submit won the race and owns the award. Report a normal
+    // duplicate result instead of a raw database error. Any other failure
+    // still throws so a rolled-back attempt never reports success.
+    if (!isUniqueViolation(error)) throw error;
+    const averageRating = await computeAverageRating(canonicalId);
     return { success: true, xpEarned: 0, averageRating };
   }
 }
