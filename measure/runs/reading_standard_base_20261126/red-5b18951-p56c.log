@@ -1,0 +1,14 @@
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="xp-activity-log-canonical-id-red"'
+
+MEASURE_AGENT_RESULT
+role: Measure Mid Red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates), task P5.6c
+commits: 8f1757787923e957b285447e2f4784574733c335
+tests_run: command above; exit=1; test_suites_failed=1; tests_failed=22; tests_passed=5; tests_total=27; failures are expected assertions; no setup errors
+files_changed: apps/reading-advantage/__tests__/xp-authority/xp-activity-log-canonical-id-red.test.ts; measure/tracks/reading_standard_base_20261126/plan.md
+plan_updates: P5.6c marked [~]; Red command and evidence recorded; phase_base_sha=1ac18ad6ccb32d14ab3f5f034647cd4948f51c15; role_base_sha=5b189518585e377200ab54622ec193cf5b42deac
+known_failures: case-variant article rating awards XP a second time; submitRating and activity-log ratings pay twice in either order; 19 target-family cases show raw mixed-case IDs and/or activity-row ledger keys instead of canonical server IDs. Caller mismatch, cross-school admin access, foreign word ownership, unknown target, and target-matrix coverage assertions pass.
+handoff: Green must canonicalize each accepted target from the database, use shared article-rating ledger identity across submitRating and activity-log, preserve caller and tenant checks, and keep unknown targets fail-closed. Unrelated generated gate files remain unstaged.
+END_MEASURE_AGENT_RESULT
