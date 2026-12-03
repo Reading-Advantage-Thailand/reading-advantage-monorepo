@@ -4,7 +4,7 @@ steps:
     args:
       - build
       - --build-arg
-      - NEXT_PUBLIC_BASE_URL=https://reading-advantage.com
+      - NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com
       - -f
       - apps/reading-advantage/Dockerfile
       - -t

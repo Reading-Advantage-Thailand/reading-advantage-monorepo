@@ -85,10 +85,9 @@ options:
   logging: CLOUD_LOGGING_ONLY
 ```
 
-Note: the committed `apps/reading-advantage/cloudbuild-web.yaml` still carries
-`NEXT_PUBLIC_BASE_URL=https://reading-advantage.com`. The P5.6e Red check now
-requires `https://app.reading-advantage.com`. Green must update the build
-argument before the image build.
+Note: the P5.6e Red check requires
+`NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com`, and the committed
+`apps/reading-advantage/cloudbuild-web.yaml` carries it (P5.6e Green).
 
 `_AR_REPO` and `_APP_SHA` are non-secret substitutions. The build project and the repository are open values (PV-1).
 The review build ran in project `primary-advantage` because the repository `primary-advantage-repo` lives only there.
@@ -193,7 +192,7 @@ gcloud run deploy reading-advantage-web \
   --image="$WEB_IMAGE_DIGEST" \
   --no-traffic --tag="mono-${APP_SHA:0:7}" \
   --add-cloudsql-instances=reading-advantage:asia-southeast1:cloud-sql \
-  --set-env-vars="NODE_ENV=production,NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com,..." \
+  --set-env-vars="NODE_ENV=production,NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com,NEXT_PUBLIC_APP_URL=https://app.reading-advantage.com,TRUST_PROXY_COUNT=1,CLIENT_IP_FROM=xff-rightmost,DATABASE_POOL_MAX=3,..." \
   --set-secrets="DATABASE_URL=...:latest,AUTH_GOOGLE_SECRET=ra-web-auth-google-secret:latest,..."
 ```
 
