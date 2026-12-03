@@ -1,0 +1,24 @@
+Review B, task P5.6c re-review of F11 and F12 (final round).
+HEAD and audited head: 7948a3f066a4ee5d227e9be3a34a42cc7078b953 (same at entry and at exit).
+Phase base: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15. Git confirms it is an ancestor.
+Jest xp-activity-log-canonical-id-red, submit-rating-xp-red, xp-ledger-key through heavy-run: exit 0, 3 suites, 48 tests passed.
+Jest xp-authority through heavy-run: exit 0, 28 suites passed (14 skipped), 180 tests passed (14 skipped). Neither test command was denied; one later grep command was denied and redone with the grep tool.
+F11 closed: one upsert on the unique key completes a popup-created row and returns its id (rating.ts:122-149); a reopen keeps the saved rating and completed true (user-controller.ts:55-84); the popup order, the reopen, and the race have tests.
+F12 closed: a ledger row under (user, ARTICLE_RATING, article id) counts as paid in submitRating (rating.ts:195-197) and in the route (user-controller.ts:442-454). The guard is scoped to one user, only lowers XP, and cannot block a legitimate first award.
+No new XP path. P5.6a and F10 guarantees hold. The merge rule is type-agnostic and adds no XP authority.
+No blocking finding under the final-round rule. Nits: F14 weak read-back in the catch; F15 unchecked details.rating can skew a public average (outside the changed lines); F16 non-atomic read-then-update in writeActivityRecord; F13, F5, F6 carried; F8 partly closed.
+No edit, commit, push, network, gcloud, or background shell ran. See JSON for file:line evidence.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: none
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="xp-activity-log-canonical-id-red|submit-rating-xp-red|xp-ledger-key"' exit 0, 3 suites, 48 tests passed; same wrapper with --testPathPatterns="xp-authority" exit 0, 28 suites passed and 14 skipped, 180 tests passed and 14 skipped; rating, actions, questions and controllers suites, check-types, and eslint not rerun
+files_changed: measure/runs/reading_standard_base_20261126/review-b-7948a3f-p56c.json and .log only
+plan_updates: none
+known_failures: none blocking; nonblocking Nits: F14 rating.ts:221-230 the catch read-back selects only the row id, so a row without a rating counts as stored (near-unreachable); F15 unchecked details.rating from the route can skew a public average (user-controller.ts:437 with rating.ts:259), outside the changed lines; F16 writeActivityRecord reads then updates in two statements (user-controller.ts:55-90); carried F13 bare chapter-id narrowing, F5 no published check, F6 dead rateArticle handler; F8 partly closed (catch tested with a mocked transaction, real update-branch race untested)
+handoff: P5.6c passes the final-round review: F11 and F12 are closed with file:line in the JSON, the merge rule adds no XP authority for any activity type, the legacy-key guard only lowers XP and is scoped to the user, and the P5.6a and F10 guarantees hold. Record the Nits in measure/tech-debt.md. The most useful is F15: clamp details.rating to integers 1 to 5 in the activity-log route and in computeAverageRating, because one user can move an article average for every reader. F14 and F16 are small hardening items. No product decision is required. HEAD was 7948a3f066a4ee5d227e9be3a34a42cc7078b953 at entry and at exit. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

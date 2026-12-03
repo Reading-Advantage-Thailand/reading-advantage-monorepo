@@ -72,6 +72,19 @@ Source: `measure/runs/reading_standard_base_20261126/review-b-50c5a1f-p56a.json`
 | F7 | The unique-violation catch maps to success even when the rating was not stored. | Make the rating insert an upsert. |
 | F8 | No test reaches the catch branch that maps a unique-violation race to a normal result. | Add a test that reaches the catch branch. |
 
+## P5.6c Review B r2 nits
+
+Source: `measure/runs/reading_standard_base_20261126/review-b-7948a3f-p56c.json` (status pass).
+
+| Id | Gap | Next step |
+|----|-----|-----------|
+| F14 | The unique-violation catch read-back selects only the row id, so a row with no rating counts as stored. Near-unreachable (upsert cannot raise the rating-key error; the ledger insert sits under the user row lock with a prior check). | Select details.rating and require a positive value. |
+| F16 | `writeActivityRecord` reads the row then updates it as two statements. A reopen POST that reads just before submitRating commits can write back details without the new rating. Small window (requires reopening during the submit). | Use one jsonb merge update, or lock the row in a transaction. |
+| F13 | Carried, unchanged: `verifyActivityTarget` accepts a bare chapters.id uuid but `canonicalChapterTarget` returns null without an underscore, so the route answers 400. Fail-closed; no client sends that form. | None (fail-closed by design). |
+| F5 | Carried, unchanged: `readServerArticle` checks existence only, not published, isPublished, isDraft, or isApproved. | None (deferred: no task claims publish gating). |
+| F6 | Carried, unchanged: `rateArticle` (question-controller.ts:1261-1301) has no article existence check and no route imports it. | None (deferred: outside the rating-popup path). |
+| F8 | Partly closed: the unique-violation catch now has two mock-transaction tests; a real race on the update branch is still untested because the fake serializes submits. | None (accepted test gap). |
+
 ## Notes
 
 - Review A N1 (the stale Next.js 16.4.1 line in `plan.md:437`) was corrected on 2026-12-02.

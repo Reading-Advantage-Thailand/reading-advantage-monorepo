@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P5: Production data migration and cutover (light gates)",
+  "task": "P5.6c",
+  "baseline_sha": "e2d1d0c05ed65a2f29bd813f32fe9a416286ee8b",
+  "role_base_sha": "e2d1d0c05ed65a2f29bd813f32fe9a416286ee8b",
+  "phase_base_sha": "1ac18ad6ccb32d14ab3f5f034647cd4948f51c15",
+  "audited_head_sha": "7948a3f066a4ee5d227e9be3a34a42cc7078b953",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "git diff --name-only e2d1d0c05..7948a3f06 lists three product files: apps/reading-advantage/actions/rating.ts, server/controllers/user-controller.ts, and server/xp-authority.ts, plus tests and records. They decide which activity row and which XP ledger key a signed-in user's request writes.",
+    "git diff --name-only 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..HEAD -- measure/tracks.md is empty, so A6 does not apply. The change has no draft-to-published step, so A2 does not apply."
+  ],
+  "status": "pass",
+  "summary": "F11 and F12 are closed. The popup flow now rates and pays once: one upsert on the unique key completes a popup-created row, and a reopen keeps the saved rating. A ledger row keyed on the article id counts as paid in both routes, and only the user's own legacy rating can create such a row. No new XP path appears, and the P5.6a and F10 guarantees hold. No blocking finding remains under the final-round rule. Four Nits remain, none of which mints XP, writes across users, leaks data, or breaks production.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F14 [Nit] review-b: the catch read-back (rating.ts:215-235) selects only the row id (rating.ts:221-230), so a row with no rating counts as stored. The popup always leaves such a row, so in the rare case where a unique violation from the ledger rolls the transaction back, the action reports success although the rating was not saved. With the upsert (rating.ts:122-148) the rating key can no longer raise that error, and the ledger insert sits under the user row lock with a prior check, so the branch is close to unreachable. Select details.rating and require a positive value.",
+    "F15 [Nit] review-b (outside the changed lines): a user can skew a public average through the activity-log route. The route stores client details unchecked (user-controller.ts:437, details: {...articleMetadata, ...data.details}), and computeAverageRating counts any positive number (rating.ts:244-259, filter at line 259). A rating of 1000000 posted for ARTICLE_RATING moves the article mean for every reader. The new merge keeps such a saved value when a later payload omits it (user-controller.ts:71-74). Clamp to integers 1 to 5 in the route and in the average.",
+    "F16 [Nit] review-b: writeActivityRecord reads the row and then updates it as two statements (user-controller.ts:55-90). A reopen POST that reads the row just before submitRating commits can write back details without the new rating. The user must reopen the dialog during the submit, so the window is small. Use one jsonb merge update, or lock the row in a transaction.",
+    "F13 [Nit] review-b (carried, unchanged): verifyActivityTarget accepts a bare chapters.id uuid (activity-target.ts:69-92,263-265) but canonicalChapterTarget returns null without an underscore (activity-target.ts:37-39), so the route answers 400. Fail-closed; no client sends that form.",
+    "F5 [Nit] review-b (carried, unchanged): readServerArticle (rating.ts:29-37) checks existence only, not published, isPublished, isDraft, or isApproved.",
+    "F6 [Nit] review-b (carried, unchanged): rateArticle (question-controller.ts:1261-1301) has no article existence check and no route imports it.",
+    "F8 [Nit] review-b (partly closed): the unique-violation catch now has two tests that mock db.transaction (submit-rating-xp-red.test.ts, 'a unique violation without a stored rating does not report success' and 'a unique-violation race reports the persisted rating and its single award'). A real race on the update branch is still untested because the fake serializes submits."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD at entry and at exit is 7948a3f066a4ee5d227e9be3a34a42cc7078b953. phase_base_sha 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 is an ancestor. git diff --name-only HEAD -- apps packages is empty. The range e2d1d0c05..7948a3f06 changes rating.ts, user-controller.ts, xp-authority.ts, two test files, and records. No CONTEST items arrived; F11 and F12 are closed.",
+    "F11 closed, popup flow: the dialog opens through toggleModal, which POSTs an in_progress activity with no rating (rating-popup.tsx:247-267). The route writes the row with completed false and xpEarned 0. submitRating then reads that row's details (rating.ts:103-113), merges them with the server article fields and the rating (rating.ts:122-129), and runs one upsert on (userId, activityType, targetId) that sets completed true and returns the row id (rating.ts:130-149). No insert-then-conflict path remains, so the rating and the award are written. Test 'popup open creates an in-progress rating row that submitRating completes and pays once' checks success, xpEarned 10, average 4, one row with rating 4 and completed true, and one ledger row keyed on the row id.",
+    "F11 closed, reopen: writeActivityRecord now reads the existing row after the do-nothing insert, merges details with incoming keys winning, keeps a saved rating when the incoming payload has none, and never sets completed from true to false (user-controller.ts:55-84). A reopen POST therefore leaves the saved rating and completed true. Test 'reopening the popup preserves a saved rating before the next rating updates it' rates 3, reopens, rates 5, and expects one row with rating 5, completed true, one ledger row, and 10 XP in total.",
+    "F11 closed, race: two parallel submits hit the same upsert; the second waits on the row lock, then updates, and the ledger check makes its award a duplicate (xp-authority.ts user-row lock and ledger read, unchanged). The route and submitRating can both award on the row id; the user row lock and the ledger unique key (analytics.ts:27) keep one row. The unique-violation catch (rating.ts:215-235) now reads the stored row and returns success false when none exists (test 'a unique violation without a stored rating does not report success'); see F14 for the remaining gap.",
+    "Merge rule across route types: writeActivityRecord has one caller, processActivityLog (user-controller.ts:33,437). The merge is type-agnostic. For every type the route writes (article, stories, chapter, question, word and sentence card, and lesson types), incoming keys replace stored keys and omitted keys stay. The readers of details keys are display fields and answer, isCorrect, score, selectedAnswer, questionId (grep of server, app, and lib). The only state gate is details.answer in the long-answer XP checks (question-controller.ts:1336, stories-question-controller.ts:1812). The route already let a client write answer before this change, so the merge adds no XP path. Level-test state lives on the reserved target, which the route rejects before any write. completed now only moves from false to true, which matches the legacy route. timer is still replaced by the incoming value, as before.",
+    "F12 closed, guard: hasLegacyArticleRatingAward (xp-authority.ts:354-371) reads xp_logs for (userId, ARTICLE_RATING, activityId equal to the canonical article id). submitRating calls it inside the transaction before awardXpOnce and returns a zero-XP duplicate (rating.ts:195-197). The route calls it for ARTICLE_RATING before awardXpOnce (user-controller.ts:442-454). Tests: 'a migrated article-keyed rating award prevents XP on submitRating' (rating updated to 5, xpEarned 0, one ledger row on the article id) and 'a legacy article-keyed award prevents a second activity-log award'.",
+    "F12 cannot block a legitimate first award: the guard filters on the same user id, so one user cannot block another. A ledger row under (user, ARTICLE_RATING, article id) can come from the legacy submitRating (legacy rating.ts lines 40-45 at 60bc7c2dd), from the pre-cutover P5.6a builds (09fdfe60f to 50c5a1f20) that keyed on the article id and did not reach production (the cutover is still open in plan P5.7), from the unreachable rateArticle handler (question-controller.ts:1285-1291), or from the route's own fallback key when the row id is missing (user-controller.ts:451, not reached because writeActivityRecord returns the id). SA-question ratings key on a question or row id, which cannot equal an article id. The guard only lowers XP; it adds no award.",
+    "No new XP path: the changed lines add one guard that can only return zero XP, an upsert that writes the signed-in user's own row, and a merge on that same row. awardXpOnce, the ledger key (row id), and the rate limit are unchanged. xp-authority.ts gains one exported read helper and no change to awardXpOnce, performXpAward, withAwardLock, or isUniqueViolation.",
+    "P5.6a and F10 guarantees hold: canonicalId from the stored row keys every statement (rating.ts:79 and its uses); the reader row is an upsert; one db.transaction carries the rating, reader row, ledger guard, and award; the award runs for every submit and stays idempotent; the unique-violation race maps to a result. The route still canonicalizes before the lookup (user-controller.ts:356-366) and stores the canonical target. Caller and tenant checks are unchanged. The case-variant matrix and the foreign-card and cross-school tests still pass in the 48-test run.",
+    "Test runs: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"xp-activity-log-canonical-id-red|submit-rating-xp-red|xp-ledger-key\"' exited 0: 3 suites, 48 tests passed. The same wrapper with --testPathPatterns=\"xp-authority\" exited 0: 28 suites passed (14 skipped), 180 tests passed (14 skipped). Both match green-d01c3b2-p56c.log. Neither test command was denied; one later grep command was denied and I redid it with the grep tool. I did not rerun the rating, actions, questions and controllers suites, check-types, or eslint; the Green log reports them passing.",
+    "No PostgreSQL client exists on this host, so the lock and race reasoning rests on code reading and the faithful test fake. No edit, commit, push, network, gcloud, or background shell ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 7948a3f06; git merge-base --is-ancestor 1ac18ad6c HEAD; git status --short -- apps packages; git log --oneline e2d1d0c05..HEAD; git diff --name-only e2d1d0c05..HEAD",
+    "git diff e2d1d0c05..HEAD -- apps/reading-advantage/actions/rating.ts apps/reading-advantage/server/controllers/user-controller.ts apps/reading-advantage/server/xp-authority.ts; git diff e2d1d0c05..HEAD -- the two Red test files",
+    "grep for the details keys that server, app, and lib read; grep for writeActivityRecord callers; grep line numbers for the upsert, guard, catch, merge, and helper",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"xp-activity-log-canonical-id-red|submit-rating-xp-red|xp-ledger-key\"' (exit 0; 3 suites, 48 tests)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"xp-authority\"' (exit 0; 28 suites passed, 14 skipped; 180 tests passed, 14 skipped)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-b-7948a3f-p56c.json",
+    "measure/runs/reading_standard_base_20261126/review-b-7948a3f-p56c.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "rating.ts:122-149 completes a popup-created row with one upsert and user-controller.ts:55-84 keeps a saved rating on reopen; F14 (rating.ts:221-230) leaves a weak read-back in a near-unreachable branch."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 48-test run adds the popup order, the reopen, the catch read-back, and the legacy ledger row in both routes; a real update-branch race stays untested (F8)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only e2d1d0c05..HEAD lists three product files, two test files, and records; the xp-authority.ts change is one new read helper."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Both required commands exited 0 (48 tests; 28 suites with 180 tests) and each closure cites file:line; no database was available for the race reasoning."}
+  ]
+}
