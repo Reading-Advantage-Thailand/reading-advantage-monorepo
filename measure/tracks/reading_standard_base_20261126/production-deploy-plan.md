@@ -17,7 +17,6 @@ the live service reads `PM verify: <command>`. The agent did not guess any such 
 | The image is one Dockerfile (`apps/reading-advantage/Dockerfile`): `node:22-alpine`, Next.js standalone output, port 8080, `CMD node apps/reading-advantage/server.js`. The Dockerfile has no `ARG` and no secret. | `Dockerfile` |
 | Migration `0076_xp_ledger_activity_type_key` is the last one. The rehearsal restored a database with 77 ledger rows. | `rehearsal-p55.md` |
 | Migration 0054 needs no new grant. PM, 2026-12-03 05:30: 'production needs no new grant for migration 0054 (checked 05:35: reading-advantage-production has SET on durable_job_audit_owner). The production login has no membership in durable_job_queue_runtime, and 0052 does not need it.' | `cutover-runbook.md` |
-| Google sign-in callback path: `/api/auth/callback/google`. The redirect URI is `https://app.reading-advantage.com/api/auth/callback/google`, built from `NEXT_PUBLIC_BASE_URL`. | `signin-parity-spec.md`, `packages/api/src/routes/auth/google.ts` |
 
 ## 2. The existing Cloud Build file must not be used
 
@@ -97,7 +96,9 @@ The legacy file pushed to `web/reading-advantage-web` in `$PROJECT_ID`.
 
 The runtime reads these names. The list comes from `lib/env.ts`, the `process.env` reads in the app and in
 `packages/{api,auth,db,ai}`, and `cutover-auth-env.md`. Secret Manager holds every secret value. A plain environment
-value holds only a non-secret. The deploy command replaces the whole set (section 6), so no legacy variable carries over.
+value holds only a non-secret. The deploy command replaces the whole set
+(section 6), so no legacy variable carries over. The unused Google sign-in
+secret stays in Secret Manager untouched.
 
 ### 4.1 Required
 
@@ -106,8 +107,6 @@ value holds only a non-secret. The deploy command replaces the whole set (sectio
 | `NODE_ENV` | plain | `production` | The image also sets it. |
 | `NEXT_PUBLIC_BASE_URL` | plain, and build argument | `https://app.reading-advantage.com` | Server code reads it at run time. The client bundle gets it at build time. |
 | `DATABASE_URL` | secret | `ra-web-database-url-v2` (exists; the compute service account can read it) | Socket form: `postgresql://USER:PASSWORD@localhost/reading_advantage_v2?host=/cloudsql/reading-advantage:asia-southeast1:cloud-sql`. The `db` client throws in production when it is unset. |
-| `AUTH_GOOGLE_SECRET` | secret | `ra-web-auth-google-secret` | The legacy OAuth client secret. Read only through `lib/env.ts`. Never logged. |
-| `AUTH_GOOGLE_ID` | plain | live plain value (PV-7) | Same OAuth client as the legacy app. The id is not a secret. |
 | `ACCESS_KEY` | secret | PV-7: every `ra-web-*` secret below exists | Scheduler key (`lib/env.ts`). |
 | `DISCORD_WEBHOOK_URL` | secret | `ra-web-discord-webhook-url` | `lib/env.ts`. |
 | `GOOGLE_TEXT_TO_SPEECH_API_KEY` | secret | `ra-web-google-text-to-speech-api-key` | `lib/env.ts`. |
@@ -194,7 +193,7 @@ gcloud run deploy reading-advantage-web \
   --min-instances=0 --max-instances=4 \
   --add-cloudsql-instances=reading-advantage:asia-southeast1:cloud-sql \
   --set-env-vars="NODE_ENV=production,NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com,NEXT_PUBLIC_APP_URL=https://app.reading-advantage.com,TRUST_PROXY_COUNT=1,CLIENT_IP_FROM=xff-rightmost,DATABASE_POOL_MAX=3,..." \
-  --set-secrets="DATABASE_URL=...:latest,AUTH_GOOGLE_SECRET=ra-web-auth-google-secret:latest,..."
+  --set-secrets="DATABASE_URL=...:latest,..."
 ```
 
 `--set-env-vars` and `--set-secrets` replace the whole set on the new revision. The legacy plain variables
@@ -211,8 +210,8 @@ of section 4, with `...` standing for the rest of that table. Do not use `--upda
    the section 4 list exactly (a script compares the sets); no name from section 4.3 is present; the image digest equals the build digest.
 4. Smoke on the tag URL against `reading_advantage_v2`: sign-in with email and password for the two synthetic users,
    an MCQ answer, a game completion, the xp-logs page. Writes go to v2 only. The legacy database is not touched.
-5. Google sign-in cannot run on the tag URL: the redirect URI points at `https://app.reading-advantage.com`. It moves to the
-   P5.7 smoke after the traffic move. Do not register the tag URL with the OAuth client.
+5. The tag smoke checks username or email and password sign-in. The unused
+   Google sign-in secret stays in Secret Manager untouched.
 6. The traffic move and the rollback belong to P5.7. Rollback returns 100 % to `reading-advantage-web-00794-sdj`, with the legacy database untouched.
 
 ## 8. Prerequisites and open code items
@@ -222,7 +221,7 @@ of section 4, with `...` standing for the rest of that table. Do not use `--upda
 | P1 | P5.6a (the `submitRating` fix) merged, with a new `APP_SHA`. | Open: a Red role is adding P5.6a. This plan does not edit it. |
 | P2 | Migration 0054 grant. | None needed (PM 2026-12-03 05:30). |
 | P3 | `reading_advantage_v2` restored, owners and ACLs set, journal 77, checks passed (rehearsal done on the rehearsal copy). | Open until the cutover. |
-| P4 | The Google OAuth client lists `https://app.reading-advantage.com/api/auth/callback/google` as an authorized redirect URI. | PV-8 |
+| P4 | The Classroom OAuth client lists the approved Classroom callback URI. | PV-8 |
 | P5 | All secrets of section 4 exist in Secret Manager and the service account can read them. | PV-7 |
 | P6 | The Cloud Run domain mapping of `app.reading-advantage.com` points at the Cloud Run service (no load balancer). | PV-5 |
 | C1 | Code: the P5.6a fix. | task P5.6a |
@@ -256,7 +255,7 @@ Each command is read-only. Replace nothing; the values are fixed in this file.
 | PV-5 | How `app.reading-advantage.com` reaches the service (decides `TRUST_PROXY_COUNT`) | Cloud Run domain mapping only; `gcloud beta run domain-mappings list --project=reading-advantage` (no forwarding rules: no load balancer) |
 | PV-6 | Whether a v2 database-URL secret exists | `gcloud secrets list --project=reading-advantage --filter='name~database'` |
 | PV-7 | Names of the existing secrets for the section 4.1 values, and that the service account can read them | `gcloud secrets list --project=reading-advantage` and `gcloud secrets get-iam-policy <name> --project=reading-advantage` for each name |
-| PV-8 | Live plain values of `CLASSROOM_REDIRECT_URI`, `NEXT_PUBLIC_APP_URL`, `FIREBASE_PROJECT_ID`; the Google OAuth redirect URIs (console: APIs and Services, Credentials, the client behind `AUTH_GOOGLE_ID`; no `gcloud` command reads them) | the PV-2 output (names and non-secret values only; do not paste secret values) |
+| PV-8 | Live plain values of `CLASSROOM_REDIRECT_URI`, `NEXT_PUBLIC_APP_URL`, and `FIREBASE_PROJECT_ID` | the PV-2 output (names and non-secret values only; do not paste secret values) |
 | PV-9 | After the build: no secret in the build record | `gcloud builds describe <build id> --project=<build project> --region=asia-southeast1 --format='value(substitutions,results.images)'` |
 | PV-10 | After the deploy: revision traffic, tag, environment names, image digest, min and max scale | `gcloud run services describe reading-advantage-web --project=reading-advantage --region=asia-southeast1 --format='yaml(status.traffic,status.latestCreatedRevisionName,spec.template.spec.containers[0].image)'` and `gcloud run revisions describe NEW_REVISION --project=reading-advantage --region=asia-southeast1 --format='value(metadata.annotations,spec.containers[0].env.name)'` (scale annotations and env names only; no secret value) |
 

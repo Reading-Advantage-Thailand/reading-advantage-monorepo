@@ -6,7 +6,5 @@
 const testPath: string = expect.getState().testPath ?? "";
 
 if (testPath.includes("/__tests__/signin-parity/")) {
-  process.env.AUTH_GOOGLE_ID = "test-google-client-id";
-  process.env.AUTH_GOOGLE_SECRET = "test-google-client-secret";
   process.env.NEXT_PUBLIC_BASE_URL = "https://app.reading-advantage.com";
 }

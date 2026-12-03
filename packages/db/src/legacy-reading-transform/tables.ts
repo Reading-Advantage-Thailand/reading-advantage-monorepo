@@ -358,17 +358,20 @@ export const tables: TableTransform[] = [
   {
     legacyTable: "accounts",
     targetTable: "accounts",
-    drops: ["id_token", "scope", "session_state", "token_type", "type"],
+    drops: ["id_token", "provider_account_id", "scope", "session_state", "token_type", "type"],
     columns: [
       "access_token", "expires_at", "id", "id_token", "provider", "provider_account_id", "refresh_token", "scope",
       "session_state", "token_type", "type", "user_id",
     ],
     async mapRow(row, ctx) {
+      const provider = required("accounts", row, "provider");
+      if (provider === "google") {
+        ctx.recordGoogleAccountDrop();
+        return null;
+      }
       const legacyId = required("accounts", row, "id");
       const userId = required("accounts", row, "user_id");
       ctx.requireMapped("users", userId);
-      const provider = required("accounts", row, "provider");
-      const subject = row["provider_account_id"];
       const expiresAt = row["expires_at"];
       const common = {
         userId,
@@ -376,13 +379,6 @@ export const tables: TableTransform[] = [
         refreshToken: row["refresh_token"],
         accessTokenExpiresAt: expiresAt === null || expiresAt === undefined ? null : new Date(Number(expiresAt) * 1000),
       };
-      if (provider === "google") {
-        if (typeof subject !== "string" || subject === "") {
-          throw new LegacyTransformError("a Google account has no subject");
-        }
-        ctx.linkGoogleSubject(userId, subject);
-        return { id: `google_${subject}`, providerId: "google", ...common };
-      }
       if (provider === "credentials") {
         ctx.markCredentialAccount(userId);
         const password = (await ctx.peekPassword(userId)) ?? null;

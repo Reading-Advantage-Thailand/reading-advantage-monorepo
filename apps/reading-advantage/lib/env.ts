@@ -32,10 +32,6 @@ const envSchema = z.object({
   NEXT_PHASE: optionalString,
   HOST_PROOF_ENABLED: optionalString,
 
-  // Google sign-in (OAuth client shared with the legacy app; secret from ra-web-auth-google-secret)
-  AUTH_GOOGLE_ID: optionalString,
-  AUTH_GOOGLE_SECRET: optionalString,
-
   // Public base URL — used by client-side fetchers. May be unset in tests.
   NEXT_PUBLIC_BASE_URL: z
     .string()

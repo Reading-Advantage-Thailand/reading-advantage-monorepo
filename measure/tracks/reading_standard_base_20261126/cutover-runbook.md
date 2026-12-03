@@ -1,5 +1,7 @@
 # Reading night cutover runbook (P5.7)
 
+The image digest is replaced after the P5.9 build.
+
 Track: `reading_standard_base_20261126`. Status: complete. Document only.
 No agent runs `gcloud`, `psql` against Cloud, a migration against Cloud, or a
 deploy. No production state changes when this file is committed. The PM runs
@@ -22,9 +24,9 @@ The legacy database `reading_advantage` is never changed in place.
 - [ ] 7 Data checks on v2 pass (the P5.5 list) (PM, agent reads the outputs)
 - [ ] 7b Smoke user created on v2 after the checks pass (PM)
 - [ ] 8 No-traffic tagged revision of `reading-advantage-web` against v2 deployed, PV-10 proof recorded (PM, G4)
-- [ ] 9 Tag-URL smoke passes, no Google (PM)
+- [ ] 9 Tag-URL smoke passes (PM)
 - [ ] 10 Traffic moved to the new revision (Daniel/PM gate, G5)
-- [ ] 11 Production smoke passes including Google sign-in (PM)
+- [ ] 11 Production smoke passes (PM)
 - [ ] 12 Rollback path ready at every step after 8; v2 export taken before any rollback (PM, G7)
 - [ ] 13 After cutover: rehearsal grant revoked if present; rehearsal databases removed only on the PM's word; P5.8 checks (PM; deletion gate: Daniel)
 
@@ -89,9 +91,7 @@ rehearsal database removal.
   `TRUST_PROXY_COUNT`; PV-6 the v2 database-URL secret (proposed name
   `ra-web-database-url-v2`); PV-7 every section 4 secret name and the service
   account read grant; PV-8 `CLASSROOM_REDIRECT_URI`, `NEXT_PUBLIC_APP_URL`,
-  `FIREBASE_PROJECT_ID`, and the Google OAuth redirect URI
-  `https://app.reading-advantage.com/api/auth/callback/google` listed in the
-  console.
+  and `FIREBASE_PROJECT_ID`.
 - The image is built with `apps/reading-advantage/cloudbuild-web.yaml` from the
   repo root (deploy plan section 3, gate G2). The PM runs it; the running
   build `3d2b603b-03bd-43e1-9fa2-a960307a661e` used the git-archive form,
@@ -434,7 +434,7 @@ gcloud run deploy reading-advantage-web \
   --min-instances=0 --max-instances=4 \
   --add-cloudsql-instances=reading-advantage:asia-southeast1:cloud-sql \
   --set-env-vars="NODE_ENV=production,NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com,NEXT_PUBLIC_APP_URL=https://app.reading-advantage.com,TRUST_PROXY_COUNT=1,CLIENT_IP_FROM=xff-rightmost,DATABASE_POOL_MAX=3,..." \
-  --set-secrets="DATABASE_URL=ra-web-database-url-v2:latest,AUTH_GOOGLE_SECRET=ra-web-auth-google-secret:latest,..."
+  --set-secrets="DATABASE_URL=ra-web-database-url-v2:latest,..."
 ```
 
 - Read-only trigger check (PM runs it here and again right before step 10):
@@ -482,7 +482,7 @@ gcloud run revisions describe NEW_REVISION --project=reading-advantage --region=
 
 Elapsed estimate: 15 minutes with proofs.
 
-## 9. Tag-URL smoke, no Google (who: PM)
+## 9. Tag-URL smoke (who: PM)
 
 Decision (orchestrator 2026-12-03; the PM may reverse): the tag-URL smoke is
 limited to same-origin flows. Callers that build an absolute URL from
@@ -509,9 +509,6 @@ Same-origin tag-smoke list (each stays on the tag revision and its v2 data):
   rate-limit key and audit log client IP. Both must use `203.0.113.9`, the
   rightmost entry appended by Google's front end. If either uses `1.2.3.4`,
   stop, keep traffic at 0 %, and review the setting before any traffic move.
-- Writes go to v2 only. Google sign-in cannot run here: the redirect URI
-  points at `https://app.reading-advantage.com`, so it moves to step 11. Do not
-  register the tag URL with the OAuth client.
 - Record every smoke-write account and row so P5.8 compares account for them.
 - Expected output: each item PASS with its transcript. Stop condition: any
   smoke item red.
@@ -527,9 +524,8 @@ Flows that reach the public host (absolute `NEXT_PUBLIC_BASE_URL` or
   (flashcard decks, sentences-for-ordering); system `schooldashboard`
   (licenses, users, activity); teacher class-roster history and student pages;
   teacher create-new-student (classroom and classroom/students POSTs); admin
-  management, dashboard, and reports pages; Google OAuth start/callback and
-  the classroom OAuth callback redirect (OAuth only completes on the
-  registered app host).
+  management, dashboard, and reports pages; the classroom OAuth callback
+  redirect (OAuth only completes on the registered app host).
 - Client-side (baked at build time, so they call the public host from any
   page that mounts them): `hooks/teacher/useClassroomActions.ts` (classroom
   reads and the reset-all-progress POST); `store/classroom-store.ts`;
@@ -564,10 +560,10 @@ gcloud run services update-traffic reading-advantage-web --project=reading-advan
 
 Elapsed estimate: 5 minutes plus the 30-minute watch.
 
-## 11. Production smoke including Google sign-in (who: PM)
+## 11. Production smoke (who: PM)
 
-- On `https://app.reading-advantage.com`: Google sign-in with a test account (the
-  MOVED P5.5 item); email plus password sign-in; lesson read; question answer;
+- On `https://app.reading-advantage.com`: username or email plus password
+  sign-in; lesson read; question answer;
   game completion; XP ledger write; a rating (P5.6a/c).
 - Expected output: each item PASS. Stop condition: any red item triggers the
   rollback decision (step 12, gate G7).

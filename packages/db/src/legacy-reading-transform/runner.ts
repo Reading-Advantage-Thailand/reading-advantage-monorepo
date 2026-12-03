@@ -288,12 +288,23 @@ export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResul
     throw new LegacyTransformError(`no write order for ${unknownTargets.join(", ")}`);
   }
 
-  // Expected differences, stated and counted (no user data): ledger duplicates merged, users with a license
+  // Expected differences, stated and counted (no user data): dropped Google accounts, users with no password,
+  // ledger duplicates merged, users with a license
   // that has no license row, insights of users that are not in `users`.
   const ledger = mergeLedgerRows(pending.get("xp_logs") ?? []);
   pending.set("xp_logs", ledger.rows);
   if (ledger.groups > 0) {
     log?.(`expected difference: merged duplicate xp_logs rows: ${ledger.groups} groups, ${ledger.surplus} surplus rows`);
+  }
+  if (ctx.googleAccountsDropped > 0) {
+    log?.(`expected difference: accounts dropped ${ctx.googleAccountsDropped} google rows`);
+  }
+  const passwordlessUsers = (await readSource("users")).filter((row) => {
+    const password = row["password"];
+    return typeof password !== "string" || password === "";
+  }).length;
+  if (passwordlessUsers > 0) {
+    log?.(`expected difference: ${passwordlessUsers} users have no password`);
   }
   for (const [licenseId, count] of [...ctx.missingLicenses].sort(([x], [y]) => x.localeCompare(y))) {
     log?.(`expected difference: users.license_id ${licenseId} has no license row: ${count} users set to null`);

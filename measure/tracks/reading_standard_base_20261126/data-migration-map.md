@@ -96,17 +96,17 @@ Open point 1: legacy has no username. Default: email local part when
 
 | Legacy | Type | Target | Type | Transform |
 | --- | --- | --- | --- | --- |
-| id | text | id | text | Google rows: `google_<provider_account_id>` (the subject binding). Other providers: `map(accounts, legacyId)` |
+| id | text | id | text | Credential rows only: `map(accounts, legacyId)` |
 | user_id | text | user_id | text | keep |
 | access_token | text | access_token | text | keep |
 | refresh_token | text | refresh_token | text | keep |
 | expires_at | integer | access_token_expires_at | timestamp | cast `to_timestamp`, null when null |
-| provider | text | provider_id | text | `google`>`google`, `credentials`>`credential` |
+| provider | text | provider_id | text | `credentials`>`credential`; Google account rows are dropped |
 | — | — | refresh_token_expires_at | timestamp | default null |
 | — | — | password | text | per auth decision (OPEN) |
 | — | — | temporary_password_issued_at | timestamp | default null |
 | — | — | created_at / updated_at | timestamp NOT NULL | default now() |
-| provider_account_id | text | — | — | Google rows: carried in `id` as the subject binding. Other providers: dropped |
+| provider_account_id | text | — | — | Dropped; Google account rows are dropped |
 | type, token_type, id_token, scope, session_state | — | — | — | drop |
 
 ### 3. sessions: not migrated (rule: zero rows)
@@ -389,45 +389,13 @@ Added columns follow the per-table rows above. The 12 new Reading tables:
 - `student_assignments` count equal with the `completed` derivation spot
   checked on ten rows.
 
-## ACCOUNTS AND AUTH: DECIDED (P5.0, option A)
+## ACCOUNTS AND AUTH: GOOGLE ROWS DROPPED (P5.9)
 
-PM decision 2026-12-02: option A. Google sign-in joins the monorepo app.
-Rules: `signin-parity-spec.md` in this track folder.
+Google account rows are dropped. They do not create target account rows or subject bindings.
 
-- `accounts.provider` (`google`) maps to `provider_id`. A migrated Google
-  row keeps the subject binding. The target `id` is
-  `google_<legacy provider_account_id>` and the target `provider_id` is
-  `google`. The target `accounts` table has no `provider_account_id`
-  column, so the subject rides in `id`. The random legacy row `id` is not
-  carried. `sessions` rows still do not carry.
-- The transform validates the binding and stops on a conflict. One target
-  account exists per `(provider, subject)`. No subject is shared by two
-  users. No user holds two Google subjects. The transform reports the
-  conflict and stops when a check fails.
-- Legacy non-Google account rows, if any, keep a mapped id:
-  `map(accounts, legacyId)`. A Google row without a `provider_account_id`
-  is a conflict. The transform reports it and stops, because that row
-  carries no subject to bind.
-- Plain-text legacy passwords become Argon2id in the transform
-  (`hashPassword`, `packages/auth/src/password.ts`). Kept bcrypt hashes
-  (`$2` prefix) verify through `verifyPassword` and rehash on first
-  sign-in (`rehashOnLogin`). No password enters any log or report.
-- The sign-in form accepts an email or a username. New Google users are
-  created as in the legacy `signIn` callback, with the map defaults.
+The 50 Google-only users migrate without a password or credential account. A teacher or an admin sets a password through the existing reset path. Users with credentials keep their credential account.
 
-Affected users: the schema files hold no row data, so no count exists
-here. Count read-only on the restored dump (PM or scratch DB, never prod):
-
-```sql
-BEGIN READ ONLY;
-SELECT count(*) AS google_users_no_password
-FROM users u
-WHERE u.password IS NULL
-  AND EXISTS (SELECT 1 FROM accounts a
-              WHERE a.user_id = u.id AND a.provider = 'google');
-SELECT provider, count(*) FROM accounts GROUP BY 1;
-COMMIT;
-```
+Legacy credential rows keep a mapped id. Unknown account providers remain an error. Plain-text legacy passwords become Argon2id in the transform (`hashPassword`, `packages/auth/src/password.ts`). Kept bcrypt hashes (`$2` prefix) verify through `verifyPassword` and rehash on first sign-in (`rehashOnLogin`). No password enters any log or report.
 
 Open points kept with defaults: open point 1 (username rule), 2 (MCQ
 `correct_answer`), 3 (assignment teacher), 4 (`xp_earned` backfill), 5

@@ -96,8 +96,6 @@
 
 | Method | Path | Description | Tables | Tier |
 |--------|------|-------------|--------|------|
-| GET | `/auth/google` | Initiate Google OAuth2 flow (redirect to Google) | _(none)_ | Tier 1 |
-| GET | `/auth/google/callback` | Handle Google OAuth2 callback, create/link account | `user`, `account` | Tier 1 |
 | POST | `/auth/login` | Email/password login with JWT token generation | `user` | Tier 1 |
 | POST | `/auth/logout` | Clear session/token | _(none)_ | Tier 1 |
 | GET | `/auth/session` | Get current session/user info | _(via JWT)_ | Tier 1 |

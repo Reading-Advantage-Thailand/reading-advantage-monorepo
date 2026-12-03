@@ -21,8 +21,10 @@ export interface TransformContext {
   resolveReference(tables: readonly string[], legacyId: string): string | null;
   /** Records a username that already exists on the target. A derived name that equals it fails closed. */
   registerUsername(name: string): void;
-  /** Binds one Google subject to one user. A second subject for the user or a second user for the subject throws. */
-  linkGoogleSubject(userId: string, subject: string): void;
+  /** Counts a legacy Google account row that the transform drops. */
+  recordGoogleAccountDrop(): void;
+  /** Number of legacy Google account rows dropped in this run. */
+  googleAccountsDropped: number;
   /** Links a classroom to its teacher, for the assignment teacher fields. */
   linkClassroomTeacher(classroomId: string, teacherId: string, teacherName: string | null): void;
   /** Returns the stored name of a mapped user, or null. */
@@ -83,8 +85,7 @@ export function createTransformContext(options: TransformContextOptions): Transf
   const byTable = new Map<string, Map<string, string>>();
   const names = new Map<string, string | null>();
   const schools = new Map<string, string | null>();
-  const subjectByUser = new Map<string, string>();
-  const userBySubject = new Map<string, string>();
+  let googleAccountsDropped = 0;
   const teachers = new Map<string, ClassroomTeacher>();
   const seenXpLogs = new Set<string>();
   const passwords = new Map<string, Promise<string | null>>();
@@ -125,18 +126,8 @@ export function createTransformContext(options: TransformContextOptions): Transf
     registerUsername(name) {
       this.takenUsernames.add(name.toLowerCase());
     },
-    linkGoogleSubject(userId, subject) {
-      const knownSubject = subjectByUser.get(userId);
-      if (knownSubject !== undefined && knownSubject !== subject) {
-        throw new LegacyTransformError("a user has more than one Google subject");
-      }
-      const knownUser = userBySubject.get(subject);
-      if (knownUser !== undefined && knownUser !== userId) {
-        throw new LegacyTransformError("a Google subject belongs to more than one user");
-      }
-      subjectByUser.set(userId, subject);
-      userBySubject.set(subject, userId);
-    },
+    get googleAccountsDropped() { return googleAccountsDropped; },
+    recordGoogleAccountDrop() { googleAccountsDropped += 1; },
     linkClassroomTeacher(classroomId, teacherId, teacherName) {
       const known = teachers.get(classroomId);
       teachers.set(classroomId, {

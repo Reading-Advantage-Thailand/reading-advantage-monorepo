@@ -1,3 +1,11 @@
+# Withdrawn 2026-12-04
+
+Daniel decided: "No advantage apps support Google. Reading Advantage is supposed to move to the new Auth package which is only user/pass."
+
+The P5.0 Google sign-in design below is withdrawn. The existing username or email and password flow remains.
+
+---
+
 # Sign-in parity with the legacy app (P5.0)
 
 Track: `reading_standard_base_20261126`.
