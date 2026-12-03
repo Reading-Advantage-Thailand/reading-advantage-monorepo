@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 1b0db8eb3a346068ee2020ad40cea503dcf5ea2
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="submit-rating-xp-red"' ; exit=0; suites_passed=1; tests_passed=11; tests_total=11
+files_changed: apps/reading-advantage/actions/rating.ts; apps/reading-advantage/server/xp-authority.ts
+plan_updates: P5.6a marked [x] with [commit: 1b0db8eb3] and remediation evidence naming F1-F4 fixed
+known_failures: none; tsc for reading-advantage exits 0 after the Red typing fix; the DATABASE_URL warning persists but tests run on the stateful DB fake
+handoff: Review B remediation is complete on 1b0db8eb3. submitRating uses the canonical serverArticle.id for every select, insert, awardXpOnce target, revalidatePath and average (F1); the ARTICLE_READ write is conflict-safe with merged details (F2); rating write, activity write and award run in one db.transaction with awardXpOnce on both branches (F3); withAwardLock serializes one submit per user and unique-violation races map to normal duplicate results (F4). Regression on the commit: rating 16 passed, actions 20 passed, xp-authority 150 passed with 14 skipped, questions|controllers 143 passed, check-types exit 0, eslint 0 errors on changed files. No Red test changed. role_base_sha 3fb94f1aa312d1596c18d71991a8a11ae87c052a is in HEAD ancestry. Final Green HEAD follows the plan-evidence commit.
+dispositions: F1=FIX; F2=FIX; F3=FIX; F4=FIX
+END_MEASURE_AGENT_RESULT
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="submit-rating-xp-red"'
