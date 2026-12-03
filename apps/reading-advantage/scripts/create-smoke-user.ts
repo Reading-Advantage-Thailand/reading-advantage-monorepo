@@ -2,7 +2,8 @@
  * Creates (or disables) the night-cutover smoke-test user on the target DB.
  *
  * The PM runs this after the restore against `reading_advantage_v2` (or the
- * rehearsal copy). It refuses any other database name, creates one student
+ * rehearsal copy). It refuses any other database name and any address
+ * outside the smoke domain, creates one student
  * user in the reserved school with a credential account hashed through
  * `@reading-advantage/auth`, is idempotent, never logs the password, and
  * prints only the user id. `--disable` sets `expiredDate` and clears the
@@ -24,6 +25,7 @@ const ALLOWED_DATABASES = new Set([
 
 const DEFAULT_EMAIL = "smoke-cutover@reading-advantage.invalid";
 const DEFAULT_USERNAME = "smoke-cutover";
+const SMOKE_EMAIL_DOMAIN = "@reading-advantage.invalid";
 
 export interface SmokeUserInput {
   email: string;
@@ -81,7 +83,8 @@ async function ensureCredentialAccount(
 
 /**
  * Creates the smoke user, or disables it when asked.
- * Refuses unknown schools and missing passwords instead of guessing.
+ * Refuses unknown schools, missing passwords, and any address outside the
+ * smoke domain instead of guessing.
  * @param store Database client or transaction that owns the writes.
  * @param input Smoke user fields; the password is only used for creation.
  * @returns The user id with created/disabled flags.
@@ -90,6 +93,11 @@ export async function createSmokeUser(
   store: typeof db,
   input: SmokeUserInput,
 ): Promise<SmokeUserResult> {
+  if (!input.email.endsWith(SMOKE_EMAIL_DOMAIN)) {
+    throw new Error(
+      `Refusing to touch ${input.email}: the smoke address must end in ${SMOKE_EMAIL_DOMAIN}`,
+    );
+  }
   const [school] = await store
     .select({ id: schools.id })
     .from(schools)

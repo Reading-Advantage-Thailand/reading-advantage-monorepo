@@ -244,20 +244,27 @@ Elapsed estimate: 11 s (rehearsal).
   where `FULL_CONNECTION` is `reading-advantage:asia-southeast1:cloud-sql`.
 - Precondition before the empty step (read-only): the live service still
   serves 100 % from the legacy revision `reading-advantage-web-00794-sdj`
-  and no revision serves v2 yet (this step runs before the step 8 deploy).
-  A repeat after the traffic move would empty live v2, so the drop runs
-  only under this output.
+  and no revision serves v2 yet (this step runs before the step 8 deploy):
+
+```bash
+gcloud run services describe reading-advantage-web --region=asia-southeast1 --format='value(status.traffic)'
+```
+
+- Expected output: 100 % on `reading-advantage-web-00794-sdj` only. Stop
+  condition: any other traffic split. A repeat after the traffic move
+  would empty live v2, so the drop runs only under this output.
 - `DROP OWNED BY` also revokes the load role's grants on shared objects
-  such as databases, so record the target database ACL before and after
+  such as databases, so record every database ACL before and after
   the empty step and paste both into the night record:
 
 ```bash
-PGPASSWORD="$ADMIN_PASS" psql "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=${LOAD_ROLE} sslmode=disable" -tAc "SELECT datacl FROM pg_database WHERE datname = 'reading_advantage_v2'" | tee datacl-before.txt
+PGPASSWORD="$ADMIN_PASS" psql "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=${LOAD_ROLE} sslmode=disable" -tAc "SELECT datname, datacl FROM pg_database ORDER BY 1" | tee datacl-before.txt
 ```
 
 - Empty the target FIRST, exactly in this rehearsed order (round 3):
   prove the connection lands on the empty target as the restore login,
-  set the audit-owner role, drop what the load login owns, then check that
+  set the audit-owner role, refuse a non-empty target before the drop,
+  drop what the load login owns, then check that
   `pgcrypto` still works and that no users row (and no table) remains:
 
 ```bash
@@ -265,6 +272,22 @@ PGPASSWORD="$ADMIN_PASS" psql "host=127.0.0.1 port=15433 dbname=reading_advantag
 SELECT current_database() AS db, current_user AS usr;
 BEGIN;
 SET LOCAL ROLE durable_job_audit_owner;
+DO $$
+DECLARE
+  user_rows integer := 0;
+  journal_rows integer := 0;
+BEGIN
+  IF to_regclass('public.users') IS NOT NULL THEN
+    SELECT count(*) INTO user_rows FROM users;
+  END IF;
+  IF to_regclass('drizzle.__drizzle_migrations') IS NOT NULL THEN
+    SELECT count(*) INTO journal_rows FROM drizzle.__drizzle_migrations;
+  END IF;
+  IF user_rows > 0 OR journal_rows > 0 THEN
+    RAISE EXCEPTION 'STOP: target is not empty (users=%, journal=%)', user_rows, journal_rows;
+  END IF;
+END
+$$;
 DROP OWNED BY :"load_role";
 SELECT CASE WHEN count(*) = 1 THEN 'pgcrypto ok' ELSE 'pgcrypto MISSING' END FROM pg_extension WHERE extname = 'pgcrypto';
 SELECT count(*) AS public_tables FROM pg_tables WHERE schemaname = 'public';
@@ -276,18 +299,20 @@ SQL
 - Expected output: `db = reading_advantage_v2`, `usr` is the restore login,
   `pgcrypto ok`, `public_tables = 0`, `user_rows = 0`. Stop condition: any
   other output (a non-empty target stops the night here; never drop the
-  database itself). A repeat after the traffic move would empty live v2,
-  so this exact output gates the drop.
-- After the empty step, capture the ACL again and compare, then paste both
-  into the night record:
+  database itself). The DO block gates the drop: it raises before DROP OWNED,
+  so a non-empty target stops before any grant or object is touched. The
+  reads after the drop only confirm the empty result; they cannot prevent it.
+- After the empty step, capture every database ACL again and compare, then
+  paste both into the night record:
 
 ```bash
-PGPASSWORD="$ADMIN_PASS" psql "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=${LOAD_ROLE} sslmode=disable" -tAc "SELECT datacl FROM pg_database WHERE datname = 'reading_advantage_v2'" | tee datacl-after.txt
+PGPASSWORD="$ADMIN_PASS" psql "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=${LOAD_ROLE} sslmode=disable" -tAc "SELECT datname, datacl FROM pg_database ORDER BY 1" | tee datacl-after.txt
 diff datacl-before.txt datacl-after.txt
 ```
 
-- Stop condition: any ACL change beyond the removal of the load role's own
-  grants (the audit-owner grants from the ownership step must still match
+- Stop condition: any change on the live `reading_advantage` row, or any
+  change beyond the removal of the load role's own grants on the v2 row
+  (the audit-owner grants from the ownership step must still match
   the rehearsal).
 - Restore with the extension entries removed from the list (rehearsed):
   `pg_restore -j 4 --no-owner --role="$LOAD_ROLE"` against
@@ -389,11 +414,13 @@ gcloud run deploy reading-advantage-web \
   no Cloud Build trigger may redeploy the legacy build after the move.
 
 ```bash
-gcloud builds triggers list --project=reading-advantage --format='value(name,filename,disabled)' | grep -i -E 'reading-advantage|web' || echo "no reading-advantage triggers listed"
+gcloud builds triggers list --project=reading-advantage --region=asia-southeast1 --format='value(name,filename,disabled)' | grep -i -E 'reading-advantage|web' || echo "no reading-advantage triggers listed"
+gcloud builds triggers list --project=reading-advantage --region=asia-southeast1 --format='value(name,filename,disabled)'
 ```
 
-- Expected output: every listed trigger named, with its config file and
-  disabled flag pasted into the night record.
+- Expected output: the filtered listing plus the full regional listing,
+  every trigger named, with its config file and disabled flag pasted into
+  the night record.
 - Stop condition: disable or note any trigger that would redeploy the legacy
   build after the move (PM action: a trigger pointing at the retired
   `cloudbuild.yaml`, the legacy repo, or a `latest`-traffic deploy of
@@ -407,8 +434,18 @@ gcloud builds triggers list --project=reading-advantage --format='value(name,fil
   environment names equal the section 4 list exactly; no
   section 4.3 name is present; the image digest equals the PV-9 build digest.
   Read the tag URL from `describe`.
+- Scale and environment proof (PV-10): the services describe shows traffic,
+  the tag, and the image only, so read scale and env names from the
+  revision itself (names only; no secret value is printed):
+
+```bash
+gcloud run revisions describe NEW_REVISION --project=reading-advantage --region=asia-southeast1 --format='value(metadata.annotations,spec.containers[0].env.name)'
+```
+
+- Expected output: the autoscaling annotations show min 0 and max 4; the
+  env names equal the section 4 list exactly with no section 4.3 name.
 - Stop condition: any traffic on the new revision, a missing or extra
-  environment name, or a digest mismatch.
+  environment name, a digest mismatch, or a scale other than min 0 max 4.
 
 Elapsed estimate: 15 minutes with proofs.
 

@@ -258,7 +258,7 @@ Each command is read-only. Replace nothing; the values are fixed in this file.
 | PV-7 | Names of the existing secrets for the section 4.1 values, and that the service account can read them | `gcloud secrets list --project=reading-advantage` and `gcloud secrets get-iam-policy <name> --project=reading-advantage` for each name |
 | PV-8 | Live plain values of `CLASSROOM_REDIRECT_URI`, `NEXT_PUBLIC_APP_URL`, `FIREBASE_PROJECT_ID`; the Google OAuth redirect URIs (console: APIs and Services, Credentials, the client behind `AUTH_GOOGLE_ID`; no `gcloud` command reads them) | the PV-2 output (names and non-secret values only; do not paste secret values) |
 | PV-9 | After the build: no secret in the build record | `gcloud builds describe <build id> --project=<build project> --region=asia-southeast1 --format='value(substitutions,results.images)'` |
-| PV-10 | After the deploy: revision traffic, tag, environment names, image digest | `gcloud run services describe reading-advantage-web --project=reading-advantage --region=asia-southeast1 --format='yaml(status.traffic,status.latestCreatedRevisionName,spec.template.spec.containers[0].image)'` |
+| PV-10 | After the deploy: revision traffic, tag, environment names, image digest, min and max scale | `gcloud run services describe reading-advantage-web --project=reading-advantage --region=asia-southeast1 --format='yaml(status.traffic,status.latestCreatedRevisionName,spec.template.spec.containers[0].image)'` and `gcloud run revisions describe NEW_REVISION --project=reading-advantage --region=asia-southeast1 --format='value(metadata.annotations,spec.containers[0].env.name)'` (scale annotations and env names only; no secret value) |
 
 ## 11. What this task changed
 

@@ -103,6 +103,24 @@ describe("P5.7 smoke user script", () => {
     ).toHaveLength(1);
   });
 
+  test("an address outside the smoke domain is refused for create and disable", async () => {
+    await expect(
+      runSmokeUser(
+        { ...baseEnv(), SMOKE_EMAIL: "real.user@example.com" },
+        db as never,
+      ),
+    ).rejects.toThrow(/reading-advantage\.invalid/);
+    await expect(
+      runSmokeUser(
+        { ...baseEnv(), SMOKE_EMAIL: "real.user@example.com" },
+        db as never,
+        { disable: true },
+      ),
+    ).rejects.toThrow(/reading-advantage\.invalid/);
+    expect(dbRows("users")).toHaveLength(0);
+    expect(dbRows("accounts")).toHaveLength(0);
+  });
+
   test("missing school or password fails closed", async () => {
     await expect(
       runSmokeUser(
