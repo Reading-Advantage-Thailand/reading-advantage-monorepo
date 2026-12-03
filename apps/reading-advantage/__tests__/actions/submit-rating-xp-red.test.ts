@@ -19,6 +19,8 @@ import { ActivityType } from "@/lib/enums";
 import { getCurrentUser } from "@/lib/session";
 import { submitRating } from "@/actions/rating";
 import { revalidatePath } from "next/cache";
+import { db, eq } from "@reading-advantage/db";
+import { users } from "@reading-advantage/db/schema";
 import {
   dbRows,
   failNextWriteOn,
@@ -46,6 +48,11 @@ function rowsFor(table: string, targetId: string) {
   );
 }
 
+function uniqueViolation() {
+  const cause = Object.assign(new Error("duplicate key"), { code: "23505" });
+  return Object.assign(new Error("query failed"), { cause });
+}
+
 beforeEach(() => {
   jest.clearAllMocks();
   resetStatefulDb();
@@ -63,6 +70,10 @@ beforeEach(() => {
     id: ARTICLE_ID_TWO,
     title: "Second server article",
   });
+});
+
+afterEach(() => {
+  jest.restoreAllMocks();
 });
 
 describe("P5.6a submitRating XP guard", () => {
@@ -355,6 +366,105 @@ describe("P5.6a submitRating XP guard", () => {
     expect(results.every((result) => result.status === "fulfilled")).toBe(true);
     expect(ratings).toHaveLength(1);
     expect(logs).toHaveLength(1);
+    expect(logs[0].xpEarned).toBe(10);
+  });
+
+  test("a unique violation without a stored rating does not report success", async () => {
+    const transactionSpy = jest.spyOn(db, "transaction");
+    transactionSpy.mockImplementation((async () => {
+      throw uniqueViolation();
+    }) as never);
+
+    const result = await submitRating(USER_ID, ARTICLE_ID, 4, SERVER_ARTICLE);
+
+    expect(result).toMatchObject({ success: false, xpEarned: 0 });
+    expect(
+      dbRows("user_activity").filter(
+        (row) =>
+          row.userId === USER_ID &&
+          row.activityType === ActivityType.ARTICLE_RATING &&
+          row.targetId === ARTICLE_ID,
+      ),
+    ).toHaveLength(0);
+    expect(dbRows("xp_logs")).toHaveLength(0);
+  });
+
+  test("a unique-violation race reports the persisted rating and its single award", async () => {
+    const transactionSpy = jest.spyOn(db, "transaction");
+    transactionSpy.mockImplementation((async () => {
+      const winner = seedRow("user_activity", {
+        userId: USER_ID,
+        activityType: ActivityType.ARTICLE_RATING,
+        targetId: ARTICLE_ID,
+        completed: true,
+        details: { title: SERVER_ARTICLE.title, rating: 5 },
+      });
+      seedRow("xp_logs", {
+        userId: USER_ID,
+        activityType: ActivityType.ARTICLE_RATING,
+        activityId: winner.id,
+        xpEarned: 10,
+      });
+      await db.update(users).set({ xp: 10 }).where(eq(users.id, USER_ID));
+      throw uniqueViolation();
+    }) as never);
+
+    const result = await submitRating(USER_ID, ARTICLE_ID, 4, SERVER_ARTICLE);
+    const ratings = dbRows("user_activity").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING &&
+        row.targetId === ARTICLE_ID,
+    );
+    const logs = dbRows("xp_logs").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING,
+    );
+    const [user] = dbRows("users").filter((row) => row.id === USER_ID);
+
+    expect(result).toMatchObject({ success: true, xpEarned: 0, averageRating: 5 });
+    expect(ratings).toHaveLength(1);
+    expect(ratings[0].details).toMatchObject({ rating: 5 });
+    expect(logs).toHaveLength(1);
+    expect(logs[0].activityId).toBe(ratings[0].id);
+    expect(logs[0].xpEarned).toBe(10);
+    expect(user.xp).toBe(10);
+  });
+
+  test("a migrated article-keyed rating award prevents XP on submitRating", async () => {
+    seedRow("user_activity", {
+      userId: USER_ID,
+      activityType: ActivityType.ARTICLE_RATING,
+      targetId: ARTICLE_ID,
+      completed: true,
+      details: { title: SERVER_ARTICLE.title, rating: 3 },
+    });
+    seedRow("xp_logs", {
+      userId: USER_ID,
+      activityType: ActivityType.ARTICLE_RATING,
+      activityId: ARTICLE_ID,
+      xpEarned: 10,
+    });
+
+    const result = await submitRating(USER_ID, ARTICLE_ID, 5, SERVER_ARTICLE);
+    const ratings = dbRows("user_activity").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING &&
+        row.targetId === ARTICLE_ID,
+    );
+    const logs = dbRows("xp_logs").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING,
+    );
+
+    expect(result).toMatchObject({ success: true, xpEarned: 0 });
+    expect(ratings).toHaveLength(1);
+    expect(ratings[0].details).toMatchObject({ rating: 5 });
+    expect(logs).toHaveLength(1);
+    expect(logs[0].activityId).toBe(ARTICLE_ID);
     expect(logs[0].xpEarned).toBe(10);
   });
 });

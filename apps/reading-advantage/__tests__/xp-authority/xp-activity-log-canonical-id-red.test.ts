@@ -87,12 +87,42 @@ function postRatingActivity(userId: string, targetId: string) {
   return postActivityLog(reqWith(userId, ratingPayload(targetId)), ctxWith(userId));
 }
 
-async function rateArticle(userId: string, articleId: string) {
+async function rateArticle(userId: string, articleId: string, rating = 4) {
   (getCurrentUser as jest.Mock).mockResolvedValue({ id: userId, xp: 0 });
-  return submitRating(userId, articleId, 4, {
+  return submitRating(userId, articleId, rating, {
     id: articleId,
     title: "Client article",
   });
+}
+
+function openRatingDialogPayload() {
+  return {
+    activityType: ActivityType.ARTICLE_RATING,
+    articleId: ARTICLE_ID,
+    activityStatus: "in_progress",
+    details: {
+      title: "Popup article",
+      raLevel: 1,
+      cefr_level: "A1",
+    },
+  };
+}
+
+function seedLegacyArticleRating(userId: string, rating: number) {
+  const activity = seedRow("user_activity", {
+    userId,
+    activityType: ActivityType.ARTICLE_RATING,
+    targetId: ARTICLE_ID,
+    completed: true,
+    details: { title: "Server article", rating },
+  });
+  seedRow("xp_logs", {
+    userId,
+    activityType: ActivityType.ARTICLE_RATING,
+    activityId: ARTICLE_ID,
+    xpEarned: 10,
+  });
+  return activity;
 }
 
 beforeEach(() => {
@@ -225,6 +255,94 @@ describe("P5.6c activity-log canonical XP key", () => {
     expect(logs).toHaveLength(1);
     expect(logs[0].activityId).toBe(ratings[0].id);
     expect(user?.xp).toBe(10);
+  });
+
+  test("popup open creates an in-progress rating row that submitRating completes and pays once", async () => {
+    const opened = (await postActivityLog(
+      reqWith(USER_ID, openRatingDialogPayload()),
+      ctxWith(USER_ID),
+    )) as Response;
+    const openBody = await opened.json();
+    const result = await rateArticle(USER_ID, ARTICLE_ID, 4);
+    const ratings = dbRows("user_activity").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING &&
+        row.targetId === ARTICLE_ID,
+    );
+    const logs = dbRows("xp_logs").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING,
+    );
+
+    expect(opened.status).toBe(200);
+    expect(openBody.xpEarned).toBe(0);
+    expect(result).toMatchObject({
+      success: true,
+      xpEarned: 10,
+      averageRating: 4,
+    });
+    expect(ratings).toHaveLength(1);
+    expect(ratings[0].details).toMatchObject({ rating: 4 });
+    expect(ratings[0].completed).toBe(true);
+    expect(logs).toHaveLength(1);
+    expect(logs[0].activityId).toBe(ratings[0].id);
+  });
+
+  test("reopening the popup preserves a saved rating before the next rating updates it", async () => {
+    const first = await rateArticle(USER_ID, ARTICLE_ID, 3);
+    const reopened = (await postActivityLog(
+      reqWith(USER_ID, openRatingDialogPayload()),
+      ctxWith(USER_ID),
+    )) as Response;
+    const second = await rateArticle(USER_ID, ARTICLE_ID, 5);
+    const ratings = dbRows("user_activity").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING &&
+        row.targetId === ARTICLE_ID,
+    );
+    const logs = dbRows("xp_logs").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING,
+    );
+    const user = dbRows("users").find((row) => row.id === USER_ID);
+
+    expect(first).toMatchObject({ success: true, xpEarned: 10 });
+    expect(reopened.status).toBe(200);
+    expect(second).toMatchObject({ success: true, xpEarned: 0 });
+    expect(ratings).toHaveLength(1);
+    expect(ratings[0].details).toMatchObject({ rating: 5 });
+    expect(ratings[0].completed).toBe(true);
+    expect(logs).toHaveLength(1);
+    expect(logs[0].activityId).toBe(ratings[0].id);
+    expect(user?.xp).toBe(10);
+  });
+
+  test("a legacy article-keyed award prevents a second activity-log award", async () => {
+    const rating = seedLegacyArticleRating(USER_ID, 3);
+    const response = (await postRatingActivity(USER_ID, ARTICLE_ID)) as Response;
+    const body = await response.json();
+    const ratings = dbRows("user_activity").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING &&
+        row.targetId === ARTICLE_ID,
+    );
+    const logs = dbRows("xp_logs").filter(
+      (row) =>
+        row.userId === USER_ID &&
+        row.activityType === ActivityType.ARTICLE_RATING,
+    );
+
+    expect(response.status).toBe(200);
+    expect(body.xpEarned).toBe(0);
+    expect(ratings).toHaveLength(1);
+    expect(ratings[0].id).toBe(rating.id);
+    expect(logs).toHaveLength(1);
+    expect(logs[0].activityId).toBe(ARTICLE_ID);
   });
 
   test.each(canonicalTargetCases)(
