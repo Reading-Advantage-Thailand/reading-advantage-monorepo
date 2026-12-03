@@ -63,6 +63,15 @@ Source: `rehearsal-p55.md`, rounds 2 and 3.
 | F-I | 141 users carry an empty-string `license_id`. The transform nulls them like a missing license, and the report line prints a blank id for them (cosmetic). | Print `(empty)` for a blank id and count the empty-string users apart from the missing-license ids. |
 | F-H | A transform rerun reads the existing target rows and needs a large Node heap (`NODE_OPTIONS=--max-old-space-size=8192`; the default heap ran out of memory). The runbook command sets the option. | Stream or page the existing-row comparison so the default heap suffices. |
 
+## P5.6a Review B r2 nits
+
+Source: `measure/runs/reading_standard_base_20261126/review-b-50c5a1f-p56a.json` (status pass).
+
+| Id | Gap | Next step |
+|----|-----|-----------|
+| F7 | The unique-violation catch maps to success even when the rating was not stored. | Make the rating insert an upsert. |
+| F8 | No test reaches the catch branch that maps a unique-violation race to a normal result. | Add a test that reaches the catch branch. |
+
 ## Notes
 
 - Review A N1 (the stale Next.js 16.4.1 line in `plan.md:437`) was corrected on 2026-12-02.

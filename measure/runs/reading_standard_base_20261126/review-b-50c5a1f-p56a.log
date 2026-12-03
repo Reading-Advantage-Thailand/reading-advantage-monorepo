@@ -1,0 +1,26 @@
+Review B, task P5.6a re-review after remediation.
+HEAD and audited head: 50c5a1f20c987ae14f854cb492acc894b875b398 (same at entry and at exit).
+Phase base: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15. Git confirms it is an ancestor.
+Jest submit-rating-xp-red through heavy-run: exit 0, 1 suite passed, 11 tests passed.
+Jest xp-authority through heavy-run: exit 0, 27 suites passed (14 skipped), 150 tests passed (14 skipped). No denial.
+F1 closed: canonicalId = serverArticle.id (rating.ts:79) keys every statement, the award, the path, and the average.
+F2 closed: the reader row is an upsert that sets completed true (rating.ts:151-187).
+F3 closed: rating, reader row, and award run in one transaction on both branches (rating.ts:94-201).
+F4 closed: a unique violation from a parallel submit maps to success with xpEarned 0 (rating.ts:209-216).
+xp-authority.ts change is one added export and a comment; no other caller changes. The lock is released in finally and cannot nest. No path awards twice.
+No Blocker or Major in the changed lines. Nits: F5 and F6 carried; F7 silent success for an unsaved rating in an edge case; F8 untested catch branch; F9 recovery pay for a migrated rating without a ledger row; F10 sibling activity-log route keeps the case-variant XP hole (outside this diff).
+No edit, commit, push, network, gcloud, or background shell ran. See JSON for file:line evidence.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: none
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="submit-rating-xp-red"' exit 0, 1 suite, 11 tests passed; same wrapper with --testPathPatterns="xp-authority" exit 0, 27 suites passed and 14 skipped, 150 tests passed and 14 skipped; check-types and eslint not rerun
+files_changed: measure/runs/reading_standard_base_20261126/review-b-50c5a1f-p56a.json and .log only
+plan_updates: none
+known_failures: none blocking; nonblocking Nits: F5 no published check (carried); F6 dead rateArticle handler (carried); F7 rating.ts:209-216 maps every unique violation to success even when the rating was not stored; F8 no test reaches the unique-violation catch or an update-branch race; F9 update branch pays once for a migrated rating with no ledger row (product decision); F10 outside the diff: the activity-log route (user-controller.ts:331-424) keeps the case-variant XP hole and a ledger key that differs from submitRating
+handoff: P5.6a passes the security review: F1 to F4 are closed with file:line in the JSON, the xp-authority.ts change adds only an export, the lock cannot deadlock or nest, and no race awards twice. Record three items. First, F10 belongs in measure/tech-debt.md before the cutover: POST /api/v1/users/[id]/activitylog still mints rating XP per case variant of one article id, and its ledger key (row id) differs from submitRating (article id), so one article can pay through both routes. The fix is to lower-case or canonicalize the target in verifyActivityTarget and processActivityLog. Second, F9 needs an owner decision: a re-rate now pays 10 XP once when the ledger has no row, which can pay a migrated rating after the cutover. Third, F7 is a small follow-up: make the rating insert an upsert. No product decision blocks the pass. HEAD was 50c5a1f20c987ae14f854cb492acc894b875b398 at entry and at exit. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

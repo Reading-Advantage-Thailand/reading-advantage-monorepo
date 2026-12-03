@@ -1,0 +1,24 @@
+Review B, task P5.6a (submitRating XP guard), one review pass.
+HEAD and role base: b9e13c56f0845608a9e2e3233d8fbde0d009f5bd (same at entry and at exit).
+Phase base: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15. Git confirms it is an ancestor.
+Jest submit-rating-xp-red through heavy-run: exit 0, 1 suite passed, 6 tests passed. No denial.
+Passed: server article read, ratings 1 to 5, rate limit before any write (per user key, 5 per 15 minutes), awardXpOnce use, caller identity, fixed error strings, average computation.
+F1 Blocker: an upper-case article id passes the UUID check and matches the uuid column, but the raw id is the XP and rating key. One user can mint 10 XP again for each case variant of one article (rating.ts:12-13,24-29,95,108-114).
+F2 Blocker (Major by the brief rubric): the first rating after a page view throws a unique violation on the ARTICLE_READ insert (rating.ts:117-130) after the rating and XP are committed. The reader page already inserted that row (article-service.ts:63-76).
+F3 to F6 Nits: non-atomic writes and lost XP on retry; three test gaps; no published check; dead rateArticle route handler with the same pattern.
+A2 and A6 do not apply. F1 and F2 rest on code reading; no PostgreSQL client was available.
+No edit, commit, push, network, gcloud, or background shell ran. See JSON for file:line evidence.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: none
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="submit-rating-xp-red"' exit 0, 1 suite passed, 6 tests passed; no other test ran
+files_changed: measure/runs/reading_standard_base_20261126/review-b-b9e13c5-p56a.json and .log only
+plan_updates: none
+known_failures: F1 Blocker upper-case or mixed-case article id re-mints rating XP per case variant (rating.ts:12-13,24-29,95,108-114); F2 Blocker first rating after a page view throws on the ARTICLE_READ insert after rating and XP commit (rating.ts:117-130 with article-service.ts:63-76); nonblocking F3 non-atomic writes and lost XP on retry, F4 test gaps, F5 no published check, F6 dead rateArticle handler
+handoff: P5.6a does not pass. Route F1 and F2 to Green. F1 fix: use serverArticle.id (or a lower-cased id) as the one key for every select, insert, award, revalidatePath, and average; add a Red test that submits the upper-case id after the lower-case id and expects one rating row and one ledger row. F2 fix: make the ARTICLE_READ insert conflict-safe (onConflictDoUpdate with completed true); add a Red test that seeds the reader row and expects success with xpEarned 10. Also call awardXpOnce on both branches (F3). The F1 and F2 findings come from code reading with no live database, so Green should prove them with failing-first tests. HEAD was b9e13c56f0845608a9e2e3233d8fbde0d009f5bd at entry and at exit. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
