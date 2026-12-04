@@ -1,0 +1,36 @@
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set +e; CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="p510|create-system-accounts|content-checks-green"; app=$?; CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner; db=$?; printf "APP_EXIT=%s DB_EXIT=%s\n" "$app" "$db"; [ "$app" -eq 0 ] && [ "$db" -eq 0 ]'
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+task: P5.10 Content-only cutover
+phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15
+role_base_sha: 2fa0e57c9899eabf029f8134dc00b9e82f321ff4
+red_commits: 5b39bbd85, 774394369
+implementation_commit: b3c64c032d52be49bd26cc8f788b19fb148bc96e
+plan_evidence_commit: b55e491124c050eefe9bc1376aee583fe3f80b36
+resulting_HEAD: b55e491124c050eefe9bc1376aee583fe3f80b36 (before this log commit)
+
+Tests:
+- GREEN_TEST_COMMAND exits 0: APP_EXIT=0 DB_EXIT=0. Reading Jest: 3 suites, 28 tests passed. DB Vitest: 31 files, 205 tests passed.
+- P5.9 Red command exits 0: APP_EXIT=0 AUTH_EXIT=0 API_EXIT=0 DB_EXIT=0. Reading Jest: 3 suites, 25 tests passed. Auth: 1 file, 5 tests passed. API: 1 file, 4 tests passed. DB: 31 files, 205 tests passed.
+- `NODE_OPTIONS=--max-old-space-size=6144 pnpm --filter reading-advantage exec tsc --noEmit` exits 0.
+- Changed-file ESLint exits 0 on the new Green-owned test.
+- `git diff --check` exits 0. No `gcloud`, cloud `psql`, deploy, or push ran.
+- The new script passes `node --check`. The runbook keeps zero hits on every Red forbidden phrase.
+
+Implementation:
+- Step 3 runs `scripts/content-checks-local.mjs` and no longer runs the P5.5 scripts. The runbook names the P5.5 scripts as rehearsal evidence not used on the night.
+- The new script compares the nine content tables source versus target and prints one PASS or FAIL line per check. It checks `author_id` null in articles, stories, and chapters. It checks empty user-scoped tables and the reserved school row. It exits 0 only when all checks pass and prints no user data.
+- Step 7 carries the read-only reserved school lookup on the exact name `Reserved school (no school)`. The `<reserved-school-uuid>` placeholder is gone.
+- The new Green-owned test pins the step 3 call, the lookup, and the script table list. No Red file changed.
+- P5.10 remains `[~]` until review. No task flipped to `[x]` or `[b]`.
+
+files_changed: measure/tracks/reading_standard_base_20261126/cutover-runbook.md; apps/reading-advantage/__tests__/cutover/p510-content-checks-green.test.ts (new, Green-owned); measure/tracks/reading_standard_base_20261126/scripts/content-checks-local.mjs (new); measure/tracks/reading_standard_base_20261126/plan.md
+new_files_added: apps/reading-advantage/__tests__/cutover/p510-content-checks-green.test.ts; measure/tracks/reading_standard_base_20261126/scripts/content-checks-local.mjs; measure/runs/reading_standard_base_20261126/green-b3c64c0-p510ra.log (this evidence log); no implementation-owned DB tests added
+plan_updates: added P5.10 Review A fix evidence referencing fix commit b3c64c032; task remains [~] for review
+handoff: Re-review P5.10 at fix commit b3c64c032 and plan evidence b55e49112. The extended Red command exits 0 with APP_EXIT=0 DB_EXIT=0. The P5.9 command still exits 0. No task flipped to [x]. No task flipped to [b]. New files: the content-check script and the Green-owned test. Immutable phase_base_sha=1ac18ad6ccb32d14ab3f5f034647cd4948f51c15. Final Green HEAD after the evidence-log commit follows in the session handoff.
+dispositions: F1=FIX; F2=FIX
+END_MEASURE_AGENT_RESULT
