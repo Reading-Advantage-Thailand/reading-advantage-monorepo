@@ -1,0 +1,16 @@
+# Plan — Credential rotation after an owner left
+
+Why: a former contractor who left about six months ago was an Owner of the reading-advantage project until 2026-12-05; the PM removed the access at 05:55; he could still hold copies of keys and passwords made while he was on the team.
+
+Rules: The PM runs every gcloud command. No key is deleted: deletion is a Daniel gate. No secret value goes into the repository, a log or a report.
+
+Gates: Light code gates: one Red, one Green, one review pass for any code change; documents need one review pass.
+
+## Phase 1
+
+- [ ] 1.1 Inventory: for each service-account key made before 2025-07 that is still enabled — tts-api (2024-06-16); firebase-adminsdk-anp0u (2023-12-08, 2024-10-02, 2024-11-07, 2025-02-07, 2025-05-06); database (2025-05-06); admin-google-classroom (2025-02-14); vertex-ai (2024-12-24); cloudsql-proxy (2025-06-24) — find where it is used (code, Secret Manager, CI secrets, Cloud Run env), by name only.
+- [ ] 1.2 Replace each used key with a new key or with keyless auth (the run service account); code changes under light code gates.
+- [ ] 1.3 Hand the PM the list of old keys to disable, with the command for each.
+- [ ] 1.4 Cloud SQL cloud-sql passwords: postgres, admin-reading-advantage, reading-advantage-production, primary-production: write the rotation steps (new password into Secret Manager, service update, check) for the PM to run.
+- [ ] 1.5 OAuth client 1090865515742-6cpc... in reading-advantage: check whether its client secret predates 2025-07; if yes, plan a new secret.
+- [ ] 1.6 Done check: every listed key disabled or proven unused, the four passwords rotated, and the services pass their health checks.
