@@ -1,6 +1,6 @@
 # Reading content cutover runbook (P5.10)
 
-The image digest lines below carry this note: digest replaced after the P5.10 build.
+Release image: APP_SHA 494c8b636455ecfdf7e009bc21e5a87b667e7f07, Cloud Build 0a4cdc49-3525-4c24-b764-6dace803495a (PM, 2026-12-04), digest sha256:ed322c2700daae9a48dc026dc64ecc103c183e63c7f2643f2dd2e888533a1741. The night deploys by digest.
 
 Track: `reading_standard_base_20261126`. Scope: content-only. The owner decision is: "There are no (non-system) active users of Reading Advantage right now. No users need to be migrated and no data needs to be retained."
 
@@ -29,7 +29,7 @@ Cutover night: Saturday 2026-12-05 from 23:00 ICT.
 
 - Confirm the release branch, APP_SHA, v2 database URL secret, service identity, and production settings from `production-deploy-plan.md`.
 - Confirm `reading_advantage_v2` is ready for the rehearsed restore and holds the required extension.
-- The image digest must match the P5.10 build record. The digest is replaced after the P5.10 build.
+- The image digest must match the recorded release image: digest sha256:ed322c2700daae9a48dc026dc64ecc103c183e63c7f2643f2dd2e888533a1741.
 - Stop if any required setting or image proof is missing.
 
 ## 1. Restore the PM's legacy export locally (agent, PM watches)
@@ -111,9 +111,9 @@ The secrets are PM-created. Expected output names the created account kinds and 
 
 ## 8. No-traffic tagged deploy (PM)
 
-Deploy the built image to `reading-advantage-web` with `--no-traffic` and tag `mono-${APP_SHA:0:7}`. Keep the approved min/max settings, Cloud SQL attachment, and runtime names from the deploy plan. The image digest lines above carry the note digest replaced after the P5.10 build.
+Deploy the built image to `reading-advantage-web` with `--no-traffic` and tag `mono-${APP_SHA:0:7}`. Keep the approved min/max settings, Cloud SQL attachment, and runtime names from the deploy plan. APP_SHA is 494c8b636455ecfdf7e009bc21e5a87b667e7f07, so the tag is mono-494c8b6.
 
-Recorded image: `asia-southeast1-docker.pkg.dev/reading-advantage/web/reading-advantage-web:e2e3e618d0a7022cc02df8af6e2f6cee6832549d`. Recorded digest: `sha256:5dbf5d6d0c89d61e6e8de40981439bb9b788cea06c873fcdf40df1909dfc990a` (digest replaced after the P5.10 build).
+Recorded image: `asia-southeast1-docker.pkg.dev/reading-advantage/web/reading-advantage-web:494c8b636455ecfdf7e009bc21e5a87b667e7f07`. Recorded digest: `sha256:ed322c2700daae9a48dc026dc64ecc103c183e63c7f2643f2dd2e888533a1741`. Deploy by digest: `asia-southeast1-docker.pkg.dev/reading-advantage/web/reading-advantage-web@sha256:ed322c2700daae9a48dc026dc64ecc103c183e63c7f2643f2dd2e888533a1741`.
 
 Expected output: the new revision has 0 percent traffic and the expected tag, image, scale, and environment names. Stop on any mismatch.
 
