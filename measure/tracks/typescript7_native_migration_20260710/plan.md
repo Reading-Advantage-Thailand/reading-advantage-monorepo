@@ -1313,7 +1313,8 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
 > Use the trial or candidate TypeScript 7 install and the actual TypeScript 5.9.3 control. The
 > root/default pin and CI stay on TypeScript 5.9.3 until Phase 9.
 
-- [ ] Task: Revalidate all regression rows against the actual 5.9.3 baseline.
+- [~] Task: Revalidate all regression rows against the actual 5.9.3 baseline.
+  - Progress: measured 2026-12-05 on branch ts7/phase5-20261202 at 338710622 (fresh trees from 56524526f); verdict findings, 37 of 40 rows counted; reviews wait for a model route (pace reset 04:20 ICT).
   - What: rerun the exact 18 regression rows and the 18 previously fixed rows with required gates,
     using the candidate TypeScript 7 install and the actual TypeScript 5.9.3 control. Compare
     against the actual TypeScript 5.9.3 baseline. Count the four pre-existing rows only when the
