@@ -18,6 +18,8 @@ export interface ExecuteMigrationArgs {
   hashPassword: PasswordHasher;
   verifyPassword?: (plain: string, hash: string) => Promise<boolean>;
   reservedSchoolId?: string;
+  /** Selects the full migration or the content-only cutover. */
+  scope?: "all" | "content";
   /** Receives table names and counts only. */
   log: (line: string) => void;
   /** Receives the failure line. */
@@ -58,6 +60,7 @@ export async function executeMigration(args: ExecuteMigrationArgs): Promise<numb
           hashPassword: args.hashPassword,
           ...(args.verifyPassword === undefined ? {} : { verifyPassword: args.verifyPassword }),
           ...(args.reservedSchoolId === undefined ? {} : { reservedSchoolId: args.reservedSchoolId }),
+          ...(args.scope === undefined ? {} : { scope: args.scope }),
           log: args.log,
         });
         args.log(`tables written: ${result.tablesWritten.length}`);
@@ -77,4 +80,19 @@ export async function executeMigration(args: ExecuteMigrationArgs): Promise<numb
     }
     return 1;
   }
+}
+
+/**
+ * Reads the transform scope from the CLI environment.
+ * @param env Environment values.
+ * @returns The content scope by default, or the requested full scope.
+ * @throws When the scope is not `content` or `all`.
+ */
+export function scopeFromEnv(
+  env: Record<string, string | undefined>,
+): "content" | "all" {
+  const value = env["LEGACY_TRANSFORM_SCOPE"];
+  if (value === undefined || value === "" || value === "content") return "content";
+  if (value === "all") return "all";
+  throw new LegacyTransformError(`unknown scope ${value}`);
 }

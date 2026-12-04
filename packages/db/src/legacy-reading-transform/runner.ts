@@ -41,6 +41,8 @@ export interface RunArgs {
   verifyPassword?: (plain: string, hash: string) => Promise<boolean>;
   /** School id for users without a school (decision D9). The runner writes this school row. */
   reservedSchoolId?: string;
+  /** Selects every legacy table or the content-only cutover set. */
+  scope?: "all" | "content";
   /** Optional progress sink. Receives table names and counts only. */
   log?: (line: string) => void;
 }
@@ -140,6 +142,30 @@ const INVARIANT_TABLES: ReadonlyArray<{ legacy: string; target: string; props: s
   { legacy: "LongAnswerQuestion", target: "long_answer_questions", props: ["articleId"] },
 ];
 
+const CONTENT_TABLES: ReadonlySet<string> = new Set([
+  "article",
+  "MultipleChoiceQuestion",
+  "ShortAnswerQuestion",
+  "LongAnswerQuestion",
+  "stories",
+  "chapters",
+  "story_timepoints",
+  "genre_adjacencies",
+  "ra_cefr_mappings",
+]);
+const CONTENT_TARGETS: ReadonlySet<string> = new Set([
+  "articles",
+  "multiple_choice_questions",
+  "short_answer_questions",
+  "long_answer_questions",
+  "stories",
+  "chapters",
+  "story_timepoints",
+  "genre_adjacencies",
+  "ra_cefr_mappings",
+]);
+const OPEN_CONTENT_TARGETS: ReadonlySet<string> = new Set(["schools", "users", "accounts"]);
+
 /** Normalizes a value for the divergence check: dates, JSON, and numbers compare by value. */
 function normalizeValue(value: unknown): unknown {
   if (value === undefined || value === null) return null;
@@ -232,9 +258,17 @@ async function checkCredential(
  */
 export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResult> {
   const { source, target, log } = args;
+  const scope = args.scope ?? "all";
+  if (scope !== "all" && scope !== "content") {
+    throw new LegacyTransformError(`unknown scope ${String(scope)}`);
+  }
+  const activeTables = scope === "content"
+    ? tables.filter((table) => CONTENT_TABLES.has(table.sourceTable ?? table.legacyTable))
+    : tables;
   const ctx = createTransformContext({
     hashPassword: args.hashPassword,
     ...(args.reservedSchoolId === undefined ? {} : { reservedSchoolId: args.reservedSchoolId }),
+    nullAuthors: scope === "content",
   });
   const sourceCache = new Map<string, LegacyRow[]>();
   const readSource = async (name: string): Promise<LegacyRow[]> => {
@@ -248,16 +282,21 @@ export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResul
   const readTargetKeys = async (name: string, props: string[]): Promise<LegacyRow[]> =>
     target.readKeys ? target.readKeys(name, props) : target.readTable(name);
 
-  // Usernames on the target that no migrated user owns must not be taken again.
-  const migratedIds = new Set((await readSource("users")).map((row) => String(row["id"])));
-  for (const row of await readTargetKeys("users", ["id", "username"])) {
-    const username = row["username"];
-    if (!migratedIds.has(String(row["id"])) && typeof username === "string") ctx.registerUsername(username);
+  if (scope === "all") {
+    // Usernames on the target that no migrated user owns must not be taken again.
+    const migratedIds = new Set((await readSource("users")).map((row) => String(row["id"])));
+    for (const row of await readTargetKeys("users", ["id", "username"])) {
+      const username = row["username"];
+      if (!migratedIds.has(String(row["id"])) && typeof username === "string") ctx.registerUsername(username);
+    }
+  } else {
+    await verifyContentScope({ readKeys: readTargetKeys, reservedSchoolId: args.reservedSchoolId });
+    log?.("scope: content");
   }
 
   // A parent is present when its row exists in the dump: register every source key first, so the
   // check does not depend on row order and a derived id alone never counts.
-  for (const table of tables) {
+  for (const table of activeTables) {
     if (table.inRunner === false || table.idTable === undefined) continue;
     for (const row of await readSource(table.sourceTable ?? table.legacyTable)) {
       ctx.mapId(table.idTable, String(row["id"]));
@@ -265,7 +304,7 @@ export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResul
   }
 
   const pending = new Map<string, LegacyRow[]>();
-  for (const table of tables) {
+  for (const table of activeTables) {
     if (table.inRunner === false) continue;
     const rows = await readSource(table.sourceTable ?? table.legacyTable);
     const first = rows[0];
@@ -274,13 +313,22 @@ export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResul
     for (const row of rows) {
       const mapped = await table.mapRow(row, ctx);
       if (mapped === null) continue;
-      for (const out of Array.isArray(mapped) ? mapped : [mapped]) bucket.push(out);
+      for (const out of Array.isArray(mapped) ? mapped : [mapped]) {
+        if (scope === "content" && ["articles", "stories", "chapters"].includes(table.targetTable)) {
+          bucket.push({ ...out, authorId: null });
+        } else {
+          bucket.push(out);
+        }
+      }
     }
     pending.set(table.targetTable, bucket);
     log?.(`mapped ${table.legacyTable}: ${rows.length} rows`);
   }
   if (args.reservedSchoolId !== undefined) {
-    pending.get("schools")?.push({ id: args.reservedSchoolId, name: RESERVED_SCHOOL_NAME });
+    pending.set("schools", [
+      ...(pending.get("schools") ?? []),
+      { id: args.reservedSchoolId, name: RESERVED_SCHOOL_NAME },
+    ]);
   }
 
   const unknownTargets = [...pending.keys()].filter((name) => !WRITE_ORDER.includes(name));
@@ -291,26 +339,28 @@ export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResul
   // Expected differences, stated and counted (no user data): dropped Google accounts, users with no password,
   // ledger duplicates merged, users with a license
   // that has no license row, insights of users that are not in `users`.
-  const ledger = mergeLedgerRows(pending.get("xp_logs") ?? []);
-  pending.set("xp_logs", ledger.rows);
-  if (ledger.groups > 0) {
-    log?.(`expected difference: merged duplicate xp_logs rows: ${ledger.groups} groups, ${ledger.surplus} surplus rows`);
-  }
-  if (ctx.googleAccountsDropped > 0) {
-    log?.(`expected difference: accounts dropped ${ctx.googleAccountsDropped} google rows`);
-  }
-  const passwordlessUsers = (await readSource("users")).filter((row) => {
-    const password = row["password"];
-    return typeof password !== "string" || password === "";
-  }).length;
-  if (passwordlessUsers > 0) {
-    log?.(`expected difference: ${passwordlessUsers} users have no password`);
-  }
-  for (const [licenseId, count] of [...ctx.missingLicenses].sort(([x], [y]) => x.localeCompare(y))) {
-    log?.(`expected difference: users.license_id ${licenseId} has no license row: ${count} users set to null`);
-  }
-  for (const [table, count] of ctx.exclusions) {
-    log?.(`expected difference: ${table} excluded ${count} rows (the user is not in users)`);
+  if (scope === "all") {
+    const ledger = mergeLedgerRows(pending.get("xp_logs") ?? []);
+    pending.set("xp_logs", ledger.rows);
+    if (ledger.groups > 0) {
+      log?.(`expected difference: merged duplicate xp_logs rows: ${ledger.groups} groups, ${ledger.surplus} surplus rows`);
+    }
+    if (ctx.googleAccountsDropped > 0) {
+      log?.(`expected difference: accounts dropped ${ctx.googleAccountsDropped} google rows`);
+    }
+    const passwordlessUsers = (await readSource("users")).filter((row) => {
+      const password = row["password"];
+      return typeof password !== "string" || password === "";
+    }).length;
+    if (passwordlessUsers > 0) {
+      log?.(`expected difference: ${passwordlessUsers} users have no password`);
+    }
+    for (const [licenseId, count] of [...ctx.missingLicenses].sort(([x], [y]) => x.localeCompare(y))) {
+      log?.(`expected difference: users.license_id ${licenseId} has no license row: ${count} users set to null`);
+    }
+    for (const [table, count] of ctx.exclusions) {
+      log?.(`expected difference: ${table} excluded ${count} rows (the user is not in users)`);
+    }
   }
 
   const mappedCounts: Record<string, number> = {};
@@ -318,11 +368,16 @@ export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResul
   const fresh = new Map<string, LegacyRow[]>();
   const existingUsers = new Set<string>();
   const legacyPasswords = new Map<string, string | null>();
-  for (const row of await readSource("users")) {
-    const password = row["password"];
-    legacyPasswords.set(String(row["id"]), typeof password === "string" && password !== "" ? password : null);
+  if (scope === "all") {
+    for (const row of await readSource("users")) {
+      const password = row["password"];
+      legacyPasswords.set(String(row["id"]), typeof password === "string" && password !== "" ? password : null);
+    }
   }
-  for (const targetTable of WRITE_ORDER) {
+  const writeOrder = scope === "content"
+    ? ["schools", ...WRITE_ORDER.filter((name) => CONTENT_TARGETS.has(name))]
+    : WRITE_ORDER;
+  for (const targetTable of writeOrder) {
     const rows = pending.get(targetTable) ?? [];
     mappedCounts[targetTable] = rows.length;
     const props = keyPropsFor(targetTable);
@@ -333,6 +388,7 @@ export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResul
       seen.set(key, row);
     }
     // Existing target rows: each must equal its mapped row, and none may be foreign to the transform.
+    if (scope === "content" && (targetTable === "users" || targetTable === "accounts")) continue;
     const credentialTable = targetTable === "users" || targetTable === "accounts";
     const readProps = [...new Set([...props, ...compareProps(rows), ...(credentialTable ? ["password"] : [])])];
     const existing = await readTargetKeys(targetTable, readProps);
@@ -367,7 +423,7 @@ export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResul
     fresh.set(targetTable, rows.filter((row) => !present.has(keyOf(row, props))));
   }
 
-  for (const targetTable of WRITE_ORDER) {
+  for (const targetTable of writeOrder) {
     const rows = pending.get(targetTable) ?? [];
     const toWrite = fresh.get(targetTable) ?? [];
     if (rows.length === 0) continue;
@@ -382,10 +438,43 @@ export async function runLegacyReadingTransform(args: RunArgs): Promise<RunResul
 
   const readBack = target.readKeys?.bind(target);
   if (readBack) {
-    await verifyAfterWrite({ readKeys: readBack, pending, readSource });
+    if (scope === "content") {
+      await verifyContentScope({ readKeys: readBack, reservedSchoolId: args.reservedSchoolId });
+      for (const table of writeOrder) {
+        const rows = pending.get(table) ?? [];
+        const written = await readBack(table, keyPropsFor(table));
+        if (table === "schools") {
+          const allowed = new Set([SEEDED_SCHOOL_ID, ...(args.reservedSchoolId ? [args.reservedSchoolId] : [])]);
+          if (written.some((row) => !allowed.has(String(row["id"])))) {
+            throw new LegacyTransformError("unexpected user data in schools");
+          }
+          continue;
+        }
+        if (written.length !== rows.length) throw new LegacyTransformError(`table count differs in ${table}`);
+      }
+    } else {
+      await verifyAfterWrite({ readKeys: readBack, pending, readSource });
+    }
     log?.("verified: table counts and invariants");
   }
   return { tablesWritten, mappedCounts };
+}
+
+async function verifyContentScope(args: {
+  readKeys: (name: string, props: string[]) => Promise<LegacyRow[]>;
+  reservedSchoolId?: string;
+}): Promise<void> {
+  for (const table of WRITE_ORDER) {
+    if (CONTENT_TARGETS.has(table) || OPEN_CONTENT_TARGETS.has(table)) continue;
+    if ((await args.readKeys(table, keyPropsFor(table))).length > 0) {
+      throw new LegacyTransformError(`unexpected user data in ${table}`);
+    }
+  }
+  const schools = await args.readKeys("schools", ["id"]);
+  const allowed = new Set([SEEDED_SCHOOL_ID, ...(args.reservedSchoolId ? [args.reservedSchoolId] : [])]);
+  if (schools.some((row) => !allowed.has(String(row["id"])))) {
+    throw new LegacyTransformError("unexpected user data in schools");
+  }
 }
 
 /**

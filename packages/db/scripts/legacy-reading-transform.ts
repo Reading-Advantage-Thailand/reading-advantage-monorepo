@@ -24,7 +24,7 @@ import {
   createTargetAdapter,
   type TableAdapter,
 } from "../src/legacy-reading-transform/runner.js";
-import { executeMigration } from "../src/legacy-reading-transform/cli.js";
+import { executeMigration, scopeFromEnv } from "../src/legacy-reading-transform/cli.js";
 
 export {
   ALLOWED_TARGET_DATABASES,
@@ -92,6 +92,12 @@ export async function runCli(env: NodeJS.ProcessEnv): Promise<number> {
   const log = (line: string) => console.log(`[legacy-transform] ${line}`);
   const sourceUrl = env["SOURCE_DATABASE_URL"];
   const targetUrl = env["TARGET_DATABASE_URL"];
+  try {
+    scopeFromEnv(env);
+  } catch (error) {
+    console.error(`[legacy-transform] refused: ${error instanceof Error ? error.message : "unknown scope"}`);
+    return 2;
+  }
   if (!sourceUrl || !targetUrl) {
     console.error("[legacy-transform] SOURCE_DATABASE_URL and TARGET_DATABASE_URL are required.");
     return 2;
@@ -128,6 +134,7 @@ export async function runCli(env: NodeJS.ProcessEnv): Promise<number> {
       hashPassword,
       verifyPassword,
       reservedSchoolId: mapIdValue("schools", RESERVED_SCHOOL_KEY),
+      scope: scopeFromEnv(env),
       log,
       logError: (line) => console.error(`[legacy-transform] ${line}`),
     });

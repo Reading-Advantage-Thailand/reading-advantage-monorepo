@@ -13,6 +13,8 @@ export interface ClassroomTeacher {
 
 /** State shared by the table transforms of one run. */
 export interface TransformContext {
+  /** Whether content author references are removed for this run. */
+  nullAuthors?: boolean;
   /** Maps a legacy id to a target uuid and records the parent as present. */
   mapId(table: string, legacyId: string): string;
   /** Returns the mapped id of a parent. Throws when the parent row was never mapped (a derived id alone does not count). */
@@ -73,6 +75,8 @@ export interface TransformContextOptions {
   hashPassword: PasswordHasher;
   /** Reserved school id (decision D9). */
   reservedSchoolId?: string;
+  /** Drops legacy user author references in the content-only transform. */
+  nullAuthors?: boolean;
 }
 
 /**
@@ -92,6 +96,7 @@ export function createTransformContext(options: TransformContextOptions): Transf
   const credentialUsers = new Set<string>();
 
   return {
+    nullAuthors: options.nullAuthors === true,
     mapId(table, legacyId) {
       const id = mapIdValue(table, legacyId);
       mapped.set(`${table}:${legacyId}`, id);

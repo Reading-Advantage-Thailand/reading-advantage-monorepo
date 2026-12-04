@@ -530,7 +530,7 @@ export const tables: TableTransform[] = [
       const content = passage ?? summary;
       if (content === null) throw new LegacyTransformError("article has no passage or summary");
       const author = optional(row, "author_id");
-      if (author !== null) ctx.requireMapped("users", author);
+      if (author !== null && !ctx.nullAuthors) ctx.requireMapped("users", author);
       const isPublic = row["is_public"] ?? false;
       return strip({
         id: ctx.mapId("articles", required("article", row, "id")),
@@ -552,7 +552,7 @@ export const tables: TableTransform[] = [
         audioWordUrl: row["audio_word_url"],
         sentences: row["sentences"],
         words: row["words"],
-        authorId: author,
+        authorId: ctx.nullAuthors ? null : author,
         isPublic,
         published: isPublic,
         isPublished: isPublic,
@@ -634,6 +634,7 @@ export const tables: TableTransform[] = [
         id: ctx.mapId("stories", required("stories", row, "id")),
         title: required("stories", row, "title"),
         isPublic: orDefault(row, "is_public"),
+        authorId: ctx.nullAuthors ? null : optional(row, "author_id"),
         ...copy(row, {
           summary: "summary",
           type: "type",
@@ -643,7 +644,6 @@ export const tables: TableTransform[] = [
           cefr_level: "cefrLevel",
           rating: "rating",
           average_rating: "averageRating",
-          author_id: "authorId",
           image_description: "imageDescription",
           story_bible: "storyBible",
           translated_summary: "translatedSummary",
@@ -669,6 +669,7 @@ export const tables: TableTransform[] = [
         storyId: ctx.requireMapped("stories", required("chapters", row, "story_id")),
         title: required("chapters", row, "title"),
         isPublic: orDefault(row, "is_public"),
+        authorId: ctx.nullAuthors ? null : optional(row, "author_id"),
         ...copy(row, {
           chapter_number: "chapterNumber",
           summary: "summary",
@@ -680,7 +681,6 @@ export const tables: TableTransform[] = [
           words: "words",
           image_description: "imageDescription",
           audio_word_url: "audioWordUrl",
-          author_id: "authorId",
           cefr_level: "cefrLevel",
           genre: "genre",
           passage: "passage",
