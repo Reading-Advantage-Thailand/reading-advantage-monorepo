@@ -1,0 +1,36 @@
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set +e; CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="p510|create-system-accounts"; app=$?; CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner; db=$?; printf "APP_EXIT=%s DB_EXIT=%s\n" "$app" "$db"; [ "$app" -eq 0 ] && [ "$db" -eq 0 ]'
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+task: P5.10 Content-only cutover
+phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15
+role_base_sha: 7743943690a1c51a80aec436dd02948322b108d7
+red_commits: 5b39bbd85, 774394369; committed Red tests are inside phase_base_sha..HEAD and remain unchanged
+implementation_commit: b6e7a20befbaa4698a23c383c7b8440eeef94731
+plan_evidence_commit: 83028db854cb53630a15579266a8b67ad374e5f9
+resulting_HEAD: 83028db854cb53630a15579266a8b67ad374e5f9 (before this log commit)
+
+Tests:
+- GREEN_TEST_COMMAND exits 0: APP_EXIT=0 DB_EXIT=0. Reading Jest: 2 suites, 20 tests passed. DB Vitest: 31 files, 205 tests passed.
+- P5.9 Red command exits 0: APP_EXIT=0 AUTH_EXIT=0 API_EXIT=0 DB_EXIT=0. Reading Jest: 3 suites, 25 tests passed. Auth: 1 file, 5 tests passed. API: 1 file, 4 tests passed. DB: 31 files, 205 tests passed.
+- `NODE_OPTIONS=--max-old-space-size=6144 pnpm --filter @reading-advantage/db exec tsc --noEmit` exits 0.
+- `NODE_OPTIONS=--max-old-space-size=6144 pnpm --filter reading-advantage exec tsc --noEmit` exits 0.
+- Changed-file ESLint exits 0 on the transform files and the system-accounts script.
+- `git diff --check` exits 0. No `gcloud`, cloud `psql`, deploy, or push ran.
+
+Implementation:
+- The runner takes `scope` (`all` default, `content` cutover). Content mode reads only the nine content tables and writes only the content targets plus the reserved school row.
+- The transform maps `author_id` to null in articles, stories, and chapters. It never hashes a password in content mode. It logs `scope: content` and no `expected difference:` line.
+- The CLI reads `LEGACY_TRANSFORM_SCOPE` through `scopeFromEnv` (absent, empty, or `content` gives `content`; `all` gives `all`). `runCli` refuses an unknown scope with exit 2 and passes the scope to `executeMigration`.
+- The system-accounts script creates admin (ADMIN) and demo (STUDENT) from `SYSTEM_SCHOOL_ID`, `SYSTEM_ADMIN_PASSWORD`, and `SYSTEM_DEMO_PASSWORD`. It hashes through `@reading-advantage/auth` and prints no password.
+- The runbook states the content-only scope, Saturday 2026-12-05 from 23:00 ICT, the rehearsed local path, the content count step, the system-accounts step with PM-created secrets, the no-traffic revision, the tag-URL smoke, the traffic move, and the rollback to `reading-advantage-web-00794-sdj`. The map states the CONTENT-ONLY scope and the `author_id` null rule.
+- P5.10 remains `[~]` until review. No task flipped to `[x]` or `[b]`.
+
+files_changed: apps/reading-advantage/package.json; apps/reading-advantage/scripts/create-system-accounts.ts (new); measure/tracks/reading_standard_base_20261126/cutover-auth-env.md; measure/tracks/reading_standard_base_20261126/cutover-runbook.md; measure/tracks/reading_standard_base_20261126/data-migration-map.md; packages/db/scripts/legacy-reading-transform.ts; packages/db/src/legacy-reading-transform/cli.ts; packages/db/src/legacy-reading-transform/context.ts; packages/db/src/legacy-reading-transform/runner.ts; packages/db/src/legacy-reading-transform/tables.ts; measure/tracks/reading_standard_base_20261126/plan.md
+new_files_added: apps/reading-advantage/scripts/create-system-accounts.ts; measure/runs/reading_standard_base_20261126/green-b6e7a20-p510.log (this evidence log); no implementation-owned tests added
+plan_updates: added P5.10 Green evidence referencing implementation commit b6e7a20be; task remains [~] for review
+handoff: Review P5.10. The P5.10 Red command exits 0 with APP_EXIT=0 DB_EXIT=0. The P5.9 Red command still exits 0. No task flipped to [x]. No task flipped to [b]. New file: apps/reading-advantage/scripts/create-system-accounts.ts. Immutable phase_base_sha=1ac18ad6ccb32d14ab3f5f034647cd4948f51c15. Final Green HEAD after the evidence-log commit follows in the session handoff.
+END_MEASURE_AGENT_RESULT
