@@ -65,11 +65,12 @@ NODE_OPTIONS=--max-old-space-size=8192 \
   TARGET_DATABASE_URL="postgresql://postgres:${PGPASSWORD}@127.0.0.1:55432/reading_advantage_v2" \
   LEGACY_TRANSFORM_SCOPE=content \
   pnpm --filter @reading-advantage/db legacy-reading-transform
-PGPASSWORD="$PGPASSWORD" node measure/tracks/reading_standard_base_20261126/scripts/checks-local.mjs
-PGPASSWORD="$PGPASSWORD" node measure/tracks/reading_standard_base_20261126/scripts/readers-local.mjs
+PGPASSWORD="$PGPASSWORD" node measure/tracks/reading_standard_base_20261126/scripts/content-checks-local.mjs
 ```
 
-Expected output: one `scope: content` line, no user-table write, and all local content checks pass. Stop on a transform error or any unexpected data.
+The P5.5 full-migration scripts `checks-local.mjs` and `readers-local.mjs` stay in the folder as rehearsal evidence and are not used on the content-only night.
+
+Expected output: one `scope: content` line, no user-table write, and `content-checks-local.mjs` prints PASS on every line. Stop on a transform error or any unexpected data.
 
 ## 4. Content row counts (PM checks the outputs)
 
@@ -92,11 +93,15 @@ Apply the P5.5 ownership and privilege commands. Compare schema, journal, owners
 
 ## 7. Create system accounts (PM)
 
-The PM creates Secret Manager secrets `ra-web-system-admin-password` and `ra-web-system-demo-password`. The PM sets these secret values as `SYSTEM_ADMIN_PASSWORD` and `SYSTEM_DEMO_PASSWORD` for this one run. The PM sets `SYSTEM_SCHOOL_ID` to the reserved school id. No password value is written in this runbook.
+The PM creates Secret Manager secrets `ra-web-system-admin-password` and `ra-web-system-demo-password`. The PM sets these secret values as `SYSTEM_ADMIN_PASSWORD` and `SYSTEM_DEMO_PASSWORD` for this one run. The PM finds the reserved school id with this read-only lookup through the approved proxy, then sets `SYSTEM_SCHOOL_ID` to the returned id for the one run below. No password value is written in this runbook.
+
+```bash
+PGPASSWORD="$ADMIN_PASS" psql -X "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=${LOAD_ROLE} sslmode=disable" -tAc "SELECT id FROM schools WHERE name = 'Reserved school (no school)'"
+```
 
 ```bash
 DATABASE_URL="postgresql://USER:PASSWORD@127.0.0.1:15433/reading_advantage_v2" \
-SYSTEM_SCHOOL_ID="<reserved-school-uuid>" \
+SYSTEM_SCHOOL_ID="$SYSTEM_SCHOOL_ID" \
 SYSTEM_ADMIN_PASSWORD="$SYSTEM_ADMIN_PASSWORD" \
 SYSTEM_DEMO_PASSWORD="$SYSTEM_DEMO_PASSWORD" \
 pnpm --filter reading-advantage system-accounts
