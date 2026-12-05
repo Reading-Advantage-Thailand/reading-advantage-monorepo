@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P1: Surface list, decisions, and four gate baselines
+commits: ae330712a
+tests_run: gate-status --self-test rc=0 12/12; subset --self-test rc=0 6/6; gate-failure-names --self-test rc=0 9/9; plan-path-check.sh plan.md rc=0 61 checked; 4 clean baselines FINISHED 0 names
+files_changed: checks/gate-failure-names.py checks/gate-status.py checks/subset.py checks/plan-path-check.sh checks/fixtures/gates/6-new checks/fixtures/plan/3-new plan.md evidence P1.1 P1.3
+plan_updates: P1.1 F5 note added; P1.3 gap-closing evidence added; no task renumbered; surface.tsv decisions.md gates untouched
+known_failures: expected rejections only: lint-prose TOOL-FAILURE; empty-final exit-1 rejected; bare and numbering fixtures rejected
+handoff: Green writes decisions.md unchanged surface.tsv 332 rows gates/README.md and the four baselines; subsets use --exit for nonzero runs; F3 surface fixes are Green work; P1.9 stays deferred:pm
+red_kind: gap_closing
+gaps: F1,F2,F4
+breakage_proof: old scripts: jest fixture 5 merged names vs 15; scoped-rule and build-fatal extraction empty; lint prose FINISHED; empty final accepted rc=0; plan-path-check.sh absent git-show rc=128 bash rc=127
+END_MEASURE_AGENT_RESULT

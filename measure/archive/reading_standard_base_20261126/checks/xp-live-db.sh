@@ -5,7 +5,11 @@
 # then removes the container. Never touches the protected databases.
 set -uo pipefail
 
-TRACK="measure/tracks/reading_standard_base_20261126"
+if [ -d "measure/archive/reading_standard_base_20261126" ]; then
+  TRACK="measure/archive/reading_standard_base_20261126"
+else
+  TRACK="measure/tracks/reading_standard_base_20261126"
+fi
 IMAGE="postgres:16-alpine"
 PORT="${XP_LIVE_PORT:-15432}"
 NAME="${XP_LIVE_CONTAINER:-reading-xp-live-review}"

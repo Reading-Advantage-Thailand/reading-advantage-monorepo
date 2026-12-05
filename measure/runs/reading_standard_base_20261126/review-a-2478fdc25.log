@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P1: Surface list, decisions, and four gate baselines
+commits: none
+tests_run: decisions and surface pass; missing surface rejects; gate-status 14, name extraction 12, subset 7 self-test cases pass; plan-path real and good fixture pass, four negatives and missing plan reject; independent swapped-case, lint, mandatory exit, wrong-prefix and anchors-only cases pass; four clean baselines pass
+files_changed: measure/runs/reading_standard_base_20261126/review-a-2478fdc25.json and .log only
+plan_updates: none
+known_failures: none blocking; F7 nonblocking FSRS migration wording
+handoff: retry_recommendation none. F1-F4 and F6 closed. P1.9 remains deferred:pm. Route F7 to tech-debt before Phase 5, not another remediation round.
+END_MEASURE_AGENT_RESULT

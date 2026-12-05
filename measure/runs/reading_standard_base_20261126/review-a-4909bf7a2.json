@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P2: Build path, local image, and QA closeouts",
+  "baseline_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "phase_base_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "role_base_sha": "4909bf7a2689ca43e3e9716bd5c1ba801bea4aba",
+  "audited_head_sha": "4909bf7a2689ca43e3e9716bd5c1ba801bea4aba",
+  "status": "fail",
+  "summary": "The remediation improves the seed, question states, tests, and browser evidence. All three aggregate gates pass. Eight routed findings still have gaps in the delivered behavior or its verification.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: The seed now has distinct sentences and five MCQ. However, demo-seed.ts:461-497 uses the same 14 English sentences for every genre. demo-seed-th.ts:47-59 returns only four Thai sentences, not the translation of those 14 sentences. The Thai summary is also a generic label. Art translates to the fallback reading term, while Non-Fiction is renamed Fiction in English. Supply sentence-aligned Thai translations and an accurate summary. Preserve the genre meaning. Prevent duplicate correct options for Sports and Music in the first MCQ at demo-seed.ts:522-527.",
+    "F2 [Blocker] review-a: lib/demo-media.ts:15-35 recognizes one old UUID or the topic marker. The actual read route uses getArticleForReader, whose formatted article at server/services/article-service.ts:111-129 does not include topic. Both current UUIDs in live-evidence.log and seed-acceptance.log therefore resolve to GCS, not the local cover. The Red test uses the one hard-coded old UUID. Carry the seed marker through the reader contract. Test the two current UUIDs and a newly seeded ID through ArticleCard and Phase1Introduction. Preserve the existing full HTTP audio URL behavior in Phase5DeepReading:153-168, which now wraps absolute URLs in a GCS path.",
+    "F3 [Blocker] review-a: SA and LA now guard null results. LessonMCQ also guards an empty list. The actual read route uses MCQuestionCard, not LessonMCQ. MCQuestionCard:243-265 passes an empty INCOMPLETE response to QuestionCardIncomplete; lines 472-502 offer an enabled start action. Show the same unavailable state before that action. Test the actual MCQuestionCard with the real numeric endpoint state and empty results.",
+    "F4 [Blocker] review-a: ArticleContent:302-329 still accepts the actual HTTP 200 unavailable response from translation-controller.ts:173-179 as a successful empty array. The new test mocks HTTP failure instead. The resulting translation panel remains blank. Handle missing or empty arrays from stored and fetched translations. The missing-image path in ArticleCard and Phase1Introduction renders no explicit placeholder label. Phase5DeepReading still requests fallback audio for an article without audio. Add tests for these actual caller states and all five locale catalogs. The new graceful-state keys exist only in English and Thai.",
+    "F5 [Blocker] review-a: user-controller.ts:384-415 validates only the optional articleId metadata for read and rating. It does not validate the resolved lesson target itself for all covered activity types. The stored-content Red test supplies both IDs and does not establish behavior for the original payload contract. The live probe still names the synthetic article-1, not the seeded UUID. Validate the resolved target against the appropriate content data. Verify the live matrix with actual seeded content. Keep later XP authority work separate.",
+    "F6 [Blocker] review-a: seed-acceptance.sh now compares counts and parses question responses, but lines 725-759 still check the dataset only before the seed runs. Lines 772-818 compare counts without verifying every article after the second run. At lines 249-254 two empty count objects compare equal; an independent missing-count fixture exits 0. Require every count to be a valid integer and compare actual snapshots. Verify all 25 rows after both runs. The log proves current equal counts but not post-run content for every row.",
+    "F7 [Blocker] review-a: build-config.sh --self-test now passes, but the new parser is used only on fixed fixtures (lines 333-383). run_real_check at lines 317-325 still uses the previous substring engine. An independent fixture that changes the actual Cloud Build context to ./wrong-context exits 0. Use the same parser for actual and fixture checks. Require every specified build and push argument, environment scope, and Dockerfile instruction. Add the wrong-context case.",
+    "F8 [Blocker] review-a: The signed-in record now contains real URLs, title, and question requests. However, live-evidence.log prints raw selectType.types.Poetry and two MISSING_MESSAGE errors while child-browser-evidence.md says no raw keys and claims English fallback. The log reports one image and one audio element on detail, while the record says neither appeared. The plan cites image ID de3e4a7d7335, the browser record cites 090ce554f12e, and image-build.log ends at 8815c23c29f5. Reconcile these records with the exact image and fresh browser run. The changed locale entries put Poetry and Technology outside selectType.types in all five catalogs; fix their placement. The defaultValue argument does not provide next-intl fallback. The warnings are in changed lines and violate the raw-key contract, not merely unrelated console noise."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD matches 4909bf7a2689ca43e3e9716bd5c1ba801bea4aba at entry and after checks. Exact phase diff has 90 paths; remediation diff has 70. git diff --check exits 0.",
+    "No test, check, or fixture differs between 297004359 and HEAD. The prior five lesson tests retain their original assertions; the graceful-state Red change adds assertions. The stronger seed and build fixtures are retained.",
+    "Full Jest passes 162 suites and 1111 tests. The baseline heap type check exits 0. Lint exits 0 with 2155 warnings and zero errors. All three subset comparisons report zero new names against clean P1 baselines.",
+    "build-config real exits 0; build-config self-test exits 0 with three cases; seed self-test exits 0 with 17 cases; evidence-consistency real and self-test exit 0. plan-path-check and child-closeout exit 0. Missing build deliverables exit 5; the evidence self-test rejects a missing probe. The independent wrong-context case exits 0 and the missing-count case exits 0.",
+    "F1: The seed source has 14 distinct English sentences and five questions, but the actual Thai helper returns four sentences. An independent in-memory TypeScript check confirms thaiPassage length 4 and thaiTopic(\"Art\") returns the generic reading term. Seed log reports 25 rows and 125 MCQ.",
+    "F2: An independent in-memory TypeScript check calls resolveDemoCoverUrl with each UUID from the live records. The historical UUID resolves locally; the current two UUIDs return GCS. Adding the topic marker resolves locally, but the reader formatter omits the marker. Absolute audio URL input goes through GCS resolution.",
+    "F3: Full Jest exercises three new null/empty cases in question-unavailable.test.tsx. Source inspection confirms only LessonMCQ is tested for MCQ; actual read page imports MCQuestionCard. SA and LA guards are present.",
+    "F4: The real HTTP 200 unavailable response has message Translation not available and translated_sentences []. getTranslateSentence returns it unchanged. ArticleContent takes the success branch. The Red test supplies ok:false and message:error. Independent locale evaluation shows missing translation/audio/question labels in cn, tw and vi.",
+    "F5: The new DB-mocked target test includes articleId and targetId together, and passes. The live matrix in activitylog-probe.md still uses article-1, not the actual UUID. Source validation is conditional on metadata input rather than the resolved target.",
+    "F6: Actual log has equal counts for 25 articles, 28 users, 125 MCQ, 50 SA, 25 LA, and 248 activity records. All eight logins and the separate B1 login returned 200. Actual question body assertions passed. Dataset-wide observations precede the two seed runs, with only one article evaluated after the runs.",
+    "F7: The fixed fixtures now distinguish bad and good configs. The independent wrong-context fixture invokes the same assert_file_set engine used for the real config, and returns 0.",
+    "F8: The browser transcript has signed-in final URLs, a title and three question endpoint requests. It also prints a raw Poetry key, two console errors, one image and one audio element on detail. Independent TypeScript evaluation confirms selectType.types.Poetry and .Technology are undefined in every locale.",
+    "F9 withdrawn: the typed database queries now retain their inferred row type without the added any[] casts.",
+    "F10 withdrawn: plan.md explicitly records that the first demo-media test and implementation commit is characterization.",
+    "The graph executable exists but graph.db is absent; source call-site inspection was used instead. No containers were started by this audit."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 1682daf0b..HEAD; git diff --stat 0fac65c9e..HEAD; git diff --name-status 297004359..HEAD -- apps/reading-advantage/__tests__ measure/tracks/reading_standard_base_20261126/checks; git diff --check 1682daf0b..HEAD",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'pnpm --filter reading-advantage lint'",
+    "python3 checks/subset.py /dev/null gates/baseline-<gate>.txt --exit 0 for test, check-types, lint",
+    "bash checks/build-config.sh; bash checks/build-config.sh --self-test; bash checks/seed-acceptance.sh --self-test; python3 checks/evidence-consistency.py; python3 checks/evidence-consistency.py --self-test; bash checks/plan-path-check.sh; python3 checks/child-closeout.py (track-relative paths)",
+    "Independent Node TypeScript transpilation in memory: demo-media resolver with historical and current UUIDs, full audio URL, all five locale catalogs, and Thai translation helper",
+    "Independent Python in-memory fixtures: empty count snapshots, missing build files, wrong build context"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [
+    "F6: The live check still lacks a dataset-wide post-seed assertion and accepts missing count fields.",
+    "F7: The real build check does not use the new parser.",
+    "F8: The browser record contradicts the retained log and image identity."
+  ],
+  "live_contract_violations": [
+    "F2: Current seeded UUIDs do not resolve to the local cover through the actual reader contract.",
+    "F3: Empty MCQ result remains actionable from the actual reader card.",
+    "F4: Successful empty translation response has no visible unavailable state.",
+    "F5: Live target probe uses a synthetic identifier."
+  ],
+  "prod_wiring_violations": [
+    "F2: The marker is not present in the server reader response."
+  ],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "article-service.ts:111-129 drops the demo marker and ArticleContent:302-329 still opens empty translations."},
+    {"axis": "test_meaning", "score": 3, "evidence": "All 1111 tests pass, but the independent wrong-context and missing-count fixtures both exit 0."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "git diff 0fac65c9e..HEAD remains within the remediation app and track scope."},
+    {"axis": "evidence_quality", "score": 2, "evidence": "live-evidence.log contradicts child-browser-evidence.md on raw keys and rendered media."}
+  ]
+}

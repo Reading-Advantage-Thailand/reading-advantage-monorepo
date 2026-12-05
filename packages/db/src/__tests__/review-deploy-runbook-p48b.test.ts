@@ -7,23 +7,22 @@
  * Red state: the runbook still asks for an e-mail style username, uses a Mystery article for the
  * audio check, and keeps a BEFORE_DIR file in sections 2.2 and 8 that the PM never kept.
  *
- * The track is active. `measure/archive/reading_standard_base_20261126` does not exist, so the
- * active path is the correct path (anti-pattern A9).
+ * The track dir resolves to the archive when it exists (anti-pattern A9).
  *
  * Targeted Red command:
  *   pnpm --filter @reading-advantage/db exec vitest run src/__tests__/review-deploy-runbook-p48b.test.ts
  */
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const PACKAGE_ROOT = resolve(import.meta.dirname, "../..");
 const REPO_ROOT = resolve(PACKAGE_ROOT, "../..");
-const RUNBOOK = readFileSync(
-  join(REPO_ROOT, "measure/tracks/reading_standard_base_20261126/review-deploy.md"),
-  "utf8",
-);
+const TRACK_DIR = ["measure/archive", "measure/tracks"]
+  .map((base) => join(REPO_ROOT, base, "reading_standard_base_20261126"))
+  .find((dir) => existsSync(dir)) as string;
+const RUNBOOK = readFileSync(join(TRACK_DIR, "review-deploy.md"), "utf8");
 
 /**
  * Extracts one runbook section up to the next heading of the same or a higher level.

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "reading_standard_base_20261126",
+  "phase": "final acceptance",
+  "track_base_sha": "36782787ee58913631e2323e726a140d72f6dc70",
+  "baseline_sha": "36782787ee58913631e2323e726a140d72f6dc70",
+  "role_base_sha": "304d219689c67c62121e8c5f05aeb1a7f66f5e73",
+  "audited_head_sha": "304d219689c67c62121e8c5f05aeb1a7f66f5e73",
+  "status": "fail",
+  "summary": "Final acceptance fails at 304d219689c67c62121e8c5f05aeb1a7f66f5e73. The latest P5 acceptance does not cover the production-deploy-plan.md change in HEAD. The Reading test gate, auth and db package suites, plan-path-check, and doctor also fail. The track must not go to closeout.",
+  "blocking_findings": [
+    "FA-F1 [Blocker] final-acceptance: the latest P5 result audits 93a188ede, not current HEAD 304d21968. git diff --name-only 93a188ede..304d21968 lists measure/tracks/reading_standard_base_20261126/production-deploy-plan.md. That path is not plan.md, an evidence-named file, or a measure/runs file. The later commit is not covered by the final-acceptance path rule.",
+    "FA-F2 [Blocker] final-acceptance: the plan's Reading test gate exits 1 at HEAD. Jest reports 4 failed suites, 211 passed, 14 skipped; 10 failed tests, 1555 passed, 14 skipped. The failures are activitylog-payload, activitylog-target, activitylog-target-types, and jest30-config.contract. The baseline holds no failure names, so these are new failures.",
+    "FA-F3 [Blocker] final-acceptance: the changed package suites do not all pass. @reading-advantage/auth exits 1 with 1 failed file and 1 failed test because tech-debt.md has 58 lines against its 50-line assertion. @reading-advantage/db exits 1 with 16 failed files and 40 failed tests. The db failures include stale migration-count, sentinel, and primary-deploy expectations for migrations 0075 and 0076, plus company-identity tests that require COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL.",
+    "FA-F4 [Blocker] final-acceptance: bash measure/tracks/reading_standard_base_20261126/checks/plan-path-check.sh measure/tracks/reading_standard_base_20261126/plan.md exits 1. It reports plan_path_failed=4 for the unprefixed gates/build-merge.log, .exit, .txt, and -wrapper.log tokens at plan.md:444. This violates spec FR-5 and the plan's full-prefix rule.",
+    "FA-F5 [Blocker] final-acceptance: heavy-run of bash measure/doctor.sh exits 1. The architecture step reports 'Analyzer input snapshot hash does not match current bytes' and produces no boundary verdict. The closeout standard requires doctor to exit 0 when present."
+  ],
+  "nonblocking_findings": [
+    "FA-N1 [Nit] final-acceptance: git diff --check over the track's product paths reports trailing whitespace at apps/reading-advantage/__tests__/proxy/proxy-entry.ts:28. Plan P4-A-F7 already records this item as tech-debt.",
+    "FA-N2 [Nit] final-acceptance: the legacy build-config.sh check exits 1 because apps/reading-advantage/cloudbuild.yaml is absent. P5.6b intentionally renamed it to cloudbuild.legacy.yaml. The applicable p5-6b-build-contract-red.sh replacement passes 5 of 5 checks.",
+    "FA-N3 [Nit] final-acceptance: acceptance.md:4,64 still says the record is incomplete until P4.8 passes, although P4.8 and P4.9 are complete. This record drift does not change the gate failures.",
+    "FA-N4 [Nit] final-acceptance: measure/tracks.md:47 still says 'P1 next'. It makes no resolved or adversarial-pass claim, so A6 has no overstatement. The status text is stale."
+  ],
+  "evidence": [
+    "Identity: git rev-parse HEAD returns 304d219689c67c62121e8c5f05aeb1a7f66f5e73. It equals role_base_sha and audited_head_sha. Branch is reading/standard-base. git status --short shows only the seven pre-existing untracked gates/* files. This role wrote only its two measure/runs artifacts.",
+    "Phase matrix: P1 pass 1682daf0b baseline 3281fa0af; P2 pass 8711c047f baseline 1682daf0b; P3 pass b91d07da5 baseline 8711c047f; P4 pass 908a5a5 baseline 36b563d78; latest P5 pass 93a188ede baseline 93a188ede. Every baseline-to-audited-HEAD merge-base check exits 0. Every audited-HEAD-to-current-HEAD merge-base check exits 0. Earlier failed or superseded results remain historical.",
+    "Path-diff command: git diff --name-only 93a188edeaeca1c0bdbbeeea10666079071dbf81 304d219689c67c62121e8c5f05aeb1a7f66f5e73. Output: measure/runs/reading_standard_base_20261126/phase-acceptance-93a188e-p5-r3.json; measure/runs/reading_standard_base_20261126/phase-acceptance-93a188e-p5-r3.log; measure/tracks/reading_standard_base_20261126/plan.md; measure/tracks/reading_standard_base_20261126/production-deploy-plan.md. The last path fails the coverage allowlist.",
+    "Path-diff command: git diff --name-only b71e8b451 304d219689c67c62121e8c5f05aeb1a7f66f5e73 -- apps packages scripts. Output: empty; exit 0. The delivered product code equals the code that Review A passed at b71e8b451.",
+    "Track-scope path derivation used the contracts.md commit-tag rule and git diff-tree --no-commit-id -r --root --cc --no-renames --name-only for each included commit. Output summary: track_scope_commits=436 other_track_commits_skipped=229 track_paths=1380. The separate latest-commit output contains only the four paths listed in the previous path-diff evidence.",
+    "Plan markers: 74 task lines contain 73 [x] tasks and one [b] task. The deferred task is P4-FU1 with deferred:thai. No [~], legacy [ ], or structurally invalid open task remains. All 73 completed tasks have a resolving commit SHA in their evidence or the recorded P5.8 night evidence. The P5.9 and P5.10 lines cite their Red, Green, and review evidence in their task bodies.",
+    "AC-1: phase-p4-review.md and p48-evidence/evidence-round4.md record the review revision, cover, audio, Thai translation, questions, and signed-in flows. AC-2: the current xp-authority gate exits 0 with 29 passed suites and 192 passed tests; 14 live suites skip without DATABASE_URL. xp-coverage reports 13 expected endpoints and 15 mappings with zero defects. xp-client-contract reports 54 controllers and zero violations. AC-3 fails because the current test gate is red, although check-types, lint, and build pass. AC-4: surface-check exits 0 with 332 rows and zero defects. AC-5's review deploy passed.",
+    "Recorded supersession: the P4 production note of 2026-12-02 records the move to the monorepo build, so the original no-production-change text is historical. P5.9 quotes exactly: \"No advantage apps support Google. Reading Advantage is supposed to move to the new Auth package which is only user/pass.\" P5.10 quotes exactly: \"There are no (non-system) active users of Reading Advantage right now. No users need to be migrated and no data needs to be retained.\" These decisions supersede Google sign-in and full user-data migration. night-record.md records the content-only production cutover at 23:28:26 ICT and the ready rollback.",
+    "Light checks: decisions-check exits 0 with 16 decisions; its D7 fixture exits 1 as required. surface-check exits 0. gate-status, gate-failure-names, and subset self-tests pass 14, 12, and 7 cases. child-closeout exits 0. evidence-consistency exits 0. award-lock-order exits 0. drizzle-meta --self-test passes 4 cases, and its real heavy-run check exits 0 with Everything's fine.",
+    "Gate command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand'. Exit 1; 4 suites and 10 tests failed. This is FA-F2.",
+    "Gate command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'. Exit 0; tsc prints no diagnostic.",
+    "Gate command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'pnpm --filter reading-advantage lint'. Exit 0; ESLint reports 0 errors and 2251 warnings.",
+    "Gate command: HEAVY_MEMORY_MAX=8G HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'pnpm --filter reading-advantage build'. Exit 0; Next.js 16.4.6 compiles and generates 130 static pages.",
+    "Gate command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'CI=true pnpm --filter vocabulary-games test --runInBand'. Exit 0; 193 suites and 1868 tests pass.",
+    "Changed package commands through heavy-run: @reading-advantage/api exits 0 with 44 files and 368 tests. @reading-advantage/domain exits 0 with 184 passed files, 2346 passed tests, 4 skipped files, and 19 skipped tests. @reading-advantage/auth exits 1 as FA-F3 records. @reading-advantage/db exits 1 as FA-F3 records. CI=true pnpm exec vitest run scripts/ci exits 0 with 14 files and 238 tests.",
+    "A5: both PASS=5 FAIL=0 claims at plan.md:693-694 use p5-6b-build-contract-red.sh. Its fresh heavy-run exits 0 with PASS=5 FAIL=0. The associated scripts/ci claims also reproduce with 14 files and 238 tests. No 'all checks pass' claim appears in plan.md. The separate current test failure is FA-F2, not a false PASS=5 claim.",
+    "A6: the track registry entry has no resolved or adversarial-success claim. A9: a scan of tests/*.sh finds 15 active-track plan references and zero references whose track exists only under measure/archive. A9 exits 0.",
+    "Secret review scanned 367 committed track and run files. No private-key, AWS-access-key, GitHub-token, or OpenAI-key pattern matched. Twenty-five PostgreSQL URI candidates were placeholders, environment forms, loopback examples, or local postgres credentials. The two literal uppercase password fields in night-commands.md are placeholders. No production secret value was found.",
+    "Review results read: review-a-b71e8b4-p510.json passes at b71e8b451 with no blocking finding. review-b-e2e3e61-p5final.json passes at e2e3e618d with no Blocker or Major. Their nonblocking follow-ups remain recorded. The final failures above arise from fresh whole-gate and immutable-HEAD checks, not from reopening those scoped review verdicts.",
+    "Doctor command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'bash measure/doctor.sh'. Exit 1. Four structural steps pass before the architecture tool failure. This is FA-F5."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git branch --show-current; git status --short; git merge-base --is-ancestor for every phase baseline and audited HEAD",
+    "git diff --name-only 93a188edeaeca1c0bdbbeeea10666079071dbf81 304d219689c67c62121e8c5f05aeb1a7f66f5e73 -> four paths; production-deploy-plan.md is uncovered",
+    "git diff --name-only b71e8b451 304d219689c67c62121e8c5f05aeb1a7f66f5e73 -- apps packages scripts -> empty",
+    "Track-scope Python driver over git rev-list, git show, and git diff-tree -> 436 included commits, 229 skipped, 1380 paths",
+    "python3 checks/decisions-check.py decisions.md -> 0; bad fixture -> 1; surface-check.py -> 0; gate helper self-tests -> 0",
+    "python3 checks/child-closeout.py; python3 checks/evidence-consistency.py; python3 checks/xp-coverage.py; bash checks/xp-client-contract.sh; bash checks/award-lock-order.sh -> all exit 0",
+    "bash checks/plan-path-check.sh plan.md -> exit 1, plan_path_failed=4",
+    "bash checks/build-config.sh -> exit 1 on intentionally retired cloudbuild.yaml; replacement p5-6b check through heavy-run -> exit 0, PASS=5 FAIL=0",
+    "heavy-run Reading test -> exit 1; check-types -> 0; lint -> 0; build -> 0; games-test -> 0",
+    "heavy-run auth -> 1; api -> 0; domain -> 0; db -> 1; scripts/ci -> 0; xp-authority -> 0; drizzle-meta -> 0; doctor -> 1",
+    "Python A9 archived-path scan -> 15 references and 0 failures; committed-file secret scan followed by candidate classification -> no production secret",
+    "python3 JSON phase-result inventory and reviewer-result identity checks -> latest pass exists for each phase; required SHA fields resolve"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/final-acceptance-304d219.json",
+    "measure/runs/reading_standard_base_20261126/final-acceptance-304d219.log"
+  ],
+  "test_strategy_violations": [
+    "FA-F4: spec FR-5 and test-strategy section 1.1 require full track prefixes; plan-path-check reports four violations."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/k3.1-pro#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "Night smoke passes, but the current Reading suite fails 4 suites and 10 tests."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "Failing-first evidence is extensive, but the current full suite is red and content-checks-local.mjs:47 has a literal-true INFO check."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The apps/packages/scripts diff from review HEAD b71e8b451 to HEAD is empty; the uncovered commit changes documentation only."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "Most claims have commands, but plan-path-check fails and acceptance.md:4,64 retains stale incomplete-record text."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "opencode/deepseek-v4.1-flash-free#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-b71e8b4-p510.json passes its scoped content-only review; I re-checked the empty product diff to HEAD and the night evidence."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 4,
+      "evidence": "review-b-e2e3e61-p5final.json has the right verdict; night-commands.md covers F32-F34, but its database behavior was not executed there."
+    }
+  ]
+}

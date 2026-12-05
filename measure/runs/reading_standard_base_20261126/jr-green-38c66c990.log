@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: Green
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: 38c66c9900484a9da11de844051dfc04716aec78
+commits: a1f367ba4; dcb3ede01; 3e8d282ec; 0b068e65e; 3e88b68e0; a5087cc58; d679b4c96; a9a421cc3; a90298c8b
+tests_run: after the Red helper typing fix at 83277ba6, check-types exits 0; live DB check exits 0 with 5 suites and 79 tests passed and xp_live_db_removed=1; xp-authority exits 0 with 25 suites and 140 tests passed; xp-coverage.py and xp-client-contract.sh exit 0; full test exits 0 with 195 suites and 1302 tests passed; lint exits 0 with 0 errors; games-test exits 0 with 193 suites and 1868 tests; every final failure-name set is a subset of its baseline with new_names=0
+files_changed: apps/reading-advantage/server/xp-authority.ts; apps/reading-advantage/server/game-completion.ts; apps/reading-advantage/server/controllers/user-controller.ts; apps/reading-advantage/server/controllers/stories-question-controller.ts; apps/reading-advantage/server/controllers/rpg-battle-controller.ts; packages/db/drizzle/0075_xp_game_rankings_created_at.sql; packages/db/drizzle/meta/_journal.json; packages/db/drizzle/meta/0075_snapshot.json
+plan_updates: R3.5 [x] 38c66c9; R3.6 [x] d679b4c with all exit codes; P3.4 and P3.5 remain open
+known_failures: none in required gates
+handoff: final HEAD=a90298c8bbe9308db68b93c29c3867f90f1714bb; immutable Red tests, checks, fixtures, and helpers unchanged; live Postgres proof completed on an isolated container that was removed; no protected database was touched
+END_MEASURE_AGENT_RESULT

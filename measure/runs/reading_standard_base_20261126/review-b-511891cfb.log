@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: fail
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: light checks only: code and diff reading, per-function pairing of rate limit and award calls, grep scans of added lines for secrets and DOM sinks; no Jest run, no heavy gate, no container, no live run
+files_changed: measure/runs/reading_standard_base_20261126/review-b-511891cfb.json and .log only
+plan_updates: none
+known_failures: F1 High game-completion.ts:105-110 stores the client metadata.enemyId unvalidated as the RPG ranking bucket, and rpg-battle-controller.ts:65-77 groups rows in a plain object, so enemyId constructor or toString makes the ranking endpoint return 500 for the whole license or school; round 2 F1, the receiver bug, the wrapped unique-violation check and the lock order are fixed; F2 to F6 nonblocking (alias spellings outside the two fixed routes, activity-data 500 on non-UUID targets, test seams, error text, carried debt)
+handoff: retry_implementation. Route F1 to Green. In game-completion.ts accept enemyId only when it matches a fixed pattern or the BattleEnemyId list, else use the difficulty bucket. In rpg-battle-controller.ts replace the plain object with a Map or an Object.create(null) object so stored names such as constructor cannot crash the reader. Add two tests: a prototype-name or 1 MB enemyId stores the difficulty bucket, and a stored row named constructor still returns 200. No product decision is needed. The story answer routes, receiver, duplicate handling, lock order, production guard, history resolver and clients passed the security checks.
+END_MEASURE_AGENT_RESULT
+High: 1
+Critical: 0

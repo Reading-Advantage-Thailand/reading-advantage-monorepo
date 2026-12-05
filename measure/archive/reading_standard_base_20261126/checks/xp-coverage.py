@@ -12,7 +12,8 @@ import re
 import sys
 from pathlib import Path
 
-TRACK = Path("measure/tracks/reading_standard_base_20261126")
+_ARCHIVE = Path("measure/archive/reading_standard_base_20261126")
+TRACK = _ARCHIVE if _ARCHIVE.is_dir() else Path("measure/tracks/reading_standard_base_20261126")
 SURFACE = TRACK / "surface.tsv"
 XP_SURFACE = TRACK / "xp-surface.md"
 TEST_DIR = Path("apps/reading-advantage/__tests__/xp-authority")

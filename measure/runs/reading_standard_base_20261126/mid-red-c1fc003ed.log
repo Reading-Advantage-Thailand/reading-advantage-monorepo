@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+red_kind: gap_closing
+track: reading_standard_base_20261126
+phase: Phase P2: Build path, local image, and QA closeouts
+baseline_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+phase_base_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+role_base_sha: c1fc003ed18d94492cb10cdd5d083ed5317d0ef4
+head_sha: e15ed673e8dc9608189ea8c86afeed0cc288b00f
+commits: e15ed673e test(measure): fix three live defects in P2 seed check (track_id: reading_standard_base_20261126)
+gaps: P2.7 seed-check defects (1) pipefail curl|grep exit 23 on the streamed sign-in page, (2) cookie jar deleted before the article and question endpoint checks, (3) cleanup trap reads function-local cid as unbound variable
+breakage_proof: old script at c1fc003ed fails all three on the real run (seed_detail_http=403 from the deleted jar, sign-in marker step fails although the body holds Sign in per Green's diagnostic copy, cid unbound variable from the EXIT trap), and its own --self-test still exits 0 with 6 of 6 pass so the old gate is blind to them; the local trap pattern with set -u reproduces cid unbound variable on exit
+tests_run: verified all three defects by reading (line 470 pipe-grep exit 23, line 487 jar rm before endpoint use, local cid with EXIT trap) and by Green's diagnostic log; bash -n syntax OK; bash seed-acceptance.sh --self-test rc=0 seed_pass=12 (good seed, bad seed fail, good data 208 words, bad data fail, live good 187 words, short 5 words fail passage_range, buffered body finds marker under pipefail and rejects missing marker, present jar passes and missing jar fails, empty trap keeps exit 1 with no unbound variable, wrapped detail merges and single-row eval passes); live proof bash seed-acceptance.sh rc=0 seed_pass=5 seed_fail=0 with per-assertion list: seed_port_free=1, static 6 of 6 pass (article_write passage summary_image thai question wordshape), seed-current-data 25 rows all pass (floor range 210 words content 25 question 3-2-1 word_shape_ok=1), seed_infra_present=1, seed_run1_exit=0 seed_run2_exit=0, server container running http=200 marker=sign-in, demo_logins_checked=8 demo_logins_ok=8, seed_jar_present=1, list/detail/mcq/sa/laq http=200 with real seeded UUID, seed-live-data single row all pass (floor range 210 content question 3-2-1 word_shape_ok=1); live used rebuilt localhost:5432 review DB (migrate rc=0, base seed rc=0, demo seeds rc=0 rc=0 with 25 articles 8 credential users) and image reading-standard-base-review:local, then removed every started container; git diff --check clean
+files_changed: measure/tracks/reading_standard_base_20261126/checks/seed-acceptance.sh
+plan_updates: none (plan.md untouched; P2.7 keeps its [~] Red marker)
+known_failures: none in the check; live run exits 0 with 21 result=pass and 0 result=fail; pre-existing localhost:5432 forward was dead so the isolated DB container reading-review-pg had vanished and was recreated with -p 5432:5432 for the proof, then removed per cleanup rule with only reading-advantage-postgres and reading-advantage-pgbouncer left running; Green rerun needs the DB recreated (migrate, base seed, demo seed twice, all rc=0 here) before the check can pass its live section
+handoff: Green keeps seed-acceptance.sh and all fixtures unchanged, recreates the isolated DB (migrate, db:seed:small, db:seed:demo twice against localhost:5432/reading_advantage_demo_review), reruns bash checks/seed-acceptance.sh to exit 0, then marks P2.8 [x]; build-config.sh and qa-lesson-page tests unchanged; no production code, Dockerfile, seed, or Green files changed here
+END_MEASURE_AGENT_RESULT

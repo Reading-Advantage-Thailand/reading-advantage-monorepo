@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P3: Server-owned XP",
+  "baseline_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "phase_base_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "role_base_sha": "5237185982c01a5edcf151f2a80f897e55225835",
+  "audited_head_sha": "5237185982c01a5edcf151f2a80f897e55225835",
+  "status": "fail",
+  "summary": "The requested original live cases, migration metadata and transaction failure checks pass. A new history regression in the changed reader still displays zero XP for a legitimately awarded story long answer.",
+  "blocking_findings": [
+    "F1 [High] review-a: the legacy article raw-key cases now pass, but the changed getActivityLog lookup loses legitimate story LAQ XP. user-controller.ts:515,525-526 requires activityType equality for both raw targets and persisted row IDs. stories-question-controller.ts:1832-1837 deliberately awards CHAPTER_RATING against the persisted LA_QUESTION row ID. An independent production-mode Postgres run returned story answer 200/0 XP, rating 200/10 XP, one ledger row and user XP 10. Both filtered and unfiltered getActivityLog returned la_question XP 0; getUserActivityData returned la_question XP 10. Fix: resolve a persisted activity row ID as authoritative, and require matching activity type only for raw-target fallback. Use the same resolution rule in both readers. Test the real story answer and rating flow followed by both histories, while retaining the legacy article separation test."
+  ],
+  "nonblocking_findings": [
+    "F9 [Major] tech-debt: the client scan still reports zero reads and does not cover all caller requests and shared handlers.",
+    "F10 [Major] tech-debt: the coverage map still counts controller files rather than every retained mutation.",
+    "F13 [Minor] tech-debt: the test-only fallback is now enforced for the actual game path, but the optional tx argument is typed as typeof db rather than an explicit transaction. Prefer a transaction-specific type to prevent future caller misuse.",
+    "F19 [Minor] tech-debt: getUserActivityData at user-controller.ts:907-922 performs a linear activities.find for each XP log even when an activity row ID already matched. A single lookup table for typed raw keys and row IDs would avoid duplicate scans and shared-reader drift.",
+    "F20 [Major] tech-debt: no P1 baseline-games-test.txt exists. The fresh vocabulary-games gate passes, but subset.py exits 2 for the missing baseline. Do not claim a completed games subset comparison. The P1 Reading test, type and lint comparisons all pass.",
+    "F14 [Operational] the inherited isolated audit container cannot be removed because shell permission denies the command. No new container started this round. Owner cleanup command: docker rm -f reading-review-a-p3-511891c."
+  ],
+  "evidence": [
+    "Entry HEAD equals 5237185982c01a5edcf151f2a80f897e55225835. The exact phase diff from 8711c047fc206bd66fdd117c0e5074185773e9b2 has 103 paths. The remediation diff from a90298c8b has 15 paths. The observed role base is entry HEAD. The metadata escalation authorizes the fourth bounded remediation.",
+    "The inherited isolated audit Postgres container remains on host port 15432. Created a fresh database xp_live_review_a_r5 inside it. The complete repository migration command exits 0 via its isolated network namespace. No protected database or container was touched.",
+    "F1 original class closed: an independent real Postgres fixture with one legacy raw ARTICLE_RATING 10 XP ledger row and an incomplete ARTICLE_READ on the same article returns 200 with rating 10 and read 0. Filtered read history returns 0, and getUserActivityData returns the same attribution. Completing the read returns 200 with 10 XP; user XP is 20, two ledger rows and two activities. Both types remain separate.",
+    "F1 new changed-line regression: the real story LAQ answer and rating handlers return 200/0 XP and 200/10 XP respectively. The user holds 10 XP with one ledger row and one activity. getActivityLog returns la_question XP 0, filtered and unfiltered. getUserActivityData returns la_question XP 10. The source type-key change explains the difference.",
+    "F16 closed: the independent rating-popup activity sequence posts chapter_rating and chapter_read on a valid chapter. Responses are 200 with 10 and 0 XP respectively. The user holds exactly 10 XP, one ledger row and two activities; the history shows rating 10 and read 0. The prior zero chapter-read rule is restored.",
+    "F17 closed for the production path: temporarily hid the transaction method on the real adapter object only in the isolated process. A normal game completion returns 500 with 0 XP, and awardXpOnce with the supplied plain db throws 'XP award requires a transactional database'. The user remains at 0 XP with zero ledger, activity and ranking rows. Restored the adapter method in finally. No source changes.",
+    "The changed lock order passes the independent rollback test. A temporary ranking check constraint in the isolated database rejects an ordinary ranking write. The completion returns 500 and the user, ledger, activity and ranking counts remain zero. After removing the fixture constraint, retrying the unchanged ordinary request returns 200 with 7 XP. The subsequent replay returns 200, duplicate true, 0 XP. Final persisted state is user XP 7 and one row each for ledger, activity and ranking. The first fixture setup used incorrect SQL quoting; it did not create the constraint. The corrected run proves rollback.",
+    "F15 closed: drizzle-kit check exits 0. Snapshot 0074 id is 362ed687-6dde-4da0-a0fe-56044788fd38. Snapshot 0075 id is b6a6968c-b23a-45e4-b753-f8293920cd3c and prevId equals the 0074 id. Journal entry 75 names 0075_xp_game_rankings_created_at. Fresh migration also exits 0.",
+    "The strict live Jest run uses the isolated database and XP_LIVE_DB=1. It exits 0: nine suites and 88 tests pass, including the eight-concurrent-completions and same-key replay cases. F18 live fixture guard is now in place; its three unit cases pass.",
+    "Default XP authority exits 0 with 27 suites and 145 tests passed, eight live suites skipped. Full Reading Jest exits 0 with 197 suites and 1307 tests passed, eight live suites skipped. Type check exits 0. ESLint exits 0 with zero errors and 2231 warnings. Vocabulary-games exits 0 with 193 suites and 1868 tests. The default tests unset the live database variables.",
+    "The three available P1 baseline comparisons exit 0 with new_names=0. The games-test baseline path is absent; its attempted subset comparison exits 2 with file_missing. The games gate itself matches the previously verified passing count.",
+    "The Red evidence baseline 6e4fc860b already contains the E3 exact XP correction. After that commit, only the two authorized test changes occur: a6916c33a corrects the expected sentence saver to sentence_ordering 5 instead of sentence_cloze_test 2, and 0c99659b9 changes environment typing. Neither weakens the production assertions. No other Red check or fixture changed.",
+    "Coverage and client checks exit 0 with 15 mappings and 54 controllers. Drizzle-meta self-test has four passes; xp-live-db self-test has seven passes. git diff --check exits 0. The fresh gate counts match the current P3 plan.",
+    "build-graph callers for getActivityLog, getUserActivityData, awardXpOnce and completeLegacyGame yields no results. Source tracing confirms the changed reader callers and the story rating writer. Read the current plan, spec and routed findings.",
+    "The exact cleanup command docker rm -f reading-review-a-p3-511891c was denied by shell permission. No new container was started in this round. The command is in the owner handoff.",
+    "Exit HEAD equals 5237185982c01a5edcf151f2a80f897e55225835. The result JSON parses. Git status shows only the pre-existing gate outputs."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 8711c047f..HEAD; git diff --stat a90298c8b..HEAD; git diff 6e4fc860b..HEAD -- apps/reading-advantage/__tests__/xp-authority measure/tracks/reading_standard_base_20261126/checks",
+    "docker inspect reading-review-a-p3-511891c; docker exec createdb -U review xp_live_review_a_r5",
+    "HEAVY_PRIORITY=p1 heavy-run.sh via podman unshare nsenter into the isolated container: pnpm --filter @reading-advantage/db migrate",
+    "HEAVY_PRIORITY=p1 heavy-run.sh with NODE_ENV=production, isolated Postgres and Node ESM TypeScript transform hook: real legacy history and two-activity fixture; chapter rating plus read; story LAQ answer plus rating and both history readers; production missing-transaction and supplied plain db checks",
+    "HEAVY_PRIORITY=p1 heavy-run.sh with the same isolated adapter: temporary ranking constraint fault injection, ordinary completion, remove fixture constraint, retry, duplicate, inspect persisted row counts and user XP",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'pnpm --filter @reading-advantage/db exec drizzle-kit check'; Python parse snapshot 0074/0075 identities and journal entry",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'env -u DATABASE_URL -u XP_LIVE_STRICT -u XP_LIVE_DB CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=xp-authority'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'env -u DATABASE_URL -u XP_LIVE_STRICT -u XP_LIVE_DB CI=true pnpm --filter reading-advantage test --runInBand'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'pnpm --filter reading-advantage lint'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter vocabulary-games test --runInBand'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh with XP_LIVE_DB=1 and XP_LIVE_STRICT=1 on the isolated database: pnpm --filter reading-advantage test --runInBand --testPathPatterns=xp-live --testTimeout=60000 --detectOpenHandles",
+    "python3 checks/subset.py /dev/null gates/baseline-{test,check-types,lint}.txt --exit 0 (one invocation per gate); attempted games baseline comparison exits 2; python3 checks/xp-coverage.py; bash checks/xp-client-contract.sh; bash checks/drizzle-meta.sh --self-test; bash checks/xp-live-db.sh --self-test",
+    "build-graph callers graph.db getActivityLog; build-graph callers graph.db getUserActivityData; build-graph callers graph.db awardXpOnce; build-graph callers graph.db completeLegacyGame via heavy-run",
+    "docker rm -f reading-review-a-p3-511891c (permission denied); git diff --check 8711c047f..HEAD; git rev-parse HEAD"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["F1: a legitimate 10 XP story LAQ rating is shown as zero in filtered and unfiltered activity history, but as 10 in the other reader."],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"The real rollback and retry sequence passes, but the changed getActivityLog misattributes the legitimate story LAQ award."},
+    {"axis":"test_meaning","score":4,"evidence":"Nine strict live suites pass 88 tests; the story rating-to-history case remains absent."},
+    {"axis":"scope_discipline","score":5,"evidence":"The 15-path remediation diff fixes routed award, migration and history behavior and their tests."},
+    {"axis":"evidence_quality","score":5,"evidence":"The independent Postgres run records exact user XP, ledger counts, HTTP responses and a controlled transaction rollback."}
+  ]
+}

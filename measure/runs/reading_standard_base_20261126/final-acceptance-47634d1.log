@@ -1,0 +1,22 @@
+Final acceptance round 2 audited immutable HEAD 47634d10df0debc96aa751b545a3913480f7c222.
+Verdict: PASS. The track may go to closeout.
+FA-F1 withdrawn: fresh P5 acceptance binds to current HEAD.
+FA-F2 withdrawn: Reading test passes 215 suites and 1565 tests; fixture-only fix has failing-first proof.
+FA-F3 withdrawn: tech-debt has 49 lines, all 9 rows archived, auth passes; DB baseline equality accepted.
+FA-F4 withdrawn: plan-path-check passes with 0 failures.
+FA-F5 withdrawn by contest: doctor failure is identical at HEAD, phase base, and origin/master.
+Plan gates: test 0; check-types 0; lint 0; build 0; games-test 0.
+Additional checks: auth 0; db 1 only on the 40 accepted phase-base failures; doctor 1 only on the accepted contest.
+No uncovered red gate remains.
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: reading_standard_base_20261126
+phase: final acceptance round 2
+commits: none
+tests_run: Reading test PASS exit 0; check-types PASS exit 0; lint PASS exit 0; build PASS exit 0; games-test PASS exit 0; auth PASS exit 0; db exit 1 accepted phase-base equality; doctor exit 1 accepted repo-wide contest; plan-path-check PASS exit 0
+files_changed: measure/runs/reading_standard_base_20261126/final-acceptance-47634d1.json; measure/runs/reading_standard_base_20261126/final-acceptance-47634d1.log
+plan_updates: none
+known_failures: db exits 1 on the 40 accepted phase-base failures; doctor exits 1 on the accepted repo-wide snapshot contest
+handoff: Route to measure-closeout. Preserve the accepted DB baseline and doctor contest notes.
+END_MEASURE_AGENT_RESULT

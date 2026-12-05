@@ -42,11 +42,6 @@ This file tracks all major tracks for the project.
 
 ## Active Tracks (created 2026-09-19)
 
-- [~] **Track: Reading Standard Base (Phase 1 of the Reading app upgrade)** — *created 2026-11-26*
-  *Link: [./tracks/reading_standard_base_20261126/](./tracks/reading_standard_base_20261126/)*
-  *Status: new, opened 2026-11-26 after Daniel approved all eight phases; P1 next (surface list, decisions, check baseline) | Owner: Monorepo orchestrator | Reading lane (D14). The two open reading QA lesson tracks close inside this track. Review deploy and browser check stay `deferred:pm`; no push, no gcloud, no production change.*
-  *Note: Source: `/home/daniebo/Desktop/handoff/2026-11-26-reading-app-upgrade-plan.md`, Phase 1. Scope: review build config, QA closeouts, server-owned XP, proxy.ts, gate baseline, surface list, D1 to D16.*
-
 - [~] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
   *Description: Reading Phase 1 (light card) — created 2026-11-27. Board mirror set to [~] to match its plan, which already holds P4 as [~] (PM 2026-11-30).*
 
@@ -804,6 +799,13 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Reading Standard Base (Phase 1 of the Reading app upgrade)** — *created 2026-11-26, archived 2026-12-06; done* *Link: [./archive/reading_standard_base_20261126/](./archive/reading_standard_base_20261126/)*
+  *Phase 1 of the approved Reading app upgrade: a working review build, safe server-owned XP, green gates, a surface list, and the recorded phase decisions.*
+  *Delivered: review build config and image, QA closeouts, server-owned XP via proxy.ts, surface list (332 rows, 0 defects), and the D1 to D16 decisions. Final acceptance round 2 passed at `47634d10d`; all 73 completed tasks carry commit evidence; one Thai message task stays `deferred:thai` (P4-FU1).*
+  *Accepted gate notes: the db suite exits 1 on the same 40 phase-base tests (31 env-gated company-identity, 9 drizzle045 governance); `measure/doctor.sh` exits 1 on the repo-wide analyzer snapshot hash, identical at the phase base and origin/master `d01ba7227`; no hash refresh under repo policy.*
+  *Production: since 2026-12-05 23:28 ICT `https://app.reading-advantage.com` runs this build (revision `reading-advantage-web-00815-hiy`, APP_SHA `494c8b636`) on `reading_advantage_v2`. The legacy database stays untouched as the archive. Cutover commit `93a188ede`.*
+  *Evidence: `measure/runs/reading_standard_base_20261126/final-acceptance-47634d1.json`; closeout record in the same folder.*
 
 - [x] **Track: CodeCamp public origin fix (light card)** — *created 2026-11-30, archived 2026-12-02; done* *Link: [./archive/codecamp_public_origin_fix_20261130/](./archive/codecamp_public_origin_fix_20261130/)*
   *CodeCamp promoted to Next.js 16.4.6; the 500 was run.app-host-only by design.*

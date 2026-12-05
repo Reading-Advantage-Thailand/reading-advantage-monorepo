@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P2: Build path, local image, and QA closeouts",
+  "phase_base_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "role_base_sha": "c56f04560f7eeb9151429ab1605fefe17e7e9112",
+  "audited_head_sha": "a199b4296fecc44ef3ab1689ff5392dd8ac4cca1",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "git diff c56f04560..a199b4296 changes 10 product paths under apps/reading-advantage: scripts/seed/demo-seed.ts, scripts/seed/demo-seed-th.ts, components/article-content.tsx, components/lesson/phases/phase5-deep-reading.tsx, components/models/article-model.ts, lib/demo-media.ts and four test files. No file under public/ changed."
+  ],
+  "status": "pass",
+  "high_count": 0,
+  "critical_count": 0,
+  "summary": "No High or Critical defect exists in the lines changed since c56f04560. The guard, main(), Dockerfile and entrypoint are unchanged, and the four media files keep the same git blob ids, so the earlier static-file checks still hold. The changes are seed question text, audio control wiring and a URL pass-through in the resolver. Remaining items are tech-debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "P1 [Low] review-b: apps/reading-advantage/lib/demo-media.ts:50-52. The resolver now returns any value that starts with / or with http(s):// unchanged. A value that starts with // (protocol-relative) is returned as is, and the browser resolves it to another host. The value comes from article.audio_url or timepoint.file in stored article data. No user-writable endpoint writes either column: generator-controller.ts:1041 and :1484 write audioUrl as `${articleId}.mp3` on a server-owned, access-key gated path. So no user input reaches the URL today, and the absolute http pass-through already existed in phase5-deep-reading.tsx before this phase. Fix as hardening: pass through only a single-slash path (`file.startsWith(\"/\") && !file.startsWith(\"//\")`) and https URLs on storage.googleapis.com, and send every other value through getGcsTtsAudioUrl. Call: tech-debt. This also closes round 4 M2, because a production audio_url of the form <uuid>.mp3 resolves to the same GCS URL as the old <id>.mp3 fallback.",
+    "P2 [Info] review-b: apps/reading-advantage/__tests__/qa-lesson-page/seed-scene-agreement.test.ts:51,202. The test builds code with new Function from the text of repo files (the seed and the Thai module). It runs only under Jest, reads no env value, opens no network and no database, and ships in no image. Test-only. Prefer exporting the pure helpers from a module the test imports. Call: tech-debt. It hides no security defect.",
+    "P3 [Nit] review-b: apps/reading-advantage/scripts/seed/demo-seed.ts:~757-1040. SCENE_QUESTIONS (about 285 lines) joins the EN_SCENES block (round 4 M6) inside or beside seedDemoArticleContent with @ts-ignore lines. Move both to scripts/seed/demo-seed-en.ts. Tech-debt.",
+    "P4 [Nit] review-b: apps/reading-advantage/scripts/seed/demo-seed.ts (orderBy(articles.title), imageDescription Demo lesson title card). orderBy title replaces orderBy id, and limit 25 still applies after the unchanged Lorem filter, so the scope is the same. The alt text is now a fixed generic string, set as image_description for every demo row, which makes the cover alt less descriptive. Content choice, not a security matter.",
+    "Carry-over, unchanged and all tech-debt: M1 Info MP3 AIGC label names MiniMax with a ProduceID and public signatures (no personal data or secret; owner choice before a public deploy); M4 audio unavailable key missing in the lessonPage scope; M5 translation message render; M7 Thai seed text stays a Daniel gate (deferred:thai); and from earlier rounds the guard call-matrix test imports a copy under __tests__, the demo123 reset (guarded, Low), a malformed DATABASE_URL printing its input at the db import, non-UUID synthetic targets without an existence check (FR-3), the hard-coded UUID in demo-media.ts, dead secret --build-arg values in cloudbuild.yaml, and the pre-existing demo/refresh route detail and Access-Key compare. Round 4 M3 (manifest alias) is fixed: demo-media.ts:54 returns the manifest value."
+  ],
+  "evidence": [
+    "HEAD was a199b4296fecc44ef3ab1689ff5392dd8ac4cca1 at entry and at exit. Branch is reading/standard-base. A2 and A6 do not apply: the diff since c56f04560 has no draft-to-published flip, no consent or anonymization code, and no security state claimed resolved.",
+    "Unchanged re-confirmed: `git diff --stat c56f04560..HEAD -- scripts/seed/demo-seed-guard.ts Dockerfile docker-entrypoint.sh cloudbuild.yaml cloudbuild-review.yaml next.config.ts packages` returns no path. A grep of the added and removed lines of the demo-seed.ts diff for process.env, DATABASE_URL, isDemoSeedTargetAllowed, async function main, hashPassword and demo123 returns 0, and no diff hunk touches main(). The Lorem scope (isPublic and ilike content Lorem ipsum dolor sit amet%, limit 25) stays as unchanged context apart from orderBy title. The 30-case guard matrix of round 3 still holds.",
+    "Media: no path under public/ appears in the diff. `git ls-tree` of c56f04560 and of HEAD lists the same four blob ids for public/demo-lesson (cover.webp 64c397ec, demo-lesson-1.mp3 f9b91282, demo-lesson-2.mp3 90ddcc8a, demo-lesson-3.mp3 353dae4c), all mode 100644. The files are byte-identical to those checked at c56f04560: no executable content, no trailing payload (python frame walk, trailing_bytes 0), one VP8 chunk without EXIF or XMP, and no personal data or secret. There is no new or regenerated MP3.",
+    "demo-media.ts: the new first branch returns a / path or an http(s) URL unchanged (P1). The manifest branch now returns `/${DEMO_MEDIA_MANIFEST[file]}`, a fixed /demo-lesson/<name>.mp3 value that only the four own keys select (Object.hasOwn), so no key can build a path out of the folder. All other values go to getGcsTtsAudioUrl, which keeps the fixed GCS host. Inputs are stored article data, not request data.",
+    "Audio controls: article-content.tsx derives hasTimepoints, articleAudioUrl and hasAudio from the article, and handleAudioControl opens the player and calls handlePlayPause from the click handler. phase5-deep-reading.tsx reads article.audio_url (now typed in article-model.ts as audio_url?: string | null), marks audio loaded when no timepoints exist, and adds timepoints.length to the effect dependencies. None of these lines reads user input, writes data, or adds a network call. The Audio element receives only the resolver output.",
+    "Seed content: the demo-seed.ts diff adds SCENE_QUESTIONS (static English text per genre), rotates the correct option by (questionIndex + number - 1) % 4, maps three topics to demo-lesson-1..3.mp3 through a fixed object, and sets a fixed imageDescription. The lookup uses Object.entries(...).find(key === topic), so no prototype key selects data. demo-seed-th.ts adds an optional includeIntroduction parameter and one fixed Thai introduction sentence built from the article number and a topic word. No new secret, credential, URL or personal data appears, and all writes stay inside the Lorem-scoped loop.",
+    "Tests: demo-media-adapter.test.tsx changes the expected path from demo-lesson.mp3 to demo-lesson-1.mp3. audio-playback.test.tsx and seed-scene-agreement.test.ts read no env value and call no network or database (grep for process.env, DATABASE_URL, fetch, child_process, spawn returns nothing). seed-scene-agreement.test.ts uses new Function on repo text (P2). No test hides a security defect.",
+    "Zero-High and zero-Critical state reached. High: 0. Critical: 0.",
+    "Light checks only: no heavy gate, no Jest run, no container start, no push, no gcloud, no ffmpeg."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after); git diff --name-status c56f04560..HEAD -- apps packages",
+    "git diff --stat c56f04560..HEAD -- scripts/seed/demo-seed-guard.ts Dockerfile docker-entrypoint.sh cloudbuild*.yaml next.config.ts packages (no output)",
+    "git diff c56f04560..HEAD -- components lib scripts/seed/demo-seed.ts scripts/seed/demo-seed-th.ts",
+    "git ls-tree c56f04560 and HEAD on apps/reading-advantage/public/demo-lesson (identical blob ids)",
+    "grep of the demo-seed.ts diff for env, guard, main and credential tokens (0 hits)",
+    "git grep of audioUrl writers in server/ and lib/",
+    "grep of the new tests for eval, process.env, network and process calls"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The guard, main() and the four media blobs are unchanged, and demo-media.ts:54 now returns the manifest value, but demo-media.ts:50-52 passes // paths through."},
+    {"axis": "test_meaning", "score": 3, "evidence": "seed-scene-agreement.test.ts:51,202 builds code with new Function from repo text, and the guard test still imports a copy under __tests__."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The 10 changed product paths serve the demo question text and audio controls; SCENE_QUESTIONS (about 285 lines) with @ts-ignore in demo-seed.ts is the extra."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "git ls-tree shows identical blob ids for the four media files, and a git diff --stat of the guard, Dockerfile and entrypoint returns no path."}
+  ]
+}

@@ -1,0 +1,16 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P2: Build path, local image, and QA closeouts
+baseline_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+phase_base_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+role_base_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+head_sha: cf1168108942851d6d013485c87092fa2b0b54a6
+commits: cf1168108 test(measure): red checks for reading_standard_base P2 (track_id: reading_standard_base_20261126)
+tests_run: bash measure/tracks/reading_standard_base_20261126/checks/build-config.sh rc=1 build_config_fail=1 context_web=1 dockerfile_npm_ci=1 review_config_missing=1; bash measure/tracks/reading_standard_base_20261126/checks/build-config.sh --self-test rc=0 build_config_pass=2; HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="qa-lesson-page"' rc=1 suites=5 failed tests=14 failed passed=8; bash measure/tracks/reading_standard_base_20261126/checks/seed-acceptance.sh rc=1 seed_fail=7 articles_checked=0 translated_articles=0 mcq_articles_in_range=0 demo_logins_ok=0; check-types rc=0; eslint five files rc=0; plan-path-check rc=0 plan_path_failed=0
+files_changed: measure/tracks/reading_standard_base_20261126/plan.md measure/tracks/reading_standard_base_20261126/checks/build-config.sh measure/tracks/reading_standard_base_20261126/checks/seed-acceptance.sh apps/reading-advantage/__tests__/qa-lesson-page/questions-empty.test.ts apps/reading-advantage/__tests__/qa-lesson-page/translate-stored.test.ts apps/reading-advantage/__tests__/qa-lesson-page/activitylog-payload.test.ts apps/reading-advantage/__tests__/qa-lesson-page/select-type-keys.test.ts apps/reading-advantage/__tests__/qa-lesson-page/graceful-states.test.tsx
+plan_updates: P2.1 P2.5 P2.7 set [~] with Red evidence lines; no [x]; no production Dockerfile cloudbuild seed spec or Green change
+known_failures: build-config.sh rc=1 real files fail as designed; qa-lesson-page rc=1 5 suites fail 14 tests fail on assertions (questions-empty 500 vs 200, translate unavailable 404 vs 200, activitylog unknown 200 vs 400, select-type missing 9 keys, graceful placeholder alt audio); seed-acceptance.sh rc=1 static data assertions; Green tasks P2.2 P2.3 P2.4 P2.6 P2.8 P2.9 P2.11 remain open; P2.10 is [b] deferred:pm; P2.12 is human
+handoff: Green keeps all Red files unchanged and makes them pass with the smallest config image lesson and seed edits; probe ACTIVITYLOG_PAYLOADS on port 31879 and record activitylog-probe.md before P2.11; tests live next to app code under apps/reading-advantage/__tests__/qa-lesson-page and qa-lesson-seed, allowed for test files only
+END_MEASURE_AGENT_RESULT

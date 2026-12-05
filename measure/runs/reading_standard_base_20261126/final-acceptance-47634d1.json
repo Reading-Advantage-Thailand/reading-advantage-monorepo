@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "reading_standard_base_20261126",
+  "phase": "final acceptance round 2",
+  "track_base_sha": "36782787ee58913631e2323e726a140d72f6dc70",
+  "baseline_sha": "304d219689c67c62121e8c5f05aeb1a7f66f5e73",
+  "role_base_sha": "47634d10df0debc96aa751b545a3913480f7c222",
+  "audited_head_sha": "47634d10df0debc96aa751b545a3913480f7c222",
+  "status": "pass",
+  "summary": "Final acceptance passes at 47634d10df0debc96aa751b545a3913480f7c222. FA-F1 through FA-F5 are withdrawn. Every plan gate passes. The db phase-base equality and the repo-wide doctor contest are accepted as recorded. No uncovered red gate or open Blocker or Major remains. The track may go to closeout.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "GATE-N1 [Info] final-acceptance: the full db suite still exits 1 with 16 failed files and 40 failed tests. The 40 are the accepted P5 phase-base set: 31 company-identity environment failures and 9 governance failures. Their test files, migrations, and sentinels are unchanged from 1ac18ad6c to HEAD. No other db failure appeared.",
+    "GATE-N2 [Info] final-acceptance: doctor still exits 1 on the analyzer input snapshot. The contest is accepted because the failure is identical at HEAD, phase base 1ac18ad6c, and origin/master d01ba7227. The repository hash policy forbids an unrelated manifest refresh in this track.",
+    "FA-N1 [Nit, carried] final-acceptance: proxy-entry.ts:28 retains its recorded trailing-whitespace debt. The orchestrator kept P4-A-F7 as tech-debt. The fix-round diff itself passes git diff --check.",
+    "FA-N4 [Nit, carried] final-acceptance: measure/tracks.md still says P1 next on this branch. The orchestrator records that the registry lives on master and is synced there. It makes no false adversarial-pass claim.",
+    "P5-N1 [Nit, carried] final-acceptance: the fresh P5 result notes the optional second Jest setup entry and the superseded full-migration paragraph at plan.md:587. Neither changes the delivered contract or the gate results."
+  ],
+  "evidence": [
+    "FA-F1 withdrawn: phase-acceptance-47634d1-p5-r4.json has status pass and role_base_sha equals audited_head_sha equals current HEAD 47634d10df0debc96aa751b545a3913480f7c222. No later commit exists. All earlier phase baselines and audited HEADs also satisfy their ancestry checks.",
+    "FA-F2 withdrawn: the plan test gate exits 0 with 215 passed suites, 1565 passed tests, and 14 skipped suites and tests. Commit 17c8027e6 changes only four test files with 5 insertions and 2 deletions. The fresh P5 result proves 28 of 28 pass at phase base 1ac18ad6c and 10 of 28 fail at e2e3e618d. The fix adds persisted ids to three mocks and updates the Jest setup assertion.",
+    "FA-F3 withdrawn: measure/tech-debt.md has 49 lines. Nine removed table rows match nine archived rows exactly, with zero missing and zero duplicate archived rows. Auth exits 0 with 36 passed files, 359 passed tests, 3 skipped files, and 9 skipped tests. The db remainder is accepted under GATE-N1.",
+    "DB baseline equality accepted: the current db run reports 16 failed files, 40 failed tests, 124 passed files, 1502 passed tests, 10 skipped files, and 51 skipped tests. The failures are the same 31 environment-gated company-identity tests and 9 governance tests recorded at phase base. git diff --name-only 1ac18ad6c..HEAD over those test files, company-identity tests, packages/db/drizzle, and packages/db/scripts/sentinels.ts is empty. Migrations 0075 and 0076 already exist at 1ac18ad6c.",
+    "FA-F4 withdrawn: plan-path-check reports plan_path_lines=741 plan_path_checked=102 plan_path_failed=0 and exits 0. Commit b9836124b prefixes the four previously failing build-merge paths.",
+    "FA-F5 withdrawn by contest: the fresh doctor run at HEAD exits 1 with the same analyzer snapshot message. The P5 acceptance records the identical result at 1ac18ad6c and origin/master d01ba7227. Four structural doctor steps pass before the tool failure. This is repo-wide drift, not a track regression. No hash refresh belongs to this track under the repository policy.",
+    "Path-diff command: git diff --name-status 304d219689c67c62121e8c5f05aeb1a7f66f5e73 47634d10df0debc96aa751b545a3913480f7c222. Output: four modified Reading test files; added green-2a1704c-p5fa.log; added measure/tech-debt-archive.md; modified measure/tech-debt.md, acceptance.md, and plan.md. No product source changed.",
+    "Path-diff command: git diff --name-only b71e8b4511c58df75d6bc289bb06a34c5efe3f19 HEAD -- apps packages scripts. Output: apps/reading-advantage/__test__/jest30-config.contract.test.ts; apps/reading-advantage/__tests__/qa-lesson-page/activitylog-payload.test.ts; activitylog-target-types.test.ts; activitylog-target.test.ts. These are the four reviewed fixture fixes.",
+    "Path-diff command: git diff --name-only 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 HEAD -- <six governance test files> packages/db/src/company-identity/__tests__ packages/db/drizzle packages/db/scripts/sentinels.ts. Output: empty. This supports the accepted DB baseline equality.",
+    "Plan state: 74 task lines contain 73 completed tasks and one deferred Thai task. All 73 completed tasks have commit tags that resolve. Seventy-two are ancestors of HEAD. The P4.8d master-port commit 5f4834239 is an ancestor of origin/master, matching its task text.",
+    "Acceptance criteria: AC-1 review evidence remains unchanged. AC-2 retains its passing authority and client-contract evidence. AC-3 now passes all four current app gates. AC-4 surface-check passes 332 rows with zero defects. AC-5 review deployment passed. acceptance.md:4,64 now records completion. The recorded owner decisions still govern Google removal, content-only migration, and production cutover.",
+    "Gate command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand'. Exit 0.",
+    "Gate command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'. Exit 0 with no diagnostic.",
+    "Gate command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'pnpm --filter reading-advantage lint'. Exit 0 with 0 errors and 2251 warnings.",
+    "Gate command: HEAVY_MEMORY_MAX=8G HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'pnpm --filter reading-advantage build'. Exit 0; Next.js 16.4.6 compiles and generates 130 static pages.",
+    "Gate command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'CI=true pnpm --filter vocabulary-games test --runInBand'. Exit 0; 193 suites and 1868 tests pass.",
+    "Additional heavy-run checks: auth exits 0. DB exits 1 only on GATE-N1. Doctor exits 1 only on GATE-N2. No red gate outside those two recorded items exists. The API, domain, and scripts/ci code is unchanged from their passing round-one runs.",
+    "A5: the fresh P5 acceptance reproduced the green command, the plan-path result, the DB classification, and the doctor comparison. The two PASS=5 FAIL=0 plan claims remain bound to the unchanged p5-6b check. A6 has no registry overstatement. A9 scans 15 tests/*.sh references and finds zero archived-active-path failures.",
+    "Secret review: the fix round adds 110 lines with no high-confidence secret pattern. The round-one committed-file review remains applicable because no credential handling changed. Only the seven pre-existing untracked gates/* files remain outside commits."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline -10; merge-base checks for every phase result",
+    "git diff --name-status 304d219689c67c62121e8c5f05aeb1a7f66f5e73 47634d10df0debc96aa751b545a3913480f7c222 -> four tests and five Measure files",
+    "git diff --name-only b71e8b4511c58df75d6bc289bb06a34c5efe3f19 HEAD -- apps packages scripts -> four test files",
+    "git diff 17c8027e6^ 17c8027e6 -- <four Reading test files> -> mock ids and one Jest assertion only",
+    "Python tech-debt set comparison -> 49 lines, 9 removed, 9 archived, 0 missing, 0 duplicates",
+    "bash checks/plan-path-check.sh plan.md -> exit 0, 741 lines, 102 checked, 0 failed",
+    "decisions-check, surface-check, child-closeout, evidence-consistency -> all exit 0",
+    "heavy-run Reading test -> 0; check-types -> 0; lint -> 0; build -> 0; games-test -> 0",
+    "heavy-run auth -> 0; db -> 1 with the accepted 40 phase-base failures; doctor -> 1 with the accepted repo-wide contest",
+    "Python plan commit-tag audit -> 73 completed tags, 0 missing, 0 invalid; Python A9 scan -> 0 failures; fix-round secret scan -> 0 hits"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/final-acceptance-47634d1.json",
+    "measure/runs/reading_standard_base_20261126/final-acceptance-47634d1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/k3.1-pro#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The full Reading suite passes 215 suites and 1565 tests, and the reviewed product source is unchanged."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "FA-F2 has failing-first proof at e2e3e618d; the optional second Jest setup entry and baseline-red DB suite remain disclosed."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The fix round changes four test files and Measure records, with no product source change."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every routed finding has fresh commands, file evidence, and an explicit withdrawal or accepted contest."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "opencode/deepseek-v4.1-flash-free#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-b71e8b4-p510.json passes the content-only review; the current product delta contains only four test fixes."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 4,
+      "evidence": "review-b-e2e3e61-p5final.json has the correct scoped verdict; its F32-F34 items are covered by night-commands.md and night-record.md."
+    }
+  ]
+}

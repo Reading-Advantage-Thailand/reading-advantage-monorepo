@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: Green
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: c0158633587259202b991496dd68d9b62b922c88
+commits: 3b796f511; 40e648fc; 33ce1b10; 5944696b; f6681d27; faa31c5b1; 6e174330; 328cac2f6; f0f2dbbc; f875a44e; 511891cf
+tests_run: after the Red typing fix at 7d8b0f89 the xp-authority command exits 0 with 25 suites and 140 tests passed; xp-coverage.py exits 0 with expected_endpoints=13 mapped=15; xp-client-contract.sh exits 0 with controllers_checked=54 violations=0; full reading test exits 0 with 195 suites and 1302 tests passed; check-types exits 0; lint exits 0 with 0 errors; every final failure-name set is a subset of its baseline with new_names=0
+files_changed: server/xp-authority.ts; server/controllers/user-controller.ts; server/controllers/stories-question-controller.ts; server/flashcard-completion.ts; server/game-completion.ts; server/controllers/wizard-zombie-controller.ts; components/practic/order-sentences-game.tsx; components/practic/order-words-game.tsx; components/practic/cloze-test-game.tsx; components/lesson/practics/lesson-saq.tsx; components/lesson/lesson-order-word.tsx; components/lesson/lesson-cloze-test.tsx
+plan_updates: R3.3 [x] c015863; R3.4 [x] f0f2dbb with exit codes and skipped live proof recorded; P3.4 and P3.5 remain open
+known_failures: none in required gates; live Postgres award skipped because container setup, migrations, seeding, and cleanup exceed a few steps; games-test not required because no domain or game-contracts file changed
+handoff: final Green HEAD=511891cfb; immutable Red tests, checks, fixtures, and helpers unchanged; the Red D1 test exercises the real PgDatabase receiver contract and passes; gate captures are in measure/tracks/reading_standard_base_20261126/gates/
+END_MEASURE_AGENT_RESULT

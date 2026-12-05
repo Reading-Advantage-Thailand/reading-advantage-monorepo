@@ -1,0 +1,16 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P2: Build path, local image, and QA closeouts
+baseline_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+phase_base_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+role_base_sha: cf1168108942851d6d013485c87092fa2b0b54a6
+head_sha: 72d25192a46a6905d10d7d651dd9991f7079bfab
+commits: 72d25192a test(measure): passable P2 seed-acceptance check (track_id: reading_standard_base_20261126)
+tests_run: bash -n seed-acceptance.sh syntax OK; bash seed-acceptance.sh --self-test rc=0 seed_pass=4 (good seed stub pass, bad seed stub fail=5, good dataset pass 208 words 3-5 MCQ, bad dataset fail articles_checked=0); bash seed-acceptance.sh rc=1 seed_fail=3 (port 31878 free, seed_article_inserts=0 updates=0 passage=0 summary=0 image=0 thai=0 mcq=sa=laq=0 from real grep, empty dataset articles_checked=0 translated_articles=0 mcq_articles_in_range=0 from real python parse, live skipped seed_runs_attempted=0); git diff --check clean
+files_changed: measure/tracks/reading_standard_base_20261126/checks/seed-acceptance.sh measure/tracks/reading_standard_base_20261126/checks/fixtures/seed-acceptance/good/seed-stub.ts measure/tracks/reading_standard_base_20261126/checks/fixtures/seed-acceptance/good/articles.json measure/tracks/reading_standard_base_20261126/checks/fixtures/seed-acceptance/bad/seed-stub.ts measure/tracks/reading_standard_base_20261126/checks/fixtures/seed-acceptance/bad/articles.json
+plan_updates: none (plan.md untouched; P2.1 P2.5 P2.7 keep their [~] Red markers from cf1168108)
+known_failures: seed-acceptance.sh live rc=1 on real assertions (no article write in demo-seed.ts, empty current dataset, live section skipped); build-config.sh and the five qa-lesson-page tests unchanged and still fail as designed per cf1168108; Green tasks P2.2 P2.3 P2.4 P2.6 P2.8 P2.9 P2.11 remain open; P2.10 is [b] deferred:pm; P2.12 is human
+handoff: Green keeps seed-acceptance.sh and fixtures unchanged; implement the demo-seed.ts content step so static signals pass, then provide the review image and isolated DB reading_advantage_demo_review so the live section runs two seed exits 0, eight demo logins 200, and article plus question endpoints to exit 0; build-config.sh and qa-lesson-page tests unchanged; re-dispatch Green for P2.2 P2.3 P2.4 P2.6 P2.8 P2.9 P2.11
+END_MEASURE_AGENT_RESULT

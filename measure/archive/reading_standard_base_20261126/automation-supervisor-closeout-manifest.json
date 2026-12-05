@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "reading_standard_base_20261126",
+  "status": "complete",
+  "completed": "2026-12-06",
+  "provenance": {
+    "closeout_base_sha": "47634d10df0debc96aa751b545a3913480f7c222",
+    "final_acceptance_result": "measure/runs/reading_standard_base_20261126/final-acceptance-47634d1.json",
+    "final_acceptance_status": "pass",
+    "final_acceptance_audited_head_sha": "47634d10df0debc96aa751b545a3913480f7c222",
+    "head_matches_acceptance": true,
+    "closeout_result": "measure/runs/reading_standard_base_20261126/closeout-47634d1.json"
+  },
+  "audits": [
+    "Final acceptance round 2 passed at 47634d10d with no blocking finding and five carried nits.",
+    "Task scan: 73 [x], 0 [~], 0 [ ], 1 [b] with deferred:thai (P4-FU1).",
+    "Commit evidence: every completed task carries a git commit tag; final acceptance resolved them.",
+    "A5 rerun: p5-6b-build-contract-red.sh exits 0 with PASS=5 FAIL=0, matching the two plan claims.",
+    "A6: the active entry held no adversarial-pass claim; the archived entry states the accepted contests and the deferred Thai task.",
+    "A9 pre-move scan: 5 test files and 3 check scripts named the fixed active path."
+  ],
+  "a9_references": {
+    "tests": [
+      "apps/reading-advantage/__tests__/cutover/p510-content-checks-green.test.ts — resolves archive first",
+      "apps/reading-advantage/__tests__/cutover/p510-content-only-docs.test.ts — resolves archive first",
+      "apps/reading-advantage/__tests__/qa-lesson-page/seed-content-contract.test.ts — archive candidate list",
+      "apps/reading-advantage/__tests__/signin-parity/p59-google-removal-docs.test.ts — resolves archive first",
+      "packages/db/src/__tests__/review-deploy-runbook.test.ts — resolves archive first",
+      "packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts — resolves archive first"
+    ],
+    "scripts": [
+      "checks/xp-coverage.py — archive first, active fallback",
+      "checks/xp-client-contract.sh — archive first, active fallback",
+      "checks/xp-live-db.sh — archive first, active fallback"
+    ],
+    "docblock_only": [
+      "packages/db/src/__tests__/review-role-rewrite.test.ts — design path in a comment, no file read",
+      "measure/tech-debt-archive.md — historical ledger row, left as recorded"
+    ],
+    "post_move_gate": "heavy-run CI=true pnpm --filter reading-advantage test --runInBand exits 0 with 215 suites and 1565 tests."
+  },
+  "commands": [
+    {"command": "bash checks/p5-6b-build-contract-red.sh", "exit": 0, "result": "PASS=5 FAIL=0"},
+    {"command": "bash checks/plan-path-check.sh plan.md", "exit": 0, "result": "741 lines, 102 checked, 0 failed"},
+    {"command": "heavy-run reading-advantage test (targeted 4 suites)", "exit": 0, "result": "29 of 29 pass"},
+    {"command": "vitest db runbook and role files (3 files)", "exit": 0, "result": "30 of 30 pass"},
+    {"command": "git mv measure/tracks/reading_standard_base_20261126 measure/archive/reading_standard_base_20261126", "exit": 0, "result": "moved"},
+    {"command": "heavy-run CI=true pnpm --filter reading-advantage test --runInBand", "exit": 0, "result": "215 suites, 1565 tests pass; 14 skipped"},
+    {"command": "python3 checks/surface-check.py", "exit": 0, "result": "332 rows, 0 defects"},
+    {"command": "python3 checks/child-closeout.py", "exit": 0, "result": "0 failures"},
+    {"command": "python3 checks/evidence-consistency.py", "exit": 0, "result": "0 failures"},
+    {"command": "python3 checks/decisions-check.py decisions.md decisions-reference.md", "exit": 0, "result": "16 of 16"},
+    {"command": "python3 checks/xp-coverage.py", "exit": 0, "result": "0 defects"},
+    {"command": "bash checks/xp-client-contract.sh", "exit": 0, "result": "0 violations"},
+    {"command": "bash checks/xp-live-db.sh --self-test", "exit": 0, "result": "7 cases, 0 failures"},
+    {"command": "bash checks/award-lock-order.sh", "exit": 0, "result": "award_lock_order_ok=1"},
+    {"command": "bash measure/generate.sh", "exit": 0, "result": "architecture.json and routes.md refreshed"},
+    {"command": "closeout checker", "exit": 0, "result": "closeout checks passed"}
+  ],
+  "retained_evidence": {
+    "run_folder": "measure/runs/reading_standard_base_20261126/ (force-added; measure/runs is gitignored)",
+    "final_acceptance": ["final-acceptance-47634d1.json", "final-acceptance-47634d1.log", "final-acceptance-304d219.json", "final-acceptance-304d219.log"],
+    "closeout": ["closeout-47634d1.json", "closeout-47634d1.log"],
+    "phase_and_review_evidence": "kept in the run folder unchanged",
+    "archive": "measure/archive/reading_standard_base_20261126/"
+  },
+  "artifact_cleanup": {
+    "deleted": "none",
+    "untracked_gates": "Seven pre-existing gates/* files moved with the directory and stay untracked and uncommitted, as instructed.",
+    "reason": "The orchestrator named no bulky artifact for deletion; final acceptance and closeout evidence stay."
+  },
+  "generated_freshness": "measure/generated was stale at sourceRevision 5facf7f. measure/gates.json is absent, so the closeout supplied GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' after staging the regenerated files, following the www_features_pricing_20261120 precedent.",
+  "accepted_gate_contests": [
+    "db exits 1 on 40 phase-base tests (31 env-gated company-identity, 9 drizzle045 governance).",
+    "doctor exits 1 on the repo-wide analyzer snapshot hash, identical at the phase base and origin/master d01ba7227."
+  ]
+}

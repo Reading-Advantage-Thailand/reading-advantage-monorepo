@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "reading_standard_base_20261126",
+  "phase": "track setup",
+  "baseline_sha": "0e08b28f74038e759dc4f87e118adde9d1e9de4b",
+  "audited_head_sha": "0e08b28f74038e759dc4f87e118adde9d1e9de4b",
+  "status": "fail",
+  "summary": "Eight earlier findings are resolved. Four earlier Blockers, two earlier Majors, and two new Blockers remain.",
+  "paraphrase": {
+    "proposes": "The track repairs the build and demo lessons before later journey replacement. It moves XP authority to the server and checks sessions directly. It records gate results and surface decisions. The PM controls the final review deployment and media approval.",
+    "current_system": "Reading uses a legacy Dockerfile and incomplete demo lesson data. Legacy controllers need a consistent server-owned XP contract. The middleware requests the session from the app API. The app has gate failures and resource problems."
+  },
+  "blocking_findings": [
+    "F2 [Blocker] spec FR-2; plan P2.9 and P4.8: The media gate supplies files but does not connect them to the demo lesson. Rationale: P2.8 keeps audio_url null. ArticleContent constructs GCS audio URLs from article IDs, not local file paths. Define the demo article and its media mapping. Add the required UI and image packaging tasks. Require evidence that the image loads and the audio plays.",
+    "F4 [Blocker] spec FR-5; plan Gate commands, P1.3-P1.7 and P4.3-P4.6: The completion and comparison rules cannot accept valid results consistently. Rationale: heavy-run writes job ended to HEAVY_RUN_LOG, not command output. The baseline checks use test -s, which rejects an empty failure list. diff -u returns 1 when a failure disappears. Capture the wrapper log and the child exit. Verify the matching completion and summary markers. Use test -f and a subset comparison. Define resource remediation and how to compare a final gate when its baseline did not finish.",
+    "F5 [Blocker] spec FR-3; plan P3.2-P3.3: The XP contracts do not match the existing helper and caller contracts. Rationale: calculateGameXP takes GameCompletionInput, which has more required fields than FR-3 names. Flashcard results have no defined structure or completion rule. Define validated contracts, units, bounds, target authorization, and completion behavior. Specify how each client maps to the shared helper. Cover normal, invalid, duplicate, and rate-limit cases.",
+    "F6 [Blocker] spec FR-2; plan P2.5-P2.10 and P4.8: The executable seed and child QA checks omit required evidence and a server lifecycle. Rationale: The child seed spec requires stable user counts, readable passages of 150 to 300 words, live article detail responses, and helper tests where practical. P2.7 names no server command, port, authenticated article request, or database binding for HTTP checks. Define one isolated server and client job through heavy-run. Assert the missing criteria, the canonical word shape, and preservation of demo users. Require the child page browser evidence for raw locale keys and console errors before closeout.",
+    "F15 [Blocker] plan P2.4: The local image startup command can pass without starting the new container. Rationale: It continues after docker run fails and accepts any 200 or 307 from port 3101. It ignores cleanup failure. Check the container ID and state. Use an exclusive loopback port and a cleanup trap. Require a successful response from that container and validate the redirect destination or follow it to a successful page.",
+    "F16 [Blocker] plan Gate commands, P1.4-P1.7 and P4.3-P4.6: The gate commands use paths that conflict with the working directory. Rationale: The plan runs from the worktree root, but checks and gates are subdirectories of the track. There is no root checks or gates directory at HEAD. Use full track-relative paths in each command, or explicitly change directory for artifact checks only."
+  ],
+  "nonblocking_findings": [
+    "F9 [Major] plan P1.1: The decision check cannot prove all recorded answers or demonstrate the specified Red state. Rationale: decisions.md already exists at HEAD and contains all 16 answers. The check requires only non-empty answers for 14 decisions. Check the exact approved answers against a fixed reference. Use a missing or invalid test fixture to prove the check rejects bad input.",
+    "F10 [Major] plan P3.1: The inventory check does not name an independent source for the required endpoints. Rationale: The new mapping rejects missing test names, but it does not define how the check determines a missing endpoint. Derive the expected endpoint set from the retained route and controller inventory. Require a behavioral test for each mapped endpoint."
+  ],
+  "evidence": [
+    "HEAD matched 0e08b28f74038e759dc4f87e118adde9d1e9de4b at the start and end of the review.",
+    "F1 withdrawn: FR-1 and P2.1-P2.4 now name the Dockerfile, standalone config, actual local build, and startup check. F15 records a defect in the new startup command.",
+    "F3 withdrawn: The catalog resolves Jest 30.4.2. The targeted commands use --testPathPatterns, --runInBand, and jest.mock. The worktree has no installed dependencies, so this check is static.",
+    "F7 withdrawn: P4.8 follows all code changes and requires the deployed revision, URL, browser evidence, and production revision and traffic check. P4.7 marks acceptance incomplete until that gate passes.",
+    "F8 withdrawn: P4.1 names __tests__/proxy/proxy-entry.ts with a fallback to middleware.ts. The relative imports resolve to the app root. packages/auth/src/server.ts exports getSession(db, token) and calls validateSession.",
+    "F11 withdrawn: P2.1 allows the build-only flag. FR-1 distinguishes the review and production tags. Storytime cloudbuild-review.yaml uses the same build-only flag and registry pattern.",
+    "F12 withdrawn: P1.4-P1.7 capture all four baseline gates. FR-5 records ignoreBuildErrors. F4 records the remaining capture, completion, and comparison defects.",
+    "F13 withdrawn: FR-4 and P4.1 name the requested normal and edge behavior. The current middleware confirms the role, level, locale, and session behavior.",
+    "F14 withdrawn: FR-6 and P1.2 use replace:N consistently.",
+    "F2 remains: article-content.tsx uses getGcsTtsAudioUrl for its sentence list. The new plan does not map the approved files into the player. The child seed spec explicitly keeps audio_url null.",
+    "F4 remains: heavy-run.sh log_job_end writes to HANG_LOG, which defaults to $HOME/.local/state/heavy-run.log. The app build requests an 8192 MB heap; the wrapper defaults to a 6G scope. The plan provides no resource remediation task. The current deny list applies to Primary, not the Reading commands.",
+    "F5 remains: packages/domain/src/games/schema.ts declares gameCompletionInputSchema. packages/auth/src/index.ts exports both specified rate-limit helpers, and the default config matches the stated values. The data contracts still lack detail.",
+    "F6 remains: the app exposes db:seed:demo and db:migrate. Both seed files exist. The child specs require additional persistence and live HTTP evidence. The isolated database name is valid but is not yet bound to a server lifecycle.",
+    "F9 remains: decisions.md was already committed. Its answers match the source recommendations with the stated D3 and D9 exceptions; the new check does not prove that match.",
+    "F10 remains: P3.1 lists the families and requires uniqueness, but does not identify an independent source of complete route coverage.",
+    "New checks: The local Docker build uses the root context, does not push, and calls no cloud tool. The signin route exists. The startup command lacks a container-start guard. The gate commands use unqualified checks and gates paths despite the root working-directory rule.",
+    "The child specs and plans, app scripts, locale catalogs, auth exports, Storytime and Primary Dockerfiles, and source plan were checked. The metadata task estimate matches the 33 tasks. No application code or track document was changed."
+  ],
+  "commands": [
+    "git rev-parse HEAD (match at start and end)",
+    "git diff 7a2dfda3e..HEAD -- track spec.md, plan.md, decisions.md, metadata.json (decisions unchanged)",
+    "Read revised spec, plan, decisions, metadata, source plan Phase 1 and decisions, both child specs and plans",
+    "Read Reading package.json, jest.config.ts, next.config.ts, route and component paths",
+    "Read Storytime and Primary Dockerfiles, review config, Reading cloudbuild.yaml, .dockerignore and turbo.json",
+    "Read heavy-run.sh completion, exit, and denial rules; check deny list and command availability",
+    "Read shared game schema and helper, auth rate-limit exports, session guard, middleware, XP enum, and seed entry points",
+    "Read project index, product, tech-stack, workflow, lessons, and deferred items plan",
+    "Check track artifact paths and task count; verify root checks and gates paths are absent"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}

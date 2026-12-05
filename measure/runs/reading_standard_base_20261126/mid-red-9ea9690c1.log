@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: 0812f1ade64b4e6d5b7996c5773a736767bfb2b5
+baseline_sha: 9ea9690c1174612d12d959a96eb2a448d916cb46
+head_sha: a81f101f9a2217c8a0bf39671f73cc4383e502f2
+commits: a81f101f fix replay test rate-limit contradiction plus one plan.md evidence line
+tests_run: fixed xp-answer-replay rate-limit test FAILS at 9ea9690c1 (sixth award 200-vs-429; replays 500) and PASSES at Green HEAD 7accd103a (4 passed); all other C3 assertions unchanged; scan of all xp-*.test.ts(x) found no other same-variable contradiction (retained-credit-window loops already gate 200 on i < 5)
+files_changed: apps/reading-advantage/__tests__/xp-authority/xp-answer-replay.test.ts measure/tracks/reading_standard_base_20261126/plan.md
+plan_updates: one R3.1 fix line in the Remediation round 1 block
+known_failures: none from this fix; Green's uncommitted xp-authority.ts transaction work was left untouched in the worktree
+handoff: commit subject shortened to fit the 100-char hook (prescribed 117-char subject rejected); Green file left uncommitted
+red_kind: gap_closing
+gaps: C3 contradictory rate-limit assertion
+breakage_proof: the pre-fix test demanded status 200 and 429 from the same sixth response, so no implementation could pass; the fixed test fails at 9ea9690c1 for the stated missing-limit reason.
+END_MEASURE_AGENT_RESULT

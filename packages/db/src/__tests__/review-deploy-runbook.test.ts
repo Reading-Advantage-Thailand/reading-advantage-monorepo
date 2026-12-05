@@ -8,8 +8,7 @@
  * Red state: the runbook still holds the three bugs and the derived names.
  * Every test in this file fails now on the runbook text.
  *
- * The track is active. `measure/archive/reading_standard_base_20261126` does
- * not exist, so the active path is the correct path (anti-pattern A9).
+ * The track dir resolves to the archive when it exists (anti-pattern A9).
  *
  * Targeted Red command:
  *   pnpm --filter @reading-advantage/db exec vitest run \
@@ -17,16 +16,16 @@
  *     src/__tests__/review-deploy-runbook.test.ts
  */
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const PACKAGE_ROOT = resolve(import.meta.dirname, "../..");
 const REPO_ROOT = resolve(PACKAGE_ROOT, "../..");
-const RUNBOOK_PATH = join(
-  REPO_ROOT,
-  "measure/tracks/reading_standard_base_20261126/review-deploy.md",
-);
+const TRACK_DIR = ["measure/archive", "measure/tracks"]
+  .map((base) => join(REPO_ROOT, base, "reading_standard_base_20261126"))
+  .find((dir) => existsSync(dir)) as string;
+const RUNBOOK_PATH = join(TRACK_DIR, "review-deploy.md");
 
 const RUNBOOK = readFileSync(RUNBOOK_PATH, "utf8");
 

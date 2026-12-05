@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: 738d3fb4b1dad7e4cc3ca894791c24159be4170a
+baseline_sha: 738d3fb4b1dad7e4cc3ca894791c24159be4170a
+head_sha: a6916c33a3a7c0212ce1556ec81c347e871d044e
+commits: a6916c3 fix the mixed-history fixture saver plus a duplicated db declaration (expectation and fixture now match)
+tests_run: check-types exit 0 | xp-live-db.sh full run on Green code exit 0 with 9 suites 88 tests all pass, container removed
+files_changed: apps/reading-advantage/__tests__/xp-authority/xp-live-mixed-history.test.ts
+plan_updates: none (fixture fix only)
+known_failures: none remaining in this fixture; other live suites unchanged
+handoff: no production code touched; scanned all xp-live suites, no other saver/type mismatch
+red_kind: gap_closing
+gaps: mixed-history fixture saver mismatch
+breakage_proof: the fixture called the ordering saver yet expected the cloze type and XP, so no Green could pass it.
+END_MEASURE_AGENT_RESULT

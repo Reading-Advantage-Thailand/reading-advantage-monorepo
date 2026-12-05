@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: 8a73a317c6d35803a9ba596c85b3f9a3356119f2
+baseline_sha: 8a73a317c6d35803a9ba596c85b3f9a3356119f2
+head_sha: 38c66c9900484a9da11de844051dfc04716aec78
+commits: dc97b26 e1 live game completion plus check and harness | 60e85a7 e2 live history filter | 75f68fa e3 live mixed history (isolated to seeded game rows) | c9a43b5 e4 story canonical table test | d0d3e06 e5 rpg bucket test | 5b6540f live seed columns | 52761dc alias-row isolation plus valid controls and closes | c01582b check wall clock, detectOpenHandles, timeout | 38c66c9 plan round 3 evidence
+tests_run: xp-live-db.sh --self-test exit 0 (7/7); live run exit 1 with Test Suites 5 failed/5 and Tests 41 failed/38 passed of 79; container started, migrated, removed
+files_changed: checks/xp-live-db.sh, helpers/xp-live-db.ts, xp-live-game-completion, xp-live-history-filter, xp-live-mixed-history, xp-live-story-canonical, xp-live-rpg-bucket tests, plan.md round 3 block
+plan_updates: R3.5/R3.6 already [~]; Remediation round 3 block with one failing-assertion line per class E1..E5 plus live-hang note
+known_failures: E1 completion and retry 500 on game_rankings 42703 | E2 same F7 root, no filtered comparison | E3 getUserActivityData error body 500 on mixed targets | E4 MC aliases and unrated rateStory/getStoryLAQuestionXP aliases 200+XP | E5 prototype and 1 MB enemyId stored raw, reader 500s
+handoff: no production code touched; R3.6 Green owns the fixes; stranded audit container and protected DBs untouched
+red_kind: gap_closing
+gaps: E1 E2 E3 E4 E5
+breakage_proof: the stateful fake passes the same ranking, key, filter, boundary, and bucket defects these migration-backed live tests reject.
+END_MEASURE_AGENT_RESULT

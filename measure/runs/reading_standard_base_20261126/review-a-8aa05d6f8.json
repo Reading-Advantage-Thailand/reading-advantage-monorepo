@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P3: Server-owned XP",
+  "baseline_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "phase_base_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "role_base_sha": "8aa05d6f8776bc4eb332620ee14dade1a0039946",
+  "audited_head_sha": "8aa05d6f8776bc4eb332620ee14dade1a0039946",
+  "status": "fail",
+  "summary": "The pool deadlock and original zero-XP story rating case now pass. Both history readers still lose valid awards under the new ledger key. Cross-route game replays also fail the success contract.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: both readers lose one of two valid story LAQ awards. At user-controller.ts:488-503, 534-551 and 934-997, the maps use only activityId as the key. With migration 0076, the real story answer earns 5 XP and its rating earns 10 XP against the same persisted activity row. Both readers show only 10 XP, not 15; the user has 20 XP including SAQ 3 and MCQ 2. The filtered LAQ history also shows 10. Resolve each ledger row independently, then aggregate all awards for the resolved activity row. Cover both the zero-XP answer and the paid answer followed by rating.",
+    "F21 [Blocker] review-a: the same changed maps lose an award when two activity types share a raw article target. A real Postgres fixture has ARTICLE_RATING 10 and ARTICLE_READ 10, each with its own completed activity row. Both history readers return article_rating 0 and article_read 10. The filtered rating history also returns 0. Migration 0076 explicitly permits these two ledger rows. Preserve the type in the raw-target lookup and map each resolved ledger row to its own activity row.",
+    "F22 [Blocker] review-a: a replay between the legacy and APK game routes preserves the single XP row but fails the FR-3 response contract. The independent real Postgres calls recorded a 7-XP legacy completion, then recordGameCompletion threw 23505 for the same game key. In the reverse order the legacy award also raised 23505. xp-authority.ts:165-184 checks only the matching activity type; its catch at 201 throws when the caller supplies a transaction. The APK route at app/api/v1/apk/complete/route.ts:60 delegates directly to recordGameCompletion, whose ledger insert at packages/domain/src/games/mutations.ts:177 throws. The duplicate request must return HTTP 200, duplicate true and zero new XP. Coordinate both paths with the partial game key and handle the conflict without committing a second award or a partial completion."
+  ],
+  "nonblocking_findings": [
+    "F9 [Nit] tech-debt: xp-client-contract.sh still reports client_reads_checked=0.",
+    "F10 [Nit] tech-debt: xp-coverage.py still maps controller paths rather than each retained mutation.",
+    "F13 [Nit] tech-debt: the optional transaction parameter in awardXpOnce is still typed as typeof db.",
+    "F19 [Nit] tech-debt: the two readers duplicate the resolution logic and scan activities with find for each ledger row.",
+    "F20 [Nit] tech-debt: no games-test baseline exists. The plan correctly states that the comparison was not done.",
+    "F23 [Nit] tech-debt: packages/domain/src/__tests__/phase-4-adversarial.test.ts:748-768 asserts the previous global ledger key. Its real migration test now fails because the second non-game row with a different activity type succeeds. Update the shared contract test to cover typed non-game keys and the partial game key. The stateful fake also still uses the old key.",
+    "F24 [Nit] tech-debt: the story-history Red tests place each question family in its own fixture. They do not prove the sum of both awards on a single LAQ row, or both readers for every question family.",
+    "F14 [Nit] operational: the inherited isolated audit container remains because the shell denies docker rm -f reading-review-a-p3-511891c. The owner must remove it."
+  ],
+  "evidence": [
+    "Entry HEAD equals 8aa05d6f8776bc4eb332620ee14dade1a0039946. The exact phase diff from 8711c047fc206bd66fdd117c0e5074185773e9b2 contains 109 paths. The remediation diff from 523718598 contains 12 paths. The metadata escalation authorizes the fifth remediation.",
+    "The diff from df617ac7b to HEAD changes no Red test, check, fixture or helper. The changed paths are three product TS files, the plan and four schema or migration artifacts.",
+    "Original F1 zero-XP case fixed: the strict live suite on the fresh migrated xp_live_review_a_r6 database passes the story rating, SAQ and MCQ tests. An independent production-mode run returns 200 for each story handler: SAQ 3, MCQ 2, LAQ answer 5, LAQ rating 10. Persisted user XP is 20; the four ledger rows hold 3, 2, 5 and 10 XP. The last two rows share one activity id.",
+    "Both unfiltered readers return LAQ 10, MCQ 2, SAQ 3. Filtered getActivityLog returns SAQ 3, MCQ 2 and LAQ 10. getUserActivityData has no filter contract and returns all three rows even when the query parameter is present. Neither reader accounts for the legitimate 5 XP answer.",
+    "The real typed raw-target fixture has two completed activity rows and two 10-XP ledger rows on one article id. Both unfiltered readers return rating 0 and read 10. The filtered activity log returns rating 0 and read 10 on the respective requests. The user has 20 XP. This is a new wrong result in the changed reader.",
+    "H1 lock-order review: the real driver bypasses the JavaScript lock in withAwardLock. A caller with a transaction bypasses that lock in awardXpOnce. The live helper uses a pool of three connections. The H1 three-game plus one-article test passes its 10-second watchdog, all four HTTP 200 assertions, summed user XP and four ledger rows. The eight-way previous regression also passes.",
+    "The strict live Jest run on the isolated Postgres exits 0 with 11 suites and 92 tests. It reports two uncancelled watchdog timers from xp-live-concurrent-award.test.ts. No test failure occurs.",
+    "Migration 0076 applies to the fresh xp_live_review_a_r6 database and the populated reading_xp_review database. The populated database retains six rows, including the legacy raw ARTICLE_RATING and game:MAGIC_DEFENSE keys. The migration contains no data writes. The before and after queries select complete row values, including IDs and timestamps.",
+    "Migration 0076 creates the new unique constraint on lines 4-5 before it drops the old constraint or index. It creates the partial game index before transaction commit. packages/db/src/migration.ts:193-230 applies all statements and the journal insert inside one client.begin transaction. Both migrated databases show the typed unique index and partial game index.",
+    "drizzle-kit check exits 0. Snapshot 0076 id 8cd9860a-3379-44a5-aac8-ea2c08fbda91 points to 0075 id b6a6968c-b23a-45e4-b753-f8293920cd3c. Journal entry 76 names 0076_xp_ledger_activity_type_key. Only public.xp_logs changes between the snapshots. The constraint columns and predicate agree with analytics.ts:27-34 and the live catalog.",
+    "Cross-route production-mode legacy controller and APK domain command calls with the same magic-defense completion key preserve the single ledger row. Legacy first returns 200 with 7 XP; the APK command then throws wrapped 23505 with no completion row. APK first followed by the legacy handler also causes a unique violation. The APK route propagates the domain error. The partial index prevents double credit, but the replay result violates FR-3.",
+    "The xpLogs/xp_logs scan covers 121 TypeScript, TSX and SQL files under apps and packages outside the migration snapshots. No explicit conflict target refers to the old pair. Shared game writer documentation and tests assume the previous key. The targeted domain Vitest 5D.4 exits 1: the insert with a different non-game activity type resolves instead of rejecting.",
+    "Default XP authority exits 0 with 27 suites and 145 tests passing, 10 live suites skipped. Full Reading Jest exits 0 with 197 suites and 1307 tests passing, 10 live suites skipped. Type check exits 0. ESLint exits 0 with zero errors and 2236 warnings. Vocabulary-games exits 0 with 193 suites and 1868 tests.",
+    "The three available P1 baseline subsets exit 0 with new_names=0. The final sets are empty because the fresh commands exit 0 without failures. The games baseline is absent and its attempted comparison exits 2. The current plan correctly reports this limit.",
+    "award-lock-order.sh exits 0 with lock_line=16 and tx_line=103. Its three self-tests pass, including a missing-file fixture. XP coverage exits 0 with 15 mappings; client contract exits 0 with 54 controllers and zero violations. Drizzle-meta and xp-live-db self-tests pass with four and seven cases. git diff --check exits 0.",
+    "The current P3 plan counts for all fresh gates match the command results. Its claim that no other activity loses XP is incomplete under the wider ledger key. The Red test and the old mock do not exercise both legitimate awards in the same history.",
+    "build-graph inspect withAwardLock returns the function but no caller edges. The caller queries for awardXpOnce, completeLegacyGame and both readers return no results. Source tracing provides the caller and schema evidence.",
+    "The shell denies the exact cleanup command docker rm -f reading-review-a-p3-511891c. No new container was started. No protected database or container was touched.",
+    "Exit HEAD equals 8aa05d6f8776bc4eb332620ee14dade1a0039946."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff 8711c047f..HEAD; git diff 523718598..HEAD; git diff df617ac7b..HEAD -- apps/reading-advantage/__tests__ measure/tracks/reading_standard_base_20261126/checks",
+    "docker exec reading-review-a-p3-511891c createdb -U review xp_live_review_a_r6; heavy-run.sh with isolated DATABASE_URL and DIRECT_DATABASE_URL: pnpm --filter @reading-advantage/db migrate",
+    "docker exec reading-review-a-p3-511891c psql -U review -d reading_xp_review: inspect old index and existing rows, insert one raw article rating fixture; heavy-run.sh: pnpm --filter @reading-advantage/db migrate; inspect full rows and new indexes",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'pnpm --filter @reading-advantage/db exec drizzle-kit check'; Python compare 0075 and 0076 snapshots and journal",
+    "HEAVY_PRIORITY=p1 heavy-run.sh with isolated DATABASE_URL, NODE_ENV=production and Node ESM TypeScript transform hook: real story answer and rating handlers, both history readers with every filter, and two typed raw-target rows",
+    "HEAVY_PRIORITY=p1 heavy-run.sh with isolated DATABASE_URL, NODE_ENV=production and Node ESM TypeScript transform hook: MagicDefenseController.completeGame and recordGameCompletion with the same key, in both orders",
+    "HEAVY_PRIORITY=p1 heavy-run.sh with XP_LIVE_STRICT=1 XP_LIVE_DB=1 and isolated DATABASE_URL: pnpm --filter reading-advantage test --runInBand --testPathPatterns=xp-live --testTimeout=60000 --detectOpenHandles",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'env -u DATABASE_URL -u XP_LIVE_STRICT -u XP_LIVE_DB CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=xp-authority'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'env -u DATABASE_URL -u XP_LIVE_STRICT -u XP_LIVE_DB CI=true pnpm --filter reading-advantage test --runInBand'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'pnpm --filter reading-advantage lint'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter vocabulary-games test --runInBand'",
+    "python3 checks/subset.py /dev/null gates/baseline-<gate>.txt --exit 0 (test, check-types, lint and games-test)",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/phase-4-adversarial.test.ts -t 5D.4'",
+    "rg -l 'xpLogs|xp_logs' apps packages; Python scan multiline conflict targets; source review of old-key assumptions",
+    "bash checks/award-lock-order.sh; bash checks/award-lock-order.sh --self-test; python3 checks/xp-coverage.py; bash checks/xp-client-contract.sh; bash checks/drizzle-meta.sh --self-test; bash checks/xp-live-db.sh --self-test",
+    "build-graph inspect graph.db withAwardLock; build-graph callers graph.db awardXpOnce; build-graph callers graph.db completeLegacyGame; build-graph callers graph.db getActivityLog; build-graph callers graph.db getUserActivityData",
+    "docker rm -f reading-review-a-p3-511891c (permission denied); git diff --check 8711c047f..HEAD; git rev-parse HEAD"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "F1: the real story history loses 5 of the 15 XP attached to the LAQ activity.",
+    "F21: the real typed raw-target fixture loses 10 of the 20 XP in both readers.",
+    "F22: a cross-route replay throws a unique violation rather than returning a successful zero-XP duplicate."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [
+    "F22: legacy and APK game completion replays share the game key but do not return the required duplicate result."
+  ],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {"axis":"correctness","score":3,"evidence":"The independent real Postgres run shows the user has 20 story XP but the history rows sum to 15."},
+    {"axis":"test_meaning","score":3,"evidence":"The 92 live tests pass, but xp-live-story-history.test.ts omits the combined award sum and typed raw-target collision."},
+    {"axis":"scope_discipline","score":4,"evidence":"The 12-path remediation diff concentrates on the two routed findings and their shared database contract."},
+    {"axis":"evidence_quality","score":4,"evidence":"The live commands report exact HTTP statuses, persisted XP, history rows and the failing shared-domain contract test."}
+  ]
+}

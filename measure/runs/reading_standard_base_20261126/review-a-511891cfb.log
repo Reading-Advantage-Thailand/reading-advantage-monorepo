@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: XP authority 140 pass; Reading 1302 pass; type check, lint, baseline subsets and check self-tests pass; real Postgres award and duplicate pass; real mixed history and game completion expose remaining defects
+files_changed: measure/runs/reading_standard_base_20261126/review-a-511891cfb.json and .log only
+plan_updates: none
+known_failures: F1, F3, F6, F7 blocking; F2, F2b, F4, F5 closed; cleanup permission denied for isolated audit container
+handoff: retry_recommendation escalate_human. The final remediation round is exhausted. The owner must decide whether to stop or authorize separate remediation. The live transaction requirement passes, but the live game and history contracts fail. Owner cleanup command: docker rm -f reading-review-a-p3-511891c.
+END_MEASURE_AGENT_RESULT

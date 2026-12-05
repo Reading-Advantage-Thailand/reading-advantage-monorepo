@@ -5,7 +5,11 @@
 # to be listed as accepted raw evidence in xp-surface.md.
 set -uo pipefail
 
-TRACK="measure/tracks/reading_standard_base_20261126"
+if [ -d "measure/archive/reading_standard_base_20261126" ]; then
+  TRACK="measure/archive/reading_standard_base_20261126"
+else
+  TRACK="measure/tracks/reading_standard_base_20261126"
+fi
 SURFACE="$TRACK/xp-surface.md"
 CTRL_DIR="apps/reading-advantage/server/controllers"
 

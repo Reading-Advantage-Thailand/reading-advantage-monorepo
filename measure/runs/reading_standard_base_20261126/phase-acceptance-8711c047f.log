@@ -1,0 +1,31 @@
+Phase acceptance log: reading_standard_base_20261126, Phase P2: Build path, local image, and QA closeouts
+Audited HEAD: 8711c047fc206bd66fdd117c0e5074185773e9b2 (immutable; checked at entry, after checks, after gates, at exit)
+Phase base: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+Reviews ran on a199b4296; git diff a199b4296..HEAD changes only plan.md (3 insertions: Late finding F1b, F12b, F15).
+
+Task markers: P2.1 to P2.12, R4.1, R4.2 are [x] with real SHAs; P2.10 and P2.12 carry the PM decision. No [ ], [~] or [b] task in P2.
+Red integrity: no test or check weakened. Older-assertion edits: demo-lesson.mp3 -> demo-lesson-1.mp3 (3 assertions) and the P1.9 anchor only.
+Checks at HEAD: build-config real 0; build-config --self-test 0 (4/4); seed-acceptance --self-test 0 (28/28);
+  evidence-consistency real 0; evidence-consistency --self-test 0 (4/4); child-closeout 0; plan-path-check real 0;
+  plan-path-check --self-test 2 (recorded F13, nonblocking).
+Gates at HEAD (heavy-run, p1): test 171 suites / 1181 tests pass, wrapper exit 0; check-types clean, wrapper exit 0;
+  lint 0 errors / 2162 warnings, wrapper exit 0. subset.py (empty final vs empty baseline, --exit 0): new_names=0 for each.
+Live seed transcript: seed-acceptance.log shows seed_checks_total=9 seed_pass=9 seed_fail=0 and exit=0 on the shipped code. Not re-run (isolated database container is gone).
+Diff outside measure/: 58 paths, all under apps/reading-advantage. No other app, no packages/, no ignoreBuildErrors change.
+Anti-patterns A1 to A16: checked; see the result JSON evidence. No blocker.
+
+Verdict: PASS. P4.8 stays open. F1b, F12b and F15 are recorded tech-debt, not resolved defects
+(demo content for the local review image).
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P2: Build path, local image, and QA closeouts
+commits: 8711c047fc206bd66fdd117c0e5074185773e9b2
+tests_run: heavy-run test (171 suites, 1181 tests pass); check-types (clean, exit 0); lint (0 errors, 2162 warnings, exit 0); subset.py new_names=0 for test, check-types, lint; qa-lesson-page|demo-media 117 tests pass; seed-scene-agreement|seed-content-contract|seed-thai-content 13 tests pass; build-config.sh real exit 0 and --self-test exit 0 (4/4); seed-acceptance.sh --self-test exit 0 (28/28); evidence-consistency.py real exit 0 and --self-test exit 0 (4/4); child-closeout.py exit 0; plan-path-check.sh real exit 0; gate-status, gate-failure-names, subset self-tests exit 0
+files_changed: measure/runs/reading_standard_base_20261126/phase-acceptance-8711c047f.json, measure/runs/reading_standard_base_20261126/phase-acceptance-8711c047f.log
+plan_updates: none (gate-only role); nonblocking N1 to N3 name plan.md lines to reconcile at the next plan edit
+known_failures: plan-path-check.sh --self-test exits 2 (F13, recorded tech-debt); F1b, F12b, F15 recorded tech-debt, not resolved; P2.10 and P2.12 verification files phase-p2-media.md and phase-p2-verification.md do not exist (PM decision on the task line is the record); P4.8 review deploy stays open; live seed not re-run
+handoff: Phase P2 is accepted at 8711c047f. P4.8 stays open and keeps the two child registries open. F1b, F12b and F15 are recorded tech-debt for the local review image; fix F1b before the P4.8 review deploy if time allows, and record the narration source text and a Phase5 playback run before any public demo. Record the Review B carry-over items (the // pass-through at demo-media.ts:50-52, the MP3 AIGC label, the deferred:thai seed text) with P4.8. Reconcile plan.md:162,173,180 and the R4 Red SHAs at the next plan edit. Facts changed: none.
+END_MEASURE_AGENT_RESULT

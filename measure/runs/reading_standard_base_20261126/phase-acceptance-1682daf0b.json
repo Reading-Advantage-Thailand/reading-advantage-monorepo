@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P1: Surface list, decisions, and four gate baselines",
+  "baseline_sha": "3281fa0af7b3e23b78ae87e6ed815ad47b871a47",
+  "phase_base_sha": "3281fa0af7b3e23b78ae87e6ed815ad47b871a47",
+  "role_base_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "audited_head_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "accepted_head_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "allowed_intervening_commits": [
+    "1682daf0b chore(measure): record F7 in reading_standard_base plan (adds one plan.md record line after the Review A HEAD 2478fdc25; no check, surface, gate or product content changed)"
+  ],
+  "status": "pass",
+  "p1_9_status": "open: [b] deferred:pm; phase-p1-verification.md absent; the PM must look at decisions.md, surface.tsv and the baseline files",
+  "summary": "Tasks P1.1 to P1.8 are accepted. P1.9 stays open for the PM and is not accepted. All four baselines FINISHED with exit 0 and all checks reproduce on the immutable HEAD. No non-Measure path changed.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Minor] plan.md:67 and baseline.md:49 say the first test capture held 5 names. The stored file gates/baseline-test-before-deps.txt holds 5 lines, but the fixed extractor names 14 (11 failed suites and 3 cases) on the same log. The file is legacy and no gate reads it. The true baseline holds 0 names. Fix: state the Jest summary (11 failed suites, 3 failed tests) in the next plan edit.",
+    "N2 [Minor] baseline.md does not say that the lint baseline was captured at 15:06, before the dependency build at 15:11. gates/README.md says to build dependencies before an app gate. The acceptance re-run of lint after the dependency build gives the same result: 2154 problems (0 errors, 2154 warnings). The baseline is valid. Fix: add one sentence to baseline.md.",
+    "N3 [Minor] F7 from Review A (surface.tsv rows 126 and 292, reason wording only) is recorded at plan.md:28 as tech-debt. The measure/tech-debt.md row is not written because the file has 66 lines and the PM cap is 51. Accepted per the brief. The wording must be corrected before Phase 5.",
+    "N4 [Note] anti-patterns.md A16 requires one master worktree. This track runs in a PM-approved worktree on branch reading/standard-base, and spec.md states that. The literal A16 guard would fail here, and A16 cites a repo path that does not exist on this host. Flag for measure-orchestrator-audit. Not a P1 blocker.",
+    "N5 [Note] The Review A result targets 2478fdc25, and 1682daf0b is one plan.md-only commit after it. That commit is not a test-only or measure/runs commit, so the allowed-commit rule does not cover it by its letter. The brief names it, and I read the full diff: two inserted lines that record Review A's own F7. The exception applies by its purpose."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned 1682daf0b6cf55ad05f617497e1022373d0e2e44 before the checks, after the checks, and after the lint re-run. git status was clean.",
+    "git diff --name-only 3281fa0af..HEAD lists 82 paths. grep -v for the prefix measure/tracks/reading_standard_base_20261126/ returns 0 paths. measure/runs is gitignored. No product, framework, tracks.md, tech-debt.md or decisions.md path changed.",
+    "git diff 2478fdc25..HEAD changes only plan.md, 2 insertions: the Late finding F7 line at plan.md:28 and a blank line. Nothing else changed after the Review A HEAD.",
+    "plan.md lines 32, 39, 49, 57, 64, 70, 76, 82 show [x] with SHAs c8d963b, 122e814, 18ff11e, 759ce2a, 18ff11e, 18ff11e, 4dcdc08, 18ff11e. git cat-file -t returns commit for each, and each SHA matches its subject (c8d963b94 red checks, 122e81405 surface list, 4dcdc08e7 lint baseline, 759ce2a3f install, 18ff11eb7 recapture).",
+    "plan.md:88 shows P1.9 as [b] with trailing deferred:pm. measure/tracks/reading_standard_base_20261126/phase-p1-verification.md does not exist. This role did not write it and did not mark P1.9 done.",
+    "Checks on the audited HEAD: decisions-check exits 0 (decisions_total=16 checked=16 failed=0); the D7 fixture exits 1 (failed=1 missing=D7); surface-check exits 0 (surface_rows=332 page_files=60 route_files=218 controller_files=54 duplicates=0 missing=0 unknown=0 extra=0 bad_lines=0).",
+    "Self-tests exit 0: gate-status selftest_cases=14 selftest_failed=0; gate-failure-names selftest_cases=12 selftest_failed=0; subset selftest_cases=7 selftest_failed=0. plan-path-check exits 0 with plan_path_checked=71 plan_path_failed=0.",
+    "gate-status.py returns status=FINISHED exit=0 marker=1 reason=ok for test, check-types, lint and build. The wrapper log line 'job ended exit 0' matches each .exit file, which holds 0. The six heavy jobs ran in order with no overlap (15:06:56, 15:11:15, 15:12:17, 15:12:51, 15:13:40, 15:14:09).",
+    "Raw logs agree with baseline.md: test.log has Test Suites 152 passed and Tests 1063 passed; check-types.log holds only '$ tsc --noEmit'; lint.log ends with 2154 problems (0 errors, 2154 warnings); build.log has 'Compiled successfully in 7.2s'. deps-build.log has Tasks 22 successful, 22 total, Cached 21.",
+    "gate-failure-names.py returns 0 names for all four final logs. subset.py with --exit 0 returns new_names=0 for each. On the raw before-deps logs the extractor returns 14 test names, 1335 check-types names, 26 build names, 9 TS2307 names, and 2 names for build-before-retry. The plan and baseline numbers 1335, 26 and 9 match.",
+    "build-before-retry.log shows 'Compiled successfully in 26.2s' then SecurityFatalError at line 425; the wrapper reports exit 1. The retry exits 0. This matches the claim in baseline.md. apps/reading-advantage/next.config.ts:46 holds ignoreBuildErrors: true, as baseline.md records.",
+    "Acceptance re-ran lint through heavy-run.sh after the dependency build: 2154 problems (0 errors, 2154 warnings), wrapper exit 0. This confirms the lint baseline is not order-dependent. No other heavy gate was re-run because no log raised doubt.",
+    "F3 edit counts in plan.md match the diff: git diff 122e81405..bf87e3d35 on surface.tsv adds 99 rows; git diff 57a6a5df0..f30b089af adds 11 rows. Rows 126 and 292 are replace:5 and match the F7 record. surface.tsv has 115 keep, 206 replace and 11 remove rows (332 total).",
+    "A1, A2, A8 to A15: not applicable, because the diff changes no supervisor, publish gate, marker vocabulary, archived path, generated fact, catalog, review track, rg detector or receipt hash. A8: plan.md has no [~] task and P1.9 uses [b] with deferred:pm.",
+    "A3: grep for digit-only rg or grep count assertions in checks/ and plan.md returns no hit; counts use labeled fields. A4: surface-check and decisions-check fail on a missing target (Red evidence); the framework marker test is not in the diff. A6: tracks.md is not in the diff.",
+    "A5: grep for 'PASS=N, FAIL=0' and 'all checks pass' in plan.md returns no hit. Every 'exits 0 with ...' claim in the final remediation text reproduced in this run. The historic case counts 9, 4 and 5 at 18ff11e match a replay of the old scripts, but the replay fails on fixture paths, so I did not rely on it.",
+    "A7: no filter in the diff uses a bare English word. The extractor excludes Jest Console blocks by anchored pattern (self-test gate_names_jest-console-excluded passes). A16: git worktree list shows 9 worktrees and the branch is reading/standard-base; see N4."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline 3281fa0af..HEAD; git diff --name-only 3281fa0af..HEAD; git diff 2478fdc25..HEAD",
+    "git cat-file -t and git log -1 for each of the 5 distinct P1 task SHAs; grep of the plan task markers; ls phase-p1-verification.md",
+    "python3 checks/decisions-check.py decisions.md and bad-decisions-fixture.md; python3 checks/surface-check.py (track-relative paths)",
+    "python3 checks/gate-status.py --self-test; python3 checks/gate-failure-names.py --self-test; python3 checks/subset.py --self-test; bash checks/plan-path-check.sh plan.md",
+    "python3 checks/gate-status.py gates/<gate>; python3 checks/gate-failure-names.py gates/<gate>.log; python3 checks/subset.py gates/baseline-<gate>.txt gates/baseline-<gate>.txt --exit 0 for test, check-types, lint and build",
+    "Read gates/*.log tails, gates/*-wrapper.log, gates/*.exit, gates/README.md, baseline.md, plan.md, spec.md, anti-patterns.md, review-a-2478fdc25.json",
+    "gate-failure-names.py on the before-deps and before-retry logs; git diff on surface.tsv for the F3 edit counts; git worktree list",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage lint 2>&1 | tail -n 4; echo pipe-done' (foreground, HEAVY_PRIORITY=p1)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/phase-acceptance-1682daf0b.json",
+    "measure/runs/reading_standard_base_20261126/phase-acceptance-1682daf0b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "surface-check.py exits 0 with surface_rows=332 and all four gates return FINISHED exit=0, but plan.md:67 states a stale 5-name count (N1)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The three self-tests (14, 12 and 7 cases) pass and reject earlier false passes, but the P1.5 to P1.8 verification lines only grep a label such as 'test:' in baseline.md."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only 3281fa0af..HEAD lists 82 paths and 0 are outside measure/tracks/reading_standard_base_20261126/."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Every claim reproduced from a command (gate-status.py, subset.py --exit 0, lint re-run 2154 warnings), but N1 and N2 show two undocumented details in baseline.md."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "unknown", "agreed": true, "score": 4, "evidence": "review-a-2478fdc25.json closes F1 to F6 and I re-ran the same checks (surface-check 332 rows, self-tests 14/12/7, gate-status FINISHED), but it did not note N1 or N2."}
+  ]
+}

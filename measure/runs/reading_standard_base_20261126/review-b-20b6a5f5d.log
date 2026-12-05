@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: xp-live-db.sh through heavy-run on the pattern xp-live-cross-route-replay|xp-live-story-laq-sum|xp-live-typed-raw-target|xp-live-story-history: 4 suites passed, 10 tests passed, isolated postgres:16-alpine container removed; no other test run; no push; no protected database
+files_changed: measure/runs/reading_standard_base_20261126/review-b-20b6a5f5d.json and .log only
+plan_updates: none
+known_failures: none blocking; nonblocking: F1 Low the domain game-key check reads the constraint name from error message text; F2 Low a parallel legacy and APK request on one key can return a fail-closed 500 on the legacy side; F3 Low the legacy duplicate still writes a user_activity row with an unpaid details.xpEarned (display only); F4 Medium carried RB6-F1 submitRating writes 10 XP with no existence check, outside the diff; F5 Low carried O(n x m) unpaginated history readers and rateArticle raw article_id fallback
+handoff: none. The round 6 diff passes the XP trust check. A client cannot earn XP twice or forge an award through the new duplicate path or the shared game key. Both routes return a zero-XP duplicate in the sequential case (live test, both orders). The domain catch swallows only the partial game index violation and the transaction rolls back. All other errors are rethrown. The readers keep the self-or-staff check and the userId filter. No injection found. Optional follow-up items: F3 skip the user_activity insert when the award is a duplicate; F1 test the driver constraint_name field; F4 submitRating before production. No product decision is required.
+END_MEASURE_AGENT_RESULT
+High: 0
+Critical: 0

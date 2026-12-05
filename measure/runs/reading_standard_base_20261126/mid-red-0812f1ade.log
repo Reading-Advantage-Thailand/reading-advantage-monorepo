@@ -1,0 +1,18 @@
+MEASURE_AGENT_RESULT
+role: red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: 0812f1ade64b4e6d5b7996c5773a736767bfb2b5
+head_sha: 31282be7e43165d4dac97b079d7fda4e1d6df295
+commits: 3747993b3 c1 stateful ledger-key; bd56e6612 c2 atomic award; 78eced6dc c3 answer replay; e1ea97827 c4 retained credit window; 0a6156fdd c5 activity target; 386e77b8f c6 answered-question; 1e921549d c7 flashcard family; 949e44d1a c8 ranking difficulty; c378fa7 c9 game and rating clients; da194dd c4 host-proof test plus xp checks hardening; 31282be7 plan remediation round 1
+tests_run: xp-ledger-key (4 failed) | xp-atomic-award (3 failed 1 passed) | xp-answer-replay (4 failed) | xp-retained-credit-window (4 failed) | xp-activity-target (3 failed 2 passed) | xp-answered-question-checks (8 failed) | xp-flashcard-family (4 failed 2 passed) | xp-ranking-difficulty (2 failed) | xp-game-clients (3 failed) | xp-rating-clients (4 failed) | xp-coverage.py --self-test exit 0 (11/11) real exit 0 | xp-client-contract.sh --self-test exit 0 (4/4) real exit 0
+files_changed: apps/reading-advantage/__tests__/xp-authority/helpers/stateful-db.ts apps/reading-advantage/__tests__/xp-authority/helpers/rate-bucket.ts apps/reading-advantage/__tests__/xp-authority/xp-ledger-key.test.ts xp-atomic-award.test.ts xp-answer-replay.test.ts xp-retained-credit-window.test.ts xp-activity-target.test.ts xp-answered-question-checks.test.ts xp-flashcard-family.test.ts xp-ranking-difficulty.test.ts xp-game-clients.test.tsx xp-rating-clients.test.tsx measure/tracks/reading_standard_base_20261126/checks/xp-coverage.py xp-client-contract.sh xp-surface.md plan.md
+plan_updates: Remediation round 1 block under Phase P3 with one failing-assertion line per class C1..C9
+known_failures: C1 second type duplicate + raw-target key + 0-XP history + legacy double-pay | C2 lost update 10-vs-20 + rollback blocks retry + level stuck | C3 replay 500s + no rate limit | C4 sixth award 200 on APK/MC/story-MC/host-proof | C5 composite/invalid/unknown-story 500s | C6 invented/unanswered ratings pay + answer erased | C7 wrong-family pays + bad-shape 500 | C8 medium missing from normal bucket | C9 stale seconds + index mapping + empty cloze payload + rating 8 + completion-on-failure + local-rating toast
+handoff: P3.4/P3.5 untouched. Green implements: ledger key on activity row id; transactional atomic increment + level/CEFR; common award + 5-in-15 limit on legacy/APK/host-proof paths; shape-first target validation; question-existence + answered + merge rating; per-saver family validation; difficulty mapping for legacy rankings; client snapshot + ms + validated rating + returned-XP display. phase_base_sha was not supplied by the orchestrator; 8711c047f from the review JSONs was used and resolves.
+red_kind: gap_closing
+gaps: C1 C2 C3 C4 C5 C6 C7 C8 C9
+breakage_proof: the authority mocks at 0812f1ade return the same rows for every select and pass the same defects these tests reject (shared ledger key, no rollback, unlimited replay, unvalidated targets, invented ratings, wrong-family awards, missing normal bucket, stale client payloads).
+END_MEASURE_AGENT_RESULT

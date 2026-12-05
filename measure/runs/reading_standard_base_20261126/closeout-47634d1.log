@@ -1,0 +1,43 @@
+# Closeout — reading_standard_base_20261126
+
+- Date: 2026-12-06
+- Pre-closeout HEAD: 47634d10df0debc96aa751b545a3913480f7c222
+- Final acceptance: round 2 pass at the same HEAD (measure/runs/reading_standard_base_20261126/final-acceptance-47634d1.json)
+
+## Gate reruns
+
+- p5-6b-build-contract-red.sh: exit 0, PASS=5 FAIL=0 (A5 claims hold).
+- plan-path-check.sh: 741 lines, 102 checked, 0 failed.
+- Targeted pre-move tests: 4 Reading Jest suites 29 tests pass; 3 db Vitest files 30 tests pass.
+- After the archive move, heavy-run `CI=true pnpm --filter reading-advantage test --runInBand`: exit 0, 215 suites and 1565 tests pass, 14 skipped.
+- Track checks after the move: surface 332 rows 0 defects; child-closeout 0 failures; evidence-consistency 0 failures; decisions 16 of 16; xp-coverage 0 defects; xp-client-contract 0 violations; xp-live-db self-test 7 cases 0 failures; award-lock-order ok.
+- measure/generate.sh: refreshed architecture.json and routes.md.
+
+## Accepted contests
+
+- db exits 1 on the same 40 phase-base tests (31 env-gated company-identity, 9 drizzle045 governance).
+- measure/doctor.sh exits 1 on the repo-wide analyzer snapshot hash, identical at the phase base and origin/master d01ba7227; no hash refresh under repo policy.
+
+## Archive
+
+- `git mv measure/tracks/reading_standard_base_20261126 measure/archive/reading_standard_base_20261126`.
+- Registry: active entry removed; archived entry added under `## Archived Tracks`.
+- metadata.json: status done, completed 2026-12-06, actual_tasks 73.
+- A9: five tests and three check scripts now resolve the archive path; post-move Reading test gate exits 0.
+
+## Production
+
+https://app.reading-advantage.com runs revision reading-advantage-web-00815-hiy (APP_SHA 494c8b636) on reading_advantage_v2 since 2026-12-05 23:28 ICT. The legacy database stays untouched as the archive.
+
+MEASURE_AGENT_RESULT
+role: closeout
+status: complete
+track: reading_standard_base_20261126
+phase: track closeout
+commits: closeout commit on branch reading/standard-base (see final reply; base 47634d10d)
+tests_run: p5-6b PASS=5 FAIL=0; plan-path 0 failed; targeted 4 Jest suites 29 pass and 3 Vitest files 30 pass; post-move Reading test gate 215 suites 1565 tests exit 0; track checks all exit 0
+files_changed: measure/tracks.md, measure/tech-debt.md, measure/lessons-learned.md, measure/generated/{architecture.json,routes.md}, six test files (A9 resolver), three archived check scripts, measure/archive/reading_standard_base_20261126/**, measure/runs/reading_standard_base_20261126/**
+plan_updates: archived; metadata status done and completed 2026-12-06; manifest written
+known_failures: db exits 1 on 40 accepted phase-base tests; doctor exits 1 on the accepted repo-wide analyzer snapshot hash
+handoff: Track is archived. Do not merge or push; the orchestrator merges after PM approval and syncs the master board mirror. Accepted gate contests stay in the archive manifest.
+END_MEASURE_AGENT_RESULT

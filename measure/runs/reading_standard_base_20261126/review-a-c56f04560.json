@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P2: Build path, local image, and QA closeouts",
+  "baseline_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "phase_base_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "role_base_sha": "c56f04560f7eeb9151429ab1605fefe17e7e9112",
+  "audited_head_sha": "c56f04560f7eeb9151429ab1605fefe17e7e9112",
+  "status": "fail",
+  "summary": "The aggregate gates pass, the live seed check genuinely completed, and the prior empty-state failures are corrected. The changed seed questions and the newly delivered media still give learners incorrect results.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: The actual generated 25 rows now pass the dataset parser, have distinct passages and summaries, and have unique first-MCQ options. However, demo-seed.ts:849-889 still uses the old generic questions and answers against the new distinct scenes. The second MCQ marks A quiet road correct for all 25 articles; none of the 25 generated passages contains that phrase. The first Fiction scene starts in a bookshop, Non-Fiction in a museum, Fantasy in a forest, and Science Fiction on a spacecraft. The other generic questions also retain the old scene assumptions. The new 37-word English introduction at demo-seed.ts:767 is not translated by demo-seed-th.ts:377-381. Fourteen array elements alone do not establish sentence alignment. Fix the questions and correct answers for every scene and translate the corresponding English introduction. This is a routed wrong-result finding in the delivered content, not a request for more test-tooling work.",
+    "F12 [Blocker] review-a: P2.10 delivered a title-card placeholder, not the cover described by the article. Direct inspection of public/demo-lesson/cover.webp shows only a blue rectangle, white border, and Reading Advantage - Demo Lesson text. The reader alt text claims a learner reading beside a window. The new narration cannot be played using the article player: demo-seed.ts:821-822 sets audioUrl but leaves timepoints empty; ArticleContent:70-71 and :375-385 disable the audio control in that exact case and tell the learner that audio is unavailable. The browser record proves only HTTP 200 and an audio source, not playback. The seed assigns three files by UUID-sorted index rather than by the passage or its recorded narration; the supplied files have durations of 6.56 to 6.99 seconds and no corresponding article timepoints. Also, demo-media.ts:11-15 maps demo-lesson.mp3 to demo-lesson-1.mp3, but :47-49 returns the original filename; that file is absent. Deliver a real cover and a narration mapped to its actual passage or excerpt. Enable the player when an available local audio source exists and verify real playback. Resolve the actual manifest value. Retain the media task as incomplete until this wrong result is corrected. This finding concerns changed product files and qualifies for the wrong-result exception."
+  ],
+  "nonblocking_findings": [
+    "F13 [Nit] tech-debt: plan-path-check.sh:59-62 builds its new and neither fixtures by replacing a [b] source line, but P1.9 is now [x]. Its self-test exits 2 with selftest_setup_fail=new_fixture. The real plan check exits 0. Build the fixtures from fixed inputs at the next authorized tooling update. The current PM-verified record has a real SHA and does not hide a wrong product result.",
+    "F14 [Nit] tech-debt: child-browser-evidence.md says the selected title is Article 1: Fiction Sample, but live-evidence.log says Article 4: Science Fiction Sample. The same selected UUID and media URLs appear in both records. P2.9 and P2.11 retain historical deferred wording; the P2.10 and P2.12 verification paths do not exist. The PM verification is recorded on the task lines. Reconcile the record at the next authorized update. The actual media defect is independently established in F12."
+  ],
+  "evidence": [
+    "HEAD equals c56f04560f7eeb9151429ab1605fefe17e7e9112 at entry and after all checks. The exact phase diff has 123 paths and the remediation diff has 26. Both git diff --check commands exit 0.",
+    "The escalation key explicitly authorizes one bounded third remediation round. P1.9 is [x] PM-verified with commit f30b089af and existing decisions, surface and baseline paths. P2.12 is [x] PM-verified with commit a2fef7191 and existing seed and browser records. P4.8 is [ ] with PM approval to deploy only after P4 passes. P2.10 cites the real media commit a2b44c1.",
+    "No test, check or fixture changed after 2c4b252df except the P1.9 anchor edit at add20d4f8. The new Red files add production seed content and reader empty-state cases. The earlier locale typing fix preserves all runtime assertions. The prior test-only seed guard helper remains a limitation of the separate Review B evidence.",
+    "Full Jest passes 169 suites and 1171 tests. The baseline-heap type check exits 0. Lint exits 0 with 2161 warnings and zero errors. All three subset checks report zero new names against the P1 baselines.",
+    "F1: Independent in-memory execution of actual seedDemoArticleContent with the 25 titles from seed.ts captures the emitted rows and feeds them unchanged to actual dataset_eval. Exit 0; 25 distinct passages and summaries, 157-171 words, 14/14 translation array lengths, all 25 first-MCQ options distinct. Independent passage inspection finds zero quiet road answers in the 25 passages even though the second MCQ marks that answer correct for every row. The actual first English sentence contains the added article-number introduction absent from the Thai output.",
+    "F4 withdrawn: reader-empty-states.test.tsx checks null, undefined, empty array, empty object and blank-string array with the real HTTP 200 unavailable body. It also checks null, undefined and empty-string audio and all four missing or non-array timepoint shapes. ArticleContent now validates stored translations before opening a panel, Phase5DeepReading clears loading without a source, and article-service returns an array for missing timepoints. All tests pass. The newly introduced audio-only regression is F12.",
+    "F6 withdrawn: both live SQL queries now project id and question only for SA and LA, and the MCQ query alone projects options and correct_answer. The setup-failure self-test rejects a fake failed Docker call and the script propagates run_live failure. The current live transcript contains two successful seed exits, complete count snapshots, 25 post-run content rows, eight successful logins and a separate B1 cookie jar, successful response-body parsing and nine passed checks. The shared heavy-run wrapper log records matching job ended exit 0 at 2026-11-27T06:19:17, job 3556828. The prior fake pass is corrected.",
+    "F12: File inspection confirms a 640 by 360 WebP title card with no depicted learner or scene. ffprobe confirms the three files are decodable MP3 containers with durations 6.780250, 6.989219 and 6.559656 seconds. No independent speech transcription was performed. The current live browser trace records media URLs HTTP 200, naturalWidth=640, one audio source, and no endpoint or console errors; it records no play event, advancing playback time or decoded audio duration. The disabled player follows directly from source and the seed's audio-only shape.",
+    "The current image build, plan and evidence record identify 30f7e0893185. The evidence-consistency real check passes, but does not detect the title mismatch or check media playback. The current signed-in record uses UUID 0328fbe5-bdc6-48b2-a3da-b8005621d2f9.",
+    "build-config real and four-case self-test exit 0. seed-acceptance self-test exits 0 with 28 cases, including setup failure, empty responses and valid SQL projections. evidence-consistency real exits 0. plan-path-check real exits 0 with 78 paths, but its self-test exits 2. child-closeout exits 0.",
+    "No containers were started, stopped or removed by this review. The available graph executable has no graph.db in this worktree; source call-site analysis was used instead."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 1682daf0b..HEAD; git diff --stat 266a42bac..HEAD; git diff --name-status 2c4b252df..HEAD -- apps/reading-advantage/__tests__ measure/tracks/reading_standard_base_20261126/checks; git diff --check for both ranges",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'pnpm --filter reading-advantage lint'",
+    "python3 checks/subset.py /dev/null gates/baseline-<gate>.txt --exit 0 for test, check-types, lint",
+    "bash checks/build-config.sh; bash checks/build-config.sh --self-test; bash checks/seed-acceptance.sh --self-test; python3 checks/evidence-consistency.py; bash checks/plan-path-check.sh; bash checks/plan-path-check.sh --self-test; python3 checks/child-closeout.py (track-relative paths)",
+    "Independent Python/Node in-memory test: execute actual seed article content generator against 25 real titles and genres with mock DB; feed actual generated rows to dataset_eval; count correct road-answer occurrences and compare first English and Thai text",
+    "Read cover.webp; file public/demo-lesson/*; ffprobe -v error -show_entries format=duration -of default=nw=1 for each MP3; git cat-file -t f30b089af a2fef7191 a2b44c1 individually",
+    "rg seed-acceptance.sh $HOME/.local/state/heavy-run.log; compare the latest completed wrapper record with seed-acceptance.log and Green role log"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "F1: Generated question answers do not agree with the delivered article scenes.",
+    "F12: The delivered article reader reports unavailable audio for actual media; the cover is a title-card placeholder rather than described content."
+  ],
+  "prod_wiring_violations": [
+    "F12: Available audioUrl does not enable ArticleContent playback; manifest alias does not resolve to its existing file."
+  ],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The actual 25-row dataset passes the shape gate, but demo-seed.ts:849-889 retains answers from the old scenes and ArticleContent:70-71 disables audio-only rows."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The independent generated dataset passes and all 1171 Jest tests pass, but the test set does not establish scene-answer agreement or playback."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The remediation diff remains within the Reading app, approved media and Measure track."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The live seed wrapper exit and nine pass results agree; the media record lacks actual playback and differs on the selected title."}
+  ]
+}

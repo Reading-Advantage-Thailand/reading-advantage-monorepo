@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P5: Production data migration and cutover (light gates)",
+  "phase_base_sha": "1ac18ad6ccb32d14ab3f5f034647cd4948f51c15",
+  "role_base_sha": "47634d10df0debc96aa751b545a3913480f7c222",
+  "baseline_sha": "47634d10df0debc96aa751b545a3913480f7c222",
+  "audited_head_sha": "47634d10df0debc96aa751b545a3913480f7c222",
+  "status": "pass",
+  "summary": "Accept 47634d10d as the P5 content. The final-acceptance fix round is correct and narrow: the four failing Reading suites were stale fixtures against the reviewed P5.6c/P5.6e contract, proven by 4 suites and 28 tests passing at phase base 1ac18ad6c and the same 10 tests failing at e2e3e618d, with only test files changed. The tech-debt move archived 9 rows verbatim with 0 lost, and measure/tech-debt.md is 49 lines. The db 40 failures equal the P5 phase-base set: 31 company-identity tests without COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL and 9 drizzle045 governance tests for migrations 0075/0076, with the test files, migrations, and sentinels unchanged from 1ac18ad6c to HEAD. The FA-F5 contest holds: doctor exits 1 with the same analyzer input snapshot hash failure at HEAD, at 1ac18ad6c, and at origin/master d01ba7227. The GREEN_TEST_COMMAND reproduces (APP_EXIT=0 AUTH_EXIT=0 PLAN_EXIT=0; 215 suites and 1565 tests; auth 36 files and 359 tests; plan-path 741/102/0), and the P5.10 command reproduces (APP_EXIT=0 DB_EXIT=0; 3 suites/28 tests; 31 files/205 tests). check-types exits 0. The product diff since the reviewed HEAD b71e8b451 is four test files only. No Blocker or Major is open. The track may go to final acceptance, with F4 and F5 as the two gate notes for that step.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] phase-acceptance: apps/reading-advantage/__test__/jest30-config.contract.test.ts now accepts setupFilesAfterEnv:[jest.setup.ts] with the reviewed P5.6e signin-parity entry optional. The p50 suite line 219 still asserts the app host that the entry sets, so removing the entry fails a test, but a two-entry exact pin would be stronger.",
+    "F2 [Nit] phase-acceptance: plan.md:587 (the phase body paragraph) still describes the full user migration, the Google link retention, and XP per user. P5.9/P5.10 and the phase header supersede it; the tasks and night record are correct.",
+    "F3 [Nit] phase-acceptance: measure/tracks.md:47 still says 'P1 next' (final-acceptance FA-N4). It makes no resolved or adversarial-pass claim.",
+    "F4 [Info] phase-acceptance: the db suite still exits 1 at HEAD with 16 failed files and 40 failed tests. They equal the P5 phase base set: 31 company-identity tests gated on COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL and 9 drizzle045 governance tests for 0075/0076. The drizzle045 docs were not updated when this track added those migrations before the P5 base. Final acceptance must accept the phase-base equality for this gate; P5 added no migration.",
+    "F5 [Info] phase-acceptance: bash measure/doctor.sh still exits 1 at the architecture step with 'Analyzer input snapshot hash does not match current bytes' at HEAD, at 1ac18ad6c, and at origin/master d01ba7227. This is a repo-wide tool failure outside P5; no hash refresh was made, consistent with the repository hashing policy. Final acceptance must accept the contest."
+  ],
+  "evidence": [
+    "HEAD is 47634d10df0debc96aa751b545a3913480f7c222 and equals role_base_sha and audited_head_sha. Phase base 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 and review head b71e8b451 are ancestors. git status shows only the seven pre-existing untracked gates/* files.",
+    "The new acceptance covers every commit after the r3 acceptance at 93a188ede: 304d21968 (plan checkpoint, deploy-plan note, r3 artifacts), 17c8027e6 (four test files), 9f35f1568 (tech-debt move), b9836124b (plan path prefixes), dcd7a993f (acceptance.md), 2a1704c20 (plan commit tags), 005a492de and 47634d10d (green logs). No product source changed after the reviewed HEAD: git diff --name-only b71e8b451..HEAD -- apps packages scripts lists only the four test files.",
+    "GREEN_TEST_COMMAND from green-2a1704c-p5fa.log reproduced through heavy-run in one call: APP_EXIT=0 AUTH_EXIT=0 PLAN_EXIT=0. Reading Jest: 215 suites passed and 14 skipped; 1565 tests passed and 14 skipped. packages/auth: 36 files passed and 3 skipped; 359 tests passed and 9 skipped. plan-path-check: 741 lines, 102 checked, 0 failed. The counts match the log line for line.",
+    "P5.10 green command reproduced through heavy-run in one call: APP_EXIT=0 DB_EXIT=0; Reading Jest 3 suites and 28 tests; packages/db 31 files and 205 tests. This matches green-b3c64c0-p510ra.log.",
+    "FA-F2 classification proven in two scratch worktrees. At phase base 1ac18ad6c the four suites (activitylog-payload, activitylog-target, activitylog-target-types, jest30-config) report 4 suites passed and 28 tests passed. At e2e3e618d the same four suites report 4 failed suites, 10 failed tests, 18 passed, 28 total, with the same 400-instead-of-200 assertion on a stored row and the single-entry setupFilesAfterEnv assertion. The three activitylog suites were last changed in P2 and mock a stored article row without an id; the reviewed P5.6c resolver keys the award on the persisted row id, so a row without an id resolves as unknown. Real rows always carry an id, and the 2026-12-05 night rated real content with 200 and xp 10. The fix adds the id to three mock rows and relaxes the jest30 assertion; no product file changed (5 insertions, 2 deletions across four tests).",
+    "FA-F3 auth fix verified: measure/tech-debt.md is 49 lines; the 9 removed table rows are byte-identical to the 9 rows in the new measure/tech-debt-archive.md (set equality, 0 missing, 0 extra, 0 duplicates; no row deleted, statuses unchanged). The auth suite passes 36 files and 359 tests; phase-7-closeout.test.ts is in that pass.",
+    "FA-F3 db remainder verified: the HEAD run reports 16 failed files, 40 failed tests, 124 passed files, 10 skipped files, 1502 passed tests, 51 skipped tests. The 40 are 31 company-identity integration tests failing on 'COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required' and 9 drizzle045/journal/primary-deploy/wave2 governance tests reporting 77 migrations or journal entries against 75 and missing sentinels for 0075/0076. All six governance test files, the company-identity test directory, packages/db/drizzle, and packages/db/scripts/sentinels.ts have no diff between 1ac18ad6c and HEAD, and 0075/0076 exist at 1ac18ad6c, so the failing set is the phase-base set. P5 added no migration; the journal stays 0000-0076. A scratch phase-base db run was invalid at transform setup (tsconfig not found in the symlinked tree), so the proof is the unchanged file set plus the deterministic assertions, not that invalid run.",
+    "FA-F4 verified: b9836124b changes 2 plan lines, prefixing the four gates/build-merge tokens with measure/tracks/reading_standard_base_20261126/. plan-path-check reports 741 lines, 102 checked, 0 failed.",
+    "FA-F5 verified: doctor prints 'Architecture check failed: V2 reconciliation manifest is invalid: Analyzer input snapshot hash does not match current bytes', 'ARCHITECTURE: step 4 exits 1; this is a tool failure, not a boundary verdict', and 'DOCTOR: the architecture step did not produce a boundary verdict; the gate exits 1' at HEAD, at 1ac18ad6c, and at origin/master d01ba7227. The four structural steps before it pass in all three trees.",
+    "check-types passes at HEAD: NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types exits 0 with no diagnostic.",
+    "Plan markers and tags: 74 task lines, 73 [x] and 1 [b] (P4-FU1 deferred:thai); no [~] or legacy [ ]. All 73 [x] tasks carry a [commit: ...] tag. 72 tags resolve to ancestors of HEAD; the single exception is 5f4834239, the P4.8d master port, which resolves and is an ancestor of origin/master, matching that task's text.",
+    "The r3 content-only and night evidence still holds because no product file changed: runner scope and CONTENT_TABLES, the content check script, the runbook, the map, the system accounts, the dump sha256 2d20108a..., and the night artifacts are unchanged or only reworded. The secret scan from r3 still applies; the fix round added no credential or secret.",
+    "A5: every numeric claim in green-2a1704c-p5fa.log reproduced (green exits, suite and test counts, plan-path 741/102/0), the db 40 classification matches the run, and the doctor three-tree claim is verified. No false PASS=N claim appears in the plan; the p5-6b check remains PASS=5 FAIL=0.",
+    "Final-acceptance findings FA-F1 to FA-F4 are answered: FA-F1 by this acceptance at current HEAD; FA-F2 by the four-suite fix and the scratch runs; FA-F3 by the verbatim tech-debt move, the auth pass, and the db phase-base equality; FA-F4 by the plan prefix fix and the passing plan-path check. FA-F5 is the verified repo-wide contest."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain; git merge-base --is-ancestor 1ac18ad6c HEAD; git merge-base --is-ancestor b71e8b451 HEAD -> HEAD 47634d10d; both ancestors true; only gates/* untracked",
+    "git log --oneline -15; git show --stat 304d21968 17c8027e6 9f35f1568 b9836124b dcd7a993f 2a1704c20 005a492de 47634d10d",
+    "git diff --stat 304d21968..HEAD -- apps packages scripts -> four test files, 5 insertions, 2 deletions; git diff --name-only b71e8b451..HEAD -- apps packages scripts -> the same four test files",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'set +e; CI=true pnpm --filter reading-advantage test --runInBand; app=$?; CI=true pnpm --filter @reading-advantage/auth test; auth=$?; bash measure/tracks/reading_standard_base_20261126/checks/plan-path-check.sh measure/tracks/reading_standard_base_20261126/plan.md; plan=$?; printf \"APP_EXIT=%s AUTH_EXIT=%s PLAN_EXIT=%s\\n\" \"$app\" \"$auth\" \"$plan\"' -> APP_EXIT=0 AUTH_EXIT=0 PLAN_EXIT=0; 215/14 suites, 1565/14 tests; 36/3 files, 359/9 tests; 741/102/0",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'set +e; CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"p510|create-system-accounts|content-checks-green\"; app=$?; CI=true pnpm --filter @reading-advantage/db test src/__tests__/{legacy-transform,legacy-reading-runner}; db=$?; printf \"APP_EXIT=%s DB_EXIT=%s\\n\" \"$app\" \"$db\"' -> APP_EXIT=0 DB_EXIT=0; 3/28; 31/205",
+    "Scratch worktree at 1ac18ad6c: CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"activitylog-payload|activitylog-target|jest30-config\" -> 4 suites passed, 28 tests passed",
+    "Scratch worktree at e2e3e618d: same command -> 4 suites failed, 10 failed/18 passed/28 total, with 400-instead-of-200 and the setupFilesAfterEnv assertion",
+    "Python set comparison of measure/tech-debt.md rows at 304d21968 versus HEAD plus measure/tech-debt-archive.md -> 9 removed, 9 archived, set equality true, 0 missing, 0 extra, 0 duplicates; tech-debt.md 49 lines",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'CI=true pnpm --filter @reading-advantage/db test --reporter=verbose' -> 16 failed files, 40 failed tests, 124 passed, 10 skipped; 1502 passed, 51 skipped; 31 COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL failures and 9 governance failures",
+    "git diff --stat 1ac18ad6c..HEAD -- six governance test files, company-identity test dir, packages/db/drizzle, packages/db/scripts/sentinels.ts -> empty; git ls-tree 1ac18ad6c packages/db/drizzle -> 0075 and 0076 present at phase base",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'bash measure/doctor.sh' at HEAD, at 1ac18ad6c, and at origin/master d01ba7227 -> exit 1 each with the same analyzer input snapshot hash failure and no boundary verdict",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types' -> exit 0",
+    "Python plan scan: 74 task lines, 73 [x], 1 [b]; 73 commit tags; git rev-parse --verify and git merge-base --is-ancestor for each -> 72 ancestors, 5f4834239 resolves on origin/master as the P4.8d master port"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/phase-acceptance-47634d1-p5-r4.json",
+    "measure/runs/reading_standard_base_20261126/phase-acceptance-47634d1-p5-r4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/deepseek-v4.1-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The full Reading suite passes at HEAD (215 suites, 1565 tests) and the four stale suites pass 28/28 at phase base but fail 10/28 at e2e3e618d, proving the fixture-only fix; the P5.10 command and check-types pass."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "FA-F2 is proven failing-first at e2e3e618d and the fix only adds mock ids and relaxes one setup assertion; the jest30 assertion leaves the reviewed second setup entry optional, and the db gate stays red on env-gated and baseline governance tests."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The fix round changes four test files (5 insertions, 2 deletions) plus measure docs; git diff b71e8b451..HEAD -- apps packages scripts lists only the four tests and no product source."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every fix has a direct command: green commands reproduced, two scratch-worktree runs, verbatim tech-debt set comparison, full db failure classification, doctor at three trees, and plan-path 741/102/0."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "opencode/deepseek-v4.1-flash-free#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-b71e8b4-p510.json passes the scoped P5.9/P5.10 review at b71e8b451 with 0 blocking; the product diff to HEAD is four test files only, so the verdict still applies."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 4,
+      "evidence": "review-b-e2e3e61-p5final.json passes at e2e3e618d with no Blocker or Major; its F32-F35 nits were carried to the night-commands and the night record."
+    }
+  ]
+}

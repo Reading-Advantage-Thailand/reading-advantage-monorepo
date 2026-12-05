@@ -1,0 +1,18 @@
+role: Green
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+role_base_sha: 6e4fc860b7ecb113e2a214e5028ad27b0b475d5a
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+red_retry_shas: a6916c33a3a7c0212ce1556ec81c347e871d044e; 0c99659b906672bb65453ea0d2451619ea866477
+final_head_sha: 5237185982c01a5edcf151f2a80f897e55225835
+commits: dbf0cf170 G5; f0dfb1aaf G4; 0c730271a G3; 0f8de56fb G1; a8aebf33a G2; 9eb18ccd0 G1 correction; 239b0a832 G1 correction; 738d3fb4b G1 correction; a6916c33a Red fixture correction; 0c99659b9 Red typing correction; 523718598 plan evidence
+tests_run: xp-live-db.sh exit 0 with 9 suites and 88 tests passed, xp_live_db_removed=1; drizzle-meta.sh exit 0; xp-authority exit 0 with 27 suites and 145 tests passed, 8 live suites skipped; xp-coverage.py exit 0 with mapped=15; xp-client-contract.sh exit 0 with violations=0; full reading-advantage test exit 0 with 197 suites and 1307 tests passed, 8 live suites skipped; check-types exit 0; lint exit 0 with 0 errors and 2231 warnings; vocabulary-games test exit 0 with 193 suites and 1868 tests passed; test, check-types, lint, and games failure sets are baseline subsets with new_names=0; build-graph update exit 0 for 5 TypeScript files
+files_changed: apps/reading-advantage/server/game-completion.ts; apps/reading-advantage/server/xp-authority.ts; apps/reading-advantage/server/controllers/user-controller.ts; packages/db/drizzle/meta/0075_snapshot.json; apps/reading-advantage/__tests__/xp-authority/xp-live-mixed-history.test.ts (Red retry); apps/reading-advantage/__tests__/xp-authority/xp-no-transaction-guard.test.ts (Red retry); measure/tracks/reading_standard_base_20261126/plan.md
+plan_updates: R3.7 marked [x] with 0c99659; R3.8 marked [x] with 738d3fb; implementation SHA list and gate evidence recorded; P3.4 and P3.5 remain open
+known_failures: none in the required gates
+handoff: Send Phase P3 to independent review. Audit the G1 to G6 implementation commits and the two Red retry commits. P3.4 and P3.5 remain open. The live container was removed. Gate logs remain in the worktree; the plan evidence commit is 523718598.
+MEASURE_AGENT_RESULT
+status: complete
+dispositions: review-a/F1=FIX; review-a/F15=FIX; review-a/F16=FIX; review-a/F17=FIX; review-b/F1=FIX
+END_MEASURE_AGENT_RESULT

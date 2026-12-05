@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P1: Surface list, decisions, and four gate baselines",
+  "baseline_sha": "3281fa0af7b3e23b78ae87e6ed815ad47b871a47",
+  "phase_base_sha": "3281fa0af7b3e23b78ae87e6ed815ad47b871a47",
+  "role_base_sha": "2478fdc2504b7a1093e51337073f445fc9a1618f",
+  "audited_head_sha": "2478fdc2504b7a1093e51337073f445fc9a1618f",
+  "status": "pass",
+  "summary": "The remediation closes F1, F2, F3, F4 and F6. Independent regression checks reject the earlier false passes. All four recorded clean baselines remain valid.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F7 [Major] review-a: surface.tsv:126,292 uses the correct Phase 5 replacement decision, but the reason overstates migration of FSRS state into the knowledge state. postFlashCard also updates personal sentence records. Approved roadmap section 4.8 Move B keeps FSRS state and personal sentence cards. D13 keeps sentences outside the knowledge space. Clarify the reason to preserve FSRS state, link matched words to nodes, and leave unmatched words and sentences personal. Tech-debt: correct this wording before Phase 5. The retained route and phase decision are correct, and the approved migration rule remains in force."
+  ],
+  "evidence": [
+    "HEAD matched 2478fdc2504b7a1093e51337073f445fc9a1618f at entry and after verification. The exact phase diff 3281fa0af..2478fdc25 has 82 paths, all in the track folder. All 18 paths changed by the second remediation are in that folder. Only the gate README changed under gates; raw captures are unchanged.",
+    "F1 closed: the independent swapped-case fixture now produces two new names and two missing names, each qualified by its suite. The actual test-before-deps log produces 11 suite paths and three suite-qualified case names. The actual build-before-retry log produces its two fatal names. The independent scoped ESLint error produces @typescript-eslint/no-explicit-any /repo/src/a.ts:3:5.",
+    "F2 closed: plan.md:205-218 now passes the exit from each corresponding gate file in all four P4 subset commands. gates/README.md:67-71 records the mandatory exit rule. The independent empty final case with --exit 1 exits 1 and reports empty_failure_list=1; without --exit it exits 2. The same lint diagnostic after a file heading now returns FINISHED. The lint prose case returns TOOL-FAILURE.",
+    "F3 closed: surface.tsv:120-127,292,322,331 retains translation in the four routes and controller, replaces live wordlists in Phase 4, and replaces the real FSRS review route in Phase 5. D11 no longer claims translation, wordlists or FSRS are AI coach features. The correct phase decision and retained behavior resolve the routed finding. F7 records a remaining wording distinction for the later migration.",
+    "F4 closed: plan-path-check exits 0 on the real plan with plan_path_checked=71 plan_path_failed=0 and on the positive fixture. It rejects all four negative fixtures and a missing plan. The independent memfd wrong-prefix and anchors-only cases both exit 1. test-strategy.md:40,113-118 now names P1.4 install, P1.5-P1.8 baselines and deferred P1.9.",
+    "F6 closed: plan.md removes the incorrect 15-name claim and cites the actual log and fixture. The current parser names all 14 entries, with no false generic entries.",
+    "The three self-tests exit 0: gate-status selftest_cases=14 selftest_failed=0, gate-failure-names selftest_cases=12 selftest_failed=0, subset selftest_cases=7 selftest_failed=0. The decisions check accepts 16 fixed answers and rejects the D7 fixture.",
+    "surface-check exits 0 with surface_rows=332 page_files=60 route_files=218 controller_files=54 duplicates=0 missing=0 unknown=0 extra=0 bad_lines=0. A missing surface path exits 1. The 11 path-keyed edits preserve all rows.",
+    "All four recorded clean baselines return FINISHED exit=0 marker=1 reason=ok. Extraction returns no names for each. The mandatory exit-aware subset comparison exits 0 for each. No product code, check configuration or dependency changed.",
+    "All eight P1 task SHAs still resolve. P1.9 remains [b] with trailing deferred:pm. No owner verification is claimed."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 3281fa0af..HEAD; git diff --name-status 57a6a5df0..HEAD; git diff --name-status d82eea48a..HEAD",
+    "git diff 57a6a5df0..HEAD -- track checks, plan, strategy, surface and gate README; read the approved roadmap sections 3, 4.8, 5 and 6.1",
+    "python3 checks/decisions-check.py decisions.md and bad-decisions-fixture.md; python3 checks/surface-check.py and missing surface path (track-relative paths)",
+    "python3 checks/gate-status.py --self-test; python3 checks/gate-failure-names.py --self-test; python3 checks/subset.py --self-test (track-relative paths)",
+    "bash checks/plan-path-check.sh on plan.md, five plan fixtures and missing plan (track-relative paths)",
+    "Python runpy independent swapped Jest cases, scoped lint diagnostic, lint prose and nonzero empty result; inspect gates/build-before-retry.log and gates/test-before-deps.log",
+    "python3 checks/subset.py checks/fixtures/gates/subset-final-empty.txt gates/baseline-test.txt --exit 1 and without --exit (track-relative paths)",
+    "Python memfd independent wrong-prefix and anchors-only plan-path fixtures",
+    "python3 checks/gate-status.py gates/<gate>; python3 checks/gate-failure-names.py gates/<gate>.log; python3 checks/subset.py gates/baseline-<gate>.txt gates/baseline-<gate>.txt --exit 0 for all four gates (track-relative paths)",
+    "git cat-file -e for each P1 task SHA; git rev-parse HEAD"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "All five routed findings close and the independent swapped-case, exit, lint and path fixtures produce the expected results."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The self-tests and independent fixtures reproduce the previous false passes and now reject them."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "All 18 second-remediation paths stay in the track folder."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The four unchanged gate triples and the current self-test outputs support the plan evidence."}
+  ]
+}

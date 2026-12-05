@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: xp-authority 54 pass; Reading 1216 pass; check-types and lint exit 0; vocabulary-games 1868 pass; domain focused 207 pass; baseline subsets pass; coverage and client self-tests pass; missing client scope falsely passes
+files_changed: measure/runs/reading_standard_base_20261126/review-a-0812f1ade.json and .log only
+plan_updates: none
+known_failures: F1-F8 High correctness blockers; F9-F12 nonblocking test and record findings
+handoff: retry_recommendation retry_implementation. Route F1-F8 to Green with exact fixes in the JSON. All requested execution gates pass, but the phase does not meet FR-3.
+END_MEASURE_AGENT_RESULT

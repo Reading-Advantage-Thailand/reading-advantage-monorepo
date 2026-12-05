@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: reading_standard_base_20261126
+phase: track setup
+commits: none
+tests_run: git rev-parse HEAD (pass); static spec, plan, runner, build, API and inventory checks (fail); application tests not run (no installed dependencies)
+files_changed: measure/runs/reading_standard_base_20261126/spec-review-7a2dfda3e.json and .log
+plan_updates: none
+known_failures: F1-F8 Blocker; F9-F13 Major; F14 Nit; see result JSON
+handoff: Fail the spec gate. Route findings to the spec author. retry_recommendation: escalate_human
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

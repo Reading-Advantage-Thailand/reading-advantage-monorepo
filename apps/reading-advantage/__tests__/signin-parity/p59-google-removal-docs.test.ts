@@ -10,16 +10,28 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const TRACK = path.join(
-  __dirname,
-  "..",
-  "..",
-  "..",
-  "..",
-  "measure",
-  "tracks",
-  "reading_standard_base_20261126",
-);
+const TRACK = [
+  path.join(
+    __dirname,
+    "..",
+    "..",
+    "..",
+    "..",
+    "measure",
+    "archive",
+    "reading_standard_base_20261126",
+  ),
+  path.join(
+    __dirname,
+    "..",
+    "..",
+    "..",
+    "..",
+    "measure",
+    "tracks",
+    "reading_standard_base_20261126",
+  ),
+].find((dir) => fs.existsSync(dir)) as string;
 
 function doc(name: string): string {
   return fs.readFileSync(path.join(TRACK, name), "utf8");

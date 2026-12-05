@@ -1,0 +1,121 @@
+# Phase acceptance log: reading_standard_base_20261126, Phase P1
+
+Role: phase-acceptance. Route: claude-agent/sonnet#xhigh.
+Phase: Phase P1: Surface list, decisions, and four gate baselines.
+Phase base SHA: 3281fa0af7b3e23b78ae87e6ed815ad47b871a47.
+Audited HEAD (immutable): 1682daf0b6cf55ad05f617497e1022373d0e2e44.
+Worktree: /home/daniebo/Desktop/rama-worktrees/reading-standard-base (branch reading/standard-base).
+Result JSON: measure/runs/reading_standard_base_20261126/phase-acceptance-1682daf0b.json.
+
+## Verdict
+
+PASS for tasks P1.1 to P1.8. P1.9 is NOT accepted and stays open for the PM.
+
+P1.9 is `[b]` with `deferred:pm`. The PM must look at decisions.md, surface.tsv and the baseline files, then reply Pass or comments.
+This role did not write `phase-p1-verification.md`. The file does not exist.
+
+## Entry checks
+
+- HEAD before checks, after checks, and after the lint re-run: 1682daf0b6cf55ad05f617497e1022373d0e2e44. git status was clean.
+- Exact phase diff `git diff --name-only 3281fa0af..HEAD`: 82 paths. Paths outside `measure/tracks/reading_standard_base_20261126/`: 0.
+  `measure/runs` is gitignored, so no run file appears in the diff.
+- Review A passed in round 3 at 2478fdc25 (review-a-2478fdc25.json, status pass, no blocking finding).
+- `git diff 2478fdc25..HEAD`: plan.md only, 2 insertions. The inserted line is "Late finding F7: tech-debt ..." at plan.md:28, plus a blank line.
+- Review B, Review C, adversarial test, and UX browser review: not applicable. The phase delivers only documents, check scripts and gate logs in the track folder.
+- Remediation: Red d82eea48a and Green f30b089af..2478fdc25 (2 rounds). All remediation commits stay inside the track folder.
+
+## Task markers
+
+| Task | Marker | SHA on task line | SHA resolves | Subject of the SHA |
+|------|--------|------------------|--------------|--------------------|
+| P1.1 | [x] | c8d963b | commit | test(measure): red checks |
+| P1.2 | [x] | 122e814 | commit | feat(measure): 332-row surface decision list |
+| P1.3 | [x] | 18ff11e | commit | recapture baselines after dependency build |
+| P1.4 | [x] | 759ce2a | commit | record install baseline |
+| P1.5 | [x] | 18ff11e | commit | recapture baselines after dependency build |
+| P1.6 | [x] | 18ff11e | commit | recapture baselines after dependency build |
+| P1.7 | [x] | 4dcdc08 | commit | capture initial lint gate baseline |
+| P1.8 | [x] | 18ff11e | commit | recapture baselines after dependency build |
+| P1.9 | [b] | deferred:pm | not applicable | human gate |
+
+## Check results on the audited HEAD
+
+- decisions-check on decisions.md: exit 0, decisions_total=16 decisions_checked=16 decisions_failed=0.
+- decisions-check on bad-decisions-fixture.md: exit 1, decisions_failed=1 missing=D7.
+- surface-check: exit 0, surface_rows=332 page_files=60 route_files=218 controller_files=54 duplicates=0 missing=0 unknown=0 extra=0 bad_lines=0.
+- gate-status --self-test: exit 0, selftest_cases=14 selftest_failed=0.
+- gate-failure-names --self-test: exit 0, selftest_cases=12 selftest_failed=0.
+- subset --self-test: exit 0, selftest_cases=7 selftest_failed=0.
+- plan-path-check.sh on plan.md: exit 0, plan_path_lines=237 plan_path_checked=71 plan_path_failed=0.
+
+## Four gate baselines
+
+| Gate | gate-status | .exit | Wrapper line | Names | Summary in the raw log |
+|------|-------------|-------|--------------|-------|------------------------|
+| test | FINISHED exit=0 marker=1 reason=ok | 0 | job ended exit 0 after 26 s | 0 | Test Suites 152 passed; Tests 1063 passed |
+| check-types | FINISHED exit=0 marker=1 reason=ok | 0 | job ended exit 0 after 26 s | 0 | log holds only `$ tsc --noEmit` |
+| lint | FINISHED exit=0 marker=1 reason=ok | 0 | job ended exit 0 after 12 s | 0 | 2154 problems (0 errors, 2154 warnings) |
+| build | FINISHED exit=0 marker=1 reason=ok | 0 | job ended exit 0 after 16 s | 0 | Compiled successfully in 7.2s |
+
+- subset.py with `--exit 0` on each baseline against itself: new_names=0, exit 0, for all four gates.
+- The six wrapper job windows do not overlap: lint 15:06:56, deps build 15:11:15, check-types 15:12:17, build retry 15:12:51, build 15:13:40, test 15:14:09.
+- deps-build.log: Tasks 22 successful, 22 total, Cached 21.
+- build-before-retry.log: Compiled successfully in 26.2s, then SecurityFatalError at line 425, wrapper exit 1. The retry exits 0. This matches baseline.md.
+- `apps/reading-advantage/next.config.ts:46` holds `ignoreBuildErrors: true`. baseline.md records this setting.
+- Extractor on the raw before-deps logs: test 14 names, check-types 1335, build 26. The check-types intermediate log gives 9 TS2307 names. The plan numbers 1335, 26 and 9 match.
+
+## Lint re-run (acceptance doubt check)
+
+The lint baseline was captured at 15:06, before the dependency build at 15:11. baseline.md does not say this.
+Command: `HEAVY_PRIORITY=p1 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage lint 2>&1 | tail -n 4; echo pipe-done'`.
+Result: 2154 problems (0 errors, 2154 warnings), wrapper exit 0. The lint baseline is not order-dependent. No other heavy gate was re-run.
+
+## Anti-pattern review (A1 to A16)
+
+- A3: no digit-only count assertion in checks/ or plan.md. Counts use labeled fields. Clean.
+- A4: surface-check and decisions-check fail on a missing target (Red evidence). The framework marker test is not in the diff. Clean.
+- A5: no "PASS=N, FAIL=0" or "all checks pass" phrase in plan.md. Every "exits 0 with ..." claim in the final remediation text reproduced in this run. See N1 for one stale count.
+- A6: measure/tracks.md is not in the diff. Not applicable.
+- A7: the diff holds no bare-word filter. The Jest Console exclusion is anchored and has a passing self-test. Clean.
+- A8: plan.md has no `[~]` task. P1.9 uses `[b]` with `deferred:pm`. Clean.
+- A1, A2, A9 to A15: the diff does not touch the supervisor, a publish gate, an archived path, generated facts, the catalog, a review track, an rg detector or a receipt hash. Not applicable.
+- A16: see N4.
+
+## Non-blocking findings
+
+- N1 [Minor] plan.md:67 and baseline.md:49 say the first test capture held 5 names. The stored file holds 5 lines. The fixed extractor names 14 on the same log. The file is legacy. The true baseline holds 0 names.
+- N2 [Minor] baseline.md does not say that the lint baseline predates the dependency build. The re-run above shows the same result.
+- N3 [Minor] F7 (surface.tsv rows 126 and 292, wording) is recorded at plan.md:28. The tech-debt row is not written because measure/tech-debt.md has 66 lines and the PM cap is 51. Accepted per the brief. Correct the wording before Phase 5.
+- N4 [Note] A16 requires one master worktree. This track runs in a PM-approved worktree, as spec.md states. The literal A16 guard would fail. Flag for measure-orchestrator-audit.
+- N5 [Note] The one commit after the Review A HEAD is plan.md-only. It is not a test-only or measure/runs commit. I read the full diff and it only records Review A's own F7. The rule applies by its purpose.
+
+## Wording of the verdict for the orchestrator
+
+Phase P1 is accepted for P1.1 to P1.8 at HEAD 1682daf0b6cf55ad05f617497e1022373d0e2e44.
+P1.9 remains open for the PM. Phase P1 is not closed until the PM answers on decisions.md, surface.tsv and the baseline files.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P1: Surface list, decisions, and four gate baselines
+phase_base_sha: 3281fa0af7b3e23b78ae87e6ed815ad47b871a47
+role_base_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+audited_head_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+accepted_head_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+allowed_intervening_commits: 1682daf0b (plan.md F7 record line only, after Review A HEAD 2478fdc25)
+verdict: PASS for P1.1 to P1.8; P1.9 remains open for the PM
+p1_9: open, [b] deferred:pm, phase-p1-verification.md absent, PM must look at decisions.md, surface.tsv and the baseline files and reply Pass or comments
+commits: none
+tests_run: decisions-check (exit 0, bad fixture exit 1); surface-check (exit 0, rows 332); gate-status, gate-failure-names and subset self-tests (14, 12, 7 cases, 0 failed); plan-path-check (exit 0); gate-status, extraction and subset --exit 0 for test, check-types, lint, build (all FINISHED, 0 names); lint re-run through heavy-run.sh (2154 warnings, 0 errors, exit 0)
+files_changed: measure/runs/reading_standard_base_20261126/phase-acceptance-1682daf0b.json; measure/runs/reading_standard_base_20261126/phase-acceptance-1682daf0b.log
+plan_updates: none
+blocking_findings: none
+nonblocking_findings: N1 stale "5 names" count in plan.md:67 and baseline.md:49; N2 lint capture order not stated in baseline.md; N3 F7 wording fix before Phase 5 (no tech-debt row, file over cap); N4 A16 literal guard fails in the PM-approved worktree (flag for orchestrator audit); N5 late plan.md-only commit accepted by purpose of the exception
+known_failures: none
+retry_recommendation: none
+confidence: high
+result_json: measure/runs/reading_standard_base_20261126/phase-acceptance-1682daf0b.json
+log: measure/runs/reading_standard_base_20261126/phase-acceptance-1682daf0b.log
+handoff: P1.1 to P1.8 are accepted at 1682daf0b; P1.9 stays open for the PM, who looks at decisions.md, surface.tsv and the baseline files and replies Pass or comments; Phase P2 waits for that answer.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,20 @@
+Final acceptance audited immutable HEAD 304d219689c67c62121e8c5f05aeb1a7f66f5e73.
+Verdict: FAIL. The track must not go to closeout.
+Blocker FA-F1: the latest P5 result does not cover production-deploy-plan.md in the HEAD commit.
+Blocker FA-F2: Reading test exits 1 with 4 failed suites and 10 failed tests.
+Blocker FA-F3: auth exits 1 with 1 failed test; db exits 1 with 16 failed files and 40 failed tests.
+Blocker FA-F4: plan-path-check exits 1 with 4 unprefixed gate paths.
+Blocker FA-F5: measure/doctor.sh exits 1 on the architecture input snapshot.
+Passing gates: check-types 0; lint 0; build 0; games-test 0; api 0; domain 0; scripts/ci 0; xp-authority 0; drizzle-meta 0.
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: reading_standard_base_20261126
+phase: final acceptance
+commits: none
+tests_run: Reading test FAIL exit 1; check-types PASS exit 0; lint PASS exit 0; build PASS exit 0; games-test PASS exit 0; auth FAIL exit 1; api PASS exit 0; domain PASS exit 0; db FAIL exit 1; scripts/ci PASS exit 0; xp-authority PASS exit 0; drizzle-meta PASS exit 0; doctor FAIL exit 1; plan-path-check FAIL exit 1
+files_changed: measure/runs/reading_standard_base_20261126/final-acceptance-304d219.json; measure/runs/reading_standard_base_20261126/final-acceptance-304d219.log
+plan_updates: none
+known_failures: FA-F1 uncovered production-deploy-plan.md at HEAD; FA-F2 Reading test 4 suites and 10 tests failed; FA-F3 auth 1 test and db 40 tests failed; FA-F4 four plan path violations; FA-F5 doctor architecture snapshot failure
+handoff: Do not route to closeout. Remediate the red gates and path record, then run fresh P5 acceptance at current HEAD before final acceptance.
+END_MEASURE_AGENT_RESULT

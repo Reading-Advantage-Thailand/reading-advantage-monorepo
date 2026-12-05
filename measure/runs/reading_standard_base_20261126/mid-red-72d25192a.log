@@ -1,0 +1,16 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P2: Build path, local image, and QA closeouts
+baseline_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+phase_base_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+role_base_sha: 062550bf32ef8fcbbcfa35472a9f88115817c55d
+head_sha: 52c7a676667587694e31befed7f0578cd26cdb5d
+commits: 52c7a6766 test(measure): dump real seed rows in P2 check (track_id: reading_standard_base_20261126)
+tests_run: verified claim true (lines 307-320 echoed empty fixture so seed-current-data always articles_checked=0); bash -n syntax OK; bash seed-acceptance.sh --self-test rc=0 seed_pass=6 (good seed stub, bad seed stub fail=5, good dataset 208 words, bad dataset fail, live good 187 words pass, live short 5 words fail passage_range); static seed_verdict on demo-seed.ts rc=0 6 of 6 pass (update=1 passage=7 thai=4 mcq=sa=laq=4); read-only dump from reading-review-pg (25 public rows) through script dataset_eval rc=0 (articles_checked=25 words 210 range pass summary=image=thai=25 mcq 3 in range 25 sa=2 la=1 word_shape_ok=1); demo users password null 8 of 8 so login assertion stays armed; git diff --check clean
+files_changed: measure/tracks/reading_standard_base_20261126/checks/seed-acceptance.sh measure/tracks/reading_standard_base_20261126/checks/fixtures/seed-acceptance/live/good.json measure/tracks/reading_standard_base_20261126/checks/fixtures/seed-acceptance/live/short.json
+plan_updates: none (plan.md untouched; P2.7 keeps its [~] Red marker)
+known_failures: live dataset assertions now PASS on real seeded rows (25 articles 210 words translations 3-2-1 questions word shape); demo-logins assertion unchanged and still fails on the real defect (all 8 demo users password null so POST /api/auth/login 500s per jr-green probe 403s); full live run not executed here (would re-run heavy seeds and start the review image); remaining path to Green exit 0 is seed demo credentials plus the server lifecycle, both recorded deferred:pm; no other hardcoded failure path found (only initializers overwritten by real calls and the labeled static-fail skip echo)
+handoff: Green keeps seed-acceptance.sh and all fixtures unchanged; seed demo login credentials so POST /api/auth/login returns 200 for the eight demo users, then rerun seed-acceptance.sh live (two seed exits 0, eight logins 200, article plus question endpoints) to exit 0 and mark P2.8 [x]; build-config.sh and qa-lesson-page tests unchanged; no production code changed here
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,20 @@
+mid-red sweep log for the fourth P2 round (F12 mapped-file contract), role base f480bf35c.
+HEAD after this role: 89e623cea846259c3fec765da649f05191c0f251.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P2: Build path, local image, and QA closeouts
+baseline_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+role_base_sha: f480bf35c3dcf16634677cda2a7fe4999feabdb6
+head_sha: 89e623cea846259c3fec765da649f05191c0f251
+commits: 89e623cea
+tests_run: media sweep demo-media|demo-wiring|audio-playback|graceful|reader-empty|qa-lesson-page (exit 1, 8 failed 109 passed of 117, 3 of 18 suites fail); isolated adapter|wiring|playback run (exit 1, 7 failed 4 passed of 11)
+files_changed: apps/reading-advantage/__tests__/qa-lesson-page/demo-wiring.test.tsx; measure/tracks/reading_standard_base_20261126/plan.md
+plan_updates: one sweep line under Remediation round 4 (orchestrator option A 2026-11-27)
+known_failures: adapter maps manifest timepoint to unmapped path; adapter audio source renders unmapped path; wiring keeps unmapped manifest mapping; playback audio control disabled with empty timepoints; playback Phase5 play 0 calls; playback manifest value resolves to missing file; playback alt text names a learner; playback narration by UUID-sorted index
+handoff: Green fixes resolveDemoMediaUrl to return the manifest value, enables the audio-only player, maps narration by passage, and writes the honest alt text; one implementation satisfies all swept files; no Green file was touched by this role
+red_kind: gap_closing
+gaps: F12 mapped-file contract sweep
+breakage_proof: the pre-sweep demo-wiring assertion at f480bf35c expected /demo-lesson/demo-lesson.mp3, a file absent from public/demo-lesson, so it passed on the broken resolver while the swept assertion fails on the same code
+END_MEASURE_AGENT_RESULT

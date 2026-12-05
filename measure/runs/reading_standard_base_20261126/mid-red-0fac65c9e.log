@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+red_kind: gap_closing
+track: reading_standard_base_20261126
+phase: Phase P2: Build path, local image, and QA closeouts
+baseline_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+phase_base_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+role_base_sha: 0fac65c9eb67bf4a008b65f48fb1c89b394bc278
+head_sha: 29700435928a4d8ea45258be5ef088e30d2eab
+commits: abc09ff00 seed content assertions; d8f48f7c5 seed live counts checks; ea1689be2 build-config fixtures and args parser; b857e4a37 evidence consistency check; 4d2b42ccd demo wiring tests; e8e2e0e1f empty question caller tests; 8bc2f42e8 graceful and activitylog tests; b5a945269 seed guard tests; 36eafdb43 Red test type fixes; 297004359 remediation round Red evidence
+gaps: A-F1 seed content (distinct sentences, Thai script, Thai difference, topic words, exact 5 MCQ); A-F2 demo media wiring (ArticleCard, Phase1Introduction, Phase5DeepReading, real seeded UUID); A-F3 empty SA LA and MCQ callers; A-F4 graceful audio, translation placeholder, no image request, locale keys; A-F5 DB-backed activitylog target (unknown pattern-valid id); A-F6 live counts per run, B1 jar, API arrays, repeat-seed stability; A-F7 build-config fixed fixtures and parsed args; A-F8 evidence consistency check; B-F1 seed DATABASE_URL guard and Lorem scope
+breakage_proof: old scripts at 0fac65c9e pass the new negative fixtures or lack the checks: old dataset_eval reports 0 fails on repeated-content, old tree lacks counts_compare/api_arrays/topic/distinct/exact5 and the new Jest and evidence files, and old build-config --self-test exits 1 because it uses the fixed Green files as its bad fixture while the new one exits 0 with the fixed bad fixture rejected
+tests_run: Jest qa-lesson-page demo-wiring question-unavailable graceful-states activitylog-target seed-guard exits 1 with 5 failed suites and 16 failed 8 passed of 24 tests; seed-acceptance.sh --self-test exits 0 with 17 of 17; build-config.sh --self-test exits 0 with 3 of 3 and real check exits 0; evidence-consistency.py --self-test exits 0 with 3 of 3 and real check exits 1 on article title and plan contradiction; check-types exits 0; eslint exits 0 with 0 errors; plan-path-check exits 0 with 0 failures
+files_changed: checks/seed-acceptance.sh; checks/build-config.sh; checks/evidence-consistency.py; checks/fixtures/seed-acceptance; checks/fixtures/build-config; checks/fixtures/evidence; apps/reading-advantage/__tests__/qa-lesson-page/demo-wiring.test.tsx question-unavailable.test.tsx graceful-states.test.tsx activitylog-target.test.ts seed-guard.test.ts; measure/tracks/reading_standard_base_20261126/plan.md
+plan_updates: remediation round 1 Red evidence block with per-class failing assertions; F10 recorded as characterization (no separate failing-first demo-media commit); F9 noted as Green work; no task marker changed
+known_failures: F1 repeated sentence and generic Thai fail the new dataset assertions; F2 GCS instead of /demo-lesson/ on seeded UUID; F3 null result crash; F4 enabled audio button, blank translation, image without description, missing locale keys; F5 unstored pattern-valid target returns 200; F6 unchanged counts and empty API arrays rejected by new fixtures; F7 fixed bad fixture rejected; F8 article title missing and plan contradicts signed-in probe; B-F1 no DATABASE_URL hostname guard and no Lorem scope; live end-to-end proof left to Green since seeded content cannot satisfy the new assertions yet
+handoff: Green implements each fix without touching Red tests checks or fixtures, then reruns the Red commands to green; P2.10 and P2.12 stay human gates
+END_MEASURE_AGENT_RESULT

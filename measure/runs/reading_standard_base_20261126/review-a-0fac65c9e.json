@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P2: Build path, local image, and QA closeouts",
+  "baseline_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "phase_base_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "role_base_sha": "0fac65c9eb67bf4a008b65f48fb1c89b394bc278",
+  "audited_head_sha": "0fac65c9eb67bf4a008b65f48fb1c89b394bc278",
+  "status": "fail",
+  "summary": "All three app gates match the clean baselines. The phase does not meet the seed content, lesson UI, and live acceptance contracts.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: apps/reading-advantage/scripts/seed/demo-seed.ts:423-507 repeats one sentence until the word count reaches 200. The Thai passage and summary are generic labels, not translations. The questions use generic answers rather than the article topic. Replace these with deterministic, coherent passages and corresponding Thai translations and questions. Add content tests. Seed five MCQ per article because question-controller.ts:355-428 requires five answers for completion; three rows cannot complete that flow.",
+    "F2 [Blocker] review-a: apps/reading-advantage/lib/demo-media.ts:35-39 maps only synthetic demo IDs, while the real seeded article IDs in seed-acceptance.log are UUIDs. LessonIntroduction has no production caller. ArticleCard:53-60 and Phase1Introduction:56-64 still request GCS images. Phase5DeepReading:152-171 still uses GCS audio. Use a real seeded demo identifier or explicit demo mapping. Wire the cover and audio adapter into the actual reader and lesson phases. Preserve GCS behavior for ordinary articles. Test the real seed-shaped ID and actual lesson components. Media bytes remain deferred.",
+    "F3 [Blocker] review-a: apps/reading-advantage/server/controllers/question-controller.ts:237-250,584-589,824-829 returns INCOMPLETE with empty results or null result. SAQuestionCard:447-449 and LAQuestionCard:487 dereference result without a null guard. The endpoint tests do not render these callers. Define an unavailable response consistent with the client contract. Render the unavailable state without a crash or an answer action. Add caller tests for all three empty question results.",
+    "F4 [Blocker] review-a: apps/reading-advantage/components/article-content.tsx:352-365 leaves the audio button enabled without audio. Lines 324-327 and 436-449 open a blank panel for an empty translation. The label keys audio unavailable and not available have no matching catalog entries. ArticleCard and the active lesson introduction still request an image without a description. Disable or hide unavailable controls and render localized placeholders in the actual reader and lesson. Extend the graceful-state tests to check disabled controls, empty translation, and no image request.",
+    "F5 [Blocker] review-a: apps/reading-advantage/server/controllers/user-controller.ts:208-220,370-381 checks an ID pattern, not the content target. The activity test mocks all DB selects as empty, yet calls its two targets known. It does not establish the reported lesson payload failure. Use a real seeded article in the live payload matrix and a DB-backed target fixture in unit tests. Verify the actual lesson payload and validate the target against content data. Keep the later P3 XP changes separate.",
+    "F6 [Blocker] review-a: checks/seed-acceptance.sh:530-580 checks the dataset before the two seed runs and never compares their row counts. Lines 704-706 discard all question response bodies; lines 719-741 merge DB rows instead of checking the API question arrays. The dataset check also uses only the minimum SA and LA counts at lines 303-306. Capture counts after each run, verify equal counts and all 25 rows, check every exact question count, and parse actual response bodies. Use an independent B1 cookie jar. Add negative fixtures for changed counts and empty API question results. Fix the repeat-seed XP activity duplication in demo-seed.ts:869-875 with deterministic targets or conflict handling, as the child spec requires.",
+    "F7 [Blocker] review-a: checks/build-config.sh --self-test exits 1 at HEAD. Lines 180-189 use the current Green files as the bad fixture. The real check passes, but the strategy requires a fixed bad fixture and a good fixture. Replace the bad fixture with fixed pre-change input. Check the actual build and push step arguments, root context, build-only env and secret instructions instead of substring presence. Run both self-tests and record actual exits.",
+    "F8 [Blocker] review-a: plan.md:166 still says signed-in probe and browser flow are deferred, despite activitylog-probe.md and live-evidence.log recording a signed-in run. The browser log reports zero image elements on the article detail; a successful ArticleCard always renders an image. A 200 error or redirect page can pass the current browser record. Verify the final URL, article title, actual signed-in lesson flow and endpoint requests. Record the result and reconcile P2.11 and both child plans. Record the image build and start evidence against the correct build revision; the current image-build.log includes the later entrypoint, absent at f11e6f7."
+  ],
+  "nonblocking_findings": [
+    "F9 [Nit] review-a: question-controller.ts:203-207,551-556,791-796 adds any[] casts to a typed Drizzle select. Use the inferred row types and a correctly shaped DB mock.",
+    "F10 [Nit] review-a: The demo-media test and implementation first appear together in 74a6fe4. No separate failing-first demo-media commit appears in the phase history. Record actual Red evidence if available; otherwise record the test as characterization."
+  ],
+  "evidence": [
+    "HEAD matched 0fac65c9eb67bf4a008b65f48fb1c89b394bc278 at entry and after checks. Exact phase diff has 39 paths. All seven cited P2 task SHAs resolve to commits. P2.10 and P2.12 are deferred:pm. Both child registry rows remain open.",
+    "The five lesson Red files and build-config.sh are unchanged from cf1168108. The seed check and fixtures are unchanged since e15ed673e; 72d25192a and 52c7a6766 are earlier Red revisions. Demo-media tests are unchanged since 74a6fe4, their first commit.",
+    "Focused Jest: 6 suites, 27 tests pass, exit 0. Full Jest: 158 suites, 1090 tests pass, exit 0. Type check with the P1 4096 MB heap exits 0. Lint exits 0 with 0 errors and 2157 warnings. All three subset commands report zero new names against empty P1 baselines. An initial type run without the baseline heap flag exited 134; the matching baseline command passed.",
+    "build-config real exit 0; self-test exit 1 (bad fixture passes). plan-path-check reports 78 checked and zero failures. seed self-test exits 0 with 12 checks. child-closeout exits 0. Synthetic missing child plans exit 1; missing build deliverables make assertion engine exit 5. git diff --check exits 0.",
+    "Dockerfile uses pnpm 11.8.0, root context, standalone static and public copies and port 8080. No secret value is baked by the new Dockerfile. ignoreBuildErrors is unchanged. Review config has two docker steps, no deployment. Entrypoint tests the loopback URL form and only exports a change if the host alias resolves; ordinary remote URLs pass unchanged. Demo seed is not called by the runner or cloudbuild review.",
+    "image-build.log shows a successful tag and entrypoint copy. container-start.log records a running container, HTTP 200 and sign-in marker. seed-acceptance.log records 25 pre-run rows, two successful seed exits, eight successful logins and four HTTP 200 endpoints. No media files are present. The browser transcript does not prove the lesson rendered or endpoint requests occurred.",
+    "build-graph executable exists, but graph.db is absent in this worktree. No graph scan was performed because the role is read-only. Source call-site search confirms the three thin question routes, ArticleCard to ArticleContent, and LessonProgressBar to Phase1Introduction. LessonIntroduction has no production caller."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 1682daf0b..HEAD; git diff --check 1682daf0b..HEAD; git log --oneline 1682daf0b..HEAD; git cat-file -t for seven task SHAs",
+    "bash checks/build-config.sh; bash checks/build-config.sh --self-test; bash checks/plan-path-check.sh; bash checks/seed-acceptance.sh --self-test; python3 checks/child-closeout.py (track-relative paths)",
+    "Python in-memory missing-deliverable fixtures for build-config assert_file_set and child-closeout main",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"qa-lesson-page|demo-media\"'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'pnpm --filter reading-advantage lint'",
+    "python3 checks/subset.py /dev/null gates/baseline-<gate>.txt --exit 0 for test, check-types, lint; all exit 0 (track-relative paths)"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [
+    "F6: Seed live gate does not assert stable counts or live question response content.",
+    "F7: Required build-config self-test fails at Green.",
+    "F8: Signed-in browser evidence does not prove the delivered lesson flow."
+  ],
+  "live_contract_violations": [
+    "F2: Media adapter is not wired into the active lesson introduction and deep-reading player.",
+    "F3: Empty question response has unguarded client callers.",
+    "F4: Missing-content UI is not graceful.",
+    "F6: Live check does not verify response arrays."
+  ],
+  "prod_wiring_violations": [
+    "F2: LessonIntroduction is unused; active lesson components retain GCS-only paths."
+  ],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "phase1-introduction.tsx:56-64 still requests a GCS image and demo-seed.ts:439-451 writes repeated sentences and generic Thai text."},
+    {"axis": "test_meaning", "score": 2, "evidence": "seed-acceptance.sh:704-706 discards question responses and build-config self-test exits 1."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The phase diff remains within the Reading app and its Measure tracks; the added any[] casts are unnecessary."},
+    {"axis": "evidence_quality", "score": 2, "evidence": "The three app gates pass independently, but plan.md:166 contradicts the signed-in probe and live browser record."}
+  ]
+}

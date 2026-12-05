@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P1: Surface list, decisions, and four gate baselines
+commits: none
+tests_run: decisions real 0, bad and missing 1; surface real 0, four bad and missing 1; gate-status self-test 0, gate-failure-names self-test 0, subset self-test 0; four baseline status and extraction checks 0; independent lint and build cases reveal false pass; plan-path-check 127
+files_changed: measure/runs/reading_standard_base_20261126/review-a-167e5c208.json and .log only
+plan_updates: none
+known_failures: F1 failure extraction loses names; F2 gate accepts false completion; F3 surface decisions contradict roadmap; F4 strategy check absent
+handoff: retry_implementation. Route F1-F4 to Green. Actual four baseline exits and decisions are valid. P1.9 remains deferred:pm. No product decision required.
+END_MEASURE_AGENT_RESULT

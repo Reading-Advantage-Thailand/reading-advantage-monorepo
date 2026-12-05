@@ -218,23 +218,16 @@ async function runRealSeed(stubs: ArticleStub[]): Promise<{
 }
 
 function runRealDatasetEval(rows: unknown[]): { exit: number; output: string } {
-  const checkPath = path.join(
-    __dirname,
-    "..",
-    "..",
-    "..",
-    "..",
-    "measure",
-    "tracks",
-    "reading_standard_base_20261126",
-    "checks",
-    "seed-acceptance.sh",
-  );
-  const fallback = path.join(
-    "/home/daniebo/Desktop/rama-worktrees/reading-standard-base",
-    "measure/tracks/reading_standard_base_20261126/checks/seed-acceptance.sh",
-  );
-  const resolved = fs.existsSync(checkPath) ? checkPath : fallback;
+  const candidates = [
+    path.join(__dirname, "..", "..", "..", "..", "measure", "archive", "reading_standard_base_20261126", "checks", "seed-acceptance.sh"),
+    path.join(__dirname, "..", "..", "..", "..", "measure", "tracks", "reading_standard_base_20261126", "checks", "seed-acceptance.sh"),
+    path.join("/home/daniebo/Desktop/rama-worktrees/reading-standard-base", "measure", "archive", "reading_standard_base_20261126", "checks", "seed-acceptance.sh"),
+    path.join("/home/daniebo/Desktop/rama-worktrees/reading-standard-base", "measure", "tracks", "reading_standard_base_20261126", "checks", "seed-acceptance.sh"),
+  ];
+  const resolved = candidates.find((candidate) => fs.existsSync(candidate));
+  if (!resolved) {
+    throw new Error("seed-acceptance.sh not found");
+  }
   const text = fs.readFileSync(resolved, "utf-8");
   const start = text.indexOf("dataset_eval() {");
   const anchor = text.indexOf("db_reachable()", start);

@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: XP authority 145 pass; Reading 1307 pass; games 1868 pass; live XP 88 pass; type check, lint, Drizzle check and three P1 subsets pass; real history, chapter, guard and rollback cases run
+files_changed: measure/runs/reading_standard_base_20261126/review-a-523718598.json and .log only
+plan_updates: none
+known_failures: F1 original legacy case fixed but changed story LAQ history remains blocking; F15 F16 F17 closed; games baseline missing; cleanup permission denied
+handoff: retry_recommendation escalate_human. The authorized remediation round is exhausted. Route the single live story history blocker to the owner. Owner cleanup command: docker rm -f reading-review-a-p3-511891c.
+END_MEASURE_AGENT_RESULT

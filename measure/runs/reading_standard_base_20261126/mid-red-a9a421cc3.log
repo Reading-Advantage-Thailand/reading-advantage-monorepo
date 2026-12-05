@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: a9a421cc30d24748d52b05f302f831cb3b0f6e0d
+baseline_sha: a9a421cc30d24748d52b05f302f831cb3b0f6e0d
+head_sha: 83277ba66e3325823b82cff027c357939fb4f80a
+commits: 83277ba fix live helper typings (narrow constructor cast, no assertion change)
+tests_run: check-types exit 0 (only error was TS2345 at xp-live-db.ts:137, now clean) | xp-live-db.sh full run on Green code exit 0 with 5 suites 79 tests all pass, container removed
+files_changed: apps/reading-advantage/__tests__/xp-authority/helpers/xp-live-db.ts
+plan_updates: none (typing fix only)
+known_failures: none remaining in this helper; pre-Green live evidence already shows the E1 retry 500 when the writer path regresses
+handoff: no production code touched; no assertions changed
+red_kind: gap_closing
+gaps: TS2345 typing of xp-live-db.ts
+breakage_proof: the pre-fix helper failed check-types with exit 2 on the DOM-to-Next RequestInit mismatch while its runtime init was identical.
+END_MEASURE_AGENT_RESULT

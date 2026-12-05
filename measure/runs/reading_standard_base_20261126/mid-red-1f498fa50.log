@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: 1f498fa50e13c100396893a5c16e6dfe9ae5c3fc
+baseline_sha: 1f498fa50e13c100396893a5c16e6dfe9ae5c3fc
+head_sha: c0158633587259202b991496dd68d9b62b922c88
+commits: 3f23a5dd0 plan r3.3 r3.4 tasks | d68ab32 d1 receiver binding | 2bc6278 d2 wrapped driver error | 018935c d3 history ledger keys | bab3dac d4 story answer award | b8a2ce0 d5 story lesson flow plus saq toast | 241bf57 d6 client clocks | 6419108 d7 all ranking readers | cc019db d8 award lock order | c015863 plan round 2 evidence
+tests_run: xp-receiver-binding 1 failed 2 passed (awardXpOnce rejects TypeError) | xp-driver-error-shape 2 failed 1 passed (duplicates 500) | xp-history-ledger-keys 3 failed (award TypeError, history 500 behind) | xp-story-answer-award 8 failed (sixth 200, aliases mint, replays miss duplicate) | xp-story-lesson-flow 2 failed (no persisted row, rating 400) plus xp-saq-toast 1 failed 5 passed (toast lacks rating:10) | xp-client-clocks 5 failed 2 passed (clocks show 16:40) | xp-all-rankings 9 failed (award TypeError; wizard key and rpg enemy group behind) | xp-award-lock-order 1 failed (TypeError, empty log) | full xp-authority pattern: 17 failed suites of 25, 52 failed tests of 140
+files_changed: helpers/stateful-db.ts (receiver check, wrapped 23505, or/like, statement log, story_records) plus xp-receiver-binding, xp-driver-error-shape, xp-history-ledger-keys, xp-story-answer-award, xp-story-lesson-flow, xp-saq-toast, xp-client-clocks, xp-all-rankings, xp-award-lock-order tests and plan.md round 2 block
+plan_updates: R3.3 and R3.4 task lines plus Remediation round 2 block with one failing-assertion line per class D1..D8
+known_failures: D1 detach TypeError blocks every award path | D2 wrapped 23505 unrecognized so duplicates 500 | D3 history unreachable plus non-UUID article lookup 500 | D4 sixth awards 200, aliases mint, replays miss duplicate contract | D5 no persisted story answer, toast under wrong placeholder key | D6 clocks show 16:40 | D7 wizard key mismatch, rpg enemy group missing | D8 no lock taken
+handoff: no production code touched; no Red test weakened; C-family tests also red via the same D1/D2 production root causes; dirty gate logs left untouched; temp proof worktree removed
+red_kind: gap_closing
+gaps: D1 D2 D3 D4 D5 D6 D7 D8
+breakage_proof: the receiver-independent fake and the single-row mocks at 1f498fa50 pass the same defects these tests reject.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P2: Build path, local image, and QA closeouts",
+  "phase_base_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "role_base_sha": "0fac65c9eb67bf4a008b65f48fb1c89b394bc278",
+  "audited_head_sha": "4909bf7a2689ca43e3e9716bd5c1ba801bea4aba",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "git diff 0fac65c9e..4909bf7a2 changes 29 product paths under apps/reading-advantage, among them scripts/seed/demo-seed.ts, scripts/seed/demo-seed-th.ts, server/controllers/user-controller.ts, server/controllers/question-controller.ts, lib/demo-media.ts, lib/question-state.ts and components/select.tsx."
+  ],
+  "status": "fail",
+  "summary": "The Lorem scope of F1 is fixed. The database guard is still bypassable: it checks only the URL hostname, and the documented production Cloud SQL URL has hostname localhost. The other changed lines have no new High or Critical defect.",
+  "blocking_findings": [
+    "F1 [High, guard part still open] review-b: apps/reading-advantage/scripts/seed/demo-seed.ts:975-991. The guard reads only `new URL(DATABASE_URL).hostname`. The production URL form of this repo is `postgresql://USER:PASSWORD@localhost/DB?host=/cloudsql/PROJECT:REGION:INSTANCE` (docs/deployment/gcp-cloud-run-monorepo-deployment.md:171,177). For that URL the hostname is `localhost`, so the guard passes (node check: hostname localhost, ok true). The database client does not connect to localhost for that URL. getDatabaseSocketPath and buildPostgresOptions (packages/db/src/connection-options.ts:6-15,53-60) turn the host query parameter into the socket path /cloudsql/.../.s.PGSQL.5432, and packages/db/src/__tests__/connection-options.test.ts:9-15 asserts this. So a run with the production DATABASE_URL, from an operator shell with the Cloud SQL proxy or from the access-key route app/api/v1/demo/refresh/route.ts:29, passes the guard and reaches Cloud SQL. The Lorem scope (demo-seed.ts:436-444) now limits the article rewrite to seeded rows, so the remaining production effects are the demo123 reset on 8 accounts including the ADMIN (F2), the demo classroom delete and rebuild, and demo activity rows. Fix: refuse when the URL carries any host or hostaddr query parameter, and normalize the hostname before the list check. Replace lines 979-991 with: `let target = false; try { const u = new URL(process.env.DATABASE_URL ?? \"\"); const h = u.hostname.replace(/^\\[|\\]$/g, \"\").toLowerCase(); target = [\"localhost\",\"127.0.0.1\",\"::1\",\"host.containers.internal\"].includes(h) && !u.searchParams.has(\"host\") && !u.searchParams.has(\"hostaddr\"); } catch { target = false; } if (!target && process.env.ALLOW_DEMO_SEED_REMOTE !== \"1\") { throw new Error(\"Demo seed refuses a remote database target\"); }`. The bracket strip also accepts the IPv6 loopback URL, which the code refuses today because the hostname is `[::1]`. Replace the source-text assertions in __tests__/qa-lesson-page/seed-guard.test.ts with a test that calls an exported pure function, with these cases: refused are the production socket URL above, `postgres://x@evil/localhost`, `postgres://u:p@localhost.evil.com/db`, an empty URL, a text that is not a URL and a 10.x URL; accepted are the acceptance URL, 127.0.0.1, `[::1]`, host.containers.internal, and any refused case with ALLOW_DEMO_SEED_REMOTE=1. Assert that the thrown message does not contain the URL."
+  ],
+  "nonblocking_findings": [
+    "F2 [Medium] review-b: demo-seed.ts:327-363 and :1009 (seedDemoCredentials, unchanged since round 1). The demo123 hash is still set on 8 accounts including demo-admin. The F1 guard fix closes it. No second fix is needed. The password is already public through the unauthenticated GET app/api/v1/demo/accounts/route.ts:3-52.",
+    "F3 [Low] review-b: apps/reading-advantage/server/controllers/user-controller.ts:385-415. The new existence check applies only when data.articleId is set. A client that posts ARTICLE_READ with a UUID in targetId and no articleId skips the check and earns XP for an invented target. This is the same residual as round 1 F3. XP stays server-owned and idempotent per user, type and target. The FR-3 item of the spec owns the real fix: look up the resolved finalTargetId in articles (and chapters or stories as needed) before credit. The new check reads the global articles table by id and returns a fixed 400, so no cross-tenant read is added.",
+    "F9 [Low] review-b: packages/db/src/client.ts:20-23 through connection-options.ts:12 (pre-existing). A malformed non-empty DATABASE_URL makes `new URL` throw ERR_INVALID_URL with the full input, password included (node check: error keys code, input). The static import of @reading-advantage/db at demo-seed.ts:2 runs before the guard, and main().catch prints the error. The guard message itself is a fixed string (demo-seed.ts:990) and prints no URL. Fix: catch the parse error in getDatabaseSocketPath and rethrow a message without the input.",
+    "F10 [Low] review-b: apps/reading-advantage/components/lesson/phases/phase5-deep-reading.tsx:154-168. resolveDemoMediaUrl(effectiveAudioUrl) now always passes a non-manifest value to getGcsTtsAudioUrl, which prefixes the GCS base. An audioUrl that is already an absolute http URL is mangled into the bucket path, and the old startsWith(\"http\") branch no longer runs. No security effect, because the value comes from article data. Fix: call resolveDemoMediaUrl only when !effectiveAudioUrl.startsWith(\"http\").",
+    "F11 [Nit] review-b: apps/reading-advantage/lib/demo-media.ts:16-19. DEMO_ARTICLE_IDS holds the random UUID of one local review row (8b4778e3-...). seed.ts creates ids with defaultRandom, so the id means nothing in another database. The topic marker demo-lesson (set by the seed at demo-seed.ts) already identifies demo rows. Remove the hard-coded UUID. The id is not a secret and not personal data.",
+    "F4 [Low] review-b: apps/reading-advantage/cloudbuild.yaml:7-62 (unchanged since round 1): dead secret --build-arg values. Route to the production deploy track.",
+    "F8 [Info] review-b: pre-existing route demo/refresh returns error.message in details (route.ts:48) and auth-controller.ts:75 compares the Access-Key with !==. Route to the owner."
+  ],
+  "evidence": [
+    "HEAD was 4909bf7a2689ca43e3e9716bd5c1ba801bea4aba at entry and at exit. Branch is reading/standard-base. A2 and A6 do not apply: the diff since 0fac65c9e has no draft-to-published flip, no consent or anonymization code, and no security state claimed resolved.",
+    "F1 Lorem scope verified fixed: demo-seed.ts:436-444 selects with and(eq(articles.isPublic, true), ilike(articles.content, \"Lorem ipsum dolor sit amet%\")), orderBy(articles.id) and limit(25). seed.ts inserts exactly that content. generateInitialActivities (:838-841) only reads public articles to attach rows for the demo students and does not write to articles.",
+    "F1 guard matrix, node check of `new URL(u).hostname` against the list [localhost, 127.0.0.1, ::1, host.containers.internal] with the guard code of demo-seed.ts:979-991. Refused: empty string, a text that is not a URL, `postgresql://u:p@/db?host=/cloudsql/p:r:i` (empty hostname), 10.1.2.3, `postgres://x@evil/localhost` (hostname evil), `postgres://localhost@evil.com/db` and `postgres://localhost:pw@evil.com:5432/db` (hostname evil.com), `postgres://u:p@localhost.evil.com/db`, `postgres://u:p@evil.com/db?host=localhost`, LOCALHOST (upper case) and `localhost.` (trailing dot). Accepted: the acceptance URL, 127.0.0.1, host.containers.internal. Wrongly refused: `postgres://u:p@[::1]:5432/db`, because the hostname is `[::1]` with brackets. Wrongly accepted: `postgres://u:p@localhost:5432/db?host=/cloudsql/p:r:i`, `postgres://u:p@localhost/db?host=evil.example.com` and `...?host=34.1.2.3&port=5432`. The first of these is the documented production Cloud SQL form.",
+    "Why the localhost form reaches Cloud SQL: connection-options.ts:6-15 returns the host parameter when it starts with /, and :53-60 sets options.path to that socket. node_modules/postgres/src/index.js:438 and :463 show that postgres.js honors options.path over the URL hostname. connection-options.test.ts:9-15 asserts the path for the exact URL form that the deploy docs give.",
+    "Guard error text: demo-seed.ts:990 throws the fixed string `Demo seed refuses a remote database target`. It holds no URL, no host and no process.env value. ALLOW_DEMO_SEED_REMOTE is read at :988 and only the value 1 opens the guard. Empty or invalid DATABASE_URL yields hostname empty and is refused. A malformed non-empty URL throws earlier at import, with the input in the error (F9).",
+    "demo-seed-th.ts (72 lines) holds static Thai topic words, digit mapping and fixed sentences. It holds no secret, no email, no name and no personal data. demo-seed.ts account names and emails are the unchanged public demo list. The Thai catalog additions in locales hold only static labels (Health, Technology, Poetry, unavailable-state texts).",
+    "Target validation: user-controller.ts:385-415 looks up articles by data.articleId, a global content table, and returns a fixed 400 for a UUID-shaped id that is absent. It adds no read of another school's data and no new unauthenticated path: assertSelfOrAllowedStaff at :337 is unchanged. The earlier format filter at :370-382 is unchanged. The reserved-target 400 is unchanged.",
+    "Other changed lines: question-controller.ts keeps the 401 for a missing session and only replaces the any cast with typeof loadedQuestions. lib/question-state.ts maps a value to an enum and returns ERROR for unknown input. question-unavailable.tsx renders fixed translated text with no answer control. select.tsx:27-31 uses `NEXT_PUBLIC_BASE_URL ?? \"\"`, a build-time value, not user input, so it adds no open URL and no SSRF on a client fetch. article-card.tsx and phase1-introduction.tsx render image_description as alt text through React escaping and pass only resolveDemoCoverUrl output (fixed /demo-lesson/cover.webp or the fixed GCS host plus the database id) to Image. demo-media.ts:47 now uses Object.hasOwn (round 1 F5 closed), and no path traversal exists.",
+    "Zero-High and zero-Critical state: not reached. One High remains, F1 guard part. After the fix above, I find no other High or Critical in the diff 0fac65c9e..4909bf7a2.",
+    "Light checks only: no heavy gate, no Jest run, no container start, no push, no gcloud. seed-guard.test.ts reads demo-seed.ts as text and never calls the guard, so it passes while the bypass exists."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after); git diff --stat 0fac65c9e..HEAD -- . ':!measure/runs'",
+    "git diff 0fac65c9e..HEAD -- apps/reading-advantage/server apps/reading-advantage/components apps/reading-advantage/lib apps/reading-advantage/scripts/seed/demo-seed.ts apps/reading-advantage/locales",
+    "node -e guard matrix over 19 DATABASE_URL strings with the guard code of demo-seed.ts:979-991",
+    "node -e new URL error input check",
+    "grep and read of node_modules/postgres/src/index.js:430-500 and packages/db/src/connection-options.ts and its test"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [
+    "F1: seed-guard.test.ts asserts source text and does not execute the guard, so it cannot detect the Cloud SQL URL bypass."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [
+    "F1: demo-seed.ts stays reachable from the production service through the access-key route demo/refresh because the guard accepts the production DATABASE_URL form."
+  ],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The Lorem scope at demo-seed.ts:436-444 works, but the hostname-only guard at :979-991 accepts the production localhost?host=/cloudsql URL."},
+    {"axis": "test_meaning", "score": 2, "evidence": "seed-guard.test.ts greps the source text and never calls the guard, so a bypassable guard passes it."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The 29 changed product paths serve the QA closeouts; the hard-coded evidence UUID in demo-media.ts:16-19 is the one extra."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "A node matrix over 19 URLs plus connection-options.ts:6-60 and its test at :9-15 prove the bypass."}
+  ]
+}
