@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+const isJest = process.env.NODE_ENV === "test";
+
 const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
   transpilePackages: [
@@ -11,7 +13,7 @@ const nextConfig: NextConfig = {
     "@reading-advantage/game-contracts",
     "@reading-advantage/ui",
     "@reading-advantage/utils",
-    "oxc-parser",
+    ...(isJest ? ["oxc-parser"] : []),
   ],
   allowedDevOrigins: ["127.0.0.1"],
   reactStrictMode: false,
@@ -47,7 +49,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   productionBrowserSourceMaps: false,
-  serverExternalPackages: ["text-readability-ts", "oxc-parser"],
+  serverExternalPackages: isJest ? ["text-readability-ts"] : ["text-readability-ts", "oxc-parser"],
   async headers() {
     return [
       {
