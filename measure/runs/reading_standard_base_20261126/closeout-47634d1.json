@@ -17,7 +17,7 @@
     "in_progress_tilde": 0,
     "pending_space": 0,
     "blocked_b": 1,
-    "blocked_detail": "P4-FU1: localized sign-in message for reason=expired and reason=error — deferred:thai"
+    "blocked_detail": "P4-FU1: localized sign-in message for reason=expired and reason=error \u2014 deferred:thai"
   },
   "accepted_gate_notes": [
     "packages/db suite exits 1 on 40 tests equal to the phase-base set: 31 env-gated company-identity tests and 9 drizzle045 governance tests.",
@@ -79,5 +79,10 @@
   "prod_wiring_violations": [],
   "route_parity_violations": [],
   "retry_recommendation": "none",
-  "confidence": "high"
+  "confidence": "high",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "Accepted: packages/db exits 1 on 40 tests equal to the phase-base set (31 env-gated company-identity, 9 drizzle045 governance)",
+    "Accepted: measure/doctor.sh exits 1 on the repo-wide analyzer snapshot hash, identical at the phase base and origin/master d01ba7227"
+  ]
 }
