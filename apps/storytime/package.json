@@ -39,7 +39,7 @@
     "oxc-parser": "0.148.0",
     "tailwindcss": "catalog:",
     "tsx": "catalog:",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "unrs-resolver": "1.12.2",
     "vitest": "4.1.8"
   }

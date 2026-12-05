@@ -36,7 +36,7 @@
     "@vitejs/plugin-rsc": "^0.5.27",
     "jsdom": "catalog:",
     "oxc-parser": "0.148.0",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "typescript5": "npm:typescript@5.9.3",
     "vite": "8.1.0",
     "vitest": "4.1.8",

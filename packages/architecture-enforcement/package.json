@@ -28,7 +28,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "typescript5": "npm:typescript@5.9.3",
     "zod": "catalog:"
   },

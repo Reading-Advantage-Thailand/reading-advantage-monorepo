@@ -28,6 +28,7 @@
   "devDependencies": {
     "@reading-advantage/config": "workspace:*",
     "@types/node": "catalog:",
+    "typescript": "7.0.2",
     "vitest": "4.1.8"
   }
 }

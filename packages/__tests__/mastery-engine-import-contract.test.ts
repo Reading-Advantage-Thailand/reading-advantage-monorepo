@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import * as ts from "typescript";
+import { parseSync } from "oxc-parser";
 import { describe, expect, it } from "vitest";
 
 const repositoryRoot = resolve(
@@ -149,35 +149,65 @@ function productionTypeScriptFiles(directory: string): string[] {
 
 function importSpecifiers(source: string, fileName: string): string[] {
   const specifiers: string[] = [];
-  const sourceFile = ts.createSourceFile(
-    fileName,
-    source,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TS,
-  );
+  type AstNode = { type: string; [key: string]: unknown };
+  const parsed = parseSync(fileName, source, {
+    lang: fileName.endsWith(".tsx") ? "tsx" : "ts",
+    sourceType: "module",
+  });
 
-  function visit(node: ts.Node): void {
+  function visit(node: AstNode): void {
     if (
-      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
-      node.moduleSpecifier &&
-      ts.isStringLiteral(node.moduleSpecifier)
+      node.type === "ImportDeclaration" ||
+      node.type === "ExportNamedDeclaration" ||
+      node.type === "ExportAllDeclaration"
     ) {
-      specifiers.push(node.moduleSpecifier.text);
+      const moduleSource = node.source as AstNode | null | undefined;
+      if (
+        moduleSource?.type === "Literal" &&
+        typeof moduleSource.value === "string"
+      ) {
+        specifiers.push(moduleSource.value);
+      }
     } else if (
-      ts.isCallExpression(node) &&
-      node.arguments.length > 0 &&
-      ts.isStringLiteral(node.arguments[0]) &&
-      (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
-        (ts.isIdentifier(node.expression) && node.expression.text === "require"))
+      node.type === "CallExpression" ||
+      node.type === "ImportExpression"
     ) {
-      specifiers.push(node.arguments[0].text);
+      const callee =
+        node.type === "CallExpression" ? (node.callee as AstNode | null) : null;
+      const args =
+        node.type === "CallExpression"
+          ? ((node.arguments as AstNode[] | undefined) ?? [])
+          : ([node.source] as AstNode[]);
+      const isDynamicImport = node.type === "ImportExpression";
+      const isImportKeyword = callee?.type === "Import";
+      const isRequire =
+        callee?.type === "Identifier" && callee.name === "require";
+      if (
+        (isDynamicImport || isImportKeyword || isRequire) &&
+        args[0]?.type === "Literal" &&
+        typeof args[0].value === "string"
+      ) {
+        specifiers.push(args[0].value);
+      }
     }
 
-    ts.forEachChild(node, visit);
+    for (const [key, value] of Object.entries(node)) {
+      if (key === "parent") continue;
+      if (Array.isArray(value)) {
+        for (const child of value) {
+          if (child && typeof child === "object" && "type" in child) {
+            visit(child as AstNode);
+          }
+        }
+      } else if (value && typeof value === "object" && "type" in value) {
+        visit(value as AstNode);
+      }
+    }
   }
 
-  visit(sourceFile);
+  if (parsed.errors.length === 0) {
+    visit(parsed.program as unknown as AstNode);
+  }
   return specifiers;
 }
 

@@ -33,7 +33,7 @@
     "oxc-parser": "0.148.0",
     "react": "19.2.9",
     "react-dom": "19.2.9",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "vitest": "4.1.8"
   },
   "peerDependencies": {
