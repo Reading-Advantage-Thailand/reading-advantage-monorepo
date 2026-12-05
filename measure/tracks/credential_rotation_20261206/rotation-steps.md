@@ -79,11 +79,12 @@ Each follows the same shape: replace with keyless auth, or prove unused.
 
 ### 1.5 GitHub CI carrier `secrets.GCP_SERVICE_ACCOUNT` — PM runs
 
-If step 0 (command 4.6 plus the 4.2 key ids) shows this GitHub secret holds
-one of the old keys: create a replacement credential for the same service
-account, update the GitHub secret in repository Settings, re-run one
-no-op workflow to prove auth works, then disable the old key id. If it
-holds a newer key, leave it and record the key id locally.
+The 2026-12-05 11:40 listing shows only its update time, not its key id, so
+it is still unbound. If the PM binds it to one of the old key ids: create a
+replacement credential for the same service account, update the GitHub secret
+in repository Settings, re-run one no-op workflow to prove auth works, then
+disable the old key id. If it holds a newer key, leave it and record the key
+id locally.
 
 ## 2. Cloud SQL passwords — PM runs, in this order
 
@@ -110,23 +111,40 @@ on Sunday and keep each login's window separate.
 
 ### 2.1 `postgres` and `admin-reading-advantage` — PM runs
 
-1. Confirm with 4.5 plus step 0 that no app secret carries the login.
+Blocked until the PM binds the consumers of `ta-database_url`,
+`ta-database_url_primary_advantage`, and `ta-database_url_reading_advantage`
+(all carry the `postgres` login): list which service reads each secret and
+fold that service into the window below. `admin-reading-advantage` has no
+secret carrier in the listing.
+
+1. Confirm with 4.5 plus step 0 that no other app secret carries the login.
 2. Set the password (prompted, never in argv or a file):
    `gcloud sql users set-password <LOGIN> --instance=cloud-sql --project=reading-advantage --prompt-for-password`
-3. Verify with a local Cloud SQL Auth Proxy connection as that login
-   (password typed at the prompt), then close it. No service check applies.
+3. At once, add one new version to each secret carrying the login from stdin
+   (values typed or piped, never stored), and deploy a new revision of each
+   bound consumer service with the same no-traffic tag pattern.
+4. Verify with a local Cloud SQL Auth Proxy connection as that login
+   (password typed at the prompt) plus the consumer smoke, then close it.
 
 ### 2.2 `reading-advantage-production` — PM runs
 
+Carried in three secrets: `ra-web-database-url`, `ra-web-database-url-v2`,
+and `CODECAMP_DATABASE_URL` (codecamp service). All three need the new
+version in the same window, or the service whose secret was missed loses its
+database.
+
 1. Set the password with the `--prompt-for-password` command of 2.1.
-2. At once, add one new version to each secret from stdin (values typed or
-   piped, never stored):
+2. At once, add one new version to each of the three secrets from stdin
+   (values typed or piped, never stored):
    `gcloud secrets versions add ra-web-database-url --project=reading-advantage --data-file=-`
    `gcloud secrets versions add ra-web-database-url-v2 --project=reading-advantage --data-file=-`
-3. Deploy a new no-traffic revision of `reading-advantage-web` with the
-   same tag pattern as the cutover, so it resolves the new versions.
-4. Smoke on the tag URL: sign-in, one MCQ answer, one game completion, the
-   xp-logs page (the cutover smoke). Move traffic only when the smoke passes.
+   `gcloud secrets versions add CODECAMP_DATABASE_URL --project=reading-advantage --data-file=-`
+3. Deploy a new no-traffic revision of `reading-advantage-web` and of the
+   codecamp service with the same tag pattern as the cutover, so each
+   resolves the new versions.
+4. Smoke on the tag URLs: Reading sign-in, one MCQ answer, one game
+   completion, the xp-logs page (the cutover smoke); the codecamp smoke.
+   Move traffic only when each smoke passes.
 5. Record locally: after this rotation the pre-cutover rollback revision
    `reading-advantage-web-00794-sdj` pins the old password version and can
    no longer reach its database. A later rollback needs a fresh revision
@@ -134,16 +152,81 @@ on Sunday and keep each login's window separate.
 
 ### 2.3 `primary-production` — PM runs
 
-Same shape as 2.2 against the Primary service: set password, new versions
-of `PRIMARY_V2_DATABASE_URL` (and legacy Primary `DATABASE_URL` only if a
-routed revision still reads it), new no-traffic revision with the Primary
-tag pattern, Primary smoke, then traffic only on a pass.
+`PRIMARY_V2_DATABASE_URL` (and the legacy Primary `DATABASE_URL`) are not in
+the `reading-advantage` listing: the PM confirms which project holds them
+before rotating. Then the same shape as 2.2 against the Primary service:
+set password, new versions of the Primary secrets (legacy only if a routed
+revision still reads it), new no-traffic revision with the Primary tag
+pattern, Primary smoke, then traffic only on a pass.
 
-## 3. OAuth client `1090865515742-6cpc...` — PM runs
+## 3. API-key and app secrets (widened scope) — PM runs
+
+Consumers are the legacy revision `reading-advantage-web-00794-sdj` and the
+new monorepo revision (deployed tonight by digest), listed separately where
+they differ. Nothing changes before the cutover ends. Each secret follows
+the same shape: create the new value at its source, add one Secret Manager
+version entered by the PM (`--data-file=-`, never stored), deploy new
+no-traffic revisions of the bound consumers, check, then revoke the old
+value at its source.
+
+### 3.1 `ra-web-openai-api-key` — PM runs
+
+1. Create a new key in the OpenAI console.
+2. Add it as a new version of `ra-web-openai-api-key`.
+3. Deploy new no-traffic revisions of both Reading revisions' service (one
+   deploy covers both consumers: legacy `00794-sdj` stays pinned, the new
+   revision resolves the new version), smoke one AI path on the tag URL.
+4. Revoke the old key in the OpenAI console.
+
+### 3.2 `ra-web-google-text-to-speech-api-key` — PM runs
+
+1. Create a new API key in the Google Cloud console.
+2. New secret version, new no-traffic revision, smoke one TTS-backed path.
+3. Restrict the old API key first; deletion of an API key is Daniel's
+   deletion gate, so write down the restriction and Daniel decides deletion.
+
+### 3.3 `ra-web-discord-webhook-url` — PM runs
+
+1. Regenerate the webhook in the Discord channel settings.
+2. New secret version, new no-traffic revision, send one test notification.
+3. The old webhook URL dies on regeneration; nothing further to revoke.
+
+### 3.4 `ra-web-classroom-client-secret` — PM runs
+
+1. The PM reads the secret date in the console on Sunday before the
+   rotation (same console path as section 4).
+2. Reset the secret in the Google Cloud console for the Classroom OAuth
+   client.
+3. New secret version, new no-traffic revision, smoke the Classroom course
+   list flow on the tag URL.
+4. The reset kills the old secret at the source; nothing further to revoke.
+
+### 3.5 `ra-web-access-key` — PM runs
+
+Internal random value: the PM generates a fresh one locally (never stored),
+adds the new version, deploys the new no-traffic revision, smokes the
+scheduler path, and records locally that the old value is dead.
+
+### 3.6 `ra-web-nextauth-secret` — PM runs
+
+Same shape as 3.5, with one warning: rotating this secret signs every user
+out (all sessions invalidate). The PM announces the sign-out before the
+window. The new revision carries the name but no code reads it; only the
+legacy revision `00794-sdj` consumes it.
+
+### 3.7 `ra-web-auth-google-secret` — PM runs
+
+Legacy revision `00794-sdj` is the only consumer; the new build no longer
+reads `AUTH_GOOGLE_*` after P5.9. If Google sign-in stays removed, no
+replacement is needed: after the legacy revision is retired, revoke the
+client secret in the console. If sign-in returns, follow the 3.4 shape for
+the sign-in OAuth client.
+
+## 4. OAuth client `1090865515742-6cpc...` — PM runs
 
 `gcloud` cannot list OAuth client secret age. In the console go to APIs &
 Services -> Credentials -> OAuth 2.0 Client IDs -> the `6cpc` client and
-read the client secret creation date. Plan a new client secret only if it
+read the client secret creation date on Sunday before the rotation. Plan a new client secret only if it
 predates 2025-07. If yes: create it in the console, add it as a new version
 of the matching secret (`ra-web-auth-google-secret` for sign-in,
 `ra-web-classroom-client-secret` for Classroom), deploy a new no-traffic
@@ -152,10 +235,11 @@ list), then delete the old client secret in the console. Note: Google
 sign-in is removed from the app (P5.9), so a sign-in-client secret may need
 no replacement at all — record the decision locally.
 
-## 4. Done check — PM runs
+## 5. Done check — PM runs
 
 - `gcloud iam service-accounts keys list` (4.2) shows every pre-2025-07 key
-  id as disabled.
+  id as disabled, including `f6bf8ae0ee3d`, the five firebase keys,
+  `c5eb30918249`, `0086052bf87c`, `612cb512e57a`, and `845259644e9349`.
 - `gcloud sql users list` (4.5) still lists the four logins; each accepts
   only the new password (proved by 2.1 to 2.3).
 - `reading-advantage-web` serves 100 % from a revision with the new

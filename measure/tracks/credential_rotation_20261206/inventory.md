@@ -24,6 +24,8 @@ The PM confirms each address with the list command in section 4.
 | Caution | A `?key=` parameter carries a Google API key, not a service-account private key. Whether this secret holds the `tts-api` key body, an API key, or something else is unknown from the repo; the PM checks the secret's key type without pasting it (section 4). |
 | Keyless possible | Yes for TTS: call the Text-to-Speech API with Application Default Credentials from the Cloud Run runtime service account instead of a `?key=` parameter. Code change (task 1.2). |
 | Default replacement | If the secret holds an API key, leave it (API keys are not service-account keys). If it holds the `tts-api` key, replace with ADC or a fresh key in the same secret, then disable the old key. |
+| Key id (PM listing 2026-12-05 11:40) | `f6bf8ae0ee3d` (created 2024-06-16, enabled). No other `tts-api` key is listed. |
+| Verdict | Unbound: no secret, no env, no CI secret holds it. The TTS paths use an API-key parameter, which cannot carry a service-account key. Proven unused by every bindable consumer; disable after the PM's auth-activity check. |
 
 ### 1.2 `firebase-adminsdk-anp0u` — keys 2023-12-08, 2024-10-02, 2024-11-07, 2025-02-07, 2025-05-06
 
@@ -33,6 +35,8 @@ The PM confirms each address with the list command in section 4.
 | Code use | None. `firebase-admin` has no import in `apps/reading-advantage` source (enforced by `apps/reading-advantage/__tests__/controllers/firebase-storage-removal-red.test.ts:24`). The deploy plan records both Firebase names as carried but unused (`production-deploy-plan.md` section 4.1 in the `reading_standard_base_20261126` track). |
 | Keyless possible | Not applicable: unused. |
 | Default replacement | Stop carrying `FIREBASE_PRIVATE_KEY` / `FIREBASE_CLIENT_EMAIL` on new revisions (task 1.2), then disable all five keys. |
+| Key ids (PM listing 2026-12-05 11:40) | Enabled: `b5697727e9b3` (2023-12-08), `20849c5f6f03` (2024-10-02), `4ecab2b12fd2` (2024-11-07), `2c2815af536a` (2025-02-07), `8faf734bb18f` (2025-05-06). Already disabled: `1641d0b4fc12` (2023-09-27) — untouched. Carrier `ra-web-firebase-private-key` holds a bare private key (not JSON), bound by the `FIREBASE_CLIENT_EMAIL` env name. |
+| Verdict | Used by `reading-advantage-web` only as a carried secret: the legacy revision `00794-sdj` and the new revision carry it, but no code reads it. Drop the env from new revisions, then disable the five enabled keys. |
 
 ### 1.3 `database` — key 2025-05-06
 
@@ -42,6 +46,8 @@ The PM confirms each address with the list command in section 4.
 | Candidate carriers | None identified. `DATABASE_URL` secrets (`ra-web-database-url`, `ra-web-database-url-v2`) carry Cloud SQL passwords, not service-account keys. Cloud Build migrate steps run `cloud-sql-proxy` with the build service account's IAM (`apps/primary-advantage/cloudbuild-traffic.yaml:35,44,53`; same pattern in sales, accounting, codecamp traffic files) — no key file. |
 | Keyless possible | Yes: Cloud Run `--add-cloudsql-instances` with `roles/cloudsql.client` on the runtime service account (already the live setup, PV-2); Cloud Build steps with the build service account. |
 | Default replacement | If the PM's key listing shows it is still referenced (section 4), replace with IAM-based proxy access; else prove unused and disable. |
+| Key ids (PM listing 2026-12-05 11:40) | Already disabled: `027dd975e3d2` (2023-07-24) — untouched. Enabled: `c5eb30918249` (2025-05-06). Carrier `ra-web-service-account-key` holds this key (`client_email` = `database@reading-advantage.iam.gserviceaccount.com`). |
+| Verdict | Used by `reading-advantage-web`: `apps/reading-advantage/utils/storage.ts:3-22` parses the secret JSON for Cloud Storage access. Both the legacy revision `00794-sdj` and the new revision carry it. Replacement: fresh JSON key in the same secret, or ADC on the runtime service account (task 1.2 note). |
 
 ### 1.4 `admin-google-classroom` — key 2025-02-14
 
@@ -51,6 +57,8 @@ The PM confirms each address with the list command in section 4.
 | Caution | An OAuth client secret is not a service-account key. The `admin-google-classroom` key may belong to an admin script outside this repo. Unknown from the repo; the PM checks (section 4). |
 | Keyless possible | For Classroom calls: domain-wide delegation still needs a service account, but the runtime service account can impersonate it instead of holding a key. Code change (task 1.2). |
 | Default replacement | If unused, disable. If an admin flow needs it, mint a fresh key into the same carrier only the PM knows, then disable the old key. |
+| Key id (PM listing 2026-12-05 11:40) | `0086052bf87c` (created 2025-02-14, enabled). No other `admin-google-classroom` key is listed. |
+| Verdict | Unbound: no secret, no env, no CI secret holds it. The Classroom integration uses the OAuth client secret `ra-web-classroom-client-secret`, not this key. Proven unused by every bindable consumer; disable after the PM's auth-activity check. |
 
 ### 1.5 `vertex-ai` — key 2024-12-24
 
@@ -60,6 +68,8 @@ The PM confirms each address with the list command in section 4.
 | Code use | `apps/reading-advantage/utils/google.ts:13-14`, `apps/reading-advantage/utils/storage.ts` pattern, `packages/reading-advantage-scripts/googleai.js:16-17`, `packages/ai/src/client.ts:71-72` with `packages/ai/src/types.ts:268-270`. Also `apps/primary-advantage/cloudbuild.yaml:49-50,74-75` (different project, same pattern). |
 | Keyless possible | Yes. `packages/ai` already treats both fields as optional (`packages/ai/src/client.ts:68`, `packages/ai/src/providers/vertex.ts:7-18`); the accounting track runs Vertex on Application Default Credentials. Grant the runtime service account the Vertex role and drop the key (task 1.2). |
 | Default replacement | ADC on the Cloud Run runtime service account; delete the `VERTEX_PRIVATE_KEY` env from new revisions. |
+| Key id (PM listing 2026-12-05 11:40) | `612cb512e57a` (created 2024-12-24, enabled). No other `vertex-ai` key is listed. Carrier `ra-web-vertex-private-key` holds a bare private key (not JSON), bound by the `VERTEX_CLIENT_EMAIL` env name. |
+| Verdict | Used by `reading-advantage-web`: both the legacy revision `00794-sdj` and the new revision carry it. Replacement stands: ADC on the runtime service account (task 1.2). |
 
 ### 1.6 `cloudsql-proxy` — key 2025-06-24
 
@@ -68,15 +78,17 @@ The PM confirms each address with the list command in section 4.
 | Where referenced | No reference in the monorepo. `apps/reading-advantage/cloud-sql-proxy` and `apps/reading-advantage/cloud-sql-proxy.exe` are git-tracked proxy executables, not credentials. Every Cloud Build migrate/doctor step downloads the proxy and authenticates with the build service account's IAM — no key file. |
 | Keyless possible | Yes: unchanged current pattern (`--add-cloudsql-instances` on Cloud Run, build-SA IAM on Cloud Build). |
 | Default replacement | Prove unused (section 4) and disable. |
+| Key ids (PM listing 2026-12-05 11:40) | `845259644e93` (created 2025-06-24, enabled). A newer key `2a0eff2e014b` (2026-05-26) is out of scope and untouched. |
+| Verdict | Unbound: no secret, no env, no CI secret holds the 2025-06-24 key. Every proxy use in the repo authenticates with service-account IAM. Proven unused by every bindable consumer; disable after the PM's auth-activity check. |
 
 ## 2. Cloud SQL `cloud-sql` users: `postgres`, `admin-reading-advantage`, `reading-advantage-production`, `primary-production`
 
-| Login | Where referenced (names only) |
-| --- | --- |
-| `reading-advantage-production` | Runtime and owner login of the live Reading app and database `reading_advantage` (PV-4 in `pv-answers.md`, both copies). Carried in secrets `ra-web-database-url` (legacy database) and `ra-web-database-url-v2` (new database `reading_advantage_v2`, same login and socket). Also named as the login of a `codecamp_advantage` socket URL in `docs/deployment/gcp-cloud-run-monorepo-deployment.md:177`. |
-| `primary-production` | No direct repo reference to the login name. Primary runtime secrets are `PRIMARY_V2_DATABASE_URL` (new) and the legacy Primary `DATABASE_URL` (`apps/primary-advantage/cloudbuild-traffic.yaml:72-78`; `docs/deployment/primary-cutover-migration-spec.md`). Which login each carries is known only from the secret values; the PM notes it locally without pasting (rotation-steps, step order). |
-| `postgres` | No repo reference. Instance default superuser-style admin login; used only from the PM's approved admin path (interactive `\password` / proxy, `review-deploy.md` section 2). No app secret is expected to carry it; the PM confirms with the users list. |
-| `admin-reading-advantage` | No repo reference. Admin login; same handling as `postgres`. |
+| Login | Where referenced (names only) | Secrets carrying it (PM listing 2026-12-05 11:40) |
+| --- | --- | --- |
+| `reading-advantage-production` | Runtime and owner login of the live Reading app and database `reading_advantage` (PV-4 in `pv-answers.md`, both copies). Also named as the login of a `codecamp_advantage` socket URL in `docs/deployment/gcp-cloud-run-monorepo-deployment.md:177`. | `ra-web-database-url` (legacy database), `ra-web-database-url-v2` (new database `reading_advantage_v2`), `CODECAMP_DATABASE_URL` (codecamp service). Rotating this login touches Reading and Codecamp: same window (rotation-steps 2.2). |
+| `primary-production` | No direct repo reference to the login name. Primary runtime secrets are `PRIMARY_V2_DATABASE_URL` (new) and the legacy Primary `DATABASE_URL` (`apps/primary-advantage/cloudbuild-traffic.yaml:72-78`; `docs/deployment/primary-cutover-migration-spec.md`). | Neither secret is in the `reading-advantage` listing: they live in another project (presumably `primary-advantage`). The PM confirms their location before rotating. |
+| `postgres` | No repo reference. Instance default admin login; used only from the PM's approved admin path (interactive `\password` / proxy, `review-deploy.md` section 2). | `ta-database_url`, `ta-database_url_primary_advantage`, `ta-database_url_reading_advantage` (all `postgres` login). Rotation is blocked until the PM binds these three secrets to their consumer service; then the same window (rotation-steps 2.1). |
+| `admin-reading-advantage` | No repo reference. Admin login; same handling as `postgres`. | No secret in the listing carries it. |
 
 ## 3. OAuth client `1090865515742-6cpc...`
 
@@ -90,6 +102,14 @@ The repo names two OAuth clients, neither with a `6cpc` prefix:
 The `6cpc` client is not in the repo. The PM checks its secret age in the console (section 4); `gcloud` cannot list OAuth client secret age.
 
 ## 4. Unknown from the repo — the PM runs these read-only commands
+
+Update 2026-12-05 11:40: the PM ran 4.1 to 4.6 and `listings.txt` binds every
+old key and every `*DATABASE_URL` secret (sections 1 and 2 above). Still
+open: which key id backs the GitHub secret `GCP_SERVICE_ACCOUNT` (the listing
+shows only its update time `2026-05-23T03:55:39Z`, not its key); which service
+reads the `ta-database_url*` secrets and the pre-2025-07 orphans of section 5;
+the OAuth client secret date (console only). `docker-service-account` has no
+user-managed keys listed.
 
 Nothing here changes state. Every command prints names, dates, or non-secret settings only.
 
@@ -121,6 +141,33 @@ Two local-only checks (PM terminal, never pasted anywhere): read the `client_ema
 
 OAuth console path (no `gcloud` equivalent): Google Cloud console -> APIs & Services -> Credentials -> OAuth 2.0 Client IDs -> the `1090865515742-6cpc...` client -> client secret creation date. Plan a new secret only if it predates 2025-07.
 
-## 5. Sources read
+## 5. App and API-key secrets (widened scope, PM 2026-12-05 11:40)
+
+Dates are the listing's secret creation dates. Consumers list the legacy
+revision `reading-advantage-web-00794-sdj` and the new monorepo revision
+(deployed tonight by digest) separately: both currently carry these names,
+except where noted. Nothing changes before the cutover ends.
+
+| Secret (listing name) | Created | Consumer service(s) | Value owner |
+| --- | --- | --- | --- |
+| `ra-web-openai-api-key` | 2026-06-24 | `reading-advantage-web`, both revisions (`OPENAI_API_KEY`) | OpenAI console |
+| `ra-web-nextauth-secret` | 2026-06-24 | `reading-advantage-web`, legacy revision (`NEXTAUTH_SECRET`); the new revision carries the name but no code reads it | internal random |
+| `ra-web-auth-google-secret` | 2026-06-24 | `reading-advantage-web`, legacy revision only (`AUTH_GOOGLE_SECRET`); after P5.9 the new build no longer reads `AUTH_GOOGLE_*` | Google OAuth client (sign-in) |
+| `ra-web-access-key` | 2026-06-24 | `reading-advantage-web`, both revisions (`ACCESS_KEY`, scheduler key) | internal random |
+| `ra-web-discord-webhook-url` | 2026-06-24 | `reading-advantage-web`, both revisions (`DISCORD_WEBHOOK_URL`) | Discord channel webhook |
+| `ra-web-google-text-to-speech-api-key` | 2026-06-24 | `reading-advantage-web`, both revisions (`GOOGLE_TEXT_TO_SPEECH_API_KEY`, TTS and Translate `?key=`) | Google Cloud console API key |
+| `ra-web-classroom-client-secret` | 2026-06-24 | `reading-advantage-web`, both revisions (`CLASSROOM_CLIENT_SECRET`, Classroom OAuth) | Google OAuth client (classroom) |
+
+Pre-2025-07 orphans: consumer unknown from the repo; the PM binds each to
+its consumer with service describes before any rotation step. `FIREBASE_PRIVATE_KEY`,
+`FIREBASE_CLIENT_EMAIL`, `FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_API_KEY`,
+`NEXT_PUBLIC_FIREBASE_APP_ID`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`,
+`NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID`, `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`,
+`NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`
+(all 2024-11-10); `Goole_Cloud_API_Key` and `OpenAI_API_Key` (both 2023-12-15).
+None of these is read by the live `reading-advantage-web` revision (section 4.4
+lists its full env set).
+
+## 6. Sources read
 
 `apps/reading-advantage/cloudbuild.yaml` (all 29 substitution names; no `cloudbuild.legacy.yaml` exists — this file is the legacy one); `apps/reading-advantage/Dockerfile:9-64`; `apps/reading-advantage/lib/env.ts:28-57`; `apps/reading-advantage/utils/{storage,google,classroom}.ts`; `apps/reading-advantage/server/controllers/article-controller.ts:664-671`; `apps/reading-advantage/utils/storage.ts:3-22`; `apps/primary-advantage/cloudbuild.yaml:49-50,74-75`; `apps/{sales,accounting,codecamp,primary}-advantage/cloudbuild-traffic.yaml`; `.github/workflows/cd-apps.yml:102-106` (`secrets.GCP_PROJECT_ID`, `secrets.GCP_SERVICE_ACCOUNT`); `scripts/ci/__tests__/cloudbuild-files.test.mjs`; `docs/deployment/{gcp-cloud-run-monorepo-deployment,primary-cutover-migration-spec,sales-database-role-provisioning,tutor-switch-brief}.md`; `measure/archive/gcp_cost_settings_20261129/evidence/{gcr-triggers-reading-advantage.json,describe-before-reading-advantage-reading-advantage-web.json}` (env and secret names only); `reading_standard_base_20261126/{production-deploy-plan,cutover-auth-env,review-deploy,pv-answers}.md` (read-only copies under `/home/daniebo/Desktop/rama-worktrees/reading-standard-base/`); `/home/daniebo/review-p48/p57/pv-answers.md`.
