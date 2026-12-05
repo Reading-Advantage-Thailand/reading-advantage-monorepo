@@ -109,22 +109,70 @@ on Sunday and keep each login's window separate.
    routed revision still reads it). Independent of step 3, but last so the
    Reading service is verified healthy first.
 
-### 2.1 `postgres` and `admin-reading-advantage` — PM runs
+### 2.1 `postgres` block (TA/Tutor services, jobs, and Primary) — PM runs
 
-Blocked until the PM binds the consumers of `ta-database_url`,
-`ta-database_url_primary_advantage`, and `ta-database_url_reading_advantage`
-(all carry the `postgres` login): list which service reads each secret and
-fold that service into the window below. `admin-reading-advantage` has no
-secret carrier in the listing.
+Reading's app revisions are NOT in this block: `reading-advantage-web`
+(legacy `00794-sdj` and the new revision) reads `ra-web-database-url*`
+with the `reading-advantage-production` login (window 2.2). This block
+covers the `postgres` consumers: services `admin-console`,
+`finance-mlm-service`, `identity-service`, `learning-service` (three
+secrets), jobs `tutor-advantage-db-inspect`, `tutor-advantage-db-migrate`,
+`tutor-advantage-db-recover`, and `primary-advantage-app`
+(`PRIMARY_V2_DATABASE_URL`).
 
-1. Confirm with 4.5 plus step 0 that no other app secret carries the login.
-2. Set the password (prompted, never in argv or a file):
-   `gcloud sql users set-password <LOGIN> --instance=cloud-sql --project=reading-advantage --prompt-for-password`
-3. At once, add one new version to each secret carrying the login from stdin
-   (values typed or piped, never stored), and deploy a new revision of each
-   bound consumer service with the same no-traffic tag pattern.
-4. Verify with a local Cloud SQL Auth Proxy connection as that login
-   (password typed at the prompt) plus the consumer smoke, then close it.
+Cloud SQL keeps one password per user, so an in-place password change
+breaks every consumer at once. Default pattern (i): create a new login
+role with the same grants, move one consumer at a time with its check,
+then rotate or lock the old `postgres` password. Recommended because each
+move has its own check and rollback (point the consumer back at the old
+secret version), and no flag window breaks all services at once. Fallback
+(ii): a short window — set the password, update all seven secrets,
+redeploy all consumers, smoke each — only when (i) is blocked.
+
+Grants step, PM runs, with the exact SQL (adapt the object list per
+database from a read-only grant baseline taken first; `<NEW_LOGIN>` is the
+new role name; the password itself is set only via `set-password`, never
+in SQL):
+
+```sql
+CREATE ROLE <NEW_LOGIN> WITH LOGIN;
+GRANT CONNECT ON DATABASE <db> TO <NEW_LOGIN>;
+GRANT USAGE ON SCHEMA public TO <NEW_LOGIN>;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO <NEW_LOGIN>;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO <NEW_LOGIN>;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO <NEW_LOGIN>;
+```
+
+Mirror any extra role memberships the baseline shows
+(`GRANT <role> TO <NEW_LOGIN>`). Then, one consumer at a time:
+
+1. Jobs first: point `tutor-advantage-db-inspect`,
+   `tutor-advantage-db-migrate`, and `tutor-advantage-db-recover` at new
+   secret versions of `ta-database_url` carrying the new login (one job at
+   a time). Check per job: execute it and require success —
+   `gcloud run jobs execute tutor-advantage-db-inspect --project=reading-advantage --region=asia-southeast1 --wait`
+   (same form for the other two) — and only then the next job.
+2. `admin-console`: new revision with the new `ta-database_url` version.
+   Check: describe shows the revision Ready, then one authenticated read in
+   the console surface per its runbook.
+3. `finance-mlm-service`: new revision with the new `ta-database_url`
+   version. Check: Ready, then one finance read per its runbook.
+4. `identity-service`: new revision with the new `ta-database_url`
+   version. Check: Ready, then one identity lookup per its runbook.
+5. `learning-service`: one revision update covering all three secrets
+   (`DATABASE_URL`, `DATABASE_URL_READING_ADVANTAGE`,
+   `DATABASE_URL_PRIMARY_ADVANTAGE`). Check: Ready, then one read against
+   each of the three databases.
+6. `primary-advantage-app`: new no-traffic revision with the new
+   `PRIMARY_V2_DATABASE_URL` version and the Primary tag pattern. Check:
+   the Primary tag-URL smoke, then traffic only on a pass.
+7. Close: rotate (or lock) the old `postgres` password with the
+   `--prompt-for-password` command. Check: the old password is rejected on
+   a proxy connect attempt while every moved consumer stays Ready.
+   Record locally.
+
+`admin-reading-advantage` has no secret carrier in either listing: proxy
+connect check only, no consumer move.
 
 ### 2.2 `reading-advantage-production` — PM runs
 
@@ -152,12 +200,16 @@ database.
 
 ### 2.3 `primary-production` — PM runs
 
-`PRIMARY_V2_DATABASE_URL` (and the legacy Primary `DATABASE_URL`) are not in
-the `reading-advantage` listing: the PM confirms which project holds them
-before rotating. Then the same shape as 2.2 against the Primary service:
-set password, new versions of the Primary secrets (legacy only if a routed
-revision still reads it), new no-traffic revision with the Primary tag
-pattern, Primary smoke, then traffic only on a pass.
+### 2.3 `primary-production` — PM runs
+
+`PRIMARY_V2_DATABASE_URL` carries `postgres`, not `primary-production`
+(section 2, corrected 13:40); it rotates in block 2.1. The only candidate
+carrier of `primary-production` is the legacy Primary `DATABASE_URL`
+(2025-07-01, project `primary-advantage`); the PM confirms its login with a
+local check. If confirmed: same shape as 2.2 against the legacy revision —
+but the legacy revision `primary-advantage-app-00125-9wd` is the rollback
+target, so Daniel decides before any move. If no carrier is found, the
+login has no secret to rotate.
 
 ## 3. API-key and app secrets (widened scope) — PM runs
 
@@ -309,17 +361,49 @@ after the PM's auth-activity check:
 These break live traffic when mistimed, so they run in this order, each
 with its check before the next starts.
 
-1. `postgres` and `admin-reading-advantage` (2.1), only after the
-   `ta-database_url*` consumers are bound. Check: proxy connect plus each
-   bound consumer smoke.
+1. `postgres` consumers moved one at a time in block 2.1 (jobs →
+   admin-console → finance-mlm-service → identity-service →
+   learning-service → primary-advantage-app), then the old password rotated
+   or locked. `admin-reading-advantage` has no carrier (proxy check only).
 2. `reading-advantage-production` with `CODECAMP_DATABASE_URL` in the same
    window (2.2). Check: Reading tag-URL smoke and codecamp smoke.
 3. `ra-web-nextauth-secret` (3.6), with the sign-out announced first.
    Check: fresh sign-in works on the tag URL.
-4. `primary-production` (2.3), only after the PM confirms which project
-   holds the Primary secrets. Check: Primary smoke.
+4. `primary-production` (2.3): carriers still unconfirmed (legacy Primary
+   `DATABASE_URL` login unknown). Only after the PM binds it, and Daniel
+   decides because the legacy revision is the rollback target.
 
-## 7. Done check — PM runs
+## 7. `primary-advantage` secrets, grouped by consumer — PM runs
+
+Secrets are in inventory section 7. One revision update covers many
+secrets. Nothing changes before the Reading cutover ends.
+
+### 7.1 App group (`primary-advantage-app`) — PM runs
+
+API keys (`OPENAI_API_KEY`, `GOOGLE_API_KEY`, `openrouter-api-key`,
+`RESEND_API_KEY`, `AUDIO_API_KEY`), auth names (`AUTH_SECRET`,
+`AUTH_GOOGLE_SECRET`, `BETTER_AUTH_SECRET`), storage keys
+(`STORAGE_PRIVATE_KEY`, `STORAGE_CLIENT_EMAIL`), and the Vertex pair:
+new value at each source, one new version per secret, one new no-traffic
+revision with the Primary tag pattern, Primary tag-URL smoke, then traffic
+only on a pass. `PRIMARY_V2_DATABASE_URL` moves only inside block 2.1.
+The legacy `DATABASE_URL` belongs to the rollback revision
+`primary-advantage-app-00125-9wd`: do not touch it while the revision is
+the rollback target; Daniel decides.
+
+### 7.2 ETL group — PM runs
+
+`PRIMARY_ETL_ROLES`, `PRIMARY_ETL_TEACHERS`, `PRIMARY_ETL_USERNAMES`:
+new versions, then the next ETL run proves them (a dry-run step first when
+the ETL supports it). Non-secret roster values stay as is.
+
+### 7.3 Storytime group — PM runs
+
+`storytime-database-url` (login PM confirms; if `postgres`, it joins block
+2.1 as one more consumer) and the two HMAC storage keys: same shape as
+7.1 against the storytime service, with the storytime smoke.
+
+## 8. Done check — PM runs
 
 - `gcloud iam service-accounts keys list` (4.2) shows every pre-2025-07 key
   id as disabled, including `f6bf8ae0ee3d`, the five firebase keys,

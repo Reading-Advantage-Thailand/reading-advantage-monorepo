@@ -91,8 +91,8 @@ The PM confirms each address with the list command in section 4.
 | Login | Where referenced (names only) | Secrets carrying it (PM listing 2026-12-05 11:40) |
 | --- | --- | --- |
 | `reading-advantage-production` | Runtime and owner login of the live Reading app and database `reading_advantage` (PV-4 in `pv-answers.md`, both copies). Also named as the login of a `codecamp_advantage` socket URL in `docs/deployment/gcp-cloud-run-monorepo-deployment.md:177`. | `ra-web-database-url` (legacy database), `ra-web-database-url-v2` (new database `reading_advantage_v2`), `CODECAMP_DATABASE_URL` (codecamp service). Rotating this login touches Reading and Codecamp: same window (rotation-steps 2.2). |
-| `primary-production` | No direct repo reference to the login name. Primary runtime secrets are `PRIMARY_V2_DATABASE_URL` (new) and the legacy Primary `DATABASE_URL` (`apps/primary-advantage/cloudbuild-traffic.yaml:72-78`; `docs/deployment/primary-cutover-migration-spec.md`). | Neither secret is in the `reading-advantage` listing: they live in another project (presumably `primary-advantage`). The PM confirms their location before rotating. |
-| `postgres` | No repo reference. Instance default admin login; used only from the PM's approved admin path (interactive `\password` / proxy, `review-deploy.md` section 2). | `ta-database_url`, `ta-database_url_primary_advantage`, `ta-database_url_reading_advantage` (all `postgres` login). Rotation is blocked until the PM binds these three secrets to their consumer service; then the same window (rotation-steps 2.1). |
+| `primary-production` | No direct repo reference to the login name. Correction 13:40: the earlier line that put `primary-production` on `PRIMARY_V2_DATABASE_URL` was wrong — that secret carries the `postgres` login (project `primary-advantage`, consumer `primary-advantage-app`; section 7). | Carriers unconfirmed: the legacy Primary `DATABASE_URL` (2025-07-01, project `primary-advantage`, consumer legacy revision `primary-advantage-app-00125-9wd`) may carry it; the PM confirms the login with a local check before rotating. |
+| `postgres` | Instance default admin login; also the runtime login of the Tutor/TA services and Primary (PM listing 13:40). Used from the PM's approved admin path too (interactive `\password` / proxy, `review-deploy.md` section 2). | `ta-database_url`, `ta-database_url_primary_advantage`, `ta-database_url_reading_advantage` (all `postgres` login; consumers bound 13:40, see section 6) and `PRIMARY_V2_DATABASE_URL` (project `primary-advantage`, consumer `primary-advantage-app`; see section 7). Rotates in the dedicated postgres block (rotation-steps), not in a password window. |
 | `admin-reading-advantage` | No repo reference. Admin login; same handling as `postgres`. | No secret in the listing carries it. |
 
 ## 3. OAuth client `1090865515742-6cpc...`
@@ -108,13 +108,14 @@ The `6cpc` client is not in the repo. The PM checks its secret age in the consol
 
 ## 4. Unknown from the repo — the PM runs these read-only commands
 
-Update 2026-12-05 11:40: the PM ran 4.1 to 4.6 and `listings.txt` binds every
-old key and every `*DATABASE_URL` secret (sections 1 and 2 above). Still
-open: which key id backs the GitHub secret `GCP_SERVICE_ACCOUNT` (the listing
-shows only its update time `2026-05-23T03:55:39Z`, not its key); which service
-reads the `ta-database_url*` secrets and the pre-2025-07 orphans of section 5;
-the OAuth client secret date (console only). `docker-service-account` has no
-user-managed keys listed.
+Update 2026-12-05 13:40: the PM bound the `ta-database_url*` consumers and
+confirmed `PRIMARY_V2_DATABASE_URL` (project `primary-advantage`, created
+2026-10-08, `postgres` login, consumer `primary-advantage-app`) plus the
+`primary-advantage` secret list (section 7). Still open: which key id backs
+the GitHub secret `GCP_SERVICE_ACCOUNT` (the listing shows only its update
+time); which login backs the legacy Primary `DATABASE_URL`; whether the
+former Owner had project IAM on `primary-advantage`; the OAuth client
+secret date (console only).
 
 Nothing here changes state. Every command prints names, dates, or non-secret settings only.
 
@@ -258,6 +259,16 @@ no consumer, then disables the latest version; deletion is Daniel's gate.
 | `SALES_STORAGE_SECRET_KEY` | 2026-07-18 | sales service | object-storage provider |
 | `SALES_LEGACY_SOURCE_ROLE_REPAIR_MANIFEST` | 2026-07-18 | sales Cloud Build repair step | build manifest (non-secret config) |
 
+### Bound `ta-database_url*` secrets (PM 13:40): all `postgres` login
+
+| Secret | Created | Consumers (env each reads) |
+| --- | --- | --- |
+| `ta-database_url` | 2026-05-22 | services `admin-console`, `finance-mlm-service`, `identity-service`, `learning-service` (all as `DATABASE_URL`); jobs `tutor-advantage-db-inspect`, `tutor-advantage-db-migrate`, `tutor-advantage-db-recover` (all as `DATABASE_URL`) |
+| `ta-database_url_reading_advantage` | 2026-05-22 | service `learning-service` (as `DATABASE_URL_READING_ADVANTAGE`) |
+| `ta-database_url_primary_advantage` | 2026-08-02 | service `learning-service` (as `DATABASE_URL_PRIMARY_ADVANTAGE`) |
+
+Note: job `reading-advantage-review-db-migrate` does not read `ta-database_url`; it reads `reading-review-database-url` (login `reading_review_runtime`).
+
 ### Unbound `ta-*` secrets: no consumer found
 
 Consumer unknown from the repo and the listing. The PM binds each to its
@@ -269,9 +280,6 @@ deletion).
 | --- | --- | --- |
 | `ta-auth_google_id` | 2026-05-22 | Google OAuth client (id, non-secret config) |
 | `ta-auth_google_secret` | 2026-05-22 | Google OAuth client |
-| `ta-database_url` | 2026-05-22 | Cloud SQL login `postgres` (section 2) |
-| `ta-database_url_primary_advantage` | 2026-08-02 | Cloud SQL login `postgres` (section 2) |
-| `ta-database_url_reading_advantage` | 2026-05-22 | Cloud SQL login `postgres` (section 2) |
 | `ta-discord-tickets-webhook-url` | 2026-11-05 | Discord channel webhook |
 | `ta-discord-webhook-url` | 2026-11-05 | Discord channel webhook |
 | `ta-google_generative_ai_api_key` | 2026-05-29 | Google Cloud console API key |
@@ -300,6 +308,45 @@ The pre-2025-07 orphans (`FIREBASE_*`, `NEXT_PUBLIC_FIREBASE_*`,
 `Goole_Cloud_API_Key`, `OpenAI_API_Key`) are already listed in section 5
 with the same default.
 
-## 7. Sources read
+## 7. Project `primary-advantage` (PM 13:40)
+
+Same scope rule as the top of this file, applied to project
+`primary-advantage`: every secret that existed on 2026-12-05 05:55, with
+date, consumer, and value source. Whether the former Owner had access to
+`primary-advantage`: the listing does not state project IAM — PM confirms.
+
+| Secret | Created | Consumer | Value source |
+| --- | --- | --- | --- |
+| `ACCESS_KEY` | 2025-11-13 | `primary-advantage-app` (PM confirms via describe) | internal random |
+| `APP_URL` | 2026-05-19 | `primary-advantage-app` (PM confirms via describe) | public URL (non-secret config) |
+| `AUDIO_API_KEY` | 2025-07-03 | `primary-advantage-app` (PM confirms via describe) | Google Cloud console API key |
+| `AUTH_GOOGLE_ID` | 2025-07-03 | `primary-advantage-app` (PM confirms via describe) | Google OAuth client (id, non-secret config) |
+| `AUTH_GOOGLE_SECRET` | 2025-07-03 | `primary-advantage-app` (PM confirms via describe) | Google OAuth client |
+| `AUTH_SECRET` | 2025-07-03 | `primary-advantage-app` (PM confirms via describe) | internal random |
+| `AUTH_URL` | 2025-07-04 | `primary-advantage-app` (PM confirms via describe) | public URL (non-secret config) |
+| `BETTER_AUTH_SECRET` | 2026-02-18 | `primary-advantage-app` (PM confirms via describe) | internal random |
+| `BETTER_AUTH_URL` | 2026-02-18 | `primary-advantage-app` (PM confirms via describe) | public URL (non-secret config) |
+| `DATABASE_URL` | 2025-07-01 | legacy revision `primary-advantage-app-00125-9wd` (rollback target; `docs/deployment/primary-cutover-migration-spec.md`) | Cloud SQL login PM confirms with a local check |
+| `GOOGLE_API_KEY` | 2025-07-03 | `primary-advantage-app` (PM confirms via describe) | Google AI console |
+| `NEXTAUTH_URL` | 2025-07-10 | `primary-advantage-app` (PM confirms via describe) | public URL (non-secret config) |
+| `NEXT_PUBLIC_BETTER_AUTH_URL` | 2026-02-18 | `primary-advantage-app` (PM confirms via describe) | public URL (non-secret config) |
+| `OPENAI_API_KEY` | 2025-07-03 | `primary-advantage-app` (`apps/primary-advantage/cloudbuild.yaml` pattern; PM confirms via describe) | OpenAI console |
+| `PRIMARY_ETL_ROLES` | 2026-10-08 | ETL steps (`apps/primary-advantage/cloudbuild-etl.yaml`; PM confirms) | ETL roster config |
+| `PRIMARY_ETL_TEACHERS` | 2026-10-08 | ETL steps (`apps/primary-advantage/cloudbuild-etl.yaml`; PM confirms) | ETL roster config |
+| `PRIMARY_ETL_USERNAMES` | 2026-10-08 | ETL steps (`apps/primary-advantage/cloudbuild-etl.yaml`; PM confirms) | ETL roster config |
+| `PRIMARY_V2_DATABASE_URL` | 2026-10-08 | `primary-advantage-app` (as `DATABASE_URL`) | Cloud SQL login `postgres` (section 2) |
+| `PROJECT_ID` | 2025-07-10 | `primary-advantage-app` | project id (non-secret config) |
+| `RESEND_API_KEY` | 2025-07-01 | `primary-advantage-app` (PM confirms via describe) | Resend console |
+| `STORAGE_BUCKET_NAME` | 2025-07-15 | `primary-advantage-app` (PM confirms via describe) | object-storage bucket name (non-secret config) |
+| `STORAGE_CLIENT_EMAIL` | 2025-07-15 | `primary-advantage-app` (PM confirms via describe) | service-account email (non-secret name) |
+| `STORAGE_PRIVATE_KEY` | 2025-07-15 | `primary-advantage-app` (PM confirms via describe) | object-storage provider key |
+| `VERTEX_CLIENT_EMAIL` | 2025-07-03 | `primary-advantage-app` (`apps/primary-advantage/cloudbuild.yaml:49,74`) | Vertex service-account email in `primary-advantage` (PM confirms address) |
+| `VERTEX_PRIVATE_KEY` | 2025-07-03 | `primary-advantage-app` (`apps/primary-advantage/cloudbuild.yaml:50,75`) | Vertex service-account key in `primary-advantage` (PM confirms binding) |
+| `openrouter-api-key` | 2026-05-28 | `primary-advantage-app` (PM confirms via describe) | OpenRouter console |
+| `storytime-database-url` | 2026-11-07 | storytime service (PM confirms via describe) | Cloud SQL login PM confirms with a local check |
+| `storytime-storage-hmac-access-key` | 2026-11-07 | storytime service (PM confirms via describe) | object-storage provider |
+| `storytime-storage-hmac-secret` | 2026-11-07 | storytime service (PM confirms via describe) | object-storage provider |
+
+## 8. Sources read
 
 `apps/reading-advantage/cloudbuild.yaml` (all 29 substitution names; no `cloudbuild.legacy.yaml` exists — this file is the legacy one); `apps/reading-advantage/Dockerfile:9-64`; `apps/reading-advantage/lib/env.ts:28-57`; `apps/reading-advantage/utils/{storage,google,classroom}.ts`; `apps/reading-advantage/server/controllers/article-controller.ts:664-671`; `apps/reading-advantage/utils/storage.ts:3-22`; `apps/primary-advantage/cloudbuild.yaml:49-50,74-75`; `apps/{sales,accounting,codecamp,primary}-advantage/cloudbuild-traffic.yaml`; `.github/workflows/cd-apps.yml:102-106` (`secrets.GCP_PROJECT_ID`, `secrets.GCP_SERVICE_ACCOUNT`); `scripts/ci/__tests__/cloudbuild-files.test.mjs`; `docs/deployment/{gcp-cloud-run-monorepo-deployment,primary-cutover-migration-spec,sales-database-role-provisioning,tutor-switch-brief}.md`; `measure/archive/gcp_cost_settings_20261129/evidence/{gcr-triggers-reading-advantage.json,describe-before-reading-advantage-reading-advantage-web.json}` (env and secret names only); `reading_standard_base_20261126/{production-deploy-plan,cutover-auth-env,review-deploy,pv-answers}.md` (read-only copies under `/home/daniebo/Desktop/rama-worktrees/reading-standard-base/`); `/home/daniebo/review-p48/p57/pv-answers.md`.
