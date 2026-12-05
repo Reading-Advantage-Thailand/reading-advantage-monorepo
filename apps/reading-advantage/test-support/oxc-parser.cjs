@@ -1,3 +1,5 @@
+/* eslint-env node */
+/* eslint-disable @typescript-eslint/no-require-imports, no-undef */
 /**
  * Jest-only CJS bridge for `oxc-parser`. The package is ESM-only and declares
  * `__dirname` inside its `bindings.js`, which the SWC Jest transform turns into
