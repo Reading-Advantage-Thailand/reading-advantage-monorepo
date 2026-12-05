@@ -1,5 +1,10 @@
 # Credential inventory — names only (2026-12-06)
 
+Scope rule (orchestrator default 2026-12-05, PM may reverse): every secret
+and every user-managed key that existed in `reading-advantage` on
+2026-12-05 05:55. Reason: the former contractor stayed a project Owner
+until then and could read every secret version and create keys.
+
 Scope: GCP project `reading-advantage`, Cloud SQL instance `cloud-sql`
 (`reading-advantage:asia-southeast1:cloud-sql`), Cloud Run service
 `reading-advantage-web`. No secret value is in this file: secret names,
@@ -78,8 +83,8 @@ The PM confirms each address with the list command in section 4.
 | Where referenced | No reference in the monorepo. `apps/reading-advantage/cloud-sql-proxy` and `apps/reading-advantage/cloud-sql-proxy.exe` are git-tracked proxy executables, not credentials. Every Cloud Build migrate/doctor step downloads the proxy and authenticates with the build service account's IAM — no key file. |
 | Keyless possible | Yes: unchanged current pattern (`--add-cloudsql-instances` on Cloud Run, build-SA IAM on Cloud Build). |
 | Default replacement | Prove unused (section 4) and disable. |
-| Key ids (PM listing 2026-12-05 11:40) | `845259644e93` (created 2025-06-24, enabled). A newer key `2a0eff2e014b` (2026-05-26) is out of scope and untouched. |
-| Verdict | Unbound: no secret, no env, no CI secret holds the 2025-06-24 key. Every proxy use in the repo authenticates with service-account IAM. Proven unused by every bindable consumer; disable after the PM's auth-activity check. |
+| Key ids (PM listing 2026-12-05 11:40) | `845259644e93` (created 2025-06-24, enabled) and `2a0eff2e014b` (created 2026-05-26, enabled; in scope under the 2026-12-05 widened rule). |
+| Verdict | Both keys unbound: no secret, no env, no CI secret holds either. Every proxy use in the repo authenticates with service-account IAM. Proven unused by every bindable consumer; disable both after the PM's auth-activity check. |
 
 ## 2. Cloud SQL `cloud-sql` users: `postgres`, `admin-reading-advantage`, `reading-advantage-production`, `primary-production`
 
@@ -168,6 +173,133 @@ its consumer with service describes before any rotation step. `FIREBASE_PRIVATE_
 None of these is read by the live `reading-advantage-web` revision (section 4.4
 lists its full env set).
 
-## 6. Sources read
+## 6. Remaining secrets in scope (widened rule)
+
+Every Secret Manager secret in the 2026-12-05 11:40 listing not covered in
+sections 2 and 5. One row per secret: date, consumer service or
+`no consumer found`, value source. Orphans carry the default: PM confirms
+no consumer, then disables the latest version; deletion is Daniel's gate.
+
+### Accounting service (`ACCOUNTING_*`)
+
+| Secret | Created | Consumers | Value source |
+| --- | --- | --- | --- |
+| `ACCOUNTING_COMPANY_AUTH_OIDC_CLIENT_SECRET` | 2026-09-01 | accounting service | company-auth relying party |
+| `ACCOUNTING_DATABASE_URL` | 2026-09-01 | accounting service (runtime) | Cloud SQL login `accounting_runtime` (section 2) |
+| `ACCOUNTING_DIRECT_DATABASE_URL` | 2026-09-01 | accounting Cloud Build migrate/doctor steps | Cloud SQL login `accounting_migration` (section 2) |
+| `ACCOUNTING_DRIVE_FOLDER_ID` | 2026-11-13 | accounting intake job | Google Drive folder (shared id, non-secret config) |
+| `ACCOUNTING_STORAGE_ACCESS_KEY` | 2026-09-01 | accounting service and intake job | object-storage provider |
+| `ACCOUNTING_STORAGE_BUCKET` | 2026-09-01 | accounting service and intake job | object-storage bucket name (non-secret config) |
+| `ACCOUNTING_STORAGE_ENDPOINT` | 2026-09-01 | accounting service and intake job | object-storage endpoint (non-secret config) |
+| `ACCOUNTING_STORAGE_PUBLIC_BASE_URL` | 2026-09-01 | accounting service and intake job | public base URL (non-secret config) |
+| `ACCOUNTING_STORAGE_REGION` | 2026-09-01 | accounting service and intake job | region name (non-secret config) |
+| `ACCOUNTING_STORAGE_SECRET_KEY` | 2026-09-01 | accounting service and intake job | object-storage provider |
+
+### Codecamp service (`CODECAMP_*`; `CODECAMP_DATABASE_URL` is in section 2)
+
+| Secret | Created | Consumers | Value source |
+| --- | --- | --- | --- |
+| `CODECAMP_AUTH_SECRET` | 2026-05-16 | codecamp service | internal random |
+| `CODECAMP_COMPANY_AUTH_OIDC_CLIENT_SECRET` | 2026-07-18 | codecamp service | company-auth relying party |
+| `CODECAMP_GITHUB_APP_ID` | 2026-05-16 | codecamp service | GitHub App (id, non-secret config) |
+| `CODECAMP_GITHUB_INSTALLATION_ID` | 2026-05-16 | codecamp service | GitHub App (id, non-secret config) |
+| `CODECAMP_GITHUB_PRIVATE_KEY` | 2026-05-16 | codecamp service | GitHub App |
+| `CODECAMP_GITHUB_WEBHOOK_SECRET` | 2026-05-16 | codecamp service | GitHub App webhook |
+| `CODECAMP_OPENROUTER_API_KEY` | 2026-05-16 | codecamp service | OpenRouter console |
+| `CODECAMP_REVIEW_WORKER_TICK_TOKEN` | 2026-08-07 | codecamp service | internal random |
+| `CODECAMP_TUTORIAL_REPORT_SECRET` | 2026-07-19 | codecamp service | internal random |
+| `CODECAMP_TUTORIAL_REPOSITORY_WORKER_TOKEN` | 2026-07-19 | codecamp service | internal random |
+
+### Accounts service (`COMPANY_AUTH_*`)
+
+| Secret | Created | Consumers | Value source |
+| --- | --- | --- | --- |
+| `COMPANY_AUTH_BOOTSTRAP_OWNER_DISPLAY_NAME` | 2026-07-18 | accounts service (bootstrap) | PM-set display name (non-secret config) |
+| `COMPANY_AUTH_BOOTSTRAP_OWNER_PASSWORD` | 2026-07-18 | accounts service (bootstrap) | PM-set password |
+| `COMPANY_AUTH_BOOTSTRAP_OWNER_USERNAME` | 2026-07-18 | accounts service (bootstrap) | PM-set username (non-secret config) |
+| `COMPANY_AUTH_DATABASE_URL` | 2026-07-18 | accounts service (runtime) | Cloud SQL login `company_identity_runtime` (section 2) |
+| `COMPANY_AUTH_DIRECT_DATABASE_URL` | 2026-07-18 | accounts Cloud Build migrate steps | Cloud SQL login `company_identity_migration` (section 2) |
+| `COMPANY_AUTH_IDENTIFIER_HASH_KEY` | 2026-07-18 | accounts service | internal random |
+| `COMPANY_AUTH_OIDC_SIGNING_PRIVATE_KEY` | 2026-07-18 | accounts service (OIDC issuer) | internal random; public key is published by the issuer |
+
+### Marketing service (`MARKETING_*`)
+
+| Secret | Created | Consumers | Value source |
+| --- | --- | --- | --- |
+| `MARKETING_AUTH_SECRET` | 2026-07-18 | marketing service | internal random |
+| `MARKETING_COMPANY_AUTH_OIDC_CLIENT_SECRET` | 2026-07-18 | marketing service | company-auth relying party |
+| `MARKETING_DATABASE_URL` | 2026-07-18 | marketing service (runtime) | Cloud SQL login `marketing_runtime` (section 2) |
+| `MARKETING_DIRECT_DATABASE_URL` | 2026-07-18 | marketing Cloud Build migrate steps | Cloud SQL login `marketing_migration` (section 2) |
+| `MARKETING_ENCRYPTION_KEY` | 2026-07-18 | marketing service | internal random |
+| `MARKETING_GOOGLE_API_KEY` | 2026-07-18 | marketing service | Google AI console |
+| `MARKETING_OPENAI_API_KEY` | 2026-07-18 | marketing service | OpenAI console |
+| `MARKETING_OPENROUTER_API_KEY` | 2026-07-18 | marketing service | OpenRouter console |
+
+### Sales service (`SALES_*`; `SALES_DATABASE_URL`, `SALES_DIRECT_DATABASE_URL`, and `SALES_LEGACY_DATABASE_URL` logins are in section 2)
+
+| Secret | Created | Consumers | Value source |
+| --- | --- | --- | --- |
+| `SALES_AI_PROVIDER` | 2026-07-18 | sales service | provider name (non-secret config) |
+| `SALES_AUDIO_EVAL_FALLBACK_EVAL_MODEL` | 2026-07-18 | sales service | model id (non-secret config) |
+| `SALES_AUDIO_EVAL_FALLBACK_STT_MODEL` | 2026-07-18 | sales service | model id (non-secret config) |
+| `SALES_AUDIO_EVAL_MODEL` | 2026-07-18 | sales service | model id (non-secret config) |
+| `SALES_AUTH_SECRET` | 2026-07-18 | sales service | internal random |
+| `SALES_CHAT_MODEL` | 2026-07-18 | sales service | model id (non-secret config) |
+| `SALES_COMPANY_AUTH_OIDC_CLIENT_SECRET` | 2026-07-18 | sales service | company-auth relying party |
+| `SALES_CURRICULUM_APPROVAL_SHA256` | 2026-07-18 | sales service | build manifest hash (non-secret config) |
+| `SALES_GOOGLE_AI_API_KEY` | 2026-07-18 | sales service | Google AI console |
+| `SALES_OPENAI_API_KEY` | 2026-07-18 | sales service | OpenAI console |
+| `SALES_OPENROUTER_API_KEY` | 2026-07-18 | sales service | OpenRouter console |
+| `SALES_STORAGE_ACCESS_KEY` | 2026-07-18 | sales service | object-storage provider |
+| `SALES_STORAGE_BUCKET` | 2026-07-18 | sales service | object-storage bucket name (non-secret config) |
+| `SALES_STORAGE_ENDPOINT` | 2026-07-18 | sales service | object-storage endpoint (non-secret config) |
+| `SALES_STORAGE_PUBLIC_BASE_URL` | 2026-07-18 | sales service | public base URL (non-secret config) |
+| `SALES_STORAGE_REGION` | 2026-07-18 | sales service | region name (non-secret config) |
+| `SALES_STORAGE_SECRET_KEY` | 2026-07-18 | sales service | object-storage provider |
+| `SALES_LEGACY_SOURCE_ROLE_REPAIR_MANIFEST` | 2026-07-18 | sales Cloud Build repair step | build manifest (non-secret config) |
+
+### Unbound `ta-*` secrets: no consumer found
+
+Consumer unknown from the repo and the listing. The PM binds each to its
+consumer with service describes before any rotation step; orphans carry the
+section default (confirm no consumer, disable latest version, Daniel decides
+deletion).
+
+| Secret | Created | Value source |
+| --- | --- | --- |
+| `ta-auth_google_id` | 2026-05-22 | Google OAuth client (id, non-secret config) |
+| `ta-auth_google_secret` | 2026-05-22 | Google OAuth client |
+| `ta-database_url` | 2026-05-22 | Cloud SQL login `postgres` (section 2) |
+| `ta-database_url_primary_advantage` | 2026-08-02 | Cloud SQL login `postgres` (section 2) |
+| `ta-database_url_reading_advantage` | 2026-05-22 | Cloud SQL login `postgres` (section 2) |
+| `ta-discord-tickets-webhook-url` | 2026-11-05 | Discord channel webhook |
+| `ta-discord-webhook-url` | 2026-11-05 | Discord channel webhook |
+| `ta-google_generative_ai_api_key` | 2026-05-29 | Google Cloud console API key |
+| `ta-google_translate_api_key` | 2026-05-22 | Google Cloud console API key |
+| `ta-internal_api_key` | 2026-10-22 | internal random |
+| `ta-jwt_secret` | 2026-05-22 | internal random |
+| `ta-line_channel_access_token` | 2026-05-22 | LINE console |
+| `ta-line_channel_secret` | 2026-07-12 | LINE console |
+| `ta-omise_private_key` | 2026-05-22 | Omise dashboard |
+| `ta-omise_public_key` | 2026-05-22 | Omise dashboard (public key, non-secret config) |
+| `ta-omise_webhook_secret` | 2026-08-27 | Omise dashboard webhook |
+| `ta-openai_api_key` | 2026-09-30 | OpenAI console |
+| `ta-pii_encryption_key` | 2026-10-16 | internal random |
+| `ta-storytime-service-secret` | 2026-12-04 | internal random |
+| `ta-storytime-storage-access-key` | 2026-12-04 | object-storage provider |
+| `ta-storytime-storage-secret-key` | 2026-12-04 | object-storage provider |
+
+### Other unbound secrets: no consumer found
+
+| Secret | Created | Value source |
+| --- | --- | --- |
+| `GOOGLE_AI_API_KEY` | 2026-08-07 | Google AI console |
+| `OPENAI_API_KEY` | 2026-08-07 | OpenAI console |
+
+The pre-2025-07 orphans (`FIREBASE_*`, `NEXT_PUBLIC_FIREBASE_*`,
+`Goole_Cloud_API_Key`, `OpenAI_API_Key`) are already listed in section 5
+with the same default.
+
+## 7. Sources read
 
 `apps/reading-advantage/cloudbuild.yaml` (all 29 substitution names; no `cloudbuild.legacy.yaml` exists — this file is the legacy one); `apps/reading-advantage/Dockerfile:9-64`; `apps/reading-advantage/lib/env.ts:28-57`; `apps/reading-advantage/utils/{storage,google,classroom}.ts`; `apps/reading-advantage/server/controllers/article-controller.ts:664-671`; `apps/reading-advantage/utils/storage.ts:3-22`; `apps/primary-advantage/cloudbuild.yaml:49-50,74-75`; `apps/{sales,accounting,codecamp,primary}-advantage/cloudbuild-traffic.yaml`; `.github/workflows/cd-apps.yml:102-106` (`secrets.GCP_PROJECT_ID`, `secrets.GCP_SERVICE_ACCOUNT`); `scripts/ci/__tests__/cloudbuild-files.test.mjs`; `docs/deployment/{gcp-cloud-run-monorepo-deployment,primary-cutover-migration-spec,sales-database-role-provisioning,tutor-switch-brief}.md`; `measure/archive/gcp_cost_settings_20261129/evidence/{gcr-triggers-reading-advantage.json,describe-before-reading-advantage-reading-advantage-web.json}` (env and secret names only); `reading_standard_base_20261126/{production-deploy-plan,cutover-auth-env,review-deploy,pv-answers}.md` (read-only copies under `/home/daniebo/Desktop/rama-worktrees/reading-standard-base/`); `/home/daniebo/review-p48/p57/pv-answers.md`.

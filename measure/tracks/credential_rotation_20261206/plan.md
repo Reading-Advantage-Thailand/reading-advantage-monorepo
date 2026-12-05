@@ -15,3 +15,4 @@ Gates: Light code gates: one Red, one Green, one review pass for any code change
 - [ ] 1.5 OAuth client 1090865515742-6cpc... in reading-advantage: check whether its client secret predates 2025-07; if yes, plan a new secret.
 - [ ] 1.6 Done check: every listed key disabled or proven unused, the four passwords rotated, and the services pass their health checks.
 - [ ] Rotate the API-key and app secrets created before 2025-07 (PM 2026-12-05 11:40); steps in rotation-steps.md
+- [ ] Scope widened 2026-12-05 (orchestrator default, PM may reverse): every secret and user-managed key that existed on 2026-12-05 05:55.

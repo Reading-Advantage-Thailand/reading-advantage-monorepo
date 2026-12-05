@@ -235,11 +235,96 @@ list), then delete the old client secret in the console. Note: Google
 sign-in is removed from the app (P5.9), so a sign-in-client secret may need
 no replacement at all — record the decision locally.
 
-## 5. Done check — PM runs
+## 5. Added secrets, grouped by consumer — PM runs
+
+Per-secret shape follows section 3: new value at its source, one new
+Secret Manager version entered by the PM (`--data-file=-`, never stored),
+new no-traffic revisions of the bound consumers (one revision update covers
+many secrets), smoke, then revoke the old value at its source. Nothing
+changes before the Reading cutover ends. Non-secret config names (bucket
+names, endpoints, model ids, folder ids, public keys, manifest hashes)
+need no rotation; they are marked in inventory section 6 and stay as is.
+
+### 5.1 Accounting group — PM runs
+
+The ten `ACCOUNTING_*` secrets (inventory section 6): the two database
+secrets rotate with `set-password` on `accounting_runtime` and
+`accounting_migration` (same window shape as 2.1); storage keys rotate at
+the object-storage provider; the OIDC client secret rotates at the
+company-auth relying party. One intake-job and one service revision update
+covers all; smoke is the intake dry run plus the service health check.
+
+### 5.2 Codecamp group — PM runs
+
+The nine `CODECAMP_*` secrets except `CODECAMP_DATABASE_URL` (in window
+2.2): GitHub App key and webhook secret rotate in the GitHub App settings;
+`OPENROUTER_API_KEY` at the OpenRouter console; tokens and auth secret are
+internal randoms the PM generates locally. One service revision update
+covers all; smoke is the codecamp health check.
+
+### 5.3 Accounts (company-auth) group — PM runs
+
+The seven `COMPANY_AUTH_*` secrets: database secrets rotate with
+`set-password` on `company_identity_runtime` and
+`company_identity_migration` (same window shape as 2.1); the OIDC signing
+key is an internal random (note: rotating it invalidates issued tokens, so
+announce like 3.6); bootstrap owner credentials are PM-set. One service
+revision update covers all; smoke is the accounts sign-in.
+
+### 5.4 Marketing group — PM runs
+
+The eight `MARKETING_*` secrets: database secrets rotate with
+`set-password` on `marketing_runtime` and `marketing_migration`; API keys
+rotate at the Google AI, OpenAI, and OpenRouter consoles; the encryption
+key is an internal random (note: rotating it unreadies existing encrypted
+data, so the PM confirms the blast radius first). One service revision
+update covers all; smoke is the marketing health check.
+
+### 5.5 Sales group — PM runs
+
+The eighteen `SALES_*` secrets except the three database secrets (logins in
+section 2; same window shape as 2.1 against `sales_runtime`,
+`sales_migration`, `sales_legacy_runtime`): API keys rotate at their
+consoles; storage keys at the object-storage provider; the OIDC client
+secret at the company-auth relying party; the auth secret is an internal
+random. One service revision update covers all; smoke is the sales health
+check.
+
+### 5.6 Unbound and orphan secrets — PM runs
+
+`ta-*` (21), bare `GOOGLE_AI_API_KEY` and `OPENAI_API_KEY`, and the section
+5 orphans: the PM binds each to its consumer with service describes first.
+For a secret with no consumer: confirm no consumer, then disable the latest
+version; deletion is Daniel's gate. For a bound secret: follow its group
+shape above once the group is known.
+
+### 5.7 `cloudsql-proxy` key `2a0eff2e014b` (2026-05-26) — PM runs
+
+Same as the older key: unbound, IAM-based proxying everywhere. Disable
+after the PM's auth-activity check:
+`gcloud iam service-accounts keys disable 2a0eff2e014b --iam-account=cloudsql-proxy@reading-advantage.iam.gserviceaccount.com --project=reading-advantage`
+
+## 6. Riskiest moves, in order — PM runs
+
+These break live traffic when mistimed, so they run in this order, each
+with its check before the next starts.
+
+1. `postgres` and `admin-reading-advantage` (2.1), only after the
+   `ta-database_url*` consumers are bound. Check: proxy connect plus each
+   bound consumer smoke.
+2. `reading-advantage-production` with `CODECAMP_DATABASE_URL` in the same
+   window (2.2). Check: Reading tag-URL smoke and codecamp smoke.
+3. `ra-web-nextauth-secret` (3.6), with the sign-out announced first.
+   Check: fresh sign-in works on the tag URL.
+4. `primary-production` (2.3), only after the PM confirms which project
+   holds the Primary secrets. Check: Primary smoke.
+
+## 7. Done check — PM runs
 
 - `gcloud iam service-accounts keys list` (4.2) shows every pre-2025-07 key
   id as disabled, including `f6bf8ae0ee3d`, the five firebase keys,
-  `c5eb30918249`, `0086052bf87c`, `612cb512e57a`, and `845259644e9349`.
+  `c5eb30918249`, `0086052bf87c`, `612cb512e57a`, `845259644e93`, and
+  `2a0eff2e014b`.
 - `gcloud sql users list` (4.5) still lists the four logins; each accepts
   only the new password (proved by 2.1 to 2.3).
 - `reading-advantage-web` serves 100 % from a revision with the new
