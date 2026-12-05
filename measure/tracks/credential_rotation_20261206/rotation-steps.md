@@ -342,13 +342,18 @@ secret at the company-auth relying party; the auth secret is an internal
 random. One service revision update covers all; smoke is the sales health
 check.
 
-### 5.6 Unbound and orphan secrets — PM runs
+### 5.6 Tutor (`ta-*`) group — PM binds first
 
-`ta-*` (21), bare `GOOGLE_AI_API_KEY` and `OPENAI_API_KEY`, and the section
-5 orphans: the PM binds each to its consumer with service describes first.
-For a secret with no consumer: confirm no consumer, then disable the latest
-version; deletion is Daniel's gate. For a bound secret: follow its group
-shape above once the group is known.
+The 18 unbound `ta-*` secrets default to the Tutor services (inventory
+section 6). After command 4.7: each `ta-*` secret found on a consumer
+rotates with that consumer's revision inside block 2.1 (same new-version,
+new-revision, check shape; one revision update covers many secrets). Each
+`ta-*` secret not found anywhere then becomes an orphan: PM confirms no
+consumer, then disables the latest version; deletion is Daniel's gate.
+
+Bare `GOOGLE_AI_API_KEY` and `OPENAI_API_KEY` and the section 5 orphans
+keep the orphan default directly (no Tutor presumption). Orphan count:
+up to 32, final after the Tutor listing.
 
 ### 5.7 `cloudsql-proxy` key `2a0eff2e014b` (2026-05-26) — PM runs
 

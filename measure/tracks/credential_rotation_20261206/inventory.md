@@ -111,11 +111,12 @@ The `6cpc` client is not in the repo. The PM checks its secret age in the consol
 Update 2026-12-05 13:40: the PM bound the `ta-database_url*` consumers and
 confirmed `PRIMARY_V2_DATABASE_URL` (project `primary-advantage`, created
 2026-10-08, `postgres` login, consumer `primary-advantage-app`) plus the
-`primary-advantage` secret list (section 7). Still open: which key id backs
+`primary-advantage` secret list (section 7). Former-Owner access to
+`primary-advantage`: default assumed access (careful case); the PM may
+narrow it. Still open: which key id backs
 the GitHub secret `GCP_SERVICE_ACCOUNT` (the listing shows only its update
-time); which login backs the legacy Primary `DATABASE_URL`; whether the
-former Owner had project IAM on `primary-advantage`; the OAuth client
-secret date (console only).
+time); which login backs the legacy Primary `DATABASE_URL`;
+the OAuth client secret date (console only).
 
 Nothing here changes state. Every command prints names, dates, or non-secret settings only.
 
@@ -141,6 +142,17 @@ gcloud sql users list --instance=cloud-sql --project=reading-advantage
 #     GitHub web: repository Settings -> Secrets and variables -> Actions -> GCP_SERVICE_ACCOUNT.
 #     Names only: the PM matches its key id against the 4.2 output. gh cannot print the value:
 gh secret list --repo Reading-Advantage-Thailand/reading-advantage
+```
+
+```bash
+# 4.7 Tutor listing (PM runs before Sunday): env names only, no values,
+# for the four services and three jobs that read ta-database_url*
+for svc in admin-console finance-mlm-service identity-service learning-service; do
+  gcloud run services describe $svc --project=reading-advantage --region=asia-southeast1 --format='value(spec.template.spec.containers[0].env.name)';
+done
+for job in tutor-advantage-db-inspect tutor-advantage-db-migrate tutor-advantage-db-recover; do
+  gcloud run jobs describe $job --project=reading-advantage --region=asia-southeast1 --format='value(spec.template.spec.containers[0].env.name)';
+done
 ```
 
 Two local-only checks (PM terminal, never pasted anywhere): read the `client_email` field of the JSON inside `ra-web-service-account-key` and `ra-web-vertex-private-key` to bind each secret to its service account; note which login each `*_DATABASE_URL` secret carries.
@@ -269,12 +281,16 @@ no consumer, then disables the latest version; deletion is Daniel's gate.
 
 Note: job `reading-advantage-review-db-migrate` does not read `ta-database_url`; it reads `reading-review-database-url` (login `reading_review_runtime`).
 
-### Unbound `ta-*` secrets: no consumer found
+### Unbound `ta-*` secrets: Tutor default (PM 13:40 rule)
 
-Consumer unknown from the repo and the listing. The PM binds each to its
-consumer with service describes before any rotation step; orphans carry the
-section default (confirm no consumer, disable latest version, Daniel decides
-deletion).
+Default: the 18 unbound `ta-*` secrets below belong to the Tutor services
+(same `ta-` prefix as the bound `ta-database_url*` secrets). They are NOT
+orphans to disable. Before Sunday the PM lists the env and secret names of
+the seven consumers (command 4.7); each `ta-*` secret found there rotates
+with that service's revision in block 2.1 or the Tutor group
+(rotation-steps 2.1 and 5.6). Each `ta-*` secret not found anywhere then
+becomes an orphan (PM confirms, disables the latest version; deletion is
+Daniel's gate). Orphan count: up to 32, final after the Tutor listing.
 
 | Secret | Created | Value source |
 | --- | --- | --- |
@@ -312,8 +328,9 @@ with the same default.
 
 Same scope rule as the top of this file, applied to project
 `primary-advantage`: every secret that existed on 2026-12-05 05:55, with
-date, consumer, and value source. Whether the former Owner had access to
-`primary-advantage`: the listing does not state project IAM — PM confirms.
+date, consumer, and value source. Former-Owner access to
+`primary-advantage`: default assumed access (careful case); the PM may
+narrow it. Every `primary-advantage` secret in scope rotates.
 
 | Secret | Created | Consumer | Value source |
 | --- | --- | --- | --- |
