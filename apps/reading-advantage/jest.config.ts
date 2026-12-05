@@ -17,6 +17,7 @@ const config: Config = {
   testEnvironment: "jsdom",
   testPathIgnorePatterns: ["<rootDir>/tests/e2e/"],
   moduleNameMapper: {
+    "^oxc-parser$": "<rootDir>/test-support/oxc-parser.cjs",
     "^@reading-advantage/advantage-play-kit$": "<rootDir>/../../packages/advantage-play-kit/src/index.ts",
     "^@reading-advantage/advantage-play-kit/(react|presentation)$": "<rootDir>/../../packages/advantage-play-kit/dist/$1/index.js",
     "^@reading-advantage/game-cartridges/qc$": "<rootDir>/../../packages/game-cartridges/src/existing-core-cutover-qc.ts",
