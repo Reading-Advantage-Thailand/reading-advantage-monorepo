@@ -8,6 +8,21 @@ migration, or a deploy. No secret value is written in this file. Placeholders
 such as `<LOAD_PASSWORD>` are entered by the PM at the prompt or come from
 Secret Manager. The PM never pastes a value into a file or a chat log.
 
+## Night faults (2026-12-05)
+
+- F-N1 (step 0): Cloud SQL `postgres` is not a superuser, so it cannot run
+  the owner change directly. Run `GRANT "reading-advantage-production" TO
+  postgres` before the `ALTER DATABASE ... OWNER TO`, then `REVOKE
+  "reading-advantage-production" FROM postgres` after it.
+- F-N2 (step 6): the load login owns the tables and holds SET on
+  `durable_job_audit_owner`, so run the `ALTER ... OWNER` lines without
+  `SET ROLE` or `RESET ROLE`.
+- F-N3 (step 1): the tail grep must anchor at line start
+  (`grep -n '^REFRESH MATERIALIZED VIEW'`). Take the section header line
+  before the first match (the night used 301817). A plain grep matched
+  REFRESH inside a function body at line 257 and the first tail run wrote
+  nothing.
+
 ## PM shell setup (one terminal, run first)
 
 ```bash
@@ -64,7 +79,10 @@ checked against `dump.sha256`), migrate 0000-0076 to the fresh local target,
 run the content-only transform with `LEGACY_TRANSFORM_SCOPE=content`, then
 `content-checks-local.mjs`. Expected output: `LOAD_OK`, `TAIL_OK`, one
 `scope: content` line, and PASS on every content check. The PM checks the
-nine content counts before step 5. Stop on any red line.
+nine content counts before step 5. F-N3: the tail grep must anchor at line
+start (`grep -n '^REFRESH MATERIALIZED VIEW'`, runbook step 1); take the
+section header line before the first match (the night used 301817). Stop on
+any red line.
 
 ## Step 0. Create `reading_advantage_v2` (PM)
 
@@ -99,16 +117,18 @@ Set the owner and the extension. PM decides: the instance admin login
 
 ```bash
 read -s -p "Admin password: " ADMIN_PASSWORD; echo
+PGPASSWORD="$ADMIN_PASSWORD" psql -X "host=127.0.0.1 port=15433 dbname=postgres user=postgres sslmode=disable" -v ON_ERROR_STOP=1 -c 'GRANT "reading-advantage-production" TO postgres;'
 PGPASSWORD="$ADMIN_PASSWORD" psql -X "host=127.0.0.1 port=15433 dbname=postgres user=postgres sslmode=disable" -v ON_ERROR_STOP=1 -c 'ALTER DATABASE reading_advantage_v2 OWNER TO "reading-advantage-production";'
+PGPASSWORD="$ADMIN_PASSWORD" psql -X "host=127.0.0.1 port=15433 dbname=postgres user=postgres sslmode=disable" -v ON_ERROR_STOP=1 -c 'REVOKE "reading-advantage-production" FROM postgres;'
 PGPASSWORD="$ADMIN_PASSWORD" psql -X "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=postgres sslmode=disable" -v ON_ERROR_STOP=1 -c 'CREATE EXTENSION IF NOT EXISTS pgcrypto;'
 PGPASSWORD="$ADMIN_PASSWORD" psql -X "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=postgres sslmode=disable" -tAc "SELECT datname, pg_get_userbyid(datdba) FROM pg_database WHERE datname='reading_advantage_v2';"
 PGPASSWORD="$ADMIN_PASSWORD" psql -X "host=127.0.0.1 port=15433 dbname=reading_advantage_v2 user=postgres sslmode=disable" -tAc "SELECT count(*) FROM pg_extension WHERE extname='pgcrypto';"
 ```
 
-Expected output: `ALTER DATABASE`, `CREATE EXTENSION`,
-`reading_advantage_v2|reading-advantage-production`, and `1`. Stop on any
-other output. The load login cannot create extensions, so this admin step
-must come first (rehearsal finding).
+Expected output: `GRANT`, `ALTER DATABASE`, `REVOKE`, `CREATE EXTENSION`,
+`reading_advantage_v2|reading-advantage-production`, and `1`. F-N1: the
+GRANT comes first because Cloud SQL `postgres` is not a superuser and the
+REVOKE returns the membership after the change. Stop on any other output.
 
 ## Step 5. Dump check and restore (PM)
 
@@ -172,15 +192,17 @@ REVOKE EXECUTE ON FUNCTION public.standard_pack_successor_commitments_reject_mut
 REVOKE EXECUTE ON FUNCTION public.standard_pack_successor_admission_receipts_reject_mutation() FROM PUBLIC;
 REVOKE EXECUTE ON FUNCTION public.sales_mastery_reject_mutation() FROM PUBLIC;
 GRANT CREATE ON SCHEMA public TO durable_job_audit_owner;
-SET ROLE durable_job_audit_owner;
 ALTER TABLE durable_job_audit_events OWNER TO durable_job_audit_owner;
 ALTER TABLE review_job_adoption_audit_events OWNER TO durable_job_audit_owner;
 ALTER FUNCTION durable_job_reject_audit_mutation() OWNER TO durable_job_audit_owner;
-RESET ROLE;
 REVOKE CREATE ON SCHEMA public FROM durable_job_audit_owner;
 COMMIT;
 SQL
 ```
+
+F-N2: no `SET ROLE` or `RESET ROLE` around the `ALTER` lines. The load
+login owns the tables and holds SET on `durable_job_audit_owner`, and the
+night showed the SET ROLE form fails and rolls back.
 
 Expected output: GRANT, REVOKE, ALTER, and RESET lines with no error.
 Stop on any error. The four REVOKE lines re-apply every
@@ -320,6 +342,11 @@ gcloud builds triggers list --project=reading-advantage --region=global
 
 Expected output: no armed trigger that rebuilds the legacy revision.
 Stop and note any such trigger.
+
+Outcome 2026-12-05: the PM disabled the legacy global Cloud Build trigger
+Main (repository reading-advantage, push branch pattern `^main$`); the
+export `trigger-main-before.yaml` stays beside the night record, so the
+change is reversible.
 
 Deploy the P5.10 image by digest with no traffic (PM decides: the two
 live plain values `CLASSROOM_CLIENT_ID` and `VERTEX_CLIENT_EMAIL`; default

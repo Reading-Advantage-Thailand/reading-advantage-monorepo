@@ -1,5 +1,18 @@
 # Reading content cutover runbook (P5.10)
 
+## Night faults (2026-12-05)
+
+- F-N1 (step 0): Cloud SQL `postgres` is not a superuser. The PM runs
+  `GRANT "reading-advantage-production" TO postgres` before the
+  `ALTER DATABASE ... OWNER TO`, then `REVOKE "reading-advantage-production"
+  FROM postgres` after it.
+- F-N2 (step 6): run the `ALTER ... OWNER` lines without `SET ROLE` or
+  `RESET ROLE`. The load login owns the tables and holds SET on the
+  audit-owner role.
+- F-N3 (step 1): the tail grep anchors at line start
+  (`grep -n '^REFRESH MATERIALIZED VIEW'`). The PM takes the section header
+  line before the first match (the night used 301817).
+
 Release image: APP_SHA 494c8b636455ecfdf7e009bc21e5a87b667e7f07, Cloud Build 0a4cdc49-3525-4c24-b764-6dace803495a (PM, 2026-12-04), digest sha256:ed322c2700daae9a48dc026dc64ecc103c183e63c7f2643f2dd2e888533a1741. The night deploys by digest.
 
 Track: `reading_standard_base_20261126`. Scope: content-only. The owner decision is: "There are no (non-system) active users of Reading Advantage right now. No users need to be migrated and no data needs to be retained."
@@ -29,6 +42,7 @@ Cutover night: Saturday 2026-12-05 from 23:00 ICT.
 
 - Confirm the release branch, APP_SHA, v2 database URL secret, service identity, and production settings from `production-deploy-plan.md`.
 - Confirm `reading_advantage_v2` is ready for the rehearsed restore and holds the required extension.
+- Night fault F-N1: Cloud SQL `postgres` is not a superuser, so the owner change needs `GRANT "reading-advantage-production" TO postgres` first, then the `ALTER DATABASE ... OWNER TO`, then the matching `REVOKE`.
 - The image digest must match the recorded release image: digest sha256:ed322c2700daae9a48dc026dc64ecc103c183e63c7f2643f2dd2e888533a1741.
 - Stop if any required setting or image proof is missing.
 
@@ -40,8 +54,8 @@ Use the PM-provided export. Do not export from or modify the live database durin
 export PGPORT=55432 PGUSER=postgres PG_CONTAINER=cutover-pg LEGACY_DB=reading_advantage_legacy_local
 bash measure/tracks/reading_standard_base_20261126/scripts/local-load.sh
 export DUMP_GZ="<PM-provided-export>"
-grep -n 'REFRESH MATERIALIZED VIEW' "$DUMP_GZ" | head -2
-export TAIL_FROM_LINE=<first refresh-tail line>
+grep -n '^REFRESH MATERIALIZED VIEW' "$DUMP_GZ" | head -2
+export TAIL_FROM_LINE=<section header line before the first match; the night used 301817>
 bash measure/tracks/reading_standard_base_20261126/scripts/local-tail.sh
 ```
 
@@ -89,7 +103,12 @@ The PM restores `target-v2.dump` into `reading_advantage_v2` through the approve
 
 ## 6. Ownership and privilege step (PM)
 
-Apply the P5.5 ownership and privilege commands. Compare schema, journal, owners, and ACLs with the rehearsed output. Run the repository migration command once; it must be a no-op. Stop on any unexpected difference.
+Apply the P5.5 ownership and privilege commands. Run the `ALTER ... OWNER`
+lines without `SET ROLE` or `RESET ROLE` (night fault F-N2: the load login
+owns the tables and holds SET on the audit-owner role). Compare schema,
+journal, owners, and ACLs with the rehearsed output. Run the repository
+migration command once; it must be a no-op. Stop on any unexpected
+difference.
 
 ## 7. Create system accounts (PM)
 
