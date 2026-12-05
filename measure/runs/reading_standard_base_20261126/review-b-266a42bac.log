@@ -1,0 +1,14 @@
+High: 0
+Critical: 0
+MEASURE_AGENT_RESULT
+role: review-b
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P2: Build path, local image, and QA closeouts
+commits: none
+tests_run: light checks only: 30-case node matrix against the real isDemoSeedTargetAllowed, 0 mismatches; postgres.js options differential on 13 URLs; read of main() order, target validation, reader response and phase components; no heavy gate, no Jest run, no container
+files_changed: measure/runs/reading_standard_base_20261126/review-b-266a42bac.json and .log only
+plan_updates: none
+known_failures: none blocking; nonblocking tech-debt: N1 guard test imports a copy under __tests__; N2 demo123 reset now guarded and Low; N3 malformed DATABASE_URL error prints the input at db import (pre-existing); N4 IPv6 loopback accepted but the client cannot use it; N5 non-UUID synthetic targets earn XP without an existence check (FR-3); N6 hard-coded UUID in demo-media.ts; N7 cloudbuild.yaml dead build-args; N8 and N9 info
+handoff: pass. Round 2 F1 is closed: the guard refuses the Cloud SQL socket URL, host and hostaddr parameters, userinfo tricks, subdomain tricks, multihost and a trailing dot, and no deploy config sets ALLOW_DEMO_SEED_REMOTE. main() calls the guard first and prints no URL. The demo marker, the target lookup and the new components add no cross-tenant read, no path traversal and no open URL. High: 0 and Critical: 0. Route N1 to Green as test tech-debt. N3, N5 and N7 stay with the db package, FR-3 and the production deploy track. No product decision is required.
+END_MEASURE_AGENT_RESULT

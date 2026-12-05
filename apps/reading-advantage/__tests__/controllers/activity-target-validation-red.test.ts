@@ -141,6 +141,11 @@ describe("PB-6 activity target validation + license fallback (Red)", () => {
   });
 
   it("preserves the articleId caller field as the activity target", async () => {
+    limitMock.mockImplementation(async () => {
+      const schema = jest.requireActual("@reading-advantage/db/schema");
+      const lastFrom = fromMock.mock.calls[fromMock.mock.calls.length - 1]?.[0];
+      return lastFrom === schema.articles ? [{ id: "article-1" }] : [];
+    });
     await postActivityLog(
       makeRequest("user-1", {
         activityType: "ARTICLE_READ",

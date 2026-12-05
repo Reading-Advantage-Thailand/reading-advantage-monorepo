@@ -1,0 +1,146 @@
+Red role record for task P4.8a
+Track: reading_standard_base_20261126. Phase: P4. Task: P4.8a (plan.md line 512).
+Design: measure/tracks/reading_standard_base_20261126/review-db-owner-design.md (Option R).
+Orchestrator decisions applied: O1, O2, O4.
+
+Base SHA derivation: the orchestrator named the design note commit 8c87632de and no other
+base value. The checkout HEAD at role start was 8c87632de125057e93da7706eb0c8bd1b9809750.
+Both the phase base and the role base are that commit. The role base proves this role
+committed new Red work: the test commit 6eb91df0b sits on top of it.
+
+Scope: Red only. No production code, no runbook text, and no migration SQL changed.
+The untracked gate files under measure/tracks/reading_standard_base_20261126/gates/ stay
+uncommitted and unchanged. The review-deploy.md and packages/db/drizzle files were restored
+to their committed bytes after each local mutation proof.
+
+Files written:
+  packages/db/src/__tests__/review-role-rewrite.test.ts (new, 18 tests)
+  packages/db/src/__tests__/review-deploy-runbook.test.ts (new, 7 tests)
+
+The rewrite tests import packages/db/src/review-role-rewrite.ts. Green adds that module.
+The module contract is written in the test header. The test loads it through a file URL,
+so every test fails on its own when the module is missing.
+
+The rewrite tests cover:
+  - exact-token replacement of durable_job_audit_owner and durable_job_queue_runtime
+  - a longer identifier that contains a production name stays unchanged and fails closed
+  - target-name refusal: a production name, the other target, an empty name, an invalid
+    lowercase identifier, and a pg_ prefix
+  - the injected expectedCounts tamper fails closed, and a matching expected count passes
+  - a copied file that still holds a production name fails closed
+  - the real packages/db/drizzle folder stays byte-identical before and after
+  - no copied file holds a production name
+  - only the files that hold a production name change; meta/_journal.json is copied
+    byte-identically
+  - the per-role counts come from the source copy: 13 and 6 for the real folder
+  - the rewritten 0052 holds the IF NOT EXISTS role checks with the review names, and the
+    rewritten 0054 holds four SET ROLE review_audit_owner lines and four RESET ROLE lines
+
+The runbook tests read measure/tracks/reading_standard_base_20261126/review-deploy.md.
+They cover the three section 6.3 bugs, the PM-built names, the review migrate command,
+and the review-role setup SQL.
+
+Red command:
+  HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && pnpm --filter @reading-advantage/db exec vitest run src/__tests__/review-role-rewrite.test.ts src/__tests__/review-deploy-runbook.test.ts'
+
+Red result: exit 1. Test Files 2 failed (2). Tests 25 failed (25). No test passed.
+
+The 18 rewrite tests fail with:
+  Error: Cannot find module 'file:///home/daniebo/Desktop/rama-worktrees/reading-standard-base/packages/db/src/review-role-rewrite.ts' imported from packages/db/src/__tests__/review-role-rewrite.test.ts
+
+The 7 runbook tests fail on the runbook text:
+  - section 6.3 holds no export FULL_CONNECTION line
+  - section 6.3 reads serviceAccountName from tplspec
+  - section 6.3 reads the DATABASE_URL secret through a secretRef key
+  - the runbook holds no reading-review-run, reading_review_runtime, or
+    reading-advantage-review-db-migrate name
+  - section 6.3 runs the plain --filter @reading-advantage/db migrate command
+  - the setup SQL creates no review_audit_owner and no review_queue_runtime
+  - the setup SQL grants no review_audit_owner to reading_review_runtime
+
+Breakage proof. Each mutation ran against a scratch reference implementation and a scratch
+copy of the rewrite test. Both scratch files were deleted before the Red commit.
+  - Mutant A, substring rewrite instead of exact-token: 3 tests failed. The two
+    exact-token boundary tests and the leftover-name test failed.
+  - Mutant B, the counts hardcoded to 13 and 6: 9 tests failed. The two count tests, the
+    expected-count tests, the leftover test, and the four folder tests failed.
+  - Mutant C, the injected expectedCounts ignored: 1 test failed. The tamper test failed.
+  - Mutant D, the rewrite written into the source folder: 2 tests failed. The
+    byte-identical folder test and the source-count test failed.
+  - Mutant E, the target-name validation removed: 4 tests failed. The collision, empty,
+    invalid-identifier, and pg_-prefix tests failed.
+  - Mutant F, the runbook with the export line removed: 1 test failed.
+  - Mutant G, the runbook reading serviceAccountName from tplspec again: 1 test failed.
+  - Mutant H, the runbook reading the secret through secretRef again: 1 test failed.
+  - Mutant I, the runbook without the review role statements: 2 tests failed.
+  - Mutant J, the runbook with the plain migrate command again: 1 test failed.
+  - Mutant K, the runbook without the PM-built names: 2 tests failed.
+  - A reference implementation and a patched runbook make all 25 tests pass. The contract
+    is satisfiable.
+
+Other evidence:
+  - eslint on the two new test files exits 0 with 0 errors.
+  - npx tsc --noEmit -p packages/db/tsconfig.json exits 0.
+  - The scratch run found one defect in the test helper, a lost directory prefix for nested
+    files. The helper was fixed before the commit.
+
+MEASURE_AGENT_RESULT
+role: red
+status: pass
+track: reading_standard_base_20261126
+phase: P4 (Proxy, final gates, and the final review deploy)
+task: P4.8a Review-DB migration without the production audit-owner role
+baseline_sha: 8c87632de125057e93da7706eb0c8bd1b9809750
+phase_base_sha: 8c87632de125057e93da7706eb0c8bd1b9809750
+role_base_sha: 8c87632de125057e93da7706eb0c8bd1b9809750
+base_sha_derivation: the orchestrator named the design note commit 8c87632de only. The checkout HEAD at role start was that commit, so the phase base and the role base are both 8c87632de.
+red_command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && pnpm --filter @reading-advantage/db exec vitest run src/__tests__/review-role-rewrite.test.ts src/__tests__/review-deploy-runbook.test.ts'
+red_exit: 1
+test_files_failed: 2
+test_files_total: 2
+tests_failed: 25
+tests_passed: 0
+tests_total: 25
+failing_tests:
+- review-deploy-runbook.test.ts > review deploy runbook — section 6.3 shell state > exports FULL_CONNECTION before the job guard uses it
+- review-deploy-runbook.test.ts > review deploy runbook — section 6.3 job resource checks > reads the job service account from the nested task spec
+- review-deploy-runbook.test.ts > review deploy runbook — section 6.3 job resource checks > reads the DATABASE_URL binding from env[].valueFrom.secretKeyRef.name
+- review-deploy-runbook.test.ts > review deploy runbook — PM-built names > uses the PM-built names and drops the derived cloud-run name
+- review-deploy-runbook.test.ts > review deploy runbook — section 6.3 job command > runs the review migrate script and not the plain migrate
+- review-deploy-runbook.test.ts > review deploy runbook — review role setup SQL > creates both review roles as NOLOGIN NOINHERIT
+- review-deploy-runbook.test.ts > review deploy runbook — review role setup SQL > grants review_audit_owner to reading_review_runtime with INHERIT FALSE and SET TRUE and never grants a production role
+- review-role-rewrite.test.ts > review role rewrite — exact-token replacement > replaces both production role names with the review names and reports the source counts
+- review-role-rewrite.test.ts > review role rewrite — exact-token replacement > derives the counts from the source copy instead of a fixed constant
+- review-role-rewrite.test.ts > review role rewrite — exact-token boundaries > does not rewrite a longer identifier that contains the production audit-owner name and fails closed
+- review-role-rewrite.test.ts > review role rewrite — exact-token boundaries > does not rewrite a longer identifier that contains the production queue-runtime name and fails closed
+- review-role-rewrite.test.ts > review role rewrite — target name validation > refuses a target that equals a production role name
+- review-role-rewrite.test.ts > review role rewrite — target name validation > refuses a target that equals the other review target
+- review-role-rewrite.test.ts > review role rewrite — target name validation > refuses an empty target
+- review-role-rewrite.test.ts > review role rewrite — target name validation > refuses a target that is not a valid lowercase identifier
+- review-role-rewrite.test.ts > review role rewrite — target name validation > refuses a target with a pg_ prefix
+- review-role-rewrite.test.ts > review role rewrite — fail-closed guards > fails closed when the injected expected count disagrees with the source count
+- review-role-rewrite.test.ts > review role rewrite — fail-closed guards > accepts an expected count that matches the source count
+- review-role-rewrite.test.ts > review role rewrite — fail-closed guards > fails closed when a copied file still holds a production name after the rewrite
+- review-role-rewrite.test.ts > review migration folder — the real packages/db/drizzle copy > leaves the repository drizzle folder byte-identical
+- review-role-rewrite.test.ts > review migration folder — the real packages/db/drizzle copy > removes both production role names from every copied file
+- review-role-rewrite.test.ts > review migration folder — the real packages/db/drizzle copy > changes only the files that hold a production name and copies every other file byte-identically
+- review-role-rewrite.test.ts > review migration folder — the real packages/db/drizzle copy > reports the per-role counts computed from the real source copy
+- review-role-rewrite.test.ts > review migration folder — the real packages/db/drizzle copy > keeps the IF NOT EXISTS role checks with the review names in 0052 and the four SET ROLE lines in 0054
+- review-role-rewrite.test.ts > review migration folder — the source folder must exist > refuses a source folder that does not exist
+expected_failures: none. Every new test fails now for the stated reason: the rewrite module is missing, and the runbook still holds the three 6.3 bugs, the derived names, the plain migrate command, and no review role setup SQL.
+unexpected_failures: none
+breakage_proof: mutant A, a substring rewrite instead of an exact-token rewrite, fails 3 tests. mutant B, counts hardcoded to 13 and 6, fails 9 tests. mutant C, the injected expectedCounts ignored, fails 1 test. mutant D, the rewrite written into the source folder, fails 2 tests. mutant E, the target-name validation removed, fails 4 tests. mutant F, the runbook without the export FULL_CONNECTION line, fails 1 test. mutant G, the runbook reading serviceAccountName from tplspec, fails 1 test. mutant H, the runbook reading the secret through secretRef, fails 1 test. mutant I, the runbook without the review role statements, fails 2 tests. mutant J, the runbook with the plain migrate command, fails 1 test. mutant K, the runbook without the PM-built names, fails 2 tests. A reference implementation and a patched runbook make all 25 tests pass.
+lint: eslint on the two new test files exits 0 with 0 errors
+check_types: npx tsc --noEmit -p packages/db/tsconfig.json exits 0
+commits: 6eb91df0b test(p4.8a): red tests for the rewrite and the runbook (track_id: reading_standard_base_20261126)
+files:
+- packages/db/src/__tests__/review-role-rewrite.test.ts (new)
+- packages/db/src/__tests__/review-deploy-runbook.test.ts (new)
+- measure/tracks/reading_standard_base_20261126/plan.md (Red evidence line)
+- measure/runs/reading_standard_base_20261126/red-8c87632.log (this record)
+production_code_changed: none. No module, script, runbook, or migration SQL changed in the Red commit.
+gate_logs_touched: none. The untracked gate files under measure/tracks/reading_standard_base_20261126/gates/ stay uncommitted.
+notes: the rewrite module contract is written in the test header of review-role-rewrite.test.ts. Green reads that header and implements packages/db/src/review-role-rewrite.ts with the exported names rewriteMigrationRoles and prepareReviewMigrationFolder. The counts are 13 for durable_job_audit_owner and 6 for durable_job_queue_runtime in the real packages/db/drizzle folder. Green writes packages/db/scripts/review-migrate.ts, copies packages/db/drizzle to a scratch folder, rewrites the copy, and calls migrateProductDatabase with migrationsFolder. The runbook setup SQL creates review_audit_owner and review_queue_runtime as NOLOGIN NOINHERIT and grants review_audit_owner to reading_review_runtime WITH INHERIT FALSE, SET TRUE.
+handoff: Green implements packages/db/src/review-role-rewrite.ts per the contract in the test header, adds packages/db/scripts/review-migrate.ts, and fixes review-deploy.md section 6.3 and the setup SQL. The runbook must set and export FULL_CONNECTION before the guard, read the service account from the task spec, read the DATABASE_URL secret through valueFrom.secretKeyRef.name, run review-migrate, use the PM-built names, and create and grant the two review roles. No question for the orchestrator. The base SHA derivation is recorded above because the orchestrator named no base value.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

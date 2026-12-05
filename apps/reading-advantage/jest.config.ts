@@ -10,9 +10,12 @@ const createJestConfig = nextJest({
 const config: Config = {
   coverageProvider: "v8",
   // Add more setup options before each test is run
-  setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
+  setupFilesAfterEnv: ["<rootDir>/jest.setup.ts", "<rootDir>/jest.signin-parity-env.ts"],
   testEnvironment: "jsdom",
   testPathIgnorePatterns: ["<rootDir>/tests/e2e/"],
+  // The standalone build copies another app's manual next/server mock under
+  // .next. Keep that build output out of the haste map so Jest loads the real module.
+  modulePathIgnorePatterns: ["<rootDir>/.next/"],
   transformIgnorePatterns: ["/node_modules/(?!next-intl|use-intl)/"],
   moduleNameMapper: {
     "^@reading-advantage/advantage-play-kit$": "<rootDir>/../../packages/advantage-play-kit/src/index.ts",
@@ -42,9 +45,11 @@ const config: Config = {
     "^@reading-advantage/db/seed$": "<rootDir>/../../packages/db/src/seed/index.ts",
     "^@reading-advantage/storage$": "<rootDir>/../../packages/storage/src/index.ts",
     "^@reading-advantage/api$": "<rootDir>/../../packages/api/src/index.ts",
+    "^@reading-advantage/api/routes/auth$": "<rootDir>/../../packages/api/src/routes/auth/index.ts",
     "^@reading-advantage/api/routes/apk-challenges$": "<rootDir>/../../packages/api/src/routes/apk-challenges/index.ts",
     "^@reading-advantage/types$": "<rootDir>/../../packages/types/src/index.ts",
     "^@reading-advantage/domain$": "<rootDir>/../../packages/domain/src/index.ts",
+    "^@reading-advantage/domain/games/schema$": "<rootDir>/../../packages/domain/src/games/schema.ts",
     "^@reading-advantage/domain/games$": "<rootDir>/../../packages/domain/src/games/index.ts",
     "^@reading-advantage/domain/rpg$": "<rootDir>/../../packages/domain/src/rpg/index.ts",
     "^@reading-advantage/domain/challenges$": "<rootDir>/../../packages/domain/src/challenges/index.ts",
@@ -56,4 +61,9 @@ const config: Config = {
 };
 
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
+config.testPathIgnorePatterns?.push(
+  "<rootDir>/__tests__/xp-authority/helpers/",
+  "<rootDir>/__tests__/proxy/proxy-entry.ts",
+);
+
 export default createJestConfig(config);

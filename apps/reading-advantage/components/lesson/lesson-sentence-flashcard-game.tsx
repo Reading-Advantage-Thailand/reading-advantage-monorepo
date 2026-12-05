@@ -341,10 +341,11 @@ export default function LessonSentenceFlashcardGame({
       });
       setGameState(GameState.COMPLETED);
       setIsTimerRunning(false);
-      const xpEarned = UserXpEarned.Lesson_Sentence_Flashcards;
+      const expectedXp = UserXpEarned.Lesson_Sentence_Flashcards;
+      let xpEarned = 0;
 
       // Log activity
-      await fetch(`/api/v1/users/${userId}/activitylog`, {
+      const response = await fetch(`/api/v1/users/${userId}/activitylog`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -353,15 +354,16 @@ export default function LessonSentenceFlashcardGame({
           articleId: articleId,
           activityType: ActivityType.LessonSentenceFlashcards,
           activityStatus: ActivityStatus.Completed,
-          xpEarned: xpEarned,
           details: {
             completedCards: sentences.length,
             accuracy: sessionStats.accuracy,
             timeTaken: totalTime,
-            cefr_level: levelCalculation(xpEarned).cefrLevel,
+            cefr_level: levelCalculation(expectedXp).cefrLevel,
           },
         }),
       });
+      const result = await response.json();
+      xpEarned = result.xpEarned ?? 0;
 
       setCompletionData({
         xpEarned,

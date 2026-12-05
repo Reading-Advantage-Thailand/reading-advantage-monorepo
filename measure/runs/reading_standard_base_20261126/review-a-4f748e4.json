@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P3: Server-owned XP",
+  "review_kind": "delta after adversarial remediation (F1), superseded by the F2 remediation",
+  "phase_base_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "role_base_sha": "20b6a5f5d146fe3d9381c4534defecd68747350b",
+  "audited_head_sha": "4f748e4852f5e735b0ac70f85dc2d4f3ab2b0f49",
+  "head_at_entry": "4f748e4852f5e735b0ac70f85dc2d4f3ab2b0f49",
+  "head_at_exit": "990ecba925bb9ee2a70a5ab566d3afa9f3d16b88",
+  "previous_passing_review": "measure/runs/reading_standard_base_20261126/review-a-20b6a5f5d.json",
+  "status": "superseded",
+  "verdict": "fail",
+  "summary": "The F1 fix works on the game route, but it causes F2 on the activity-log route. An article that starts with completed:false now returns duplicate:true and 0 XP when the student completes it. The orchestrator stopped this review for the F2 Green fix.",
+  "blocking_findings": [
+    "F2 [Blocker] regression from b753dd4f5: the removal of the zero-XP early return in awardXpOnce (apps/reading-advantage/server/xp-authority.ts:251) changes processActivityLog (apps/reading-advantage/server/controllers/user-controller.ts:386-406). An in-progress log (completed:false) gives xpEarned 0 and now writes a ledger row keyed on the user_activity row id. writeActivityRecord (user-controller.ts:31-63) returns the same row id for the same (user, type, target). The completed log then finds that row in the duplicate check (xp-authority.ts:178-188) and returns duplicate:true with 0 XP. The student earns 0 XP in place of 10 XP for ARTICLE_READ. This is wrong output. Reproduced: the live suite xp-live-chapter-read-xp exits 1 with 1 failed of 3 at xp-live-chapter-read-xp.test.ts:96 (expected duplicate:false xpEarned:10; received duplicate:true xpEarned:0). The product code at the run equals 4f748e4 (git diff --stat 4f748e4..990ecba92 on apps and packages without tests is empty). The test came from commit 990ecba92, which changes only that test file. Before the fix, the early return wrote no ledger row, so the same sequence paid 10 XP."
+  ],
+  "nonblocking_findings": [
+    "A-N4: the F1 fix changes every zero-XP caller of awardXpOnce, not only the game route. processActivityLog now writes a 0-XP ledger row, locks the user row FOR UPDATE, and updates users.updatedAt, level and cefrLevel for each first zero-XP log. Zero-XP logs skip the rate limit (user-controller.ts:386-389). No test covers this path at 4f748e4.",
+    "A-N5: the unfiltered history readers getActivityLog and getUserActivityData (user-controller.ts:492-545 and 955-1000) now attach a 0-XP award to in-progress activities. initialXp and finalXp change from 0 to the running balance for those rows. The filtered reader sets 0 and does not change. No test covers this change.",
+    "A-N6: the zero-XP live test (xp-live-game-completion.test.ts:136-147) asserts only the response flags. It does not assert the ledger row count, the user XP, the user_activity row count, or the game_rankings rows for the zero-XP path. The plan claim of no second ledger row is true by code reading and is not asserted.",
+    "A-N7: awardXpOnce no longer rejects a negative xpEarned. A negative value would write a negative ledger row and decrease the user XP. No caller can pass a negative value today: calculateGameXP (packages/domain/src/games/xp.ts:24-38) returns 0 or more, and the other callers pass positive constants.",
+    "A-N8: provenance. HEAD moved from 4f748e4 to 990ecba92 during this audit. 990ecba92 adds one test and no product code. The audited range 20b6a5f5d..4f748e4 is unchanged."
+  ],
+  "evidence": [
+    "HEAD at entry was 4f748e4852f5e735b0ac70f85dc2d4f3ab2b0f49 and equals audited_head_sha. HEAD at exit is 990ecba925bb9ee2a70a5ab566d3afa9f3d16b88.",
+    "The diff 20b6a5f5d..4f748e4 changes 17 files. One product file: apps/reading-advantage/server/xp-authority.ts (4 lines). Eight test files. Eight measure records.",
+    "git show 59026acf8:apps/reading-advantage/server/xp-authority.ts lines 251 holds the early return 'if (xpEarned <= 0) return { duplicate: false, xpEarned: 0, userXp: null }'. The Red test at 59026acf8 is deterministic: the retry must return duplicate:false.",
+    "Live rerun at 4f748e4 product code: xp-live-db.sh 'xp-live-(game-completion|cross-route-replay|concurrent-award|history-filter)' exits 0. 4 suites passed, 11 tests passed. xp_live_db_migrated=1, xp_live_db_removed=1.",
+    "Non-live rerun: jest testPathPatterns on the xp-authority, activity, games and flashcard suites exits 0. 27 suites passed, 150 tests passed, 13 live suites skipped. This matches the Green log.",
+    "F2 reproduction: xp-live-db.sh 'xp-live-chapter-read-xp' exits 1. 1 suite failed, 1 test failed of 3. The failure is line 96: expected duplicate:false and xpEarned:10, received duplicate:true and xpEarned:0. xp_live_db_removed=1. Container reading-review-a-4f748e4-g3 is removed.",
+    "award-lock-order.sh exits 0 with award_lock_order_ok=1. xp-coverage.py exits 0 with 13 endpoints, 15 mappings, zero defects. xp-client-contract.sh exits 0 with 54 controllers and zero violations. git diff --check 20b6a5f5d..4f748e4 exits 0.",
+    "The domain game path (packages/domain/src/games/mutations.ts:127-137) already returns duplicate:true for any stored completion, with 0 XP or more. The legacy path is now consistent with it for the game route.",
+    "Lock order is unchanged. awardXpOnce keeps withAwardLock before the transaction (xp-authority.ts:259-262). game-completion.ts keeps the same order (lines 103-116). No signature changed.",
+    "The cross-route game key check (xp-authority.ts:170-188) and the F1, F21 and F22 code paths are unchanged in the diff. The cross-route replay tests pass in both route orders.",
+    "The XP boundary literals in games-authority.test.ts match the formula in packages/domain/src/games/xp.ts: 0 attempts gives 0; 3 correct at 59999 ms gives 4; at 60000 ms gives 3; 10 correct with victory at 30000 ms gives 10 after the cap.",
+    "The new 'not.toHaveBeenCalled' assertions are not vacuous. db.insert and db.update are module mocks on the success paths of the same files, with jest.clearAllMocks in beforeEach. rateCalls counts each rate-limit call and is reset in beforeEach.",
+    "Callers of awardXpOnce: game-completion.ts:115, flashcard-completion.ts:187, user-controller.ts:399, question-controller.ts:724, 957, 1285, 1355, 1420, stories-question-controller.ts:720, 930, 1080, 1626, 1832. Only game-completion.ts and user-controller.ts:399 can pass 0.",
+    "In-repo clients send in-progress logs for STORIES_READ, LESSON_READ, chapter_rating and article_rating (stories-showcase-card.tsx:55, lesson-button.tsx:26, rating-popup.tsx:254). Those types award no XP or use a different target key, so the in-repo web client does not hit F2. The API accepts the sequence for ARTICLE_READ and the other XP types.",
+    "A4: no markers-consistent or deliverable-present check is in the diff. A3: no bare-digit count assertion is in the new tests; each count uses toHaveLength with a literal. A5: the R3.13 plan gate claims match the reruns in this audit; the live full-suite and check-types claims were not rerun here.",
+    "Not run: check-types, lint, the full test gate, games-test, and the full live suite. The orchestrator stopped the audit before these runs."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry 4f748e4852f5e735b0ac70f85dc2d4f3ab2b0f49; exit 990ecba925bb9ee2a70a5ab566d3afa9f3d16b88)",
+    "git diff --stat 20b6a5f5d..4f748e4; git diff 20b6a5f5d..4f748e4 -- apps/ measure/tracks/reading_standard_base_20261126/plan.md",
+    "git show 59026acf8:apps/reading-advantage/server/xp-authority.ts | sed -n 248,254p",
+    "HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'cd <repo> && env -u DATABASE_URL -u DIRECT_DATABASE_URL XP_LIVE_PORT=15481 XP_LIVE_CONTAINER=reading-review-a-4f748e4 bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh \"xp-live-(game-completion|cross-route-replay|concurrent-award|history-filter)\"' (exit 0; 4 suites, 11 tests passed)",
+    "HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'cd <repo> && env -u DATABASE_URL -u DIRECT_DATABASE_URL -u XP_LIVE_STRICT -u XP_LIVE_DB CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"(activity-xp-authority|games-authority|activity-log-authority|xp-flashcard-family|xp-authority|xp-ledger-key|xp-award-lock-order|xp-receiver-binding|xp-driver-error-shape|xp-no-transaction-guard)\"' (exit 0; 27 suites, 150 tests passed)",
+    "HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'cd <repo> && env -u DATABASE_URL -u DIRECT_DATABASE_URL XP_LIVE_PORT=15482 XP_LIVE_CONTAINER=reading-review-a-4f748e4-g3 bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh \"xp-live-chapter-read-xp\"' (exit 1; 1 failed of 3 at line 96; F2 reproduction)",
+    "bash measure/tracks/reading_standard_base_20261126/checks/award-lock-order.sh (exit 0); python3 .../checks/xp-coverage.py (exit 0); bash .../checks/xp-client-contract.sh (exit 0); git diff --check 20b6a5f5d..4f748e4 (exit 0)",
+    "git diff --stat 4f748e4..990ecba92 -- apps packages ':!**/__tests__/**' ':!**/__test__/**' (empty: product code equals 4f748e4)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-a-4f748e4.json",
+    "measure/runs/reading_standard_base_20261126/review-a-4f748e4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "xp-live-chapter-read-xp.test.ts:96 fails: an article that starts in progress earns 0 XP in place of 10 at the audited product code."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "The zero-XP live test at xp-live-game-completion.test.ts:136-147 asserts only the response flags and not the ledger or user XP."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "git diff --stat 20b6a5f5d..4f748e4 lists one product file, xp-authority.ts, with 4 changed lines."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim has a command result: the live rerun exits 0 on 11 tests, and the F2 rerun exits 1 on line 96."
+    }
+  ]
+}

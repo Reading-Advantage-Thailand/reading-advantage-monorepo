@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P1: Surface list, decisions, and four gate baselines",
+  "baseline_sha": "3281fa0af7b3e23b78ae87e6ed815ad47b871a47",
+  "phase_base_sha": "3281fa0af7b3e23b78ae87e6ed815ad47b871a47",
+  "role_base_sha": "167e5c20855c24a9f3c15927e4c15e21e1bac457",
+  "audited_head_sha": "167e5c20855c24a9f3c15927e4c15e21e1bac457",
+  "status": "fail",
+  "summary": "The approved decisions and four clean baseline captures agree with the source records. The surface list has incorrect assignments. The gate checks can hide a new failure, and a required strategy check is absent.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: checks/gate-failure-names.py:15-19,39-62 loses failure identities. An ESLint error with @typescript-eslint/no-explicit-any extracts zero names. The retained test-before-deps.log names 11 failed suites, but the parser merges suite errors under Test suite failed to run and includes Console. The actual build-before-retry.log exits 1 and extracts zero names. Fix extraction to preserve Jest suite paths and case names, scoped ESLint rules and locations, and Next build failures after compilation. Add fixtures from the actual log formats.",
+    "F2 [Blocker] review-a: checks/gate-status.py:42-71 accepts unrelated prose containing problem as a finished lint result with exit 1. It also accepts the recorded build-before-retry result with exit 1 and no failure names. Both produce an empty subset against the clean baseline. Require structured summary markers for nonzero exits. Require the final comparison to reject a nonzero run without a recognized failure name. Add failing fixtures and verify both completion and subset outcomes.",
+    "F3 [Blocker] review-a: surface.tsv has decisions that conflict with the approved roadmap. Lines 51 and 330 place teacher home in Phase 4, although Phase 2 explicitly replaces it with getTeacherHome. Lines 223 and 300 keep dashboard summary, which returns alignment and velocity (dashboard-summary-controller.ts:12-33); D11 replaces both. Lines 34 and 277 give incompatible reasons to personal sentences; D13 and S10 retain personal cards and My sentences. Line 97 calls export-workbook a generator and removes it. Its route reads stored article or chapter data and exports it, not content generation. Correct these phases and reasons. Review the generic Phase 5 AI reasons on rows 120-127, the mismatched class accuracy route/controller on rows 258 and 295, and the generic XP reasons on rows 282-332. Distinguish legacy game controller removals from the surviving host and record the planned URL redirects without excluding their Phase 1 XP checks.",
+    "F4 [Blocker] review-a: test-strategy.md:125,135 names checks/plan-path-check.sh as a required P1 Green gate. The file is absent and bash exits 127. Add the specified check, with positive and negative fixtures, and run it on plan.md. Reconcile the strategy task numbering with the current plan, including P1.4 install and deferred P1.9."
+  ],
+  "nonblocking_findings": [
+    "F5 [Nit] review-a: plan.md:31 says Red must fail with decisions.md absent, although the file existed before Red. The audit confirms that the check rejects a missing target and the D7 fixture. Record this as a fixture-based check rather than an initial missing deliverable."
+  ],
+  "evidence": [
+    "HEAD was 167e5c20855c24a9f3c15927e4c15e21e1bac457 at entry and after the checks. The exact phase diff has 58 paths, all in the track folder. Red is c8d963b9449023b7e860c82325dab40731a6fa90. No non-Measure path appears in the Green commit range or its commit history. No Red check or fixture changed after Red.",
+    "Compared every D1-D16 answer with approved-plan section 6.1. All 14 ordinary answers match verbatim. The D3 and D9 exceptions match FR-7 verbatim.",
+    "Checked surface.tsv rows 4-63 (pages), 85-115, 128-156, 174-200, 213-232, 235-264, 266-281 (routes), and 282-335 (controllers) against roadmap sections 3 and 5. All nine legacy game controllers and routes are replace:2; the APK host stays. Most admin generator, report, classroom and engagement rows match phases 8, 4 and 7. The listed exceptions need correction.",
+    "surface-check.py reports surface_rows=332 page_files=60 route_files=218 controller_files=54 duplicates=0 missing=0 unknown=0 extra=0 bad_lines=0. Four negative fixtures each exit 1. A missing surface path exits 1 with surface_missing=1. A missing decisions path exits 1 with decisions_target_missing=1. The D7 fixture exits 1 and the real decisions check exits 0.",
+    "The status and extraction checks exit 0 for all four recorded final baselines. Each baseline name file is empty. test.log names 152 suites and 1063 tests, all passed. lint.log reports 2154 warnings and zero errors. check-types.log shows tsc --noEmit and no diagnostics. build.log shows compilation, 130/130 static pages, and the final route table. All four exit files and wrapper entries agree on 0.",
+    "CI workflow lines 340-358 create the same Next references and include dependencies in the app gate. turbo.json:11,19 requires dependency builds. deps-build.log reports 22 successful tasks, with 21 cached; its wrapper and exit file both record 0. The intermediate type log records nine missing static-asset declarations. The generated next-env.d.ts is ignored and now includes generated routes. next.config.ts:46 still uses ignoreBuildErrors: true, as documented. Jest, TypeScript, ESLint and build configuration are unchanged.",
+    "The install wrapper record at 2026-11-26T15:04:16 names pnpm install --frozen-lockfile and exit 0 for the same Green caller. Root node_modules exists. The original build retry log records the Next security notice and exit 1; the retry exits 0. No upgrade or config change appears in the phase diff.",
+    "All eight task SHAs resolve to commits; P1.9 has [b] and trailing deferred:pm. The four baseline verification file and text conditions pass. The Green role log reports a pre-existing doctor failure. The P1 gate logs do not claim that doctor passed.",
+    "Gate-status self-test exits 0 with 9 cases; gate-failure-names self-test exits 0 with 5 cases; subset self-test exits 0 with 4 cases. Independent in-memory checks show the nonzero lint fixture and actual build-before-retry both return FINISHED, extract [], and compare as ([], []) against a clean baseline. A Jest fixture with two failed suites extracts only one generic name. The lint prose fixture returns FINISHED without a valid summary.",
+    "build-graph exists but graph.db is absent in this worktree. The phase changes no TypeScript export. Route imports and controller source confirm the cited surface mismatches."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 3281fa0af..167e5c208; git diff --name-status c8d963b94..HEAD; git log --format= --name-only c8d963b94..HEAD",
+    "Python comparison of decisions.md headings against approved-plan section 6.1 and FR-7",
+    "python3 checks/decisions-check.py decisions.md; bad-decisions-fixture.md; nonexistent-decisions.md (track-relative paths)",
+    "python3 checks/surface-check.py with the real file, a missing path and each of four fixtures (track-relative paths)",
+    "python3 checks/gate-status.py --self-test; python3 checks/gate-failure-names.py --self-test; python3 checks/subset.py --self-test (track-relative paths)",
+    "python3 checks/gate-status.py gates/<gate>; python3 checks/gate-failure-names.py gates/<gate>.log; wc -l gates/baseline-<gate>.txt for all four gates (track-relative paths)",
+    "Python runpy in-memory checks of lint, Jest, type and build examples and recorded gate logs",
+    "bash measure/tracks/reading_standard_base_20261126/checks/plan-path-check.sh (exit 127)",
+    "git cat-file -e for eight P1 task SHAs; git check-ignore apps/reading-advantage/next-env.d.ts; git rev-parse HEAD"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [
+    "F4: Required P1 Green gate plan-path-check.sh is missing."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "The scoped ESLint error and recorded build-before-retry both produce FINISHED with no failure names."},
+    {"axis": "test_meaning", "score": 2, "evidence": "The three self-tests pass, but independent log cases demonstrate that new failures can pass the subset."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff c8d963b94..HEAD and commit history show no files outside the track."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The four gate triples match their stated exits, but the required plan-path-check.sh is absent."}
+  ]
+}

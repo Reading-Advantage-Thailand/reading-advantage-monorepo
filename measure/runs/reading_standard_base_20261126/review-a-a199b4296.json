@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P2: Build path, local image, and QA closeouts",
+  "baseline_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "phase_base_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "role_base_sha": "a199b4296fecc44ef3ab1689ff5392dd8ac4cca1",
+  "audited_head_sha": "a199b4296fecc44ef3ab1689ff5392dd8ac4cca1",
+  "status": "pass",
+  "summary": "All aggregate gates and the independent seed shape check pass. Most scene questions and the article player are corrected. The introduction translation, two question stems, and the narration and deep-reading playback proof still fail the routed requirements. The orchestrator applies the round-limit disposition: the residual findings are nonblocking tech-debt, not resolved defects. The audited SHA remains a199b4296. The orchestrator advanced HEAD to 8711c047f with a plan-only commit; no product change or re-audit occurred.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Blocker] review-a: The old quiet-road answers are gone. All 125 MCQ have the declared answer at the declared option index, and no correct option repeats in ten articles. However, demo-seed.ts:759-1040 still has question stems that do not follow their own passages. Fiction articles 1 and 21 ask what students write after the discussion, but the passage says they write a description before the discussion. Romance article 9 asks Where does the cafe open? and marks A small cafe correct; the passage gives the time, Sunday morning, but no location. Correct these stems or the corresponding passage. The Thai introduction at demo-seed-th.ts:389-390 now includes the article number and topic but omits the English introduction's time and teacher clause at demo-seed.ts:1051. The 15/15 arrays therefore align structurally but not semantically. Translate the entire introduction or simplify its English text to exactly match the Thai. The independent seed dataset includes the two repeated Fiction articles and the Romance article. | Call: tech-debt (demo content for the local review database; the authorized fix round is used).",
+    "F12 [Blocker] review-a: The alias, article playback, and truthful title-card alt text are corrected. However, demo-seed.ts:1071-1075,1111-1112 maps three existing recordings by topic only. Independent generated rows show six assigned articles, not the three claimed in seed-evidence.md. No narration text source appears in the seed, media files' title/comment/description metadata, or the retained logs. A topic label does not prove the recording matches its passage excerpt. The three recordings are byte-unchanged from the previous round. Record the actual source text and compare it with the exact excerpt for every assigned article; if they do not match, correct the mapping or the recordings. Also, live-evidence.log proves only the article detail player resolving play() and advancing time. It never visits the lesson route or Phase5DeepReading. The Phase5 test mocks play() to resolve, which does not establish actual playback. Record a real signed-in Phase5 playback with resolved play() and advancing time, as the routed requirement specifies. No claim is made that the recorded speech is wrong without its source text. | Call: tech-debt (demo content for the local review database; the authorized fix round is used).",
+    "F13 [Nit] tech-debt: The plan-path self-test failure from the prior round remains outside this remediation. The real plan-path check passes. Use fixed independent fixtures at the next authorized tooling update.",
+    "F14 [Nit] tech-debt: The title contradiction from the prior round is corrected. Historical P2 media-deferred language and missing manual-verification file references remain in plan.md. The PM verification lines and actual gate records exist; reconcile the historical record at a later record update.",
+    "F15 [Nit] tech-debt: The narration mapping test at audio-playback.test.tsx:166-171 compares a title-derived toy function with itself, rather than exercising the actual seed with shuffled inputs. Independent execution confirms current mapping is stable by topic. Improve the test at the next permitted tooling update; the actual narration-source and playback acceptance gap is already F12."
+  ],
+  "evidence": [
+    "HEAD equals a199b4296fecc44ef3ab1689ff5392dd8ac4cca1 at entry and after checks. Exact phase diff has 126 paths and current remediation diff has 21. Both git diff --check commands exit 0.",
+    "metadata.json includes the fourth-round wrong-result exception. No test, check or fixture differs between 89e623cea and HEAD. Between c56f04560 and the new Red commit, the only older Jest assertion changes replace demo-lesson.mp3 with its mapped existing file demo-lesson-1.mp3 in three assertions. They retain the exact URL assertions.",
+    "Full Jest passes 171 suites and 1181 tests. The baseline-heap type check exits 0. Lint exits 0 with 2162 warnings and zero errors. All three subset comparisons report zero new names against P1.",
+    "Independent execution of the actual seedDemoArticleContent with all 25 actual titles and genres and mock DB captures 125 MCQ, 50 SA and 25 LA. Actual dataset_eval exits 0. All 25 English and Thai arrays have length 15. No old quiet-road correct option remains; no correct answer repeats in ten articles; all 125 indices select the declared answer.",
+    "The independent generated output includes all 20 distinct genre scenes and the five repeated genre articles. I read each scene with all five MCQ, both SA and the LA prompt. Most answers are directly supported; the two inaccurate stems in F1 remain. Eleven answers are not literal substrings of the passage but are supported paraphrases. The intro English and Thai output is printed independently and proves the omission in F1.",
+    "F12: direct resolver execution returns existing files for the alias and all three actual file names. The cover is the unchanged title card and its alt text is now accurate. ArticleContent determines availability from either timepoints or audio_url and invokes playback on opening. The audio-playback tests pass for both reader components with empty timepoints and a mocked media play method.",
+    "The signed-in browser log records actual article detail playback: audio_play_result=pass, audio_play_calls=1, audio_play_resolved=1, audio_current_time=0.004226, audio_paused=0. It records only read-list and article-detail URLs. No lesson route, Phase5 event, or narration text source appears. The current image identity is consistent at 7573d5284c3a.",
+    "The independent actual seed capture maps Article 1 and 21 Fiction to demo-lesson-1.mp3, Article 2 and 22 Non-Fiction to demo-lesson-2.mp3, and Article 3 and 23 Fantasy to demo-lesson-3.mp3. ffprobe reports 6.780250, 6.989219 and 6.559656 seconds and no title, description or comment tags. Git shows no changed media path since c56f04560. I did not listen to or transcribe the files.",
+    "Current seed-acceptance.log records a complete nine-check run with explicit exit=0; both runs exit 0 and all 25 post-run rows pass. build-config real, seed self-test, evidence-consistency real and self-test, plan-path real and child-closeout pass. The evidence check passes four self-test cases.",
+    "No containers were started, stopped or removed by this audit. build-graph is available but graph.db is absent in the worktree; source call-site analysis was used instead."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 1682daf0b..HEAD; git diff --stat c56f04560..HEAD; git diff --name-status 89e623cea..HEAD -- apps/reading-advantage/__tests__ measure/tracks/reading_standard_base_20261126/checks; git diff --check for both ranges",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'pnpm --filter reading-advantage lint'",
+    "python3 checks/subset.py /dev/null gates/baseline-<gate>.txt --exit 0 for test, check-types, lint",
+    "Independent Python/Node in-memory seed capture with 25 source titles, actual generated question and translation output, answer-index and repeated-answer checks, actual dataset_eval",
+    "Independent Node TypeScript resolver evaluation and file existence checks for the four manifest keys; ffprobe -v error -show_entries format=duration:format_tags=title,comment,description for all three MP3s",
+    "python3 checks/evidence-consistency.py; python3 checks/evidence-consistency.py --self-test; bash checks/seed-acceptance.sh --self-test; bash checks/build-config.sh; bash checks/plan-path-check.sh; python3 checks/child-closeout.py (track-relative paths)"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "Independent generation verifies all 125 correct indices, but the Fiction and Romance stems and introduction translation have concrete gaps."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The 1181 passing tests exercise reader controls and scene data, but mocked Phase5 playback and a toy mapping assertion do not prove the live narration contract."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The current remediation diff stays within the two routed product findings and their records."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "The article playback and live seed exit are recorded, but the narration text and Phase5 browser result are missing."
+    }
+  ]
+}

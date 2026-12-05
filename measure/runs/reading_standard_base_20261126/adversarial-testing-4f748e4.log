@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: partial
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: 990ecba92
+tests_run: Jest 48 passed; isolated Postgres 13 passed and 1 failed; check-types passed
+files_changed: xp-live-chapter-read-xp.test.ts; two uncommitted audit records
+plan_updates: none
+known_failures: F2 an article completion after an incomplete start returns duplicate:true and zero XP instead of 10 XP
+handoff: F1 is fixed. Route F2 to jr-green as a regression from the remediation. The failing test is the only committed change. The previous paid, concurrent, cross-route, validation, and account isolation tests pass. Apply the round limit before another remediation. The orchestrator owns the audit record commit.
+END_MEASURE_AGENT_RESULT

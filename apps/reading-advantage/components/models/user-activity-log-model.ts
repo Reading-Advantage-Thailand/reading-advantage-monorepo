@@ -36,6 +36,7 @@ export enum UserXpEarned {
   SA_Question = 3,
   LA_Question = 5,
   Article_Rating = 10,
+  Article_Read = 10,
   Chapter_Rating = 10,
   Vocabulary_Flashcards = 15,
   Vocabulary_Matching = 5,

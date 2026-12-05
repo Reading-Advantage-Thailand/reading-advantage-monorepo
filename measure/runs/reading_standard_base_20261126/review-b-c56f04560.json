@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P2: Build path, local image, and QA closeouts",
+  "phase_base_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "role_base_sha": "266a42bacf21890dd51cf605297626f03fc15013",
+  "audited_head_sha": "c56f04560f7eeb9151429ab1605fefe17e7e9112",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "git diff 266a42bac..c56f04560 changes 12 product paths under apps/reading-advantage: scripts/seed/demo-seed.ts, scripts/seed/demo-seed-th.ts, components/article-content.tsx, components/lesson/phases/phase5-deep-reading.tsx, lib/demo-media.ts, server/services/article-service.ts, two test files and four new static files under public/demo-lesson/ (cover.webp, demo-lesson-1.mp3, demo-lesson-2.mp3, demo-lesson-3.mp3)."
+  ],
+  "status": "pass",
+  "high_count": 0,
+  "critical_count": 0,
+  "summary": "No High or Critical defect exists in the lines changed since 266a42bac. The guard isDemoSeedTargetAllowed is byte-identical, main() is untouched, and the Dockerfile and entrypoint are untouched. The four new media files are plain static assets with no executable content, no trailing payload, and no personal data or secret. Remaining items are tech-debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "M1 [Info] review-b: apps/reading-advantage/public/demo-lesson/demo-lesson-1.mp3, demo-lesson-2.mp3, demo-lesson-3.mp3 (ID3v2.4 TXXX frame AIGC, 1085 bytes each). The tag holds the MiniMax AI-generated-content label: Label, ContentProducer MiniMax, a ProduceID, digital signatures and a public key (TC260PG format). It holds no name, email, API key or private key; signatures and a public key are not secrets. The tag names the vendor in file metadata, visible to anyone who downloads the static file. Call: tech-debt. Decision for the owner: keep it as the AI-content label, or strip it before any public deploy (`ffmpeg -map_metadata -1 -c copy`, to run through heavy-run). Not a security defect.",
+    "M2 [Low] review-b: apps/reading-advantage/components/article-content.tsx:118-123. The audio fallback now sends article.audio_url through resolveDemoMediaUrl. An absolute audio_url is prefixed with the GCS tts path and breaks. For a production article whose audio_url differs from <id>.mp3, the working <id>.mp3 URL is replaced. No user input reaches the URL: the value comes from stored article data and the host stays the fixed GCS host or the local /demo-lesson path. Fix: use audio_url only when it is set, is not an absolute http URL, and the timepoints list is empty; otherwise keep getGcsTtsAudioUrl(`${article.id}.mp3`, cacheKey) as before. Call: tech-debt.",
+    "M3 [Nit] review-b: apps/reading-advantage/lib/demo-media.ts:11-15,47-49. resolveDemoMediaUrl returns the lookup key, not the manifest value. The alias key demo-lesson.mp3 maps to /demo-lesson/demo-lesson.mp3, which does not exist (the file is demo-lesson-1.mp3), so that alias 404s. The three real keys resolve correctly. Fix: return `/${DEMO_MEDIA_MANIFEST[file]}`.",
+    "M4 [Nit] review-b: apps/reading-advantage/components/lesson/phases/phase5-deep-reading.tsx (button label, t(\"audio unavailable\")). The key exists only under components.articleContent (locales/en.ts:3197-3198). The component reads the pages.student.lessonPage scope, so the label shows the raw key. Fix: add the key to pages.student.lessonPage in the five catalogs.",
+    "M5 [Nit] review-b: apps/reading-advantage/components/article-content.tsx:337,461. translationMessage is String(response.message). A fixed server string is shown as is. An object message from a 500 response shows [object Object]. React escapes the text, so no markup injection exists, and no server internals reach the page. Fix: set the message only when typeof response.message === \"string\".",
+    "M6 [Nit] review-b: apps/reading-advantage/scripts/seed/demo-seed.ts:431-770. A 340-line EN_SCENES constant sits inside seedDemoArticleContent behind several @ts-ignore lines, written to satisfy a Red contract that reads the body as text. Move it to scripts/seed/demo-seed-en.ts next to demo-seed-th.ts and remove the @ts-ignore lines. Tech-debt.",
+    "M7 [Info] review-b: apps/reading-advantage/scripts/seed/demo-seed-th.ts (695 added lines). Static Thai scene text, one array per genre, no secret, no personal data. Thai text stays a Daniel gate (deferred:thai) before any public use. The seed is demo content scoped by the Lorem filter and the guard.",
+    "Carry-over, unchanged since 266a42bac and all tech-debt: the guard call-matrix test imports a copy at __tests__/scripts/seed/demo-seed-guard.ts instead of the real file (round 3 N1; the real function was verified here again by an unchanged diff); the demo123 reset on 8 accounts is guarded and Low (N2); a malformed non-empty DATABASE_URL prints its input at the db import (N3, pre-existing); non-UUID synthetic targets earn XP without an existence check, owned by FR-3 (N5); the hard-coded UUID in demo-media.ts (N6); dead secret --build-arg values in cloudbuild.yaml (N7); pre-existing demo/refresh route detail and Access-Key compare (N8)."
+  ],
+  "evidence": [
+    "HEAD was c56f04560f7eeb9151429ab1605fefe17e7e9112 at entry and at exit. Branch is reading/standard-base. A2 and A6 do not apply: the diff since 266a42bac has no draft-to-published flip, no consent or anonymization code, and no security state claimed resolved.",
+    "Guard re-confirmed unchanged: `git diff 266a42bac..HEAD --stat -- scripts/seed/demo-seed-guard.ts Dockerfile docker-entrypoint.sh` returns no path. The demo-seed.ts diff has no hunk that touches main() or the isDemoSeedTargetAllowed call (grep count 0), so the guard stays the first statement of main(). The Lorem scope select (isPublic and ilike content Lorem ipsum dolor sit amet%, orderBy id, limit 25) appears as unchanged context. Cloudbuild, next.config.ts and packages/ are unchanged. The 30-case matrix of round 3 therefore still holds.",
+    "Static media: all four files are git mode 100644 (not executable). file(1) reports MP3 with ID3 v2.4, MPEG layer III, 128 kbps, 32 kHz, mono, and a WebP VP8 image, 640x360. Sizes: demo-lesson-1.mp3 111156, demo-lesson-2.mp3 114612, demo-lesson-3.mp3 107700, cover.webp 2010 bytes (about 340 KB in total, 6.8 to 7.0 seconds of audio per file).",
+    "MP3 structure check (python walk of ID3v2 and MPEG frames): each file is one ID3v2.4 tag of 1130 bytes plus contiguous layer III frames to the last byte (191, 197 and 185 frames; audio_end equals file size; trailing_bytes 0; no ID3v1 trailer; no unparsable frame). ID3 frames are TXXX (AIGC label, M1) and TSSE (Lavf59.27.100). No script, ELF, PE, shebang or php marker beyond two-letter chance matches inside compressed audio data. No email address, personal name, API key or private key appears in any tag.",
+    "WebP structure check: RIFF size equals the file size (2010), and the only chunk is VP8 (1990 bytes). No EXIF, XMP or ICCP chunk exists, so no camera, location or author metadata exists. ffprobe decodes the codec as webp, 640x360.",
+    "Serving: the files sit under public/, so Next serves them as static assets with the content type of the extension. middleware.ts:204 excludes any path with a dot from the proxy matcher, so the files are served without a session. The content is generic AI narration of demo passages, so open reads add no confidentiality risk. Dockerfile copies public/ unchanged; the runner stage adds about 340 KB. Media decoding by ffmpeg was blocked by measure-guard as a heavy render and was not run; the structure checks above replace it.",
+    "Reader changes: article-content.tsx stored-translation check (Array.isArray and a non-empty string test), the empty-translation guard and the added translationMessage render only React-escaped text. article-service.ts returns timepoints as an array or an empty array, from the same sentences column as before, so no new field and no other tenant data is exposed. phase5-deep-reading.tsx validates timepoints as an array and returns early for empty audio. resolveDemoMediaUrl keeps the Object.hasOwn manifest lookup and the fixed /demo-lesson prefix, so no user-controlled path or URL reaches Audio or Image.",
+    "Seed content: the demo-seed.ts diff adds static English scene text, a fixed audioUrl value of demo-lesson-N.mp3 for the first three seeded rows, and reworded question text. It adds no secret, no credential and no new write outside the Lorem-scoped article rows. demo-seed-th.ts adds only Thai scene arrays and JSDoc; a grep for secret, password, api key, token, http, sk- and long digit runs finds only @param tags. seed-content-contract.test.ts reads source text and runs a shell function from seed-acceptance.sh from os.tmpdir() with no database and no network; it ships in no image.",
+    "Zero-High and zero-Critical state reached. High: 0. Critical: 0.",
+    "Light checks only: no heavy gate, no Jest run, no container start, no push, no gcloud. The two new tests were read, not run."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after); git diff --name-status 266a42bac..HEAD -- apps packages",
+    "git diff --stat 266a42bac..HEAD -- scripts/seed/demo-seed-guard.ts Dockerfile docker-entrypoint.sh cloudbuild*.yaml next.config.ts packages (no output)",
+    "git diff 266a42bac..HEAD -- components lib server scripts/seed/demo-seed.ts scripts/seed/demo-seed-th.ts",
+    "file, ls -la, git ls-files -s and head|xxd on public/demo-lesson/*",
+    "python3 -I ID3v2 frame and MPEG frame walk over the three MP3 files; python3 -I RIFF chunk walk over cover.webp",
+    "ffprobe -show_entries (codec, rate, channels, duration, size, width, height)",
+    "grep of middleware.ts matcher, locales/en.ts key scope, and test files for eval, process.env and DATABASE_URL"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The guard and main() are unchanged and the MP3 and WebP files parse cleanly to the last byte, but article-content.tsx:118-123 can break an absolute audio_url."},
+    {"axis": "test_meaning", "score": 3, "evidence": "seed-content-contract.test.ts checks seed text through a shell function from the acceptance script, and the guard test still imports the copy under __tests__."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The 12 changed product paths serve the demo content and reader states; the 340-line EN_SCENES block with @ts-ignore in demo-seed.ts:431-770 is the extra."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "A python frame walk (trailing_bytes 0 for all three MP3s), a RIFF chunk walk and a git diff --stat of the guard file back each claim."}
+  ]
+}

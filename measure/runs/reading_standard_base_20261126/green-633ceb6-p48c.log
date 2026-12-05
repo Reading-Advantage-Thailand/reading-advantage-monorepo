@@ -1,0 +1,25 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: reading_standard_base_20261126
+phase: P4 (Proxy, final gates, and the final review deploy)
+task: P4.8c fix the MCQ card jump and scope the XP-log activity join
+status: pass
+phase_base_sha: f90dd15b5745799a2bf1a32b99a60208fd8a1102
+role_base_sha: 633ceb666a1b2aa5cc825007d112485009970ddf
+implementation_sha: 612802e45
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="questions|controllers"'
+targeted_red_command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="mc-question-card-answered-stays-red|user-xp-logs-cross-user-red|user-xp-logs-ledger-keys-red"'
+targeted_red_result: exit 0; Test Suites: 3 passed, 3 total; Tests: 9 passed, 9 total.
+green_test_result: exit 0; Test Suites: 27 passed, 27 total; Tests: 143 passed, 143 total.
+eslint_command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && pnpm --filter reading-advantage exec eslint components/questions/mc-question-card.tsx server/controllers/user-controller.ts'
+eslint_result: exit 0; 0 errors, 40 warnings.
+check_types_command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'
+check_types_result: exit 0.
+implementation: MCQeustion initializes the first unanswered index on server-data load. An index change clears selectedOption and correctAnswer. getUserXpLogs filters activity lookup rows by the route user.
+tasks_flipped_to_x: P4.8c in plan.md cites implementation commit 612802e45.
+tasks_flipped_to_b: none.
+new_files_added: measure/runs/reading_standard_base_20261126/green-633ceb6-p48c.log.
+live_gate: PM section 10 rebuild and questions/image/Thai re-check remain pending; review-deploy.md section 10 was not changed.
+dispositions: F1=FIX
+handoff: P4.8c local gates pass. PM must rebuild the review image and re-check the questions, image, and Thai text after the merge updates the app SHA.
+END_MEASURE_AGENT_RESULT

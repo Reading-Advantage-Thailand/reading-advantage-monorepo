@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P3: Server-owned XP",
+  "baseline_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "phase_base_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "role_base_sha": "511891cfb449b2a24e27ae541d610122276777d3",
+  "audited_head_sha": "511891cfb449b2a24e27ae541d610122276777d3",
+  "status": "fail",
+  "summary": "The real Postgres award and duplicate both pass. All automated gates pass. The live review still finds wrong results in the game completion and activity history contracts.",
+  "blocking_findings": [
+    "F1 [High] review-a: the unfiltered activity log now returns the correct XP for chapter, game and flashcard rows. The filtered history remains incorrect. user-controller.ts:464-469 limits ledger results to userActivity.id, but game-completion.ts:97-103 uses the canonical synthetic game key. The live game history returns 7 XP without a filter and 0 XP with its activity type filter. Fix: resolve both legitimate ledger key forms in filtered queries and match each award to its activity type. Test filtered and unfiltered history.",
+    "F3 [High] review-a: the UUID guard in getActivityLog closes the first history failure. The retained getUserActivityData reader at user-controller.ts:906-923 still sends all activity targets to articles.id. The independent live fixture with an ordinary chapter, game and flashcard recorded SQLSTATE 22P02. The response has HTTP 200 but body status 500 and no activity data. Fix: apply the same article UUID selection to this reader. Test both retained history routes after mixed activity types.",
+    "F6 [High] review-a: the story answer handlers now use the common award and reject noncanonical chapter numbers. The retained story rating handler rateStory (stories-question-controller.ts:1006-1069) still lacks the canonical chapter validation used by both answer handlers. The related getStoryLAQuestionXP handler at 1741-1758 also does not apply that boundary check. Fix: apply one consistent chapter identifier contract at every story award boundary. The four independent live answer-alias checks passed, but they do not cover these rating handlers.",
+    "F7 [High] review-a: live ordinary game completion fails after it commits XP. game-completion.ts:105-123 writes game_rankings through the schema that declares createdAt (packages/db/src/schema/analytics.ts:121). The migrated table has no created_at column. The real completion returns HTTP 500 with 0 XP, but the ledger and user hold the 7 XP award. SQLSTATE 42703 confirms the mismatch. The nine legacy controllers share this writer, so none can reliably complete its ranking write on a freshly migrated database. Fix: align the migration and schema, and make the award and ranking update atomic or recoverable. Verify every retained completion and ranking against a migrated database, including a retry."
+  ],
+  "nonblocking_findings": [
+    "F9 [Major] tech-debt: the client scan still reports zero client reads and does not examine all caller sites and shared handlers. The empty-scope guard passes its negative self-test.",
+    "F10 [Major] tech-debt: the coverage inventory still maps 13 controller files and two direct routes rather than the complete retained mutation set.",
+    "F11 [Major] tech-debt: the stateful fake now models receiver binding and wrapped errors. It does not model the migrated game_rankings column set or filtered history keys. Add actual migration-backed coverage for the remaining product corrections.",
+    "F13 [Minor] tech-debt: the nontransactional award fallback now rejects every mode except test. isPlainMockDb still identifies a missing transaction as a mock in development. Align its predicate and documentation with the actual fallback restriction.",
+    "F14 [Operational] the audit container cleanup is blocked by shell permission. Both direct and heavy-run invocations of docker rm -f reading-review-a-p3-511891c were denied. The container remains isolated on the specified host port. Owner cleanup command: docker rm -f reading-review-a-p3-511891c."
+  ],
+  "evidence": [
+    "Entry and exit HEAD both equal 511891cfb449b2a24e27ae541d610122276777d3. The exact phase diff from 8711c047fc206bd66fdd117c0e5074185773e9b2 contains 86 paths. The round diff from 1f498fa50 contains 23 paths. The observed role base is entry HEAD.",
+    "XP authority exits 0 with 25 suites and 140 tests. Full Reading Jest exits 0 with 195 suites and 1302 tests. Type check exits 0. Lint exits 0 with zero errors and 2200 warnings. Each P1 baseline subset comparison exits 0 with new_names=0. No domain or game-contracts file changed in the remediation.",
+    "No Red test, check or fixture changed since c0158633 except xp-receiver-binding.test.ts in 7d8b0f89b. The diff changes only type assertions and the return type of the detached callback; the expected TypeError and bound success remain.",
+    "Coverage exits 0 with 15 mappings and zero missing routes; eleven self-tests pass, including empty scope and missing deliverable. The client check reports 54 controllers, zero violations, zero client reads and four passing self-tests. git diff --check exits 0.",
+    "Live setup: a new postgres:16-alpine container named reading-review-a-p3-511891c ran with host port 15432 and an isolated reading_xp_review database. Host loopback gave ECONNREFUSED despite the published port. The same container accepted traffic in its network namespace. The repo migration command succeeded using that isolated network. No protected database was touched.",
+    "F2 and F2b closed on the real adapter: NODE_ENV=production, the actual app server/xp-authority.ts module, the installed Drizzle postgres-js adapter and all repo migrations. A persisted ordinary award returned {duplicate:false,xpEarned:10,userXp:5000}. The duplicate returned {duplicate:true,xpEarned:0,userXp:5000}. The one xp_logs row has activityId eddd63dc-621d-45b8-8cf8-0fa8d1ec6293, xpEarned 10, activityType ARTICLE_READ. The users row has xp 5000, level 2, cefrLevel A1. The initial XP was 4990. The live assertion exits 0. No production adapter or award function was mocked.",
+    "The live module runner used Node ESM with TypeScript loading and alias resolution. It made no source changes. The first tsx attempt failed at import resolution for an import-only workspace package; the successful run loaded the unmodified product module.",
+    "F1 and F3 partial: live chapter rating returns HTTP 200 with 10 XP; flashcard ordering returns 200 with 5 XP. The ordinary game writes 7 XP but returns 500 on ranking insertion. Unfiltered getActivityLog returns HTTP 200 with sentence_ordering 5, magic_defense 7, chapter_rating 10. Filtered magic_defense history returns HTTP 200 with 0 XP. getUserActivityData returns HTTP 200 with an error body status 500; actual database error is 22P02.",
+    "F5 closed: the independent real story answer with createActivity false returns 200 with 0 XP; the subsequent rating returns 200 with 10 XP and the duplicate returns 200 with 0 XP. The stored answer is available to the rating handler. The SAQ toast now passes the returned value under rating, which is the required locale placeholder.",
+    "F6 partial: the live story SAQ and LAQ answer handlers each return HTTP 400 for chapter aliases 01 and 001. No credit is awarded. The C3/C4 and D4 Jest cases also pass. The two rating boundary checks remain absent in source.",
+    "F4 closed: the five changed client formatters divide milliseconds by 1000 before calculating minutes and seconds. The D6 tests render all five clocks and pass, and the transport checks retain milliseconds.",
+    "F7 partial: D7 exercises all nine complete-to-ranking paths on the stateful fake and passes. Source inspection confirms the wizard key and RPG group mapping changed. The actual migrated Postgres game ranking insert fails with 42703. The live psql describe output lists id, user_id, game_type, difficulty, total_xp and updated_at only. No created_at exists. The schema does declare it. All nine completion controllers delegate to completeLegacyGame. The live shared-path failure blocks acceptance despite the fake ranking results.",
+    "Live fixture note: the flashcard review fixture used an invalid initial FSRS memory state and logged a validation error. The controller still returned its award; no conclusion about valid FSRS review persistence comes from this fixture. Its persisted XP history proof holds.",
+    "build-graph callers for awardXpOnce, getActivityLog, getUserActivityData and completeLegacyGame returned no results; deps for gameRankings returned no matches. Source tracing confirms the relevant callers. Read the current P3 plan and previous review findings. The recorded gate counts match the fresh runs.",
+    "The direct and wrapped container removal commands were denied by the shell permission check. docker ps confirms reading-review-a-p3-511891c remains running with 127.0.0.1:15432 mapped to 5432. The audit cannot remove it without owner action."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 8711c047f..HEAD; git diff --stat 1f498fa50..HEAD; git diff --name-status c0158633..HEAD -- apps/reading-advantage/__tests__ measure/tracks/reading_standard_base_20261126/checks; git diff c0158633..HEAD -- apps/reading-advantage/__tests__/xp-authority/xp-receiver-binding.test.ts",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'docker run -d --name reading-review-a-p3-511891c ... -p 127.0.0.1:15432:5432 postgres:16-alpine'",
+    "docker exec reading-review-a-p3-511891c pg_isready -U review -d reading_xp_review; heavy-run with pnpm --filter @reading-advantage/db migrate (initial host connection refused; same migration via podman unshare nsenter into the isolated container network succeeded)",
+    "HEAVY_PRIORITY=p1 heavy-run.sh with NODE_ENV=production and node ESM inline TypeScript loader: import real @reading-advantage/db and server/xp-authority.ts; seed ordinary user/activity; call awardXpOnce twice; assert persisted ledger and user values",
+    "HEAVY_PRIORITY=p1 heavy-run.sh with isolated Postgres and Node ESM transform hook: import unchanged user-controller, stories-question-controller, flashcard-controller and game-completion; seed ordinary history fixtures; call chapter, game, sentence ordering, history, story answer and rating handlers",
+    "docker exec reading-review-a-p3-511891c psql -U review -d reading_xp_review -c '\\d game_rankings'",
+    "docker rm -f reading-review-a-p3-511891c (direct and through heavy-run; permission denied); docker ps --filter name=reading-review-a-p3-511891c",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=xp-authority'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'pnpm --filter reading-advantage lint'",
+    "python3 checks/subset.py /dev/null gates/baseline-{test,check-types,lint}.txt --exit 0 (one invocation per gate, track-relative paths); python3 checks/xp-coverage.py; bash checks/xp-client-contract.sh; both self-tests",
+    "build-graph callers graph.db awardXpOnce; build-graph callers graph.db getActivityLog; build-graph callers graph.db getUserActivityData; build-graph callers graph.db completeLegacyGame; build-graph deps graph.db gameRankings via heavy-run",
+    "git diff --check 8711c047f..HEAD; git rev-parse HEAD"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": ["F1: filtered game history returns zero XP for a persisted 7 XP award.","F3: activity-data returns an error body on a mixed history.","F7: real game completion returns 500 after committing XP."],
+  "prod_wiring_violations": ["F7: the game ranking schema and migrated database disagree on created_at."],
+  "route_parity_violations": ["F6: canonical story chapter guards are not applied consistently at the rating boundaries."],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {"axis":"correctness","score":2,"evidence":"The real award passes, but game completion returns 500 after a persisted 7 XP award."},
+    {"axis":"test_meaning","score":3,"evidence":"The 140 XP tests pass but the ranking fake does not model the real migrated table."},
+    {"axis":"scope_discipline","score":4,"evidence":"The 23-path remediation diff stays inside the planned award, client, test and plan scope."},
+    {"axis":"evidence_quality","score":5,"evidence":"The independent migrated Postgres run records actual ledger rows, user XP, history responses and the SQLSTATE failures."}
+  ]
+}

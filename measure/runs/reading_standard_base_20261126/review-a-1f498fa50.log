@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: Reading 1260 pass; check-types and lint exit 0; XP authority 98 pass; three baseline subsets pass; coverage and client self-tests pass; independent real-adapter method and error-shape checks expose F2 and F2b
+files_changed: measure/runs/reading_standard_base_20261126/review-a-1f498fa50.json and .log only
+plan_updates: none
+known_failures: F1-F7 and F2b blocking; F8 closed; F9-F11 and F13 nonblocking; F12 closed
+handoff: retry_recommendation retry_implementation. Fix the production transaction receiver first. Route the remaining product findings to Green with the evidence in the JSON. Route nonblocking findings to tech-debt.
+END_MEASURE_AGENT_RESULT

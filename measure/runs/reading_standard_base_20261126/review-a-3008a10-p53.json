@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P5: Production data migration and cutover (light gates)",
+  "baseline_sha": "3008a10f45325596acc7d5f3147ef3bb229d9d15",
+  "role_base_sha": "3008a10f45325596acc7d5f3147ef3bb229d9d15",
+  "phase_base_sha": "1ac18ad6ccb32d14ab3f5f034647cd4948f51c15",
+  "audited_head_sha": "3008a10f45325596acc7d5f3147ef3bb229d9d15",
+  "status": "pass",
+  "summary": "All routed r3 items are closed by the source and test evidence. No Blocker remains. The shell denied independent test execution; Green records a passing suite. One conditional reference risk goes to the rehearsal and tech debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F11 [Nit] review-a: tables.ts:136-140,174-183 recognizes an unmapped chapter-shaped key as certainly a story key only for CHAPTER_READ and CHAPTER_RATING. A chapter-shaped SA_QUESTION or LA_QUESTION reference without a mapped story can remain unchanged. The format alone does not prove that it is a story reference. Route this conditional risk to tech debt and P5.5, not Green. Row counts and per-user XP sums would not catch an unchanged reference. An MCQ smoke test would not exercise SA or LA history. During rehearsal, check unresolved chapter-shaped references against mapped stories and exercise migrated SA/LA history if such rows exist."
+  ],
+  "evidence": [
+    "HEAD and audited_head_sha resolve to 3008a10f45325596acc7d5f3147ef3bb229d9d15. The phase base is 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15. The remediation range is 6948e1ba682f8afe107e5ca21856e9c3e9b3caae..3008a10f4. It changes 11 files. Green does not modify the new Red tests; git diff --check on the remediation range returns no output.",
+    "F1a closed: tables.ts:112-133 anchors the two patterns at the suffix end. A greedy story prefix preserves numeric underscores. Both valid composite readings enter the candidate list. Lines 167-175 reject differing readings, including a direct mapped ID. Lines 180-181 reject a certain story key without a mapped story. legacy-transform-composite-suffix.test.ts:57-117 covers the original story_2_label case, a_1, x_2_3, both forms, absent story and bare-vs-composite ambiguity.",
+    "F1b closed: tables.ts:163-166 resolves an existing activity row before a composite or type-specific target when ledger is true. This matches user-controller.ts:487-507. The XP ledger uses that option at tables.ts:252, and goal activity references use the same resolver. Lines 171-178 reject ambiguity and an out-of-type ledger reference. legacy-transform-activity-precedence.test.ts:47-106 pins shared legacy IDs, conflicting activity types, goal precedence and out-of-type rejection.",
+    "F1c closed: tables.ts:195-204 limits the catch to JSON.parse. The recursive remap executes outside the catch, so ambiguity propagates. legacy-transform-string-details.test.ts:45,71,97,119 covers ambiguous strings, ambiguous objects, remap parity and invalid JSON passthrough.",
+    "F2 closed: runner.ts:194-199 rejects a nonempty existing password when the mapped credential has no password. The common check runs for both users and accounts. Empty string is treated as password absence, consistent with the source password transform. No credential value enters the error message. legacy-transform-passwordless.test.ts:83-125 and legacy-transform-cli-migration.test.ts:221-245 pin null and absent source passwords with zero writes or unchanged committed data.",
+    "F2 follow-up closed: runner.ts:205-215 requires exact equality for retained hashes or a successful verifier for a nonidentical plaintext-derived hash. It no longer accepts an Argon2id prefix alone without a verifier. legacy-transform-cli-migration.test.ts:262-325 covers absent verifier, verification success, invalid hash and kept bcrypt behavior. The real CLI still supplies the auth verifier in scripts/legacy-reading-transform.ts:114,128-129.",
+    "Prior F2 transaction and school fixes remain unchanged. CLI and PGlite transaction tests from the previous round remain in the suite. The actual live PostgreSQL connection wiring remains a P5.5 check. F8 and F10 were closed in the previous review and their implementation is unchanged.",
+    "Plan P5.3 records the r3 Red correction and final Green receipt. red-6948e1b-p53r4.log:70-76 records 12 failing pins. Its malformed role-base SHA at line 24 is corrected in green-0344c1a-p53.log:9 and by the actual git rev-parse result. Red lines 77-83 retain a stale reference to the removed post-commit check; the current CLI and Green receipt confirm its removal. This is record-only and does not change the verdict.",
+    "The requested independent heavy-run test command was denied by the shell tool. No independent test exit exists. green-0344c1a-p53.log:21-24 records 148 passing tests, both tsc configurations and ESLint exit 0, with the same 40 base failures in the wider DB suite. These results are historical evidence, not independently reproduced.",
+    "build-graph inspect/callers returned no matches for runLegacyReadingTransform; the graph covers 61 files. Reviewed direct source and tests. No graph update. Skill checkpoint: no-report-warranted.",
+    "The last escalation bounds this re-review to the routed items. No framework-wide orchestration script or registry changed. No retained Blocker or Major remains. The conditional new finding belongs to tech debt and P5.5; no new remediation round is requested."
+  ],
+  "commands": [
+    "git rev-parse HEAD 3008a10f4; git status --short; git diff --stat 6948e1ba6..3008a10f4; git diff --stat 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..3008a10f4",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner' (permission denied; no test exit)",
+    "HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'build-graph callers graph.db runLegacyReadingTransform; build-graph inspect graph.db runLegacyReadingTransform; build-graph stats graph.db' (no matches; 61 files)",
+    "git rev-parse HEAD 6948e1ba6; git diff --check 6948e1ba6..3008a10f4; git diff --name-only 0344c1a4d..3008a10f4 (clean remediation diff; only runner.ts, tables.ts and two evidence files after Red)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-a-3008a10-p53.json",
+    "measure/runs/reading_standard_base_20261126/review-a-3008a10-p53.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "tables.ts:112-181 and runner.ts:194-215 address each retained wrong-result case; unresolved SA/LA history is a conditional rehearsal concern."},
+    {"axis": "test_meaning", "score": 4, "evidence": "legacy-transform-composite-suffix.test.ts:57-117 and legacy-transform-activity-precedence.test.ts:47-106 pin each prior reference defect."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The Green diff changes only the two owning implementation files and their evidence records."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "green-0344c1a-p53.log:21-24 records 148 passing tests and type checks; independent execution was denied."}
+  ]
+}

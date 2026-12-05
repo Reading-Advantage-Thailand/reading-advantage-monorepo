@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P5: Production data migration and cutover (light gates)",
+  "task": "P5 final HEAD, fixes for F17 to F25",
+  "baseline_sha": "20dc54c53a6b60396de4377b9c6d27f382bc0257",
+  "role_base_sha": "20dc54c53a6b60396de4377b9c6d27f382bc0257",
+  "phase_base_sha": "1ac18ad6ccb32d14ab3f5f034647cd4948f51c15",
+  "audited_head_sha": "e15b35250afbd59deb34e68cdae9512820ac5942",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "git diff --name-only 20dc54c53..e15b35250 lists product files that change account state and deployment: apps/reading-advantage/scripts/create-smoke-user.ts (writes users and accounts), apps/reading-advantage/cloudbuild-web.yaml (release build), components/rating-popup.tsx, and scripts/ci/apps.json. It also lists the runbook, the deploy plan, and followups.md.",
+    "No draft-to-published step exists in the range, so A2 does not apply. The range has no change to measure/tracks.md, so A6 does not apply."
+  ],
+  "status": "pass",
+  "summary": "F17, F18, F19, F20, F24, and the guard parts of F21 are closed, and every required command exits 0. No fix mints XP, writes across users by an input, leaks data or a secret, breaks production or CI, or loses data by itself. Six Nits remain. Two matter before the night: the new SQL check in runbook step 6 runs after the drop, so it does not gate it, and the disable mode finds its target by an email taken from the environment only.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F26 [Nit] review-b (fix the text before the night): the runbook says the output of the emptiness check 'gates the drop' (cutover-runbook.md:279-280), but the SQL runs after DROP OWNED inside the same transaction (lines 268-272, then COMMIT). The user_rows count reads 0 because the drop already removed the table, and ON_ERROR_STOP stops only on an SQL error, so no output can prevent the drop. The traffic precondition (lines 245-249) is prose with no command. A repeat of step 6 after the traffic move would still empty live v2 if the operator ignored the prose. Fix: put a DO block before DROP OWNED that raises an exception when public.users exists and holds a row, and print the gcloud run services describe command for the traffic precondition.",
+    "F27 [Nit] review-b: the ACL compare covers the wrong database. The before and after commands read datacl of reading_advantage_v2 only (cutover-runbook.md:255,285). DROP OWNED revokes the role's grants on shared objects, which include the live database reading_advantage, and the load role is the live app's login. Capture SELECT datname, datacl FROM pg_database ORDER BY 1 before and after, and diff the live row.",
+    "F28 [Nit] review-b: the disable mode finds its target by an email that comes from the environment (create-smoke-user.ts:104-106,193) and then expires the user and clears the credential password (lines 113-129). Nothing checks that the row is the smoke account. SMOKE_EMAIL set to a real user's address would lock that user out. The create path has the same gap: it adds a credential account to an existing user without one. The runbook fixes the address (cutover-runbook.md:352), so this needs a wrong environment from the PM. Fix: refuse any address that does not end in @reading-advantage.invalid, and for disable also require the smoke username and the STUDENT role.",
+    "F29 [Nit] review-b: the scale proof is not executable as written. Step 8 and the plan list min 0 and max 4 in the expected output (cutover-runbook.md:406; production-deploy-plan.md:210), but the PV-10 command prints only traffic, the latest revision name, and the image (production-deploy-plan.md:261), so it shows neither scale nor environment names. Add gcloud run revisions describe with the autoscaling annotations and the env names. The trigger check (cutover-runbook.md:392) lists global triggers only and filters on a name or file containing reading-advantage or web; add --region=asia-southeast1 and a second listing without the filter.",
+    "F30 [Nit] review-b: cloudbuild-web.yaml uses a YAML anchor for the image (the &webimage and *webimage lines). The file parses and the alias resolves to the same string (checked with a YAML loader), and the build check and the scripts/ci suite pass. I could not test Cloud Build itself. A parse failure would stop the build before any step runs, so it is fail-safe. Writing the image string twice removes the doubt.",
+    "F31 [Nit] review-b: whole stars apply to chapter ratings as well, because the dialog is shared (rating-popup.tsx:326). The chapter route rounds to quarters and accepted halves (stories-controller.ts:653). Stored half values are not touched, and the read-only average still shows halves (rating-popup.tsx:286,298). The article average still ignores any stored x.5 article rating (rating.ts:257-263). State the chapter change to the owner.",
+    "Carried, unchanged or recorded: F22 and F25 are recorded in followups.md and not fixed, as routed; F23 now has the data-boundary note (cutover-runbook.md:483-488) and the step order is unchanged; F13, F14, F16, F5, F6, and F8 are unchanged."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD at entry and at exit is e15b35250afbd59deb34e68cdae9512820ac5942. 20dc54c53 is an ancestor. The tracked tree under apps, packages, and scripts is clean. The range has three commits and 12 changed paths. No CONTEST items arrived.",
+    "F17 closed: scripts/ci/apps.json now points the reading-advantage row at apps/reading-advantage/cloudbuild-web.yaml, a tracked file, with a new reason text (diff of the row, mode stays excluded). The test F-17 in scripts/ci/__tests__/cloudbuild-files.test.mjs checks 16 files, adds cloudbuild-web.yaml, and asserts that cloudbuild.legacy.yaml is not checked. vitest run scripts/ci passes: 14 files, 238 tests, which includes B-21 that failed before.",
+    "F19 closed: cloudbuild-web.yaml now lists the image under images, so Cloud Build records the pushed image and its digest in results.images. The field only pushes the listed image with the build account that the push step already uses; it adds no deploy step, no secret, and no substitution of a secret. The build check passes 5 of 5, including the no-deploy-or-secret check. The push step still exists. F30 is the anchor remark.",
+    "F18 closed with a caveat: createSmokeUser disable now expires the user and sets the credential password to null for that user id (create-smoke-user.ts:113-129). accounts.password is nullable (packages/db/src/schema/users.ts:65). The login handler then finds no credential password and no users.password for the smoke user, so sign-in fails. A later create run finds the credential row and does not restore a password (ensureCredentialAccount returns on an existing row). The row is never deleted. The test checks the null password and the kept user row. F28 is the targeting gap.",
+    "F24 closed: the dialog input uses precision 1 (rating-popup.tsx:326, with a comment above it); the two read-only average displays keep 0.5. submitRating (rating.ts:71) and the average (rating.ts:257-263) accept integers, so the dialog can no longer send a value that the action refuses. The new test asserts data-precision 1 on the input and 0.5 on the average. Stored half-star values are not written or read by the dialog, so nothing breaks. See F31.",
+    "F20 closed in the commands: cutover-runbook.md:382 and production-deploy-plan.md:194 add --min-instances=0 --max-instances=4; the trigger check at runbook line 392 runs at step 8 and again before step 10 and stops the night when a legacy-deploy trigger stays armed. F29 holds the proof gap.",
+    "F21 partly closed. Closed: step 2 now downloads the export and names the fixed bucket (cutover-runbook.md:136-137); step 4 stops unless PGPORT equals 55432 and PGHOST is empty or 127.0.0.1 (lines 190-191). The explicit 127.0.0.1 host in createdb, the migrate URL, and the transform URLs stays in place, so a PGHOST value cannot redirect those commands, and the two .mjs checks read PGHOST and PGPORT, which the guard covers. An unset PGPORT stops the block. Open: F26 and F27.",
+    "Test runs: one heavy-run call ran vitest run scripts/ci (exit 0; 14 files, 238 tests), the build check script (exit 0; 5 of 5 PASS), and jest with create-smoke-user|rating-popup (exit 0; 2 suites, 8 tests). It was not denied. I did not run check-types, eslint, or a Cloud Build.",
+    "I ran no gcloud, build, or database command. No edit, commit, push, network, or background shell ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse e15b35250; git merge-base --is-ancestor 20dc54c53 HEAD; git status --short -- apps packages scripts; git log --oneline 20dc54c53..HEAD; git diff --name-only 20dc54c53..HEAD",
+    "git diff 20dc54c53..HEAD -- cloudbuild-web.yaml, rating-popup.tsx, create-smoke-user.ts, scripts/ci/apps.json, cloudbuild-files.test.mjs, cutover-runbook.md, production-deploy-plan.md, followups.md, and the two test files",
+    "read: packages/db schema accounts, the rating popup, the runbook steps 2, 4, 6, 8, and 10, the plan PV-10 row; python yaml load of cloudbuild-web.yaml to check the alias",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set +e; CI=true pnpm exec vitest run scripts/ci; bash measure/tracks/reading_standard_base_20261126/checks/p5-6b-build-contract-red.sh; CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"create-smoke-user|rating-popup\"' (exit 0: 14 files and 238 tests; 5 of 5 checks; 2 suites and 8 tests)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-b-e15b352-p5final.json",
+    "measure/runs/reading_standard_base_20261126/review-b-e15b352-p5final.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "scripts/ci/apps.json, cloudbuild-web.yaml images, the null credential password, and precision 1 close F17, F19, F18, and F24; the step 6 emptiness check at cutover-runbook.md:271 runs after the drop (F26)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "vitest run scripts/ci passes 238 tests including B-21, and the new tests check the null password and data-precision 1; no test covers a disable run on a non-smoke address (F28)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only 20dc54c53..HEAD lists only the planned fix files, tests, and records; F22, F23, and F25 went to followups as routed."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The three required commands exited 0 and each closure cites file:line; Cloud Build behavior and the database effects of DROP OWNED rest on documentation, not on a run."}
+  ]
+}

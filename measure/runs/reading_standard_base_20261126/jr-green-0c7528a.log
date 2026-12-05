@@ -1,0 +1,43 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green (record-only; no product code, no test change)
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP (P3)
+task: P3.5 Measure - User Manual Verification 'Phase P3: Server-owned XP'
+role_base_sha: 0c7528a4be8276c8f3668d9720922120209f9182
+phase_base_sha: not supplied (record-only phase; no Red change to contain)
+head_before: 0c7528a4be8276c8f3668d9720922120209f9182
+
+tasks_flipped_to_x:
+- P3.5 -> [x] with "PM 2026-11-29: pass on Review A/B at 20b6a5f5d" and verification record path. Evidence: measure/tracks/reading_standard_base_20261126/phase-p3-verification.md and this log.
+
+tasks_flipped_to_b: none
+
+red_command: none (record-only; no Red phase)
+verification_command: test -f measure/tracks/reading_standard_base_20261126/phase-p3-verification.md && grep -q 'Pass' measure/tracks/reading_standard_base_20261126/phase-p3-verification.md
+verification_output: (no output; grep -q is silent)
+verification_exit: 0
+
+new_files:
+- measure/tracks/reading_standard_base_20261126/phase-p3-verification.md
+- measure/runs/reading_standard_base_20261126/jr-green-0c7528a.log
+
+modified_files:
+- measure/tracks/reading_standard_base_20261126/plan.md
+
+owner_check (PM 2026-11-29 02:35): "P3.5 pass. I verify it on the recorded P3 evidence: round 6 fixed F1, F21, F22 and 5D.4, and Review A and Review B passed at 20b6a5f5d with High 0 and Critical 0, as for P1.9 and P2.12. Mark P3.5 [x] with "PM 2026-11-29: pass on Review A/B at 20b6a5f5d" and start phase acceptance now."
+
+evidence:
+- measure/runs/reading_standard_base_20261126/review-a-20b6a5f5d.json (verdict PASS)
+- measure/runs/reading_standard_base_20261126/review-b-20b6a5f5d.json (verdict PASS)
+- measure/tracks/reading_standard_base_20261126/security-review.md
+- 3b8474f8b test(reading): red tests for p3 round 6 history replay
+- 31adc9eeb chore(measure): mark R3.12 in progress, fix red log kind
+- 9d897c65f fix(reading): sum history awards and dedupe game replay
+- 20b6a5f5d chore(measure): record P3 R3.12 green evidence
+- 2094b5b18 chore(measure): record P3 review pass
+
+guard_notes:
+- Gate logs under measure/tracks/reading_standard_base_20261126/gates/ stayed uncommitted and unreverted.
+- No question for the user. Phase acceptance may start on the P3.5 commit.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

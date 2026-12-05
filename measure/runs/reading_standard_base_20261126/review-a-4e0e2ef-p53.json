@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P5: Production data migration and cutover (light gates)",
+  "baseline_sha": "4e0e2efa5461fac2cf5b024ae19bef897f7e8c58",
+  "role_base_sha": "4e0e2efa5461fac2cf5b024ae19bef897f7e8c58",
+  "phase_base_sha": "1ac18ad6ccb32d14ab3f5f034647cd4948f51c15",
+  "audited_head_sha": "4e0e2efa5461fac2cf5b024ae19bef897f7e8c58",
+  "status": "fail",
+  "summary": "F1 and F2 remain open. The transform still disconnects composite story references. The CLI still compares incomplete data after committing the target. Do not rehearse yet.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: the direct ID remaps work, but tables.ts:99-103,163,799 leave composite story activity keys unchanged. stories-question-controller.ts:666-708,886,1051 and stories-controller.ts:174-207 read and upsert activities with the new story ID in the key. For a non-UUID legacy story ID, the old row is not found. The resulting duplicate activity can award XP again (stories-question-controller.ts:720-726). Remap the documented composite keys in both activity and ledger references. Also remap goal_progress_logs.activity_id at tables.ts:969 when it refers to a mapped activity. The Red and PGlite fixtures cover only direct IDs. Use the activity type to resolve references, and reject ambiguous matches instead of taking the first match (context.ts:104-109).",
+    "F2 [Blocker] review-a: the CLI still runs verifyInvariants after the target transaction commits (scripts/legacy-reading-transform.ts:168-180). Its target users query selects only id (line 65), while invariants.ts:82-83 now compares xp. Every nonzero source user balance therefore makes the CLI return failure after committing the target. Remove the redundant post-commit check. The new pre-commit check exists at runner.ts:301-339, but the school exemption permits any number of unrelated schools (lines 115-116,272-276,323), not just the specific row inserted by drizzle/0029_activity_sessions.sql:1. Existing passwords are also excluded from all comparisons (lines 118-119,165-168), so divergent or missing credential data can pass a rerun. Validate the known seed by identity, reject other extra rows, and validate retained hashes or equivalent credentials without comparing freshly salted hashes byte for byte. Add a CLI-level success and rollback test with nonzero user XP and a narrow school exemption test."
+  ],
+  "nonblocking_findings": [
+    "F8 residual [Nit] review-a: green-b949a96-p53.log:27 incorrectly states the separate after-commit check was removed. Git diff confirms the CLI did not change. Fix the evidence when F2 is corrected. The separate migration subset wording is now correct.",
+    "F10 follow-up [Nit] review-a: vitest.config.ts:11-12 defines test-only aliases, but legacy-transform-game-ids.test.ts:12 now imports domain/dist/games/schema.js. The test depends on a prior domain build rather than the configured source alias. No production domain dependency exists. Record the build prerequisite or use one test-only source import."
+  ],
+  "evidence": [
+    "HEAD and supplied role base match 4e0e2efa5461fac2cf5b024ae19bef897f7e8c58. Audited the phase range from 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 and the remediation range from bda920d4f. The latter changes 29 files. The CLI has no remediation diff.",
+    "F1 partial closure: tables.ts:485,506,524 remaps all question chapter references; 182 remaps both flashcard story references; 988-989 remaps insight classroom and license references. The direct activity target and detail IDs map at 799-801; ledger IDs map at 163. These satisfy the direct runtime lookups in stories-question-controller.ts:171, question-controller.ts:295-322, flashcard-controller.ts:308,383,490,728 and ai-insight-actions-controller.ts:129-130. PGlite reader assertions are at legacy-reading-runner-pglite.test.ts:202-229. The composite story keys and goal activity reference remain open.",
+    "F1 further conditional rehearsal risk: article-content.tsx:102,122 and article-showcase-card.tsx:103 construct media paths from the article ID. stories-showcase-card.tsx:73 constructs one from the story ID. If the restored dump contains non-UUID content IDs, confirm that the old media still resolves. No production row or media inventory was read.",
+    "F2 partial closure: runner.ts:265-285 checks existing mapped rows before writes. Lines 320-339 check all WRITE_ORDER counts and eight source/target invariant groups. invariants.ts:82-90 compares user XP, activity XP by user and ledger XP by user. The real adapter exposes readKeys at runner.ts:375-383. PGlite tests at 250-277 prove rejection of divergent user XP and transaction rollback on a missing ledger row. They call the runner, not runCli. The remaining CLI and exemption defects are in F2.",
+    "F3 closed for the reported license and goal parents: tables.ts:237 derives the user license ID without registering a parent. runner.ts:212-217 pre-registers source rows and 243-250 checks mapped license presence before any write. tables.ts:939,962 require existing goals. legacy-transform-parents.test.ts:32-95 pins these failures. Logical text references without a parent remain part of F1.",
+    "F4 closed: tables.ts:136-146 maps the nine legacy labels to the current game IDs. Lines 817 and 832-852 preserve the legacy rankings and derive the current completion ID and activity key. packages/domain/src/games/queries.ts:77,142 uses that same exact game ID. legacy-transform-game-ids.test.ts:46-81 checks all nine labels and validates the domain enum; PGlite lines 231-240 query the migrated game.",
+    "F5 closed: tables.ts:130-133,915-916 applies Math.round. PGlite lines 242-248 assert 25.5 becomes 26 and 24.4 becomes 24 in the actual integer schema.",
+    "F6 closed: tables.ts:649 uses QuizStatus only; enums.ts no longer exports the union helper. The actual legacy schema confirms this type at cols-reading_advantage.txt:129 and its legal labels at enums-reading_advantage.txt:12.",
+    "F7 closed: usernames.ts:29-45 derives a 12-character fallback and suffixes collisions. The CLI reads users in ID order (scripts/legacy-reading-transform.ts:83-84). legacy-transform-auth.test.ts:90-118 asserts shared prefixes, suffixes, a short ID and an existing target-name refusal.",
+    "F8 migration subset closed: plan.md:617 and green-e777bf1-p53.log:13-16 now identify the excluded 0019 migration and cite a 98-test result. The claim that the CLI after-commit check was removed is false; see F2 and F8 residual.",
+    "F9 closed for the reported logging paths: context.ts:100,117,121 and usernames.ts:34 no longer include user or parent IDs. The transform errors name tables, columns or fixed messages. runner.ts:337-338 and CLI lines 126-127 emit only invariant section names, not the detailed diff keys. The CLI database error handler at 185-189 emits codes and names. No source write or credential disclosure was observed.",
+    "F10 shim closed: git diff D packages/db/legacy-reading-transform/index.ts; legacy-transform-contract.ts:96 now imports ../legacy-reading-transform/index.js. vitest.config.ts:7-14 is a test-only configuration. Transform production imports remain local.",
+    "The requested test command was denied by the shell tool once. No independent test exit exists. The Green receipt reports 98 tests, tsc and ESLint exit 0; this is historical evidence only.",
+    "build-graph inspect/callers returned no matches for runLegacyReadingTransform or getSchoolLeaderboard; the existing graph covers 61 files. Used direct source reads. No graph changes. Skill checkpoint: no-report-warranted.",
+    "Late-finding rule: F1 and F2 are residual findings in the changed transform and affect delivered references, paid XP or data correctness. F8 and F10 are record or test-only follow-ups, not grounds for a further code round. No framework-wide gate or registry change occurred."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --stat bda920d4f..4e0e2efa5; git diff --stat 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..4e0e2efa5",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner' (permission denied; no test exit)",
+    "HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'build-graph inspect graph.db runLegacyReadingTransform; build-graph callers graph.db runLegacyReadingTransform; build-graph inspect graph.db getSchoolLeaderboard; build-graph stats graph.db' (no matches; 61 files)",
+    "git diff --name-status bda920d4f..4e0e2efa5 -- packages/db/scripts/legacy-reading-transform.ts packages/db/legacy-reading-transform/index.ts packages/db/vitest.config.ts (CLI unchanged, shim deleted, test config modified)",
+    "git diff --check 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..4e0e2efa5 (runner.ts:404 blank line at EOF)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-a-4e0e2ef-p53.json",
+    "measure/runs/reading_standard_base_20261126/review-a-4e0e2ef-p53.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "scripts/legacy-reading-transform.ts:65,178 checks user XP with an incomplete target query after commit."},
+    {"axis": "test_meaning", "score": 3, "evidence": "legacy-reading-runner-pglite.test.ts:263-277 verifies runner rollback but not CLI behavior."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The remediation diff changes only the transform, its tests, the test config and Measure records."},
+    {"axis": "evidence_quality", "score": 2, "evidence": "The independent test command was denied and the Green log incorrectly states that the post-commit check was removed."}
+  ]
+}

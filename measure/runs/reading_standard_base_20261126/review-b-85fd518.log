@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P4: Proxy, final gates, and the final review deploy
+commits: none
+tests_run: targeted Vitest 25/25 pass; bash -n 26/26 pass; Git archive source gate comparison fails
+files_changed: measure/runs/reading_standard_base_20261126/review-b-85fd518.json and .log only
+plan_updates: none
+known_failures: F1 archive gate rejects Red tests; F2 count drift not enforced; F3 target allowlist incomplete; F4 role setup verifies after grant
+handoff: Fail. Route F1-F4 to Green; F5 is defense in depth. Do not run the deployment on this HEAD. No product decision is required.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

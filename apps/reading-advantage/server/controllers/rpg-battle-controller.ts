@@ -1,159 +1,17 @@
-import { db, and, asc, desc, eq, sql } from "@reading-advantage/db";
+import { db, and, asc, desc, eq } from "@reading-advantage/db";
 import {
   gameRankings,
-  userActivity,
   users,
   userWordRecords,
-  xpLogs,
 } from "@reading-advantage/db/schema";
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
+import { completeLegacyGame } from "@/server/game-completion";
 import { NextResponse } from "next/server";
 import { battleHeroes } from "@/lib/games/rpgBattleSelection";
 
 export class RpgBattleController {
   static async completeGame(req: ExtendedNextRequest) {
-    try {
-      const userId = req.session?.user?.id;
-
-      if (!userId) {
-        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-      }
-
-      const body = await req.json();
-      const {
-        xp,
-        accuracy,
-        totalAttempts,
-        totalCorrect,
-        turnsTaken,
-        heroId,
-        enemyId,
-        outcome,
-      } = body;
-
-      // Validate required fields
-      if (
-        xp === undefined ||
-        accuracy === undefined ||
-        totalAttempts === undefined ||
-        totalCorrect === undefined ||
-        outcome === undefined
-      ) {
-        return NextResponse.json(
-          {
-            error: "Missing required fields",
-            message:
-              "xp, accuracy, totalAttempts, totalCorrect, and outcome are required",
-          },
-          { status: 400 },
-        );
-      }
-
-      // Create unique target ID for this game session
-      const uniqueTargetId = `rpg-battle-${userId}-${Date.now()}`;
-
-      try {
-        // Create user activity record
-        const [activity] = await db
-          .insert(userActivity)
-          .values({
-            userId,
-            activityType: "RPG_BATTLE",
-            targetId: uniqueTargetId,
-            completed: true,
-            timer: 0, // Turn-based, so time might not be relevant or can be added later
-            details: {
-              xp,
-              accuracy,
-              totalAttempts,
-              totalCorrect,
-              turnsTaken,
-              heroId,
-              enemyId,
-              outcome,
-              gameSession: uniqueTargetId,
-            },
-          })
-          .returning();
-
-        const xpEarned = Math.floor(xp);
-
-        // Create XP log entry if XP was earned
-        if (xpEarned > 0) {
-          await db.insert(xpLogs).values({
-            userId,
-            xpEarned,
-            activityId: activity.id,
-            activityType: "RPG_BATTLE",
-          });
-
-          // Update user's total XP
-          const [user] = await db
-            .select()
-            .from(users)
-            .where(eq(users.id, userId))
-            .limit(1);
-
-          if (user) {
-            const updatedXp = user.xp + xpEarned;
-            await db
-              .update(users)
-              .set({ xp: updatedXp })
-              .where(eq(users.id, userId));
-
-            // Update session if available
-            if (req.session?.user) {
-              req.session.user.xp = updatedXp;
-            }
-
-            // Update Game Ranking
-            // Store enemy-specific ranking using enemyId as difficulty
-            const difficulty = enemyId || "normal";
-
-            await db
-              .insert(gameRankings)
-              .values({
-                userId,
-                gameType: "RPG_BATTLE",
-                difficulty,
-                totalXp: xpEarned,
-              })
-              .onConflictDoUpdate({
-                target: [gameRankings.userId, gameRankings.gameType, gameRankings.difficulty],
-                set: {
-                  totalXp: sql`${gameRankings.totalXp} + ${xpEarned}`,
-                  updatedAt: new Date(),
-                },
-              });
-          }
-        }
-
-        return NextResponse.json({
-          message: "Game completed successfully",
-          xpEarned,
-          activityId: activity.id,
-          status: 200,
-        });
-      } catch (error) {
-        console.error("Error logging rpg battle activity:", error);
-        return NextResponse.json(
-          {
-            error: "Failed to log activity",
-            message: error instanceof Error ? error.message : "Unknown error",
-          },
-          { status: 500 },
-        );
-      }
-    } catch (error) {
-      console.error("Error completing rpg battle game:", error);
-      return NextResponse.json(
-        {
-          error: "Internal server error",
-          message: error instanceof Error ? error.message : "Unknown error",
-        },
-        { status: 500 },
-      );
-    }
+    return completeLegacyGame(req, "rpg-battle", "RPG_BATTLE");
   }
 
   static async getRanking(req: ExtendedNextRequest) {
@@ -204,7 +62,7 @@ export class RpgBattleController {
       };
 
       // Group rankings by enemy ID (stored in difficulty field)
-      const sortedRankings: Record<string, RankingEntry[]> = {};
+      const sortedRankings: Record<string, RankingEntry[]> = Object.create(null);
 
       rankingRows.forEach((rank) => {
         const enemyId = rank.difficulty; // difficulty field stores enemyId

@@ -1,0 +1,61 @@
+# Green log: P5.3 Review A fix round (role base b949a96bd)
+
+## Scope
+
+- Track: reading_standard_base_20261126. Phase: Phase P5: Production data migration and cutover (light gates). Task: P5.3 (fix round after Review A FAILED at bda920d4f).
+- phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15
+- role_base_sha: b949a96bd7d4cef23935ff87ab5da837d11f3cc5
+- Red correction commits inside the phase range: 4bf59934c, b949a96bd. No Red test or Red support file was edited.
+- No gcloud, push, network, opencode, or background shell. The only database used is an in-process PGlite. Heavy commands ran in the foreground through heavy-run.sh.
+
+## Result of the gate
+
+GREEN_TEST_COMMAND leaves exactly 2 failing tests, both caused by the Red tests, not by missing behavior. A Mid Red retry must fix them.
+
+1. `legacy-transform-auth.test.ts` "RED: email local part when unique, else user-<12-char-prefix>" expects `user-beta-user-0` for id `beta-user-02` (11 id chars) and `user-gamma-user` for id `gamma-user-03` (10 id chars). The same file expects the full 12-char id for `shared-px-01` (`user-shared-px-01`) and the first 12 chars for `collision-aaaa-1` (`user-collision-aa`). Ids `beta-user-02` and `shared-px-01` have the same length and the same `-0N` ending, so no single deterministic rule gives both results. Green implements the rule in the brief (`user-<first 12 id chars>`, then `-2`, `-3`); the received value is `user-beta-user-02`. The two shared-prefix tests pass.
+2. `legacy-transform-references.test.ts` "RED: insight classroom and license references are remapped, the user stays" maps `F.aiInsightRow()`, whose `license_id` is null, and expects `licenseId` to equal the mapped license `license-1`. A null reference cannot become a mapped id. The fixture needs `license_id: F.IDS.license1` (or the test needs the override). `classroomId` and `userId` assertions in that test hold.
+
+Also for the Red owner (type errors only, tests still run): `tsc --noEmit` in `packages/db` reports 12 errors in Red test files: `legacy-transform-error-codes.test.ts(108)` passes `log`, which `RunnerApi` in `legacy-transform-contract.ts` does not declare; `legacy-transform-game-ids.test.ts(36,41)` imports `@reading-advantage/domain/games/schema` (db has no such dependency; type declarations missing) and assigns an optional `safeParse`; `legacy-transform-references.test.ts` (8 lines) indexes values typed `unknown`. `tsc` with `tsconfig.build.json` (no tests) exits 0. Green made the domain import resolve at run time with a vitest alias in `packages/db/vitest.config.ts` (domain schema and `game-contracts` from source).
+
+## Fixes
+
+- F1 (Blocker): references to remapped PKs are remapped.
+  - Derived by table: question `chapter_id` (chapters); flashcard `story_id` (stories); insight `classroom_id` and `license_id`; activity detail keys `articleId`, `storyId`, `chapterId`, `classroomId`, `assignmentId`.
+  - Resolved against mapped rows: activity `target_id` and detail `questionId` (articles, stories, chapters, three question tables, classrooms, assignments); ledger `activity_id` (activity rows first, then the same targets); an unknown value (a game id, a level-test key) stays. A JSON-string `details` stays a string. Non-reference keys stay.
+  - The runner registers every source primary key before mapping, so resolution does not depend on row order.
+  - PGlite test `keeps every reference readable by the runtime readers`: questions found by the new chapter id, activity found by `details->>'articleId'` with its XP joined by the new activity id (the `question-controller.ts` pattern), insight references.
+- F2 (Blocker): `runLegacyReadingTransform` reads every target table before the first write: a row with a divergent mapped column (all mapped columns except `password`) or a row the transform does not own fails the run with zero writes (the `schools` table allows extra rows because a migration seeds a school). After the writes, when the adapter can read back, it checks every table count and the invariants: row counts, `users.xp`, `user_activity.xp_earned` per user (derived from the ledger on the source side), ledger XP per user, classes per teacher, students per class, questions per article. The CLI runs the runner inside the target transaction, so a failure of the runner check rolls back every write. Correction (Review A r2): at that commit the CLI still ran its own separate `verifyInvariants` after the commit, which compared incomplete data; it was removed in the later fix (see `green-c60abf9-p53.log`). PGlite tests: divergent `users.xp` rejects with 0 writes; a target that loses one ledger row throws and the transaction leaves 0 users and 0 accounts. Guard tests: divergent column and foreign row.
+- F3 (Blocker): `requireMapped` is true only for a parent row that was mapped or exists in the dump; deriving an id does not count. `users.license_id` is derived only, and the runner checks that the license row exists before any write; `license_on_users`, goal milestones, and goal progress logs use `requireMapped`.
+- F4 (Major): `game_completions` carry the current game id (`dragon-flight`, ...) in `game_type` and in `game:<id>:cutover-<ranking id>`; `game_rankings` keep the legacy label. PGlite test queries `game_completions` by `game_type = 'dragon-flight'`; the Red test checks the domain `gameTypeEnum`.
+- F5 (Major): `target_value` and `current_value` use `Math.round`. PGlite test: 25.5 stores 26, 24.4 stores 24 in the migrated integer columns.
+- F6 (Major): `chapter_trackings.status` accepts QuizStatus labels only; the union helper is removed.
+- F7 (Nit): fallback `user-<first 12 id chars>`, then `-2`, `-3`, in call order (the CLI reads users in id order). See the Red defect above.
+- F8 (Nit): plan wording corrected: PGlite runs the journal migrations except `0019_session_token_hash`, with extension statements stripped. Counts in this log come from the runner output below, not from pinned sums.
+- F9 (Nit): errors hold fixed codes, table names, column names, and enum names only. No legacy id, name, or label value appears (Red `legacy-transform-error-codes.test.ts` passes).
+- F10 (Nit): the shim `packages/db/legacy-reading-transform/index.ts` is removed; the Red contract path now points to `src/`.
+
+## Changes to my own earlier tests
+
+- `legacy-reading-runner-guards.test.ts`: kept all 10; added 2 (missing license parent; divergent and foreign existing row).
+- `legacy-reading-runner-pglite.test.ts`: kept all 3; source fixtures now set the question `chapter_id`, activity target and detail ids, fractional goal values, and the insight license (to exercise the fixes); added 5 (reader references, game query, goal integers, divergent row, rollback).
+
+## Gates (runner output, run via heavy-run.sh)
+
+- GREEN_TEST_COMMAND: 2 failed (the two Red defects above), the rest passed. Run with only my files (`src/__tests__/legacy-reading-runner`): `Tests 20 passed (20)`.
+- `packages/db` vitest, whole suite: `Test Files 18 failed | 106 passed | 10 skipped (134)`, `Tests 42 failed | 1392 passed | 51 skipped (1485)`. Base set: running the failing non-transform files at the Red base (changes stashed) gives `Test Files 16 failed | 13 passed (29)`, `Tests 40 failed` (company-identity integration, drizzle045, journal-integrity, primary-deploy-gate-contract, wave2-migration-seed-governance). The whole-suite failures equal that base set plus the 2 Red defects.
+- eslint on the changed files: 0 errors. `tsc --noEmit`: only the 12 Red-test type errors listed above; `tsc --project tsconfig.build.json --noEmit`: exit 0.
+
+GREEN_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner
+
+MEASURE_AGENT_RESULT
+role: green
+status: blocked
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 8280ca2d1
+tests_run: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner exit 1 with 2 failed, the rest passed (both failures are Red test defects); legacy-reading-runner tests 20 passed
+files_changed: packages/db/src/legacy-reading-transform/ (context, enums, index, invariants, runner, tables, usernames), packages/db/legacy-reading-transform/index.ts (removed), packages/db/vitest.config.ts, packages/db/src/__tests__/legacy-reading-runner-guards.test.ts, packages/db/src/__tests__/legacy-reading-runner-pglite.test.ts, measure/tracks/reading_standard_base_20261126/plan.md
+plan_updates: P5.3 Green evidence line rewritten (Review A fixes, migration subset wording, no pinned counts); task stays [~]
+dispositions: F1=FIX; F2=FIX; F3=FIX; F4=FIX; F5=FIX; F6=FIX; F7=FIX; F8=FIX; F9=FIX; F10=FIX
+handoff: Mid Red retry needed for two Red tests. (1) legacy-transform-auth.test.ts line 83-87: expected usernames user-beta-user-0 and user-gamma-user contradict the 12-char rule that the same file's shared-prefix test pins (user-shared-px-01 for a 12-char id); use user-beta-user-02 and user-gamma-user-0. (2) legacy-transform-references.test.ts insight test: the fixture row has license_id null; pass license_id F.IDS.license1. Also fix the 12 type errors in the Red test files (RunnerApi lacks log; game-ids imports domain without a type path; references tests index unknown values). Then rerun GREEN_TEST_COMMAND; Review A can re-review the Green code meanwhile.
+END_MEASURE_AGENT_RESULT

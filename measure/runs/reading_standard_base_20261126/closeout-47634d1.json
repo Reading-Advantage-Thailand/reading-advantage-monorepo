@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "reading_standard_base_20261126",
+  "phase": "track closeout",
+  "audited_head_sha": "47634d10df0debc96aa751b545a3913480f7c222",
+  "closeout_base_sha": "47634d10df0debc96aa751b545a3913480f7c222",
+  "status": "pass",
+  "summary": "Closeout archives reading_standard_base_20261126 at 47634d10d. Final acceptance round 2 passed at that exact HEAD. All 73 completed tasks carry commit evidence and one Thai task stays deferred:thai. The active registry entry is removed and an archived entry records the delivered scope, the accepted gate contests, and the production state. A9 references in five tests and three check scripts are fixed to resolve the archive path. The Reading test gate exits 0 after the move.",
+  "final_acceptance": {
+    "result": "measure/runs/reading_standard_base_20261126/final-acceptance-47634d1.json",
+    "status": "pass",
+    "audited_head_sha": "47634d10df0debc96aa751b545a3913480f7c222"
+  },
+  "task_state": {
+    "completed_x": 73,
+    "in_progress_tilde": 0,
+    "pending_space": 0,
+    "blocked_b": 1,
+    "blocked_detail": "P4-FU1: localized sign-in message for reason=expired and reason=error \u2014 deferred:thai"
+  },
+  "accepted_gate_notes": [
+    "packages/db suite exits 1 on 40 tests equal to the phase-base set: 31 env-gated company-identity tests and 9 drizzle045 governance tests.",
+    "measure/doctor.sh exits 1 on a repo-wide analyzer snapshot hash failure, identical at the phase base and origin/master d01ba7227. No hash refresh under repo policy."
+  ],
+  "production": {
+    "host": "https://app.reading-advantage.com",
+    "since": "2026-12-05T23:28:00+07:00",
+    "revision": "reading-advantage-web-00815-hiy",
+    "app_sha": "494c8b636",
+    "database": "reading_advantage_v2",
+    "legacy_database": "reading_advantage stays untouched as the archive"
+  },
+  "anti_patterns": {
+    "A5": "Two PASS=5 FAIL=0 claims in plan.md stay bound to the p5-6b build-contract check. The closeout rerun exits 0 with PASS=5 FAIL=0.",
+    "A6": "The active entry carried no adversarial-pass claim. The archived entry states the accepted gate contests and the deferred Thai task.",
+    "A9": "Pre-move scan found five test files and three check scripts with a fixed measure/tracks/reading_standard_base_20261126 path. All now resolve measure/archive first. Post-move Reading test gate exits 0."
+  },
+  "evidence": [
+    "HEAD verified 47634d10df0debc96aa751b545a3913480f7c222 before the move; it equals final-acceptance-47634d1.json role_base_sha and audited_head_sha.",
+    "p5-6b-build-contract-red.sh exits 0 with PASS=5 FAIL=0.",
+    "plan-path-check.sh reports plan_path_lines=741 plan_path_checked=102 plan_path_failed=0 and exits 0.",
+    "Pre-move targeted tests: 4 Reading Jest suites and 29 tests pass; 3 db Vitest files and 30 tests pass.",
+    "Post-move Reading test gate through heavy-run exits 0 with 215 passed suites, 1565 passed tests, 14 skipped suites and 14 skipped tests.",
+    "Post-move checks: surface-check 332 rows 0 defects; child-closeout 0 failures; evidence-consistency 0 failures; decisions-check 16 of 16; xp-coverage 0 defects; xp-client-contract 0 violations; xp-live-db self-test 7 cases 0 failures; award-lock-order ok.",
+    "git mv moved the track to measure/archive/reading_standard_base_20261126; measure/tracks/reading_standard_base_20261126 no longer exists.",
+    "measure/tracks.md active section no longer lists the track; the archived section holds a matching description from metadata.json.",
+    "metadata.json has status done, completed 2026-12-06, and actual_tasks 73.",
+    "Seven pre-existing untracked gates/* files moved with the directory and stay untracked and uncommitted."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain",
+    "bash measure/tracks/reading_standard_base_20261126/checks/p5-6b-build-contract-red.sh -> 0, PASS=5 FAIL=0",
+    "bash measure/tracks/reading_standard_base_20261126/checks/plan-path-check.sh plan.md -> 0",
+    "heavy-run: CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=... -> 29 of 29 pass",
+    "heavy-run: pnpm --filter @reading-advantage/db exec vitest run review-role-rewrite, review-deploy-runbook, review-deploy-runbook-p48b -> 30 of 30 pass",
+    "git mv measure/tracks/reading_standard_base_20261126 measure/archive/reading_standard_base_20261126",
+    "heavy-run: CI=true pnpm --filter reading-advantage test --runInBand -> exit 0, 215 suites and 1565 tests pass",
+    "python3 checks/surface-check.py; child-closeout.py; evidence-consistency.py; decisions-check.py; xp-coverage.py; xp-client-contract.sh; xp-live-db.sh --self-test; award-lock-order.sh -> all exit 0",
+    "bash measure/generate.sh -> refreshed architecture.json and routes.md"
+  ],
+  "changed_files": [
+    "measure/tracks.md",
+    "measure/tech-debt.md",
+    "measure/lessons-learned.md",
+    "measure/generated/architecture.json",
+    "measure/generated/routes.md",
+    "apps/reading-advantage/__tests__/cutover/p510-content-checks-green.test.ts",
+    "apps/reading-advantage/__tests__/cutover/p510-content-only-docs.test.ts",
+    "apps/reading-advantage/__tests__/qa-lesson-page/seed-content-contract.test.ts",
+    "apps/reading-advantage/__tests__/signin-parity/p59-google-removal-docs.test.ts",
+    "packages/db/src/__tests__/review-deploy-runbook.test.ts",
+    "packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts",
+    "measure/archive/reading_standard_base_20261126/**",
+    "measure/runs/reading_standard_base_20261126/**"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "Accepted: packages/db exits 1 on 40 tests equal to the phase-base set (31 env-gated company-identity, 9 drizzle045 governance)",
+    "Accepted: measure/doctor.sh exits 1 on the repo-wide analyzer snapshot hash, identical at the phase base and origin/master d01ba7227"
+  ]
+}

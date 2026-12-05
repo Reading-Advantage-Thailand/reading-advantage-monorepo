@@ -1,0 +1,17 @@
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set +e; bash measure/tracks/reading_standard_base_20261126/checks/p5-6b-build-contract-red.sh; build_status=$?; CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="p5-6d-rating-clamp-red"; rating_status=$?; printf "P5_6B_EXIT=%s P5_6D_EXIT=%s\n" "$build_status" "$rating_status"; if [ "$build_status" -eq 0 ] && [ "$rating_status" -eq 0 ]; then exit 0; else exit 1; fi'
+
+MEASURE_AGENT_RESULT
+role: Measure Mid Red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates), tasks P5.6b and P5.6d
+baseline_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15
+role_base_sha: 39190536e774623023d49a2027369a8e55405f84
+resulting_HEAD: f75805a3a384b797add4295bcac194db3979e5b4 (tests and plan; Red report follows)
+commits: f75805a3a384b797add4295bcac194db3979e5b4 (tests and plan); this Red report is a separate documentation commit
+tests_run: command above; overall exit=1; P5.6b build-contract checks exit=1 with 5 expected assertion failures and no setup errors; P5.6d Jest exit=1 with 1 suite failed, 6 tests failed, 6 passed, 12 total; all failures are expected assertions and no setup/runtime errors occurred; targeted eslint exit=0 with 0 errors and 2 harness require warnings
+files_changed: apps/reading-advantage/__tests__/xp-authority/p5-6d-rating-clamp-red.test.ts; measure/tracks/reading_standard_base_20261126/checks/p5-6b-build-contract-red.sh; measure/tracks/reading_standard_base_20261126/plan.md; measure/runs/reading_standard_base_20261126/red-3919053-p56bd.log
+plan_updates: marked P5.6b and P5.6d [~] before work; documented the chosen measure artifact test for Dockerfile and Cloud Build contracts; recorded the exact Red behavior and command evidence for both tasks
+known_failures: P5.6b: builder has no NEXT_PUBLIC_BASE_URL ARG/ENV; cloudbuild-web.yaml is missing; legacy cloudbuild.yaml remains, causing all five build-contract assertions to fail. P5.6d: activity-log returns 200 instead of 400 for ratings 0, 6, 2.5, "4", and null; each invalid value also violates the no-write contract; computeAverageRating returns 3.625 instead of 3 because it includes stored outliers. The five accepted integer values 1 through 5 pass. No setup or runtime failures occurred.
+handoff: Green must add builder-stage ARG and ENV before the build, create the plan-conformant two-step build/push file with one public build argument and no deploy or secret configuration, retire the legacy config, reject invalid activity-log ratings without writes, and ignore non-integer and out-of-range ratings when computing averages.
+END_MEASURE_AGENT_RESULT

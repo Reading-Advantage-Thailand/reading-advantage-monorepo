@@ -1,159 +1,17 @@
-import { db, and, asc, count, eq, desc, sql } from "@reading-advantage/db";
+import { db, and, asc, count, eq, desc } from "@reading-advantage/db";
 import {
   gameRankings,
-  userActivity,
   users,
   userWordRecords,
-  xpLogs,
 } from "@reading-advantage/db/schema";
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
+import { completeLegacyGame } from "@/server/game-completion";
 import { NextResponse } from "next/server";
 import { ActivityType, GameType } from "@/lib/enums";
 
 export class DragonRiderController {
   static async completeGame(req: ExtendedNextRequest) {
-    try {
-      const userId = req.session?.user?.id;
-
-      if (!userId) {
-        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-      }
-
-      const body = await req.json();
-      const {
-        xp,
-        accuracy,
-        correctAnswers,
-        totalAttempts,
-        dragonCount,
-        difficulty = "normal",
-        bossPower,
-        victory,
-      } = body;
-
-      // Validate required fields
-      if (
-        xp === undefined ||
-        accuracy === undefined ||
-        correctAnswers === undefined ||
-        totalAttempts === undefined
-      ) {
-        return NextResponse.json(
-          {
-            error: "Missing required fields",
-            message:
-              "xp, accuracy, correctAnswers, and totalAttempts are required",
-          },
-          { status: 400 },
-        );
-      }
-
-      // Create unique target ID for this game session
-      const uniqueTargetId = `dragon-rider-${userId}-${Date.now()}`;
-
-      try {
-        // Create user activity record
-        const [activity] = await db
-          .insert(userActivity)
-          .values({
-            userId,
-            activityType: ActivityType.DRAGON_RIDER,
-            targetId: uniqueTargetId,
-            completed: true,
-            details: {
-              xp,
-              accuracy,
-              correctAnswers,
-              totalAttempts,
-              dragonCount,
-              difficulty,
-              bossPower,
-              victory,
-              gameSession: uniqueTargetId,
-            },
-          })
-          .returning();
-
-        // Create XP log entry if XP was earned
-        if (xp > 0) {
-          await db.insert(xpLogs).values({
-            userId,
-            xpEarned: xp,
-            activityId: activity.id,
-            activityType: ActivityType.DRAGON_RIDER,
-          });
-
-          // Update user's total XP
-          const [user] = await db
-            .select()
-            .from(users)
-            .where(eq(users.id, userId))
-            .limit(1);
-
-          if (user) {
-            const updatedXp = user.xp + xp;
-            await db
-              .update(users)
-              .set({ xp: updatedXp })
-              .where(eq(users.id, userId));
-
-            // Update session if available
-            if (req.session?.user) {
-              req.session.user.xp = updatedXp;
-            }
-
-            // Update Game Ranking
-            try {
-              await db
-                .insert(gameRankings)
-                .values({
-                  userId,
-                  gameType: GameType.DRAGON_RIDER,
-                  difficulty,
-                  totalXp: xp,
-                })
-                .onConflictDoUpdate({
-                  target: [gameRankings.userId, gameRankings.gameType, gameRankings.difficulty],
-                  set: {
-                    totalXp: sql`${gameRankings.totalXp} + ${xp}`,
-                    updatedAt: new Date(),
-                  },
-                });
-            } catch (rankingError) {
-              console.warn(
-                "Failed to update ranking, but game activity saved.",
-                rankingError,
-              );
-            }
-          }
-        }
-
-        return NextResponse.json({
-          message: "Game completed successfully",
-          xpEarned: xp,
-          activityId: activity.id,
-          status: 200,
-        });
-      } catch (error) {
-        console.error("Error logging dragon rider activity:", error);
-        return NextResponse.json(
-          {
-            error: "Failed to log activity",
-            message: error instanceof Error ? error.message : "Unknown error",
-          },
-          { status: 500 },
-        );
-      }
-    } catch (error) {
-      console.error("Error completing dragon rider game:", error);
-      return NextResponse.json(
-        {
-          error: "Internal server error",
-          message: error instanceof Error ? error.message : "Unknown error",
-        },
-        { status: 500 },
-      );
-    }
+    return completeLegacyGame(req, "dragon-rider", "DRAGON_RIDER");
   }
 
   static async getRanking(req: ExtendedNextRequest) {

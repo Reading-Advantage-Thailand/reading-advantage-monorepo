@@ -611,7 +611,11 @@ describe("F: Cloud Build files", () => {
   });
 
   it("F-17 no push or traffic file holds an invalid substitution", () => {
-    const files = pushAndTrafficFiles();
+    const readingWebBuild = "apps/reading-advantage/cloudbuild-web.yaml";
+    const retiredReadingBuild = "apps/reading-advantage/cloudbuild.legacy.yaml";
+    const files = [...new Set([...pushAndTrafficFiles(), readingWebBuild])].sort();
+    must(files.includes(readingWebBuild), "cloudbuild-web.yaml is not checked");
+    must(!files.includes(retiredReadingBuild), "retired cloudbuild.legacy.yaml is checked");
     must(files.length === 16, `files_checked=${files.length}`);
     const bad = [];
     for (const file of files) {

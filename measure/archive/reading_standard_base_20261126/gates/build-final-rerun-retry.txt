@@ -1,0 +1,2 @@
+Build error occurred
+Error [SecurityFatalError]: Your version of Next.js is affected by a known security vulnerability.

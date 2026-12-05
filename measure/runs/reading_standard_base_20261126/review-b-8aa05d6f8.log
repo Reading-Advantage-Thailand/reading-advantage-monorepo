@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: light checks only: code and diff reading, snapshot 0075 versus 0076 script, ON CONFLICT scan over apps and packages, grep scans; no Jest run, no heavy gate, no container, no live request, no migration run
+files_changed: measure/runs/reading_standard_base_20261126/review-b-8aa05d6f8.json and .log only
+plan_updates: none
+known_failures: none blocking; nonblocking: F1 pre-existing submitRating server action (actions/rating.ts) mints 10 ledger XP for any articleId with no existence check and no rate limit, outside the audited diff; F2 O(n x m) history match and unpaginated readers; F3 lock gate lacks a NODE_ENV term; F4 migration 0076 takes exclusive table locks during the index build; F5 carried alias, bucket and error-text debt
+handoff: none. Round 5 F1 is fixed: the in-process award lock is a no-op on the real database client and every award path takes the pool connection and then the user row FOR UPDATE lock. Migration 0076 is index-only with no role or grant change, the wider ledger key cannot mint a second award, the legacy and APK routes still share one game guard through the partial index, and no ON CONFLICT clause targets the old columns. Recommend a follow-up item before production for F1 (submitRating): validate the article id, validate the rating, rate-limit it and award through awardXpOnce. No product decision is required.
+END_MEASURE_AGENT_RESULT
+High: 0
+Critical: 0

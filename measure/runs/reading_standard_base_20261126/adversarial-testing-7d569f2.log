@@ -1,0 +1,56 @@
+Route: openai/gpt-6.2-sol#high; picker run_id 7038.
+HEAD at entry: 7d569f2cae6c4408b9cc0b0110e4fb45919545c5.
+Phase base: f90dd15b5745799a2bf1a32b99a60208fd8a1102.
+Role base and audited HEAD: 7d569f2cae6c4408b9cc0b0110e4fb45919545c5.
+Scope: final P4.8a and P4.8b, with a proxy regression control.
+Method: detached scratch worktree at the audited SHA. All source mutations ran only in that tree. No remote DB, network, gcloud, install or commit.
+
+PROJECT_TESTS='CI=true pnpm --filter @reading-advantage/db exec vitest run src/__tests__/review-role-rewrite.test.ts src/__tests__/review-deploy-runbook.test.ts src/__tests__/review-migrate-entry.test.ts src/__tests__/review-deploy-runbook-p48b.test.ts && CI=true pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/games.test.ts && cd apps/reading-advantage && CI=true pnpm exec jest --runInBand components/apk/StudentCartridgeHost.test.tsx components/apk/StudentCartridgeHost.refresh.test.tsx app/api/v1/apk/routes.test.ts __tests__/controllers/user-xp-logs-ledger-keys-red.test.ts __tests__/proxy/proxy-session.test.ts __tests__/proxy/proxy-adversarial.test.ts'
+Executed from the scratch root through HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<PROJECT_TESTS>'
+Final control exit=0: DB 4 files, 36 passed; domain 1 file, 46 passed; app 6 suites, 202 passed. Total 284 passed, zero failed.
+Initial control exit=0: DB 36, domain 46, app 84 passed.
+
+Mutation outcomes (exit 1 means a matching test assertion failed; exit 0 means the mutant survived).
+
+P4.8a:
+1. Exact-token pattern changed to substring matching. Guard: longer identifier and leftover-name tests. Caught, exit 1, 3 failed.
+2. Count disagreement check removed in the helper. Guard: count-drift and fail-closed tests. Caught, exit 1, 2 failed.
+3. Copy destination changed to the scratch source directory. Guard: repository bytes and copy contents. Caught, exit 1, 6 failed. The mutation changed two scratch SQL files. Restored them from the pinned commit.
+4. Entry count guard wiring changed. Guard: entry-point tests. Missed, exit 0, 36 passed. Major (F1).
+5. Positional target check changed to test set membership. Guard: reversed-pair tests. Caught, exit 1, 1 failed.
+6. Explicit production-target validation changed. Guard: production-target rejection tests. Missed, exit 0, 36 passed. Minor (F3); the separate leftover-name check still rejects the target.
+7. Identity helper database comparison changed. Guard: review database and login test. Caught, exit 1, 1 failed.
+8. Identity guard wiring changed in the entry script. Guard: entry-point tests. Missed, exit 0, 36 passed. Major (F1). The entry script itself did not run.
+9. Section 6.0 setup heredoc: changed one role attribute. Guard: runbook role-creation test. Caught, exit 1, 1 failed.
+10. Section 6.0 setup heredoc: replaced the final verification statement with a harmless SELECT. Guard: runbook role-setup tests. Missed, exit 0, 36 passed. Major (F2). No mutated SQL ran. The historical proof prints results and has no committed assertion runner (Minor, F5).
+
+The three tests immediately after mutation 3 initially produced failures from the changed scratch source. The clean reruns after restoration supersede those three results.
+
+P4.8b:
+11. Domain result schema gains an optional string field: shared-schema control, exit 0, 84 passed. With a stale strict client schema, the new-field sample guard catches the drift, exit 1, 1 failed.
+12. Client schema excludes completionId. Guard: receipt and refresh tests. Caught, exit 1, 3 failed.
+13. Route response omits completionId. Guard: APK route suite. Missed, exit 0, 84 passed. Major (F4). The test with the real receipt checks status and award option, not the body.
+14. Duplicate receipt reports nonzero XP. Guard: duplicate result test. Caught, exit 1, 1 failed.
+15. Duplicate branch updates XP. Guard: duplicate no-update test. Caught, exit 1, 1 failed.
+16. Route omits addToUserXp. Guard: route domain-call assertions. Caught, exit 1, 2 failed.
+17. Ledger UUID filter removed. Guard: mixed and all-non-UUID ledger tests. Caught, exit 1, 2 failed.
+18. Invalid schema response triggers refresh. Guard: invalid-response refresh test. Caught, exit 1, 1 failed.
+
+The build-graph inspect command reports the five domain receipt fields. Its callers command returns no results.
+The phase SQL diff f90dd15b..7d569f2 exits 0. The restored scratch tree has no diff. The scratch worktree was removed and its path no longer exists.
+The real worktree advanced concurrently to d84d3003bea61111741b6c12f393ffe8a8f1087c. The intervening commit adds two P4.8c tests only. This result does not cover P4.8c. Rerun the relevant adversarial gate after its implementation.
+The late-finding rule routes F1 through F5 to tech debt. None proves a wrong output from the unchanged pinned implementation. No production behavior was fixed or edited.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P4: Proxy, final gates, and the final review deploy
+commits: none
+tests_run: PROJECT_TESTS exit 0, 284 passed; 18 scratch mutation checks and one shared-schema control; individual exits above
+files_changed: measure/runs/reading_standard_base_20261126/adversarial-testing-7d569f2.json and .log only
+plan_updates: none
+known_failures: none in the pinned implementation control; five nonblocking coverage and proof findings in JSON
+handoff: Record F1 through F5 as late tech debt. The scoped gate passes at 7d569f2 only. Rerun after P4.8c implementation. Scratch worktree removed.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

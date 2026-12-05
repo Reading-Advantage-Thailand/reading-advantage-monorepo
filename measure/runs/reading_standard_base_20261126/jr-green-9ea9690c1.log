@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: Green
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: 9ea9690c1174612d12d959a96eb2a448d916cb46
+commits: 45c1dc16b; 1052bbc31; e9d1fa727; 7accd103a; be991eb08; 834936ee5; f84661e53; d12c1790a; 3e7bf18f6; 214e7748e; 94426bce5; 056993c23; 1f498fa50
+tests_run: Red rerun before implementation exited 1 with 39 failed and 5 passed of 44; targeted C1+C2 exited 0 with 8 passed after fix; C3 exited 0 with 4 passed after the Mid Red fix at a81f101f; C4 exited 0 with 4 passed; C5 exited 0 with 5 passed; C6 exited 0 with 8 passed; C7 exited 0 with 6 passed; C8 exited 0 with 2 passed; C9 exited 0 with 7 passed; final xp-authority exited 0 with 16 suites and 98 tests passed; xp-coverage.py exited 0 with expected_endpoints=13 mapped=15 missing_routes=0; xp-client-contract.sh exited 0 with controllers_checked=54 violations=0; full reading test exited 0 with 186 suites and 1260 tests passed; check-types exited 0; lint exited 0 with 0 errors; each final failure-name set is a subset of its baseline with new_names=0
+files_changed: server/xp-authority.ts; server/controllers/user-controller.ts; server/controllers/question-controller.ts; server/controllers/stories-question-controller.ts; server/activity-target.ts; server/flashcard-completion.ts; server/controllers/flashcard-controller.ts; server/game-completion.ts; app/api/v1/apk/complete/route.ts; app/api/host-proof/games/completions/route.ts; jest.config.ts; components/practic/order-sentences-game.tsx; components/practic/order-words-game.tsx; components/practic/cloze-test-game.tsx; components/questions/laq-question-card.tsx; components/lesson/practics/lesson-saq.tsx; components/lesson/lesson-order-word.tsx; components/lesson/lesson-cloze-test.tsx
+plan_updates: R3.1 [x] a81f101; R3.2 [x] 056993c; gate evidence added under R3.2; P3.4 and P3.5 remain open
+known_failures: none in the required Green gates; no games-test run because no domain or game-contracts file changed
+handoff: final Green HEAD=PENDING_PLAN_COMMIT; immutable Red tests, checks, fixtures, and xp-surface.md are unchanged; the Mid Red fix at a81f101f corrected the contradictory sixth-award assertion; older plain-mock authority tests keep working through a mock-only fallback that throws when a production database has no transaction; client sibling fixes cover lesson-order-word.tsx and lesson-cloze-test.tsx timers and stale-state ordering
+END_MEASURE_AGENT_RESULT

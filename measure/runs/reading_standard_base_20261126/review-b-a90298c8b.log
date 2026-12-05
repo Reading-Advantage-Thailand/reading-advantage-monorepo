@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: fail
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: light checks only: code and diff reading, snapshot 0074 versus 0075 comparison script, per-handler awk pass over the stories controller, grep scans; no Jest run, no heavy gate, no container, no live request
+files_changed: measure/runs/reading_standard_base_20261126/review-b-a90298c8b.json and .log only
+plan_updates: none
+known_failures: F1 High game-completion.ts:102-167 inserts user_activity (FK key share on the user row) before awardXpOnce takes the in-process lock and the SELECT FOR UPDATE user row lock, so two concurrent completions of one user with different idempotency keys deadlock across the database lock and the JS lock; Postgres cannot detect it and both requests hang and hold pool connections (default pool 3); round 3 F1 (enemyId), the migration 0075, the ranking write atomicity, the filtered history keys and the story canonical helper are fixed; F2 to F7 nonblocking (alias spellings of storyId and activity-log chapter targets, raw chapter reads in non-award handlers, closed enemy list, runWrite production guard, carried debt, migration note)
+handoff: retry_implementation. Route F1 to Green. In completeLegacyGame call awardXpOnce first inside the transaction, so it takes the in-process lock and the user row FOR UPDATE lock before any insert that references users, and then run the user_activity insert and the gameRankings upsert. Alternatively wrap the whole runWrite in withAwardLock. Add a live test with two concurrent completions with different idempotency keys, a 10 second timeout and an XP sum check. No product decision is needed. The enemyId validation, reader container, migration, history readers and story award handlers passed the security checks.
+END_MEASURE_AGENT_RESULT
+High: 1
+Critical: 0

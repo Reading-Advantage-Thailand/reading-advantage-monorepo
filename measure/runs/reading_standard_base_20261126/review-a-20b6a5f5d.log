@@ -1,0 +1,44 @@
+# Review A log: P3 round 7, one pass after remediation round 6 (audited HEAD 20b6a5f5d)
+
+Role: measure-review-a-correctness, report-only. Track: reading_standard_base_20261126. Phase: Phase P3: Server-owned XP.
+
+## Scope
+
+- phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2. role_base_sha: 8aa05d6f8. audited_head_sha: 20b6a5f5d146fe3d9381c4534defecd68747350b. Entry HEAD and exit HEAD equal the audited HEAD.
+- Previous findings checked: F1, F21, F22 (blocking) and F23 (nonblocking) from review-a-8aa05d6f8.json.
+- Green diff from Red commit 3b8474f8b: three product files (user-controller.ts, xp-authority.ts, packages/domain/src/games/mutations.ts), the stateful fake, two test edits, the plan and the Green log.
+- Write scope kept: this log and the result JSON only. No commit. No protected database or container. The isolated container reading-xp-live-review-a-r7 (port 15447) is removed. Never ran build-graph, opencode or openchamber.
+
+## Result
+
+- F1 fixed: both history readers sum each award that resolves to one activity row. The paid LAQ answer plus its rating shows 15 on the one LAQ row in the unfiltered reader, the filtered reader and getUserActivityData.
+- F21 fixed: the raw-target fallback keeps the activity type. ARTICLE_RATING 10 and ARTICLE_READ 10 on one raw article id each show 10 in both readers and in the filtered history.
+- F22 fixed: the legacy award check omits the activity type for a `game:` target. recordGameCompletion returns the duplicate result on a partial game key violation. Both replay orders give HTTP 200, duplicate true, 0 new XP, one ledger row and unchanged user XP.
+- F23 fixed: the domain 5D.4 test pins the 0076 contract, and the stateful fake models the typed key and the partial game key.
+- Green edits to Red tests: the paid-LAQ expectation moved from 10 to 15 (stronger, matches the persisted 5 plus 10). Two `as const` annotations are compile-only. No assertion got weaker.
+- Blocking findings: none. Nonblocking findings: N1, N2, N3 (new, tech-debt) and F9, F10, F13, F19, F20, F24, F14 carried.
+
+## Commands and results
+
+- Live gate: `XP_LIVE_PORT=15447 XP_LIVE_CONTAINER=reading-xp-live-review-a-r7 bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh` through heavy-run.sh p1: exit 0. 14 suites and 99 tests passed. xp_live_db_removed=1.
+- xp-authority Jest: exit 0. 27 suites and 145 tests passed, 13 live suites skipped.
+- Domain Vitest (phase-4-adversarial, games, rpg, games-host-proof): exit 0. 4 files and 152 tests passed.
+- reading-advantage check-types: exit 0.
+- reading-advantage lint: exit 0. 0 errors and 2242 warnings.
+- Full reading-advantage Jest: exit 0. 197 suites and 1307 tests passed, 13 skipped.
+- award-lock-order.sh, xp-coverage.py, xp-client-contract.sh, drizzle-meta.sh --self-test and `git diff --check`: all exit 0.
+- Caller scan with rg for both readers, awardXpOnce, completeLegacyGame and recordGameCompletion: no caller regression.
+- All heavy commands ran one at a time through `HEAVY_PRIORITY=p1 heavy-run.sh`.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: live xp-live-db.sh exit 0 with 14 suites and 99 tests; xp-authority exit 0 with 27 suites and 145 tests; domain vitest exit 0 with 152 tests; check-types exit 0; lint exit 0 with 0 errors; full Reading test exit 0 with 197 suites and 1307 tests; four deterministic checks and git diff --check exit 0
+files_changed: measure/runs/reading_standard_base_20261126/review-a-20b6a5f5d.json and .log only
+plan_updates: none
+known_failures: none in product or gates; tech-debt items N1 N2 N3 and carried F9 F10 F13 F19 F20 F24; stranded container F14 still needs owner removal
+handoff: verdict PASS. F1 F21 F22 F23 are fixed with real Postgres evidence. No blocking finding. Send N1 N2 N3 and the carried items to measure/tech-debt.md. Owner cleanup command: docker rm -f reading-review-a-p3-511891c. The next task is P3.4.
+END_MEASURE_AGENT_RESULT

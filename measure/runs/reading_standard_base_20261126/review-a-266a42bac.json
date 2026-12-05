@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P2: Build path, local image, and QA closeouts",
+  "baseline_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "phase_base_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "role_base_sha": "266a42bacf21890dd51cf605297626f03fc15013",
+  "audited_head_sha": "266a42bacf21890dd51cf605297626f03fc15013",
+  "status": "fail",
+  "summary": "Five routed findings are resolved. Three remain blocking. The independent generated seed dataset fails the current acceptance parser, and the live seed check reports success without a database.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: The actual demo-seed.ts:463-527 implementation now aligns 14 Thai and English sentences and preserves Non-Fiction. Sports and Music have unique options. However, Travel still has two identical correct options. The English content still uses the same template across all genres. An independent execution of seedDemoArticleContent with the real 25 seed titles and a mock DB generates only 20 distinct passages and 20 distinct summaries. The current dataset_eval rejects these generated rows with summary_specific=0, first_mcq_single=0, and cross_genre=0; exit 3. Use genuinely distinct coherent content and summaries, and select distractors that exclude the correct option for every genre. Keep the Thai translation aligned with the actual English sentences.",
+    "F4 [Blocker] review-a: The real HTTP 200 empty translation response now shows the unavailable label, and the missing-image placeholders are present. But ArticleContent:302-307 still treats a stored empty array as a complete translation, opens a blank panel, and skips the unavailable path. Phase5DeepReading:74,152-170,363-378,416-431 now makes no fallback audio request, but keeps the initial isLoadingAudio=true indefinitely when no audio exists. The learner sees Loading audio at 0% and a disabled Loading Audio button instead of the unavailable state. Use the same nonempty validation for stored translations. Clear loading and render an unavailable label when the source is absent. Also normalize missing timepoints to an array: article-service.ts:126 returns an object for null database sentences, which Phase5DeepReading:90 calls map on. The real seed creates articles without sentences. Test these actual reader payloads and final UI states.",
+    "F6 [Blocker] review-a: Independent empty and missing count fixtures now fail. The script adds a post-run dataset check and retains response-body parsing. However, checks/seed-acceptance.sh:125 and :1195 now select q.options and q.correct_answer from short_answer_questions and long_answer_questions. Neither table has those columns (packages/db/src/schema/questions.ts:26-50). The latest seed-acceptance.log stops at seed_db_unavailable before the seed runs and prints seed_checks_total=1 seed_pass=1 seed_fail=0. The script ignores run_live's nonzero return at lines 1220-1229 and exits the unchanged FAILED flag. Green's log explicitly calls this a live pass. Fix SQL projections to match each table. Propagate setup and live assertion failures to the final exit. Run the full check against the isolated DB, require actual post-run observations for all 25 rows, and record actual exits and snapshots. Reconcile the P2.8 plan claim with the new transcript. The independent generated dataset in F1 also fails its current content gate."
+  ],
+  "nonblocking_findings": [
+    "F11 [Major] tech-debt: The retained check-types gate files show exit 2 and three TS2352 diagnostics from before the final test typing fix. The independent current-HEAD type check exits 0. Refresh the gate record at the next authorized evidence update; the old record is not a current product failure. Late record drift does not justify another implementation round."
+  ],
+  "evidence": [
+    "HEAD matches 266a42bacf21890dd51cf605297626f03fc15013 before and after the checks. The exact phase diff has 117 paths; the remediation diff has 63. Both git diff --check commands exit 0.",
+    "Since cabe9f41f, no check or fixture changed. Test diff consists of the locale test type assertions through unknown, which preserve runtime assertions, and a new test-local seed guard helper. No prior assertion was removed. The guard helper duplicates rather than imports the production guard; this is a limitation of the evidence for the separate Review B finding.",
+    "Full Jest passes 167 suites and 1153 tests. The baseline-heap type check exits 0. Lint exits 0 with 2158 warnings and zero errors. All three subset commands report zero new names against the P1 baselines.",
+    "F1: Independent Node execution extracts the actual seedDemoArticleContent function and uses a mock DB with the 25 actual seed titles and genres. It captures the emitted rows and passes them unchanged to the actual Python dataset_eval. It reports 25 rows, 168-171 words, 14/14 Thai/English sentences, 20 distinct passages, 20 distinct summaries, and duplicate Travel options. The parser exits 3 on summary specificity, single correct option, and cross-genre distinction. Sports and Music options are unique.",
+    "F2 withdrawn: getArticleForReader now carries topic from the stored row. Independent resolver calls with both UUIDs from the previous review and a new UUID return local cover paths with the seed marker, and GCS paths without it. demo-wiring.test.tsx exercises the reader formatter and ArticleCard for all three, Phase1Introduction for both prior UUIDs, and Phase5DeepReading with an absolute audio URL. The actual fresh browser confirms a request to /demo-lesson/cover.webp for a new seeded UUID; the file supply remains deferred.",
+    "F3 withdrawn: the actual MCQuestionCard now guards the numeric INCOMPLETE empty result before rendering the start action. The new test exercises this exact response; SA and LA null-result guards remain in place. Full Jest passes.",
+    "F4: The new graceful-state test uses ok:true and the actual unavailable body. All five catalogs contain the missing labels. Source inspection still finds the separate stored-array branch and indefinite Phase5 loading state. The reader contract returns {} for null sentences, but the phase assumes an array.",
+    "F5 withdrawn: the resolved UUID target is checked against the article table for the covered lesson types, including targetId-only payloads. New activitylog-target-types tests pass. The fresh signed-in probe uses seeded UUID 7a6ba408-ffe5-4ef4-af83-965c199261a7 and records 200, 200, 400, 400. No new live activity requests were sent by this audit.",
+    "F6: seed-acceptance --self-test exits 0 with 26 cases, including empty, missing and non-integer counts and empty API bodies. Independently invoked count validators return 1 for an empty object and 3 for missing fields. The live log has no seed_run1_exit, seed_run2_exit, counts, post-run data or API results. The actual schema confirms the newly selected SA and LA columns do not exist. The current script's final exit ignores run_live return. jr-green-cabe9f41f.log reports that incomplete check as LIVE rc=0.",
+    "F7 withdrawn: the real check calls the same parser as fixtures. The four self-test cases pass; independent production wrong-context input returns 1, and missing build files return 2. Both actual configs pass.",
+    "F8 withdrawn: the fresh browser log and evidence record agree on two HTTP 200 final URLs, title, questions requests, no raw keys, one image and audio element on detail, and zero fixed endpoint errors. The cover file 404 is explicitly recorded as the deferred media gate. Independent locale evaluation finds Poetry and Technology under selectType.types in all five catalogs. The plan, browser record and build transcript all identify 1ac5ec7975f3. evidence-consistency real and self-test exit 0, including the negative mismatch and missing-log cases.",
+    "plan-path-check exits 0 with 78 checked; child-closeout exits 0 for both child plans; P2.10 and P2.12 remain deferred:pm. The current seed claim is not supported by the latest live transcript, as F6 records.",
+    "build-graph executable is available but graph.db is absent; source call-site inspection substitutes for a graph scan. No containers were started, stopped or removed during this audit."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 1682daf0b..HEAD; git diff --stat 4909bf7a2..HEAD; git diff cabe9f41f..HEAD -- apps/reading-advantage/__tests__ measure/tracks/reading_standard_base_20261126/checks; git diff --check for both ranges",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'pnpm --filter reading-advantage lint'",
+    "python3 checks/subset.py /dev/null gates/baseline-<gate>.txt --exit 0 for test, check-types, lint",
+    "bash checks/build-config.sh; bash checks/build-config.sh --self-test; bash checks/seed-acceptance.sh --self-test; python3 checks/evidence-consistency.py; python3 checks/evidence-consistency.py --self-test; bash checks/plan-path-check.sh; python3 checks/child-closeout.py (track-relative paths)",
+    "Independent Python/Node in-memory test: extract and execute actual seed article content function with 25 actual title/genre inputs and mock DB; feed captured output to actual dataset_eval",
+    "Independent Python in-memory fixtures: empty and missing counts; wrong production build context; missing build files",
+    "Independent Node TypeScript transpilation in memory: cover resolver for three UUIDs with and without seed marker, and five locale catalogs"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [
+    "F6: Current live seed check exits successfully without executing the seed, counts, post-run data, or endpoint gates."
+  ],
+  "live_contract_violations": [
+    "F1: Generated content fails the current dataset acceptance assertions.",
+    "F4: Stored empty translation and no-source deep-reading UI do not render the contracted unavailable states.",
+    "F6: No valid current live seed acceptance result."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The actual seed generator output fails three acceptance assertions; the actual reader wiring and MCQ unavailable tests pass."},
+    {"axis": "test_meaning", "score": 3, "evidence": "All 1153 tests pass but seed-acceptance.sh:1220-1229 loses the live failure exit."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The remediation diff remains within the Reading app and Measure track."},
+    {"axis": "evidence_quality", "score": 2, "evidence": "The browser identity reconciles correctly, but seed-acceptance.log ends in a database setup error recorded as a live pass."}
+  ]
+}

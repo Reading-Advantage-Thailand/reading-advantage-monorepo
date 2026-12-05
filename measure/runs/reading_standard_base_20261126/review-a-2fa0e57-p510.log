@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: fail
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: audited 2fa0e57c9899eabf029f8134dc00b9e82f321ff4; range 6d406c689..2fa0e57c9 (P5.9 a739fb8e4/8b9aecc0c, P5.10 5b39bbd85/b6e7a20be); no commits by this role
+tests_run: P5.10 green command APP_EXIT=0 DB_EXIT=0 (Jest 2 suites/20 tests; Vitest 31 files/205 tests); P5.9 green command APP_EXIT=0 AUTH_EXIT=0 API_EXIT=0 DB_EXIT=0 (Jest 3 suites/25 tests; auth 1/5; api 1/4; db 31/205); the db two-path filter was run as one brace-expanded call because the shell denied the two-path form; same 31 files/205 tests
+files_changed: measure/runs/reading_standard_base_20261126/review-a-2fa0e57-p510.json and .log
+plan_updates: none
+known_failures: F1 Blocker - cutover-runbook.md:68-69 runs checks-local.mjs and readers-local.mjs (the P5.5 full-migration checks); checks-local.mjs:18 compares user-scoped tables and prints FAIL on a content-only target, and readers-local.mjs:50 exits 1, so step 3 contradicts its own "all local content checks pass" claim at cutover-runbook.md:72. F2 Minor - the reserved-school UUID in step 7 is an unresolved placeholder.
+handoff: Route F1 to Green: add a content-only check (or a scope switch) and call it in runbook step 3, and pin it in p510-content-only-docs.test.ts. Route F2 as a documentation fix. P5.9 removal, the P5.10 runner/CLI, the system-accounts script, and both green test commands are correct and verified.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

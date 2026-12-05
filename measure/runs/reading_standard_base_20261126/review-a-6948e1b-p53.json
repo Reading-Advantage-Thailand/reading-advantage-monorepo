@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P5: Production data migration and cutover (light gates)",
+  "baseline_sha": "6948e1ba682f8afe107e5ca21856e9c3e9b3caae",
+  "role_base_sha": "6948e1ba682f8afe107e5ca21856e9c3e9b3caae",
+  "phase_base_sha": "1ac18ad6ccb32d14ab3f5f034647cd4948f51c15",
+  "audited_head_sha": "6948e1ba682f8afe107e5ca21856e9c3e9b3caae",
+  "status": "fail",
+  "summary": "The CLI transaction, school exemption and build configuration fixes are correct. F1 and F2 still have data correctness defects in the changed reference and credential checks.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: tables.ts:117-121 splits at the first underscore followed by digits, not at the chapter suffix. For the valid synthetic story ID story_2_label, the key story_2_label_3_mcq_1 parses with story as its prefix. The real story remains unmapped, so the migrated activity is not found by stories-question-controller.ts:886,948-975. This can disconnect existing progress and XP. Both documented key forms need suffix-aware parsing, validation of the mapped story, and underscore-plus-digit fixtures. Additionally, tables.ts:129-139,205,1013 now chooses a type-specific target before an existing activity row ID. user-controller.ts:487-507 specifies that an activity row ID is authoritative even when the XP type differs. Preserve this precedence for ledger and goal activity references. Reject unresolved ambiguity rather than selecting a different row.",
+    "F2 [Blocker] review-a: runner.ts:185-208 checks existing credentials only when the mapped password is a string. Line 192 returns immediately for a null or absent password, and lines 128,174-177 exclude password from the ordinary comparison. An existing target password on a passwordless legacy user or account therefore passes the divergence check. This retains credential data that does not match the source. Require null or absent target passwords when the mapped password is absent. Add a negative test for that case. The actual CLI correctly supplies verifyPassword for password-bearing rows and no longer verifies after commit."
+  ],
+  "nonblocking_findings": [
+    "F1 follow-up [Nit] review-a: tables.ts:151-157 catches all errors while remapping JSON-string details, including the new ambiguous-reference error. This path can retain old detail IDs. Record a follow-up to catch parsing errors only, and test the string representation. The direct object details path does reject ambiguity.",
+    "F2 follow-up [Nit] review-a: runner.ts:205-206 accepts a stored Argon2id prefix when the optional verifier is absent. The production CLI always supplies the real verifier. Consider requiring verification for nonidentical retained credentials in other runner callers."
+  ],
+  "evidence": [
+    "HEAD and audited_head_sha resolve to 6948e1ba682f8afe107e5ca21856e9c3e9b3caae. The phase range starts at 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 and the remediation range at 4e0e2efa5. The latter changes 16 files. git diff --check on the remediation range returned no output.",
+    "F1 partial closure: tables.ts:117-144 remaps both ordinary story key forms for IDs without an ambiguous numeric underscore. Lines 205,841,1013 apply the resolver to the ledger, activity target and goal activity reference. legacy-transform-composite-keys.test.ts:65-136 uses story-1 only. PGlite lines 243-260 check the chapter key and goal activity linkage. The missing numeric-underscore case is a concrete wrong-result defect, not a request for broader scope.",
+    "Reader scan: stories-question-controller.ts:666,886,1051,1288,1548,1639,1696,1802 builds chapter or MCQ composite keys. stories-controller.ts:30,174,367-390,518-543,581,853-865 uses the same formats. Reading server grep found direct article target IDs, not another persisted article composite form. The component mc-question-card.tsx:76 uses the story/chapter form for local storage. No additional persisted key format found in this scan.",
+    "F1 type-directed lookup now rejects different mapped IDs within the candidate list at context.ts:104-115. It still gives the typed target precedence over the authoritative ledger activity row ID. The latter contradicts user-controller.ts:487-507.",
+    "F2 CLI transaction closed: scripts/legacy-reading-transform.ts:119-133 calls executeMigration with a read-only repeatable-read source transaction and one Drizzle target transaction. cli.ts:34-60 performs all runner checks within that transaction and returns its result. There is no verifyInvariants call after commit. PGlite tests at 348-379 and 381-406 assert nonzero XP success and exit 1 with zero users/accounts after a corrupt write.",
+    "F2 school exemption closed: runner.ts:121-125,320-323,378-384 permits only the ID seeded by drizzle/0029_activity_sessions.sql:1. PGlite test at 310-325 verifies the seed and rejects another school with zero users written.",
+    "F2 password-bearing credential closure: scripts/legacy-reading-transform.ts:69-77,114,128-129 supplies the actual auth verifier. runner.ts:195-208 checks retained hashes or verifies plaintext without byte-comparing a fresh salt; lines 333-340 reject a missing credential account for an existing user. PGlite lines 327-346 reject a divergent credential with zero writes. The null-password path is still not validated.",
+    "F8 closed: green-b949a96-p53.log:27 explicitly corrects its earlier claim and names the later removal of the separate post-commit check. green-c60abf9-p53.log:14-17 describes the actual code and cites the PGlite migration subset. The final plan cites the current Green receipt.",
+    "F10 closed: legacy-transform-game-ids.test.ts:12 imports the configured source alias. db/tsconfig.json:5-13 and vitest.config.ts:7-14 resolve test source from domain and game-contracts. db/package.json:59 runs tsc --project tsconfig.build.json, whose independent rootDir is ./src and outDir is ./dist (lines 3-4); line 17 excludes tests. The export paths at package.json:6-56 are unchanged. git diff confirms neither tsconfig.build.json nor package.json changed. No production domain dependency was introduced.",
+    "The requested heavy-run test command was denied once by the shell tool. No independent test exit exists. The Green receipt green-c60abf9-p53.log:21-24 reports 121 passing tests, both tsc configurations and ESLint exit 0, and the known whole-suite failures. These are historical results, not independently reproduced results.",
+    "build-graph inspect/callers returned no matches for executeMigration or runLegacyReadingTransform; the graph covers 61 files. Used direct source inspection instead. No graph changes. Skill checkpoint: no-report-warranted.",
+    "The track metadata escalation permits this bounded remediation round. F1 and F2 are retained data correctness findings in the changed lines. No other issue is blocking. No new round is authorized by this result; the orchestrator must apply the round limit."
+  ],
+  "commands": [
+    "git rev-parse HEAD 6948e1ba6; git status --short; git diff --stat 4e0e2efa5..6948e1ba6; git diff --stat 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..6948e1ba6",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner' (permission denied; no test exit)",
+    "HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'build-graph inspect graph.db executeMigration; build-graph callers graph.db runLegacyReadingTransform; build-graph stats graph.db' (no matches; 61 files)",
+    "grep tool scan for story/article key builders and targetId/activityId references in apps/reading-advantage (only the two documented persisted story forms found)",
+    "git rev-parse HEAD; git diff --name-status 4e0e2efa5..6948e1ba6 -- packages/db/tsconfig.build.json packages/db/package.json packages/db/tsconfig.json packages/db/vitest.config.ts; git diff --check 4e0e2efa5..6948e1ba6 (only tsconfig.json changed; diff check clean)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-a-6948e1b-p53.json",
+    "measure/runs/reading_standard_base_20261126/review-a-6948e1b-p53.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "cli.ts:34-49 fixes the transaction but tables.ts:117-121 and runner.ts:192 leave incorrect reference and credential cases."},
+    {"axis": "test_meaning", "score": 3, "evidence": "legacy-transform-composite-keys.test.ts:65-136 covers both key forms but only story-1."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation diff changes only the routed transform, related tests, test configuration and evidence."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The Green receipt records 121 passing tests and the source confirms the corrected CLI; independent execution was denied."}
+  ]
+}

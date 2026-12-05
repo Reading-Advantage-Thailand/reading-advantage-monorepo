@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P3: Server-owned XP",
+  "review_kind": "delta after the F2 remediation (c5eb79411)",
+  "phase_base_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "role_base_sha": "990ecba925bb9ee2a70a5ab566d3afa9f3d16b88",
+  "audited_head_sha": "2dc16d47d674e5d75bfe3208f57b5d9d4e9e3021",
+  "head_at_entry": "2dc16d47d674e5d75bfe3208f57b5d9d4e9e3021",
+  "head_at_exit": "2dc16d47d674e5d75bfe3208f57b5d9d4e9e3021",
+  "previous_review": "measure/runs/reading_standard_base_20261126/review-a-4f748e4.json",
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "The fix c5eb79411 resolves F1 and F2 and causes no wrong output. awardXpOnce writes nothing for a zero-XP event by default. Only the game route checks a zero-XP key, through a read-only lookup. No blocking finding. Four non-blocking notes.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A-N9: weak assertion and false claim text. xp-live-start-answer-order.test.ts:52-58 defines ledgerSum as the sum of xpEarned. The tests assert ledgerSum() equals 0 after each Start (lines 93 and 125). One 0-XP ledger row also gives 0, so the assertion cannot detect the F2 defect. The plan (R3.14) and jr-green-990ecba.log state that the test asserts that no ledger row exists. The test as a whole still fails at the F2 code, because the answer then returns duplicate:true. Replace the sum with a row count of 0.",
+    "A-N10: zero-XP concurrent retry flag. hasPriorAward (xp-authority.ts:115-156) takes no lock and reads only. Two concurrent zero-XP legacy completions on one key can both return duplicate:false. The user_activity insert uses onConflictDoNothing (game-completion.ts:131-155), so no second row is written. No XP is at stake. The paid concurrent case stays covered by G5.",
+    "A-N11: zero-XP then paid on one key differs by route. Legacy zero-XP then legacy paid: the ledger is empty, so the paid completion awards. The user_activity row keeps details.xpEarned 0 from the zero-XP write, because onConflictDoNothing does not update. Domain zero-XP then domain paid: duplicate:true with 0 XP, because game_completions holds the key (mutations.ts:127-137). Legacy zero-XP then domain: the domain path records a second completion row with 0 XP. No path awards twice. This is route parity on the duplicate flag for a reused key, not wrong XP.",
+    "A-N13: provenance. Parallel roles hold uncommitted test changes in the working tree: xp-live-zero-boundary-probe.test.ts (untracked) and xp-live-cross-route-replay.test.ts (modified, one added test for a zero-XP legacy to APK retry). Both are outside the audited range. My live run may have included the modified cross-route test. Product code is not affected."
+  ],
+  "resolved_from_previous_review": [
+    "A-N4 resolved: a zero-XP non-game call to awardXpOnce returns before any write (xp-authority.ts:322-324). No ledger row, no user row lock, no user row update.",
+    "A-N5 resolved: the history readers are not in the diff and receive no 0-XP ledger row from the activity-log route.",
+    "A-N7 resolved: awardXpOnce throws on xpEarned below 0 (xp-authority.ts:318).",
+    "A-N6 partly resolved: the zero-XP game test (xp-live-game-completion.test.ts:136-147) still asserts response flags only. A zero-XP game completion now writes no ledger row, so the risk is lower."
+  ],
+  "evidence": [
+    "HEAD at entry and at exit is 2dc16d47d674e5d75bfe3208f57b5d9d4e9e3021 and equals audited_head_sha.",
+    "The diff 4f748e4..2dc16d47d changes 6 files. Two product files: server/xp-authority.ts (81 lines) and server/game-completion.ts (4 lines). Two test files. Two measure records.",
+    "F1 at HEAD: a zero-XP legacy completion returns duplicate:false with no write. The retry finds the completed user_activity row in hasPriorAward and returns duplicate:true. The live test xp-live-game-completion passes.",
+    "F2 at HEAD: processActivityLog passes xpEarned 0 with recordZero false, so awardXpOnce returns before any write. The completed log awards 10 XP. The live test xp-live-chapter-read-xp passes (3 of 3).",
+    "SA and LAQ Start then answer: the live test xp-live-start-answer-order passes. SA awards 3 XP and LAQ 5 XP with duplicate:false. The retry returns duplicate:true with 0 XP. The user XP and the ledger sum stay at 3 and 5.",
+    "The SA test models a real collision. answerSAQuestion awards with targetId activity.id, the user_activity row for (SA_QUESTION, article_id) (question-controller.ts:672-731). A Start log creates that row. The F2 code wrote a 0-XP ledger row on that row id, so the test was red by the F2 mechanism.",
+    "Live rerun: xp-live-db.sh 'xp-live-(game-completion|chapter-read-xp|start-answer-order|cross-route-replay|concurrent-award|history-filter)' exits 0. 6 suites passed, 16 tests passed. xp_live_db_migrated=1, xp_live_db_removed=1.",
+    "Non-live rerun: jest on the xp-authority, activity, games and flashcard suites exits 0. 27 suites passed, 150 tests passed. This matches the Green log.",
+    "check-types through heavy-run exits 0 with no tsc error.",
+    "award-lock-order.sh exits 0 with award_lock_order_ok=1. xp-coverage.py exits 0 with 13 endpoints, 15 mappings, zero defects. xp-client-contract.sh exits 0 with 54 controllers, zero violations. git diff --check 4f748e4..2dc16d47d exits 0.",
+    "Callers of awardXpOnce: game-completion.ts:115, flashcard-completion.ts:187, user-controller.ts:399, question-controller.ts:724, 957, 1285, 1355, 1420, stories-question-controller.ts:720, 930, 1080, 1626, 1832. Only game-completion.ts passes recordZero. Every other caller has the pre-b753dd4f5 zero-XP behavior.",
+    "Lock order is unchanged. hasPriorAward runs two SELECT statements on the transaction the controller already holds and takes no lock. The nonzero path in performXpAward is not in the diff.",
+    "Cross-route game key: performXpAward is unchanged. The domain path writes a ledger row for a zero-XP completion (mutations.ts:200-206), so a legacy zero-XP retry finds the ledger row. The paid cross-route tests pass in both route orders.",
+    "F1, F21 and F22 history fixes: the history readers and the ledger key rules in performXpAward are not in the diff.",
+    "A4 check on the new test: a fixture with one 0-XP ledger row gives ledgerSum 0, so lines 93 and 125 pass on that fixture. The claim of no ledger row is not proven by the test (A-N9).",
+    "A5 check: the R3.14 gate claims for xp-authority (27 suites, 150 tests), check-types, award-lock-order, xp-coverage and xp-client-contract match this audit. The claim that the new test asserts no ledger row does not match the assertion. The full test, lint, games-test and full live suite claims were not rerun.",
+    "Plan wording: R3.14 says awardXpOnce keeps the xpEarned <= 0 early return. The code returns on xpEarned === 0 and throws below 0. The behavior is stricter than the text.",
+    "Not independently confirmed: that the client Start button sends completed:false logs for sa_question and la_question. The server behavior for that sequence is tested.",
+    "Not run: the full test gate, lint, games-test, the full live suite, and the uncommitted zero-XP legacy to APK retry test of the parallel role."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry and exit 2dc16d47d674e5d75bfe3208f57b5d9d4e9e3021)",
+    "git diff --stat 4f748e4..2dc16d47d; git diff 4f748e4..2dc16d47d -- apps/reading-advantage/server/ measure/tracks/reading_standard_base_20261126/plan.md",
+    "HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'cd <repo> && env -u DATABASE_URL -u DIRECT_DATABASE_URL XP_LIVE_PORT=15483 XP_LIVE_CONTAINER=reading-review-a-2dc16d4 bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh \"xp-live-(game-completion|chapter-read-xp|start-answer-order|cross-route-replay|concurrent-award|history-filter)\"' (exit 0; 6 suites, 16 tests passed)",
+    "HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'cd <repo> && env -u DATABASE_URL -u DIRECT_DATABASE_URL -u XP_LIVE_STRICT -u XP_LIVE_DB CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"(activity-xp-authority|games-authority|activity-log-authority|xp-flashcard-family|xp-authority|xp-ledger-key|xp-award-lock-order|xp-receiver-binding|xp-driver-error-shape|xp-no-transaction-guard)\"' (exit 0; 27 suites, 150 tests passed)",
+    "HEAVY_PRIORITY=p1 bash heavy-run.sh -c 'cd <repo> && NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types' (exit 0)",
+    "bash measure/tracks/reading_standard_base_20261126/checks/award-lock-order.sh (exit 0); python3 .../checks/xp-coverage.py (exit 0); bash .../checks/xp-client-contract.sh (exit 0); git diff --check 4f748e4..2dc16d47d (exit 0)",
+    "rg -n 'awardXpOnce\\(' apps/reading-advantage/server --glob '!**/__tests__/**'; rg -n recordZero apps packages"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-a-2dc16d4.json",
+    "measure/runs/reading_standard_base_20261126/review-a-2dc16d4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "F1, F2 and the SA/LAQ Start order pass live at xp-live-game-completion.test.ts:147, xp-live-chapter-read-xp.test.ts:96 and xp-live-start-answer-order.test.ts:97; the concurrent zero-XP retry flag and the zero-then-paid route difference stay open (A-N10, A-N11) with no XP effect."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The Start-then-answer test fails on the F2 code through the answer assertion, but ledgerSum at xp-live-start-answer-order.test.ts:57 cannot detect a 0-XP ledger row."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 4f748e4..2dc16d47d lists two product files, one new test file, one Red test file and two measure records, all on the F1/F2 fix."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim has a command result: the live rerun exits 0 on 16 tests, the non-live gate exits 0 on 150 tests, and check-types exits 0."
+    }
+  ]
+}

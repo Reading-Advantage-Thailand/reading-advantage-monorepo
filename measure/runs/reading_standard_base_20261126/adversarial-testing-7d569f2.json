@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P4: Proxy, final gates, and the final review deploy",
+  "baseline_sha": "f90dd15b5745799a2bf1a32b99a60208fd8a1102",
+  "phase_base_sha": "f90dd15b5745799a2bf1a32b99a60208fd8a1102",
+  "role_base_sha": "7d569f2cae6c4408b9cc0b0110e4fb45919545c5",
+  "audited_head_sha": "7d569f2cae6c4408b9cc0b0110e4fb45919545c5",
+  "status": "pass",
+  "summary": "The scoped P4.8a and P4.8b control tests pass at 7d569f2. The mutation checks find five test coverage gaps, but no wrong output from the unchanged implementation. The late-finding rule routes the gaps to tech debt. This result does not cover P4.8c.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] The entry tests exercise the migration helpers, not the entry script. The count guard integration mutant and the identity guard integration mutant each pass all 36 DB tests. The current entry script calls both guards. Retain a mocked entry-point integration test as debt.",
+    "F2 [Major] The runbook tests detect a changed role attribute, but do not detect replacement of the final verification statement in section 6.0. The historical local proof has recorded output, not a committed executable assertion runner. The current SQL includes the final check. Retain a local, assertion-based setup check as debt.",
+    "F3 [Minor] The explicit production-target rejection mutant passes all 36 DB tests. The independent leftover-name guard still rejects those targets. The observed mutation does not remove the effective rejection. Retain distinct assertions for the validation stages as debt.",
+    "F4 [Major] The APK route tests pass all 84 tests when the response omits completionId. The route mock with a completionId checks status and the award option, but does not check the response body. The unchanged route returns the validated data, and the PM record reports the completionId. Retain a receipt-body assertion as debt.",
+    "F5 [Minor] The historical 6.0 proof scripts print results for inspection. Their output is useful, but an exit-code check on the shell script alone does not establish every stated assertion. Retain machine-enforced exit and catalog assertions as debt."
+  ],
+  "evidence": [
+    "HEAD at entry: 7d569f2cae6c4408b9cc0b0110e4fb45919545c5. Phase base f90dd15b5745799a2bf1a32b99a60208fd8a1102 matches the prior acceptance result. Read the spec, P4 plan, strategy, design, prior gate results, routing record and anti-pattern catalog.",
+    "The exact phase diff includes no migration SQL change. The build-graph inspect command identifies the five fields of gameCompletionResultSchema; callers returns no results.",
+    "A clean detached sparse worktree at the requested SHA held every mutated source and test invocation. The dependency and build-artifact copies supplied existing local dependencies. No install, remote DB, cloud command or network call ran.",
+    "Initial control: DB 36/36, domain 46/46, app 84/84. Final control: DB 36/36, domain 46/46, app 202/202 including 118 proxy tests. All three commands exit 0.",
+    "P4.8a exact-token mutation: caught by three rewrite tests. Count drift mutation: caught by two tests. Source folder write mutation: caught by six tests, including the byte-identity assertion; restored the two scratch SQL files before the subsequent clean runs.",
+    "P4.8a entry count wiring: missed (36/36). Target positions: caught by one test. Explicit production-target guard: missed (36/36), with redundant leftover-name rejection intact. Identity helper: caught by one test. Identity wiring: missed (36/36). No entry-script database connection ran.",
+    "P4.8a 6.0 heredoc: altered role attribute caught (1 failed, 35 passed). Final verification statement replaced by a harmless SELECT: missed (36/36). No SQL from either mutation ran. p48a-local-proof.txt and the temporary proof scripts record historical local results; no fresh local SQL execution is claimed.",
+    "P4.8b new optional domain field: shared-schema control 84/84. Stale strict client schema: caught by the domain-field sample test (1 failed). Client schema without completionId: caught (3 failed). Route receipt without completionId: missed (84/84).",
+    "P4.8b duplicate receipt with nonzero XP: caught by one domain test. Duplicate XP update: caught by one domain test. Missing route award option: caught by two route tests. Removed UUID ledger filter: caught by two controller tests. Refresh on invalid schema response: caught by one host test.",
+    "A4 and A7 framework marker and banned-term probes are not applicable to the scoped implementation. A5: the clean controls verify the targeted pass claims.",
+    "The scratch tree was clean after restoration and was removed. The pinned phase SQL diff exits 0. The real worktree advanced concurrently to d84d3003bea61111741b6c12f393ffe8a8f1087c with two new P4.8c test files. No implementation change occurred in that observed commit. Rerun the applicable gate after P4.8c implementation; this result covers 7d569f2 only.",
+    "Late-finding rule: F1 through F5 concern test coverage or proof quality. None establishes a wrong result from a shipped P4.8a or P4.8b behavior at the pinned SHA. Route them to tech debt, not Green."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff f90dd15b..7d569f2 -- . ':!measure'; git diff --exit-code f90dd15b..7d569f2 -- packages/db/drizzle",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'build-graph inspect graph.db gameCompletionResultSchema; build-graph callers graph.db gameCompletionResultSchema'",
+    "PROJECT_TESTS=CI=true pnpm --filter @reading-advantage/db exec vitest run src/__tests__/review-role-rewrite.test.ts src/__tests__/review-deploy-runbook.test.ts src/__tests__/review-migrate-entry.test.ts src/__tests__/review-deploy-runbook-p48b.test.ts && CI=true pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/games.test.ts && cd apps/reading-advantage && CI=true pnpm exec jest --runInBand components/apk/StudentCartridgeHost.test.tsx components/apk/StudentCartridgeHost.refresh.test.tsx app/api/v1/apk/routes.test.ts __tests__/controllers/user-xp-logs-ledger-keys-red.test.ts __tests__/proxy/proxy-session.test.ts __tests__/proxy/proxy-adversarial.test.ts (run from scratch root through heavy-run, exit 0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/rsb-adv-scratch && python3 /tmp/opencode/rsb-mutation-check.py' (individual mutation exits recorded)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/rsb-adv-scratch && python3 /tmp/opencode/rsb-mutation-check2.py' (individual mutation exits recorded)",
+    "git -C /home/daniebo/Desktop/rama-worktrees/rsb-adv-scratch diff --exit-code; git -C /home/daniebo/Desktop/rama-worktrees/rsb-adv-scratch status --short; HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'git worktree remove --force /home/daniebo/Desktop/rama-worktrees/rsb-adv-scratch'; test ! -e /home/daniebo/Desktop/rama-worktrees/rsb-adv-scratch; git log --oneline 7d569f2..HEAD"
+  ],
+  "changed_files": ["measure/runs/reading_standard_base_20261126/adversarial-testing-7d569f2.json", "measure/runs/reading_standard_base_20261126/adversarial-testing-7d569f2.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The clean scratch controls pass 284 tests; the current entry and receipt paths retain their intended behavior."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The targeted mutation checks detect token, count, award, ledger and refresh regressions but miss entry wiring, final setup verification and receipt omission."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --exit-code in the restored scratch tree passes, and the worktree is removed."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The log records each mutation exit and the 284-test control; the historical SQL proof was not rerun."}
+  ]
+}

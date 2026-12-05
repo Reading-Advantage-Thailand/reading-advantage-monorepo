@@ -1,147 +1,16 @@
-import { db, and, asc, desc, eq, sql } from "@reading-advantage/db";
+import { db, and, asc, desc, eq } from "@reading-advantage/db";
 import {
   gameRankings,
-  userActivity,
   users,
   userWordRecords,
-  xpLogs,
 } from "@reading-advantage/db/schema";
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
+import { completeLegacyGame } from "@/server/game-completion";
 import { NextResponse } from "next/server";
 
 export class MagicDefenseController {
   static async completeGame(req: ExtendedNextRequest) {
-    try {
-      const userId = req.session?.user?.id;
-
-      if (!userId) {
-        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-      }
-
-      const body = await req.json();
-      const {
-        score,
-        correctAnswers,
-        totalAttempts,
-        accuracy,
-        difficulty = "NORMAL", // Default to NORMAL if not provided
-      } = body;
-
-      // Validate required fields
-      if (
-        correctAnswers === undefined ||
-        totalAttempts === undefined ||
-        accuracy === undefined
-      ) {
-        return NextResponse.json(
-          {
-            error: "Missing required fields",
-            message: "correctAnswers, totalAttempts, and accuracy are required",
-          },
-          { status: 400 }
-        );
-      }
-
-      // Calculate XP: correctAnswers * accuracy
-      const xpEarned = Math.floor(correctAnswers * accuracy);
-
-      // Create unique target ID for this game session
-      const uniqueTargetId = `magic-defense-${userId}-${Date.now()}`;
-
-      try {
-        // Create user activity record
-        const [activity] = await db
-          .insert(userActivity)
-          .values({
-            userId,
-            activityType: "MAGIC_DEFENSE",
-            targetId: uniqueTargetId,
-            completed: true,
-            details: {
-              score,
-              correctAnswers,
-              totalAttempts,
-              accuracy,
-              xpEarned,
-              difficulty,
-              gameSession: uniqueTargetId,
-            },
-          })
-          .returning();
-
-        // Create XP log entry if XP was earned
-        if (xpEarned > 0) {
-          await db.insert(xpLogs).values({
-            userId,
-            xpEarned,
-            activityId: activity.id,
-            activityType: "MAGIC_DEFENSE",
-          });
-
-          // Update user's total XP
-          const [user] = await db
-            .select()
-            .from(users)
-            .where(eq(users.id, userId))
-            .limit(1);
-
-          if (user) {
-            const updatedXp = user.xp + xpEarned;
-            await db
-              .update(users)
-              .set({ xp: updatedXp })
-              .where(eq(users.id, userId));
-
-            // Update session if available
-            if (req.session?.user) {
-              req.session.user.xp = updatedXp;
-            }
-
-            // Update Game Ranking
-            await db
-              .insert(gameRankings)
-              .values({
-                userId,
-                gameType: "MAGIC_DEFENSE",
-                difficulty,
-                totalXp: xpEarned,
-              })
-              .onConflictDoUpdate({
-                target: [gameRankings.userId, gameRankings.gameType, gameRankings.difficulty],
-                set: {
-                  totalXp: sql`${gameRankings.totalXp} + ${xpEarned}`,
-                  updatedAt: new Date(),
-                },
-              });
-          }
-        }
-
-        return NextResponse.json({
-          message: "Game completed successfully",
-          xpEarned,
-          activityId: activity.id,
-          status: 200,
-        });
-      } catch (error) {
-        console.error("Error logging magic defense activity:", error);
-        return NextResponse.json(
-          {
-            error: "Failed to log activity",
-            message: error instanceof Error ? error.message : "Unknown error",
-          },
-          { status: 500 }
-        );
-      }
-    } catch (error) {
-      console.error("Error completing magic defense game:", error);
-      return NextResponse.json(
-        {
-          error: "Internal server error",
-          message: error instanceof Error ? error.message : "Unknown error",
-        },
-        { status: 500 }
-      );
-    }
+    return completeLegacyGame(req, "magic-defense", "MAGIC_DEFENSE");
   }
 
   static async getRanking(req: ExtendedNextRequest) {

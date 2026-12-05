@@ -21,6 +21,8 @@ apps/*
 !apps/primary-advantage/**
 !apps/storytime
 !apps/storytime/**
+!apps/reading-advantage
+!apps/reading-advantage/**
 **/.env
 **/.env.*
 **/.next

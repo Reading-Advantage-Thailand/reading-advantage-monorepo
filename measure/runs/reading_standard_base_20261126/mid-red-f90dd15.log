@@ -1,0 +1,118 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: reading_standard_base_20261126
+phase: P4 (Proxy, final gates, and the final review deploy)
+task: P4.1 Red proxy behavior test through a stable entry point
+baseline_sha: f90dd15b5745799a2bf1a32b99a60208fd8a1102
+role_base_sha: f90dd15b5745799a2bf1a32b99a60208fd8a1102
+phase_base_sha: f90dd15b5745799a2bf1a32b99a60208fd8a1102
+red_command: HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="proxy-session"'
+red_exit: 1
+proxy_cases=18
+roles_checked=4
+suites_failed=1
+suites_total=1
+tests_failed=4
+tests_passed=17
+tests_total=21
+failing_tests:
+- proxy entry point › expired session redirects with reason=expired
+- proxy entry point › session lookup failure redirects with reason=error
+- proxy entry point › session resolves through getSession(db, token)
+- proxy entry point › no request fetches the session endpoint
+expected_failures: getSession 0 calls at base; expired and lookup-failure redirects lack reason at base; base self-fetches /api/auth/session
+unexpected_failures: none (one test-authoring null-received defect fixed before the final run; the final run fails only on the four product assertions)
+lint: eslint on the two new test files and jest.config.ts exits 0 with 0 errors
+new_files:
+- apps/reading-advantage/__tests__/proxy/proxy-entry.ts
+- apps/reading-advantage/__tests__/proxy/proxy-session.test.ts
+edited_files:
+- apps/reading-advantage/jest.config.ts (ignore the helper module; test infra only)
+- measure/tracks/reading_standard_base_20261126/plan.md (P4.1 mark; P4.2 set in-progress)
+production_code_changed: none (no proxy.ts or middleware.ts change)
+gate_logs_touched: none (uncommitted gates/* changes left alone)
+notes: next-intl/middleware ships ESM only and the CJS Jest runtime cannot parse it, so the test stubs localePrefix-always from the real routing table; all auth and redirect assertions run real behavior. The helper prefers ../../proxy and falls back to ../../middleware, so the import works before and after the P4.2 rename.
+handoff: none. P4.2 Green renames middleware.ts to proxy.ts, calls getSession(db, token), keeps the reasoned redirects, and removes the self-fetch. No question for the orchestrator.
+END_MEASURE_AGENT_RESULT
+
+--- transcript (ANSI stripped) ---
+$ jest --runInBand --testPathPatterns=proxy-session
+FAIL __tests__/proxy/proxy-session.test.ts
+  ● proxy entry point › expired session redirects with reason=expired
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "expired"
+    Received: null
+
+      156 |     const loc = locationOf(res);
+      157 |     expect(loc?.pathname).toBe("/en/auth/signin");
+    > 158 |     expect(loc?.searchParams.get("reason")).toBe("expired");
+          |                                             ^
+      159 |   });
+      160 |
+      161 |   test("session lookup failure redirects with reason=error", async () => {
+
+      at Object.toBe (__tests__/proxy/proxy-session.test.ts:158:45)
+
+  ● proxy entry point › session lookup failure redirects with reason=error
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "error"
+    Received: null
+
+      166 |     const loc = locationOf(res);
+      167 |     expect(loc?.pathname).toBe("/en/auth/signin");
+    > 168 |     expect(loc?.searchParams.get("reason")).toBe("error");
+          |                                             ^
+      169 |   });
+      170 |
+      171 |   test("session resolves through getSession(db, token)", async () => {
+
+      at Object.toBe (__tests__/proxy/proxy-session.test.ts:168:45)
+
+  ● proxy entry point › session resolves through getSession(db, token)
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: {}, "tok-123"
+
+    Number of calls: 0
+
+      173 |     const res = await run("/en/", `session_token=${TOKEN}`);
+      174 |     expect(pathnameOf(res)).toBe("/en/student/read");
+    > 175 |     expect(mockedGetSession).toHaveBeenCalledWith(db, TOKEN);
+          |                              ^
+      176 |   });
+      177 |
+      178 |   test("no request fetches the session endpoint", async () => {
+
+      at Object.toHaveBeenCalledWith (__tests__/proxy/proxy-session.test.ts:175:30)
+
+  ● proxy entry point › no request fetches the session endpoint
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [["http://localhost.test/api/auth/session", {"headers": {"cookie": "session_token=tok-123"}}]]
+
+      182 |       String(args[0]).includes("/api/auth/session"),
+      183 |     );
+    > 184 |     expect(sessionFetches).toHaveLength(0);
+          |                            ^
+      185 |   });
+      186 |
+      187 |   test("new USER role goes to role selection", async () => {
+
+      at Object.toHaveLength (__tests__/proxy/proxy-session.test.ts:184:28)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 17 passed, 21 total
+Snapshots:   0 total
+Time:        0.44 s, estimated 1 s
+Ran all test suites matching proxy-session.
+/home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] reading-advantage@0.1.0 test: `jest --runInBand --testPathPatterns=proxy-session`
+Exit status 1

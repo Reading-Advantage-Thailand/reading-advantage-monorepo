@@ -1,0 +1,16 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 327aa84854ac5f7b09aa7f299d06c20455188164
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'; exit=0; no test-file TypeScript errors. RED_TEST_COMMAND exits 0; suites_passed=1; tests_passed=11; tests_total=11.
+files_changed: apps/reading-advantage/__tests__/actions/submit-rating-xp-red.test.ts; measure/runs/reading_standard_base_20261126/red-d70c424-p56a.log
+plan_updates: none; the request limited this typing-only correction to the test and its log.
+known_failures: none in this round. Jest printed the existing DATABASE_URL warning; all 11 tests passed.
+handoff: The Red command passes with Green's uncommitted changes in the working tree. Production files were not staged or modified by this Red round.
+red_kind: gap_closing
+gaps: typing of the activity-type array
+breakage_proof: tsc reported TS2345 at line 220 before; no assertion changed
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="submit-rating-xp-red"'

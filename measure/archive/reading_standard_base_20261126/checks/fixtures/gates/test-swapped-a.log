@@ -1,0 +1,13 @@
+$ jest --runInBand
+FAIL src/suite-a.test.ts
+  ● Widget › case one
+
+    expect(received).toBe(expected)
+
+FAIL src/suite-b.test.ts
+  ● Widget › case two
+
+    expect(received).toBe(expected)
+
+Test Suites: 2 failed, 2 total
+Tests:       2 failed, 2 total

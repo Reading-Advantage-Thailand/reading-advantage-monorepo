@@ -1,0 +1,40 @@
+Phase acceptance log: reading_standard_base_20261126, Phase P3: Server-owned XP (rerun after my FAIL at 9c415174a)
+Audited HEAD: b91d07da561db4ca4afe6d4d47ef840ed4b7cc64 (immutable; checked at entry, after the checks, after each gate, at exit)
+Phase base: 8711c047fc206bd66fdd117c0e5074185773e9b2 (P2 acceptance)
+Implementation HEAD of the final results: 6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f. The diff 6671f2965..b91d07da5 holds 22 paths, all under measure/.
+
+My earlier F1 (adversarial testing not run, Review C and browser review not waived) is resolved:
+  Adversarial testing ran four times and found three real wrong outputs (F1 zero-XP retry flag, F2 article completion regression, F3 zero-XP cross-route retry).
+  Each fix has a test-only commit first (59026acf8, 990ecba92, dc2f41938) and a Green fix after it (b753dd4f5, c5eb79411, 8efaabbb5).
+  The final adversarial, Review A, and Review B results pass at 6671f2965 (High 0, Critical 0). All three role-gates print PASS.
+  The waiver of Review C and the limited browser review is recorded at plan.md:216 under the P3 heading.
+
+Task markers: the P3 section holds 20 [x] tasks and no [ ], [~], or [b] task. Every hex SHA in the P3 section resolves to a commit.
+Checks at HEAD: award-lock-order 0 (lock_line=16 tx_line=103); xp-coverage 0 (13 expected, 15 mapped, 0 defects);
+  xp-client-contract 0 (controllers_checked=54 violations=0; client_reads_checked=0, carried F9); the self-tests exit 0; git diff --check 0.
+Live gate at HEAD (heavy-run, p1, own container on port 15481): xp-live-db.sh exits 0 with 15 suites and 107 tests passed;
+  xp_live_db_migrated=1 and xp_live_db_removed=1. The protected containers were not touched.
+xp-authority Jest at HEAD: 27 suites and 150 tests passed, 14 live suites skipped.
+Full gates at HEAD (heavy-run, p1, one at a time): test 197 suites and 1312 tests passed (14 skipped); check-types clean; lint 0 errors and 2243 warnings;
+  games-test 193 suites and 1868 tests passed. Wrapper exit 0 for each. Failure-name sets are empty, so new_names=0.
+Domain gate: the full domain suite passes (184 files, 2346 tests, 19 skipped); domain check-types exits 0.
+A5: every R3.15 claim in the plan reproduces at HEAD. The R3.13 and R3.14 counts match their Green logs.
+Anti-patterns A1 to A16: checked; see the result JSON evidence. No product defect found.
+
+Verdict: PASS. No blocking finding.
+Nonblocking: N1 the P3.4 record and the PM pass still name 20b6a5f5d; N2 plan.md:373 says no committed test was edited, but 8efaabbb5 edited a Green-owned test;
+  N3 the negative-amount throw and the 15-type start-to-completion matrix have no committed test; N4 the waiver says no screen layout changed, but 24 client files changed and no browser check ran;
+  N5 carried record nits; N6 carried submitRating (live, outside the P3 diff, fix before any production deploy); N7 stranded container.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: b91d07da561db4ca4afe6d4d47ef840ed4b7cc64 (accepted HEAD; gate-only role, no commit by this role)
+tests_run: xp-live-db.sh exit 0 (15 suites, 107 tests, container removed); xp-authority Jest exit 0 (27 suites, 150 tests, 14 skipped); full test exit 0 (197 suites, 1312 tests, 14 skipped); check-types exit 0; lint exit 0 (0 errors, 2243 warnings); games-test exit 0 (193 suites, 1868 tests); full domain suite exit 0 (184 files, 2346 tests, 19 skipped); domain check-types exit 0; award-lock-order, xp-coverage, xp-client-contract and their self-tests exit 0; drizzle-meta --self-test exit 0; git diff --check exit 0; P3.4 and P3.5 verification commands exit 0; review-a, review-b, and adversarial-testing role-gates PASS at 6671f29
+files_changed: measure/runs/reading_standard_base_20261126/phase-acceptance-b91d07da5.json, measure/runs/reading_standard_base_20261126/phase-acceptance-b91d07da5.log
+plan_updates: none (gate-only role); N1, N2, N3, N4 name plan.md lines to reconcile at the next plan edit
+known_failures: none in P3 product gates; carried tech-debt N6 submitRating (apps/reading-advantage/actions/rating.ts:53-58, reachable from components/rating-popup.tsx:9) mints 10 XP per fake article id and must be fixed before any production deploy; the negative-amount throw and the 15-type matrix have no committed test (N3); no games-test baseline (F20)
+handoff: Phase P3 is accepted at b91d07da5. The review and adversarial results at 6671f2965 apply because only measure/ files changed after it. P4 may start from this HEAD. Before the P4.8 deploy: add one legitimate game to the browser transcript (N4); keep submitRating on the pre-production list (N6); the owner removes the stranded container with docker rm -f reading-review-a-p3-511891c (N7). At the next plan edit: cite the 6671f29 results on P3.4 and in security-review.md (N1), reword plan.md:373 (N2), and record the missing negative-amount test as tech-debt (N3). The orchestrator decides whether P4 needs a Review C waiver too. The results are in measure/runs/, which is gitignored, so force-add them with git add -f. Facts changed: none.
+END_MEASURE_AGENT_RESULT

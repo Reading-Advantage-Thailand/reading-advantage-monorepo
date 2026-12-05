@@ -1,0 +1,128 @@
+[
+  {
+    "id": "nonfiction-1",
+    "title": "Article 5: Fiction Sample",
+    "genre": "Non-Fiction",
+    "passage": "The night market glows with lanterns while shoppers hunt for clues in every stall. A mysterious stranger sells old maps that promise a mystery beyond the market gate. Children chase each other between market stalls as the night deepens into mystery. The smell of grilled food drifts through the night market under the cloudy night sky. A puzzle carved on a wooden box has baffled every detective at the night market. Shoppers whisper about the unsolved mystery hidden behind the spice market counter. The night guard patrols the quiet market aisles listening for any strange sound. Lantern light flickers across the night market where the mystery began last year. A clever child solves the night market riddle and earns a prize before midnight strikes. The night baker pulls hot bread from the clay oven at the market corner. Stray cats prowl between market crates searching for scraps after the night rush. A musician plays a soft tune while night shoppers gather around the market fountain.",
+    "summary": "A lantern-lit market mystery for new readers.",
+    "image_description": "A night market glowing with lanterns.",
+    "translatedPassage": {
+      "en": [
+        "The night market glows with lanterns while shoppers hunt for clues in every stall.",
+        "A mysterious stranger sells old maps that promise a mystery beyond the market gate.",
+        "Children chase each other between market stalls as the night deepens into mystery.",
+        "The smell of grilled food drifts through the night market under the cloudy night sky.",
+        "A puzzle carved on a wooden box has baffled every detective at the night market.",
+        "Shoppers whisper about the unsolved mystery hidden behind the spice market counter.",
+        "The night guard patrols the quiet market aisles listening for any strange sound.",
+        "Lantern light flickers across the night market where the mystery began last year.",
+        "A clever child solves the night market riddle and earns a prize before midnight strikes.",
+        "The night baker pulls hot bread from the clay oven at the market corner.",
+        "Stray cats prowl between market crates searching for scraps after the night rush.",
+        "A musician plays a soft tune while night shoppers gather around the market fountain."
+      ],
+      "th": [
+        "อย่ายอมแพ้",
+        "นี่คือเนื้อหาตัวอย่างสำหรับการอ่าน",
+        "การอ่าน",
+        "ฝึกฝน",
+        "ความรู้",
+        "ตัวอย่าง",
+        "เด็กๆ เล่น",
+        "แม่น้ำไหลผ่านหุบเขา",
+        "ความเข้าใจ",
+        "เข้าใจ",
+        "นี่คือประโยคตัวอย่าง",
+        "การเรียนรู้เป็นสิ่งสำคัญ"
+      ]
+    },
+    "translatedSummary": {
+      "en": "A lantern-lit market mystery for new readers.",
+      "th": "ตัวอย่างตลาด"
+    },
+    "questions": {
+      "mcq": [
+        {
+          "id": "m1",
+          "question": "What glows above the night market?",
+          "options": [
+            "Opt1A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "id": "m2",
+          "question": "Who sells maps at the market?",
+          "options": [
+            "Opt2A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "id": "m3",
+          "question": "What has baffled every market detective?",
+          "options": [
+            "Opt3A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "id": "m4",
+          "question": "Where is the mystery hidden?",
+          "options": [
+            "Opt4A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
+        },
+        {
+          "id": "m5",
+          "question": "Who solves the night market riddle?",
+          "options": [
+            "Opt5A",
+            "OptB",
+            "OptC",
+            "OptD"
+          ],
+          "correctAnswer": 0
+        }
+      ],
+      "sa": [
+        {
+          "id": "s1",
+          "question": "Describe the mystery behind the spice counter."
+        },
+        {
+          "id": "s2",
+          "question": "What happens at the night market at midnight?"
+        }
+      ],
+      "la": [
+        {
+          "id": "l1",
+          "question": "Explain how the night market mystery gets solved."
+        }
+      ]
+    },
+    "words": [
+      {
+        "vocabulary": "mystery",
+        "definition": {
+          "en": "a puzzle",
+          "th": "ความเข้าใจ"
+        }
+      }
+    ]
+  }
+]

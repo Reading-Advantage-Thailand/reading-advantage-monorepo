@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: none
+tests_run: requested heavy-run DB suite denied by shell tool twice; no independent test exit
+files_changed: measure/runs/reading_standard_base_20261126/review-a-bda920d-p53.json and .log
+plan_updates: none
+known_failures: F1-F3 Blocker, F4-F6 Major; F7-F10 Nit; test command denied
+handoff: Route F1-F6 to Green before rehearsal. No production or source database work occurred. See JSON for evidence and test gaps.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

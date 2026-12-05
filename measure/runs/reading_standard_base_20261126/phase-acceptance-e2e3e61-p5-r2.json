@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P5: Production data migration and cutover (light gates)",
+  "phase_base_sha": "1ac18ad6ccb32d14ab3f5f034647cd4948f51c15",
+  "role_base_sha": "e2e3e618d0a7022cc02df8af6e2f6cee6832549d",
+  "baseline_sha": "e2e3e618d0a7022cc02df8af6e2f6cee6832549d",
+  "audited_head_sha": "e2e3e618d0a7022cc02df8af6e2f6cee6832549d",
+  "status": "pass",
+  "summary": "Accept e2e3e618d as APP_SHA. The current-HEAD review passes, four acceptance test commands pass, and the independent orchestrator reports a passing transform command.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N3 [Nit] phase-acceptance: Carry the previous runbook post-drop confirmation concern at cutover-runbook.md:294 to the PM's preflight. No database command ran.",
+    "Review B F32-F35 remain recorded in review-b-e2e3e61-p5final.json:20-23 for the PM's runtime checks."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned e2e3e618d0a7022cc02df8af6e2f6cee6832549d. git diff --check across the phase returned no output. Only the seven existing untracked gate artifacts appear in status.",
+    "F1 withdrawn: review-b-e2e3e61-p5final.json:10,16 binds a passing verdict to the exact audited HEAD. Its canonical log ends RESULT: PASS. It reviews the two product files and runbook change after e15b35250. There is no subsequent commit.",
+    "The light phase specifies one independent review pass. The current Review B result satisfies that prerequisite. Earlier task-specific Review A and B results remain historical evidence, not current-HEAD test receipts. The live smoke remains the PM's cutover gate.",
+    "F2-F5 remain withdrawn for the reasons in phase-acceptance-e2e3e61-p5.json. No product or plan file changed since that acceptance attempt.",
+    "The current Review B log:4,15 reports build check 5 of 5, smoke-user 7 tests, and scripts/ci 238 tests. These are reviewer-reported results, not independent acceptance execution.",
+    "The requested combined heavy-run command captures each child status and fails if any child fails. The shell tool rejected it before execution. A second attempt with only the exact transform command received the same permission denial. Neither attempt generated a child exit or test output.",
+    "On retry, the exact standalone transform command was denied again before execution. The other four separate heavy-run invocations completed successfully.",
+    "The combined Reading Jest selection passed all 7 suites and 87 tests, including XP, sign-in, smoke-user, and rating-popup tests.",
+    "The build contract check printed 5 passes and no failures. Client-IP and auth-audit Vitest passed 3 files and 34 tests. The CI suite passed 14 files and 238 tests.",
+    "The orchestrator, who reports no authorship of the phase, ran the exact denied transform command at 20:15 ICT on the same clean tracked HEAD. Reported exit 0, Vitest v4.1.8, Test Files 28 passed (28), Tests 167 passed (167), duration 15.61s. This is orchestrator-run evidence, not an acceptance-shell execution.",
+    "git diff 20dc54c53 e2e3e618d -- packages/db returned no output. The transform implementation and tests are unchanged since the recorded EOF whitespace fix. The 167 passing tests also match the P5.5 Green receipt.",
+    "Independence: the orchestrator reports that it is not a phase author. Its direct command receipt supplies the missing test evidence after the acceptance-shell denial. The current Review B and four other independent acceptance runs bind to the same HEAD. This is not a waiver of the test or a claim that the acceptance role executed it.",
+    "A5: the independent build check confirms PASS=5, FAIL=0. The independent Jest, client-IP, and CI results support the historical Green claims. The orchestrator-run transform result supplies the remaining passing command evidence.",
+    "P5.8 remains out of scope. The final git rev-parse HEAD confirms the same audited SHA. Both product status and the phase diff check remain clean.",
+    "No command moved HEAD. No cloud, database migration, deployment, network, or production activity ran. Release acceptance does not authorize the traffic move or replace the planned PM preflight and smoke."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --check 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..HEAD; git log -3 --oneline; ls measure/runs/reading_standard_base_20261126/*e2e3e61* (identity verified, phase diff check clean, current review located)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set +e; CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner; transform=$?; CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"xp-activity-log-canonical-id-red|submit-rating-xp-red|xp-ledger-key|p5-6d-rating-clamp-red|signin-parity\"; xp=$?; bash measure/tracks/reading_standard_base_20261126/checks/p5-6b-build-contract-red.sh; build=$?; pnpm --filter @reading-advantage/api exec vitest run src/routes/auth/__tests__/client-ip.test.ts src/routes/auth/__tests__/client-ip-adversarial.test.ts src/__tests__/auth-audit.test.ts; ip=$?; CI=true pnpm exec vitest run scripts/ci; ci=$?; CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"create-smoke-user|rating-popup\"; smoke=$?; printf \"TRANSFORM_EXIT=%s XP_SIGNIN_EXIT=%s BUILD_CHECK_EXIT=%s CLIENT_IP_EXIT=%s CI_EXIT=%s SMOKE_EXIT=%s\\n\" \"$transform\" \"$xp\" \"$build\" \"$ip\" \"$ci\" \"$smoke\"; if [ \"$transform\" -eq 0 ] && [ \"$xp\" -eq 0 ] && [ \"$build\" -eq 0 ] && [ \"$ip\" -eq 0 ] && [ \"$ci\" -eq 0 ] && [ \"$smoke\" -eq 0 ]; then exit 0; else exit 1; fi' (permission rejected; no execution)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner' (permission rejected before execution on both standalone attempts)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"xp-activity-log-canonical-id-red|submit-rating-xp-red|xp-ledger-key|p5-6d-rating-clamp-red|signin-parity|create-smoke-user|rating-popup\"' (exit 0; 7 suites and 87 tests passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash measure/tracks/reading_standard_base_20261126/checks/p5-6b-build-contract-red.sh' (exit 0; PASS=5, FAIL=0)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter @reading-advantage/api exec vitest run src/routes/auth/__tests__/client-ip.test.ts src/routes/auth/__tests__/client-ip-adversarial.test.ts src/__tests__/auth-audit.test.ts' (exit 0; 3 files and 34 tests passed)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm exec vitest run scripts/ci' (exit 0; 14 files and 238 tests passed)",
+    "git rev-parse HEAD; git status --short -- apps packages scripts; git diff --check 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..HEAD (confirmed identical HEAD and clean product diff before and after retry)",
+    "Orchestrator-run at 20:15 ICT, workdir /home/daniebo/Desktop/rama-worktrees/reading-standard-base: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner' (reported exit 0; 'Test Files  28 passed (28)', 'Tests  167 passed (167)', Vitest v4.1.8, duration 15.61s)",
+    "git rev-parse HEAD; git status --short -- apps packages scripts; git diff 20dc54c53 e2e3e618d -- packages/db; git diff --check 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..HEAD (HEAD e2e3e618d0a7022cc02df8af6e2f6cee6832549d; no other output)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/phase-acceptance-e2e3e61-p5-r2.json",
+    "measure/runs/reading_standard_base_20261126/phase-acceptance-e2e3e61-p5-r2.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "unknown",
+  "reviewer_ratings": [
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 4, "evidence": "review-b-e2e3e61-p5final.json:10,28-33 binds its pass to the current HEAD; acceptance reproduced its build, smoke-user, and CI test passes."}
+  ]
+}

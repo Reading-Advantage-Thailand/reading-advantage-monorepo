@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P4: Proxy, final gates, and the final review deploy",
+  "baseline_sha": "36b563d7899fed4b0c398c383f2ba11891d97e45",
+  "phase_base_sha": "f90dd15b5745799a2bf1a32b99a60208fd8a1102",
+  "role_base_sha": "908a5a5371497e725a9529fb3a3669ba5bf07ed6",
+  "audited_head_sha": "908a5a5371497e725a9529fb3a3669ba5bf07ed6",
+  "status": "pass",
+  "summary": "Both prior blockers are closed. The final review revision reading-advantage-review-00004-nkn runs the final tree 056df3645, and browser round 4 proves the questions, cover, Thai, game completion and xp-logs on it. A passing Review C at the pinned P4 HEAD 908a5a537 covers the final implementation. All 14 numbered P4 tasks hold recorded results, and the A, B and adversarial receipts bind through the measure-only carry-forward.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "The worktree HEAD 39289cbea holds later Phase P5 commits: P5 and P5.1 docs, P5.0 Red tests and logs, and the P5.0 Green product commits 089f87819 and 8431e09c3. Those are Phase P5 scope. This acceptance audited P4 at the pinned SHA 908a5a537 with git show and git diff, and no working-tree content served as P4 evidence. The P5 product commits get their own phase gates.",
+    "The plan P4.8c entry cites the final Review A, adversarial and Review B receipts but not yet the Review C receipt at 908a5a5. The receipt exists and passes. The owning role should add the citation when it commits the receipts.",
+    "The review-c-908a5a5 receipt and these two acceptance artifacts are untracked. They must land in the commit that records this acceptance.",
+    "Round 4 records that the article-page header XP bar does not refresh after the +2 MCQ answer. The API value is correct. The observation matches the recorded P4.8b debt row (header XP updates after the rating step). Not a failure.",
+    "P4-FU1 stays validly blocked with deferred:thai (Daniel's Thai text gate). The sign-in files did not change in the P4 range.",
+    "The game award level recomputation debt and the earlier submitRating award validation and rate-limit gap stay recorded follow-ups owned outside P4. Retain the remediation requirement before production.",
+    "The seven untracked gates/ files (drizzle-meta, games-test, xp-authority, xp-client-contract, xp-coverage, xp-live-db and outputs) are pre-existing and unchanged."
+  ],
+  "evidence": [
+    "Audited P4 HEAD: 908a5a5371497e725a9529fb3a3669ba5bf07ed6, verified in history with git rev-parse and git merge-base --is-ancestor against the worktree HEAD 39289cbea. The worktree HEAD moved to P5 commits during the audit; every P4 fact was read at the pinned SHA.",
+    "Audit binding: git diff --name-only 650d8a174..908a5a537 lists 10 paths, all under measure/ (tech-debt.md, cutover docs, followups.md, p48-evidence round 4, p48a-transcript, phase-p4-review.md, plan.md, signin-parity-spec). The Review A, adversarial and Review B receipts at 650d8a1 bind to 908a5a537; the implementation content is unchanged.",
+    "Prior blocker F1 closed: phase-p4-review.md at 908a5a537 names revision reading-advantage-review-00004-nkn at 100 percent, app SHA 056df364568be4aaeba3bb9e8abb4f7de1e99685 (Next.js 16.4.6), Cloud Build 4017634b SUCCESS with digest sha256:3b201da5..., private invoker members [], and production reading-advantage-web-00794-sdj unchanged before and after the section 10 rerun. The verdict line binds the final revision to the final tree.",
+    "Round 4 evidence (p48-evidence/evidence-round4.md at 908a5a537): cover Pass on both articles (naturalWidth 640), Thai Pass with 0 raw selectType.types.* keys, questions Pass on both (card holds on question 1 with its own result at 2 s and 6 s; question 2 opens clean after Next, so F-R3.1 is closed), Magic Defense +10 once with duplicate:true on the retry, and xp-logs 200 with exactly the two new entries. The Next.js build id dO4Yz_DaOhIytBonB5VBN is new versus round 3.",
+    "Section 10 rerun transcript (p48a-transcript.md at 908a5a537): script run-s10b.sh exit 0; 10.1 all seven checks pass at APP_SHA 056df3645 with no migration change and no migrate job; 10.2 build SUCCESS; 10.3 revision 00004-nkn at 100 percent, invoker members [], production describe identical before and after.",
+    "Prior blocker F2 closed: review-c-908a5a5.json passes with role_base_sha and audited_head_sha 908a5a5371497e725a9529fb3a3669ba5bf07ed6, no blocking and no nonblocking findings. Its route records 'PM override 2026-12-02 20:50, GLM family'. It read the pinned SHA with git show and git diff, verified the P4.8c UX and API contract, reconciled the round 4 record, confirmed merge-base 612802e45 in 056df3645, confirmed the P4-FU1 deferral, and ran the targeted P4.8c command once on a clean detached checkout of 908a5a537 (exit 0, 3 suites, 9 tests; scratch worktree removed).",
+    "Carry-forward of the targeted command: git diff --name-only 36b563d78..908a5a537 outside measure/ is empty, so the prior role run of the P4.8c targeted command at 36b563d78 (exit 0, 3 suites, 9 tests) applies to 908a5a537 unchanged. The Review C run at the pinned SHA confirms it independently.",
+    "Build gate: gates/build-merge.exit holds 0 with 0 failure names on the merged tree, and merge-p48a, merge-p48b and merge-p48c all hold exit 0. The product content is unchanged since that run. The P4.6 task [x] at 056df3645 stands.",
+    "P4 record state at 908a5a537: 14 [x] numbered tasks, one [b] P4-FU1 (deferred:thai), five AC headings in acceptance.md, and 'Pass' present in phase-p4-review.md and phase-p4-verification.md. child-closeout.py exited 0 with child_closeout_failed=0 at the prior verified run and the child plans are unchanged since.",
+    "Proxy and migration state: proxy.ts unchanged since 7d569f2, server/middleware.ts and packages/db/drizzle unchanged across the whole phase, and the surface check reported 332 rows with zero defect counts at the prior verified run; only measure/ records changed since.",
+    "A5: the plan P4.8c 'Live: PASS' line matches evidence-round4.md and the transcript; the round 4 evidence line added to the P4.8 task matches the record; the review citations match the passing receipts. The new Phase P5 section in plan.md is out of P4 scope and holds its own pending evidence markers.",
+    "A6: the tracks.md row for this track claims no resolved state, and tracks.md did not change in the range. No framework contract, marker or filter surface changed in the P4 diff, so A3, A4 and A7 need no framework audit here.",
+    "P4.8d traceability: the master-only review JSON exists on master (git show master:measure/runs/reading_standard_base_20261126/review-b-7f80d19-p48d.json). It is not part of this branch product diff and does not gate this acceptance."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 36b563d78..HEAD; git show -s --format='%H %P' 908a5a537; git merge-base --is-ancestor 908a5a537 HEAD",
+    "git diff --name-only 650d8a174..908a5a537 (10 measure paths); git diff --name-only 36b563d78..908a5a537 -- . ':(exclude)measure' (empty)",
+    "git diff --name-only 908a5a537..HEAD -- . ':(exclude)measure' (P5 product and test paths: auth google sign-in, user-signin-form, env, api auth routes)",
+    "git show 908a5a537:measure/tracks/reading_standard_base_20261126/phase-p4-review.md (verdict, deployed-state table, round 4 evidence links)",
+    "git show 908a5a537:measure/tracks/reading_standard_base_20261126/p48-evidence/evidence-round4.md (per-item results, revision proof, DB writes)",
+    "git show 908a5a537:measure/tracks/reading_standard_base_20261126/p48-evidence/p48a-transcript.md (section 10 rerun: 10.1, 10.2, 10.3 blocks)",
+    "git show 908a5a537:measure/tracks/reading_standard_base_20261126/plan.md (P4.8c Live: PASS line; P4 task marks: 14 [x], one [b] P4-FU1)",
+    "python3 json.load over measure/runs/reading_standard_base_20261126/review-c-908a5a5.json (status pass, audited_head 908a5a5371497e725a9529fb3a3669ba5bf07ed6, empty findings)",
+    "cat measure/tracks/reading_standard_base_20261126/gates/build-merge.exit, build-merge.txt, merge-p48a.exit, merge-p48b.exit, merge-p48c.exit (all 0)",
+    "git show master:measure/runs/reading_standard_base_20261126/review-b-7f80d19-p48d.json (P4.8d traceability)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/phase-acceptance-908a5a5.json",
+    "measure/runs/reading_standard_base_20261126/phase-acceptance-908a5a5.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "PM override 2026-12-02 20:50, GLM (opencode-go/glm-5.3#high; Ark GLM-5.4 not an approved phase-acceptance route)",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Round 4 proves the final behavior live on revision 00004-nkn: the card holds on the answered question and opens a clean question 2 (evidence-round4.md, checks 3), and the game award lands once."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Each P4 round records failing-first Red logs; Review C reran the targeted command on a detached checkout of 908a5a537 (exit 0, 3 suites, 9 tests); the two adversarial misses stay routed in followups.md."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The master merge is the plan-recorded build-gate closure; the P5 commits after the pinned SHA are out of phase and were excluded from this audit."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Every mandatory gate has a revision-bound record: round 4 binds revision 00004-nkn to APP_SHA 056df3645 with a new build id, and each receipt names its audited HEAD."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "volcengine-agent-plan/glm-5.4#high. PM override 2026-12-02 19:15, Ark GLM-5.4", "agreed": true, "score": 5, "evidence": "review-a-650d8a1.json: the merge provenance and card-fix analysis were re-checked and hold; the receipt binds through the measure-only carry-forward."},
+    {"reviewer_role": "adversarial", "reviewer_route": "volcengine-agent-plan/glm-5.4#high. PM override 2026-12-02 19:15, Ark GLM-5.4", "agreed": true, "score": 5, "evidence": "adversarial-testing-650d8a1.json: the control and caught mutations hold at the pinned SHA; the honest misses M2a and M6 are routed as follow-ups."},
+    {"reviewer_role": "review-b", "reviewer_route": "volcengine-agent-plan/glm-5.4#high. PM override 2026-12-02 19:15, Ark GLM-5.4", "agreed": true, "score": 5, "evidence": "review-b-650d8a1.json: the authorization path and merge provenance hold, and its note that the section 10 rebuild was pending matched the gate that has now landed and is recorded."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode-go/glm-5.3#high; PM override 2026-12-02 20:50, GLM family", "agreed": true, "score": 5, "evidence": "review-c-908a5a5.json: pass at the pinned P4 HEAD with empty findings; it verified the UX and API contract, reconciled round 4, and reran the targeted command on a detached checkout."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "review-c-7d569f2.json: right verdict for its HEAD and correctly bounded its scope; superseded at the final HEAD by the passing review-c-908a5a5."}
+  ]
+}

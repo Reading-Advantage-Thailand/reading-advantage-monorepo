@@ -1,0 +1,25 @@
+Review B, task P5.6c (activity-log canonical XP key), one review pass.
+HEAD and audited head: e2d1d0c05ed65a2f29bd813f32fe9a416286ee8b (same at entry and at exit).
+Phase base: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15. Git confirms it is an ancestor.
+Jest xp-activity-log-canonical-id-red, submit-rating-xp-red, xp-ledger-key through heavy-run: exit 0, 3 suites, 42 tests passed.
+Jest xp-authority through heavy-run: exit 0, 28 suites passed (14 skipped), 177 tests passed (14 skipped). One shell call was denied and redone with the grep tool.
+Passed: every accepted target type resolves to the stored server id before the row lookup or insert (user-controller.ts:356-366, activity-target.ts:106-217); case variants reach one row; unknown targets fail closed; caller and tenant checks hold; no other awardXpOnce caller changed; both history readers resolve row-id keys.
+F11 Blocker: the popup's open-modal POST creates the ARTICLE_RATING row with no rating (rating-popup.tsx:247-267). submitRating then hits the unique key (rating.ts:121-139), and the catch (rating.ts:224-231) reports success with the rating and the XP unwritten. The new tests send a completed payload with a rating, so they miss it. This replaces the P5.6a F7 Nit.
+F12 Blocker (Major by the brief rubric, conditional on one data count): submitRating now keys XP on the row id. A migrated rating whose ledger row is keyed on the article id pays 10 XP again on its first re-rate. A read-only count on the rehearsal copy decides; zero rows turns F12 into a Nit.
+Nits: F13 bare chapter-id narrowing; F5, F6, F8 carried.
+F10 closed for case variants. F11 and F12 rest on code reading and legacy source; no database was available.
+No edit, commit, push, network, gcloud, or background shell ran. See JSON for file:line evidence.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: none
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="xp-activity-log-canonical-id-red|submit-rating-xp-red|xp-ledger-key"' exit 0, 3 suites, 42 tests passed; same wrapper with --testPathPatterns="xp-authority" exit 0, 28 suites passed and 14 skipped, 177 tests passed and 14 skipped; check-types and eslint not rerun
+files_changed: measure/runs/reading_standard_base_20261126/review-b-e2d1d0c-p56c.json and .log only
+plan_updates: none
+known_failures: F11 Blocker the rating popup's open-modal POST makes the ARTICLE_RATING row with no rating (rating-popup.tsx:247-267), so submitRating hits the unique key (rating.ts:121-139) and the catch returns success with the rating and XP unwritten (rating.ts:224-231); F12 Blocker (Major by rubric, conditional on a data count) submitRating keys XP on the row id (rating.ts:117-120,207-214) so a migrated rating with an article-keyed ledger row pays 10 XP again on re-rate; nonblocking F13 bare chapter-id narrowing, F5 no published check (carried), F6 dead rateArticle handler (carried), F8 untested catch and update race (carried)
+handoff: P5.6c does not pass. Route F11 and F12 to Green. F11 fix: one upsert on the unique key for the rating row (onConflictDoUpdate that sets details merged with the rating and completed true, returning the id), award on that id, stop the in_progress POST from overwriting details and completed of an existing row (user-controller.ts:53-58), and narrow the catch at rating.ts:224-231. Red tests: in_progress POST with no rating then submitRating expects the rating stored, xpEarned 10, one row, one ledger row; and rate, reopen, rate again. F12: first run one read-only count on the rehearsal copy of xp_logs rows with activity_type ARTICLE_RATING and an activity_id equal to an articles.id. If the count is above zero, add a guard that treats a ledger row under (user, article id, ARTICLE_RATING) as paid, or re-key those rows to the row id in the transform, with a Red test that seeds such a ledger row. The canonical-target work itself (F10) is closed and needs no change; the history readers still resolve both key forms. F11 supersedes the P5.6a F7 Nit and F12 supersedes the P5.6a F9 Nit; the F7 rating was too low. HEAD was e2d1d0c05ed65a2f29bd813f32fe9a416286ee8b at entry and at exit. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

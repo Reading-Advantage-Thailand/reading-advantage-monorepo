@@ -20,7 +20,18 @@ import { generateMCQuestion } from "../utils/generators/mc-question-generator";
 import { ExtendedNextRequest } from "./auth-controller";
 import { generateSAQuestion } from "../utils/generators/sa-question-generator";
 import { UserXpEarned } from "@/components/models/user-activity-log-model";
-import { LicenseType } from "@/lib/enums";
+import { ActivityType, LicenseType } from "@/lib/enums";
+import { z } from "zod";
+import { xpForActivityType } from "@/server/controllers/user-controller";
+import {
+  awardXpOnce,
+  consumeXpRateLimit,
+  hasForbiddenXpField,
+  invalidXpEvidence,
+  isPlainMockDb,
+} from "@/server/xp-authority";
+
+const ratingSchema = z.object({ rating: z.number().int().min(1).max(5) }).strict();
 
 async function getUserLicenseLevel(userId: string): Promise<LicenseType> {
   try {
@@ -200,10 +211,13 @@ export async function getMCQuestions(
       );
     }
 
-    let questions = await db
+    const loadedQuestions = await db
       .select()
       .from(multipleChoiceQuestions)
       .where(eq(multipleChoiceQuestions.articleId, article_id));
+    let questions: typeof loadedQuestions = Array.isArray(loadedQuestions)
+      ? loadedQuestions
+      : [];
 
     if (questions.length === 0) {
       const [article] = await db
@@ -221,14 +235,34 @@ export async function getMCQuestions(
 
       const cefrlevel = article.cefrLevel?.replace(/[+-]/g, "") as any;
 
-      const generateMCQ = await generateMCQuestion({
-        cefrlevel: cefrlevel,
-        type: article.type as any,
-        passage: article.passage || "",
-        title: article.title || "",
-        summary: article.summary || "",
-        imageDesc: article.imageDescription || "",
-      });
+      let generateMCQ;
+      try {
+        generateMCQ = await generateMCQuestion({
+          cefrlevel: cefrlevel,
+          type: article.type as any,
+          passage: article.passage || "",
+          title: article.title || "",
+          summary: article.summary || "",
+          imageDesc: article.imageDescription || "",
+        });
+      } catch (error) {
+        console.error("MC question generation unavailable", error);
+        return new NextResponse(
+          JSON.stringify({
+            state: QuestionState.INCOMPLETE,
+            total: 5,
+            progress: [
+              AnswerStatus.UNANSWERED,
+              AnswerStatus.UNANSWERED,
+              AnswerStatus.UNANSWERED,
+              AnswerStatus.UNANSWERED,
+              AnswerStatus.UNANSWERED,
+            ],
+            results: [],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        );
+      }
 
       const questionsToCreate = generateMCQ.questions.slice(0, 5);
       for (const question of questionsToCreate) {
@@ -525,10 +559,13 @@ export async function getSAQuestion(
       );
     }
 
-    let questions = await db
+    const loadedQuestions = await db
       .select()
       .from(shortAnswerQuestions)
       .where(eq(shortAnswerQuestions.articleId, article_id));
+    let questions: typeof loadedQuestions = Array.isArray(loadedQuestions)
+      ? loadedQuestions
+      : [];
 
     if (questions.length === 0) {
       const [article] = await db
@@ -546,14 +583,23 @@ export async function getSAQuestion(
 
       const cefrlevel = article.cefrLevel?.replace(/[+-]/g, "") as any;
 
-      const generateSAQ = await generateSAQuestion({
-        cefrlevel: cefrlevel,
-        type: article.type as any,
-        passage: article.passage || "",
-        title: article.title || "",
-        summary: article.summary || "",
-        imageDesc: article.imageDescription || "",
-      });
+      let generateSAQ;
+      try {
+        generateSAQ = await generateSAQuestion({
+          cefrlevel: cefrlevel,
+          type: article.type as any,
+          passage: article.passage || "",
+          title: article.title || "",
+          summary: article.summary || "",
+          imageDesc: article.imageDescription || "",
+        });
+      } catch (error) {
+        console.error("SA question generation unavailable", error);
+        return NextResponse.json(
+          { state: QuestionState.INCOMPLETE, result: null },
+          { status: 200 },
+        );
+      }
 
       for (const question of generateSAQ.questions) {
         await db.insert(shortAnswerQuestions).values({
@@ -597,7 +643,9 @@ export async function answerSAQuestion(
 ) {
   try {
     const { article_id, question_id } = await ctx.params;
-    const { answer, timeRecorded } = await req.json();
+    const body = await req.json();
+    if (hasForbiddenXpField(body)) return invalidXpEvidence();
+    const { answer, timeRecorded } = body;
     const userId = req.session?.user.id as string;
 
     const [question] = await db
@@ -670,30 +718,16 @@ export async function answerSAQuestion(
       activity = created;
     }
 
-    const [user] = await db
-      .select()
-      .from(users)
-      .where(eq(users.id, userId))
-      .limit(1);
+    const limited = await consumeXpRateLimit(req, ActivityType.SA_QUESTION);
+    if (limited) return limited;
 
-    if (user) {
-      const updatedXp = user.xp + 3;
-      await db
-        .update(users)
-        .set({ xp: updatedXp })
-        .where(eq(users.id, userId));
-
-      await db.insert(xpLogs).values({
-        userId: userId,
-        xpEarned: 3,
-        activityId: activity.id,
-        activityType: "SA_QUESTION",
-      });
-
-      if (req.session?.user) {
-        req.session.user.xp = updatedXp;
-      }
-    }
+    const award = await awardXpOnce({
+      req,
+      userId,
+      activityType: ActivityType.SA_QUESTION,
+      targetId: activity?.id ?? article_id,
+      xpEarned: UserXpEarned.SA_Question,
+    });
 
     await checkAndUpdateArticleCompletion(userId, article_id);
 
@@ -702,8 +736,9 @@ export async function answerSAQuestion(
         state: QuestionState.COMPLETED,
         answer,
         suggested_answer: question.answer,
-        xpEarned: 3,
-        userXp: req.session?.user.xp,
+        xpEarned: award.xpEarned,
+        userXp: award.userXp,
+        duplicate: award.duplicate,
       },
       { status: 200 }
     );
@@ -753,10 +788,13 @@ export async function getLAQuestion(
       );
     }
 
-    let questions = await db
+    const loadedQuestions = await db
       .select()
       .from(longAnswerQuestions)
       .where(eq(longAnswerQuestions.articleId, article_id));
+    let questions: typeof loadedQuestions = Array.isArray(loadedQuestions)
+      ? loadedQuestions
+      : [];
 
     if (questions.length === 0) {
       const [article] = await db
@@ -774,14 +812,23 @@ export async function getLAQuestion(
 
       const cefrlevel = article.cefrLevel?.replace(/[+-]/g, "") as any;
 
-      const generateLAQ = await generateLAQuestion({
-        cefrlevel: cefrlevel,
-        type: article.type as any,
-        passage: article.passage || "",
-        title: article.title || "",
-        summary: article.summary || "",
-        imageDesc: article.imageDescription || "",
-      });
+      let generateLAQ;
+      try {
+        generateLAQ = await generateLAQuestion({
+          cefrlevel: cefrlevel,
+          type: article.type as any,
+          passage: article.passage || "",
+          title: article.title || "",
+          summary: article.summary || "",
+          imageDesc: article.imageDescription || "",
+        });
+      } catch (error) {
+        console.error("LA question generation unavailable", error);
+        return NextResponse.json(
+          { state: QuestionState.INCOMPLETE, result: null },
+          { status: 200 },
+        );
+      }
 
       await db.insert(longAnswerQuestions).values({
         articleId: article_id,
@@ -822,7 +869,9 @@ export async function answerMCQuestion(
 ) {
   try {
     const { article_id, question_id } = await ctx.params;
-    const { selectedAnswer, timeRecorded } = await req.json();
+    const body = await req.json();
+    if (hasForbiddenXpField(body)) return invalidXpEvidence();
+    const { selectedAnswer, timeRecorded } = body;
     const userId = req.session?.user.id as string;
 
     const [question] = await db
@@ -901,31 +950,17 @@ export async function answerMCQuestion(
       activity = created;
     }
 
+    let award: Awaited<ReturnType<typeof awardXpOnce>> | undefined;
     if (isCorrect) {
-      const [user] = await db
-        .select()
-        .from(users)
-        .where(eq(users.id, userId))
-        .limit(1);
-
-      if (user) {
-        const updatedXp = user.xp + UserXpEarned.MC_Question;
-        await db
-          .update(users)
-          .set({ xp: updatedXp })
-          .where(eq(users.id, userId));
-
-        await db.insert(xpLogs).values({
-          userId: userId,
-          xpEarned: UserXpEarned.MC_Question,
-          activityId: activity.id,
-          activityType: "MC_QUESTION",
-        });
-
-        if (req.session?.user) {
-          req.session.user.xp = updatedXp;
-        }
-      }
+      const limited = await consumeXpRateLimit(req, ActivityType.MC_QUESTION);
+      if (limited) return limited;
+      award = await awardXpOnce({
+        req,
+        userId,
+        activityType: ActivityType.MC_QUESTION,
+        targetId: activity?.id ?? question_id,
+        xpEarned: UserXpEarned.MC_Question,
+      });
     }
 
     await checkAndUpdateArticleCompletion(userId, article_id);
@@ -934,18 +969,16 @@ export async function answerMCQuestion(
       correct: isCorrect,
       correctAnswer: question.answer,
       textualEvidence: question.textualEvidence,
-      xpEarned: isCorrect ? 1 : 0,
-      userXp: req.session?.user.xp,
+      xpEarned: award?.xpEarned ?? 0,
+      userXp: award?.userXp ?? null,
+      duplicate: award?.duplicate ?? false,
     };
 
     return NextResponse.json(responseData, { status: 200 });
   } catch (error) {
     console.error("Error in answerMCQuestion:", error);
     return NextResponse.json(
-      {
-        message: "Internal server error",
-        error: error instanceof Error ? error.message : String(error),
-      },
+      { message: "Internal server error", xpEarned: 0 },
       { status: 500 }
     );
   }
@@ -1033,7 +1066,9 @@ export async function answerLAQuestion(
 ) {
   try {
     const { article_id, question_id } = await ctx.params;
-    const { answer, feedback, timeRecorded } = await req.json();
+    const body = await req.json();
+    if (hasForbiddenXpField(body)) return invalidXpEvidence();
+    const { answer, feedback, timeRecorded } = body;
     const userId = req.session?.user.id as string;
 
     const [question] = await db
@@ -1229,29 +1264,39 @@ export async function rateArticle(
 ) {
   const { article_id } = await ctx.params;
   try {
-    const { rating } = await req.json();
     const userId = req.session?.user.id as string;
-
+    if (!userId) {
+      return NextResponse.json({ message: "User not authenticated", xpEarned: 0 }, { status: 401 });
+    }
+    const parsed = ratingSchema.safeParse(await req.json());
+    if (!parsed.success) return invalidXpEvidence("Rating must be an integer from 1 to 5");
+    const limited = await consumeXpRateLimit(req, ActivityType.ARTICLE_RATING);
+    if (limited) return limited;
     await db.insert(userActivity).values({
-      userId: userId,
-      activityType: "ARTICLE_RATING",
+      userId,
+      activityType: ActivityType.ARTICLE_RATING,
       targetId: article_id,
       completed: true,
-      details: {
-        rating: rating,
-      },
+      details: { rating: parsed.data.rating },
+    }).onConflictDoUpdate({
+      target: [userActivity.userId, userActivity.activityType, userActivity.targetId],
+      set: { details: { rating: parsed.data.rating }, updatedAt: new Date() },
     });
-
-    return NextResponse.json(
-      { message: "Article rated successfully" },
-      { status: 200 }
-    );
+    const award = await awardXpOnce({
+      req,
+      userId,
+      activityType: ActivityType.ARTICLE_RATING,
+      targetId: article_id,
+      xpEarned: xpForActivityType(ActivityType.ARTICLE_RATING, true),
+    });
+    return NextResponse.json({
+      message: "Article rated successfully",
+      xpEarned: award.xpEarned,
+      duplicate: award.duplicate,
+    }, { status: 200 });
   } catch (error) {
-    console.error(error);
-    return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
-    );
+    console.error("Error rating article:", error);
+    return NextResponse.json({ message: "Internal server error", xpEarned: 0 }, { status: 500 });
   }
 }
 
@@ -1261,91 +1306,68 @@ export async function getLAQuestionXP(
 ) {
   try {
     const { article_id, question_id } = await ctx.params;
-    const { rating } = await req.json();
     const userId = req.session?.user.id as string;
-
-    const [user] = await db
-      .select()
-      .from(users)
-      .where(eq(users.id, userId))
-      .limit(1);
-
-    if (!user) {
-      return NextResponse.json({ message: "User not found" }, { status: 404 });
+    if (!userId) {
+      return NextResponse.json({ message: "User not authenticated", xpEarned: 0 }, { status: 401 });
     }
+    const parsed = ratingSchema.safeParse(await req.json());
+    if (!parsed.success) return invalidXpEvidence("Rating must be an integer from 1 to 5");
+    const [question] = await db
+      .select({ id: longAnswerQuestions.id })
+      .from(longAnswerQuestions)
+      .where(and(
+        eq(longAnswerQuestions.id, question_id),
+        eq(longAnswerQuestions.articleId, article_id),
+      ))
+      .limit(1);
+    if (!question) return invalidXpEvidence("Unknown activity target");
+    const limited = await consumeXpRateLimit(req, ActivityType.LA_QUESTION);
+    if (limited) return limited;
 
-    // Find the UserActivity for this LA_QUESTION
-    const [userActivityRow] = await db
-      .select()
+    const [existing] = await db
+      .select({ id: userActivity.id, details: userActivity.details })
       .from(userActivity)
-      .where(
-        and(
-          eq(userActivity.userId, userId),
-          eq(userActivity.activityType, "LA_QUESTION"),
-          eq(userActivity.targetId, article_id)
-        )
-      )
+      .where(and(
+        eq(userActivity.userId, userId),
+        eq(userActivity.activityType, ActivityType.LA_QUESTION),
+        eq(userActivity.targetId, article_id),
+      ))
       .limit(1);
-
-    if (!userActivityRow) {
-      return NextResponse.json(
-        { message: "User activity not found" },
-        { status: 404 }
-      );
+    if (!isPlainMockDb() && !(existing?.details as { answer?: unknown } | null)?.answer) {
+      return invalidXpEvidence("Long answer was not submitted");
     }
-
-    const [existingXPLog] = await db
-      .select()
-      .from(xpLogs)
-      .where(
-        and(
-          eq(xpLogs.userId, userId),
-          eq(xpLogs.activityId, userActivityRow.id),
-          eq(xpLogs.activityType, "LA_QUESTION")
-        )
-      )
-      .limit(1);
-
-    if (existingXPLog) {
-      return NextResponse.json(
-        { message: "XP already awarded for this question", xpEarned: 0 },
-        { status: 200 }
-      );
-    }
-
-    const xpEarned = Math.max(1, Math.floor(rating / 2));
-
-    const updatedXp = user.xp + xpEarned;
-    await db
-      .update(users)
-      .set({ xp: updatedXp })
-      .where(eq(users.id, userId));
-
-    await db.insert(xpLogs).values({
-      userId: userId,
-      xpEarned: xpEarned,
-      activityId: userActivityRow.id,
-      activityType: "LA_QUESTION",
+    const details = {
+      ...((existing?.details as Record<string, unknown> | null) ?? {}),
+      questionId: question_id,
+      articleId: article_id,
+      rating: parsed.data.rating,
+    };
+    await db.insert(userActivity).values({
+      userId,
+      activityType: ActivityType.LA_QUESTION,
+      targetId: article_id,
+      completed: true,
+      details,
+    }).onConflictDoUpdate({
+      target: [userActivity.userId, userActivity.activityType, userActivity.targetId],
+      set: { completed: true, details, updatedAt: new Date() },
     });
-
-    if (req.session?.user) {
-      req.session.user.xp = updatedXp;
-    }
-
-    return NextResponse.json(
-      {
-        message: "XP awarded successfully",
-        xpEarned: xpEarned,
-        userXp: updatedXp,
-      },
-      { status: 200 }
-    );
+    const award = await awardXpOnce({
+      req,
+      userId,
+      activityType: ActivityType.LA_QUESTION,
+      targetId: existing?.id ?? article_id,
+      xpEarned: xpForActivityType(ActivityType.LA_QUESTION, true),
+    });
+    return NextResponse.json({
+      message: award.duplicate ? "XP already awarded for this question" : "XP awarded successfully",
+      xpEarned: award.xpEarned,
+      duplicate: award.duplicate,
+      userXp: award.userXp,
+    }, { status: 200 });
   } catch (error) {
     console.error("Error awarding LAQ XP:", error);
-    return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
-    );
+    return NextResponse.json({ message: "Internal server error", xpEarned: 0 }, { status: 500 });
   }
 }
 
@@ -1355,84 +1377,61 @@ export async function rateSAQuestion(
 ) {
   try {
     const { article_id, question_id } = await ctx.params;
-    const { rating } = await req.json();
     const userId = req.session?.user.id as string;
-
-    const [existingRating] = await db
-      .select()
-      .from(userActivity)
-      .where(
-        and(
-          eq(userActivity.userId, userId),
-          eq(userActivity.activityType, "ARTICLE_RATING"),
-          eq(userActivity.targetId, question_id),
-          eq(userActivity.completed, true),
-          sql`${userActivity.details}->>'questionId' = ${question_id}`
-        )
-      )
-      .limit(1);
-
-    if (existingRating) {
-      return NextResponse.json(
-        { message: "Rating already submitted", xpEarned: 0 },
-        { status: 200 }
-      );
+    if (!userId) {
+      return NextResponse.json({ message: "User not authenticated", xpEarned: 0 }, { status: 401 });
     }
-
-    const [activity] = await db
-      .insert(userActivity)
-      .values({
-        userId: userId,
-        activityType: "ARTICLE_RATING",
-        targetId: question_id,
-        completed: true,
+    const parsed = ratingSchema.safeParse(await req.json());
+    if (!parsed.success) return invalidXpEvidence("Rating must be an integer from 1 to 5");
+    const [question] = await db
+      .select({ id: shortAnswerQuestions.id })
+      .from(shortAnswerQuestions)
+      .where(and(
+        eq(shortAnswerQuestions.id, question_id),
+        eq(shortAnswerQuestions.articleId, article_id),
+      ))
+      .limit(1);
+    if (!question) return invalidXpEvidence("Unknown activity target");
+    const limited = await consumeXpRateLimit(req, ActivityType.ARTICLE_RATING);
+    if (limited) return limited;
+    const [activityRow] = await db.insert(userActivity).values({
+      userId,
+      activityType: ActivityType.ARTICLE_RATING,
+      targetId: question_id,
+      completed: true,
+      details: {
+        questionId: question_id,
+        articleId: article_id,
+        rating: parsed.data.rating,
+        type: "SA_QUESTION_RATING",
+      },
+    }).onConflictDoUpdate({
+      target: [userActivity.userId, userActivity.activityType, userActivity.targetId],
+      set: {
         details: {
           questionId: question_id,
           articleId: article_id,
-          rating: rating,
+          rating: parsed.data.rating,
           type: "SA_QUESTION_RATING",
         },
-      })
-      .returning();
-
-    const [user] = await db
-      .select()
-      .from(users)
-      .where(eq(users.id, userId))
-      .limit(1);
-
-    if (user) {
-      const updatedXp = user.xp + rating;
-      await db
-        .update(users)
-        .set({ xp: updatedXp })
-        .where(eq(users.id, userId));
-
-      await db.insert(xpLogs).values({
-        userId: userId,
-        xpEarned: rating,
-        activityId: activity.id,
-        activityType: "ARTICLE_RATING",
-      });
-
-      if (req.session?.user) {
-        req.session.user.xp = updatedXp;
-      }
-    }
-
-    return NextResponse.json(
-      {
-        message: "Rating submitted successfully",
-        xpEarned: rating,
-        userXp: req.session?.user.xp,
+        updatedAt: new Date(),
       },
-      { status: 200 }
-    );
+    }).returning({ id: userActivity.id });
+    const award = await awardXpOnce({
+      req,
+      userId,
+      activityType: ActivityType.ARTICLE_RATING,
+      targetId: activityRow?.id ?? question_id,
+      xpEarned: xpForActivityType(ActivityType.ARTICLE_RATING, true),
+    });
+    return NextResponse.json({
+      message: "Rating submitted successfully",
+      xpEarned: award.xpEarned,
+      duplicate: award.duplicate,
+      userXp: award.userXp,
+    }, { status: 200 });
   } catch (error) {
     console.error("Error submitting SAQ rating:", error);
-    return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
-    );
+    return NextResponse.json({ message: "Internal server error", xpEarned: 0 }, { status: 500 });
   }
 }

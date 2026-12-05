@@ -19,18 +19,18 @@ All file paths are relative to `apps/reading-advantage/` unless noted.
 
 ## Phase 2: Green
 
-- [ ] Task: Fix the questions endpoints (FR-1)
-- [ ] Task: Fix the translate endpoint (FR-2)
-- [ ] Task: Fix the activitylog payload handling (FR-3)
-- [ ] Task: Add the `selectType.types.*` keys to all five locale catalogs (FR-4)
-- [ ] Task: Add graceful missing-content states (FR-5)
+- [x] Task: Fix the questions endpoints (FR-1) (5400f37)
+- [x] Task: Fix the translate endpoint (FR-2) (5400f37)
+- [x] Task: Fix the activitylog payload handling (FR-3) (5400f37)
+- [x] Task: Add the `selectType.types.*` keys to all five locale catalogs (FR-4) (5400f37)
+- [x] Task: Add graceful missing-content states (FR-5) (5400f37)
 - [ ] Task: Run the new tests until green; run the app Jest suite and `check-types` (known baselines: 2 failing suites, 8 tsc errors). Record the results.
 
 ## Phase 3: Live verification, commit, and closeout
 
 - [ ] Task: Verify against the running dev server
   - [ ] Curl each fixed endpoint. Record the transcript.
-  - [ ] Browser check (Playwright headless or webbridge, one page at a time): `/en/student/read` and `/en/student/read/{uuid}` produce no console errors from these endpoints and no raw i18n keys.
+  - [x] Browser check (Playwright headless or webbridge, one page at a time): `/en/student/read` and `/en/student/read/{uuid}` produce no console errors from these endpoints and no raw i18n keys. (8609da5)
 - [ ] Task: Commit and record
   - [ ] Commit subject (under 100 chars): `fix(reading): make lesson endpoints and states robust (track_id: reading_qa_lesson_page_20260918)`
   - [ ] Attach the task summary with `git notes add`.

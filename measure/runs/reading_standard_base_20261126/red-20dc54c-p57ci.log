@@ -1,0 +1,20 @@
+RED_TEST_COMMAND: pnpm exec vitest run scripts/ci/__tests__/cloudbuild-files.test.mjs
+
+MEASURE_AGENT_RESULT
+role: Measure Mid Red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover, P5.7 CI push-file list gap
+baseline_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15
+role_base_sha: 20dc54c53a6b60396de4377b9c6d27f382bc0257
+resulting_HEAD: this report commit, identified by its Git HEAD
+commits: this commit contains the CI test fix and run log; final SHA is reported after commit
+tests_run: baseline at role_base_sha: `pnpm exec vitest run scripts/ci/__tests__/cloudbuild-files.test.mjs` exited 1; 1 failed, 22 passed, 23 total; F-17 reported files_checked=15. After change: same command exited 0; 1 file passed, 23 tests passed. Scratch mutation: set an invalid substitution in cloudbuild-web.yaml; the targeted F-17 check exited 1 with `invalid_substitutions=1: apps/reading-advantage/cloudbuild-web.yaml:${BAD-NAME}`.
+files_changed: scripts/ci/__tests__/cloudbuild-files.test.mjs; measure/runs/reading_standard_base_20261126/red-20dc54c-p57ci.log
+plan_updates: none; this gap-closing fix changes only the CI test and its run log.
+known_failures: none in the updated targeted test. At role_base_sha, F-17 omitted cloudbuild-web.yaml and failed its 16-file assertion with 15 files.
+handoff: F-17 now adds the active Reading cloudbuild-web.yaml to the sorted unique collection and excludes the retired cloudbuild.legacy.yaml. The corrected checked set is exactly 16 files. Other dirty files in the worktree belong to the fresh Green session or are generated gate evidence; they were not staged or changed.
+red_kind: gap_closing
+gaps: F-17 did not inspect apps/reading-advantage/cloudbuild-web.yaml, an active image-push build file; its expected exact file count was stale after the P5.6b rename and addition.
+breakage_proof: At role_base_sha, the targeted test failed with files_checked=15. With the test fix, it passes 23/23. In a scratch fixture, an invalid substitution in cloudbuild-web.yaml made F-17 fail and name that file.
+END_MEASURE_AGENT_RESULT

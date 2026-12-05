@@ -1,0 +1,83 @@
+# Red log: P5.5 rehearsal findings round (role base d2e34ca8e)
+
+## Scope
+
+- Track: reading_standard_base_20261126. Phase: Phase P5: Production data migration and cutover (light gates).
+  Task: P5.5 (transform fixes after the cutover rehearsal).
+- phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 (resolves; the P5 phase base; used for phase scope).
+- role_base_sha: d2e34ca8e05f25d0bee2ea018276885b6e6a1282 (resolves; HEAD when this role started; used only to
+  prove new Red work). New Red work commit: fe38802c9e05ffc93411c23f691cb7f820290864.
+- Findings: measure/tracks/reading_standard_base_20261126/rehearsal-p55.md (F-A to F-G). The decisions F-A to F-G
+  come from the orchestrator under the PM rule "decide and continue"; the PM may reverse them.
+- Write scope: the 9 test files under packages/db/src/__tests__/, the P5.5 Red evidence line in plan.md, this log.
+  No production source changed.
+- No gcloud, push, network, opencode, or openchamber. The test command ran in the foreground through
+  heavy-run.sh (HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2), one job at a time.
+
+## Finding to failure map (13 failing tests, 8 files)
+
+| Finding | Failing test | What fails now | Decision pinned |
+| --- | --- | --- | --- |
+| F-A | legacy-transform-story-questions: a story id maps through the story id map for question types | LegacyTransformError "reference names a row outside the tables of its activity type" | A story id is an accepted target for MC_QUESTION, SA_QUESTION, and LA_QUESTION, mapped through the story id map |
+| F-A | legacy-transform-story-questions: a story id maps for goal activity references | same error | the same rule for goal_progress_logs.activity_id |
+| F-A | legacy-transform-story-questions: an ambiguous story-or-question id still fails closed | the promise resolves with a row | the ambiguity rule stays (one id owned by two tables fails closed) |
+| F-B | legacy-transform-license-default: a user with no license row gets a null license and the count per id is reported | LegacyTransformError "missing parent row in licenses for users.licenseId" | the target sets license_id to null and the report lists the count per missing license id, no user data |
+| F-B | legacy-reading-runner-guards: writes a null license for a user that no license row owns and reports the count (F-B) | same error | the same rule in the runner |
+| F-C | legacy-transform-merge-duplicates: duplicate groups merge to one row with summed xp and earliest created_at | 5 ledger rows instead of 2 | each group on (user, activity, type) merges into one row, xp is the group sum, created_at is the earliest |
+| F-C | legacy-transform-merge-duplicates: the merge keeps the per-user ledger sum equal to the legacy sum | 5 ledger rows instead of 2 | the per-user ledger sum stays equal to the legacy sum |
+| F-C | legacy-transform-merge-duplicates: the report gives the group count and the surplus row count | no report line | the report gives the group count and the surplus row count |
+| F-C | legacy-transform-cli-migration: success exits 0 and leaves the target committed | 2 ledger rows instead of 1 | the CLI path writes the merged row |
+| F-C | legacy-transform-cli-verify: nonzero-XP success leaves the target committed | 2 ledger rows instead of 1 | the runner path writes the merged row |
+| F-D | legacy-transform-excluded-insights: an insight naming a missing user is excluded from the target | the row is mapped instead of null | the row is excluded from the target (the legacy database keeps it) |
+| F-D | legacy-transform-excluded-insights: the runner excludes the rows, reports the count, and still verifies | 3 insight rows instead of 1 | the exclusion is reported with a count and the run still passes its own verification |
+| F-E | legacy-transform-error-cause: a wrapped database error logs the cause code, never the message | "code=none table=none constraint=none" instead of 23505 | the CLI prints the PostgreSQL code from error.cause and never the message text |
+
+## Corrected older expectations (the old fail-closed behaviour for exactly these cases)
+
+- packages/db/src/__tests__/legacy-transform-cli-migration.test.ts, "P5.3 F2 executeMigration with nonzero XP >
+  RED: success exits 0 and leaves the target committed": the old expectation kept two ledger rows for one
+  (user, activity, type) group. It now expects one merged row with xp 15 and the earliest created_at.
+- packages/db/src/__tests__/legacy-transform-cli-verify.test.ts, "P5.3 F2 CLI runner path with nonzero XP >
+  RED: nonzero-XP success leaves the target committed": the same correction.
+- packages/db/src/__tests__/legacy-reading-runner-guards.test.ts, "refuses a user license that no license row
+  owns, before any write (F3)": the old expectation failed the run on a missing license. It now expects a null
+  license on the target row and the count per missing license id in the report.
+
+## Guards that hold at HEAD (they pass now and must keep passing)
+
+- F-A: an existing activity row id still wins over a story id (the activity-row-id-first rule).
+- F-A: a ledger id that names a row outside the tables of its activity type still fails closed
+  (legacy-transform-activity-precedence).
+- F-B: a present license still links; a missing license on license_on_users still fails closed; a missing
+  school, a missing goal, and a missing parent still fail closed (legacy-transform-parents,
+  legacy-reading-runner-guards).
+- F-D: an insight with a null user and an insight with a mapped user still land.
+- F-E: a thrown transform error still logs its own message.
+- F-G: users.xp equals the legacy users.xp per user, the per-user ledger sum equals the legacy ledger sum, a
+  users.xp drift and a ledger drift each fail the compare, and the runner never compares users.xp with a
+  ledger sum (legacy-transform-xp-invariant).
+- F-C: the merge report holds counts only, never a user id.
+
+## Green deliverables still open
+
+- The transform code for F-A to F-E.
+- The row-count statement for the merge (F-C) and the insight exclusion (F-D) in data-migration-map.md: the
+  table row states the filter, so the row-count rule is not plain "equal".
+- The XP wording that must not say users.xp equals a ledger sum (F-G); the rehearsal finding calls the old
+  wording wrong, the invariant itself holds at HEAD.
+- The escalation string for this round was not appended to metadata.json (outside the Red write scope).
+
+RED_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: fe38802c9e05ffc93411c23f691cb7f820290864
+tests_run: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner exits 1 with Test Files: 8 failed, 20 passed, 28 total and Tests: 13 failed, 154 passed, 167 total; packages/db tsc --noEmit exit 0; eslint on the 9 touched test files exit 0 with 0 errors
+files_changed: packages/db/src/__tests__/legacy-transform-story-questions.test.ts, packages/db/src/__tests__/legacy-transform-license-default.test.ts, packages/db/src/__tests__/legacy-transform-merge-duplicates.test.ts, packages/db/src/__tests__/legacy-transform-excluded-insights.test.ts, packages/db/src/__tests__/legacy-transform-error-cause.test.ts, packages/db/src/__tests__/legacy-transform-xp-invariant.test.ts, packages/db/src/__tests__/legacy-transform-cli-migration.test.ts, packages/db/src/__tests__/legacy-transform-cli-verify.test.ts, packages/db/src/__tests__/legacy-reading-runner-guards.test.ts, measure/tracks/reading_standard_base_20261126/plan.md
+plan_updates: P5.5 Red evidence line rewritten with the exact command, the 13 failing tests, the named corrected expectations, the guards that hold at HEAD, and the Green deliverables; task stays [~]
+known_failures: 13 failing tests, one per finding. F-A 3: a story id as a question or goal activity id is rejected with "reference names a row outside the tables of its activity type", and an ambiguous story-or-question id resolves instead of failing closed. F-B 2: the runner throws "missing parent row in licenses for users.licenseId" instead of writing a null license and reporting the count. F-C 5: the ledger keeps 5 rows instead of 2 merged rows, and no merge report is written. F-D 2: the insight rows are written (3 instead of 1) and the exclusion is not reported. F-E 1: the CLI prints "code=none table=none constraint=none" instead of the cause code 23505.
+handoff: Green (claude-agent/sonnet) owns the transform code for F-A to F-E. Read the decisions in the plan line under P5.5 and the mapping table in rehearsal-p55.md. The runner must state the merge difference (source 5 ledger rows, target 2) and the insight exclusion in its own verification instead of failing the run, the report must name the missing legacy license id with its count and hold no user data, and the merge report must give the group count and the surplus row count. Every other fail-closed guard stays. The three corrected older expectations are named in this log. The escalation string for this round was not appended to metadata.json (outside the Red write scope); the orchestrator can add it. The rehearsal evidence file rehearsal-p55.md still records the four blocking findings as open.
+END_MEASURE_AGENT_RESULT

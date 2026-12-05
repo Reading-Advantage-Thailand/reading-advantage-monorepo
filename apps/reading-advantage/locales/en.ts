@@ -1298,6 +1298,8 @@ export default {
         },
       },
       lessonPage: {
+        "image unavailable": "Image unavailable",
+        "not available": "Not available",
         translatingContent: "Translating content...",
         translationError: "Error translating content",
         retry: "Retry",
@@ -2355,6 +2357,10 @@ export default {
   },
 
   components: {
+    questions: {
+      unavailable: "Question unavailable",
+      noQuestionBody: "There is no question to answer right now.",
+    },
     mainNav: {
       home: "Home",
       about: "About",
@@ -3173,6 +3179,7 @@ export default {
       printButton: "Print Article",
     },
     articleCard: {
+      "image unavailable": "Image unavailable",
       raLevel: "Reading Advantage level is {raLevel}",
       cefrLevel: "CEFR level is {cefrLevel}",
       // The article pertains to the topic of A clever girl outsmarts an evil sorceress and saves her village from a curse., which falls within the tales and myths genre.
@@ -3188,6 +3195,8 @@ export default {
       started: "Started",
     },
     articleContent: {
+      "audio unavailable": "Audio unavailable",
+      translationUnavailable: "Translation unavailable",
       voiceAssistant: "Voice Assistant",
       soundButton: {
         play: "Play sound",
@@ -3771,6 +3780,15 @@ export default {
 
   selectType: {
     types: {
+      Article: "Article",
+      Art: "Art",
+      "Novel Excerpt": "Novel Excerpt",
+      Essay: "Essay",
+      Biography: "Biography",
+      Report: "Report",
+      Fiction: "Fiction",
+      "Short Story": "Short Story",
+      "Non-Fiction": "Non-Fiction",
       fiction: "Fiction",
       "Children's Fiction": "Children's Fiction",
       "Early Readers": "Early Readers",
@@ -4363,8 +4381,14 @@ export default {
       "Alien Encounter": "Alien Encounter",
       "World War II Resistance": "World War II Resistance",
       "Renaissance Adventure": "Renaissance Adventure",
-    },
-  },
+      Health: "Health",
+  Technology: "Technology",
+  Poetry: "Poetry",
+},
+    Health: "Health",
+  Technology: "Technology",
+  Poetry: "Poetry",
+},
 
   genreEngagement: {
     genres: {

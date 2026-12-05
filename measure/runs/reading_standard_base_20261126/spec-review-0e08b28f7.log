@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: reading_standard_base_20261126
+phase: track setup
+commits: none
+tests_run: git rev-parse HEAD (pass); static revision, command, path, contract and gate checks (fail); application tests not run (no installed dependencies)
+files_changed: measure/runs/reading_standard_base_20261126/spec-review-0e08b28f7.json and .log
+plan_updates: none
+known_failures: Blockers F2, F4, F5, F6, F15, F16; Majors F9, F10
+handoff: Fail the round 2 gate. Send the remaining findings to the owner. retry_recommendation: escalate_human
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

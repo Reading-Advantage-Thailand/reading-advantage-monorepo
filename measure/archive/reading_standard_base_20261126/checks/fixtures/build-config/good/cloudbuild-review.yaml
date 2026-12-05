@@ -1,0 +1,23 @@
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    env: ["DOCKER_BUILDKIT=1"]
+    args:
+      [
+        "build",
+        "-f",
+        "apps/reading-advantage/Dockerfile",
+        "-t",
+        "asia-southeast1-docker.pkg.dev/$PROJECT_ID/primary-advantage-repo/reading-advantage-review:$BUILD_ID",
+        ".",
+      ]
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "push",
+        "asia-southeast1-docker.pkg.dev/$PROJECT_ID/primary-advantage-repo/reading-advantage-review:$BUILD_ID",
+      ]
+
+options:
+  machineType: E2_HIGHCPU_8
+  diskSizeGb: 100
+  logging: CLOUD_LOGGING_ONLY

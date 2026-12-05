@@ -15,18 +15,14 @@ import { Skeleton } from "./ui/skeleton";
 import { Sentence } from "./practic/types";
 import { Word } from "./vocabulary/types";
 import AudioButton from "./audio-button";
-import {
-  UserXpEarned,
-  ActivityStatus,
-  ActivityType,
-} from "./models/user-activity-log-model";
-import { levelCalculation } from "@/lib/utils";
+import { ActivityStatus, ActivityType } from "./models/user-activity-log-model";
 import { normalizeTranslateLocale } from "@/lib/translate-sentence";
 dayjs.extend(utc);
 dayjs.extend(dayjs_plugin_isSameOrBefore);
 dayjs.extend(dayjs_plugin_isSameOrAfter);
 
 export type MatchingWord = {
+  id?: string;
   text: string;
   match: string;
   timepoint?: number;
@@ -44,7 +40,6 @@ type MatchingProps = {
   description?: string;
   headerClassName?: string;
   activityType?: ActivityType;
-  xpEarned?: UserXpEarned;
   showAudio?: boolean;
   showHeroImages?: boolean;
 };
@@ -69,6 +64,7 @@ export async function fetchSentenceMatchingWords(
   const words: MatchingWord[] = [];
   for (const article of matching) {
     words.push({
+      id: article?.id,
       text: article?.sentence,
       match:
         article?.translation?.[normalizeTranslateLocale(currentLocale)] ??
@@ -106,6 +102,8 @@ export async function fetchVocabularyMatchingWords(
       item?.word?.definition?.[currentLocale] ?? item?.word?.translation;
     if (!text || !match) continue;
     words.push({
+      id: item?.id,
+      articleId: item?.articleId,
       text,
       match,
     });
@@ -119,7 +117,6 @@ export default function Matching({
   description,
   headerClassName,
   activityType = ActivityType.SentenceMatching,
-  xpEarned = UserXpEarned.Sentence_Matching,
   showAudio = true,
   showHeroImages = true,
 }: MatchingProps) {
@@ -171,20 +168,19 @@ export default function Matching({
               body: JSON.stringify({
                 activityType,
                 activityStatus: ActivityStatus.Completed,
-                xpEarned,
-                details: {
-                  cefr_level: levelCalculation(xpEarned).cefrLevel,
-                },
+                targetId:
+                  articleMatching[0]?.articleId ?? articleMatching[0]?.id,
               }),
             }
           );
           if (updateScrore?.status === 200) {
+            const result = await updateScrore.json();
             router.refresh();
             toast({
               title: t("toast.success"),
               imgSrc: true,
               description: tUpdateScore("yourXp", {
-                xp: xpEarned,
+                xp: result.xpEarned ?? 0,
               }),
             });
           }

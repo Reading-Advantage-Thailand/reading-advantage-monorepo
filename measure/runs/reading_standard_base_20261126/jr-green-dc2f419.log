@@ -1,0 +1,96 @@
+Green Jr run for P3 adversarial finding F3 (last P3 remediation round)
+Track: reading_standard_base_20261126
+Role base: dc2f41938 (F3 Red commit; HEAD at role start)
+Phase base: 8711c047fc206bd66fdd117c0e5074185773e9b2
+Green HEAD: 8efaabbb5cb1d9e2e5988ac2b64a4b60b8f54efe
+
+F3: after a zero-XP legacy game completion, a retry through the APK route
+(app/api/v1/apk/complete to recordGameCompletion) returned duplicate:false.
+Since c5eb79411 the zero-XP legacy completion writes its user_activity
+completion row but no ledger row, so the domain path, which checked the
+ledger game key, saw nothing. FR-3 requires duplicate:true with zero new
+XP (xp-live-cross-route-replay.test.ts:199).
+
+Fix (8efaabbb5): in recordGameCompletion
+(packages/domain/src/games/mutations.ts), when the attempt earns zero XP
+and no gameCompletions row holds the key, read the legacy user_activity
+completion row for the same game key through db.unscoped (userActivity is
+REFERENTIAL, no schoolId). A prior completed legacy row reports a
+duplicate with zero XP and writes nothing: no gameCompletions row, no
+ledger row. Paid attempts keep the existing ledger-owned duplicate path,
+so no paid behavior changes. The reverse order (APK zero-XP first, legacy
+retry) already holds: the domain path dual-writes the zero-XP ledger row,
+and the legacy recordZero check reads it.
+
+Claim correction (Review A N9): the R3.14 plan line and the jr-green
+log said the new Start-then-answer test asserts no ledger row exists, but
+its helper summed xpEarned. The helper now counts rows: the same test
+file asserts a ledger row count of 0 after each Start and 1 after each
+paid answer. No committed test was edited; the Start-then-answer file is
+implementation-owned.
+
+Targeted Red rerun before Green:
+  XP_LIVE_PORT=15474 XP_LIVE_CONTAINER=reading-xp-live-f3-red
+  bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh
+  "xp-live-cross-route-replay"
+  Exit 1. Tests: 1 failed, 4 passed, 5 total. The failure is line 199:
+  the APK retry returned duplicate:false.
+
+Targeted runs after Green:
+  XP_LIVE_PORT=15474 XP_LIVE_CONTAINER=reading-xp-live-f3-fix
+  bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh
+  "xp-live-cross-route-replay|xp-live-game-completion|xp-live-chapter-read-xp|xp-live-start-answer-order"
+  Exit 0. Test Suites: 4 passed, 4 total. Tests: 13 passed, 13 total.
+  xp_live_db_removed=1.
+
+Full live suite after Green:
+  bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh
+  Exit 0. Test Suites: 15 passed, 15 total. Tests: 107 passed, 107 total.
+  xp_live_db_migrated=1. xp_live_db_removed=1.
+
+Other gates after Green (each through heavy-run.sh, exit 0):
+  Domain games.test.ts plus games-live.test.ts: 2 files passed, 51 tests
+    passed (in-process PGlite, no Docker).
+  Domain phase-4-adversarial.test.ts: 61 tests passed.
+  Domain check-types: clean tsc run.
+  xp-authority pattern: 27 passed of 41 suites, 150 passed of 164 tests,
+    14 live suites skipped without a database.
+  Full reading-advantage test: 197 passed of 211 suites, 1312 passed of
+    1326 tests, 14 skipped.
+  check-types: clean tsc run.
+  lint: 0 errors, 2243 warnings (no new error; the domain change adds no
+    app-lint warning).
+  games-test (vocabulary-games): 193 suites passed, 1868 tests passed.
+  award-lock-order.sh: award_lock_order_ok=1.
+  xp-coverage.py: 13 expected endpoints, 15 mappings, zero defects.
+  xp-client-contract.sh: 54 controllers checked, zero violations.
+  Failure-name subsets for test, check-types, and lint: new_names=0.
+
+Doctor: bash measure/doctor.sh exits 1 at the architecture step with the
+same stale input snapshot hash recorded as tech-debt RB6-F6. The
+documented live gate exits 0.
+
+Probe files: the worktree holds no xp-live-zero-boundary-probe.test.ts,
+and xp-live-cross-route-replay.test.ts matches dc2f41938 exactly. Nothing
+was staged or committed from adversarial probing.
+
+New files: none this round (the Start-then-answer test was created in
+R3.14; this round corrects its ledger assertion to a row count).
+Changed files: packages/domain/src/games/mutations.ts,
+  apps/reading-advantage/__tests__/xp-authority/xp-live-start-answer-order.test.ts
+  (implementation-owned ledger assertion fix).
+Not edited: the committed Red tests (xp-live-game-completion,
+  xp-live-chapter-read-xp, xp-live-cross-route-replay).
+Plan update: measure/tracks/reading_standard_base_20261126/plan.md task R3.15.
+
+MEASURE_AGENT_RESULT
+status: pass
+tasks: R3.15 done at 8efaabbb5; no [b] items
+red_rerun: xp-live-db.sh "xp-live-cross-route-replay" exit 1 before fix (1 failed of 5 at line 199); exit 0 after fix as part of the 4-suite 13-test targeted run
+gates: xp-live-db exit 0 (15 suites, 107 tests); domain games exit 0 (51 passed); domain phase-4-adversarial exit 0 (61 passed); domain check-types exit 0; xp-authority exit 0 (150 passed); test exit 0 (1312 passed); check-types exit 0; lint exit 0 (0 errors); games-test exit 0 (1868 passed); award-lock-order exit 0; xp-coverage exit 0; xp-client-contract exit 0; subsets new_names=0
+files: packages/domain/src/games/mutations.ts; apps/reading-advantage/__tests__/xp-authority/xp-live-start-answer-order.test.ts (implementation-owned assertion fix)
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+green_head: 8efaabbb5cb1d9e2e5988ac2b64a4b60b8f54efe
+handoff: F3 is fixed. The APK zero-XP retry of a legacy completion returns duplicate:true with no write. Paid paths are untouched. The Start-then-answer ledger claim now counts rows. No probe files were staged. Review scope is the domain mutation, the owned test assertion, and the plan line. The architecture-step doctor failure is pre-existing tech-debt RB6-F6.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

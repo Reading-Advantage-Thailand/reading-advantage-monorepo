@@ -18,6 +18,24 @@ jest.mock("next-intl/navigation", () => ({
 }));
 jest.mock("next-intl/routing", () => ({ defineRouting: (config: unknown) => config }));
 
+// The App Router is not mounted in jsdom, so next/navigation's useRouter throws
+// "invariant expected app router to be mounted". Give every test a stable router object.
+// A test file that needs its own router mocks next/navigation again; that mock wins.
+jest.mock("next/navigation", () => {
+  const actual = jest.requireActual("next/navigation");
+  return {
+    ...actual,
+    useRouter: () => ({
+      back: jest.fn(),
+      forward: jest.fn(),
+      prefetch: jest.fn(),
+      push: jest.fn(),
+      replace: jest.fn(),
+      refresh: jest.fn(),
+    }),
+  };
+});
+
 // Polyfill for Next.js server components in Node test environment
 import { TextEncoder, TextDecoder } from "util";
 

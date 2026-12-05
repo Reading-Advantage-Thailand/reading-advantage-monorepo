@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: fail
+track: reading_standard_base_20261126
+phase: Phase P2: Build path, local image, and QA closeouts
+commits: none
+tests_run: light checks only: sh -n docker-entrypoint.sh exit 0; entrypoint case and sed pattern check on 6 URLs; node regex and manifest lookup check; podman image inspect and history (no container started); no heavy gate and no Jest run
+files_changed: measure/runs/reading_standard_base_20261126/review-b-0fac65c9e.json and .log only
+plan_updates: none
+known_failures: F1 High demo-seed.ts:423-430,471-479,920 rewrites any public article and has no DATABASE_URL guard, reachable through access-key route demo/refresh; F2 Medium seedDemoCredentials sets public demo123 on 8 accounts incl. ADMIN with no guard (closed by the F1 guard); F3 Low unknown-target check is format-only; F4 Low cloudbuild.yaml dead secret build-args; F5 F6 F7 Nit; F8 Info pre-existing route
+handoff: retry_implementation. Route F1 to Green. Fix part 1 scopes the content select to seed.ts rows with ilike(articles.content, "Lorem ipsum dolor sit amet%") and an orderBy. Fix part 2 adds a host guard at the start of main(): loopback or host.containers.internal only, else ALLOW_DEMO_SEED_REMOTE=1. Add one guard test. F2 closes with the same guard. F3 stays with FR-3. F4 goes to the production deploy track. No product decision is required. Image, entrypoint, review build config, controllers and media adapter passed the security checks.
+END_MEASURE_AGENT_RESULT

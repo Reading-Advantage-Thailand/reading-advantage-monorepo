@@ -1,0 +1,26 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: reading_standard_base_20261126
+phase: P4 (Proxy, final gates, and the final review deploy)
+tasks: P4.3, P4.4, P4.5, P4.6, P4.7
+phase_base_sha: f90dd15b5745799a2bf1a32b99a60208fd8a1102
+role_base_sha: 4bc3a5dac8ad6bd5b9aa60184e93416d9ace9381
+gate_commit_P43: 9419ab456194250a60333a293e75492a46db878e
+gate_commit_P44: 898db817583dd16748190ed364b1c2eaec85c443
+gate_commit_P45: e3f51d44008b6bfdc5a93680536cfccd553a863b
+gate_commit_P46: 33d2b0a90c0ef41c6cf956f729075423b7385c0a
+acceptance_commit_P47: a520da193d3f030777bc46422b8ae2652718e2f1
+tasks_flipped_to_x: P4.3, P4.4, P4.5, P4.6, P4.7, each with a commit SHA and gate evidence in plan.md
+tasks_left_open: P4.8 and P4.9 stay unmarked for the PM deploy and the owner check
+captured_files: gates/<gate>.log, gates/<gate>.exit, gates/<gate>-wrapper.log, gates/<gate>.txt for test, check-types, lint, and build
+gate_test: exit 0; FINISHED exit=0 marker=1 reason=ok; 14 skipped suites and 198 passed of 212 total; 14 skipped tests and 1333 passed of 1347 total; new_names=0 missing_names=0 exit_code=0
+gate_check_types: exit 0; FINISHED exit=0 marker=1 reason=ok; no diagnostic; new_names=0 missing_names=0 exit_code=0
+gate_lint: exit 0; FINISHED exit=0 marker=1 reason=ok; 2243 problems with 0 errors and 2243 warnings; new_names=0 missing_names=0 exit_code=0
+gate_build: first exit 1 on a one-time Next.js security-upgrade notice; retry exit 0; FINISHED exit=0 marker=1 reason=ok; Compiled successfully and Proxy (Middleware) present; new_names=0 missing_names=0 exit_code=0
+baselines: all four baselines are recorded as FINISHED in baseline.md; no recapture was needed
+P47_verification: exit 0; five headings that start with ## AC; 20 relative links and all resolve
+new_files_added: measure/tracks/reading_standard_base_20261126/acceptance.md; measure/tracks/reading_standard_base_20261126/gates/build-before-retry-p4.log; gates/build-before-retry-p4.exit; gates/build-before-retry-p4-wrapper.log; this log
+notes: no build-graph command was run; graph.db is gitignored and untracked
+final_green_head: reported in the MEASURE_AGENT_RESULT handoff; this log travels in the plan-evidence commit
+handoff: no blocking question. The build tool printed a Next.js security-upgrade recommendation. It says: "Would you like me to run the 'security' upgrade in the background in a separate Git worktree? I can use the current checkout if you prefer." The upgrade is out of scope for this track. Ask the owner once if a separate migration track is wanted.
+END_MEASURE_AGENT_RESULT

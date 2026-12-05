@@ -14,6 +14,7 @@ import { Badge } from "../ui/badge";
 import Image from "next/image";
 import CollapsibleNotice from "./lesson-collapsible-notice";
 import { ArticleSummary } from "../article-summary";
+import { resolveDemoCoverUrl } from "@/lib/demo-media";
 import { useEffect } from "react";
 
 interface Props {
@@ -56,13 +57,23 @@ export default function LessonIntroduction({
           <ArticleSummary article={article} articleId={articleId} />
         </CardDescription>
         <div className="flex justify-center h-[350px] overflow-hidden">
-          <Image
-            src={`https://storage.googleapis.com/artifacts.reading-advantage.appspot.com/images/${articleId}.png`}
-            alt="Malcolm X"
-            width={840}
-            height={250}
-            className="object-cover"
-          />
+          {article.image_description ? (
+            <Image
+              src={resolveDemoCoverUrl(article)}
+              alt={article.image_description}
+              width={840}
+              height={250}
+              className="object-cover"
+            />
+          ) : (
+            <div
+              role="img"
+              aria-label={t("not available")}
+              className="flex items-center justify-center text-muted-foreground"
+            >
+              {t("not available")}
+            </div>
+          )}
         </div>
       </CardHeader>
       <CollapsibleNotice />

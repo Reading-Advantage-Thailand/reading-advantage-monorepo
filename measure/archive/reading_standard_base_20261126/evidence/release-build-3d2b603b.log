@@ -1,0 +1,908 @@
+/home/daniebo/.local/share/google-cloud-sdk/lib/third_party/google/cloud/__init__.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+----------------------------- REMOTE BUILD OUTPUT ------------------------------
+starting build "3d2b603b-03bd-43e1-9fa2-a960307a661e" using release legacy
+FETCHSOURCE
+Fetching storage object: gs://reading-advantage_cloudbuild/source/1796304945.517168-b2f1bbc0ad4e409f9fc69b14ceaafc42.tgz#1796306391438773
+BUILD
+Starting Step #0
+Step #0: Already have image (with digest): gcr.io/cloud-builders/docker
+Step #0: #1 [internal] load build definition from Dockerfile
+Step #0: #1 sha256:80c6284ae6765952aa56899e1a8dc9a40b71074e709213be81828ef98d9444b3
+Step #0: #1 transferring dockerfile: 2.15kB 0.0s done
+Step #0: #1 DONE 0.1s
+Step #0:
+Step #0: #2 [internal] load .dockerignore
+Step #0: #2 sha256:01c9b05685994180ad54234a44c0e0df17562c5e4324dd89b42a5c19a01fbac9
+Step #0: #2 transferring context: 216B done
+Step #0: #2 DONE 0.0s
+Step #0:
+Step #0: #3 resolve image config for docker.io/docker/dockerfile:1
+Step #0: #3 sha256:ac072d521901222eeef550f52282877f196e16b0247844be9ceb1ccc1eac391d
+Step #0: #3 DONE 0.5s
+Step #0:
+Step #0: #4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+Step #0: #4 sha256:cd2e14733001b3e624bb86928368ce1f344ee1eba6e9543ef653bb43b6a605d0
+Step #0: #4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+Step #0: #4 sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 9.08kB / 9.08kB done
+Step #0: #4 sha256:5ced2b5924f16646d161345ccad27201d92ad077c3037ad9eff7b630528fbf12 1.13kB / 1.13kB done
+Step #0: #4 sha256:9f6532f13aff6f7b95b5a64912de3a4f05c3d902168bcedbc3d385c3cbdefdf9 1.41kB / 1.41kB done
+Step #0: #4 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 1.05MB / 15.19MB 0.2s
+Step #0: #4 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.3s
+Step #0: #4 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315
+Step #0: #4 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.3s done
+Step #0: #4 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.2s done
+Step #0: #4 DONE 0.6s
+Step #0:
+Step #0: #5 [internal] load build definition from Dockerfile
+Step #0: #5 sha256:e528a35c090de47808d2c85124b3b82b61d7f73509f82db62b61be600460243d
+Step #0: #5 DONE 0.0s
+Step #0:
+Step #0: #6 [internal] load metadata for docker.io/library/node:22-alpine
+Step #0: #6 sha256:2f8af245585d267ba08c06b1bd237ef318387e13f3a99c09c01800d2c23f8876
+Step #0: #6 DONE 0.5s
+Step #0:
+Step #0: #7 [internal] load .dockerignore
+Step #0: #7 sha256:4b9e5f8e7697d692dd471f408e518eaa231496e0f205a7677676dcd1d7d1881c
+Step #0: #7 DONE 0.0s
+Step #0:
+Step #0: #8 [base 1/3] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+Step #0: #8 sha256:6ee8c6459477fcea27d333992aba20354603d2f782fd64a6c829638756d053bc
+Step #0: #8 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.0s done
+Step #0: #8 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 0B / 56.25MB 0.2s
+Step #0: #8 sha256:e868d1035e5072f0e369d44b840e8532b9500f7cc74aa8c908ccd2e1b9898eb3 0B / 1.26MB 0.2s
+Step #0: #8 sha256:177fffbd7f516ce769745a38154a76ab1cc31d9f87f1c4ea5e448f6548fea4c4 443B / 443B 0.1s done
+Step #0: #8 sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 6.41kB / 6.41kB done
+Step #0: #8 sha256:12f54cafa58d0e96554ae05871e29663ff7241836377dc9a7916449b8adb062c 1.72kB / 1.72kB done
+Step #0: #8 sha256:8049382e2048cff27289992d304206b4208b5b4f5110a19a5dbe21c18a0b8603 6.72kB / 6.72kB done
+Step #0: #8 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 10.49MB / 56.25MB 0.3s
+Step #0: #8 sha256:e868d1035e5072f0e369d44b840e8532b9500f7cc74aa8c908ccd2e1b9898eb3 1.26MB / 1.26MB 0.2s done
+Step #0: #8 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 23.07MB / 56.25MB 0.4s
+Step #0: #8 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 38.00MB / 56.25MB 0.5s
+Step #0: #8 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 55.57MB / 56.25MB 0.6s
+Step #0: #8 extracting sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1
+Step #0: #8 sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 56.25MB / 56.25MB 0.7s done
+Step #0: #8 extracting sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1 1.4s done
+Step #0: #8 extracting sha256:e868d1035e5072f0e369d44b840e8532b9500f7cc74aa8c908ccd2e1b9898eb3 0.1s done
+Step #0: #8 extracting sha256:177fffbd7f516ce769745a38154a76ab1cc31d9f87f1c4ea5e448f6548fea4c4
+Step #0: #8 extracting sha256:177fffbd7f516ce769745a38154a76ab1cc31d9f87f1c4ea5e448f6548fea4c4 done
+Step #0: #8 DONE 2.5s
+Step #0:
+Step #0: #13 [internal] load build context
+Step #0: #13 sha256:77a75a0250fcf97c73c14d31b2a160dd78d1e7c76459b0f85b25387c83f67111
+Step #0: #13 transferring context: 384.07MB 3.3s
+Step #0: #13 ...
+Step #0:
+Step #0: #9 [runner 2/7] WORKDIR /app
+Step #0: #9 sha256:28116dbfdc7b4172ef38cb74439cf7ff7b7bae8c6d1444448b2cf00061a40334
+Step #0: #9 DONE 1.8s
+Step #0:
+Step #0: #13 [internal] load build context
+Step #0: #13 sha256:77a75a0250fcf97c73c14d31b2a160dd78d1e7c76459b0f85b25387c83f67111
+Step #0: #13 ...
+Step #0:
+Step #0: #10 [runner 3/7] RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
+Step #0: #10 sha256:9af77b06dc4698cc13b82c01a204a45daf3af0e43533f0f077769250ce9609dd
+Step #0: #10 DONE 0.5s
+Step #0:
+Step #0: #13 [internal] load build context
+Step #0: #13 sha256:77a75a0250fcf97c73c14d31b2a160dd78d1e7c76459b0f85b25387c83f67111
+Step #0: #13 ...
+Step #0:
+Step #0: #11 [base 2/3] RUN corepack enable && corepack prepare pnpm@11.8.0 --activate
+Step #0: #11 sha256:e334a9530eabe64aeb20891ca9424de9e651d3613cbda6a31fa442e04cfd3edc
+Step #0: #11 2.265 Preparing pnpm@11.8.0 for immediate activation...
+Step #0: #11 DONE 3.9s
+Step #0:
+Step #0: #13 [internal] load build context
+Step #0: #13 sha256:77a75a0250fcf97c73c14d31b2a160dd78d1e7c76459b0f85b25387c83f67111
+Step #0: #13 ...
+Step #0:
+Step #0: #12 [base 3/3] WORKDIR /app
+Step #0: #12 sha256:d2e7d4d0299701c7276ebe55aeefc8b2a278b4cfbf8bbf12ea479bee74c837c1
+Step #0: #12 DONE 0.0s
+Step #0:
+Step #0: #13 [internal] load build context
+Step #0: #13 sha256:77a75a0250fcf97c73c14d31b2a160dd78d1e7c76459b0f85b25387c83f67111
+Step #0: #13 transferring context: 472.86MB 8.3s
+Step #0: #13 transferring context: 613.05MB 13.3s
+Step #0: #13 transferring context: 637.13MB 13.6s done
+Step #0: #13 DONE 13.7s
+Step #0:
+Step #0: #14 [pruner 1/4] COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs ./
+Step #0: #14 sha256:3fddd6ad44473273719e9fc03df822755b61af79b62c33c811775adccad7c8d0
+Step #0: #14 DONE 1.3s
+Step #0:
+Step #0: #15 [pruner 2/4] COPY apps ./apps
+Step #0: #15 sha256:0a541a99155845d7afea4a2de85cdd0e406b00e4203ff2ae2997e7218813568b
+Step #0: #15 DONE 0.9s
+Step #0:
+Step #0: #16 [pruner 3/4] COPY packages ./packages
+Step #0: #16 sha256:a7dacf45a65eff127b4ce89ff58408e7bc4de91f90f2486e3197badc85647f35
+Step #0: #16 DONE 9.7s
+Step #0:
+Step #0: #17 [pruner 4/4] RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store --mount=type=cache,id=pnpm-cache,target=/pnpm/cache pnpm dlx turbo prune reading-advantage --docker
+Step #0: #17 sha256:b0bff5f4f4e7bad1b6602c9cb9163589f022b65ce72a8f7176b49ad8bbe1890a
+Step #0: #17 1.457 Progress: resolved 1, reused 0, downloaded 0, added 0
+Step #0: #17 1.789 Packages: +2
+Step #0: #17 1.789 ++
+Step #0: #17 2.150 Progress: resolved 7, reused 0, downloaded 2, added 2, done
+Step #0: #17 2.256 • turbo 2.11.13
+Step #0: #17 2.257
+Step #0: #17 2.257 Attention:
+Step #0: #17 2.257 Turborepo now collects completely anonymous telemetry regarding usage.
+Step #0: #17 2.257 This information is used to shape the Turborepo roadmap and prioritize features.
+Step #0: #17 2.257 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+Step #0: #17 2.257 https://turborepo.dev/docs/telemetry
+Step #0: #17 2.257
+Step #0: #17 2.277 Generating pruned monorepo for reading-advantage in /app/out
+Step #0: #17 2.410  - Added @reading-advantage/activity-runtime
+Step #0: #17 2.412  - Added @reading-advantage/activity-tutorial
+Step #0: #17 4.755  - Added @reading-advantage/advantage-play-kit
+Step #0: #17 4.758  - Added @reading-advantage/ai
+Step #0: #17 4.761  - Added @reading-advantage/api
+Step #0: #17 4.764  - Added @reading-advantage/auth
+Step #0: #17 4.766  - Added @reading-advantage/auth-client
+Step #0: #17 4.767  - Added @reading-advantage/avatar-kit
+Step #0: #17 4.772  - Added @reading-advantage/codecamp-knowledge
+Step #0: #17 4.773  - Added @reading-advantage/config
+Step #0: #17 4.792  - Added @reading-advantage/db
+Step #0: #17 4.815  - Added @reading-advantage/domain
+Step #0: #17 4.820  - Added @reading-advantage/game-cartridges
+Step #0: #17 4.822  - Added @reading-advantage/game-contracts
+Step #0: #17 4.823  - Added @reading-advantage/integrations-github
+Step #0: #17 4.828  - Added @reading-advantage/knowledge-space-core
+Step #0: #17 4.830  - Added @reading-advantage/practice-core
+Step #0: #17 4.832  - Added @reading-advantage/sales-knowledge
+Step #0: #17 4.834  - Added @reading-advantage/srs-engine
+Step #0: #17 4.836  - Added @reading-advantage/storage
+Step #0: #17 4.838  - Added @reading-advantage/types
+Step #0: #17 4.840  - Added @reading-advantage/ui
+Step #0: #17 4.841  - Added @reading-advantage/utils
+Step #0: #17 4.923  - Added reading-advantage
+Step #0: #17 DONE 7.4s
+Step #0:
+Step #0: #18 [deps 1/3] COPY --from=pruner /app/out/json/ ./
+Step #0: #18 sha256:c1319b98e2375bfbc5b458a8057f17121bfc8e77be21e4588fe2af190997e1fe
+Step #0: #18 DONE 0.1s
+Step #0:
+Step #0: #19 [deps 2/3] COPY --from=pruner /app/.pnpmfile.cjs ./
+Step #0: #19 sha256:97bc2295a4f8dc4f92062a8872c49c6d71b6d4b0f789f68c61f0e92fc98ab205
+Step #0: #19 DONE 0.1s
+Step #0:
+Step #0: #20 [deps 3/3] RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store --mount=type=cache,id=pnpm-cache,target=/pnpm/cache pnpm install --frozen-lockfile
+Step #0: #20 sha256:fa52e9aeb8ccefc0e013b498bc17eabc9c493d69701eaa7122105d2a38760d37
+Step #0: #20 1.010 Scope: all 25 workspace projects
+Step #0: #20 1.215 ? Verifying lockfile against supply-chain policies (1663 entries)...
+Step #0: #20 1.331 Lockfile is up to date, resolution step is skipped
+Step #0: #20 1.746 Packages: +1434
+Step #0: #20 1.746 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Step #0: #20 3.366 Progress: resolved 0, reused 0, downloaded 1, added 0
+Step #0: #20 3.834
+Step #0: #20 3.834    ╭───────────────────────────────────────────────╮
+Step #0: #20 3.834    │                                               │
+Step #0: #20 3.834    │      Update available! 11.8.0 → 12.26.0.      │
+Step #0: #20 3.834    │     Changelog: https://pnpm.io/v/12.26.0      │
+Step #0: #20 3.834    │   To update, run: corepack use pnpm@12.26.0   │
+Step #0: #20 3.834    │                                               │
+Step #0: #20 3.834    ╰───────────────────────────────────────────────╯
+Step #0: #20 3.834
+Step #0: #20 4.369 Progress: resolved 0, reused 0, downloaded 80, added 53
+Step #0: #20 5.375 Progress: resolved 0, reused 0, downloaded 126, added 68
+Step #0: #20 6.379 Progress: resolved 0, reused 0, downloaded 208, added 103
+Step #0: #20 7.383 Progress: resolved 0, reused 0, downloaded 309, added 133
+Step #0: #20 8.396 Progress: resolved 0, reused 0, downloaded 403, added 158
+Step #0: #20 9.415 Progress: resolved 0, reused 0, downloaded 545, added 253
+Step #0: #20 10.42 Progress: resolved 0, reused 0, downloaded 711, added 345
+Step #0: #20 11.43 Progress: resolved 0, reused 0, downloaded 883, added 407
+Step #0: #20 12.44 Progress: resolved 0, reused 0, downloaded 1069, added 436
+Step #0: #20 13.45 Progress: resolved 0, reused 0, downloaded 1299, added 555
+Step #0: #20 14.46 Progress: resolved 0, reused 0, downloaded 1390, added 601
+Step #0: #20 15.59 Progress: resolved 0, reused 0, downloaded 1391, added 732
+Step #0: #20 15.62 ✓ Lockfile passes supply-chain policies (1663 entries in 14.4s)
+Step #0: #20 16.59 Progress: resolved 0, reused 0, downloaded 1391, added 1301
+Step #0: #20 17.59 Progress: resolved 0, reused 0, downloaded 1391, added 1434
+Step #0: #20 17.92 Progress: resolved 0, reused 0, downloaded 1391, added 1434, done
+Step #0: #20 18.01 node_modules/protobufjs postinstall$ node scripts/postinstall
+Step #0: #20 18.02 node_modules/@parcel/watcher install$ node scripts/build-from-source.js
+Step #0: #20 18.02 node_modules/@swc/core postinstall$ node postinstall.js
+Step #0: #20 18.02 node_modules/@firebase/util postinstall$ node ./postinstall.js
+Step #0: #20 18.11 node_modules/protobufjs postinstall: Done
+Step #0: #20 18.12 node_modules/unrs-resolver postinstall$ node postinstall.js
+Step #0: #20 18.12 node_modules/@parcel/watcher install: Done
+Step #0: #20 18.15 node_modules/@firebase/util postinstall: Done
+Step #0: #20 18.16 node_modules/tsx/node_modules/esbuild postinstall$ node install.js
+Step #0: #20 18.18 node_modules/esbuild postinstall$ node install.js
+Step #0: #20 18.18 node_modules/@swc/core postinstall: Done
+Step #0: #20 18.20 .../core-utils/node_modules/esbuild postinstall$ node install.js
+Step #0: #20 18.22 node_modules/unrs-resolver postinstall: Done
+Step #0: #20 18.23 .../drizzle-kit/node_modules/esbuild postinstall$ node install.js
+Step #0: #20 18.25 node_modules/tsx/node_modules/esbuild postinstall: Done
+Step #0: #20 18.26 node_modules/esbuild postinstall: Done
+Step #0: #20 18.29 .../core-utils/node_modules/esbuild postinstall: Done
+Step #0: #20 18.33 .../drizzle-kit/node_modules/esbuild postinstall: Done
+Step #0: #20 18.99
+Step #0: #20 19.30 . prepare$ husky
+Step #0: #20 19.37 . prepare: .git can't be found
+Step #0: #20 19.37 . prepare: Done
+Step #0: #20 19.47 Done in 19.1s using pnpm v11.8.0
+Step #0: #20 DONE 20.9s
+Step #0:
+Step #0: #21 [builder 1/2] COPY --from=pruner /app/out/full/ ./
+Step #0: #21 sha256:9753b1183cae3384c192443146aad75bbf616d7bed0c0d5f7cb3e09374b77681
+Step #0: #21 DONE 33.5s
+Step #0:
+Step #0: #22 [builder 2/2] RUN pnpm turbo run build --filter=reading-advantage
+Step #0: #22 sha256:5192d35faa8abfeebb223323e5063d01091415cf45a03a4b94edfe3273e7daf4
+Step #0: #22 1.162
+Step #0: #22 1.162 Attention:
+Step #0: #22 1.162 Turborepo now collects completely anonymous telemetry regarding usage.
+Step #0: #22 1.162 This information is used to shape the Turborepo roadmap and prioritize features.
+Step #0: #22 1.162 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+Step #0: #22 1.162 https://turborepo.dev/docs/telemetry
+Step #0: #22 1.162
+Step #0: #22 1.164 • turbo 2.9.18
+Step #0: #22 1.338
+Step #0: #22 1.339    • Packages in scope: reading-advantage
+Step #0: #22 1.339    • Running build in 1 packages
+Step #0: #22 1.339    • Remote caching disabled
+Step #0: #22 1.339
+Step #0: #22 4.875 @reading-advantage/db:build: cache miss, executing a599d4ce00c061bb
+Step #0: #22 4.875 @reading-advantage/knowledge-space-core:build: cache miss, executing 4f748598a5a6ea4a
+Step #0: #22 4.875 @reading-advantage/avatar-kit:build: cache miss, executing 6cf2eaf5abe39954
+Step #0: #22 4.876 @reading-advantage/game-contracts:build: cache miss, executing df961e2236fb7bcd
+Step #0: #22 4.876 @reading-advantage/activity-tutorial:build: cache miss, executing 7af1c61a13db1317
+Step #0: #22 4.876 @reading-advantage/storage:build: cache miss, executing 66d2db86244abae6
+Step #0: #22 4.876 @reading-advantage/practice-core:build: cache miss, executing c74f4433444486c6
+Step #0: #22 4.876 @reading-advantage/integrations-github:build: cache miss, executing 7cde8a28746e108e
+Step #0: #22 4.877 @reading-advantage/utils:build: cache miss, executing 5d11a8be96b92fe4
+Step #0: #22 4.877 @reading-advantage/ai:build: cache miss, executing 819cf40cb97d7015
+Step #0: #22 6.123 @reading-advantage/db:build: $ tsc --project tsconfig.build.json
+Step #0: #22 6.132 @reading-advantage/integrations-github:build: $ tsc
+Step #0: #22 6.164 @reading-advantage/game-contracts:build: $ tsup src/index.ts --format esm --dts
+Step #0: #22 6.169 @reading-advantage/avatar-kit:build: $ tsup src/index.ts --format esm --dts
+Step #0: #22 6.178 @reading-advantage/practice-core:build: $ tsc
+Step #0: #22 6.256 @reading-advantage/activity-tutorial:build: $ tsc
+Step #0: #22 6.282 @reading-advantage/ai:build: $ tsc
+Step #0: #22 6.308 @reading-advantage/knowledge-space-core:build: $ tsc
+Step #0: #22 6.344 @reading-advantage/utils:build: $ tsup src/index.ts src/cn.ts src/ffmpeg-process.ts src/hooks/index.ts src/structured-error.ts --format esm --dts
+Step #0: #22 6.462 @reading-advantage/storage:build: $ tsc
+Step #0: #22 6.904 @reading-advantage/avatar-kit:build: CLI Building entry: src/index.ts
+Step #0: #22 6.906 @reading-advantage/avatar-kit:build: CLI Using tsconfig: tsconfig.json
+Step #0: #22 6.906 @reading-advantage/avatar-kit:build: CLI tsup v8.5.1
+Step #0: #22 6.914 @reading-advantage/avatar-kit:build: CLI Target: es2022
+Step #0: #22 6.918 @reading-advantage/avatar-kit:build: ESM Build start
+Step #0: #22 7.016 @reading-advantage/avatar-kit:build: ESM dist/index.js 84.91 KB
+Step #0: #22 7.017 @reading-advantage/avatar-kit:build: ESM ⚡️ Build success in 101ms
+Step #0: #22 7.045 @reading-advantage/game-contracts:build: CLI Building entry: src/index.ts
+Step #0: #22 7.047 @reading-advantage/game-contracts:build: CLI Using tsconfig: tsconfig.json
+Step #0: #22 7.048 @reading-advantage/game-contracts:build: CLI tsup v8.5.1
+Step #0: #22 7.080 @reading-advantage/game-contracts:build: CLI Target: es2022
+Step #0: #22 7.084 @reading-advantage/game-contracts:build: ESM Build start
+Step #0: #22 7.306 @reading-advantage/utils:build: CLI Building entry: src/cn.ts, src/ffmpeg-process.ts, src/index.ts, src/structured-error.ts, src/hooks/index.ts
+Step #0: #22 7.310 @reading-advantage/utils:build: CLI Using tsconfig: tsconfig.json
+Step #0: #22 7.311 @reading-advantage/utils:build: CLI tsup v8.5.1
+Step #0: #22 7.319 @reading-advantage/utils:build: CLI Target: es2022
+Step #0: #22 7.321 @reading-advantage/utils:build: ESM Build start
+Step #0: #22 7.392 @reading-advantage/game-contracts:build: ESM dist/index.js 59.97 KB
+Step #0: #22 7.392 @reading-advantage/game-contracts:build: ESM ⚡️ Build success in 304ms
+Step #0: #22 7.408 @reading-advantage/utils:build: ESM dist/cn.js               61.00 B
+Step #0: #22 7.409 @reading-advantage/utils:build: ESM dist/hooks/index.js      2.75 KB
+Step #0: #22 7.409 @reading-advantage/utils:build: ESM dist/ffmpeg-process.js   1.92 KB
+Step #0: #22 7.410 @reading-advantage/utils:build: ESM dist/index.js            143.00 B
+Step #0: #22 7.410 @reading-advantage/utils:build: ESM dist/chunk-XLMR5Y6E.js   161.00 B
+Step #0: #22 7.410 @reading-advantage/utils:build: ESM dist/structured-error.js 93.00 B
+Step #0: #22 7.410 @reading-advantage/utils:build: ESM dist/chunk-EXLYIKGK.js   433.00 B
+Step #0: #22 7.410 @reading-advantage/utils:build: ESM ⚡️ Build success in 89ms
+Step #0: #22 8.086 @reading-advantage/avatar-kit:build: DTS Build start
+Step #0: #22 8.202 @reading-advantage/utils:build: DTS Build start
+Step #0: #22 8.209 @reading-advantage/game-contracts:build: DTS Build start
+Step #0: #22 13.63 @reading-advantage/types:build: cache miss, executing 1d52bdbb3e031fd1
+Step #0: #22 15.80 @reading-advantage/types:build: $ tsc
+Step #0: #22 16.14 @reading-advantage/activity-runtime:build: cache miss, executing 0b6f7f3f0f161f5e
+Step #0: #22 16.76 @reading-advantage/avatar-kit:build: DTS ⚡️ Build success in 8676ms
+Step #0: #22 16.76 @reading-advantage/avatar-kit:build: DTS dist/index.d.ts 13.26 KB
+Step #0: #22 17.65 @reading-advantage/srs-engine:build: cache miss, executing 0b7560b567c8e7cb
+Step #0: #22 17.65 @reading-advantage/sales-knowledge:build: cache miss, executing f7bb1d38cf17dbf9
+Step #0: #22 17.94 @reading-advantage/activity-runtime:build: $ node scripts/clean-dist.mjs && tsc
+Step #0: #22 19.02 @reading-advantage/srs-engine:build: $ tsc
+Step #0: #22 19.10 @reading-advantage/sales-knowledge:build: $ tsc && node scripts/copy-data.mjs
+Step #0: #22 22.41 @reading-advantage/utils:build: DTS ⚡️ Build success in 14211ms
+Step #0: #22 22.41 @reading-advantage/utils:build: DTS dist/index.d.ts            173.00 B
+Step #0: #22 22.41 @reading-advantage/utils:build: DTS dist/ffmpeg-process.d.ts   942.00 B
+Step #0: #22 22.41 @reading-advantage/utils:build: DTS dist/cn.d.ts               292.00 B
+Step #0: #22 22.42 @reading-advantage/utils:build: DTS dist/structured-error.d.ts 1.05 KB
+Step #0: #22 22.42 @reading-advantage/utils:build: DTS dist/hooks/index.d.ts      781.00 B
+Step #0: #22 22.61 @reading-advantage/ui:build: cache miss, executing 9ecb9313433a6879
+Step #0: #22 23.84 @reading-advantage/ui:build: $ tsup
+Step #0: #22 24.02 @reading-advantage/game-contracts:build: DTS ⚡️ Build success in 15809ms
+Step #0: #22 24.02 @reading-advantage/game-contracts:build: DTS dist/index.d.ts 248.77 KB
+Step #0: #22 24.17 @reading-advantage/advantage-play-kit:build: cache miss, executing f8d75724a8b28132
+Step #0: #22 24.46 @reading-advantage/ui:build: CLI Building entry: {"index":"src/index.ts"}
+Step #0: #22 24.47 @reading-advantage/ui:build: CLI Using tsconfig: tsconfig.json
+Step #0: #22 24.48 @reading-advantage/ui:build: CLI Building entry: {"client":"src/client.ts"}
+Step #0: #22 24.48 @reading-advantage/ui:build: CLI Using tsconfig: tsconfig.json
+Step #0: #22 24.48 @reading-advantage/ui:build: CLI tsup v8.5.1
+Step #0: #22 24.48 @reading-advantage/ui:build: CLI Using tsup config: /app/packages/ui/tsup.config.ts
+Step #0: #22 24.48 @reading-advantage/ui:build: CLI tsup v8.5.1
+Step #0: #22 24.48 @reading-advantage/ui:build: CLI Using tsup config: /app/packages/ui/tsup.config.ts
+Step #0: #22 24.50 @reading-advantage/ui:build: CLI Target: es2022
+Step #0: #22 24.50 @reading-advantage/ui:build: ESM Build start
+Step #0: #22 24.53 @reading-advantage/ui:build: CLI Target: es2022
+Step #0: #22 24.53 @reading-advantage/ui:build: ESM Build start
+Step #0: #22 24.58 @reading-advantage/ui:build: ESM dist/client.js 1.52 KB
+Step #0: #22 24.58 @reading-advantage/ui:build: ESM ⚡️ Build success in 54ms
+Step #0: #22 24.63 @reading-advantage/ui:build: ESM dist/index.js 25.73 KB
+Step #0: #22 24.63 @reading-advantage/ui:build: ESM ⚡️ Build success in 126ms
+Step #0: #22 25.28 @reading-advantage/advantage-play-kit:build: $ tsc
+Step #0: #22 25.33 @reading-advantage/ui:build: DTS Build start
+Step #0: #22 25.35 @reading-advantage/ui:build: DTS Build start
+Step #0: #22 27.00 @reading-advantage/auth-client:build: cache miss, executing 38af4e6f13cb9794
+Step #0: #22 28.04 @reading-advantage/auth-client:build: $ tsup src/index.ts --format esm --dts
+Step #0: #22 28.67 @reading-advantage/auth-client:build: CLI Building entry: src/index.ts
+Step #0: #22 28.67 @reading-advantage/auth-client:build: CLI Using tsconfig: tsconfig.json
+Step #0: #22 28.67 @reading-advantage/auth-client:build: CLI tsup v8.5.1
+Step #0: #22 28.67 @reading-advantage/auth-client:build: CLI Using tsup config: /app/packages/auth-client/tsup.config.ts
+Step #0: #22 28.68 @reading-advantage/auth-client:build: CLI Target: es2022
+Step #0: #22 28.68 @reading-advantage/auth-client:build: ESM Build start
+Step #0: #22 28.70 @reading-advantage/auth-client:build: ESM dist/index.js 4.73 KB
+Step #0: #22 28.71 @reading-advantage/auth-client:build: ESM ⚡️ Build success in 21ms
+Step #0: #22 29.24 @reading-advantage/auth-client:build: DTS Build start
+Step #0: #22 30.55 @reading-advantage/ui:build: DTS ⚡️ Build success in 5219ms
+Step #0: #22 30.55 @reading-advantage/ui:build: DTS dist/client.d.ts 923.00 B
+Step #0: #22 32.49 @reading-advantage/ui:build: DTS ⚡️ Build success in 7140ms
+Step #0: #22 32.49 @reading-advantage/ui:build: DTS dist/index.d.ts 15.13 KB
+Step #0: #22 33.08 @reading-advantage/auth-client:build: DTS ⚡️ Build success in 3845ms
+Step #0: #22 33.09 @reading-advantage/auth-client:build: DTS dist/index.d.ts 2.49 KB
+Step #0: #22 33.51 @reading-advantage/auth:build: cache miss, executing 455e9c91ab2e84f3
+Step #0: #22 34.10 @reading-advantage/auth:build: $ tsc
+Step #0: #22 37.67 @reading-advantage/game-cartridges:build: cache miss, executing 8b328d0d1b783834
+Step #0: #22 37.67 @reading-advantage/codecamp-knowledge:build: cache miss, executing d72f237ae201b2cd
+Step #0: #22 38.41 @reading-advantage/codecamp-knowledge:build: $ tsc && node scripts/copy-data.mjs
+Step #0: #22 38.49 @reading-advantage/game-cartridges:build: $ tsup src/index.ts src/catalog.ts src/labyrinth-goblin-king.ts src/shadow-gate-dungeon.ts src/spellweavers-run.ts src/dragon-flight.ts src/astral-mage.ts src/sorcerer-ziggurat.ts src/legacy-traversal-cartridges.ts src/castle-defense.ts src/magic-defense.ts src/rpg-battle.ts src/wizard-vs-zombie.ts src/enchanted-library.ts src/rune-match.ts src/alchemists-synthesis.ts src/potion-rush.ts src/dungeon-liberator.ts src/rune-forge-chamber.ts src/village-guardian.ts src/abyssal-well.ts src/archers-revenge.ts src/storm-castle-tower.ts src/griffin-sky-joust.ts src/realm-carver.ts src/paladins-twin-soul.ts src/devourer-slime.ts src/haunted-library.ts src/gryphon-patrol.ts src/existing-core-cutover-semantic-candidates.ts src/existing-core-cutover-qc.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+Step #0: #22 38.97 @reading-advantage/game-cartridges:build: CLI Building entry: src/abyssal-well.ts, src/alchemists-synthesis.ts, src/archers-revenge.ts, src/astral-mage.ts, src/castle-defense.ts, src/catalog.ts, src/devourer-slime.ts, src/dragon-flight.ts, src/dungeon-liberator.ts, src/enchanted-library.ts, src/existing-core-cutover-qc.ts, src/existing-core-cutover-semantic-candidates.ts, src/griffin-sky-joust.ts, src/gryphon-patrol.ts, src/haunted-library.ts, src/index.ts, src/labyrinth-goblin-king.ts, src/legacy-traversal-cartridges.ts, src/magic-defense.ts, src/paladins-twin-soul.ts, src/potion-rush.ts, src/realm-carver.ts, src/rpg-battle.ts, src/rune-forge-chamber.ts, src/rune-match.ts, src/shadow-gate-dungeon.ts, src/sorcerer-ziggurat.ts, src/spellweavers-run.ts, src/storm-castle-tower.ts, src/village-guardian.ts, src/wizard-vs-zombie.ts
+Step #0: #22 38.97 @reading-advantage/game-cartridges:build: CLI Using tsconfig: tsconfig.json
+Step #0: #22 38.97 @reading-advantage/game-cartridges:build: CLI tsup v8.5.1
+Step #0: #22 38.98 @reading-advantage/game-cartridges:build: CLI Target: es2022
+Step #0: #22 38.98 @reading-advantage/game-cartridges:build: ESM Build start
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/rune-match.js                                52.86 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/spellweavers-run.js                          15.10 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/shadow-gate-dungeon.js                       17.79 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/sorcerer-ziggurat.js                         18.97 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/storm-castle-tower.js                        40.42 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/village-guardian.js                          47.01 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/labyrinth-goblin-king.js                     24.33 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/wizard-vs-zombie.js                          83.97 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/legacy-traversal-cartridges.js               21.04 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/magic-defense.js                             46.36 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/paladins-twin-soul.js                        44.46 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/potion-rush.js                               54.92 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/rpg-battle.js                                43.11 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/realm-carver.js                              52.73 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/rune-forge-chamber.js                        35.75 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/existing-core-cutover-semantic-candidates.js 1001.00 B
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/dungeon-liberator.js                         51.88 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/enchanted-library.js                         46.26 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/griffin-sky-joust.js                         41.44 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/existing-core-cutover-qc.js                  14.41 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/gryphon-patrol.js                            43.30 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/haunted-library.js                           45.88 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/index.js                                     37.68 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/abyssal-well.js                              42.33 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/chunk-AJGAH4B2.js                            25.81 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/alchemists-synthesis.js                      27.06 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/astral-mage.js                               20.04 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/archers-revenge.js                           45.22 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/castle-defense.js                            49.10 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/catalog.js                                   233.00 B
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/chunk-P5EAPACH.js                            22.42 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/dragon-flight.js                             35.32 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/devourer-slime.js                            50.04 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/chunk-M4SYIWOG.js                            3.91 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM dist/chunk-Z476VFVW.js                            2.08 KB
+Step #0: #22 39.15 @reading-advantage/game-cartridges:build: ESM ⚡️ Build success in 172ms
+Step #0: #22 42.87 @reading-advantage/domain:build: cache miss, executing 2b30e2842a8c73a8
+Step #0: #22 43.51 @reading-advantage/domain:build: $ tsc
+Step #0: #22 61.47 @reading-advantage/api:build: cache miss, executing 095f10b51f514c84
+Step #0: #22 62.07 @reading-advantage/api:build: $ tsc
+Step #0: #22 69.37 reading-advantage:build: cache miss, executing f0f498906820a84a
+Step #0: #22 69.94 reading-advantage:build: $ cross-env NODE_OPTIONS=--max-old-space-size=8192 next build
+Step #0: #22 71.02 reading-advantage:build: ▲ Next.js 16.4.6 (Turbopack)
+Step #0: #22 71.35 reading-advantage:build: ✓ Running next.config.ts took 329ms
+Step #0: #22 71.37 reading-advantage:build:
+Step #0: #22 71.47 reading-advantage:build:   Creating an optimized production build ...
+Step #0: #22 106.7 reading-advantage:build: ✓ Compiled successfully in 35.2s
+Step #0: #22 106.7 reading-advantage:build:   Skipping validation of types
+Step #0: #22 106.7 reading-advantage:build:   Finished TypeScript config validation in 8ms ...
+Step #0: #22 106.7 reading-advantage:build:   Collecting page data using 7 workers ...
+Step #0: #22 113.7 reading-advantage:build:   Generating static pages using 7 workers (0/130) ...
+Step #0: #22 113.8 reading-advantage:build:   Generating static pages using 7 workers (32/130)
+Step #0: #22 113.9 reading-advantage:build:   Generating static pages using 7 workers (64/130)
+Step #0: #22 114.0 reading-advantage:build:   Generating static pages using 7 workers (97/130)
+Step #0: #22 114.5 reading-advantage:build: ✓ Generating static pages using 7 workers (130/130) in 868ms
+Step #0: #22 114.5 reading-advantage:build: Turbopack build encountered 4 warnings:
+Step #0: #22 114.5 reading-advantage:build: ./packages/codecamp-knowledge/dist/cli.js:48:35
+Step #0: #22 114.5 reading-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+Step #0: #22 114.5 reading-advantage:build:   [90m46 |[0m ...
+Step #0: #22 114.5 reading-advantage:build:   [90m47 |[0m ...dFileSync(resolve(repoRoot, curriculumSourceProvenance.sourcePath));
+Step #0: #22 114.5 reading-advantage:build: [33m[1m>[0m [90m48 |[0m ...eadFileSync(resolve(currentDirectory, [32m"../"[0m, curriculumSourceProvenance.sourceArtifact));
+Step #0: #22 114.5 reading-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+Step #0: #22 114.5 reading-advantage:build:   [90m49 |[0m ...ileSync([32m"git"[0m, [
+Step #0: #22 114.5 reading-advantage:build:   [90m50 |[0m ...
+Step #0: #22 114.5 reading-advantage:build:   [90m51 |[0m ...Provenance.originBaseRevision[32m}:[0m${curriculumSourceProvenance.sourcePath[32m}`[0m,
+Step #0: #22 114.5 reading-advantage:build:
+Step #0: #22 114.5 reading-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+Step #0: #22 114.5 reading-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+Step #0: #22 114.5 reading-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+Step #0: #22 114.5 reading-advantage:build: To resolve this, you can
+Step #0: #22 114.5 reading-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+Step #0: #22 114.5 reading-advantage:build: - only use them in development, or
+Step #0: #22 114.5 reading-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+Step #0: #22 114.5 reading-advantage:build: - remove them.
+Step #0: #22 114.5 reading-advantage:build:
+Step #0: #22 114.5 reading-advantage:build: Import trace:
+Step #0: #22 114.5 reading-advantage:build:   App Route:
+Step #0: #22 114.5 reading-advantage:build:     ./packages/codecamp-knowledge/dist/cli.js
+Step #0: #22 114.5 reading-advantage:build:     ./packages/codecamp-knowledge/dist/index.js
+Step #0: #22 114.5 reading-advantage:build:     ./packages/domain/dist/activity/codecamp-activity-service.js
+Step #0: #22 114.5 reading-advantage:build:     ./packages/api/dist/root.js
+Step #0: #22 114.5 reading-advantage:build:     ./apps/reading-advantage/app/api/trpc/[trpc]/route.ts
+Step #0: #22 114.5 reading-advantage:build:
+Step #0: #22 114.5 reading-advantage:build:
+Step #0: #22 114.5 reading-advantage:build: ./packages/sales-knowledge/dist/evidence.js:80:32
+Step #0: #22 114.5 reading-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+Step #0: #22 114.5 reading-advantage:build:   [90m78 |[0m ...ytes() {
+Step #0: #22 114.5 reading-advantage:build:   [90m79 |[0m ...
+Step #0: #22 114.5 reading-advantage:build: [33m[1m>[0m [90m80 |[0m ...c(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m, [36mimport[0m....
+Step #0: #22 114.5 reading-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+Step #0: #22 114.5 reading-advantage:build:   [90m81 |[0m ...ePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.meta.url))),
+Step #0: #22 114.5 reading-advantage:build:   [90m82 |[0m ...kagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.url))),
+Step #0: #22 114.5 reading-advantage:build:   [90m83 |[0m ...
+Step #0: #22 114.5 reading-advantage:build:
+Step #0: #22 114.5 reading-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+Step #0: #22 114.5 reading-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+Step #0: #22 114.5 reading-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+Step #0: #22 114.5 reading-advantage:build: To resolve this, you can
+Step #0: #22 114.5 reading-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+Step #0: #22 114.5 reading-advantage:build: - only use them in development, or
+Step #0: #22 114.5 reading-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+Step #0: #22 114.5 reading-advantage:build: - remove them.
+Step #0: #22 114.5 reading-advantage:build:
+Step #0: #22 114.5 reading-advantage:build: Import trace:
+Step #0: #22 114.5 reading-advantage:build:   App Route:
+Step #0: #22 114.5 reading-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+Step #0: #22 114.5 reading-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+Step #0: #22 114.5 reading-advantage:build:     ./packages/domain/dist/sales-mastery.js
+Step #0: #22 114.5 reading-advantage:build:     ./packages/domain/dist/index.js
+Step #0: #22 114.5 reading-advantage:build:     ./apps/reading-advantage/app/api/v1/apk/content/route.ts
+Step #0: #22 114.5 reading-advantage:build:
+Step #0: #22 114.5 reading-advantage:build:
+Step #0: #22 114.5 reading-advantage:build: ./packages/sales-knowledge/dist/evidence.js:81:24
+Step #0: #22 114.5 reading-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+Step #0: #22 114.5 reading-advantage:build:   [90m79 |[0m ...
+Step #0: #22 114.5 reading-advantage:build:   [90m80 |[0m ...adFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m..[36m.[0m
+Step #0: #22 114.5 reading-advantage:build: [33m[1m>[0m [90m81 |[0m ...nc(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.me...
+Step #0: #22 114.5 reading-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+Step #0: #22 114.5 reading-advantage:build:   [90m82 |[0m ...esolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.ur...
+Step #0: #22 114.5 reading-advantage:build:   [90m83 |[0m ...
+Step #0: #22 114.5 reading-advantage:build:   [90m84 |[0m ...
+Step #0: #22 114.5 reading-advantage:build:
+Step #0: #22 114.5 reading-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+Step #0: #22 114.5 reading-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+Step #0: #22 114.5 reading-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+Step #0: #22 114.5 reading-advantage:build: To resolve this, you can
+Step #0: #22 114.5 reading-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+Step #0: #22 114.5 reading-advantage:build: - only use them in development, or
+Step #0: #22 114.5 reading-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+Step #0: #22 114.5 reading-advantage:build: - remove them.
+Step #0: #22 114.5 reading-advantage:build:
+Step #0: #22 114.5 reading-advantage:build: Import trace:
+Step #0: #22 114.5 reading-advantage:build:   App Route:
+Step #0: #22 114.5 reading-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+Step #0: #22 114.5 reading-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+Step #0: #22 114.5 reading-advantage:build:     ./packages/domain/dist/sales-mastery.js
+Step #0: #22 114.5 reading-advantage:build:     ./packages/domain/dist/index.js
+Step #0: #22 114.5 reading-advantage:build:     ./apps/reading-advantage/app/api/v1/apk/content/route.ts
+Step #0: #22 114.5 reading-advantage:build:
+Step #0: #22 114.5 reading-advantage:build:
+Step #0: #22 114.5 reading-advantage:build: ./packages/sales-knowledge/dist/evidence.js:82:20
+Step #0: #22 114.5 reading-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+Step #0: #22 114.5 reading-advantage:build:   [90m80 |[0m ...s: readFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate....[0m
+Step #0: #22 114.5 reading-advantage:build:   [90m81 |[0m ...ileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimpo..[0m.
+Step #0: #22 114.5 reading-advantage:build: [33m[1m>[0m [90m82 |[0m ...ync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.me...
+Step #0: #22 114.5 reading-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+Step #0: #22 114.5 reading-advantage:build:   [90m83 |[0m ...
+Step #0: #22 114.5 reading-advantage:build:   [90m84 |[0m ...
+Step #0: #22 114.5 reading-advantage:build:   [90m85 |[0m ...
+Step #0: #22 114.5 reading-advantage:build:
+Step #0: #22 114.5 reading-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+Step #0: #22 114.5 reading-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+Step #0: #22 114.5 reading-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+Step #0: #22 114.5 reading-advantage:build: To resolve this, you can
+Step #0: #22 114.5 reading-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+Step #0: #22 114.5 reading-advantage:build: - only use them in development, or
+Step #0: #22 114.5 reading-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+Step #0: #22 114.5 reading-advantage:build: - remove them.
+Step #0: #22 114.5 reading-advantage:build:
+Step #0: #22 114.5 reading-advantage:build: Import trace:
+Step #0: #22 114.5 reading-advantage:build:   App Route:
+Step #0: #22 114.5 reading-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+Step #0: #22 114.5 reading-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+Step #0: #22 114.5 reading-advantage:build:     ./packages/domain/dist/sales-mastery.js
+Step #0: #22 114.5 reading-advantage:build:     ./packages/domain/dist/index.js
+Step #0: #22 114.5 reading-advantage:build:     ./apps/reading-advantage/app/api/v1/apk/content/route.ts
+Step #0: #22 114.5 reading-advantage:build:
+Step #0: #22 114.5 reading-advantage:build:
+Step #0: #22 114.5 reading-advantage:build:   Finalizing page optimization ...
+Step #0: #22 117.8 reading-advantage:build:
+Step #0: #22 117.8 reading-advantage:build: Route (app)
+Step #0: #22 117.8 reading-advantage:build: ┌ ○ /_not-found
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/[...not-found]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/about
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/admin/article-creation
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/admin/dashboard
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/admin/management
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/admin/reports
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/admin/reports/[classroomId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/admin/teacher-assignments
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/auth/forgot-password
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/auth/signin
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/auth/signup
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/authors
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/contact
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/level
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/privacy-policy
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/role-selection
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/settings/user-profile
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/assignments
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/dashboard
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/games
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/games/apk/[cartridgeId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/games/sentence/[gameId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/games/vocabulary/[gameId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/goals
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/history
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/host-proof/games
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/lesson/[articleId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/read
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/read/[articleId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/reports
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/sentences
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/stories
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/stories/[storyId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/stories/[storyId]/[chapterNumber]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/student/vocabulary
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/system/dashboard
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/system/handle-passages
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/system/license
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/system/reports
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/system/reports/[licenseId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/system/schooldashboard
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/assignments
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/assignments/[classroomId]/[articleId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/class-roster
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]/create-new-student
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]/history/[studentId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/dashboard
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/enroll-classes/[studentId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/game-challenges
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/my-classes
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/my-students
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/passages
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/reports
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/reports/[classroomId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/student-progress/[studentId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/unenroll-classes/[studentId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/teacher/workbook-generator
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /[locale]/terms
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/auth/callback/google
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/auth/check-password-set
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/auth/google
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/auth/impersonate
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/auth/login
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/auth/logout
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/auth/register
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/auth/reset-password
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/auth/session
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/auth/signup
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/host-proof/games/completions
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/trpc/[trpc]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/activity
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/activity/active-users
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/activity/all
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/activity/daily-active-users
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/activity/update-all-activity
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/admin/alerts
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/admin/dashboard
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/admin/overview
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/admin/segments
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/admin/teacher-assignments
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/admin/teacher-effectiveness
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/ai/insights/action
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/ai/insights/cache
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/ai/insights/dismiss
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/ai/insights/refresh
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/ai/summary
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/apk/challenges
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/apk/challenges/classes
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/apk/challenges/runs
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/apk/challenges/teacher-classes
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/apk/complete
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/apk/content
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/apk/rpg
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/export-workbook
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/laq
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/laq/[question_id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/laq/[question_id]/feedback
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/laq/[question_id]/getxp
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/mcq
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/mcq/[question_id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/sa
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/sa/[question_id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/sa/[question_id]/rate
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/translate
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/generate
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/generate/custom-generate
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/generate/custom-generate/user-generated
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/generate/custom-generate/user-generated/[articleId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/genres
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/articles/validate
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/assignment-notifications
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/assignments
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/assistant/chatbot
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/assistant/chatbot-question
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/assistant/stories-translate/[storyId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/assistant/stories-translate/[storyId]/[chapterNumber]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/assistant/stories-wordlist
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/assistant/stories-wordlist/[storyId]/[chapterNumber]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/assistant/translate
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/assistant/translate/[article_id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/assistant/ts-fsrs-test/flash-card/[id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/assistant/wordlist
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/achived
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/assignment-notifications/history
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/assignment-notifications/send
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/assignments
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/assignments/[assignmentId]/students
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/enroll
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/overview
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/students
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/teachers
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/unenroll
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/all-students
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/oauth2/callback
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/oauth2/classroom/courses
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/oauth2/classroom/courses/[courseId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/oauth2/link
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/oauth2/unlink
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/students
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/students/[studentId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/students/[studentId]/assignment-notifications/[notificationId]/acknowledge
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/students/[studentId]/assignment-notifications/check/[assignmentId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/students/[studentId]/assignment-notifications/unread
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/students/enroll
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/students/unenroll
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/teachers
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/xp-chart
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/xp-custom-range
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/classroom/xp-per-students/[classroomId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/demo/accounts
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/demo/refresh
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/demo/status
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/flashcard/cloze-test/results
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/flashcard/deck-id
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/flashcard/deck-info
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/flashcard/decks/[deckId]/sentences-for-cloze
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/flashcard/decks/[deckId]/sentences-for-ordering
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/flashcard/decks/[deckId]/words-for-ordering
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/flashcard/progress/[id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/flashcard/progress/client
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/flashcard/progress/update
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/flashcard/sentence-ordering
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/flashcard/sentences/[id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/flashcard/stats/[id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/flashcard/vocabularies/[id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/flashcard/word-ordering
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/castle-defense/complete
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/castle-defense/ranking
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/castle-defense/sentences
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/dragon-flight/complete
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/dragon-flight/ranking
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/dragon-flight/vocabulary
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/dragon-rider/complete
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/dragon-rider/ranking
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/dragon-rider/vocabulary
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/enchanted-library/complete
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/enchanted-library/ranking
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/enchanted-library/vocabulary
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/magic-defense/complete
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/magic-defense/ranking
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/magic-defense/vocabulary
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/potion-rush/complete
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/potion-rush/ranking
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/potion-rush/sentences
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/rpg-battle/complete
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/rpg-battle/ranking
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/rpg-battle/vocabulary
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/rune-match/complete
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/rune-match/ranking
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/rune-match/vocabulary
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/wizard-vs-zombie/complete
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/wizard-vs-zombie/ranking
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/games/wizard-vs-zombie/vocabulary
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/goals
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/goals/[id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/goals/[id]/progress
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/goals/recommendations
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/goals/summary
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/health/database
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/lesson/[userId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/lesson/[userId]/quize-performance
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/lesson/sentences/[articleId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/lesson/sentences/update/[sentenceId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/lesson/words/[articleId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/lesson/words/update/[wordId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/level-test
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/level-test/chat
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/level-test/placement
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/licenses
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/licenses/[id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/metrics
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/metrics/activity
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/metrics/alignment
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/metrics/assignments
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/metrics/assignments/funnel
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/metrics/cache
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/metrics/dashboard-summary
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/metrics/genres
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/metrics/health
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/metrics/srs
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/metrics/srs/actions
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/metrics/srs/refresh
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/metrics/stream
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/metrics/system
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/metrics/velocity
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/passage
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/passage/[articleId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/stories
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/laq
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/laq/[questionNumber]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/laq/[questionNumber]/feedback
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/laq/[questionNumber]/getxp
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/mcq
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/mcq/[questionNumber]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/sa
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/sa/[questionNumber]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/sa/[questionNumber]/rate
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/stories/generate
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/student/me
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/system/dashboard
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/system/dashboard/getArticleByTypeGenre
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/system/dashboard/xpBySchools
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/system/licenses
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/system/lowest-rated-articles
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/system/refresh-views
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/system/refresh-views/manual
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/system/school-classrooms
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/system/school-xp
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/teacher/class/[classroomId]/accuracy
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/teacher/class/[classroomId]/export
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/teacher/class/[classroomId]/overview
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/teacher/classes
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/teacher/classroom/[classroomId]/goals
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/teacher/classroom/[classroomId]/goals/[goalId]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/teacher/overview
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/telemetry/dashboard
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/users
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/users/[id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/users/[id]/activity-data
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/users/[id]/activitylog
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/users/[id]/reset-all-progress
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/users/[id]/student-data
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/users/[id]/xp-logs
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/users/assignments
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/users/ranking
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/users/ranking/[id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/users/records/[id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/users/sentences/[id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/users/vocabularies/[id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/users/wordlist/[id]
+Step #0: #22 117.8 reading-advantage:build: ├ ƒ /api/v1/xp
+Step #0: #22 117.8 reading-advantage:build: └ ƒ /api/v1/xp/[userId]
+Step #0: #22 117.8 reading-advantage:build:
+Step #0: #22 117.8 reading-advantage:build:
+Step #0: #22 117.8 reading-advantage:build: ƒ Proxy (Middleware)
+Step #0: #22 117.8 reading-advantage:build:
+Step #0: #22 117.8 reading-advantage:build: ○  (Static)   prerendered as static content
+Step #0: #22 117.8 reading-advantage:build: ƒ  (Dynamic)  server-rendered on demand
+Step #0: #22 117.8 reading-advantage:build:
+Step #0: #22 118.3
+Step #0: #22 118.3  Tasks:    23 successful, 23 total
+Step #0: #22 118.3 Cached:    0 cached, 23 total
+Step #0: #22 118.3   Time:    1m57.129s
+Step #0: #22 118.3
+Step #0: #22 DONE 122.8s
+Step #0:
+Step #0: #23 [runner 4/7] COPY --from=builder --chown=nextjs:nodejs /app/apps/reading-advantage/.next/standalone ./
+Step #0: #23 sha256:473730b2d4941afb3ca301dd188b0f180cd2b5d88a8bee0b741f4033667fd959
+Step #0: #23 DONE 2.0s
+Step #0:
+Step #0: #24 [runner 5/7] COPY --from=builder --chown=nextjs:nodejs /app/apps/reading-advantage/.next/static ./apps/reading-advantage/.next/static
+Step #0: #24 sha256:e085888164978a8c8a38c0d6ebfdbcc5fd776b5728e69b05d4c6db6677ee9ae8
+Step #0: #24 DONE 0.1s
+Step #0:
+Step #0: #25 [runner 6/7] COPY --from=builder --chown=nextjs:nodejs /app/apps/reading-advantage/public ./apps/reading-advantage/public
+Step #0: #25 sha256:7438089a0ec9fda0c7bb5491114af90d308d87e6492cc3a0f0f99e8b9663ec5a
+Step #0: #25 DONE 0.5s
+Step #0:
+Step #0: #26 [runner 7/7] COPY --from=builder --chown=nextjs:nodejs /app/apps/reading-advantage/docker-entrypoint.sh ./docker-entrypoint.sh
+Step #0: #26 sha256:3a767f6f8c627f82471c07c2b47ad3b6bee5e22e6e656acb2cebc1419d23bfc7
+Step #0: #26 DONE 0.1s
+Step #0:
+Step #0: #27 exporting to image
+Step #0: #27 sha256:e8c613e07b0b7ff33893b694f7759a10d42e180f2b4dc349fb57dc6b71dcab00
+Step #0: #27 exporting layers
+Step #0: #27 exporting layers 1.7s done
+Step #0: #27 writing image sha256:4964535053a5097757421470161b3718fb2afb4591030edaef2c24fe58978cfe done
+Step #0: #27 naming to asia-southeast1-docker.pkg.dev/reading-advantage/web/reading-advantage-web:e2e3e618d0a7022cc02df8af6e2f6cee6832549d done
+Step #0: #27 DONE 1.7s
+Finished Step #0
+Starting Step #1
+Step #1: Already have image (with digest): gcr.io/cloud-builders/docker
+Step #1: The push refers to repository [asia-southeast1-docker.pkg.dev/reading-advantage/web/reading-advantage-web]
+Step #1: 1250fd6bb114: Preparing
+Step #1: 18d43a827b40: Preparing
+Step #1: a7c548b30141: Preparing
+Step #1: bb6f305ed3e4: Preparing
+Step #1: b8b4631f202c: Preparing
+Step #1: d092ba7e6dde: Preparing
+Step #1: f06a70e4735f: Preparing
+Step #1: acb510a1dd0f: Preparing
+Step #1: 313a78c90b21: Preparing
+Step #1: 75f1d9657d88: Preparing
+Step #1: b8b4631f202c: Pushed
+Step #1: d092ba7e6dde: Pushed
+Step #1: 1250fd6bb114: Pushed
+Step #1: acb510a1dd0f: Pushed
+Step #1: f06a70e4735f: Pushed
+Step #1: a7c548b30141: Pushed
+Step #1: 75f1d9657d88: Pushed
+Step #1: 18d43a827b40: Pushed
+Step #1: 313a78c90b21: Pushed
+Step #1: bb6f305ed3e4: Pushed
+Step #1: e2e3e618d0a7022cc02df8af6e2f6cee6832549d: digest: sha256:5dbf5d6d0c89d61e6e8de40981439bb9b788cea06c873fcdf40df1909dfc990a size: 2417
+Finished Step #1
+PUSH
+Pushing asia-southeast1-docker.pkg.dev/reading-advantage/web/reading-advantage-web:e2e3e618d0a7022cc02df8af6e2f6cee6832549d
+The push refers to repository [asia-southeast1-docker.pkg.dev/reading-advantage/web/reading-advantage-web]
+1250fd6bb114: Preparing
+18d43a827b40: Preparing
+a7c548b30141: Preparing
+bb6f305ed3e4: Preparing
+b8b4631f202c: Preparing
+d092ba7e6dde: Preparing
+f06a70e4735f: Preparing
+acb510a1dd0f: Preparing
+313a78c90b21: Preparing
+75f1d9657d88: Preparing
+75f1d9657d88: Layer already exists
+1250fd6bb114: Layer already exists
+d092ba7e6dde: Layer already exists
+bb6f305ed3e4: Layer already exists
+18d43a827b40: Layer already exists
+313a78c90b21: Layer already exists
+a7c548b30141: Layer already exists
+acb510a1dd0f: Layer already exists
+b8b4631f202c: Layer already exists
+f06a70e4735f: Layer already exists
+e2e3e618d0a7022cc02df8af6e2f6cee6832549d: digest: sha256:5dbf5d6d0c89d61e6e8de40981439bb9b788cea06c873fcdf40df1909dfc990a size: 2417
+DONE
+--------------------------------------------------------------------------------

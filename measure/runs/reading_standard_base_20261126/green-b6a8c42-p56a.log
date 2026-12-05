@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 09fdfe60f8d5a4b90a37d0a9e8eae74b3b1d8f43
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="submit-rating-xp-red"' ; exit=0; suites_passed=1; tests_passed=6; tests_total=6
+files_changed: apps/reading-advantage/actions/rating.ts
+plan_updates: P5.6a marked [x] with [commit: 09fdfe60f] and Green evidence (late findings RB6-F1, N2, B-F4 closed); P5.6b added as [ ] after P5.6a.
+known_failures: none; the first targeted run hit a Jest transform-cache write error in /tmp/jest_rt (infra flake), cleared the stale cache, reran exit 0. The DATABASE_URL warning persists but tests run on the stateful DB fake.
+handoff: Green keeps the Red tests unchanged. submitRating now reads the article from the server database (missing id returns an error with no write), validates integer ratings 1-5, applies the shared 5-per-15-minute XP limit before any write, and awards XP through awardXpOnce (one ledger award per user and article); the caller identity rule stays and the action stays thin on the P3 server pattern. Regression: rating 11 passed; actions 15 passed; xp-authority 150 passed 14 skipped; questions|controllers 143 passed; check-types exit 0; eslint 0 errors on the changed file. No domain file changed, so no domain gate ran. phase_base_sha 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 stays in HEAD ancestry. Final Green HEAD follows the plan-evidence commit.
+END_MEASURE_AGENT_RESULT
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="submit-rating-xp-red"'

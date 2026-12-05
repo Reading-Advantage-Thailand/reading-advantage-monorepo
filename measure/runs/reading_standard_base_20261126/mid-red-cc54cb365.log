@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+red_kind: gap_closing
+track: reading_standard_base_20261126
+phase: Phase P2: Build path, local image, and QA closeouts
+baseline_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+phase_base_sha: 4909bf7a268cb19afc4cb71d5e2b81cba801bea4
+role_base_sha: cc54cb365c709a92f0fd29c2a75720f89752eccb
+head_sha: 266a42bacf21890dd51cf605297626f03fc15013
+commits: 266a42bac test(measure): cast locale catalogs through unknown
+gaps: TS2352 typing of locale-keys.test.ts
+breakage_proof: check-types exits 1 with three TS2352 errors on the direct Catalog cast before the fix and exits 0 after casting through unknown, while the locale-keys Jest test passes 2 of 2 on the fixed file and fails 1 of 2 when a required key is removed in a scratch copy
+tests_run: check-types exits 0; locale-keys Jest exits 0 with 2 passed of 2; scratch copy with a removed key exits 1 with 1 failed 1 passed; eslint exits 0 with 0 errors
+files_changed: apps/reading-advantage/__tests__/qa-lesson-page/locale-keys.test.ts
+plan_updates: none (test-only fix, no behavior or plan change)
+known_failures: none left by this fix
+handoff: no follow-up needed for this file; Green continues with the existing Red contract
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P3: Server-owned XP",
+  "baseline_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "phase_base_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "role_base_sha": "4f748e4852f5e735b0ac70f85dc2d4f3ab2b0f49",
+  "audited_head_sha": "4f748e4852f5e735b0ac70f85dc2d4f3ab2b0f49",
+  "status": "fail",
+  "summary": "The previous zero-XP game retry finding is fixed. The remediation causes a new article completion regression.",
+  "blocking_findings": [
+    "F2 [Blocker] adversarial-testing: An article that starts incomplete earns zero XP when the student completes it. The completion returns HTTP 200 with duplicate:true and xpEarned:0 instead of duplicate:false and xpEarned:10. xp-live-chapter-read-xp.test.ts:96 proves the wrong response. The change at xp-authority.ts:251 removes the zero-XP guard for every activity. Route: jr-green. This defect is in the remediation behavior."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD at entry and after the runs: 4f748e4852f5e735b0ac70f85dc2d4f3ab2b0f49. The remediation commit is b753dd4f5ad8579656ac454c10a0d281c5118da1. The record commit changes only measure files.",
+    "F1 resolved: the unchanged zero-XP retry test in xp-live-game-completion.test.ts passes. Paid sequential retries, both HTTP handler orders, concurrent duplicates, and the two-school history tests pass.",
+    "The isolated Postgres command exited 1 with 4 suites passed, 1 failed, 13 tests passed, 1 failed. It migrated successfully and printed xp_live_db_removed=1.",
+    "F2 is the only failing assertion. The test reports a completion response with zero XP and duplicate:true instead of 10 XP and duplicate:false.",
+    "The mocked Jest run exited 0 with 4 suites and 48 tests. Validation and the account isolation policy tests pass.",
+    "The app type check exited 0. The test patch passes git diff --check.",
+    "The new test is committed at 990ecba925bb9ee2a70a5ab566d3afa9f3d16b88. It is the only file in that commit. No product code changed. It leaves the audited product HEAD unchanged.",
+    "No protected database or container was touched. The original uncommitted gate logs remain unchanged."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git show --stat b753dd4f5; git diff 59026acf8..4f748e4 -- apps/reading-advantage/server/xp-authority.ts",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DATABASE_URL -u DIRECT_DATABASE_URL XP_LIVE_PORT=15473 XP_LIVE_CONTAINER=reading-xp-live-adversarial-rerun bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh \"xp-live-(game-completion|cross-route-replay|concurrent-award|history-filter|chapter-read-xp)\"' (exit 1; one named failure; container removed)",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DATABASE_URL -u DIRECT_DATABASE_URL -u XP_LIVE_STRICT -u XP_LIVE_DB CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"(activity-xp-authority|games-authority|activity-log-authority|xp-flashcard-family).test.ts\"' (exit 0; 48 passed)",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types' (exit 0)",
+    "git diff --check -- apps/reading-advantage/__tests__/xp-authority/xp-live-chapter-read-xp.test.ts (exit 0); git rev-parse HEAD (before and after the test-only commit)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/adversarial-testing-4f748e4.json",
+    "measure/runs/reading_standard_base_20261126/adversarial-testing-4f748e4.log",
+    "apps/reading-advantage/__tests__/xp-authority/xp-live-chapter-read-xp.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The new live article completion test fails on a zero-XP response."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The previous zero-XP retry test passes and the new article completion test fails on a product assertion."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The change to xp-authority.ts affects all activity types instead of only game completions."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The live command reports one named failure and successful container removal."
+    }
+  ]
+}

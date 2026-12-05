@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: fail
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: light checks only: code and diff reading, snapshot chain script, grep scans of lock call sites and consumers; no Jest run, no heavy gate, no container, no live request
+files_changed: measure/runs/reading_standard_base_20261126/review-b-523718598.json and .log only
+plan_updates: none
+known_failures: F1 High lock order inversion between the in-process award lock and the pool connection: completeLegacyGame takes a pool connection (db.transaction) and then withAwardLock inside awardXpOnce, every other award path takes withAwardLock and then a pool connection (db.transaction in performXpAward); with the default pool of 3, three game completions plus one other award of one user can hold all connections and the lock in a cycle that Postgres cannot detect; round 4 F1 itself (user_activity insert before the row lock), the production guards, the CHAPTER_READ removal, the history attribution and the snapshot chain are fixed; F2 to F6 nonblocking (O(n x m) history match, unlimited zero-XP activity writes, carried alias and bucket debt, chapter read note, migration metadata note)
+handoff: retry_implementation. Route F1 to Green. Remove withAwardLock for real databases, because SELECT FOR UPDATE on the user row already serializes awards of one user, and keep it only for isPlainMockDb tests. If the lock stays, export it, wrap the whole runWrite of completeLegacyGame in it before db.transaction, and make awardXpOnce skip the lock when tx is supplied, so every path takes the lock before a connection. Add a live test with pool max 3: three game completions of one user plus one article answer start together with Promise.all and a 10 second timeout; all four return 200 and user XP equals the sum. No product decision is needed.
+END_MEASURE_AGENT_RESULT
+High: 1
+Critical: 0

@@ -24,7 +24,9 @@
     "refresh-genre-metrics": "tsx scripts/refresh-genre-metrics.ts",
     "refresh:demo": "tsx scripts/refresh-demo-data.ts",
     "check:demo": "tsx scripts/check-demo-data.ts",
-    "check:teacher": "tsx scripts/check-teacher-classrooms.ts"
+    "check:teacher": "tsx scripts/check-teacher-classrooms.ts",
+    "smoke-user": "tsx scripts/create-smoke-user.ts",
+    "system-accounts": "tsx scripts/create-system-accounts.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "catalog:",

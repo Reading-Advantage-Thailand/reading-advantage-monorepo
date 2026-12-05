@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: XP authority 140 pass; Reading 1302 pass; live XP 79 pass; type check, lint, baseline subsets and live check self-test pass; nine ordinary live games and retries pass; mixed history and alias cases pass; legacy history and drizzle-kit check fail
+files_changed: measure/runs/reading_standard_base_20261126/review-a-a90298c8b.json and .log only
+plan_updates: none
+known_failures: F1 remains blocking; F3 F6 F7 closed on real ordinary cases; F15 F16 F17 blocking changed-line defects; cleanup permission denied
+handoff: retry_recommendation escalate_human. The authorized remediation round is exhausted. Route the remaining findings to the owner. Chapter-read XP: retain zero as the prior rule, or explicitly approve a new 10 XP award. Owner cleanup command: docker rm -f reading-review-a-p3-511891c.
+END_MEASURE_AGENT_RESULT

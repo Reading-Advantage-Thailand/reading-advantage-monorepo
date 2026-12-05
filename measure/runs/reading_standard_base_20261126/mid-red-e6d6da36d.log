@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: e6d6da36d3e5402e9b7dcebdd019126dd780f7b4
+baseline_sha: e6d6da36d3e5402e9b7dcebdd019126dd780f7b4
+head_sha: 6e4fc860b7ecb113e2a214e5028ad27b0b475d5a
+commits: b76b37a g1 live history attribution | 4623e62 g2 drizzle metadata check | 33ea890 g3 chapter read correction plus live cases | ae0d64d g4 production guard | eab0547 g5 live concurrent award | bb3b3d7 g6 db isolation guard | 6e4fc86 plan round 4 evidence
+tests_run: xp-live-db.sh --self-test exit 0; G1 1 failed/1 passed (reading row 10 instead of 0) | G2 real drizzle-kit check exit 1 on 0074/0075 collision | G3 live 3 failed (read 10 vs 0, flow 20 vs 10), E3 corrected to exact XP | G4 stateful 2 failed (200 vs 500, plain tx resolves vs throws) | G5 live 2-lane 1 passed/1 failed, 8-lane 2 failed by 10 s watchdog timeout (deadlock proof) | G6 guard 3 passed as cheap guard
+files_changed: xp-live-history-attribution, drizzle-meta.sh, xp-live-mixed-history E3 correction, xp-live-chapter-read-xp, xp-no-transaction-guard, xp-live-concurrent-award, xp-live-db helpers and guard, xp-live-db.sh pattern and marker, plan.md round 4 block
+plan_updates: R3.7/R3.8 [~] already open; Remediation round 4 block with one failing-assertion line per class G1..G6 plus R3.7 evidence
+known_failures: G1 legacy rating XP on reading row | G2 snapshot collision | G3 chapter read 10 vs 0 and flow 20 vs 10 | G4 no fail-closed without transaction | G5 eight-lane same-user hang | G6 passes as guard only
+handoff: no production code touched; E3 correction is the only assertion change; stranded audit container and protected DBs untouched
+red_kind: gap_closing
+gaps: G1 G2 G3 G4 G5 G6
+breakage_proof: the stateful fake and the shipped readers pass the legacy-key, snapshot-pair, extra-award, missing-guard, hang-free and unguarded-truncate cases these Red tests reject.
+END_MEASURE_AGENT_RESULT

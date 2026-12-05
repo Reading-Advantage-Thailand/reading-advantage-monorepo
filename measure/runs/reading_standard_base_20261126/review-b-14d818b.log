@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P4: Proxy, final gates, and the final review deploy
+commits: none
+tests_run: targeted Vitest 30/30 pass; bash -n 26/26 pass; six-path provenance comparison passes; SQL review static only
+files_changed: measure/runs/reading_standard_base_20261126/review-b-14d818b.json and .log only
+plan_updates: none
+known_failures: F4 incomplete exact membership boundary; F6 automatic creator membership blocks fresh role setup for a non-superuser administrator
+handoff: Fail. F1, F2, F3 and F5 closed. Route F4 and F6 to Green. F6 is a defect in the remediation lines. F7 is nonblocking. Do not deploy on this HEAD.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

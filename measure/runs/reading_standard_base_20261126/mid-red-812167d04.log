@@ -1,0 +1,16 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P2: Build path, local image, and QA closeouts
+baseline_sha: 812167d047414a0afa3e9e5121d01e4119b620ca
+commits: add20d4f8 test(measure): accept the PM-verified P1.9 line
+tests_run: plan-path-check.sh --self-test exits 0 with 3 checks PASS=3 FAIL=0 (old [b] exits 0, new [x] PM-verified exits 0, neither exits 1 with missing_anchor=P1.9-deferred); plan-path-check.sh plan.md exits 0 with plan_path_lines=269 plan_path_checked=78 plan_path_failed=0; HEAD check on new-form fixture exits 1 with missing_anchor=P1.9-deferred
+files_changed: measure/tracks/reading_standard_base_20261126/checks/plan-path-check.sh
+plan_updates: none (plan.md untouched per order; Green flips P1.9 after this commit)
+known_failures: none
+handoff: Green flips P1.9 to [x] with PM-verified and a 7-char SHA; the check now accepts that form. phase_base_sha was not supplied, so baseline_sha is the verified role base (=HEAD, tree clean); the supplied role_base_sha string dropped one hex char and was corrected to 812167d047414a0afa3e9e5121d01e4119b620ca. No other anchor or assertion changed.
+red_kind: gap_closing
+gaps: P1.9 anchor accepts the PM-verified form
+breakage_proof: HEAD check on the [x] PM-verified plus SHA fixture exits 1 with missing_anchor=P1.9-deferred while the new check exits 0
+END_MEASURE_AGENT_RESULT

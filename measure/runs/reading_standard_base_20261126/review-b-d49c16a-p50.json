@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P5: Production data migration and cutover (light gates)",
+  "baseline_sha": "d49c16aa08ed08a161cec614d522450945b8e52b",
+  "role_base_sha": "d49c16aa08ed08a161cec614d522450945b8e52b",
+  "phase_base_sha": "1ac18ad6ccb32d14ab3f5f034647cd4948f51c15",
+  "audited_head_sha": "d49c16aa08ed08a161cec614d522450945b8e52b",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "The phase diff from 1ac18ad6c to d49c16aa0 changes the Google OAuth adapter, both Reading OAuth routes, credential login, and auth environment validation. The P5.0 plan requires a sign-in review; the general test strategy has no separate P5 section."
+  ],
+  "status": "pass",
+  "summary": "The account binding, state claim, trusted redirect, and shared attempt budget pass the scoped review. Two residual low-severity gaps remain. No Blocker or Major remains under the stated late-finding rule.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F4 residual [Nit] review-b: google.ts:103-106,175-177 returns 503 on missing configuration without clearing the OAuth cookies. No provider call or session occurs. The cookies expire after ten minutes. Clear these cookies in the configuration error response to satisfy the every-outcome cleanup requirement.",
+    "F6 residual [Nit] review-b: login.ts:173-179 still skips the email lookup when an email-shaped identifier is itself a username. Lines 190-203 also run an additional canonical rate check for a known alias. Thus the shared attempt budget is fixed, but full timing and response equivalence is not proven. The unknown-email test at login-canonical-key.test.ts:122-129 counts only direct select calls. This residual account-existence privacy gap is not an authentication bypass or production break. Record it as follow-up under the stated severity rule."
+  ],
+  "evidence": [
+    "Git HEAD at entry and last check: d49c16aa08ed08a161cec614d522450945b8e52b. Role base and audited HEAD match. The corrected phase base 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 is an ancestor. The tracked app and package working-tree diff is empty.",
+    "Remediation diff 39289cbea..d49c16aa0 changes seven existing or new auth implementation and test files in packages, plus the Reading Jest configuration and setup file. It also changes Measure records, including parallel P4 receipts. No migration or schema source changed.",
+    "F1 closed: google-oauth.ts:242-265 requires verified email, resolves an existing subject directly, and selects up to two email matches for an unbound subject. Multiple matches refuse before any write. google-oauth-resolve.test.ts:94-101 checks two users in different schools and no write.",
+    "F2 closed within the recorded policy: google-oauth.ts:248-255 requires the exact account ID and Google provider. Lines 267-285 refuse a different bound subject and update only the selected random-ID row belonging to the same user. The owner selection follows the verified unique email check. The account PK and user-provider unique constraint (schema/users.ts:60,76) prevent duplicate bindings. The update must return one row; a database conflict throws and the callback refuses at google.ts:205-212. An insert conflict rechecks the exact subject owner at google-oauth.ts:287-300. Tests at google-oauth-resolve.test.ts:110-152 cover refusal, rebind, no-row update, conflict ownership and direct linked ownership.",
+    "F2 migration condition: data-migration-map.md:99,109,381-394 now requires google_<provider_account_id> IDs and conflict checks. plan.md:593 agrees. Correctly migrated rows do not need the random-ID rebind. The rebind cannot independently prove the old subject; it is a verified-email link under the accepted residual risk. The P5.3 transform must implement the map and preserve every binding. No account ID foreign key or runtime accounts.accessToken/refreshToken reference appeared in the inspected source.",
+    "F3 closed: google.ts:82-105 uses the configured URL origin only and produces a fixed 503 JSON response without configuration. Both handlers apply this guard (lines 128-136,174-177). The success and failure redirects use that origin (lines 108-113,226-229). google-handlers.test.ts:64-103 covers missing config and configured-origin redirects. The start button still points to the same app route.",
+    "F4 one-use claim closed: google.ts:179-195 validates code, cookie state and verifier before calling consumeOAuthState. google-oauth.ts:83-113 deletes expired claims only in the Google state namespace and inserts a new claim with a ten-minute expiry and onConflictDoNothing. schema/primary.ts:85-90 and drizzle/0022_flowery_black_tarantula.sql:82-86 define the composite unique key. data-migration-map.md:116-119 includes this table. The target uses the full migration chain. The table is EXEMPT in tenant-registry.ts:219; a source reference scan finds no other runtime consumer of this table. The claim is atomic via PostgreSQL uniqueness. The tests mock the persistence result; no live migration or DB concurrency test ran.",
+    "F4 test evidence: google-oauth-resolve.test.ts:179-185 checks first claim and replay result. google-handlers.test.ts:106-125 checks that a replay never reaches the provider and a bad state is never claimed. The configured callback clears both OAuth cookies on success and error redirects (google.ts:108-119,226-229). See the residual 503 cleanup Nit.",
+    "F5 closed: signin-parity-spec.md:47-71 explicitly records the takeover risk and PM acceptance dated 2026-12-02. The eligible link is a unique case-insensitive verified email match. F1/F2 constrain which existing user may be linked. google.ts:153-162 records the linking and login audit events.",
+    "F6 shared budget closed: login.ts:128-158,190-203 checks the supplied identifier and the stored username canonical key. Failure and success update both keys where distinct. rate-limit.ts:392-420,450-470 confirms the IP bucket is counted once and the username bucket is shared. login-canonical-key.test.ts:73-118 tests canonical block, shared keys and reset. Lines 121-140 test miss shape and duplicate email refusal. login.ts:205-239 adds a dummy credential lookup for unknown users. Generic credential failure messages remain. Full timing equivalence is not established; see residual F6 Nit.",
+    "F7 closed for the changed Google flow: google.ts:35-46,159-162,189-223 catches provider, DB, session and audit errors and logs fixed codes only. google-handlers.test.ts:128-158 checks the failure paths with synthetic sensitive markers. audit.ts:75-98 throws rather than logs DB exceptions; the Google caller catches them. No token, code, password or secret is in the explicit Google audit payload. Existing password-route diagnostics are unchanged.",
+    "F8 closed: google-oauth.ts:242-244 requires email_verified true and an email before the subject lookup. google-oauth-resolve.test.ts:154-165 checks that a previously linked subject with an unverified email is refused, and that a missing email is refused. The spec at lines 69-71 agrees.",
+    "New-user and session boundaries remain intact: google-oauth.ts:304-328 creates a STUDENT with no school in a transaction. google-oauth-resolve.test.ts:167-175 checks these defaults. google.ts:64-70,214-229 uses the existing session creation and HttpOnly, production Secure, Lax cookies. The provider exchange remains a direct HTTPS Google userinfo flow. Existing domain and tenant authorization code is unchanged.",
+    "Test-only environment: jest.signin-parity-env.ts:1-12 uses synthetic values and checks the current Jest test path. jest.config.ts:13 imports it as a Jest setup file. A tracked source reference scan finds only that configuration reference. The file is not imported by runtime routes or the environment module. No real credentials are present.",
+    "The Red/Green command passed 17 Jest tests. The auth command passed 17 tests, including 12 new tests. The API command passed 19 new tests. All commands exited 0. The database and provider calls in the tests are mocked. No network, cloud, production write or implementation edit ran.",
+    "A2 does not apply: the full phase diff contains no draft-to-published transition. A6 does not apply: the phase diff over measure/tracks.md is empty. The P5.0 plan remains in progress pending review. No new Blocker or Major in the remediation diff meets the stated late-finding rule."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --name-status 39289cbea..HEAD; git merge-base --is-ancestor 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 HEAD; git log -5 --oneline",
+    "git diff 39289cbea..HEAD -- packages/auth/src/google-oauth.ts packages/api/src/routes/auth/google.ts packages/api/src/routes/auth/login.ts apps/reading-advantage/jest.config.ts apps/reading-advantage/jest.signin-parity-env.ts",
+    "git grep -n verificationTokens -- packages apps/reading-advantage apps/primary-advantage; git grep -n jest.signin-parity-env -- ':!measure'; git diff --name-only 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..HEAD -- measure/tracks.md; git diff --name-only HEAD -- apps packages; git rev-parse HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"signin-parity\"' (exit 0; 17 tests)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd packages/auth && pnpm exec vitest run src/__tests__/google-oauth.test.ts src/__tests__/google-oauth-resolve.test.ts; a=$?; cd ../api && pnpm exec vitest run src/__tests__/google-handlers.test.ts src/__tests__/login-canonical-key.test.ts; b=$?; [ \"$a\" -eq 0 ] && [ \"$b\" -eq 0 ]' (exit 0; auth 17, API 19 tests)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-b-d49c16a-p50.json",
+    "measure/runs/reading_standard_base_20261126/review-b-d49c16a-p50.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "google-oauth.ts:242-300 constrains subject ownership and refuses ambiguous email matches; residual F4 and F6 gaps remain."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 31 new tests pass and cover refusal and conflict behavior; login-canonical-key.test.ts:122-129 does not establish full timing equivalence."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The remediation product diff changes only auth files and the Jest setup; the shared login handler affects other apps."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All 53 targeted tests pass and the findings cite source and migration lines; no live database or provider check ran."}
+  ]
+}

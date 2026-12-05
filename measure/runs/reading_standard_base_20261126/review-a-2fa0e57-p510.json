@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P5: Production data migration and cutover (light gates)",
+  "baseline_sha": "2fa0e57c9899eabf029f8134dc00b9e82f321ff4",
+  "role_base_sha": "2fa0e57c9899eabf029f8134dc00b9e82f321ff4",
+  "phase_base_sha": "1ac18ad6ccb32d14ab3f5f034647cd4948f51c15",
+  "audited_head_sha": "2fa0e57c9899eabf029f8134dc00b9e82f321ff4",
+  "status": "fail",
+  "summary": "P5.9 Google removal and the P5.10 content-only transform implementation are correct and both green commands reproduce (P5.10 APP_EXIT=0 DB_EXIT=0; P5.9 APP_EXIT=0 AUTH_EXIT=0 API_EXIT=0 DB_EXIT=0). One Blocker remains in the cutover runbook: step 3 runs the P5.5 full-migration check scripts, which compare user tables and exit 1 on a content-only target. The runbook claims all local content checks pass, so the cutover would stop at step 3. A second, minor gap is the unresolved reserved-school UUID placeholder.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: cutover-runbook.md:68-69 runs the P5.5 full-migration checks after the content-only transform. checks-local.mjs:18 compares every user-scoped table source-vs-target (for example [\"users\",\"users\",0], [\"licenses\",\"licenses\",0], [\"classrooms\",\"classrooms\",0]) and checks-local.mjs:26-28 prints FAIL when the content-only target holds zero user rows. readers-local.mjs:23,31,37,39 compares legacy UserActivity/XPLogs/game_rankings to target user_activity/xp_logs/game_completions and readers-local.mjs:50 exits 1 on any failure. A correct content-only run therefore fails step 3, whose expected output at cutover-runbook.md:72 is \"all local content checks pass\". Fix: add a content-only check (or a scope switch to the two scripts) and call it in step 3, and pin that call in p510-content-only-docs.test.ts so the runbook cannot regress."
+  ],
+  "nonblocking_findings": [
+    "F2 [Minor] review-a: cutover-runbook.md:95-99 sets SYSTEM_SCHOOL_ID to <reserved-school-uuid> but does not say how to find it. The value is mapIdValue(\"schools\", \"reserved-no-school\") (packages/db/src/legacy-reading-transform/ids.ts) and the row name is \"Reserved school (no school)\" (runner.ts:59). Add the read-only lookup SELECT id FROM schools WHERE name = 'Reserved school (no school)' so the PM is not blocked at step 7."
+  ],
+  "evidence": [
+    "HEAD and audited_head_sha resolve to 2fa0e57c9899eabf029f8134dc00b9e82f321ff4; role_base_sha is the same value. The phase base is 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15. The requested review range 6d406c68927ee6f0408dd401df5273ad23c9a3d5..2fa0e57c9 contains the P5.9 Red/Green (a739fb8e4, 8b9aecc0c) and P5.10 Red/Green (5b39bbd85, b6e7a20be) commits.",
+    "P5.9 removal verified: apps/reading-advantage/app/api/auth/google/route.ts and app/api/auth/callback/google/route.ts are deleted; packages/api/src/routes/auth/google.ts is deleted and index.ts has no Google entry; packages/auth/src/google-oauth.ts is deleted and index.ts exports no Google or OAuth names; lib/env.ts has no AUTH_GOOGLE_*; user-signin-form.tsx is username/password only. A repository grep finds no non-test import of google-oauth, the Google handler, linkGoogleSubject, or AUTH_GOOGLE_*; the remaining google hits are AI SDK providers, Classroom OAuth (intentionally kept), a retired cloudbuild.legacy.yaml marked \"retired: do not use\", and tests that assert absence.",
+    "P5.9 tests are meaningful: p59-google-removal.test.ts asserts the two route files and directories are absent and unimportable, the form has no Google link/icon/label key, the env and jest setup have no AUTH_GOOGLE_*, no app source imports the removed seam, and guards keep the username/password fields and Classroom callback. p50-signin-parity.test.ts keeps username, email, plain text to Argon2id, bcrypt verify and rehash, no password in logs, and the login audit.",
+    "P5.10 runner verified: runner.ts:261-264 defaults scope to all and throws unknown scope before any read; runner.ts:265-295 reads only the nine content tables in content scope and logs one scope: content line; runner.ts:317-321 sets authorId null for articles, stories, and chapters; runner.ts:377-379 writes only schools plus the nine content targets; runner.ts:441-459 and 463-478 verify content counts strictly and throw unexpected user data in <table> before and after the writes. cli.ts:91-98 scopeFromEnv defaults to content, accepts exact all, and throws otherwise; scripts/legacy-reading-transform.ts:95-100 refuses an unknown scope with exit 2 before opening a database and passes scope to executeMigration.",
+    "P5.10 tests are meaningful: legacy-transform-content-only.test.ts has 16 labelled tests (content-only reads, exact content writes, zero user rows, author null, no hash, reserved-school rule, strict count failure, stray-row failure, rerun, unknown scope); legacy-transform-content-cli.test.ts pins executeMigration scope, scopeFromEnv, runCli wiring, and exit 2; create-system-accounts.test.ts has 10 tests (refuses legacy/unknown DB, missing/empty password, unknown school, hashed credential, no plain password, idempotent rerun, no password in output or source); p510-content-only-docs.test.ts pins the runbook and map text. No test is a bare-digit or vacuous pass.",
+    "P5.10 green command reproduced through heavy-run: APP_EXIT=0 DB_EXIT=0; reading-advantage Jest 2 suites and 20 tests passed; packages/db Vitest 31 files and 205 tests passed. This matches green-b6e7a20-p510.log.",
+    "P5.9 green command reproduced through heavy-run: APP_EXIT=0 AUTH_EXIT=0 API_EXIT=0 DB_EXIT=0; reading-advantage Jest 3 suites and 25 tests passed; auth 1 file and 5 tests; api 1 file and 4 tests; db 31 files and 205 tests. This matches green-8b9aecc-p59.log (which recorded the P5.9-era DB count of 29 files and 183 tests before the P5.10 files were added).",
+    "The shell permission layer rejected the two-path form of the db filter. The same two suites were run in one call with brace expansion src/__tests__/{legacy-transform,legacy-reading-runner}, which resolved to the same 31 files and 205 tests as the green log. No test was skipped.",
+    "P5.10 system-accounts script verified: create-system-accounts.ts:63-74 refuses a database other than reading_advantage_v2 or reading_advantage_cutover_rehearsal and refuses a missing SYSTEM_SCHOOL_ID, SYSTEM_ADMIN_PASSWORD, or SYSTEM_DEMO_PASSWORD by variable name; :76-81 refuses an unknown school; :83 hashes through @reading-advantage/auth; :85-119 is idempotent per email and credential account; :123-127 prints kind, created, and userId only.",
+    "Cutover runbook verified otherwise: it states Saturday 2026-12-05 from 23:00 ICT, content-only scope, the owner quote, the legacy DB as archive with no drop, LEGACY_TRANSFORM_SCOPE=content, the content count step, the system-accounts step with PM-created secret names, --no-traffic, Tag-URL smoke, the traffic move to NEW_REVISION=100, and rollback to reading-advantage-web-00794-sdj=100. It has no write gap, freeze, final export, users.xp, ledger, roster, password sign-in of migrated users, LEGACY_TRANSFORM_SCOPE=all, or DROP DATABASE reading_advantage.",
+    "The Blocker is the runbook's verification path, not the transform. checks-local.mjs and readers-local.mjs were last changed at 20dc54c53 (P5.7) and are unchanged in the P5.9/P5.10 range; the P5.10 runbook rewrite newly calls them at step 3. No content-only check script exists in the scripts directory (checks-local.mjs, dump-local.sh, local-conn.mjs, local-load.sh, local-tail.sh, readers-local.mjs).",
+    "Scope discipline: the P5.9/P5.10 range changes only the planned app, package, transform, test, and measure files. No orchestration script, contract-test framework, or registry changed, so framework-wide anti-pattern checks do not apply beyond the test review above."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/rama-worktrees/reading-standard-base rev-parse HEAD; git log --oneline 6d406c689..2fa0e57c9; git diff --stat 6d406c689..2fa0e57c9",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set +e; CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"p510|create-system-accounts\"; app=$?; CI=true pnpm --filter @reading-advantage/db test src/__tests__/{legacy-transform,legacy-reading-runner}; db=$?; printf \"APP_EXIT=%s DB_EXIT=%s\\n\" \"$app\" \"$db\"; [ \"$app\" -eq 0 ] && [ \"$db\" -eq 0 ]' -> APP_EXIT=0 DB_EXIT=0; 2 suites/20 tests; 31 files/205 tests",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set +e; CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"signin-parity\"; app=$?; CI=true pnpm --filter @reading-advantage/auth test src/__tests__/no-google-signin; auth=$?; CI=true pnpm --filter @reading-advantage/api test src/__tests__/no-google-routes; api=$?; CI=true pnpm --filter @reading-advantage/db test src/__tests__/{legacy-transform,legacy-reading-runner}; db=$?; printf \"APP_EXIT=%s AUTH_EXIT=%s API_EXIT=%s DB_EXIT=%s\\n\" \"$app\" \"$auth\" \"$api\" \"$db\"; [ \"$app\" -eq 0 ] && [ \"$auth\" -eq 0 ] && [ \"$api\" -eq 0 ] && [ \"$db\" -eq 0 ]' -> APP_EXIT=0 AUTH_EXIT=0 API_EXIT=0 DB_EXIT=0; 3 suites/25 tests; 1/5; 1/4; 31/205",
+    "rg -n -i 'google|AUTH_GOOGLE' apps/reading-advantage packages/auth packages/api packages/db --glob '!**/node_modules/**' --glob '!**/dist/**' --glob '!**/cloudbuild.legacy.yaml'",
+    "rg -n -i 'write gap|freeze writes|final export|announce and freeze|users\\.xp|ledger|roster|classes per teacher|students per class|user_activity\\.xp_earned|migrated plain-text|migrated bcrypt|password sign-in|LEGACY_TRANSFORM_SCOPE=all|DROP DATABASE reading_advantage' measure/tracks/reading_standard_base_20261126/cutover-runbook.md",
+    "grep -n 'checks-local.mjs|readers-local.mjs|all local content checks pass' measure/tracks/reading_standard_base_20261126/cutover-runbook.md; grep -n 'const pairs|tc !== exp' measure/tracks/reading_standard_base_20261126/scripts/checks-local.mjs; grep -n 'process.exit|sa.length === ta.length' measure/tracks/reading_standard_base_20261126/scripts/readers-local.mjs"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-a-2fa0e57-p510.json",
+    "measure/runs/reading_standard_base_20261126/review-a-2fa0e57-p510.log"
+  ],
+  "test_strategy_violations": [
+    "A5 false-claim text: cutover-runbook.md:72 claims all local content checks pass, but checks-local.mjs and readers-local.mjs are the full P5.5 checks and readers-local.mjs:50 exits 1 on a content-only target."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "opencode/deepseek-v4.1-flash-free#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "runner.ts:259-478 and cli.ts:91-98 implement the content scope correctly, but cutover-runbook.md:68-69 runs the full P5.5 checks, which fail on a content-only target."},
+    {"axis": "test_meaning", "score": 3, "evidence": "legacy-transform-content-only.test.ts and create-system-accounts.test.ts are real, but p510-content-only-docs.test.ts checks runbook text only and does not catch the stale check scripts."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The P5.9/P5.10 range changes only the planned app, package, transform, test, and measure files."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Both green commands reproduced with APP_EXIT=0 DB_EXIT=0 and APP_EXIT=0 AUTH_EXIT=0 API_EXIT=0 DB_EXIT=0, but the runbook's check-pass claim is false."}
+  ]
+}

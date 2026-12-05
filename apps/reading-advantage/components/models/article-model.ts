@@ -144,6 +144,7 @@ export interface Article {
   created_at: string;
   average_rating: number;
   timepoints: Timepoint[];
+  audio_url?: string | null;
   type: string;
   title: string;
   cefr_level: string;

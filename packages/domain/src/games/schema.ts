@@ -115,7 +115,31 @@ export const gameCompletionInputSchema = z
     clientTimestamp: z.number().int(),
     metadata: completionMetadataSchema.optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((input, context) => {
+    if (input.correctAnswers > input.totalAttempts) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Correct answers cannot exceed total attempts",
+        path: ["correctAnswers"],
+      });
+    }
+    const expectedAccuracy =
+      input.totalAttempts === 0
+        ? 0
+        : input.correctAnswers / input.totalAttempts;
+    if (
+      input.totalAttempts === 0
+        ? input.accuracy !== 0
+        : Math.abs(input.accuracy - expectedAccuracy) > 0.01
+    ) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Accuracy must match correct answers and total attempts",
+        path: ["accuracy"],
+      });
+    }
+  });
 
 /**
  * Server-completed game-completion result. Returned by `recordGameCompletion`

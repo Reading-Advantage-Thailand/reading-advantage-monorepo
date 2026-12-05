@@ -7,7 +7,7 @@ import {
 } from "@reading-advantage/auth";
 import { getReadToSelectAudioCompletionCounts } from "@reading-advantage/game-contracts";
 import type { TenantDB } from "../db-contract.js";
-import { gameCompletions, users, xpLogs } from "@reading-advantage/db/schema";
+import { gameCompletions, userActivity, users, xpLogs } from "@reading-advantage/db/schema";
 import { gameCompletionInputSchema } from "./schema.js";
 import { calculateGameXP } from "./xp.js";
 import { grantCompletionCosmetics } from "../rpg/mutations.js";
@@ -21,6 +21,27 @@ import type {
 // db-contract.ts), but the existing signature types it as DB. Cast
 // here so we can call `.unscoped()` for the REFERENTIAL xpLogs insert.
 type TenantTx = TenantDB;
+
+/**
+ * Reports a violation of the shared partial game key only.
+ * A typed-key violation stays an error; the game-key replay is a duplicate.
+ * @param error Error thrown by the ledger insert.
+ * @returns True when the error chain names the partial game index.
+ */
+function isGameKeyUniqueViolation(error: unknown): boolean {
+  let current = error;
+  const seen = new Set<unknown>();
+  let uniqueViolation = false;
+  let gameKeyConstraint = false;
+  while (current !== null && typeof current === "object" && !seen.has(current)) {
+    seen.add(current);
+    if ((current as { code?: unknown }).code === "23505") uniqueViolation = true;
+    const message = current instanceof Error ? current.message : String(current);
+    if (message.includes("xp_logs_game_activity_unique")) gameKeyConstraint = true;
+    current = (current as { cause?: unknown }).cause;
+  }
+  return uniqueViolation && gameKeyConstraint;
+}
 
 /**
  * Records a single game completion with race-safe fire-once idempotency.
@@ -116,6 +137,31 @@ export async function recordGameCompletion({
     return { xpEarned: 0, activityId, duplicate: true, status: 200 };
   }
 
+  // A legacy zero-XP completion writes its user_activity row but no ledger
+  // row. When the same game key arrives here with zero XP and no
+  // gameCompletions row, that legacy row marks a retry, so report a
+  // duplicate without writing anything. Paid attempts keep the existing
+  // ledger-owned duplicate path below, so no paid behavior changes.
+  if (xpEarned === 0) {
+    const raw = db.unscoped(
+      "userActivity is REFERENTIAL; the legacy game route owns completion rows on the shared game key",
+    );
+    const [legacyCompletion] = await raw
+      .select({ id: userActivity.id })
+      .from(userActivity)
+      .where(
+        and(
+          eq(userActivity.userId, user.id),
+          eq(userActivity.targetId, activityId),
+          eq(userActivity.completed, true),
+        ),
+      )
+      .limit(1);
+    if (legacyCompletion) {
+      return { xpEarned: 0, activityId, duplicate: true, status: 200 };
+    }
+  }
+
   // Dual-write in a single transaction. Either both rows commit, or neither
   // does — atomic with respect to a unique-violation on either side.
   //
@@ -128,7 +174,9 @@ export async function recordGameCompletion({
     );
   }
   const schoolId = tenant.schoolId;
-  const inserted = await db.transaction(async (rawTx) => {
+  const inserted = await (async () => {
+    try {
+      return await db.transaction(async (rawTx) => {
       // rawTx is a TenantDB at runtime (see db-contract.ts) — cast so
       // we can call `.unscoped()` for the REFERENTIAL xpLogs insert.
       const tx = rawTx as unknown as TenantTx;
@@ -169,10 +217,10 @@ export async function recordGameCompletion({
       });
       if (!savedCompletion) return null;
       // xpLogs is REFERENTIAL (no schoolId) — bypass TenantDB scoping for
-      // this single insert. The unique constraint on (userId, activityId)
-      // catches the race even though the table is unscoped.
+      // this single insert. The partial game index owns the key shared with
+      // the legacy route, so a cross-route replay raises a unique violation.
       const rawXpLogsTx = tx.unscoped(
-        "xpLogs is REFERENTIAL; race-safe fire-once is enforced by the unique constraint on (user_id, activity_id) added in Phase 4 Decision 4.1 §2",
+        "xpLogs is REFERENTIAL; the typed key and the partial game index enforce fire-once across routes",
       );
       await rawXpLogsTx.insert(xpLogs).values({
         userId: user.id,
@@ -223,7 +271,16 @@ export async function recordGameCompletion({
         });
       }
       return { id: savedCompletion.id as string | undefined };
-    });
+      });
+    } catch (error) {
+      // A replay on the shared game key never commits a second award. The
+      // failed transaction rolls back the completion row as well.
+      if (isGameKeyUniqueViolation(error)) {
+        return null;
+      }
+      throw error;
+    }
+  })();
 
   if (!inserted) {
     return { xpEarned: 0, activityId, duplicate: true, status: 200 };

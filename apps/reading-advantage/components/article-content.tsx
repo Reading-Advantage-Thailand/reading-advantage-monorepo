@@ -3,6 +3,7 @@ import {
   getGcsTtsAudioUrl,
   getGcsWordAudioUrl,
 } from "@/lib/gcs-url";
+import { resolveDemoMediaUrl } from "@/lib/demo-media";
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { Article } from "./models/article-model";
 import { cn, splitTextIntoSentences } from "@/lib/utils";
@@ -66,6 +67,10 @@ export default function ArticleContent({
   userId,
 }: Props) {
   const t = useScopedI18n("components.articleContent");
+  const hasTimepoints =
+    Array.isArray(article.timepoints) && article.timepoints.length > 0;
+  const articleAudioUrl = article.audio_url;
+  const hasAudio = hasTimepoints || Boolean(articleAudioUrl);
   const sentences = useMemo(
     () => splitTextIntoSentences(article.passage, true),
     [article.passage],
@@ -75,6 +80,8 @@ export default function ArticleContent({
   const [translate, setTranslate] = React.useState<string[]>([]);
   const [isTranslate, setIsTranslate] = React.useState(false);
   const [isTranslateOpen, setIsTranslateOpen] = React.useState(false);
+  const [translationUnavailable, setTranslationUnavailable] = React.useState(false);
+  const [translationMessage, setTranslationMessage] = React.useState("");
   const locale = useCurrentLocale();
 
   // Use article.id as cache key to ensure consistency between server and client renders
@@ -82,7 +89,7 @@ export default function ArticleContent({
 
   const sentenceList: Sentence[] = useMemo(
     () =>
-      Array.isArray(article.timepoints) && article.timepoints.length > 0
+      hasTimepoints
         ? article.timepoints.map((timepoint, index) => {
             const endTime =
               index < article.timepoints!.length - 1
@@ -91,7 +98,7 @@ export default function ArticleContent({
 
             // Generate the correct audio URL with cache busting
             const audioUrl = timepoint.file
-              ? getGcsTtsAudioUrl(timepoint.file, cacheKey)
+              ? resolveDemoMediaUrl(timepoint.file, cacheKey)
               : getGcsTtsAudioUrl(`${article.id}.mp3`, cacheKey);
 
             // Use timepoint.sentences if available (new format), otherwise use split sentences (old format)
@@ -110,9 +117,11 @@ export default function ArticleContent({
             index,
             startTime: index * 2,
             endTime: (index + 1) * 2,
-            audioUrl: getGcsTtsAudioUrl(`${article.id}.mp3`, cacheKey),
+            audioUrl: articleAudioUrl
+              ? resolveDemoMediaUrl(articleAudioUrl, cacheKey)
+              : getGcsTtsAudioUrl(`${article.id}.mp3`, cacheKey),
           })),
-    [article.timepoints, article.id, sentences, cacheKey],
+    [article.timepoints, article.id, sentences, cacheKey, hasTimepoints, articleAudioUrl],
   );
   const {
     handleAudioEnded,
@@ -133,8 +142,7 @@ export default function ArticleContent({
     setIsPlaying,
     setSelectedIndex,
   } = useAudio(sentenceList, {
-    hasTimepoints:
-      Array.isArray(article.timepoints) && article.timepoints.length > 0,
+    hasTimepoints,
   });
 
   const getHighlightedClass = (index: number) =>
@@ -295,8 +303,14 @@ export default function ArticleContent({
       string[]
     > | null;
 
-    if (translatedPassage && translatedPassage[targetLanguage]) {
-      setTranslate(translatedPassage[targetLanguage]);
+    const stored = Array.isArray(translatedPassage?.[targetLanguage])
+      ? (translatedPassage[targetLanguage] as unknown[])
+      : [];
+    const storedValid = stored.some(
+      (line) => typeof line === "string" && line.trim() !== "",
+    );
+    if (storedValid) {
+      setTranslate(stored as string[]);
       setIsTranslateOpen(!isTranslateOpen);
       setIsTranslate(true);
       setLoading(false);
@@ -307,9 +321,18 @@ export default function ArticleContent({
       targetLanguage,
       { body: { type: "passage" } },
     );
-    if (response.message === "error") {
+    const translated = Array.isArray(response.translated_sentences)
+      ? response.translated_sentences
+      : [];
+    if (
+      response.message === "error" ||
+      translated.length === 0 ||
+      translated.every((sentence) => !sentence || !String(sentence).trim())
+    ) {
       setIsTranslate(false);
       setIsTranslateOpen(false);
+      setTranslationUnavailable(true);
+      setTranslationMessage(String(response.message ?? ""));
       setLoading(false);
       toast({
         title: "Something went wrong.",
@@ -318,7 +341,7 @@ export default function ArticleContent({
       });
       return;
     } else {
-      setTranslate(response.translated_sentences);
+      setTranslate(translated);
       setIsTranslateOpen(!isTranslateOpen);
       setIsTranslate(true);
       setLoading(false);
@@ -330,6 +353,14 @@ export default function ArticleContent({
       await handleTranslateSentence();
     } else {
       setIsTranslateOpen(!isTranslateOpen);
+    }
+  };
+
+  const handleAudioControl = () => {
+    const opening = !togglePlayer;
+    handleTogglePlayer();
+    if (opening) {
+      void handlePlayPause();
     }
   };
 
@@ -350,10 +381,16 @@ export default function ArticleContent({
           <Button
             variant="default"
             className="w-full"
-            onClick={handleTogglePlayer}
+            onClick={handleAudioControl}
+            disabled={!hasAudio}
           >
             {t("openvoicebutton")}
           </Button>
+          {!hasAudio && (
+            <span className="ml-2 text-sm text-muted-foreground">
+              {t("audio unavailable")}
+            </span>
+          )}
         </div>
         <div id="onborda-translate">
           <Button
@@ -422,6 +459,13 @@ export default function ArticleContent({
             </div>
           </div>
         </div>
+      )}
+
+      {translationUnavailable && (
+        <p className="text-center text-sm text-muted-foreground">
+          {t("translationUnavailable")}
+          {translationMessage ? <span> {translationMessage}</span> : null}
+        </p>
       )}
 
       {/* show ที่แปลภาษาทีละประโยค */}

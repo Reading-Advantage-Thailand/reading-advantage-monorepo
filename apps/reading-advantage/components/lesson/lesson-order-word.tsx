@@ -140,7 +140,7 @@ export default function LessonOrderWords({
     let interval: NodeJS.Timeout;
     if (!gameComplete && sentences.length > 0) {
       interval = setInterval(() => {
-        setTimer((prev) => prev + 1);
+        setTimer((prev) => prev + 1000);
       }, 1000);
     }
     return () => clearInterval(interval);
@@ -332,7 +332,6 @@ export default function LessonOrderWords({
                 articleId: articleId,
                 activityType: ActivityType.SentenceWordOrdering,
                 activityStatus: ActivityStatus.Completed,
-                xpEarned: UserXpEarned.Sentence_Word_Ordering,
                 details: {
                   cefr_level: levelCalculation(
                     UserXpEarned.Sentence_Word_Ordering
@@ -346,11 +345,12 @@ export default function LessonOrderWords({
           );
 
           if (updateScore?.status === 200) {
+            const result = await updateScore.json();
             router.refresh();
             toast({
               title: t("toast.success"),
               description: tUpdateScore("yourXp", {
-                xp: UserXpEarned.Sentence_Word_Ordering,
+                xp: result.xpEarned ?? 0,
               }),
             });
           }
@@ -422,10 +422,11 @@ export default function LessonOrderWords({
     setAudioHintsEnabled((prev) => !prev);
   }, []);
 
-  const formatTime = useCallback((seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, "0")}`;
+  const formatTime = useCallback((milliseconds: number) => {
+    const totalSeconds = Math.floor(milliseconds / 1000);
+    const mins = Math.floor(totalSeconds / 60);
+    const secs = totalSeconds % 60;
+    return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
   }, []);
 
   const progress = useMemo(

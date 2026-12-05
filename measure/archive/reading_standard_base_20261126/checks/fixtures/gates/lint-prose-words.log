@@ -1,0 +1,4 @@
+$ eslint .
+
+We found a problem with the shared config: the cache directory is not writable.
+No file was linted because the config loader stopped early.

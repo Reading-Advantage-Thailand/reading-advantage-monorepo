@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P1: Surface list, decisions, and four gate baselines",
+  "baseline_sha": "3281fa0af7b3e23b78ae87e6ed815ad47b871a47",
+  "phase_base_sha": "3281fa0af7b3e23b78ae87e6ed815ad47b871a47",
+  "role_base_sha": "57a6a5df03f17aa2cb1692649d1c7af1ed4a427e",
+  "audited_head_sha": "57a6a5df03f17aa2cb1692649d1c7af1ed4a427e",
+  "status": "fail",
+  "summary": "The four clean baselines still pass. The remediation fixes the original parser examples but leaves gaps in the final comparison, surface decisions, and plan check.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: checks/gate-failure-names.py:48-59 records Jest suite paths and case names separately. New failures within previously failing suites can pass the subset. An independent fixture swaps case one and case two between two failed suites; compare returns ([], []). Associate each failed case with its suite path. Keep a suite-level identity for suite setup failures. Add a negative fixture that swaps cases between suites and verifies that the subset fails.",
+    "F2 [Blocker] review-a: checks/subset.py:70-105 makes --exit optional, but plan.md:203,208,212,216 still invokes the two-argument form. The exact plan form accepts an empty final list with no exit evidence. A Jest summary of five passed tests with wrapper exit 1 returns FINISHED and extracts zero names. Only the new --exit 1 invocation rejects this result. Require the recorded exit for final comparisons and pass it in every P4 command and gates/README.md. Test the actual documented invocation. Also add re.M to LINT_ERROR_LINE_RE in gate-status.py:30; a real diagnostic after its file heading currently returns TOOL-FAILURE without a summary, contrary to the check contract.",
+    "F3 [Blocker] review-a: surface.tsv:120-127,292,322 misattributes translation, wordlists and FSRS to D11. D11 hides the AI coach, AI brief and AI insights, not those reading functions. S4 and S10 retain translation, word save and review decks. article-content.tsx:216 uses assistant/translate, print-article.tsx:73,92 uses wordlist and translate, and flash-card.tsx:110 uses the FSRS route to update real review state. The latter is not just a probe. Give these routes and their controllers a decision that retains the required behavior or replaces it in the appropriate read-along, book or mastery phase. Distinguish stored data from live generation under D6. Keep the AI coach decision separate. Align the translation routes with their retained translation-controller.ts on row 331.",
+    "F4 [Blocker] review-a: checks/plan-path-check.sh:35-69 accepts a plan that contains only two comment lines with the P1.4 and P1.9 anchor text. It reports plan_path_checked=0 plan_path_failed=0. It also accepts a command using wrong/measure/tracks/.../checks/example.py because the token regex matches a suffix. Require real task headings and at least one checked runnable path. Match complete path tokens, not suffixes. Add both negative fixtures. Update test-strategy.md:40,113-117 to use the current task numbering; the script comment does not reconcile the strategy."
+  ],
+  "nonblocking_findings": [
+    "F6 [Major] review-a: plan.md:50 claims the fixed parser returns 15 names for the old Jest capture. The actual capture and test-11-failed-suites.log each yield 14: 11 suite paths and three failed case names. Correct the evidence to match the actual result after F1. Cite the fixture and its output rather than pinning a count."
+  ],
+  "evidence": [
+    "HEAD matched 57a6a5df03f17aa2cb1692649d1c7af1ed4a427e at entry and after verification. The complete phase diff has 71 paths, all within the track folder. The remediation commits ae330712a, bf87e3d35 and 57a6a5df0 touch 18 paths, all in that folder. The commit with --no-verify changes only surface.tsv. No app, package, test configuration or gate capture changed.",
+    "F1 partial fix: independent scoped ESLint case extracts @typescript-eslint/no-explicit-any /repo/src/a.ts:3:5; two-suite fixture extracts both paths. Actual gates/test-before-deps.log extracts 14 names, including all 11 suite paths, and excludes Console and the generic setup message. Actual gates/build-before-retry.log extracts Build error occurred and the SecurityFatalError line. The remaining case-to-suite association defect is proven by the independent swapped-case comparison.",
+    "F2 partial fix: the lint prose fixture returns TOOL-FAILURE. The actual build retry failure is FINISHED with two new names against the clean baseline. An empty final list with --exit 1 exits 1 and prints empty_failure_list=1. Without --exit it exits 0, as in the current final plan. A lint diagnostic-only fixture with a file heading returns TOOL-FAILURE despite one extracted name.",
+    "F3 partial fix: checked surface.tsv rows 34,51,97,118-127,174-200,223,258,275-335, and the surviving cartridge host rows 24,90-96. Teacher home, dashboard summary, personal sentences, workbook export, classroom accuracy and nine legacy game decisions now agree with the roadmap. The revised assistant reasons do not. Reviewed additional rows 64-84,157-173,201-212,233-234 and 265 against the auth, admin, flashcard, goals and reading requirements. These are 53 additional rows outside the first review's recorded ranges.",
+    "F3 path-keyed edit count is 99; all 332 rows remain and the checker exits 0 with duplicates=0 missing=0 unknown=0 extra=0 bad_lines=0. No empty reason. The missing surface path exits 1 with surface_missing=1.",
+    "F4 partial fix: plan-path-check exits 0 on plan.md and the good fixture, 1 on the bare path, bad numbering and missing plan. Independent in-memory fixtures prove wrong-prefix and anchors-only inputs incorrectly exit 0.",
+    "Self-tests report gate-status selftest_cases=12 selftest_failed=0, gate-failure-names selftest_cases=9 selftest_failed=0, subset selftest_cases=6 selftest_failed=0. The decision check reports decisions_total=16 decisions_failed=0 and rejects the D7 fixture.",
+    "All four recorded clean baselines still return FINISHED exit=0 marker=1 reason=ok. Extraction returns no names, and the explicit exit-aware subset check returns 0 for each. The raw gate files are unchanged from the previous review. The eight task SHAs and deferred P1.9 remain unchanged.",
+    "F5 withdrawn: plan.md:34 now explicitly records that decisions.md pre-existed and that the missing-target assertion plus D7 fixture prove rejection.",
+    "The actual fixed parser yields 14 names on gates/test-before-deps.log and checks/fixtures/gates/test-11-failed-suites.log. The three failed case names and 11 suite paths account for all 14."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 3281fa0af..HEAD; git diff --name-status 167e5c208..HEAD; git log --format= --name-only 167e5c208..HEAD",
+    "git diff 167e5c208..HEAD -- track checks, plan and surface; read approved plan sections 3, 5 and 6.1",
+    "python3 checks/decisions-check.py decisions.md and bad-decisions-fixture.md; python3 checks/surface-check.py and missing-surface path (track-relative paths)",
+    "python3 checks/gate-status.py --self-test; python3 checks/gate-failure-names.py --self-test; python3 checks/subset.py --self-test (track-relative paths)",
+    "bash checks/plan-path-check.sh on plan.md, three plan fixtures and missing plan (track-relative paths)",
+    "Python runpy independent lint, Jest, build and subset checks; actual gates/build-before-retry.log and gates/test-before-deps.log",
+    "python3 checks/subset.py checks/fixtures/gates/subset-final-empty.txt gates/baseline-test.txt --exit 1 and without --exit (track-relative paths)",
+    "Python memfd independent wrong-prefix and anchors-only plan-path fixtures",
+    "python3 checks/gate-status.py gates/<gate>; python3 checks/gate-failure-names.py gates/<gate>.log; python3 checks/subset.py gates/baseline-<gate>.txt gates/baseline-<gate>.txt --exit 0 for each gate (track-relative paths)",
+    "git rev-parse HEAD; git status --short"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [
+    "F2: The final comparison does not pass the exit code required to reject a nonzero run with zero names.",
+    "F4: A missing plan body passes the new plan-path check; the task numbering in the strategy remains stale."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The original lint and build examples now extract names, but the actual plan omits --exit and the Jest swapped-case subset passes."},
+    {"axis": "test_meaning", "score": 3, "evidence": "All self-tests pass, but independent anchors-only and wrong-prefix plan fixtures also pass."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "All 18 remediation paths are within the track folder."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All four gate triples agree with their stated exits, but plan.md:50 reports 15 names where the parser produces 14."}
+  ]
+}

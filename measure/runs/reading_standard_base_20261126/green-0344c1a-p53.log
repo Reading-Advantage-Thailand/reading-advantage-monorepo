@@ -1,0 +1,39 @@
+# Green log: P5.3 Review A r3 fix round (role base 0344c1a4d)
+
+## Scope
+
+- Track: reading_standard_base_20261126. Phase: Phase P5: Production data migration and cutover (light gates). Task: P5.3 (fix round after Review A r3 FAILED at 6948e1ba682f8afe107e5ca21856e9c3e9b3caae).
+- phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15
+- role_base_sha: 0344c1a4d94d68c4c4aaa48af007049dfdb5d4f8
+- Red correction commits inside the phase range: 55a30314f, 0344c1a4d. No Red test or Red support file was edited.
+- Note on the Red log: `red-6948e1b-p53r4.log` prints the role_base line for 6948e1ba6 as `6948e1ba682f8afe256e56b214ae19bef897f7e8c58`, a malformed full SHA. The correct commit is `6948e1ba682f8afe107e5ca21856e9c3e9b3caae`. The Red log was not edited.
+- No gcloud, push, network, opencode, or background shell. The only database used is an in-process PGlite. Heavy commands ran in the foreground through heavy-run.sh.
+
+## Fixes
+
+- F1a (Blocker): composite story keys parse from the suffix end: `<storyId>_<chapter>` and `<storyId>_<chapter>_mcq_<n>`. A story id may hold underscores and digits (`story_2_label`, `a_1`, `x_2_3`). The story part must name a mapped story. Every valid reading is a candidate (the mcq form, the chapter form, a direct id among the type tables); two different readings fail closed. A key that is certainly a story key (an `_mcq_` key, or a chapter key on a `CHAPTER_READ` or `CHAPTER_RATING` activity) with no mapped story fails closed; any other unknown value, such as a game id, stays.
+- F1b (Blocker): ledger and goal references take an existing activity row id first (`user-controller.ts` reads a row id as authoritative even when the XP type differs), then the composite key and the tables the activity type points at. An id owned by a table outside the type tables fails closed instead of matching that other row. Activity targets keep the earlier fallback to all target tables.
+- F1c (Nit): JSON-string `details` catch only the parse error; an ambiguous reference inside the string now propagates, and the string form gets the same remap as an object.
+- F2 (Blocker): a rerun fails when the mapped password is null or absent and the target row holds a password (`divergent credential in users` or `accounts`). A retained non-identical credential without a verifier now fails; an identical hash always passes; a hashed plain text passes when the verifier accepts it. The CLI keeps supplying the real verifier. The CLI post-commit check stays removed: `runCli` calls only `executeMigration`, and the runner verifies before the commit.
+
+## Gates (runner output, run via heavy-run.sh)
+
+- GREEN_TEST_COMMAND exits 0: `Test Files 22 passed (22)`, `Tests 148 passed (148)` (the Red tests plus the Green runner tests).
+- `packages/db` `tsc --noEmit`: exit 0. `tsc --project tsconfig.build.json --noEmit`: exit 0. eslint on the transform files, the script, the two runner test files, and `vitest.config.ts`: exit 0.
+- Whole `packages/db` suite: `Test Files 16 failed | 115 passed | 10 skipped (141)`, `Tests 40 failed | 1445 passed | 51 skipped (1536)`. The 40 failures are the base set (company-identity integration, drizzle045 phases 1 to 3, journal-integrity, primary-deploy-gate-contract, wave2-migration-seed-governance); no transform test fails.
+- Not covered: `runCli` connection wiring needs two live PostgreSQL servers (P5.5 rehearsal).
+
+GREEN_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner
+
+MEASURE_AGENT_RESULT
+role: green
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 59ac1a7fd
+tests_run: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner exit 0 with Test Files: 22 passed (22) and Tests: 148 passed (148); packages/db tsc --noEmit exit 0; build tsconfig exit 0; eslint exit 0
+files_changed: packages/db/src/legacy-reading-transform/tables.ts, packages/db/src/legacy-reading-transform/runner.ts, measure/tracks/reading_standard_base_20261126/plan.md
+plan_updates: P5.3 Green evidence line extended with the Review A r3 fix and counts; task stays [~] until review
+dispositions: F1=FIX; F2=FIX; F1c=FIX
+handoff: Review A can re-review at 59ac1a7fd. Check the suffix-aware composite parsing and its fail-closed rules, the activity-row-first precedence for ledger and goal references, the string-details propagation, and the passwordless and no-verifier credential checks. The PM still needs a restored legacy dump and a migrated reading_advantage_cutover_rehearsal database; runCli connection wiring is exercised only in the rehearsal.
+END_MEASURE_AGENT_RESULT

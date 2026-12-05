@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod";
 import { createBrowserAudioClipPorts, createAnswerChoiceAudioController } from "@reading-advantage/advantage-play-kit";
@@ -21,6 +22,7 @@ import {
   type StandardExperienceCartridge,
 } from "@reading-advantage/advantage-play-kit/presentation";
 import type { GameInput, GameTerminalOutcome } from "@reading-advantage/advantage-play-kit/runtime";
+import { gameCompletionResultSchema } from "@reading-advantage/domain/games/schema";
 import {
   cartridgeLoaders,
   CARTRIDGE_CHALLENGE_CAPABILITIES,
@@ -62,12 +64,9 @@ type HostLoadError = {
   unauthenticated: boolean;
 };
 
-const completionResponseSchema = z.object({
-  xpEarned: z.number().int().min(0),
-  activityId: z.string().min(1),
-  duplicate: z.boolean(),
-  status: z.literal(200),
-}).strict();
+// The client accepts exactly the domain completion contract. The schema subpath holds only
+// zod and the game contracts, so it loads in the browser without the database client.
+const completionResponseSchema = gameCompletionResultSchema;
 
 /**
  * Reads a safe message from an untrusted JSON error payload.
@@ -123,6 +122,7 @@ export function StudentCartridgeHost({
   const [loadError, setLoadError] = useState<HostLoadError>();
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [, setCompletionSessionRevision] = useState(0);
+  const router = useRouter();
   const challengeRun = useStudentChallengeRun({
     ownerKey: ownerKey ?? "",
     challengeId,
@@ -363,6 +363,9 @@ export function StudentCartridgeHost({
     }
     if (completionSessionRef.current === completionSession) {
       void rpg.refreshAfterSavedCompletion().catch(() => undefined);
+      // The header XP total comes from the server layout. A refresh re-renders that layout
+      // with the awarded total. It is the same mechanism the article answer path uses.
+      router.refresh();
     }
     return {
       xpEarned: parsedResponse.data.xpEarned,

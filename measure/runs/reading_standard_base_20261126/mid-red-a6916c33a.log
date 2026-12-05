@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: a6916c33a3a7c0212ce1556ec81c347e871d044e
+baseline_sha: a6916c33a3a7c0212ce1556ec81c347e871d044e
+head_sha: 0c99659b906672bb65453ea0d2451619ea866477
+commits: 0c99659 fix NODE_ENV typings in the guard test (cast only, no assertion change)
+tests_run: check-types exit 0 (both errors were TS2540 on NODE_ENV, now clean) | xp-authority pattern 27 suites 145 tests pass against Green code (live skipped) | xp-live-db.sh full run exit 0 with 9 suites 88 tests all pass, container removed
+files_changed: apps/reading-advantage/__tests__/xp-authority/xp-no-transaction-guard.test.ts
+plan_updates: none (typing fix only)
+known_failures: none remaining in these files
+handoff: no production code touched; no assertions changed
+red_kind: gap_closing
+gaps: TS2540 typings of xp-no-transaction-guard.test.ts
+breakage_proof: the pre-fix test failed check-types with exit 2 on two read-only NODE_ENV assignments while its runtime behavior was identical.
+END_MEASURE_AGENT_RESULT

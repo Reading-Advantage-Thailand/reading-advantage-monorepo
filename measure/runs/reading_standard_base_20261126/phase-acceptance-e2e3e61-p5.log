@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: none
+tests_run: none; the latest independent review precedes a product change and the prerequisite gate is incomplete
+files_changed: phase-acceptance-e2e3e61-p5.json, phase-acceptance-e2e3e61-p5.log
+plan_updates: none
+known_failures: F1 latest review is bound to e15b35250, before product and deployment changes at 986f7e546
+handoff: Do not release e2e3e618d0a7022cc02df8af6e2f6cee6832549d as APP_SHA. F2-F5 original findings are withdrawn. Obtain the applicable independent review on this exact HEAD, including the smoke-user guard, final build file, and restore guard. Then rerun acceptance without any intervening product or plan commit. P5.8 remains out of scope.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

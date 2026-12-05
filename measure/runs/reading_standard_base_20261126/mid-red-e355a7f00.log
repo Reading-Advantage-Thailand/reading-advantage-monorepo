@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: e355a7f00d8d1c104e0f3520c28dee1fa324740e
+baseline_sha: e355a7f00d8d1c104e0f3520c28dee1fa324740e
+head_sha: df617ac7b2433bb122d9acccd8743e1e1fa33d0e
+commits: b9818cb h1 live pool burst | e848ea7 h2 live story history | e45ab72 h1 lock-order scan | df617ac plan round 5 evidence
+tests_run: xp-live-pool-deadlock 1 passed (3+1 burst on pool 3; 8-lane hang proof is the round-4 G5 evidence) | xp-live-story-history 1 failed of 3 (LAQ history 0 instead of 10; SAQ 3 and MCQ 2 correct, no cross-type XP) | award-lock-order.sh --self-test exit 0, flags game-completion no_lock
+files_changed: xp-live-pool-deadlock.test.ts, xp-live-story-history.test.ts, award-lock-order.sh, plan.md round 5 block
+plan_updates: R3.9/R3.10 [~] already open; Remediation round 5 block with one failing-assertion line per class H1,H2 plus R3.9 evidence
+known_failures: H1 game path takes pool connection before in-process lock; H2 story LAQ 10 XP shows 0 in getActivityLog but 10 in getUserActivityData
+handoff: no production code touched; R3.10 Green owns both fixes; check-types exit 0; live H2 evidence in /tmp/opencode/h2.log
+red_kind: gap_closing
+gaps: H1,H2
+breakage_proof: the stateful fake and the shipped readers pass the pool-order and LAQ-history cases these tests reject.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,39 @@
+# Green log: P5.3 Review A r2 fix round (role base c60abf9db)
+
+## Scope
+
+- Track: reading_standard_base_20261126. Phase: Phase P5: Production data migration and cutover (light gates). Task: P5.3 (fix round after Review A r2 FAILED at 4e0e2efa5).
+- phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15
+- role_base_sha: c60abf9db7543980f34e6178e6b448b5994f5faa
+- Red correction commits inside the phase range: 4462472c2, c60abf9db. No Red test or Red support file was edited.
+- No gcloud, push, network, opencode, or background shell. The only database used is an in-process PGlite. Heavy commands ran in the foreground through heavy-run.sh.
+
+## Fixes
+
+- F1 (Blocker): composite story keys remap on the story part: `<storyId>_<chapter>` and `<storyId>_<chapter>_mcq_<n>` in activity `target_id` and in ledger `activity_id`. The story part must name a mapped story; the rest of the key stays. `goal_progress_logs.activity_id` resolves like a ledger id. A direct id resolves among the tables the activity type points at (articles for article types, stories for story types, chapters or questions for question types), then among all targets. An id owned by two tables fails closed (`resolveReference` throws). Typed detail ids were already remapped. PGlite test `remaps composite story keys and goal activity references`: the `CHAPTER_READ` row is found by user, type, and the composite key built from the new story id (the `stories-controller` upsert lookup), so no duplicate activity can arise.
+- F2 (Blocker): the CLI post-commit `verifyInvariants`, its constants, and its queries are removed from `scripts/legacy-reading-transform.ts`. The CLI body is now `executeMigration` in `src/legacy-reading-transform/cli.ts`, which takes injected `withSource` and `withTarget` sessions; the runner verifies (counts and invariants) before the target transaction commits, and nothing runs after the commit. School exemption: only the seeded school of `drizzle/0029_activity_sessions.sql` (`c0deca00-0000-4000-8000-000000000001`) is allowed by identity; any other extra school fails before a write. Credentials on a rerun: a kept bcrypt or Argon2id hash must be equal; a hashed plain text must verify (the CLI wires the auth `verifyPassword`; without it the runner requires an Argon2id hash); a missing or divergent credential in `users` or `accounts`, or a missing credential account for an existing user, fails with zero writes.
+- Green tests added for what Red could not pin without a database (PGlite, all migrations of the journal except `0019_session_token_hash`): the CLI entry commits a run with nonzero user XP (`users.xp` 120), runs no check after the commit (event order source, target, commit; no `invariants:` log line); a failed invariant gives exit 1 with 0 target users and 0 accounts; only the seeded school passes by identity; a retained credential that no longer verifies fails with zero writes.
+- F8 (Nit): the false statement in `green-b949a96-p53.log` (the CLI after-commit check was removed) is corrected in that log, and the plan evidence line states the real order of fixes.
+- F10 (Nit): `packages/db/tsconfig.json` gets `paths` for `@reading-advantage/domain/games/schema` and `@reading-advantage/game-contracts` (source files, test-only) and `rootDir` `..` so `tsc --noEmit` accepts them; `tsconfig.build.json` is unchanged and has no such entry, so the package has no runtime or build dependency on domain. `vitest.config.ts` keeps the matching run-time aliases.
+
+## Gates (runner output, run via heavy-run.sh)
+
+- GREEN_TEST_COMMAND exits 0: `Test Files 17 passed (17)`, `Tests 121 passed (121)` (the Red tests plus the Green runner tests).
+- `packages/db` `tsc --noEmit`: exit 0. `tsc --project tsconfig.build.json --noEmit`: exit 0. eslint on the transform files, the script, the two runner test files, and `vitest.config.ts`: exit 0.
+- Whole `packages/db` suite: `Test Files 16 failed | 110 passed | 10 skipped (136)`, `Tests 40 failed | 1418 passed | 51 skipped (1509)`. The 40 failures are the base set of known failures (company-identity integration, drizzle045 phases 1 to 3, journal-integrity, primary-deploy-gate-contract, wave2-migration-seed-governance); no transform test fails.
+- Not covered: `runCli` itself needs two live PostgreSQL servers. Its database-free refusal paths are tested; the connection wiring (`postgres.js` read-only transaction plus a Drizzle target transaction around `executeMigration`) is the rehearsal's job (P5.5).
+
+GREEN_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner
+
+MEASURE_AGENT_RESULT
+role: green
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 942eecbe4
+tests_run: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner exit 0 with Test Files: 17 passed (17) and Tests: 121 passed (121); packages/db tsc --noEmit exit 0; build tsconfig exit 0; eslint exit 0
+files_changed: packages/db/src/legacy-reading-transform/ (cli, context, runner, tables), packages/db/scripts/legacy-reading-transform.ts, packages/db/tsconfig.json, packages/db/src/__tests__/legacy-reading-runner-pglite.test.ts, measure/tracks/reading_standard_base_20261126/plan.md, measure/runs/reading_standard_base_20261126/green-b949a96-p53.log
+plan_updates: P5.3 Green evidence line extended with the Review A r2 fix and counts; task stays [~] until review
+dispositions: F1=FIX; F2=FIX; F8=FIX; F10=FIX
+handoff: Review A can re-review at 942eecbe4. Check the composite key forms against the readers, the pre-commit verification and the absence of any post-commit check (runCli calls executeMigration only), the seeded-school-only exemption, and the credential verification on a rerun. The PM still needs a restored legacy dump and a migrated reading_advantage_cutover_rehearsal database; runCli connection wiring is exercised only in the rehearsal.
+END_MEASURE_AGENT_RESULT

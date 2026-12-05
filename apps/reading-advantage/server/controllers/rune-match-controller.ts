@@ -1,162 +1,16 @@
-import { db, and, asc, desc, eq, sql } from "@reading-advantage/db";
+import { db, and, asc, desc, eq } from "@reading-advantage/db";
 import {
   gameRankings,
-  userActivity,
   users,
   userWordRecords,
-  xpLogs,
 } from "@reading-advantage/db/schema";
 import type { ExtendedNextRequest } from "@/server/controllers/auth-controller";
+import { completeLegacyGame } from "@/server/game-completion";
 import { NextResponse } from "next/server";
 
 export class RuneMatchController {
   static async completeGame(req: ExtendedNextRequest) {
-    try {
-      const userId = req.session?.user?.id;
-
-      if (!userId) {
-        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-      }
-
-      const body = await req.json();
-      const {
-        score,
-        correctAnswers,
-        totalAttempts,
-        accuracy,
-        difficulty = "normal",
-      } = body;
-
-      // Debug log for XP calculation
-      console.log("RuneMatch Complete:", {
-        score,
-        correctAnswers,
-        totalAttempts,
-        accuracy,
-        difficulty,
-      });
-
-      // Validate required fields
-      if (
-        correctAnswers === undefined ||
-        totalAttempts === undefined ||
-        accuracy === undefined
-      ) {
-        return NextResponse.json(
-          {
-            error: "Missing required fields",
-            message: "correctAnswers, totalAttempts, and accuracy are required",
-          },
-          { status: 400 },
-        );
-      }
-
-      // Use score as XP earned (fixed reward per monster)
-      // If score is not provided or 0, fallback to calculation or 0
-      const xpEarned = score || Math.floor(correctAnswers * (accuracy / 100)); // Fallback just in case
-
-      console.log("XP Calculation:", {
-        score,
-        xpEarned,
-      });
-
-      // Create unique target ID for this game session
-      const uniqueTargetId = `rune-match-${userId}-${Date.now()}`;
-
-      try {
-        // Create user activity record
-        const [activity] = await db
-          .insert(userActivity)
-          .values({
-            userId,
-            activityType: "RUNE_MATCH",
-            targetId: uniqueTargetId,
-            completed: true,
-            details: {
-              score,
-              correctAnswers,
-              totalAttempts,
-              accuracy,
-              xpEarned,
-              difficulty,
-              gameSession: uniqueTargetId,
-            },
-          })
-          .returning();
-
-        // Create XP log entry if XP was earned
-        if (xpEarned > 0) {
-          await db.insert(xpLogs).values({
-            userId,
-            xpEarned,
-            activityId: activity.id,
-            activityType: "RUNE_MATCH",
-          });
-
-          // Update user's total XP
-          const [user] = await db
-            .select()
-            .from(users)
-            .where(eq(users.id, userId))
-            .limit(1);
-
-          if (user) {
-            const updatedXp = user.xp + xpEarned;
-            await db
-              .update(users)
-              .set({ xp: updatedXp })
-              .where(eq(users.id, userId));
-
-            // Update session if available
-            if (req.session?.user) {
-              req.session.user.xp = updatedXp;
-            }
-          }
-        }
-
-        // Always update Game Ranking (even if xpEarned is 0)
-        await db
-          .insert(gameRankings)
-          .values({
-            userId,
-            gameType: "RUNE_MATCH",
-            difficulty,
-            totalXp: xpEarned,
-          })
-          .onConflictDoUpdate({
-            target: [gameRankings.userId, gameRankings.gameType, gameRankings.difficulty],
-            set: {
-              totalXp: sql`${gameRankings.totalXp} + ${xpEarned}`,
-              updatedAt: new Date(),
-            },
-          });
-
-        return NextResponse.json({
-          message: "Game completed successfully",
-          xpEarned,
-          activityId: activity.id,
-          status: 200,
-        });
-      } catch (error) {
-        console.error("Error logging rune match activity:", error);
-        return NextResponse.json(
-          {
-            error: "Failed to log activity",
-            message: error instanceof Error ? error.message : "Unknown error",
-          },
-          { status: 500 },
-        );
-      }
-    } catch (error) {
-      console.error("Error completing rune match game:", error);
-      return NextResponse.json(
-        {
-          error: "Internal server error",
-          message: error instanceof Error ? error.message : "Unknown error",
-        },
-        { status: 500 },
-      );
-    }
+    return completeLegacyGame(req, "rune-match", "RUNE_MATCH");
   }
 
   static async getVocabulary(req: ExtendedNextRequest) {

@@ -1,0 +1,21 @@
+mid-red log for the ONE bounded fourth P2 round (F1, F12), role base ee81bc223.
+HEAD after this role: 9e0302fddb0dffb2d8f84c9fc9d2747ded218510.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P2: Build path, local image, and QA closeouts
+baseline_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+role_base_sha: ee81bc223ba8753a1ad842e0585353cd133e3aae
+head_sha: 9e0302fddb0dffb2d8f84c9fc9d2747ded218510
+commits: 0e3024b38, f2b4db1b9, 9e0302fdd
+tests_run: seed-scene-agreement (exit 1, 2 failed 2 passed of 4); audio-playback (exit 1, 5 failed 1 passed of 6); evidence-consistency.py --self-test (exit 0, 4/4); evidence-consistency.py real (exit 1, single fail audio_playback=0); eslint on both new files (exit 0, 0 errors)
+files_changed: apps/reading-advantage/__tests__/qa-lesson-page/seed-scene-agreement.test.ts; apps/reading-advantage/__tests__/qa-lesson-page/audio-playback.test.tsx; measure/tracks/reading_standard_base_20261126/checks/evidence-consistency.py; measure/tracks/reading_standard_base_20261126/checks/fixtures/evidence/good/child-browser-evidence.md; measure/tracks/reading_standard_base_20261126/plan.md
+plan_updates: added R4.1/R4.2 [~] tasks and the round-4 Red evidence line under Remediation round 4
+known_failures: F1 correct-answer support (generic option shares no passage word); F1 Thai introduction (split 15 vs th 14); F12 audio control disabled with empty timepoints; F12 Phase5 play 0 calls; F12 manifest demo-lesson.mp3 resolves to original filename; F12 seed alt text names a learner; F12 audioUrl by UUID-sorted index; F12 real browser record has no play event
+handoff: Green owns the product fixes under the wrong-result exception (demo-seed.ts questions/answers/Thai introduction/audioUrl mapping, ArticleContent/Phase5 audio-only enable, resolveDemoMediaUrl manifest value, honest cover alt text) plus a signed-in browser re-run that records audio_play_result=pass; no Green file was touched by this role
+red_kind: gap_closing
+gaps: F1, F12
+breakage_proof: both new test files are absent at c56f04560 and evidence-consistency.py at c56f04560 run from a temp dir outside the repo against the current record exits 0, so the old suite accepts the no-playback record these tests now reject
+note: orchestrator supplied role_base_sha only; baseline_sha above is the P2 phase base recorded in review-a-c56f04560.json
+END_MEASURE_AGENT_RESULT

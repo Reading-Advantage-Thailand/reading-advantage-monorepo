@@ -1,0 +1,11 @@
+2026-11-29T05:03:12 heavy-run[2053915]: next build detected: floor=3000 wait=3600 heap=2048: cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && pnpm --filter reading-advantage build
+2026-11-29T05:03:12 heavy-run[2054040]: vitest workers: 1: cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && pnpm --filter reading-advantage build
+2026-11-29T05:04:22 heavy-run[2053751]: job ended exit 0 after 72 s, job: cd /home/daniebo/Desktop/Workbooks/dashboard && TMPDIR=/home/daniebo/.cache/tmp CI=true npx vitest run __tests__/storyti, caller: ses_ddbead8fcffeL1GTIPEYA16TRS
+2026-11-29T05:04:24 heavy-run[2060701]: vitest workers: command sets its own limit: cd /home/daniebo/Desktop/lending-desk-bench-rigor/harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.te
+2026-11-29T05:04:30 heavy-run[2060701]: job ended exit 0 after 6 s, job: cd /home/daniebo/Desktop/lending-desk-bench-rigor/harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.te, caller: ses_ddbee4a56ffe2WXRQTgvPCyuUu
+2026-11-29T05:04:31 heavy-run[2061300]: priority p2 took the lock at 2026-11-29T05:04:31 (slot 1): bash tests/vocab_graph_reproducible_build.sh
+2026-11-29T05:04:31 heavy-run[2061300]: vitest workers: 1: bash tests/vocab_graph_reproducible_build.sh
+2026-11-29T05:04:38 heavy-run[2061300]: job ended exit 1 after 7 s, job: bash tests/vocab_graph_reproducible_build.sh, caller: ses_ddbd1a029ffeCahUb9VbXK3nFB
+2026-11-29T05:04:42 heavy-run[2062055]: vitest workers: command sets its own limit: cd /home/daniebo/Desktop/lending-desk-bench-rigor/harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.te
+2026-11-29T05:04:45 heavy-run[2062055]: job ended exit 1 after 3 s, job: cd /home/daniebo/Desktop/lending-desk-bench-rigor/harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.te, caller: ses_ddbee4a56ffe2WXRQTgvPCyuUu
+2026-11-29T05:05:06 heavy-run[2054040]: job ended exit 1 after 114 s, job: cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && pnpm --filter reading-advantage build, caller: ses_ddbe072c1ffe0wKyR3AsgYbuO6

@@ -1,0 +1,55 @@
+Green Jr record-only run for the P4 audits and orchestrator decisions
+Track: reading_standard_base_20261126
+Phase: Phase P4: Proxy, final gates, and the final review deploy
+Phase base: f90dd15b5745799a2bf1a32b99a60208fd8a1102
+Role base: 422bc3342bb1ac4f4e2ddf2890a83be2aa9382b4
+Audited HEAD: e826d8a64a235e5de0a9176dc8868b5f60998a90
+Guard commit: 48cdf80b50573759bef240cdd3d0cedf13a712ac
+
+Scope: record-only. No product code, test, check, registry, metadata, or audit artifact was edited.
+The untracked gate files under measure/tracks/reading_standard_base_20261126/gates/ stay uncommitted and unchanged.
+
+Audit results:
+  review-a-e826d8a: PASS, no blocking finding.
+  review-b-e826d8a: PASS, High 0, Critical 0.
+  review-c-e826d8a: FAIL F1; the orchestrator records F1 as non-blocking and adds P4-FU1.
+  adversarial-testing-e826d8a: blocked after defensive cases only.
+  adversarial-testing-e826d8a-r2: PASS; guards 48cdf80b5 kill 9 of 9 proxy.ts mutants.
+  The guard commit changes one test file only: proxy-adversarial.test.ts with 97 tests.
+
+Orchestrator decisions recorded under P4:
+  Review C F1 is non-blocking because the base sent no reason. P4-FU1 waits for Thai text.
+  Adversarial run 2 completed the crafted families and passed after the guard commit.
+  Next.js 16.4.1 needs a separate upgrade track before any production deploy. P4.8 is not production.
+  The Classroom OAuth open redirect is outside P4 and goes to the PM as a security notice.
+
+Late findings recorded:
+  Review A: P4-A-F1, P4-A-F2, P4-A-F3, P4-A-F4, P4-A-F5, P4-A-F7, P4-A-F8.
+  Review B: P4-B-F1, P4-B-F2, P4-B-F3, P4-B-F4, P4-B-F5.
+  Review C: P4-C-F2, P4-C-F3, P4-C-F4, P4-C-F5.
+  Adversarial r2: P4-ADV-F2, P4-ADV-F3, P4-ADV-F4, P4-ADV-F6, P4-ADV-F7.
+  measure/tech-debt.md stays unchanged because it is over its cap.
+
+New files force-added with this record commit:
+  measure/runs/reading_standard_base_20261126/review-a-e826d8a.json
+  measure/runs/reading_standard_base_20261126/review-a-e826d8a.log
+  measure/runs/reading_standard_base_20261126/review-b-e826d8a.json
+  measure/runs/reading_standard_base_20261126/review-b-e826d8a.log
+  measure/runs/reading_standard_base_20261126/review-c-e826d8a.json
+  measure/runs/reading_standard_base_20261126/review-c-e826d8a.log
+  measure/runs/reading_standard_base_20261126/adversarial-testing-e826d8a.json
+  measure/runs/reading_standard_base_20261126/adversarial-testing-e826d8a.log
+  measure/runs/reading_standard_base_20261126/jr-green-422bc33.log
+
+MEASURE_AGENT_RESULT
+status: pass
+tasks: no [x] flips; P4-FU1 added as [b] deferred:thai because the localized message needs new Thai text
+red_rerun: not rerun in this record-only role; guard commit 48cdf80b5 is test-only and the recorded proxy gate exits 0 with 2 suites and 118 tests passed
+gates: Review A PASS; Review B PASS with High 0 and Critical 0; adversarial r2 PASS with 9 of 9 mutants killed; Review C F1 deferred by orchestrator decision; no gate rerun in this record-only role
+files: measure/tracks/reading_standard_base_20261126/plan.md; measure/runs/reading_standard_base_20261126/jr-green-422bc33.log; 8 named audit result files
+phase_base_sha: f90dd15b5745799a2bf1a32b99a60208fd8a1102
+role_base_sha: 422bc3342bb1ac4f4e2ddf2890a83be2aa9382b4
+green_head: 422bc3342bb1ac4f4e2ddf2890a83be2aa9382b4
+handoff: Review scope is the P4 plan record, this log, and the eight named audit files. P4-FU1 stays human-gated on Thai text. The Next.js upgrade and Classroom OAuth notice stay outside P4. The record commit SHA is returned after commit because a commit cannot contain its own SHA. Untracked gate files remain uncommitted.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

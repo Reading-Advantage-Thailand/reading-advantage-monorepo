@@ -1,0 +1,21 @@
+Review B, release HEAD review of e15b35250..e2e3e618d (fixes for F26 to F30).
+HEAD and audited head: e2e3e618d0a7022cc02df8af6e2f6cee6832549d.
+The phase base 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 stays in the ancestry.
+Heavy-run, one call: build check script exit 0 (5 of 5 PASS); jest create-smoke-user exit 0 (1 suite, 7 tests); vitest run scripts/ci exit 0 (14 files, 238 tests). The call was not denied.
+Closed: F26 (the DO block runs after BEGIN and before DROP OWNED, in one session; ON_ERROR_STOP is named; the aborted transaction rejects the drop even without it), F27 (ACL compare over every database, stop rule names the live reading_advantage), F28 (the smoke address guard runs before any read or write, create and disable), F29 PV-10 part (revision describe with scale and env names), F30 (no YAML anchor; image string in build -t, push, and images; build and push only; no secret).
+No Blocker or Major. Nits: F32 the trigger list now covers asia-southeast1 only, so a global trigger such as the legacy Main would not appear (run it with --region=global too; no commit needed); F33 DO block gaps (permission error instead of the STOP text, no override for a failed partial restore, no -X on psql); F34 traffic precondition lacks --project and the latestRevision form; F35 smoke guard accepts any address in the smoke domain. Carried: F31, F22, F23, F25, F13, F14, F16, F5, F6, F8.
+I ran no gcloud, build, or database command. No edit, commit, push, network, or background shell ran. See JSON for file:line evidence.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: none
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set +e; bash measure/tracks/reading_standard_base_20261126/checks/p5-6b-build-contract-red.sh; CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="create-smoke-user"; CI=true pnpm exec vitest run scripts/ci' exit 0, build check 5 of 5, jest 1 suite and 7 tests, scripts/ci 14 files and 238 tests; check-types, eslint, and Cloud Build not run
+files_changed: measure/runs/reading_standard_base_20261126/review-b-e2e3e61-p5final.json and .log only
+plan_updates: none
+known_failures: none blocking; nonblocking Nits: F32 cutover-runbook.md:417-418 lists asia-southeast1 triggers only, so a global trigger such as the legacy Main is not listed; F33 the DO block (lines 271-291) gives a permission error instead of the STOP text on a populated target, has no documented override for a failed partial restore, and the psql command has no -X; F34 the traffic precondition (line 250) has no --project and expects the pinned form only; F35 create-smoke-user.ts:96-100 accepts any address in the smoke domain; carried F31, F22, F23, F25, F13, F14, F16, F5, F6, F8
+handoff: HEAD e2e3e618d0a7022cc02df8af6e2f6cee6832549d passes the Review B pass: F26, F27, F28, F29 (PV-10), and F30 are closed, and no defect in these lines can lose data, leak a secret, break the build or production, or bypass a guard in a way that needs a commit. Because no commit may follow, the PM covers F32 at run time with no code change: run the step 8 trigger list twice more with --region=global (the filtered and the full listing) and treat any armed legacy trigger as the stop rule says. For the night, also add -X to the step 6 psql commands when pasting them (F33), pass --project=reading-advantage to the traffic precondition and accept the latestRevision form (F34). F35 is optional. No product decision blocks the pass. Review bound to HEAD e2e3e618d0a7022cc02df8af6e2f6cee6832549d. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

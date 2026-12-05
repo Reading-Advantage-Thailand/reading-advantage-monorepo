@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P3: Server-owned XP",
+  "phase_base_sha": "8711c047f9206bd66fdd117c0e5074185773e9b2",
+  "role_base_sha": "2dc16d47d674e5d75bfe3208f57b5d9d4e9e3021",
+  "audited_head_sha": "6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "The delta 2dc16d47d..6671f2965 changes one product path: packages/domain/src/games/mutations.ts (recordGameCompletion, a new read of user_activity through db.unscoped). It also adds one live test case, changes the counting in one live test, and adds measure records. No route file, schema file, migration or client component changed."
+  ],
+  "status": "pass",
+  "summary": "High: 0. Critical: 0. The new unscoped read filters by the caller's user id and by a server-built game key, so it cannot read the completion state of another user or school and no client value steers it. The reason string is present and true. The read is a SELECT only, it runs only for a zero-XP attempt with no gameCompletions row, and it returns before any transaction. No write, XP or paid path changed. Three Low findings and one carried Medium finding are nonblocking.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Low] review-b: no committed test covers the user scope of the new read. No test sends a zero-XP completion for user B on a game key after user A has a completed legacy row on the same key. The code makes it safe: the where clause has eq(userActivity.userId, user.id) (packages/domain/src/games/mutations.ts, the new block after the gameCompletions check). phase-3-adversarial.test.ts:478 covers other-user key reuse only for the paid game_completions path. Add one live test for the zero-XP branch.",
+    "F2 [Low] review-b: the new read runs outside the write transaction and takes no lock. A zero-XP legacy request and a zero-XP APK request on one key at the same moment can both miss the other's uncommitted row, and both report duplicate false. No XP moves and nothing pays twice: the zero path writes no XP, and the partial game index (schema/analytics.ts:32-34) still allows one ledger row for a paid key.",
+    "F3 [Low, carried F5] review-b: rateArticle stores a client-chosen route article_id as a user_activity target (question-controller.ts:1274-1285). A row with a game: target and completed true can now also make the same user's own zero-XP APK completion on that key a duplicate, which skips the cosmetic and challenge writes for that one request. Only that user and only a zero-XP attempt are affected. The activity-log route cannot write such a target, because CONTENT_TARGET_PATTERN has no colon.",
+    "F4 [Medium, carried and known tech-debt RB6-F1] review-b: apps/reading-advantage/actions/rating.ts submitRating still inserts 10 XP into xp_logs for any articleId text with no existence check and no award key. It does not call awardXpOnce and this delta does not change it. It is outside this delta and not blocking here."
+  ],
+  "evidence": [
+    "HEAD was 6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f at entry, before each heavy run, and at exit. Branch is reading/standard-base. I made no commit, no push and no edit outside measure/runs/reading_standard_base_20261126/. I never ran opencode, openchamber or build-graph. An untracked test file from the parallel adversarial session was present early in the review and was gone later; it was never mine and it changes no product file.",
+    "Diff: git diff 2dc16d47d..HEAD -- packages/domain/src/games/mutations.ts adds one import (userActivity) and one block of 25 lines. The block is guarded by if (xpEarned === 0), runs after the gameCompletions duplicate check and before db.transaction, and uses only select().from(userActivity).where(...).limit(1). It returns { xpEarned: 0, activityId, duplicate: true, status: 200 } when a row exists and otherwise falls through. A paid attempt (xpEarned above 0) skips the block, so the transaction, the gameCompletions insert, the xpLogs insert, the users.xp update, the cosmetics and the challenge write are the same code as at 2dc16d47d. The other changed paths are tests (xp-live-cross-route-replay.test.ts, xp-live-start-answer-order.test.ts).",
+    "User scoping: the where clause is and(eq(userActivity.userId, user.id), eq(userActivity.targetId, activityId), eq(userActivity.completed, true)). user.id is the UserContext argument. Every caller builds it from the server session: apps/reading-advantage/app/api/v1/apk/complete/route.ts (getCurrentUser, then toUserContext), apps/primary-advantage/app/api/v1/apk/complete/route.ts, and the host-proof completions route (getCurrentUser). No caller reads a user id from the request body. user_activity has no school column (packages/db/src/schema/progress.ts:8-25), so scoping goes through the owner FK user_id, which is the global text primary key of users: one user id belongs to one school. A read by the caller's own id cannot return the row of another user in the same or another school.",
+    "Steering by client input: activityId is built as game:<gameType>:<idempotencyKey> from the output of gameCompletionInputSchema.parse(input), which is .strict() with a UUID key (packages/domain/src/games/schema.ts:99-118). The client chooses only its own key. The response reveals one boolean about the caller's own key, the same boolean the existing duplicate branch already returns. No row field is returned. The read does not filter by activity type on purpose: the legacy route stores the game type, and the domain route has no type of its own on this key.",
+    "Reason string and TenantDB rules: the call is db.unscoped(\"userActivity is REFERENTIAL; the legacy game route owns completion rows on the shared game key\"). The text is present. It is true: packages/domain/src/tenant-registry.ts:427 registers userActivity as REFERENTIAL, the table has no schoolId, and apps/reading-advantage/server/game-completion.ts writes the completion row with the game key and completed true. Root AGENTS.md says to prefer an owner-FK join when practical; here the filter is the owner FK of the caller itself, which gives the same bound without a join. db-contract.ts:354-355 returns the raw handle and ignores the reason text, so the string is an audit label only; that is existing behavior for every unscoped call.",
+    "Live proof: HEAVY_PRIORITY=p1 heavy-run.sh -c \"XP_LIVE_PORT=15479 XP_LIVE_CONTAINER=reading-xp-live-review-b-6671f29 bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh 'xp-live-cross-route-replay|xp-live-game-completion|xp-live-start-answer-order|xp-live-chapter-read-xp|xp-live-concurrent-award|xp-live-history-filter'\". Result: xp_live_db_migrated=1, Test Suites: 6 passed, 6 total, Tests: 17 passed, 17 total, xp_live_db_tests=1, xp_live_db_removed=1. The run includes the new test 'a zero-XP completion keeps its duplicate status when the client retries through APK' and the Start-then-answer tests with row counts. The container used a separate port because 15432 is held by the protected container; no protected container was touched.",
+    "Domain proof: HEAVY_PRIORITY=p1 heavy-run.sh -c \"pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/games.test.ts src/__tests__/games-live.test.ts src/__tests__/phase-4-adversarial.test.ts src/__tests__/games-host-proof-live.test.ts\". Result: Test Files 4 passed (4), Tests 121 passed (121). These suites use an in-memory PGlite database with the repo schema; no docker was needed.",
+    "Cross-tenant and XP paths: the XP ledger path in apps/reading-advantage/server/xp-authority.ts is not in the delta (git diff --name-only shows only mutations.ts and two tests outside measure). The zero branch writes nothing, so users.xp, xp_logs, game_completions and user_activity are untouched by this fix. Zero-XP duplicate behavior across routes: the legacy route reports a prior APK zero row through its ledger row, and the APK route now reports a prior legacy zero row through the user_activity row, so both orders return duplicate true.",
+    "Injection: the delta adds no raw SQL and no string concatenation into a query. userId and activityId go to eq() as bound parameters. The reason argument is a constant string.",
+    "A2 (consent-blind publish gate) does not apply: the delta has no draft-to-published change and no consent code. A6 (registry overstatement) does not apply: I read no 'resolved' security claim in measure/tracks.md that this delta supports or contradicts."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry, before each heavy run, exit); git log --oneline 2dc16d47d..HEAD; git diff --name-only 2dc16d47d..HEAD -- . ':!measure'; git diff 2dc16d47d..HEAD -- packages/domain/src/games/mutations.ts and the two test files",
+    "read mutations.ts (lines 1-262), db-contract.ts (unscoped at lines 31-45, 336-356, 620-635), tenant-registry.ts, schema/progress.ts, schema/analytics.ts, both APK complete routes, the host-proof completions route, plan.md R3.15",
+    "grep for unscoped, recordGameCompletion callers and legacyCompletion in tests",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c \"XP_LIVE_PORT=15479 ... xp-live-db.sh '<six suite pattern>'\" -> 6 suites, 17 tests passed",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c \"pnpm --filter @reading-advantage/domain exec vitest run <four files>\" -> 4 files, 121 tests passed"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "mutations.ts new block returns duplicate true with no write for a zero-XP retry; xp-live-cross-route-replay passed with the legacy-then-APK order."},
+    {"axis": "test_meaning", "score": 4, "evidence": "xp-live-cross-route-replay.test.ts asserts HTTP 200 and duplicate true on real Postgres, but no test covers the user scope of the new read (F1)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "One product file changed, one guarded read block, paid path untouched (git diff --name-only 2dc16d47d..HEAD)."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "6 live suites with 17 tests and 4 domain files with 121 tests passed in my own heavy-run on 6671f2965."}
+  ]
+}

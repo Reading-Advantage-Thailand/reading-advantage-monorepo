@@ -375,7 +375,7 @@ export default function SelectStory({ user }: Props) {
                   onClick={() => handleButtonClick(subgenre)}
                   disabled={loading}
                 >
-                  {tf(subgenre)}
+                  {tf(subgenre, { defaultValue: subgenre })}
                 </Button>
               ))}
             </div>
@@ -449,7 +449,7 @@ export default function SelectStory({ user }: Props) {
                   onClick={() => handleButtonClick(genre)}
                   disabled={loading}
                 >
-                  {tf(genre)}
+                  {tf(genre, { defaultValue: genre })}
                 </Button>
               ))}
             </div>

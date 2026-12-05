@@ -1,0 +1,21 @@
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: dc2f41938857ddc27dc5c7ea21368fbd170e99dc
+audited_head_sha: 6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f
+head_at_entry: 6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f
+head_at_exit: 6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f
+verdict: pass
+tests_run: live xp-live-db.sh on game-completion, chapter-read-xp, start-answer-order, cross-route-replay, concurrent-award, history-filter exits 0 (6 suites, 17 tests); domain vitest on games, games-live, phase-3-adversarial, phase-4-adversarial, tenant-coverage, rpg, rpg-live exits 0 (7 files, 191 tests); non-live xp-authority pattern exits 0 (27 suites, 150 tests passed, 14 live suites skipped); domain check-types exits 0; app check-types exits 0; award-lock-order, xp-coverage, xp-client-contract, git diff --check exit 0; not run: full app test, lint, games-test, full live suite, full domain suite
+files_changed: measure/runs/reading_standard_base_20261126/review-a-6671f29.json and review-a-6671f29.log only
+plan_updates: none; this role has no plan write scope
+blocking_findings: none. No wrong output in 2dc16d47d..6671f2965.
+nonblocking_findings: A-N14 the F3 test asserts only the response flags and not the no-write claim, which holds by code; A-N15 no test covers a zero-XP first completion through the domain route; A-N16 no domain-level test covers the new legacy-row branch, which the app live test covers end to end; A-N10 carried, a concurrent zero-XP retry can return duplicate:false on both requests with no XP effect; A-N11 carried, a zero-XP legacy completion does not consume its key for a later paid completion on either route, with at most one paid award per key; A-N17 this audit ran 7 domain files and not the full domain suite.
+resolved_notes: A-N9 resolved (the Start-then-answer test counts ledger rows: 0, then 1, then 1); A-N13 resolved (no parallel test changes in the working tree).
+verified_claims: F3 legacy zero-XP then domain retry returns duplicate:true with no write (live); F3 domain zero-XP then legacy retry holds by code through the 0-XP ledger row; the paid cross-route path is outside the diff and passes in both orders; F1, F2 and Start then answer pass live; the new read uses db.unscoped on a REFERENTIAL table after assertCan and filters on the authenticated user id; the domain games, phase-3, phase-4, rpg and tenant-coverage tests pass and keep their meaning; R3.15 gate claims for the domain games tests, xp-authority, check-types, award-lock-order, xp-coverage and xp-client-contract match this audit
+handoff: Final P3 pass with no blocker. Default: accept the fix and close the phase review. For a later round, add three small tests: row counts on the F3 test, a zero-XP first completion through the domain route, and the F3 reverse order with zero XP. A-N10 and A-N11 are route-parity notes for tech-debt, not wrong XP.
+END_MEASURE_AGENT_RESULT

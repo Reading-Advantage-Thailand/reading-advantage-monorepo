@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P5: Production data migration and cutover (light gates)",
+  "task": "P5 release HEAD, fixes for F26 to F30",
+  "baseline_sha": "e15b35250afbd59deb34e68cdae9512820ac5942",
+  "role_base_sha": "e15b35250afbd59deb34e68cdae9512820ac5942",
+  "phase_base_sha": "1ac18ad6ccb32d14ab3f5f034647cd4948f51c15",
+  "audited_head_sha": "e2e3e618d0a7022cc02df8af6e2f6cee6832549d",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "git diff --name-only e15b35250..e2e3e618d lists two product files: apps/reading-advantage/scripts/create-smoke-user.ts, which writes users and accounts on the target database, and apps/reading-advantage/cloudbuild-web.yaml, the release build file. It also lists the night runbook, the deploy plan, the build check script, and records.",
+    "No draft-to-published step exists in the range, so A2 does not apply. The range has no change to measure/tracks.md, so A6 does not apply."
+  ],
+  "status": "pass",
+  "summary": "F26, F27, F28, F29 (the PV-10 part), and F30 are closed, and the three required commands exit 0. The DO block runs in the same transaction before DROP OWNED and stops the script. The smoke guard sits before any write in both modes. cloudbuild-web.yaml is plain valid YAML, builds and pushes only, and holds no secret or deploy step. No Blocker or Major remains. One Nit needs a PM-side action at run time, with no commit: the new trigger check lists regional triggers only, so a global trigger such as the legacy Main would not appear.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F32 [Nit] review-b (the PM can cover it at run time; no commit needed): the trigger check lists only triggers in asia-southeast1 (cutover-runbook.md:417-418). gcloud lists global triggers when --region is unset, and the fix replaced that default instead of adding to it. My F29 wording ('add --region=asia-southeast1') left room for this. A global trigger, for example the legacy Main, no longer appears, so the stop rule at steps 8 and 10 cannot see it. Run both lists: the same two commands once with --region=global and once with --region=asia-southeast1.",
+    "F33 [Nit] review-b: three small gaps around the DO block (cutover-runbook.md:271-291). (1) The block runs as durable_job_audit_owner after SET LOCAL ROLE. On a populated target that role cannot read users or the journal, so the block ends with a permission error instead of the STOP text. The script still stops, so this is safe. (2) A retry after a failed partial restore has no documented override, because a populated target now always stops. State the PM step for that case. (3) The psql command has no -X, so a ~/.psqlrc could reset ON_ERROR_STOP and set ON_ERROR_ROLLBACK to on, which would let the drop run after a DO error. Add -X to the psql commands in step 6.",
+    "F34 [Nit] review-b: the traffic precondition command (cutover-runbook.md:250) has no --project=reading-advantage, so it uses the configured default project. Its expected output names the pinned form only, but at step 6 the rule is still latestRevision true (pv-answers.md PV-2), so gcloud prints latestRevision True and no revision name. State both accepted forms: a latest rule whose latest revision is reading-advantage-web-00794-sdj, or a pin on it.",
+    "F35 [Nit] review-b: the smoke guard accepts any address that ends in @reading-advantage.invalid (create-smoke-user.ts:96-100), so the environment can choose a different address in that domain. No seed, transform, or app code writes that domain (grep over packages and apps/reading-advantage), so a real user cannot match, and the effect is limited to extra smoke rows. An exact match with the default address would be tighter.",
+    "Carried, unchanged or recorded: F31 (whole stars also apply to chapter ratings), F22 and F25 (recorded in followups.md), F23 (note only), F13, F14, F16, F5, F6, and F8."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD at entry is e2e3e618d0a7022cc02df8af6e2f6cee6832549d, equal to the audited head. e15b35250 is an ancestor. The tracked tree under apps, packages, and scripts is clean; only untracked gate files under measure/tracks exist. The range has three commits and 10 changed paths. No CONTEST items arrived.",
+    "F26 closed: the psql command names -v ON_ERROR_STOP=1 (cutover-runbook.md:271). The script runs BEGIN, SET LOCAL ROLE, the DO block (lines 275-290), and only then DROP OWNED (line 291), all in one session and one transaction. The block raises when public.users holds a row or drizzle.__drizzle_migrations holds a row (line 287). The journal table name is right: packages/db/src/migration.ts:199 creates drizzle.__drizzle_migrations. After a raise, ON_ERROR_STOP ends the script; even without it, the open transaction is aborted and rejects the next statement, so the drop cannot run. The heredoc delimiter is quoted, so the shell does not touch the dollar quotes, and psql does not substitute variables inside them. The text now says the post-drop reads only confirm the result (line 302). The traffic precondition has a command (line 250). F33 lists the remaining gaps.",
+    "F27 closed: both ACL commands read datname and datacl for every database ordered by name (cutover-runbook.md:261,309), and the stop rule names the live reading_advantage row (line 313). The compare runs after the drop, so it detects a change and does not prevent it; the text says so.",
+    "F28 closed: createSmokeUser refuses an address that does not end in @reading-advantage.invalid as its first statement (create-smoke-user.ts:96-100), before the school lookup and before any select or write. Both modes call createSmokeUser, and runSmokeUser takes the address from SMOKE_EMAIL or the default (line 201). The new test sends a real-looking address for create and for disable, expects the domain error both times, and expects no user and no account row. The environment can still pick another address in the smoke domain (F35).",
+    "F29 and F20: the PV-10 command now reads the revision (cutover-runbook.md:442; production-deploy-plan.md PV-10 row) with the scale annotations and env names only, and the stop rule names a scale other than min 0 max 4. Names and annotations only; no secret value prints. The trigger list has the region gap in F32.",
+    "F30 closed: apps/reading-advantage/cloudbuild-web.yaml has no anchor or alias. A YAML loader returns the keys steps, images, and options, two Docker steps (build with -t, push), and the same image string in the build -t value, the push argument, and the images list. The image string appears exactly three times, once for each role. No deploy step, no availableSecrets, no secretEnv, and the only build argument is the public base URL. The build check script now tests the three uses by role and passes 5 of 5.",
+    "Test runs: one heavy-run call ran the build check script (exit 0; 5 of 5 PASS), jest create-smoke-user (exit 0; 1 suite, 7 tests), and vitest run scripts/ci (exit 0; 14 files, 238 tests). The call was not denied. I did not run check-types, eslint, or Cloud Build.",
+    "I ran no gcloud, build, or database command. F26 and F33 rest on PostgreSQL and psql behavior, not on a run against a database. No edit, commit, push, network, or background shell ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse e2e3e618d; git merge-base --is-ancestor e15b35250 HEAD; git status --short; git log --oneline e15b35250..HEAD; git diff --name-only e15b35250..HEAD",
+    "git diff e15b35250..HEAD -- cloudbuild-web.yaml, create-smoke-user.ts, cutover-runbook.md, production-deploy-plan.md, the build check script, and the smoke-user test",
+    "python yaml load of cloudbuild-web.yaml with a check of the three image uses; grep for drizzle.__drizzle_migrations in packages/db; grep for the smoke domain in packages and apps/reading-advantage; grep for line numbers in the runbook",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set +e; bash measure/tracks/reading_standard_base_20261126/checks/p5-6b-build-contract-red.sh; CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"create-smoke-user\"; CI=true pnpm exec vitest run scripts/ci' (exit 0: 5 of 5 checks; 7 tests; 14 files and 238 tests)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-b-e2e3e61-p5final.json",
+    "measure/runs/reading_standard_base_20261126/review-b-e2e3e61-p5final.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "cutover-runbook.md:271-292 gates the drop inside one transaction and create-smoke-user.ts:96-100 refuses before any write; the trigger list at cutover-runbook.md:417-418 misses global triggers (F32)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The build check tests the image tag by role and the new smoke test checks create and disable with no row written; the DO block is documentation and has no automated test."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only e15b35250..HEAD lists two product files, the check script, runbook and plan text, and records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The three required commands exited 0 and each closure cites file:line; the psql and PostgreSQL behavior rests on documentation, not on a run."}
+  ]
+}

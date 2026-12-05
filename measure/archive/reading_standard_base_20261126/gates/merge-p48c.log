@@ -1,0 +1,7 @@
+$ jest --runInBand '--testPathPatterns=mc-question-card-answered-stays-red|user-xp-logs-cross-user-red|user-xp-logs-ledger-keys-red'
+
+Test Suites: 3 passed, 3 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        1.721 s, estimated 2 s
+Ran all test suites matching mc-question-card-answered-stays-red|user-xp-logs-cross-user-red|user-xp-logs-ledger-keys-red.

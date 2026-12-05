@@ -1,0 +1,83 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: reading_standard_base_20261126
+phase: P4 (Proxy, final gates, and the final review deploy)
+task: P4.8c Red: MCQ card keeps the answered question until next; getUserXpLogs scopes the activity join to the route user
+baseline_sha: f90dd15b5745799a2bf1a32b99a60208fd8a1102
+phase_base_sha: f90dd15b5745799a2bf1a32b99a60208fd8a1102
+role_base_sha: 7d569f2cae6c4408b9cc0b0110e4fb45919545c5
+head_sha: d84d3003bea61111741b6c12f393ffe8a8f1087c
+commits:
+- d84d3003bea61111741b6c12f393ffe8a8f1087c test(p4.8c): mcq card keeps answered question until next (track_id: reading_standard_base_20261126)
+red_command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="mc-question-card-answered-stays-red|user-xp-logs-cross-user-red"'
+red_exit: 1
+suites_failed=2
+suites_total=2
+tests_failed=5
+tests_passed=2
+tests_total=7
+failing_tests:
+- MCQ card keeps the answered question until next (P4.8c) > stays on question 1 with its own result after a wrong answer
+- MCQ card keeps the answered question until next (P4.8c) > stays on question 1 with its own result after a right answer
+- MCQ card keeps the answered question until next (P4.8c) > marks the chosen and the correct option of question 1 after a wrong answer
+- MCQ card keeps the answered question until next (P4.8c) > shows question 2 clean after next, with no selection or correct answer from question 1
+- getUserXpLogs cross-user activity join (P4.8c F1) > does not disclose another user's activity details for a ledger key that names it
+passing_guards:
+- MCQ card > opens at the first unanswered question when the server holds saved progress (keeps the initial-load behavior)
+- getUserXpLogs > still joins the route user's own activity rows with their details
+expected_failures: the card renders "questionHeading:2/5" and "Question text number 2" right after the answer, with "Correct Answer: Q1 fourth" and "Your Answer: Q2 first" under it (mc-question-card.tsx effect on [fullResults, progress], lines 605-612, fires after setProgress at line 706); getUserXpLogs joins U2's activity (target id, timer, details) for a U1 ledger key because the user_activity lookup at user-controller.ts:1164-1189 has no user_id condition
+unexpected_failures: none
+sibling_cards:
+- StoryMCQeustion (mc-question-card.tsx:947-1295): NO same pattern. Effects at 969-971 (setProgress from resp.progress, deps [resp.progress]), 973-977 (markStarted), 981-985 (reset feedback on [index]), 991-1008 (clamp index only when index >= resultsLen). setIndex is called only inside the Continue onClick (1180-1275). onSubmitted (1041-1066) sets progress and feedback and never sets index. The story card stays on the answered question until Continue.
+- SAQuestionCard (sa-question-card.tsx): NO. Single question; effects at 99, 130, 136 fetch the question and report completion; no progress array and no index.
+- LAQuestionCard (laq-question-card.tsx): NO. Single question; effects at 114 and 145 fetch the question and check completion; no progress array and no index.
+- LessonMCQ (components/lesson/practics/lesson-mcq.tsx): NO. The first-unanswered index is set once in the fetch effect at 90-122 (deps [articleId], lines 114-117); it does not depend on progress. The index changes only in handleNext (215) and handleRetake (245).
+- order-sentences-game.tsx, order-words-game.tsx, lesson-order-sentence.tsx: NO. They hold no AnswerStatus.UNANSWERED or progress array; the index advances only in the answer handler (setCurrentIndex(prev + 1) at lines 311, 283, 407).
+- No sibling test added: no sibling holds the pattern.
+new_files:
+- apps/reading-advantage/__tests__/questions/mc-question-card-answered-stays-red.test.tsx
+- apps/reading-advantage/__tests__/controllers/user-xp-logs-cross-user-red.test.ts
+edited_files: none
+production_code_changed: none
+lint: eslint on the two new test files exits 0 with 0 problems; tsc reports no error in the two files
+notes: Mid-turn scope addition (Review B F1 at 7d569f2) added the xp-logs test to this round. The fake database applies a user_id condition when the where clause holds one, so a SQL scope or a join fix both pass; a JS post-filter passes too. The plan.md line is left to the orchestrator; no measure/ file other than this log was touched. phase_base_sha was not supplied in the task text; it is the P4 base f90dd15b5 recorded in mid-red-f90dd15.log and it resolves. The commit subject was shortened to 99 characters because commitlint caps the header at 100.
+handoff: Green fixes (1) mc-question-card.tsx MCQeustion: do not move currentIndex on a progress change that follows an answer; keep the first-unanswered move on initial load and when the server data changes; handleNext already advances to the first unanswered question. (2) user-controller.ts getUserXpLogs: scope the user_activity lookup to the route user (and(inArray(userActivity.id, ids), eq(userActivity.userId, id))); a foreign activity key stays as a ledger-only row. No question for the orchestrator.
+END_MEASURE_AGENT_RESULT
+
+--- transcript (ANSI stripped, trimmed to failure headlines and the summary) ---
+FAIL __tests__/questions/mc-question-card-answered-stays-red.test.tsx
+  ● MCQ card keeps the answered question until next (P4.8c) › stays on question 1 with its own result after a wrong answer
+    TestingLibraryElementError: Unable to find an element with the text: questionHeading:1/5. This could be because the text is broken up by multiple elements. In this case, you can provide a function
+              questionHeading:2/5
+              Question text number 2?
+                  Correct Answer:
+                  Your Answer:
+      156 |       expect(screen.queryByText(/Question text number 2\?/)).not.toBeInTheDocument();
+  ● MCQ card keeps the answered question until next (P4.8c) › stays on question 1 with its own result after a right answer
+    TestingLibraryElementError: Unable to find an element with the text: questionHeading:1/5. This could be because the text is broken up by multiple elements. In this case, you can provide a function
+              questionHeading:2/5
+              Question text number 2?
+                  Correct Answer:
+                  Your Answer:
+      156 |       expect(screen.queryByText(/Question text number 2\?/)).not.toBeInTheDocument();
+  ● MCQ card keeps the answered question until next (P4.8c) › marks the chosen and the correct option of question 1 after a wrong answer
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name `/1\. Q1 first/`
+      Name "questionHeading:2/5":
+              questionHeading:2/5
+              Question text number 2?
+                  Correct Answer:
+                  Your Answer:
+  ● MCQ card keeps the answered question until next (P4.8c) › shows question 2 clean after next, with no selection or correct answer from question 1
+    TestingLibraryElementError: Unable to find an element with the text: questionHeading:1/5. This could be because the text is broken up by multiple elements. In this case, you can provide a function
+              questionHeading:2/5
+              Question text number 2?
+                  Correct Answer:
+                  Your Answer:
+      183 |     expect(await screen.findByText("questionHeading:2/5")).toBeInTheDocument();
+FAIL __tests__/controllers/user-xp-logs-cross-user-red.test.ts
+  ● getUserXpLogs cross-user activity join (P4.8c F1) › does not disclose another user's activity details for a ledger key that names it
+    Expected substring: not "u2-private-answer-text"
+Test Suites: 2 failed, 2 total
+Tests:       5 failed, 2 passed, 7 total
+Time:        1.44 s
+Exit status 1

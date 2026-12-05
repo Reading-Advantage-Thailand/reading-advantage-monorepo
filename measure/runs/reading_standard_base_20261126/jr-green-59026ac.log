@@ -1,0 +1,69 @@
+Green Jr run for Phase P3 adversarial finding F1
+Track: reading_standard_base_20261126
+Role base: 59026acf8 (adversarial Red commit; HEAD at role start)
+Phase base: 8711c047fc206bd66fdd117c0e5074185773e9b2
+Green HEAD: b753dd4f5ad8579656ac454c10a0d281c5118da1
+
+Finding F1: a valid zero-XP legacy game completion returned HTTP 200 with
+xpEarned 0 and duplicate:false on a normal retry. FR-3 requires
+duplicate:true for a repeated key. The early return at
+apps/reading-advantage/server/xp-authority.ts:251 skipped the duplicate
+check. Failing test:
+apps/reading-advantage/__tests__/xp-authority/xp-live-game-completion.test.ts:147.
+The test file is immutable and was not edited.
+
+Fix: removed the zero-XP early return in awardXpOnce. A zero-XP
+completion now records its key through the standard award path, so the
+ledger holds the key and a retry of the same key reports duplicate:true.
+The first completion still reports duplicate:false. No lock order
+changed. No signature changed. No transaction order changed. The
+cross-route game key check is unchanged.
+
+Targeted Red rerun before Green:
+  XP_LIVE_PORT=15471 XP_LIVE_CONTAINER=reading-xp-live-green-red
+  bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh
+  "xp-live-game-completion"
+  Exit 1. Tests: 1 failed, 2 passed, 3 total. The failure is line 147:
+  the retry returned duplicate:false. The failure is a product assertion.
+
+Targeted run after Green:
+  XP_LIVE_PORT=15471 XP_LIVE_CONTAINER=reading-xp-live-green-fix, same command.
+  Exit 0. Test Suites: 1 passed, 1 total. Tests: 3 passed, 3 total.
+  xp_live_db_removed=1.
+
+Full live suite after Green:
+  bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh
+  Exit 0. Test Suites: 14 passed, 14 total. Tests: 103 passed, 103 total.
+  xp_live_db_migrated=1. xp_live_db_removed=1.
+
+Other gates after Green (each through heavy-run.sh, exit 0):
+  xp-authority pattern: 27 passed of 40 suites, 150 passed of 163 tests,
+    13 live suites skipped without a database.
+  Full reading-advantage test: 197 passed of 210 suites, 1312 passed of
+    1325 tests, 13 live suites skipped.
+  check-types: clean tsc run.
+  lint: 0 errors, 2241 warnings.
+  games-test (vocabulary-games): 193 suites passed, 1868 tests passed.
+  award-lock-order.sh: award_lock_order_ok=1.
+  xp-coverage.py: 13 expected endpoints, 15 mappings, zero defects.
+  xp-client-contract.sh: 54 controllers checked, zero violations.
+  Failure-name subsets for test, check-types, and lint: new_names=0.
+
+Doctor: bash measure/doctor.sh exits 1 at the architecture step with the
+same stale input snapshot hash recorded as tech-debt RB6-F6. The
+documented live gate exits 0.
+
+New files: none. Changed files: apps/reading-advantage/server/xp-authority.ts.
+Plan update: measure/tracks/reading_standard_base_20261126/plan.md task R3.13.
+
+MEASURE_AGENT_RESULT
+status: pass
+tasks: R3.13 done at b753dd4f5; no [b] items
+red_rerun: xp-live-db.sh "xp-live-game-completion" exit 1 before fix (1 failed of 3 at line 147); exit 0 after fix (3 passed)
+gates: xp-live-db exit 0 (14 suites, 103 tests); xp-authority exit 0 (150 passed); test exit 0 (1312 passed); check-types exit 0; lint exit 0 (0 errors); games-test exit 0 (1868 passed); award-lock-order exit 0; xp-coverage exit 0; xp-client-contract exit 0; subsets new_names=0
+files: apps/reading-advantage/server/xp-authority.ts
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+green_head: b753dd4f5ad8579656ac454c10a0d281c5118da1
+handoff: F1 is fixed. The zero-XP retry now returns duplicate:true with HTTP 200 and xpEarned 0. Review scope is one file plus the plan line. The architecture-step doctor failure is pre-existing tech-debt RB6-F6.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

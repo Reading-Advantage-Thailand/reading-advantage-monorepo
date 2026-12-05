@@ -1,0 +1,32 @@
+Review B, final P4 implementation. Route: openai/gpt-6.2-sol#high (run 7037).
+Audited HEAD and role base: 7d569f2cae6c4408b9cc0b0110e4fb45919545c5.
+Phase base: f90dd15b5745799a2bf1a32b99a60208fd8a1102.
+Git confirms the phase base is an ancestor. The audited HEAD matches the checkout.
+The product working-tree diff is empty. The migration sources are unchanged from 8736db84b.
+
+Targeted command:
+HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage && pnpm exec jest components/apk/StudentCartridgeHost.test.tsx components/apk/StudentCartridgeHost.refresh.test.tsx app/api/v1/apk/routes.test.ts __tests__/controllers/user-xp-logs-ledger-keys-red.test.ts; j=$?; cd ../../packages/db && pnpm exec vitest run src/__tests__/review-deploy-runbook-p48b.test.ts; v=$?; [ $j -eq 0 ] && [ $v -eq 0 ]'
+Exit 0.
+Jest: Test Suites 4 passed, 4 total. Tests 84 passed, 84 total.
+Vitest: Test Files 1 passed, 1 total. Tests 5 passed, 5 total.
+
+The award remains authenticated, tenant-scoped, rate-limited and atomic.
+The new client schema export has no DB or server-only import.
+The private review service update and PM transcript support the review-only deploy.
+No new credential value was found in the changed records.
+F1 [Major]: the XP log activity join lacks a user-owner condition.
+See review-b-7d569f2.json for source evidence and the late-finding recommendation.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P4: Proxy, final gates, and the final review deploy
+commits: none
+tests_run: P4.8b targeted command via heavy-run: exit 0, 84 Jest and 5 Vitest tests passed
+files_changed: review-b-7d569f2.json and review-b-7d569f2.log
+plan_updates: none
+known_failures: F1 Major: XP log activity join lacks user ownership; no test failure
+handoff: Fail the security gate. Route F1 for the late-finding wrong-result exception, subject to the round limit. No production operation or implementation edit ran.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

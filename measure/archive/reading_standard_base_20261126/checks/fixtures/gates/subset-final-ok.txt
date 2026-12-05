@@ -1,0 +1,2 @@
+Login rejects unknown user
+xpForActivityType cloze award

@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P2: Build path, local image, and QA closeouts
+baseline_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+phase_base_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+role_base_sha: 39a5b2c2e05d39d4ae7aaf8b1179c4a6681aee72
+head_sha: 2c4b252df262e6be9ead759938746608955cf711
+commits: d6150e0b5 plan count keep; ce95c3b71 f1 contract; 4f7e5e8d7 f4 empty states; 2c4b252df f6 sql guard
+tests_run: seed-content-contract exits 1 with 3 failed of 5; reader-empty-states exits 1 with 11 failed of 13; seed-acceptance.sh --self-test exits 0 with 28 of 28; live seed-acceptance.sh exits 1 with seed_fail=2
+files_changed: apps/reading-advantage/__tests__/qa-lesson-page/seed-content-contract.test.ts; apps/reading-advantage/__tests__/qa-lesson-page/reader-empty-states.test.tsx; measure/tracks/reading_standard_base_20261126/checks/seed-acceptance.sh; measure/tracks/reading_standard_base_20261126/plan.md
+plan_updates: remediation round 3 block with per-class failing assertions, breakage proof, and live product-failure record; no task marker changed
+known_failures: f1 Travel duplicate first-MCQ, 20 vs 25 distinct passages/summaries, dataset_eval exit 3; f4 stored empty-array blank panel, audio Loading stuck, sentences non-array; live summary_specific, first_mcq_single, cross_genre
+handoff: Green fixes the seed content and reader states without touching Red tests, checks, or fixtures, then reruns the Red commands to exit 0; P2.10 and P2.12 stay human gates; no live end-to-end proof beyond the recorded product-failure run
+red_kind: gap_closing
+gaps: F1,F4,F6
+breakage_proof: the 266a42bac script lacks the sql guard and live guards and its self-test exits 0 on wrong SA/LA columns while the new check reports 8 column fails
+END_MEASURE_AGENT_RESULT

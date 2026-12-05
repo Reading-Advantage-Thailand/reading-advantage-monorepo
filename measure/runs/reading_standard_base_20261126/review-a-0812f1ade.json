@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P3: Server-owned XP",
+  "baseline_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "phase_base_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "role_base_sha": "0812f1ade64b4e6d5b7996c5773a736767bfb2b5",
+  "audited_head_sha": "0812f1ade64b4e6d5b7996c5773a736767bfb2b5",
+  "status": "fail",
+  "summary": "All five requested execution gates pass. The XP ledger, progress calculations, and legitimate completion callers do not preserve the required contracts.",
+  "blocking_findings": [
+    "F1 [High] review-a: server/xp-authority.ts:57-85 uses the raw target as xpLogs.activityId. The database unique constraint covers (userId, activityId), not activityType (packages/db/src/schema/analytics.ts:18-25). Distinct completed lesson activities on one article lose XP. Existing readers join xpLogs.activityId to userActivity.id (lesson-controller.ts:347,638; question-controller.ts:315,344; user-controller.ts:458,1342). New awards disappear from these summaries. Fix: use the canonical persisted activity row ID for the ledger, preserving the historical join and per-type uniqueness. Test two completed types on one article and verify the progress read.",
+    "F2 [High] review-a: server/xp-authority.ts:50-85 reads XP, inserts the ledger row and sets the absolute user XP outside a transaction. Concurrent distinct awards can overwrite each other. A failed update leaves a ledger row that prevents recovery. The old user-controller updated level and CEFR with levelCalculation; the new helper does not. Fix: use one transaction and an atomic database increment, preserve level and CEFR updates, and remove reliance on process-local award state. Test concurrent distinct awards, duplicate retry, and failed writes.",
+    "F3 [High] review-a: server/activity-target.ts:24-44 first queries chapters.id with the composite chapter target. chapters.id is UUID (packages/db/src/schema/stories.ts:36). rating-popup.tsx:148-184 sends a story ID and chapter number. The composite lookup fails before the fallback; the activity log returns 500. Other accepted non-UUID content shapes also reach UUID lookups. Fix: validate ID shapes before database queries, resolve composite chapter targets directly, and return 400 for invalid or unknown targets. Test valid UUID and composite targets with a type-aware database fixture.",
+    "F4 [High] review-a: components/practic/order-sentences-game.tsx:304-353 saves stale state after appending a skipped final result. The callback omits saveGameResults from its dependencies. The strict length check rejects a legitimate completion. order-words-game.tsx:273-280 assigns correctness by index instead of actual question results. cloze-test-game.tsx:469-478 repeats a sentence for each blank; flashcard-controller.ts:946-975 updates FSRS per result. The three timers increment in seconds, not milliseconds. Fix: accumulate actual per-card outcomes, pass the final snapshot directly, aggregate cloze reviews per sentence, and convert seconds to milliseconds. Test mixed outcomes and final skipped answers.",
+    "F5 [High] review-a: components/questions/laq-question-card.tsx:424,442 sends sumScores as rating, but question-controller.ts:33 and stories-question-controller.ts:35 require an integer from 1 to 5. The sum of multiple rubric scores is not that contract. The client marks completion after a failed response at line 456. SAQ clients also assume success; lesson/practics/lesson-saq.tsx:360-372 displays the local rating as XP. Fix: use validated rating evidence, require a successful response before completion, and display returned XP. Test article and story rating with real caller payloads.",
+    "F6 [High] review-a: the retained app/api/v1/apk/complete/route.ts:54-73 calls recordGameCompletion without the phase rate-limit check. StudentCartridgeHost.tsx:347 uses this route. Retained MCQ and SAQ award paths also use separate XP updates without the new limit (question-controller.ts:727-741,973-987; stories-question-controller.ts:715-724,928-940,1633-1642). Fix: use the common server award and rate-limit contract on retained credit paths. Test legitimate host awards and the credit window for each route.",
+    "F7 [High] review-a: server/game-completion.ts:101 stores canonical medium difficulty. magic-defense-controller.ts:65-76 only displays the legacy normal bucket. New medium completions disappear from the normal ranking. Fix: map canonical difficulty to the legacy ranking contract or normalize all readers and existing rows. Add a completion-to-ranking test.",
+    "F8 [High] review-a: server/flashcard-completion.ts:52-85 verifies either word or sentence ownership, but the three retained sentence savers only update sentence records (flashcard-controller.ts:946-975,1344-1347,1378-1381). The wrong card family can receive a successful award without a review. Fix: validate each saver against its target family and UUID contract. Preserve card review semantics and add per-saver invalid and foreign target tests."
+  ],
+  "nonblocking_findings": [
+    "F9 [Major] review-a: checks/xp-client-contract.sh:104-134 only checks controller files and a few body patterns. The real run reports client_reads_checked=0. It does not examine shared handlers or actual client requests. A missing controller scope exits 0. Fix: require nonempty scope and inspect typed request contracts and caller sites.",
+    "F10 [Major] review-a: checks/xp-coverage.py:58-70,106-118 counts controller files, not routes or functions. It accepts test names as plain text and has no minimum expected count. The 13 mapped rows omit distinct retained flashcard, question, story, and APK route handlers. Fix: map retained mutation routes to actual cases, enforce nonempty scope, and verify the test declaration and route association.",
+    "F11 [Major] review-a: the Red files are unchanged, but the authority mocks return the same rows for every select (games-authority.test.ts:28-35, activity-log-authority.test.ts:23-31, flashcards-authority.test.ts:28-35). They cannot prove database uniqueness, valid target lookup, foreign-card denial, rollback or level updates. The flashcard test covers only cloze. Add realistic persistence and per-route tests. Current tests assert status and response XP but do not prove these side effects.",
+    "F12 [Minor] review-a: git diff --check reports a new blank line at EOF in server/game-completion.ts:134. Clean the whitespace with the next implementation change."
+  ],
+  "evidence": [
+    "HEAD at entry and exit equals 0812f1ade64b4e6d5b7996c5773a736767bfb2b5. The phase diff has 60 files. The observed review role base is the entry HEAD.",
+    "The xp-authority gate exits 0: six suites and 54 tests. Full Reading Jest exits 0: 176 suites and 1216 tests. Type check exits 0. ESLint exits 0 with zero errors and 2167 warnings. Vocabulary-games Jest exits 0: 193 suites and 1868 tests.",
+    "All three exit-aware subset comparisons use the empty failure set from the successful commands and exit 0, with new_names=0. The baseline files are empty.",
+    "The targeted domain Vitest command exits 0: five files and 207 tests. build-graph callers and deps return no matches for the changed schema symbols. Source search identifies the Reading, Primary, Advantage Games and domain consumers.",
+    "git diff --name-status dc375ca..HEAD under the Red XP authority directory and track checks returns no paths. The older controller tests did change as part of the phase.",
+    "xp-coverage exits 0 with 13 mappings; its nine self-tests pass and reject an absent surface. xp-client-contract reports 54 controllers, zero reads and zero violations; its three self-tests pass. A missing controller directory incorrectly returns 0. A missing XP surface returns 1.",
+    "Read FR-3, the P3 plan, test strategy, XP inventory, routing index and anti-pattern catalog. The plan gate counts match the fresh runs. P3.4 and P3.5 are not yet complete. The actual APK host maps the completion and reads returned XP, but its route does not implement the new limit.",
+    "Reviewed the controller directory with field and request-form searches and traced retained mutation routes and changed client calls. Static evidence identifies wrong outcomes. No additional live request probes or database/container tests ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 8711c047fc206bd66fdd117c0e5074185773e9b2..HEAD; git diff --name-status dc375ca..HEAD -- apps/reading-advantage/__tests__/xp-authority measure/tracks/reading_standard_base_20261126/checks; git diff --check 8711c047f..HEAD",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=xp-authority'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'pnpm --filter reading-advantage lint'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter vocabulary-games test --runInBand'",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c 'CI=true pnpm --filter @reading-advantage/domain test src/__tests__/games.test.ts src/__tests__/games-host-proof.test.ts src/__tests__/phase-3-adversarial.test.ts src/__tests__/phase-4-adversarial.test.ts src/games/__tests__/lesson-results.test.ts'",
+    "python3 checks/subset.py /dev/null gates/baseline-{test,check-types,lint}.txt --exit 0 (one invocation per gate, track-relative paths)",
+    "python3 checks/xp-coverage.py; python3 checks/xp-coverage.py --self-test; bash checks/xp-client-contract.sh; bash checks/xp-client-contract.sh --self-test; missing controller directory and missing surface arguments (track-relative paths)",
+    "build-graph callers graph.db gameCompletionInputSchema; build-graph callers graph.db hostProofCompletionRequestSchema; build-graph deps graph.db gameCompletionInputSchema via heavy-run; rg fallback for schema usages, client URLs, request forms, award paths and persistence readers"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": ["F9-F11: incomplete client and route coverage; missing meaningful persistence and per-saver tests."],
+  "live_contract_violations": ["F1-F8: incorrect persisted XP, progress, chapter lookup, caller evidence, rating, credit limit, ranking and review behavior."],
+  "prod_wiring_violations": [],
+  "route_parity_violations": ["F6: retained APK and question award paths lack the rate-limit contract."],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":2,"evidence":"server/xp-authority.ts:57-85 breaks the unique ledger key and existing progress joins."},
+    {"axis":"test_meaning","score":2,"evidence":"flashcards-authority.test.ts:28-35 uses one mock row for every database select."},
+    {"axis":"scope_discipline","score":4,"evidence":"The 60-path phase diff stays in the Reading XP and shared game contract scope."},
+    {"axis":"evidence_quality","score":4,"evidence":"The fresh full Reading Jest result matches the plan: 176 suites and 1216 tests."}
+  ]
+}

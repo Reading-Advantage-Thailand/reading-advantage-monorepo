@@ -1,0 +1,105 @@
+Red role record for task P4.8b
+Track: reading_standard_base_20261126. Phase: P4. Task: P4.8b (plan.md, before P4.9).
+Source: /home/daniebo/review-p48/p48a-transcript.md item 5 and /home/daniebo/review-p48/s9/evidence.md.
+Orchestrator contract decision (F1): the client accepts the real server contract. The client schema derives from
+gameCompletionResultSchema (single source of truth), not from a hand copy.
+
+Base SHA: the orchestrator named role_base_sha as the HEAD 8736db84b or later. The checkout HEAD at role start
+was 8736db84b0789188710e4c967a7686394b01cf3c. The phase base and the role base are both that commit.
+The role base proves this role committed new Red work: the test commit 3cfc8d268 sits on top of it.
+
+Scope: Red only. No production source changed in the commit. The untracked gate files under
+measure/tracks/reading_standard_base_20261126/gates/ stay uncommitted and unchanged.
+
+Files written:
+  apps/reading-advantage/components/apk/StudentCartridgeHost.test.tsx (2 new tests, F1)
+  apps/reading-advantage/app/api/v1/apk/routes.test.ts (1 updated test, 1 new test, F2)
+  apps/reading-advantage/__tests__/controllers/user-xp-logs-ledger-keys-red.test.ts (new, 2 tests, F3)
+  packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts (new, 5 tests, runbook)
+  measure/tracks/reading_standard_base_20261126/plan.md (task P4.8b and Red evidence)
+
+Findings:
+  F1: StudentCartridgeHost.tsx:65-70 completionResponseSchema is .strict() with four keys. The domain result
+      (packages/domain/src/games/schema.ts:153-160) also holds completionId. The host rejects every new paid result.
+      The contract test builds a sample from every key of gameCompletionResultSchema.shape, so a new domain field
+      that the host rejects fails the test. The test imports the domain schema by relative path from
+      packages/domain/src/games/schema.ts, because the "@reading-advantage/domain/games" index loads the database
+      client and does not load in jsdom. Green must keep gameCompletionResultSchema exported from that file.
+      Green must also give the client component a client-safe import: the domain index and dist import the database.
+  F2: the award function is recordGameCompletion in packages/domain/src/games/mutations.ts. The users.xp increment
+      sits at lines 231-236 (`if (options?.addToUserXp)`, a SQL `users.xp + xpEarned` update in the same
+      transaction as the game_completions insert at line 183 and the xp_logs insert at line 225). Only a new
+      completion reaches the line, so a duplicate adds nothing. The domain tests at
+      packages/domain/src/__tests__/games.test.ts:403, 423, 434 already pass at HEAD. The Reading route
+      apps/reading-advantage/app/api/v1/apk/complete/route.ts:70-75 does not pass `options: { addToUserXp: true }`.
+      The Primary route (apps/primary-advantage/app/api/v1/apk/complete/route.ts:69) passes it. The legacy article
+      path updates users.xp in awardXpOnce (apps/reading-advantage/server/xp-authority.ts, the tx.update(users)
+      call after the xp_logs insert, line 261).
+  F3: cause: apps/reading-advantage/server/controllers/user-controller.ts:1156-1158 (getUserXpLogs) passes every
+      xp_logs.activity_id (text) to inArray(userActivity.id, ...). user_activity.id is a uuid column. A ledger key
+      such as game:magic-defense:<uuid> or a raw target is not a UUID, so PostgreSQL raises 22P02 and the catch
+      at line 1188 returns 500. Fix size: small, one filter on the id list (keep only UUID-shaped ids) before the
+      userActivity query; the formatting code already handles a missing activity. No tech-debt row needed.
+      The cause is proven by the fake database below. The remote database was not queried, so the exact
+      non-UUID ledger rows of demo-student-a1 were not read.
+  Runbook: 7.2 asks for "Demo student username (from seed source)"; section 9 item 4 and 7.2 use no named article;
+      sections 2.2 and 8 use a BEFORE_DIR file that was not kept.
+
+Red command:
+  HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage && pnpm exec jest components/apk/StudentCartridgeHost.test.tsx app/api/v1/apk/routes.test.ts __tests__/controllers/user-xp-logs-ledger-keys-red.test.ts; j=$?; cd ../../packages/db && pnpm exec vitest run src/__tests__/review-deploy-runbook-p48b.test.ts; v=$?; [ $j -eq 0 ] && [ $v -eq 0 ]'
+
+Red result: exit 1. Jest: Test Suites 3 failed (3), Tests 6 failed, 76 passed (82). Vitest: Test Files 1 failed (1),
+Tests 5 failed (5). Eleven tests fail. The 76 passing jest tests are existing tests in the three files.
+
+Breakage proof: scratch fixes were applied and reverted with git checkout.
+  - A scratch fix of the client schema (completionId), the route (addToUserXp) and the controller (UUID filter)
+    makes all 82 jest tests pass. The contract is satisfiable.
+  - A scratch `newField` in gameCompletionResultSchema, with the client schema fix in place, fails only the F1
+    contract test (62 passed, 1 failed in StudentCartridgeHost.test.tsx).
+  - A scratch run of the F3 test with the console mock removed prints
+    `invalid input syntax for type uuid: "game:magic-defense:..."` with code 22P02 twice.
+  - A scratch runbook fix makes the 5 runbook tests pass.
+  - eslint exits 0 on all five touched test files.
+
+MEASURE_AGENT_RESULT
+role: red
+status: pass
+track: reading_standard_base_20261126
+phase: P4 (Proxy, final gates, and the final review deploy)
+task: P4.8b Fix the review-service blockers found in the P4.8 browser check
+baseline_sha: 8736db84b0789188710e4c967a7686394b01cf3c
+phase_base_sha: 8736db84b0789188710e4c967a7686394b01cf3c
+role_base_sha: 8736db84b0789188710e4c967a7686394b01cf3c
+red_command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage && pnpm exec jest components/apk/StudentCartridgeHost.test.tsx app/api/v1/apk/routes.test.ts __tests__/controllers/user-xp-logs-ledger-keys-red.test.ts; j=$?; cd ../../packages/db && pnpm exec vitest run src/__tests__/review-deploy-runbook-p48b.test.ts; v=$?; [ $j -eq 0 ] && [ $v -eq 0 ]'
+red_exit: 1
+tests_failed: 11
+tests_passed: 76
+tests_total: 87
+failing_tests:
+- StudentCartridgeHost.test.tsx > StudentCartridgeHost > accepts the real server completion result, including completionId (P4.8b F1)
+- StudentCartridgeHost.test.tsx > StudentCartridgeHost > accepts a result built from every field of the domain result schema (P4.8b F1 contract)
+- routes.test.ts > Reading APK routes > records a validated completion through the domain command
+- routes.test.ts > Reading APK routes > asks the domain command to add the award to users.xp, so the header total rises (P4.8b F2)
+- user-xp-logs-ledger-keys-red.test.ts > getUserXpLogs ledger keys (P4.8b F3) > answers 200 and keeps every ledger row when a key is a game id or a raw target
+- user-xp-logs-ledger-keys-red.test.ts > getUserXpLogs ledger keys (P4.8b F3) > answers 200 for a user whose ledger holds no UUID key at all
+- review-deploy-runbook-p48b.test.ts > review deploy runbook — section 7.2 sign-in > tells the PM to sign in with users.username, for example demo-student-b1, and not with the e-mail address
+- review-deploy-runbook-p48b.test.ts > review deploy runbook — section 7.2 sign-in > uses the seeded Fiction article for the article checks
+- review-deploy-runbook-p48b.test.ts > review deploy runbook — section 9 audio check > proves audio on Article 1: Fiction Sample and says the Mystery article 395cb390 has no seeded narration
+- review-deploy-runbook-p48b.test.ts > review deploy runbook — sections 2.2 and 8 before state > does not claim a kept BEFORE_DIR file in section 2.2
+- review-deploy-runbook-p48b.test.ts > review deploy runbook — sections 2.2 and 8 before state > compares the after state with the preflight record and not with a BEFORE_DIR file in section 8
+expected_failures: all eleven. F1: The game-progress response is invalid. F2: recordGameCompletion called without options. F3: 500 from 22P02. Runbook: missing or present text.
+unexpected_failures: none
+breakage_proof: a scratch fix of the three production files makes all 82 jest tests pass; a scratch newField in gameCompletionResultSchema fails only the F1 contract test; a scratch runbook fix makes the 5 runbook tests pass; the 22P02 code was observed; all scratch changes reverted.
+lint: eslint exits 0 on the five touched test files
+commits: 3cfc8d2 test(p4.8b): red tests for the review-service blockers (track_id: reading_standard_base_20261126)
+files:
+- apps/reading-advantage/components/apk/StudentCartridgeHost.test.tsx
+- apps/reading-advantage/app/api/v1/apk/routes.test.ts
+- apps/reading-advantage/__tests__/controllers/user-xp-logs-ledger-keys-red.test.ts (new)
+- packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts (new)
+- measure/tracks/reading_standard_base_20261126/plan.md
+- measure/runs/reading_standard_base_20261126/red-8736db8.log
+production_code_changed: none
+handoff: Green (1) derives the host completion schema from gameCompletionResultSchema through a client-safe import (keep the export in packages/domain/src/games/schema.ts), (2) adds `options: { addToUserXp: true }` to the recordGameCompletion call in the Reading apk complete route, (3) keeps only UUID-shaped ids in the userActivity lookup of getUserXpLogs, and (4) fixes review-deploy.md sections 2.2, 7.2, 8 and 9 as the runbook tests describe. No question for the orchestrator.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

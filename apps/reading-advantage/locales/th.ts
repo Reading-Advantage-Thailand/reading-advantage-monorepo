@@ -1271,6 +1271,8 @@ export default {
         },
       },
       lessonPage: {
+        "image unavailable": "ไม่มีภาพ",
+        "not available": "ไม่พร้อมใช้งาน",
         translatingContent: "กำลังแปลเนื้อหา...",
         translationError: "เกิดข้อผิดพลาดในการแปลเนื้อหา",
         retry: "ลองใหม่",
@@ -2295,6 +2297,10 @@ export default {
     },
   },
   components: {
+    questions: {
+      unavailable: "คำถามไม่พร้อมใช้งาน",
+      noQuestionBody: "ขณะนี้ยังไม่มีคำถามสำหรับตอบ",
+    },
     mainNav: {
       home: "หน้าหลัก",
       about: "เกี่ยวกับ",
@@ -3122,6 +3128,7 @@ export default {
       printButton: "พิมพ์บทความ",
     },
     articleCard: {
+      "image unavailable": "ไม่มีภาพ",
       raLevel: "ระดับการอ่านของบทความคือ {raLevel}",
       cefrLevel: "ระดับภาษาของบทความคือ {cefrLevel}",
       // The article pertains to the topic of A clever girl outsmarts an evil sorceress and saves her village from a curse., which falls within the tales and myths genre.
@@ -3138,6 +3145,8 @@ export default {
       started: "เริ่มแล้ว",
     },
     articleContent: {
+      "audio unavailable": "ไม่มีเสียง",
+      translationUnavailable: "ไม่สามารถแปลได้",
       voiceAssistant: "ผู้ช่วยเสียง",
       soundButton: {
         play: "เล่นเสียง",
@@ -3708,6 +3717,15 @@ export default {
 
   selectType: {
     types: {
+      Article: "บทความ",
+      Art: "ศิลปะ",
+      "Novel Excerpt": "เนื้อหาจากนิยาย",
+      Essay: "เรียงความ",
+      Biography: "ชีวประวัติ",
+      Report: "รายงาน",
+      Fiction: "นิยาย",
+      "Short Story": "เรื่องสั้น",
+      "Non-Fiction": "สารคดี",
       fiction: "นิยาย",
       "Children's Fiction": "นิยายเด็ก",
       "Early Readers": "หนังสือสำหรับเด็กเล็ก",
@@ -4304,8 +4322,14 @@ export default {
       "Alien Encounter": "การพบปะกับมนุษย์ต่างดาว",
       "World War II Resistance": "การต่อต้านในสงครามโลกครั้งที่สอง",
       "Renaissance Adventure": "การผจญภัยในยุคฟื้นฟูศิลปวิทยา",
-    },
-  },
+      Health: "Health",
+  Technology: "Technology",
+  Poetry: "Poetry",
+},
+    Health: "สุขภาพ",
+  Technology: "เทคโนโลยี",
+  Poetry: "กวีนิพนธ์",
+},
 
   genreEngagement: {
     genres: {

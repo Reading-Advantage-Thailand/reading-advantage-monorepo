@@ -1,0 +1,18 @@
+MEASURE_AGENT_RESULT
+role: Measure Jr Green
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P2: Build path, local image, and QA closeouts
+phase_base_sha: 1682daf0b6cf55ad05f617497e1022373d0e2e44
+role_base_sha: 89e623cea846259c3fec765da649f05191c0f251
+final_head: a199b4296fecc44ef3ab1689ff5392dd8ac4cca1
+commits: b976c405a32e5b3a7b88f332278e7ebdfe643189 (F1); 7b672a78b77d9c349e06a56e2858b54d7bc877a5 (F12); a199b4296fecc44ef3ab1689ff5392dd8ac4cca1 (plan evidence)
+tests_run: targeted Red/Green 24 passed; qa-lesson-page and demo-media 117 passed; full test 1181 passed; check-types exit 0; lint exit 0 with 2162 warnings; seed self-test 28 passed; build-config self-test 4 passed and real 1 passed; evidence self-test 4 passed and real 0 failed; plan-path real exit 0; browser audio_play_result=pass calls=1 resolved=1 current_time=0.004226; fresh live seed exit=0 with 9 checks passed
+live_seed_exit: 0
+thai_string_groups_changed: article-number introduction template with Thai numerals and genre topic; existing scene translations unchanged
+files_changed: apps/reading-advantage/scripts/seed/demo-seed.ts; apps/reading-advantage/scripts/seed/demo-seed-th.ts; apps/reading-advantage/components/article-content.tsx; apps/reading-advantage/components/lesson/phases/phase5-deep-reading.tsx; apps/reading-advantage/components/models/article-model.ts; apps/reading-advantage/lib/demo-media.ts; measure plan, child browser evidence, seed evidence, and three gate log pairs; no new repository files
+plan_updates: R4.1 [x] b976c40; R4.2 [x] 7b672a7; P4.8 remains [ ]; phase-p2-verification.md was not written
+known_failures: measure/doctor.sh exits 1 on the existing V2 reconciliation manifest hash mismatch; plan-path-check.sh --self-test exits 2 as expected for F13; full build-graph scan hit OOM but incremental update covered all six changed TypeScript files; MiniMax regeneration failed for insufficient balance and changed no media file
+handoff: F1 and F12 are fixed and committed. The same Article 1 title appears in both browser records. Live PostgreSQL used container port 5432 and host port 15432 because a protected container holds host 5432; no protected container was touched. All started containers were removed. Review can audit the three commits and the P2 strategy gate.
+dispositions: F1=FIX; F12=FIX
+END_MEASURE_AGENT_RESULT

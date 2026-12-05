@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P1: Surface list, decisions, and four gate baselines
+commits: c8d963b94
+tests_run: decisions-check real rc=0 bad-fixture rc=1 missing=D7; surface-check rc=1 surface_missing=1 plus 4 fixtures rc=1; gate-status --self-test rc=0 9/9; subset --self-test rc=0 4/4; gate-failure-names --self-test rc=0 5/5
+files_changed: checks/decisions-check.py checks/decisions-reference.md checks/bad-decisions-fixture.md checks/surface-check.py checks/gate-status.py checks/gate-failure-names.py checks/subset.py checks/fixtures/surface/4-tsv checks/fixtures/gates/7-files plan.md
+plan_updates: P1.1 P1.2 P1.3 set [~] with Red evidence lines; no [x]; no spec or decisions change
+known_failures: surface-check rc=1 surface_missing=1; gates/README.md missing rc=1; bad fixture rejected rc=1 missing=D7
+handoff: Green writes decisions.md unchanged surface.tsv 332 rows gates/README.md and the four baselines; P1.4-P1.8 are measurement runs; P1.9 is human verification
+END_MEASURE_AGENT_RESULT

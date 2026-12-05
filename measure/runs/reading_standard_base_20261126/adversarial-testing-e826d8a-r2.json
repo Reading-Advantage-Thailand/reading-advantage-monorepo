@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P4: Proxy, final gates, and the final review deploy",
+  "baseline_sha": "f90dd15b5745799a2bf1a32b99a60208fd8a1102",
+  "phase_base_sha": "f90dd15b5745799a2bf1a32b99a60208fd8a1102",
+  "role_base_sha": "e826d8a64a235e5de0a9176dc8868b5f60998a90",
+  "audited_head_sha": "e826d8a64a235e5de0a9176dc8868b5f60998a90",
+  "status": "pass",
+  "summary": "No crafted request passed the proxy as an unauthenticated user or as a wrong known role. No proxy redirect left the origin. 3252 probe responses ran through real next-intl. The orchestrator then chose to keep the mutation-killing cases as permanent guards. Commit 48cdf80b5 adds proxy-adversarial.test.ts (97 tests). All nine proxy.ts mutants fail it. F5 is resolved. F1 goes to the PM as a security notice. F2, F3 and F4 stay in tech-debt. This commit adds a test file only, so it adds no implementation change.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] adversarial-testing: The Classroom OAuth routes redirect off origin. link/route.ts:10-21 stores the redirect query value in the last_url cookie with no check. callback/route.ts:42-44 builds new URL(lastUrl, NEXT_PUBLIC_BASE_URL). Probe: redirect=https://evil.example, //evil.example and /\\evil.example each give a 307 to https://evil.example/. javascript:alert(1) is echoed as the Location. Only %2F%2Fevil.example stays on origin. Rationale: a crafted link plants the cookie, and the next Classroom connect leaves the site. P4 does not change either file (empty diff since f90dd15b5; last change 1783d9aff). The wrong-result exception needs a file that P4 delivers, so route to tech-debt and notify the PM as a security item. Probe copy: /tmp/adversarial-p4-r2/adversarial-oauth-scratch.test.ts.",
+    "F2 [Nit] adversarial-testing: proxy.ts:104-193 fails open for a role outside USER, STUDENT, TEACHER, ADMIN and SYSTEM. The DB enum also holds INTERN, SALES_REP and SALES_ADMIN (packages/db/src/schema/users.ts:5). A session with level above 0 and xp above 0 passes the proxy on every group, including admin and system. The probe matrix shows 36 of 36 pass for six such roles (the three DB roles, lowercase student, empty and null). Rationale: the teacher, admin and system layouts call requireRole and redirect, and new users start at xp 0 so they go to /level. No wrong output reaches a user. The branch logic is unchanged by P4. Route to tech-debt. A final else branch that redirects is the fix. The destination is a product decision.",
+    "F3 [Nit] adversarial-testing: proxy.ts:66-71 skips the proxy for any path that starts with /api, /static or /_next, or that has a dot. The compiled production matcher (.next/server/functions-config-manifest.json) excludes the same paths. Probes: /apix, /api.evil, /api-docs, /apiary, /staticx, /_nextx, /e.n, /en/teacher/class-roster/a.b and /en/teacher/my-classes.json all pass unauthenticated, and the matcher does not run for any of them. app/[locale]/layout.tsx:78 accepts any locale string, so /apix/teacher/my-classes can route into the teacher group. Rationale: every protected group guards itself. The teacher, admin and system layouts call requireRole, the student layout calls requireUser, and the settings, level and role-selection pages call getCurrentUser. No wrong output reaches a user. Pre-existing. Route to tech-debt. Use exact segment matches and validate the locale in the root layout.",
+    "F4 [Nit] adversarial-testing: proxy.ts:198 uses startsWith(/auth) and the role gates use startsWith on /student, /teacher, /admin, /system, /settings and /level. An unauthenticated request passes for /en/authx, /en/authority/teacher and /en/auth%2F..%2Fteacher%2Fmy-classes. A student passes for /en/student%2F..%2Fadmin%2Fdashboard (18 forms). A teacher passes for four such forms and an admin for two. Rationale: a unit test cannot show how Next resolves an encoded slash. The layouts guard each group, and no route is known to match. Pre-existing. Route to tech-debt. Use segment-exact matching and reject %2f and %5c.",
+    "F5 [Major] adversarial-testing: The committed proxy-session suite misses six of nine mutants of proxy.ts. Missed: m1 student reaches teacher, admin and system; m2 teacher reaches admin and system; m3 admin reaches system; m5 unauthenticated request passes on every /a path; m6 broader skip-list; m9 an injected callbackUrl redirect on the unauthenticated redirect path. Caught: m4, m7 and m8. Cause: the suite has no role by route group check, and proxy-session.test.ts:251-257 probes a public path, so it never reaches the redirect build. The loc === null clause also accepts a missing Location. proxy-session.test.ts:213-216 asserts the length of a local array. Rationale: a later edit could open a role boundary or a redirect with no red test. My scratch families kill m1, m2, m3, m5 and m9. m6 survives because the skip-list family only records. Not committed, because Reviews A and B run on this HEAD. Route to tech-debt or the next Red round. Source: /tmp/adversarial-p4-r2/adversarial-scratch.test.ts. RESOLVED by commit 48cdf80b5: proxy-adversarial.test.ts (97 tests) kills all nine mutants, including m6. See the kill table in evidence.",
+    "F6 [Nit] adversarial-testing: Carried from the first run. proxy-session.test.ts:41-61 stubs next-intl/middleware, and test-strategy.md:303 says next-intl routing is real. The cause is that jest.config.ts:19 does not transform negotiator, @formatjs, intl-messageformat and @swc. Rationale: my real-routing run shows no divergence from the stub on 3252 responses, so the stub hides nothing known. The durable suite still lacks real routing. The first run listed this under test_strategy_violations. I keep it nonblocking because the brief says only a defect case blocks. Reviews A and B own the strategy verdict. The orchestrator may reclassify. The new proxy-adversarial.test.ts uses the same stub, because jest.config may not change here. Each of its cases asserts a response that the proxy builds itself.",
+    "F7 [Nit] adversarial-testing: Carried from the first run. proxy.ts:49 awaits getSession with no deadline. A permanent hang was not run. Rationale: a stalled session store stalls every protected request. Review the request deadline for availability."
+  ],
+  "evidence": [
+    "HEAD at entry and exit: e826d8a64a235e5de0a9176dc8868b5f60998a90. Phase base: f90dd15b5745799a2bf1a32b99a60208fd8a1102. No commit, no edit to a tracked file, and no change under apps/. The scratch files were deleted. Copies sit in /tmp/adversarial-p4-r2/.",
+    "Method: a scratch Jest suite loaded proxy.ts through the committed proxy-entry helper with real next-intl/middleware, a token-keyed mock getSession and a db stub. The CLI transformIgnorePatterns override allows the ESM transform. Final run exit 0: 120 passed, 120 total. The probe log holds 3252 proxy responses. 2367 carry a Location header. 0 leave the origin. 0 start with //, /\\ or \\.",
+    "Path family PASS: 49 single probes and 282 matrix probes (6 protected groups). Cases: trailing slash, double and triple slash, dotdot, encoded dots (%2e, %2E, .%2e), encoded slash, encoded letters, upper and title case, unknown and spoofed locales (xx, en-US, en;, en%00, double locale, encoded locale), null, space, tab and newline bytes, backslash, unicode slash and fullwidth letters. Every URL-normalized unauthenticated request for a protected group is redirected to the same-origin default-locale sign-in. The only unauthenticated pass-throughs are in F3 and F4.",
+    "Skip-list family: 23 look-alikes. The function passes 16 of them and redirects 7 (/API, /%61pi, /en/api, /en/_next, /en/static, //api, query dot). The production matcher regexp from the P4.6 build output does not run for /apix, /api.evil, /staticx, /_nextx, /e.n, dotted dynamic ids and .json or .rsc paths. It runs for /en/api/x and /EN/teacher/my-classes. See F3.",
+    "Cookie family PASS: 22 malformed forms times 3 targets (empty, lone percent, bad percent sequence, quoted, equals inside, semicolon, name case, leading space, encoded space and semicolon, null byte, 8 KB value, unicode, no equals, __Host- name, valid token under another name, JSON value, __proto__ and constructor token). None throws, none passes a protected group, none leaves the origin. Two session cookies: the last one wins (teacher then student gives student; student then teacher gives teacher; bogus then valid authenticates; valid then bogus gives reason=expired). Next uses the same parser for cookies() at lib/session.ts:70, so no parser difference exists. A student session with role, user_role, next-auth.session-token=admin and NEXT_LOCALE cookies still lands on /en/student/read for admin, system and teacher paths.",
+    "Header family PASS: 14 forged header sets (x-middleware-subrequest in four forms, x-user-role, x-forwarded-host evil, x-forwarded-proto, x-original-url, x-rewrite-url, x-middleware-next, x-nextjs-data, rsc, next-router-prefetch) give the same 307 to /en/auth/signin. The Next runtime handles these headers, so a function-level test cannot cover them. next is pinned at 16.4.1 (apps/reading-advantage/package.json:106). NEXT_LOCALE values (//evil.example, https://evil.example, ../, %2F%2Fevil.example, javascript:, th, xx, EN, empty) and five Accept-Language values never leave the origin.",
+    "Callback and redirect family: 28 target variants (absolute, protocol-relative, /\\, \\\\, javascript:, data:, vbscript:, encoded, userinfo, lookalike host, CRLF, tab) times 8 parameter names times 6 paths unauthenticated (1344 responses), 5 authenticated roles (420), expired and error sessions (56), and 40 dot-less path-position variants times 8 token states (320, through real next-intl). All stay on origin. The proxy never reads or echoes callbackUrl. Real next-intl turns //evilhost into /en/evilhost. The authenticated redirect drops the parameter.",
+    "Role family PASS for the five known roles: 4 roles times 6 groups times 5 locales (120 checks) match the expected map. STUDENT passes only student, settings and level. TEACHER adds teacher. ADMIN adds admin. SYSTEM passes all. A student has 66 escalation variants, a teacher 20 and an admin 9, with no pass on a decoded wrong group. USER goes to /en/role-selection from all six groups. Level 0 goes to /en/level from all five other groups. A throwing, undefined, user-null or user-missing lookup never fails open (24 checks). 200 interleaved requests with random lookup delay keep their own role. Unknown roles are in F2.",
+    "Mutation check on the committed suite: nine mutants of proxy.ts were run in scratch copies. The proxy-session suite caught three (m4, m7, m8) and missed six (m1, m2, m3, m5, m6, m9). The scratch suite killed m1, m2, m3, m5 and m9. The unmutated proxy-session suite passes 21 of 21, which matches the P4.2 plan line 444.",
+    "OAuth sink probe (outside P4): run exit 1, 4 failed and 1 passed of 5 cases. The four failing cases are the proof of F1. The route files are untouched by the P4 diff.",
+    "A4: the P4 diff has no marker check, so no vacuous-pass check exists to inject into. The callback test at proxy-session.test.ts:251-257 is a vacuous pass of the same kind, and mutant m9 proves it. A7: no banned-term filter occurs in the P4 diff. A5: plan.md:444 claims 21 passed of 21. The unmutated suite passes 21 of 21.",
+    "Not run: a real Next server, route resolution for an encoded slash, the effect of a locale that is not in the catalog, and a permanent session-store hang. No graph scan, deploy or network call ran.",
+    "Orchestrator decision: commit the mutation-killing cases as permanent regression guards. The F2 block (unknown roles) and the OAuth probe were left out. Test commit: 48cdf80b50573759bef240cdd3d0cedf13a712ac (subject: test(reading): proxy adversarial regression guards). It adds one file: apps/reading-advantage/__tests__/proxy/proxy-adversarial.test.ts, 636 lines, 97 tests. It loads proxy.ts through the committed proxy-entry helper. It does not edit proxy-session.test.ts, the helper, jest.config or any product file. A second commit adds these two record files.",
+    "Gate at HEAD 48cdf80b50573759bef240cdd3d0cedf13a712ac: CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=proxy through heavy-run exits 0. 2 suites, 118 tests, 118 passed, 0 failed. proxy-adversarial 97 tests in 0.72 s. proxy-session 21 tests in 0.17 s. check-types exits 0 and eslint on the new file exits 0.",
+    "Mutant kill table (committed proxy-session suite versus new proxy-adversarial suite, nine mutants of proxy.ts in scratch copies): m1 student also reaches teacher, admin and system: proxy-session survives, new suite killed (12 failed). m2 teacher also reaches admin and system: survives, killed (7 failed). m3 admin also reaches system: survives, killed (6 failed). m4 isAuth needs only a token: proxy-session killed (2 failed), new suite killed (19 failed). m5 unauthenticated public prefix /auth widened to /a: survives, killed (34 failed). m6 skip-list /api widened to /a: survives, killed (4 failed). m7 STUDENT branch removed: proxy-session killed (3 failed), new suite killed (13 failed). m8 locale not kept in the role redirect: proxy-session killed (2 failed), new suite killed (12 failed). m9 unauthenticated redirect echoes callbackUrl: survives, killed (3 failed). Result: 9 of 9 killed by the new suite; 3 of 9 killed by proxy-session. Control: the unmutated proxy through the same scratch loader passes 97 of 97.",
+    "Restore check: the mutants lived only in apps/reading-advantage/__tests__/proxy/scratch-mut and were deleted. git diff --exit-code apps/reading-advantage/proxy.ts exits 0. No mutated product code was committed. Copies of the mutants and run logs: /tmp/adversarial-p4-r2/guard-scratch-mut and /tmp/adv-p4-r2-guard-*."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat f90dd15b5..HEAD -- apps/reading-advantage/app (empty); git status --short",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=adversarial-scratch --transformIgnorePatterns='/node_modules/(?!next-intl|use-intl|negotiator|@formatjs|intl-messageformat|@swc)'\" -> exit 0; 120 passed (final run)",
+    "same command with --testPathPatterns=adversarial-oauth-scratch -> exit 1; 4 failed, 1 passed (F1 proof)",
+    "same command with --testPathPatterns='proxy-session|scratch-mut/m[0-9].*\\.test' --json -> mutants m4, m7, m8 caught; m1, m2, m3, m5, m6, m9 survive; proxy-session 21 passed",
+    "same command with --testPathPatterns='scratch-mut/s_m.*\\.test' -> scratch suite fails on m1, m2, m3, m5, m9 and passes on m6",
+    "python3 -I probe analysis of /tmp/adversarial-p4-r2-probes.json (3252 responses, 2367 Location headers, 0 off origin)",
+    "rg -n 'all checks pass|PASS=|FAIL=0' measure/tracks/reading_standard_base_20261126/plan.md (only unrelated quoted counts)",
+    "rm of the scratch files; ls apps/reading-advantage/__tests__/proxy shows proxy-entry.ts and proxy-session.test.ts only",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\\\"proxy\\\"\" -> exit 0; 2 suites, 118 passed",
+    "same heavy-run with --testPathPatterns='scratch-mut/g_.*\\.test' --json -> exit 1 by design; control passes 97 of 97; m1 to m9 each fail",
+    "pnpm --filter reading-advantage check-types -> exit 0; pnpm exec eslint __tests__/proxy/proxy-adversarial.test.ts -> exit 0; git diff --exit-code apps/reading-advantage/proxy.ts -> exit 0",
+    "git add apps/reading-advantage/__tests__/proxy/proxy-adversarial.test.ts; git commit (no --no-verify) -> 48cdf80b50573759bef240cdd3d0cedf13a712ac"
+  ],
+  "changed_files": [
+    "apps/reading-advantage/__tests__/proxy/proxy-adversarial.test.ts (commit 48cdf80b5)",
+    "measure/runs/reading_standard_base_20261126/adversarial-testing-e826d8a-r2.json",
+    "measure/runs/reading_standard_base_20261126/adversarial-testing-e826d8a-r2.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "3252 probe responses show no unauthenticated or known-wrong-role pass and no off-origin Location; proxy.ts:104-193 fails open for unknown roles (F2)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "proxy-adversarial.test.ts (97 tests) kills 9 of 9 proxy.ts mutants; proxy-session.test.ts alone killed 3 of 9."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff f90dd15b5..HEAD shows only the proxy rename, its test files, jest.config.ts and Measure records."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Gate exit 0 with 118 passed at 48cdf80b5; the kill table has a failed-test count per mutant and a 97 of 97 control."
+    }
+  ]
+}

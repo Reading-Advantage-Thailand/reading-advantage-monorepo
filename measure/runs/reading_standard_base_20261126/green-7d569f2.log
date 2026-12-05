@@ -1,0 +1,22 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: reading_standard_base_20261126
+phase: P4 (Proxy, final gates, and the final review deploy)
+status: blocked
+phase_base_sha: f90dd15b5745799a2bf1a32b99a60208fd8a1102
+role_base_sha: 7d569f2cae6c4408b9cc0b0110e4fb45919545c5
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 HEAVY_MEMORY_MAX=8G bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage build'
+targeted_red_command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="proxy-session"'
+targeted_red_result: exit 0; Test Suites: 1 passed, 1 total; Tests: 21 passed, 21 total. The P4.1 Red assertions no longer fail because the proxy implementation is present.
+gate_build_first_attempt: exit 1; compiled successfully, then Next.js SecurityFatalError. gate-status: FINISHED exit=1 marker=1 reason=ok.
+gate_build_retry: exit 1; compiled successfully, then Next.js SecurityFatalError. gate-status: FINISHED exit=1 marker=1 reason=ok.
+gate_build_subset: baseline_names=0 final_names=2 new_names=2 missing_names=0 exit_code=1; subset exits 1. Failure names: Build error occurred; Error [SecurityFatalError]: Your version of Next.js is affected by a known security vulnerability.
+gate_files: gates/build-final-rerun.log, gates/build-final-rerun.exit, gates/build-final-rerun.txt, gates/build-final-rerun-wrapper.log; gates/build-final-rerun-retry.log, gates/build-final-rerun-retry.exit, gates/build-final-rerun-retry.txt, gates/build-final-rerun-retry-wrapper.log
+task_status: no task was flipped to [x]. Added [b] current-HEAD P4.6 build block with deferred:repo-owner. The earlier P4.6 [x] records the historical run at 33d2b0a90.
+measure_updates: corrected the PM verification time to 15:29 ICT; corrected test-strategy.md P4.7 to name the plan heading command and independent relative-link check; recorded the Next.js 16.4.1 review image and production merge prerequisite.
+acceptance_link_check: exit 0; acceptance_links=20 missing_links=0 acceptance_headings=5.
+doctor: exit 1 at the architecture step because the V2 reconciliation manifest input snapshot hash is stale. The phase-acceptance record documents the same failure.
+app_code: unchanged; app implementation SHA remains c2330c2.
+new_files_added: the eight build-final-rerun gate files and this run log.
+handoff: P4.6 remains blocked. The build output recommends a Next.js security upgrade. NFR-2 excludes that upgrade from this track; no upgrade or product-code change was made. Production rollout must merge master's Next.js 16.4.6 first. The private review deploy used the PM exception.
+END_MEASURE_AGENT_RESULT

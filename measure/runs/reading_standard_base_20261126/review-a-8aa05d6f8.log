@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: XP authority 145 pass; Reading 1307 pass; games 1868 pass; live XP 92 pass; type check, lint, Drizzle and three P1 subsets pass; domain 5D.4 fails; independent history and cross-route checks expose defects
+files_changed: measure/runs/reading_standard_base_20261126/review-a-8aa05d6f8.json and .log only
+plan_updates: none
+known_failures: F1 partial story XP loss; F21 raw-target XP loss; F22 cross-route replay error; shared domain test fails; games baseline missing; cleanup permission denied
+handoff: retry_recommendation escalate_human. The last authorized remediation is exhausted. Escalate F1 F21 F22; record nonblocking items as tech-debt. Owner cleanup command: docker rm -f reading-review-a-p3-511891c.
+END_MEASURE_AGENT_RESULT

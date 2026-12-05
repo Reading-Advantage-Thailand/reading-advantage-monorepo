@@ -1,0 +1,40 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: reading_standard_base_20261126
+phase: P4 (Proxy, final gates, and the final review deploy)
+task: P4.8c Red retry (Option A): the xp-log fake validates UUID shape only for values bound to user_activity.id
+baseline_sha: f90dd15b5745799a2bf1a32b99a60208fd8a1102
+phase_base_sha: f90dd15b5745799a2bf1a32b99a60208fd8a1102
+role_base_sha: 70c87b8c0eb624aa2b0b60b32ec424a96615696b
+head_sha: 81b244da3234000b153d286626cc83cde22de909
+commits:
+- 81b244da3234000b153d286626cc83cde22de909 test(p4.8c): xp-log fake checks uuid only for activity id (track_id: reading_standard_base_20261126)
+red_command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="mc-question-card-answered-stays-red|user-xp-logs-cross-user-red|user-xp-logs-ledger-keys-red"'
+red_exit: 1
+suites_failed=2
+suites_total=3
+tests_failed=5
+tests_passed=4
+tests_total=9
+failing_tests:
+- MCQ card keeps the answered question until next (P4.8c) > stays on question 1 with its own result after a wrong answer
+- MCQ card keeps the answered question until next (P4.8c) > stays on question 1 with its own result after a right answer
+- MCQ card keeps the answered question until next (P4.8c) > marks the chosen and the correct option of question 1 after a wrong answer
+- MCQ card keeps the answered question until next (P4.8c) > shows question 2 clean after next, with no selection or correct answer from question 1
+- getUserXpLogs cross-user activity join (P4.8c F1) > does not disclose another user's activity details for a ledger key that names it
+expected_failures: same five as the first P4.8c Red round (card shows question 2 with question 1's result; U2 activity joins for a U1 ledger key)
+unexpected_failures: none
+fake_fix: both xp-log tests now use one rule. activityIdParams(query) compiles the where clause with PgDialect and returns only the values bound to "user_activity"."id" by = or in. The 22P02 check runs on those values only. user_activity.user_id is a text column (packages/db/src/schema/progress.ts:10), so a route user id such as u-p48b-f3 is no longer rejected. A "user_id" condition in the clause still limits the rows to its owner. In the P4.8b test, activityLookups now records the id-column values; the assertion that every lookup value is UUID-shaped is unchanged.
+proof_head_no_fix: at 70c87b8c0 plus the test edits and no product change, the P4.8b file passes 2 of 2 (as before) and the P4.8c files give 5 failed and 2 passed (as before).
+proof_scratch_fix: with and(inArray(userActivity.id, activityIds), eq(userActivity.userId, id)) applied to user-controller.ts, --testPathPatterns=user-xp-logs gives suites_total=2, tests_passed=4, tests_failed=0, exit 0.
+proof_mutation: with that fix plus the UUID filter at user-controller.ts:1166 removed, both P4.8b tests fail (22P02 path still caught), tests_failed=2 of 4, exit 1.
+scratch_revert: user-controller.ts was restored with git checkout; git status shows no production change; no commit holds the scratch fix.
+suites_run: --testPathPatterns="__tests__/(questions|controllers)/" gives suites_total=24, suites_failed=2, tests_total=128, tests_failed=5, tests_passed=123; the only failures are the five P4.8c tests above.
+lint: eslint on the two edited test files exits 0
+files:
+- apps/reading-advantage/__tests__/controllers/user-xp-logs-ledger-keys-red.test.ts
+- apps/reading-advantage/__tests__/controllers/user-xp-logs-cross-user-red.test.ts
+production_code_changed: none
+notes: the commit header is exactly 100 characters (commitlint limit). The orchestrator holds uncommitted edits to plan.md, phase-p4-verification.md, and test-strategy.md in this worktree; none was staged or touched.
+handoff: Green applies the product fix named in red-d84d3003b-p48c.log (user-controller.ts scope by userId; mc-question-card.tsx MCQeustion index effect). With the scratch fix the xp-log tests pass 4 of 4.
+END_MEASURE_AGENT_RESULT

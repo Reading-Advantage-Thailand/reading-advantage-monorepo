@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: reading_standard_base_20261126
+phase: P3
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+head_sha: dc375caff1ca3bbd6ed236a18e35a15bde48e9e0
+commits: 6d9b6846e6214c2a732115a6782a9dee71aaf120, dc375caff1ca3bbd6ed236a18e35a15bde48e9e0
+tests_run: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="xp-authority"' -> exit 1; Test Suites: 5 failed, 1 passed, 6 total; Tests: 35 failed, 19 passed, 54 total (all 35 new tests fail; 19 passes are the pre-existing controllers/activity-xp-authority suite)
+files_changed: measure/tracks/reading_standard_base_20261126/checks/xp-coverage.py, measure/tracks/reading_standard_base_20261126/checks/xp-client-contract.sh, measure/tracks/reading_standard_base_20261126/xp-surface.md, apps/reading-advantage/__tests__/xp-authority/games-authority.test.ts, apps/reading-advantage/__tests__/xp-authority/flashcards-authority.test.ts, apps/reading-advantage/__tests__/xp-authority/questions-authority.test.ts, apps/reading-advantage/__tests__/xp-authority/stories-questions-authority.test.ts, apps/reading-advantage/__tests__/xp-authority/activity-log-authority.test.ts, measure/tracks/reading_standard_base_20261126/plan.md
+plan_updates: P3.1 [~] with Red evidence; P3.2 [~] with Red evidence; no [x]
+known_failures: xp-authority Jest exits 1 (required Red): games 13/13 fail, flashcards 5/5, questions 7/7, stories 5/5, activity-log 5/5; xp-client-contract.sh exits 1 with violations=4 (rpg-battle xp, dragon-rider xp, flashcard totalScore/correctAnswers); xp-coverage.py exits 0 with 13/13 mapped
+handoff: phase_base_sha was not supplied separately; used role_base_sha value 8711c047f as the phase base since HEAD is the P2-accepted commit. P3.1/P3.2 are [~] with evidence, not [x]. Green (P3.3) should implement server-owned XP per FR-3, keep the five test files unchanged, and make the xp-authority command exit 0 plus both checks exit 0. No production code was changed. No user input needed.
+END_MEASURE_AGENT_RESULT

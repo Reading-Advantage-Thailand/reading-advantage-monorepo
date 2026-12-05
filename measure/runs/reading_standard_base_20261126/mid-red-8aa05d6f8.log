@@ -1,0 +1,84 @@
+# Mid-Red log: P3 R3.11 round 6 (role base 8aa05d6f8)
+
+Red tests for review-a-8aa05d6f8 F1, F21, F22 and the domain 5D.4 failure (classes I1 to I4).
+
+## Scope
+
+- Track: reading_standard_base_20261126. Phase: Phase P3: Server-owned XP. Task R3.11.
+- phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2 (resolves; used for phase scope)
+- role_base_sha: 8aa05d6f8 (resolves; work started from HEAD c66fa7dba, one measure-only commit ahead)
+- Write scope kept: test files, the track checks dir (unused), the plan, this log. No production code changed. The dirty gate logs from the review run were not committed and not reverted.
+- RED_TEST_COMMAND (live, I1-I3): bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh "xp-live-story-laq-sum|xp-live-typed-raw-target|xp-live-cross-route-replay"
+- RED_TEST_COMMAND (domain, I4): pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/phase-4-adversarial.test.ts -t "5D.4"
+- Every heavy command ran one at a time through HEAVY_PRIORITY=p1 heavy-run.sh. No protected database or container was touched. Isolated containers used: reading-xp-live-r6 on port 15433, reading-xp-live-r6b on port 15434.
+
+## New tests
+
+- apps/reading-advantage/__tests__/xp-authority/xp-live-story-laq-sum.test.ts (I1): one paid LAQ answer plus rating on one activity row, asserted at 15 XP in the unfiltered reader, the filtered reader, and the second reader; plus a zero-XP answer plus rating control asserted at 10 XP.
+- apps/reading-advantage/__tests__/xp-authority/xp-live-typed-raw-target.test.ts (I2): two completed activity rows (ARTICLE_RATING, ARTICLE_READ) with one 10-XP ledger row each on one raw article id, read by both readers and by the filtered rating history; plus a seeded-pair guard.
+- apps/reading-advantage/__tests__/xp-authority/xp-live-cross-route-replay.test.ts (I3): legacy MagicDefenseController.completeGame then domain recordGameCompletion with one magic-defense key, and the reverse order; the replay must answer HTTP 200 duplicate with zero new XP, one ledger row, and unchanged user XP.
+- packages/domain/src/__tests__/phase-4-adversarial.test.ts (I4): the 5D.4 contract rewritten to the 0076 key.
+
+## Live Red run (I1-I3)
+
+- Command: XP_LIVE_PORT=15433 XP_LIVE_CONTAINER=reading-xp-live-r6 HEAVY_PRIORITY=p1 heavy-run.sh -c 'bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh "xp-live-story-laq-sum|xp-live-typed-raw-target|xp-live-cross-route-replay"'
+- Result: exit 1 with xp_live_db_ready=1, xp_live_db_migrated=1, xp_live_db_tests=0, xp_live_db_removed=1. Test Suites: 3 failed, 3 total. Tests: tests_failed=5, tests_passed=2, tests_total=7.
+- Failing names (each fails on a product assertion, never on setup):
+  - I1 "a paid answer followed by a rating sums to 15 XP on the one LAQ row in both readers": unfiltered la_question xpEarned is 10, not 15 (answer 200 with 5 XP and rating 200 with 10 XP both land; the reader map keeps one award).
+  - I2 "both unfiltered readers show rating 10 and read 10": article_rating is 0, not 10.
+  - I2 "the filtered rating history shows rating 10": article_rating is 0, not 10.
+  - I3 "legacy first, then the domain path returns HTTP 200 duplicate with zero new XP": recordGameCompletion throws 23505 on the xp_logs insert instead of the duplicate contract.
+  - I3 "domain first, then the legacy path returns HTTP 200 duplicate with zero new XP": the legacy replay answers 500, not 200.
+- A first I3 run failed on a setup fault of mine (recordGameCompletion imported from the domain barrel, which does not export it). Fixed to the "@reading-advantage/domain/games" submodule import used by games-authority.test.ts; the rerun fails only on the product assertions above.
+- Passing guards recorded as characterization, not Red: the I1 zero-XP answer plus rating test (readers show 10) and the I2 seeded-pair test (two ledger rows, user XP 20).
+
+## Domain run (I4)
+
+- Command: HEAVY_PRIORITY=p1 heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/phase-4-adversarial.test.ts -t "5D.4"'
+- Result: exit 0 with tests_passed=1, tests_skipped=60. The rewritten 5D.4 passes against migration 0076 at this HEAD, so it is recorded as characterization, not Red. It asserts the new contract: different non-game types on one target both persist, the same user plus target plus type rejects, and a second game row across types rejects through the partial game index.
+- Breakage proof for the rewrite: review-a recorded the old 5D.4 exiting 1 at 8aa05d6f8 because the different-type insert resolves under 0076 instead of rejecting. The new test pins the allowed behavior directly.
+
+## Lint
+
+- Targeted eslint on the three new live files: exit 0 with errors=0, warnings=6. All six are the require-pattern warnings shared with every existing xp-live file. One unused import in the replay file was removed; the rerun above is post-fix.
+- Targeted eslint on phase-4-adversarial.test.ts: exit 0 with errors=0.
+
+## Plan and registry
+
+- R3.11 marked [~] at start, [x] with the Red commit SHA after the commit. R3.12 left for Green.
+- measure/tracks.md shows the track [~] while the round runs, per the measure-guard rule.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+baseline_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: 8aa05d6f8
+head_sha: 3b8474f8bfaf789a9bd4d3a07ab4835463958e09
+commits: 3b8474f8b
+tests_run: xp-live-db.sh pattern xp-live-story-laq-sum|xp-live-typed-raw-target|xp-live-cross-route-replay exit 1 with suites_failed=3 suites_total=3 tests_failed=5 tests_passed=2 tests_total=7; domain vitest -t 5D.4 exit 0 with tests_passed=1
+files_changed: apps/reading-advantage/__tests__/xp-authority/xp-live-story-laq-sum.test.ts; apps/reading-advantage/__tests__/xp-authority/xp-live-typed-raw-target.test.ts; apps/reading-advantage/__tests__/xp-authority/xp-live-cross-route-replay.test.ts; packages/domain/src/__tests__/phase-4-adversarial.test.ts; measure/tracks/reading_standard_base_20261126/plan.md; measure/tracks.md; measure/runs/reading_standard_base_20261126/mid-red-8aa05d6f8.log
+plan_updates: R3.11 Red evidence with failing names, both RED_TEST_COMMAND values, and the characterization notes
+known_failures: I1 paid-sum shows LAQ 10 not 15; I2 readers show article_rating 0 not 10; I3 replay throws 23505 one way and answers 500 the other; I4 rewrite and zero-XP plus seeded-pair guards pass as characterization
+handoff: Green R3.12 sums both ledger awards per resolved activity row in both readers, preserves the type in the raw-target lookup, coordinates both game paths through the partial game key without a second award, and updates the stateful fake to the typed key; review-a F24 wants one fixture that sums both awards plus both readers for every question family
+red_kind: gap_closing
+gaps: I1 story LAQ sum on one row; I2 typed raw-target sharing; I3 cross-route game replay; I4 domain 5D.4 contract
+breakage_proof: I1 paid-sum fails at HEAD with LAQ 10 not 15; I2 fails at HEAD with article_rating 0 not 10; I3 fails at HEAD with a 23505 throw and a 500 replay; the I4 rewrite pins the 0076 contract that the old 5D.4 violated at 8aa05d6f8
+END_MEASURE_AGENT_RESULT
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+baseline_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: 8aa05d6f8
+head_sha: 00c28a2e80a82fa8059fc160a143c5e7bc852c4c
+commits: 3b8474f8b
+tests_run: RED_TEST_COMMAND is the live xp-live-db.sh pattern xp-live-story-laq-sum|xp-live-typed-raw-target|xp-live-cross-route-replay, exit 1 with suites_failed=3 suites_total=3 tests_failed=5 tests_passed=2 tests_total=7; I4 and the two guards are characterization and pass; domain vitest -t 5D.4 exit 0 with tests_passed=1
+files_changed: apps/reading-advantage/__tests__/xp-authority/xp-live-story-laq-sum.test.ts; apps/reading-advantage/__tests__/xp-authority/xp-live-typed-raw-target.test.ts; apps/reading-advantage/__tests__/xp-authority/xp-live-cross-route-replay.test.ts; packages/domain/src/__tests__/phase-4-adversarial.test.ts; measure/tracks/reading_standard_base_20261126/plan.md; measure/tracks.md; measure/runs/reading_standard_base_20261126/mid-red-8aa05d6f8.log
+plan_updates: R3.11 [x] with the Red commit SHA; R3.12 set [~] for Green; R3.11 Red evidence with failing names, both RED_TEST_COMMAND values, and the characterization notes
+known_failures: I1 paid-sum shows LAQ 10 not 15; I2 readers show article_rating 0 not 10; I3 replay throws 23505 one way and answers 500 the other
+handoff: Green R3.12 sums both ledger awards per resolved activity row in both readers, preserves the type in the raw-target lookup, coordinates both game paths through the partial game key without a second award, and updates the stateful fake to the typed key; review-a F24 wants one fixture that sums both awards plus both readers for every question family
+END_MEASURE_AGENT_RESULT

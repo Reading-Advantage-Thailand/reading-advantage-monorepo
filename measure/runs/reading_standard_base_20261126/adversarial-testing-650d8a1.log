@@ -1,0 +1,55 @@
+Route: volcengine-agent-plan/glm-5.4#high. PM override 2026-12-02 19:15, Ark GLM-5.4 (one-off; the GLM family wrote none of this work).
+HEAD at entry: 650d8a1748db486dac344aac943e659f822c93f9 (verified).
+Phase base: f90dd15b5745799a2bf1a32b99a60208fd8a1102.
+Role base: 7d569f2cae6c4408b9cc0b0110e4fb45919545c5 (the prior adversarial pass).
+Scope: P4.8c tests at the final HEAD, plus the P4.8a and P4.8b PROJECT_TESTS rerun after the master merge 056df3645.
+Method: detached scratch worktree at 650d8a1 under /home/daniebo/Desktop/rama-worktrees/rsb-adv2-scratch. All source mutations ran only in that tree. Each mutation was an exact single-match string replacement, restored with git checkout. No network, gcloud, install, background shell or commit.
+
+PROJECT_TESTS (P4.8c, plan Red command):
+CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="mc-question-card-answered-stays-red|user-xp-logs-cross-user-red|user-xp-logs-ledger-keys-red"
+Executed from the scratch root through HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'.
+Control exit=0: 3 suites, 9 tests passed. Final control after the last restore: git diff --exit-code passes, exit 0, 3 suites, 9 tests passed.
+
+PROJECT_TESTS (P4.8a and P4.8b, exact command from adversarial-testing-7d569f2.log), rerun on the final HEAD:
+CI=true pnpm --filter @reading-advantage/db exec vitest run src/__tests__/review-role-rewrite.test.ts src/__tests__/review-deploy-runbook.test.ts src/__tests__/review-migrate-entry.test.ts src/__tests__/review-deploy-runbook-p48b.test.ts && CI=true pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/games.test.ts && cd apps/reading-advantage && CI=true pnpm exec jest --runInBand components/apk/StudentCartridgeHost.test.tsx components/apk/StudentCartridgeHost.refresh.test.tsx app/api/v1/apk/routes.test.ts __tests__/controllers/user-xp-logs-ledger-keys-red.test.ts __tests__/proxy/proxy-session.test.ts __tests__/proxy/proxy-adversarial.test.ts
+Final exit=0: DB 4 files, 36 passed; domain 1 file, 46 passed; app 6 suites, 202 passed. Total 284 passed, zero failed. The counts equal the prior pass.
+First attempt exit=1: 2 APK suites failed to run with "Could not locate module @reading-advantage/advantage-play-kit/react", 137 tests passed, none failed. Cause: packages/advantage-play-kit/dist is a gitignored build artifact and absent from a fresh checkout. A read-only link to the real worktree's artifact resolved it. The rerun above is the valid result.
+
+P4.8c verification command from the plan, on the final HEAD:
+CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="questions|controllers"
+Exit 0: 27 suites, 143 tests passed. The plan Green claim holds at the final HEAD.
+
+Mutation outcomes (exit 1 means a committed test failed; exit 0 means the mutant survived):
+
+1. M1 index jump on progress change reintroduced (effect on [progress] that sets currentIndex to the first unanswered question). Caught, exit 1, 4 failed: stays-on-question-1 wrong and right, option marks, clean after next.
+2. M2a reset of selectedOption and correctAnswer on index change removed (the [currentIndex] effect only). Missed, exit 0, 9 passed. handleNext resets both values explicitly, so the tested path shows no change. Minor (F1).
+3. M2b the same effect plus the two resets in handleNext removed. Caught, exit 1, 1 failed: shows question 2 clean after next.
+4. M3 initial-load first-unanswered block removed. Caught, exit 1, 1 failed: opens at the first unanswered question when the server holds saved progress.
+5. M4 user ownership condition removed from the xp-logs activity join. Caught, exit 1, 1 failed: does not disclose another user's activity details.
+6. M5 UUID filter removed from the ledger keys. Caught, exit 1, 2 failed: both P4.8b ledger-key tests (game id and raw target; no UUID key at all).
+7. M6 join scoped to req.session user instead of the route user. Missed, exit 0, 9 passed. The fixture gives the session user and the route user the same value. The shipped code uses the route user. Minor (F2).
+
+Findings:
+F1 [Minor] mc-question-card.tsx lines 604 to 607 have no test of their own. Retain a test that changes the index without handleNext as debt.
+F2 [Minor] The cross-user test cannot distinguish route-user scoping from session-user scoping. A staff request with a different session user would show this. Retain that fixture as debt. The test also collects activityConditions and never asserts them.
+Late-finding rule: both are test coverage gaps with no wrong output from the shipped code. Route them to tech debt.
+
+A4: no marker check applies to this implementation. A5: the plan claims of 3 suites and 9 tests, and of 27 suites and 143 tests, are confirmed above. A7: no banned-term filter applies.
+Observation: the P4.8c plan task is [x] with commit 612802e45, and its Live and Review bullets read pending. Review A ran at this HEAD by the brief. The live check is the PM item. No plan edit was made.
+
+The master merge 056df3645 changed 609 lines of user-controller.ts and left the P4.8c join at lines 1165 to 1176 intact. Next.js is 16.4.6 in both trees.
+The scratch worktree was removed with git worktree remove and git worktree prune. Its path no longer exists. The real worktree is at 650d8a1 with the same untracked gate files as at entry and no edit from this pass.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P4: Proxy, final gates, and the final review deploy
+commits: none
+tests_run: PROJECT_TESTS P4.8c exit 0, 9 passed (control and final control); P4.8a and P4.8b PROJECT_TESTS exit 0, 284 passed; questions|controllers exit 0, 143 passed; 7 scratch mutation checks (5 caught, 2 missed)
+files_changed: measure/runs/reading_standard_base_20261126/adversarial-testing-650d8a1.json and .log only
+plan_updates: none
+known_failures: none in the pinned implementation control; two nonblocking test coverage findings in the JSON
+handoff: Record F1 and F2 as tech debt. The P4.8c gate passes at 650d8a1. Scratch worktree removed. No implementation change is required.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

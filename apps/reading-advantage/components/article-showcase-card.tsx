@@ -118,7 +118,7 @@ const ArticleShowcaseCard = React.forwardRef<HTMLDivElement, Props>(
               CEFR Level: {article.cefrLevel || article.cefr_level}
             </Badge>
             <Badge className="shadow-lg max-w-max" variant="destructive">
-              {t(article.genre)}, {t(article.subgenre)}
+              {t(article.genre, { defaultValue: article.genre })}, {t(article.subgenre, { defaultValue: article.subgenre })}
             </Badge>
             <Badge className="shadow-lg max-w-max" variant="destructive">
               <Rating

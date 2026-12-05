@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+phase_base_sha: 8711c047fc206bd66fdd117c0e5074185773e9b2
+role_base_sha: f875a44eb6781549b4233de6d51cbc5a8258f7dc
+baseline_sha: f875a44eb6781549b4233de6d51cbc5a8258f7dc
+head_sha: 7d8b0f89b02344d5dbd52128bc1a5428fa5d8d21
+commits: 7d8b0f8 fix receiver-binding test typings (casts only, no assertion change)
+tests_run: check-types exit 0 | xp-authority pattern 25 suites 140 tests all pass at HEAD | negative: scratch worktree with the detached call reintroduced fails the award test (1 failed 2 passed), then removed
+files_changed: apps/reading-advantage/__tests__/xp-authority/xp-receiver-binding.test.ts
+plan_updates: none (typing fix only)
+known_failures: none remaining; other D-class files had no type errors
+handoff: no production code touched; casts preserve runtime behavior exactly
+red_kind: gap_closing
+gaps: TS2345 typings of xp-receiver-binding.test.ts
+breakage_proof: the pre-fix file failed check-types with exit 2 on the PgDatabase construction and callback typings while its runtime assertions were unchanged.
+END_MEASURE_AGENT_RESULT

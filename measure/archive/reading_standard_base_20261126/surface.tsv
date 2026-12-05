@@ -1,0 +1,335 @@
+# path	decision	reason
+# Retained = keep or replace:N. remove is excluded.
+# Phase map from /home/daniebo/Desktop/handoff/2026-11-26-reading-app-upgrade-plan.md sections 3 to 5.
+apps/reading-advantage/app/[locale]/(admin)/admin/article-creation/page.tsx	remove	Phase 8 removes admin article creation from the school build.
+apps/reading-advantage/app/[locale]/(admin)/admin/dashboard/page.tsx	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/[locale]/(admin)/admin/management/page.tsx	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/[locale]/(admin)/admin/reports/[classroomId]/page.tsx	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/[locale]/(admin)/admin/reports/page.tsx	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/[locale]/(admin)/admin/teacher-assignments/page.tsx	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/[locale]/(auth)/auth/forgot-password/page.tsx	keep	Authentication stays in the standard.
+apps/reading-advantage/app/[locale]/(auth)/auth/signin/page.tsx	keep	Authentication stays in the standard.
+apps/reading-advantage/app/[locale]/(auth)/auth/signup/page.tsx	keep	Authentication stays in the standard.
+apps/reading-advantage/app/[locale]/(host-proof)/student/host-proof/games/page.tsx	replace:2	Phase 2 replaces the old game host with the cartridge host.
+apps/reading-advantage/app/[locale]/(index)/about/page.tsx	keep	This public page stays in the standard.
+apps/reading-advantage/app/[locale]/(index)/authors/page.tsx	keep	This public page stays in the standard.
+apps/reading-advantage/app/[locale]/(index)/contact/page.tsx	keep	This public page stays in the standard.
+apps/reading-advantage/app/[locale]/(index)/page.tsx	keep	This public page stays in the standard.
+apps/reading-advantage/app/[locale]/(index)/privacy-policy/page.tsx	keep	This public page stays in the standard.
+apps/reading-advantage/app/[locale]/(index)/terms/page.tsx	keep	This public page stays in the standard.
+apps/reading-advantage/app/[locale]/(student)/level/page.tsx	keep	This page stays in the standard.
+apps/reading-advantage/app/[locale]/(student)/settings/user-profile/page.tsx	keep	This page stays in the standard.
+apps/reading-advantage/app/[locale]/(student)/student/assignments/page.tsx	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/[locale]/(student)/student/dashboard/page.tsx	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/[locale]/(student)/student/games/apk/[cartridgeId]/page.tsx	keep	The cartridge host is the only game path after Phase 2.
+apps/reading-advantage/app/[locale]/(student)/student/games/page.tsx	replace:2	Phase 2 replaces the old game with the cartridge host.
+apps/reading-advantage/app/[locale]/(student)/student/games/sentence/[gameId]/page.tsx	replace:2	Phase 2 replaces the old game with the cartridge host.
+apps/reading-advantage/app/[locale]/(student)/student/games/vocabulary/[gameId]/page.tsx	replace:2	Phase 2 replaces the old game with the cartridge host.
+apps/reading-advantage/app/[locale]/(student)/student/goals/page.tsx	keep	This student surface stays in the standard.
+apps/reading-advantage/app/[locale]/(student)/student/history/page.tsx	replace:5	Phase 5 replaces this view with skill evidence.
+apps/reading-advantage/app/[locale]/(student)/student/lesson/[articleId]/page.tsx	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/[locale]/(student)/student/read/[articleId]/page.tsx	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/[locale]/(student)/student/read/page.tsx	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/[locale]/(student)/student/reports/page.tsx	replace:8	Phase 8 replaces this report view with a domain query.
+apps/reading-advantage/app/[locale]/(student)/student/sentences/page.tsx	keep	D13 keeps personal sentence cards and S10 keeps My sentences.
+apps/reading-advantage/app/[locale]/(student)/student/stories/[storyId]/[chapterNumber]/page.tsx	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/[locale]/(student)/student/stories/[storyId]/page.tsx	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/[locale]/(student)/student/stories/page.tsx	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/[locale]/(student)/student/vocabulary/page.tsx	replace:6	Phase 6 replaces this list with ranked next vocabulary.
+apps/reading-advantage/app/[locale]/(system)/system/dashboard/page.tsx	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/[locale]/(system)/system/handle-passages/page.tsx	remove	Phase 8 removes this content generator from the school build.
+apps/reading-advantage/app/[locale]/(system)/system/license/page.tsx	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/[locale]/(system)/system/reports/[licenseId]/page.tsx	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/[locale]/(system)/system/reports/page.tsx	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/[locale]/(system)/system/schooldashboard/page.tsx	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/assignments/[classroomId]/[articleId]/page.tsx	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/assignments/page.tsx	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/class-roster/[classroomId]/create-new-student/page.tsx	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/class-roster/[classroomId]/history/[studentId]/page.tsx	replace:5	Phase 5 replaces this view with skill evidence.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/class-roster/[classroomId]/page.tsx	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/class-roster/page.tsx	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/dashboard/page.tsx	replace:2	Phase 2 replaces teacher home with getTeacherHome.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/enroll-classes/[studentId]/page.tsx	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/game-challenges/page.tsx	replace:7	Phase 7 replaces this surface with the engagement economy.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/my-classes/page.tsx	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/my-students/page.tsx	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/passages/page.tsx	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/reports/[classroomId]/page.tsx	replace:8	Phase 8 replaces this report view with a domain query.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/reports/page.tsx	replace:8	Phase 8 replaces this report view with a domain query.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/student-progress/[studentId]/page.tsx	replace:5	Phase 5 replaces this view with skill evidence.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/unenroll-classes/[studentId]/page.tsx	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/[locale]/(teacher)/teacher/workbook-generator/page.tsx	remove	Phase 8 removes this content generator from the school build.
+apps/reading-advantage/app/[locale]/[...not-found]/page.tsx	keep	This public page stays in the standard.
+apps/reading-advantage/app/[locale]/role-selection/page.tsx	keep	Authentication stays in the standard.
+apps/reading-advantage/app/api/auth/check-password-set/route.ts	keep	Authentication and the transport adapter stay.
+apps/reading-advantage/app/api/auth/impersonate/route.ts	keep	Authentication and the transport adapter stay.
+apps/reading-advantage/app/api/auth/login/route.ts	keep	Authentication and the transport adapter stay.
+apps/reading-advantage/app/api/auth/logout/route.ts	keep	Authentication and the transport adapter stay.
+apps/reading-advantage/app/api/auth/register/route.ts	keep	Authentication and the transport adapter stay.
+apps/reading-advantage/app/api/auth/reset-password/route.ts	keep	Authentication and the transport adapter stay.
+apps/reading-advantage/app/api/auth/session/route.ts	keep	Authentication and the transport adapter stay.
+apps/reading-advantage/app/api/auth/signup/route.ts	keep	Authentication and the transport adapter stay.
+apps/reading-advantage/app/api/host-proof/games/completions/route.ts	replace:2	Phase 2 replaces the old game host with the cartridge host.
+apps/reading-advantage/app/api/trpc/[trpc]/route.ts	keep	Authentication and the transport adapter stay.
+apps/reading-advantage/app/api/v1/activity/active-users/route.ts	keep	This infrastructure surface stays in the standard.
+apps/reading-advantage/app/api/v1/activity/all/route.ts	keep	This infrastructure surface stays in the standard.
+apps/reading-advantage/app/api/v1/activity/daily-active-users/route.ts	keep	This infrastructure surface stays in the standard.
+apps/reading-advantage/app/api/v1/activity/route.ts	keep	This infrastructure surface stays in the standard.
+apps/reading-advantage/app/api/v1/activity/update-all-activity/route.ts	keep	This infrastructure surface stays in the standard.
+apps/reading-advantage/app/api/v1/admin/alerts/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/admin/dashboard/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/admin/overview/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/admin/segments/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/admin/teacher-assignments/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/admin/teacher-effectiveness/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/ai/insights/action/route.ts	replace:5	Phase 5 hides this AI surface behind the new shell decision.
+apps/reading-advantage/app/api/v1/ai/insights/cache/route.ts	replace:5	Phase 5 hides this AI surface behind the new shell decision.
+apps/reading-advantage/app/api/v1/ai/insights/dismiss/route.ts	replace:5	Phase 5 hides this AI surface behind the new shell decision.
+apps/reading-advantage/app/api/v1/ai/insights/refresh/route.ts	replace:5	Phase 5 hides this AI surface behind the new shell decision.
+apps/reading-advantage/app/api/v1/ai/summary/route.ts	replace:5	Phase 5 hides this AI surface behind the new shell decision.
+apps/reading-advantage/app/api/v1/apk/challenges/classes/route.ts	keep	The cartridge host is the only game path after Phase 2.
+apps/reading-advantage/app/api/v1/apk/challenges/route.ts	keep	The cartridge host is the only game path after Phase 2.
+apps/reading-advantage/app/api/v1/apk/challenges/runs/route.ts	keep	The cartridge host is the only game path after Phase 2.
+apps/reading-advantage/app/api/v1/apk/challenges/teacher-classes/route.ts	keep	The cartridge host is the only game path after Phase 2.
+apps/reading-advantage/app/api/v1/apk/complete/route.ts	keep	The cartridge host is the only game path after Phase 2.
+apps/reading-advantage/app/api/v1/apk/content/route.ts	keep	The cartridge host is the only game path after Phase 2.
+apps/reading-advantage/app/api/v1/apk/rpg/route.ts	keep	The cartridge host is the only game path after Phase 2.
+apps/reading-advantage/app/api/v1/articles/[article_id]/export-workbook/route.ts	keep	This route exports stored article or chapter data with its questions; it generates no content and stays.
+apps/reading-advantage/app/api/v1/articles/[article_id]/questions/laq/[question_id]/feedback/route.ts	replace:6	Phase 6 replaces this set with the question selector.
+apps/reading-advantage/app/api/v1/articles/[article_id]/questions/laq/[question_id]/getxp/route.ts	replace:6	Phase 6 replaces this set with the question selector.
+apps/reading-advantage/app/api/v1/articles/[article_id]/questions/laq/[question_id]/route.ts	replace:6	Phase 6 replaces this set with the question selector.
+apps/reading-advantage/app/api/v1/articles/[article_id]/questions/laq/route.ts	replace:6	Phase 6 replaces this set with the question selector.
+apps/reading-advantage/app/api/v1/articles/[article_id]/questions/mcq/[question_id]/route.ts	replace:6	Phase 6 replaces this set with the question selector.
+apps/reading-advantage/app/api/v1/articles/[article_id]/questions/mcq/route.ts	replace:6	Phase 6 replaces this set with the question selector.
+apps/reading-advantage/app/api/v1/articles/[article_id]/questions/sa/[question_id]/rate/route.ts	replace:6	Phase 6 replaces this set with the question selector.
+apps/reading-advantage/app/api/v1/articles/[article_id]/questions/sa/[question_id]/route.ts	replace:6	Phase 6 replaces this set with the question selector.
+apps/reading-advantage/app/api/v1/articles/[article_id]/questions/sa/route.ts	replace:6	Phase 6 replaces this set with the question selector.
+apps/reading-advantage/app/api/v1/articles/[article_id]/route.ts	keep	Article and lesson reading stays; Phase 1 fixes the QA defects.
+apps/reading-advantage/app/api/v1/articles/[article_id]/translate/route.ts	keep	Article and lesson reading stays; Phase 1 fixes the QA defects.
+apps/reading-advantage/app/api/v1/articles/generate/custom-generate/route.ts	remove	Phase 8 removes this content generator from the school build.
+apps/reading-advantage/app/api/v1/articles/generate/custom-generate/user-generated/[articleId]/route.ts	remove	Phase 8 removes this content generator from the school build.
+apps/reading-advantage/app/api/v1/articles/generate/custom-generate/user-generated/route.ts	remove	Phase 8 removes this content generator from the school build.
+apps/reading-advantage/app/api/v1/articles/generate/route.ts	remove	Phase 8 removes this content generator from the school build.
+apps/reading-advantage/app/api/v1/articles/genres/route.ts	keep	Article and lesson reading stays; Phase 1 fixes the QA defects.
+apps/reading-advantage/app/api/v1/articles/route.ts	keep	Article and lesson reading stays; Phase 1 fixes the QA defects.
+apps/reading-advantage/app/api/v1/articles/validate/route.ts	remove	Phase 8 removes this content generator from the school build.
+apps/reading-advantage/app/api/v1/assignment-notifications/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/assignments/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/assistant/chatbot-question/route.ts	replace:5	D11 hides the AI coach chatbot question; Phase 5 decides after the new shell.
+apps/reading-advantage/app/api/v1/assistant/chatbot/route.ts	replace:5	D11 hides the AI coach chat endpoint; Phase 5 decides after the new shell.
+apps/reading-advantage/app/api/v1/assistant/stories-translate/[storyId]/[chapterNumber]/route.ts	keep	S4 keeps story chapter translation; this route calls translateChapterContent from the retained translation-controller. D6 uses stored passages first.
+apps/reading-advantage/app/api/v1/assistant/stories-translate/[storyId]/route.ts	keep	S4 keeps story summary translation; this route calls translateStorySummary from the retained translation-controller. D6 uses stored passages first.
+apps/reading-advantage/app/api/v1/assistant/stories-wordlist/[storyId]/[chapterNumber]/route.ts	replace:4	D6 replaces live chapter wordlist generation with authored banks in Phase 4 book support; S10 keeps the review decks.
+apps/reading-advantage/app/api/v1/assistant/stories-wordlist/route.ts	replace:4	D6 moves live story wordlist generation to authored banks in Phase 4 book support; S10 keeps review decks.
+apps/reading-advantage/app/api/v1/assistant/translate/[article_id]/route.ts	keep	S4 keeps on-request article translation; this route calls translate from the retained translation-controller. D6 uses stored passages first.
+apps/reading-advantage/app/api/v1/assistant/translate/route.ts	keep	Teacher print keeps translation; this route calls translateForPrint from the retained translation-controller. D6 uses stored passages first.
+apps/reading-advantage/app/api/v1/assistant/ts-fsrs-test/flash-card/[id]/route.ts	replace:5	flash-card.tsx uses this route to write real FSRS review state, not a probe; Phase 5 mastery moves that state into the knowledge state.
+apps/reading-advantage/app/api/v1/assistant/wordlist/route.ts	replace:4	print-article.tsx uses this route; D6 replaces live wordlist generation with authored banks in Phase 4 book and print support.
+apps/reading-advantage/app/api/v1/classroom/[classroomId]/achived/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/[classroomId]/assignment-notifications/history/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/[classroomId]/assignment-notifications/send/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/[classroomId]/assignments/[assignmentId]/students/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/[classroomId]/assignments/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/[classroomId]/enroll/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/[classroomId]/overview/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/[classroomId]/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/[classroomId]/students/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/[classroomId]/teachers/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/[classroomId]/unenroll/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/all-students/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/oauth2/callback/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/oauth2/classroom/courses/[courseId]/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/oauth2/classroom/courses/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/oauth2/link/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/oauth2/unlink/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/students/[studentId]/assignment-notifications/[notificationId]/acknowledge/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/students/[studentId]/assignment-notifications/check/[assignmentId]/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/students/[studentId]/assignment-notifications/unread/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/students/[studentId]/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/students/enroll/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/students/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/students/unenroll/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/teachers/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/classroom/xp-chart/route.ts	replace:7	Phase 7 replaces this surface with the engagement economy.
+apps/reading-advantage/app/api/v1/classroom/xp-custom-range/route.ts	replace:7	Phase 7 replaces this surface with the engagement economy.
+apps/reading-advantage/app/api/v1/classroom/xp-per-students/[classroomId]/route.ts	replace:7	Phase 7 replaces this surface with the engagement economy.
+apps/reading-advantage/app/api/v1/demo/accounts/route.ts	keep	This infrastructure surface stays in the standard.
+apps/reading-advantage/app/api/v1/demo/refresh/route.ts	keep	This infrastructure surface stays in the standard.
+apps/reading-advantage/app/api/v1/demo/status/route.ts	keep	This infrastructure surface stays in the standard.
+apps/reading-advantage/app/api/v1/flashcard/cloze-test/results/route.ts	keep	Flashcard practice stays; Phase 1 gives it server-owned XP.
+apps/reading-advantage/app/api/v1/flashcard/deck-id/route.ts	keep	Flashcard practice stays; Phase 1 gives it server-owned XP.
+apps/reading-advantage/app/api/v1/flashcard/deck-info/route.ts	keep	Flashcard practice stays; Phase 1 gives it server-owned XP.
+apps/reading-advantage/app/api/v1/flashcard/decks/[deckId]/sentences-for-cloze/route.ts	keep	Flashcard practice stays; Phase 1 gives it server-owned XP.
+apps/reading-advantage/app/api/v1/flashcard/decks/[deckId]/sentences-for-ordering/route.ts	keep	Flashcard practice stays; Phase 1 gives it server-owned XP.
+apps/reading-advantage/app/api/v1/flashcard/decks/[deckId]/words-for-ordering/route.ts	keep	Flashcard practice stays; Phase 1 gives it server-owned XP.
+apps/reading-advantage/app/api/v1/flashcard/progress/[id]/route.ts	keep	Flashcard practice stays; Phase 1 gives it server-owned XP.
+apps/reading-advantage/app/api/v1/flashcard/progress/client/route.ts	keep	Flashcard practice stays; Phase 1 gives it server-owned XP.
+apps/reading-advantage/app/api/v1/flashcard/progress/update/route.ts	keep	Flashcard practice stays; Phase 1 gives it server-owned XP.
+apps/reading-advantage/app/api/v1/flashcard/sentence-ordering/route.ts	keep	Flashcard practice stays; Phase 1 gives it server-owned XP.
+apps/reading-advantage/app/api/v1/flashcard/sentences/[id]/route.ts	keep	Flashcard practice stays; Phase 1 gives it server-owned XP.
+apps/reading-advantage/app/api/v1/flashcard/stats/[id]/route.ts	keep	Flashcard practice stays; Phase 1 gives it server-owned XP.
+apps/reading-advantage/app/api/v1/flashcard/vocabularies/[id]/route.ts	keep	Flashcard practice stays; Phase 1 gives it server-owned XP.
+apps/reading-advantage/app/api/v1/flashcard/word-ordering/route.ts	keep	Flashcard practice stays; Phase 1 gives it server-owned XP.
+apps/reading-advantage/app/api/v1/games/castle-defense/complete/route.ts	replace:2	Phase 2 retires the legacy castle-defense route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/castle-defense/ranking/route.ts	replace:2	Phase 2 retires the legacy castle-defense route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/castle-defense/sentences/route.ts	replace:2	Phase 2 retires the legacy castle-defense route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/dragon-flight/complete/route.ts	replace:2	Phase 2 retires the legacy dragon-flight route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/dragon-flight/ranking/route.ts	replace:2	Phase 2 retires the legacy dragon-flight route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/dragon-flight/vocabulary/route.ts	replace:2	Phase 2 retires the legacy dragon-flight route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/dragon-rider/complete/route.ts	replace:2	Phase 2 retires the legacy dragon-rider route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/dragon-rider/ranking/route.ts	replace:2	Phase 2 retires the legacy dragon-rider route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/dragon-rider/vocabulary/route.ts	replace:2	Phase 2 retires the legacy dragon-rider route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/enchanted-library/complete/route.ts	replace:2	Phase 2 retires the legacy enchanted-library route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/enchanted-library/ranking/route.ts	replace:2	Phase 2 retires the legacy enchanted-library route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/enchanted-library/vocabulary/route.ts	replace:2	Phase 2 retires the legacy enchanted-library route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/magic-defense/complete/route.ts	replace:2	Phase 2 retires the legacy magic-defense route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/magic-defense/ranking/route.ts	replace:2	Phase 2 retires the legacy magic-defense route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/magic-defense/vocabulary/route.ts	replace:2	Phase 2 retires the legacy magic-defense route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/potion-rush/complete/route.ts	replace:2	Phase 2 retires the legacy potion-rush route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/potion-rush/ranking/route.ts	replace:2	Phase 2 retires the legacy potion-rush route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/potion-rush/sentences/route.ts	replace:2	Phase 2 retires the legacy potion-rush route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/rpg-battle/complete/route.ts	replace:2	Phase 2 retires the legacy rpg-battle route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/rpg-battle/ranking/route.ts	replace:2	Phase 2 retires the legacy rpg-battle route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/rpg-battle/vocabulary/route.ts	replace:2	Phase 2 retires the legacy rpg-battle route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/rune-match/complete/route.ts	replace:2	Phase 2 retires the legacy rune-match route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/rune-match/ranking/route.ts	replace:2	Phase 2 retires the legacy rune-match route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/rune-match/vocabulary/route.ts	replace:2	Phase 2 retires the legacy rune-match route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/wizard-vs-zombie/complete/route.ts	replace:2	Phase 2 retires the legacy wizard-vs-zombie route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/wizard-vs-zombie/ranking/route.ts	replace:2	Phase 2 retires the legacy wizard-vs-zombie route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/games/wizard-vs-zombie/vocabulary/route.ts	replace:2	Phase 2 retires the legacy wizard-vs-zombie route and redirects old URLs to the APK host; Phase 1 still checks XP here.
+apps/reading-advantage/app/api/v1/goals/[id]/progress/route.ts	keep	Personal goals stay in the standard.
+apps/reading-advantage/app/api/v1/goals/[id]/route.ts	keep	Personal goals stay in the standard.
+apps/reading-advantage/app/api/v1/goals/recommendations/route.ts	replace:6	Phase 6 replaces recommendations with the choice set.
+apps/reading-advantage/app/api/v1/goals/route.ts	keep	Personal goals stay in the standard.
+apps/reading-advantage/app/api/v1/goals/summary/route.ts	keep	Personal goals stay in the standard.
+apps/reading-advantage/app/api/v1/health/database/route.ts	keep	This infrastructure surface stays in the standard.
+apps/reading-advantage/app/api/v1/lesson/[userId]/quize-performance/route.ts	keep	Article and lesson reading stays; Phase 1 fixes the QA defects.
+apps/reading-advantage/app/api/v1/lesson/[userId]/route.ts	keep	Article and lesson reading stays; Phase 1 fixes the QA defects.
+apps/reading-advantage/app/api/v1/lesson/sentences/[articleId]/route.ts	keep	Article and lesson reading stays; Phase 1 fixes the QA defects.
+apps/reading-advantage/app/api/v1/lesson/sentences/update/[sentenceId]/route.ts	keep	Article and lesson reading stays; Phase 1 fixes the QA defects.
+apps/reading-advantage/app/api/v1/lesson/words/[articleId]/route.ts	keep	Article and lesson reading stays; Phase 1 fixes the QA defects.
+apps/reading-advantage/app/api/v1/lesson/words/update/[wordId]/route.ts	keep	Article and lesson reading stays; Phase 1 fixes the QA defects.
+apps/reading-advantage/app/api/v1/level-test/chat/route.ts	keep	D12 keeps the chat level test until its plan is approved.
+apps/reading-advantage/app/api/v1/level-test/placement/route.ts	keep	D12 keeps the chat level test until its plan is approved.
+apps/reading-advantage/app/api/v1/level-test/route.ts	keep	D12 keeps the chat level test until its plan is approved.
+apps/reading-advantage/app/api/v1/licenses/[id]/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/licenses/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/metrics/activity/route.ts	keep	This metric stays; D11 keeps reading volume and the assignment funnel.
+apps/reading-advantage/app/api/v1/metrics/alignment/route.ts	replace:5	Phase 5 replaces this view with skill evidence.
+apps/reading-advantage/app/api/v1/metrics/assignments/funnel/route.ts	keep	This metric stays; D11 keeps reading volume and the assignment funnel.
+apps/reading-advantage/app/api/v1/metrics/assignments/route.ts	keep	This metric stays; D11 keeps reading volume and the assignment funnel.
+apps/reading-advantage/app/api/v1/metrics/cache/route.ts	keep	This metric stays; D11 keeps reading volume and the assignment funnel.
+apps/reading-advantage/app/api/v1/metrics/dashboard-summary/route.ts	replace:5	D11 replaces alignment and velocity in this summary with Phase 5 skill views; reading volume and the assignment funnel stay.
+apps/reading-advantage/app/api/v1/metrics/genres/route.ts	keep	This metric stays; D11 keeps reading volume and the assignment funnel.
+apps/reading-advantage/app/api/v1/metrics/health/route.ts	keep	This metric stays; D11 keeps reading volume and the assignment funnel.
+apps/reading-advantage/app/api/v1/metrics/route.ts	keep	This metric stays; D11 keeps reading volume and the assignment funnel.
+apps/reading-advantage/app/api/v1/metrics/srs/actions/route.ts	replace:5	Phase 5 replaces this view with skill evidence.
+apps/reading-advantage/app/api/v1/metrics/srs/refresh/route.ts	replace:5	Phase 5 replaces this view with skill evidence.
+apps/reading-advantage/app/api/v1/metrics/srs/route.ts	replace:5	Phase 5 replaces this view with skill evidence.
+apps/reading-advantage/app/api/v1/metrics/stream/route.ts	keep	This metric stays; D11 keeps reading volume and the assignment funnel.
+apps/reading-advantage/app/api/v1/metrics/system/route.ts	keep	This metric stays; D11 keeps reading volume and the assignment funnel.
+apps/reading-advantage/app/api/v1/metrics/velocity/route.ts	replace:5	Phase 5 replaces this view with skill evidence.
+apps/reading-advantage/app/api/v1/passage/[articleId]/route.ts	keep	Article and lesson reading stays; Phase 1 fixes the QA defects.
+apps/reading-advantage/app/api/v1/passage/route.ts	keep	Article and lesson reading stays; Phase 1 fixes the QA defects.
+apps/reading-advantage/app/api/v1/stories/[storyId]/[chapterNumber]/question/laq/[questionNumber]/feedback/route.ts	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/api/v1/stories/[storyId]/[chapterNumber]/question/laq/[questionNumber]/getxp/route.ts	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/api/v1/stories/[storyId]/[chapterNumber]/question/laq/[questionNumber]/route.ts	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/api/v1/stories/[storyId]/[chapterNumber]/question/laq/route.ts	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/api/v1/stories/[storyId]/[chapterNumber]/question/mcq/[questionNumber]/route.ts	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/api/v1/stories/[storyId]/[chapterNumber]/question/mcq/route.ts	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/api/v1/stories/[storyId]/[chapterNumber]/question/sa/[questionNumber]/rate/route.ts	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/api/v1/stories/[storyId]/[chapterNumber]/question/sa/[questionNumber]/route.ts	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/api/v1/stories/[storyId]/[chapterNumber]/question/sa/route.ts	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/api/v1/stories/[storyId]/[chapterNumber]/route.ts	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/api/v1/stories/[storyId]/route.ts	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/api/v1/stories/generate/route.ts	remove	Phase 8 removes this content generator from the school build.
+apps/reading-advantage/app/api/v1/stories/route.ts	replace:2	Phase 2 replaces this page with the new shell.
+apps/reading-advantage/app/api/v1/student/me/route.ts	keep	This infrastructure surface stays in the standard.
+apps/reading-advantage/app/api/v1/system/dashboard/getArticleByTypeGenre/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/system/dashboard/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/system/dashboard/xpBySchools/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/system/licenses/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/system/lowest-rated-articles/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/system/refresh-views/manual/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/system/refresh-views/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/system/school-classrooms/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/system/school-xp/route.ts	replace:8	Phase 8 rebuilds this admin surface on the school standard.
+apps/reading-advantage/app/api/v1/teacher/class/[classroomId]/accuracy/route.ts	replace:5	Phase 5 replaces classroom accuracy alignment metrics with skill views (D11).
+apps/reading-advantage/app/api/v1/teacher/class/[classroomId]/export/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/teacher/class/[classroomId]/overview/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/teacher/classes/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/teacher/classroom/[classroomId]/goals/[goalId]/route.ts	replace:7	Phase 7 replaces this surface with the engagement economy.
+apps/reading-advantage/app/api/v1/teacher/classroom/[classroomId]/goals/route.ts	replace:7	Phase 7 replaces this surface with the engagement economy.
+apps/reading-advantage/app/api/v1/teacher/overview/route.ts	replace:4	Phase 4 moves this classroom surface into a shared package.
+apps/reading-advantage/app/api/v1/telemetry/dashboard/route.ts	keep	This infrastructure surface stays in the standard.
+apps/reading-advantage/app/api/v1/users/[id]/activity-data/route.ts	keep	User data stays; Phase 1 gives this endpoint server-owned XP.
+apps/reading-advantage/app/api/v1/users/[id]/activitylog/route.ts	keep	User data stays; Phase 1 gives this endpoint server-owned XP.
+apps/reading-advantage/app/api/v1/users/[id]/reset-all-progress/route.ts	keep	User data stays; Phase 1 gives this endpoint server-owned XP.
+apps/reading-advantage/app/api/v1/users/[id]/route.ts	keep	User data stays; Phase 1 gives this endpoint server-owned XP.
+apps/reading-advantage/app/api/v1/users/[id]/student-data/route.ts	keep	User data stays; Phase 1 gives this endpoint server-owned XP.
+apps/reading-advantage/app/api/v1/users/[id]/xp-logs/route.ts	keep	User data stays; Phase 1 gives this endpoint server-owned XP.
+apps/reading-advantage/app/api/v1/users/assignments/route.ts	keep	User data stays; Phase 1 gives this endpoint server-owned XP.
+apps/reading-advantage/app/api/v1/users/ranking/[id]/route.ts	replace:7	Phase 7 replaces this surface with the engagement economy.
+apps/reading-advantage/app/api/v1/users/ranking/route.ts	replace:7	Phase 7 replaces this surface with the engagement economy.
+apps/reading-advantage/app/api/v1/users/records/[id]/route.ts	keep	User records stay for the Phase 5 evidence backfill.
+apps/reading-advantage/app/api/v1/users/route.ts	keep	User data stays through cutover; Phase 1 enforces server-owned XP on writes.
+apps/reading-advantage/app/api/v1/users/sentences/[id]/route.ts	keep	D13 keeps personal sentence cards and S10 keeps My sentences.
+apps/reading-advantage/app/api/v1/users/vocabularies/[id]/route.ts	keep	D13 keeps personal word cards on My words and sentences.
+apps/reading-advantage/app/api/v1/users/wordlist/[id]/route.ts	keep	D13 keeps the personal word and sentence list.
+apps/reading-advantage/app/api/v1/xp/[userId]/route.ts	keep	XP endpoints stay; Phase 1 makes the server own the award.
+apps/reading-advantage/app/api/v1/xp/route.ts	keep	XP endpoints stay; Phase 1 makes the server own the award.
+apps/reading-advantage/server/controllers/activity-controller.ts	keep	The activity log keeps reading volume; Phase 1 enforces server-owned XP on its writes.
+apps/reading-advantage/server/controllers/admin-controller.ts	replace:8	Phase 8 rebuilds the admin dashboard and alerts on the school standard.
+apps/reading-advantage/server/controllers/ai-controller.ts	replace:5	D11 hides student, teacher, class, and license AI insights; Phase 5 decides.
+apps/reading-advantage/server/controllers/ai-insight-actions-controller.ts	replace:5	D11 hides AI insight dismiss and action routes; Phase 5 decides.
+apps/reading-advantage/server/controllers/ai-insight-refresh-controller.ts	replace:5	D11 hides the scheduled AI insight refresh; Phase 5 decides.
+apps/reading-advantage/server/controllers/article-controller.ts	keep	Article search, detail, and passage reads stay on the new read surface.
+apps/reading-advantage/server/controllers/assignment-classroom-controller.ts	replace:4	Phase 4 moves classroom assignment CRUD into the shared assignments package.
+apps/reading-advantage/server/controllers/assignment-controller.ts	replace:4	Phase 4 moves assignment CRUD into the shared assignments package.
+apps/reading-advantage/server/controllers/assignment-funnel-controller.ts	keep	D11 keeps the assignment funnel and its predictive metrics.
+apps/reading-advantage/server/controllers/assignment-notification-controller.ts	replace:4	Phase 4 moves assignment notifications with class books and assignments.
+apps/reading-advantage/server/controllers/assistant-controller.ts	replace:5	Phase 5 mastery moves postFlashCard review state; D11 hides only chatBot and lessonChatBotQuestion here.
+apps/reading-advantage/server/controllers/auth-controller.ts	keep	Session and role guards stay for cutover sign-in; this controller grants no XP.
+apps/reading-advantage/server/controllers/castle-defense-controller.ts	replace:2	Phase 2 retires the legacy castle-defense controller; lib/apk/legacy-game-redirect.ts redirects old URLs and Phase 1 still checks XP here.
+apps/reading-advantage/server/controllers/class-accuracy-controller.ts	replace:5	Phase 5 replaces classroom accuracy alignment metrics with skill views (D11).
+apps/reading-advantage/server/controllers/class-dashboard-controller.ts	replace:4	Phase 4 moves class overview and CSV export into the shared teacher package.
+apps/reading-advantage/server/controllers/class-export-controller.ts	replace:4	Phase 4 moves class CSV export into the shared teacher package.
+apps/reading-advantage/server/controllers/classroom-controller.ts	replace:4	Phase 4 moves classroom roster and enrollment into the shared package.
+apps/reading-advantage/server/controllers/classroom-goals-controller.ts	replace:7	Phase 7 replaces class goals with Class Quest and class milestones.
+apps/reading-advantage/server/controllers/dashboard-summary-controller.ts	replace:5	D11 replaces alignment and velocity in this summary with Phase 5 skill views; reading volume and the assignment funnel stay.
+apps/reading-advantage/server/controllers/dragon-flight-controller.ts	replace:2	Phase 2 retires the legacy dragon-flight controller; lib/apk/legacy-game-redirect.ts redirects old URLs and Phase 1 still checks XP here.
+apps/reading-advantage/server/controllers/dragon-rider-controller.ts	replace:2	Phase 2 retires the legacy dragon-rider controller; lib/apk/legacy-game-redirect.ts redirects old URLs and Phase 1 still checks XP here.
+apps/reading-advantage/server/controllers/enchanted-library-controller.ts	replace:2	Phase 2 retires the legacy enchanted-library controller; lib/apk/legacy-game-redirect.ts redirects old URLs and Phase 1 still checks XP here.
+apps/reading-advantage/server/controllers/enhanced-alignment-controller.ts	replace:5	D11 replaces alignment metrics with Phase 5 skill views.
+apps/reading-advantage/server/controllers/flashcard-controller.ts	keep	Phase 1 gives flashcard savers server-owned XP; cloze and ordering stay in practice.
+apps/reading-advantage/server/controllers/generator-controller.ts	remove	Phase 8 removes the admin article generator from the school build.
+apps/reading-advantage/server/controllers/genre-controller.ts	keep	Genre metrics stay because D11 keeps reading volume.
+apps/reading-advantage/server/controllers/goals-controller.ts	keep	Personal goals stay; Phase 7 adds class milestones beside them.
+apps/reading-advantage/server/controllers/leaderboard-controller.ts	replace:7	Phase 7 replaces the ranked leaderboard with class milestones (D10).
+apps/reading-advantage/server/controllers/lesson-controller.ts	replace:2	Phase 2 replaces lesson status and word routes with the read-along shell.
+apps/reading-advantage/server/controllers/level-test-controller.ts	keep	D12 keeps the chat level test until its plan is approved.
+apps/reading-advantage/server/controllers/license-controller.ts	replace:8	Phase 8 moves seats to the license control plane.
+apps/reading-advantage/server/controllers/magic-defense-controller.ts	replace:2	Phase 2 retires the legacy magic-defense controller; lib/apk/legacy-game-redirect.ts redirects old URLs and Phase 1 still checks XP here.
+apps/reading-advantage/server/controllers/metrics-controller.ts	keep	D11 keeps reading volume and assignment metrics.
+apps/reading-advantage/server/controllers/metrics-extended-controller.ts	replace:5	D11 replaces extended alignment, velocity, and SRS metrics with Phase 5 skill views.
+apps/reading-advantage/server/controllers/potion-rush-controller.ts	replace:2	Phase 2 retires the legacy potion-rush controller; lib/apk/legacy-game-redirect.ts redirects old URLs and Phase 1 still checks XP here.
+apps/reading-advantage/server/controllers/question-controller.ts	replace:6	Phase 6 replaces fixed question sets with the selector; Phase 1 still checks XP.
+apps/reading-advantage/server/controllers/rpg-battle-controller.ts	replace:2	Phase 2 retires the legacy rpg-battle controller; lib/apk/legacy-game-redirect.ts redirects old URLs and Phase 1 still checks XP here.
+apps/reading-advantage/server/controllers/rune-match-controller.ts	replace:2	Phase 2 retires the legacy rune-match controller; lib/apk/legacy-game-redirect.ts redirects old URLs and Phase 1 still checks XP here.
+apps/reading-advantage/server/controllers/srs-health-controller.ts	replace:5	D11 replaces SRS health with Phase 5 skill views.
+apps/reading-advantage/server/controllers/srs-quick-actions-controller.ts	replace:5	D11 replaces SRS quick actions with Phase 5 skill views.
+apps/reading-advantage/server/controllers/stories-assistant-controller.ts	replace:4	D11 hides only story chatBot; D6 moves live wordlists and writing feedback to authored banks in Phase 4 books.
+apps/reading-advantage/server/controllers/stories-controller.ts	replace:2	Phase 2 replaces story reading with the read-along shell.
+apps/reading-advantage/server/controllers/stories-question-controller.ts	replace:6	Phase 6 replaces fixed story questions with the selector; Phase 1 still checks XP.
+apps/reading-advantage/server/controllers/student-dashboard-controller.ts	replace:2	Phase 2 replaces Today with getStudentHome.
+apps/reading-advantage/server/controllers/student-notification-controller.ts	replace:4	Phase 4 moves student assignment notifications with class books.
+apps/reading-advantage/server/controllers/system-controller.ts	replace:8	Phase 8 replaces materialized-view refreshes with domain queries.
+apps/reading-advantage/server/controllers/system-dashboard-controller.ts	replace:8	Phase 8 rebuilds the system dashboard on the school standard.
+apps/reading-advantage/server/controllers/teacher-assignment-controller.ts	replace:4	Phase 4 moves teacher assignment CRUD into the shared package.
+apps/reading-advantage/server/controllers/teacher-dashboard-controller.ts	replace:2	Phase 2 replaces teacher home with getTeacherHome.
+apps/reading-advantage/server/controllers/translation-controller.ts	keep	S4 keeps stored and print translation on the read surface; D6 uses authored banks and stored passages before live generation.
+apps/reading-advantage/server/controllers/user-controller.ts	keep	User records and the activity log stay; Phase 1 enforces server-owned XP on writes.
+apps/reading-advantage/server/controllers/validator-controller.ts	remove	Phase 8 removes this content generator from the school build.
+apps/reading-advantage/server/controllers/velocity-controller.ts	replace:5	Phase 5 replaces this view with skill evidence.
+apps/reading-advantage/server/controllers/wizard-zombie-controller.ts	replace:2	Phase 2 retires the legacy wizard-vs-zombie controller; lib/apk/legacy-game-redirect.ts redirects old URLs and Phase 1 still checks XP here.

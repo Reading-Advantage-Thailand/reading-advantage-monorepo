@@ -88,7 +88,7 @@ const StoryShowcaseCard = React.forwardRef<HTMLDivElement, Props>(
             CEFR Level: {story.cefr_level || story.cefrLevel}
           </Badge>
           <Badge className="shadow-lg max-w-max" variant="destructive">
-            {t(story.genre)}, {t(story.subgenre)}
+            {t(story.genre, { defaultValue: story.genre })}, {t(story.subgenre, { defaultValue: story.subgenre })}
           </Badge>
           <Badge className="shadow-lg max-w-max" variant="destructive">
             <Rating name="read-only" value={story.averageRating} readOnly />

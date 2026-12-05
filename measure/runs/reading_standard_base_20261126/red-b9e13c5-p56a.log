@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 47922978f6e19d3142d0f58f16b4a6f671f78001
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="submit-rating-xp-red"'; exit=1; suites_failed=1; tests_failed=5; tests_passed=6; tests_total=11
+files_changed: apps/reading-advantage/__tests__/actions/submit-rating-xp-red.test.ts; apps/reading-advantage/__tests__/xp-authority/helpers/stateful-db.ts; measure/tracks/reading_standard_base_20261126/plan.md; measure/runs/reading_standard_base_20261126/red-b9e13c5-p56a.log
+plan_updates: Reopened P5.6a as [~] and recorded the review-B Red command, result counts, UUID case semantics, and exact unique constraint names and schema locations.
+known_failures: Five expected new Red failures: case-variant UUID creates a second award; preexisting ARTICLE_READ causes a unique violation; a failed award leaves a rating row; an existing rating without a ledger row does not recover XP; concurrent first submissions return a rejected promise. The six previous cases pass. No setup failure occurred.
+handoff: Preserve all eleven tests. Normalize the validated server article id and use it for every read, write, award key, path revalidation, and average query. Update the existing ARTICLE_READ row under its unique key. Make the rating and award atomic, call awardXpOnce on both rating branches, and handle concurrent duplicate submissions without leaking a database error. The test fake folds UUID comparisons by case and models user_activity_type_target_unique from progress.ts:23-25 and xp_logs_user_activity_unique from analytics.ts:20-27. Production source was not changed.
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="submit-rating-xp-red"'

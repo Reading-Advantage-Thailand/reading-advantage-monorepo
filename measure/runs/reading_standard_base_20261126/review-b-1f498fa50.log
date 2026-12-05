@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: fail
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: light checks only: code and diff reading, grep scans of added lines for secrets and DOM sinks, route wiring checks; no Jest run, no heavy gate, no container, no live replay
+files_changed: measure/runs/reading_standard_base_20261126/review-b-1f498fa50.json and .log only
+plan_updates: none
+known_failures: F1 High answerStorySAQuestion (stories-question-controller.ts:697-725) and answerStoryLAQuestion (:1602-1630) still write users.xp by hand with no rate limit, and a chapterNumber alias such as 01 gives each call a new target and a new XP award, so XP is unbounded; round 1 F1 F2 F3 are fixed; F2 to F9 nonblocking (wrapped unique-violation check, lock order deadlock, non-canonical ids, rateStory key, APK 429 before record, test seams, carried debt, claim-based awards)
+handoff: retry_implementation. Route F1 to Green. In answerStorySAQuestion and answerStoryLAQuestion replace the users.xp read-modify-write and insert(xpLogs) with consumeXpRateLimit then awardXpOnce(targetId = activity.id), as answerStoryMCQuestion does. Canonicalize chapterNumber and questionNumber: reject with 400 unless String(parseInt(n,10)) === n, in loadStoryAndChapter or at the top of each stories handler. Add one test per route for the alias 01, a replay, and the sixth credit. No product decision is needed. Round 1 fixes, the transaction, the production guard, the rate limit key, the target checks and the client changes passed the security checks.
+END_MEASURE_AGENT_RESULT
+High: 1
+Critical: 0

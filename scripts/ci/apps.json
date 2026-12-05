@@ -109,9 +109,9 @@
     "service": "reading-advantage-web",
     "project": "$PROJECT_ID",
     "region": "asia-southeast1",
-    "cloudbuild": "apps/reading-advantage/cloudbuild.yaml",
+    "cloudbuild": "apps/reading-advantage/cloudbuild-web.yaml",
     "mode": "excluded",
     "tagPrefix": "",
-    "reason": "excluded until its push file matches the monorepo layout; the file still builds the legacy web/ folder"
+    "reason": "release builds with the web build-and-push file; no CI-gated deploy runs from this row"
   }
 ]

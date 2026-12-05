@@ -400,7 +400,7 @@ export default function LessonClozeTest({
     let interval: NodeJS.Timeout;
     if (isPlaying && !gameComplete) {
       interval = setInterval(() => {
-        setTimer((prev) => prev + 1);
+        setTimer((prev) => prev + 1000);
       }, 1000);
     }
     return () => clearInterval(interval);
@@ -534,12 +534,10 @@ export default function LessonClozeTest({
         body: JSON.stringify({
           activityType: ActivityType.SentenceClozeTest,
           activityStatus: ActivityStatus.Completed,
-          xpEarned: UserXpEarned.Sentence_Cloze_Test,
           articleId: articleId,
           details: {
             articleId: articleId,
             difficulty: selectedDifficulty,
-            totalScore: score,
             totalQuestions: activeSentences.length,
             timeTaken: timer,
             cefr_level: levelCalculation(UserXpEarned.Sentence_Cloze_Test)
@@ -549,12 +547,13 @@ export default function LessonClozeTest({
       });
 
       if (updateScore?.status === 200) {
+        const result = await updateScore.json();
         router.refresh();
         toast({
           title: t("toast.success"),
           imgSrc: true,
           description: tUpdateScore("yourXp", {
-            xp: UserXpEarned.Sentence_Cloze_Test,
+            xp: result.xpEarned ?? 0,
           }),
         });
         onCompleteChange(true);
@@ -594,14 +593,15 @@ export default function LessonClozeTest({
     const currentIndexRef = currentIndex;
     const activeSentencesLengthRef = activeSentences.length;
 
-    // Save current sentence results before moving to next
-    if (currentSentenceRef && userAnswersRef.length > 0 && isCompletedRef) {
-      await saveSentenceResult();
-    }
-
     if (currentIndexRef < activeSentencesLengthRef - 1) {
       setCurrentIndex((prev) => prev + 1);
+      if (currentSentenceRef && userAnswersRef.length > 0 && isCompletedRef) {
+        await saveSentenceResult();
+      }
     } else {
+      if (currentSentenceRef && userAnswersRef.length > 0 && isCompletedRef) {
+        await saveSentenceResult();
+      }
       // Save final game results
       await saveGameResults();
       setGameComplete(true);
@@ -722,10 +722,11 @@ export default function LessonClozeTest({
     });
   }, []);
 
-  const formatTime = useCallback((seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, "0")}`;
+  const formatTime = useCallback((milliseconds: number) => {
+    const totalSeconds = Math.floor(milliseconds / 1000);
+    const mins = Math.floor(totalSeconds / 60);
+    const secs = totalSeconds % 60;
+    return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
   }, []);
 
   const progress = useMemo(

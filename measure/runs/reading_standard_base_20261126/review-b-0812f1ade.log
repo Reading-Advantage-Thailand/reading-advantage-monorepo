@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: fail
+track: reading_standard_base_20261126
+phase: Phase P3: Server-owned XP
+commits: none
+tests_run: light checks only: code and migration reading, grep scans of added lines for secrets and DOM sinks, route wiring checks; no Jest run, no heavy gate, no container, no live replay
+files_changed: measure/runs/reading_standard_base_20261126/review-b-0812f1ade.json and .log only
+plan_updates: none
+known_failures: F1 High replay XP in answerSAQuestion, answerMCQuestion (question-controller.ts:727-740, 973-987) and answerStoryMCQuestion (stories-question-controller.ts:928-940); F2 High getLAQuestionXP, rateSAQuestion, getStoryLAQuestionXP mint XP for invented targets and overwrite stored LAQ answers; F3 High awardXpOnce key targetId collides with xp_logs unique (user_id, activity_id) across types and misses legacy rows keyed on the activity id; F4 to F8 Medium; F9 to F12 Low; F13 Info
+handoff: retry_implementation. Route F1 to F3 to Green. F1: send the three legacy answer awards through consumeXpRateLimit and awardXpOnce with targetId = userActivity row id, and drop the users.xp read-modify-write. F2: check that article and question ids exist and match, require an answered LAQ for the LAQ routes, and merge the rating into details instead of replacing it. F3: key every award on the userActivity row id returned by the upsert, as the base code did. Add tests for each. No product decision is needed. Nine game controllers, flashcard savers, activity-log target checks, atomic rate limit, host proof schema and client files passed the security checks.
+END_MEASURE_AGENT_RESULT
+High: 3
+Critical: 0

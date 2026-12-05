@@ -1,0 +1,35 @@
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set +e; CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="signin-parity"; app=$?; CI=true pnpm --filter @reading-advantage/auth test src/__tests__/no-google-signin; auth=$?; CI=true pnpm --filter @reading-advantage/api test src/__tests__/no-google-routes; api=$?; CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner; db=$?; printf "APP_EXIT=%s AUTH_EXIT=%s API_EXIT=%s DB_EXIT=%s\n" "$app" "$auth" "$api" "$db"; [ "$app" -eq 0 ] && [ "$auth" -eq 0 ] && [ "$api" -eq 0 ] && [ "$db" -eq 0 ]'
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+task: P5.9 Remove Google sign-in
+phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15
+role_base_sha: 922c6068c5f19f46910b684912f910ff38771715
+red_commits: a739fb8e4, 9424af46c, 922c6068c; committed Red tests are inside phase_base_sha..HEAD and remain unchanged
+implementation_commit: 8b9aecc0cf1989e6546fd3b0b2e9bad407b4acaa
+plan_evidence_commit: 78465d08b4b40afed0c2316dd66c40deb5d4e61d
+resulting_HEAD: 78465d08b4b40afed0c2316dd66c40deb5d4e61d (before this log commit)
+
+Tests:
+- GREEN_TEST_COMMAND exits 0: APP_EXIT=0 AUTH_EXIT=0 API_EXIT=0 DB_EXIT=0. Reading Jest: 3 suites, 25 tests passed. Auth: 1 file, 5 tests passed. API targeted: 1 file, 4 tests passed. DB: 29 files, 183 tests passed.
+- `NODE_OPTIONS=--max-old-space-size=6144 pnpm --filter reading-advantage exec tsc --noEmit` exits 0.
+- `pnpm --filter @reading-advantage/auth exec tsc --noEmit`, API tsc, and DB tsc exit 0.
+- Changed-file ESLint exits 0 with one warning: existing empty interface in user-signin-form.tsx.
+- `CI=true pnpm --filter @reading-advantage/api test` exits 0: 44 files and 368 tests passed.
+- `git diff --check` exits 0. `repo-graph scan . ./graph.db` exits 0 and refreshes graph artifacts.
+- `bash measure/doctor.sh` exits 1 at architecture enforcement because the V2 reconciliation manifest input snapshot hash is stale. The doctor reports a tool failure, not a boundary verdict. This is the known P5 strategy issue.
+
+Implementation:
+- Removed the Google sign-in button, app routes, API handlers, auth module, exports, app environment fields, and parity Jest variables. Classroom linking remains unchanged.
+- The transform maps Google account rows to null, removes subject binding, adds `provider_account_id` to the exact accounts drop list, and reports dropped rows and passwordless users without user data.
+- Updated the cutover documents and route audit. The runbook keeps existing image digest values and states that the digest is replaced after the P5.9 build.
+- P5.9 remains `[~]` until review. No tasks were flipped to `[x]` or `[b]`.
+
+files_changed: apps/reading-advantage/app/api/auth/google/route.ts (deleted); apps/reading-advantage/app/api/auth/callback/google/route.ts (deleted); apps/reading-advantage/components/user-signin-form.tsx; apps/reading-advantage/jest.signin-parity-env.ts; apps/reading-advantage/lib/env.ts; packages/api/src/routes/auth/google.ts (deleted); packages/api/src/routes/auth/index.ts; packages/api/docs/route-audit.md; packages/auth/src/google-oauth.ts (deleted); packages/auth/src/index.ts; packages/db/src/legacy-reading-transform/context.ts; packages/db/src/legacy-reading-transform/runner.ts; packages/db/src/legacy-reading-transform/tables.ts; measure/tracks/reading_standard_base_20261126/cutover-auth-env.md; measure/tracks/reading_standard_base_20261126/cutover-runbook.md; measure/tracks/reading_standard_base_20261126/data-migration-map.md; measure/tracks/reading_standard_base_20261126/production-deploy-plan.md; measure/tracks/reading_standard_base_20261126/signin-parity-spec.md; measure/tracks/reading_standard_base_20261126/plan.md
+new_files_added: measure/runs/reading_standard_base_20261126/green-8b9aecc-p59.log (this evidence log); no implementation-owned tests added
+plan_updates: added P5.9 Green evidence referencing implementation commit 8b9aecc0c; task remains [~] for review
+handoff: Review P5.9. The exact targeted Red command now exits 0 with APP_EXIT=0 AUTH_EXIT=0 API_EXIT=0 DB_EXIT=0. Review the implementation commit 8b9aecc0c and the plan evidence commit 78465d08b. No production action ran. Immutable phase_base_sha=1ac18ad6ccb32d14ab3f5f034647cd4948f51c15. The final Green HEAD after the evidence-log commit is reported in the session handoff.
+END_MEASURE_AGENT_RESULT

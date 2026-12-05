@@ -5,11 +5,7 @@ import { Rating, Stack } from "@mui/material";
 import { useScopedI18n } from "@/locales/client";
 import { toast } from "./ui/use-toast";
 import { Article, StoryChapter } from "./models/article-model";
-import {
-  UserXpEarned,
-  ActivityStatus,
-  ActivityType,
-} from "./models/user-activity-log-model";
+import { ActivityStatus, ActivityType } from "./models/user-activity-log-model";
 import { submitRating } from "@/actions/rating";
 import { Button } from "./ui/button";
 import {
@@ -107,8 +103,6 @@ export default function RatingPopup({
       setLocalInitialRating(value);
       setModalIsOpen(false);
 
-      const xpEarned = value !== 0 && previousInitialRating === 0 ? 10 : 0;
-
       try {
         const result = await submitRating(
           userId,
@@ -124,8 +118,8 @@ export default function RatingPopup({
             title: t("toast.success"),
             imgSrc: true,
             description:
-              xpEarned > 0
-                ? `Congratulations!, You received ${xpEarned} XP for completing this activity.`
+              result.xpEarned > 0
+                ? `Congratulations!, You received ${result.xpEarned} XP for completing this activity.`
                 : "Rating updated.",
           });
         } else {
@@ -158,7 +152,6 @@ export default function RatingPopup({
             chapterNumber: target.chapterId,
             activityType: ActivityType.ChapterRating,
             activityStatus: ActivityStatus.Completed,
-            xpEarned: UserXpEarned.Chapter_Rating,
             details: {
               title: story.chapter.title,
               raLevel: story.ra_Level,
@@ -204,13 +197,13 @@ export default function RatingPopup({
         toast({
           title: t("toast.success"),
           imgSrc: true,
-          description: `Congratulations!, You received ${UserXpEarned.Chapter_Rating} XP for completing this activity.`,
+          description: `Congratulations!, You received ${resRatingActivity.xpEarned ?? 0} XP for completing this activity.`,
         });
         setModalIsOpen(false);
       }
       setLoading(false);
     } else if (value !== 0 && oldRating !== 0) {
-      await fetch(`/api/v1/users/${userId}/activitylog`, {
+      const ratingResponse = await fetch(`/api/v1/users/${userId}/activitylog`, {
         method: "POST",
         body: JSON.stringify({
           storyId: target.storyId,
@@ -225,6 +218,7 @@ export default function RatingPopup({
           },
         }),
       });
+      await ratingResponse.json();
       const count = story.chapter.user_rating_count || 0;
       if (count > 0) {
         setLocalAverageRating(
@@ -324,10 +318,12 @@ export default function RatingPopup({
             {t("content")}
           </DialogDescription>
           <div className="flex justify-center mt-6">
+            {/* Whole stars only: submitRating and computeAverageRating accept
+                integers 1 to 5, so the dialog must not offer half stars. */}
             <Rating
               value={value}
               onChange={handleChange}
-              precision={0.5}
+              precision={1}
               size="large"
               className="dark:bg-white py-2 px-4 rounded-xl"
             />

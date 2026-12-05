@@ -23,14 +23,16 @@ jest.mock("next/navigation", () => ({
 }));
 
 jest.mock("@mui/material", () => ({
-  Rating: ({ value, onChange, readOnly }: {
+  Rating: ({ value, onChange, readOnly, precision }: {
     value: number | null;
     onChange?: (_event: unknown, value: number) => void;
     readOnly?: boolean;
+    precision?: number;
   }) => (
     <button
       data-testid={readOnly ? "average-rating" : "rating-input"}
       data-value={value}
+      data-precision={precision ?? "unset"}
       onClick={() => onChange?.(null, 4)}
     />
   ),
@@ -83,5 +85,23 @@ describe("RatingPopup article target", () => {
       ([url]: [string]) => typeof url === "string" && url.includes("/api/v1/articles/")
     );
     expect(articleRefetches).toEqual([]);
+  });
+
+  it("sends whole stars only from the rating dialog", async () => {
+    const user = userEvent.setup();
+    render(
+      <RatingPopup
+        userId="user-1"
+        averageRating={3.5}
+        initialRating={0}
+        target={{ articleId: "article-1", article: ARTICLE }}
+      />
+    );
+
+    // The read-only average may show halves; the dialog input must not.
+    expect(screen.getByTestId("average-rating")).toHaveAttribute("data-precision", "0.5");
+
+    await user.click(screen.getByText("Rate this article"));
+    expect(screen.getByTestId("rating-input")).toHaveAttribute("data-precision", "1");
   });
 });

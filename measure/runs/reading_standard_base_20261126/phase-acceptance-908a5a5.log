@@ -1,0 +1,27 @@
+Acceptance rerun at the pinned P4 HEAD 908a5a5371497e725a9529fb3a3669ba5bf07ed6 (branch reading/standard-base).
+Phase base: f90dd15b5745799a2bf1a32b99a60208fd8a1102. Baseline (prior acceptance): 36b563d7899fed4b0c398c383f2ba11891d97e45.
+
+Treatment of later commits: the worktree HEAD 39289cbea holds Phase P5 work (P5 and P5.1 docs, P5.0 Red tests and logs, and the P5.0 Green product commits 089f87819 and 8431e09c3). Those commits are out of P4 scope. Every P4 fact in this audit was read at the pinned SHA with git show and git diff. No working-tree content served as P4 evidence, and no test ran on the working tree for this audit.
+
+Audit binding: git diff --name-only 650d8a174..908a5a537 lists 10 paths, all under measure/. The Review A, adversarial and Review B receipts at 650d8a1 bind to 908a5a537. git diff --name-only 36b563d78..908a5a537 outside measure/ is empty, so the prior role run of the P4.8c targeted command (exit 0, 3 suites, 9 tests) applies, and Review C independently reran it on a detached checkout of 908a5a537 (exit 0).
+
+Prior F1 closed: phase-p4-review.md at 908a5a537 names revision reading-advantage-review-00004-nkn at 100 percent, app SHA 056df364568be4aaeba3bb9e8abb4f7de1e99685 (Next.js 16.4.6), Cloud Build 4017634b SUCCESS, private invoker members [], production 00794-sdj unchanged. Round 4 evidence proves per item: cover Pass, Thai Pass with 0 raw keys, questions Pass on both articles (the card holds on question 1 with its own result; question 2 opens clean, so F-R3.1 is closed), Magic Defense +10 once with duplicate:true on retry, xp-logs 200 with exactly two new entries. The section 10 rerun transcript records 10.1 all checks pass, no migration change, no migrate job.
+
+Prior F2 closed: review-c-908a5a5.json passes at audited_head_sha 908a5a5371497e725a9529fb3a3669ba5bf07ed6 with no findings. It read the pinned SHA, verified the P4.8c UX and API contract, reconciled the round 4 record, confirmed P4-FU1, and reran the targeted command on a clean detached checkout.
+
+Build gate: build-merge.exit 0 with 0 failure names; merge-p48a/b/c all 0. P4 record state: 14 [x] numbered tasks, one [b] P4-FU1 (deferred:thai), five AC headings, 'Pass' present. Proxy, migration, surface and child-closeout states verified at the prior run and unchanged since (measure-only diff).
+
+A5: the 'Live: PASS' claim and the round 4 evidence line match the records. A6: no resolved-state claim. A3, A4, A7: no framework surface changed in the P4 diff.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P4: Proxy, final gates, and the final review deploy
+commits: none
+tests_run: no working-tree test ran (P5 Green commits sit on the worktree); P4.8c targeted command proof carries from 36b563d78 (exit 0, 3 suites, 9 tests) by the empty product diff, and Review C reran it on a detached checkout of 908a5a537 (exit 0); build-merge gate exit 0 with 0 failure names
+files_changed: phase-acceptance-908a5a5.json, phase-acceptance-908a5a5.log
+plan_updates: none
+known_failures: none blocking; the plan P4.8c entry should cite the review-c-908a5a5 receipt when the receipts are committed; the header XP delay, the game award level recomputation, and the submitRating validation gap stay recorded follow-ups outside P4
+handoff: none. Both prior blockers are closed at the pinned SHA 908a5a537. The later worktree commits are Phase P5 scope and get their own gates. The acceptance artifacts and the review-c receipt are untracked and must land in the recording commit.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,26 @@
+Audit HEAD and role base: 7d569f2cae6c4408b9cc0b0110e4fb45919545c5.
+Phase base: f90dd15b5745799a2bf1a32b99a60208fd8a1102 (review-c-e826d8a.json; parent of d62c4ad80).
+P4.8a: exact targeted Vitest command exit 0; 3 files, 31 tests passed.
+P4.8b: exact remediation Green command exit 0; Jest 4 suites, 84 tests passed; Vitest 1 file, 5 tests passed.
+Proxy Green: exit 0; 1 suite, 21 tests passed; static checks exit 0.
+Vocabulary games: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter vocabulary-games test --runInBand'
+Vocabulary games output: Test Suites: 193 passed, 193 total; Tests: 1868 passed, 1868 total; Snapshots: 0 total; Time: 21.855 s; exit 0.
+Reading full lint: exit 0; 2243 problems (0 errors, 2243 warnings).
+Saved final gate status and subset replay: test, check-types, lint, build all FINISHED, exit 0, new_names=0. These records predate P4.8b.
+Child-closeout: child_closeout_failed=0. Surface: surface_rows=332, duplicate, missing, unknown and extra counts zero. Acceptance links: 20 present, five AC headings.
+Allowed test-only commit: 48cdf80b5 in the earlier proxy audit range. Later product commits invalidate the full-phase carry-forward exception.
+PM review migration and application deploy: recorded pass. Deployed SHA c2330c2, no later non-Measure diff. Revision reading-advantage-review-00003-425.
+Review image Next.js pin: 16.4.1. Master: 16.4.6. The separate patch must precede production deploy.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: reading_standard_base_20261126
+phase: Phase P4: Proxy, final gates, and the final review deploy
+commits: none
+tests_run: P4.8a Vitest 31 pass; P4.8b Jest 84 and Vitest 5 pass; proxy 21 pass; games 1868 pass; lint exit 0; gate status and subset replay, surface, child-closeout and link checks pass
+files_changed: phase-acceptance-7d569f2.json, phase-acceptance-7d569f2.log
+plan_updates: none
+known_failures: F1 current-HEAD Review B and adversarial results absent; F2 Review C failed and lacks a passing disposition; F3 final-revision image, translation and question item evidence absent; F4 final local build gate record absent
+handoff: Which course should the PM take? A: Complete the missing reviews, final-revision browser checks, and local build capture, then rerun acceptance. B: Keep acceptance blocked and seek an explicit scope decision for the staged evidence. Preserve production deployment restrictions.
+END_MEASURE_AGENT_RESULT

@@ -104,6 +104,8 @@ function selectResult(rows: unknown[]) {
 beforeEach(() => {
   vi.clearAllMocks();
   process.env.NODE_ENV = "test";
+  delete process.env.TRUST_PROXY_COUNT;
+  delete process.env.CLIENT_IP_FROM;
 });
 
 describe("Phase 2 — Task 16: FR-9 audit events in handleLogin and handleResetPassword", () => {
@@ -167,6 +169,69 @@ describe("Phase 2 — Task 16: FR-9 audit events in handleLogin and handleResetP
         "emit any audit event, leaving the audit_events table blind to " +
         "successful authentications.",
     ).toBeGreaterThan(0);
+  });
+
+  it("uses the Reading rightmost XFF value for the login rate-limit key and audit IP", async () => {
+    process.env.TRUST_PROXY_COUNT = "1";
+    process.env.CLIENT_IP_FROM = "xff-rightmost";
+    const auth = await import("@reading-advantage/auth");
+    vi.mocked(auth.verifyPassword).mockResolvedValue(true);
+    vi.mocked(auth.createSession).mockResolvedValue({
+      id: "s1",
+      token: "session-token",
+      userId: "u1",
+      expiresAt: new Date(Date.now() + 86400000),
+      user: {
+        id: "u1",
+        username: "student1",
+        name: "Student One",
+        role: "STUDENT",
+        schoolId: "s1",
+        xp: 0,
+        level: 0,
+        cefrLevel: "A1",
+      },
+    });
+    mockDb.select
+      .mockReturnValueOnce(
+        selectResult([
+          {
+            id: "u1",
+            username: "student1",
+            name: "Student One",
+            role: "STUDENT",
+            schoolId: "s1",
+          },
+        ]),
+      )
+      .mockReturnValueOnce(
+        selectResult([{ userId: "u1", providerId: "credential", password: "hash" }]),
+      )
+      .mockReturnValueOnce(
+        selectResult([{ xp: 0, level: 1, cefrLevel: "A1-", email: null, image: null }]),
+      );
+
+    const response = await handleLogin(
+      new NextRequest("http://localhost/api/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ username: "student1", password: "Password123!" }),
+        headers: {
+          "Content-Type": "application/json",
+          "X-Forwarded-For": "1.2.3.4, 203.0.113.9",
+        },
+      }),
+    );
+
+    expect(response.status).toBe(200);
+    expect.soft(vi.mocked(auth.checkRateLimit)).toHaveBeenCalledWith(
+      "student1",
+      "203.0.113.9",
+    );
+    const loginEvent = mockRecordAuditEvent.mock.calls.find(
+      (call) =>
+        (call[1] as { action?: string } | undefined)?.action === "auth:login",
+    );
+    expect.soft(loginEvent?.[0]).toMatchObject({ ipAddress: "203.0.113.9" });
   });
 
   it("emits 'auth:login_failed' on a wrong-password failure", async () => {

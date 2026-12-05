@@ -21,6 +21,8 @@ import { Badge } from "../ui/badge";
 import { useForm } from "react-hook-form";
 import { QuizContext, QuizContextProvider } from "@/contexts/quiz-context";
 import { useScopedI18n } from "@/locales/client";
+import QuestionUnavailable from "./question-unavailable";
+import { normalizeQuestionState } from "@/lib/question-state";
 import {
   LongAnswerQuestion,
   QuestionState,
@@ -114,7 +116,7 @@ export default function LAQuestionCard({
       .then((res) => res.json())
       .then((data) => {
         setData(data);
-        setState(data.state);
+        setState(normalizeQuestionState(data.state));
         setFetchError(undefined);
         useQuestionStore.setState({ laqQuestion: data });
       })
@@ -158,6 +160,9 @@ export default function LAQuestionCard({
     case QuestionState.LOADING:
       return <QuestionCardLoading />;
     case QuestionState.INCOMPLETE:
+      if (!data.result) {
+        return <QuestionUnavailable />;
+      }
       return (
         <QuestionCardIncomplete
           userId={userId}
@@ -416,7 +421,10 @@ function LAQuestion({
           answer: finalFeedback.answer,
           result: finalFeedback.result,
         });
-        setRating(finalFeedback.sumScores);
+        const ratingValue = Number(finalFeedback.sumScores);
+        setRating(
+          Math.min(5, Math.max(1, Number.isFinite(ratingValue) ? Math.round(ratingValue) : 1)),
+        );
       }
       setIsLoading(false);
       setOpenModal(true);
@@ -442,6 +450,9 @@ function LAQuestion({
           }),
         }
       );
+      if (!response.ok) {
+        throw new Error("XP award request failed");
+      }
       const xpData = await response.json();
 
       if (xpData && xpData.xpEarned) {

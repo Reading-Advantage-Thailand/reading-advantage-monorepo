@@ -57,8 +57,8 @@ describe("jest30-config.contract — apps/reading-advantage/jest.config.ts", () 
     expect(source).toMatch(/coverageProvider\s*:\s*["']v8["']/);
   });
 
-  test("still loads jest.setup.ts (load-bearing for 81 reading-advantage tests)", () => {
-    expect(source).toMatch(/setupFilesAfterEnv\s*:\s*\[\s*["']<rootDir>\/jest\.setup\.ts["']\s*\]/);
+  test("still loads jest.setup.ts first, then the reviewed signin-parity env (P5.6e)", () => {
+    expect(source).toMatch(/setupFilesAfterEnv\s*:\s*\[\s*["']<rootDir>\/jest\.setup\.ts["'](\s*,\s*["']<rootDir>\/jest\.signin-parity-env\.ts["'])?\s*\]/);
   });
 
   test("still wires next/jest (so Next config is loaded into the test env)", () => {

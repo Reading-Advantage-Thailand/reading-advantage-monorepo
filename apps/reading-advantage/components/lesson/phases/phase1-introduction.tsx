@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useScopedI18n } from "@/locales/client";
 import { useCurrentLocale } from "@/locales/client";
+import { resolveDemoCoverUrl } from "@/lib/demo-media";
 
 interface Phase1IntroductionProps {
   article: Article;
@@ -55,13 +56,20 @@ const Phase1Introduction: React.FC<Phase1IntroductionProps> = ({
       <div className="bg-zinc-200 dark:bg-gray-900 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
         {/* Article Image */}
         <div className="relative h-64 md:h-80 overflow-hidden bg-gradient-to-r from-gray-200 to-gray-300 dark:from-gray-800 dark:to-gray-700">
-          <Image
-            src={`https://storage.googleapis.com/artifacts.reading-advantage.appspot.com/images/${articleId}.png`}
-            alt={article.title}
-            fill
-            className="object-cover transition-transform duration-300 hover:scale-105"
-            priority
-          />
+          {article.image_description ? (
+            <Image
+              src={resolveDemoCoverUrl(article)}
+              alt={article.image_description || article.title}
+              fill
+              className="object-cover transition-transform duration-300 hover:scale-105"
+              priority
+              unoptimized
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
+              {t("image unavailable")}
+            </div>
+          )}
           <div className="absolute inset-0 bg-black/10" />
         </div>
 

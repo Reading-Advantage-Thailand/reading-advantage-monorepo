@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: none
+tests_run: none; prerequisite review gate failed before the requested heavy-run commands; additional read-only shell calls were denied
+files_changed: phase-acceptance-eee78d7-p5.json, phase-acceptance-eee78d7-p5.log
+plan_updates: none
+known_failures: F1 missing current-HEAD reviews; F2 contradictory APP_SHA and environment decisions; F3 unsafe restore instruction order; F4 tag smoke isolation unproven; F5 incomplete local load and migration instructions
+handoff: Do not release eee78d7acb4dfe026f7ed4187b0a7e84a011dce8 as APP_SHA. Route the findings to their owners. Obtain the applicable reviews on the new HEAD and rerun acceptance. P5.8 remains out of scope. No user decision is required to correct the documented discrepancies.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

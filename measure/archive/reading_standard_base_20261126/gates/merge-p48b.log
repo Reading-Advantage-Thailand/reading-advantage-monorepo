@@ -1,0 +1,15 @@
+
+Test Suites: 4 passed, 4 total
+Tests:       84 passed, 84 total
+Snapshots:   0 total
+Time:        1.724 s
+Ran all test suites matching components/apk/StudentCartridgeHost.test.tsx|components/apk/StudentCartridgeHost.refresh.test.tsx|app/api/v1/apk/routes.test.ts|__tests__/controllers/user-xp-logs-ledger-keys-red.test.ts.
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/reading-standard-base/packages/db
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  17:03:40
+   Duration  158ms (transform 41ms, setup 0ms, import 51ms, tests 3ms, environment 0ms)
+

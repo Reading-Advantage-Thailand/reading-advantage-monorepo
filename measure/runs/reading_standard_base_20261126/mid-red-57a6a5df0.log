@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P1: Surface list, decisions, and four gate baselines
+commits: d82eea48a
+tests_run: gate-status --self-test rc=0 14/14; subset --self-test rc=0 7/7; gate-failure-names --self-test rc=0 12/12; plan-path-check.sh plan.md rc=0 63 checked; 4 clean baselines FINISHED 0 names subset --exit 0 rc=0
+files_changed: checks/gate-failure-names.py checks/gate-status.py checks/subset.py checks/plan-path-check.sh checks/fixtures/gates/8-new checks/fixtures/plan/2-new
+plan_updates: none (scope was checks-only)
+known_failures: expected rejections only: swapped subset rc=1; two-arg subset rc=2; lint prose and empty-exit-1 rejected; anchors-only wrong-prefix bare numbering rejected
+handoff: Green invocation is subset.py <final> <baseline> --exit <code> and must update plan.md P4 commands plus gates/README.md; real associated count is 14 on both test-before-deps.log and the test-11 fixture; classes covered: jest FAIL-suite lines, ✕/› cases bound to current suite as suite-::-case, generic and Console excluded, no-suite fallback, eslint scoped-rule plus file-line-col, build Failed-to-compile plus Build-error-occurred plus Error lines, lint status zero-vs-nonzero by summary-vs-error-line-vs-prose, subset exit-required plus empty-nonzero rejected, plan-path headings plus checked-at-least-1 plus start-or-separator anchored tokens; commit subject shortened to 98 cols for the 100-col hook; F3 and F6 go to Green
+red_kind: gap_closing
+gaps: F1,F2,F4
+breakage_proof: current scripts: swapped sets identical so subset rc=0; lint-diagnostic TOOL-FAILURE; two-arg subset rc=0 on empty; anchors-only and wrong-prefix rc=0
+END_MEASURE_AGENT_RESULT

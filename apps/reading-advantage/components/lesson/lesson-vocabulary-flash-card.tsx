@@ -161,7 +161,6 @@ export default function LessonVocabularyFlashCard({
                     articleId: articleId,
                     activityType: ActivityType.VocabularyFlashcards,
                     activityStatus: ActivityStatus.Completed,
-                    xpEarned: UserXpEarned.Vocabulary_Flashcards,
                     details: {
                       ...filterDataUpdateScore[i],
                       cefr_level: levelCalculation(
@@ -173,11 +172,12 @@ export default function LessonVocabularyFlashCard({
               );
               console.log("Update score response:", updateScrore);
               if (updateScrore?.status === 200) {
+                const result = await updateScrore.json();
                 toast({
                   title: t("toast.success"),
                   imgSrc: true,
                   description: tUpdateScore("yourXp", {
-                    xp: UserXpEarned.Vocabulary_Flashcards,
+                    xp: result.xpEarned ?? 0,
                   }),
                 });
                 router.refresh();

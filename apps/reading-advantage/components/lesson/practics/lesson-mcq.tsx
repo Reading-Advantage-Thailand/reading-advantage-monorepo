@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import { QuizContext, QuizContextProvider } from "@/contexts/quiz-context";
 import { useScopedI18n } from "@/locales/client";
+import QuestionUnavailable from "@/components/questions/question-unavailable";
+import { normalizeQuestionState } from "@/lib/question-state";
 import { cn } from "@/lib/utils";
 import { Icons } from "@/components/icons";
 import { useRouter } from "next/navigation";
@@ -95,7 +97,7 @@ function LessonMCQContent({
         const quizData = await response.json();
 
         setData(quizData);
-        setState(quizData.state as QuestionState);
+        setState(normalizeQuestionState(quizData.state));
         setProgress(
           quizData.progress ||
             Array(quizData.total || 5).fill(AnswerStatus.UNANSWERED)
@@ -393,6 +395,12 @@ function LessonMCQContent({
   }
 
   // Quiz in progress - only show question card if not completed
+  if (
+    state === QuestionState.INCOMPLETE &&
+    (!Array.isArray(data.results) || data.results.length === 0)
+  ) {
+    return <QuestionUnavailable />;
+  }
   const currentQuestion = data.results?.[0];
 
   // If quiz is completed but showing incomplete UI, redirect to completed state

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P4: Proxy, final gates, and the final review deploy",
+  "baseline_sha": "7d569f2cae6c4408b9cc0b0110e4fb45919545c5",
+  "phase_base_sha": "f90dd15b5745799a2bf1a32b99a60208fd8a1102",
+  "role_base_sha": "7d569f2cae6c4408b9cc0b0110e4fb45919545c5",
+  "audited_head_sha": "7d569f2cae6c4408b9cc0b0110e4fb45919545c5",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The final P4 implementation meets the scoped UX and API contract. The earlier sign-in finding has a valid Thai follow-up. The PM's round 2 record confirms the P4.8b fixes.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F2 [Nit] review-c: Callback restoration remains existing debt, as recorded in plan.md:450. The Reading Green role owns the product follow-up.",
+    "F3 [Nit] review-c: The legacy /csrf and /signout aliases still have no target handlers. The plan records this parity-preserving debt at line 451. The Reading Green role owns the product follow-up.",
+    "F4 [Nit] review-c: The existing sign-in panel still lacks a live region. The plan records the debt at line 452. P4-FU1 covers the accessible reason message, with the Thai text gate.",
+    "F5 [Nit] review-c: The proxy tests still mock next-intl and omit some locale and matcher cases. Plan.md:453 records the test debt. P4-FU1 covers the missing reason-message consumer; the Reading Green role owns the remaining test debt.",
+    "The article answer header refresh and game level recomputation remain open debt in measure/tech-debt.md:67-68. The correct XP total persists. The article header delay is acceptable in the private review service; it is not an immediate-header-update pass.",
+    "The scope of the PM's final-revision browser claim exceeds the detailed record. The image, stored translation, and MCQ checks are from round 1. Round 2 proves the changed game and XP flows, sign-in and audio. Retain the separate phase-acceptance F3 until its evidence owner resolves it. No new product defect follows from this record gap."
+  ],
+  "evidence": [
+    "Entry and exit HEAD equal 7d569f2cae6c4408b9cc0b0110e4fb45919545c5. The role base is that commit. The phase base is the parent of P4.1 Red d62c4ad80, f90dd15b5745799a2bf1a32b99a60208fd8a1102.",
+    "Strategy section 7 marks UX/API review limited. The exact phase diff contains the proxy rename, APK completion route, host, XP-log controller, domain subpath export, tests and review migration tooling. The API and UI paths make Review C applicable.",
+    "F1 withdrawn: plan.md:433-434 records the 2026-11-29 orchestrator decision and the blocked task P4-FU1 with deferred:thai, Daniel's text gate. The earlier failure is real but validly deferred. The base middleware sends users to sign-in without a reason. FR-4 requires the failure redirect, not new localized text. The current proxy.ts:199-203 adds the two reason values; signin-error-handler.tsx:12-20 still reads only error. This audit accepts the deferral, not a code fix.",
+    "F2-F5 disposition: plan.md:450-453 records each earlier Nit as late-finding debt; the plan does not name separate human owners for these Nits. The contracts assign code and test follow-ups to Green. P4-FU1 carries the explicit Thai owner for the related message. The proxy, sign-in component, login form, locale catalogs, auth adapters and proxy-session tests did not change after e826d8a. These residual findings do not block this scope.",
+    "The proxy test passes 21 cases on the current implementation. Prior Review C's route, locale and matcher evidence remains applicable to unchanged proxy code. The phase base and final proxy both preserve the public routes, role redirects, and three auth aliases. No new auth route parity failure exists.",
+    "APK route.ts:23-85 returns the unchanged error envelopes for 401 UNAUTHORIZED, 403 FORBIDDEN or TENANT_REQUIRED, 400 INVALID_JSON or INVALID_PAYLOAD, and 500 INTERNAL_ERROR. The existing rate-limit response is untouched. The only functional change from e826d8a is options.addToUserXp=true.",
+    "The route validates its success body with gameCompletionResultSchema. packages/domain/src/games/schema.ts:153-160 defines xpEarned (nonnegative integer), activityId (string), duplicate (boolean), status (literal 200), and optional UUID completionId. mutations.ts:285-289 returns the receipt with a completionId for a saved row and no completionId for a duplicate. The output schema itself is unchanged.",
+    "StudentCartridgeHost.tsx:67-69 imports the same schema via the client-safe domain games/schema subpath. The host checks HTTP errors first at lines 353-359. Only a successful HTTP response that fails schema parsing causes the invalid-response message at lines 360-363. Unknown fields are stripped by the canonical schema. Valid success and duplicate receipts do not cause that message.",
+    "StudentCartridgeHost.tsx:364-373 calls router.refresh after a parsed save for the current game session. The host returns server XP and duplicate state. The dedicated refresh test asserts one refresh for a valid save and none for an invalid success body. The host tests accept a real completionId and a sample with every field in the shared schema.",
+    "Reading's route uses the same addToUserXp option as Primary. packages/domain/src/games/mutations.ts:218-236 records the ledger and increments users.xp inside one transaction, only for a newly saved completion. The games.test.ts suite passes 46 tests, including the option and duplicate behavior.",
+    "user-controller.ts:1144-1205 preserves the authorization check, status codes and response shape. Lines 1164-1169 restrict the UUID join to UUID-shaped keys and skip the join if none exist. Lines 1173-1197 map all original ledger rows in date order. Joined rows retain the activity fields; unjoined rows retain their ledger data and existing fallback values. The existing xp-logs route uses protect and getUserXpLogs.",
+    "user-xp-logs-ledger-keys-red.test.ts covers a mixed game key, raw target and UUID row, with the joined target ID and all XP values intact. A second test covers an all-ledger-key result. The fake rejects non-UUID query values. Both pass.",
+    "PM evidence-round2.md:4 binds the browser check to app c2330c2 and revision 00003-425. git diff c2330c2..7d569f2 -- . ':(exclude)measure' is empty. No browser runtime was used by this review.",
+    "Round 2 items 5 and 10 record the full paid receipt, confirmed XP 10, no invalid-response text or Retry save button, and header/users.xp 34326 to 34336 without reload. The API retry returns duplicate=true and zero XP without a second increase. The mixed XP log has the game and SA rows once; b1 and c1 also get HTTP 200.",
+    "Round 2 item 6 records Start paying zero, answer paying three and duplicate retry paying zero. The API total reaches 34339 while the header remains 34336 after the answer. sa-question-card.tsx:503-532 sets the response data but does not refresh; lines 587-609 refresh after rating. The run did not rate, so it does not prove the eventual displayed total. The existing debt row and correct persisted XP make the delay acceptable for review.",
+    "Round 2 lines 57-60 record working sign-in and Fiction audio. Round 1 lines 29-65 record image, translation and question cards on revision 00002-nrf. The PM's record and acceptance quote claim all items on the final revision, but the detailed records do not prove that. This audit passes the changed product contract only; it does not waive the phase-acceptance evidence gate.",
+    "The focused Jest command exits 0 with five suites and 105 tests. The focused domain Vitest command exits 0 with one file and 46 tests. The earlier Red and Green records in plan.md:530-541 document the failing-first contract and refresh breakage proof."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git show -s --format='%H %P' d62c4ad80",
+    "git diff --name-status f90dd15b..7d569f2 -- . ':(exclude)measure'; git diff --name-only e826d8a..7d569f2 -- apps/reading-advantage/proxy.ts apps/reading-advantage/components/signin-error-handler.tsx apps/reading-advantage/components/user-signin-form.tsx apps/reading-advantage/locales apps/reading-advantage/app/api/auth apps/reading-advantage/__tests__/proxy/proxy-session.test.ts (latter empty)",
+    "git diff e826d8a..7d569f2 -- apps/reading-advantage/app/api/v1/apk/complete/route.ts apps/reading-advantage/components/apk/StudentCartridgeHost.tsx apps/reading-advantage/server/controllers/user-controller.ts packages/domain/package.json",
+    "git diff --name-only c2330c2..7d569f2 -- . ':(exclude)measure' (empty)",
+    "From apps/reading-advantage: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm exec jest --runInBand components/apk/StudentCartridgeHost.test.tsx components/apk/StudentCartridgeHost.refresh.test.tsx app/api/v1/apk/routes.test.ts __tests__/controllers/user-xp-logs-ledger-keys-red.test.ts __tests__/proxy/proxy-session.test.ts' (exit 0, 105 tests)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/games.test.ts' (exit 0, 46 tests)"
+  ],
+  "changed_files": ["measure/runs/reading_standard_base_20261126/review-c-7d569f2.json", "measure/runs/reading_standard_base_20261126/review-c-7d569f2.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"The PM round 2 evidence records a paid receipt, correct game header total, and mixed ledger response; P4-FU1 remains deferred."},
+    {"axis":"test_meaning","score":4,"evidence":"The focused 105 Jest and 46 Vitest tests pass, including valid and invalid host receipts and the mixed ledger join."},
+    {"axis":"scope_discipline","score":5,"evidence":"The exact phase diff contains the planned proxy, review migration and P4.8b remediation paths."},
+    {"axis":"evidence_quality","score":4,"evidence":"The test results and revision-bound round 2 transcript support the changed product contract, but some unchanged lesson checks are from round 1."}
+  ]
+}

@@ -59,6 +59,8 @@
     "build": "tsc --project tsconfig.build.json",
     "generate": "drizzle-kit generate",
     "migrate": "tsx scripts/migrate.ts",
+    "legacy-reading-transform": "tsx scripts/legacy-reading-transform.ts",
+    "review-migrate": "tsx scripts/review-migrate.ts",
     "push": "drizzle-kit push",
     "studio": "drizzle-kit studio",
     "seed:codecamp": "tsx src/seed/codecamp-seed.ts",

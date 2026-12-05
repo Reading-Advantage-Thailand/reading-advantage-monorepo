@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "reading_standard_base_20261126",
+  "phase": "track setup",
+  "baseline_sha": "7a2dfda3ef1eeabad0015be404e107d3831a0369",
+  "audited_head_sha": "7a2dfda3ef1eeabad0015be404e107d3831a0369",
+  "status": "fail",
+  "summary": "The spec lists all seven scope items and all five acceptance criteria. The plan cannot yet demonstrate the review build, lesson media, or a complete test baseline.",
+  "paraphrase": {
+    "proposes": "The track prepares the Reading app for later journey replacement. It repairs the build and demo lessons, moves XP authority to the server, and replaces the session self-fetch with a direct check. It records surface decisions and local gate results. The PM controls the review deployment; production stays unchanged.",
+    "current_system": "The monorepo has a legacy Reading app with a broken build context and incomplete demo lessons. Some legacy endpoints rely on browser data for XP, and the middleware fetches the session from the app API. The Jest and TypeScript checks have recorded resource problems."
+  },
+  "blocking_findings": [
+    "F1 [Blocker] spec FR-1; plan P2.1-P2.2: The Dockerfile cannot build the current workspace with the proposed context alone. Rationale: It runs npm ci, copies a missing Prisma directory, and runs the root build when given root manifests. P2.2 forbids editing the Dockerfile. A config text check cannot prove a working image. Include the Dockerfile and a real container build and start check.",
+    "F2 [Blocker] spec FR-2 and AC-1; plan P2.5-P2.8: The seed and review check lack a source of real lesson media. Rationale: The child seed spec requires null audio_url and permits empty timepoints. An image description is not an image asset. The parent plan requires image and audio on the lesson page. Define approved demo media and verify that the image loads and audio plays.",
+    "F3 [Blocker] plan Gate commands, P2.3-P2.6, P3.2-P3.3 and P4.1-P4.2: The targeted commands and proxy mock pattern use incompatible runner interfaces. Rationale: Reading runs Jest 30.4.2. Jest 30 requires --testPathPatterns, not --testPathPattern. The vi.hoisted pattern is for Vitest. Use Jest mocks and confirm that the intended tests run and fail on assertions before Green.",
+    "F4 [Blocker] plan P1.3-P1.4 and P4.3-P4.6: The plan does not distinguish completed gates from tool or resource failures. Rationale: heavy-run can return without starting or can kill a stalled command. The required FAIL text also rejects a clean baseline. The raw gate logs cannot be compared directly to a combined Markdown baseline. Define completion checks and comparable baseline sets per gate.",
+    "F5 [Blocker] spec FR-3; plan P3.1-P3.3: The XP authority contract leaves the evidence, input shape, and rate-limit policy undefined. Rationale: The two named XP functions exist, but calculateGameXP consumes validated game metrics. The plan does not define the evidence contract, compatible client changes, flashcard and rating behavior, or limit policy. Define the contracts and file locations before Red.",
+    "F6 [Blocker] plan P2.5-P2.7: The seed checks do not specify the child track content and persistence assertions. Rationale: Two successful transcripts alone do not show stable counts, required question counts, translations, or working credentials. Define executable checks for each child acceptance criterion, with the seed command and an isolated demo database.",
+    "F7 [Blocker] plan P2.8 and P4.7-P4.8: The review acceptance gate can pass on a text record without testing the final build. Rationale: P2.8 precedes the XP and proxy changes and checks only a Pass string. P4.7 only counts headings. Require the PM to verify the final revision and the lesson checks before closeout. Record evidence of no production change.",
+    "F8 [Blocker] spec FR-4; plan P4.1-P4.2: The proxy test has no stable entry point across the rename. Rationale: A test that imports only proxy.ts cannot exercise middleware.ts before Green. Name the behavioral entry point for both files and preserve existing session failure and routing behavior. The auth package exports validateSession(db, token) and getSession(db, token)."
+  ],
+  "nonblocking_findings": [
+    "F9 [Major] plan P1.1 and P3.1: The Red notes reverse their expected condition. Rationale: An assertion of absence passes when a file is absent. The verification must assert that the required document exists and has valid content. Check all decision IDs and the recorded answers, not only a count and two phrases.",
+    "F10 [Major] plan P1.2 and P3.1-P3.2: The inventory checks do not specify uniqueness and full coverage of the XP endpoints. Rationale: The surface check names the correct file patterns at HEAD, but it needs duplicate and missing-row checks. A minimum row count for XP does not prove coverage. Require a mapping from each retained endpoint to a behavioral test.",
+    "F11 [Major] plan P2.1-P2.2: The build-config check and Green task disagree about environment flags. Rationale: P2.1 forbids an env flag, but P2.2 requires the Storytime build-time DOCKER_BUILDKIT flag. Distinguish a build-only flag from service runtime flags. Check that the review image tag differs from the production tag.",
+    "F12 [Major] plan P1.3 and P4.5-P4.6: The final gate baseline lacks an initial lint and build result. Rationale: The plan records baseline test and type failures only, so it cannot classify a lint or build regression. Record the initial results of all four gates, including tool failures. The existing Next config also has ignoreBuildErrors enabled.",
+    "F13 [Major] plan P4.1-P4.2: The proxy test names only a direct-check call and the absence of self-fetch. Rationale: It does not name cases for no cookie, expired session, lookup failure, role selection, level test, role redirects, or locale and public routes. Name the normal and edge behavior before Red.",
+    "F14 [Nit] spec FR-6; plan P1.2: The surface decision spelling differs between the documents. Rationale: The spec uses replace in phase N and the plan uses replace:N. Use one format in the requirement and the check."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned 7a2dfda3ef1eeabad0015be404e107d3831a0369 before and after the review.",
+    "The approved source plan section 5 Phase 1 scope items map in order to FR-1 through FR-7. All five acceptance criteria appear verbatim. D3 stays open and D9 follows the recommended answer in section 6.",
+    "App package.json defines test=jest, check-types=tsc --noEmit, lint=eslint ., and build=next build via cross-env. The workspace catalog and lockfile resolve Jest 30.4.2. The worktree has no installed node_modules; the CLI checks were static.",
+    "heavy-run.sh documents the -c shell-string form. All plan wrappers use that form. It documents infrastructure and hang exit codes. Its default scope memory limit is 6G, while the app build requests an 8G Node heap.",
+    "All nine game controller files named in the deferred items plan exist. flashcard-controller.ts exports saveClozeTestResults, saveSentenceOrderingResults, and saveWordOrderingResults. question-controller.ts and stories-question-controller.ts export the LAQ XP handlers. user-controller.ts exports xpForActivityType and both activity log handlers.",
+    "packages/domain/src/games/xp.ts exports calculateGameXP; games/index.ts re-exports it. apps/reading-advantage/package.json pins Next 16.4.1. packages/auth/src/index.ts exports validateSession and getSession; session.ts returns role, xp, and level. The no-runtime-export rule agrees with the 2026-05-26 lesson and the Primary proxy.",
+    "At HEAD the app has 60 page.tsx files, 218 route.ts files, and 54 *-controller.ts files. These are the current surface-check patterns. No new hash is required by the track; NFR-5 agrees with root AGENTS.md.",
+    "The proposed work addresses the root needs and adds no speculative feature or premature optimization. It uses existing auth and XP helpers. No application code was changed or executed."
+  ],
+  "commands": [
+    "git rev-parse HEAD (match, twice)",
+    "Read spec.md, plan.md, approved source plan sections 1, 5, 6 and child QA specs and plans",
+    "Read package.json, jest.config.ts, pnpm-workspace.yaml and pnpm-lock.yaml (static runner and script check)",
+    "Read app Dockerfile, cloudbuild.yaml, Storytime Dockerfile and cloudbuild-review.yaml (static build check)",
+    "Read heavy-run.sh usage and completion semantics (static wrapper check)",
+    "Read middleware.ts, shared auth exports and session.ts, Primary proxy, and Reading lib/session.ts (static API check)",
+    "List controllers and check named exported symbols; count page.tsx, route.ts and *-controller.ts files",
+    "Read product.md, tech-stack.md, workflow.md, lessons-learned.md, tech-debt.md and deferred items plan"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}

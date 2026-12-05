@@ -1,0 +1,2 @@
+2026-11-29T05:15:27 heavy-run[2107352]: vitest workers: 1: cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBan
+2026-11-29T05:16:04 heavy-run[2107352]: job ended exit 0 after 37 s, job: cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && CI=true pnpm --filter reading-advantage test --runInBan, caller: ses_ddbe072c1ffe0wKyR3AsgYbuO6

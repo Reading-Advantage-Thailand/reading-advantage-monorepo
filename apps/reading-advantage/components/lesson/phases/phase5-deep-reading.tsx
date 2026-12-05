@@ -4,6 +4,7 @@ import {
   getGcsTtsAudioUrl,
   getGcsWordAudioUrl,
 } from "@/lib/gcs-url";
+import { resolveDemoMediaUrl } from "@/lib/demo-media";
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { Article } from "../../models/article-model";
 import {
@@ -77,13 +78,13 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
   const highlightModeRef = useRef(highlightMode);
 
   // Get data from article
-  const timepoints = useMemo(
-    () => ((article as any).timepoints as TimePoint[]) || [],
-    [article],
-  );
+  const timepoints = useMemo(() => {
+    const raw = (article as unknown as { timepoints?: unknown }).timepoints;
+    return Array.isArray(raw) ? (raw as TimePoint[]) : [];
+  }, [article]);
   const translatedPassage =
     ((article as any).translatedPassage as TranslatedPassage) || {};
-  const audioUrl = (article as any).audio_url || "";
+  const audioUrl = article.audio_url || "";
 
   // Extract sentences from timepoints
   const sentences = timepoints.map((tp: TimePoint) => tp.sentences);
@@ -150,7 +151,15 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
 
   useEffect(() => {
     // Initialize audio with improved loading strategy
-    const effectiveAudioUrl = audioUrl || `${articleId}.mp3`;
+    const effectiveAudioUrl =
+      audioUrl || timepoints[0]?.file || "";
+
+    if (!effectiveAudioUrl) {
+      setIsLoadingAudio(false);
+      setAudioLoadError(null);
+      setAudioLoadProgress(0);
+      return;
+    }
 
     if (effectiveAudioUrl) {
       setIsLoadingAudio(true);
@@ -158,12 +167,10 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
       setAudioLoadProgress(0);
 
       const cacheKey = new Date().getTime();
-      let fullAudioUrl = effectiveAudioUrl;
-
-      // เพิ่มการตรวจสอบ URL format
-      if (!fullAudioUrl.startsWith("http")) {
-        fullAudioUrl = getGcsTtsAudioUrl(effectiveAudioUrl);
-      }
+      // An absolute URL from article data is used unchanged.
+      let fullAudioUrl = effectiveAudioUrl.startsWith("http")
+        ? effectiveAudioUrl
+        : resolveDemoMediaUrl(effectiveAudioUrl);
 
       // Add cache buster
       fullAudioUrl = `${fullAudioUrl}?v=${cacheKey}`;
@@ -255,6 +262,10 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
 
       // Start loading
       audio.load();
+      if (timepoints.length === 0) {
+        setIsAudioLoaded(true);
+        setIsLoadingAudio(false);
+      }
 
       return () => {
         audio.removeEventListener("progress", handleProgress);
@@ -267,7 +278,7 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
         audio.pause();
       };
     }
-  }, [audioUrl, articleId, retryCount]);
+  }, [audioUrl, articleId, retryCount, timepoints.length]);
 
   useEffect(() => {
     onCompleteChange(true);
@@ -426,9 +437,11 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
             )}
             {isPlaying
               ? "Pause Reading"
-              : isAudioLoaded
-                ? "Start Reading"
-                : "Loading Audio..."}
+              : !audioUrl && !timepoints.length
+                ? t("audio unavailable")
+                : isAudioLoaded
+                  ? "Start Reading"
+                  : "Loading Audio..."}
           </Button>
 
           {/* Reading Speed Control */}

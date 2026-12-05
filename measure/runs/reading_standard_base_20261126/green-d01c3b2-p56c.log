@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 4054891c7c243b2d049b13197b2fd1be16f75ee4
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="xp-activity-log-canonical-id-red|submit-rating-xp-red|xp-ledger-key"' ; exit=0; suites_passed=3; tests_passed=48; tests_total=48
+files_changed: apps/reading-advantage/actions/rating.ts; apps/reading-advantage/server/xp-authority.ts; apps/reading-advantage/server/controllers/user-controller.ts
+plan_updates: P5.6c marked [x] with [commit: 4054891c7] and F11/F12 remediation evidence
+known_failures: none; the DATABASE_URL warning persists but tests run on the stateful DB fake
+handoff: F11/F12 remediation is complete on 4054891c7. submitRating rates with one upsert on the unique rating key that completes any popup-created row; writeActivityRecord merges on update so an in-progress reopen keeps the saved rating and completed true; the unique-violation catch reports success only after reading back the stored rating; both routes treat a legacy article-keyed ARTICLE_RATING ledger row as paid via hasLegacyArticleRatingAward. Decisions: popup in-progress rows are completable rating rows; the legacy article-keyed ledger is terminal; the ledger key for new awards stays the persisted activity row id. Regression on the commit: rating 19 passed, actions 23 passed, xp-authority 180 passed with 14 skipped, questions|controllers 143 passed, check-types exit 0, eslint 0 errors on changed files. No Red test changed. role_base_sha d01c3b21059ecca124a3d190627e7fae15721c1c is in HEAD ancestry. Final Green HEAD follows the plan-evidence commit.
+dispositions: F11=FIX; F12=FIX
+END_MEASURE_AGENT_RESULT
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="xp-activity-log-canonical-id-red|submit-rating-xp-red|xp-ledger-key"'

@@ -1,0 +1,32 @@
+# Green log: P5.3 gate rerun after the Red fix (role base e777bf1b8)
+
+## Scope
+
+- Track: reading_standard_base_20261126. Phase: Phase P5: Production data migration and cutover (light gates). Task: P5.3.
+- phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15
+- role_base_sha: e777bf1b88eafaf2916a8019ac4a99f09c2d1dea
+- Red fix commits inside the phase range: 6a1bc2d13, e777bf1b8. No code changed in this round; no Red test edited.
+- Heavy command ran in the foreground through heavy-run.sh. No gcloud, push, network, or background shell.
+
+## Result
+
+- GREEN_TEST_COMMAND exits 0: Test Files 15 passed (15), Tests 98 passed (98). The 98 tests are the 78 Red tests plus the 20 Green runner tests (`legacy-reading-runner-guards.test.ts`, `legacy-reading-runner-pglite.test.ts`).
+- `packages/db` `tsc --noEmit`: exit 0. eslint on `src/legacy-reading-transform`, `scripts/legacy-reading-transform.ts`, the two runner test files, and `vitest.config.ts`: exit 0, no output.
+- The two Red defects of the previous log (username fallback lengths, insight license fixture) and the 12 Red test type errors are closed by the Red fix.
+- F8 plan wording is in (commit c73dddef5): PGlite runs the journal migrations except `0019_session_token_hash`, and counts cite runner output. The P5.3 Green evidence line now holds the final counts above.
+- The whole-suite base failure set is unchanged by this round (company-identity integration, drizzle045, journal-integrity, primary-deploy-gate-contract, wave2-migration-seed-governance); see `green-b949a96-p53.log`.
+
+GREEN_TEST_COMMAND: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner
+
+MEASURE_AGENT_RESULT
+role: green
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 8280ca2d1
+tests_run: CI=true pnpm --filter @reading-advantage/db test src/__tests__/legacy-transform src/__tests__/legacy-reading-runner exit 0 with Test Files: 15 passed (15) and Tests: 98 passed (98); packages/db tsc --noEmit exit 0; eslint exit 0
+files_changed: measure/tracks/reading_standard_base_20261126/plan.md
+plan_updates: P5.3 Green evidence line holds the final counts; task stays [~] until review
+dispositions: F1=FIX; F2=FIX; F3=FIX; F4=FIX; F5=FIX; F6=FIX; F7=FIX; F8=FIX; F9=FIX; F10=FIX
+handoff: Review A can re-review the Green code at 8280ca2d1 (no code change since). Review the reference remaps, the runner pre-write checks and post-write verification, the parent-presence separation, and the error messages. The rehearsal still needs a restored legacy dump and a migrated reading_advantage_cutover_rehearsal database.
+END_MEASURE_AGENT_RESULT

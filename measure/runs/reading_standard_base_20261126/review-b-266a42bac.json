@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P2: Build path, local image, and QA closeouts",
+  "phase_base_sha": "1682daf0b6cf55ad05f617497e1022373d0e2e44",
+  "role_base_sha": "4909bf7a2689ca43e3e9716bd5c1ba801bea4aba",
+  "audited_head_sha": "266a42bacf21890dd51cf605297626f03fc15013",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "git diff 4909bf7a2..266a42bac changes 25 product paths under apps/reading-advantage, among them scripts/seed/demo-seed-guard.ts, scripts/seed/demo-seed.ts, scripts/seed/demo-seed-th.ts, server/controllers/user-controller.ts, server/services/article-service.ts, components/article-content.tsx, components/article-card.tsx, components/lesson/phases/*.tsx and the five locale catalogs. packages/, Dockerfile, cloudbuild*.yaml, docker-entrypoint.sh and next.config.ts are unchanged since 4909bf7a2."
+  ],
+  "status": "pass",
+  "high_count": 0,
+  "critical_count": 0,
+  "summary": "The round 2 F1 High is closed. isDemoSeedTargetAllowed refuses the Cloud SQL socket URL and every bypass form tested, and main() calls it as its first statement. No High or Critical defect exists in the lines changed since 4909bf7a2. Remaining items are tech-debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Low] review-b: apps/reading-advantage/__tests__/scripts/seed/demo-seed-guard.ts and __tests__/qa-lesson-page/seed-guard.test.ts:2. The call matrix imports a copy of the guard that sits under __tests__, not the real scripts/seed/demo-seed-guard.ts. The two logic bodies are identical today, and the matrix in this review ran against the real file. A later change to the real guard would not fail the test. Fix: delete the copy and import ../../scripts/seed/demo-seed-guard in seed-guard.test.ts. Call: tech-debt. Reason: nonblocking under the late-finding rule, because the real guard is verified by this review and no High or Critical defect exists.",
+    "N2 [Low] review-b: apps/reading-advantage/scripts/seed/demo-seed.ts seedDemoCredentials (F2 of round 1). The demo123 reset on 8 accounts including the ADMIN still exists. It now runs only on a local database or after the explicit opt-in ALLOW_DEMO_SEED_REMOTE=1. No deploy config sets that variable (git grep finds it only in the guard and its tests), so the production access-key route app/api/v1/demo/refresh/route.ts:29 inherits a refusing guard. Downgraded from Medium. The password stays public through the unauthenticated GET app/api/v1/demo/accounts/route.ts.",
+    "N3 [Low] review-b: packages/db/src/client.ts and connection-options.ts:12 (pre-existing, unchanged). A malformed non-empty DATABASE_URL makes `new URL` throw ERR_INVALID_URL with the full input, password included, during the static import of @reading-advantage/db at demo-seed.ts:2. That import runs before main(), so the guard cannot intercept it. The guard message itself is a fixed string and prints no URL. Fix: catch the parse error in getDatabaseSocketPath and rethrow without the input. Tech-debt (round 2 F9).",
+    "N4 [Nit] review-b: apps/reading-advantage/scripts/seed/demo-seed-guard.ts:36-39. The guard accepts the bracketed IPv6 loopback URL. The real client cannot use it: postgres.js resolves the host of postgres://u:p@[::1]:5432/db to \"[\" (differential check). The result is a failed connection, not a wrong target, so it fails closed. Fix if IPv6 loopback must work: use host.containers.internal or 127.0.0.1 in the acceptance URL.",
+    "N5 [Low] review-b: apps/reading-advantage/server/controllers/user-controller.ts:384-420 (F3 of rounds 1 and 2). The new lookup now covers payloads that send only targetId, for seven content types, when the id has UUID shape. A non-UUID id that matches the earlier format filter (article-<text>, demo-<text>, a number, a word starting with c) still earns XP without an existence check, by the stated synthetic-id contract. XP stays server-owned and idempotent per user, type and target. FR-3 owns the full existence check. Tech-debt.",
+    "N6 [Nit] review-b: apps/reading-advantage/lib/demo-media.ts:18 (F11 of round 2). DEMO_ARTICLE_IDS still holds the random UUID of one local review row. The topic marker demo-lesson already identifies demo rows. Remove the hard-coded UUID.",
+    "N7 [Low] review-b: apps/reading-advantage/cloudbuild.yaml:7-62 (F4). Dead secret --build-arg values remain. Route to the production deploy track. N8 [Info] review-b (F8): the pre-existing route demo/refresh returns error.message in details (route.ts:48), and auth-controller.ts:75 compares the Access-Key with !==. Route to the owner. N9 [Info] review-b: server/services/article-service.ts:52-58 reads any article by id for any signed-in user, with no isPublic check. This is the pre-existing access model for global content. The new topic field adds one column of the same row to that response."
+  ],
+  "evidence": [
+    "HEAD was 266a42bacf21890dd51cf605297626f03fc15013 at entry and at exit. Branch is reading/standard-base. A2 and A6 do not apply: the diff since 4909bf7a2 has no draft-to-published flip, no consent or anonymization code, and no security state claimed resolved.",
+    "Guard matrix against the real exported function isDemoSeedTargetAllowed (node imported scripts/seed/demo-seed-guard.ts directly; 30 cases, 0 mismatches). Refused: empty string, not a URL, undefined, number 5, null, socket URL with empty host (@/db?host=/cloudsql/...), 10.1.2.3, postgres://x@evil/localhost, postgres://localhost@evil.com/db, postgres://localhost:pw@evil.com:5432/db, localhost.evil.com, evil.com/db?host=localhost, the production form postgresql://reading-advantage-production:x@localhost/reading_advantage?host=/cloudsql/reading-advantage:asia-southeast1:cloud-sql, localhost with host=evil.example.com, localhost with hostaddr=8.8.8.8, localhost with the encoded key h%6Fst, localhost. (trailing dot), localhost,evil.com and localhost:5432,evil.com:5432 (multihost), remote with ALLOW_DEMO_SEED_REMOTE=true, =0 and unset. Accepted: the acceptance URL, 127.0.0.1, [::1], host.containers.internal, upper-case LOCALHOST, a leading-space URL, a tab inside the hostname, localhost with an upper-case ?HOST= key, remote with ALLOW_DEMO_SEED_REMOTE=1 (including the socket form and an empty URL).",
+    "Differential against the real client: for every accepted URL, postgres(normalizePostgresConnectionString(u), buildPostgresOptions(u)).options resolves to a local host with path false, including ?HOST=, ?port=6543, ?sslmode=disable, the tab form and the leading-space form. The production socket URL resolves to path /cloudsql/reading-advantage:asia-southeast1:cloud-sql/.s.PGSQL.5432, and the guard refuses it. localhost,evil.com resolves to two hosts and the guard refuses it. No accepted URL reaches a non-local target. The upper-case ?HOST= key is ignored by the client (getDatabaseSocketPath uses the case-sensitive key host), so accepting it is correct.",
+    "main() order: demo-seed.ts:976-982 makes the guard the first statement of main(), before the first console.log (:984) and before any db call. The only code that runs earlier is the module imports. Dynamic imports (@reading-advantage/auth at :336, refresh-matviews-service at :952) run after the guard. lib/enums.ts has no import. demo-seed-guard.ts imports nothing and reads process.env only as a default parameter. The thrown message is the fixed string Demo seed refuses a remote database target (:981), with no URL, host or env value; main().catch prints that error and exits 1. The one earlier print path is N3, a malformed non-empty URL at the db import, which is pre-existing.",
+    "Production route path: git grep finds ALLOW_DEMO_SEED_REMOTE only in the guard and its tests. cloudbuild.yaml --set-env-vars does not set it. The route exec of npm run db:seed:demo therefore inherits a guard that refuses the production DATABASE_URL form. Round 2 F1 is closed.",
+    "Client-side demo marker: article-service.ts:30,130 adds topic (a column of the article row already being returned) to FormattedArticle. getArticleForReader keeps its access model and returns no field of another article, user, school or tenant (articles has no schoolId; it is global content). isDemoArticle compares topic to the constant demo-lesson and the id to a fixed set or the demo- prefix. resolveDemoCoverUrl returns the fixed path /demo-lesson/cover.webp or the fixed GCS host plus the database id and .png. No user input reaches a path or URL, so no path traversal and no open URL arises. Alt text comes from image_description through React escaping. phase5-deep-reading.tsx now keeps an absolute audio URL from article data unchanged and sends other values through resolveDemoMediaUrl (Object.hasOwn manifest lookup, fixed prefix), which closes round 2 F10. Only privileged generation writes article data.",
+    "Target validation scope: user-controller.ts:384-420 looks up articles by the resolved target id for seven types. The lookup is by primary key on the global articles table, selects six metadata columns, and returns only a fixed 400 message or proceeds. assertSelfOrAllowedStaff at :337 is unchanged, so a caller writes only their own activity or a permitted staff scope. articleMetadata is stored in the caller's own activity row, and the same exposure existed before through data.articleId, so no new cross-tenant read is added. Existing callers keep working: flashcard-game.tsx sends targetId flashcard-<type>-<time> (not UUID, skipped), other callers send an article UUID, and chapters and stories use CHAPTER_* types outside the covered list. The existence oracle for an unguessable v4 UUID is negligible.",
+    "Other changed lines: mc-question-card.tsx and article-content.tsx add empty-state and empty-translation handling with fixed translated text and React-escaped output. demo-seed-th.ts is static Thai text with one more topic word. A grep of the added lines for secret, password, api key, token, email, postgres:// and sk- returns no hit. The five locale catalogs add static labels only.",
+    "Round 1 and 2 items closed or reduced: round 1 F1 (article scope) and round 2 F1 (guard bypass) closed; F5 closed (Object.hasOwn); F10 closed. F2 downgraded to Low (N2). The Dockerfile, entrypoint, review build config and image findings from round 1 are unchanged and passed.",
+    "Zero-High and zero-Critical state reached. High: 0. Critical: 0.",
+    "Light checks only: no heavy gate, no Jest run, no container start, no push, no gcloud. The Red call-matrix test was read, not run."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after); git diff --stat 4909bf7a2..HEAD -- . ':!measure/runs'",
+    "git diff 4909bf7a2..HEAD -- apps/reading-advantage/scripts/seed/demo-seed.ts server components lib app locales",
+    "node --no-warnings -e import(demo-seed-guard.ts) matrix, two batches, 30 cases",
+    "node --no-warnings -e differential of the guard against postgres(normalizePostgresConnectionString, buildPostgresOptions).options for 13 URLs",
+    "grep -n process.env/import/main in demo-seed.ts; git grep ALLOW_DEMO_SEED_REMOTE; diff of the guard against the __tests__ copy",
+    "read of user-controller.ts postActivityLog, article-service.ts getArticleForReader, phase5-deep-reading.tsx and the activity-log callers"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The 30-case guard matrix against the real isDemoSeedTargetAllowed has 0 mismatches and the client differential shows no accepted URL reaching a non-local target."},
+    {"axis": "test_meaning", "score": 3, "evidence": "seed-guard.test.ts calls a real call matrix but imports the copy at __tests__/scripts/seed/demo-seed-guard.ts instead of scripts/seed/demo-seed-guard.ts."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The 25 changed product paths since 4909bf7a2 serve the guard, the target check and the QA states; the hard-coded UUID at demo-media.ts:18 is the one extra."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Node matrix output, a postgres.js options differential and demo-seed.ts:976-982 back each claim with a command result or file:line."}
+  ]
+}

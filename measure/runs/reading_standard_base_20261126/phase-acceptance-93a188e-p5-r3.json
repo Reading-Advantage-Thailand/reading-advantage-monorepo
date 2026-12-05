@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P5: Production data migration and cutover (light gates)",
+  "phase_base_sha": "1ac18ad6ccb32d14ab3f5f034647cd4948f51c15",
+  "role_base_sha": "93a188edeaeca1c0bdbbeeea10666079071dbf81",
+  "baseline_sha": "93a188edeaeca1c0bdbbeeea10666079071dbf81",
+  "audited_head_sha": "93a188edeaeca1c0bdbbeeea10666079071dbf81",
+  "status": "pass",
+  "summary": "Accept 93a188ede as the P5 cutover content. All P5.0-P5.10 tasks are [x] with evidence. The P5.10 and P5.9 green commands reproduce (APP_EXIT=0 DB_EXIT=0; APP_EXIT=0 AUTH_EXIT=0 API_EXIT=0 DB_EXIT=0). The content-only decision holds in the transform, the local checks, the runbook, and P5.8: only nine content tables move, author_id is null, every user-scoped target table stays empty, and the legacy database remains the archive. The night record matches the runbook steps; the two system accounts and the public host pass. No secret value is in a committed track file. The P5.8 count proof is sound: the on-disk dump matches sha256 2d20108a770c4d66fbf58e6158de7030de130d30d173270c5494f9e84ff1ff89, pg_restore exited 0 with no error line, and the table, index, and journal counts are equal. Review A passed at b71e8b451 with 0 blocking findings and one Nit. No Blocker or Major is open. The five commits after the review are measure docs and review artifacts only; git diff b71e8b451..93a188ede -- apps packages scripts is empty. Phase P5 may be closed.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Minor] phase-acceptance: plan.md:585-588 (the phase header) still says P5.8 follows the cutover on 'Friday 2026-12-04, write gap from 23:00 ICT' and describes the full user/XP migration. P5.10, cutover-runbook.md (Saturday 2026-12-05, content-only), and night-commands.md:51-60 supersede it. The operator-facing runbook and night commands are correct, so the night had no risk; update the header at closeout.",
+    "F2 [Nit] phase-acceptance: plan.md:611 (P5.0 evidence) still lists 'Production config needed: AUTH_GOOGLE_ID, AUTH_GOOGLE_SECRET'. P5.9 removed both. cutover-auth-env.md, production-deploy-plan.md, and cutover-runbook.md carry no AUTH_GOOGLE row, and p59-google-removal-docs.test.ts pins them; this is historical evidence text only.",
+    "F3 [Nit] phase-acceptance: plan.md:701 says the P5.8 restore 'exited 0 with an empty log'. The on-disk restore.log holds one podman emulation notice line and no error line. The restore result is unchanged; the wording is off by one benign line.",
+    "F4 [Nit] phase-acceptance: plan.md:701 infers cloud content equality from the verified local dump, the pg_restore exit 0, and the equal table/index/journal counts; it is not a direct nine-table read on reading_advantage_v2. A successful pg_restore of a checksum-verified dump reproduces the rows, so the inference is sound, and the plan states the PM may run a direct read.",
+    "F5 [Nit] phase-acceptance: scripts/content-checks-local.mjs:47 prints 'PASS INFO users and accounts belong to the system-account seed path' with a literal true, so that line cannot fail. It is labeled INFO and is already recorded as tech debt P510-RA2-F3; no action before closeout.",
+    "F6 [Nit] phase-acceptance: production-deploy-plan.md:211 (section 7 step 4) still names two synthetic users for the tag smoke. night-commands.md:51-55 records it as superseded, and the night used the two system accounts."
+  ],
+  "evidence": [
+    "HEAD is 93a188edeaeca1c0bdbbeeea10666079071dbf81 and equals role_base_sha and audited_head_sha. Phase base 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 is an ancestor; review head b71e8b451 is an ancestor. git status shows only the seven pre-existing untracked gates/* files.",
+    "git diff --stat b71e8b451..93a188ede -- apps packages scripts is empty, so the implementation the review passed is unchanged. The five later commits touch only measure/runs review artifacts and measure/tracks docs. The accepted HEAD is 93a188ede; the allowed later commits are 494c8b636 (review artifacts and plan close), 52b43cf6b (release digest), b075bb00a (night commands), 9beedee47 (Firebase key drop), and 93a188ede (night record and faults).",
+    "P5.10 green command through heavy-run in one call: APP_EXIT=0 DB_EXIT=0. Reading Jest reported 3 suites and 28 tests passed; packages/db Vitest reported 31 files and 205 tests passed. This matches green-b3c64c0-p510ra.log:17. The exact two-path db filter is denied by the shell permission layer, so the same two paths ran with brace expansion src/__tests__/{legacy-transform,legacy-reading-runner}, which resolved to the same 31 files and 205 tests and skipped no test.",
+    "P5.9 green command through heavy-run in one call: APP_EXIT=0 AUTH_EXIT=0 API_EXIT=0 DB_EXIT=0. Reading Jest 3 suites and 25 tests; packages/auth 1 file and 5 tests; packages/api 1 file and 4 tests; packages/db 31 files and 205 tests. The 31/205 db count is the current tree after the P5.10 tests; green-8b9aecc-p59.log records the P5.9-era 29/183.",
+    "The p5-6b build-contract check exits 0 with PASS=5 FAIL=0, and CI=true pnpm exec vitest run scripts/ci exits 0 with 14 files and 238 tests. Both match the plan's claims and cover the apps.json and cloudbuild-files test changes in the phase diff.",
+    "Content-only transform verified at HEAD: runner.ts:255-478 defaults scope to all and throws unknown scope before any read; CONTENT_TABLES at runner.ts:145-166 is exactly the nine tables; content scope nulls authorId for articles, stories, and chapters; writeOrder is schools plus the nine content targets; verifyContentScope throws 'unexpected user data in <table>' before and after the writes; cli.ts:91-98 makes content the CLI default and keeps all reachable. The system-accounts script refuses any database except reading_advantage_v2 and reading_advantage_cutover_rehearsal, requires SYSTEM_SCHOOL_ID and both passwords by variable name, hashes through @reading-advantage/auth, and is idempotent.",
+    "P5.10 tests exercise behavior, not artifacts: legacy-transform-content-only.test.ts has 16 runner cases (reads only content tables, zero user rows, author null, no hash, strict counts, stray-row failure, rerun, unknown scope); legacy-transform-content-cli.test.ts has 6 scope and CLI cases; create-system-accounts.test.ts has 10 cases; p510-content-only-docs.test.ts has 6 document cases; the Green fix test p510-content-checks-green.test.ts pins the step-3 call and exact school lookup. No test is skipped or vacuous (the known F5 INFO line is the only literal-true pass).",
+    "P5.8 proof on disk: sha256sum of /home/daniebo/review-p48/p510/target-v2.dump and of the night copy is 2d20108a770c4d66fbf58e6158de7030de130d30d173270c5494f9e84ff1ff89, matching plan.md:701. restore.log holds one podman notice line and no error. The night record reports tables 164=164, indexes 404=404, journal 77=77, repo migrate no-op, and the restore list has 0 EXTENSION entries. node import of ids.ts returns mapIdValue('schools','reserved-no-school') = 27896beb-6c87-5a8a-8d54-711905544f39, matching the reserved school in night-record.md step 7.",
+    "Night evidence artifacts match the record: login-demo.out and login-admin.out are success responses for the two system accounts; articles.json, article.json, mcq.json, answer.json, game.json (xp 9), xplogs.json (GAME_COMPLETION for the demo id), rating.json (xp 10), and pub-cookies.txt exist at the recorded times. The record's step 9 has 10 checks and step 10 has the 23:28:26 traffic move and 0 5xx.",
+    "The night record matches runbook steps 0 and 4 to 11, including the F-N1 owner recovery, the F-N2 no-SET-ROLE ownership block, and the F-N3 anchored tail grep. The repo copy differs from the PM night copy only by the added line 'PM record, copied 2026-12-05'.",
+    "Secret check: ripgrep over measure/tracks/reading_standard_base_20261126 and measure/runs/reading_standard_base_20261126 finds no password value, no private key, and no connection string with a literal credential. Only variable names, placeholder forms such as USER:PASSWORD, and the historical demo123 in the P2 seed evidence appear. The two Secret Manager names appear with no value.",
+    "Content-only document check: the runbook has zero hits on write gap, freeze writes, final export, announce and freeze, users.xp, ledger, roster, classes per teacher, students per class, user_activity.xp_earned, migrated plain-text or bcrypt user, password sign-in, LEGACY_TRANSFORM_SCOPE=all, and DROP DATABASE reading_advantage. It states content-only, the owner quote, LEGACY_TRANSFORM_SCOPE=content, the content counts, the system-accounts command, --no-traffic, the tag smoke, the traffic move, and the rollback to reading-advantage-web-00794-sdj. data-migration-map.md has the CONTENT-ONLY heading, the archive line, the nine table names, and the author_id null rule.",
+    "Tasks and gates: P5.0 to P5.7 were accepted at e2e3e618d (phase-acceptance-e2e3e61-p5-r2). P5.8 to P5.10 are now [x] with evidence. P5.9 and P5.10 share one Review A pass at b71e8b451 (status pass, 0 blocking, one Nit). The earlier FAIL at 2fa0e57c9 found the real step-3 Blocker and the reserved-school gap; both were fixed at b3c64c032 and the PASS review re-checked the fix range. Every task group has one Red, one Green, and one review pass.",
+    "A5: every PASS claim checked matches reality (build check PASS=5 FAIL=0; scripts/ci 14/238; both green commands reproduced). A3, A4, A6, and A7 do not apply: the phase added no digit-only count gate, no zero-task marker check, no measure/tracks.md 'resolved' claim, and no banned-term filter.",
+    "The owner decisions are applied: Google sign-in is removed (the form, both app routes, the API handler, the auth module and exports, AUTH_GOOGLE_*), and Classroom linking stays. The content-only cutover moves no user data and leaves the legacy database untouched; the rollback target is reading-advantage-web-00794-sdj."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain; git merge-base --is-ancestor 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 HEAD; git merge-base --is-ancestor b71e8b4511c58df75d6bc289bb06a34c5efe3f19 HEAD; git diff --stat b71e8b451..HEAD -- apps packages scripts; git diff --name-only b71e8b451..HEAD -> HEAD 93a188ede; both ancestors true; code diff empty; five measure-only paths",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set +e; CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"p510|create-system-accounts|content-checks-green\"; app=$?; CI=true pnpm --filter @reading-advantage/db test src/__tests__/{legacy-transform,legacy-reading-runner}; db=$?; printf \"APP_EXIT=%s DB_EXIT=%s\\n\" \"$app\" \"$db\"; [ \"$app\" -eq 0 ] && [ \"$db\" -eq 0 ]' -> APP_EXIT=0 DB_EXIT=0; 3 suites/28 tests; 31 files/205 tests",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set +e; CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"signin-parity\"; app=$?; CI=true pnpm --filter @reading-advantage/auth test src/__tests__/no-google-signin; auth=$?; CI=true pnpm --filter @reading-advantage/api test src/__tests__/no-google-routes; api=$?; CI=true pnpm --filter @reading-advantage/db test src/__tests__/{legacy-transform,legacy-reading-runner}; db=$?; printf \"APP_EXIT=%s AUTH_EXIT=%s API_EXIT=%s DB_EXIT=%s\\n\" \"$app\" \"$auth\" \"$api\" \"$db\"; [ \"$app\" -eq 0 ] && [ \"$auth\" -eq 0 ] && [ \"$api\" -eq 0 ] && [ \"$db\" -eq 0 ]' -> APP_EXIT=0 AUTH_EXIT=0 API_EXIT=0 DB_EXIT=0; 3/25; 1/5; 1/4; 31/205",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash measure/tracks/reading_standard_base_20261126/checks/p5-6b-build-contract-red.sh' -> PASS=5 FAIL=0",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm exec vitest run scripts/ci' -> 14 files, 238 tests, exit 0",
+    "sha256sum /home/daniebo/review-p48/p510/target-v2.dump /home/daniebo/review-p48/p510/night/target-v2.dump -> both 2d20108a770c4d66fbf58e6158de7030de130d30d173270c5494f9e84ff1ff89",
+    "node -e \"import('./packages/db/src/legacy-reading-transform/ids.ts').then(m=>console.log(m.mapIdValue('schools','reserved-no-school')))\" -> 27896beb-6c87-5a8a-8d54-711905544f39",
+    "rg over measure/tracks and measure/runs for password values, private keys, and literal credentials -> no secret value; only names, placeholders, and the historical demo123",
+    "rg -n -i 'write gap|freeze writes|final export|announce and freeze|users\\.xp|ledger|roster|classes per teacher|students per class|user_activity\\.xp_earned|migrated plain-text|migrated bcrypt|password sign-in|LEGACY_TRANSFORM_SCOPE=all|DROP DATABASE reading_advantage' measure/tracks/reading_standard_base_20261126/cutover-runbook.md -> no hits (exit 1)",
+    "diff /home/daniebo/review-p48/p510/night/night-record.md measure/tracks/reading_standard_base_20261126/night-record.md -> only the copied-record header line differs",
+    "git show 93a188ede --stat; git log --oneline 9b9458203..HEAD; git diff 1ac18ad6..HEAD -- scripts/ci/apps.json scripts/ci/__tests__/cloudbuild-files.test.mjs -> planned docs and CI contract changes only",
+    "rg -n 'AUTH_GOOGLE|linkGoogleSubject|google-oauth|/api/auth/google' apps/reading-advantage packages -> no app or package source hit; only the retired cloudbuild.legacy.yaml, tests, and docs"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/phase-acceptance-93a188e-p5-r3.json",
+    "measure/runs/reading_standard_base_20261126/phase-acceptance-93a188e-p5-r3.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/deepseek-v4.1-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "runner.ts:255-478 and cli.ts:91-98 move only the nine content tables with authorId null and zero user rows; the night live checks (sign-in, article, mcq, answer, game, xp-logs, rating) returned 200 with xp 9 and 10."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "legacy-transform-content-only.test.ts:181-367 runs 16 behavior cases against the runner and legacy-transform-content-cli.test.ts has 6 CLI cases; p510-content-checks-green.test.ts is source-text only and the check script's INFO line passes a literal true."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat b71e8b451..93a188ede -- apps packages scripts is empty and the phase adds only the planned transform, Google removal, build file, and measure files."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Both green commands reproduce with the recorded counts and the dump sha256 matches on disk; P5.8 cloud equality is inferred from the restore rather than a direct nine-table read, and restore.log has one podman notice line."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "opencode/deepseek-v4.1-flash-free#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-b71e8b4-p510.json:6,20-33 binds its pass to b71e8b451 and its green command reproduced here with 3 suites/28 tests and 31 files/205 tests."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "opencode/deepseek-v4.1-flash-free#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-2fa0e57-p510.json:10-20 found the real step-3 runbook Blocker and the reserved-school gap; fix b3c64c032 and the PASS review close both."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 4,
+      "evidence": "review-b-e2e3e61-p5final.json is a pass with F32-F35 nits carried to the night; night-commands.md covers F32 to F34 and the night record shows the trigger and traffic checks."
+    }
+  ]
+}

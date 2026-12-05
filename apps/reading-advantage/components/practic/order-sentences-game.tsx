@@ -158,7 +158,7 @@ export function OrderSentenceGame({
     let interval: NodeJS.Timeout;
     if (isPlaying && !gameComplete) {
       interval = setInterval(() => {
-        setTimer((prev) => prev + 1);
+        setTimer((prev) => prev + 1000);
       }, 1000);
     }
     return () => clearInterval(interval);
@@ -302,40 +302,40 @@ export function OrderSentenceGame({
   }, []);
 
   const handleNext = useCallback(async () => {
-    // If not completed yet, treat as incorrect
-    if (!isCompleted && currentSentenceGroup) {
-      setSentenceResults((prev) => [
-        ...prev,
-        { sentenceId: currentSentenceGroup.id, isCorrect: false },
-      ]);
-    }
+    const finalResults = !isCompleted && currentSentenceGroup
+      ? [...sentenceResults, { sentenceId: currentSentenceGroup.id, isCorrect: false }]
+      : sentenceResults;
 
     if (currentIndex < activeSentences.length - 1) {
+      setSentenceResults(finalResults);
       setCurrentIndex((prev) => prev + 1);
     } else {
-      // Game finished, save results
-      await saveGameResults();
+      // Game finished, save the final snapshot and the final timer.
+      await saveGameResults(finalResults, activeSentences.length, timer);
       setGameComplete(true);
       setIsPlaying(false);
     }
-  }, [currentIndex, activeSentences.length, isCompleted, currentSentenceGroup]);
+  }, [currentIndex, activeSentences.length, isCompleted, currentSentenceGroup, sentenceResults, timer]);
 
-  const saveGameResults = useCallback(async () => {
+  const saveGameResults = useCallback(async (
+    results: Array<{ sentenceId: string; isCorrect: boolean }>,
+    totalQuestions: number,
+    elapsedMs: number,
+  ) => {
     try {
-      const gameSession = `sentence-ordering-${Date.now()}`;
-      
       const response = await fetch('/api/v1/flashcard/sentence-ordering', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          totalQuestions: activeSentences.length,
-          correctAnswers: score,
-          timeTaken: timer,
+          results: results.map(({ sentenceId, isCorrect }) => ({
+            sentenceId,
+            correct: isCorrect,
+          })),
+          totalQuestions,
+          timeTaken: elapsedMs,
           difficulty: 'medium',
-          gameSession: gameSession,
-          sentenceResults: sentenceResults,
         }),
       });
 
@@ -351,7 +351,7 @@ export function OrderSentenceGame({
     } catch (error) {
       console.error('Error saving game results:', error);
     }
-  }, [activeSentences.length, score, timer, sentenceResults]);
+  }, []);
 
   const handleRestart = useCallback(() => {
     if (currentSentenceGroup?.sentences) {
@@ -425,10 +425,11 @@ export function OrderSentenceGame({
     router.back();
   }, [router]);
 
-  const formatTime = useCallback((seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, "0")}`;
+  const formatTime = useCallback((milliseconds: number) => {
+    const totalSeconds = Math.floor(milliseconds / 1000);
+    const mins = Math.floor(totalSeconds / 60);
+    const secs = totalSeconds % 60;
+    return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
   }, []);
 
   const progress = useMemo(

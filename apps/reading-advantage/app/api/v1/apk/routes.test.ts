@@ -224,7 +224,27 @@ describe("Reading APK routes", () => {
       }),
       tenant: { schoolId: "school-1" },
       input: completionInput,
+      options: { addToUserXp: true },
     });
+  });
+
+  it("asks the domain command to add the award to users.xp, so the header total rises (P4.8b F2)", async () => {
+    // The domain command writes the xp_logs row and, with addToUserXp, the users.xp increment in one
+    // transaction. Without the option the paid award never reaches the user's XP total.
+    mockRecordGameCompletion.mockResolvedValue({
+      xpEarned: 10,
+      activityId: "game:dragon-flight:10000000-0000-4000-8000-000000000001",
+      duplicate: false,
+      status: 200,
+      completionId: "6a69ff55-80e7-4d67-8428-c7da4ccd9905",
+    });
+
+    const response = await POST(postRequest(completionInput));
+
+    expect(response.status).toBe(200);
+    expect(mockRecordGameCompletion).toHaveBeenCalledTimes(1);
+    const [call] = mockRecordGameCompletion.mock.calls[0] as [{ options?: { addToUserXp?: boolean } }];
+    expect(call.options?.addToUserXp).toBe(true);
   });
 
   it("rejects an invalid completion before domain access", async () => {

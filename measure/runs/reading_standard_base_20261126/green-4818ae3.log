@@ -1,0 +1,275 @@
+Green role record for task P4.8b
+Track: reading_standard_base_20261126. Phase: P4. Task: P4.8b (plan.md line 524).
+Base: the orchestrator named role_base_sha 4818ae322 as the HEAD at role start. The Red commits 3cfc8d2
+(tests) and 4818ae3 (plan and red log) sit inside phase_base_sha..HEAD. The committed Red tests were
+not edited. The previous Green left five uncommitted files; this role reviewed every hunk, kept the
+correct ones, and committed them.
+
+Scope: implementation, the runbook, and implementation-owned tests. No registry, metadata, or closeout
+artifact changed. The untracked gate files under measure/tracks/reading_standard_base_20261126/gates/
+stay uncommitted and unchanged.
+
+Implementation commit: 5ed6f45d7bd8eff1cd68b84140cc58e9778b208b.
+New app SHA for the review rebuild: 5ed6f45d7bd8eff1cd68b84140cc58e9778b208b. It is the last commit
+that changes a path under apps/ or packages/ in this round.
+
+F1 (client completion contract):
+  - apps/reading-advantage/components/apk/StudentCartridgeHost.tsx imports gameCompletionResultSchema
+    from the new client-safe subpath @reading-advantage/domain/games/schema and uses it as the
+    completion response schema. The hand-written .strict() copy is gone.
+  - packages/domain/package.json gains the "./games/schema" export. It has the same shape as the
+    existing single-file subpaths "./stories/contracts" and "./mastery/contracts".
+  - packages/domain/src/games/schema.ts still exports gameCompletionResultSchema. The Red test
+    imports that file by relative path.
+  - The client accepts exactly the domain contract. Zod strips unknown keys, so no unknown field
+    passes through to the page.
+  - Import graph of the new subpath, checked statically: packages/domain/src/games/schema.ts ->
+    packages/game-contracts/src/{index,architecture,avatar,challenges,multiplayer,completion,
+    educational-io}.ts -> zod. No file under packages/db is reached, so the client bundle does not
+    pull the database client.
+  - The subpath resolves from the app directory. A node import of "@reading-advantage/domain/games/schema"
+    returned gameCompletionInputSchema, gameCompletionResultSchema, gameDifficultyEnum, gameTypeEnum,
+    leaderboardEntrySchema, and leaderboardResponseSchema.
+  - apps/reading-advantage/jest.config.ts gains one moduleNameMapper entry for the new subpath. It
+    maps to packages/domain/src/games/schema.ts, the same pattern as the existing entries for
+    "@reading-advantage/domain/games", "@reading-advantage/domain/rpg", "@reading-advantage/domain/challenges",
+    and "@reading-advantage/ai/internal-sdk". The entry changes no expectation, ignores no file, and
+    suppresses no assertion. Without it the import does not resolve and the suite errors out. The
+    change is kept on that basis.
+
+F2 (XP award): apps/reading-advantage/app/api/v1/apk/complete/route.ts passes
+  options: { addToUserXp: true } to recordGameCompletion. It matches the Primary route at
+  apps/primary-advantage/app/api/v1/apk/complete/route.ts:69.
+
+F3 (ledger keys): apps/reading-advantage/server/controllers/user-controller.ts keeps only UUID-shaped
+  ids before inArray(userActivity.id, ...). The module-level UUID_PATTERN follows the neighbouring
+  CONTENT_TARGET_PATTERN. Non-UUID ledger rows still appear in the log with their own data and no
+  activity join.
+
+Runbook (measure/tracks/reading_standard_base_20261126/review-deploy.md):
+  - Section 2.2 (line 177) no longer claims a kept BEFORE_DIR file. It reads the live production state
+    and compares it with the preflight record.
+  - Section 7.2 (line 1048) signs in with users.username, for example demo-student-b1, and names the
+    seeded Fiction article "Article 1: Fiction Sample".
+  - Section 8 (line 1118) compares the live production state with the preflight record and names
+    reading-advantage-web-00794-sdj. It no longer reads a BEFORE_DIR file.
+  - Section 9 (line 1160) proves the audio on "Article 1: Fiction Sample" and states that the Mystery
+    article 395cb390-ad91-4bf4-9ade-bce1223f0dee has no seeded narration.
+  - New section 10 "Rebuild and redeploy after P4.8b" (line 1185): 10.1 (line 1189) derives the new
+    app SHA from the exact allowed-path list and proves that later commits touch only measure/; 10.2
+    (line 1232) archives the new app SHA and runs the Cloud Build of the review image in
+    BUILD_PROJECT=primary-advantage; 10.3 (line 1320) updates the review service only, in
+    APP_PROJECT=reading-advantage, private, --min 0 --max 1, with the section 5 flags.
+  - The teardown moved to section 11 (line 1372). The two references to the old section 10 changed.
+  - Sections 0, 1, and 3.2 exclude the nine approved P4.8b paths, as the P4.8a remediation did for the
+    six P4.8a paths. Without this the app-diff check stops the PM at the new HEAD. The check passes at
+    the new HEAD with the exclusion list.
+  - The header now says the PM ran the cloud steps on 2026-12-02 and that the app source changed after
+    the subject SHA. The old claim that the app source tree at HEAD equals the tree at the exact SHA
+    was false after this round.
+
+Migrations: no migration change. The literal diff
+  git diff b648e88eb..5ed6f45d -- packages/db/drizzle packages/db/scripts packages/db/src
+lists one path: packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts. That file is a Red test
+file under packages/db/src/__tests__. It changes no migration source. The diff over the three paths is
+therefore not empty, so the runbook check is precise: it lists the diff and stops when any changed path
+is outside packages/db/src/__tests__. The recorded state is "no migration change: the review DB keeps
+the journal it already applied". No migration job runs for the rebuild.
+
+Gates:
+  green_command (targeted): exit 0. Jest: Test Suites 3 passed (3), Tests 82 passed (82). Vitest:
+    Test Files 1 passed (1), Tests 5 passed (5).
+  jest_apk_controllers: exit 0. Test Suites 26 passed (26), Tests 209 passed (209). The scope is
+    app/api/v1/apk, components/apk, and __tests__/controllers.
+  domain_games: exit 0. Test Files 5 passed (5), Tests 97 passed (97). The scope is
+    src/__tests__/games.test.ts, src/games/__tests__, src/__tests__/game-learning-content.test.ts, and
+    src/__tests__/game-practice-input.test.ts.
+  db_runbook_tests: exit 0. Test Files 4 passed (4), Tests 36 passed (36). The scope is the four
+    packages/db runbook and rewrite test files, including the P4.8a tests.
+  eslint: exit 0 on the four changed app files. 25 warnings, all pre-existing in user-controller.ts and
+    all outside the changed lines. 0 messages on the changed lines.
+  check_types: reading-advantage exit 0 with NODE_OPTIONS=--max-old-space-size=4096. The default heap
+    run exits 134 with the known heap OOM. The track baseline uses the 4096 heap.
+    @reading-advantage/domain exit 0. @reading-advantage/db exit 0.
+  strategy_green_gate (test-strategy.md section 7.2): exit 0. The proxy-session suite gives 1 suite and
+    21 tests passed. The three static checks exit 0.
+  bash -n: 29 bash blocks of review-deploy.md, 0 errors.
+  doctor: bash measure/doctor.sh exits 1. The three structural guard steps pass. The architecture step
+    fails with "Analyzer input snapshot hash does not match current bytes". The same exit and the same
+    message appear with this round's changes stashed, at the role base 4818ae3. The pin drift is
+    pre-existing and owned by task architecture_ci_input_pin_20261110. The pin was last refreshed at
+    d782cc169, 496 commits and 253 tracked TypeScript files before HEAD.
+  build_graph: update over the four changed source files exits 0. 83 -> 117 nodes, 129 -> 184 edges.
+  imports: the static import-graph check of the new subpath reaches no database file.
+
+Tasks: P4.8b stays [~]. The live gate is the PM's browser check against the rebuilt review service.
+The section 10 rebuild has not run, so the task is not complete. No task was flipped to [x] and no task
+was flipped to [b].
+
+Files changed by the implementation commit 5ed6f45d:
+  - apps/reading-advantage/app/api/v1/apk/complete/route.ts
+  - apps/reading-advantage/components/apk/StudentCartridgeHost.tsx
+  - apps/reading-advantage/jest.config.ts
+  - apps/reading-advantage/server/controllers/user-controller.ts
+  - packages/domain/package.json
+  - measure/tracks/reading_standard_base_20261126/review-deploy.md
+Files added by the plan-evidence commit: none in the app. The role log
+  measure/runs/reading_standard_base_20261126/green-4818ae3.log is force-added, because measure/runs/ is
+  gitignored.
+
+MEASURE_AGENT_RESULT
+role: green
+status: pass
+track: reading_standard_base_20261126
+phase: P4 (Proxy, final gates, and the final review deploy)
+task: P4.8b Fix the review-service blockers found in the P4.8 browser check
+phase_base_sha: 4818ae3227d931ff7f0e3f0cc828f6548b3c3787
+role_base_sha: 4818ae3227d931ff7f0e3f0cc828f6548b3c3787
+implementation_commit: 5ed6f45d7bd8eff1cd68b84140cc58e9778b208b
+new_app_sha: 5ed6f45d7bd8eff1cd68b84140cc58e9778b208b
+green_command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage && pnpm exec jest components/apk/StudentCartridgeHost.test.tsx app/api/v1/apk/routes.test.ts __tests__/controllers/user-xp-logs-ledger-keys-red.test.ts; j=$?; cd ../../packages/db && pnpm exec vitest run src/__tests__/review-deploy-runbook-p48b.test.ts; v=$?; [ $j -eq 0 ] && [ $v -eq 0 ]'
+green_exit: 0
+tests_passed: 82 jest plus 5 vitest in the targeted command; 209 jest in the apk and controllers suites; 97 domain games tests; 36 packages/db runbook tests
+tests_failed: 0
+check_types: exit 0 for reading-advantage (4096 heap), @reading-advantage/domain, and @reading-advantage/db
+lint: exit 0 on the four changed app files; 0 messages on the changed lines
+strategy_green_gate: exit 0 (test-strategy.md section 7.2)
+bash_syntax: 29 blocks, 0 errors
+doctor: exits 1 on the pre-existing architecture input-pin drift owned by architecture_ci_input_pin_20261110; the same exit and message at the role base with this round stashed; the three structural guard steps pass
+build_graph: 83 -> 117 nodes, 129 -> 184 edges
+migrations_changed: none; the diff over packages/db/drizzle, packages/db/scripts, and packages/db/src holds only the Red test file packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts
+runbook_section_10: line 1185 (10.1 line 1189, 10.2 line 1232, 10.3 line 1320); the teardown moved to line 1372
+tasks_flipped_x: none (P4.8b stays [~] until the PM runs the section 10 rebuild and the browser check)
+tasks_flipped_b: none
+files_added: measure/runs/reading_standard_base_20261126/green-4818ae3.log (force-added; measure/runs/ is gitignored)
+plan_updates: Green evidence line under P4.8b
+handoff: Review the three production files, the domain package export, the jest mapper, and review-deploy.md sections 2.2, 7.2, 8, 9, and the new section 10. Two points need a decision. First, the literal migration diff over packages/db/drizzle, packages/db/scripts, and packages/db/src is not empty: it holds the Red test file packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts. No migration source changed, so the runbook records "no migration change" and stops only on a change outside packages/db/src/__tests__. Second, the PM still has to run the section 10 rebuild and the section 9 browser check, so P4.8b stays human-gated and no task was flipped to [x].
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
+
+Remediation round after Review A (openai/gpt-6.2-sol#high, run 7003). Audit file:
+measure/runs/reading_standard_base_20261126/review-a-c0db0c6.json, status fail at c0db0c669.
+The audited HEAD was the role base of this round. New commits only. The committed Red tests were
+not edited. The Green-owned test file components/apk/StudentCartridgeHost.refresh.test.tsx is new.
+
+Remediation commit: c2330c2271fb060b7c14cb7bdebb2dbeaffb0e94.
+New app SHA for the review rebuild: c2330c2271fb060b7c14cb7bdebb2dbeaffb0e94. It is the last commit
+that changes a path under apps/ or packages/ in this round.
+
+F1 (unsupported update flag): review-deploy.md section 10.3 (line 1364) no longer passes
+  --no-allow-unauthenticated. The installed GA SDK 577.0.0 registers that flag for
+  lib/surface/run/deploy.py:145 only. lib/surface/run/services/update.py:127 registers
+  --invoker-iam-check, and update.py:221 states that the update changes no IAM binding. The update
+  command therefore never grants a public invoker, so the service stays private. The read-only
+  "gcloud run services get-iam-policy" check after the update now fails closed when the
+  roles/run.invoker binding holds allUsers or allAuthenticatedUsers, and it prints the invoker
+  members for the transcript.
+  Flag audit of every gcloud command in section 10, checked with the local help output and the
+  installed SDK source, no project call:
+    gcloud builds submit: --project, --region, --async, --format, --config, positional SOURCE. All
+      registered.
+    gcloud builds log: --stream, --project, --region, positional BUILD. All registered.
+    gcloud builds describe: --project, --region, --format, positional BUILD. All registered.
+    gcloud artifacts docker images describe: --project, positional IMAGE. All registered.
+    gcloud run services update: --project, --region, --image, --service-account,
+      --add-cloudsql-instances, --set-secrets, --set-env-vars, --min, --max, --cpu-throttling,
+      --cpu, --memory, --timeout. All registered.
+      --no-allow-unauthenticated is not registered. Removed.
+      --platform is not registered for the update. The block does not use it.
+    gcloud run services describe: --project, --region, --format. All registered.
+    gcloud run services get-iam-policy: --project, --region, --format. All registered.
+  The section 5 deploy block keeps --no-allow-unauthenticated and --platform=managed. The deploy
+  command registers the first flag, and --platform is a hidden flag of deploy (flags.py AddPlatformArg).
+
+F2 (header XP): apps/reading-advantage/components/apk/StudentCartridgeHost.tsx calls router.refresh()
+  from next/navigation after a valid save, inside the same guard that refreshes the RPG cosmetics.
+  That is the mechanism of components/questions/sa-question-card.tsx:577,609. The student layout
+  AppLayout reads user.xp from the server and ProgressBar shows that prop, so the refresh
+  re-renders the header with the awarded total.
+  The new Green-owned test apps/reading-advantage/components/apk/StudentCartridgeHost.refresh.test.tsx
+  proves the refresh runs once after a valid save and does not run after an invalid response.
+  Falsification proof: with router.refresh() commented out, the positive test fails with 0 calls and
+  the negative test still passes. The probe was reverted.
+  Test-config change: apps/reading-advantage/jest.setup.ts mocks next/navigation once for the whole
+  app and keeps every other export real through jest.requireActual. The App Router is not mounted in
+  jsdom, so next/navigation's useRouter throws "invariant expected app router to be mounted". The
+  committed Red test file renders the host and cannot be edited, so the stub belongs in the shared
+  setup file, next to the existing next-intl stub. The stub changes no expectation and hides no
+  assertion. The whole app suite passes 201 suites and 1437 tests with 0 failures, against a base of
+  200 suites and 1435 tests with 0 failures. The two new tests are the only difference. A test file
+  that needs its own router mocks next/navigation again, and that mock wins.
+
+F3 (traffic target and URL): review-deploy.md section 2.2 (line 181) and section 8 (line 1141) now
+  read status.traffic[0].revisionName, status.traffic[0].percent, and status.url, and compare each
+  with the preflight record. The record holds the production revision reading-advantage-web-00794-sdj
+  with 100 percent traffic on that revision and the URL
+  https://reading-advantage-web-hxamzdhgwa-as.a.run.app, taken from the PM record in
+  /home/daniebo/review-p48/s7.log. The preflight bullet and the safe-stop list changed with it.
+
+F4 (level contract): the domain was not changed in this round. measure/tech-debt.md holds one new row
+  dated 2026-12-02 for reading_standard_base_20261126: "A game XP award does not recompute the level
+  and the CEFR level", severity Medium, status Open, with the note that domain
+  recordGameCompletion(addToUserXp) raises users.xp without recomputing level/cefrLevel, that
+  awardXpOnce in apps/reading-advantage/server/xp-authority.ts:261-269 does recompute them, and that
+  a game award across a level boundary leaves the level stale.
+
+Remediation gates:
+  green_command (targeted): exit 0. Jest: Test Suites 4 passed (4), Tests 84 passed (84). Vitest:
+    Test Files 1 passed (1), Tests 5 passed (5).
+  jest_apk_controllers: exit 0. Test Suites 27 passed (27), Tests 211 passed (211).
+  app_full_suite: exit 0. Test Suites 201 passed (201) of 215, Tests 1437 passed (1437), 14 skipped,
+    0 failed. The base at c0db0c669 gives 200 suites and 1435 tests with 0 failed.
+  domain_games: exit 0. Test Files 5 passed (5), Tests 97 passed (97).
+  db_runbook_tests: exit 0. Test Files 4 passed (4), Tests 36 passed (36).
+  proxy_session: exit 0. Test Suites 1 passed (1), Tests 21 passed (21).
+  eslint: exit 0 on the three changed app files. 0 errors. The 4 warnings in jest.setup.ts are the
+    pre-existing no-explicit-any warnings; the base file has the same 4.
+  check_types: reading-advantage exit 0 with NODE_OPTIONS=--max-old-space-size=4096.
+  bash_syntax: 29 bash blocks of review-deploy.md, 0 errors.
+  section_10_1: exits 0 at the new HEAD. APP_SHA=c2330c2271fb060b7c14cb7bdebb2dbeaffb0e94. The round
+    diff from b648e88eb is exactly the 11 approved paths. Later commits touch only measure/. The
+    migration diff over packages/db/drizzle, packages/db/scripts, and packages/db/src holds only
+    packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts, so no migration source changed and
+    the review DB keeps its journal. The section 0, 1, and 3.2 app-diff checks pass.
+
+Tasks: P4.8b stays [~]. The live gate is the PM's section 10 rebuild and the section 9 browser check.
+No task was flipped to [x] and no task was flipped to [b].
+
+Files changed by the remediation commit c2330c2:
+  - apps/reading-advantage/components/apk/StudentCartridgeHost.tsx
+  - apps/reading-advantage/components/apk/StudentCartridgeHost.refresh.test.tsx (new, Green-owned)
+  - apps/reading-advantage/jest.setup.ts
+  - measure/tracks/reading_standard_base_20261126/review-deploy.md
+  - measure/tech-debt.md
+Files added by the plan-evidence commit: none in the app. The role log
+  measure/runs/reading_standard_base_20261126/green-4818ae3.log is force-added again, because
+  measure/runs/ is gitignored.
+
+MEASURE_AGENT_RESULT
+role: green
+status: pass
+track: reading_standard_base_20261126
+phase: P4 (Proxy, final gates, and the final review deploy)
+task: P4.8b Fix the review-service blockers found in the P4.8 browser check
+phase_base_sha: 4818ae3227d931ff7f0e3f0cc828f6548b3c3787
+role_base_sha: c0db0c6695d01d2e377d88ec91bfa27d2b97a501
+implementation_commit: c2330c2271fb060b7c14cb7bdebb2dbeaffb0e94
+new_app_sha: c2330c2271fb060b7c14cb7bdebb2dbeaffb0e94
+green_command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage && pnpm exec jest components/apk/StudentCartridgeHost.test.tsx components/apk/StudentCartridgeHost.refresh.test.tsx app/api/v1/apk/routes.test.ts __tests__/controllers/user-xp-logs-ledger-keys-red.test.ts; j=$?; cd ../../packages/db && pnpm exec vitest run src/__tests__/review-deploy-runbook-p48b.test.ts; v=$?; [ $j -eq 0 ] && [ $v -eq 0 ]'
+green_exit: 0
+tests_passed: 84 jest plus 5 vitest in the targeted command; 211 jest in the apk and controllers suites; 1437 jest in the whole app suite; 97 domain games tests; 36 packages/db runbook tests; 21 proxy-session tests
+tests_failed: 0
+check_types: exit 0 for reading-advantage with the 4096 heap
+lint: exit 0 on the three changed app files; 0 errors; the 4 warnings in jest.setup.ts are pre-existing
+bash_syntax: 29 blocks, 0 errors
+app_full_suite: 201 suites passed, 1437 tests passed, 14 skipped, 0 failed
+migrations_changed: none; the diff over packages/db/drizzle, packages/db/scripts, and packages/db/src holds only the Red test file packages/db/src/__tests__/review-deploy-runbook-p48b.test.ts
+runbook_section_10: line 1225 (10.1 line 1229, 10.2 line 1274, 10.3 line 1364); the teardown moved to line 1422
+tasks_flipped_x: none (P4.8b stays [~] until the PM runs the section 10 rebuild and the browser check)
+tasks_flipped_b: none
+files_added: apps/reading-advantage/components/apk/StudentCartridgeHost.refresh.test.tsx (Green-owned test); measure/runs/reading_standard_base_20261126/green-4818ae3.log (force-added)
+plan_updates: Green remediation line under P4.8b
+dispositions: F1=FIX; F2=FIX; F3=FIX; F4=FIX
+handoff: Re-review the three changed app files, the new Green-owned refresh test, the jest.setup.ts router stub, and review-deploy.md sections 2.2, 8, and 10.3. The PM still has to run the section 10 rebuild and the section 9 browser check, so P4.8b stays human-gated and no task was flipped to [x]. The jest.setup.ts stub is the one test-config change in this round; the app suite stays fully green against its base.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

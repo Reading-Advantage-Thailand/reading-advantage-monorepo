@@ -1,0 +1,5 @@
+2026-11-26T15:04:51 heavy-run[213920]: vitest workers: 1: CI=true pnpm --filter reading-advantage test --runInBand
+2026-11-26T15:04:58 heavy-run[215400]: priority p2 took the lock at 2026-11-26T15:04:58 (slot 1): bash tests/reading_objectives_l1_6.sh
+2026-11-26T15:04:58 heavy-run[215400]: vitest workers: 1: bash tests/reading_objectives_l1_6.sh
+2026-11-26T15:05:01 heavy-run[215400]: job ended exit 0 after 3 s, job: bash tests/reading_objectives_l1_6.sh, caller: ses_e8dd72ba5ffeeLUIAewLr2Bues
+2026-11-26T15:05:15 heavy-run[213920]: job ended exit 1 after 24 s, job: CI=true pnpm --filter reading-advantage test --runInBand, caller: ses_de92097e8ffegRF2evztDxXe52

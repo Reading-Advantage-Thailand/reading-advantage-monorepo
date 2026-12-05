@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { db } from "@reading-advantage/db";
 import { users, accounts } from "@reading-advantage/db/schema";
 import {
@@ -84,7 +84,7 @@ export interface LoginHandlerOptions {
 export const PASSWORD_CHANGE_REQUIRED = "PASSWORD_CHANGE_REQUIRED";
 
 /**
- * Handles user login with username/password authentication.
+ * Handles user login with an email-or-username identifier and a password.
  * Implements rate limiting and creates a session on success.
  * The legacy `users.password` fallback is off.
  *
@@ -144,7 +144,20 @@ async function loginWithOptions(request: NextRequest, options: LoginHandlerOptio
       );
     }
 
-    // Find user by username — wrap DB operations so that connection/query
+    // Account attempt budget: email and username of one user share the canonical key
+    // (the stored username). An unknown identifier keeps its own key.
+    let accountKey = lowerUsername;
+    const ipArg = clientIp ? [clientIp] : [];
+    const recordLoginFailure = async () => {
+      await recordFailure(accountKey, ...ipArg);
+      if (accountKey !== lowerUsername) await recordFailure(lowerUsername);
+    };
+    const resetLoginLimit = async () => {
+      await resetLimit(accountKey, ...ipArg);
+      if (accountKey !== lowerUsername) await resetLimit(lowerUsername);
+    };
+
+    // Find user by username, then by email — wrap DB operations so that connection/query
     // failures surface as 503 (infrastructure) rather than 401 (credential).
     let user: { id: string; username: string; name: string | null; role: Role; schoolId: string | null; password?: string | null } | undefined;
     try {
@@ -154,6 +167,17 @@ async function loginWithOptions(request: NextRequest, options: LoginHandlerOptio
         .where(eq(users.username, lowerUsername))
         .limit(1);
       user = result[0];
+      // Legacy parity: the identifier may be an email. The username rule runs first.
+      // An email-shaped identifier always runs the same two lookups, whether the email is known or not.
+      // An email shared by two users matches nobody, so one account never opens by mistake.
+      if (!user && lowerUsername.includes("@")) {
+        const byEmail = await db
+          .select()
+          .from(users)
+          .where(sql`lower(${users.email}) = ${lowerUsername}`)
+          .limit(2);
+        user = byEmail.length === 1 ? byEmail[0] : undefined;
+      }
     } catch (dbErr) {
       // FR-5: DB errors return 503, do NOT call recordFailure
       console.error("Login DB error (user lookup):", dbErr instanceof Error ? dbErr.message : "Unknown");
@@ -163,10 +187,35 @@ async function loginWithOptions(request: NextRequest, options: LoginHandlerOptio
       );
     }
 
+    if (user && user.username.toLowerCase() !== lowerUsername) {
+      accountKey = user.username.toLowerCase();
+      const canonicalCheck = await checkRateLimit(accountKey);
+      if (!canonicalCheck.allowed) {
+        const retryAfter = canonicalCheck.retriesAfter ?? 60;
+        return NextResponse.json(
+          {
+            message: `Too many attempts. Try again in ${retryAfter} seconds.`,
+            ...(canonicalCheck.captchaRequired ? { captchaRequired: true } : {}),
+          },
+          { status: 429, headers: { "Retry-After": String(retryAfter) } },
+        );
+      }
+    }
+
     // FR-4: unknown-username timing fix — call verifyPassword with DUMMY_HASH
     if (!user) {
+      // Same database work as a known user (one account lookup), so a miss costs the same.
+      try {
+        await db
+          .select()
+          .from(accounts)
+          .where(and(eq(accounts.userId, ""), eq(accounts.providerId, "credential")))
+          .limit(1);
+      } catch {
+        // The dummy lookup only equalizes timing; its failure changes nothing.
+      }
       await verifyPassword(password, await getDummyHash());
-      await recordFailure(lowerUsername, ...(clientIp ? [clientIp] : []));
+      await recordLoginFailure();
       return NextResponse.json(
         {
           message: "Invalid username or password",
@@ -211,7 +260,7 @@ async function loginWithOptions(request: NextRequest, options: LoginHandlerOptio
     // FR-4: account-not-found or no-password timing fix
     if (!storedHash) {
       await verifyPassword(password, await getDummyHash());
-      await recordFailure(lowerUsername, ...(clientIp ? [clientIp] : []));
+      await recordLoginFailure();
       return NextResponse.json(
         {
           message: "Invalid username or password",
@@ -227,7 +276,7 @@ async function loginWithOptions(request: NextRequest, options: LoginHandlerOptio
       valid = await verifyPassword(password, storedHash);
     } catch (verifyErr) {
       console.error("Login verify error:", verifyErr instanceof Error ? verifyErr.message : "Unknown");
-      await recordFailure(lowerUsername, ...(clientIp ? [clientIp] : []));
+      await recordLoginFailure();
       return NextResponse.json(
         {
           message: "Invalid username or password",
@@ -247,7 +296,7 @@ async function loginWithOptions(request: NextRequest, options: LoginHandlerOptio
       ).catch((err) => {
         console.error("Audit event auth:login_failed failed:", err instanceof Error ? err.message : "Unknown");
       });
-      await recordFailure(lowerUsername, ...(clientIp ? [clientIp] : []));
+      await recordLoginFailure();
       return NextResponse.json(
         {
           message: "Invalid username or password",
@@ -259,7 +308,7 @@ async function loginWithOptions(request: NextRequest, options: LoginHandlerOptio
 
     // A temporary password opens no session: the user sets a new password first (FR-5).
     if (options.temporaryPasswordChange && !adoptLegacyHash && account?.temporaryPasswordIssuedAt) {
-      await resetLimit(lowerUsername, ...(clientIp ? [clientIp] : []));
+      await resetLoginLimit();
       return NextResponse.json(
         { message: "Set a new password to continue", code: PASSWORD_CHANGE_REQUIRED },
         { status: 403 },
@@ -271,7 +320,7 @@ async function loginWithOptions(request: NextRequest, options: LoginHandlerOptio
       if (adoptLegacyHash) {
         // False means the credential row got a password in the meantime: the legacy hash is stale.
         if (!(await adoptLegacyPassword(db, user.id, password, storedHash))) {
-          await recordFailure(lowerUsername, ...(clientIp ? [clientIp] : []));
+          await recordLoginFailure();
           return NextResponse.json(
             {
               message: "Invalid username or password",
@@ -289,7 +338,7 @@ async function loginWithOptions(request: NextRequest, options: LoginHandlerOptio
     }
 
     // Success — create session
-    await resetLimit(lowerUsername, ...(clientIp ? [clientIp] : []));
+    await resetLoginLimit();
     const studentPolicy =
       options.studentSessionPolicy && user.role === "STUDENT" ? studentSessionOptions() : undefined;
     const session = await createSession(db, user.id, {

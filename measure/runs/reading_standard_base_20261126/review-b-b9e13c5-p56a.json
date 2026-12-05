@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P5: Production data migration and cutover (light gates)",
+  "task": "P5.6a",
+  "baseline_sha": "b9e13c56f0845608a9e2e3233d8fbde0d009f5bd",
+  "role_base_sha": "b9e13c56f0845608a9e2e3233d8fbde0d009f5bd",
+  "phase_base_sha": "1ac18ad6ccb32d14ab3f5f034647cd4948f51c15",
+  "audited_head_sha": "b9e13c56f0845608a9e2e3233d8fbde0d009f5bd",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "git diff --name-only 09fdfe60f~1 b9e13c56f lists apps/reading-advantage/actions/rating.ts, the plan, and the Green log. rating.ts is a 'use server' action that writes user_activity rows and the XP ledger for the signed-in user.",
+    "git diff --name-only 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15..b9e13c56f -- apps packages lists 64 paths. They include the auth routes, the legacy transform, and the P5.6a files rating.ts and submit-rating-xp-red.test.ts."
+  ],
+  "status": "fail",
+  "summary": "Existence check, 1-to-5 validation, caller identity, rate limit order, and awardXpOnce use all pass, and the Red/Green command passes 6 of 6. Two defects remain. F1: an upper-case article id passes the UUID check and the uuid column match, but the raw id becomes the idempotency key, so one user can mint 10 XP again for each case variant of one article. F2: the first rating after a page view throws a unique violation on the ARTICLE_READ insert, after the rating and the XP are committed.",
+  "blocking_findings": [
+    "F1 [Blocker] review-b: rating.ts:12-13,24-29,84,95,108-114 let one user mint rating XP more than once for one article. UUID_RE has the i flag, and eq(articles.id, articleId) compares a PostgreSQL uuid column. PostgreSQL accepts upper-case hex for uuid input, so '123E4567-...' finds the same row as '123e4567-...'. The action then writes the raw client string as targetId and as the XP ledger key. The columns user_activity.target_id and xp_logs.activity_id are text (analytics.ts:16), and the unique keys (progress.ts:24, analytics.ts:27) compare text exactly. Each case variant of one article id is a new key: a new rating row and a new 10 XP award, limited only by the 5-per-15-minute limit. A uuid with k hex letters has 2^k variants. This reopens RB6-F1 and breaks the once-per-user-and-article rule. Fix: take one canonical id from serverArticle.id (or lower-case articleId before the regex) and use it for every select, insert, award, revalidatePath, and average. Red test: submit ARTICLE_ID, then ARTICLE_ID.toUpperCase(), and assert one rating row and one ledger row. The test fake validates uuid format only (stateful-db.ts:204-211) and I found no case folding, so the test must fold case on the articles.id lookup or assert that the stored targetId equals the server row id. Found by code reading; no live database ran in this read-only pass.",
+    "F2 [Blocker] review-b (Major by the brief rubric: production break on the normal first-rating path): rating.ts:117-130 inserts the ARTICLE_READ row with a plain insert. The reader page already inserts that row with completed false on every article view: page.tsx:74 calls getArticleForReader, and article-service.ts:63-76 uses onConflictDoNothing. The key (userId, ARTICLE_READ, articleId) is unique (progress.ts:24; migration 0013_prisma_drizzle_schema_unification.sql:184-186). So the first rating after a page view throws a unique violation at line 117, after the rating row (line 93) and the XP award (line 108) are committed. The action throws, rating-popup shows 'Failed to submit rating', revalidatePath and the average never run, and the next click takes the update branch with xpEarned 0. This failure path writes rating and XP, which the brief forbids. The plain insert is old code (1ac18ad6c:rating.ts:63), but Green rewrote its details block. The Red test never seeds an ARTICLE_READ row, so it cannot see this. Fix: use onConflictDoUpdate (set completed true, details) or onConflictDoNothing on that insert. Red test: seed the reader row first, then one submit must return success with xpEarned 10 and leave one ARTICLE_READ row. Confidence high by code reading; no live database ran."
+  ],
+  "nonblocking_findings": [
+    "F3 [Nit] review-b: rating.ts:93-130 runs three writes with no transaction, and the XP award runs only on the first-rating branch. If awardXpOnce throws after the rating insert (a transient DB error, or the F2 throw), the retry takes the update branch (lines 138-162), which never awards. The 10 XP is lost for good. This does not mint XP. Two parallel first submits for one article award once: the loser throws the unique violation at line 93 instead of returning a clean result, and xp-authority.ts:226-250,272-281 holds the single ledger row. Fix: call awardXpOnce on both branches (it is idempotent) and map the 23505 error to a duplicate result.",
+    "F4 [Nit] review-b: the Red test misses three claims. It has no parallel submit of one article (test 4 at lines 116-143 runs six different articles). It never seeds an ARTICLE_READ reader row (see F2). It never submits a case-variant id (see F1). Add one failing-first test for each.",
+    "F5 [Nit] review-b: readServerArticle (rating.ts:23-31) checks existence only. It does not check published, isPublished, isDraft, or isApproved (schema/content.ts:17,35-37). getArticleForReader (article-service.ts:55-61) also loads any article id, so this matches read access. A student who knows a draft article UUID can rate it and earn 10 XP once. Record as follow-up.",
+    "F6 [Nit] review-b: rateArticle (question-controller.ts:1261-1301) has the same pattern as the old action: raw article_id with no existence check, then awardXpOnce. It is unreachable today: grep -w rateArticle finds only the definition, and no route.ts imports it. Delete it or add the same server article check before anyone wires it to a route."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD at entry and at exit is b9e13c56f0845608a9e2e3233d8fbde0d009f5bd, equal to role_base_sha and audited_head_sha. phase_base_sha 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15 is an ancestor. git diff --name-only HEAD -- apps packages is empty. Green changed one product file (rating.ts); git diff --name-only 09fdfe60f~1 b9e13c56f lists rating.ts, the plan, and the Green log, so no Red test changed.",
+    "Article read on the server: rating.ts:23-31 and 64-67 read the row from the database, and a missing or malformed id returns 'Article not found' with no write. Line 45 voids the client article argument. Lines 98-103 and 122-129 build every stored detail from serverArticle. Test submit-rating-xp-red.test.ts:154-193 covers a forged object.",
+    "Rating 1 to 5: rating.ts:59 refuses a non-number, NaN, a non-integer, below 1, and above 5 before any write. The test (lines 107-114) checks only the value 6.",
+    "Rate limit: rating.ts:69-74 runs before the first write. The key is username:xp:<session user id>:ARTICLE_RATING (xp-authority.ts:377). It is per user and per activity type, not global. The session user id must equal userId (rating.ts:54), so a caller cannot rotate keys. The config is 5 attempts per 15 minutes (rate-limit.ts:99-102). Re-rates and the other ARTICLE_RATING routes share the bucket by design. Test lines 116-143 send six parallel submits and refuse the sixth with no write. I did not re-audit the store consume path (rate-limit-store.ts:158); this diff does not change it.",
+    "XP path: rating.ts:108-114 calls awardXpOnce with activityType ARTICLE_RATING, targetId articleId, and xpEarned from the server table (10). xp-authority.ts:226-229 locks the user row, lines 243-250 check the ledger, 252-257 insert, and 272-281 turn a unique violation into a duplicate. A re-rate takes the update branch (rating.ts:138-162) with xpEarned 0. The target id is stable except for the case variants in F1. Test lines 82-105 check one ledger row, 10 XP, and one rating row.",
+    "Identity and tenant scope: rating.ts:47-56 return Unauthorized and Forbidden before any read. There is no staff rule. articles and user_activity are REFERENTIAL in tenant-registry.ts:419,427 (no schoolId), and every user_activity statement filters on userId, which equals the session user (rating.ts:82,153). Articles are shared content.",
+    "Failure paths: rating.ts:49,55,60,66,73 return fixed strings before any write. No database error text returns to the caller. Thrown database errors leave through the Next server-action boundary; I did not run a production build to confirm redaction. The one failure path that writes first is F2.",
+    "Average: computeAverageRating (rating.ts:170-190) sums ratings above 0 over rows for one article. The user_activity unique key keeps one row per user and article. New writes accept only integers 1 to 5. The function does not range-filter migrated legacy rows. A migrated value above 5 would skew the mean. It returns only a mean, so no private data leaves.",
+    "Concurrency: two parallel first submits for one article insert one rating row (the loser fails on the unique key before any award) and award once. See F3 for the loser's raw error. No test covers it (F4).",
+    "A2 does not apply: P5.6a has no draft-to-published change. A6 does not apply: git diff --name-only 1ac18ad6c..HEAD -- measure/tracks.md is empty.",
+    "Test run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"submit-rating-xp-red\"' exited 0: 1 suite passed, 6 tests passed. A DATABASE_URL warning printed; the tests use the stateful DB fake. No denial occurred.",
+    "No PostgreSQL client exists on this host (pg_isready and psql not found), so F1 and F2 rest on code reading, the schema, the migration, and the PostgreSQL uuid input rule. No edit, commit, push, network, gcloud, or background shell ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse b9e13c56f; git status --short; git log --oneline 1ac18ad6c..HEAD",
+    "git diff 09fdfe60f~1 09fdfe60f -- apps/reading-advantage/actions/rating.ts; git diff --name-only 09fdfe60f~1 b9e13c56f",
+    "read: actions/rating.ts, server/xp-authority.ts, server/services/article-service.ts, student read page.tsx, packages/db schema progress.ts, analytics.ts, content.ts, migration 0013, rate-limit.ts, rate-limit-store.ts, tenant-registry.ts, the Red test and the stateful-db helper",
+    "grep -rnw rateArticle (definition only); grep for ARTICLE_RATING writers; git diff --name-only 1ac18ad6c..HEAD -- measure/tracks.md (empty)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"submit-rating-xp-red\"' (exit 0; 1 suite, 6 tests)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-b-b9e13c5-p56a.json",
+    "measure/runs/reading_standard_base_20261126/review-b-b9e13c5-p56a.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "rating.ts:12-13,95,111 key the XP on the raw client id, so an upper-case uuid mints again (F1), and rating.ts:117 throws on the reader row (F2); the existence, range, limit and identity checks are right."},
+    {"axis": "test_meaning", "score": 3, "evidence": "submit-rating-xp-red.test.ts passes 6 of 6 and proves each stated claim, but it seeds no ARTICLE_READ row, no case variant, and no same-article parallel submit (F4)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only 09fdfe60f~1 b9e13c56f lists one product file (rating.ts) plus the plan and the log."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Every finding cites file:line and the Red/Green command exited 0; no live database was available, so F1 and F2 rest on code reading."}
+  ]
+}

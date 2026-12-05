@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P4: Proxy, final gates, and the final review deploy",
+  "baseline_sha": "7d569f2cae6c4408b9cc0b0110e4fb45919545c5",
+  "role_base_sha": "7d569f2cae6c4408b9cc0b0110e4fb45919545c5",
+  "phase_base_sha": "f90dd15b5745799a2bf1a32b99a60208fd8a1102",
+  "audited_head_sha": "7d569f2cae6c4408b9cc0b0110e4fb45919545c5",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "test-strategy.md:71-83,295-311 requires a P4 security review. The phase diff changes the proxy, award route, XP log controller and review migration entry point.",
+    "The phase base is the P3 acceptance commit identified in phase-acceptance-7d569f2.json and review-b-e826d8a.json. Git confirms that the phase base is an ancestor of the audited SHA."
+  ],
+  "status": "fail",
+  "summary": "The award, client import boundary and private review deploy pass their scoped checks. The XP log controller does not enforce ownership on its activity join. One Major remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] review-b: apps/reading-advantage/server/controllers/user-controller.ts:1164-1189 filters UUID syntax but does not scope the activity lookup to the authorized user. The ledger key is text with no activity ownership constraint (packages/db/src/schema/analytics.ts:10-35). The existing rating action accepts a caller-provided target without verifying its type or ownership (apps/reading-advantage/actions/rating.ts:9-58). The response can disclose another user's activity details if a ledger key refers to that user's activity. No unauthorized request was executed. Require the activity owner to match the authorized route user. Add a regression test for mismatched activity ownership and preserve legitimate ledger rows. Rationale: the phase delivers the XP log response, and the new filter restores that response for mixed ledgers. The wrong-result exception applies; the orchestrator must apply the round limit before routing the fix to Green."
+  ],
+  "evidence": [
+    "HEAD at entry and last check: 7d569f2cae6c4408b9cc0b0110e4fb45919545c5. The product working-tree diff exits 0. Parallel gate files under measure/ are not audit inputs.",
+    "The differential scope 8736db84b..7d569f2ca contains 11 non-Measure paths. These are the P4.8b implementation and its tests or test configuration. The diff from deployed c2330c2 to the audited HEAD outside measure/ is empty.",
+    "P4 proxy: review-b-e826d8a.json passed the scoped session and redirect review. The current diff from e826d8a64 over proxy.ts, server/middleware.ts, lib/session.ts, lib/auth-guard.ts, packages/auth and auth routes is empty. The previous low-severity observations remain unchanged.",
+    "P4.8a: review-b-8736db8.json passed the migration review. A direct diff over packages/db/src/review-role-rewrite.ts, packages/db/scripts/review-migrate.ts and packages/db/drizzle exits 0. The only change under the three migration source folders is review-deploy-runbook-p48b.test.ts. The PM transcript records migration exit 0 and 77 ledger rows.",
+    "apk/complete/route.ts:24-44 requires an authenticated student with a non-null school. Lines 46-62 parse JSON and validate the strict domain input. Lines 64-68 consume the rate limit before line 70 calls the command. Lines 71-76 use the session school for both TenantDB and tenant. The sole route change enables the server-owned option.",
+    "xp-authority.ts:364-388 keys the persistent rate limit to the signed-in user and activity type. Excess requests return 429 before the award. games/schema.ts:103-142 rejects arbitrary XP fields and inconsistent answer counts.",
+    "games/mutations.ts:105-137 validates permission and input, calculates XP and returns zero for a duplicate. Lines 179-218 insert the completion with a conflict guard. Lines 225-237 write the ledger and increment users.xp in the same transaction. Lines 275-289 return zero for a shared-key replay. analytics.ts:27-34,75-76 defines the unique constraints. tenant-registry.ts:103,134 classifies users and gameCompletions as FLAT.",
+    "games.test.ts:403-448 checks the server option, atomic SQL increment expression and duplicate no-update behavior. routes.test.ts:205-255 proves the route passes the option and rejects invalid payloads before the domain call. The PM record phase-p4-review.md:70-75 reports one increment of 10 and zero on retry. I did not repeat a live award.",
+    "domain/package.json:159-163 maps ./games/schema directly to dist/games/schema.js, not the domain barrel. Its source imports only zod and game-contracts. A source scan over 14 files, including all game-contracts TypeScript source modules, finds only these external imports and no DB or server-only markers.",
+    "StudentCartridgeHost.tsx:314-373 preserves the session-specific request key and same-origin completion request. It parses the shared response schema before refreshing. The schema strips unknown object fields. Only xpEarned and duplicate leave the handler. No additional client award is sent.",
+    "jest.config.ts adds an exact module mapper. jest.setup.ts:21-35 replaces only useRouter and retains the other next/navigation exports. The targeted refresh test proves valid and invalid response behavior. Green records the full app suite pass; this audit ran only the requested targeted command.",
+    "XP log access: app/api/v1/users/[id]/xp-logs/route.ts:15-17 uses protect. auth-controller.ts:17-32 resolves the actual session. auth-controller.ts:123-164 permits self, SYSTEM, same-school ADMIN, and TEACHER through a classroom link. Other callers receive 403. user-controller.ts:1150-1159 enforces the check and restricts ledger rows to the authorized user.",
+    "F1: user-controller.ts:1164-1169 uses a fixed UUID pattern and Drizzle inArray with bound values. This prevents malformed UUID input and SQL injection. It does not enforce the owner of the joined activity. Lines 1174-1189 return activity details and timing. The schema does not link the text ledger key to an owned activity. The two P4.8b ledger tests cover UUID shape and row preservation, but do not cover mismatched activity ownership.",
+    "Section 10.1 checks the exact approved path set and skips migration when only the runbook test differs. Section 10.2 builds the review image from a committed archive. It does not deploy or provide credential values. Section 10.3 guards the review service and app project, binds only review Secret Manager references, and updates only that service. It changes no production resource.",
+    "review-deploy.md:1399-1416 checks the direct invoker bindings for both public principals. The earlier private deploy uses --no-allow-unauthenticated at line 593. The update does not grant IAM access. p48a-transcript.md:55-60 reports the final revision, empty invoker list and unchanged production traffic. The direct IAM check alone does not prove the effective project policy or whether the invoker IAM check is disabled. This audit accepts the recorded private state and prior 403 evidence, not a new cloud observation.",
+    "No new secret value was found in the changed records or runbook. A pattern scan covered all nine changed files under the track and run folders. Four connection-string matches occur in unchanged local fixture lines or URL templates. No bearer token, JWT, session token, private key or API token pattern matched. The PM record reports that the private URL and credential values were omitted.",
+    "A2 does not apply. No draft-to-published transition exists in the phase diff. A6: the registry marks two lesson QA tasks complete, not a security state as resolved. The final phase must still obtain a current adversarial result; this audit does not substitute for it.",
+    "Targeted command exit 0: Jest 4 suites, 84 tests; Vitest 1 file, 5 tests. No remote request, exploit reproduction, cloud operation or production change was performed."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git merge-base --is-ancestor f90dd15b5745799a2bf1a32b99a60208fd8a1102 7d569f2ca; git diff --name-status f90dd15b..7d569f2ca",
+    "git diff --name-only 8736db84b..7d569f2ca -- . ':(exclude)measure'; git diff --name-only c2330c2..HEAD -- . ':(exclude)measure'; git diff --exit-code -- . ':(exclude)measure'",
+    "git diff --exit-code 8736db84b..7d569f2ca -- packages/db/src/review-role-rewrite.ts packages/db/scripts/review-migrate.ts; git diff --exit-code 8736db84b..7d569f2ca -- packages/db/drizzle (both exit 0)",
+    "git diff --exit-code e826d8a64..7d569f2ca -- apps/reading-advantage/proxy.ts apps/reading-advantage/server/middleware.ts (exit 0); git diff --name-only e826d8a64..7d569f2ca -- packages/auth packages/api/src/routes/auth apps/reading-advantage/lib/session.ts apps/reading-advantage/lib/auth-guard.ts",
+    "git diff --exit-code 8736db84b..7d569f2ca -- apps/reading-advantage/actions/rating.ts apps/reading-advantage/server/controllers/auth-controller.ts 'apps/reading-advantage/app/api/v1/users/[id]/xp-logs/route.ts' packages/domain/src/games/mutations.ts (exit 0)",
+    "Read the current completion route, game command, ledger schema, XP log controller, auth controller, rating action, client host, package exports, test configuration, runbook section 10 and PM records.",
+    "Python static import and server-only marker scan of games/schema.ts and all game-contracts/src/*.ts files; 14 files, 2 external imports, 0 server-only markers.",
+    "Python read-only credential pattern scan of nine changed Measure files; four historical fixture or template URL matches and no other matches. Compared the four matching lines with the prior audited commit: all unchanged.",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base/apps/reading-advantage && pnpm exec jest components/apk/StudentCartridgeHost.test.tsx components/apk/StudentCartridgeHost.refresh.test.tsx app/api/v1/apk/routes.test.ts __tests__/controllers/user-xp-logs-ledger-keys-red.test.ts; j=$?; cd ../../packages/db && pnpm exec vitest run src/__tests__/review-deploy-runbook-p48b.test.ts; v=$?; [ $j -eq 0 ] && [ $v -eq 0 ]' (exit 0; 84 Jest and 5 Vitest tests)"
+  ],
+  "changed_files": ["measure/runs/reading_standard_base_20261126/review-b-7d569f2.json", "measure/runs/reading_standard_base_20261126/review-b-7d569f2.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The completion transaction and PM retry record pass, but user-controller.ts:1168 lacks an activity-owner condition."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The 84 Jest and 5 Vitest tests pass; user-xp-logs-ledger-keys-red.test.ts does not check activity ownership."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The differential Git path list contains only the P4.8b implementation, tests and test configuration outside Measure."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The exact HEAD, targeted test output, database constraints and PM transcript support the findings; no new live cloud check ran."}
+  ]
+}

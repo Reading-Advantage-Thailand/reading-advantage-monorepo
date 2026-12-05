@@ -156,6 +156,10 @@
       "types": "./dist/games/index.d.ts",
       "import": "./dist/games/index.js"
     },
+    "./games/schema": {
+      "types": "./dist/games/schema.d.ts",
+      "import": "./dist/games/schema.js"
+    },
     "./activity": {
       "types": "./dist/activity/index.d.ts",
       "import": "./dist/activity/index.js"

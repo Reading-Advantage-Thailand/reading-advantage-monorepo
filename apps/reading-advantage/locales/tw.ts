@@ -1231,6 +1231,8 @@ export default {
         },
       },
       lessonPage: {
+        "image unavailable": "Image unavailable",
+        "not available": "Not available",
         translatingContent: "翻譯中...",
         translationError: "翻譯內容時出錯。",
         retry: "重試",
@@ -2216,6 +2218,9 @@ export default {
     },
   },
   components: {
+    questions: {
+      unavailable: "Question unavailable",
+    },
     mainNav: {
       home: "主頁",
       about: "關於",
@@ -3002,6 +3007,7 @@ export default {
       printButton: "列印文章",
     },
     articleCard: {
+      "image unavailable": "Image unavailable",
       raLevel: "閱讀能力等級為 {raLevel}",
       cefrLevel: "CEFR 等級為 {cefrLevel}",
       articleCardDescription: "該文章涉及 {topic} 主題，屬於 {genre} 類別。",
@@ -3016,6 +3022,8 @@ export default {
       started: "開始了",
     },
     articleContent: {
+      "audio unavailable": "Audio unavailable",
+      translationUnavailable: "Translation unavailable",
       voiceAssistant: "語音助手",
       soundButton: {
         play: "播放聲音",
@@ -3573,6 +3581,15 @@ export default {
 
   selectType: {
     types: {
+      Article: "文章",
+      Art: "藝術",
+      "Novel Excerpt": "小說節選",
+      Essay: "散文",
+      Biography: "傳記",
+      Report: "報告",
+      Fiction: "小說",
+      "Short Story": "短篇故事",
+      "Non-Fiction": "非小說",
       fiction: "小說",
       "Children's Fiction": "兒童小說",
       "Early Readers": "初級讀物",
@@ -4158,8 +4175,14 @@ export default {
       "Alien Encounter": "外星人遭遇",
       "World War II Resistance": "二戰抵抗",
       "Renaissance Adventure": "文藝復興冒險",
-    },
-  },
+      Health: "Health",
+  Technology: "Technology",
+  Poetry: "Poetry",
+},
+    Health: "Health",
+  Technology: "Technology",
+  Poetry: "Poetry",
+},
 
   genreEngagement: {
     genres: {

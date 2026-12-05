@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: reading_standard_base_20261126
+phase: Phase P4: Proxy, final gates, and the final review deploy
+phase_base_sha: f90dd15b5745799a2bf1a32b99a60208fd8a1102
+role_base_sha: 650d8a1748db486dac344aac943e659f822c93f9
+audited_head_sha: 650d8a1748db486dac344aac943e659f822c93f9
+product_diff: 7d569f2ca..650d8a174 outside measure/
+commits: none
+tests_run: P4.8c targeted command (questions|controllers, Jest runInBand via heavy-run.sh): exit 0, 27 suites, 143 tests passed. Runbook 10.1 block: bash -n exit 0; block exit 0 at HEAD. Red records read, not rerun.
+files_changed: review-a-650d8a1.json, review-a-650d8a1.log
+plan_updates: none
+verdict: PASS. No Blocker or Major. Four Nits (N1 stale plan.md:437 version note; N2 CODE_PATHS limit covered by the RESOLVED check; N3 no direct test for a resp change after mount; N4 fake user_id scope matches any equal param).
+findings_summary: P4.8c (612802e45) moves the MCQ index only on server data and resets the selection on index change; getUserXpLogs scopes the activity lookup to the route user; the Red tests fail first (5 of 9) and pass after the fix. Merge 056df3645 has parents 984d093bf and 367b628ee; 112 of 114 master-changed files are byte-identical and the other two hold both sides' hunks; remerge-diff lists only measure/tech-debt.md and measure/tracks.md. Installed next is 16.4.6. No migration change. Runbook 10.1 checks fail closed under set -euo pipefail.
+known_failures: None in this scope. Untracked gate files under measure/tracks/reading_standard_base_20261126/gates/ were present at entry and are untouched.
+handoff: PASS at 650d8a1748db486dac344aac943e659f822c93f9. The PM can run runbook 10.2 and 10.3 from APP_SHA 056df364568be4aaeba3bb9e8abb4f7de1e99685. The live re-check of questions, image, and Thai text stays pending (plan.md:565).
+route: volcengine-agent-plan/glm-5.4#high. PM override 2026-12-02 19:15, Ark GLM-5.4 (one-off; the GLM family wrote none of this work).
+END_MEASURE_AGENT_RESULT

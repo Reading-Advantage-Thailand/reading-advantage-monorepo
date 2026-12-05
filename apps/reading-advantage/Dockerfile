@@ -1,87 +1,50 @@
-# Single-stage Dockerfile (Reverted from multi-stage)
-FROM node:20.18
+# syntax=docker/dockerfile:1
+
+# The Reading Advantage review image. The build context is the monorepo root so the
+# standalone trace can follow shared workspace packages, as the Storytime image does.
+FROM node:22-alpine AS base
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+ENV pnpm_config_fetch_retries=5
+ENV pnpm_config_fetch_timeout=300000
+ENV pnpm_config_network_concurrency=16
+ENV pnpm_config_store_dir=/pnpm/store
+ENV pnpm_config_cache_dir=/pnpm/cache
+ENV PUPPETEER_SKIP_DOWNLOAD=true
+RUN corepack enable && corepack prepare pnpm@11.8.0 --activate
 WORKDIR /app
 
-# Install ffmpeg for audio processing
-RUN apt-get update && apt-get install -y ffmpeg
+FROM base AS pruner
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs ./
+COPY apps ./apps
+COPY packages ./packages
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store --mount=type=cache,id=pnpm-cache,target=/pnpm/cache pnpm dlx turbo prune reading-advantage --docker
 
-# Build arguments from Cloud Build
-ARG SERVICE_ACCOUNT_KEY
-ARG GOOGLE_CLIENT_ID
-ARG GOOGLE_CLIENT_SECRET
-ARG NEXTAUTH_SECRET
+FROM base AS deps
+COPY --from=pruner /app/out/json/ ./
+COPY --from=pruner /app/.pnpmfile.cjs ./
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store --mount=type=cache,id=pnpm-cache,target=/pnpm/cache pnpm install --frozen-lockfile
+
+FROM deps AS builder
+ENV NODE_ENV=production
 ARG NEXT_PUBLIC_BASE_URL
-ARG OPENAI_API_KEY
-ARG FIREBASE_PROJECT_ID
-ARG FIREBASE_CLIENT_EMAIL
-ARG FIREBASE_PRIVATE_KEY
-ARG NEXT_PUBLIC_FIREBASE_API_KEY
-ARG NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
-ARG NEXT_PUBLIC_FIREBASE_PROJECT_ID
-ARG NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
-ARG NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
-ARG NEXT_PUBLIC_FIREBASE_APP_ID
-ARG NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
-ARG GOOGLE_TEXT_TO_SPEECH_API_KEY
-ARG ACCESS_KEY
-ARG DISCORD_WEBHOOK_URL
-ARG GOOGLE_GENERATIVE_AI_API_KEY
-ARG VERTEX_CLIENT_EMAIL
-ARG VERTEX_PRIVATE_KEY
-ARG CLASSROOM_CLIENT_ID
-ARG CLASSROOM_CLIENT_SECRET
-ARG CLASSROOM_REDIRECT_URI
-
-# Set environment variables from build args (baked into image)
-ENV SERVICE_ACCOUNT_KEY=$SERVICE_ACCOUNT_KEY
-# Map GOOGLE_CLIENT_ID/SECRET to AUTH_GOOGLE_ID/SECRET (used by NextAuth)
-ENV AUTH_GOOGLE_ID=$GOOGLE_CLIENT_ID
-ENV AUTH_GOOGLE_SECRET=$GOOGLE_CLIENT_SECRET
-ENV NEXTAUTH_SECRET=$NEXTAUTH_SECRET
 ENV NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL
-ENV OPENAI_API_KEY=$OPENAI_API_KEY
-ENV FIREBASE_PROJECT_ID=$FIREBASE_PROJECT_ID
-ENV FIREBASE_CLIENT_EMAIL=$FIREBASE_CLIENT_EMAIL
-ENV FIREBASE_PRIVATE_KEY=$FIREBASE_PRIVATE_KEY
-ENV NEXT_PUBLIC_FIREBASE_API_KEY=$NEXT_PUBLIC_FIREBASE_API_KEY
-ENV NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=$NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
-ENV NEXT_PUBLIC_FIREBASE_PROJECT_ID=$NEXT_PUBLIC_FIREBASE_PROJECT_ID
-ENV NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=$NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
-ENV NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=$NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
-ENV NEXT_PUBLIC_FIREBASE_APP_ID=$NEXT_PUBLIC_FIREBASE_APP_ID
-ENV NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID=$NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
-ENV GOOGLE_TEXT_TO_SPEECH_API_KEY=$GOOGLE_TEXT_TO_SPEECH_API_KEY
-ENV ACCESS_KEY=$ACCESS_KEY
-ENV DISCORD_WEBHOOK_URL=$DISCORD_WEBHOOK_URL
-ENV GOOGLE_GENERATIVE_AI_API_KEY=$GOOGLE_GENERATIVE_AI_API_KEY
-ENV VERTEX_CLIENT_EMAIL=$VERTEX_CLIENT_EMAIL
-ENV VERTEX_PRIVATE_KEY=$VERTEX_PRIVATE_KEY
-ENV CLASSROOM_CLIENT_ID=$CLASSROOM_CLIENT_ID
-ENV CLASSROOM_CLIENT_SECRET=$CLASSROOM_CLIENT_SECRET
-ENV CLASSROOM_REDIRECT_URI=$CLASSROOM_REDIRECT_URI
+COPY --from=pruner /app/out/full/ ./
+RUN pnpm turbo run build --filter=reading-advantage
 
-# Placeholder DATABASE_URL for build time (real one set via --set-env-vars at runtime)
-ENV DATABASE_URL="postgresql://placeholder:placeholder@localhost:5432/placeholder?schema=public"
-ENV NODE_OPTIONS="--max-old-space-size=32768"
-
-# Copy package files
-COPY package*.json ./
-
-# Install dependencies
-RUN npm ci --legacy-peer-deps
-
-# Copy Prisma schema and generate client
-COPY prisma ./prisma/
-RUN npx prisma generate
-
-# Copy remaining source code
-COPY . .
-
-# Build Next.js application
-RUN npm run build
-
-# Expose port
-EXPOSE 3000
-
-# Start the application
-CMD ["npm", "start"]
+FROM node:22-alpine AS runner
+ENV HOSTNAME=0.0.0.0
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV PORT=8080
+WORKDIR /app
+RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
+COPY --from=builder --chown=nextjs:nodejs /app/apps/reading-advantage/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/apps/reading-advantage/.next/static ./apps/reading-advantage/.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/apps/reading-advantage/public ./apps/reading-advantage/public
+COPY --from=builder --chown=nextjs:nodejs /app/apps/reading-advantage/docker-entrypoint.sh ./docker-entrypoint.sh
+USER nextjs
+EXPOSE 8080
+ENTRYPOINT ["/bin/sh", "./docker-entrypoint.sh"]
+CMD ["node", "apps/reading-advantage/server.js"]

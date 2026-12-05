@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover (light gates)
+commits: 7fcd47c9ad0cb3ee58ca9c0b18dc9cccda247307
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="xp-activity-log-canonical-id-red|submit-rating-xp-red|xp-ledger-key"' ; exit=0; suites_passed=3; tests_passed=42; tests_total=42
+files_changed: apps/reading-advantage/actions/rating.ts; apps/reading-advantage/server/activity-target.ts; apps/reading-advantage/server/controllers/user-controller.ts
+plan_updates: P5.6c marked [x] with [commit: 7fcd47c9a] and Green evidence (decision: ledger key stays the persisted activity row id; P5.6a key moved to the rating row id)
+known_failures: none; the DATABASE_URL warning persists but tests run on the stateful DB fake
+handoff: P5.6c is complete on 7fcd47c9a. resolveCanonicalActivityTarget resolves every accepted target to its stored server id before activity-row lookup; processActivityLog stores the canonical target, reuses the unique row, and awards on its id; submitRating awards against its persisted ARTICLE_RATING row id, so both routes share one row and one ledger key with one award. P5.6a guarantees hold. Caller and tenant checks and unknown-target fail-closed are unchanged. Regression on the commit: rating 16 passed, actions 20 passed, xp-authority 177 passed with 14 skipped, questions|controllers 143 passed, check-types exit 0, eslint 0 errors on changed files. No Red test changed. role_base_sha 87f04dce031517ad415e6ed646eb84d123b3de9d is in HEAD ancestry. Final Green HEAD follows the plan-evidence commit.
+END_MEASURE_AGENT_RESULT
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="xp-activity-log-canonical-id-red|submit-rating-xp-red|xp-ledger-key"'

@@ -1,0 +1,17 @@
+RED_TEST_COMMAND: bash measure/tracks/reading_standard_base_20261126/checks/p5-6b-build-contract-red.sh
+
+MEASURE_AGENT_RESULT
+role: Measure Mid Red
+status: pass
+track: reading_standard_base_20261126
+phase: Phase P5: Production data migration and cutover, P5.7 build image contract
+baseline_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15
+role_base_sha: e15b35250afbd59deb34e68cdae9512820ac5942
+resulting_HEAD: this report commit, identified by its Git HEAD
+commits: this commit contains the check and run log; final SHA is reported after commit
+tests_run: the RED_TEST_COMMAND exits 0 on Green's working-tree cloudbuild-web.yaml with PASS=5, FAIL=0. A scratch copy of role-base cloudbuild-web.yaml exits 1 because its anchored build -t value is not the exact image tag. A scratch copy with the images list entry removed exits 1 at the images-list assertion. A scratch copy with a fourth stray image reference exits 1 because image-tag occurrences do not match the three validated roles. No setup errors occurred.
+files_changed: measure/tracks/reading_standard_base_20261126/checks/p5-6b-build-contract-red.sh; measure/runs/reading_standard_base_20261126/red-e15b352-p57img.log
+plan_updates: none; only the requested contract check and its Red log changed.
+known_failures: role-base Cloud Build YAML uses an anchor for the build image and an alias in images, so the role contract rejects the build -t value at HEAD. The updated check passes against Green's uncommitted literal image values.
+handoff: The check validates the build step's single -t value, the push step's sole image argument, and the single images-list entry against the plan tag. It also rejects any additional tag occurrence. Green's six uncommitted files and generated gate evidence were left untouched and unstaged.
+END_MEASURE_AGENT_RESULT

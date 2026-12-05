@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P3: Server-owned XP",
+  "baseline_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "phase_base_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "role_base_sha": "6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f",
+  "audited_head_sha": "6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f",
+  "status": "pass",
+  "summary": "F1, F2, and F3 are fixed. All rerun tests pass. No new paid-award regression was found.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD at entry and after all commands: 6671f29650b4b5ce951088f0c6d2faa2b9ca9b7f. The remediation commit is 8efaabbb5cb1d9e2e5988ac2b64a4b60b8f54efe. The record commit changes only measure files.",
+    "F1 resolved: the unchanged same-handler zero-XP retry test passes. F2 resolved: the unchanged article completion after an incomplete start test passes. F3 resolved: the unchanged zero-XP cross-route retry test passes.",
+    "The full isolated database run exited 0: 16 suites and 123 tests passed. This includes the 107 committed tests and 16 temporary boundary probes. The script migrated the isolated database and removed its own container.",
+    "All 15 positive-XP activity types pass the start-to-completion matrix. Each start returns zero XP and creates no ledger row. Each completion awards the catalog amount and changes the account balance once.",
+    "The negative server award probe passes. It verifies an error and no ledger or balance change.",
+    "The short-answer and long-answer Start-then-answer tests pass. Paid cross-route retries, concurrent duplicates, and two-school history tests pass.",
+    "The xp-authority Jest run exited 0 with 27 suites and 150 tests passed. It skipped 14 live suites without a database. Those suites ran in the isolated database command.",
+    "The Reading app type check exited 0. The phase remediation diff passes git diff --check.",
+    "The live run reports three existing watchdog timer handles. Jest exits 0 and the script removes the container.",
+    "The temporary probe and its scratch copy were removed. No product or test file changed. No commit was made. The original gate log changes remain uncommitted."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git show --stat 8efaabbb5; git diff dc2f41938..6671f2965 -- packages/domain/src/games/mutations.ts apps/reading-advantage/server; git diff --check dc2f41938..6671f2965",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DATABASE_URL -u DIRECT_DATABASE_URL XP_LIVE_PORT=15475 XP_LIVE_CONTAINER=reading-xp-live-adversarial-6671f29 bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh \"xp-live\"' (exit 0; 123 passed; container removed)",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DATABASE_URL -u DIRECT_DATABASE_URL -u XP_LIVE_STRICT -u XP_LIVE_DB CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"xp-authority\"' (exit 0; 150 passed)",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types' (exit 0)",
+    "git rev-parse HEAD; git status --short; git diff --name-only HEAD -- apps/reading-advantage packages/domain (no changed paths)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/adversarial-testing-6671f29.json",
+    "measure/runs/reading_standard_base_20261126/adversarial-testing-6671f29.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The full live run passes all 123 tests, including the zero-XP cross-route retry."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The live activity matrix verifies separate start and completion requests, ledger rows, and the balance."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The final working tree has no changes in app or domain files."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The full isolated database run exits 0 and reports successful cleanup."
+    }
+  ]
+}

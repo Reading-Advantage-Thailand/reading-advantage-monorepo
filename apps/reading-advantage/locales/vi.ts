@@ -1289,6 +1289,8 @@ export default {
         },
       },
       lessonPage: {
+        "image unavailable": "Image unavailable",
+        "not available": "Not available",
         translatingContent: "Đang dịch nội dung...",
         translationError: "Đã xảy ra lỗi khi dịch nội dung.",
         retry: "Thử lại",
@@ -2373,6 +2375,9 @@ export default {
     },
   },
   components: {
+    questions: {
+      unavailable: "Question unavailable",
+    },
     mainNav: {
       home: "Trang chủ",
       about: "Về chúng tôi",
@@ -3200,6 +3205,7 @@ export default {
       printButton: "In bài viết",
     },
     articleCard: {
+      "image unavailable": "Image unavailable",
       raLevel: "Trình độ đọc là {raLevel}",
       cefrLevel: "Trình độ CEFR là {cefrLevel}",
       articleCardDescription:
@@ -3215,6 +3221,8 @@ export default {
       started: "Đã bắt đầu",
     },
     articleContent: {
+      "audio unavailable": "Audio unavailable",
+      translationUnavailable: "Translation unavailable",
       voiceAssistant: "Trợ lý giọng nói",
       soundButton: {
         play: "Phát âm thanh",
@@ -3795,6 +3803,15 @@ export default {
 
   selectType: {
     types: {
+      Article: "Bài",
+      Art: "Nghệ thuật",
+      "Novel Excerpt": "Trích đoạn tiểu thuyết",
+      Essay: "Tiểu luận",
+      Biography: "Tiểu sử",
+      Report: "Báo cáo",
+      Fiction: "Tiểu thuyết",
+      "Short Story": "Truyện ngắn",
+      "Non-Fiction": "Phi tiểu thuyết",
       fiction: "Tiểu thuyết",
       "Children's Fiction": "Tiểu thuyết thiếu nhi",
       "Early Readers": "Sách cho trẻ nhỏ",
@@ -4393,8 +4410,14 @@ export default {
       "Alien Encounter": "Gặp gỡ người ngoài hành tinh",
       "World War II Resistance": "Kháng chiến Thế chiến II",
       "Renaissance Adventure": "Cuộc phiêu lưu thời Phục hưng",
-    },
-  },
+      Health: "Health",
+  Technology: "Technology",
+  Poetry: "Poetry",
+},
+    Health: "Health",
+  Technology: "Technology",
+  Poetry: "Poetry",
+},
 
   genreEngagement: {
     genres: {

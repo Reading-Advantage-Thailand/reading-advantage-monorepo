@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P3: Server-owned XP",
+  "phase_base_sha": "8711c047f9206bd66fdd117c0e5074185773e9b2",
+  "role_base_sha": "20b6a5f5d146fe3d9381c4534defecd68747350b",
+  "audited_head_sha": "4f748e4852f5e735b0ac70f85dc2d4f3ab2b0f49",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "The delta 20b6a5f5d..4f748e4 changes apps/reading-advantage/server/xp-authority.ts (awardXpOnce), which decides who earns XP, plus eight test files and measure records. No route file, schema file or migration changed."
+  ],
+  "status": "superseded",
+  "superseded_reason": "The user stopped this review after adversarial testing found the same regression (adversarial F2) and a new Green fix will change HEAD. This file holds the findings I had when I stopped. It is not a full pass or fail of the delta.",
+  "summary": "High: 1. Critical: 0. Superseded by the user before completion. The fix b753dd4f5 lets a zero-XP activity log write a ledger row. That row blocks the later paid award for the same (user, type, row id) key, so the student gets a zero-XP duplicate. A live run proved the case for article_read. The code also shows the case for sa_question and la_question through the standard Start button. The effect is limited to the signed-in user: the key includes userId, no client value reaches an XP amount, and I found no cross-user, cross-tenant or injection effect.",
+  "blocking_findings": [
+    "F1 [High] review-b: apps/reading-advantage/server/xp-authority.ts:251-255 (fix b753dd4f5) removed the early return for xpEarned <= 0. Every zero-XP call now writes an xp_logs row. The activity-log route computes xpEarned from a client-controlled flag: user-controller.ts:379-386 sets completed from data.completed or activityStatus, and xpForActivityType returns 0 when completed is false (:147-153). The ledger key for that route is (user, activityType, user_activity row id) (user-controller.ts:399-404), and writeActivityRecord returns the same row id on a second call (:31-63). So an in-progress log blocks the completion log of the same type and target: the completion returns duplicate true and xpEarned 0, and no later call can pay. The standard UI triggers this, not only a hostile client: QuestionHeader sends a POST with only {activityType, articleId} when the student presses Start (components/questions/question-header.tsx:53-61, used with activityType sa_question and la_question at sa-question-card.tsx:345-352 and laq-question-card.tsx:277-285). answerSAQuestion pays 3 XP against the row (user, SA_QUESTION, article_id) (question-controller.ts:640-729) and getLAQuestionXP pays 5 XP against the row (user, LA_QUESTION, article_id) (question-controller.ts:1303-1360). Both rows are the row that the Start POST created, so both awards become zero-XP duplicates. The MC route is not affected by the Start button: its row target is question_id. Live proof: the Red test xp-live-chapter-read-xp 'an article started earlier still earns XP when the student completes it' fails on the real controller and a real Postgres: received {duplicate: true, xpEarned: 0}, expected {duplicate: false, xpEarned: 10}. The SA and LAQ cases come from code reading only; I ran no live test for them. Fix for Green: keep the xpEarned <= 0 early return in awardXpOnce by default, and let only the game completion callers (game-completion.ts:115 and the domain path) record a zero-XP key through an explicit option. Add a live test for the SA and LAQ Start-then-answer order."
+  ],
+  "nonblocking_findings": [
+    "F2 [Low] review-b: awardXpOnce no longer rejects a negative xpEarned. Before b753dd4f5 the guard xpEarned <= 0 returned early. Now a negative amount would insert a negative ledger row and lower users.xp (xp-authority.ts:194-210). No caller passes a negative value today: UserXpEarned values are 2 to 20 (components/models/user-activity-log-model.ts:34-50), xpForActivityType returns 0 or one of those values, and calculateGameXP returns an integer from 0 to 10 (packages/domain/src/games/xp.ts:24-36). Fix: keep an explicit xpEarned < 0 throw when F1 is repaired.",
+    "F3 [Low] review-b: zero-XP activity logs are not rate limited. user-controller.ts:387-390 consumes a credit only when xpEarned > 0. After b753dd4f5 each new zero-XP (type, target) pair also writes an xp_logs row, takes the user row lock and sets users.updatedAt (xp-authority.ts:161-210). The volume is bounded: verifyActivityTarget (server/activity-target.ts:69-140) requires the target to exist, so a user can write at most one row per content item and type. No XP moves. This item goes away if F1 is repaired by skipping the zero-XP ledger write on the activity-log route.",
+    "F4 [Medium, carried and known tech-debt RB6-F1] review-b: apps/reading-advantage/actions/rating.ts submitRating still inserts 10 XP into xp_logs for any articleId text with no existence check and no award key. It does not call awardXpOnce, so b753dd4f5 does not change it. It is outside this delta and not blocking here."
+  ],
+  "evidence": [
+    "HEAD was 4f748e4852f5e735b0ac70f85dc2d4f3ab2b0f49 at entry. HEAD was 990ecba925bb9ee2a70a5ab566d3afa9f3d16b88 at exit. The only change between them is the test file apps/reading-advantage/__tests__/xp-authority/xp-live-chapter-read-xp.test.ts (git diff --name-only 4f748e485..HEAD), added by another session as the Red test for this regression. The product code I audited is identical at both SHAs. Branch is reading/standard-base. I made no commit, no push and no edit outside measure/runs/reading_standard_base_20261126/. I never ran opencode, openchamber or build-graph.",
+    "Live run through heavy-run (priority p1, one command): XP_LIVE_PORT=15477 XP_LIVE_CONTAINER=reading-xp-live-review-b-4f748e4 bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh 'xp-live-chapter-read-xp'. Result: Tests: 1 failed, 2 passed, 3 total. The failing test is 'an article started earlier still earns XP when the student completes it' at xp-live-chapter-read-xp.test.ts:96 with received {duplicate: true, xpEarned: 0}. The script then reported xp_live_db_tests=0 and xp_live_db_removed=1. I used a separate port and container name because port 15432 was held by the protected container reading-review-a-p3-511891c; the protected containers were untouched.",
+    "Question asked: can the zero-XP path write ledger rows that a client controls? Yes for the signed-in user's own keys only. A client chooses completed false, the activity type and a target that passes verifyActivityTarget. The row holds xp_earned 0 and a key built from the user id, the type and a server row id. The client cannot choose the amount.",
+    "Question asked: can it block a later paid award for the same key? Yes. See F1. The block is permanent because the ledger row is never updated and the unique key (user_id, activity_id, activity_type) stays (packages/db/src/schema/analytics.ts:24).",
+    "Question asked: can it create a cross-user or cross-tenant effect? No. Every ledger key contains userId (xp-authority.ts:178-189), the user row lock is on the same user (:161-171), and the activity-log route keeps assertSelfOrAllowedStaff (user-controller.ts:343-345 area, unchanged). A staff member who posts for a student writes the same student-scoped key, as before the fix.",
+    "Game routes: a zero-XP game completion keys on game:<gameType>:<idempotencyKey> with a UUID per completion (game-completion.ts:90-92). The zero row now makes a retry of the same key a duplicate. This is the intended fix and it matches fire-once semantics. A client that reuses one key for a later, better completion gets zero XP; that harms only the same user and is by design.",
+    "Injection: the delta adds no raw SQL and no new input parsing. The activity type, target and user id go to eq() as bound parameters (xp-authority.ts:178-189). isGameTarget is a plain startsWith on a server-built string (:87-89).",
+    "A2 (consent-blind publish gate) does not apply: the delta has no draft-to-published change. A6 (registry overstatement) does not apply: I did not read a security 'resolved' claim in measure/tracks.md that this delta supports or contradicts, and the live Red test above is the one adversarial proof that is not green."
+  ],
+  "commands": [
+    "git rev-parse HEAD (entry, mid-run, exit); git log --oneline 20b6a5f5d..HEAD; git diff 20b6a5f5d..4f748e4 -- apps/reading-advantage/server/xp-authority.ts; git diff --name-only 4f748e485..HEAD",
+    "read xp-authority.ts, game-completion.ts, flashcard-completion.ts, user-controller.ts (activity log route, writeActivityRecord, xpForActivityType), activity-target.ts, question-controller.ts (answerSAQuestion, answerMCQuestion, getLAQuestionXP, rateArticle), stories-question-controller.ts award calls, actions/rating.ts, components/questions/question-header.tsx and the three question cards, packages/db/src/schema/analytics.ts, packages/domain/src/games/xp.ts",
+    "HEAVY_PRIORITY=p1 heavy-run.sh -c \"XP_LIVE_PORT=15477 XP_LIVE_CONTAINER=reading-xp-live-review-b-4f748e4 bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh 'xp-live-chapter-read-xp'\" -> 1 failed, 2 passed"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "route_to_green",
+  "confidence": "medium",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "xp-authority.ts:251-255 makes a started-then-completed article_read return {duplicate: true, xpEarned: 0}; xp-live-chapter-read-xp.test.ts:96 failed in my live run."},
+    {"axis": "test_meaning", "score": 3, "evidence": "xp-live-game-completion.test.ts proves the zero-XP game retry, but no test at 4f748e4 covered start-then-complete on the activity-log route."},
+    {"axis": "scope_discipline", "score": 3, "evidence": "The fix is a 3-line change in one function, but it changed the behavior of every awardXpOnce caller, not only the game route it targeted."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The live failure is proven for article_read; the SA and LAQ cases rest on code reading (question-controller.ts:724, :1355) and no live run."}
+  ]
+}

@@ -1,0 +1,39 @@
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set +e; CI=true pnpm --filter reading-advantage test --runInBand; app=$?; CI=true pnpm --filter @reading-advantage/auth test; auth=$?; bash measure/tracks/reading_standard_base_20261126/checks/plan-path-check.sh measure/tracks/reading_standard_base_20261126/plan.md; plan=$?; printf "APP_EXIT=%s AUTH_EXIT=%s PLAN_EXIT=%s\n" "$app" "$auth" "$plan"; [ "$app" -eq 0 ] && [ "$auth" -eq 0 ] && [ "$plan" -eq 0 ]'
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: reading_standard_base_20261126
+phase: final acceptance
+task: P5 follow-up fixes FA-F2 to FA-F5
+phase_base_sha: 1ac18ad6ccb32d14ab3f5f034647cd4948f51c15
+role_base_sha: 304d219689c67c62121e8c5f05aeb1a7f66f5e73
+red_commits: 304d21968 (final-acceptance FAIL at 304d21968)
+implementation_commit: 17c8027e6, 9f35f1568, b9836124b, dcd7a993f, 2a1704c20
+plan_evidence_commit: 2a1704c20 (commit tags on every done task)
+resulting_HEAD: 2a1704c200ea7365e4cc03906656107c66bb5b1a (before this log commit)
+
+Tests:
+- GREEN_TEST_COMMAND exits 0 with APP_EXIT=0 AUTH_EXIT=0 PLAN_EXIT=0. Reading Jest gate: 215 suites passed, 14 skipped; 1565 tests passed, 14 skipped. Auth Vitest run: 36 files passed, 3 skipped; 359 tests passed, 9 skipped. plan-path-check: 741 lines, 102 checked, 0 failed.
+- The db suite is not in GREEN_TEST_COMMAND because its 40 failures stand and are proven pre-existing (evidence below). A separate full db run at HEAD reports 16 failed files and 40 failed tests: 31 company-identity integration tests that require COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL and live Postgres or PgBouncer, absent on this machine, plus 9 other-track governance tests.
+- Phase-base comparison in a scratch worktree (symlinked node_modules, removed after): the same 9 governance tests fail at 1ac18ad6c in drizzle045-phase1-contracts-adversarial (migration count consistent between schema map and live filesystem; filesystem and doc surface in lockstep), drizzle045-phase2-contracts-adversarial (all expected migration files present on disk; every migration file in the EXPECTED_MIGRATION_FILES allowlist), drizzle045-phase3-integration-gates (_journal.json exposes one entry per committed migration), journal-integrity (every journal tag present in scripts/sentinels.ts), primary-deploy-gate-contract (sentinel probe for the migration the doctor requires; latest journal migration in the doctor check), wave2-migration-seed-governance (0022, 0023, 0024 sentinel parity). One company-identity file probed at phase base fails with the identical missing-env error. The remaining 9 company-identity files fail at HEAD with the same error. The failing set is equal, so the db remainder is baseline-equal and env-gated, not a product regression. P5 added no migration and the journal stays 0000-0076.
+- The 4 failing reading suites at HEAD (activitylog-payload, activitylog-target, activitylog-target-types, jest30-config.contract: 10 tests) pass 28 of 28 at phase base and fail identically at e2e3e618d, so the breakage comes from the reviewed P5.6 window, not from P5.9, P5.10, or the release.
+- p5-6b-build-contract-red.sh exits 0 with PASS=5 FAIL=0 (replacement check for the retired build-config.sh path).
+- bash measure/doctor.sh exits 1 at the architecture step with 'Analyzer input snapshot hash does not match current bytes' at HEAD, at phase base 1ac18ad6c, and on origin/master d01ba7227. Same tool failure in all three trees.
+- git diff --check exits 0 on the changed files. No secret value was written. No repo-graph or build-graph ran.
+
+Implementation:
+- FA-F1: the r3 P5 acceptance audited 93a188ede and did not cover the deploy-plan doc change in HEAD 304d21968. A fresh P5 acceptance follows this round.
+- FA-F2: the three P2 activitylog suites mocked a stored article row without an id, but the reviewed P5.6c contract (task P5.6c, Green 7fcd47c9a and 4054891c7, Review B PASS at 7948a3f06) keys awards on the persisted row id, so resolution returned unknown and the route answered 400. The fix gives each mocked stored row its queried id; all 200 and 400 assertions stand unchanged. The jest30 contract pinned a single-entry setupFilesAfterEnv, but P5.6e (task P5.6e, Green 45b9492ef) added jest.signin-parity-env.ts on purpose; the assertion now pins jest.setup.ts first with the reviewed second entry optional. Production serves these paths with 200 on real data: the 2026-12-05 night smoke on reading_advantage_v2 passed articles, mcq, answer, game, xp-logs, and rating, and 192 xp-authority tests pass.
+- FA-F3: measure/tech-debt.md curated from 58 to 49 lines by moving 9 closed or pointer rows verbatim to measure/tech-debt-archive.md (new file; the 2026-06-03 Resolved row, 4 typescript7 pointer rows, 2 storytime test-gap pointer rows, the F7 pointer row, the P5.8a/b/c pointer row). The header now points at the archive. phase-7-closeout.test.ts passes (13 tests).
+- FA-F4: the 8 unprefixed gates/build-merge tokens now carry the full measure/tracks/reading_standard_base_20261126/ prefix. plan-path-check exits 0.
+- FA-F5: the doctor architecture failure is identical at HEAD, phase base, and origin/master, so it is a repo-wide tool failure outside this track. No hash was refreshed: the repo hashing policy forbids broadening hash machinery.
+- FA-N2 and FA-N3: acceptance.md no longer says the record waits on P4.8; the p5-6b replacement check (PASS=5 FAIL=0) is recorded here. FA-N1 stays as recorded tech debt. FA-N4 left alone: measure/tracks.md lives on master.
+- Every [x] task line in plan.md now carries a [commit: <sha>] tag (73 of 73). No product code changed in this round. P5.10 remains [x] after review; P5.8 remains [x] with night evidence.
+
+files_changed: apps/reading-advantage/__tests__/qa-lesson-page/activitylog-payload.test.ts; apps/reading-advantage/__tests__/qa-lesson-page/activitylog-target.test.ts; apps/reading-advantage/__tests__/qa-lesson-page/activitylog-target-types.test.ts; apps/reading-advantage/__test__/jest30-config.contract.test.ts; measure/tech-debt.md; measure/tech-debt-archive.md (new); measure/tracks/reading_standard_base_20261126/plan.md (commit tags and FA-F4 prefixes); measure/tracks/reading_standard_base_20261126/acceptance.md (FA-N2 and FA-N3 wording); measure/runs/reading_standard_base_20261126/green-2a1704c-p5fa.log (this evidence log, supersedes green-dcd7a99-p5fa.log)
+new_files_added: measure/tech-debt-archive.md; measure/runs/reading_standard_base_20261126/green-2a1704c-p5fa.log
+plan_updates: commit tags on all 73 done tasks; FA-F4 prefixes; F6 deploy-plan note; acceptance wording; P5.8 and P5.10 evidence already recorded
+handoff: Re-run final acceptance at the log-commit HEAD. The reading gate, auth suite, and plan-path-check exit 0. The db remainder is proven baseline-equal at 1ac18ad6c (31 env-gated company-identity tests plus 9 other-track governance tests). The doctor failure is proven repo-wide (phase base and origin/master d01ba7227 fail identically). Immutable phase_base_sha=1ac18ad6ccb32d14ab3f5f034647cd4948f51c15. Final Green HEAD after the evidence-log commit follows in the session handoff.
+dispositions: FA-F1=FIX; FA-F2=FIX; FA-F3=FIX; FA-F4=FIX; FA-F5=CONTEST(same analyzer hash failure at phase base 1ac18ad6c and at origin/master d01ba7227, a repo-wide tool failure outside this track, and the repo hash policy forbids a refresh)
+END_MEASURE_AGENT_RESULT

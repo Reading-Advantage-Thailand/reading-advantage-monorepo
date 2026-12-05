@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P4: Proxy, final gates, and the final review deploy",
+  "baseline_sha": "85fd51858fd1abb54509a9ae9c09fefd5c5f6408",
+  "role_base_sha": "85fd51858fd1abb54509a9ae9c09fefd5c5f6408",
+  "phase_base_sha": "8c87632de125057e93da7706eb0c8bd1b9809750",
+  "audited_head_sha": "85fd51858fd1abb54509a9ae9c09fefd5c5f6408",
+  "security_applicability": "applicable",
+  "security_applicability_evidence": [
+    "test-strategy.md:71-83,295-311 requires P4 security review. The phase diff adds a migration entry point, role rewrite, tests, and database deployment instructions."
+  ],
+  "status": "fail",
+  "summary": "The local tests and Bash syntax checks pass. The runbook rejects its own source commits. The migration command does not enforce count drift.",
+  "blocking_findings": [
+    "F1 [Blocker] review-b: measure/tracks/reading_standard_base_20261126/review-deploy.md:66-67,105,338-339,614-623. The source gates stop on both committed Red test files. The selected MIGRATE_SHA is 3e587db2c88b2e8857736fa2a536f1d750cdd3dd. Its actual diff from EXACT_SHA contains five files, not three. Sections 0, 1, 3.2 and 6.1 cannot pass on this HEAD. Align the archive pathspec and provenance checks with the approved three shipped files without weakening the source checks.",
+    "F2 [Major] review-b: packages/db/scripts/review-migrate.ts:28-47; packages/db/src/review-role-rewrite.ts:128-144; measure/tracks/reading_standard_base_20261126/review-deploy.md:861. The entry point never supplies expectedCounts. The rewrite accepts a different source count when this option is absent. The job only logs the counts, contrary to the stated fail-closed behavior. Enforce the approved counts against the actual copy before migration.",
+    "F3 [Major] review-b: packages/db/src/review-role-rewrite.ts:74-91; packages/db/scripts/review-migrate.ts:31-34; review-db-owner-design.md section 3.1. Target validation excludes only the two named production roles, the other target, and the pg_ prefix. It does not ensure that a configured target is an approved review-only role. Validate an explicit review-only allowlist before migration.",
+    "F4 [Major] review-b: measure/tracks/reading_standard_base_20261126/review-deploy.md:558-581. The setup grants the owner role before it checks existing role attributes or memberships. It checks only the direct memberships of the login. It does not check either review role's memberships. Verify both roles and their effective privilege boundaries before the grant. Verify the resulting membership after the grant."
+  ],
+  "nonblocking_findings": [
+    "F5 [Minor] review-b: packages/db/scripts/review-migrate.ts:17-25,43-47. The entry point relies on the external job guard to restrict database identity. Add a review-only identity check at this entry point as defense in depth. The documented job already checks identity before writes."
+  ],
+  "evidence": [
+    "HEAD at entry and exit: 85fd51858fd1abb54509a9ae9c09fefd5c5f6408; branch reading/standard-base; phase base is an ancestor.",
+    "The phase-base, subject SHA, and working-tree diffs for packages/db/drizzle are empty. review-migrate.ts:26-50 creates a fresh scratch folder and removes it in finally. The real-folder tests pass the byte compare, exact-token and leftover checks.",
+    "F1: git diff --name-only f687dc627717dc8d60c739c00582d1d6c49330c2 3e587db2c88b2e8857736fa2a536f1d750cdd3dd -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs lists packages/db/package.json, packages/db/scripts/review-migrate.ts, packages/db/src/review-role-rewrite.ts, and both new src/__tests__ files. The same source diff from MIGRATE_SHA to HEAD is empty. The section 0 exclusion list leaves the two tests. Both runtime files exist at MIGRATE_SHA. Dockerfile:18-32 copies packages into the pruner and copies out/full into builder. No image build ran.",
+    "Section 6.0: review-deploy.md:560-568 creates both review roles NOLOGIN NOINHERIT and grants only review_audit_owner to reading_review_runtime WITH INHERIT FALSE, SET TRUE. No production durable-job role membership grant occurs in the audited code or runbook. For newly created roles, their attributes satisfy 0052:192-212. The queue role receives only INSERT and SELECT on two audit tables (0052:214-217). The database owner can grant CREATE on public and transfer ownership with SET membership. 0052:245-251 then revokes CREATE. PostgreSQL 17 permits SET ROLE within a transaction with SET TRUE. 0054:29-72 has four SET/RESET pairs. This is a static privilege analysis, not a live SQL test.",
+    "review-deploy.md:70-88,439-448,467-529,713-733,797-858 places runtime resources in reading-advantage and builds/AR in primary-advantage. Lines 484-493 check the AR reader without granting it. Line 502 uses --condition=None. Production service commands are describe only (148-150,956-958). The optional PUBLIC CONNECT check reads only (585-600). The production revoke is a PM-decision item (602).",
+    "review-deploy.md:780-786 sets FULL_CONNECTION before the guard and uses the approved review role names. Lines 826-849 read the task service account and check DATABASE_URL valueFrom.secretKeyRef.name, not a literal value. No actual secret value appears in the changed code or runbook.",
+    "migration.ts:192-230 wraps all migration statements and ledger inserts in one client.begin transaction. The failed migration rolls back that run. Seed commands follow && at review-deploy.md:785. Section 6.3.0 lines 753-758 only reads current identity, public table count, and ledger presence. No live empty-state assertion ran.",
+    "A2 not applicable: the diff has no draft-to-published transition. A6: measure/tracks.md:47-50 remains active and defers review deployment. The registry diff is empty.",
+    "The two targeted Vitest files pass all 25 tests. bash -n passes all 26 runbook Bash blocks. The tests do not evaluate the actual archive diff gate or the migration entry point count guard. No cloud, SQL, network, or deployment command ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git branch --show-current; git status --short; git merge-base --is-ancestor 8c87632de HEAD",
+    "git diff --name-status 8c87632de..HEAD; git diff --exit-code 8c87632de..HEAD -- packages/db/drizzle; git diff --exit-code -- packages/db/drizzle",
+    "git log -1 --format=%H -- packages/db/scripts/review-migrate.ts; git diff --name-only EXACT_SHA MIGRATE_SHA -- apps packages package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs (five paths)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/reading-standard-base && pnpm --filter @reading-advantage/db exec vitest run src/__tests__/review-role-rewrite.test.ts src/__tests__/review-deploy-runbook.test.ts' (exit 0; 25 pass)",
+    "Python extracted each fenced Bash block and passed its text to bash -n via subprocess stdin (26 exit 0)",
+    "git ls-tree -r --name-only 3e587db2c -- packages/db/scripts/review-migrate.ts packages/db/src/review-role-rewrite.ts; git diff --name-only 8c87632de..HEAD -- measure/tracks.md"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/review-b-85fd518.json",
+    "measure/runs/reading_standard_base_20261126/review-b-85fd518.log"
+  ],
+  "test_strategy_violations": [
+    "F1/F2: The tests do not prove the actual archive guard or the count-drift guard at the migration entry point."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "The actual source diff from EXACT_SHA to MIGRATE_SHA contains five files, so review-deploy.md:620 exits before archive creation."},
+    {"axis": "test_meaning", "score": 3, "evidence": "All 25 targeted cases pass, but review-migrate.ts:28-47 omits the tested expectedCounts option."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "git diff --name-status 8c87632de..HEAD lists the runbook, code, tests and role records; the drizzle tree is unchanged."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The two targeted test files and 26 Bash syntax checks pass; no live PostgreSQL or image build result exists."}
+  ]
+}

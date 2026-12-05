@@ -1,0 +1,6 @@
+[5/5] STEP 5/5: CMD ["node", "apps/reading-advantage/server.js"]
+--> Using cache deadbeef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+[5/5] COMMIT reading-standard-base-review:local
+--> deadbeef1234
+Successfully tagged localhost/reading-standard-base-review:local
+deadbeef1234567890abcdef1234567890abcdef1234567890abcdef1234567890

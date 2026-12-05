@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "reading_standard_base_20261126",
+  "phase": "Phase P3: Server-owned XP",
+  "baseline_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "phase_base_sha": "8711c047fc206bd66fdd117c0e5074185773e9b2",
+  "role_base_sha": "2dc16d47d674e5d75bfe3208f57b5d9d4e9e3021",
+  "audited_head_sha": "2dc16d47d674e5d75bfe3208f57b5d9d4e9e3021",
+  "status": "fail",
+  "summary": "F1 and F2 are fixed. The activity lifecycle matrix and negative award guard pass. A zero-XP retry across the two game handlers returns the wrong duplicate flag.",
+  "blocking_findings": [
+    "F3 [Blocker] adversarial-testing: A zero-XP game completion returns duplicate:false when the client retries through the APK handler. Both responses have HTTP 200 and zero XP. FR-3 requires duplicate:true on the retry. The live test xp-live-cross-route-replay.test.ts:199 proves the wrong response. Route: jr-green. The changed zero-XP path in game-completion.ts:125 and xp-authority.ts records no shared ledger key. Apply the round limit before remediation."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD at entry and after all test commands was 2dc16d47d674e5d75bfe3208f57b5d9d4e9e3021. The remediation commit is c5eb7941165f507767d90392a7b5de404a899a13. The next commit changes only measure files.",
+    "F1 resolved: the unchanged same-handler zero-XP retry test passes. F2 resolved: the unchanged article completion test after the incomplete start passes.",
+    "The full live database run exited 1 with 15 suites passed, 1 failed; 122 tests passed, 1 failed. It migrated the isolated database and printed xp_live_db_removed=1. The 106 existing live tests pass.",
+    "The temporary activity lifecycle matrix covers all 15 positive-XP activity types. Each start returns zero XP and creates no ledger row. Each completion returns the catalog amount and changes the balance once. All 15 cases pass.",
+    "The negative server award probe rejects the amount and leaves the ledger and balance unchanged. It passes.",
+    "The new Green tests for short-answer and long-answer Start-then-answer order pass. Paid cross-route retries, concurrent duplicates, and two-school history tests pass.",
+    "F3 is the only failing assertion. The zero-XP cross-route retry returns duplicate:false instead of true. The amount remains zero.",
+    "The Jest xp-authority run exited 0 with 27 suites and 150 tests passed, and 14 live suites skipped without a database. The app type check exited 0.",
+    "The passing temporary probe was moved out of the repository to /tmp/opencode/reading-p3-2dc16d4-zero-boundary-probe.test.ts. The failing test is the only change at dc2f41938857ddc27dc5c7ea21368fbd170e99dc.",
+    "At exit the test-only commit has audited HEAD 2dc16d47d674e5d75bfe3208f57b5d9d4e9e3021 as its parent. No product code changed. The isolated script removed its container. The existing gate logs stay uncommitted."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git show --stat c5eb79411; git diff 990ecba92..2dc16d47d -- apps/reading-advantage/server",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DATABASE_URL -u DIRECT_DATABASE_URL XP_LIVE_PORT=15474 XP_LIVE_CONTAINER=reading-xp-live-adversarial-2dc16d4 bash measure/tracks/reading_standard_base_20261126/checks/xp-live-db.sh \"xp-live\"' (exit 1; 122 passed, 1 failed; container removed)",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'env -u DATABASE_URL -u DIRECT_DATABASE_URL -u XP_LIVE_STRICT -u XP_LIVE_DB CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"xp-authority\"' (exit 0; 150 passed)",
+    "HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter reading-advantage check-types' (exit 0)",
+    "git diff --check -- apps/reading-advantage/__tests__/xp-authority/xp-live-cross-route-replay.test.ts; git rev-parse HEAD; git rev-parse HEAD^ (before and after the test-only commit)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_standard_base_20261126/adversarial-testing-2dc16d4.json",
+    "measure/runs/reading_standard_base_20261126/adversarial-testing-2dc16d4.log",
+    "apps/reading-advantage/__tests__/xp-authority/xp-live-cross-route-replay.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The new zero-XP cross-route retry test fails on the duplicate flag."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The 15 activity lifecycle cases prove start and completion state in real Postgres."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The zero-XP remediation isolates the game path but does not preserve both handler orders."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The full live run reports one specific assertion failure and successful container removal."
+    }
+  ]
+}
