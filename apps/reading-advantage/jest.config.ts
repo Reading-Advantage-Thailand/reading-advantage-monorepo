@@ -16,7 +16,7 @@ const config: Config = {
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
   testEnvironment: "jsdom",
   testPathIgnorePatterns: ["<rootDir>/tests/e2e/"],
-  transformIgnorePatterns: ["/node_modules/(?!next-intl|use-intl)/"],
+  transformIgnorePatterns: ["/node_modules/(?!next-intl|use-intl|oxc-parser)/"],
   moduleNameMapper: {
     "^@reading-advantage/advantage-play-kit$": "<rootDir>/../../packages/advantage-play-kit/src/index.ts",
     "^@reading-advantage/advantage-play-kit/(react|presentation)$": "<rootDir>/../../packages/advantage-play-kit/dist/$1/index.js",

@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   productionBrowserSourceMaps: false,
-  serverExternalPackages: ["text-readability-ts"],
+  serverExternalPackages: ["text-readability-ts", "oxc-parser"],
   async headers() {
     return [
       {
