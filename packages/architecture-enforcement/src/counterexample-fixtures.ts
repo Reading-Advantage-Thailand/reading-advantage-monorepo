@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { posix, resolve } from "node:path";
-import ts from "typescript";
+import ts from "typescript5";
 import { z } from "zod";
 import databaseCounterexampleData from "./config/database-counterexamples.v1.json";
 import providerCounterexampleData from "./config/provider-counterexamples.v1.json";

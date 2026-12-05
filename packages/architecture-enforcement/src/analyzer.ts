@@ -1,6 +1,6 @@
 import { access, readFile } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
-import ts from "typescript";
+import ts from "typescript5";
 import { z } from "zod";
 import {
   architectureConfigSchema,

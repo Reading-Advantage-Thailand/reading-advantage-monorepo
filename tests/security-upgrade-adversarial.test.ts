@@ -807,7 +807,7 @@ const GUARD_FUNCTION_NAMES = [
 
 /**
  * Loads the real guard code from the source file of the guard test. The code
- * is not copied and not edited. The TypeScript compiler removes the type
+ * is not copied and not edited. The esbuild transform removes the type
  * marks. The function bodies stay the same as the ones that the guard test
  * runs.
  */
@@ -817,10 +817,10 @@ function loadGuardImplementation(): Record<string, unknown> {
   parts.push(extractBlock(src, "const REQUIRED_OVERRIDE_PINS"));
   const code = parts.join("\n\n");
   const require = createRequire(import.meta.url);
-  const ts = require("typescript") as typeof import("typescript");
-  const transpiled = ts.transpileModule(code, {
-    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
-  }).outputText.replace(/^\s*export\s*\{\s*\}\s*;?\s*$/m, "");
+  const esbuild = require("esbuild") as typeof import("esbuild");
+  const transpiled = esbuild
+    .transformSync(code, { loader: "ts", format: "esm", target: "es2022" })
+    .code.replace(/^\s*export\s*\{\s*\}\s*;?\s*$/m, "");
   const factory = new Function(
     `${transpiled}\nreturn { ${GUARD_FUNCTION_NAMES.join(", ")}, REQUIRED_OVERRIDE_PINS };`,
   ) as () => Record<string, unknown>;

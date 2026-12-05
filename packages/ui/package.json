@@ -20,8 +20,9 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && tsc -p tsconfig.build.json --emitDeclarationOnly",
     "dev": "tsup --watch",
+    "dev:dts": "tsc -p tsconfig.build.json --emitDeclarationOnly --watch",
     "test": "vitest run",
     "lint": "eslint src/"
   },
