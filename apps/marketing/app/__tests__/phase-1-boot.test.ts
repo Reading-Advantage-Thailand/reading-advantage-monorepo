@@ -64,7 +64,7 @@ describe("Phase 1: Vinext Scaffold + Monorepo Integration boot smoke", () => {
       expect(plugins.some((p) => p.name === "vinext")).toBe(true);
       const paths = (tsconfig.compilerOptions as Record<string, unknown>)
         .paths as Record<string, string[]>;
-      expect(paths["@/*"]).toEqual(["app/*"]);
+      expect(paths["@/*"]).toEqual(["./app/*"]);
     });
   });
 

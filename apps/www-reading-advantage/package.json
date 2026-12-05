@@ -71,6 +71,7 @@
     "eslint": "catalog:",
     "eslint-config-next": "catalog:",
     "jsdom": "catalog:",
+    "oxc-parser": "0.148.0",
     "postcss": "catalog:",
     "tailwindcss": "catalog:",
     "tsx": "catalog:",

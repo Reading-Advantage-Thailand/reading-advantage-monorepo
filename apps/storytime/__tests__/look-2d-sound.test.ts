@@ -12,7 +12,7 @@
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
-import ts from "typescript";
+import * as oxc from "./helpers/oxc-ast";
 import { describe, expect, it } from "vitest";
 import { parseCss } from "./helpers/css-rules";
 
@@ -43,39 +43,32 @@ const WEBGL_CONTEXTS = new Set(["webgl", "webgl2", "experimental-webgl"]);
  * @returns The violations, each with the kind of the hit.
  */
 function scanSource(fileName: string, text: string): string[] {
-  const kind = fileName.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
-  const source = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true, kind);
+  const source = oxc.parseSource(fileName, text, fileName.endsWith(".tsx") ? "tsx" : "ts");
   const hits: string[] = [];
-  const visit = (node: ts.Node): void => {
+  const visit = (node: oxc.AstNode): void => {
+    const specifier = oxc.moduleSpecifier(node);
     if (
-      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
-      node.moduleSpecifier &&
-      ts.isStringLiteralLike(node.moduleSpecifier) &&
-      BANNED_MODULES.some((pattern) => pattern.test((node.moduleSpecifier as ts.StringLiteralLike).text))
+      specifier &&
+      oxc.isStringLiteralLike(specifier) &&
+      BANNED_MODULES.some((pattern) => pattern.test(oxc.stringValue(specifier)))
     ) {
-      hits.push(`import ${(node.moduleSpecifier as ts.StringLiteralLike).text}`);
+      hits.push(`import ${oxc.stringValue(specifier)}`);
     }
-    if (ts.isIdentifier(node) && BANNED_IDENTIFIERS.has(node.text)) hits.push(`identifier ${node.text}`);
-    if (ts.isCallExpression(node)) {
-      const callee = node.expression;
-      const name = ts.isPropertyAccessExpression(callee)
-        ? callee.name.text
-        : ts.isIdentifier(callee)
-          ? callee.text
-          : "";
-      const first = node.arguments[0];
-      if (name === "getContext" && first && ts.isStringLiteralLike(first) && WEBGL_CONTEXTS.has(first.text)) {
-        hits.push(`getContext ${first.text}`);
+    if (oxc.isIdentifier(node) && BANNED_IDENTIFIERS.has(oxc.identifierName(node))) hits.push(`identifier ${oxc.identifierName(node)}`);
+    const call = oxc.callParts(node);
+    if (call) {
+      const callee = call.callee;
+      const member = callee ? oxc.memberAccess(callee) : null;
+      const name = member ? member.name : callee && oxc.isIdentifier(callee) ? oxc.identifierName(callee) : "";
+      const first = call.args[0];
+      if (name === "getContext" && first && oxc.isStringLiteralLike(first) && WEBGL_CONTEXTS.has(oxc.stringValue(first))) {
+        hits.push(`getContext ${oxc.stringValue(first)}`);
       }
     }
-    if (
-      (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) &&
-      ts.isIdentifier(node.tagName) &&
-      node.tagName.text === "canvas"
-    ) {
+    if (oxc.isJsxTag(node) && (node.name as oxc.AstNode).type === "JSXIdentifier" && oxc.identifierName(node.name as oxc.AstNode) === "canvas") {
       hits.push("jsx canvas");
     }
-    ts.forEachChild(node, visit);
+    oxc.forEachChild(node, visit);
   };
   visit(source);
   return hits;

@@ -14,7 +14,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import ts from "typescript";
+import * as oxc from "./helpers/oxc-ast";
 import { lastCompound, lengthPx, parseCss, selectorParts, type CssRule } from "./helpers/css-rules";
 
 const app = resolve(import.meta.dirname, "..");
@@ -97,42 +97,42 @@ function readLookCss(): string {
  * @returns The class lists of the elements.
  */
 function classSitesOf(file: string, source: string): ClassSite[] {
-  const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const tree = oxc.parseSource(file, source, "tsx");
   const constants = new Map<string, string>();
-  const collect = (node: ts.Node): void => {
+  const collect = (node: oxc.AstNode): void => {
+    const declaration = oxc.variableDeclaration(node);
     if (
-      ts.isVariableDeclaration(node) &&
-      ts.isIdentifier(node.name) &&
-      node.initializer &&
-      ts.isStringLiteral(node.initializer)
+      declaration &&
+      oxc.isIdentifier(declaration.id) &&
+      declaration.init &&
+      oxc.isStringLiteral(declaration.init)
     ) {
-      constants.set(node.name.text, node.initializer.text);
+      constants.set(oxc.identifierName(declaration.id), oxc.stringValue(declaration.init));
     }
-    ts.forEachChild(node, collect);
+    oxc.forEachChild(node, collect);
   };
   collect(tree);
   const sites: ClassSite[] = [];
   const counted = new Set<string>();
-  const visit = (node: ts.Node): void => {
-    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
-      const tag = node.tagName.getText(tree);
-      for (const attribute of node.attributes.properties) {
-        if (!ts.isJsxAttribute(attribute) || attribute.name.getText(tree) !== "className") continue;
-        const initializer = attribute.initializer;
-        if (!initializer) continue;
+  const visit = (node: oxc.AstNode): void => {
+    if (oxc.isJsxTag(node)) {
+      const tag = oxc.textOf(node.name as oxc.AstNode, source);
+      for (const attribute of oxc.jsxAttributes(node)) {
+        if (oxc.textOf(attribute.name as oxc.AstNode, source) !== "className") continue;
+        const { literal, expression } = oxc.jsxAttributeValue(attribute);
+        if (!literal && !expression) continue;
         let text = "";
         let key = "";
-        if (ts.isStringLiteral(initializer)) {
-          text = initializer.text;
+        if (literal && oxc.isStringLiteral(literal)) {
+          text = oxc.stringValue(literal);
           key = `literal:${sites.length}`;
-        } else if (ts.isJsxExpression(initializer) && initializer.expression) {
-          const expression = initializer.expression;
-          if (ts.isStringLiteral(expression)) {
-            text = expression.text;
+        } else if (expression) {
+          if (oxc.isStringLiteral(expression)) {
+            text = oxc.stringValue(expression);
             key = `literal:${sites.length}`;
-          } else if (ts.isIdentifier(expression)) {
-            text = constants.get(expression.text) ?? "";
-            key = `constant:${expression.text}`;
+          } else if (oxc.isIdentifier(expression)) {
+            text = constants.get(oxc.identifierName(expression)) ?? "";
+            key = `constant:${oxc.identifierName(expression)}`;
           }
         }
         if (text === "" || counted.has(key)) continue;
@@ -140,7 +140,7 @@ function classSitesOf(file: string, source: string): ClassSite[] {
         sites.push({ file, tag, className: text, input: tag.toLowerCase() === "input" });
       }
     }
-    ts.forEachChild(node, visit);
+    oxc.forEachChild(node, visit);
   };
   visit(tree);
   return sites;

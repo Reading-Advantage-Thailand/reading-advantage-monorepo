@@ -172,6 +172,7 @@
     "tailwindcss": "catalog:",
     "ts-node": "catalog:",
     "tsx": "catalog:",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "typescript5": "npm:typescript@5.9.3"
   }
 }

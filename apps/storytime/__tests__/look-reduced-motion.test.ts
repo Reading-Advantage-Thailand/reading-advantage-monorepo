@@ -14,7 +14,7 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import ts from "typescript";
+import * as oxc from "./helpers/oxc-ast";
 import { describe, expect, it } from "vitest";
 import { parseCss } from "./helpers/css-rules";
 
@@ -60,17 +60,15 @@ function checkMotion(css: string): { motionRules: number; violations: string[] }
  */
 function checkSourceMotion(source: string): string[] {
   const violations: string[] = [];
-  const file = ts.createSourceFile("source.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-  const visit = (node: ts.Node): void => {
-    if (ts.isImportDeclaration(node) && ts.isStringLiteralLike(node.moduleSpecifier)) {
-      if (/^(framer-motion|motion(\/react)?)$/.test(node.moduleSpecifier.text)) violations.push("motion import");
+  const file = oxc.parseSource("source.tsx", source, "tsx");
+  const visit = (node: oxc.AstNode): void => {
+    const specifier = oxc.isImportDeclaration(node) ? oxc.moduleSpecifier(node) : null;
+    if (specifier && oxc.isStringLiteralLike(specifier)) {
+      if (/^(framer-motion|motion(\/react)?)$/.test(oxc.stringValue(specifier))) violations.push("motion import");
     }
     // Only string text counts: a comment that names a class is not a class (A1, A7).
-    const text =
-      ts.isStringLiteralLike(node) || ts.isJsxText(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node)
-        ? node.text
-        : null;
-    if (text !== null && !ts.isImportDeclaration(node.parent)) {
+    const text = oxc.isStringLiteralLike(node) ? oxc.stringValue(node) : oxc.stringPartText(node);
+    if (text !== null && !oxc.isImportDeclaration(node.parent)) {
       for (const token of text.split(/\s+/)) {
         const parts = token.split(":");
         const base = parts.at(-1) ?? "";
@@ -79,7 +77,7 @@ function checkSourceMotion(source: string): string[] {
         }
       }
     }
-    ts.forEachChild(node, visit);
+    oxc.forEachChild(node, visit);
   };
   visit(file);
   return violations;

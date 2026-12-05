@@ -35,6 +35,7 @@
     "@vitejs/plugin-react": "6.0.3",
     "@vitejs/plugin-rsc": "^0.5.27",
     "jsdom": "catalog:",
+    "oxc-parser": "0.148.0",
     "typescript": "5.9.3",
     "typescript5": "npm:typescript@5.9.3",
     "vite": "8.1.0",
