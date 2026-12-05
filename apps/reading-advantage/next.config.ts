@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     "@reading-advantage/game-contracts",
     "@reading-advantage/ui",
     "@reading-advantage/utils",
+    "oxc-parser",
   ],
   allowedDevOrigins: ["127.0.0.1"],
   reactStrictMode: false,
