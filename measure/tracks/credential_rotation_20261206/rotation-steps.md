@@ -159,15 +159,18 @@ Mirror any extra role memberships the baseline shows
    authenticated read in the console surface per its runbook.
 3. `finance-mlm-service`: one revision update covering `DATABASE_URL`,
    `JWT_SECRET`, `OMISE_PRIVATE_KEY`, `OMISE_PUBLIC_KEY`,
-   `OMISE_WEBHOOK_SECRET`, `PII_ENCRYPTION_KEY`, `INTERNAL_API_KEY`, and
-   `DISCORD_WEBHOOK_URL`. Check: Ready, then one finance read per its
-   runbook.
+   `OMISE_WEBHOOK_SECRET`, `INTERNAL_API_KEY`, and `DISCORD_WEBHOOK_URL`
+   (`PII_ENCRYPTION_KEY` is held, keeps its current version). The Omise
+   dashboard change and this revision happen back to back. Check: Ready,
+   then one finance read per its runbook, then a payment-webhook test.
+   Rotation of `JWT_SECRET` signs users out: announce it with the window.
 4. `identity-service`: one revision update covering `DATABASE_URL`,
    `JWT_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`,
-   `LINE_CHANNEL_ACCESS_TOKEN`, `PII_ENCRYPTION_KEY`,
+   `LINE_CHANNEL_ACCESS_TOKEN`,
    `GOOGLE_GENERATIVE_AI_API_KEY`, `INTERNAL_API_KEY`, and
-   `DISCORD_WEBHOOK_URL`. Check: Ready, then one identity lookup per its
-   runbook.
+   `DISCORD_WEBHOOK_URL` (`PII_ENCRYPTION_KEY` is held, keeps its current
+   version). Check: Ready, then one identity lookup per its runbook.
+   Rotation of `JWT_SECRET` signs users out: announce it with the window.
 5. `learning-service`: one revision update covering `DATABASE_URL`,
    `DATABASE_URL_READING_ADVANTAGE`,
    `DATABASE_URL_PRIMARY_ADVANTAGE`, `JWT_SECRET`,
@@ -341,9 +344,9 @@ revision update covers all; smoke is the accounts sign-in.
 The eight `MARKETING_*` secrets: database secrets rotate with
 `set-password` on `marketing_runtime` and `marketing_migration`; API keys
 rotate at the Google AI, OpenAI, and OpenRouter consoles; the encryption
-key is an internal random (note: rotating it unreadies existing encrypted
-data, so the PM confirms the blast radius first). One service revision
-update covers all; smoke is the marketing health check.
+key is held (section 6: no Sunday rotation until the re-encryption path is
+known). One service revision update covers all; smoke is the marketing
+health check.
 
 ### 5.5 Sales group — PM runs
 
@@ -361,12 +364,14 @@ check.
 with its consumer's revision step in block 2.1 (same new-version,
 new-revision, check shape; one revision update covers many secrets).
 Per-secret revoke notes: Omise key and webhook secret rotate in the Omise
-dashboard; LINE token and secret in the LINE console; Google and OpenAI
-keys at their consoles; Discord webhooks regenerate in channel settings;
-JWT, internal, PII, and storytime service secrets are internal randoms
-(the PM generates fresh ones locally). `ta-pii_encryption_key` rotation
-unreads existing encrypted data, so the PM confirms the blast radius
-first, as with `MARKETING_ENCRYPTION_KEY`.
+dashboard (dashboard change and the `finance-mlm-service` revision happen
+back to back, payment-webhook test after); LINE token and secret in the
+LINE console; Google and OpenAI keys at their consoles; Discord webhooks
+regenerate in channel settings; internal and storytime service secrets are
+internal randoms (the PM generates fresh ones locally). `ta-pii_encryption_key`
+is held (section 6): it does not rotate until the re-encryption path is
+known. Rotation of `ta-jwt_secret` signs users out of every Tutor service:
+announce it with the window (same as `ra-web-nextauth-secret`, 3.6).
 
 The 3 unbound `ta-*` secrets, bare `GOOGLE_AI_API_KEY` and
 `OPENAI_API_KEY`, and the section 5 orphans keep the orphan default (PM
@@ -383,6 +388,21 @@ after the PM's auth-activity check:
 
 These break live traffic when mistimed, so they run in this order, each
 with its check before the next starts.
+
+### Held items — NOT Sunday
+
+- `ta-pii_encryption_key` and `MARKETING_ENCRYPTION_KEY` are NOT rotated
+  on Sunday. They rotate last, only after the re-encryption path of each
+  consuming service is known.
+- Marketing (this monorepo, `apps/marketing/app/lib/encryption.ts:7-53`):
+  single-key aes-256-gcm; no key id or version in the ciphertext; both
+  `encrypt` and `decrypt` call `getKey()` on the one `ENCRYPTION_KEY`. No
+  two-key or version support: rotation needs a decrypt-with-old /
+  encrypt-with-new migration first. Marketing owner confirms the
+  migration.
+- `ta-pii_encryption_key` consumers (`finance-mlm-service`,
+  `identity-service`) are not in this monorepo: unknown whether they
+  support two keys or a key version. Tutor owner confirms.
 
 1. `postgres` consumers moved one at a time in block 2.1 (jobs →
    admin-console → finance-mlm-service → identity-service →

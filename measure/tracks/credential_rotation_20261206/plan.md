@@ -17,3 +17,4 @@ Gates: Light code gates: one Red, one Green, one review pass for any code change
 - [ ] Rotate the API-key and app secrets created before 2025-07 (PM 2026-12-05 11:40); steps in rotation-steps.md
 - [ ] Scope widened 2026-12-05 (orchestrator default, PM may reverse): every secret and user-managed key that existed on 2026-12-05 05:55.
 - [ ] Postgres block and primary-advantage secrets (PM 2026-12-05 13:40): consumers bound, block 2.1, section 7 in both docs.
+- [ ] Held: the two encryption keys rotate last, after their re-encryption path is known (orchestrator default 2026-12-05).
