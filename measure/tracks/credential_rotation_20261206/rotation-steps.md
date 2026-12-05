@@ -152,17 +152,30 @@ Mirror any extra role memberships the baseline shows
    a time). Check per job: execute it and require success —
    `gcloud run jobs execute tutor-advantage-db-inspect --project=reading-advantage --region=asia-southeast1 --wait`
    (same form for the other two) — and only then the next job.
-2. `admin-console`: new revision with the new `ta-database_url` version.
-   Check: describe shows the revision Ready, then one authenticated read in
-   the console surface per its runbook.
-3. `finance-mlm-service`: new revision with the new `ta-database_url`
-   version. Check: Ready, then one finance read per its runbook.
-4. `identity-service`: new revision with the new `ta-database_url`
-   version. Check: Ready, then one identity lookup per its runbook.
-5. `learning-service`: one revision update covering all three secrets
-   (`DATABASE_URL`, `DATABASE_URL_READING_ADVANTAGE`,
-   `DATABASE_URL_PRIMARY_ADVANTAGE`). Check: Ready, then one read against
-   each of the three databases.
+2. `admin-console`: one revision update covering `DATABASE_URL`,
+   `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, and `JWT_SECRET` (new versions
+   of `ta-database_url`, `ta-auth_google_id`, `ta-auth_google_secret`,
+   `ta-jwt_secret`). Check: describe shows the revision Ready, then one
+   authenticated read in the console surface per its runbook.
+3. `finance-mlm-service`: one revision update covering `DATABASE_URL`,
+   `JWT_SECRET`, `OMISE_PRIVATE_KEY`, `OMISE_PUBLIC_KEY`,
+   `OMISE_WEBHOOK_SECRET`, `PII_ENCRYPTION_KEY`, `INTERNAL_API_KEY`, and
+   `DISCORD_WEBHOOK_URL`. Check: Ready, then one finance read per its
+   runbook.
+4. `identity-service`: one revision update covering `DATABASE_URL`,
+   `JWT_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`,
+   `LINE_CHANNEL_ACCESS_TOKEN`, `PII_ENCRYPTION_KEY`,
+   `GOOGLE_GENERATIVE_AI_API_KEY`, `INTERNAL_API_KEY`, and
+   `DISCORD_WEBHOOK_URL`. Check: Ready, then one identity lookup per its
+   runbook.
+5. `learning-service`: one revision update covering `DATABASE_URL`,
+   `DATABASE_URL_READING_ADVANTAGE`,
+   `DATABASE_URL_PRIMARY_ADVANTAGE`, `JWT_SECRET`,
+   `LINE_CHANNEL_ACCESS_TOKEN`, `LINE_CHANNEL_SECRET`,
+   `GOOGLE_GENERATIVE_AI_API_KEY`, `OPENAI_API_KEY`, `INTERNAL_API_KEY`,
+   `DISCORD_WEBHOOK_URL`, `DISCORD_TICKETS_WEBHOOK_URL`, and
+   `STORYTIME_SERVICE_SECRET`. Check: Ready, then one read against each
+   of the three databases.
 6. `primary-advantage-app`: new no-traffic revision with the new
    `PRIMARY_V2_DATABASE_URL` version and the Primary tag pattern. Check:
    the Primary tag-URL smoke, then traffic only on a pass.
@@ -342,18 +355,23 @@ secret at the company-auth relying party; the auth secret is an internal
 random. One service revision update covers all; smoke is the sales health
 check.
 
-### 5.6 Tutor (`ta-*`) group — PM binds first
+### 5.6 Tutor (`ta-*`) group — bound 15:35, rotates inside block 2.1
 
-The 18 unbound `ta-*` secrets default to the Tutor services (inventory
-section 6). After command 4.7: each `ta-*` secret found on a consumer
-rotates with that consumer's revision inside block 2.1 (same new-version,
-new-revision, check shape; one revision update covers many secrets). Each
-`ta-*` secret not found anywhere then becomes an orphan: PM confirms no
-consumer, then disables the latest version; deletion is Daniel's gate.
+15 `ta-*` secrets bound to consumers (inventory section 6); each rotates
+with its consumer's revision step in block 2.1 (same new-version,
+new-revision, check shape; one revision update covers many secrets).
+Per-secret revoke notes: Omise key and webhook secret rotate in the Omise
+dashboard; LINE token and secret in the LINE console; Google and OpenAI
+keys at their consoles; Discord webhooks regenerate in channel settings;
+JWT, internal, PII, and storytime service secrets are internal randoms
+(the PM generates fresh ones locally). `ta-pii_encryption_key` rotation
+unreads existing encrypted data, so the PM confirms the blast radius
+first, as with `MARKETING_ENCRYPTION_KEY`.
 
-Bare `GOOGLE_AI_API_KEY` and `OPENAI_API_KEY` and the section 5 orphans
-keep the orphan default directly (no Tutor presumption). Orphan count:
-up to 32, final after the Tutor listing.
+The 3 unbound `ta-*` secrets, bare `GOOGLE_AI_API_KEY` and
+`OPENAI_API_KEY`, and the section 5 orphans keep the orphan default (PM
+confirms no consumer, disables the latest version; deletion is Daniel's
+gate). Final orphan count: 17.
 
 ### 5.7 `cloudsql-proxy` key `2a0eff2e014b` (2026-05-26) — PM runs
 

@@ -271,45 +271,41 @@ no consumer, then disables the latest version; deletion is Daniel's gate.
 | `SALES_STORAGE_SECRET_KEY` | 2026-07-18 | sales service | object-storage provider |
 | `SALES_LEGACY_SOURCE_ROLE_REPAIR_MANIFEST` | 2026-07-18 | sales Cloud Build repair step | build manifest (non-secret config) |
 
-### Bound `ta-database_url*` secrets (PM 13:40): all `postgres` login
+### Bound `ta-*` secrets (PM 13:40) plus Tutor env binding (PM 15:35)
 
 | Secret | Created | Consumers (env each reads) |
 | --- | --- | --- |
 | `ta-database_url` | 2026-05-22 | services `admin-console`, `finance-mlm-service`, `identity-service`, `learning-service` (all as `DATABASE_URL`); jobs `tutor-advantage-db-inspect`, `tutor-advantage-db-migrate`, `tutor-advantage-db-recover` (all as `DATABASE_URL`) |
 | `ta-database_url_reading_advantage` | 2026-05-22 | service `learning-service` (as `DATABASE_URL_READING_ADVANTAGE`) |
 | `ta-database_url_primary_advantage` | 2026-08-02 | service `learning-service` (as `DATABASE_URL_PRIMARY_ADVANTAGE`) |
+| `ta-auth_google_id` | 2026-05-22 | services `admin-console`, `identity-service` (as `AUTH_GOOGLE_ID`) |
+| `ta-auth_google_secret` | 2026-05-22 | services `admin-console`, `identity-service` (as `AUTH_GOOGLE_SECRET`) |
+| `ta-jwt_secret` | 2026-05-22 | services `admin-console`, `finance-mlm-service`, `identity-service`, `learning-service` (as `JWT_SECRET`) |
+| `ta-line_channel_access_token` | 2026-05-22 | services `identity-service`, `learning-service` (as `LINE_CHANNEL_ACCESS_TOKEN`) |
+| `ta-google_generative_ai_api_key` | 2026-05-29 | services `identity-service`, `learning-service` (as `GOOGLE_GENERATIVE_AI_API_KEY`) |
+| `ta-internal_api_key` | 2026-10-22 | services `finance-mlm-service`, `identity-service`, `learning-service` (as `INTERNAL_API_KEY`) |
+| `ta-discord-webhook-url` | 2026-11-05 | services `finance-mlm-service`, `identity-service`, `learning-service` (as `DISCORD_WEBHOOK_URL`) |
+| `ta-omise_private_key` | 2026-05-22 | service `finance-mlm-service` (as `OMISE_PRIVATE_KEY`) |
+| `ta-omise_public_key` | 2026-05-22 | service `finance-mlm-service` (as `OMISE_PUBLIC_KEY`) |
+| `ta-omise_webhook_secret` | 2026-08-27 | service `finance-mlm-service` (as `OMISE_WEBHOOK_SECRET`) |
+| `ta-pii_encryption_key` | 2026-10-16 | services `finance-mlm-service`, `identity-service` (as `PII_ENCRYPTION_KEY`) |
+| `ta-line_channel_secret` | 2026-07-12 | service `learning-service` (as `LINE_CHANNEL_SECRET`) |
+| `ta-openai_api_key` | 2026-09-30 | service `learning-service` (as `OPENAI_API_KEY`) |
+| `ta-discord-tickets-webhook-url` | 2026-11-05 | service `learning-service` (as `DISCORD_TICKETS_WEBHOOK_URL`) |
+| `ta-storytime-service-secret` | 2026-12-04 | service `learning-service` (as `STORYTIME_SERVICE_SECRET`) |
 
-Note: job `reading-advantage-review-db-migrate` does not read `ta-database_url`; it reads `reading-review-database-url` (login `reading_review_runtime`).
+Note: job `reading-advantage-review-db-migrate` does not read `ta-database_url`; it reads `reading-review-database-url` (login `reading_review_runtime`). No Tutor env reads a non-`ta` secret (4.7 shows only `ta-*` refs and plain envs).
 
-### Unbound `ta-*` secrets: Tutor default (PM 13:40 rule)
+### Unbound `ta-*` secrets: final orphans (3, PM 15:35)
 
-Default: the 18 unbound `ta-*` secrets below belong to the Tutor services
-(same `ta-` prefix as the bound `ta-database_url*` secrets). They are NOT
-orphans to disable. Before Sunday the PM lists the env and secret names of
-the seven consumers (command 4.7); each `ta-*` secret found there rotates
-with that service's revision in block 2.1 or the Tutor group
-(rotation-steps 2.1 and 5.6). Each `ta-*` secret not found anywhere then
-becomes an orphan (PM confirms, disables the latest version; deletion is
-Daniel's gate). Orphan count: up to 32, final after the Tutor listing.
+Not found in the 4.7 Tutor env listing. Default: PM confirms no consumer,
+then disables the latest version; deletion is Daniel's gate. Final orphan
+count for the track: 17 (these 3, bare `GOOGLE_AI_API_KEY` and
+`OPENAI_API_KEY`, and the 12 section 5 pre-2025-07 orphans).
 
 | Secret | Created | Value source |
 | --- | --- | --- |
-| `ta-auth_google_id` | 2026-05-22 | Google OAuth client (id, non-secret config) |
-| `ta-auth_google_secret` | 2026-05-22 | Google OAuth client |
-| `ta-discord-tickets-webhook-url` | 2026-11-05 | Discord channel webhook |
-| `ta-discord-webhook-url` | 2026-11-05 | Discord channel webhook |
-| `ta-google_generative_ai_api_key` | 2026-05-29 | Google Cloud console API key |
 | `ta-google_translate_api_key` | 2026-05-22 | Google Cloud console API key |
-| `ta-internal_api_key` | 2026-10-22 | internal random |
-| `ta-jwt_secret` | 2026-05-22 | internal random |
-| `ta-line_channel_access_token` | 2026-05-22 | LINE console |
-| `ta-line_channel_secret` | 2026-07-12 | LINE console |
-| `ta-omise_private_key` | 2026-05-22 | Omise dashboard |
-| `ta-omise_public_key` | 2026-05-22 | Omise dashboard (public key, non-secret config) |
-| `ta-omise_webhook_secret` | 2026-08-27 | Omise dashboard webhook |
-| `ta-openai_api_key` | 2026-09-30 | OpenAI console |
-| `ta-pii_encryption_key` | 2026-10-16 | internal random |
-| `ta-storytime-service-secret` | 2026-12-04 | internal random |
 | `ta-storytime-storage-access-key` | 2026-12-04 | object-storage provider |
 | `ta-storytime-storage-secret-key` | 2026-12-04 | object-storage provider |
 
