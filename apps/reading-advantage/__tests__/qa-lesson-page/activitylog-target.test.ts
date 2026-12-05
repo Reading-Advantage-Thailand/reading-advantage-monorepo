@@ -11,6 +11,7 @@ const UNKNOWN_ID = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee";
 const RESERVED_ID = "pending-level-test-assessment";
 
 const KNOWN_ROW = {
+  id: KNOWN_ID,
   type: "Article",
   genre: "Travel",
   subGenre: "Short Story",

@@ -10,6 +10,7 @@ export const ACTIVITYLOG_PAYLOADS = [
 ];
 
 const STORED_ROW = {
+  id: "8b4778e3-679b-436f-914c-113e70966e25",
   type: "Article",
   genre: "Mystery",
   subGenre: "Short Story",
