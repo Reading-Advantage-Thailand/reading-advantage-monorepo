@@ -30,6 +30,7 @@
     "@types/react-dom": "19.2.2",
     "@vitest/coverage-v8": "catalog:",
     "jsdom": "catalog:",
+    "oxc-parser": "0.148.0",
     "react": "19.2.9",
     "react-dom": "19.2.9",
     "typescript": "5.9.3",

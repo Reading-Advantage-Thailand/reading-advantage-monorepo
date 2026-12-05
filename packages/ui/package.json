@@ -21,8 +21,7 @@
   ],
   "scripts": {
     "build": "tsup && tsc -p tsconfig.build.json --emitDeclarationOnly",
-    "dev": "tsup --watch",
-    "dev:dts": "tsc -p tsconfig.build.json --emitDeclarationOnly --watch",
+    "dev": "tsup --watch --onSuccess \"tsc -p tsconfig.build.json --emitDeclarationOnly\"",
     "test": "vitest run",
     "lint": "eslint src/"
   },
