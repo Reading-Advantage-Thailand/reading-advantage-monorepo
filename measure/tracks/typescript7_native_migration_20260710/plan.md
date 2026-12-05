@@ -1257,12 +1257,14 @@ Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]`.
 
 ## Phase 5: Tooling exceptions (future, 1 to 2 working days)
 
+Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence lives on that branch.
+
 > All tasks `[ ]`. Starts only after the TS7 track takes the in-progress slot and one review pass is
 > assigned per phase. See the conditional named-tool table in `spec.md`.
 > Trial state through Phase 8: use a separate trial or candidate TypeScript 7 install and an actual
 > TypeScript 5.9.3 control. The root/default pin and CI stay on TypeScript 5.9.3 until Phase 9.
 
-- [~] Task: Confirm each named tool against current code and decide pin or no pin.
+- [x] Task: Confirm each named tool against current code and decide pin or no pin. [commit: e16446a]
   - What: for each row (typescript-eslint, architecture-enforcement analyzer, domain print sync,
     marketing phase-7-i18n checker, activity-tutorial checker, ts-node, tsup/.d.ts), read the
     current-code consumer from JA-1 and name the exact TypeScript 7 API or feature it needs.
@@ -1271,7 +1273,7 @@ Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]`.
   - Done when: each row has a consumer proof, a supported-replacement decision, and a narrow pin or
     no pin. No root/default TypeScript resolution changes. No silent global fallback. AST-only is
     rejected for any host/program/checker/symbol/signature consumer.
-- [ ] Task: Pin and verify the isolated tool dependencies and the candidate TypeScript 7 CLI.
+- [x] Task: Pin and verify the isolated tool dependencies and the candidate TypeScript 7 CLI. [commit: 6691b29]
   - What: apply only the approved tool-local pins on the trial or candidate tree; set the loader,
     emit, and lint integrations to TypeScript 7 where supported. Prove each scoped tool resolution
     and the candidate `tsc --version`. Do not change the root/default pin or CI.
@@ -1279,36 +1281,40 @@ Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]`.
     proved, and the root/default pin and CI still resolve TypeScript 5.9.3. No blanket alias. No CI
     type gate second compiler.
 
-## Phase 6: Package regressions (future, 2 to 3 working days)
+## Phase 6: Package regressions (future, 2 to 3 working days) [checkpoint: 6584875]
 
 > Sequential order only: config, ai, domain, activity-react, activity-tutorial,
 > architecture-enforcement. One review pass per phase. Use the trial or candidate TypeScript 7
 > install and the actual TypeScript 5.9.3 control. Root/default pin and CI stay on TypeScript 5.9.3.
 
-- [ ] Task: Fix package regressions in the named order.
+- [x] Task: Fix package regressions in the named order. [commit: 6584875]
+  - Evidence: Phase 6 accepted 2026-12-03 at 6584875dc on branch ts7/phase5-20261202 (Review A, Review B, adversarial and phase acceptance pass; PM accepted ADV3-F4 and ADV3-F5 as tech-debt); full evidence lives on that branch.
   - What: apply the Phase 3 fix set and the Phase 5 tool decisions to packages, one package at a
     time. Red/Green and applicable gates run per package against the actual 5.9.3 control.
   - Done when: each package's `check-types` and tests pass under the trial TypeScript 7 candidate
     or hold a proved named tool-only exception. No escape added.
 
-## Phase 7: App regressions (future, 1 to 2 working days)
+## Phase 7: App regressions (future, 1 to 2 working days) [checkpoint: 03ddf5e]
 
 > Order: accounts, Storytime, www, marketing, Primary Advantage last. Use the trial or candidate
 > TypeScript 7 install and the actual TypeScript 5.9.3 control. Root/default pin and CI stay on
 > TypeScript 5.9.3.
 
-- [ ] Task: Fix app regressions in the named order, Primary Advantage last.
+- [x] Task: Fix app regressions in the named order, Primary Advantage last.
+  - Evidence: phase acceptance PASS at 03ddf5e43 on branch ts7/phase5-20261202 (phase-acceptance-03ddf5e.json).
+  - Progress: Phase 7 accepted 2026-12-04 at 03ddf5e43; Phase 8 next.
   - What: apply the Phase 3 fix set and Phase 5 decisions to each app against the actual 5.9.3
     control. Prove the candidate `next build` uses the TypeScript 7 candidate.
   - Done when: each app's type check, tests, and build pass under the TypeScript 7 candidate; no
     unapproved fallback.
 
-## Phase 8: Fresh current-code revalidation (future, 1 working day)
+## Phase 8: Fresh current-code revalidation (future, 1 working day) [checkpoint: bc58348]
 
 > Use the trial or candidate TypeScript 7 install and the actual TypeScript 5.9.3 control. The
 > root/default pin and CI stay on TypeScript 5.9.3 until Phase 9.
 
-- [ ] Task: Revalidate all regression rows against the actual 5.9.3 baseline.
+- [x] Task: Revalidate all regression rows against the actual 5.9.3 baseline.
+  - Evidence: phase acceptance PASS at bc58348f5 on branch ts7/phase5-20261202 (phase-acceptance-bc58348.json, glm-5.3-flash); 40 rows, 37 counted, verdict findings, each finding owned.
   - What: rerun the exact 18 regression rows and the 18 previously fixed rows with required gates,
     using the candidate TypeScript 7 install and the actual TypeScript 5.9.3 control. Compare
     against the actual TypeScript 5.9.3 baseline. Count the four pre-existing rows only when the

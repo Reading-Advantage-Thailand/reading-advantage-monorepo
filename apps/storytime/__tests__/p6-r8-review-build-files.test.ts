@@ -45,6 +45,9 @@ const repoRoot = resolve(app, "..", "..");
 /** The commit that holds the CD build files as they must stay. */
 const BASE_COMMIT = "3b757ea85";
 
+/** The root ignore file gained the reading-advantage re-include in a573d28ce, PM 2026-12-03. */
+const ROOT_IGNORE_COMMIT = "a573d28ce";
+
 /** The three files of the round, relative to the repo root. */
 const NEW_FILES = {
   ignore: "apps/storytime/review.gcloudignore",
@@ -94,15 +97,25 @@ function readSoft(path: string): string | null {
 }
 
 /**
+ * Reads the text of a path at a commit.
+ * @param commit The commit to read at.
+ * @param path The path from the repo root.
+ * @returns The text at the commit.
+ */
+function textAt(commit: string, path: string): string {
+  return execFileSync("git", ["-C", repoRoot, "show", `${commit}:${path}`], {
+    encoding: "utf8",
+    maxBuffer: 16 * 1024 * 1024,
+  });
+}
+
+/**
  * Reads the text of a path at the base commit.
  * @param path The path from the repo root.
  * @returns The text at the base commit.
  */
 function textAtBase(path: string): string {
-  return execFileSync("git", ["-C", repoRoot, "show", `${BASE_COMMIT}:${path}`], {
-    encoding: "utf8",
-    maxBuffer: 16 * 1024 * 1024,
-  });
+  return textAt(BASE_COMMIT, path);
 }
 
 /**
@@ -655,8 +668,10 @@ describe("row 4: the CD build files stay as they are", () => {
     );
   });
 
-  it("4b the repo root .gcloudignore equals its text at the base commit", () => {
-    expect(readFileSync(resolve(repoRoot, ".gcloudignore"), "utf8")).toBe(textAtBase(".gcloudignore"));
+  it("4b the repo root .gcloudignore equals its text at its pinned commit", () => {
+    expect(readFileSync(resolve(repoRoot, ".gcloudignore"), "utf8")).toBe(
+      textAt(ROOT_IGNORE_COMMIT, ".gcloudignore"),
+    );
   });
 
   it("4c no CD file, workflow, Dockerfile, or CI app row names a review build file", () => {
