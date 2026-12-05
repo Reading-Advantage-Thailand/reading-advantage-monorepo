@@ -1,7 +1,7 @@
 # Final acceptance record: Phase 1 criteria
 
 Track: `reading_standard_base_20261126`. The five criteria come from `spec.md`.
-This record is not complete until P4.8 passes.
+P4.8 passed, so this record is complete.
 
 ## AC-1 The review URL serves the build with the demo seed
 
@@ -59,9 +59,9 @@ Links:
 
 ## AC-5 The team did the review deploy and changed no production service
 
-The PM runs the review deploy in P4.8. The record must name the deployed
+The PM runs the review deploy in P4.8. The record names the deployed
 commit, the review URL, the browser checks, and the production traffic check.
-This record is not complete until P4.8 passes.
+P4.8 passed, so this record is complete.
 
 Links:
 
