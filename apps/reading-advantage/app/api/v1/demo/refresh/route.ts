@@ -2,10 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { createEdgeRouter } from "next-connect";
 import { logRequest } from "@/server/middleware";
 import { restrictAccessKey } from "@/server/controllers/auth-controller";
-import { exec } from "child_process";
-import { promisify } from "util";
-
-const execAsync = promisify(exec);
 
 interface RequestContext {
   params: Promise<Record<string, never>>;
@@ -20,36 +16,17 @@ router.use(restrictAccessKey);
 /**
  * POST /api/v1/demo/refresh
  * Refresh demo data (requires access key)
+ * Retired: the demo account is a system account; this endpoint no longer resets its data.
  */
-async function refreshDemoData(req: NextRequest) {
-  try {
-    console.log("[Demo Refresh] Starting demo data refresh...");
-
-    // Execute the demo seed script
-    const { stdout, stderr } = await execAsync("npm run db:seed:demo", {
-      cwd: process.cwd(),
-    });
-
-    console.log("[Demo Refresh] Output:", stdout);
-    if (stderr) {
-      console.error("[Demo Refresh] Errors:", stderr);
-    }
-
-    return NextResponse.json({
-      message: "Demo data refreshed successfully",
-      output: stdout,
-      timestamp: new Date().toISOString(),
-    });
-  } catch (error) {
-    console.error("[Demo Refresh] Error:", error);
-    return NextResponse.json(
-      {
-        error: "Failed to refresh demo data",
-        details: error instanceof Error ? error.message : String(error),
-      },
-      { status: 500 }
-    );
-  }
+async function refreshDemoData(_req: NextRequest) {
+  return NextResponse.json(
+    {
+      error: "demo refresh retired",
+      detail:
+        "The demo account is a system account; its data is not reset by this endpoint.",
+    },
+    { status: 410 }
+  );
 }
 
 router.post(refreshDemoData as any);
