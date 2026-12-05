@@ -210,6 +210,7 @@ of section 4, with `...` standing for the rest of that table. Do not use `--upda
    the section 4 list exactly (a script compares the sets); no name from section 4.3 is present; the image digest equals the build digest.
 4. Smoke on the tag URL against `reading_advantage_v2`: sign-in with email and password for the two synthetic users,
    an MCQ answer, a game completion, the xp-logs page. Writes go to v2 only. The legacy database is not touched.
+   Note: this list is superseded by `night-commands.md` steps 7 and 9 (system accounts, no synthetic users).
 5. The tag smoke checks username or email and password sign-in. The unused
    Google sign-in secret stays in Secret Manager untouched.
 6. The traffic move and the rollback belong to P5.7. Rollback returns 100 % to `reading-advantage-web-00794-sdj`, with the legacy database untouched.
