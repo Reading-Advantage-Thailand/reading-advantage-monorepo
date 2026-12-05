@@ -321,10 +321,9 @@ gcloud builds triggers list --project=reading-advantage --region=global
 Expected output: no armed trigger that rebuilds the legacy revision.
 Stop and note any such trigger.
 
-Deploy the P5.10 image by digest with no traffic (PM decides: the three
-live plain values `CLASSROOM_CLIENT_ID`, `VERTEX_CLIENT_EMAIL`, and
-`FIREBASE_CLIENT_EMAIL`; default for each is the live plain value copied
-from the live service describe):
+Deploy the P5.10 image by digest with no traffic (PM decides: the two
+live plain values `CLASSROOM_CLIENT_ID` and `VERTEX_CLIENT_EMAIL`; default
+for each is the live plain value copied from the live service describe):
 
 ```bash
 gcloud run deploy reading-advantage-web \
@@ -336,9 +335,15 @@ gcloud run deploy reading-advantage-web \
   --min-instances=0 --max-instances=4 \
   --cpu=1 --memory=1Gi --concurrency=80 --timeout=3600s --cpu-boost \
   --port=8080 --allow-unauthenticated \
-  --set-env-vars="NODE_ENV=production,NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com,NEXT_PUBLIC_APP_URL=https://app.reading-advantage.com,CLASSROOM_CLIENT_ID=<live-plain-value>,CLASSROOM_REDIRECT_URI=https://app.reading-advantage.com/api/v1/classroom/oauth2/callback,VERTEX_CLIENT_EMAIL=<live-plain-value>,FIREBASE_PROJECT_ID=reading-advantage,FIREBASE_CLIENT_EMAIL=<live-plain-value>,NEXTAUTH_URL=https://app.reading-advantage.com,TRUST_PROXY_COUNT=1,CLIENT_IP_FROM=xff-rightmost,DATABASE_POOL_MAX=3" \
-  --set-secrets="DATABASE_URL=ra-web-database-url-v2:latest,ACCESS_KEY=ra-web-access-key:latest,DISCORD_WEBHOOK_URL=ra-web-discord-webhook-url:latest,GOOGLE_TEXT_TO_SPEECH_API_KEY=ra-web-google-text-to-speech-api-key:latest,CLASSROOM_CLIENT_SECRET=ra-web-classroom-client-secret:latest,OPENAI_API_KEY=ra-web-openai-api-key:latest,VERTEX_PRIVATE_KEY=ra-web-vertex-private-key:latest,FIREBASE_PRIVATE_KEY=ra-web-firebase-private-key:latest,SERVICE_ACCOUNT_KEY=ra-web-service-account-key:latest,NEXTAUTH_SECRET=ra-web-nextauth-secret:latest"
+  --set-env-vars="NODE_ENV=production,NEXT_PUBLIC_BASE_URL=https://app.reading-advantage.com,NEXT_PUBLIC_APP_URL=https://app.reading-advantage.com,CLASSROOM_CLIENT_ID=<live-plain-value>,CLASSROOM_REDIRECT_URI=https://app.reading-advantage.com/api/v1/classroom/oauth2/callback,VERTEX_CLIENT_EMAIL=<live-plain-value>,FIREBASE_PROJECT_ID=reading-advantage,NEXTAUTH_URL=https://app.reading-advantage.com,TRUST_PROXY_COUNT=1,CLIENT_IP_FROM=xff-rightmost,DATABASE_POOL_MAX=3" \
+  --set-secrets="DATABASE_URL=ra-web-database-url-v2:latest,ACCESS_KEY=ra-web-access-key:latest,DISCORD_WEBHOOK_URL=ra-web-discord-webhook-url:latest,GOOGLE_TEXT_TO_SPEECH_API_KEY=ra-web-google-text-to-speech-api-key:latest,CLASSROOM_CLIENT_SECRET=ra-web-classroom-client-secret:latest,OPENAI_API_KEY=ra-web-openai-api-key:latest,VERTEX_PRIVATE_KEY=ra-web-vertex-private-key:latest,SERVICE_ACCOUNT_KEY=ra-web-service-account-key:latest,NEXTAUTH_SECRET=ra-web-nextauth-secret:latest"
 ```
+
+No code in the release build reads `FIREBASE_CLIENT_EMAIL` or
+`FIREBASE_PRIVATE_KEY` (repo-wide search, no match), so the new revision
+does not carry the Firebase key that the credential rotation removes.
+`FIREBASE_PROJECT_ID=reading-advantage` stays: `utils/google.ts:9` reads it
+as the Vertex project.
 
 Expected output: a new revision with tag `mono-494c8b6` at 0 % traffic;
 the legacy revision keeps 100 %. The `--set-env-vars` and `--set-secrets`
