@@ -2,6 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { createEdgeRouter } from "next-connect";
 import { logRequest } from "@/server/middleware";
 import { restrictAccessKey } from "@/server/controllers/auth-controller";
+import {
+  DemoAccountAmbiguousError,
+  DemoAccountNotFoundError,
+  DemoRefreshResultSchema,
+  resetDemoLearner,
+} from "@/server/services/demo-refresh-service";
 
 interface RequestContext {
   params: Promise<Record<string, never>>;
@@ -16,17 +22,29 @@ router.use(restrictAccessKey);
 /**
  * POST /api/v1/demo/refresh
  * Refresh demo data (requires access key)
- * Retired: the demo account is a system account; this endpoint no longer resets its data.
+ * Resets the system demo learner to a clean learner state.
  */
 async function refreshDemoData(_req: NextRequest) {
-  return NextResponse.json(
-    {
-      error: "demo refresh retired",
-      detail:
-        "The demo account is a system account; its data is not reset by this endpoint.",
-    },
-    { status: 410 }
-  );
+  try {
+    const result = DemoRefreshResultSchema.parse(await resetDemoLearner());
+    console.log("[Demo Refresh] reset demo learner", result.userId, result.deleted);
+    return NextResponse.json(result, { status: 200 });
+  } catch (error) {
+    if (error instanceof DemoAccountNotFoundError) {
+      return NextResponse.json({ error: "demo account not found" }, { status: 404 });
+    }
+    if (error instanceof DemoAccountAmbiguousError) {
+      return NextResponse.json(
+        { error: "multiple demo accounts" },
+        { status: 409 },
+      );
+    }
+    console.error("[Demo Refresh] Error:", error);
+    return NextResponse.json(
+      { error: "Failed to refresh demo data" },
+      { status: 500 },
+    );
+  }
 }
 
 router.post(refreshDemoData as any);
