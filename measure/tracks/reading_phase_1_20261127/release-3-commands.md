@@ -133,16 +133,20 @@ cat env-names.txt
 for n in VERTEX_PRIVATE_KEY VERTEX_CLIENT_EMAIL SERVICE_ACCOUNT_KEY FIREBASE_CLIENT_EMAIL FIREBASE_PRIVATE_KEY; do printf '%s=' "$n"; grep -c -Fx "$n" env-names.txt || true; done
 gcloud run revisions describe <NEW_REVISION> --project=reading-advantage --region=asia-southeast1 --format='value(spec.containers[0].env.valueFrom.secretKeyRef.name)' | tr ' ' '\n' | grep -v '^$' > secret-names.txt
 cat secret-names.txt
-for n in VERTEX_PRIVATE_KEY SERVICE_ACCOUNT_KEY; do printf '%s=' "$n"; grep -c -Fx "$n" secret-names.txt || true; done
+for n in ra-web-vertex-private-key ra-web-service-account-key; do printf '%s=' "$n"; grep -c -Fx "$n" secret-names.txt || true; done
 ```
 
 Expected output: a traffic entry with tag `mono-b04bb9a` at 0 % and its URL
-(record it as `TAG_URL`); the image equals the digest from step A; the env
-name set equals the release 3 env list exactly; each of the five removed
-names prints a count of `0`; the secret name list equals the release 3
-secret list exactly; `VERTEX_PRIVATE_KEY` and `SERVICE_ACCOUNT_KEY` each
-print a count of `0` in the secret list. `<NEW_REVISION>` comes from the
-deploy output (`status.latestCreatedRevisionName`). Stop on any mismatch.
+(record it as `TAG_URL`); the image equals the digest from step A; the
+env-name list (which also holds the names of secret-backed variables) shows
+a count of `0` for each of the five removed env names; the secret-name list
+shows a count of `0` for `ra-web-vertex-private-key` and
+`ra-web-service-account-key`; the secret list equals the release 3 secret
+list exactly (`ra-web-database-url-v2`, `ra-web-access-key`,
+`ra-web-discord-webhook-url`, `ra-web-google-text-to-speech-api-key`,
+`ra-web-classroom-client-secret`, `ra-web-openai-api-key`,
+`ra-web-nextauth-secret`). `<NEW_REVISION>` comes from the deploy output
+(`status.latestCreatedRevisionName`). Stop on any mismatch.
 
 ## C. Tag-URL checks (PM)
 
@@ -326,9 +330,10 @@ gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.serv
 
 Expected output: `0`. Stop on any error count and roll back.
 
-## D. Smoke the live public pages after the move
+## G. Smoke the live public pages after the move
 
-Run this step right after step E. The demo refresh step and the scheduler
+Run this step right after the move in step E and before step F. The demo
+refresh step and the scheduler
 step of release 2 are done. Do not repeat them for release 3.
 
 ```bash
