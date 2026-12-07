@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "credential_rotation_20261206",
+  "phase": "Phase 1",
+  "phase_base_sha": "af36685d87804736e44a3159c1b6fdfe8086e6ae",
+  "role_base_sha": "35a5a44c9a29d46bb2c93531c108fa4c395584c0",
+  "audited_head_sha": "35a5a44c9a29d46bb2c93531c108fa4c395584c0",
+  "status": "pass",
+  "summary": "Task 1.2a passes the light review. The app omits the credentials object unless both key variables are non-empty. Both falsification runs fail on the four ADC cases, and the corrected source passes all seven tests. All six caller suites pass. The doctor failure also occurs in the phase-base checkout. No Blocker or Major finding remains.",
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] plan.md:13 pins test counts instead of citing the role logs. The counts match both review runs. Prefer the log paths for future evidence updates.",
+    "N2 [Nit] google-vertex-adc.test.ts:230-275 checks private-key leakage with a mocked SDK. It does not test exceptions from a real SDK or all output channels. The app change adds no log or throw path, and the new ADC branch passes neither secret to the SDK."
+  ],
+  "evidence": [
+    "HEAD and role_base_sha both resolve to 35a5a44c9a29d46bb2c93531c108fa4c395584c0; git status --short was empty before and after the review. The branch is reading/vertex-adc; no remote-tracking branch contains HEAD.",
+    "The exact phase diff has five files: one product file, one test file, the Red and Green logs, and the task plan. No orchestration script, registry, contract test, or architecture configuration changed.",
+    "measure/tracks/credential_rotation_20261206/plan.md:8-14 defines light code gates and records the task evidence. The track has no spec.md or test-strategy.md; the task brief and plan provide the contract.",
+    "utils/google.ts:8-33 requires both non-empty values before it passes credentials. Project, location, newline conversion, model names, and exports remain unchanged. There is no logging or explicit throw in the new path.",
+    "The installed @ai-sdk/google-vertex 3.0.143 Node implementation at dist/index.js:35-50,403-412 passes options.googleAuthOptions to generateAuthToken; absent options become {} for GoogleAuth. Model creation does not acquire a token.",
+    "packages/ai/src/client.ts:71-80 and providers/vertex.ts:35-48 use the same complete-pair condition. The app retains its existing project and location configuration.",
+    "google-vertex-adc.test.ts:150-229 checks four ADC states, the explicit pair with escaped newlines, and project/location. The test requires a defined factory result and no throw before it checks absence of credentials.",
+    "The unmodified Red command exits 0: 7 passed. An in-memory copy of the phase-base google.ts exits 1: 4 failed and 3 passed. The empty-credentials mutant exits 1: the same four ADC cases fail. Each failure is at the credentials assertion, not at module loading.",
+    "git grep found ten product importers: translation-controller and article, audio, evaluate-rating, image, question, stories-chapters, topic, translation, and word-list generators. All use the callable client or google.image; none accesses its credential options.",
+    "The six caller suites named in the Green log pass: 23 tests. They include translation, question, and article-flow coverage. The review also inspected every direct importer; no exported type or caller interface changed.",
+    "provider.v2.json:970-995 pins the two existing imports at lines 2 and 1, respectively. provider.v1.json:985-1015 has the same source sites. Both import statements and positions match the base; the architecture configuration diff is empty.",
+    "The doctor exits 1 at both the base checkout (HEAD af36685d87804736e44a3159c1b6fdfe8086e6ae) and the audited worktree. The exact error is Analyzer input snapshot hash does not match current bytes. The base checkout has unrelated dirty files; the analyzer uses a tracked source projection. The three structural steps pass in both runs.",
+    "The graph query finds a file node for google.ts and SDK import edges, but no caller edges; it does not index the exported client as a callable symbol. Source grep and direct caller inspection provide the caller evidence. Graph checkpoint: no-report-warranted; the copied graph is not a reliable caller index in this worktree.",
+    "No cloud call, live credential use, deploy, push, or Next build occurred. Runtime ADC authorization remains with the PM under task 1.2."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git branch --show-current; git branch -r --contains HEAD",
+    "git diff --name-status af36685d87804736e44a3159c1b6fdfe8086e6ae..HEAD; git diff --check af36685d8..HEAD; git log --oneline af36685d8..HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=google-vertex-adc' (exit 0, 7 passed)",
+    "Same heavy wrapper: CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=translate-stored|questions-empty|content-quality-gate|sensitive-auth-boundaries|question-article-association|article-completion-red (pattern quoted; exit 0, 6 suites, 23 passed)",
+    "Same heavy wrapper: Node fs.readFileSync overlay for utils/google.ts using git show af36685d8:apps/reading-advantage/utils/google.ts; require(jest).run with --runInBand --no-cache --testPathPatterns=google-vertex-adc (exit 1, 4 failed, 3 passed)",
+    "Same heavy wrapper: Node fs.readFileSync overlay for utils/google.ts with fallback changed from : {} to : {googleAuthOptions: {credentials: {client_email: empty string, private_key: empty string}}}; same Jest invocation (exit 1, 4 failed, 3 passed)",
+    "git grep -n utils/google -- apps/reading-advantage; git grep for google calls in ten direct importers; git grep for architecture baseline paths",
+    "Same heavy wrapper: build-graph inspect, callers, deps, and query against ./graph.db (no exact symbol/caller result; file and SDK import edges found)",
+    "Same heavy wrapper: bash measure/doctor.sh in base checkout and audited worktree (both exit 1, same pre-existing manifest error)",
+    "git diff af36685d8..HEAD -- packages/architecture-enforcement (empty); git diff --name-only af36685d8..HEAD -- . :!measure (two expected files)"
+  ],
+  "changed_files": [
+    "measure/runs/credential_rotation_20261206/review-a-35a5a44.json",
+    "measure/runs/credential_rotation_20261206/review-a-35a5a44.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "utils/google.ts:20-33 preserves the complete pair and omits the credentials object for every missing or empty value."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Both falsification runs fail at four credentials assertions, but google-vertex-adc.test.ts:230-275 mocks the SDK for leak checks."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-status af36685d8..HEAD shows only the expected product file, test, plan and logs."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The targeted and caller commands pass, two mutations fail as expected, and doctor reproduces the base error; the earlier full-suite claim was not rerun."
+    }
+  ]
+}
