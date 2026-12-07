@@ -1,0 +1,30 @@
+# Measure Mid Red report: Phase 9 follow-up 8 (real CI), turbo order, sales db dep, reading rehash timeout
+
+- Role: Mid Red. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up 8 (real CI). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-merge-p9`.
+- Branch: `ts7/merge-20261207`. No push ran. No production edit ran. No Next build ran.
+- `phase_base_sha`: `c0ab21788d4da9ab1d8fdd8ad270b28c85278499` (resolves).
+- `role_base_sha`: `c0ab21788d4da9ab1d8fdd8ad270b28c85278499` (resolves).
+- The tracked tree was clean at `c0ab21788` before editing.
+
+## Red result
+
+- Guard A: `scripts/ci/__tests__/turbo-check-types-order.test.mjs` holds 3 tests. The negative control passes. The two RED tests fail. Turbo lists `["^build","^check-types"]`. The science gate regex does not match. Exit 1. No setup error occurred.
+- Guard B: `scripts/ci/__tests__/sales-knowledge-db-dependency.test.mjs` holds 3 tests. The negative control passes. The two RED tests fail. The package file and the lockfile importer omit `@reading-advantage/db`. Exit 1. No setup error occurred.
+- Guard C: `scripts/ci/__tests__/reading-p50-timeout.test.mjs` holds 2 tests. The negative control passes. The RED test fails with `bcrypt_or_argon2id_tests_without_timeout_count=4` at `p50-signin-parity.test.ts:279`, `:288`, `:294`, and `:316`. Exit 1. No setup error occurred.
+- Each guard ran once through `heavy-run.sh` at `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2`.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up 8 (real CI)
+baseline_sha: c0ab21788d4da9ab1d8fdd8ad270b28c85278499
+commits: acb9a5e61ad50379cee84bce1e12a99eb6c829c0 (test); plus the log commit that adds this file
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm vitest run scripts/ci/__tests__/turbo-check-types-order.test.mjs' -> exit 1; Tests 2 failed, 1 passed (3); turbo dependsOn is ["^build","^check-types"] and the science gate regex does not match; HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash heavy-run.sh -c 'pnpm vitest run scripts/ci/__tests__/sales-knowledge-db-dependency.test.mjs' -> exit 1; Tests 2 failed, 1 passed (3); package.json and pnpm-lock.yaml importer omit @reading-advantage/db; HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash heavy-run.sh -c 'pnpm vitest run scripts/ci/__tests__/reading-p50-timeout.test.mjs' -> exit 1; Tests 1 failed, 1 passed (2); bcrypt_or_argon2id_tests_without_timeout_count=4 at p50-signin-parity.test.ts:279, 288, 294, 316; no setup error in any run
+files_changed: scripts/ci/__tests__/turbo-check-types-order.test.mjs, scripts/ci/__tests__/sales-knowledge-db-dependency.test.mjs, scripts/ci/__tests__/reading-p50-timeout.test.mjs, measure/runs/typescript7_native_migration_20260710/red-acb9a5e61-ci8.log
+plan_updates: none
+known_failures: expected Red failures only — guard A fails on turbo.json check-types order ["^build","^check-types"] and a non-matching science gate regex; guard B fails on the missing @reading-advantage/db declaration in packages/sales-knowledge/package.json and in its pnpm-lock.yaml importer; guard C fails on 4 bcrypt or Argon2id tests without a timeout of at least 30000 ms at p50-signin-parity.test.ts:279, 288, 294, 316; all negative controls pass
+handoff: Green reorders turbo.json check-types dependsOn to ["^check-types","^build"], declares @reading-advantage/db for packages/sales-knowledge in its package file and lockfile importer, and gives each bcrypt or Argon2id p50 test an explicit timeout of at least 30000 ms, then reruns RED_TEST_COMMAND and confirms all three guards pass; facts changed: none
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm vitest run scripts/ci/__tests__/turbo-check-types-order.test.mjs; RA=$?; pnpm vitest run scripts/ci/__tests__/sales-knowledge-db-dependency.test.mjs; RB=$?; pnpm vitest run scripts/ci/__tests__/reading-p50-timeout.test.mjs; RC=$?; test "$RA$RB$RC" = 000'
