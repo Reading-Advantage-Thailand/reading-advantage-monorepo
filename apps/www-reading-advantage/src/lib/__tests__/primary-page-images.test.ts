@@ -1,7 +1,15 @@
 // @vitest-environment node
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -370,6 +378,102 @@ function resolveDiffRange(): DiffBase {
   return selectDiffRange(masterOk, originMasterOk, mergeBaseSha, undefined);
 }
 
+/**
+ * Runs the drift guard diff from a directory inside the repository.
+ * The caller passes the www app directory.
+ * The guard must scan the `apps/` folder of the repository root.
+ * @param cwd The working directory for git.
+ * @param range The diff range.
+ * @returns The diff text.
+ */
+function appsDiff(cwd: string, range: string): string {
+  return execFileSync("git", ["diff", range, "--", "apps/"], {
+    cwd,
+    encoding: "utf8",
+    maxBuffer: 256 * 1024 * 1024,
+  });
+}
+
+/**
+ * Collects the added lines of a diff that hold a 64-character hash.
+ * @param diff The diff text.
+ * @returns The hit lines.
+ */
+function addedHashHits(diff: string): string[] {
+  return diff
+    .split("\n")
+    .filter((line) => line.startsWith("+") && !line.startsWith("+++"))
+    .filter((line) => /[0-9a-f]{64}/.test(line));
+}
+
+/**
+ * The paths of a scratch repository for the diff scope tests.
+ */
+interface ScratchRepo {
+  readonly root: string;
+  readonly wwwDir: string;
+  readonly range: string;
+  readonly addedPath: string;
+}
+
+/**
+ * Builds a scratch repository for the drift guard diff scope tests.
+ * The base commit sits on the local `master` ref.
+ * The probe commit adds one file under `apps/www-reading-advantage/`.
+ * The probe branch is the diff head.
+ * @param withHash True when the added file holds a 64-character hash.
+ * @returns The scratch paths and the diff range.
+ */
+function buildScratchRepo(withHash: boolean): ScratchRepo {
+  const root = mkdtempSync(join("/tmp/opencode", "primary-page-diff-scope-"));
+  const addedPath = "apps/www-reading-advantage/drift-probe.txt";
+  /**
+   * Runs one git command in the scratch repository.
+   * @param args The git arguments.
+   * @returns The command output.
+   */
+  const git = (args: string[]): string =>
+    execFileSync("git", args, { cwd: root, encoding: "utf8" });
+  try {
+    git(["init", "-b", "master"]);
+    git(["config", "user.email", "mid-red@example.invalid"]);
+    git(["config", "user.name", "Mid Red"]);
+    writeFileSync(join(root, "README.md"), "base\n");
+    git(["add", "README.md"]);
+    git(["commit", "-m", "base"]);
+    git(["checkout", "-b", "drift-probe"]);
+    mkdirSync(join(root, "apps/www-reading-advantage"), { recursive: true });
+    writeFileSync(
+      join(root, addedPath),
+      withHash ? `probe ${"a".repeat(64)}\n` : "probe clean\n",
+    );
+    git(["add", addedPath]);
+    git(["commit", "-m", "add drift probe"]);
+    return {
+      root,
+      wwwDir: join(root, "apps/www-reading-advantage"),
+      range: "master...HEAD",
+      addedPath,
+    };
+  } catch (error) {
+    rmSync(root, { recursive: true, force: true });
+    throw error;
+  }
+}
+
+/**
+ * Lists the changed files of a scratch diff without a pathspec.
+ * The test uses the list as setup proof.
+ * @param repo The scratch repository.
+ * @returns The changed file paths, one per line.
+ */
+function plainChangedFiles(repo: ScratchRepo): string {
+  return execFileSync("git", ["diff", "--name-only", repo.range], {
+    cwd: repo.wwwDir,
+    encoding: "utf8",
+  });
+}
+
 describe("repository", () => {
   it("adds no 64-character hash to any file under apps/ (hash lines: 0)", () => {
     const base = resolveDiffRange();
@@ -377,15 +481,8 @@ describe("repository", () => {
       console.warn(`primary-page-images: ${base.skipReason}; skipping the hash scan.`);
       return;
     }
-    const diff = execFileSync("git", ["diff", base.range, "--", "apps/"], {
-      cwd: APP_ROOT,
-      encoding: "utf8",
-      maxBuffer: 256 * 1024 * 1024,
-    });
-    const hits = diff
-      .split("\n")
-      .filter((line) => line.startsWith("+") && !line.startsWith("+++"))
-      .filter((line) => /[0-9a-f]{64}/.test(line));
+    const diff = appsDiff(APP_ROOT, base.range);
+    const hits = addedHashHits(diff);
     expect(hits.length, "hash lines: 0").toBe(0);
   });
 });
@@ -425,6 +522,39 @@ describe("diff base resolution", () => {
     expect(base.range).toBeNull();
     expect(base.skipReason).toContain("no local master ref");
   });
+});
+
+describe("drift guard diff scope", () => {
+  it("lists and flags an added hash under apps/www-reading-advantage from the www app dir", () => {
+    const repo = buildScratchRepo(true);
+    try {
+      expect(
+        plainChangedFiles(repo),
+        "setup proof: plain diff lists the probe file",
+      ).toContain("drift-probe.txt");
+      const diff = appsDiff(repo.wwwDir, repo.range);
+      expect(diff, "guard diff lists the added file").toContain(repo.addedPath);
+      const hits = addedHashHits(diff);
+      expect(hits.length, "hash lines: 1").toBe(1);
+    } finally {
+      rmSync(repo.root, { recursive: true, force: true });
+    }
+  }, 30000);
+
+  it("flags no hash for a clean added file under apps/www-reading-advantage", () => {
+    const repo = buildScratchRepo(false);
+    try {
+      expect(
+        plainChangedFiles(repo),
+        "setup proof: plain diff lists the probe file",
+      ).toContain("drift-probe.txt");
+      const diff = appsDiff(repo.wwwDir, repo.range);
+      const hits = addedHashHits(diff);
+      expect(hits.length, "hash lines: 0").toBe(0);
+    } finally {
+      rmSync(repo.root, { recursive: true, force: true });
+    }
+  }, 30000);
 });
 
 describe("drift guard", () => {
