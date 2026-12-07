@@ -1,0 +1,25 @@
+Review A round 2, Phase 1 task 1.2b
+phase_base_sha: e78375bd60a725812b38b0743dcbdf2be76c8dc2
+role_base_sha: 0c0790684512e58fc9806dba73953ef83c912aa1
+audited_head_sha: 0c0790684512e58fc9806dba73953ef83c912aa1
+Rebased phase parent: b909ebfe5fd7a7276a991f652f62f773dcd054fd.
+HEAD verified at start and end; tracked tree clean.
+git diff --exit-code efec53fc4 32d3a543d -- apps/reading-advantage: exit 0, empty.
+The round 2 test commit changes only storage-adc-only.test.ts:137-138, adding export {}. The following commit adds the plan line and Red log.
+The original phase range includes unrelated rebase changes; the rebased task range holds eight expected paths. Scoped diff check passes.
+Storage, build guard and Vertex Jest suites pass: 4/4, 5/5, 7/7.
+The ignored TypeScript cache was absent before the cold run. check-types exits 1 with 1457 error TS lines, equal to the round 1 full scratch base. Counts for storage-adc-only.test.ts, google-vertex-adc.test.ts and build-chain-keyless.test.ts are each 0.
+F1 closed. The earlier type regression of six diagnostics is gone. Prior N1 remains.
+Production ADC and YAML changes are byte-identical to the prior audit. PM retains the runtime storage IAM grant before deployment.
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: credential_rotation_20261206
+phase: Phase 1
+commits: none
+tests_run: storage 4/4, build guard 5/5, Vertex 7/7 all exit 0; cold check-types exits 1 with 1457 existing diagnostics, base 1457, each of the three tests has 0
+files_changed: measure/runs/credential_rotation_20261206/review-a-0c07906.json and .log only
+plan_updates: none
+known_failures: 1457 pre-existing type diagnostics; no Blocker or Major. Prior N1 remains.
+handoff: PASS for 1.2b on 0c0790684. F1 closed. The production files match the prior audited bytes. PM retains runtime storage IAM grant before deployment and cloud steps. No commit, push, deploy or Git ref change.
+END_MEASURE_AGENT_RESULT
