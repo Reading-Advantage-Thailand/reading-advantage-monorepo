@@ -125,7 +125,7 @@ Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]`.
   - [x] Specify benchmark records for elapsed time, RSS, diagnostics, CPU/checkers,
     cache state, and exit status.
   - [x] Specify CI observation records and rollback triggers.
-- [x] Task: Measure - User Manual Verification 'Phase 1: Contract & Schema Definition' (Protocol in workflow.md)
+- [x] Task: Measure - User Manual Verification 'Phase 1: Contract & Schema Definition' (Protocol in workflow.md) [commit: 476835906]
   - PM 2026-11-21: not a human gate; closed on the automated evidence of the phase: the Phase 1 checkpoint `476835906` and `phase-1-acceptance-result.json`.
 
 ## Phase 2: vinext 1.x upgrade (PM step 0)
@@ -2691,7 +2691,7 @@ Progress: Phase 7 accepted 2026-12-04 at 03ddf5e43; Phase 8 next.
 > `ts7-candidate` and `ts7-candidate-p6` stay frozen. The sub-tasks below run in order. All are
 > `[ ]` except the current one.
 
-- [x] Task: Fix app regressions in the named order, Primary Advantage last.
+- [x] Task: Fix app regressions in the named order, Primary Advantage last. [commit: 03ddf5e43]
   - Evidence: phase acceptance PASS at 03ddf5e43 (phase-acceptance-03ddf5e.json, glm-5.3-flash run 7696); closeout evidence/phase7/closeout.json; candidate ts7/candidate-p7 d03c52304 (local).
   - What: apply the Phase 3 fix set and Phase 5 decisions to each app against the actual 5.9.3
     control. Prove the candidate `next build` uses the TypeScript 7 candidate.
@@ -4197,7 +4197,7 @@ Progress: Phase 8 accepted 2026-12-05 at bc58348f5; Phase 9 next.
 > Use the trial or candidate TypeScript 7 install and the actual TypeScript 5.9.3 control. The
 > root/default pin and CI stay on TypeScript 5.9.3 until Phase 9.
 
-- [x] Task: Revalidate all regression rows against the actual 5.9.3 baseline.
+- [x] Task: Revalidate all regression rows against the actual 5.9.3 baseline. [commit: bc58348f5]
   - Evidence: phase acceptance PASS at bc58348f5 (phase-acceptance-bc58348.json, glm-5.3-flash run 8027); record evidence/phase8/revalidation-record.json (40 rows, 37 counted, verdict findings); closeout evidence/phase8/closeout.json.
   - What: rerun the exact 18 regression rows and the 18 previously fixed rows with required gates,
     using the candidate TypeScript 7 install and the actual TypeScript 5.9.3 control. Compare
@@ -4207,7 +4207,7 @@ Progress: Phase 8 accepted 2026-12-05 at bc58348f5; Phase 9 next.
     proof; failures are classified against the real baseline.
   - Sub-tasks (strategy 8c). A sub-task starts only after the one before it is `[x]` with its
     result on the line.
-    - [x] P8.0: Build the fresh control tree and the fresh candidate tree at current master.
+    - [x] P8.0: Build the fresh control tree and the fresh candidate tree at current master. [commit: 011ac5beb]
       - Evidence: commit `011ac5beb` (evidence only). Control `/home/daniebo/Desktop/rama-worktrees/ts7-control-p8`
         on `ts7/control-p8` at `56524526f`, frozen install `P8.0-install-ctl.log` (5.9.3, lock unchanged).
         Candidate `/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8` on `ts7/candidate-p8` at `935f7089c`,
@@ -4215,7 +4215,7 @@ Progress: Phase 8 accepted 2026-12-05 at bc58348f5; Phase 9 next.
         (7.0.2, lock unchanged). Prebuilds `P8.0-prebuild-ctl.log` and `P8.0-prebuild-cand.log` exit 0 with
         `DIST_STALE=0`; resolution gates `P8.0-res-ctl.log` and `P8.0-res-cand.log` hold Q7. Record
         `evidence/phase8/revalidation-record.json`. `P8CommonTests` and `P8TreeTests` pass (17 tests).
-    - [x] P8.1: Rerun the 10 package rows of group R with the carried Phase 6 gates.
+    - [x] P8.1: Rerun the 10 package rows of group R with the carried Phase 6 gates. [commit: a93975ec2]
       - Evidence: commit `a93975ec2`. Ten row gates on both trees. Eight rows are `fixed` and count.
         `packages/ai#tests` is `baseline-equal` under BE-P6-2 (`tech-debt.md is 56 lines` on both
         trees) and counts. `packages/architecture-enforcement#tests` is `baseline-equal` under
@@ -4224,7 +4224,7 @@ Progress: Phase 8 accepted 2026-12-05 at bc58348f5; Phase 9 next.
         `P6.5-parity`, `P6.5-domain-int`, `P6.5-dts`, `P6.6-pin`, `P6.6-tsx-load`,
         `P6.6-backend-consumer`. Logs under `evidence/phase8/raw-logs/`; counted total 10.
         `P8CommonTests`, `P8ScopeTests`, `P8TreeTests`, and `P8PackageRowTests` pass (25 tests).
-    - [x] P8.2: Rerun the 8 app rows of group R with builds, types, and the carried gates.
+    - [x] P8.2: Rerun the 8 app rows of group R with builds, types, and the carried gates. [commit: b66386c9d]
       - Evidence: commits `b66386c9d` and `efb351ed0` (logs tracked). All 8 app rows gate on both
         trees. Accounts and marketing tests are green; `www-reading-advantage#tests` is
         `baseline-equal` under BE-P7-2; `storytime#tests` is `control-red-uncovered` (the ten
@@ -4236,12 +4236,12 @@ Progress: Phase 8 accepted 2026-12-05 at bc58348f5; Phase 9 next.
         P7.4-oxc pass. Storytime's seeded run reports TS2307 and exits 1; www's seeded run exits
         0 and is recorded in the row, as the corrected guard allows. `P8AppRowTests` passes
         (10 tests). Logs `P8.2-*` under `evidence/phase8/raw-logs/`.
-    - [x] P8.3: Rerun the 18 previously fixed rows of group F on both trees.
+    - [x] P8.3: Rerun the 18 previously fixed rows of group F on both trees. [commit: b66386c9d]
       - Evidence: commits `b66386c9d` and `efb351ed0`. All 18 group F rows are green on both trees
         and `fixed`: 17 types rows (rows 20 to 36) show `DIAGNOSTICS=0` with the manifest
         `check-types` segments, and the one tests row (row 19, `advantage-play-kit#tests`)
         passes 755 tests on each tree. `P8FixedRowTests` passes (4 tests).
-    - [x] P8.4: Rerun the 4 pre-existing rows of group P and write the carry-over register.
+    - [x] P8.4: Rerun the 4 pre-existing rows of group P and write the carry-over register. [commit: b66386c9d]
       - Evidence: commits `b66386c9d` and `efb351ed0`. `packages/backend#tests` is
         `baseline-equal` (5 identical failures) and `apps/science-advantage#tests` is
         `baseline-equal` (10 identical failures; the local Postgres test DB was started from the
@@ -4251,7 +4251,7 @@ Progress: Phase 8 accepted 2026-12-05 at bc58348f5; Phase 9 next.
         (owner `phase-9`), C2 `by-design-red` (owner `phase-9`), C3 `same`, C4 `same`. The consumer
         probe finds the 8 apps with `DIST_LOAD_OK=1` and an `oxc-parser` path inside the candidate.
         `P8PreexistingTests` passes (5 tests).
-    - [x] P8.5: Close the record, recompute the classification, and record the verdict.
+    - [x] P8.5: Close the record, recompute the classification, and record the verdict. [commit: efb351ed0]
       - Evidence: commits `968a343ca` (record findings and owners) and `efb351ed0` (record, logs,
         closeout). 40 rows, `verdict.status=findings`, `counted_total=37`. `P8RecordTests` passes
         (10 tests). Closeout step 5: the first module log
@@ -4344,7 +4344,7 @@ Progress: Phase 8 accepted 2026-12-05 at bc58348f5; Phase 9 next.
 
 Progress: Phase 9 phase acceptance passed 2026-12-07 at 1455a3cac. PR #11 merged as d54faad08 on 2026-12-07 13:58 UTC; PR #12 (prune fix) merged as 778c1d5eb on 2026-12-07 16:32 UTC; www served revision 00278-q2t, then 00279-hx4. The track is merged and shipped. Final acceptance FAILED on 2026-12-08 (`measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.json`) and is open on F1 and F2; closeout is not done.
 
-- [x] Task: Switch the root compiler and CI, one app at a time, Primary Advantage last.
+- [x] Task: Switch the root compiler and CI, one app at a time, Primary Advantage last. [commit: 1455a3cac]
   - Evidence: phase acceptance PASS at 1455a3cac (phase-acceptance-1455a3c.json); candidate ts7/phase9-20261205 at cd8f6cb39 (never pushed on its own). PR #11 merged as d54faad08 on 2026-12-07 13:58 UTC; PR #12 (prune fix) merged as 778c1d5eb on 2026-12-07 16:32 UTC; www served revision 00278-q2t, then 00279-hx4. The track is merged and shipped. Final acceptance FAILED on 2026-12-08 (`measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.json`) and is open on F1 and F2; closeout is not done.
   - What: make TypeScript 7 the single default native CLI; update the one CI type gate
     (`tsc --noEmit`), the TS7 test runner, and TS7 app builds. No second compiler in the CI type
@@ -4358,11 +4358,11 @@ Progress: Phase 9 phase acceptance passed 2026-12-07 at 1455a3cac. PR #11 merged
     without an explicit PM word.
   - Sub-tasks (strategy 9c.6). A sub-task starts only after the one before it is `[x]` with its
     result on the line. Task 1 holds P9.0 to P9.3. Task 2 holds P9.4 to P9.6.
-    - [x] P9.0: Candidate branch and switch plan (class `P9RootTests`).
+    - [x] P9.0: Candidate branch and switch plan (class `P9RootTests`). [commit: c8585294a]
       - Gates: `P9.0-isolation-before`, `P9.0-patch-apply`, `P9.0-install-cand`, `P9.0-res-cand`.
       - Real defect at base: no candidate branch exists at current master.
       - Result: `[x]` candidate `ts7/phase9-20261205` cut from `d01ba7227`; patch commits `5cdc237e7`, `3b0aa8921`, `c8585294a`; frozen install `FROZEN_EXIT=0`, `TSC_VERSION=Version 7.0.2`; resolution `43/43`, second default 0 (`evidence/phase9/raw-logs/P9.0-install-cand.log`, `P9.1-res.log`).
-    - [x] P9.1: Root, manifests, CI, guard, importer, Primary declaration (class `P9RootTests`).
+    - [x] P9.1: Root, manifests, CI, guard, importer, Primary declaration (class `P9RootTests`). [commit: 425869223]
       - Gates: `P9.1-switch`, `P9.1-res`, `P9.1-ci-contract`, `P9.1-guard`, `P9.1-importer`,
         `P9.1-primary-decl`, `P9.1-install`.
       - Real defect at base: the root is still 5.9.3 and the CI file has no resolution step.
@@ -4428,8 +4428,8 @@ Progress: Phase 9 phase acceptance passed 2026-12-07 at 1455a3cac. PR #11 merged
 
 ## Phase 9 follow-up (real CI): shadcn ratchet under the TypeScript 7 root
 
-- [x] Task: Make the shadcn ratchet load eslint and `@typescript-eslint/parser` through the
-  `packages/config` host copy, with no new workspace exception. [commit: eb9bdf644]
+- [x] Task: Make the shadcn ratchet load eslint and `@typescript-eslint/parser` through the [commit: eb9bdf644]
+  `packages/config` host copy, with no new workspace exception.
   - What: real CI on draft PR #11 exits 2 at the Shadcn lint ratchet step. The parser reads
     `ts.Extension.Cjs` from the root TypeScript 7.0.2. The host copy resolves TypeScript 5.9.3.
   - Done when: the ratchet measures 241 lint messages in 54 files and 36 local copies; a fixture
