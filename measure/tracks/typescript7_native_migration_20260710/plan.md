@@ -1322,10 +1322,10 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
   - Done when: every row has a fresh result under current code; no historical report is cited as
     proof; failures are classified against the real baseline.
 
-## Phase 9: Switch to TypeScript 7 native CLI and CI (future, 2 working days)
+## Phase 9: Switch to TypeScript 7 native CLI and CI (future, 2 working days) [checkpoint: 1455a3c]
 
-- [~] Task: Switch the root compiler and CI, one app at a time, Primary Advantage last.
-  - Progress: Green done 2026-12-06 on branch ts7/phase5-20261202 at 73967acb6 (local candidate ts7/phase9-20261205 at 3aa160765, never pushed); 53 of 56 guards pass; 3 wait for the PM Primary Cloud Build; reviews and acceptance follow.
+- [x] Task: Switch the root compiler and CI, one app at a time, Primary Advantage last.
+  - Evidence: phase acceptance PASS at 1455a3cac on branch ts7/phase5-20261202 (phase-acceptance-1455a3c.json); candidate ts7/phase9-20261205 at cd8f6cb39 (local, never pushed); Primary built in Cloud Build 752e6995 (SUCCESS); open for the PM: the three real CI runs and the merge of the candidate to master.
   - What: make TypeScript 7 the single default native CLI; update the one CI type gate
     (`tsc --noEmit`), the TS7 test runner, and TS7 app builds. No second compiler in the CI type
     gate. Keep the named tool-only TypeScript 5.9.3 exceptions from Phase 5 isolated from the
@@ -1336,7 +1336,8 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
     Primary last; no escape added; rollback evidence recorded. `pnpm why typescript` may list both
     majors in scoped tool contexts, so a global one-major assertion is not the gate. No deploy
     without an explicit PM word.
-- [ ] Task: Update operator documents and run Measure doctor and final acceptance.
+- [~] Task: Update operator documents and run Measure doctor and final acceptance.
+  - Progress: operator documents and doctor done in Phase 9 (P9.4); the track final acceptance runs after the PM decides the merge.
   - What: update `measure/tech-stack.md` and operator notes for the one-compiler setup, named
     exceptions, and rollback. Run `measure/generate.sh`, `measure/doctor.sh`, aggregate lint, test,
     check-types and build gates, and one final review pass.
