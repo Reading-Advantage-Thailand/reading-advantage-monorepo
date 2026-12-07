@@ -7,7 +7,7 @@
  * manifest. It resolves `typescript/package.json` from the folder of every
  * `check-types` workspace and from the five named exception scopes. The
  * `typescript5` alias owner set must equal the four named owners. Each
- * `check-types` script must select the default compiler. The physical scan
+ * `check-types` script must use one supported command form. The physical scan
  * follows symbolic links and finds no copy outside the allowed set. It has no
  * network call, no install, and no write.
  *
@@ -24,7 +24,13 @@ const CONTROL_PIN = "5.9.3";
 const CONFIG_HOST = "packages/config";
 const CONFIG_HOST_SCRIPT = "@reading-advantage/config";
 const ALIAS_NAME = "typescript5";
-const DEFAULT_COMPILER = "tsc";
+const CHECK_TYPES_FORMS = [
+  "tsc --noEmit",
+  "NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit",
+  "tsc --noEmit -p tsconfig.test.json",
+  "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+  "tsc --noEmit && tsc -p tsconfig.test.json",
+];
 const ALIAS_OWNERS = [
   "packages/architecture-enforcement",
   "apps/marketing",
@@ -224,25 +230,6 @@ function physicalTypescriptCopies(workspaces) {
   return [...found.values()];
 }
 
-/**
- * Returns the compiler names that a command selects.
- *
- * A name counts when it is a whole token or a whole path segment. A path
- * such as `node_modules/typescript5/bin/tsc` selects the alias name.
- */
-function selectedCompilers(command) {
-  const names = new Set();
-  for (const token of command.split(/\s+/)) {
-    const cleaned = token.replace(/^["']|["']$/g, "");
-    if (!cleaned) continue;
-    for (const segment of cleaned.split("/")) {
-      const base = segment.replace(/\.(cmd|exe|ps1)$/i, "");
-      if (base) names.add(base);
-    }
-  }
-  return names;
-}
-
 const failures = [];
 const fail = (message) => failures.push(message);
 
@@ -309,14 +296,14 @@ for (const workspace of declared) {
   }
 }
 
-// Rule four: every check-types script selects the default compiler.
+// Rule four: every check-types script uses one supported command form.
 for (const workspace of checkTypes) {
   const manifest = readJson(join(ROOT, workspace, "package.json"));
   const scripts = manifest.scripts && typeof manifest.scripts === "object" ? manifest.scripts : {};
-  const command = String(scripts["check-types"] ?? "");
-  const compilers = selectedCompilers(command);
-  if (compilers.has(ALIAS_NAME)) fail(`${workspace} check-types selects ${ALIAS_NAME}`);
-  if (!compilers.has(DEFAULT_COMPILER)) fail(`${workspace} check-types selects no ${DEFAULT_COMPILER}`);
+  const command = String(scripts["check-types"] ?? "").trim();
+  if (!CHECK_TYPES_FORMS.includes(command)) {
+    fail(`${workspace} check-types holds another command form`);
+  }
 }
 
 // Rule five: the config host and the four alias owners.
