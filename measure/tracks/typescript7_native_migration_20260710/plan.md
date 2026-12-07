@@ -1346,8 +1346,8 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
 
 ## Phase 9 follow-up (real CI): shadcn ratchet under the TypeScript 7 root
 
-- [~] Task: Make the shadcn ratchet load eslint and `@typescript-eslint/parser` through the
-  `packages/config` host copy, with no new workspace exception.
+- [x] Task: Make the shadcn ratchet load eslint and `@typescript-eslint/parser` through the
+  `packages/config` host copy, with no new workspace exception. [commit: eb9bdf644]
   - What: real CI on draft PR #11 exits 2 at the Shadcn lint ratchet step. The parser reads
     `ts.Extension.Cjs` from the root TypeScript 7.0.2. The host copy resolves TypeScript 5.9.3.
   - Done when: the ratchet measures 241 lint messages in 54 files and 36 local copies; a fixture
@@ -1368,3 +1368,16 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
     `scripts/ci/shadcn-ratchet.mjs`. Resolve each name from
     `packages/config/package.json` under `root`. That anchor gives
     TypeScript 5.9.3. Add no workspace override and no alias owner.
+  - Green evidence (Junior Green, Phase 9 follow-up): implementation commits
+    `eb9bdf644` (ratchet loader), `e66ac6739` (www `apps/` diff base without a
+    local master ref), `10c49b9f2` (lessons archive plus the ai tech-debt row),
+    and the run log `green-10c49b9f2-ci1.log` in commit `a20a96f77`.
+    Targeted Red rerun: 7 passed, 0 failed, including the measured-count case
+    `241 lint messages in 54 files and 36 local copies` with exit 0. Live gates
+    all exit 0: ai package 264 passed and 3 skipped; `scripts/ci` 244 passed
+    and 1 skipped; `typescript-resolution.mjs --mode gate` 43/43 with second
+    default 0; www `check-types` exit 0. The www test file shows 13 passed and
+    1 failed; the failure is the pre-existing drift-guard brief-content case
+    that fails identically at the base commit. The www `repository` scan and
+    the 5 new base-resolution cases pass. No override and no alias owner added.
+    No Red test changed. No push ran.
