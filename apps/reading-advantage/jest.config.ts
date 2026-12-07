@@ -37,6 +37,8 @@ const config: Config = {
     "^@reading-advantage/activity-tutorial/(.*)$": "<rootDir>/../../packages/activity-tutorial/src/$1.ts",
     "^@reading-advantage/knowledge-space-core$": "<rootDir>/../../packages/knowledge-space-core/src/index.ts",
     "^@reading-advantage/practice-core/contract$": "<rootDir>/../../packages/practice-core/src/practice/contract.ts",
+    "^@reading-advantage/practice-core/srs-rating$": "<rootDir>/../../packages/practice-core/src/practice/srs-rating.ts",
+    "^@reading-advantage/practice-core/timing-baseline$": "<rootDir>/../../packages/practice-core/src/practice/timing-baseline.ts",
     "^@reading-advantage/practice-core/(.*)$": "<rootDir>/../../packages/practice-core/src/$1.ts",
     "^@reading-advantage/avatar-kit$": "<rootDir>/../../packages/avatar-kit/src/index.ts",
     "^@reading-advantage/srs-engine$": "<rootDir>/../../packages/srs-engine/src/index.ts",
