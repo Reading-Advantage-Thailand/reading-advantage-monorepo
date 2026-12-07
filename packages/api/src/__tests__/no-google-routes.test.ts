@@ -41,7 +41,7 @@ describe("P5.9 packages/api has no Google sign-in route", () => {
     expect(`routes_export_count=${names.length >= 8 ? "ok" : names.length}`).toBe("routes_export_count=ok");
     const hits = names.filter((name) => /google/i.test(name));
     expect(`routes_google_exports=${hits.length} (${hits.join(",")})`).toBe("routes_google_exports=0 ()");
-  });
+  }, 30000);
 
   it("GUARD: the password login handler stays", async () => {
     const barrel: Record<string, unknown> = await import("../routes/auth/index.js");
@@ -49,5 +49,5 @@ describe("P5.9 packages/api has no Google sign-in route", () => {
     expect(`createLoginHandler=${typeof barrel["createLoginHandler"] === "function" ? 1 : 0}`).toBe(
       "createLoginHandler=1",
     );
-  });
+  }, 30000);
 });

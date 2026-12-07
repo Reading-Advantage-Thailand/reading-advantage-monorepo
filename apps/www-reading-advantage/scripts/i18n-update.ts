@@ -12,7 +12,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { resolve, relative, sep } from 'path';
-import ts from 'typescript';
+import * as ts from './oxc-ts';
 
 interface UpdateOptions {
   key: string;
@@ -147,13 +147,17 @@ function getLocalKeyParts(key: string, filePath: string): string[] {
   return keyParts.slice(sliceCount);
 }
 
-function isMatchingPropertyName(name: ts.PropertyName, segment: string): boolean {
+function isMatchingPropertyName(name: ts.PropertyName, segment: string, computed: boolean): boolean {
+  if (computed) {
+    return false;
+  }
+
   if (ts.isIdentifier(name) || ts.isStringLiteral(name)) {
-    return name.text === segment;
+    return ts.getTextValue(name) === segment;
   }
 
   if (ts.isNumericLiteral(name)) {
-    return name.text === segment;
+    return ts.getTextValue(name) === segment;
   }
 
   return false;
@@ -165,19 +169,20 @@ function findLocaleObjectLiteral(sourceFile: ts.SourceFile, locale: string): ts.
       continue;
     }
 
-    const isExported = statement.modifiers?.some(mod => mod.kind === ts.SyntaxKind.ExportKeyword);
-    if (!isExported) {
+    if (!ts.isExported(statement)) {
       continue;
     }
 
-    for (const decl of statement.declarationList.declarations) {
+    for (const decl of ts.getDeclarations(statement)) {
+      const name = decl.id as ts.Node;
+      const initializer = decl.init as ts.Node | null;
       if (
-        ts.isIdentifier(decl.name) &&
-        decl.name.text === locale &&
-        decl.initializer &&
-        ts.isObjectLiteralExpression(decl.initializer)
+        ts.isIdentifier(name) &&
+        ts.getTextValue(name) === locale &&
+        initializer &&
+        ts.isObjectLiteralExpression(initializer)
       ) {
-        return decl.initializer;
+        return initializer;
       }
     }
   }
@@ -198,7 +203,7 @@ function findNestedProperty(
         return false;
       }
 
-      return prop.name ? isMatchingPropertyName(prop.name, segment) : false;
+      return prop.key ? isMatchingPropertyName(prop.key, segment, prop.computed === true) : false;
     });
 
     if (!property || !ts.isPropertyAssignment(property)) {
@@ -209,11 +214,11 @@ function findNestedProperty(
       return property;
     }
 
-    if (!ts.isObjectLiteralExpression(property.initializer)) {
+    if (!ts.isObjectLiteralExpression(property.value)) {
       return null;
     }
 
-    currentObject = property.initializer;
+    currentObject = property.value;
   }
 
   return null;
@@ -245,15 +250,15 @@ function updateTypeScriptFile(
       return { success: false, error: `Key "${localKeyParts.join('.')}" not found in ${filePath}` };
     }
 
-    if (!ts.isStringLiteralLike(property.initializer)) {
+    if (!ts.isStringLiteralLike(property.value)) {
       return { success: false, error: `Key "${localKeyParts.join('.')}" is not a string literal` };
     }
 
-    const oldValue = property.initializer.text;
+    const oldValue = ts.getTextValue(property.value);
     const newLiteral = JSON.stringify(newValue);
 
-    const start = property.initializer.getStart(sourceFile);
-    const end = property.initializer.getEnd();
+    const start = property.value.start;
+    const end = property.value.end;
 
     if (!dryRun) {
       const updatedContent = content.slice(0, start) + newLiteral + content.slice(end);

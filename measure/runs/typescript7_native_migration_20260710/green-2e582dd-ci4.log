@@ -1,0 +1,43 @@
+# Measure Junior Green log: Phase 9 follow-up 4 (real CI), db reach + auth timeouts
+
+- Role: Junior Green. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up 4 (real CI). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-merge-p9`.
+- Branch: `ts7/merge-20261207`. No push ran. No Next build ran. No full suite ran.
+- `phase_base_sha`: `2ddae5ed86b757c249d18e9f516a696651074f0e` (resolves).
+- `role_base_sha`: `991f1b662efca00c77754f44445b012cfa6e715f` (resolves).
+- The Red change `112c57bbb` sits inside `phase_base_sha..HEAD`.
+- The tree was clean before editing. The committed Red tests are unchanged.
+- Implementation commit: `2e582dd684c41fd9345d8f5c7b3357e2f7adcf8e` (two files only).
+
+## Edits
+
+- `packages/db/scripts/legacy-reading-transform.ts`: the `../../auth/src/password.js`
+  specifier sits in a `const` variable typed `string`. The call uses the variable.
+  The module and the call are unchanged. Runtime behavior is unchanged.
+- `packages/auth/src/__tests__/no-google-signin.test.ts`: the two barrel-loading
+  tests carry an explicit timeout of `30000`. No other text changed.
+
+## Gates (each ran once inside heavy-run.sh at HEAVY_PRIORITY=p2)
+
+- Red command: db guard `2 passed`, auth guard `2 passed`. Exit 0.
+- Legacy CLI tests (`legacy-transform-content-cli`, `legacy-transform-cli-migration`,
+  `legacy-transform-cli-verify`): `3 passed, 27 passed`. Exit 0.
+- No-dist db check-types: `dist/` moved to `/tmp/opencode`, then restored and
+  verified back. Exit 0. No error lines remained.
+- Auth `no-google-signin.test.ts`: `5 passed`. Exit 0.
+- Auth check-types: exit 0.
+
+MEASURE_AGENT_RESULT
+role: junior-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up 4 (real CI)
+baseline_sha: 2ddae5ed86b757c249d18e9f516a696651074f0e
+commits: 2e582dd684c41fd9345d8f5c7b3357e2f7adcf8e (implementation); plus the plan-evidence commit that adds this file
+tests_run: pnpm db cross-package-source-reach 2 passed; pnpm auth barrel-import-timeout 2 passed; db legacy CLI tests 27 passed; no-dist db check-types exit 0; auth no-google-signin 5 passed; auth check-types exit 0
+files_changed: packages/db/scripts/legacy-reading-transform.ts, packages/auth/src/__tests__/no-google-signin.test.ts, measure/runs/typescript7_native_migration_20260710/green-2e582dd-ci4.log
+plan_updates: plan.md Phase 9 follow-up 4 Green evidence cites 2e582dd68
+known_failures: none; all gates exit 0
+handoff: Green done. Implementation 2e582dd68 flips the two Red guards to pass; no-dist db check-types exits 0; dist folders restored; review scope is the two edited files; facts changed: none
+END_MEASURE_AGENT_RESULT
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter @reading-advantage/db exec vitest run src/__tests__/cross-package-source-reach.test.ts; A=$?; pnpm --filter @reading-advantage/auth exec vitest run src/__tests__/barrel-import-timeout.test.ts; B=$?; [ $A -eq 0 ] && [ $B -eq 0 ]'

@@ -140,7 +140,7 @@ const CURRENT_SCHEMA_FILES = [
   "workbooks.ts",
 ] as const;
 
-const CURRENT_MIGRATION_INDICES = Array.from({ length: 75 }, (_, i) =>
+const CURRENT_MIGRATION_INDICES = Array.from({ length: 77 }, (_, i) =>
   i.toString().padStart(4, "0"),
 );
 

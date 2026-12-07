@@ -1,0 +1,45 @@
+# Measure Junior Green report: Phase 9 follow-up 9 (real CI), db 77, codecamp 0, accounting list
+
+- Role: Junior Green. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up 9 (real CI). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-merge-p9`.
+- Branch: `ts7/merge-20261207`. No push ran. No Next build ran. No full suite ran.
+- `phase_base_sha`: `a6d2cf339b944ffdb8288500267795730700ee41` (resolves; in HEAD history).
+- `role_base_sha`: `7607fdc4db88e7a1a72cafcf581f5f2afe8e270` (resolves; pre-role HEAD).
+- Committed Red change is inside `phase_base_sha..HEAD` (e46e2c7c4). No committed Red test changed.
+- Pre-edit rerun of the Red commands failed as routed: db 9 failed of 93 (75 vs 77 surface, missing 0075/0076 sentinels, doctor pin at 0074); codecamp cold-start and phase-10 min-instances assertions failed on the deliberate `--min-instances=0`, and the expiresAt detectors rejected the `opts?.expiresAt ??` prefix; accounting list test failed at the soft loader (run 8873), fixed by Mid Red retry e46e2c7c4 (static import, assertions unchanged).
+
+## Implementation (one commit each, plus routed consequences)
+
+- Commit `7d0e6c9e2`: db expectations 75->77 (phase1 CURRENT indices, phase2 file allowlist, phase3 journal tags), sentinel probes for `game_rankings.created_at` (column) and `xp_logs_user_activity_unique` (unique constraint), the two schema-map rows, and the primary doctor-check pin to `0076_xp_ledger_activity_type_key`. Owner track `reading_standard_base_20261126` cited in the body.
+- Commit `477c210e1`: codecamp expectations follow the deliberate `--min-instances=0` (commit dde0260d0d) in both test files, and the expiresAt detectors accept the optional override prefix while keeping the 7-day literal, with a 1-day negative control. Owner tracks `gcp_cost_settings_20261129` and `codecamp_infra_cold_start_20260608` cited in the body.
+- Commit `2649aeaf1`: `apps/accounting/app/_components/intake-documents-list.tsx` (presentational; status, reason, extraction/history markers, sighting count, submission or duplicate reference; no approve or reject action). Header shortened to 99 chars (the brief's 117-char form breaks commitlint); track tag kept.
+- Commit `e46e2c7c4`: Mid Red retry (not Green) — static import in the list test, assertions unchanged. Red log `7607fdc4d`.
+- Plan evidence `84b1ff78e`: accounting task 7.2 marked `[x]` with the component SHA and a scope note (pending/history marker display, page render, domain wiring, and canReview remain).
+- Consequence commit `dad2c946e`: `scripts/ci/__tests__/cloudbuild-files.test.mjs` F-03 and `docs/runbooks/traffic-moves.md` follow the 0076 pin (no guard weaker).
+- Consequence commit `61ab63ed8`: v2 reconciliation pin refresh after a report-hash-only failure; rerun clean.
+
+## Green result
+
+- db six files: 6 files passed, 93 passed, exit 0.
+- codecamp two files: 2 files passed, 15 passed and 10 skipped (live-only probes), exit 0. CI `pnpm test:codecamp-cold-start`: 4 files passed, 27 passed, exit 0.
+- accounting list test: 1 file passed, 1 passed, exit 0.
+- `pnpm vitest run scripts/ci`: 20 files passed, 258 passed and 1 skipped (259), exit 0 (affected-apps premise guard passes inside; the db and accounting edits change no app row).
+- Resolution gate `node scripts/ci/typescript-resolution.mjs --mode gate`: `TS_CHECK_TYPES_WORKSPACES=43`, `TS_DEFAULT_MATCH=43`, `TS_SECOND_DEFAULT=0`, exit 0.
+- Scoped build from clean dist state of `packages/backend` and `packages/knowledge-space-core` (dists moved to the OS temp dir via python3 inside heavy-run): `turbo run build --filter=@reading-advantage/backend --filter=@reading-advantage/knowledge-space-core` gives 6 successful, 6 total. The original dists were restored from the backup and the backup directory removed; `git status` shows only the implementation commits.
+- Architecture sequence: first `architecture:check --skip-input-snapshot-pin --policy v2` failed on the report hash only (`Analyzer report hashes do not match current byte-identical reports`, no new findings). One pin refresh (`pnpm architecture:pin:refresh --acknowledge --budget-s 1500`); rerun is `clean (files=7219, findings=881, parseErrors=0)` with `debt: clean (additions=0, removals=0, renames=0)`, exit 0.
+- No Red test changed. No push ran. No `report.implementationAndTestTreeSha256` change beyond the refreshed pins.
+
+MEASURE_AGENT_RESULT
+role: green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up 9 (real CI)
+baseline_sha: a6d2cf339b944ffdb8288500267795730700ee41
+commits: 7d0e6c9e2 (db 77); 477c210e1 (codecamp 0); 2649aeaf1 (accounting list); plus e46e2c7c4 (Mid Red static import), 7607fdc4d (Red log), 84b1ff78e (accounting plan), dad2c946e (F-03 follow), 61ab63ed8 (pin refresh); plus the log commit that adds this file
+tests_run: db six files -> 93 passed exit 0; codecamp two files -> 15 passed 10 skipped exit 0; CI cold-start -> 27 passed exit 0; accounting list -> 1 passed exit 0; pnpm vitest run scripts/ci -> 258 passed 1 skipped exit 0; resolution gate -> 43/43 second default 0 exit 0; clean-dist scoped build -> 6/6; architecture:check -> clean (files=7219, findings=881, parseErrors=0) debt clean exit 0 after one pin refresh
+files_changed: packages/db/src/__tests__/drizzle045-phase1-contracts-adversarial.test.ts, packages/db/src/__tests__/drizzle045-phase2-contracts-adversarial.test.ts, packages/db/src/__tests__/drizzle045-phase3-integration-gates.test.ts, packages/db/src/sentinels.ts, apps/primary-advantage/cloudbuild-traffic.yaml, measure/archive/drizzle045_major_migration/phase1-schema-map.md, apps/codecamp-advantage/lib/__tests__/cold-start-optimization.test.ts, apps/codecamp-advantage/lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts, apps/accounting/app/_components/intake-documents-list.tsx, measure/tracks/accounting_drive_intake_20261109/plan.md, scripts/ci/__tests__/cloudbuild-files.test.mjs, docs/runbooks/traffic-moves.md, packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json, measure/runs/typescript7_native_migration_20260710/green-61ab63ed8-ci9.log
+plan_updates: follow-up 9 evidence section in the TS7 plan (separate commit)
+known_failures: none; every gate exits 0
+handoff: Green is complete. Four implementation commits plus three routed consequence commits (F-03 follow, pin refresh, accounting plan evidence). The accounting 7.2 [x] covers the list component and its Red row only; the rest of 7.2 is named in the scope note. Request review. Facts changed: db suite pins 0075/0076; primary doctor-check requires 0076_xp_ledger_activity_type_key; codecamp expects min-instances 0; the intake list component exists.
+END_MEASURE_AGENT_RESULT
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter @reading-advantage/db exec vitest run src/__tests__/drizzle045-phase1-contracts-adversarial.test.ts src/__tests__/drizzle045-phase2-contracts-adversarial.test.ts src/__tests__/drizzle045-phase3-integration-gates.test.ts src/__tests__/journal-integrity.test.ts src/__tests__/wave2-migration-seed-governance.test.ts src/__tests__/primary-deploy-gate-contract.test.ts; pnpm --filter codecamp-advantage exec vitest run lib/__tests__/cold-start-optimization.test.ts lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts; pnpm --filter accounting exec vitest run app/_components/intake-documents-list.test.tsx'

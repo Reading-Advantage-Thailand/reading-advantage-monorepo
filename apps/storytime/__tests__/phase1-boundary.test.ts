@@ -3,8 +3,9 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
+import { ResolverFactory } from "unrs-resolver";
 import { describe, expect, it } from "vitest";
+import * as oxc from "./helpers/oxc-ast";
 
 const app = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const root = resolve(app, "../..");
@@ -20,26 +21,86 @@ function inside(path: string, directory: string): boolean {
   return suffix === "" || (!suffix.startsWith("..") && !isAbsolute(suffix));
 }
 
+/** The resolver settings that `crossesBoundary` reads. `tsconfigPath` names the importing app tsconfig. */
+interface ResolveOptions {
+  tsconfigPath?: string;
+}
+
+const resolvers = new Map<string, ResolverFactory>();
+
 /**
- * Extract the module references with the TypeScript parser.
+ * Returns one resolver for a tsconfig path. The settings follow the bundler resolution of the apps:
+ * the `types` and `import` conditions, TypeScript extensions first, and `.js` specifiers that name `.ts` files.
+ * @param tsconfigPath The tsconfig of the importing app, or undefined.
+ * @returns The cached resolver.
+ */
+function resolverFor(tsconfigPath: string | undefined): ResolverFactory {
+  const key = tsconfigPath ?? "";
+  let resolver = resolvers.get(key);
+  if (!resolver) {
+    resolver = new ResolverFactory({
+      ...(tsconfigPath ? { tsconfig: { configFile: tsconfigPath } } : {}),
+      extensions: [".ts", ".tsx", ".d.ts", ".js", ".jsx", ".mjs", ".cjs", ".json"],
+      extensionAlias: { ".js": [".ts", ".tsx", ".js"], ".jsx": [".tsx", ".jsx"], ".mjs": [".mts", ".mjs"], ".cjs": [".cts", ".cjs"] },
+      conditionNames: ["types", "import", "node", "default"],
+      mainFields: ["types", "module", "main"],
+    });
+    resolvers.set(key, resolver);
+  }
+  return resolver;
+}
+
+/**
+ * The four compiler members that this scan used, backed by `unrs-resolver` and `node:fs`. The names follow the
+ * former compiler API, so the scan below keeps its shape. `readConfigFile` reads a plain JSON tsconfig;
+ * the resolver itself follows `extends` and `paths` of that file.
+ */
+const ts = {
+  sys: {
+    readFile: (path: string): string | undefined => (existsSync(path) ? readFileSync(path, "utf8") : undefined),
+  },
+  readConfigFile(path: string, readFile: (path: string) => string | undefined): { config: { path: string }; error?: Error } {
+    const text = readFile(path);
+    if (text === undefined) return { config: { path }, error: new Error(`Cannot read ${path}`) };
+    try {
+      JSON.parse(text);
+    } catch (error) {
+      return { config: { path }, error: error as Error };
+    }
+    return { config: { path } };
+  },
+  parseJsonConfigFileContent(config: { path: string }, _host: unknown, _directory: string): { options: ResolveOptions } {
+    return { options: { tsconfigPath: config.path } };
+  },
+  resolveModuleName(
+    specifier: string,
+    containingFile: string,
+    options: ResolveOptions,
+    _host: unknown,
+  ): { resolvedModule: { resolvedFileName: string } | undefined } {
+    const result = resolverFor(options.tsconfigPath).sync(dirname(containingFile), specifier);
+    return { resolvedModule: result.path ? { resolvedFileName: result.path } : undefined };
+  },
+};
+
+/**
+ * Extract the module references with the `oxc-parser` parser.
  * @param source The source text.
  * @param file The source path.
  * @returns The literal module references.
  */
 function imports(source: string, file = "source.ts"): string[] {
   const result: string[] = [];
-  const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
-  const visit = (node: ts.Node): void => {
-    if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier
-      && ts.isStringLiteralLike(node.moduleSpecifier)) result.push(node.moduleSpecifier.text);
-    if (ts.isImportEqualsDeclaration(node) && ts.isExternalModuleReference(node.moduleReference)
-      && node.moduleReference.expression && ts.isStringLiteralLike(node.moduleReference.expression)) {
-      result.push(node.moduleReference.expression.text);
-    }
-    if (ts.isCallExpression(node) && (node.expression.kind === ts.SyntaxKind.ImportKeyword
-      || (ts.isIdentifier(node.expression) && node.expression.text === "require"))
-      && node.arguments[0] && ts.isStringLiteralLike(node.arguments[0])) result.push(node.arguments[0].text);
-    ts.forEachChild(node, visit);
+  const ast = oxc.parseSource(file, source);
+  const visit = (node: oxc.AstNode): void => {
+    const specifier = oxc.moduleSpecifier(node);
+    if (specifier && oxc.isStringLiteralLike(specifier)) result.push(oxc.stringValue(specifier));
+    const reference = oxc.externalModuleExpression(node);
+    if (reference && oxc.isStringLiteralLike(reference)) result.push(oxc.stringValue(reference));
+    const call = oxc.callParts(node);
+    if (call && (call.callee === null || (oxc.isIdentifier(call.callee) && oxc.identifierName(call.callee) === "require"))
+      && call.args[0] && oxc.isStringLiteralLike(call.args[0])) result.push(oxc.stringValue(call.args[0]));
+    oxc.forEachChild(node, visit);
   };
   visit(ast);
   return result;
@@ -60,7 +121,7 @@ function imports(source: string, file = "source.ts"): string[] {
 function crossesBoundary(
   specifier: string,
   fromFile: string,
-  options: ts.CompilerOptions,
+  options: ResolveOptions,
   root: string,
   other: string,
   packageName: string,

@@ -38,7 +38,7 @@
     "@types/ws": "^8.18.1",
     "@reading-advantage/config": "workspace:*",
     "@types/node": "catalog:",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "vitest": "4.1.8",
     "yaml": "2.9.0"
   }

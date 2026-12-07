@@ -8,7 +8,7 @@ const appDir = path.dirname(fileURLToPath(import.meta.url));
 const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: path.join(appDir, "../.."),
-  serverExternalPackages: ["postgres", "@node-rs/argon2"],
+  serverExternalPackages: ["postgres", "@node-rs/argon2", "oxc-parser"],
   devIndicators: false,
   allowedDevOrigins: ["127.0.0.1"],
   reactStrictMode: false,

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { builtinModules } from "node:module";
 import { dirname, join, normalize, resolve } from "node:path";
-import ts from "typescript";
+import ts from "typescript5";
 
 /** Supported Marketing UI locales. */
 export type Locale = "en" | "th";

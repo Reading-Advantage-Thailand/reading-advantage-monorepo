@@ -7,7 +7,7 @@
  * (components/flashcards/flashcard-game.tsx:539,586). `getDeckCards` must
  * normalize the legacy payload and must leave sentence cards untouched.
  *
- * Evidence refs: /tmp/opencode/qa-reports/student-flows.md test C1b.
+ * Evidence refs: qa-reports/student-flows.md test C1b.
  *
  * @jest-environment node
  */

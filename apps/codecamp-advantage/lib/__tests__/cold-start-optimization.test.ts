@@ -112,7 +112,7 @@ describe("Cold-start optimization artifact contract (Phase 2)", () => {
     ).not.toMatch(/^FROM\s+deps\s*$/);
   });
 
-  it("(c) cloudbuild.yaml deploy step includes --min-instances=1 (chosen lever)", () => {
+  it("(c) cloudbuild.yaml deploy step includes --min-instances=0 (chosen lever)", () => {
     expect(
       existsSync(CLOUDBUILD_YAML),
       `cloudbuild.yaml not found at ${CLOUDBUILD_YAML}`,
@@ -126,8 +126,8 @@ describe("Cold-start optimization artifact contract (Phase 2)", () => {
     ).not.toBeNull();
     expect(
       step!.rawArgs,
-      `deploy-cloudrun step args do not include --min-instances=1. Got: ${JSON.stringify(step!.rawArgs)}`,
-    ).toContain("--min-instances=1");
+      `deploy-cloudrun step args do not include --min-instances=0. Got: ${JSON.stringify(step!.rawArgs)}`,
+    ).toContain("--min-instances=0");
   });
 
   it("(d) next.config.ts keeps output: standalone", () => {

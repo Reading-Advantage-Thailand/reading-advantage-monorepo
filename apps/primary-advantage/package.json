@@ -80,6 +80,7 @@
     "next-themes": "catalog:",
     "nuqs": "catalog:",
     "openai": "catalog:",
+    "oxc-parser": "0.148.0",
     "pg": "catalog:",
     "postcss": "catalog:",
     "postgres": "catalog:",
@@ -125,9 +126,8 @@
     "prettier": "catalog:",
     "prettier-plugin-tailwindcss": "catalog:",
     "tailwindcss": "catalog:",
-    "ts-node": "catalog:",
     "tsx": "catalog:",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "vitest": "4.1.8"
   },
   "prettier": {

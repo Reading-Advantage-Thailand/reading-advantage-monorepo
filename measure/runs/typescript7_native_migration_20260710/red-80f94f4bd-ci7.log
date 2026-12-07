@@ -1,0 +1,36 @@
+# Measure Mid Red report: Phase 9 follow-up 7 (real CI), api timeout, reading lint, dev paths
+
+- Role: Mid Red. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up 7 (real CI). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-merge-p9`.
+- Branch: `ts7/merge-20261207`. No push ran. No production edit ran. No Next build ran.
+- `phase_base_sha`: `a6d2cf339b944ffdb8288500267795730700ee41` (resolves).
+- `role_base_sha`: `a6d2cf339b944ffdb8288500267795730700ee41` (resolves).
+- The tree was clean at `a6d2cf339` before editing.
+
+## Cause verification
+
+- Finding A verified. `packages/api/src/__tests__/no-google-routes.test.ts:38` holds a barrel test with no explicit timeout. Line 46 holds a second barrel test with no explicit timeout. Both tests await `import("../routes/auth/index.js")`.
+- Finding B verified with one correction. The listed Reading test files fail `eslint --max-warnings=0`. The local run names 15 warnings in 6 files. The rules are `@typescript-eslint/no-require-imports` (9 warnings) and `@typescript-eslint/no-explicit-any` (6 warnings). No `existsSync`, `vi`, or `statSync` unused-var warning appears in the listed files. No such warning appears in the full reading app lint either. The CI log names those unused vars. The local lint does not reproduce them.
+- Finding C verified. `apps/www-reading-advantage/src/lib/__tests__/primary-page-images.test.ts:428` calls `mkdtempSync(join("/tmp/opencode", ...))`. The literal scan also finds 10 more hits in 8 files under `apps/` and `packages/` test folders.
+
+## Red result
+
+- Guard A: `packages/api/src/__tests__/test-timeout-hygiene.test.ts` holds 2 tests. The negative control passes. The RED test fails with `route_import_without_timeout_count=2 (lines 38, 46)`. Exit 1. No setup error occurred.
+- Guard B: `scripts/ci/__tests__/reading-advantage-test-lint.test.mjs` holds 2 tests. The clean control passes. The RED test fails. The eslint subprocess exits 1 and names 6 files with 15 warnings. Exit 1. No setup error occurred.
+- Guard C: `scripts/ci/__tests__/no-hardcoded-dev-paths.test.mjs` holds 2 tests. The negative control passes. The RED test fails with 11 hits in 9 files. The www hit is at line 428. Exit 1. No setup error occurred.
+- Each guard ran once through `heavy-run.sh` at `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2`.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up 7 (real CI)
+baseline_sha: a6d2cf339b944ffdb8288500267795730700ee41
+commits: 80f94f4bdc7c83532462a491e1d648f9007479fd (test); plus the log commit that adds this file
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter @reading-advantage/api exec vitest run src/__tests__/test-timeout-hygiene.test.ts' -> exit 1; Tests 1 failed, 1 passed (2); RED fails with route_import_without_timeout_count=2 (lines 38, 46); HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash heavy-run.sh -c 'pnpm exec vitest run scripts/ci/__tests__/reading-advantage-test-lint.test.mjs' -> exit 1; Tests 1 failed, 1 passed (2); eslint exits 1 with 15 warnings in 6 files; HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash heavy-run.sh -c 'pnpm exec vitest run scripts/ci/__tests__/no-hardcoded-dev-paths.test.mjs' -> exit 1; Tests 1 failed, 1 passed (2); 11 literal hits in 9 files including www primary-page-images.test.ts:428; no setup error in any run
+files_changed: packages/api/src/__tests__/test-timeout-hygiene.test.ts, scripts/ci/__tests__/reading-advantage-test-lint.test.mjs, scripts/ci/__tests__/no-hardcoded-dev-paths.test.mjs, measure/runs/typescript7_native_migration_20260710/red-80f94f4bd-ci7.log
+plan_updates: none
+known_failures: expected Red failures only — guard A flags lines 38 and 46 of no-google-routes.test.ts (barrel imports with no timeout of at least 30000 ms); guard B fails on 15 locally verified warnings (@typescript-eslint/no-require-imports x9, @typescript-eslint/no-explicit-any x6) in 6 reading test files (submit-rating-xp-red, create-smoke-user, create-system-accounts, demo-refresh-service, p5-6d-rating-clamp-red, xp-activity-log-canonical-id-red), and the existsSync/vi/statSync unused-var warnings from the CI log do not reproduce locally in the listed files or the full reading lint; guard C fails on 11 literal /tmp/opencode hits in 9 files (www primary-page-images:428 plus accounting x2 files, reading flashcard-word-payload comment:10, storytime phase2-a42:71, architecture-enforcement x4 files); all negative controls pass
+handoff: Green gives each no-google-routes barrel test an explicit timeout of at least 30000 (lines 38 and 46), clears the 15 eslint warnings in the 6 named reading test files so eslint --max-warnings=0 passes on the listed files, and replaces every literal dev-machine scratch path with os.tmpdir() in the 9 named test files, then reruns RED_TEST_COMMAND and confirms all three guards pass; facts changed: none
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter @reading-advantage/api exec vitest run src/__tests__/test-timeout-hygiene.test.ts; RA=$?; pnpm exec vitest run scripts/ci/__tests__/reading-advantage-test-lint.test.mjs; RB=$?; pnpm exec vitest run scripts/ci/__tests__/no-hardcoded-dev-paths.test.mjs; RC=$?; test "$RA$RB$RC" = 000'

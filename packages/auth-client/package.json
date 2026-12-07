@@ -16,7 +16,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsup src/index.ts --format esm --dts",
+    "build": "tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly",
     "lint": "eslint .",
     "test": "vitest run",
     "check-types": "tsc --noEmit"
@@ -33,7 +33,7 @@
     "jsdom": "catalog:",
     "react": "19.2.9",
     "tsup": "catalog:",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "vitest": "4.1.8"
   },
   "peerDependencies": {

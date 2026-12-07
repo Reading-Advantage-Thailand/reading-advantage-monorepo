@@ -1343,3 +1343,180 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
     check-types and build gates, and one final review pass.
   - Done when: no migration-caused regression remains against the fresh Phase 8 baseline; no
     Critical or High finding is open; documents name TypeScript 7 and one rollback command.
+
+## Phase 9 follow-up (real CI): shadcn ratchet under the TypeScript 7 root
+
+- [x] Task: Make the shadcn ratchet load eslint and `@typescript-eslint/parser` through the
+  `packages/config` host copy, with no new workspace exception. [commit: eb9bdf644]
+  - What: real CI on draft PR #11 exits 2 at the Shadcn lint ratchet step. The parser reads
+    `ts.Extension.Cjs` from the root TypeScript 7.0.2. The host copy resolves TypeScript 5.9.3.
+  - Done when: the ratchet measures 241 lint messages in 54 files and 36 local copies; a fixture
+    with no loadable parser exits 2; the workspace overrides and the four `typescript5` alias
+    owners keep the text at `f81a6f5cc5813eb71394cc20c05b01fcb63ecc68`.
+  - Red evidence (Mid Red, Phase 9 follow-up): the new file
+    `scripts/ci/__tests__/shadcn-ratchet-typescript7.test.mjs` holds 7 tests.
+    The command is `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash
+    /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd
+    /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && SHADCN_LINT_DIR=/tmp/opencode/shadcn-lint-merge
+    pnpm vitest run scripts/ci/__tests__/shadcn-ratchet-typescript7.test.mjs'`.
+    The result is 3 failed and 4 passed tests, with no setup error.
+    The two loader cases fail because `loadModule` is not exported yet.
+    The measured-count case fails with exit 2 and the `Cjs` load message.
+    The four guard cases pass: the root TypeScript 7.0.2 check, the negative
+    control, the workspace overrides text, and the four `typescript5` owners.
+  - Green seam: export `loadModule(name, root)` from
+    `scripts/ci/shadcn-ratchet.mjs`. Resolve each name from
+    `packages/config/package.json` under `root`. That anchor gives
+    TypeScript 5.9.3. Add no workspace override and no alias owner.
+  - Green evidence (Junior Green, Phase 9 follow-up): implementation commits
+    `eb9bdf644` (ratchet loader), `e66ac6739` (www `apps/` diff base without a
+    local master ref), `10c49b9f2` (lessons archive plus the ai tech-debt row),
+    and the run log `green-10c49b9f2-ci1.log` in commit `a20a96f77`.
+    Targeted Red rerun: 7 passed, 0 failed, including the measured-count case
+    `241 lint messages in 54 files and 36 local copies` with exit 0. Live gates
+    all exit 0: ai package 264 passed and 3 skipped; `scripts/ci` 244 passed
+    and 1 skipped; `typescript-resolution.mjs --mode gate` 43/43 with second
+    default 0; www `check-types` exit 0. The www test file shows 13 passed and
+    1 failed; the failure is the pre-existing drift-guard brief-content case
+    that fails identically at the base commit. The www `repository` scan and
+    the 5 new base-resolution cases pass. No override and no alias owner added.
+    No Red test changed. No push ran.
+
+## Phase 9 follow-up 2 (real CI): db self-import hygiene
+
+- Green evidence (Junior Green, follow-up 2): implementation commit `fe101c4e0`
+  (sales test line 4 uses `../schema/sales-mastery.js`), manifest pins
+  `ef26abf21` (4 lines in `analyzer-reconciliation.v2.json` only), run log
+  `green-ef26abf21-ci2.log` in commit `b8da160e0`. Red guard rerun: 3 passed,
+  exit 0. `scripts/ci`: 244 passed and 1 skipped, exit 0. Resolution gate:
+  43/43 with second default 0, exit 0. No-dist db `check-types` exits 1 on
+  `packages/auth/src/password.ts` only; zero errors name a db source. The
+  architecture check exits 1 on pre-existing reading-app debt (81 additions
+  and 1 rename, all under `apps/reading-advantage`, unchanged since
+  `phase_base_sha`); remediation needs a reading-track reconcile with review
+  evidence. No Red test changed. No push ran.
+
+- Green evidence (Junior Green, follow-up 2 continued): baseline reconciliation
+  commit `700ace715` (two policy files only) plus run log
+  `green-700ace715-ci3.log` in commit `9ba3dccf4`. The 81 additions and the 1
+  rename entered `baselines/database.v2.json` (707 to 788 entries) and the
+  manifest staged delta (336 additions, 163 renames), each with owner
+  `reading_standard_base_20261126` and the reviewed XP-ledger rationale citing
+  `review-a-b71e8b4-p510`, `final-acceptance-47634d1`, and
+  `phase-acceptance-47634d1-p5-r4` (all pass). The policy schema holds no
+  expiry or approver field; follow-up `2027-03-31` and the orchestrator
+  authorization of 2026-12-07 (PM may reverse) stay in the human record.
+  CI's exact architecture step exits 0: `clean (files=7215, findings=881,
+  parseErrors=0)`, debt `clean (additions=0, removals=0, renames=0)`. Guards
+  all exit 0: archive-evidence 1 passed; tenant and provider guards 18 passed;
+  `scripts/ci` 244 passed and 1 skipped; resolution gate 43/43 with second
+  default 0. No report-pin refresh ran: findings bytes are unchanged. No
+  source file changed. No Red test changed. No push ran.
+
+## Phase 9 follow-up 4 (real CI): db cross-package reach and auth barrel timeouts
+
+- Green evidence (Junior Green, follow-up 4): implementation commit `2e582dd68`
+  (two files only) plus run log `green-2e582dd-ci4.log`.
+  - `packages/db/scripts/legacy-reading-transform.ts` holds the
+    `../../auth/src/password.js` specifier in a `const` variable typed `string`.
+    The module and the call are unchanged.
+  - `packages/auth/src/__tests__/no-google-signin.test.ts` gives each
+    barrel-loading test an explicit timeout of `30000`. No other text changed.
+   - Red command exits 0 (db guard 2 passed, auth guard 2 passed). Legacy CLI
+     tests give 27 passed. No-dist db check-types exits 0. Auth tests give
+     5 passed. Auth check-types exits 0. The `dist/` folders are restored.
+     No Red test changed. No push ran.
+
+## Phase 9 follow-up 7 (real CI): api timeouts, dev scratch paths, turbo build edge, accounts dep, reading jest mapping
+
+- Green evidence (Junior Green, follow-up 7/7b): implementation commits `aac114132`
+  (api barrel tests pass `30000`), `933415cb7` (9 test files use `os.tmpdir()`
+  scratch dirs), `cd079ff1a` (turbo `check-types` also waits on `^build`),
+  `b630e17f2` (accounts devDepends on `@reading-advantage/domain`, lockfile
+  accounts importer only), `5f44dc9be` (reading jest maps
+  `practice-core/srs-rating` and `timing-baseline` to `src/practice/`), plus
+  consequence commits `f630ec1c9` (affected-apps premise `INTEGRATIONS_ROWS`
+  6 to 7 with `accounts`, forced by Guard E) and `399dc4c62` (arch report-pin
+  refresh, findings unchanged), and run log `green-399dc4c62-ci7.log` in
+  commit `a561aba6b`.
+  - Red command rerun: exit 0 (A 2 passed, C 2 passed, D+E 4 passed).
+  - Six reading suites: 5 passed, 1 skipped by design (no `DATABASE_URL`);
+    before the mapping fix 5 failed on the `srs-rating` locate error.
+  - `pnpm vitest run scripts/ci`: 17 files, 250 passed and 1 skipped, exit 0.
+  - Resolution gate: 43/43 with second default 0, exit 0.
+  - Turbo dry `check-types --filter=accounts...`: `accounts#check-types`
+    waits on `@reading-advantage/domain#build`.
+  - Scoped build from clean dist state (`backend...`,
+    `knowledge-space-core...`): 6/6; rebuilt dists byte-identical.
+  - Architecture sequence: first check failed only on the report hash;
+    one pin refresh ran; rerun clean (files=7218, findings=881,
+    parseErrors=0) with debt clean (0/0/0).
+  - No committed Red test changed. No push ran. No Next build ran.
+
+## Phase 9 follow-up 9 (real CI): db 77 migrations, codecamp 0, accounting list
+
+- Green evidence (Junior Green, follow-up 9): implementation commits `7d0e6c9e2`
+  (db allowlists, sentinels, and doctor pin 75->77),
+  `477c210e1` (codecamp min-instances 0 and optional expiresAt override),
+  `2649aeaf1` (accounting intake-documents-list component for task 7.2),
+  `e46e2c7c4` (Mid Red retry: static import in the list test, assertions
+  unchanged) with Red log `7607fdc4d`, accounting plan evidence `84b1ff78e`,
+  consequence commit `dad2c946e` (F-03 guard and runbook follow the 0076 pin),
+  pin refresh `61ab63ed8`, and run log `green-61ab63ed8-ci9.log` in the log commit.
+  - db six files: 93 passed, exit 0.
+  - codecamp two files: 15 passed, 10 skipped (live-only probes); CI
+    `pnpm test:codecamp-cold-start`: 4 files, 27 passed, exit 0.
+  - accounting list test: 1 passed, exit 0.
+  - `pnpm vitest run scripts/ci`: 20 files, 258 passed and 1 skipped, exit 0
+    (the affected-apps premise guard passes inside; the db and accounting edits
+    change no app row).
+  - Resolution gate: 43/43 with second default 0, exit 0.
+  - Scoped build from clean dist state (`backend`,
+    `knowledge-space-core`): 6/6; original dists restored, backup removed.
+  - Architecture sequence: first check failed on the report hash only (no new
+    findings); one pin refresh; rerun clean (files=7219, findings=881,
+    parseErrors=0) with debt clean (0/0/0).
+  - No committed Red test changed. No push ran. No Next build ran.
+
+## Phase 9 follow-up 8 (real CI): turbo order, sales db dep, reading p50 timeout
+
+- Green evidence (Junior Green, follow-up 8): implementation commits `dd6e52156`
+  (turbo `check-types` `dependsOn` is `["^check-types","^build"]`),
+  `c7a78b94e` (sales-knowledge devDepends on `@reading-advantage/db`,
+  lockfile sales-knowledge importer only, hand-edited, 4 insertions),
+  `8c3b469d8` (4 p50 bcrypt/Argon2id tests pass `30000`), and run log
+  `green-8c3b469d8-ci8.log` in commit `3d3e43e45`.
+  - Red command rerun: exit 0 (A 3 passed, B 3 passed, C 2 passed).
+  - Science gate turbo case: 1 passed, 8 skipped (run from the science
+    package dir; the other 8 are the unrelated Phase 10 red-phase cases).
+  - Build-edge guard: 4 passed, exit 0.
+  - Reading p50 file: 1 suite passed, 9 tests passed, exit 0.
+  - `pnpm vitest run scripts/ci`: 20 files, 258 passed and 1 skipped, exit 0.
+  - Resolution gate: 43/43 with second default 0, exit 0.
+  - Offline frozen install: exit 0; turbo dry for sales-knowledge shows no
+    cycle (db does not depend on sales-knowledge).
+  - Scoped build from clean dist state (`backend`,
+    `knowledge-space-core`): 6/6; original dists restored, backup removed.
+  - Architecture sequence: first check clean (files=7218, findings=881,
+    parseErrors=0) with debt clean (0/0/0); no pin refresh ran, so no
+    architecture-enforcement vitest ran.
+  - No committed Red test changed. No push ran. No Next build ran.
+
+## Phase 9 follow-up 5 (real CI): www drift guard diff scope
+
+- Green evidence (Junior Green, follow-up 5): implementation commit `6278f9959`
+  (one line in `apps/www-reading-advantage/src/lib/__tests__/primary-page-images.test.ts` only)
+  plus run log `green-6278f9959-ci5.log` in commit `e0f66ef31`.
+  - `appsDiff` passes the top-level pathspec `:(top)apps/` instead of the
+    cwd-relative `apps/`. A diff run from the www app directory scans the
+    repository-root `apps/` folder. The PR base resolution (`master`,
+    `origin/master`, merge base, `GITHUB_BASE_REF`, never a silent pass inside
+    a pull request), `addedHashHits`, the scope probes, and every other line
+    are unchanged.
+  - Red command rerun: `Tests 1 failed | 15 passed (16)`. The Red dirty scope
+    test (`lists and flags an added hash under apps/www-reading-advantage
+    from the www app dir`) passes. The clean control still passes.
+  - The one remaining failure is the pre-existing brief-fixture case (`drift
+    guard > finds every fixture string in the brief and the image list`): the
+    same 2 fixture strings outside the external brief cells. It fails
+    identically with the fix stashed. No Red test changed. No push ran.

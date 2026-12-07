@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
     "@reading-advantage/ui",
     "@reading-advantage/utils",
   ],
-  serverExternalPackages: ["@node-rs/argon2"],
+  serverExternalPackages: ["@node-rs/argon2", "oxc-parser"],
   turbopack: {
     resolveAlias: {
       // The utils package's bundled dist imports node:child_process for ffmpeg.

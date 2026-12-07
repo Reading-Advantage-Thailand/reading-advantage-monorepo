@@ -99,7 +99,11 @@ describe("Phase 0: Setup invariants for @reading-advantage/ai", () => {
       let exitCode = 0;
       let stderr = "";
       try {
-        const compiler = packageRequire.resolve("typescript/bin/tsc");
+        // `typescript/bin/tsc` is not an exported subpath of TypeScript 7. Read the compiler
+        // entry from the exported package manifest (`bin.tsc`) instead.
+        const manifestPath = packageRequire.resolve("typescript/package.json");
+        const manifest = readJson(manifestPath) as { bin: { tsc: string } };
+        const compiler = resolve(dirname(manifestPath), manifest.bin.tsc);
         const result = await execFile(process.execPath, [compiler, "--noEmit"], {
           cwd: PKG_ROOT,
           encoding: "utf8",

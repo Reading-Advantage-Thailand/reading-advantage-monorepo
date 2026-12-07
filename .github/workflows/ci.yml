@@ -151,6 +151,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: TypeScript resolution gate
+        run: node scripts/ci/typescript-resolution.mjs --mode gate
+
       # graph.db build needs the workspace node_modules: apps/accounting/tsconfig.json extends
       # "@reading-advantage/config/tsconfig", which resolves only after the install (run 45003984764).
       - name: Check graph.db
@@ -327,6 +330,9 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: TypeScript resolution gate
+        run: node scripts/ci/typescript-resolution.mjs --mode gate --workspace ${{ matrix.id }}
 
       # Track sales_mastery_consumer_20260810 (PM rule 2026-11-21): the two Phase 2
       # durable Red files import packages/domain source, which imports

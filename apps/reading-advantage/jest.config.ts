@@ -1,4 +1,7 @@
 import type { Config } from "jest";
+import { execFileSync } from "node:child_process";
+import { createRequire } from "node:module";
+import { dirname, resolve } from "node:path";
 import nextJest from "next/jest.js";
 
 const createJestConfig = nextJest({
@@ -18,6 +21,7 @@ const config: Config = {
   modulePathIgnorePatterns: ["<rootDir>/.next/"],
   transformIgnorePatterns: ["/node_modules/(?!next-intl|use-intl)/"],
   moduleNameMapper: {
+    "^oxc-parser$": "<rootDir>/test-support/oxc-parser.cjs",
     "^@reading-advantage/advantage-play-kit$": "<rootDir>/../../packages/advantage-play-kit/src/index.ts",
     "^@reading-advantage/advantage-play-kit/(react|presentation)$": "<rootDir>/../../packages/advantage-play-kit/dist/$1/index.js",
     "^@reading-advantage/game-cartridges/qc$": "<rootDir>/../../packages/game-cartridges/src/existing-core-cutover-qc.ts",
@@ -33,7 +37,9 @@ const config: Config = {
     "^@reading-advantage/activity-tutorial/(.*)$": "<rootDir>/../../packages/activity-tutorial/src/$1.ts",
     "^@reading-advantage/knowledge-space-core$": "<rootDir>/../../packages/knowledge-space-core/src/index.ts",
     "^@reading-advantage/practice-core/contract$": "<rootDir>/../../packages/practice-core/src/practice/contract.ts",
-    "^@reading-advantage/practice-core/(.*)$": "<rootDir>/../../packages/practice-core/src/practice/$1.ts",
+    "^@reading-advantage/practice-core/srs-rating$": "<rootDir>/../../packages/practice-core/src/practice/srs-rating.ts",
+    "^@reading-advantage/practice-core/timing-baseline$": "<rootDir>/../../packages/practice-core/src/practice/timing-baseline.ts",
+    "^@reading-advantage/practice-core/(.*)$": "<rootDir>/../../packages/practice-core/src/$1.ts",
     "^@reading-advantage/avatar-kit$": "<rootDir>/../../packages/avatar-kit/src/index.ts",
     "^@reading-advantage/srs-engine$": "<rootDir>/../../packages/srs-engine/src/index.ts",
     "^@reading-advantage/sales-knowledge$": "<rootDir>/../../packages/sales-knowledge/src/index.ts",
@@ -60,10 +66,42 @@ const config: Config = {
   },
 };
 
-// createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
+/**
+ * Reads the tsconfig compiler options with the `tsc --showConfig` CLI of the TypeScript 5.9.3 copy (`typescript5`).
+ * With TypeScript 7 at the root, `next/jest` runs the root `tsc --showConfig`. That output holds only the
+ * options that the files set (23 keys). The 5.9.3 output also holds the derived options, for example
+ * `alwaysStrict` and `strictNullChecks` for `strict`, and the `plugins` entry (38 keys). The swc jest
+ * transform of the control receives the larger set, so this read repeats the call with the 5.9.3 CLI.
+ * @param tsConfigPath Absolute path of the tsconfig file.
+ * @returns The compiler options of the tsconfig.
+ */
+function readTsconfigOptions(tsConfigPath: string): Record<string, unknown> {
+  const tsc = createRequire(tsConfigPath).resolve("typescript5/bin/tsc");
+  const output = execFileSync(process.execPath, [tsc, "--showConfig", "--project", tsConfigPath, "--pretty", "false"], {
+    cwd: dirname(tsConfigPath),
+    encoding: "utf8",
+  });
+  return (JSON.parse(output) as { compilerOptions: Record<string, unknown> }).compilerOptions;
+}
+
 config.testPathIgnorePatterns?.push(
   "<rootDir>/__tests__/xp-authority/helpers/",
   "<rootDir>/__tests__/proxy/proxy-entry.ts",
 );
 
-export default createJestConfig(config);
+const nextJestConfig = createJestConfig(config);
+
+// createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
+export default async (): Promise<Config> => {
+  const resolved = await nextJestConfig();
+  const compilerOptions = readTsconfigOptions(resolve("tsconfig.json"));
+  for (const entry of Object.values(resolved.transform ?? {})) {
+    if (Array.isArray(entry) && typeof entry[1] === "object" && entry[1] !== null) {
+      const options = entry[1] as { jsConfig?: { compilerOptions?: { pathsBasePath?: string } } };
+      // next/jest finds `pathsBasePath` from the tsconfig chain. Keep its value.
+      const pathsBasePath = options.jsConfig?.compilerOptions?.pathsBasePath;
+      options.jsConfig = { ...options.jsConfig, compilerOptions: { ...compilerOptions, pathsBasePath } };
+    }
+  }
+  return resolved;
+};

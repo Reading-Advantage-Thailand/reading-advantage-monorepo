@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import * as ts from "typescript";
+import { parseSync } from "oxc-parser";
 import { describe, expect, it } from "vitest";
 
 import { httpMethodSchema } from "@reading-advantage/backend";
@@ -85,47 +85,89 @@ const CAPABILITY_BY_OPERATION: Readonly<Record<string, string>> = {
   login: "login",
   sessionLogout: "sessionLogout",
 };
+/** The ESTree node shape that `oxc-parser` returns. Only the fields that the checks read are named. */
+type AstNode = { type: string; start: number; end: number; [key: string]: unknown };
+
+function isAstNode(value: unknown): value is AstNode {
+  return typeof value === "object" && value !== null && typeof (value as AstNode).type === "string";
+}
+
+/** Parses one route source. A syntax error fails loudly: the parser returns an empty program for it. */
+function parseRoute(source: string, filePath: string): AstNode[] {
+  const result = parseSync(filePath, source, { lang: "ts", sourceType: "module" });
+  if (result.errors.length > 0) {
+    throw new Error(`syntax error in ${filePath}: ${result.errors[0]?.message ?? "unknown"}`);
+  }
+  return (result.program as unknown as { body: AstNode[] }).body;
+}
+
+/** Reads the declaration of a top-level statement with its export wrapper removed. */
+function unwrapExport(statement: AstNode): { node: AstNode; exported: boolean } {
+  const wrapped =
+    statement.type === "ExportNamedDeclaration" || statement.type === "ExportDefaultDeclaration";
+  if (wrapped && statement.declaration) {
+    return { node: statement.declaration as AstNode, exported: true };
+  }
+  return { node: statement, exported: false };
+}
+
+function isFunctionNode(node: AstNode): boolean {
+  return node.type === "FunctionDeclaration" || node.type === "TSDeclareFunction";
+}
+
+/** Tells whether a top-level declaration is a function or a variable with the given name. */
+function declaresName(node: AstNode, name: string): boolean {
+  if (isFunctionNode(node)) return (node.id as AstNode | null)?.name === name;
+  if (node.type === "VariableDeclaration") {
+    return (node.declarations as AstNode[]).some((declaration) => {
+      const id = declaration.id as AstNode;
+      return id.type === "Identifier" && id.name === name;
+    });
+  }
+  return false;
+}
+
 function routeProvenance(
   source: string,
   filePath: string,
   method: HttpMethod,
 ): RouteProvenance[] {
-  const sourceFile = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
   const results: RouteProvenance[] = [];
-  const root = sourceFile.statements.find((statement) => {
-    if (ts.isFunctionDeclaration(statement)) return statement.name?.text === method;
-    if (ts.isVariableStatement(statement)) return statement.declarationList.declarations.some((declaration) => ts.isIdentifier(declaration.name) && declaration.name.text === method);
-    return false;
-  });
+  const root = parseRoute(source, filePath).find((statement) =>
+    declaresName(unwrapExport(statement).node, method),
+  );
   if (!root) return results;
-  const visit = (node: ts.Node): void => {
-    if (ts.isPropertyAccessExpression(node) &&
-        ts.isIdentifier(node.expression) &&
-        node.expression.text === "companyIdentityRouteHandlers") {
-      const operation = node.name.text;
-      let capabilityId = "";
-      let parent: ts.Node = node;
-      while (parent.parent && parent.parent !== sourceFile) parent = parent.parent;
-      const text = parent.getText(sourceFile);
-      const capabilityMatch = text.match(/companyIdentityCapabilityIds\.([A-Za-z0-9_]+)/);
-      if (capabilityMatch) capabilityId = capabilityMatch[1];
-      if (!capabilityId) capabilityId = CAPABILITY_BY_OPERATION[operation.replace(/(Head|Options)$/, "")] ?? "";
-      results.push({ operation, capabilityId });
+  const found: Array<{ start: number; operation: string }> = [];
+  const visit = (value: unknown): void => {
+    if (Array.isArray(value)) {
+      for (const item of value) visit(item);
+      return;
     }
-    ts.forEachChild(node, visit);
+    if (!isAstNode(value)) return;
+    if (value.type === "MemberExpression" && value.computed !== true) {
+      const object = value.object as AstNode;
+      const property = value.property as AstNode;
+      if (
+        object.type === "Identifier" &&
+        object.name === "companyIdentityRouteHandlers" &&
+        property.type === "Identifier"
+      ) {
+        found.push({ start: value.start, operation: property.name as string });
+      }
+    }
+    for (const child of Object.values(value)) visit(child);
   };
   visit(root);
+  found.sort((left, right) => left.start - right.start);
+  const text = source.slice(root.start, root.end);
+  for (const { operation } of found) {
+    let capabilityId = "";
+    const capabilityMatch = text.match(/companyIdentityCapabilityIds\.([A-Za-z0-9_]+)/);
+    if (capabilityMatch) capabilityId = capabilityMatch[1];
+    if (!capabilityId) capabilityId = CAPABILITY_BY_OPERATION[operation.replace(/(Head|Options)$/, "")] ?? "";
+    results.push({ operation, capabilityId });
+  }
   return results;
-}
-
-function isExported(statement: ts.Statement): boolean {
-  const modifiers: readonly ts.Modifier[] = ts.canHaveModifiers(statement)
-    ? (ts.getModifiers(statement) ?? [])
-    : [];
-  return modifiers.some(
-    (modifier: ts.Modifier): boolean =>
-      modifier.kind === ts.SyntaxKind.ExportKeyword,
-  );
 }
 
 function methodFromName(name: string | undefined): HttpMethod | undefined {
@@ -136,25 +178,20 @@ function methodFromName(name: string | undefined): HttpMethod | undefined {
 
 /** Parses function and const Next handler exports from one route source file. */
 function explicitRouteMethods(source: string, filePath: string): HttpMethod[] {
-  const sourceFile = ts.createSourceFile(
-    filePath,
-    source,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TS,
-  );
   const methods: HttpMethod[] = [];
-  for (const statement of sourceFile.statements) {
-    if (!isExported(statement)) continue;
-    if (ts.isFunctionDeclaration(statement)) {
-      const method = methodFromName(statement.name?.text);
+  for (const statement of parseRoute(source, filePath)) {
+    const { node, exported } = unwrapExport(statement);
+    if (!exported) continue;
+    if (isFunctionNode(node)) {
+      const method = methodFromName((node.id as AstNode | null)?.name as string | undefined);
       if (method !== undefined) methods.push(method);
       continue;
     }
-    if (ts.isVariableStatement(statement)) {
-      for (const declaration of statement.declarationList.declarations) {
-        if (!ts.isIdentifier(declaration.name)) continue;
-        const method = methodFromName(declaration.name.text);
+    if (node.type === "VariableDeclaration") {
+      for (const declaration of node.declarations as AstNode[]) {
+        const id = declaration.id as AstNode;
+        if (id.type !== "Identifier") continue;
+        const method = methodFromName(id.name as string);
         if (method !== undefined) methods.push(method);
       }
     }
@@ -162,7 +199,7 @@ function explicitRouteMethods(source: string, filePath: string): HttpMethod[] {
   return methods;
 }
 
-/** Finds route files and their explicit exported methods using the TypeScript AST. */
+/** Finds route files and their explicit exported methods using the parser AST. */
 function routeSources(
   directory: string,
   segments: readonly string[] = [],
@@ -210,22 +247,14 @@ function sortedRouteMethods(routes: readonly RouteSource[]) {
 }
 
 function hasRouteHandlerIdentifier(source: string, filePath: string): boolean {
-  const sourceFile = ts.createSourceFile(
-    filePath,
-    source,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TS,
-  );
-  let found = false;
-  const visit = (node: ts.Node): void => {
-    if (ts.isIdentifier(node) && node.text === "companyIdentityRouteHandlers") {
-      found = true;
-    }
-    if (!found) ts.forEachChild(node, visit);
+  const program = parseRoute(source, filePath);
+  const visit = (value: unknown): boolean => {
+    if (Array.isArray(value)) return value.some(visit);
+    if (!isAstNode(value)) return false;
+    if (value.type === "Identifier" && value.name === "companyIdentityRouteHandlers") return true;
+    return Object.values(value).some(visit);
   };
-  visit(sourceFile);
-  return found;
+  return visit(program);
 }
 
 describe("Accounts company-identity route registry", () => {

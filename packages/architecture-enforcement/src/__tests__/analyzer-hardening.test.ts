@@ -1,5 +1,6 @@
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { analyzeArchitectureSources } from "../analyzer.js";
 import type { ArchitectureConfig } from "../contracts.js";
@@ -7,7 +8,7 @@ import { loadOwnershipMap } from "../ownership-map.js";
 import { analyzerHardeningInputs } from "./fixtures/analyzer-hardening-inputs.js";
 
 const temporaryRoots: string[] = [];
-const ARCHITECTURE_TEST_ROOT = "/tmp/opencode/architecture-v2-red";
+const ARCHITECTURE_TEST_ROOT = join(tmpdir(), "architecture-v2-red");
 
 /** Returns the one approved temporary root for architecture tests.
  * @returns Approved architecture test root.

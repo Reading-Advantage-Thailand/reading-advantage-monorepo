@@ -1,0 +1,54 @@
+# Measure Junior Green log: Phase 9 follow-up 5 (real CI), www drift guard diff scope
+
+- Role: Junior Green. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up 5 (real CI). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-merge-p9`.
+- Branch: `ts7/merge-20261207`. No push ran. No Next build ran. No full suite ran.
+- `phase_base_sha`: `6945f476cacd1d409b95f3bba6fe6e0ad156e1aa` (resolves).
+- `role_base_sha`: `0e1649dad01040b6097d6e850372f1e881195050` (resolves).
+- Note: the orchestrator handoff wrote `phase_base_sha` as
+  `6945f476cac1d409b95b3fba6fe6e0ad156e1aa`; that string does not resolve.
+  The value above is the resolving commit (`git log` shows it as the
+  `plan evidence for TS7 follow-up 4` commit) and matches the Red log
+  `red-8de118634-ci5.log`.
+- The Red change `8de118634` sits inside `phase_base_sha..HEAD`.
+- The tree was clean before editing. The committed Red tests are unchanged.
+- Implementation commit: `6278f995993609834e3298b08ee3b3d56f102be5` (one file, one line).
+
+## Edits
+
+- `apps/www-reading-advantage/src/lib/__tests__/primary-page-images.test.ts`:
+  `appsDiff` now passes the top-level pathspec `:(top)apps/` instead of the
+  cwd-relative `apps/`. A diff run from the www app directory scans the
+  repository-root `apps/` folder. The PR base resolution (`master`,
+  `origin/master`, merge base, `GITHUB_BASE_REF`, never a silent pass inside a
+  pull request), `addedHashHits`, the scope probes, and every other line are
+  unchanged.
+
+## Gates (each ran once inside heavy-run.sh at HEAVY_PRIORITY=p2)
+
+- Red rerun after the fix: `Tests 1 failed | 15 passed (16)`. Exit 1 only on
+  the pre-existing brief-fixture case below.
+- The Red dirty scope test
+  `lists and flags an added hash under apps/www-reading-advantage from the
+  www app dir` now passes. The clean control
+  (`flags no hash for a clean added file`) still passes.
+- The one remaining failure is pre-existing and unrelated: `drift guard >
+  finds every fixture string in the brief and the image list` reports the same
+  2 fixture strings outside the external brief cells under
+  `~/Desktop/advantage-pr`. It fails identically with the fix stashed, and the
+  Red log records it as pre-existing at the base.
+
+MEASURE_AGENT_RESULT
+role: junior-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up 5 (real CI)
+baseline_sha: 6945f476cacd1d409b95f3bba6fe6e0ad156e1aa
+commits: 6278f995993609834e3298b08ee3b3d56f102be5 (implementation); plus the log commit that adds this file; plus the plan-evidence commit
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter www-reading-advantage exec vitest run src/lib/__tests__/primary-page-images.test.ts' -> Tests 1 failed | 15 passed (16); dirty scope test passes, clean control passes, only the pre-existing brief-fixture failure remains (identical with the fix stashed)
+files_changed: apps/www-reading-advantage/src/lib/__tests__/primary-page-images.test.ts, measure/runs/typescript7_native_migration_20260710/green-6278f9959-ci5.log
+plan_updates: plan.md Phase 9 follow-up 5 Green evidence cites 6278f9959
+known_failures: one pre-existing unrelated failure in the brief fixture test (2 fixture strings not in external brief cells; fails identically at the base and with the fix stashed; skips when sources absent)
+handoff: Green done. Implementation 6278f9959 fixes appsDiff with the :(top)apps/ pathspec so the guard diff scans the repository-root apps/ folder; dirty scope test passes and clean control passes; review scope is the one-line pathspec change; facts changed: none
+END_MEASURE_AGENT_RESULT
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter www-reading-advantage exec vitest run src/lib/__tests__/primary-page-images.test.ts'

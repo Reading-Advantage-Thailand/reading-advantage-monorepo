@@ -1,0 +1,38 @@
+# Measure Mid Red report: Phase 9 follow-up 4 (real CI), db cross-package reach + auth barrel timeout guards
+
+- Role: Mid Red. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up 4 (real CI). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-merge-p9`.
+- Branch: `ts7/merge-20261207`. No push ran. No production edit ran. No Next build ran.
+- `phase_base_sha`: `2ddae5ed86b757c249d18e9f516a696651074f0e` (resolves).
+- `role_base_sha`: `2ddae5ed86b757c249d18e9f516a696651074f0e` (resolves).
+- The tree was clean at `2ddae5ed86b757c249d18e9f516a696651074f0e` before editing.
+
+## Cause verification
+
+- Finding A verified. `packages/db/scripts/legacy-reading-transform.ts:74` holds a literal dynamic import of `../../auth/src/password.js`. The db test at `legacy-transform-content-cli.test.ts:192` imports that script by literal path. The tsc program pulls `packages/auth/src/password.ts` in. That file imports `@reading-advantage/db`. The package needs a `dist/` build. A fresh checkout has no `dist/`. So db check-types fails.
+- Pre-scan of `packages/db/src` plus `packages/db/scripts` found 3 literal reaches. Two sit in the seed scripts. Both seed scripts sit in the tsconfig `exclude` list. They sit outside the check-types program. The guard reads that exclude list. So the guard scope matches the program scope.
+- Finding B verified. `packages/auth/src/__tests__/no-google-signin.test.ts` lines 41 and 49 load the barrel with `await import("../index.js")`. Neither test passes a timeout. Vitest default timeout is 5000 ms. A cold CI run exceeds it.
+
+## Red result
+
+- Guard A: `packages/db/src/__tests__/cross-package-source-reach.test.ts`. Two tests ran under heavy-run. One failed. One passed. No setup error occurred.
+- Guard A failing test: `RED: no db source or script reaches another package src/ by literal specifier`. Sole offender: `scripts/legacy-reading-transform.ts:74:../../auth/src/password.js`. Count is 1.
+- Guard A passing test: negative control. Fixtures flag for dynamic import, import-from, bare `@reading-advantage/<pkg>/src`, export-from, and require. Variable-held specifier, comment line, plain message string, in-package path, and bare db specifier do not count.
+- Guard B: `packages/auth/src/__tests__/barrel-import-timeout.test.ts`. Two tests ran under heavy-run. One failed. One passed. No setup error occurred.
+- Guard B failing test: `RED: no-google-signin barrel tests pass a timeout of at least 30000 ms`. Offenders: lines 41 and 49 of `no-google-signin.test.ts`. Count is 2.
+- Guard B passing test: negative control. Bare barrel test and variable-held barrel test flag. Number timeout 30000, options timeout 60000, and non-barrel import do not count.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up 4 (real CI)
+baseline_sha: 2ddae5ed86b757c249d18e9f516a696651074f0e
+commits: 112c57bbb099e992a7030fbbd7364f9d9c9cb4fa (test); plus the log commit that adds this file
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter @reading-advantage/db exec vitest run src/__tests__/cross-package-source-reach.test.ts' -> 2 tests, 1 failed, 1 passed, exit 1, no setup error; HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter @reading-advantage/auth exec vitest run src/__tests__/barrel-import-timeout.test.ts' -> 2 tests, 1 failed, 1 passed, exit 1, no setup error
+files_changed: packages/db/src/__tests__/cross-package-source-reach.test.ts, packages/auth/src/__tests__/barrel-import-timeout.test.ts, measure/runs/typescript7_native_migration_20260710/red-112c57bbb-ci4.log
+plan_updates: none
+known_failures: expected Red failures only — db guard sole offender scripts/legacy-reading-transform.ts:74 ../../auth/src/password.js; auth guard offenders no-google-signin.test.ts lines 41 and 49 without a timeout of at least 30000 ms; all 2 negative-control tests pass
+handoff: Green holds the password.js specifier in a variable in scripts/legacy-reading-transform.ts (and its literal importer if needed) so tsc does not resolve it, adds explicit timeouts of at least 30000 ms to the two barrel tests in no-google-signin.test.ts, then reruns RED_TEST_COMMAND and the db check-types gate with no dist; facts changed: none
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter @reading-advantage/db exec vitest run src/__tests__/cross-package-source-reach.test.ts; A=$?; pnpm --filter @reading-advantage/auth exec vitest run src/__tests__/barrel-import-timeout.test.ts; B=$?; [ $A -eq 0 ] && [ $B -eq 0 ]'

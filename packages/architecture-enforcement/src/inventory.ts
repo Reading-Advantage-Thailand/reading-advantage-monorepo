@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { isAbsolute, resolve, sep } from "node:path";
-import ts from "typescript";
+import ts from "typescript5";
 import { z } from "zod";
 import {
   architectureConfigSchema,

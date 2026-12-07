@@ -24,10 +24,11 @@
     "lint": "eslint src/",
     "test": "vitest run --maxWorkers=1"
   },
-  "dependencies": { "typescript": "5.9.3", "zod": "catalog:" },
+  "dependencies": { "oxc-parser": "0.148.0", "zod": "catalog:" },
   "devDependencies": {
     "@reading-advantage/config": "workspace:*",
     "@types/node": "catalog:",
+    "typescript": "7.0.2",
     "vitest": "4.1.8"
   }
 }

@@ -44,12 +44,12 @@ describe("P5.9 packages/auth has no Google sign-in", () => {
     expect(`barrel_export_count=${names.length >= 20 ? "ok" : names.length}`).toBe("barrel_export_count=ok");
     const hits = names.filter((name) => /google|oauth/i.test(name));
     expect(`barrel_google_exports=${hits.length} (${hits.join(",")})`).toBe("barrel_google_exports=0 ()");
-  });
+  }, 30000);
 
   it("GUARD: the password and session exports stay", async () => {
     const barrel: Record<string, unknown> = await import("../index.js");
     for (const name of ["hashPassword", "verifyPassword", "createSession", "SESSION_COOKIE_NAME"]) {
       expect(`${name}=${name in barrel ? 1 : 0}`).toBe(`${name}=1`);
     }
-  });
+  }, 30000);
 });

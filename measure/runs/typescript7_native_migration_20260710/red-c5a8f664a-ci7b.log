@@ -1,0 +1,44 @@
+# Measure Mid Red report: Phase 9 follow-up 7b (real CI), turbo and dependency build edges
+
+- Role: Mid Red. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up 7b (real CI). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-merge-p9`.
+- Branch: `ts7/merge-20261207`. No push ran. No production edit ran. No Next build ran.
+- `role_base_sha`: `2776e17105384a5c26b892a53ed052e0fd75c8cb` (resolves). The tree was clean before editing.
+- This round amends follow-up 7 on the signed job evidence of 2026-12-07.
+
+## Amended findings
+
+- Guard B is deleted. The unused-vars report was a misread of warnings from other packages. The real reading-advantage failure is a Jest error: `Could not locate module @reading-advantage/practice-core/srs-rating mapped under packages/`, in six suites. The orchestrator classifies it as a missing-dist failure that the master code also has.
+- Guard A is unchanged. Guard C stays repo-wide. Both guards reran in this round with the same failures as follow-up 7.
+- Guard D is new. `turbo.json` task `check-types` lists only `^check-types` in `dependsOn`. It must also list `^build`. No other task edge changes.
+- Guard E is new. `apps/accounts/package.json` lists no `@reading-advantage/domain` entry. The accounts test tsconfig pulls the codecamp and sales `company-oidc.ts` files. Both files import `@reading-advantage/domain`.
+
+## Reading Jest mapping facts (no guard F)
+
+- The mapper in `apps/reading-advantage/jest.config.ts` sends `@reading-advantage/practice-core/srs-rating` to a src path, not to dist. The generic rule is `^@reading-advantage/practice-core/(.*)$` mapped to `<rootDir>/../../packages/practice-core/src/$1.ts`. The target for srs-rating is `packages/practice-core/src/srs-rating.ts`. That file does not exist. The real file is `packages/practice-core/src/practice/srs-rating.ts`.
+- The explicit rule for `contract` maps correctly to `packages/practice-core/src/practice/contract.ts`. The generic rule lacks the `practice/` segment for the other subpaths.
+- `apps/reading-advantage/package.json` lists no `@reading-advantage/practice-core` entry in `dependencies` or in `devDependencies`.
+- `packages/practice-core/package.json` has a build script (`tsc`). Its `main` and `exports` point to `dist/`. The `dist` folder does not exist in this checkout.
+- Guard F needs a dist mapper target and no reading dependency. The mapper targets src. The first condition is false. Guard F is not added. The defect to fix is the wrong src mapper target for the practice subpaths.
+
+## Red result
+
+- Guard A: exit 1. Tests 1 failed, 1 passed. The RED test reports lines 38 and 46.
+- Guard C: exit 1. Tests 1 failed, 1 passed. The RED test reports 11 hits in 9 files.
+- Guard D and E (one file): exit 1. Tests 2 failed, 2 passed. Guard D reports the missing `^build` edge. Guard E reports the missing domain dev dependency. Both negative controls pass.
+- Each guard ran once in this round through `heavy-run.sh` at `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2`. No setup error occurred.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up 7b (real CI)
+baseline_sha: 2776e17105384a5c26b892a53ed052e0fd75c8cb
+commits: c5a8f664ac5727f61fa4dab157490e883a314b10 (test amend: guard B deleted, guards D and E added; guards A and C unchanged); plus the log commit that adds this file
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash heavy-run.sh -c 'pnpm --filter @reading-advantage/api exec vitest run src/__tests__/test-timeout-hygiene.test.ts' -> exit 1; Tests 1 failed, 1 passed (2); lines 38, 46; HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash heavy-run.sh -c 'pnpm exec vitest run scripts/ci/__tests__/no-hardcoded-dev-paths.test.mjs' -> exit 1; Tests 1 failed, 1 passed (2); 11 hits in 9 files; HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash heavy-run.sh -c 'pnpm exec vitest run scripts/ci/__tests__/turbo-check-types-build-edge.test.mjs' -> exit 1; Tests 2 failed, 2 passed (4); missing ^build edge, missing accounts domain dev dependency; no setup error
+files_changed: scripts/ci/__tests__/reading-advantage-test-lint.test.mjs (deleted), scripts/ci/__tests__/turbo-check-types-build-edge.test.mjs, measure/runs/typescript7_native_migration_20260710/red-c5a8f664a-ci7b.log
+plan_updates: none
+known_failures: guard A flags no-google-routes.test.ts lines 38 and 46 (no timeout of at least 30000 ms); guard C flags 11 literal dev-path hits in 9 files including www primary-page-images.test.ts:428; guard D flags the missing ^build edge in turbo.json check-types dependsOn; guard E flags the missing @reading-advantage/domain devDependency in apps/accounts/package.json; guard F not added because the jest mapper targets src (packages/practice-core/src/$1.ts, a path that misses the practice/ segment) and not dist, while reading declares no practice-core dependency and practice-core has a build script but no dist in this checkout
+handoff: Green adds ^build to turbo.json check-types dependsOn, lists @reading-advantage/domain in apps/accounts devDependencies, gives the no-google-routes barrel tests timeouts of at least 30000, replaces the 11 dev-path literals with os.tmpdir(), and fixes the reading jest practice-core subpath mapping to the real src/practice/*.ts files (the six-suite srs-rating locate failure), then reruns RED_TEST_COMMAND; facts changed: none
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter @reading-advantage/api exec vitest run src/__tests__/test-timeout-hygiene.test.ts; RA=$?; pnpm exec vitest run scripts/ci/__tests__/no-hardcoded-dev-paths.test.mjs; RC=$?; pnpm exec vitest run scripts/ci/__tests__/turbo-check-types-build-edge.test.mjs; RD=$?; test "$RA$RC$RD" = 000'

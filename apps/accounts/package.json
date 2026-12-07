@@ -27,6 +27,7 @@
   },
   "devDependencies": {
     "@reading-advantage/config": "workspace:*",
+    "@reading-advantage/domain": "workspace:*",
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
     "@types/node": "catalog:",
@@ -34,8 +35,9 @@
     "@types/react-dom": "19.2.2",
     "@vitest/coverage-v8": "catalog:",
     "jsdom": "catalog:",
+    "oxc-parser": "0.148.0",
     "tsx": "catalog:",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "vitest": "4.1.8"
   }
 }

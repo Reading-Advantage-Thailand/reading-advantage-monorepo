@@ -1,0 +1,40 @@
+# Measure Mid Red report: Phase 9 follow-up 5 (real CI), www drift guard diff scope
+
+- Role: Mid Red. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up 5 (real CI). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-merge-p9`.
+- Branch: `ts7/merge-20261207`. No push ran. No production edit ran. No Next build ran.
+- `phase_base_sha`: `6945f476cacd1d409b95f3bba6fe6e0ad156e1aa` (resolves).
+- `role_base_sha`: `6945f476cacd1d409b95f3bba6fe6e0ad156e1aa` (resolves).
+- The tree was clean at `6945f476c` before editing.
+
+## Cause verification
+
+- Finding F2 verified. The repository test ran `git diff <base>...HEAD -- apps/` with cwd `APP_ROOT`.
+- `APP_ROOT` is `apps/www-reading-advantage`. The relative pathspec `apps/` matches no files from that cwd.
+- The drift guard scanned an empty diff. The original test held the same defect.
+
+## Red result
+
+- The role moved the guard diff and the hash filter into the `appsDiff` and `addedHashHits` helpers in `apps/www-reading-advantage/src/lib/__tests__/primary-page-images.test.ts`.
+- The repository test now calls the helpers with `APP_ROOT`. Behavior did not change.
+- Two scope tests build a scratch repository under `/tmp/opencode`. Each has a base commit on `master`. Each probe commit adds `apps/www-reading-advantage/drift-probe.txt`.
+- A plain `git diff --name-only` from the www app dir lists the probe file in both tests. The setup is sound.
+- The dirty test fails for the pathspec reason only. The guard diff is empty. The failure reads: expected '' to contain 'apps/www-reading-advantage/drift-probe.txt'.
+- The clean control passes. It adds the same file with no hash. The guard flags 0 hash lines.
+- Whole file run: exit 1. Tests: 2 failed, 14 passed, 16 total. No setup error occurred.
+- The second failure is pre-existing and unrelated. The brief fixture test finds 2 fixture strings outside the external brief cells under `~/Desktop/advantage-pr`. This change does not touch the fixture or the brief. The test skips when the source files are absent, as in CI.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up 5 (real CI)
+baseline_sha: 6945f476cacd1d409b95f3bba6fe6e0ad156e1aa
+commits: 8de118634a430ede367518b766e1140ff270d598 (test); plus the log commit that adds this file
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter www-reading-advantage exec vitest run src/lib/__tests__/primary-page-images.test.ts' -> exit 1; Test Files 1 failed; Tests 2 failed, 14 passed (16); new dirty scope test fails on empty guard diff, clean control passes, no setup error
+files_changed: apps/www-reading-advantage/src/lib/__tests__/primary-page-images.test.ts, measure/runs/typescript7_native_migration_20260710/red-8de118634-ci5.log
+plan_updates: none
+known_failures: expected Red failure only in the new scope test — guard diff empty from the www app dir (pathspec apps/), so the added hash is not flagged; clean control passes; one pre-existing unrelated local failure in the brief fixture test (2 fixture strings not in external brief cells; skips when sources absent)
+handoff: Green fixes appsDiff in primary-page-images.test.ts so a diff run from the www app dir scans the repository-root apps/ folder (top-level pathspec or git at the toplevel), reruns RED_TEST_COMMAND, and confirms the dirty scope test passes with the clean control; note the local brief fixture failure is pre-existing and unrelated; facts changed: none
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter www-reading-advantage exec vitest run src/lib/__tests__/primary-page-images.test.ts'

@@ -497,13 +497,25 @@ describe("Phase 10 — Long-running sessions (production)", () => {
       // the DB row does (or vice versa) and the user sees a
       // confusing "logged in but the session is gone" experience.
       const src = readSourceOrThrow(AUTH_SESSION_SOURCE, "auth/session.ts");
-      const sevenDaysMatch = src.match(
-        /expiresAt\s*=\s*new\s*Date\(\s*Date\.now\(\)\s*\+\s*7\s*\*\s*24\s*\*\s*60\s*\*\s*60\s*\*\s*1000/,
-      );
+      // The 7-day literal is the pinned lifetime. The optional
+      // `opts?.expiresAt ??` prefix is the deliberate override hook;
+      // the detector accepts it but still requires the 7-day default.
+      const sevenDaysRe =
+        /expiresAt\s*=\s*(?:opts\?\s*\.expiresAt\s*\?\?\s*)?new\s*Date\(\s*Date\.now\(\)\s*\+\s*7\s*\*\s*24\s*\*\s*60\s*\*\s*60\s*\*\s*1000/;
+      const sevenDaysMatch = src.match(sevenDaysRe);
       expect(
         sevenDaysMatch,
         "createSession must pin expiresAt to now + 7 days (7 * 24 * 60 * 60 * 1000 ms); mismatch with the login cookie maxAge would cause the 'session expired mid-use' symptom",
       ).not.toBeNull();
+      // Negative control: the relaxed detector must still reject a
+      // 1-day pin, so a shortened lifetime cannot slip through the
+      // optional-override prefix.
+      const oneDayPin =
+        "const expiresAt = opts?.expiresAt ?? new Date(Date.now() + 1 * 24 * 60 * 60 * 1000);";
+      expect(
+        oneDayPin.match(sevenDaysRe),
+        "negative control: a 1-day expiresAt pin must not satisfy the 7-day detector",
+      ).toBeNull();
     });
   });
 
@@ -725,19 +737,16 @@ describe("Phase 10 — Deployment during use (production)", () => {
   });
 
   describe("Cloud Run deploy artifact source contract (zero-downtime, in-flight)", () => {
-    it("cloudbuild.yaml deploy step sets --min-instances=1 — preserves zero-downtime on rollout (regression detector for the cold-start fix at commit afbd038)", () => {
-      // The deploy step must keep `--min-instances=1` so a new
-      // revision rolls forward without a cold-start penalty
-      // (the Phase 1 cold-start finding: see
-      // `measure/tracks/codecamp_infra_cold_start_20260608`
-      // for the follow-up). A regression that drops this flag
-      // would force scale-to-zero between revisions and
-      // produce 503s on the in-flight requests of users
-      // routed to the new revision.
+    it("cloudbuild.yaml deploy step sets --min-instances=0 — deliberate scale-to-zero (cost track overrode the =1 cold-start fix at commit afbd038)", () => {
+      // The deploy step pins `--min-instances=0` (deliberate
+      // scale-to-zero per gcp_cost_settings_20261129, set in
+      // dde0260d0d; the earlier cold-start track chose =1 at
+      // afbd038). A regression that changes this value without
+      // a cost-track decision would break the spend contract.
       const yaml = readSourceOrThrow(CLOUDBUILD_YAML, "cloudbuild.yaml");
       expect(
-        hasMinInstances(yaml, 1),
-        "cloudbuild.yaml deploy-cloudrun step must keep --min-instances=1; removing it would re-introduce the scale-to-zero cold-start gap during rollouts (Phase 1 finding)",
+        hasMinInstances(yaml, 0),
+        "cloudbuild.yaml deploy-cloudrun step must pin --min-instances=0 (deliberate scale-to-zero); changing it without a cost-track decision breaks the spend contract",
       ).toBe(true);
     });
 
@@ -861,11 +870,11 @@ describe("Phase 10 — P2 launch gate (single hard assertion)", () => {
   it("all Phase 10 P2 acceptance criteria are met (launch gate)", () => {
     const missing: string[] = [];
 
-    // 1. cloudbuild.yaml deploy step must pin --min-instances=1
+    // 1. cloudbuild.yaml deploy step must pin --min-instances=0
     const yaml = readSourceOrThrow(CLOUDBUILD_YAML, "cloudbuild.yaml");
-    if (!hasMinInstances(yaml, 1)) {
+    if (!hasMinInstances(yaml, 0)) {
       missing.push(
-        "cloudbuild.yaml deploy-cloudrun step is missing --min-instances=1 (zero-downtime rollout regression risk)",
+        "cloudbuild.yaml deploy-cloudrun step is missing --min-instances=0 (deliberate scale-to-zero spend contract)",
       );
     }
 
@@ -903,7 +912,7 @@ describe("Phase 10 — P2 launch gate (single hard assertion)", () => {
     //    parity with the cookie maxAge).
     const sessionSrc = readSourceOrThrow(AUTH_SESSION_SOURCE, "auth/session.ts");
     if (
-      !/expiresAt\s*=\s*new\s*Date\(\s*Date\.now\(\)\s*\+\s*7\s*\*\s*24\s*\*\s*60\s*\*\s*60\s*\*\s*1000/.test(
+      !/expiresAt\s*=\s*(?:opts\?\s*\.expiresAt\s*\?\?\s*)?new\s*Date\(\s*Date\.now\(\)\s*\+\s*7\s*\*\s*24\s*\*\s*60\s*\*\s*60\s*\*\s*1000/.test(
         sessionSrc,
       )
     ) {

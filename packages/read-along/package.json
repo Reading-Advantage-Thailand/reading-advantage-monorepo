@@ -21,7 +21,7 @@
     "@testing-library/react": "catalog:",
     "@types/react": "19.2.2",
     "jsdom": "catalog:",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "vitest": "catalog:"
   }
 }

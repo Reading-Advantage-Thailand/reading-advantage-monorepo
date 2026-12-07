@@ -1,0 +1,46 @@
+# Measure Junior Green report: Phase 9 follow-up 2 (real CI), reading-debt baseline reconciliation
+
+- Role: Junior Green. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up 2 (real CI). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-merge-p9`.
+- Branch: `ts7/merge-20261207`. No push ran. No production edit ran. No source file changed.
+- `phase_base_sha`: `26c6b07b72ef0675bb5c0c6731e8bfbc0e0d6ebb` (resolves).
+- Pre-edit HEAD: `f3460a2ea` (clean). The debt predates this round: `git diff 26c6b07b7..HEAD -- apps/reading-advantage` is empty.
+- No committed Red test changed.
+
+## Policy basis
+
+- The v2 policy stages debt in the manifest (`baselineAdditions`, `baselineRenames`) and requires the committed `baselines/database.v2.json` to equal v1 plus that staged delta, with matching `rulesetHash`, `v2Artifacts` hashes, canonical JSON, and a recomputed `reviewSubjectSha256`.
+- Per-entry policy fields are `owner` plus `rationale` only (`baselineEntrySchema` is strict). The schema has no expiry field and no approver field, so no such field was added to any policy file. Follow-up date `2027-03-31` and the orchestrator authorization of 2026-12-07 (PM may reverse) live in this human record and the plan entry, not in policy bytes.
+- Review evidence is real and passing: `measure/runs/reading_standard_base_20261126/review-a-b71e8b4-p510.json` (review-a, pass), `final-acceptance-47634d1.json` (final acceptance, pass), `phase-acceptance-47634d1-p5-r4.json` (phase acceptance, pass).
+
+## Implementation
+
+- Commit `700ace715`: two policy files only.
+- `baselines/database.v2.json`: 707 entries become 788. The 81 reported additions appended with `owner: reading_standard_base_20261126` and the XP-ledger rationale. The stale rename instance `6a21de7dafe9` replaced by its current entry (`055b21df823c`, `xp-live-story-laq-sum.test.ts:15`). Entries stay sorted by instance key.
+- `analyzer-reconciliation.v2.json`: `baselineAdditions` 255 to 336, `baselineRenames` 162 to 163, the database `v2Artifacts` hash updated, `reviewSubjectSha256` recomputed with the policy's own function. Nothing else changed.
+- A script using the repo's own `baselineEntrySchema`, `compareStableStrings`, and `computeV2ManifestReviewSubjectSha256` built and verified the edit, including an independent v1-plus-delta reconstruction check.
+- No report-pin refresh ran: the analyzer findings are byte-identical (881 before and after), so the pinned `reportSha256s` still hold. The input snapshot pin now trails the baseline bytes, but CI's exact step skips that pin.
+
+## Green result
+
+- `pnpm architecture:check --skip-input-snapshot-pin --policy v2`: exit 0. Verdict line: `architecture check: clean (files=7215, findings=881, parseErrors=0)`. Debt: `clean (additions=0, removals=0, renames=0)`.
+- CI guard `archive-evidence-path-compatibility.test.ts`: 1 passed, exit 0.
+- CI tenant and provider guards (tenant-coverage, wave2-provider-architecture-guard, wave2-observability-provider-guard, api-architecture-boundary): 4 files, 18 passed, exit 0.
+- `pnpm vitest run scripts/ci`: 15 files, 244 passed and 1 skipped, exit 0.
+- Resolution gate `node scripts/ci/typescript-resolution.mjs --mode gate`: `TS_CHECK_TYPES_WORKSPACES=43`, `TS_DEFAULT_MATCH=43`, `TS_SECOND_DEFAULT=0`, exit 0.
+- The scoped package build from the prior round (`backend...`, `knowledge-space-core...`) still stands; no app build ran.
+
+MEASURE_AGENT_RESULT
+role: green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up 2 (real CI)
+baseline_sha: 26c6b07b72ef0675bb5c0c6731e8bfbc0e0d6ebb
+commits: 700ace715 (baseline reconciliation); plus the log commit that adds this file
+tests_run: pnpm architecture:check --skip-input-snapshot-pin --policy v2 -> exit 0 clean (additions=0 removals=0 renames=0); archive-evidence guard -> 1 passed exit 0; tenant and provider guards -> 18 passed exit 0; pnpm vitest run scripts/ci -> 244 passed 1 skipped exit 0; typescript-resolution --mode gate -> 43/43 second default 0 exit 0
+files_changed: packages/architecture-enforcement/src/config/baselines/database.v2.json, packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json, measure/runs/typescript7_native_migration_20260710/green-700ace715-ci3.log
+plan_updates: pending (plan evidence entry follows in a separate commit)
+known_failures: none; every ordered gate exits 0
+handoff: The reading-app architecture debt is now baselined with owner reading_standard_base_20261126 and the reviewed XP-ledger rationale; CI's exact architecture step exits 0 with a clean debt comparison. No source file changed. No Red test changed. No push ran. No other hash changed. The policy schema holds no expiry or approver field; follow-up date 2027-03-31 and orchestrator authorization 2026-12-07 (PM may reverse) are recorded here and in the plan. Facts changed: v2 database baseline holds 788 entries; manifest staged delta holds 336 additions and 163 renames.
+END_MEASURE_AGENT_RESULT
+GREEN_TEST_COMMAND: HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 HEAVY_PREFLIGHT_WAIT_S=3600 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm architecture:check --skip-input-snapshot-pin --policy v2'

@@ -5,7 +5,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
+import * as oxc from "./helpers/oxc-ast";
 import { describe, expect, it } from "vitest";
 
 const app = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -90,33 +90,26 @@ function sourceFiles(directory: string): string[] {
  */
 function imports(source: string, file = "source.ts"): string[] {
   const result: string[] = [];
-  const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
-  const visit = (node: ts.Node): void => {
-    if (
-      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
-      node.moduleSpecifier &&
-      ts.isStringLiteralLike(node.moduleSpecifier)
-    ) {
-      result.push(node.moduleSpecifier.text);
+  const ast = oxc.parseSource(file, source);
+  const visit = (node: oxc.AstNode): void => {
+    const specifier = oxc.moduleSpecifier(node);
+    if (specifier && oxc.isStringLiteralLike(specifier)) {
+      result.push(oxc.stringValue(specifier));
     }
-    if (
-      ts.isImportEqualsDeclaration(node) &&
-      ts.isExternalModuleReference(node.moduleReference) &&
-      node.moduleReference.expression &&
-      ts.isStringLiteralLike(node.moduleReference.expression)
-    ) {
-      result.push(node.moduleReference.expression.text);
+    const reference = oxc.externalModuleExpression(node);
+    if (reference && oxc.isStringLiteralLike(reference)) {
+      result.push(oxc.stringValue(reference));
     }
+    const call = oxc.callParts(node);
     if (
-      ts.isCallExpression(node) &&
-      (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
-        (ts.isIdentifier(node.expression) && node.expression.text === "require")) &&
-      node.arguments[0] &&
-      ts.isStringLiteralLike(node.arguments[0])
+      call &&
+      (call.callee === null || (oxc.isIdentifier(call.callee) && oxc.identifierName(call.callee) === "require")) &&
+      call.args[0] &&
+      oxc.isStringLiteralLike(call.args[0])
     ) {
-      result.push(node.arguments[0].text);
+      result.push(oxc.stringValue(call.args[0]));
     }
-    ts.forEachChild(node, visit);
+    oxc.forEachChild(node, visit);
   };
   visit(ast);
   return result;

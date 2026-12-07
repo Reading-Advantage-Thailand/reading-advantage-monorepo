@@ -1,0 +1,277 @@
+/**
+ * Tests for the shadcn ratchet under the TypeScript 7 root.
+ *
+ * Track: `typescript7_native_migration_20260710`, Phase 9 follow-up (real CI).
+ *
+ * Real CI on draft PR #11 exits 2 at the Shadcn lint ratchet step. The root
+ * `typescript` is 7.0.2. The `@typescript-eslint/typescript-estree` code reads
+ * `ts.Extension.Cjs` from `require('typescript')`, and the native build has no
+ * such member. The parser load then fails before any count exists.
+ *
+ * The fix seam (Green): `scripts/ci/shadcn-ratchet.mjs` exports
+ * `loadModule(name, root)`. The loader anchors resolution at
+ * `packages/config/package.json` under `root`. That host copy resolves
+ * `typescript` 5.9.3. No new workspace override and no new `typescript5`
+ * alias owner appear.
+ *
+ * The measured-count case runs only when `SHADCN_LINT_DIR` names an installed
+ * `@shadcn/lint` folder. The CI selector step runs before the plugin install
+ * step. A skip in that step is a stated skip, not a pass. The ratchet step
+ * itself runs after the install in CI.
+ */
+import { spawnSync, execFileSync } from "node:child_process";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { afterEach, describe, expect, it } from "vitest";
+import * as ratchet from "../shadcn-ratchet.mjs";
+
+/** The repository root, three folders above this test file. */
+const REPO_ROOT = fileURLToPath(new URL("../../../", import.meta.url));
+
+/** The gate script, relative to the repository root. */
+const SCRIPT = join(REPO_ROOT, "scripts/ci/shadcn-ratchet.mjs");
+
+/** The merge-branch commit that defines the exception set for this follow-up. */
+const BASE_SHA = "f81a6f5cc5813eb71394cc20c05b01fcb63ecc68";
+
+/** The four manifests that own a `typescript5` alias at the base commit. */
+const TYPESCRIPT5_OWNERS = [
+  "apps/advantage-games/package.json",
+  "apps/marketing/package.json",
+  "apps/reading-advantage/package.json",
+  "packages/architecture-enforcement/package.json",
+];
+
+const scratch = [];
+
+/**
+ * Make a scratch directory that the test removes at the end.
+ *
+ * @returns {string} The absolute path of the directory.
+ */
+function makeScratch() {
+  const dir = mkdtempSync(join(tmpdir(), "shadcn-ratchet-ts7-"));
+  scratch.push(dir);
+  return dir;
+}
+
+/**
+ * Write a file and its parent folders.
+ *
+ * @param {string} path The absolute path.
+ * @param {string} text The file text.
+ * @returns {void}
+ */
+function write(path, text) {
+  mkdirSync(join(path, ".."), { recursive: true });
+  writeFileSync(path, text);
+}
+
+/**
+ * Read the proposed loader seam from the ratchet module.
+ *
+ * @returns {Function} The exported `loadModule(name, root)` function.
+ */
+function requireLoadModule() {
+  expect(
+    typeof ratchet.loadModule,
+    "scripts/ci/shadcn-ratchet.mjs must export loadModule(name, root) (the Green loader seam)",
+  ).toBe("function");
+  return ratchet.loadModule;
+}
+
+/**
+ * Unwrap a loaded module namespace or CommonJS export object.
+ *
+ * @param {Object} loaded The loaded module value.
+ * @returns {Object} The module exports.
+ */
+function unwrap(loaded) {
+  return loaded?.default ?? loaded;
+}
+
+/**
+ * Read a file at the base commit from git.
+ *
+ * @param {string} path The repository path.
+ * @returns {string} The file text at the base commit.
+ */
+function gitShow(path) {
+  return execFileSync("git", ["show", `${BASE_SHA}:${path}`], {
+    cwd: REPO_ROOT,
+    encoding: "utf8",
+    maxBuffer: 16 * 1024 * 1024,
+  });
+}
+
+/**
+ * Extract the `overrides:` block lines from `pnpm-workspace.yaml` text.
+ *
+ * @param {string} text The file text.
+ * @returns {string} The block text, or an empty string when no block exists.
+ */
+function overridesBlock(text) {
+  const lines = text.split("\n");
+  const start = lines.findIndex((line) => /^overrides:\s*$/.test(line));
+  if (start < 0) return "";
+  const block = [];
+  for (const line of lines.slice(start + 1)) {
+    if (/^\s+\S/.test(line)) block.push(line);
+    else if (line.trim() !== "") break;
+  }
+  return block.join("\n");
+}
+
+/**
+ * Find the trimmed `typescript5` declaration line in a manifest text.
+ *
+ * @param {string} text The manifest text.
+ * @returns {string} The trimmed line, or an empty string when absent.
+ */
+function typescript5Line(text) {
+  const line = text.split("\n").find((entry) => entry.includes('"typescript5"'));
+  return line === undefined ? "" : line.trim();
+}
+
+afterEach(() => {
+  while (scratch.length > 0) rmSync(scratch.pop(), { recursive: true, force: true });
+});
+
+describe("the loader seam under the TypeScript 7 root", () => {
+  it("holds the precondition: the root typescript is 7.0.2", () => {
+    const manifest = JSON.parse(
+      readFileSync(join(REPO_ROOT, "node_modules/typescript/package.json"), "utf8"),
+    );
+    expect(manifest.version).toBe("7.0.2");
+  });
+
+  it("loads @typescript-eslint/parser through loadModule without throwing", async () => {
+    const loadModule = requireLoadModule();
+    const parser = unwrap(await loadModule("@typescript-eslint/parser", REPO_ROOT));
+    expect(typeof parser.parseForESLint).toBe("function");
+    expect(typeof parser.parse).toBe("function");
+  });
+
+  it("loads eslint and typescript 5.9.3 through the same loader", async () => {
+    const loadModule = requireLoadModule();
+    const eslintModule = unwrap(await loadModule("eslint", REPO_ROOT));
+    expect(typeof eslintModule.ESLint).toBe("function");
+
+    const typescript = unwrap(await loadModule("typescript", REPO_ROOT));
+    expect(typescript.version).toBe("5.9.3");
+  });
+});
+
+describe("the measured counts against the committed baseline", () => {
+  it.skipIf(!process.env.SHADCN_LINT_DIR)(
+    "reports 241 lint messages in 54 files and 36 local copies and exits 0",
+    { timeout: 300000 },
+    () => {
+      const result = spawnSync(process.execPath, [SCRIPT], {
+        cwd: REPO_ROOT,
+        env: { ...process.env, SHADCN_LINT_DIR: process.env.SHADCN_LINT_DIR },
+        encoding: "utf8",
+        timeout: 280000,
+        maxBuffer: 16 * 1024 * 1024,
+      });
+      const text = `${result.stdout ?? ""}${result.stderr ?? ""}`;
+      expect(result.error).toBeUndefined();
+      expect(result.status, text).toBe(0);
+      expect(text).toContain(
+        "shadcn-ratchet: measured 241 lint messages in 54 files and 36 local copies.",
+      );
+    },
+  );
+});
+
+describe("the negative control", () => {
+  it("exits 2 with a did-not-load message when the parser cannot load", () => {
+    const fixture = makeScratch();
+    const fixtureScript = join(fixture, "scripts/ci/shadcn-ratchet.mjs");
+    mkdirSync(join(fixtureScript, ".."), { recursive: true });
+    copyFileSync(SCRIPT, fixtureScript);
+
+    write(
+      join(fixture, "scripts/ci/shadcn-ratchet-baseline.json"),
+      JSON.stringify({ lintWarnings: 0, copies: 0 }),
+    );
+    for (const scope of [
+      "apps/primary-advantage/components/ui",
+      "apps/reading-advantage/components/ui",
+      "apps/science-advantage/components/ui",
+    ]) {
+      mkdirSync(join(fixture, scope), { recursive: true });
+    }
+    mkdirSync(join(fixture, "packages/ui/src/components"), { recursive: true });
+
+    // The fixture host copy holds eslint only. No parser resolves from it.
+    write(join(fixture, "packages/config/package.json"), "{}\n");
+    const eslintTarget = [
+      join(REPO_ROOT, "packages/config/node_modules/eslint"),
+      join(REPO_ROOT, "node_modules/eslint"),
+    ].find((path) => existsSync(path));
+    expect(eslintTarget, "the test needs an installed eslint folder to link").toBeTruthy();
+    mkdirSync(join(fixture, "packages/config/node_modules"), { recursive: true });
+    symlinkSync(eslintTarget, join(fixture, "packages/config/node_modules/eslint"), "dir");
+
+    // A minimal valid plugin folder, so the plugin load cannot mask the parser failure.
+    const pluginDir = join(fixture, "plugin-host");
+    write(join(pluginDir, "package.json"), JSON.stringify({ name: "plugin-host", private: true }));
+    write(
+      join(pluginDir, "node_modules/@shadcn/lint/package.json"),
+      JSON.stringify({
+        name: "@shadcn/lint",
+        version: "0.2.5",
+        type: "module",
+        main: "index.js",
+      }),
+    );
+    write(join(pluginDir, "node_modules/@shadcn/lint/index.js"), "export const plugin = { rules: {} };\n");
+
+    const result = spawnSync(process.execPath, [fixtureScript], {
+      cwd: fixture,
+      env: { ...process.env, SHADCN_LINT_DIR: pluginDir },
+      encoding: "utf8",
+      timeout: 60000,
+    });
+    const text = `${result.stdout ?? ""}${result.stderr ?? ""}`;
+    expect(result.error).toBeUndefined();
+    expect(result.status, text).toBe(2);
+    expect(text).toMatch(/did not load/);
+  });
+});
+
+describe("the exception set at the base commit", () => {
+  it("keeps the pnpm-workspace.yaml overrides block unchanged", () => {
+    const current = overridesBlock(
+      readFileSync(join(REPO_ROOT, "pnpm-workspace.yaml"), "utf8"),
+    );
+    const base = overridesBlock(gitShow("pnpm-workspace.yaml"));
+
+    expect(base.length).toBeGreaterThan(0);
+    expect(current).toBe(base);
+    expect(current).not.toContain("@typescript-eslint/typescript-estree>typescript");
+  });
+
+  it("keeps exactly the four typescript5 alias owners, with unchanged lines", () => {
+    const tracked = execFileSync("git", ["ls-files"], {
+      cwd: REPO_ROOT,
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
+    })
+      .split("\n")
+      .filter((path) => path.endsWith("package.json"));
+    const owners = tracked
+      .filter((path) => typescript5Line(readFileSync(join(REPO_ROOT, path), "utf8")) !== "")
+      .sort();
+
+    expect(owners).toEqual([...TYPESCRIPT5_OWNERS].sort());
+    for (const owner of TYPESCRIPT5_OWNERS) {
+      const currentLine = typescript5Line(readFileSync(join(REPO_ROOT, owner), "utf8"));
+      expect(currentLine.replace(/,$/, "")).toBe('"typescript5": "npm:typescript@5.9.3"');
+      expect(currentLine).toBe(typescript5Line(gitShow(owner)));
+    }
+  });
+});
