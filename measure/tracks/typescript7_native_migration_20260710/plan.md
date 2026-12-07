@@ -1453,6 +1453,31 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
     parseErrors=0) with debt clean (0/0/0).
   - No committed Red test changed. No push ran. No Next build ran.
 
+## Phase 9 follow-up 9 (real CI): db 77 migrations, codecamp 0, accounting list
+
+- Green evidence (Junior Green, follow-up 9): implementation commits `7d0e6c9e2`
+  (db allowlists, sentinels, and doctor pin 75->77),
+  `477c210e1` (codecamp min-instances 0 and optional expiresAt override),
+  `2649aeaf1` (accounting intake-documents-list component for task 7.2),
+  `e46e2c7c4` (Mid Red retry: static import in the list test, assertions
+  unchanged) with Red log `7607fdc4d`, accounting plan evidence `84b1ff78e`,
+  consequence commit `dad2c946e` (F-03 guard and runbook follow the 0076 pin),
+  pin refresh `61ab63ed8`, and run log `green-61ab63ed8-ci9.log` in the log commit.
+  - db six files: 93 passed, exit 0.
+  - codecamp two files: 15 passed, 10 skipped (live-only probes); CI
+    `pnpm test:codecamp-cold-start`: 4 files, 27 passed, exit 0.
+  - accounting list test: 1 passed, exit 0.
+  - `pnpm vitest run scripts/ci`: 20 files, 258 passed and 1 skipped, exit 0
+    (the affected-apps premise guard passes inside; the db and accounting edits
+    change no app row).
+  - Resolution gate: 43/43 with second default 0, exit 0.
+  - Scoped build from clean dist state (`backend`,
+    `knowledge-space-core`): 6/6; original dists restored, backup removed.
+  - Architecture sequence: first check failed on the report hash only (no new
+    findings); one pin refresh; rerun clean (files=7219, findings=881,
+    parseErrors=0) with debt clean (0/0/0).
+  - No committed Red test changed. No push ran. No Next build ran.
+
 ## Phase 9 follow-up 8 (real CI): turbo order, sales db dep, reading p50 timeout
 
 - Green evidence (Junior Green, follow-up 8): implementation commits `dd6e52156`
