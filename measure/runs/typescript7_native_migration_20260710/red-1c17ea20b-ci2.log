@@ -1,0 +1,38 @@
+# Measure Mid Red report: Phase 9 follow-up 2 (real CI), db self-import guard
+
+- Role: Mid Red. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up 2 (real CI). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-merge-p9`.
+- Branch: `ts7/merge-20261207`. No push ran. No production edit ran.
+- `phase_base_sha`: `26c6b07b72ef0675bb5c0c6731e8bfbc0e0d6ebb` (resolves).
+- `role_base_sha`: `26c6b07b72ef0675bb5c0c6731e8bfbc0e0d6ebb` (resolves).
+- The tree was clean at `26c6b07b72ef0675bb5c0c6731e8bfbc0e0d6ebb` before editing.
+
+## Cause verification
+
+- Real CI fails db type checks with `Cannot find module '@reading-advantage/db'`. The package exports resolve to dist. Dist does not exist in a fresh checkout.
+- A text search over db sources finds one real import of the package name. The hit is `packages/db/src/__tests__/sales-phase2-transaction-atomicity.red.test.ts` line 4.
+- Other mentions sit in comments, error messages, templates, and ordinary strings. The barrel-hygiene message at line 93 is one such mention. It does not count.
+- The new scanner strips comments, templates, regex literals, and ordinary strings. It keeps only import-context string literals. It then matches the exact specifier and its subpaths.
+
+## Red result
+
+- The final heavy run holds 3 tests. One test fails. Two tests pass. No setup error occurs.
+- Failing: `no db source uses import, export-from, dynamic import, or require of this package`. The sole offender is `src/__tests__/sales-phase2-transaction-atomicity.red.test.ts:4: @reading-advantage/db`.
+- Passing guard: fixture self-imports flag for import, single-quoted import, export-from subpath, dynamic import subpath, require, side-effect import, and a multiline import. Lines and specifiers match.
+- Passing guard: comment, block comment, template message, escaped-quote message, assignment, array element, and other-package mentions do not count.
+- The guard fails now for the exact sales test file. Green changes that import to a relative path. The guard must then pass with zero hits.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up 2 (real CI)
+baseline_sha: 26c6b07b72ef0675bb5c0c6731e8bfbc0e0d6ebb
+commits: 1c17ea20b35ef50e0aab2649367efb8118fe37fe (test); plus the log commit that adds this file
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter @reading-advantage/db exec vitest run src/__tests__/self-import-hygiene.test.ts' -> 3 tests, 1 failed, 2 passed, exit 1, no setup error
+files_changed: packages/db/src/__tests__/self-import-hygiene.test.ts, measure/runs/typescript7_native_migration_20260710/red-1c17ea20b-ci2.log
+plan_updates: none
+known_failures: expected Red failure only — sole offender src/__tests__/sales-phase2-transaction-atomicity.red.test.ts:4 imports @reading-advantage/db by package name; 2 negative-control tests pass
+handoff: Green changes the line 4 import in packages/db/src/__tests__/sales-phase2-transaction-atomicity.red.test.ts from the package name to a relative source path, then reruns this guard and the db check-types gate in a tree with no dist; facts changed: none
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter @reading-advantage/db exec vitest run src/__tests__/self-import-hygiene.test.ts'
