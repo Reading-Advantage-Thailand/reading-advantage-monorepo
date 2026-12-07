@@ -1422,7 +1422,26 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
     The module and the call are unchanged.
   - `packages/auth/src/__tests__/no-google-signin.test.ts` gives each
     barrel-loading test an explicit timeout of `30000`. No other text changed.
-  - Red command exits 0 (db guard 2 passed, auth guard 2 passed). Legacy CLI
-    tests give 27 passed. No-dist db check-types exits 0. Auth tests give
-    5 passed. Auth check-types exits 0. The `dist/` folders are restored.
-    No Red test changed. No push ran.
+   - Red command exits 0 (db guard 2 passed, auth guard 2 passed). Legacy CLI
+     tests give 27 passed. No-dist db check-types exits 0. Auth tests give
+     5 passed. Auth check-types exits 0. The `dist/` folders are restored.
+     No Red test changed. No push ran.
+
+## Phase 9 follow-up 5 (real CI): www drift guard diff scope
+
+- Green evidence (Junior Green, follow-up 5): implementation commit `6278f9959`
+  (one line in `apps/www-reading-advantage/src/lib/__tests__/primary-page-images.test.ts` only)
+  plus run log `green-6278f9959-ci5.log` in commit `e0f66ef31`.
+  - `appsDiff` passes the top-level pathspec `:(top)apps/` instead of the
+    cwd-relative `apps/`. A diff run from the www app directory scans the
+    repository-root `apps/` folder. The PR base resolution (`master`,
+    `origin/master`, merge base, `GITHUB_BASE_REF`, never a silent pass inside
+    a pull request), `addedHashHits`, the scope probes, and every other line
+    are unchanged.
+  - Red command rerun: `Tests 1 failed | 15 passed (16)`. The Red dirty scope
+    test (`lists and flags an added hash under apps/www-reading-advantage
+    from the www app dir`) passes. The clean control still passes.
+  - The one remaining failure is the pre-existing brief-fixture case (`drift
+    guard > finds every fixture string in the brief and the image list`): the
+    same 2 fixture strings outside the external brief cells. It fails
+    identically with the fix stashed. No Red test changed. No push ran.
