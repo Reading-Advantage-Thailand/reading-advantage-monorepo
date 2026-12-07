@@ -1,0 +1,43 @@
+# P7.4 contract-fix Red log (Mid Red, gap_closing, 2026-12-03)
+phase_base_sha: 6b1e1d158f5b9d328cef00b9ac2140f72bb70104
+strategy_commit: 99ee81a9b6ea11646e11243179c0ef648954f6ae
+role_base_sha: 0fcdf37988d0caa8d931e9eedcbddcade1d885d0
+role: mid-red
+track: typescript7_native_migration_20260710
+task: P7.4
+model: muse-spark-1.3-contributor
+picker: opencode-go/muse-spark-1.3-contributor#high
+
+RED_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P7_PHASE_BASE=6b1e1d158f5b9d328cef00b9ac2140f72bb70104 P7_STRATEGY_COMMIT=99ee81a9b6ea11646e11243179c0ef648954f6ae P7_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P7_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P7_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P7_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P7_GREEN_COMMITS="f36a8c335a8c7b7ff9f104ffe6bdaabb7adf75d3 b3e23a7b4da319d9a51bb78702cf41b452dc923a 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a 8f0c25b2d353b7581de0b0da55ff0df2056392c4 b96105ff7582578d1f15cae3faae79724674677a 44062ae99627e7cdc41e629b2cebaa4f4fa20ad7 0dca6a4900953afbf1de7ae623f0c1755130a07a 4dd78aa0341cf58046caad5dfa1d73ead46b02d2 3e524838146c5a4ae3e0ccdf519f2acf185b1e64 243cf1682f1862571b57644b5fe1ad7ded117b25 3da27284e6e3dbd862af0116d71622ac91b305bb 9d1825a67e8342559cd8e14d010ce1e0738944ce bcb3a65661cde19aabd82866efb08cadfc55d079 7fbdd46588e32af46a6ec178e67bb6f9fd68cb23 03a2ed75f872d6d372dfa153f5dc50a67bba20e9 189a170ca312101d36318d1b9f0e6f900be15ef0 481210f176e443a56cf627e7adae8cc2080139d8 9fb65b84e8eb19a749e4ce99482c049d21a0e7e1 cbbf5c927927eebe5b9197a37c83ed86b74b44a1" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7WwwTests measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests
+
+Red result: exit 0, Ran 55 tests, OK (gap_closing: Green's P7.4 work already in).
+P7_GREEN_COMMITS: f36a8c335a8c7b7ff9f104ffe6bdaabb7adf75d3 b3e23a7b4da319d9a51bb78702cf41b452dc923a 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a 8f0c25b2d353b7581de0b0da55ff0df2056392c4 b96105ff7582578d1f15cae3faae79724674677a 44062ae99627e7cdc41e629b2cebaa4f4fa20ad7 0dca6a4900953afbf1de7ae623f0c1755130a07a 4dd78aa0341cf58046caad5dfa1d73ead46b02d2 3e524838146c5a4ae3e0ccdf519f2acf185b1e64 243cf1682f1862571b57644b5fe1ad7ded117b25 3da27284e6e3dbd862af0116d71622ac91b305bb 9d1825a67e8342559cd8e14d010ce1e0738944ce bcb3a65661cde19aabd82866efb08cadfc55d079 7fbdd46588e32af46a6ec178e67bb6f9fd68cb23 03a2ed75f872d6d372dfa153f5dc50a67bba20e9 189a170ca312101d36318d1b9f0e6f900be15ef0 481210f176e443a56cf627e7adae8cc2080139d8 9fb65b84e8eb19a749e4ce99482c049d21a0e7e1 cbbf5c927927eebe5b9197a37c83ed86b74b44a1 (from green-3cbd1ec-p74.log, each resolved by git rev-parse and verified with git cat-file -e).
+
+gaps: RESOLVED_typescript5_marketing required as 5.9.3 with inside-tree 1 on the candidate only, and as exactly unresolved(MODULE_NOT_FOUND) with inside-tree 0 on the control, plus a live control non-resolution check
+breakage_proof: scratch control gate resolving typescript5 fails the control check; scratch candidate gate with the unresolved form fails the candidate check; the recorded probe logs pass both sides; scratch removed
+
+## run output (tail)
+typescript, oxc-parser, and typescript5 resolve inside the tree. ... ok
+test_mk_rows (measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests.test_mk_rows)
+Tests pass plain with equal titles; types are clean after the build. ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 12.338s
+
+OK
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+red_kind: gap_closing
+track: typescript7_native_migration_20260710
+phase: Phase 7: App regressions (future, 2 to 3 working days)
+commits: f73b65a80
+tests_run: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P7_PHASE_BASE=6b1e1d158f5b9d328cef00b9ac2140f72bb70104 P7_STRATEGY_COMMIT=99ee81a9b6ea11646e11243179c0ef648954f6ae P7_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P7_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P7_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P7_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P7_GREEN_COMMITS="f36a8c335a8c7b7ff9f104ffe6bdaabb7adf75d3 b3e23a7b4da319d9a51bb78702cf41b452dc923a 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a 8f0c25b2d353b7581de0b0da55ff0df2056392c4 b96105ff7582578d1f15cae3faae79724674677a 44062ae99627e7cdc41e629b2cebaa4f4fa20ad7 0dca6a4900953afbf1de7ae623f0c1755130a07a 4dd78aa0341cf58046caad5dfa1d73ead46b02d2 3e524838146c5a4ae3e0ccdf519f2acf185b1e64 243cf1682f1862571b57644b5fe1ad7ded117b25 3da27284e6e3dbd862af0116d71622ac91b305bb 9d1825a67e8342559cd8e14d010ce1e0738944ce bcb3a65661cde19aabd82866efb08cadfc55d079 7fbdd46588e32af46a6ec178e67bb6f9fd68cb23 03a2ed75f872d6d372dfa153f5dc50a67bba20e9 189a170ca312101d36318d1b9f0e6f900be15ef0 481210f176e443a56cf627e7adae8cc2080139d8 9fb65b84e8eb19a749e4ce99482c049d21a0e7e1 cbbf5c927927eebe5b9197a37c83ed86b74b44a1" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7WwwTests measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests -> exit 0, Ran 55 tests, OK
+gaps: RESOLVED_typescript5_marketing required as 5.9.3 with inside-tree 1 on the candidate only, and as exactly unresolved(MODULE_NOT_FOUND) with inside-tree 0 on the control, plus a live control non-resolution check
+breakage_proof: scratch control gate resolving typescript5 fails the control check; scratch candidate gate with the unresolved form fails the candidate check; the recorded probe logs pass both sides; scratch removed
+files_changed: measure/tests/test_typescript7_native_migration_phase7_apps.py, measure/tracks/typescript7_native_migration_20260710/plan.md, measure/runs/typescript7_native_migration_20260710/red-0fcdf37-p74.log
+plan_updates: P7.4 contract-fix Red evidence added under Phase 7; P7.4 stays [~]; no other marker changed
+known_failures: none; gap-closing round passes at HEAD
+handoff: Green reruns the same command with the new Red commit added; no candidate change expected
+END_MEASURE_AGENT_RESULT

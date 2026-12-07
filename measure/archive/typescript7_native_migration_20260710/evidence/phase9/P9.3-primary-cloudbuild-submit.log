@@ -1,0 +1,10 @@
+Uploading local file [/home/daniebo/review-p48/p9/ts7-p9-3aa160765.tar.gz] to [gs://reading-advantage_cloudbuild/source/1796506401.962547-62c9d91c49ec4ecab9c02cdde5ce31c7.gz].
+Created [https://cloudbuild.googleapis.com/v1/projects/reading-advantage/locations/asia-southeast1/builds/752e6995-dfc5-44fe-824e-7eec1fb55b17].
+Logs are available at [ https://console.cloud.google.com/cloud-build/builds;region=asia-southeast1/752e6995-dfc5-44fe-824e-7eec1fb55b17?project=1090865515742 ].
+
+gcloud builds submit only displays logs from Cloud Storage. To view logs from Cloud Logging, run:
+gcloud beta builds submit
+
+Waiting for build to complete. Polling interval: 1 second(s).
+ID                                    CREATE_TIME                DURATION  SOURCE                                                                                          IMAGES  STATUS
+752e6995-dfc5-44fe-824e-7eec1fb55b17  2026-12-05T22:00:48+00:00  3M54S     gs://reading-advantage_cloudbuild/source/1796506401.962547-62c9d91c49ec4ecab9c02cdde5ce31c7.gz  -       SUCCESS

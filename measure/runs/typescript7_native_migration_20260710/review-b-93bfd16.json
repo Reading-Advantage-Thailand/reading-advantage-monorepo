@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 5: Tooling exceptions (future, 1 to 2 working days)",
+  "baseline_sha": "93bfd165a370ddbfc7b8152b572ff057b86aa71f",
+  "phase_base_sha": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "role_base_sha": "93bfd165a370ddbfc7b8152b572ff057b86aa71f",
+  "audited_head_sha": "93bfd165a370ddbfc7b8152b572ff057b86aa71f",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "The record-only amendment preserves the prior security result. BE-1 admits only the named baseline failure, not any additional advisory.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD returned 93bfd165a370ddbfc7b8152b572ff057b86aa71f at the start and end. The phase base remains an ancestor.",
+    "The ce731b34d..HEAD diff contains ten files, all under measure. The strategy amendment changes no security guard, product file, or gate command.",
+    "The phase-base-to-HEAD and HEAD-to-worktree diffs for all manifests, lockfile, workspace configuration, security guard, CI, and root configuration are empty.",
+    "Candidate HEAD remains 37caa96df37c53f2b60c5bc05d701f3931c86c65. Its lockfile, workspace configuration, and stored patch are unchanged from the previous security review.",
+    "test-strategy.md:2572-2588 permits a plain pass or a BE-1 pass with six mandatory conditions. No other failure qualifies.",
+    "scripts/build_h2_closeout.py requires the single exact advisory line, the single exact failure-count label, and matching failing test lists from both the raw log and JSON report. A second advisory line makes the list unequal.",
+    "tests/security-upgrade-version-guard.test.ts:109-123 and 471 emit one labeled line per floor failure and the exact failure count. An additional guard failure also changes that count.",
+    "The H2 builder requires the named override pin test to pass and the two local Git comparisons to have exit 0. It also verifies the named control failure.",
+    "An independent read of H2-version-guard.log and H2-closeout.log found the same single advisory line and failure-count label. The external JSON report confirms one failed test, 29 passed tests, and the required passed pin test.",
+    "h2-closeout.json reports the real exit 1 and states H2 passed under baseline exception BE-1. The known image-size row remains unresolved.",
+    "An independent P2B log parse matches phase2-baseline.json. The observed failing test list equals the five known failures. The record preserves exit 1 and makes no gate claim.",
+    "Both new builder scripts import only standard library modules. Their only subprocesses are local git diff --quiet and git rev-parse HEAD calls. Neither script executes the recorded command or calls the network.",
+    "The only write targets in the builders are evidence/phase5/h2-closeout.json and evidence/phase5/phase2-baseline.json. The external H2 report is read-only.",
+    "A credential pattern scan of all seven new log and JSON files found no private keys, recognized provider tokens, credential-bearing URLs, credential assignments, or bearer values. The external H2 report also had no recognized token patterns.",
+    "Six targeted root, candidate scope, and lock scan tests passed. No publish transition or new registry claim occurs in the delta (A2 and A6)."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor b2ae75e27ba970f5619481c704c857cfa846a8c4 HEAD",
+    "git diff --name-status ce731b34d..HEAD; git diff ce731b34d..HEAD -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md",
+    "git diff --exit-code b2ae75e27ba970f5619481c704c857cfa846a8c4 HEAD -- tests/security-upgrade-version-guard.test.ts pnpm-lock.yaml pnpm-workspace.yaml ':(glob)**/package.json'; git diff --exit-code HEAD -- same paths",
+    "git diff --exit-code b2ae75e27ba970f5619481c704c857cfa846a8c4 HEAD -- package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .github .npmrc .husky",
+    "git -C ../ts7-candidate rev-parse HEAD; git -C ../ts7-candidate diff --exit-code 8c904c528 HEAD -- pnpm-lock.yaml pnpm-workspace.yaml",
+    "Python read-only comparison of H2 raw logs, external JSON report, receipt, and P2B raw log and receipt",
+    "Python AST inspection of both builder scripts and credential pattern scan of all seven new log and record files",
+    "PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_root_files_frozen_on_candidate measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_no_blanket_alias_on_candidate measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_lock_scan_recomputed (6 passed)"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-b-93bfd16.json",
+    "measure/runs/typescript7_native_migration_20260710/review-b-93bfd16.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The BE-1 exact advisory list and failure count conditions exclude an additional version guard failure."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Six root and lock guard tests passed; the BE-1 conditions were inspected without modifying any records."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The ce731b34d..HEAD diff changes ten measure files and no product file."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The raw H2 and P2B logs and external H2 report independently confirm the two stored receipts."}
+  ]
+}

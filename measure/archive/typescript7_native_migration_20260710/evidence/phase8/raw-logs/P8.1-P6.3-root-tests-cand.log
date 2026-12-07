@@ -1,0 +1,17 @@
+GATE=P8.1-P6.3-root-tests-cand
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/vitest-run.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 . /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json8/P8.1-P6.3-root-tests-cand.json 600 tests/security-upgrade-adversarial.test.ts tests/security-upgrade-p2-adversarial.test.ts
+START_EPOCH=1796400230
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=2.80
+MEMAVAIL_MB_START=24357
+SWAPFREE_KIB_START=12582204
+DISK_FREE_MB=439408
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json8/P8.1-P6.3-root-tests-cand.json
+TESTS_EXIT=1
+SWAPFREE_KIB_END=12582204
+DISK_FREE_MB_END=439408
+EXIT=1
+ELAPSED_S=3

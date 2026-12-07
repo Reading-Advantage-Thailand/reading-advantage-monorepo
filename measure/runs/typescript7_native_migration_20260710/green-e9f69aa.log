@@ -1,0 +1,85 @@
+Measure Jr Green log, Phase 5 Task 1, track typescript7_native_migration_20260710.
+Model: claude-agent/sonnet#high (picker run_id 6950). Red model: minimax-cn-coding-plan/MiniMax-M3.1-Flash (run 6946). No coder was spawned.
+
+Checks at start: HEAD was e9f69aaac. Red commits d03879dfc and e9f69aaac lie inside b2ae75e27..HEAD. The worktree was clean.
+Root pin, manifests, lockfile, CI, turbo.json, and tsconfig files stayed unchanged.
+
+Heavy gates run (each under heavy-run.sh, p2, one at a time, wrapper evidence/phase5/scripts/gate.sh):
+  H0  exit 0  install --frozen-lockfile, then TSC_VERSION=Version 5.9.3          log raw-logs/H0-install.log
+  H1  exit 0  TSC_VERSION=Version 7.0.2 and the export probe                      log raw-logs/H1-probe.log
+Not run: H2, H3 (N1 to N7), H4, evidence/phase5/tool-decisions.json, evidence/phase5/control-gates.json.
+Reason: the two blockers below. No value was invented.
+
+Green command (GREEN_TEST_COMMAND):
+  cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P5_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P5_GREEN_COMMITS="489f608" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5ScopeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests
+Result: exit 1. Ran 42 tests. 18 ok. FAILED (failures=24). No errors= part.
+  P5HelperTests (13) ok. P5RootFreezeTests (3) ok. P5ScopeTests.test_green_commits_scope ok (commit 489f608 is in scope).
+  P5DecisionTests: 1 ok (test_no_deploy_or_push_in_logs, now that the evidence folder exists). The other 24 cases fail because
+  the two records tool-decisions.json (23 cases) and control-gates.json (1 case) do not exist.
+
+Blocker 1: the Red probe script contradicts the specification (Mid Red retry needed).
+  Spec 7a.4 rule D3: absent_members = consumer members minus probe.root_exports minus every export that loaded from ./unstable/*.
+  Spec 7a.7 H1: probe the root export and each ./unstable/* file.
+  PROBE_NODE_SCRIPT in the Red module takes only the first exports key that starts with ./unstable/ (here ./unstable/sync).
+  It lists the .js files of dist/api/sync/ and requires typescript/unstable/<file>.
+  Observed with the module's own script, run with node -e in the probe directory:
+    unstable_files = ./unstable/api.js, ./unstable/client.js, ./unstable/types.js
+    unstable_loaded = [] ; unstable_failed = all three ; unstable_exports = empty lists
+    root_exports = version, versionMajorMinor
+  Those three specifiers are not in the exports map. They fail only because they do not exist.
+  Observed with a probe that reads every key of the exports map (H1-probe.log, resolved from the probe directory):
+    EXPORT_MAP_UNSTABLE_KEYS=11, LOADED=11, FAILED=0
+    export counts: sync 44, async 44, fs 2, proto 3, ast 409, ast/is 347, ast/factory 370, ast/utils 6, ast/scanner 25, ast/visitor 8, ast/clone 2
+    MEMBER SyntaxKind, ScriptKind, ScriptTarget, NodeFlags = ./unstable/ast
+    MEMBER isIdentifier, isCallExpression, isSatisfiesExpression, isShorthandPropertyAssignment, isTypeNode = ./unstable/ast and ./unstable/ast/is
+    MEMBER DiagnosticCategory, ModuleKind, SymbolFlags = ./unstable/sync and ./unstable/async
+    MEMBER createSourceFile = ./unstable/ast/factory (a node factory, not a text parser)
+    MEMBER none anywhere: sys, getLineAndCharacterOfPosition, getStart, Diagnostic, parseConfigFileTextToJson, parseJsonConfigFileContent,
+      transpileModule, createCompilerHost, createProgram, getTypeChecker, getTypeAtLocation, getSymbolAtLocation, getAliasedSymbol,
+      getPropertyOfType, getResolvedSignature, ModuleResolutionKind, JsxEmit, createLanguageService, createDocumentRegistry,
+      readConfigFile, findConfigFile, resolveModuleName, getPreEmitDiagnostics, forEachChild
+  Effect: a record that follows the spec fails test_probe_recomputed and test_absent_present_recomputed. A record that follows the
+  test states that SyntaxKind, ScriptKind, ScriptTarget, NodeFlags, and the is* guards are absent. That statement is false, and it
+  changes the decision for the analyzer, the tutorial checker, and the marketing checker. Green does not edit a Red test.
+  Requested change for Mid Red: enumerate every key of package.json exports that starts with ./unstable/ (unstable_files = the key
+  count), load each key from the probe directory, and record unstable_exports and the provider of each member by key.
+  Keep the rule that the probe resolves typescript from the probe directory. A bare require in a script file resolves from the folder
+  of that file. My first H1 run read TypeScript 5.9.3 for that reason, and I discarded it before any commit.
+
+Blocker 2: the registry was not reachable by role rule (no network except a pnpm install from the lockfile).
+  test_probe_recomputed reads a log line TS7_VERSIONS= and computes latest_stable_7_0 from it.
+  The command that the strategy names is: npm view typescript versions --json
+  The H1 install command is: npm install --prefix /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe --no-package-lock --ignore-scripts --no-audit --no-fund typescript@<chosen>
+  Offline npm view fails with ENOTCACHED. No pnpm or npm cache holds the version list.
+  Green copied the installed typescript@7.0.2 and @typescript/typescript-linux-x64 from /home/daniebo/Desktop/advantage-pr/node_modules
+  into the probe directory. The version 7.0.2 is not proven to be the latest stable 7.0.x.
+  Two more registry reads are needed: the peer range of the newest typescript-eslint, and the oxlint package for the lint map.
+  Strategy section 8, row 35: no role guesses a version, so the handoff names the commands.
+
+Facts that Task 1 Green still needs, found by light reads (not yet written to a record):
+  The 23 direct importers at base are listed by rg. The four that JA-1 lacks: apps/www-reading-advantage/scripts/i18n-update.ts and
+  packages/__tests__/mastery-engine-import-contract.test.ts (owner unassigned), and the two root adversarial tests (domain-print-sync row).
+  Proposed owners for the importers that no row owns: packages/config, packages/activity-react, and architecture-analyzer-cost.test.ts go to phase-6;
+  apps/accounts, apps/storytime (7 tests), apps/www-reading-advantage group-b test, and route-handler-inventory.ts go to phase-7.
+  The js_api_members helper reads only ts.X uses. Members used on instances (getStart, getLineAndCharacterOfPosition, the checker methods)
+  need a second scan of the consumer source.
+  The typescript-eslint row, the ts-node row, and the tsup row are indirect. Their members come from the installed tool source under state A.
+
+New files: evidence/phase5/scripts/gate.sh, scripts/h1-job.sh, scripts/h1-probe.js, raw-logs/H0-install.log, raw-logs/H1-probe.log.
+New directories outside the repository: /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe (typescript 7.0.2 copy). Keep it for the retry.
+No push, no deploy, no install of TypeScript 7 into a pnpm tree, no manifest edit.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: typescript7_native_migration_20260710
+phase: Phase 5: Tooling exceptions (future, 1 to 2 working days)
+baseline_sha: b2ae75e27ba970f5619481c704c857cfa846a8c4
+commits: 489f608 (evidence: H0 and H1 logs, gate wrapper, probe scripts) on top of role_base e9f69aaac; the plan note and this log follow in one plan-evidence commit
+resulting_head: the plan-evidence commit that follows 489f608
+tests_run: GREEN_TEST_COMMAND above, exit 1, Ran 42, 18 ok, failures=24, no errors; H0 exit 0 (TSC_VERSION=Version 5.9.3); H1 exit 0 (TSC_VERSION=Version 7.0.2); H2, H3 (N1 to N7), H4 not run
+files_changed: measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh; evidence/phase5/scripts/h1-job.sh; evidence/phase5/scripts/h1-probe.js; evidence/phase5/raw-logs/H0-install.log; evidence/phase5/raw-logs/H1-probe.log; plan.md (Task 1 Green status block); measure/runs/typescript7_native_migration_20260710/green-e9f69aa.log
+plan_updates: Task 1 stays [~] with a Green status block (blocked, two causes, counts, evidence commit 489f608); Task 2 stays [ ]; no task became [x] or [b]
+known_failures: 24 P5DecisionTests failures at this HEAD. Each one needs tool-decisions.json (23) or control-gates.json (1). They cannot pass before Mid Red fixes the probe contract and the registry reads are allowed.
+handoff: Request a Mid Red retry for PROBE_NODE_SCRIPT (enumerate every ./unstable/* key of the exports map; facts and evidence in this log and in H1-probe.log), keep the P5_PHASE_BASE and the rest of the module. Also ask the user or the PM to allow the registry reads: npm view typescript versions --json (to write TS7_VERSIONS=), npm view typescript-eslint peerDependencies (newest release), and npm install --prefix /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe --no-package-lock --ignore-scripts --no-audit --no-fund typescript@<chosen> (to replace the offline copy). The role needs a second Green round after both. Facts changed: none. phase_base_sha b2ae75e27ba970f5619481c704c857cfa846a8c4; role_base_sha e9f69aaac.
+END_MEASURE_AGENT_RESULT

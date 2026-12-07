@@ -1,0 +1,30 @@
+GATE=P6.4-tests-control
+CMD=cd packages/activity-react && timeout 600 corepack pnpm@11.8.0 exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6/P6.4-tests-control.json
+START_EPOCH=1796215936
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.35
+MEMAVAIL_MB_START=16306
+SWAPFREE_KIB_START=2280096
+DISK_FREE_MB=462841
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/activity-react
+
+ ✓ src/__tests__/package-boundaries.test.ts (3 tests) 95ms
+ ✓ src/__tests__/interactive-player.test.tsx (10 tests) 313ms
+ ✓ src/__tests__/tutorial-activity-panel.test.tsx (3 tests) 144ms
+ ✓ src/__tests__/controller-adapters.test.ts (2 tests) 9ms
+ ✓ src/__tests__/player-policy.test.ts (3 tests) 3ms
+
+ Test Files  5 passed (5)
+      Tests  21 passed (21)
+   Start at  19:52:17
+   Duration  3.73s (transform 206ms, setup 498ms, import 369ms, tests 564ms, environment 1.81s)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6/P6.4-tests-control.json
+SWAPFREE_KIB_END=2280116
+DISK_FREE_MB_END=462840
+EXIT=0
+ELAPSED_S=4

@@ -1,0 +1,233 @@
+GATE=P9.3-reading-advantage-test-ctl
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/test-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 reading-advantage none
+START_EPOCH=1796494700
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.93
+MEMAVAIL_MB_START=24293
+DISK_FREE_MB=403427
+TEST_SCRIPT=jest
+$ jest
+FAIL components/apk/StudentCartridgeHost.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module '@reading-advantage/game-cartridges' from 'components/apk/StudentCartridgeHost.test.tsx'
+
+    [0m [90m 49 |[39m }))[33m;[39m
+     [90m 50 |[39m
+    [31m[1m>[22m[39m[90m 51 |[39m jest[33m.[39mmock([32m"@reading-advantage/game-cartridges"[39m[33m,[39m () [33m=>[39m ({
+     [90m    |[39m      [31m[1m^[22m[39m
+     [90m 52 |[39m   [33mCARTRIDGE_CHALLENGE_CAPABILITIES[39m[33m:[39m {
+     [90m 53 |[39m     [32m"dragon-flight"[39m[33m:[39m { version[33m:[39m [32m"2026-09-09.1"[39m[33m,[39m inputMode[33m:[39m [32m"vocabulary"[39m[33m,[39m modalities[33m:[39m [[32m"reading"[39m] }[33m,[39m
+     [90m 54 |[39m   }[33m,[39m[0m
+
+      at Resolver._throwModNotFoundError (../../node_modules/jest-resolve/build/index.js:895:11)
+      at Object.mock (components/apk/StudentCartridgeHost.test.tsx:51:6)
+
+FAIL app/api/v1/apk/challenges/route.test.ts
+  ● Test suite failed to run
+
+    Cannot find module '@reading-advantage/game-cartridges' from 'app/api/v1/apk/challenges/route.test.ts'
+
+    [0m [90m 22 |[39m   startClassChallengeRun[33m:[39m ([33m...[39margs[33m:[39m unknown[]) [33m=>[39m mockStart([33m...[39margs)[33m,[39m
+     [90m 23 |[39m }))[33m;[39m
+    [31m[1m>[22m[39m[90m 24 |[39m jest[33m.[39mmock([32m"@reading-advantage/game-cartridges"[39m[33m,[39m () [33m=>[39m ({
+     [90m    |[39m      [31m[1m^[22m[39m
+     [90m 25 |[39m   [33mCARTRIDGE_CHALLENGE_CAPABILITIES[39m[33m:[39m { [32m"dragon-flight"[39m[33m:[39m { version[33m:[39m [32m"2026-09-09.1"[39m[33m,[39m inputMode[33m:[39m [32m"vocabulary"[39m[33m,[39m modalities[33m:[39m [[32m"reading"[39m] } }[33m,[39m
+     [90m 26 |[39m   cartridgeLoaders[33m:[39m { [32m"dragon-flight"[39m[33m:[39m () [33m=>[39m mockLoader() }[33m,[39m
+     [90m 27 |[39m }))[33m;[39m[0m
+
+      at Resolver._throwModNotFoundError (../../node_modules/jest-resolve/build/index.js:895:11)
+      at Object.mock (app/api/v1/apk/challenges/route.test.ts:24:6)
+
+FAIL app/[locale]/(student)/student/games/apk/[cartridgeId]/page.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module '@reading-advantage/game-cartridges' from 'app/[locale]/(student)/student/games/apk/[cartridgeId]/page.test.tsx'
+
+    [0m [90m  9 |[39m
+     [90m 10 |[39m jest[33m.[39mmock([32m"next/navigation"[39m[33m,[39m () [33m=>[39m ({ notFound[33m:[39m jest[33m.[39mfn() }))[33m;[39m
+    [31m[1m>[22m[39m[90m 11 |[39m jest[33m.[39mmock([32m"@reading-advantage/game-cartridges"[39m[33m,[39m () [33m=>[39m ({
+     [90m    |[39m      [31m[1m^[22m[39m
+     [90m 12 |[39m   getCartridgeCatalogEntry[33m:[39m ([33m...[39margs[33m:[39m unknown[]) [33m=>[39m mockGetCartridgeCatalogEntry([33m...[39margs)[33m,[39m
+     [90m 13 |[39m }))[33m;[39m
+     [90m 14 |[39m jest[33m.[39mmock([32m"@/lib/session"[39m[33m,[39m () [33m=>[39m ({[0m
+
+      at Resolver._throwModNotFoundError (../../node_modules/jest-resolve/build/index.js:895:11)
+      at Object.mock (/home/daniebo/Desktop/rama-worktrees/ts7-phase5/apps/reading-advantage/app/[locale]/(student)../../../../../../../student/games/apk/[cartridgeId]/page.test.tsx:11:6)
+
+FAIL components/apk/StudentGamesCatalog.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module '@reading-advantage/game-cartridges' from 'components/apk/StudentGamesCatalog.test.tsx'
+
+    [0m [90m 23 |[39m   [33mStudentChallengeCatalogPanel[39m[33m:[39m (props[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m unknown[33m>[39m) [33m=>[39m [33m<[39m[33mdiv[39m data[33m-[39mtestid[33m=[39m[32m"student-challenges"[39m data[33m-[39mprops[33m=[39m{[33mJSON[39m[33m.[39mstringify(props)} [33m/[39m[33m>[39m[33m,[39m
+     [90m 24 |[39m }))[33m;[39m
+    [31m[1m>[22m[39m[90m 25 |[39m jest[33m.[39mmock([32m"@reading-advantage/game-cartridges"[39m[33m,[39m () [33m=>[39m ({
+     [90m    |[39m      [31m[1m^[22m[39m
+     [90m 26 |[39m   [33mCARTRIDGE_CHALLENGE_CAPABILITIES[39m[33m:[39m { [32m"dragon-flight"[39m[33m:[39m { version[33m:[39m [32m"v1"[39m } }[33m,[39m
+     [90m 27 |[39m   getCartridgeCatalogEntry[33m:[39m (id[33m:[39m string) [33m=>[39m id [33m===[39m [32m"dragon-flight"[39m [33m?[39m { title[33m:[39m [32m"Dragon Flight"[39m } [33m:[39m undefined[33m,[39m
+     [90m 28 |[39m   cartridgeCatalog[33m:[39m [[0m
+
+      at Resolver._throwModNotFoundError (../../node_modules/jest-resolve/build/index.js:895:11)
+      at Object.mock (components/apk/StudentGamesCatalog.test.tsx:25:6)
+
+FAIL app/[locale]/(teacher)/teacher/game-challenges/page.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module '@reading-advantage/game-cartridges' from 'app/[locale]/(teacher)/teacher/game-challenges/page.test.tsx'
+
+    [0m [90m  7 |[39m jest[33m.[39mmock([32m"@/lib/session"[39m[33m,[39m () [33m=>[39m ({ getCurrentUser[33m:[39m () [33m=>[39m currentUser() }))[33m;[39m
+     [90m  8 |[39m jest[33m.[39mmock([32m"@/lib/apk/to-user-context"[39m[33m,[39m () [33m=>[39m ({ toUserContext[33m:[39m ([33m...[39margs[33m:[39m unknown[]) [33m=>[39m context([33m...[39margs) }))[33m;[39m
+    [31m[1m>[22m[39m[90m  9 |[39m jest[33m.[39mmock([32m"@reading-advantage/game-cartridges"[39m[33m,[39m () [33m=>[39m ({ [33mCARTRIDGE_CHALLENGE_CAPABILITIES[39m[33m:[39m { dragon[33m:[39m { version[33m:[39m [32m"v1"[39m } }[33m,[39m getCartridgeCatalogEntry[33m:[39m () [33m=>[39m ({ title[33m:[39m [32m"Dragon"[39m }) }))[33m;[39m
+     [90m    |[39m      [31m[1m^[22m[39m
+     [90m 10 |[39m jest[33m.[39mmock([32m"@reading-advantage/advantage-play-kit/react"[39m[33m,[39m () [33m=>[39m ({ [33mTeacherChallengePanel[39m[33m:[39m (props[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m unknown[33m>[39m) [33m=>[39m [33m<[39m[33mdiv[39m data[33m-[39mtestid[33m=[39m[32m"panel"[39m data[33m-[39mprops[33m=[39m{[33mJSON[39m[33m.[39mstringify(props)} [33m/[39m[33m>[39m }))[33m;[39m
+     [90m 11 |[39m it([32m"authorizes an admin and passes the challenge configuration"[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 12 |[39m   currentUser[33m.[39mmockResolvedValue({ id[33m:[39m [32m"raw"[39m })[33m;[39m context[33m.[39mmockReturnValue({ id[33m:[39m [32m"admin-1"[39m[33m,[39m schoolId[33m:[39m [32m"school-1"[39m[33m,[39m role[33m:[39m [32m"ADMIN"[39m })[33m;[39m[0m
+
+      at Resolver._throwModNotFoundError (../../node_modules/jest-resolve/build/index.js:895:11)
+      at Object.mock (/home/daniebo/Desktop/rama-worktrees/ts7-phase5/apps/reading-advantage/app/[locale]/(teacher)../../../../../../../teacher/game-challenges/page.test.tsx:9:6)
+
+FAIL lib/apk/legacy-game-redirect.test.ts
+  ● Test suite failed to run
+
+    Cannot find module '@reading-advantage/game-cartridges' from 'lib/apk/legacy-game-redirect.test.ts'
+
+    [0m [90m 12 |[39m }))[33m;[39m
+     [90m 13 |[39m
+    [31m[1m>[22m[39m[90m 14 |[39m jest[33m.[39mmock([32m"@reading-advantage/game-cartridges"[39m[33m,[39m () [33m=>[39m ({
+     [90m    |[39m      [31m[1m^[22m[39m
+     [90m 15 |[39m   getCartridgeCatalogEntry[33m:[39m (id[33m:[39m string) [33m=>[39m
+     [90m 16 |[39m     id [33m===[39m [32m"castle-defense"[39m [33m?[39m { id[33m:[39m [32m"castle-defense"[39m } [33m:[39m undefined[33m,[39m
+     [90m 17 |[39m }))[33m;[39m[0m
+
+      at Resolver._throwModNotFoundError (../../node_modules/jest-resolve/build/index.js:895:11)
+      at Object.mock (lib/apk/legacy-game-redirect.test.ts:14:6)
+
+
+Summary of all failing tests
+FAIL components/apk/StudentCartridgeHost.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module '@reading-advantage/game-cartridges' from 'components/apk/StudentCartridgeHost.test.tsx'
+
+    [0m [90m 49 |[39m }))[33m;[39m
+     [90m 50 |[39m
+    [31m[1m>[22m[39m[90m 51 |[39m jest[33m.[39mmock([32m"@reading-advantage/game-cartridges"[39m[33m,[39m () [33m=>[39m ({
+     [90m    |[39m      [31m[1m^[22m[39m
+     [90m 52 |[39m   [33mCARTRIDGE_CHALLENGE_CAPABILITIES[39m[33m:[39m {
+     [90m 53 |[39m     [32m"dragon-flight"[39m[33m:[39m { version[33m:[39m [32m"2026-09-09.1"[39m[33m,[39m inputMode[33m:[39m [32m"vocabulary"[39m[33m,[39m modalities[33m:[39m [[32m"reading"[39m] }[33m,[39m
+     [90m 54 |[39m   }[33m,[39m[0m
+
+      at Resolver._throwModNotFoundError (../../node_modules/jest-resolve/build/index.js:895:11)
+      at Object.mock (components/apk/StudentCartridgeHost.test.tsx:51:6)
+
+FAIL app/api/v1/apk/challenges/route.test.ts
+  ● Test suite failed to run
+
+    Cannot find module '@reading-advantage/game-cartridges' from 'app/api/v1/apk/challenges/route.test.ts'
+
+    [0m [90m 22 |[39m   startClassChallengeRun[33m:[39m ([33m...[39margs[33m:[39m unknown[]) [33m=>[39m mockStart([33m...[39margs)[33m,[39m
+     [90m 23 |[39m }))[33m;[39m
+    [31m[1m>[22m[39m[90m 24 |[39m jest[33m.[39mmock([32m"@reading-advantage/game-cartridges"[39m[33m,[39m () [33m=>[39m ({
+     [90m    |[39m      [31m[1m^[22m[39m
+     [90m 25 |[39m   [33mCARTRIDGE_CHALLENGE_CAPABILITIES[39m[33m:[39m { [32m"dragon-flight"[39m[33m:[39m { version[33m:[39m [32m"2026-09-09.1"[39m[33m,[39m inputMode[33m:[39m [32m"vocabulary"[39m[33m,[39m modalities[33m:[39m [[32m"reading"[39m] } }[33m,[39m
+     [90m 26 |[39m   cartridgeLoaders[33m:[39m { [32m"dragon-flight"[39m[33m:[39m () [33m=>[39m mockLoader() }[33m,[39m
+     [90m 27 |[39m }))[33m;[39m[0m
+
+      at Resolver._throwModNotFoundError (../../node_modules/jest-resolve/build/index.js:895:11)
+      at Object.mock (app/api/v1/apk/challenges/route.test.ts:24:6)
+
+FAIL app/[locale]/(student)/student/games/apk/[cartridgeId]/page.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module '@reading-advantage/game-cartridges' from 'app/[locale]/(student)/student/games/apk/[cartridgeId]/page.test.tsx'
+
+    [0m [90m  9 |[39m
+     [90m 10 |[39m jest[33m.[39mmock([32m"next/navigation"[39m[33m,[39m () [33m=>[39m ({ notFound[33m:[39m jest[33m.[39mfn() }))[33m;[39m
+    [31m[1m>[22m[39m[90m 11 |[39m jest[33m.[39mmock([32m"@reading-advantage/game-cartridges"[39m[33m,[39m () [33m=>[39m ({
+     [90m    |[39m      [31m[1m^[22m[39m
+     [90m 12 |[39m   getCartridgeCatalogEntry[33m:[39m ([33m...[39margs[33m:[39m unknown[]) [33m=>[39m mockGetCartridgeCatalogEntry([33m...[39margs)[33m,[39m
+     [90m 13 |[39m }))[33m;[39m
+     [90m 14 |[39m jest[33m.[39mmock([32m"@/lib/session"[39m[33m,[39m () [33m=>[39m ({[0m
+
+      at Resolver._throwModNotFoundError (../../node_modules/jest-resolve/build/index.js:895:11)
+      at Object.mock (/home/daniebo/Desktop/rama-worktrees/ts7-phase5/apps/reading-advantage/app/[locale]/(student)../../../../../../../student/games/apk/[cartridgeId]/page.test.tsx:11:6)
+
+FAIL components/apk/StudentGamesCatalog.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module '@reading-advantage/game-cartridges' from 'components/apk/StudentGamesCatalog.test.tsx'
+
+    [0m [90m 23 |[39m   [33mStudentChallengeCatalogPanel[39m[33m:[39m (props[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m unknown[33m>[39m) [33m=>[39m [33m<[39m[33mdiv[39m data[33m-[39mtestid[33m=[39m[32m"student-challenges"[39m data[33m-[39mprops[33m=[39m{[33mJSON[39m[33m.[39mstringify(props)} [33m/[39m[33m>[39m[33m,[39m
+     [90m 24 |[39m }))[33m;[39m
+    [31m[1m>[22m[39m[90m 25 |[39m jest[33m.[39mmock([32m"@reading-advantage/game-cartridges"[39m[33m,[39m () [33m=>[39m ({
+     [90m    |[39m      [31m[1m^[22m[39m
+     [90m 26 |[39m   [33mCARTRIDGE_CHALLENGE_CAPABILITIES[39m[33m:[39m { [32m"dragon-flight"[39m[33m:[39m { version[33m:[39m [32m"v1"[39m } }[33m,[39m
+     [90m 27 |[39m   getCartridgeCatalogEntry[33m:[39m (id[33m:[39m string) [33m=>[39m id [33m===[39m [32m"dragon-flight"[39m [33m?[39m { title[33m:[39m [32m"Dragon Flight"[39m } [33m:[39m undefined[33m,[39m
+     [90m 28 |[39m   cartridgeCatalog[33m:[39m [[0m
+
+      at Resolver._throwModNotFoundError (../../node_modules/jest-resolve/build/index.js:895:11)
+      at Object.mock (components/apk/StudentGamesCatalog.test.tsx:25:6)
+
+FAIL app/[locale]/(teacher)/teacher/game-challenges/page.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module '@reading-advantage/game-cartridges' from 'app/[locale]/(teacher)/teacher/game-challenges/page.test.tsx'
+
+    [0m [90m  7 |[39m jest[33m.[39mmock([32m"@/lib/session"[39m[33m,[39m () [33m=>[39m ({ getCurrentUser[33m:[39m () [33m=>[39m currentUser() }))[33m;[39m
+     [90m  8 |[39m jest[33m.[39mmock([32m"@/lib/apk/to-user-context"[39m[33m,[39m () [33m=>[39m ({ toUserContext[33m:[39m ([33m...[39margs[33m:[39m unknown[]) [33m=>[39m context([33m...[39margs) }))[33m;[39m
+    [31m[1m>[22m[39m[90m  9 |[39m jest[33m.[39mmock([32m"@reading-advantage/game-cartridges"[39m[33m,[39m () [33m=>[39m ({ [33mCARTRIDGE_CHALLENGE_CAPABILITIES[39m[33m:[39m { dragon[33m:[39m { version[33m:[39m [32m"v1"[39m } }[33m,[39m getCartridgeCatalogEntry[33m:[39m () [33m=>[39m ({ title[33m:[39m [32m"Dragon"[39m }) }))[33m;[39m
+     [90m    |[39m      [31m[1m^[22m[39m
+     [90m 10 |[39m jest[33m.[39mmock([32m"@reading-advantage/advantage-play-kit/react"[39m[33m,[39m () [33m=>[39m ({ [33mTeacherChallengePanel[39m[33m:[39m (props[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m unknown[33m>[39m) [33m=>[39m [33m<[39m[33mdiv[39m data[33m-[39mtestid[33m=[39m[32m"panel"[39m data[33m-[39mprops[33m=[39m{[33mJSON[39m[33m.[39mstringify(props)} [33m/[39m[33m>[39m }))[33m;[39m
+     [90m 11 |[39m it([32m"authorizes an admin and passes the challenge configuration"[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 12 |[39m   currentUser[33m.[39mmockResolvedValue({ id[33m:[39m [32m"raw"[39m })[33m;[39m context[33m.[39mmockReturnValue({ id[33m:[39m [32m"admin-1"[39m[33m,[39m schoolId[33m:[39m [32m"school-1"[39m[33m,[39m role[33m:[39m [32m"ADMIN"[39m })[33m;[39m[0m
+
+      at Resolver._throwModNotFoundError (../../node_modules/jest-resolve/build/index.js:895:11)
+      at Object.mock (/home/daniebo/Desktop/rama-worktrees/ts7-phase5/apps/reading-advantage/app/[locale]/(teacher)../../../../../../../teacher/game-challenges/page.test.tsx:9:6)
+
+FAIL lib/apk/legacy-game-redirect.test.ts
+  ● Test suite failed to run
+
+    Cannot find module '@reading-advantage/game-cartridges' from 'lib/apk/legacy-game-redirect.test.ts'
+
+    [0m [90m 12 |[39m }))[33m;[39m
+     [90m 13 |[39m
+    [31m[1m>[22m[39m[90m 14 |[39m jest[33m.[39mmock([32m"@reading-advantage/game-cartridges"[39m[33m,[39m () [33m=>[39m ({
+     [90m    |[39m      [31m[1m^[22m[39m
+     [90m 15 |[39m   getCartridgeCatalogEntry[33m:[39m (id[33m:[39m string) [33m=>[39m
+     [90m 16 |[39m     id [33m===[39m [32m"castle-defense"[39m [33m?[39m { id[33m:[39m [32m"castle-defense"[39m } [33m:[39m undefined[33m,[39m
+     [90m 17 |[39m }))[33m;[39m[0m
+
+      at Resolver._throwModNotFoundError (../../node_modules/jest-resolve/build/index.js:895:11)
+      at Object.mock (lib/apk/legacy-game-redirect.test.ts:14:6)
+
+
+Test Suites: 6 failed, 148 passed, 154 total
+Tests:       988 passed, 988 total
+Snapshots:   0 total
+Time:        8.063 s
+Ran all test suites.
+[ELIFECYCLE] Test failed. See above for more details.
+Tests  988 passed
+FAIL components/apk/StudentCartridgeHost.test.tsx :: components/apk/StudentCartridgeHost.test.tsx
+FAIL app/api/v1/apk/challenges/route.test.ts :: app/api/v1/apk/challenges/route.test.ts
+FAIL app/[locale]/(student)/student/games/apk/[cartridgeId]/page.test.tsx :: app/[locale]/(student)/student/games/apk/[cartridgeId]/page.test.tsx
+FAIL components/apk/StudentGamesCatalog.test.tsx :: components/apk/StudentGamesCatalog.test.tsx
+FAIL app/[locale]/(teacher)/teacher/game-challenges/page.test.tsx :: app/[locale]/(teacher)/teacher/game-challenges/page.test.tsx
+FAIL lib/apk/legacy-game-redirect.test.ts :: lib/apk/legacy-game-redirect.test.ts
+FAIL components/apk/StudentCartridgeHost.test.tsx :: components/apk/StudentCartridgeHost.test.tsx
+FAIL app/api/v1/apk/challenges/route.test.ts :: app/api/v1/apk/challenges/route.test.ts
+FAIL app/[locale]/(student)/student/games/apk/[cartridgeId]/page.test.tsx :: app/[locale]/(student)/student/games/apk/[cartridgeId]/page.test.tsx
+FAIL components/apk/StudentGamesCatalog.test.tsx :: components/apk/StudentGamesCatalog.test.tsx
+FAIL app/[locale]/(teacher)/teacher/game-challenges/page.test.tsx :: app/[locale]/(teacher)/teacher/game-challenges/page.test.tsx
+FAIL lib/apk/legacy-game-redirect.test.ts :: lib/apk/legacy-game-redirect.test.ts
+TESTS_BASELINE=none
+TESTS_FAILURE_COUNT=6
+TESTS_RAW_EXIT=1
+TESTS_EXIT=1
+MEMAVAIL_MB_END=21177
+EXIT=1
+ELAPSED_S=9

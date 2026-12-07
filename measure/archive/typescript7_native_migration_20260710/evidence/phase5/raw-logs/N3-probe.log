@@ -1,0 +1,16 @@
+CMD=node measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n3-probe.js (cwd = control tree root)
+TS_CONTROL_VERSION=5.9.3
+ESBUILD_VERSION=0.28.1
+ESBUILD_TWO_ARG_EVALUATOR=fails: module is not defined
+TS_TWO_ARG_EVALUATOR=works
+ESBUILD_NEEDS_MODULE_ARGUMENT=true
+PRINT_CSS_CASES=3
+PRINT_CSS_EQUAL=true
+PRINT_CSS_NO_COMPILER_CALL=true
+GUARD_FUNCTIONS=4
+GUARD_LOCKED_PACKAGES=2002
+GUARD_RESULTS_EQUAL=true
+GUARD_NO_COMPILER_CALL=true
+ESBUILD_COVERS_MEMBER=transpileModule via esbuild.transformSync (format cjs or esm, target es2022)
+ESBUILD_MODULEKIND_SCRIPTTARGET=options of the transform, no import of typescript needed
+PROBE_EXIT=0

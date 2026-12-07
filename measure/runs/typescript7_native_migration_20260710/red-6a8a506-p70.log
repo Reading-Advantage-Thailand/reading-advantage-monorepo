@@ -1,0 +1,49 @@
+# P7.0 Red log (Mid Red, failing-first, 2026-12-03)
+phase_base_sha: 6b1e1d158f5b9d328cef00b9ac2140f72bb70104
+strategy_commit: 99ee81a9b6ea11646e11243179c0ef648954f6ae
+role_base_sha: 6a8a506cb3ae76a0836f6430c66c8fe51361a69f
+role: mid-red
+track: typescript7_native_migration_20260710
+task: P7.0
+model: muse-spark-1.3-contributor
+picker: opencode-go/muse-spark-1.3-contributor#high, run 7246
+
+RED_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P7_PHASE_BASE=6b1e1d158f5b9d328cef00b9ac2140f72bb70104 P7_STRATEGY_COMMIT=99ee81a9b6ea11646e11243179c0ef648954f6ae P7_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P7_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P7_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P7_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P7_GREEN_COMMITS="" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests
+
+Red result: exit 1, Ran 16 tests, FAILED (failures=10), no errors part.
+P7_GREEN_COMMITS is unset: no Green commit exists yet.
+
+## run output (tail)
+    test.fail(f"P7.0 app record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: P7.0 app record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/app-record.json
+
+======================================================================
+FAIL: test_residual_types_dual_green (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_residual_types_dual_green)
+check-types exits 0 with no diagnostics on both trees.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase7_apps.py", line 1003, in test_residual_types_dual_green
+    record = _load_record(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase7_apps.py", line 232, in _load_record
+    test.fail(f"P7.0 app record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: P7.0 app record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/app-record.json
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.408s
+
+FAILED (failures=10)
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 7: App regressions (future, 1 to 2 working days)
+commits: 00fd6ee3a
+tests_run: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P7_PHASE_BASE=6b1e1d158f5b9d328cef00b9ac2140f72bb70104 P7_STRATEGY_COMMIT=99ee81a9b6ea11646e11243179c0ef648954f6ae P7_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P7_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P7_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P7_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P7_GREEN_COMMITS="" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests -> exit 1, Ran 16 tests, FAILED (failures=10)
+files_changed: measure/tests/test_typescript7_native_migration_phase7_apps.py, measure/tracks/typescript7_native_migration_20260710/plan.md, measure/runs/typescript7_native_migration_20260710/red-6a8a506-p70.log
+plan_updates: P7.0 Red evidence added under Phase 7; P7.0 stays [~]; no other marker changed
+known_failures: P7ScopeTests.test_green_commits_scope (P7_GREEN_COMMITS unset); P7SetupTests.test_p70_record_parses, test_cand7_worktree, test_residual_hunks_exact, test_residual_declared, test_cand7_root_files (missing record and tree); P7SetupTests.test_cand7_compilers, test_residual_types_dual_green, test_residual_jest_gate, test_control_valid (missing gates)
+handoff: Green cuts ts7/candidate-p7 from the last Phase 6 task commit, applies the five residual hunks, declares typescript5 in the two jest apps, runs the frozen replay, and records the gates
+END_MEASURE_AGENT_RESULT

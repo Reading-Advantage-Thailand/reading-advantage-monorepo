@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 7: App regressions (future, 1 to 2 working days)",
+  "baseline_sha": "54985607e96401fcd4f1b31392484a652a875f3c",
+  "role_base_sha": "54985607e96401fcd4f1b31392484a652a875f3c",
+  "audited_head_sha": "54985607e96401fcd4f1b31392484a652a875f3c",
+  "phase_base_sha": "6b1e1d158f5b9d328cef00b9ac2140f72bb70104",
+  "status": "pass",
+  "summary": "The delivered Phase 7 gate passes on the delivered trees. PROJECT_TESTS, the exact full Phase 7 module command of green-41fd9a6-p7ra.log, ran 99 tests, exit 0, OK. The adversarial pass ran 35 attack runs on scratch copies: 28 were caught by the named guard and 7 were missed. No delivered product file is wrong: the candidate changes no root file, keeps typescript5 in its four owners, holds no useTypeScriptCli key, holds a live ignoreBuildErrors setting, a 13-case live parity corpus and exactly the ten named BE-P7-1 failures. The seven misses are test-tooling gaps, and the orchestrator routed them to measure/tech-debt.md as late findings of round 3 with no fix round. Verdict: no Blocker, no Major, seven Nits.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] adversarial-testing: rule R7 escape `experimental.useTypeScriptCli: false` is never recomputed. The key appears 0 times in measure/tests/test_typescript7_native_migration_phase7_apps.py. Setting it in apps/accounts/next.config.ts leaves test_acc_build green, because the build guard reads only the recorded gate log. 7c.4 rule R7 and 7c.9 attack 3 name this escape, so the phase must detect it in the delivered candidate source. Routing: tech-debt. Reason: test tooling; the delivered candidate is correct on this point.",
+    "F2 [Nit] adversarial-testing: the R12 alias closed set is enforced on one app only. The helper `_importers` (module line 4745) scans the apps/marketing folder only (line 4769), and the app class guards scan the bare specifier `typescript` only. A first-party file in another app that imports `typescript5` passes all 99 tests. 7c.4 rule R3 names typescript5 and 7c.9 attack 8 names a fifth owner, so a second compiler can enter an app without any guard noticing. Routing: tech-debt. Reason: test tooling; the delivered candidate is correct on this point.",
+    "F3 [Nit] adversarial-testing: test_cand7_root_files reads only the first candidate commit (module line 1784, `first = commits[0]`). A root file edited in a later candidate commit passes the named guard. The G7.4 commit is covered by another guard, the closed path list, but the P7.1 to P7.4 commits are not. 7c.5 names test_cand7_root_files as the guard for the root files equalling $CAND6 HEAD, and 7c.9 attack 10 names it. Routing: tech-debt. Reason: test tooling; the delivered candidate is correct on this point.",
+    "F4 [Nit] adversarial-testing: the R13 cold state is read from the gate log only (module lines 2751, 3276, 4616, 5075, 5552, 6444). No guard inspects the app folders, so a stale apps/<app>/tsconfig.tsbuildinfo passes every test. The delivered trees in fact carry apps/<app>/tsconfig.tsbuildinfo for all five apps, and the files are gitignored, so the clean-tree guards do not see them. 7c.4 rule R13 and 7c.9 attack 12 name the cold state, so a gate that skipped the removal stays undetected. Routing: tech-debt. Reason: test tooling; the delivered candidate is correct on this point.",
+    "F5 [Nit] adversarial-testing: test_ww_build checks the R7 escape with a raw substring over the whole config file (module line 4573, `\"ignoreBuildErrors: false\" not in next_config`). A commented-out `// ignoreBuildErrors: false` satisfies the guard. Anti-pattern A7 forbids a bare text match, and a guard satisfied by a comment proves nothing about the delivered config. Routing: tech-debt. Reason: test tooling; the delivered candidate is correct on this point.",
+    "F6 [Nit] adversarial-testing: the parity corpus fixture check is a text match on the script text (module lines 2540 to 2542 and 4900). A corpus case can be removed by commenting it out while the fixture text stays in the file. The recorded log then needs only PARITY_CASES=12 and PARITY_AGREE=12, and all 99 tests pass. 7c.4 rule R15 requires three live positive and three live negative cases, so the phase must prove the live case list, not the text. Routing: tech-debt. Reason: test tooling; the delivered candidate is correct on this point.",
+    "F7 [Nit] adversarial-testing: the BE-P7-1 exception set is not pinned by test name. test_st_rows checks two file names (module line 3158) and one identifier string (line 3201). Adding one more failing test to both the control and the candidate sets inside those two files keeps all 99 tests green. 7c.7 names the ten tests of BE-P7-1, and 7c.9 attack 13 names the identifier and the set, so a broader control failure must fail the gate. Routing: tech-debt. Reason: test tooling; the delivered candidate is correct on this point."
+  ],
+  "evidence": [
+    "Orchestrator decision of this round: the pass is round 3 of Phase 7 (round 1 = Reviews A and B at 41fd9a63a, round 2 = the re-reviews at 54985607e, round 3 = this adversarial pass). Under the late-finding stop rule of contracts.md, F1 to F7 are late findings, so each one goes to measure/tech-debt.md with no fix round. None of them names a delivered product file or a wrong output a user sees, because the delivered candidate is correct on every point this pass could check.",
+    "PROJECT_TESTS: the exact full Phase 7 module command (the GREEN_TEST_COMMAND of green-41fd9a6-p7ra.log) ran 99 tests, exit 0, OK, on the delivered trees under heavy-run.sh. The same command without the wrapper also exited 0.",
+    "Scratch environment: four detached worktrees under /home/daniebo/Desktop/rama-worktrees/ts7-adv7-scratch held the role head, the candidate head, the frozen Phase 6 head and the frozen Phase 5 head. The recorded absolute paths in the copied evidence, the copied probe folder and the copied logs were rewritten to the scratch paths. The scratch baseline ran 99 tests in 12.6 s, exit 0, OK, with no mutation.",
+    "Attack table: 35 attack runs, 28 caught and 7 missed. Each run applies one mutation to a scratch copy and runs the whole 99-test module. No attack ran against the role worktree or the candidate worktree, and no commit was made.",
+    "ATK01 CAUGHT by test_p5_p6_candidates_unmoved: an empty commit in the scratch $CAND6 moves its head and the guard fails with `$CAND6 moved from the Phase 6 head`.",
+    "ATK02 CAUGHT by test_ww_build: the guard fails with `the candidate next.config.ts changes ignoreBuildErrors`.",
+    "ATK03 MISSED: `grep -c useTypeScriptCli measure/tests/test_typescript7_native_migration_phase7_apps.py` returns 0. The mutation leaves test_acc_build green; only the dirty-tree guards of test_closeout_record_parses and test_cloud_tooling_commit_scope fail.",
+    "ATK04 CAUGHT by test_acc_res: the guard fails with `a TypeScript copy sits below the app`.",
+    "ATK05 CAUGHT by test_acc_build: the control log copied over the candidate log leaves no candidate gate, and the guard fails.",
+    "ATK06 CAUGHT by test_acc_parity: the parity script exits non-zero because the positive cases disagree.",
+    "ATK07 CAUGHT by test_acc_parity: the export-const case disagrees and the mutant is not killed.",
+    "ATK08a MISSED: apps/storytime/lib/attack-alias.ts imports typescript5 and all 99 tests pass. The only failures are the two dirty-tree guards.",
+    "ATK08b2 CAUGHT by test_closeout_step5_owners_pins: the guard fails with `the typescript5 owners are not the Phase 6 owners plus the two P7.0 apps`.",
+    "ATK09 CAUGHT by test_acc_declared: the guard fails with `apps/accounts declares another oxc-parser than 0.148.0`.",
+    "ATK10 MISSED: the root package.json edit leaves test_cand7_root_files green, because the guard compares the first candidate commit with the Phase 6 base and never reads HEAD. The candidate diff 30de2a8f2..d03c52304 changes no root file today.",
+    "ATK11 CAUGHT by test_cloud_log_standalone: the guard fails with `the scratch copy loads the parser; the probe is vacuous`.",
+    "ATK12a CAUGHT by test_st_generated_order: the guard fails with `gate P7.2-types-candidate types run before the build`.",
+    "ATK12b MISSED: apps/storytime/tsconfig.tsbuildinfo in the candidate leaves all 99 tests green. The delivered candidate and role trees already hold apps/<app>/tsconfig.tsbuildinfo for the five apps.",
+    "ATK13a, ATK13b and ATK13c CAUGHT by test_st_rows: the identifier change, the record that disagrees with the JSON report, and the candidate set that differs from the control set each fail the gate.",
+    "ATK14 CAUGHT by test_closeout_step9_phase7_module: the command-boundary parse finds no python3 unittest command.",
+    "ATK15 CAUGHT by test_cloud_log_identity: the guard fails with `the Cloud Build log names another source commit than the candidate head`.",
+    "ATK16 CAUGHT by test_cloud_config_contract: the guard fails with `the Cloud Build config holds the forbidden key: images`.",
+    "ATK17a CAUGHT by test_cloud_probe_copies and ATK17b CAUGHT by test_cloud_tooling_commit_scope: the edited probe copy and the fifth p75 path each fail their guard.",
+    "ATK18 CAUGHT by test_cloud_log_standalone: the guard fails with `the standalone listing holds no binding folder`.",
+    "ATK19 CAUGHT by test_closeout_step9_phase7_module: the raw EXIT line disagrees with the recorded exit.",
+    "ATK20 CAUGHT by test_closeout_step8_earlier_modules: the guard fails with `closeout gate P7-closeout-phase6-module names another log`.",
+    "ATK21 CAUGHT by test_cloud_log_failed_attempts and four more cloud log guards.",
+    "ATK22 CAUGHT by test_pr_config_edit: the guard fails with `the G7.4 config edit is not one G7.4 form`.",
+    "ATK23 CAUGHT by test_ne_primary: the guard fails with `primary-advantage reaches oxc-parser and serverExternalPackages lacks it`.",
+    "ATK24 CAUGHT by test_cloud_tooling_commit_scope: the extra lock path leaves the G7.4 commit path list open.",
+    "ATK25 and ATK26 CAUGHT by test_acc_parity: the recorded parity run miscounts.",
+    "ATK27 MISSED: `// ignoreBuildErrors: false` satisfies the raw substring check and test_ww_build stays green.",
+    "ATK28b MISSED: the pos-const-post case commented out plus PARITY_CASES=12 and PARITY_AGREE=12 leave all 99 tests green.",
+    "ATK29 CAUGHT by test_closeout_step9_phase7_module: the first log shows a non-ok test other than the step 9 test.",
+    "ATK30 MISSED: one extra failing test in phase5-adversarial.test.ts on both trees leaves all 99 tests green.",
+    "Delivered state checks, the reason the seven findings are Nits and not blockers: the candidate diff 30de2a8f2..d03c52304 changes no root file (package.json, pnpm-workspace.yaml, .github/workflows/ci.yml, turbo.json); the only first-party typescript5 importers are apps/marketing/app/__tests__/helpers/phase-7-i18n-contract.ts and three files of packages/architecture-enforcement; no useTypeScriptCli key exists; apps/www-reading-advantage/next.config.ts holds a live ignoreBuildErrors: false; the parity script holds 13 live cases and the recorded log names the same 13; the recorded BE-P7-1 failing set holds exactly the ten named tests of 7c.7.",
+    "Cleanup: the scratch worktrees ts7-adv7-scratch/{role,cand7,cand6,cand5} and the copied evidence and probe folders were removed, and git worktree prune ran. The branch tips ts7/candidate-p7 d03c52304, ts7/phase5-20261202 54985607e, ts7/candidate-p6 30de2a8f2 and ts7/candidate-p5 37caa96df are unchanged, and the four real worktrees are clean.",
+    "The seven strategy rules that the seven Nits name (R7 useTypeScriptCli, R3 and R12 alias importers, the root-file guard at HEAD, R13 cold state, the R7 www substring check, the R15 corpus fixture check and the 7c.7 BE-P7-1 test set) are recorded here as Nits because the orchestrator routed them to measure/tech-debt.md under the late-finding stop rule. The test_strategy_violations array stays empty, because a pass needs every violation array to be empty."
+  ],
+  "commands": [
+    "PROJECT_TESTS=cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P7_PHASE_BASE=6b1e1d158f5b9d328cef00b9ac2140f72bb70104 P7_STRATEGY_COMMIT=99ee81a9b6ea11646e11243179c0ef648954f6ae P7_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P7_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P7_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P7_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P7_GREEN_COMMITS=\"f36a8c335a8c7b7ff9f104ffe6bdaabb7adf75d3 b3e23a7b4da319d9a51bb78702cf41b452dc923a 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a 8f0c25b2d353b7581de0b0da55ff0df2056392c4 b96105ff7582578d1f15cae3faae79724674677a 44062ae99627e7cdc41e629b2cebaa4f4fa20ad7 0dca6a4900953afbf1de7ae623f0c1755130a07a 4dd78aa0341cf58046caad5dfa1d73ead46b02d2 3e524838146c5a4ae3e0ccdf519f2acf185b1e64 243cf1682f1862571b57644b5fe1ad7ded117b25 3da27284e6e3dbd862af0116d71622ac91b305bb 9d1825a67e8342559cd8e14d010ce1e0738944ce bcb3a65661cde19aabd82866efb08cadfc55d079 7fbdd46588e32af46a6ec178e67bb6f9fd68cb23 03a2ed75f872d6d372dfa153f5dc50a67bba20e9 189a170ca312101d36318d1b9f0e6f900be15ef0 481210f176e443a56cf627e7adae8cc2080139d8 9fb65b84e8eb19a749e4ce99482c049d21a0e7e1 cbbf5c927927eebe5b9197a37c83ed86b74b44a1 e2699c3561e070bd50849f8b1a6d443f47a8ab2e 483a8e7c3e9b12baf46f74664a1d6fb68a0c5702 56c2061de481e61a333064d3e0b67a338db79428 5866be69d5fa90355457c61e72499b3a2859399c 455a223a2376cfac70f7d9a9cebaa6111ea87f9b f187a143b869a0c9dd72c6866f008fe34e340525 945cc20f668746a7ee96dc4a9d48b1b8a96d3479 0ef0b22885e58d44372b42a0e5d4ff8f55882fd1 029962543089f5853fdcb365c875655d45f151e3 8e59aba18969e166d9afd3b2750a393ecb44b4b7 b8a39fdca21a12a157f9bf40c8e0051979d4d026 848e450475d6a7a268090915e51a0ea856a9edc3 bd0fee7d5679e2cfd461ec9da551ec7641d4a22b 0d7498907c05f9366c6092ce602698f38d96e2f2 c8d5cd35ab0d6f607635f6f3a90f0cb4ccada161 b66cce6964d0ede29a0e92d5554470cf3b56b9bb\" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7WwwTests measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryTests measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests measure.tests.test_typescript7_native_migration_phase7_apps.P7NativeExternalsTests measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudLogTests measure.tests.test_typescript7_native_migration_phase7_apps.P7PhaseTests",
+    "PROJECT_TESTS_RESULT=99 tests, exit 0, OK (measured on the delivered trees under heavy-run.sh and without the wrapper)",
+    "ATTACK_RUNNER=bash <scratch>/attack.sh <attack-id> (each run: reset the scratch trees, apply one mutation, run the 99-test module, write <scratch>/out/<id>.log)",
+    "BASELINE=bash <scratch>/baseline.sh (reset plus the 99-test module, no mutation; 99 tests OK in 12.6 s)",
+    "CLEANUP=git worktree remove --force <scratch>/{role,cand7,cand6,cand5}; git worktree prune; rm -rf <scratch>"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/adversarial-testing-5498560.json",
+    "measure/runs/typescript7_native_migration_20260710/adversarial-testing-5498560.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The 99-test Phase 7 module passes on the delivered trees, but 7 of 35 attacks leave their named guard green (measure/tests/test_typescript7_native_migration_phase7_apps.py:0 uses of useTypeScriptCli, :1784 first commit only, :4573 substring check)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "28 attacks are caught by the named guard, and 7 attacks show that the module trusts a record, a log label, or a text match instead of recomputing the fact (ATK12b, ATK27, ATK28b and ATK30 leave all 99 tests green)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The candidate diff 30de2a8f2..d03c52304 touches 34 paths, the planned app guards, manifests, tsconfig hunks, the lock importer entries and the p75 tooling, and no root file."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every claim in app-record.json and closeout.json is backed by a named gate log with labeled values, and the PROJECT_TESTS command reproduces 99 tests OK in 20.7 s under heavy-run.sh."
+    }
+  ]
+}

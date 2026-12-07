@@ -1,0 +1,18 @@
+F6 is closed. Final Green command: 81 tests pass, exit 0.
+Independent full-guard fixture replay: missing, invalid, empty report and empty summary all fail with one assertion and no error.
+Only the test module, plan and two role logs changed. Candidate 37caa96df and evidence remain unchanged.
+F7 is a late test-tooling nit for tech debt, not a blocker or a Major.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 5: Tooling exceptions (future, 1 to 2 working days)
+commits: none
+tests_run: Green command exit 0 (81 OK); four independent F6 fixtures rejected as required
+files_changed: review-a-ce731b3.json and review-a-ce731b3.log only
+plan_updates: none
+known_failures: none blocking; documented H2 and D4 control exceptions
+handoff: F6 closed. F1-F5 and D5 remain closed. Send late F7 nit to tech debt. Proceed to phase acceptance.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

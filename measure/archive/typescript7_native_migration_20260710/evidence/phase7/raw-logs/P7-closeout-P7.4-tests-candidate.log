@@ -1,0 +1,182 @@
+GATE=P7-closeout-P7.4-tests-candidate
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/tests-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/marketing /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/marketing-closeout.json 1200
+START_EPOCH=1796308791
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=4.78
+MEMAVAIL_MB_START=14703
+SWAPFREE_KIB_START=7709036
+DISK_FREE_MB=465049
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/marketing
+
+stderr | app/__tests__/phase-7-schema-integrity.red.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/phase-7-schema-integrity.red.test.ts (10 tests) 3843ms
+     ✓ characterizes rejection of an exact duplicate app/topic pair  1514ms
+     ✓ characterizes rejection when case and whitespace normalize to the same topic  1178ms
+     ✓ characterizes the same topic as valid for a different app  1131ms
+ ✓ app/__tests__/migration-0041-live.test.ts (2 tests) 2585ms
+     ✓ derives canonical keys for predecessor inserts and topic updates  1436ms
+     ✓ raises on canonical duplicates and leaves every original row intact  1148ms
+ ✓ app/__tests__/phase-7-i18n-lang.red.test.tsx (145 tests) 1601ms
+     ✓ matches html lang to the explicit locale or current visible-language witness  1167ms
+stderr | app/__tests__/phase-7-settings-encryption-live.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/phase-7-settings-encryption-live.test.ts (3 tests) 1448ms
+stderr | app/__tests__/topic-save-concurrency-live.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/topic-save-concurrency-live.test.ts (1 test) 1436ms
+stderr | app/__tests__/project-update-live.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/project-update-live.test.ts (2 tests) 1436ms
+stderr | app/__tests__/phase-w3-ai-adapter.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+stdout | app/__tests__/phase-w3-ai-adapter.test.ts > Phase 2E: AI adapter routing — regression guards > marketing route sources contain zero direct provider-SDK imports
+Direct SDK import count: 0
+
+ ✓ app/__tests__/phase-w3-ai-adapter.test.ts (5 tests) 1501ms
+     ✓ marketing route sources contain zero direct provider-SDK imports  1451ms
+stderr | app/__tests__/phase-8-projects-live.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/phase-8-projects-live.test.ts (3 tests) 1457ms
+ ✓ app/__tests__/phase-7-video-page.test.tsx (7 tests) 661ms
+stderr | app/__tests__/phase-1-boot.test.ts > Phase 1: Vinext Scaffold + Monorepo Integration boot smoke > Auth API routes (Phase 1 task 3 sub-contract) > auth route @/api/auth/logout/route exports POST as a function
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/phase-1-boot.test.ts (14 tests) 458ms
+       ✓ auth route @/api/auth/logout/route exports POST as a function  407ms
+ ✓ scripts/capture-marketing-cloud-run-release.test.ts (18 tests) 380ms
+ ✓ app/__tests__/ai-credential-lifecycle.test.ts (7 tests) 370ms
+     ✓ saves ciphertext then supplies plaintext to research and script adapters  368ms
+ ✓ app/__tests__/phase-2-unsaved-script-guard.test.tsx (2 tests) 298ms
+ ✓ app/__tests__/project-reload.test.tsx (4 tests) 331ms
+ ✓ app/__tests__/release-response-handling.test.tsx (4 tests) 276ms
+ ✓ app/__tests__/phase-2-abort-controllers.test.tsx (7 tests) 244ms
+ ✓ app/__tests__/settings-page-secret-preservation.test.tsx (4 tests) 211ms
+ ✓ app/__tests__/phase-2-topic-editor.test.tsx (1 test) 168ms
+ ✓ app/__tests__/phase-2-video-error-message.test.tsx (3 tests) 166ms
+stderr | app/__tests__/phase-3-settings.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/phase-3-settings.test.ts (20 tests) 254ms
+ ✓ app/__tests__/release-remediation-ui.test.tsx (4 tests) 127ms
+ ✓ app/__tests__/campaigns-create-form.test.tsx (2 tests) 170ms
+ ✓ app/__tests__/phase-7-ux-error-states.red.test.tsx (9 tests) 120ms
+ ✓ app/login/page.red.test.tsx (2 tests) 100ms
+stderr | app/__tests__/phase-3-settings-adversarial.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/phase-3-settings-adversarial.test.ts (18 tests) 114ms
+ ✓ app/__tests__/phase-2-campaigns-loading.test.tsx (1 test) 94ms
+stderr | app/__tests__/phase-6-script.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/phase-6-script.test.ts (32 tests) 142ms
+stderr | app/__tests__/phase-2-error-boundaries.test.tsx > Marketing error boundaries > renders retry and home actions for root errors
+In HTML, <html> cannot be a child of <div>.
+This will cause a hydration error.
+
+ ✓ app/__tests__/phase-2-error-boundaries.test.tsx (2 tests) 102ms
+stderr | app/__tests__/phase-5-topics.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/phase-5-topics.test.ts (18 tests) 102ms
+stderr | app/__tests__/phase-w3-input-validation.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/phase-w3-input-validation.test.ts (14 tests) 118ms
+stderr | app/__tests__/company-identity-permissions.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/company-identity-permissions.test.ts (14 tests) 45ms
+stderr | app/__tests__/phase-4-campaigns.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/phase-4-campaigns.test.ts (32 tests) 29ms
+ ✓ app/__tests__/phase-7-audit-identity-security.red.test.ts (18 tests) 32ms
+stderr | app/__tests__/phase-w3-video-auth.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/phase-w3-video-auth.test.ts (10 tests) 31ms
+ ✓ app/__tests__/workflow-correctness.test.ts (7 tests) 29ms
+ ✓ app/__tests__/phase-1-boot-adversarial.test.ts (4 tests) 25ms
+stderr | app/__tests__/phase-w3-campaigns-auth.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/phase-w3-campaigns-auth.test.ts (10 tests) 29ms
+ ✓ app/__tests__/project-update.test.ts (3 tests) 26ms
+stderr | app/__tests__/phase-w3-settings-auth.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/phase-w3-settings-auth.test.ts (5 tests) 24ms
+stderr | app/__tests__/phase-8-projects.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/phase-8-projects.test.ts (4 tests) 26ms
+ ✓ app/__tests__/handle-auth-failure.test.tsx (3 tests) 25ms
+stderr | app/__tests__/production-readiness.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/production-readiness.test.ts (13 tests) 24ms
+ ✓ scripts/verify-marketing-release.test.ts (3 tests) 19ms
+ ✓ app/__tests__/public-url-shared.test.ts (3 tests) 18ms
+ ✓ app/__tests__/wave2-test-truthfulness.test.ts (7 tests) 15ms
+stderr | app/api/ready/route.test.ts > Marketing readiness route > fails closed on invalid confidential Accounts configuration
+{"level":"error","event":"marketing_readiness_failed","service":"marketing","dependency":"configuration","requestId":"configuration-failure","errorName":"ReadinessDependencyError"}
+
+stderr | app/api/ready/route.test.ts > Marketing readiness route > classifies database failure without probing Accounts
+{"level":"error","event":"marketing_readiness_failed","service":"marketing","dependency":"database","requestId":"database-failure","errorName":"ReadinessDependencyError"}
+
+stderr | app/api/ready/route.test.ts > Marketing readiness route > rejects a response that does not identify the Accounts service
+{"level":"error","event":"marketing_readiness_failed","service":"marketing","dependency":"accounts","requestId":"accounts-identity-failure","errorName":"ReadinessDependencyError"}
+
+ ✓ app/api/ready/route.test.ts (4 tests) 13ms
+ ✓ app/__tests__/page-metadata.test.ts (6 tests) 5ms
+stderr | app/api/auth/company/start/route.red.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/auth/company/start/route.red.test.ts (5 tests) 9ms
+ ✓ app/__tests__/phase-2-settings-structured-logging.test.ts (2 tests) 8ms
+ ✓ app/api/auth/callback/route.red.test.ts (5 tests) 9ms
+stderr | app/__tests__/marketing-proxy.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/__tests__/marketing-proxy.test.ts (3 tests) 6ms
+ ✓ app/__tests__/load-marketing-ai-client.test.ts (3 tests) 5ms
+ ✓ app/__tests__/route-handler-inventory.test.ts (4 tests) 5ms
+ ✓ app/__tests__/runtime-cache-headers.test.ts (9 tests) 5ms
+ ✓ app/__tests__/phase-7-i18n-runtime.test.ts (13 tests) 5ms
+ ✓ scripts/marketing-staged-release-contract.test.ts (2 tests) 4ms
+ ✓ app/__tests__/deep-link-redirects.test.ts (5 tests) 3ms
+ ✓ app/__tests__/login-redirect.test.ts (4 tests) 3ms
+ ✓ app/__tests__/apps-color-map.test.ts (2 tests) 3ms
+ ✓ app/__tests__/phase-2-stable-scene-key.test.ts (1 test) 2ms
+ ✓ app/__tests__/phase-2-topic-functional-state.test.ts (1 test) 3ms
+stderr | app/lib/company-oidc-cookie.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/lib/company-oidc-cookie.test.ts (1 test) 3ms
+ ✓ app/__tests__/runtime-headers.test.ts (1 test) 3ms
+ ✓ app/__tests__/project-update-runtime.test.ts (1 test) 3ms
+ ✓ app/__tests__/vite-alias.test.ts (1 test) 2ms
+
+ Test Files  65 passed (65)
+      Tests  573 passed (573)
+   Start at  21:39:51
+   Duration  49.32s (transform 2.18s, setup 0ms, import 15.56s, tests 20.81s, environment 6.89s)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/marketing-closeout.json
+TESTS_EXIT=0
+SWAPFREE_KIB_END=7710028
+DISK_FREE_MB_END=464830
+EXIT=0
+ELAPSED_S=50

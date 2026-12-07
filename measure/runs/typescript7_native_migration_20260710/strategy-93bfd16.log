@@ -1,0 +1,66 @@
+# Measure Strategy report: Phase 6, package regressions
+
+- Role: Measure Strategy. Model: claude-agent/sonnet#xhigh (picker run 7072). Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 6: Package regressions (future, 2 to 3 working days)` (P6).
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`. Role base: `93bfd165a`
+  (`93bfd165a370ddbfc7b8152b572ff057b86aa71f`).
+- Status: complete. No push. No deploy. No network. No install. No build, type check, or heavy command ran.
+
+## Commits
+
+- `39af6fb5df2c5c3393b1c115202b894905aca449`: `test-strategy.md` (new section 7b, a header note, a contents entry, section 8 rows 40 to 52) and
+  `plan.md` (the single Phase 6 task replaced by eight tasks, and a strategy evidence block). The strategy edit is additive.
+- The commit of this log and its JSON is the next commit. It touches only the two `measure/runs` files (`git add -f`). It does not
+  touch `test-strategy.md`.
+
+## phase_base_sha
+
+- Capture: `git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md`.
+  The result is `39af6fb5df2c5c3393b1c115202b894905aca449` (`P6_PHASE_BASE`). Never recompute it. Not `git rev-parse HEAD`. Not `93bfd165a`.
+- Verified: `git merge-base --is-ancestor 93bfd165a 39af6fb5d` exits 0. `git show 39af6fb5d:<strategy file>` holds the heading `## 7b. Phase 6`.
+- `P5_PHASE_BASE` is unchanged. The Phase 5 module and the Phase 5 candidate are unchanged.
+
+## Tasks (plan.md)
+
+- P6.0 candidate tree `ts7-candidate-p6` and the package-scope G1, G2, G3 hunks (`[~]`, medium).
+- P6.1 config (`config-tests`, medium). P6.2 ai (`ai-tests`, low). P6.3 domain (`domain-tests`, `domain-types`, medium).
+- P6.4 activity-react (two rows, medium). P6.5 activity-tutorial (two rows, high). P6.6 architecture-enforcement (two rows, high).
+- P6.7 `watch_dts` owner item for `utils` and `ui` (low).
+
+## Applicability
+
+- Phase risk: high. Review A: yes, one pass. Security (B): yes, narrow (lock and manifest diff, pin scope). UX/API (C): no. Browser: no.
+- Adversarial: once after P6.7, nine attacks (7b.9).
+
+## Baseline exceptions
+
+- BE-1 (gate H2, `image-size 2.` row) carries over from 7a.13 unchanged. H2 runs on the control tree only.
+- BE-P6-1: the `architecture-reconciliation-cli` path test (`to match /reading-advantage-monorepo$/`). It fails in any worktree. The file is in the pinned
+  reconciliation tree, so Phase 6 does not edit it.
+
+## Findings that shaped the strategy
+
+- The Phase 5 guards pin the HEAD of `ts7-candidate`, so Phase 6 uses a new tree.
+- On the candidate, a bare `typescript` from `packages/config/src/__tests__` resolves to the 5.9.3 host copy of the typescript-eslint pin. The `wave2` guard can pass on
+  the wrong compiler.
+- Domain reads the built `activity-tutorial` `dist`. No `dist` exists for the dependency closure, and the Phase 3 trial mixed two compilers in its dists.
+- The analyzer implementation-tree pin covers `analyzer.ts` and `inventory.ts`, which Phase 5 edited. The input snapshot pin covers every manifest and `tsconfig`.
+- The architecture cost test spies on `typescript` while the analyzer imports `typescript5`.
+- The architecture type row holds a `node` types bucket (256 diagnostics) that the Phase 3 G1 patch did not fix.
+
+## Facts changed (company-facing)
+
+- None. This role changed only an internal test strategy and plan.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 6: Package regressions (future, 2 to 3 working days)
+commits: 39af6fb5d (strategy and plan); the run-record commit follows and touches only measure/runs files
+tests_run: git read checks (ancestor, root freeze, Phase 5 candidate unmoved, BE-1 guard inputs) passed; tests/orchestrator_marker_vocabulary.sh --track exit 0; structural checks of the new text (sentences over 25 words 0, fence parity, table columns) passed; no install, no build, no heavy command
+files_changed: measure/tracks/typescript7_native_migration_20260710/test-strategy.md (new 7b, header note, contents entry, section 8 rows 40 to 52); measure/tracks/typescript7_native_migration_20260710/plan.md (Phase 6 split into P6.0 to P6.7, strategy evidence block); measure/runs/typescript7_native_migration_20260710/strategy-93bfd16.json and strategy-93bfd16.log
+plan_updates: Phase 6 single task replaced by eight tasks; P6.0 is [~], P6.1 to P6.7 are [ ]
+known_failures: none from this role
+handoff: phase_base_sha is 39af6fb5df2c5c3393b1c115202b894905aca449 (capture with the git log command on test-strategy.md; never recompute; this run-record commit does not touch that file). Order P6.0 to P6.7. Control tree is ts7-phase5 (5.9.3); the Phase 5 candidate ts7-candidate (37caa96df) is frozen and never edited; the Phase 6 candidate is ts7-candidate-p6 on branch ts7/candidate-p6, created by P6.0. Red module is measure/tests/test_typescript7_native_migration_phase6_packages.py. Applicability: A yes, B narrow, C no, browser no, adversarial once after P6.7. Exceptions: BE-1 carries over; BE-P6-1 added. Decision gate G6.0 before any pin refresh in P6.6. Needed next: capture P6_PHASE_BASE, then Mid Red for P6.0. Facts changed: none company-facing.
+END_MEASURE_AGENT_RESULT

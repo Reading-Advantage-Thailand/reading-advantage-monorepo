@@ -1,0 +1,95 @@
+Measure Jr Green log (rerun), Phase 6 task P6.1, track typescript7_native_migration_20260710.
+date: 2026-12-02
+role: jr-green (claude-agent/sonnet#high, picker run 7085); Red model muse-spark-1.3-contributor (run 7090); no coder delegate; no question tool
+worktree: /home/daniebo/Desktop/rama-worktrees/ts7-phase5 branch ts7/phase5-20261202
+phase_base_sha: 39af6fb5df2c5c3393b1c115202b894905aca449
+role_base_sha: caaab88a7c67c9f8950339a6dca3566fe2eb2afb
+Immutable Red commits (inside phase_base_sha..HEAD): 7b65daf3b, 9e281d599, 3c5477650 (lock-scope contract), caaab88a7 (log)
+P6.1 Green commits: 4f3a71544c747f71d4ab015ef104537953622fc4 (evidence), 33dc5c0739ddb44013debedf4523a818905222c2 (plan evidence), 5a8f0df2cd5be16547621f33b2bf7b726245b2d6 (first Green log)
+Candidate commit (unchanged since the first run): 3640a11f15269a5b250e347759430c868b074525 on ts7/candidate-p6; no candidate change in this round; nothing pushed
+
+## Round summary
+The first Green run failed one test, P6SetupTests.test_cand6_root_files, which contradicted test_config_declared on pnpm-lock.yaml.
+Mid Red replaced it: the four non-lock root files stay frozen at 688fdec11; test_cand6_lock_scope and test_lock_scope_guards cover the lock.
+This round reran the Green command once with no code change. No gate reran: the candidate commit and every gate log are unchanged and newer than commit 3640a11f1.
+
+## GREEN_TEST_COMMAND (exact)
+cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P6_PHASE_BASE=39af6fb5df2c5c3393b1c115202b894905aca449 P6_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P6_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P6_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P6_GREEN_COMMITS="1b56ab5d95fefcb3d83d924dfcb8a6093bd6d476 2c9efd114d34fbca82d1eb814c54ef0ae430425f 9a2a8a4badcf549e42bcce8d39648b3cfa749b51 4f3a71544c747f71d4ab015ef104537953622fc4 33dc5c0739ddb44013debedf4523a818905222c2 5a8f0df2cd5be16547621f33b2bf7b726245b2d6" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests
+
+## Green result
+Result: exit 0, Ran 26 tests, OK. 26 tests pass: 7 P6CommonTests, 1 P6ScopeTests, 8 P6SetupTests, 10 P6ConfigTests (counts from the run output; an earlier draft of this line named other class counts). No failure, no error, no skip.
+
+=== run output ===
+test_helpers_imported_not_copied (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_helpers_imported_not_copied)
+The shared helpers resolve to the Phase 5 module. ... ok
+test_lock_scope_guards (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_lock_scope_guards)
+The lock scope helper admits the P6.1 diff and rejects three violations. ... ok
+test_negative_variants (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_negative_variants)
+Each mutated input breaks exactly one pure rule. ... ok
+test_p5_candidate_unmoved (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_p5_candidate_unmoved)
+The frozen Phase 5 candidate keeps its commit and a clean tree. ... ok
+test_phase_base_capture (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_phase_base_capture)
+P6_PHASE_BASE is the strategy commit, not a recomputed HEAD. ... ok
+test_positive_control (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_positive_control)
+A synthetic patch and record pass every pure rule. ... ok
+test_role_branch_root_files_equal_phase5_base (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_role_branch_root_files_equal_phase5_base)
+The role branch root files equal the Phase 5 base commit. ... ok
+test_green_commits_scope (measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests.test_green_commits_scope)
+Every Green commit touches only the Phase 6 paths. ... ok
+test_cand6_compilers (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_compilers)
+The TypeScript owners match the Phase 5 map and the root is 7.0.2. ... ok
+test_cand6_lock_scope (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_lock_scope)
+Each task lock diff holds only its declared importer entries and flag changes. ... ok
+test_cand6_root_files (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_root_files)
+The frozen root files equal the P6.0 candidate commit and the Phase 5 base. ... ok
+test_cand6_worktree (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_worktree)
+The P6.0 tree is a worktree on ts7/candidate-p6 from the Phase 5 commit. ... ok
+test_g_hunks_exact (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_g_hunks_exact)
+The first P6.0 commit equals the packages/ hunks of G1 to G3. ... ok
+test_no_escape (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_no_escape)
+The P6.0 hunks add no type-safety escape. ... ok
+test_p60_record_parses (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_p60_record_parses)
+The P6.0 record holds the candidate, the phase base, and no hash key. ... ok
+test_patches_match_tree (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_patches_match_tree)
+The P6.0 patch export matches the first candidate commit. ... ok
+test_config_class (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_class)
+The guard class is parser-swap and no first-party file leaks the pin. ... ok
+test_config_declared (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_declared)
+oxc-parser 0.148.0 is an exact devDependency of the config package. ... ok
+test_config_members_mapped (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_members_mapped)
+Every guard member maps to a parser node type found in the type file. ... ok
+test_config_no_types_script (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_no_types_script)
+The config package keeps no check-types script and the record says so. ... ok
+test_config_parity (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_parity)
+The parity corpus agrees on the control and on the candidate. ... ok
+test_config_pin_intact (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_pin_intact)
+The host pin stays 5.9.3 while the app resolves the candidate 7.0.2. ... ok
+test_config_row_fixed (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_row_fixed)
+The config-tests row is fixed with equal titles and a failing subset. ... ok
+test_p61_gates (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_p61_gates)
+The P6.1 gates cover tests, resolution, parity, and N1 on both trees. ... ok
+test_p61_no_escape (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_p61_no_escape)
+The P6-1 patch adds no type-safety escape. ... ok
+test_p61_patch_scope (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_p61_patch_scope)
+The P6-1 patch touches only packages/config and its lock entry. ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 4.742s
+
+OK
+
+P6.1 flipped to [x] with [commit: 4f3a71544] in plan commit bf44bba7c518b6ad161bacbeb39701ceb38784f4; P6.2 set to [~].
+No push, no deploy, no gcloud, and no opencode or openchamber command ran. No committed Red test changed. No escape was added.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 6: Package regressions (future, 2 to 3 working days)
+commits: role branch: plan commit bf44bba7c518b6ad161bacbeb39701ceb38784f4 and this log commit; earlier Green commits 4f3a71544, 33dc5c073, 5a8f0df2c; candidate commit 3640a11f15269a5b250e347759430c868b074525 on ts7/candidate-p6
+tests_run: Green command exit 0 (Ran 26, OK); P6.1 gates from the first round stay valid and unchanged: install, tests (both trees, 11 tests), res, parity (14 of 14, REAL_TREE_DIFFS=0), n1 (both trees, 8 tests), all exit 0
+files_changed: measure/tracks/typescript7_native_migration_20260710/plan.md; measure/runs/typescript7_native_migration_20260710/green-caaab88-p61.log
+plan_updates: P6.1 flipped to [x] with [commit: 4f3a71544] and an Evidence line; P6.2 set to [~]; no [b] task
+known_failures: none in the P6.1 gates
+handoff: phase_base_sha 39af6fb5df2c5c3393b1c115202b894905aca449. P6.2 starts from candidate commit 3640a11f1 and the patches in evidence/phase6/patches. The P6.1 lock change (one importer entry for oxc-parser 0.148.0, two optional flags removed on existing snapshots, no package key) is in P6-1-config-oxc-parser.patch. The migrated guard throws on a syntax error where the old compiler recovered; parity gives both sides the verdict syntax-error. A bare typescript from packages/config/src/__tests__ still resolves the host copy 5.9.3; the guard no longer imports it. Final Green HEAD is the log commit on ts7/phase5-20261202.
+END_MEASURE_AGENT_RESULT

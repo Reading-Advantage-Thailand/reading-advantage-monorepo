@@ -1,0 +1,157 @@
+From 3640a11f15269a5b250e347759430c868b074525 Mon Sep 17 00:00:00 2001
+From: Daniel Bo <bodangren@gmail.com>
+Date: Wed, 2 Dec 2026 18:14:11 +0700
+Subject: [PATCH] chore(ts7): p6.1 config guard to oxc-parser (track_id:
+ typescript7_native_migration_20260710)
+
+---
+ packages/config/package.json                  |  1 +
+ ...wave2-observability-provider-guard.test.ts | 61 +++++++++++--------
+ pnpm-lock.yaml                                |  7 ++-
+ 3 files changed, 42 insertions(+), 27 deletions(-)
+
+diff --git a/packages/config/package.json b/packages/config/package.json
+index 458ad963a..bd5875ae9 100644
+--- a/packages/config/package.json
++++ b/packages/config/package.json
+@@ -20,6 +20,7 @@
+     "eslint-plugin-react": "catalog:",
+     "eslint-plugin-react-hooks": "catalog:",
+     "globals": "catalog:",
++    "oxc-parser": "0.148.0",
+     "tailwindcss": "catalog:",
+     "tailwindcss-animate": "catalog:",
+     "typescript": "5.9.3",
+diff --git a/packages/config/src/__tests__/wave2-observability-provider-guard.test.ts b/packages/config/src/__tests__/wave2-observability-provider-guard.test.ts
+index 8215984cb..fb3da6fc9 100644
+--- a/packages/config/src/__tests__/wave2-observability-provider-guard.test.ts
++++ b/packages/config/src/__tests__/wave2-observability-provider-guard.test.ts
+@@ -40,7 +40,7 @@ import { describe, expect, it } from "vitest";
+ import { readdirSync, readFileSync } from "node:fs";
+ import { dirname, join, relative } from "node:path";
+ import { fileURLToPath } from "node:url";
+-import ts from "typescript";
++import { parseSync } from "oxc-parser";
+ 
+ const __filename = fileURLToPath(import.meta.url);
+ const __dirname = dirname(__filename);
+@@ -79,7 +79,7 @@ const TEST_FILE_RE = /\.(test|integration\.test|spec)\.(tsx?|jsx?|mjs|cjs)$/;
+ const SOURCE_FILE_RE = /\.(tsx?|jsx?|mjs|cjs)$/;
+ 
+ /**
+- * Cheap text prefilter that runs before the TypeScript parse of one file.
++ * Cheap text prefilter that runs before the parse of one file.
+  *
+  * A hit from `findHits` needs the identifier text `console` or `Sentry` in the file.
+  * `\\u` keeps a file that holds an identifier escape (for example `conso\u006ce`),
+@@ -215,18 +215,24 @@ interface Hit {
+   readonly kind: "console" | "sentry";
+ }
+ 
+-function getCallTarget(node: ts.CallExpression): CallTarget | undefined {
+-  if (!ts.isPropertyAccessExpression(node.expression)) return undefined;
+-  const owner = node.expression.expression;
+-  const method = node.expression.name.text;
+-  if (ts.isIdentifier(owner) && owner.text === "console" && method === "error") {
++/** The ESTree node shape that `oxc-parser` returns. Only the fields that the scan reads are named. */
++type AstNode = { type: string; start: number; [key: string]: unknown };
++
++function isAstNode(value: unknown): value is AstNode {
++  return typeof value === "object" && value !== null && typeof (value as AstNode).type === "string";
++}
++
++function getCallTarget(node: AstNode): CallTarget | undefined {
++  const callee = node.callee as AstNode;
++  if (callee.type !== "MemberExpression" || callee.computed === true) return undefined;
++  const owner = callee.object as AstNode;
++  const property = callee.property as AstNode;
++  if (owner.type !== "Identifier" || property.type !== "Identifier") return undefined;
++  const method = property.name;
++  if (owner.name === "console" && method === "error") {
+     return "console";
+   }
+-  if (
+-    ts.isIdentifier(owner) &&
+-    owner.text === "Sentry" &&
+-    (method === "captureException" || method === "captureMessage")
+-  ) {
++  if (owner.name === "Sentry" && (method === "captureException" || method === "captureMessage")) {
+     return "sentry";
+   }
+   return undefined;
+@@ -235,21 +241,28 @@ function getCallTarget(node: ts.CallExpression): CallTarget | undefined {
+ function findHits(source: string, fileName: string, target: CallTarget): Array<{ line: number; text: string }> {
+   const hits: Array<{ line: number; text: string }> = [];
+   const lines = source.split("\n");
+-  const sourceFile = ts.createSourceFile(
+-    fileName,
+-    source,
+-    ts.ScriptTarget.Latest,
+-    true,
+-    fileName.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+-  );
+-  const visit = (node: ts.Node): void => {
+-    if (ts.isCallExpression(node) && getCallTarget(node) === target) {
+-      const line = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile)).line + 1;
++  const result = parseSync(fileName, source, {
++    lang: fileName.endsWith("x") ? "tsx" : "ts",
++    sourceType: "unambiguous",
++  });
++  // The parser returns an empty program for a file with a syntax error. Fail loudly: a
++  // silent skip would hide hits in that file.
++  if (result.errors.length > 0) {
++    throw new Error(`syntax error in ${fileName}: ${result.errors[0]?.message ?? "unknown"}`);
++  }
++  const visit = (value: unknown): void => {
++    if (Array.isArray(value)) {
++      for (const item of value) visit(item);
++      return;
++    }
++    if (!isAstNode(value)) return;
++    if (value.type === "CallExpression" && getCallTarget(value) === target) {
++      const line = source.slice(0, value.start).split("\n").length;
+       hits.push({ line, text: lines[line - 1]?.trim() ?? "" });
+     }
+-    ts.forEachChild(node, visit);
++    for (const child of Object.values(value)) visit(child);
+   };
+-  visit(sourceFile);
++  visit(result.program);
+   return hits;
+ }
+ 
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index 0b235ac15..40fa6ae59 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -2863,6 +2863,9 @@ importers:
+       globals:
+         specifier: 'catalog:'
+         version: 16.5.0
++      oxc-parser:
++        specifier: 0.148.0
++        version: 0.148.0
+       tailwindcss:
+         specifier: 'catalog:'
+         version: 4.1.18
+@@ -17346,8 +17349,7 @@ snapshots:
+ 
+   '@oxc-project/types@0.139.0': {}
+ 
+-  '@oxc-project/types@0.148.0':
+-    optional: true
++  '@oxc-project/types@0.148.0': {}
+ 
+   '@paralleldrive/cuid2@2.3.1':
+     dependencies:
+@@ -24609,7 +24611,6 @@ snapshots:
+       '@oxc-parser/binding-win32-arm64-msvc': 0.148.0
+       '@oxc-parser/binding-win32-ia32-msvc': 0.148.0
+       '@oxc-parser/binding-win32-x64-msvc': 0.148.0
+-    optional: true
+ 
+   p-limit@2.3.0:
+     dependencies:
+-- 
+2.53.0
+

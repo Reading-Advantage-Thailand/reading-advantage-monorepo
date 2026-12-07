@@ -1,0 +1,39 @@
+# P7.4 Red log (Mid Red, failing-first, 2026-12-03)
+phase_base_sha: 6b1e1d158f5b9d328cef00b9ac2140f72bb70104
+strategy_commit: 99ee81a9b6ea11646e11243179c0ef648954f6ae
+role_base_sha: 03a2ed75f872d6e3dbd862af0116d71622ac91b305bb
+role: mid-red
+track: typescript7_native_migration_20260710
+task: P7.4
+model: muse-spark-1.3-contributor
+picker: opencode-go/muse-spark-1.3-contributor#high, run 7268
+
+RED_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P7_PHASE_BASE=6b1e1d158f5b9d328cef00b9ac2140f72bb70104 P7_STRATEGY_COMMIT=99ee81a9b6ea11646e11243179c0ef648954f6ae P7_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P7_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P7_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P7_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P7_GREEN_COMMITS="f36a8c335a8c7b7ff9f104ffe6bdaabb7adf75d3 b3e23a7b4da319d9a51bb78702cf41b452dc923a 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a 8f0c25b2d353b7581de0b0da55ff0df2056392c4 b96105ff7582578d1f15cae3faae79724674677a 44062ae99627e7cdc41e629b2cebaa4f4fa20ad7 0dca6a4900953afbf1de7ae623f0c1755130a07a 4dd78aa0341cf58046caad5dfa1d73ead46b02d2 3e524838146c5a4ae3e0ccdf519f2acf185b1e64 243cf1682f1862571b57644b5fe1ad7ded117b25 3da27284e6e3dbd862af0116d71622ac91b305bb" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7WwwTests measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests
+
+Red result: exit 1, Ran 55 tests, FAILED (failures=8), no errors part.
+P7_GREEN_COMMITS: f36a8c335a8c7b7ff9f104ffe6bdaabb7adf75d3 b3e23a7b4da319d9a51bb78702cf41b452dc923a 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a 8f0c25b2d353b7581de0b0da55ff0df2056392c4 b96105ff7582578d1f15cae3faae79724674677a 44062ae99627e7cdc41e629b2cebaa4f4fa20ad7 0dca6a4900953afbf1de7ae623f0c1755130a07a 4dd78aa0341cf58046caad5dfa1d73ead46b02d2 3e524838146c5a4ae3e0ccdf519f2acf185b1e64 243cf1682f1862571b57644b5fe1ad7ded117b25 3da27284e6e3dbd862af0116d71622ac91b305bb (git rev-parse into /tmp/opencode/p73-shas.txt).
+
+## run output (tail)
+    row = _load_mk_row(self, record, "marketing-tests")
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase7_apps.py", line 1853, in _load_mk_row
+    test.fail(f"app record holds no {row_id} row")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: app record holds no marketing-tests row
+
+----------------------------------------------------------------------
+Ran 55 tests in 10.469s
+
+FAILED (failures=8)
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 7: App regressions (future, 2 to 3 working days)
+commits: 86100b83a
+tests_run: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P7_PHASE_BASE=6b1e1d158f5b9d328cef00b9ac2140f72bb70104 P7_STRATEGY_COMMIT=99ee81a9b6ea11646e11243179c0ef648954f6ae P7_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P7_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P7_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P7_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P7_GREEN_COMMITS="f36a8c335a8c7b7ff9f104ffe6bdaabb7adf75d3 b3e23a7b4da319d9a51bb78702cf41b452dc923a 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a 8f0c25b2d353b7581de0b0da55ff0df2056392c4 b96105ff7582578d1f15cae3faae79724674677a 44062ae99627e7cdc41e629b2cebaa4f4fa20ad7 0dca6a4900953afbf1de7ae623f0c1755130a07a 4dd78aa0341cf58046caad5dfa1d73ead46b02d2 3e524838146c5a4ae3e0ccdf519f2acf185b1e64 243cf1682f1862571b57644b5fe1ad7ded117b25 3da27284e6e3dbd862af0116d71622ac91b305bb" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7WwwTests measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests -> exit 1, Ran 55 tests, FAILED (failures=8)
+files_changed: measure/tests/test_typescript7_native_migration_phase7_apps.py, measure/tracks/typescript7_native_migration_20260710/plan.md, measure/runs/typescript7_native_migration_20260710/red-03a2ed7-p74.log
+plan_updates: P7.4 Red evidence added under Phase 7; P7.4 stays [~]; no other marker changed
+known_failures: P7MarketingTests.test_mk_class, test_mk_hunks, test_mk_declared, test_mk_parity, test_mk_rows, test_mk_build, test_mk_oxc, test_mk_res (missing rows, unmigrated guard, G2/G3 hunks, declaration, parity corpus, gates, build, res)
+handoff: Green migrates the route-handler inventory to oxc-parser, applies the G2/G3 hunks, declares the parser, runs the R15 parity with real-tree diff and mutant kill, passes the tests/types gates, proves the vinext build with the runtime smoke and the port evidence, and records the rows
+END_MEASURE_AGENT_RESULT

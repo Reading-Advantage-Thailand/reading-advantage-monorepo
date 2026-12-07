@@ -1,0 +1,63 @@
+GATE=storytime-build
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/build-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 storytime 1200
+START_EPOCH=1796493921
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=2.31
+MEMAVAIL_MB_START=23923
+DISK_FREE_MB=406787
+COLD_STATE=1
+TREE_CLEAN_BEFORE=1
+BUILD_SCRIPT=next build
+$ next build
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 57ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.8s
+  Running TypeScript ...
+  Finished TypeScript in 1128ms ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/5) ...
+  Generating static pages using 11 workers (1/5) 
+  Generating static pages using 11 workers (2/5) 
+  Generating static pages using 11 workers (3/5) 
+✓ Generating static pages using 11 workers (5/5) in 146ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├ ƒ /[locale]
+├ ƒ /[locale]/join
+├ ƒ /[locale]/sign-in
+├ ƒ /[locale]/st
+├ ƒ /[locale]/st/[level]/[week]
+├ ƒ /[locale]/teacher/[level]/[week]
+├ ƒ /[locale]/teacher/[level]/[week]/[day]
+├ ƒ /api/auth/sign-in
+├ ƒ /api/auth/sign-out
+└ ○ /icon.png
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+BUILD_TSC_SPAWNS=2
+BUILD_TSC_ARGV1=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/typescript/lib/tsc.js
+BUILD_TS_API_REQUESTS=0
+BUILD_TS_REQUESTS_TOTAL=3
+BUILD_BUILDINFO_VERSION=7.0.2
+BUILD_TSC_SPAWN_VERSION=7.0.2
+BUILD_TSC_PKG_VERSION=7.0.2
+RESOLVED_typescript_apps/storytime=7.0.2
+NEXT_ENV_RESTORED=1
+TRACKED_DRIFT=0
+BUILD_EXIT=0
+MEMAVAIL_MB_END=23063
+EXIT=0
+ELAPSED_S=8

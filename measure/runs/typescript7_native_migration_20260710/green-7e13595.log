@@ -1,0 +1,119 @@
+Measure Jr Green log, Phase 5 Task 2, track typescript7_native_migration_20260710.
+Model: claude-agent/sonnet#high (picker run_id 6970). Red model: kimi-code-plan-cn/kimi-for-coding (run 6964). No coder was spawned.
+
+Checks at start: HEAD was 7e135950dcdad62bf2e04cd1bd605722a84f3407 (the role_base_sha). The role worktree was clean.
+The Red commits d63f3e61e, a6aabc4a1, and 7e135950d lie inside b2ae75e27..HEAD. Phase base: b2ae75e27ba970f5619481c704c857cfa846a8c4.
+Root files (package.json, pnpm-workspace.yaml, pnpm-lock.yaml, ci.yml, turbo.json) stayed equal to the phase base on the role branch.
+
+Deviation: the orchestrator named the candidate branch ts7/candidate-20261202. The Red test requires the branch name ts7/candidate-p5
+(CANDIDATE_BRANCH in test_candidate_worktree_and_commit and test_candidate_record_parses). The candidate uses ts7/candidate-p5.
+
+Candidate: /home/daniebo/Desktop/rama-worktrees/ts7-candidate, branch ts7/candidate-p5, commit e850343e1180df7f853a99f0a509d91eb299de77
+(one commit on top of 7e135950d). Never pushed. Patch: evidence/phase5/patches/P5-candidate.patch (8 files: pnpm-lock.yaml,
+pnpm-workspace.yaml, two manifests, four import lines). No CI change, no turbo.json change, no blanket alias.
+
+Isolation (raw-logs/K1-isolation-before.log and K1-isolation-after.log): the diff of pnpm-lock.yaml, package.json, and pnpm-workspace.yaml
+had 0 bytes before and after for the main tree and the role worktree. The two snapshots are equal.
+
+Pin mechanisms (each proved by a real install and a node resolution run, raw-logs/K2-resolution.log):
+  root                  override typescript: 7.0.2. Root tsc --version prints Version 7.0.2. 43 check-types workspaces resolve 7.0.2. Root .bin/tsc is 7.0.2.
+  analyzer              alias dependency typescript5 = npm:typescript@5.9.3 in packages/architecture-enforcement, plus a one-line import edit
+                        in analyzer.ts, inventory.ts, and counterexample-fixtures.ts. The alias hoists to node_modules/typescript5 (5.9.3).
+                        The package has no node_modules/.bin/tsc. Resolved from the package: typescript5 -> 5.9.3.
+  marketing             the same alias in apps/marketing and an import edit in phase-7-i18n-contract.ts. Resolved: typescript5 -> 5.9.3.
+  typescript-eslint     selectors "@reading-advantage/config>typescript": 5.9.3 and "@reading-advantage/config>typescript-eslint": 8.61.0.
+                        Resolved from packages/config: typescript -> 5.9.3. The copy of typescript-eslint 8.61.0 sits in packages/config/node_modules.
+  Why not the alias for all: an alias with the bare name typescript is not possible for the typescript-eslint stack. Its code runs
+  require("typescript") from the package that declares the peer. An alias gives a different name, so the analyzer and marketing use it
+  and typescript-eslint cannot.
+  Why not the other mechanisms for typescript-eslint (observed, in order):
+    1. Selector overrides "typescript-eslint>typescript" and the four @typescript-eslint packages: no effect. A peer takes its version from the parent.
+    2. packageExtensions with a typescript dependency on the five packages: no effect (the lock keeps typescript@7.0.2 peer suffixes).
+    3. A selector on the config importer typescript works (packages/config/node_modules/typescript = 5.9.3), but nodeLinker hoisted keeps one
+       location for two peer variants of one package version. The first variant (typescript 7.0.2, used by vocabulary-games and eslint-config-next)
+       won the root location and the config variant was not installed.
+    4. An alias typescript-eslint5 of the same version: the top package nests with TypeScript 5.9.3, but its @typescript-eslint packages collapse
+       into the root variant (TypeScript 7.0.2).
+    5. A selector to a different patch version (8.61.0) for the config importer: all five packages nest in packages/config/node_modules and resolve
+       TypeScript 5.9.3. This is the final mechanism. It changes the T1 pin scope from typescript-eslint to @reading-advantage/config.
+  Why the alias cannot shadow the root tsc: the alias hoists to the root node_modules and the two alias packages have no .bin of their own.
+
+Install (raw-logs/K1-install.log): FIRST_EXIT=0 and FROZEN_EXIT=0, NODE_VERSION=24.19.0, with the flags
+--config.supportedArchitectures.os=linux --config.supportedArchitectures.cpu=x64 --config.supportedArchitectures.libc=glibc.
+Exploration installs are in raw-logs/K1-explorations.log. One exploration run (the second one, with packageExtensions) finished
+the install ("Done in 41.1s") and then hung for about 10 minutes on retries of other-platform optional binaries (@next/swc-linux-arm64-gnu,
+-arm64-musl, -x64-musl 16.4.6, error 23, then ECONNRESET). The PM killed the job. The shell printed INSTALL_EXIT=143. That exit code is
+recorded as 143. node_modules was complete. No exit 0 was written for that run.
+Lock scan (raw-logs/K1-lock-scan.log): 32 package keys added (31 @typescript-eslint and related keys of 8.61.0, and typescript@7.0.2),
+0 removed, 0 install scripts, 1 binary (typescript@7.0.2). The frozen replay exits 0.
+
+CLI proof (raw-logs/K3-candidate-cli.log, K3-control-cli.log): candidate TSC_VERSION=Version 7.0.2 and SHOW_CONFIG_EXIT=0 in packages/types.
+Control (role worktree) TSC_VERSION=Version 5.9.3.
+
+Heavy gates (each under heavy-run.sh at p2, one at a time, wrapper evidence/phase5/scripts/gate.sh; logs raw-logs/K4-N*-candidate.log):
+  N1  exit 0  3 files, 8 tests passed (--config vitest.unit.config.ts, same as the control)
+  N2  exit 0  4 files, 29 tests passed
+  N3  exit 1  step 1 domain: 3 of 5 failed (sync-print-kit: ts.transpileModule is absent); step 2 root: 7 failed, 64 passed, 20 skipped.
+              30 failing names, 10 of them in the control set, 20 outside it.
+  N4  exit 0  1 file, 145 tests passed
+  N5  exit 1  3 of 16 failed (TypeError reading 'Latest': ScriptTarget is absent from TypeScript 7 in checker.ts)
+  N6  exit 0  two jest --showConfig runs (429 and 344 lines) and LOADER_OK=1
+  N7  exit 1  tsup --dts stops in rollup-plugin-dts (Cannot read properties of undefined (reading 'useCaseSensitiveFileNames'))
+Replacement probes on the candidate (raw-logs/K4-probe-*.log, all exit 0):
+  domain-print-sync          esbuild transform: PRINT_CSS_EQUAL=true, GUARD_RESULTS_EQUAL=true, TRANSFORM_OK=1, MODULE_ARGUMENT=module
+  activity-tutorial-checker  oxc-parser: PARSE_OK=1
+  ts-node                    tsx on a temp file and jest --showConfig with ts-node blocked (0 block hits): LOADER_OK=1
+  tsup-dts                   tsc --emitDeclarationOnly of TypeScript 7: 27 files, 257 export names on both sides, DTS_OK=1 (tsc exit 2 from one test-file diagnostic)
+
+Targeted Red command output (the Green command, run after the evidence commit ebe557b):
+  Result: exit 1. Ran 57 tests. 55 ok. FAILED (failures=2). No errors= part.
+  FAIL P5CandidateTests.test_candidate_gates_compare_control  (the candidate gate N3 adds failures the control does not have)
+  FAIL P5CandidateTests.test_no_tsc_bin_shadowing             (the tsc bin of packages/config shadows the root compiler with 5.9.3)
+
+GREEN_TEST_COMMAND:
+  cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P5_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P5_GREEN_COMMITS="489f608 50fc880 e16446a 0be12f5 6113f58 ebe557b" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5ScopeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests
+The plan-evidence commit that follows ebe557b adds only plan.md and this log. Both are in scope. The orchestrator reruns the command with that SHA added to P5_GREEN_COMMITS.
+
+Why Task 2 is not [x] (three Red contract defects; no Red test was edited):
+  1. test_no_tsc_bin_shadowing. Under nodeLinker hoisted, a nested TypeScript 5.9.3 always creates node_modules/.bin/tsc in the scope directory.
+     packages/config has no script that runs tsc, so no script gets the wrong compiler. The test still fails on that path. A pin that resolves
+     the bare name typescript (the only form typescript-eslint can use) cannot avoid the bin.
+  2. test_candidate_gates_compare_control for N3, N5, N7. The no-pin replacements (esbuild in sync.ts, oxc-parser in checker.ts, tsc emit in the tsup
+     scripts) need a consumer edit. test_candidate_patch_scope allows consumer edits only for pin rows. So N3 (3 sync-print-kit tests), N5 (3 tests),
+     and N7 (exit 1) fail on the candidate by design, while the replacement probes pass.
+  3. The same test for N3, second cause. 17 of the 20 extra N3 failures sit in tests/security-upgrade-adversarial.test.ts and
+     tests/security-upgrade-p2-adversarial.test.ts. Some assert the root override typescript: 5.9.3 and fail on every candidate. The others call
+     ts.transpileModule from the guard code. These tests cannot join a gate that must stay inside the control failure set.
+  Proposed Mid Red retry (the orchestrator decides): (a) check the bin only for scope directories that have a script that runs tsc, or accept a
+  nested pin bin when no script uses it; (b) add the consumer files of no-pin rows (sync.ts, checker.ts, the tsup package.json scripts) to the allowed
+  patch paths, or record N3, N5, and N7 as expected-regression gates with the replacement probes as the proof; (c) take the two security-upgrade
+  adversarial files out of N3 or pin their typescript import to the alias.
+
+Not run: in-tree migration of sync.ts, checker.ts, and the tsup scripts (outside the patch scope); the closeout job for the other four --dts
+packages; fresh H2; a full lint or type check on the candidate. Phase 5 claims only the seven narrow gates.
+Residual risk: next/jest loads the app tsconfig through the typescript API. With TypeScript 7 at the root, jest --showConfig prints 429 lines
+(reading-advantage) and 344 lines (vocabulary-games) against 448 and 363 in the control, and the tsconfig compiler options are missing from the
+jest transform config. It still exits 0. No decision row covers it.
+Also: husky prepare ran in the candidate install and wrote core.hooksPath in the shared .git/config of the main repository (value .husky/_).
+I did not check its value before the candidate install.
+
+New files: evidence/phase5/candidate-record.json, candidate-gates.json, patches/P5-candidate.patch, scripts/{build_candidate_record.py,isolation.sh,k1-install.sh,k3-cli.sh,k4-n3-probe.js,k4-probe.sh},
+  raw-logs/{K1-install,K1-explorations,K1-lock-scan,K1-isolation-before,K1-isolation-after,K2-resolution,K3-candidate-cli,K3-control-cli}.log,
+  raw-logs/K4-N{1..7}-candidate.log, raw-logs/K4-probe-{domain-print-sync,activity-tutorial-checker,ts-node,tsup-dts}.log, raw-logs/N{1..5}-candidate-tests.json.
+Changed files: evidence/phase5/tool-decisions.json (typescript-eslint pin scope and mechanism note; alias note on two rows), scripts/build_record.py (same edit), scripts/gate.sh (NODE_VERSION line), plan.md (this round).
+No push, no deploy, no root or CI edit on the role branch, no gcloud, no opencode or openchamber command.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: typescript7_native_migration_20260710
+phase: Phase 5: Tooling exceptions (future, 1 to 2 working days)
+baseline_sha: b2ae75e27ba970f5619481c704c857cfa846a8c4
+commits: ebe557b (candidate evidence: records, logs, patch, scripts, decision record edit); the plan-evidence commit follows ebe557b. Candidate commit e850343e1 on branch ts7/candidate-p5 in ts7-candidate (never pushed).
+resulting_head: the plan-evidence commit that follows ebe557b (role_base 7e135950d)
+tests_run: GREEN_TEST_COMMAND above, exit 1, Ran 57, 55 ok, FAILED (failures=2); K1 install first 0 and frozen 0; K3 candidate 7.0.2 and control 5.9.3; N1 0, N2 0, N3 1, N4 0, N5 1, N6 0, N7 1; replacement probes 4 of 4 exit 0
+files_changed: measure/tracks/typescript7_native_migration_20260710/evidence/phase5/** (see New files and Changed files above); measure/tracks/typescript7_native_migration_20260710/plan.md; measure/runs/typescript7_native_migration_20260710/green-7e13595.log
+plan_updates: Task 2 stays [~]; a Task 2 Green status block with the blockers was added. No task was flipped to [x] or [b].
+known_failures: test_candidate_gates_compare_control (N3: 20 extra failures; N5: 3; N7: exit 1) and test_no_tsc_bin_shadowing (packages/config .bin/tsc is 5.9.3). Both come from Red contract defects, not from a missing pin.
+handoff: Request a Mid Red retry for P5CandidateTests. Three contract defects are in the Green status block of plan.md and above. Questions for the orchestrator: (1) accept the pin scope change from typescript-eslint to @reading-advantage/config with typescript-eslint 8.61.0 (the only mechanism that nests the stack under the hoisted linker); (2) choose option (a), (b), or (c) above for the no-pin gates N3, N5, N7. The candidate tree stays at /home/daniebo/Desktop/rama-worktrees/ts7-candidate, commit e850343e1; the retry can reuse it and the records. Reviewers scope: evidence/phase5 files listed above. Facts changed: none for company-facing material.
+END_MEASURE_AGENT_RESULT

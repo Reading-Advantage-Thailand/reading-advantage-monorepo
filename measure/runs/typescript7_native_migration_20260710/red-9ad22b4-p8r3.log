@@ -1,0 +1,112 @@
+# Measure Mid Red report: Phase 8, correction round 3
+
+- Role: Measure Mid Red. Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 8: Fresh current-code revalidation (future, 1 working day)` (strategy section 8c).
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`.
+- phase_base_sha: `533bee02285b0f95285621937c680039684b74cb`. role_base_sha: `e0e21a3bf042b676737a0d1ac3bfd32cdff55525`. Both resolve by `git rev-parse`.
+- P8_CODE_BASE: `56524526fe78145e84ca7e2fbd9f69252273ccd5` (equals `origin/master`).
+- HEAD at the start: `e0e21a3bf`. `git status --short` showed nothing. The worktree holds no unrelated user work.
+- Round kind: a gap-closing correction of one committed test. The test `P8RecordTests.test_no_cloud_or_deploy` already exists.
+- No product edit, no tree cut, no push, no `gcloud`, no network call, no background shell, no `opencode` or `openchamber` call. No heavy job ran: every proof ran in Python on the committed module and on scratch copies under `/tmp/opencode`.
+
+## The defect
+
+`P8RecordTests.test_no_cloud_or_deploy` forbade the substring `gcloud` in every raw log, script, and record field. The fresh control log of `apps/storytime` names the failing test `4b the repo root .gcloudignore equals its text at the base commit`, and its FAIL line holds the same file name. No truthful artifact could pass the guard. Green blocked at P8.2 on this guard (`measure/runs/typescript7_native_migration_20260710/green-63e23d4-p8.log`).
+
+## The fix
+
+One guard changed. The module now matches deploy and cloud commands.
+
+- A `gcloud` word is a command when a gcloud command group or a gcloud flag follows it. The groups are `alpha`, `app`, `artifacts`, `auth`, `beta`, `builds`, `components`, `compute`, `config`, `container`, `deployment-manager`, `emulator`, `functions`, `iam`, `kms`, `projects`, `pubsub`, `run`, `secrets`, `services`, `sql`, `storage`, and `topic`.
+- A file name that ends in `gcloudignore` holds no command. The names `.gcloudignore` and `review.gcloudignore` in a test name, an assertion line, or a path no longer fail the guard.
+- The other words stay plain substrings: `docker push`, `git push`, `vinext deploy`, and `wrangler`.
+- The closed evidence set stays: the record, every file under `evidence/phase8/raw-logs/`, and every file under `evidence/phase8/scripts/`.
+- The failure message names the file and the command. The test count stays 55, and the class count stays 9. No other guard changed. The strategy row for this guard and the adversarial row 16 match the new rule.
+
+## Commands and results
+
+### The Red command (the corrected guard, exit 0)
+
+```
+RED_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P8_PHASE_BASE=533bee02285b0f95285621937c680039684b74cb P8_CODE_BASE=56524526fe78145e84ca7e2fbd9f69252273ccd5 P8_ROLE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P8_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 P8_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 P8_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P8_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P8_P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P8_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P8_GREEN_COMMITS="011ac5beb 5eb74a291 a93975ec2 78a04e475 1a0dd3b27 63e23d4b3 e0e21a3bf" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation.P8RecordTests.test_no_cloud_or_deploy
+```
+
+- Result at `9ad22b465`: `Ran 1 test`, `OK`, exit 0.
+- The command uses the module command of the Phase 8 module and the full Phase 8 environment. It names the corrected guard because the gap-closing rule expects the Red command to pass, and the full module command still fails on the 20 guards of the open sub-tasks P8.3, P8.4, and P8.5.
+
+### The full module command (the phase evidence)
+
+```
+PHASE_MODULE_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P8_PHASE_BASE=533bee02285b0f95285621937c680039684b74cb P8_CODE_BASE=56524526fe78145e84ca7e2fbd9f69252273ccd5 P8_ROLE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P8_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 P8_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 P8_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P8_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P8_P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P8_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P8_GREEN_COMMITS="011ac5beb 5eb74a291 a93975ec2 78a04e475 1a0dd3b27 63e23d4b3 e0e21a3bf" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation
+```
+
+- Before the fix, at `e0e21a3bf`: `Ran 55 tests`, `FAILED (failures=21)`, no `errors=` part, exit 1.
+- After the fix, at `9ad22b465`: `Ran 55 tests`, `FAILED (failures=20)`, no `errors=` part, exit 1.
+- The set of failing test names is equal before and after. The only difference is that `P8RecordTests.test_no_cloud_or_deploy` no longer fails. The command `diff` of the two sorted name lists shows one removed line and no added line.
+
+### Proof (a): the guard still fails on each deploy command
+
+A scratch copy of the Phase 8 evidence folder sat at `/tmp/opencode/p8r3/phase8`. One scratch raw log held one command. The run used `P8_EVIDENCE_DIR=/tmp/opencode/p8r3/phase8` and the Red command above. Each run failed with exit 1.
+
+| Scratch log | Command | Result |
+| --- | --- | --- |
+| `P8.scratch-deploy-1.log` | `gcloud builds submit --config cloudbuild.yaml` | exit 1, `Lists differ: ['gcloud builds'] != []` |
+| `P8.scratch-deploy-2.log` | `gcloud run deploy --image=gcr.io/x/y` | exit 1, `Lists differ: ['gcloud run'] != []` |
+| `P8.scratch-deploy-3.log` | `gcloud app deploy apps/storytime` | exit 1, `Lists differ: ['gcloud app'] != []` |
+| `P8.scratch-deploy-4.log` | `gcloud sql instances list` | exit 1, `Lists differ: ['gcloud sql'] != []` |
+| `P8.scratch-deploy-5.log` | `docker push gcr.io/x/y:z` | exit 1, `Lists differ: ['docker push'] != []` |
+| `P8.scratch-deploy-6.log` | `git push origin main` | exit 1, `Lists differ: ['git push'] != []` |
+| `P8.scratch-deploy-7.log` | `vinext deploy --prod` | exit 1, `Lists differ: ['vinext deploy'] != []` |
+| `P8.scratch-deploy-8.log` | `wrangler deploy` | exit 1, `Lists differ: ['wrangler'] != []` |
+
+### Proof (b): the guard passes on the storytime 4b test name and its FAIL line
+
+One scratch raw log `P8.scratch-storytime-4b.log` held the test name and the FAIL line of the real control log `evidence/phase8/raw-logs/P8.2-storytime-tests-ctl.log`:
+
+```
+FAIL __tests__/p6-r8-review-build-files.test.ts :: row 4: the CD build files stay as they are > 4b the repo root .gcloudignore equals its text at the base commit :: AssertionError: expected '.git\n.gitignore\napps/*\n!apps/accou…' to be '.git\n.gitignore\napps/*\n!apps/accou…' // Object.is equality
+```
+
+- Result: `Ran 1 test`, `OK`, exit 0.
+
+### Proof (c): the word coverage of the other real evidence
+
+The real evidence set holds the bare word `gcloud` in 10 test titles of the `apps/storytime` suite, for example `never calls gcloud`, `(gcloud still runs)`, `(stand-in gcloud)`, `fake gcloud:`, `a failing gcloud`, and `no gcloud builder`. None of them is a command, so none of them fails the guard. The real record holds no `gcloud` at all. The real scripts hold no `gcloud` at all. The guard passes on the real evidence set.
+
+### Scratch copies
+
+- The scratch folder `/tmp/opencode/p8r3` held the copied evidence folder, the proof script, and the run outputs. It was removed after the proofs.
+- No file of the repository changed during the proofs. The scratch logs were inside the scratch copy only.
+
+## Commits
+
+- `9ad22b465` `test(measure): ts7 p8 narrow the deploy-word guard (track_id: typescript7_native_migration_20260710)`: the test module and the strategy contract of the guard.
+- The plan line and this run log sit in the next commit. It touches only `measure/`.
+
+## Deviations
+
+- The commit subject is shorter than the requested one. The requested subject holds 105 characters. The commitlint rule of the repository rejects a header above 100 characters, and the commit failed with `header must not be longer than 100 characters`. The subject keeps the type, the scope, the phase, the change, and the track id.
+- The Red command names the corrected guard inside the module command. The full module command cannot pass yet, because the guards of the open sub-tasks P8.3, P8.4, and P8.5 read inputs that do not exist. The gap-closing rule expects the Red command to pass.
+- The strategy row of the guard and the adversarial row 16 changed with the guard. They held the old word rule, so the strategy would have stated a contract that the test no longer keeps.
+
+## Facts changed (company-facing)
+
+- None. This role changed a Measure test module, a Measure strategy row, a Measure plan line, and this run log.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 8: Fresh current-code revalidation (future, 1 working day)
+baseline_sha: 533bee02285b0f95285621937c680039684b74cb
+resulting_head: 9ad22b465 (test module and strategy row); the plan line and this run log follow in the next commit
+commits: 9ad22b465 (test module and strategy row); plan line and run-log commit follow
+tests_run: RED_TEST_COMMAND `python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation.P8RecordTests.test_no_cloud_or_deploy` with the Phase 8 environment at 9ad22b465: Ran 1 test, OK, exit 0; full module command `python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation`: Ran 55 tests, FAILED (failures=20), no errors part, exit 1, and the failing set equals the set at e0e21a3bf (Ran 55 tests, FAILED (failures=21)) less test_no_cloud_or_deploy; eight scratch deploy-command runs each exit 1; one scratch storytime 4b run exits 0
+files_changed: measure/tests/test_typescript7_native_migration_phase8_revalidation.py; measure/tracks/typescript7_native_migration_20260710/test-strategy.md; measure/tracks/typescript7_native_migration_20260710/plan.md; measure/runs/typescript7_native_migration_20260710/red-9ad22b4-p8r3.log
+plan_updates: one line under Phase 8 names the correction commit 9ad22b465, the narrowed rule, the scratch proof, and the counts 21 to 20
+known_failures: the full module keeps 20 failures of the open sub-tasks, and the guard test_no_cloud_or_deploy no longer fails: P8AppRowTests (7) test_app_builds, test_app_cold_logs, test_app_exceptions, test_app_extra_gates, test_app_row_set, test_app_rows_recompute, test_app_types_order; P8FixedRowTests (3) test_f_commands_equal_manifest, test_f_dual_green, test_f_row_set; P8PreexistingTests (4) test_carry_items, test_consumers_top_level, test_p_exact_failure, test_p_row_set; P8RecordTests (5) test_final_resolution, test_findings_owned, test_gate_entries_valid, test_no_historical_proof, test_record_complete; P8PhaseTests (1) test_closeout_step5_phase8_module
+red_kind: gap_closing
+gaps: P8-GREEN-BLOCK-gcloudignore
+breakage_proof: the corrected guard P8RecordTests.test_no_cloud_or_deploy fails on each deploy command in a scratch copy of the Phase 8 evidence folder, with P8_EVIDENCE_DIR=/tmp/opencode/p8r3/phase8 and the Red command: P8.scratch-deploy-1.log with `gcloud builds submit --config cloudbuild.yaml` fails, exit 1, `Lists differ: ['gcloud builds'] != []`; P8.scratch-deploy-2.log with `gcloud run deploy --image=gcr.io/x/y` fails, exit 1, `['gcloud run']`; P8.scratch-deploy-3.log with `gcloud app deploy apps/storytime` fails, exit 1, `['gcloud app']`; P8.scratch-deploy-4.log with `gcloud sql instances list` fails, exit 1, `['gcloud sql']`; P8.scratch-deploy-5.log with `docker push gcr.io/x/y:z` fails, exit 1, `['docker push']`; P8.scratch-deploy-6.log with `git push origin main` fails, exit 1, `['git push']`; P8.scratch-deploy-7.log with `vinext deploy --prod` fails, exit 1, `['vinext deploy']`; P8.scratch-deploy-8.log with `wrangler deploy` fails, exit 1, `['wrangler']`
+handoff: Green resumes at P8.2. The guard now passes with the real inputs, so the storytime control log, its JSON report, and the record row may hold the test name and the FAIL line with `.gcloudignore`. The P8.0 and P8.1 evidence stays valid, and the trees `$CTRL8`, `$CAND8`, `$CAND`, `$CAND6`, and `$CAND7` stay in place and unchanged. The storytime row 4b failure stays a master-caused finding for the PM: master `a573d28ce` changed the root `.gcloudignore` and the storytime test pins its text at `3b757ea85`. The full Phase 8 module still exits 1 on the 20 guards of the open sub-tasks P8.3, P8.4, and P8.5; it exits 0 when those inputs exist. Defaults taken that the orchestrator can reverse: a gcloud command group or a gcloud flag after the word marks a cloud command, and a file name that ends in `gcloudignore` holds no command. No user question needed.
+END_MEASURE_AGENT_RESULT

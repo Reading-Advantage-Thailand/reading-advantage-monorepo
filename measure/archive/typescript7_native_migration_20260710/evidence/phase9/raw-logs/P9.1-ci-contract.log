@@ -1,0 +1,15 @@
+GATE=P9.1-ci-contract
+CMD=python3 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/ci-contract.py /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+START_EPOCH=1796492897
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=0.62
+MEMAVAIL_MB_START=23731
+DISK_FREE_MB=406937
+CI_STEPS=2
+CI_TYPE_GATES=1
+MEMAVAIL_MB_END=23729
+EXIT=0
+ELAPSED_S=0

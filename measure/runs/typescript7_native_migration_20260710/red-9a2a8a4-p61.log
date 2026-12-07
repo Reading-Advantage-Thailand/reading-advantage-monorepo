@@ -1,0 +1,195 @@
+Measure Mid Red log, Phase 6 task P6.1, track typescript7_native_migration_20260710.
+date: 2026-12-02
+worktree: /home/daniebo/Desktop/rama-worktrees/ts7-phase5 branch ts7/phase5-20261202
+phase_base_sha: 39af6fb5df2c5c3393b1c115202b894905aca449
+role_base_sha: 9a2a8a4badcf549e42bcce8d39648b3cfa749b51
+
+RED_TEST_COMMAND:
+cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P6_PHASE_BASE=39af6fb5df2c5c3393b1c115202b894905aca449 P6_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P6_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P6_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P6_GREEN_COMMITS="1b56ab5d95fefcb3d83d924dfcb8a6093bd6d476 2c9efd114d34fbca82d1eb814c54ef0ae430425f 9a2a8a4badcf549e42bcce8d39648b3cfa749b51" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests
+
+=== run output ===
+test_helpers_imported_not_copied (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_helpers_imported_not_copied)
+The shared helpers resolve to the Phase 5 module. ... ok
+test_negative_variants (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_negative_variants)
+Each mutated input breaks exactly one pure rule. ... ok
+test_p5_candidate_unmoved (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_p5_candidate_unmoved)
+The frozen Phase 5 candidate keeps its commit and a clean tree. ... ok
+test_phase_base_capture (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_phase_base_capture)
+P6_PHASE_BASE is the strategy commit, not a recomputed HEAD. ... ok
+test_positive_control (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_positive_control)
+A synthetic patch and record pass every pure rule. ... ok
+test_role_branch_root_files_equal_phase5_base (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_role_branch_root_files_equal_phase5_base)
+The role branch root files equal the Phase 5 base commit. ... ok
+test_green_commits_scope (measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests.test_green_commits_scope)
+Every Green commit touches only the Phase 6 paths. ... ok
+test_cand6_compilers (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_compilers)
+The TypeScript owners match the Phase 5 map and the root is 7.0.2. ... ok
+test_cand6_root_files (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_root_files)
+The candidate root files equal the frozen Phase 5 candidate. ... ok
+test_cand6_worktree (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_worktree)
+The P6.0 tree is a worktree on ts7/candidate-p6 from the Phase 5 commit. ... ok
+test_g_hunks_exact (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_g_hunks_exact)
+The first P6.0 commit equals the packages/ hunks of G1 to G3. ... ok
+test_no_escape (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_no_escape)
+The P6.0 hunks add no type-safety escape. ... ok
+test_p60_record_parses (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_p60_record_parses)
+The P6.0 record holds the candidate, the phase base, and no hash key. ... ok
+test_patches_match_tree (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_patches_match_tree)
+The P6.0 patch export matches the first candidate commit. ... ok
+test_config_class (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_class)
+The guard class is parser-swap and no first-party file leaks the pin. ... FAIL
+test_config_declared (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_declared)
+oxc-parser 0.148.0 is an exact devDependency of the config package. ... FAIL
+test_config_members_mapped (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_members_mapped)
+Every guard member maps to a parser node type found in the type file. ... FAIL
+test_config_no_types_script (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_no_types_script)
+The config package keeps no check-types script and the record says so. ... FAIL
+test_config_parity (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_parity)
+The parity corpus agrees on the control and on the candidate. ... FAIL
+test_config_pin_intact (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_pin_intact)
+The host pin stays 5.9.3 while the app resolves the candidate 7.0.2. ... FAIL
+test_config_row_fixed (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_row_fixed)
+The config-tests row is fixed with equal titles and a failing subset. ... FAIL
+test_p61_gates (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_p61_gates)
+The P6.1 gates cover tests, resolution, parity, and N1 on both trees. ... FAIL
+test_p61_no_escape (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_p61_no_escape)
+The P6-1 patch adds no type-safety escape. ... FAIL
+test_p61_patch_scope (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_p61_patch_scope)
+The P6-1 patch touches only packages/config and its lock entry. ... FAIL
+
+======================================================================
+FAIL: test_config_class (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_class)
+The guard class is parser-swap and no first-party file leaks the pin.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 1174, in test_config_class
+    row = _load_config_row(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 892, in _load_config_row
+    test.fail("package record holds no rows list; P6.1 Green adds it")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: package record holds no rows list; P6.1 Green adds it
+
+======================================================================
+FAIL: test_config_declared (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_declared)
+oxc-parser 0.148.0 is an exact devDependency of the config package.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 1308, in test_config_declared
+    _load_config_row(self)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 892, in _load_config_row
+    test.fail("package record holds no rows list; P6.1 Green adds it")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: package record holds no rows list; P6.1 Green adds it
+
+======================================================================
+FAIL: test_config_members_mapped (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_members_mapped)
+Every guard member maps to a parser node type found in the type file.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 1203, in test_config_members_mapped
+    row = _load_config_row(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 892, in _load_config_row
+    test.fail("package record holds no rows list; P6.1 Green adds it")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: package record holds no rows list; P6.1 Green adds it
+
+======================================================================
+FAIL: test_config_no_types_script (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_no_types_script)
+The config package keeps no check-types script and the record says so.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 1385, in test_config_no_types_script
+    row = _load_config_row(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 892, in _load_config_row
+    test.fail("package record holds no rows list; P6.1 Green adds it")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: package record holds no rows list; P6.1 Green adds it
+
+======================================================================
+FAIL: test_config_parity (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_parity)
+The parity corpus agrees on the control and on the candidate.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 1244, in test_config_parity
+    row = _load_config_row(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 892, in _load_config_row
+    test.fail("package record holds no rows list; P6.1 Green adds it")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: package record holds no rows list; P6.1 Green adds it
+
+======================================================================
+FAIL: test_config_pin_intact (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_pin_intact)
+The host pin stays 5.9.3 while the app resolves the candidate 7.0.2.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 1334, in test_config_pin_intact
+    row = _load_config_row(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 892, in _load_config_row
+    test.fail("package record holds no rows list; P6.1 Green adds it")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: package record holds no rows list; P6.1 Green adds it
+
+======================================================================
+FAIL: test_config_row_fixed (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_row_fixed)
+The config-tests row is fixed with equal titles and a failing subset.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 1139, in test_config_row_fixed
+    row = _load_config_row(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 892, in _load_config_row
+    test.fail("package record holds no rows list; P6.1 Green adds it")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: package record holds no rows list; P6.1 Green adds it
+
+======================================================================
+FAIL: test_p61_gates (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_p61_gates)
+The P6.1 gates cover tests, resolution, parity, and N1 on both trees.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 1470, in test_p61_gates
+    tests_entries = _gate_entries(self, record, "P6.1-tests")
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 1019, in _gate_entries
+    test.fail(f"package record holds no {prefix} gate entry")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: package record holds no P6.1-tests gate entry
+
+======================================================================
+FAIL: test_p61_no_escape (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_p61_no_escape)
+The P6-1 patch adds no type-safety escape.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 1455, in test_p61_no_escape
+    self.fail(f"P6-1 patch export is missing: {patches_dir}/P6-1-*.patch")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: P6-1 patch export is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/patches/P6-1-*.patch
+
+======================================================================
+FAIL: test_p61_patch_scope (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_p61_patch_scope)
+The P6-1 patch touches only packages/config and its lock entry.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 1417, in test_p61_patch_scope
+    self.fail(f"P6-1 patch export is missing: {patches_dir}/P6-1-*.patch")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: P6-1 patch export is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/patches/P6-1-*.patch
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.306s
+
+FAILED (failures=10)
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 6: Package regressions (future, 2 to 3 working days)
+baseline_sha: 39af6fb5df2c5c3393b1c115202b894905aca449
+commits: 7b65daf3b (the P6ConfigTests class and the plan P6.1 Red evidence) on top of role_base 9a2a8a4b; this log follows in a second commit
+resulting_head: 7b65daf3b at log write time (test class plus plan evidence; the log itself is force-added next)
+tests_run: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P6_PHASE_BASE=39af6fb5df2c5c3393b1c115202b894905aca449 P6_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P6_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P6_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P6_GREEN_COMMITS="1b56ab5d95fefcb3d83d924dfcb8a6093bd6d476 2c9efd114d34fbca82d1eb814c54ef0ae430425f 9a2a8a4badcf549e42bcce8d39648b3cfa749b51" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests -> exit 1, Ran 24 tests, FAILED (failures=10), no errors part; 14 pass (6 P6CommonTests, P6ScopeTests, 7 P6SetupTests) and 10 fail (all P6ConfigTests)
+files_changed: measure/tests/test_typescript7_native_migration_phase6_packages.py (P6ConfigTests class plus helpers, commit 7b65daf3b), measure/tracks/typescript7_native_migration_20260710/plan.md (P6.1 Red evidence block, commit 7b65daf3b), measure/runs/typescript7_native_migration_20260710/red-9a2a8a4-p61.log (this log, added with git add -f)
+plan_updates: P6.1 keeps the marker [~]; the P6.1 Red evidence block was added with the phase base, the role base, the Red command, the counts (Ran 24 tests, FAILED failures=10), the passing and failing test names, the commit 7b65daf3b, and the guard and breakage proofs; no other marker changed
+known_failures: 10 intended Red failures at the phase base. Seven P6ConfigTests cases fail on the missing rows list in the package record (test_config_row_fixed, test_config_class, test_config_members_mapped, test_config_parity, test_config_declared, test_config_pin_intact, test_config_no_types_script). test_p61_gates fails on the missing P6.1-tests gate entry. test_p61_patch_scope and test_p61_no_escape fail on the missing evidence/phase6/patches/P6-1-*.patch export. No test fails on an import or syntax error. Committed synthetic variants prove the hunk, parity, count, and lock helpers discriminate both directions; live mutations on a scratch record (restored byte-identical afterwards) show the row lookup, the class refusal, and the gate log check each fire. Real defects at base: the wave2 guard imports bare typescript and oxc-parser is undeclared
+handoff: role_base_sha 9a2a8a4badcf549e42bcce8d39648b3cfa749b51 is the pre-role HEAD; commit 7b65daf3b proves the new Red work (its parent is the role base). Green migrates the wave2 guard off bare typescript to oxc-parser, declares oxc-parser 0.148.0 as an exact devDependency, keeps the typescript-eslint host pin intact, writes the config-tests row with the member map and parity corpus, runs the P6.1-tests, P6.1-res, P6.1-parity, and P6.1-n1 gates, and exports P6-1-*.patch. Later Phase 6 tasks get their own Red rounds. Facts changed: none
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,72 @@
+Measure Jr Green log (round 3, remediation), Phase 5 Task 2, track typescript7_native_migration_20260710.
+Model: claude-agent/sonnet#high (picker run_id 6970). Red model of the round: minimax-cn-coding-plan/MiniMax-M3.1-Flash (run 7027). No coder was spawned.
+This log follows green-89ec00a.log (round 2). That log stays as history.
+
+Checks at start: HEAD was 2b1124584db3b83ca19ecc88c43524acdf267f53 (the new role_base_sha). The role worktree was clean.
+The Red R3 commits de6f8f54b, a42fed7ed, and 2b1124584 lie inside b2ae75e27..HEAD. Phase base: b2ae75e27ba970f5619481c704c857cfa846a8c4.
+Root files (package.json, pnpm-workspace.yaml, pnpm-lock.yaml, ci.yml, turbo.json) stayed equal to the phase base on the role branch.
+The Red state at the start: 77 tests, 7 fail (checker parity, ts-node scripts, loader dry start, N6 loader lines, legacy dts script, watch contract, stale decision rows).
+Inputs: review-a-390cdc4.json (F1 to F5) and adversarial-testing-390cdc4.json (D3, D5). D3 and D5 are test-side defects that the Red round fixed; the Green work keeps them passing.
+
+Candidate: /home/daniebo/Desktop/rama-worktrees/ts7-candidate, branch ts7/candidate-p5, commit 37caa96df37c53f2b60c5bc05d701f3931c86c65
+(one commit on top of 7e135950d; amended again from 8c904c528). Never pushed. Patch: evidence/phase5/patches/P5-candidate.patch, 27 files.
+Isolation (raw-logs/K1-isolation-before.log and K1-isolation-after.log): the diff of pnpm-lock.yaml, package.json, and pnpm-workspace.yaml had 0 bytes before and after for the main tree and the role worktree.
+
+F1 (checker parity). packages/activity-tutorial/src/checker.ts reads the name of a function parameter with a new helper parameterName:
+  Identifier -> its name; AssignmentPattern (default value) -> the name of its left side; RestElement -> the name of its argument;
+  TSParameterProperty -> the name of its parameter; any other pattern (destructuring) -> "". This matches the TypeScript parser, where a default value and a rest marker sit beside an identifier name.
+  The test corpus (plain, default, rest, optional, destructured, invalid) gives the control result on the candidate in all six cases.
+F2 (loader). apps/reading-advantage/package.json: backfill:schools and backfill:schools:dry run tsx instead of ts-node. tsx was already a devDependency of the app, so the lockfile did not change.
+  The N6 gate step 3 reads the loader token from the manifest script of the tree and prints LOADER_SOURCE=manifest and LOADER_COMMAND=tsx. It then runs that loader on a temp file in the app folder
+  (the probe replaces scripts/backfill-schools.ts, so no database script runs) and prints LOADER_OK=1. backfill-schools.ts itself was not run.
+F3 (declarations). The five build:legacy-dts scripts are removed. Watch decision: tsup --watch cannot emit declarations under TypeScript 7 (tsup dts needs the compiler API).
+  packages/utils and packages/ui get the script dev:dts = tsc -p tsconfig.build.json --emitDeclarationOnly --watch, to run beside dev. raw-logs/K4-watch-dts.log: FIRST_EMIT=1 for both, WATCH_DTS_OK=1.
+  The Red helper counts a watch only when one script holds --watch and --dts (or tsup.config.ts holds dts: true), so a separate watch script is not counted. The record therefore holds watch_dts rows for both
+  packages: status deferred, owner_phase phase-6, a reason, and the interim script. Phase 6 can fold the two commands into one dev command.
+F4 (rows). tool-decisions.json: domain-print-sync replacement.adaptation now states that Task 2 made the module argument edit; tsup-dts replacement.limit and evidence now state the proof for five packages.
+  The old Task 1 texts are in the new top-level task1_history list with status history and a note. build_record.py has the same edits.
+F5 (jest options). N6 steps 4 and 5 run scripts/n6-compare.js on the control and candidate show-config output of both apps: JEST_OPTIONS_EQUAL_reading-advantage=true and JEST_OPTIONS_EQUAL_advantage-games=true.
+
+Install (raw-logs/K1-install.log): FIRST_EXIT=0 and FROZEN_EXIT=0, NODE_VERSION=24.19.0, with the x64 and glibc supportedArchitectures flags. The lockfile did not change.
+Lock scan (raw-logs/K1-lock-scan.log): 32 package keys added, 0 removed, 0 install scripts, 1 binary (typescript@7.0.2).
+CLI proof (raw-logs/K3-candidate-cli.log, K3-control-cli.log): candidate TSC_VERSION=Version 7.0.2 and SHOW_CONFIG_EXIT=0; control TSC_VERSION=Version 5.9.3.
+
+Heavy gates (each under heavy-run.sh at p2, one at a time, wrapper evidence/phase5/scripts/gate.sh; logs raw-logs/K4-N*-candidate.log):
+  N1  exit 0   N2  exit 0   N3  exit 1 (10 control failure names and 4 of the 5 named root-version cases; no other failure)
+  N4  exit 0   N5  exit 0   N6  exit 0 (LOADER_SOURCE=manifest, LOADER_COMMAND=tsx, LOADER_OK=1, both JEST_OPTIONS_EQUAL lines true)   N7  exit 0
+Replacement probes on the candidate (raw-logs/K4-probe-*.log, all exit 0): TRANSFORM_OK=1, PARSE_OK=1, LOADER_OK=1, DTS_OK=1 with DTS_ALL_OK=1. Watch probe: WATCH_DTS_OK=1.
+
+Targeted Red command output (the Green command, run after the evidence commit 6691b29):
+  Result: exit 0. Ran 77 tests. OK. No failures, no errors.
+
+GREEN_TEST_COMMAND:
+  cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P5_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P5_GREEN_COMMITS="489f608 50fc880 e16446a 0be12f5 6113f58 ebe557b 98d96ee 007afe4 390cdc4 6691b29" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5ScopeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GuardProofTests
+The plan-evidence commit that follows 6691b29 adds only plan.md and this log. Both are in scope. The orchestrator reruns the command with that SHA added to P5_GREEN_COMMITS.
+
+Tasks flipped: Task 2 -> [x] with [commit: 6691b29]. No task flipped to [b].
+
+Not run: aggregate check-types and lint on the candidate; fresh H2; jest test runs of the apps (only --showConfig); the backfill-schools.ts script (database writes).
+Residual risk: esbuild, oxc-parser, and typescript5 are used without a manifest declaration in packages/domain, packages/activity-tutorial, and apps/reading-advantage and advantage-games (Phase 6 declares them).
+The watch flow of utils and ui needs two commands (dev and dev:dts) until Phase 6. The comment in scripts/backfill-schools.ts still names ts-node (a comment; the file is outside the patch scope).
+Also: husky prepare ran in the candidate install and writes core.hooksPath in the shared .git/config of the main repository.
+
+New files: scripts/{k4-watch-dts.sh,n6-compare.js}; raw-logs/K4-watch-dts.log.
+Changed files: evidence/phase5/{tool-decisions.json,candidate-record.json,candidate-gates.json}, patches/P5-candidate.patch, scripts/{build_record.py,build_candidate_record.py,n-job.sh},
+  raw-logs/{K1-install,K1-isolation-after,K3-candidate-cli,K3-control-cli}.log, raw-logs/K4-N{1..7}-candidate.log, raw-logs/K4-probe-*.log, raw-logs/N{3,5}-candidate-tests.json, plan.md, this log.
+No push, no deploy, no root or CI edit on the role branch, no gcloud, no opencode or openchamber command.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 5: Tooling exceptions (future, 1 to 2 working days)
+baseline_sha: b2ae75e27ba970f5619481c704c857cfa846a8c4
+commits: 6691b29 (round 3 candidate records, patch, scripts, logs); the plan-evidence commit follows 6691b29. Candidate commit 37caa96df on branch ts7/candidate-p5 in ts7-candidate (never pushed).
+resulting_head: the plan-evidence commit that follows 6691b29 (role_base 2b1124584)
+tests_run: GREEN_TEST_COMMAND above, exit 0, Ran 77, OK; K1 install first 0 and frozen 0; K3 candidate 7.0.2 and control 5.9.3; N1 0, N2 0, N3 1 (10 control names and 4 named root-version cases), N4 0, N5 0, N6 0, N7 0; replacement probes 4 of 4 exit 0; watch probe 0
+files_changed: measure/tracks/typescript7_native_migration_20260710/evidence/phase5/** (see New files and Changed files above); measure/tracks/typescript7_native_migration_20260710/plan.md; measure/runs/typescript7_native_migration_20260710/green-2b11245.log
+plan_updates: Task 2 flipped to [x] with [commit: 6691b29]; the Evidence line names round 3; a Green evidence block for round 3 was added.
+dispositions: F1=FIX; F2=FIX; F3=FIX; F4=FIX; F5=FIX; D3=FIX; D5=FIX
+known_failures: N3 exit 1 is the control red set (10 names) plus 4 of the 5 named root-version cases of D4 (allowed until Phase 9); nothing else fails.
+handoff: Reviewers scope: the candidate patch (27 files) and evidence/phase5. Review points: (1) the watch decision: dev:dts beside dev, with watch_dts rows deferred to phase-6, because the Red helper does not count a separate watch script; (2) esbuild, oxc-parser, and typescript5 are used without a manifest declaration in some packages; (3) backfill-schools.ts was never run, only the tsx loader on a temp file. Facts changed: none for company-facing material.
+END_MEASURE_AGENT_RESULT

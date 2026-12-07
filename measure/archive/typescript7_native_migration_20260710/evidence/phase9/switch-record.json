@@ -1,0 +1,1017 @@
+{
+  "schema_version": "p9-switch-1",
+  "phase_base_sha": "99b8e6b73a40e06bd4b0e1ba3946784923d666bc",
+  "code_base": {
+    "commit": "d01ba7227ae69fee6b690dfc4a967c04c52f53b7",
+    "drift_paths": []
+  },
+  "candidate": {
+    "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+    "branch": "ts7/phase9-20261205",
+    "base_commit": "d01ba7227ae69fee6b690dfc4a967c04c52f53b7",
+    "task_commits": [
+      "5cdc237e7bf7d1e2bf96c932889af70c8a74f639",
+      "3b0aa89214e7913f8256259ae1dce47f299f115a",
+      "c8585294a9d179077c728fc03ca47ddd94bf8bf2",
+      "4258692231409dd0b2ba0dec7fc8e7052f12852b"
+    ],
+    "evidence_commits": [
+      "1519593ea0df9c1050f8293b103dd37d42fe4ab7",
+      "bac35e586605a67ea3ab6ad4bba2fcce4fad4172",
+      "8568e312a3a1d6533e3e53cd92363a72afd330e4",
+      "29bdea22e479e0b5b099b82c5f65e1e800ba8f89",
+      "46341451124c19dbab82ec4ff38c12948995149e",
+      "82fb5cc9dadaefe82fef0eeadf70be4e27558c8e",
+      "22070506cc51137cbbdf1f1dbb164dec630c0e20",
+      "3aa160765ab66ec6cfd2e4ce8b1f5156b3258984",
+      "e201c3bd2ce935c8c0adc0c64b45e135c02ae745",
+      "cd8f6cb39fa3c11629f4a9352d69c0a48e2b8d76"
+    ],
+    "install": {
+      "frozen_exit": 0,
+      "tsc_version": "7.0.2",
+      "lock_unchanged": 1
+    },
+    "compiler": "7.0.2"
+  },
+  "root_switch": {
+    "root_manifest": {
+      "path": "package.json",
+      "before": "^5.8.3",
+      "after": "7.0.2"
+    },
+    "workspace_override": {
+      "before": "5.9.3",
+      "after": "7.0.2"
+    },
+    "scoped_exceptions": [
+      {
+        "@reading-advantage/config>typescript": "5.9.3",
+        "@reading-advantage/config>typescript-eslint": "8.61.0"
+      },
+      {
+        "@reading-advantage/config>typescript": "5.9.3",
+        "@reading-advantage/config>typescript-eslint": "8.61.0"
+      }
+    ],
+    "workspace_manifests": {
+      "count": 47,
+      "changed": 46,
+      "before": "5.9.3",
+      "after": "7.0.2"
+    },
+    "lock": {
+      "typescript_keys_before": [
+        "5.9.3"
+      ],
+      "typescript_keys_after": [
+        "7.0.2"
+      ],
+      "new_keys": [
+        "oxc-parser"
+      ]
+    },
+    "resolution": {
+      "gate": "node scripts/ci/typescript-resolution.mjs --mode gate",
+      "ts_check_types_workspaces": 43,
+      "ts_default_match": 43,
+      "ts_second_default": 0,
+      "ts_copy_below_ws": 0
+    },
+    "ci": {
+      "steps": 2,
+      "type_gates": 1
+    },
+    "escapes": [],
+    "already_set_paths": [
+      "pnpm-workspace.yaml"
+    ]
+  },
+  "exceptions": [
+    {
+      "id": "EX-1",
+      "owner": "packages/config",
+      "kind": "host",
+      "pin": "@reading-advantage/config>typescript: 5.9.3",
+      "scope": "packages/config",
+      "consumer": "packages/config/eslint/index.js loads typescript-eslint 8.61.0",
+      "proof": "RESOLVED_typescript_packages/config=5.9.3",
+      "root_effect": "none"
+    },
+    {
+      "id": "EX-2",
+      "owner": "packages/architecture-enforcement",
+      "kind": "alias",
+      "pin": "npm:typescript@5.9.3",
+      "scope": "packages/architecture-enforcement",
+      "consumer": "analyzer.ts, counterexample-fixtures.ts, inventory.ts",
+      "proof": "RESOLVED_typescript5_packages/architecture-enforcement=5.9.3",
+      "root_effect": "none"
+    },
+    {
+      "id": "EX-3",
+      "owner": "apps/marketing",
+      "kind": "alias",
+      "pin": "npm:typescript@5.9.3",
+      "scope": "apps/marketing",
+      "consumer": "phase-7-i18n-contract.ts",
+      "proof": "RESOLVED_typescript5_apps/marketing=5.9.3",
+      "root_effect": "none"
+    },
+    {
+      "id": "EX-4",
+      "owner": "apps/reading-advantage",
+      "kind": "alias",
+      "pin": "npm:typescript@5.9.3",
+      "scope": "apps/reading-advantage",
+      "consumer": "jest.config.ts reads the 5.9.3 tsc --showConfig",
+      "proof": "RESOLVED_typescript5_apps/reading-advantage=5.9.3",
+      "root_effect": "none"
+    },
+    {
+      "id": "EX-5",
+      "owner": "apps/advantage-games",
+      "kind": "alias",
+      "pin": "npm:typescript@5.9.3",
+      "scope": "apps/advantage-games",
+      "consumer": "jest.config.ts reads the 5.9.3 tsc --showConfig",
+      "proof": "RESOLVED_typescript5_apps/advantage-games=5.9.3",
+      "root_effect": "none"
+    }
+  ],
+  "ci": {
+    "observed_runs": 0,
+    "owner": "pm",
+    "reason": "the three real CI runs need a push and an explicit PM word; no push ran",
+    "steps": 2,
+    "type_gates": 1
+  },
+  "apps": [
+    {
+      "id": "accounts",
+      "dir": "apps/accounts",
+      "order": 1,
+      "check_types": {
+        "result": "pass",
+        "exit": 0
+      },
+      "tests": {
+        "result": "pass",
+        "exit": 0
+      },
+      "build": {
+        "result": "pass",
+        "exit": 0
+      },
+      "gates": [
+        "accounts-types",
+        "accounts-test",
+        "accounts-build"
+      ],
+      "result": "pass",
+      "baseline": "none",
+      "finding": null
+    },
+    {
+      "id": "storytime",
+      "dir": "apps/storytime",
+      "order": 2,
+      "check_types": {
+        "result": "pass",
+        "exit": 0
+      },
+      "tests": {
+        "result": "baseline-equal",
+        "exit": 0
+      },
+      "build": {
+        "result": "pass",
+        "exit": 0
+      },
+      "gates": [
+        "storytime-types",
+        "storytime-test",
+        "storytime-build"
+      ],
+      "result": "baseline-equal",
+      "baseline": "BE-P7-1 (10 control failures)",
+      "finding": null
+    },
+    {
+      "id": "www-reading-advantage",
+      "dir": "apps/www-reading-advantage",
+      "order": 3,
+      "check_types": {
+        "result": "pass",
+        "exit": 0
+      },
+      "tests": {
+        "result": "baseline-equal",
+        "exit": 0
+      },
+      "build": {
+        "result": "pass",
+        "exit": 0
+      },
+      "gates": [
+        "www-reading-advantage-types",
+        "www-reading-advantage-test",
+        "www-reading-advantage-build"
+      ],
+      "result": "baseline-equal",
+      "baseline": "BE-P7-2 (1 control failure)",
+      "finding": null
+    },
+    {
+      "id": "marketing",
+      "dir": "apps/marketing",
+      "order": 4,
+      "check_types": {
+        "result": "pass",
+        "exit": 0
+      },
+      "tests": {
+        "result": "pass",
+        "exit": 0
+      },
+      "build": {
+        "result": "pass",
+        "exit": 0
+      },
+      "gates": [
+        "marketing-types",
+        "marketing-test",
+        "marketing-build"
+      ],
+      "result": "pass",
+      "baseline": "none",
+      "finding": null
+    },
+    {
+      "id": "advantage-games",
+      "dir": "apps/advantage-games",
+      "order": 5,
+      "check_types": {
+        "result": "pass",
+        "exit": 0
+      },
+      "tests": {
+        "result": "pass",
+        "exit": 0
+      },
+      "build": {
+        "result": "pass",
+        "exit": 0
+      },
+      "gates": [
+        "advantage-games-types",
+        "advantage-games-test",
+        "advantage-games-build"
+      ],
+      "result": "pass",
+      "baseline": "none",
+      "finding": null
+    },
+    {
+      "id": "codecamp-advantage",
+      "dir": "apps/codecamp-advantage",
+      "order": 6,
+      "check_types": {
+        "result": "pass",
+        "exit": 0
+      },
+      "tests": {
+        "result": "baseline-equal",
+        "exit": 0
+      },
+      "build": {
+        "result": "pass",
+        "exit": 0
+      },
+      "gates": [
+        "codecamp-advantage-types",
+        "codecamp-advantage-test",
+        "codecamp-advantage-build"
+      ],
+      "result": "baseline-equal",
+      "baseline": "pre-existing control failures (4)",
+      "finding": null
+    },
+    {
+      "id": "reading-advantage",
+      "dir": "apps/reading-advantage",
+      "order": 7,
+      "check_types": {
+        "result": "pass",
+        "exit": 0
+      },
+      "tests": {
+        "result": "pass",
+        "exit": 0
+      },
+      "build": {
+        "result": "pass",
+        "exit": 0
+      },
+      "gates": [
+        "reading-advantage-types",
+        "reading-advantage-test",
+        "reading-advantage-build"
+      ],
+      "result": "pass",
+      "baseline": "none",
+      "finding": null
+    },
+    {
+      "id": "sales-advantage",
+      "dir": "apps/sales-advantage",
+      "order": 8,
+      "check_types": {
+        "result": "pass",
+        "exit": 0
+      },
+      "tests": {
+        "result": "baseline-equal",
+        "exit": 0
+      },
+      "build": {
+        "result": "pass",
+        "exit": 0
+      },
+      "gates": [
+        "sales-advantage-types",
+        "sales-advantage-test",
+        "sales-advantage-build"
+      ],
+      "result": "baseline-equal",
+      "baseline": "pre-existing control failures (3)",
+      "finding": null
+    },
+    {
+      "id": "science-advantage",
+      "dir": "apps/science-advantage",
+      "order": 9,
+      "check_types": {
+        "result": "pass",
+        "exit": 0
+      },
+      "tests": {
+        "result": "baseline-equal",
+        "exit": 0
+      },
+      "build": {
+        "result": "pass",
+        "exit": 0
+      },
+      "gates": [
+        "science-advantage-types",
+        "science-advantage-test",
+        "science-advantage-build"
+      ],
+      "result": "baseline-equal",
+      "baseline": "BE-P7-3 (10 control failures)",
+      "finding": null
+    },
+    {
+      "id": "workbooks",
+      "dir": "apps/workbooks",
+      "order": 10,
+      "check_types": {
+        "result": "pass",
+        "exit": 0
+      },
+      "tests": {
+        "result": "pass",
+        "exit": 0
+      },
+      "build": {
+        "result": "pass",
+        "exit": 0
+      },
+      "gates": [
+        "workbooks-types",
+        "workbooks-test",
+        "workbooks-build"
+      ],
+      "result": "pass",
+      "baseline": "none",
+      "finding": null
+    },
+    {
+      "id": "accounting",
+      "dir": "apps/accounting",
+      "order": 11,
+      "check_types": {
+        "result": "pass",
+        "exit": 0
+      },
+      "tests": {
+        "result": "baseline-equal",
+        "exit": 0
+      },
+      "build": {
+        "result": "pass",
+        "exit": 0
+      },
+      "gates": [
+        "accounting-types",
+        "accounting-test",
+        "accounting-build"
+      ],
+      "result": "baseline-equal",
+      "baseline": "pre-existing control failures (1)",
+      "finding": null
+    },
+    {
+      "id": "activity-vinext-fixture",
+      "dir": "apps/activity-vinext-fixture",
+      "order": 12,
+      "check_types": {
+        "result": "pass",
+        "exit": 0
+      },
+      "tests": {
+        "result": "not-applicable",
+        "reason": "the manifest declares no test script",
+        "exit": 0
+      },
+      "build": {
+        "result": "pass",
+        "exit": 0
+      },
+      "gates": [
+        "activity-vinext-fixture-types",
+        "activity-vinext-fixture-build"
+      ],
+      "result": "pass",
+      "baseline": "none",
+      "finding": null
+    },
+    {
+      "id": "primary-advantage",
+      "dir": "apps/primary-advantage",
+      "order": 13,
+      "check_types": {
+        "result": "pass",
+        "exit": 0
+      },
+      "tests": {
+        "result": "baseline-equal",
+        "exit": 0
+      },
+      "build": {
+        "result": "not-applicable",
+        "reason": "No local Primary build; the PM-gated Cloud Build 752e6995-dfc5-44fe-824e-7eec1fb55b17 finished SUCCESS (3M54S, build only)",
+        "exit": 0,
+        "cloud_build": {
+          "id": "752e6995-dfc5-44fe-824e-7eec1fb55b17",
+          "status": "SUCCESS",
+          "duration": "3M54S",
+          "project": "reading-advantage",
+          "region": "asia-southeast1",
+          "images": "none (build only)",
+          "source_commit": "3aa160765",
+          "log": "evidence/phase9/raw-logs/P9.3-primary-cloudbuild.log",
+          "submit_log": "evidence/phase9/P9.3-primary-cloudbuild-submit.log",
+          "compiler_proof": "BUILD_BUILDINFO_VERSION=7.0.2 and Finished TypeScript when BUILD_TSC_SPAWNS=0"
+        }
+      },
+      "gates": [
+        "P9.3-primary-types",
+        "primary-advantage-test"
+      ],
+      "result": "baseline-equal",
+      "baseline": "BE-P7-3 (6 Primary control failures)",
+      "finding": null
+    }
+  ],
+  "aggregate": {
+    "lint": {
+      "control": "P9.5-lint-ctl",
+      "candidate": "P9.5-lint-cand",
+      "tasks": [
+        "apps/accounting",
+        "apps/accounts",
+        "apps/advantage-games",
+        "apps/codecamp-advantage",
+        "apps/marketing",
+        "apps/primary-advantage",
+        "apps/reading-advantage",
+        "apps/sales-advantage",
+        "apps/science-advantage",
+        "apps/storytime",
+        "apps/workbooks",
+        "apps/www-reading-advantage",
+        "packages/activity-react",
+        "packages/activity-runtime",
+        "packages/activity-tutorial",
+        "packages/advantage-play-kit",
+        "packages/advantage-play-kit-3d",
+        "packages/ai",
+        "packages/api",
+        "packages/architecture-enforcement",
+        "packages/auth",
+        "packages/auth-client",
+        "packages/avatar-kit",
+        "packages/backend",
+        "packages/codecamp-knowledge",
+        "packages/db",
+        "packages/domain",
+        "packages/game-cartridges",
+        "packages/game-cartridges-3d",
+        "packages/game-contracts",
+        "packages/integrations/github",
+        "packages/knowledge-space-core",
+        "packages/knowledge-space-practice",
+        "packages/mastery-runtime-compat",
+        "packages/practice-core",
+        "packages/sales-knowledge",
+        "packages/srs-engine",
+        "packages/storage",
+        "packages/types",
+        "packages/ui",
+        "packages/utils",
+        "packages/webhooks",
+        "services/session-service",
+        "services/worker"
+      ]
+    },
+    "types": {
+      "control": "P9.5-types-ctl",
+      "candidate": "P9.5-types-cand",
+      "tasks": [
+        "apps/accounting",
+        "apps/accounts",
+        "apps/activity-vinext-fixture",
+        "apps/advantage-games",
+        "apps/codecamp-advantage",
+        "apps/marketing",
+        "apps/primary-advantage",
+        "apps/reading-advantage",
+        "apps/sales-advantage",
+        "apps/science-advantage",
+        "apps/storytime",
+        "apps/workbooks",
+        "apps/www-reading-advantage",
+        "packages/activity-react",
+        "packages/activity-runtime",
+        "packages/activity-tutorial",
+        "packages/advantage-play-kit",
+        "packages/advantage-play-kit-3d",
+        "packages/ai",
+        "packages/api",
+        "packages/architecture-enforcement",
+        "packages/auth",
+        "packages/auth-client",
+        "packages/avatar-kit",
+        "packages/backend",
+        "packages/codecamp-knowledge",
+        "packages/db",
+        "packages/domain",
+        "packages/game-cartridges",
+        "packages/game-cartridges-3d",
+        "packages/game-contracts",
+        "packages/integrations/github",
+        "packages/knowledge-space-core",
+        "packages/knowledge-space-practice",
+        "packages/mastery-runtime-compat",
+        "packages/practice-core",
+        "packages/sales-knowledge",
+        "packages/srs-engine",
+        "packages/storage",
+        "packages/types",
+        "packages/webhooks",
+        "services/session-service",
+        "services/worker"
+      ]
+    },
+    "test": {
+      "control": "P9.5-test-ctl",
+      "candidate": "P9.5-test-cand",
+      "tasks": [
+        "apps/accounting",
+        "apps/accounts",
+        "apps/advantage-games",
+        "apps/codecamp-advantage",
+        "apps/marketing",
+        "apps/primary-advantage",
+        "apps/reading-advantage",
+        "apps/sales-advantage",
+        "apps/science-advantage",
+        "apps/storytime",
+        "apps/workbooks",
+        "apps/www-reading-advantage",
+        "packages/activity-react",
+        "packages/activity-runtime",
+        "packages/activity-tutorial",
+        "packages/advantage-play-kit",
+        "packages/advantage-play-kit-3d",
+        "packages/ai",
+        "packages/api",
+        "packages/architecture-enforcement",
+        "packages/auth",
+        "packages/auth-client",
+        "packages/avatar-kit",
+        "packages/backend",
+        "packages/codecamp-knowledge",
+        "packages/config",
+        "packages/db",
+        "packages/domain",
+        "packages/game-cartridges",
+        "packages/game-cartridges-3d",
+        "packages/game-contracts",
+        "packages/integrations/github",
+        "packages/knowledge-space-core",
+        "packages/knowledge-space-practice",
+        "packages/mastery-runtime-compat",
+        "packages/practice-core",
+        "packages/read-along",
+        "packages/reading-advantage-scripts",
+        "packages/sales-knowledge",
+        "packages/srs-engine",
+        "packages/storage",
+        "packages/types",
+        "packages/ui",
+        "packages/utils",
+        "packages/webhooks",
+        "services/session-service",
+        "services/worker"
+      ]
+    },
+    "build": {
+      "control": "P9.5-build-ctl",
+      "candidate": "P9.5-build-cand",
+      "tasks": [
+        "apps/accounting",
+        "apps/accounts",
+        "apps/activity-vinext-fixture",
+        "apps/advantage-games",
+        "apps/codecamp-advantage",
+        "apps/marketing",
+        "apps/primary-advantage",
+        "apps/reading-advantage",
+        "apps/sales-advantage",
+        "apps/science-advantage",
+        "apps/storytime",
+        "apps/workbooks",
+        "apps/www-reading-advantage",
+        "packages/activity-react",
+        "packages/activity-runtime",
+        "packages/activity-tutorial",
+        "packages/advantage-play-kit",
+        "packages/advantage-play-kit-3d",
+        "packages/ai",
+        "packages/api",
+        "packages/architecture-enforcement",
+        "packages/auth",
+        "packages/auth-client",
+        "packages/avatar-kit",
+        "packages/backend",
+        "packages/codecamp-knowledge",
+        "packages/db",
+        "packages/domain",
+        "packages/game-cartridges",
+        "packages/game-cartridges-3d",
+        "packages/game-contracts",
+        "packages/integrations/github",
+        "packages/knowledge-space-core",
+        "packages/knowledge-space-practice",
+        "packages/mastery-runtime-compat",
+        "packages/practice-core",
+        "packages/sales-knowledge",
+        "packages/srs-engine",
+        "packages/storage",
+        "packages/types",
+        "packages/ui",
+        "packages/utils",
+        "packages/webhooks",
+        "services/session-service",
+        "services/worker"
+      ]
+    }
+  },
+  "docs": {
+    "tech_stack": "measure/tech-stack.md",
+    "operator_notes": "evidence/phase9/operator-notes.md",
+    "generated_commit": "65d36dc50",
+    "rollback_command": "git revert --no-edit <P9_SWITCH_COMMIT> && restore 5.9.3 && corepack pnpm@11.8.0 install && corepack pnpm@11.8.0 install --frozen-lockfile"
+  },
+  "rollback": {
+    "commit": "425869223",
+    "log": "evidence/phase9/raw-logs/P9.5-rollback.log",
+    "failed_attempt": "evidence/phase9/raw-logs/P9.5-rollback-attempt1.log",
+    "command": "git revert --no-edit 425869223; restore overrides.typescript to 5.9.3 and root devDependencies.typescript to ^5.8.3; corepack pnpm@11.8.0 install; corepack pnpm@11.8.0 install --frozen-lockfile"
+  },
+  "findings_closed": [
+    {
+      "id": "F2",
+      "closure": "packages/codecamp-knowledge#tests and packages/mastery-runtime-compat#tests leave the Phase 9 row list; the aggregate test set still covers them",
+      "gate": "test_aggregate_sets",
+      "residual": "none"
+    },
+    {
+      "id": "C1",
+      "closure": "the root importer uses oxc-parser; the candidate failing set equals the control set and the 4 TypeError Latest failures are absent",
+      "gate": "P9.2-C1; test_c1_closed; test_importer_parity",
+      "residual": "the 5 control failures stay; owner the mastery track"
+    },
+    {
+      "id": "C2",
+      "closure": "the version guard pins 7.0.2 and the two scoped keys; the candidate failing set equals the control set and the override contract failure is absent",
+      "gate": "P9.2-C2; test_c2_closed; test_guard_updated",
+      "residual": "the one BE-1 image-size control failure stays; owner security guard maintenance"
+    },
+    {
+      "id": "F4",
+      "closure": "no move; the frozen Phase 7 module reads apps[].consumers under the Primary entry; the Phase 8 record keeps the top-level list",
+      "gate": "test_findings_closed",
+      "residual": "the Phase 7 record keeps the list under the app entry"
+    },
+    {
+      "id": "F5",
+      "closure": "the record says CONTROL_INPUT_AVAILABLE=0; the Cloud Build log carries the new standalone proof",
+      "gate": "test_findings_closed",
+      "residual": "the old labels stay history and are not reproducible"
+    }
+  ],
+  "gates": [
+    {
+      "id": "P9.0-install-cand",
+      "log": "evidence/phase9/raw-logs/P9.0-install-cand.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.1-res",
+      "log": "evidence/phase9/raw-logs/P9.1-res.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.1-ci-contract",
+      "log": "evidence/phase9/raw-logs/P9.1-ci-contract.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.1-install",
+      "log": "evidence/phase9/raw-logs/P9.1-install.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.1-guard",
+      "log": "evidence/phase9/raw-logs/P9.1-guard.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.1-importer",
+      "log": "evidence/phase9/raw-logs/P9.1-importer.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.1-importer-parity",
+      "log": "evidence/phase9/raw-logs/P9.1-importer-parity.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.1-primary-decl",
+      "log": "evidence/phase9/raw-logs/P9.1-primary-decl.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.2-C1-ctl",
+      "log": "evidence/phase9/raw-logs/P9.2-C1-ctl.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.2-C1-cand",
+      "log": "evidence/phase9/raw-logs/P9.2-C1-cand.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.2-C2-ctl",
+      "log": "evidence/phase9/raw-logs/P9.2-C2-ctl.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.2-C2-cand",
+      "log": "evidence/phase9/raw-logs/P9.2-C2-cand.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.2-primary",
+      "log": "evidence/phase9/raw-logs/P9.2-primary.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.4-generate",
+      "log": "evidence/phase9/raw-logs/P9.4-generate.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.4-doctor",
+      "log": "evidence/phase9/raw-logs/P9.4-doctor.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.5-lint-ctl",
+      "log": "evidence/phase9/raw-logs/P9.5-lint-ctl.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+      "exit": 0
+    },
+    {
+      "id": "P9.5-lint-cand",
+      "log": "evidence/phase9/raw-logs/P9.5-lint-cand.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.5-types-ctl",
+      "log": "evidence/phase9/raw-logs/P9.5-types-ctl.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+      "exit": 0
+    },
+    {
+      "id": "P9.5-types-cand",
+      "log": "evidence/phase9/raw-logs/P9.5-types-cand.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.5-test-ctl",
+      "log": "evidence/phase9/raw-logs/P9.5-test-ctl.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+      "exit": 0
+    },
+    {
+      "id": "P9.5-test-cand",
+      "log": "evidence/phase9/raw-logs/P9.5-test-cand.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.5-build-ctl",
+      "log": "evidence/phase9/raw-logs/P9.5-build-ctl.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+      "exit": 0
+    },
+    {
+      "id": "P9.5-build-cand",
+      "log": "evidence/phase9/raw-logs/P9.5-build-cand.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+      "exit": 0
+    },
+    {
+      "id": "P9.5-rollback",
+      "log": "evidence/phase9/raw-logs/P9.5-rollback.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+      "exit": 0
+    },
+    {
+      "id": "P9.5-closeout-earlier",
+      "log": "evidence/phase9/raw-logs/P9.5-closeout-earlier.log",
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+      "exit": 0
+    }
+  ],
+  "isolation": {
+    "pairs": [
+      {
+        "name": "main",
+        "before": "",
+        "after": ""
+      },
+      {
+        "name": "role",
+        "before": "",
+        "after": ""
+      },
+      {
+        "name": "cand",
+        "before": "",
+        "after": ""
+      },
+      {
+        "name": "cand6",
+        "before": "",
+        "after": ""
+      },
+      {
+        "name": "cand7",
+        "before": "",
+        "after": ""
+      },
+      {
+        "name": "ctrl8",
+        "before": "",
+        "after": ""
+      },
+      {
+        "name": "cand8",
+        "before": "",
+        "after": ""
+      }
+    ]
+  },
+  "reviews": [
+    {
+      "id": "a-review",
+      "findings": []
+    },
+    {
+      "id": "b-review",
+      "findings": []
+    },
+    {
+      "id": "adversarial",
+      "findings": []
+    }
+  ],
+  "cleanup": {
+    "trees": [
+      {
+        "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate",
+        "branch": "ts7/candidate-p5",
+        "removal": "closeout after the PM merge word"
+      },
+      {
+        "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6",
+        "branch": "ts7/candidate-p6",
+        "removal": "closeout after the PM merge word"
+      },
+      {
+        "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7",
+        "branch": "ts7/candidate-p7",
+        "removal": "closeout after the PM merge word"
+      },
+      {
+        "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+        "branch": "ts7/control-p8",
+        "removal": "closeout after the PM merge word"
+      },
+      {
+        "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+        "branch": "ts7/candidate-p8",
+        "removal": "closeout after the PM merge word"
+      },
+      {
+        "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9",
+        "branch": "ts7/phase9-20261205",
+        "removal": "closeout after the PM merge word"
+      }
+    ]
+  },
+  "verdict": {
+    "status": "clean"
+  },
+  "green_commits": [
+    "3ca79be3f",
+    "104a452e3",
+    "a2f626837",
+    "73967acb6",
+    "08e89fbce",
+    "f63083bf6",
+    "b6c82844f",
+    "25748c26b",
+    "46f03c5d7",
+    "4b4b19c42",
+    "8f3a28373",
+    "711e6f39f",
+    "f4387d5ef",
+    "65d36dc50",
+    "0909098ea",
+    "829c95dc1",
+    "186d4f2e8",
+    "626932235",
+    "c2df8967f",
+    "59c6183c0",
+    "3fe54abde",
+    "4487b6b9a",
+    "c7f414a5d",
+    "ba78e9006"
+  ],
+  "primary_cloud_build": {
+    "id": "752e6995-dfc5-44fe-824e-7eec1fb55b17",
+    "status": "SUCCESS",
+    "duration": "3M54S",
+    "project": "reading-advantage",
+    "region": "asia-southeast1",
+    "images": "none (build only)",
+    "source_commit": "3aa160765",
+    "log": "evidence/phase9/raw-logs/P9.3-primary-cloudbuild.log",
+    "submit_log": "evidence/phase9/P9.3-primary-cloudbuild-submit.log",
+    "compiler_proof": "BUILD_BUILDINFO_VERSION=7.0.2 and Finished TypeScript when BUILD_TSC_SPAWNS=0"
+  }
+}

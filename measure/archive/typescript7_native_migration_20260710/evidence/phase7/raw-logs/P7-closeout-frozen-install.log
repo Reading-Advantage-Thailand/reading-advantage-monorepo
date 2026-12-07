@@ -1,0 +1,21 @@
+GATE=P7-closeout-frozen-install
+CMD=bash -c "cd /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7; set +e; timeout 900 corepack pnpm@11.8.0 install --frozen-lockfile; rc=\$?; echo FROZEN_EXIT=\$rc; ver=\$(corepack pnpm@11.8.0 exec tsc --version); vr=\$?; echo TSC_VERSION=\$ver; echo TSC_VERSION_EXIT=\$vr; test \"\$rc\" -eq 0 -a \"\$vr\" -eq 0"
+START_EPOCH=1796312239
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=2.44
+MEMAVAIL_MB_START=13844
+SWAPFREE_KIB_START=7713088
+DISK_FREE_MB=463389
+Scope: all 49 workspace projects
+Already up to date
+Done in 359ms using pnpm v11.8.0
+FROZEN_EXIT=0
+TSC_VERSION=Version 7.0.2
+TSC_VERSION_EXIT=0
+SWAPFREE_KIB_END=7713088
+DISK_FREE_MB_END=463379
+EXIT=0
+ELAPSED_S=1

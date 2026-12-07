@@ -1,0 +1,15 @@
+GATE=P9.1-primary-decl
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/primary-decl.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+START_EPOCH=1796492903
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=0.65
+MEMAVAIL_MB_START=23551
+DISK_FREE_MB=406937
+PRIMARY_OXC=1
+LOCK_IMPORTER=1
+MEMAVAIL_MB_END=23549
+EXIT=0
+ELAPSED_S=0

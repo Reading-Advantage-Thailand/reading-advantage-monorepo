@@ -1,0 +1,171 @@
+GATE=P6.6-tests-candidate
+CMD=cd packages/architecture-enforcement && timeout 1500 corepack pnpm@11.8.0 exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6/P6.6-tests-candidate.json
+START_EPOCH=1796221229
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.89
+MEMAVAIL_MB_START=16964
+SWAPFREE_KIB_START=2177688
+DISK_FREE_MB=461531
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6/packages/architecture-enforcement
+
+ ✓ src/__tests__/architecture-pin-refresh-resume.test.ts (30 tests) 11300ms
+     ✓ ac11_store_from_another_head_is_discarded  870ms
+     ✓ ac11_unusable_stores_are_discarded: 'unreadable'  830ms
+     ✓ ac11_unusable_stores_are_discarded: 'version'  879ms
+     ✓ ac11_unusable_stores_are_discarded: 'source_paths'  1095ms
+     ✓ ac11_unusable_stores_are_discarded: 'candidate_overlay'  1198ms
+     ✓ ac12_zero_progress_run_exits_2  352ms
+ ✓ src/__tests__/architecture-v2-route-adversarial.test.ts (73 tests) 2465ms
+     ✓ v2_check_stays_clean_for_reviewed_baselined_debt  344ms
+ ✓ src/__tests__/reconciliation-manifest-v2.red.test.ts (4 tests) 1537ms
+     ✓ rejects malformed ordering, paths, secrets, bindings, and hashes  704ms
+     ✓ accepts candidate prefixes and accepted owner activation only  821ms
+ ✓ src/__tests__/architecture-reconciliation.test.ts (9 tests) 986ms
+ ✓ src/__tests__/reconciliation-manifest.test.ts (8 tests) 83ms
+ ✓ src/__tests__/policy-update-transaction.test.ts (39 tests) 32ms
+ ❯ src/__tests__/architecture-v2-route-14d.test.ts (12 tests | 1 failed) 38953ms
+     ✓ route_fixture_positive_control (guard, passes at HEAD) 85ms
+     ✓ delta_staged_addition_validates 80ms
+     ✓ delta_staged_removal_of_v1_survivor_validates 67ms
+     ✓ delta_unexplained_baseline_rejected 45ms
+     ✓ delta_unstaged_addition_rejected (guard, passes at HEAD) 54ms
+     ✓ delta_malformed_record_rejected (guard, passes at HEAD) 11ms
+     × preview_stages_current_delta_and_rebinds_four_files 36863ms
+     ✓ cli_accepts_owner_and_rationale 1ms
+     ✓ cli_forwards_review_metadata_to_apply 2ms
+     ✓ apply_allows_reviewed_candidate_write 1ms
+     ✓ overlay_pins_snapshot_over_proposed_bytes  1743ms
+     ✓ ci_runs_check_under_policy_v2_with_skip 1ms
+ ✓ src/__tests__/architecture-ci-input-pin.test.ts (20 tests) 18434ms
+     ✓ fixture_positive_control  1616ms
+     ✓ ac1_pin_error_absent_with_option  1392ms
+     ✓ ac2_new_analyzed_file_fails_with_report_hash  1356ms
+     ✓ ac2_ci_mode_cli_exits_non_zero  1418ms
+     ✓ ac5_preview_prints_old_and_new_and_writes_nothing  1572ms
+     ✓ ac5_acknowledged_run_writes_the_five_fields  4222ms
+     ✓ ac5_acknowledged_run_writes_canonical_bytes  1531ms
+     ✓ ac5_analysis_error_exits_two_and_writes_nothing  1011ms
+     ✓ ac5_validation_failure_restores_the_old_bytes  1508ms
+architecture pin refresh: step=store elapsed_s=0
+architecture pin refresh: step=projection elapsed_s=0
+architecture pin refresh: step=prelude pass=1 elapsed_s=1
+architecture pin refresh: step=modules pass=1 modules_done=72 modules_total=72 elapsed_s=3
+architecture pin refresh: step=prelude pass=2 elapsed_s=5
+architecture pin refresh: step=modules pass=2 modules_done=72 modules_total=72 elapsed_s=7
+architecture pin refresh: step=combine elapsed_s=7
+architecture pin refresh: step=input_snapshot elapsed_s=7
+architecture pin refresh: step=trees elapsed_s=7
+architecture pin refresh: analyzerInputSnapshotSha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef -> eedfa71382d45d4b224ea4978b6dc08e348b1cd1cc8db47249bcf3c724fb4468
+architecture pin refresh: analyzerImplementationTreeSha256: 1e079a8cd7f71d92f44da28898a46f148e45358245a1014d14bfe6148575808f -> 1e079a8cd7f71d92f44da28898a46f148e45358245a1014d14bfe6148575808f
+architecture pin refresh: implementationAndTestTreeSha256: efe7d821827abd37f8078d982a60faa7fafdee26fedef84faf7f9ff86f3cd26f -> efe7d821827abd37f8078d982a60faa7fafdee26fedef84faf7f9ff86f3cd26f
+architecture pin refresh: reportSha256s: ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"] -> ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"]
+architecture pin refresh: step=validate elapsed_s=7
+architecture pin refresh: written
+architecture pin refresh: step=store elapsed_s=0
+architecture pin refresh: step=projection elapsed_s=0
+architecture pin refresh: step=prelude pass=1 elapsed_s=1
+architecture pin refresh: step=modules pass=1 modules_done=72 modules_total=72 elapsed_s=3
+architecture pin refresh: step=prelude pass=2 elapsed_s=4
+architecture pin refresh: step=modules pass=2 modules_done=72 modules_total=72 elapsed_s=7
+architecture pin refresh: step=combine elapsed_s=7
+architecture pin refresh: step=input_snapshot elapsed_s=7
+architecture pin refresh: step=trees elapsed_s=7
+architecture pin refresh: analyzerInputSnapshotSha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef -> eedfa71382d45d4b224ea4978b6dc08e348b1cd1cc8db47249bcf3c724fb4468
+architecture pin refresh: analyzerImplementationTreeSha256: 1e079a8cd7f71d92f44da28898a46f148e45358245a1014d14bfe6148575808f -> 1e079a8cd7f71d92f44da28898a46f148e45358245a1014d14bfe6148575808f
+architecture pin refresh: implementationAndTestTreeSha256: efe7d821827abd37f8078d982a60faa7fafdee26fedef84faf7f9ff86f3cd26f -> efe7d821827abd37f8078d982a60faa7fafdee26fedef84faf7f9ff86f3cd26f
+architecture pin refresh: reportSha256s: ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"] -> ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"]
+architecture pin refresh: preview only; rerun with --acknowledge to write
+ ✓ src/__tests__/architecture-analyzer-cost.test.ts (8 tests) 31667ms
+     ✓ ac8b_new_analyzed_file_still_fails  7942ms
+ ✓ src/__tests__/analyzer-scale-resolution.test.ts (15 tests) 535ms
+ ✓ src/__tests__/reconciliation-manifest-builder.test.ts (7 tests) 87ms
+ ✓ src/__tests__/baseline-validation.test.ts (11 tests) 4376ms
+     ✓ wires tracked inventory through both expected domain baseline files  334ms
+     ✓ makes the executable CLI return non-zero when baseline files are missing  946ms
+     ✓ keeps production evidence stable for unrelated dirt and sensitive to Coding bytes  416ms
+     ✓ rejects stale synchronous v2 implementation and input hashes  2008ms
+ ✓ src/__tests__/baseline-update.test.ts (16 tests) 532ms
+ ✓ src/__tests__/policy-selection-v2.red.test.ts (3 tests) 608ms
+ ✓ src/__tests__/inventory.test.ts (19 tests) 225ms
+ ✓ src/__tests__/ownership-map.test.ts (10 tests) 1726ms
+     ✓ keeps durable job-table queries inside schema, migrations, and the exact PostgreSQL adapter  446ms
+     ✓ isolates Company Identity persistence from product apps and education tenancy  364ms
+ ✓ src/__tests__/contracts.test.ts (28 tests) 18ms
+ ✓ src/__tests__/node-file-transaction.test.ts (7 tests) 2011ms
+     ✓ recovers all-old or all-new state after every process-kill boundary  1973ms
+ ✓ src/__tests__/architecture-cli.test.ts (11 tests) 33ms
+ ✓ src/__tests__/v1-immutability-v2.red.test.ts (3 tests) 265ms
+ ❯ src/__tests__/architecture-reconciliation-cli.test.ts (6 tests | 1 failed) 805ms
+     ✓ requires paired acknowledgement and a strict reviewed hash 2ms
+     ✓ previews without writing and exits non-zero in human and JSON modes 3ms
+     ✓ applies only the expected hash and surfaces cleanup-incomplete distinctly 1ms
+     ✓ rejects an impossible acknowledged non-writing outcome 1ms
+     ✓ fails closed through the real executable boundary  787ms
+     × exercises repository discovery and the production default boundaries 9ms
+ ✓ src/__tests__/baseline.test.ts (4 tests) 13ms
+ ✓ src/__tests__/analyzer-resolution.test.ts (6 tests) 77ms
+ ✓ src/__tests__/architecture-check.test.ts (3 tests) 292ms
+ ✓ src/__tests__/analyzer-hardening.test.ts (2 tests) 205ms
+ ✓ src/__tests__/repository-transaction-recovery-cli.test.ts (6 tests) 22ms
+ ✓ src/__tests__/architecture-review-gate.test.ts (6 tests) 4ms
+ ✓ src/__tests__/ratchet.test.ts (6 tests) 14ms
+ ✓ src/__tests__/ratchet.red.test.ts (5 tests) 80ms
+ ✓ src/__tests__/archive-evidence-path-compatibility.test.ts (1 test) 61ms
+ ✓ src/__tests__/architecture-check-coverage.test.ts (3 tests) 402ms
+ ✓ src/__tests__/integration-wiring.test.ts (3 tests) 5ms
+ ✓ src/__tests__/architecture-pin-refresh-budget.test.ts (4 tests) 4ms
+ ✓ src/__tests__/analyzer-counterexamples.red.test.ts (21 tests) 1737ms
+ ✓ src/__tests__/database-counterexamples.test.ts (2 tests) 21ms
+ ✓ src/__tests__/provider-counterexamples.test.ts (2 tests) 22ms
+ ✓ src/__tests__/workspace-resolution.test.ts (1 test) 49ms
+ ✓ src/__tests__/stable-order.test.ts (1 test) 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/architecture-reconciliation-cli.test.ts > architecture reconciliation CLI > exercises repository discovery and the production default boundaries
+AssertionError: expected '/home/daniebo/Desktop/rama-worktrees/…' to match /reading-advantage-monorepo$/
+
+[32m- Expected:[39m
+/reading-advantage-monorepo$/
+
+[31m+ Received:[39m
+"/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+
+ ❯ src/__tests__/architecture-reconciliation-cli.test.ts:225:7
+    223|     expect(
+    224|       parseArchitectureReconciliationArguments([], packageRoot).repoRo…
+    225|     ).toMatch(/reading-advantage-monorepo$/);
+       |       ^
+    226|
+    227|     const stdout = vi
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/architecture-v2-route-14d.test.ts > v2 four-file reconcile route (41e320d9d) > preview_stages_current_delta_and_rebinds_four_files
+Error: Architecture reconciliation preview found analyzer errors
+ ❯ previewV2ArchitectureReconciliation src/architecture-reconciliation.ts:792:11
+    790|   });
+    791|   if (report.status === "analysis-error") {
+    792|     throw new Error(
+       |           ^
+    793|       "Architecture reconciliation preview found analyzer errors",
+    794|     );
+ ❯ src/__tests__/architecture-v2-route-14d.test.ts:444:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 36 passed (38)
+      Tests  2 failed | 413 passed (415)
+   Start at  21:20:30
+   Duration  130.03s (transform 615ms, setup 0ms, import 6.85s, tests 119.69s, environment 3ms)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6/P6.6-tests-candidate.json
+SWAPFREE_KIB_END=2186892
+DISK_FREE_MB_END=461510
+EXIT=1
+ELAPSED_S=131

@@ -1,0 +1,218 @@
+GATE=P7-closeout-phase7-module-rerun
+CMD=P7_CLOSEOUT_RERUN=1 bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/closeout-p7-command.sh
+START_EPOCH=1796313183
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=6.08
+MEMAVAIL_MB_START=15095
+SWAPFREE_KIB_START=7724124
+DISK_FREE_MB=463274
+test_argv1_rule_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_argv1_rule_guards)
+The expected spawn path follows the bin rule of R11. ... ok
+test_be_subset_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_be_subset_guards)
+The BE set check admits subsets and rejects leavers. ... ok
+test_docker_arg_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_docker_arg_guards)
+Build env names match the Dockerfile args exactly, not a fragment. ... ok
+test_earlier_modules_frozen (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_earlier_modules_frozen)
+The Phase 1, 2, 3, 5, and 6 modules are unchanged since the base. ... ok
+test_failure_name_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_failure_name_guards)
+The normalized failing set holds one name per failed test. ... ok
+test_helpers_imported_not_copied (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_helpers_imported_not_copied)
+The module reuses the named pure helpers instead of copying them. ... ok
+test_hunk_parse_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_hunk_parse_guards)
+The hunk parser reads added and removed lines inside hunks only. ... ok
+test_lock_scope_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_lock_scope_guards)
+The lock helpers read importer specifiers and package keys. ... ok
+test_member_extract_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_member_extract_guards)
+The member extractor keeps API names and drops plain reads. ... ok
+test_parity7_contract_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_parity7_contract_guards)
+The R15 rule admits full agreement and rejects four violations. ... ok
+test_phase_base_capture (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_phase_base_capture)
+P7_PHASE_BASE and P7_STRATEGY_COMMIT name the 7c.3 pair. ... ok
+test_rg_findings_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_rg_findings_guards)
+The rg probe finds a hit, misses clean text, and fails closed. ... ok
+test_st_held_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_st_held_guards)
+Only an orchestrator-owned boundary hold passes. ... ok
+test_vitest_json_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_vitest_json_guards)
+The JSON sets split titles from failing names. ... ok
+test_green_commits_scope (measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests.test_green_commits_scope)
+Every Green commit touches only Phase 7 evidence and docs. ... ok
+test_cand7_compilers (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_cand7_compilers)
+The TypeScript owner map is unchanged and the install is 7.0.2. ... ok
+test_cand7_root_files (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_cand7_root_files)
+The root files equal the Phase 6 candidate. ... ok
+test_cand7_worktree (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_cand7_worktree)
+$CAND7 is a worktree on ts7/candidate-p7 above the Phase 6 head. ... ok
+test_control_valid (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_control_valid)
+The control tree has no source change and the ctl gate is 5.9.3. ... ok
+test_p5_p6_candidates_unmoved (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_p5_p6_candidates_unmoved)
+$CAND and $CAND6 keep their commits and stay clean. ... ok
+test_p70_record_parses (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_p70_record_parses)
+The app record exists and names the P7.0 candidate. ... ok
+test_residual_declared (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_residual_declared)
+The two jest apps declare typescript5 with no new package key. ... ok
+test_residual_hunks_exact (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_residual_hunks_exact)
+The first $CAND7 commit holds the five residual hunks and only declared extras. ... ok
+test_residual_jest_gate (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_residual_jest_gate)
+jest --showConfig exits 0 and typescript5 resolves inside the tree. ... ok
+test_residual_types_dual_green (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_residual_types_dual_green)
+check-types exits 0 with no diagnostics on both trees. ... ok
+test_acc_build (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_build)
+The Next build uses the tree compiler with a cold, clean tree. ... ok
+test_acc_class (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_class)
+The route guard has class parser-swap with a mapped member set. ... ok
+test_acc_declared (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_declared)
+oxc-parser 0.148.0 is an exact devDependency with a clean lock diff. ... ok
+test_acc_parity (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_parity)
+The R15 parity corpus agrees and kills the mutant. ... ok
+test_acc_res (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_res)
+typescript and oxc-parser resolve inside the tree at exact versions. ... ok
+test_acc_rows (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_rows)
+Types are clean and the candidate test set equals the control set. ... ok
+test_acc_tsconfig (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_tsconfig)
+The tsconfig diff equals the G2 hunk; the test config is unchanged. ... ok
+test_st_build (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_build)
+The Next build uses the tree compiler with a cold, clean tree. ... ok
+test_st_classes (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_classes)
+Six guards have class parser-swap; the boundary file does not. ... ok
+test_st_declared (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_declared)
+oxc-parser and the G7.1 resolver are exact with a clean lock diff. ... ok
+test_st_generated_order (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_generated_order)
+The type gate runs after the build; a fresh tree without it fails. ... ok
+test_st_members_mapped (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_members_mapped)
+Six guards map every member; the four absent ones name a provider. ... ok
+test_st_parity (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_parity)
+R15 parity holds for the seven guards with mutant and real-tree proof. ... ok
+test_st_res (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_res)
+typescript and oxc-parser resolve inside the tree at exact versions. ... ok
+test_st_resolver_probe (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_resolver_probe)
+The G7.1 probe resolves every specifier on both trees. ... ok
+test_st_rows (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_rows)
+Tests stay inside BE-P7-1 with proof; types are clean after the build. ... ok
+test_ww_build (measure.tests.test_typescript7_native_migration_phase7_apps.P7WwwTests.test_ww_build)
+The Next build uses the tree compiler with a cold, clean tree. ... ok
+test_ww_class (measure.tests.test_typescript7_native_migration_phase7_apps.P7WwwTests.test_ww_class)
+The guard and i18n-update.ts have class parser-swap. ... ok
+test_ww_declared (measure.tests.test_typescript7_native_migration_phase7_apps.P7WwwTests.test_ww_declared)
+oxc-parser 0.148.0 is an exact devDependency with a clean lock diff. ... ok
+test_ww_i18n_dry_run (measure.tests.test_typescript7_native_migration_phase7_apps.P7WwwTests.test_ww_i18n_dry_run)
+i18n-update.ts runs with --dry-run on both trees. ... ok
+test_ww_parity (measure.tests.test_typescript7_native_migration_phase7_apps.P7WwwTests.test_ww_parity)
+R15 parity holds for the AST guard with real-tree diff and mutant. ... ok
+test_ww_res (measure.tests.test_typescript7_native_migration_phase7_apps.P7WwwTests.test_ww_res)
+typescript and oxc-parser resolve inside the tree at exact versions. ... ok
+test_ww_rows (measure.tests.test_typescript7_native_migration_phase7_apps.P7WwwTests.test_ww_rows)
+Tests stay inside BE-P7-2 with proof; types are clean after the build. ... ok
+test_mk_build (measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests.test_mk_build)
+The vinext build exits 0 with the smoke and a clean, cold tree. ... ok
+test_mk_class (measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests.test_mk_class)
+The guard has class parser-swap; only i18n keeps the alias. ... ok
+test_mk_declared (measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests.test_mk_declared)
+oxc-parser 0.148.0 is exact; typescript5 stays carried. ... ok
+test_mk_hunks (measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests.test_mk_hunks)
+The commit holds the G2 and G3 hunks and only declared extras. ... ok
+test_mk_oxc (measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests.test_mk_oxc)
+The dist probe loads oxc-parser from the app folder. ... ok
+test_mk_parity (measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests.test_mk_parity)
+R15 parity holds for the route-handler inventory. ... ok
+test_mk_res (measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests.test_mk_res)
+typescript, oxc-parser, and typescript5 resolve inside the tree. ... ok
+test_mk_rows (measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests.test_mk_rows)
+Tests pass plain with equal titles; types are clean after the build. ... ok
+test_pr_build (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryTests.test_pr_build)
+The control Next build uses the tree compiler with a cold, clean tree. ... ok
+test_pr_config_edit (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryTests.test_pr_config_edit)
+C1 leaves the config alone, and the G7.4 commit makes one G7.4 edit. ... ok
+test_pr_consumers_closed (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryTests.test_pr_consumers_closed)
+The record lists the 8 consumer apps with dist probe results. ... ok
+test_pr_no_row (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryTests.test_pr_no_row)
+The record holds no primary-advantage row for a rowless app. ... ok
+test_pr_oxc_dist (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryTests.test_pr_oxc_dist)
+The dist probe loads oxc-parser from the app folder. ... ok
+test_pr_res (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryTests.test_pr_res)
+typescript and oxc-parser resolve inside the tree at exact versions. ... ok
+test_pr_rows (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryTests.test_pr_rows)
+The apps entry holds the aside-form tests, the types, and BE-P7-3. ... ok
+test_pr_ts_node_removed (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryTests.test_pr_ts_node_removed)
+ts-node is gone from the manifest with no consumer and a clean lock. ... ok
+test_cloud_config_contract (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_config_contract)
+The build config holds the image, the step order, the options, and no deploy. ... ok
+test_cloud_frozen_install (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_frozen_install)
+The frozen install passes on a copy of the upload listing. ... ok
+test_cloud_ignore_file (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_ignore_file)
+The root ignore file keeps the p75 folder, and the root .gcloudignore stays unchanged. ... ok
+test_cloud_ignore_includes (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_ignore_includes)
+The ignore file includes the root .gitignore and writes out every nested one. ... ok
+test_cloud_patch_exports (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_patch_exports)
+The two patch exports equal the git output of the candidate tree. ... ok
+test_cloud_probe_copies (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_probe_copies)
+The two evidence scripts equal the role branch scripts byte for byte. ... ok
+test_cloud_sync_no_secret (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_sync_no_secret)
+No step of the config downloads assets with a credential or a secret. ... ok
+test_cloud_tooling_commit_scope (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_tooling_commit_scope)
+The evidence commits form one chain after C1 and hold the four net paths. ... ok
+test_cloud_upload_listing (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_upload_listing)
+The upload listing equals the tracked files that the root ignore file keeps. ... ok
+test_cloud_upload_size (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_upload_size)
+The upload stays under the size bound and under the tracked file count. ... ok
+test_ne_accounts (measure.tests.test_typescript7_native_migration_phase7_apps.P7NativeExternalsTests.test_ne_accounts)
+Accounts lists oxc-parser as external or the graph proves it unreached. ... ok
+test_ne_graph_proof (measure.tests.test_typescript7_native_migration_phase7_apps.P7NativeExternalsTests.test_ne_graph_proof)
+The graph walk finds known chains and misses nothing it should find. ... ok
+test_ne_marketing (measure.tests.test_typescript7_native_migration_phase7_apps.P7NativeExternalsTests.test_ne_marketing)
+Marketing (vinext) lists oxc-parser as external or the graph proves it unreached. ... ok
+test_ne_primary (measure.tests.test_typescript7_native_migration_phase7_apps.P7NativeExternalsTests.test_ne_primary)
+Primary lists oxc-parser as external or the graph proves it unreached. ... ok
+test_ne_storytime (measure.tests.test_typescript7_native_migration_phase7_apps.P7NativeExternalsTests.test_ne_storytime)
+Storytime lists oxc-parser as external or the graph proves it unreached. ... ok
+test_ne_www (measure.tests.test_typescript7_native_migration_phase7_apps.P7NativeExternalsTests.test_ne_www)
+The www app lists oxc-parser as external or the graph proves it unreached. ... ok
+test_cloud_log_build (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudLogTests.test_cloud_log_build)
+The build proof names the tree compiler, a cold tree, and a clean config. ... ok
+test_cloud_log_compare (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudLogTests.test_cloud_log_compare)
+The control and the cloud log agree on the proof and differ on the tree. ... ok
+test_cloud_log_compiler (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudLogTests.test_cloud_log_compiler)
+The log proves the image, the Node major, the pnpm, and the compiler. ... ok
+test_cloud_log_failed_attempts (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudLogTests.test_cloud_log_failed_attempts)
+A failed Cloud Build attempt is history with another log name and BUILD_EXIT=1. ... ok
+test_cloud_log_identity (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudLogTests.test_cloud_log_identity)
+The log names its build id, the G7.4 source commit, and the end of the run. ... ok
+test_cloud_log_no_deploy (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudLogTests.test_cloud_log_no_deploy)
+The Cloud Build log holds no deploy command. ... ok
+test_cloud_log_standalone (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudLogTests.test_cloud_log_standalone)
+The standalone output carries the parser, and the scratch copy fails. ... ok
+test_closeout_helper_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7PhaseTests.test_closeout_helper_guards)
+The parsers admit the real forms and reject the known false passes. ... ok
+test_closeout_record_parses (measure.tests.test_typescript7_native_migration_phase7_apps.P7PhaseTests.test_closeout_record_parses)
+The record names the live candidate and the frozen earlier trees. ... ok
+test_closeout_step1_apps (measure.tests.test_typescript7_native_migration_phase7_apps.P7PhaseTests.test_closeout_step1_apps)
+Step 1: tests, builds, and types of the five apps, with the BE sets by name. ... ok
+test_closeout_step1_primary_cloud (measure.tests.test_typescript7_native_migration_phase7_apps.P7PhaseTests.test_closeout_step1_primary_cloud)
+Step 1: the Primary build is the Cloud Build 6b1874be on the source d03c52304. ... ok
+test_closeout_step2_residual (measure.tests.test_typescript7_native_migration_phase7_apps.P7PhaseTests.test_closeout_step2_residual)
+Step 2: the five residual type gates and the two jest gates pass again. ... ok
+test_closeout_step3_consumers (measure.tests.test_typescript7_native_migration_phase7_apps.P7PhaseTests.test_closeout_step3_consumers)
+Step 3: the dist probe of each of the 8 consumer apps loads the parser. ... ok
+test_closeout_step4_install_scan (measure.tests.test_typescript7_native_migration_phase7_apps.P7PhaseTests.test_closeout_step4_install_scan)
+Step 4: the frozen replay exits 0 and the lock scan finds no new key. ... ok
+test_closeout_step5_owners_pins (measure.tests.test_typescript7_native_migration_phase7_apps.P7PhaseTests.test_closeout_step5_owners_pins)
+Step 5: the compiler owner map is the Phase 6 map plus the two P7.0 aliases, and the pins hold. ... ok
+test_closeout_step6_narrow_gates (measure.tests.test_typescript7_native_migration_phase7_apps.P7PhaseTests.test_closeout_step6_narrow_gates)
+Step 6: N1, N4, and N6 pass; N2, N3, N5, and N7 skip only with an importer diff proof. ... ok
+test_closeout_step7_h2 (measure.tests.test_typescript7_native_migration_phase7_apps.P7PhaseTests.test_closeout_step7_h2)
+Step 7: H2 on the control tree fails only the BE-1 test by name. ... ok
+test_closeout_step8_earlier_modules (measure.tests.test_typescript7_native_migration_phase7_apps.P7PhaseTests.test_closeout_step8_earlier_modules)
+Step 8: the last Phase 5 and Phase 6 commands still pass, by exact count. ... ok
+test_closeout_step9_phase7_module (measure.tests.test_typescript7_native_migration_phase7_apps.P7PhaseTests.test_closeout_step9_phase7_module)
+Step 9: the first run fails only this test, and the live re-run passes all. ... ok
+
+----------------------------------------------------------------------
+Ran 99 tests in 14.652s
+
+OK
+SWAPFREE_KIB_END=7724132
+DISK_FREE_MB_END=463266
+EXIT=0
+ELAPSED_S=15

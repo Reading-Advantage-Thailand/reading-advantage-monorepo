@@ -1,0 +1,136 @@
+GATE=P9.5-types-cand
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/aggregate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 types TYPES_EXIT
+START_EPOCH=1796501437
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=2.41
+MEMAVAIL_MB_START=22800
+DISK_FREE_MB=402758
+NODE_OPTIONS_MAX_OLD_SPACE=6144
+NEXT_ENV_WRITTEN=apps/primary-advantage
+
+   • Packages in scope: @reading-advantage/activity-react, @reading-advantage/activity-runtime, @reading-advantage/activity-tutorial, @reading-advantage/advantage-play-kit, @reading-advantage/advantage-play-kit-3d, @reading-advantage/ai, @reading-advantage/api, @reading-advantage/architecture-enforcement, @reading-advantage/auth, @reading-advantage/auth-client, @reading-advantage/avatar-kit, @reading-advantage/backend, @reading-advantage/codecamp-knowledge, @reading-advantage/config, @reading-advantage/db, @reading-advantage/domain, @reading-advantage/game-cartridges, @reading-advantage/game-cartridges-3d, @reading-advantage/game-contracts, @reading-advantage/integrations-github, @reading-advantage/knowledge-space-core, @reading-advantage/knowledge-space-practice, @reading-advantage/mastery-runtime-compat, @reading-advantage/practice-core, @reading-advantage/read-along, @reading-advantage/sales-knowledge, @reading-advantage/scripts, @reading-advantage/session-service, @reading-advantage/srs-engine, @reading-advantage/storage, @reading-advantage/types, @reading-advantage/ui, @reading-advantage/utils, @reading-advantage/webhooks, @reading-advantage/worker, accounting, accounts, activity-vinext-fixture, codecamp-advantage, marketing, primary-advantage, reading-advantage, sales-advantage, science-advantage, storytime, vocabulary-games, workbooks, www-reading-advantage
+   • Running check-types in 48 packages
+   • Remote caching disabled, using shared worktree cache
+
+@reading-advantage/knowledge-space-core:build: cache hit, replaying logs 1d92630658a3c11e
+@reading-advantage/knowledge-space-core:build: $ tsc
+@reading-advantage/activity-tutorial:build: cache hit, replaying logs 004a30b8ba8ce53e
+@reading-advantage/activity-tutorial:build: $ tsc
+@reading-advantage/game-contracts:build: cache hit, replaying logs 66569241d6378daf
+@reading-advantage/game-contracts:build: $ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+@reading-advantage/game-contracts:build: [34mCLI[39m Building entry: src/index.ts
+@reading-advantage/game-contracts:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/game-contracts:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/game-contracts:build: [34mCLI[39m Target: es2022
+@reading-advantage/game-contracts:build: [34mESM[39m Build start
+@reading-advantage/game-contracts:build: [32mESM[39m [1mdist/index.js [22m[32m59.97 KB[39m
+@reading-advantage/game-contracts:build: [32mESM[39m ⚡️ Build success in 18ms
+@reading-advantage/practice-core:build: cache hit, replaying logs 2a8ba35f2145e0c4
+@reading-advantage/practice-core:build: $ tsc
+@reading-advantage/integrations-github:check-types: cache miss, executing b9b81573792a6fc2
+@reading-advantage/integrations-github:check-types: $ tsc --noEmit
+@reading-advantage/db:check-types: cache miss, executing 65352f5e06988e5f
+@reading-advantage/db:check-types: $ tsc --noEmit
+@reading-advantage/practice-core:check-types: cache miss, executing cd97cb76b14c166e
+@reading-advantage/practice-core:check-types: $ tsc --noEmit
+@reading-advantage/types:check-types: cache miss, executing 17428ccc3b1ada63
+@reading-advantage/types:check-types: $ tsc --noEmit
+@reading-advantage/avatar-kit:check-types: cache miss, executing e05d9f8f32211344
+@reading-advantage/avatar-kit:check-types: $ tsc --noEmit
+@reading-advantage/architecture-enforcement:check-types: cache miss, executing 1e5fab85f5d44cbc
+@reading-advantage/architecture-enforcement:check-types: $ tsc --noEmit
+@reading-advantage/activity-tutorial:check-types: cache miss, executing f7fbe2eeec742205
+@reading-advantage/activity-tutorial:check-types: $ tsc --noEmit -p tsconfig.test.json
+@reading-advantage/knowledge-space-core:check-types: cache miss, executing 6ceda3ffbb1a1ebe
+@reading-advantage/knowledge-space-core:check-types: $ tsc --noEmit
+@reading-advantage/ai:check-types: cache miss, executing 4c7cf61a15565c68
+@reading-advantage/ai:check-types: $ tsc --noEmit
+@reading-advantage/game-contracts:check-types: cache miss, executing c15edbd1edabd2bc
+@reading-advantage/game-contracts:check-types: $ tsc --noEmit
+@reading-advantage/storage:check-types: cache miss, executing 33f6ce1442df60f4
+@reading-advantage/storage:check-types: $ tsc --noEmit
+@reading-advantage/advantage-play-kit:build: cache hit, replaying logs acb3edbec1261f3c
+@reading-advantage/advantage-play-kit:build: $ tsc
+@reading-advantage/activity-runtime:build: cache hit, replaying logs 0c681cddfe0b001d
+@reading-advantage/activity-runtime:build: $ node scripts/clean-dist.mjs && tsc
+@reading-advantage/auth:check-types: cache miss, executing 3fc295a3c7e7f60c
+@reading-advantage/auth:check-types: $ tsc --noEmit
+@reading-advantage/auth-client:check-types: cache miss, executing ee1cfaa5c14b474d
+@reading-advantage/auth-client:check-types: $ tsc --noEmit
+@reading-advantage/sales-knowledge:check-types: cache miss, executing 9a3f5347efc8dffc
+@reading-advantage/sales-knowledge:check-types: $ tsc --noEmit
+@reading-advantage/srs-engine:check-types: cache miss, executing df3cc097c0a5559a
+@reading-advantage/srs-engine:check-types: $ tsc --noEmit
+@reading-advantage/knowledge-space-practice:check-types: cache miss, executing 696ae3e549042f3c
+@reading-advantage/knowledge-space-practice:check-types: $ tsc --noEmit
+@reading-advantage/session-service:check-types: cache miss, executing 716a2ca9df7f6c0a
+@reading-advantage/session-service:check-types: $ tsc --noEmit
+@reading-advantage/advantage-play-kit:check-types: cache miss, executing 3c79b3fc3a23673e
+@reading-advantage/advantage-play-kit:check-types: $ tsc --noEmit
+@reading-advantage/activity-runtime:check-types: cache miss, executing e36152b4ff085679
+@reading-advantage/activity-runtime:check-types: $ tsc --noEmit -p tsconfig.test.json
+@reading-advantage/activity-react:build: cache hit, replaying logs b4bba9cb42b1aaa8
+@reading-advantage/activity-react:build: $ node scripts/clean-dist.mjs && tsc
+www-reading-advantage:check-types: cache miss, executing 159d4bc615ea2045
+www-reading-advantage:check-types: $ tsc --noEmit
+@reading-advantage/backend:check-types: cache miss, executing 8a79e4ffb7e23072
+@reading-advantage/backend:check-types: $ tsc --noEmit && tsc --noEmit -p tsconfig.test.json
+@reading-advantage/advantage-play-kit-3d:check-types: cache miss, executing 4483a923145c9e07
+@reading-advantage/advantage-play-kit-3d:check-types: $ tsc --noEmit
+@reading-advantage/game-cartridges:check-types: cache miss, executing 2477b2cadffbad5b
+@reading-advantage/game-cartridges:check-types: $ tsc --noEmit
+@reading-advantage/codecamp-knowledge:check-types: cache miss, executing 6de2773a2c9c0555
+@reading-advantage/codecamp-knowledge:check-types: $ tsc --noEmit && tsc -p tsconfig.test.json
+@reading-advantage/activity-react:check-types: cache miss, executing 6cb6989406aff384
+@reading-advantage/activity-react:check-types: $ tsc --noEmit -p tsconfig.test.json
+@reading-advantage/worker:check-types: cache miss, executing 7ef43bb951e2e503
+@reading-advantage/worker:check-types: $ tsc --noEmit
+accounts:check-types: cache miss, executing 7ba4a1056cc53057
+accounts:check-types: $ tsc --noEmit && tsc --noEmit -p tsconfig.test.json
+accounting:check-types: cache miss, executing bcefb608246f53ab
+accounting:check-types: $ tsc --noEmit
+storytime:check-types: cache miss, executing 769e1bebe056ad51
+storytime:check-types: $ tsc --noEmit
+@reading-advantage/game-cartridges-3d:check-types: cache miss, executing e462331b88036ce7
+@reading-advantage/game-cartridges-3d:check-types: $ tsc --noEmit
+@reading-advantage/domain:check-types: cache miss, executing 2cd60abd72bb92b3
+@reading-advantage/domain:check-types: $ tsc --noEmit
+activity-vinext-fixture:check-types: cache miss, executing 6fef762cfae78cdd
+activity-vinext-fixture:check-types: $ tsc --noEmit
+workbooks:check-types: cache miss, executing c1ca3bcc1a1c78ab
+workbooks:check-types: $ tsc --noEmit
+@reading-advantage/api:check-types: cache miss, executing ef40cb9c3a29491a
+@reading-advantage/api:check-types: $ tsc --noEmit
+@reading-advantage/mastery-runtime-compat:check-types: cache miss, executing 2f4f7762a7133fac
+@reading-advantage/mastery-runtime-compat:check-types: $ tsc --noEmit
+@reading-advantage/webhooks:check-types: cache miss, executing 85865bc018269803
+@reading-advantage/webhooks:check-types: $ tsc --noEmit
+marketing:check-types: cache miss, executing e3686fb728fdcd39
+marketing:check-types: $ tsc --noEmit
+primary-advantage:check-types: cache miss, executing eb538130c992ab72
+primary-advantage:check-types: $ NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit
+reading-advantage:check-types: cache miss, executing 91ec5d7c393424a1
+reading-advantage:check-types: $ tsc --noEmit
+science-advantage:check-types: cache miss, executing 763c603aa49d0b34
+science-advantage:check-types: $ tsc --noEmit
+vocabulary-games:check-types: cache miss, executing 36a6e89cccb7013d
+vocabulary-games:check-types: $ tsc --noEmit
+sales-advantage:check-types: cache miss, executing 20d73f4c14dd37fe
+sales-advantage:check-types: $ tsc --noEmit
+codecamp-advantage:check-types: cache miss, executing 3f6a00fe1502085c
+codecamp-advantage:check-types: $ tsc --noEmit
+
+ Tasks:    50 successful, 50 total
+Cached:    7 cached, 50 total
+  Time:    40.889s 
+
+TSC_VERSION=Version 7.0.2
+DIAGNOSTICS=0
+TASKS=50
+TYPES_EXIT=0
+MEMAVAIL_MB_END=22355
+EXIT=0
+ELAPSED_S=42

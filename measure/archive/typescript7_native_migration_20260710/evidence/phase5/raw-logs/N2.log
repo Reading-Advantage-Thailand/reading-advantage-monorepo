@@ -1,0 +1,29 @@
+GATE=N2
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N2
+START_EPOCH=1796190977
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=5.45
+MEMAVAIL_MB_START=16123
+SWAPFREE_KIB_START=2283848
+DISK_FREE_MB=481371
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/architecture-enforcement
+
+ ✓ src/__tests__/inventory.test.ts (19 tests) 261ms
+ ✓ src/__tests__/analyzer-resolution.test.ts (6 tests) 91ms
+ ✓ src/__tests__/analyzer-hardening.test.ts (2 tests) 220ms
+ ✓ src/__tests__/database-counterexamples.test.ts (2 tests) 19ms
+
+ Test Files  4 passed (4)
+      Tests  29 passed (29)
+   Start at  12:56:18
+   Duration  2.13s (transform 286ms, setup 0ms, import 1.17s, tests 591ms, environment 0ms)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json/N2-control-1.json
+STEP_EXIT_1=0
+COMBINED_EXIT=0
+SWAPFREE_KIB_END=2283856
+DISK_FREE_MB_END=480389
+EXIT=0
+ELAPSED_S=3

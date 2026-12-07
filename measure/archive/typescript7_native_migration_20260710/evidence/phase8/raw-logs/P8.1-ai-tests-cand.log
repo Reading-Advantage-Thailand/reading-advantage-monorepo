@@ -1,0 +1,23 @@
+GATE=P8.1-ai-tests-cand
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/tests-job8.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 packages/ai /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json8/P8.1-ai-tests-cand.json 900
+START_EPOCH=1796399870
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.51
+MEMAVAIL_MB_START=24320
+SWAPFREE_KIB_START=12582204
+DISK_FREE_MB=439415
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json8/P8.1-ai-tests-cand.json
+VITEST_OUTPUT_LINES=1
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json8/P8.1-ai-tests-cand.json
+TESTS_PASSED=263
+TESTS_FAILED=1
+FAIL src/__tests__/phase-10-closeout.test.ts :: Phase 10 — Task 1: tech-debt.md marks F-101 + F-202 Resolved by this track > tech-debt.md stays at or below the 50-line bounded-memory cap :: AssertionError: tech-debt.md is 56 lines; the file's own header caps it at 50 (bounded working memory, not append-only). Phase 10 must not push it over the cap — if F-101 / F-202 closure surfaces additional rows, prune resolved items first.: expected 56 to be less than or equal to 51
+Tests  1 failed | 263 passed (264)
+TESTS_EXIT=1
+SWAPFREE_KIB_END=12582204
+DISK_FREE_MB_END=439415
+EXIT=1
+ELAPSED_S=12

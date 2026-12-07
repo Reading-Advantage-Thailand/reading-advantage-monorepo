@@ -1,0 +1,1407 @@
+GATE=P7-closeout-P7.5-tests-candidate
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/tests-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/primary-advantage /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/primary-closeout-final.json 1500
+START_EPOCH=1796312366
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=2.99
+MEMAVAIL_MB_START=14097
+SWAPFREE_KIB_START=7713304
+DISK_FREE_MB=463361
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage
+
+Not implemented: navigation to another Document
+ ❯ components/nav/__tests__/app-nav.test.tsx (16 tests | 1 failed) 401ms
+     ✓ gives students Home, Read, Games, and Me, with Home at the student home 2ms
+     ✓ gives teachers Home, Classes, Assignments, and Reports 0ms
+     × keeps the current admin and SYSTEM menu items 5ms
+     ✓ keeps every student page reachable from the student menu 1ms
+     ✓ maps each role to its area and gives signed-in areas no marketing links 0ms
+     ✓ picks the longest matching prefix and gives a tie to the later item 0ms
+     ✓ marks only the active tab with aria-current=page 126ms
+     ✓ keeps the parent tab active on nested teacher pages 21ms
+     ✓ marks Home on the student home and Read on the read list 42ms
+     ✓ labels the tabs and the landmark in Thai 17ms
+     ✓ is a fixed bar that hides on large screens and clears the safe area 5ms
+     ✓ takes its height from the --bottom-nav-h token that the layout and floating buttons use 5ms
+     ✓ closes the sheet on any link tap, also a link to the page that is open 84ms
+     ✓ marks the active sidebar link with aria-current=page 39ms
+     ✓ adds the settings links for staff and hides School Profile from teachers 30ms
+     ✓ draws the staff menu as the wooden signpost, with no color utilities on the links 20ms
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+ ❯ app/[locale]/(student)/student/read/stories/[storyId]/[chapterNumber]/__tests__/chapter-page.test.tsx (6 tests | 1 failed) 287ms
+     × shows the chapter number, the title, the passage, and the player 186ms
+     ✓ shows the word list button and the question section 38ms
+     ✓ links to the next chapter but not the previous on chapter 1 31ms
+     ✓ links to the previous chapter and shows no next on the last chapter 27ms
+     ✓ shows 404 outside the level window 2ms
+     ✓ shows 404 for a bad chapter number 1ms
+ ❯ lib/__tests__/api-no-direct-db.test.ts (4 tests | 1 failed) 10ms
+     ✓ scans a non-empty route population so the invariant cannot pass vacuously 1ms
+     ✓ excludes the APK surface from the invariant 1ms
+     × fails a NEW direct @reading-advantage/db import in a route.ts 6ms
+     ✓ keeps the baseline honest: entries exist and still carry the import 0ms
+ ❯ lib/__tests__/preview-guard-coverage.test.ts (4 tests | 1 failed) 8ms
+     ✓ scans a real set of routes 1ms
+     × guards every non-GET handler under the student API folders 5ms
+     ✓ keeps the exempt list true: each entry exists and has a write handler 1ms
+     ✓ detects a counterexample fixture without the guard call 0ms
+stderr | components/__tests__/component-deduplication-behavior.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ components/__tests__/component-deduplication-behavior.test.tsx (0 test)
+stderr | components/__tests__/loading-state-flow.behavior.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ❯ components/__tests__/loading-state-flow.behavior.test.tsx (0 test)
+ ✓ components/lesson/__tests__/lesson-save-switch.test.tsx (3 tests) 16312ms
+     ✓ the preview mode runs both game steps with save=false  16016ms
+stderr | server/models/__tests__/teacherModel.security.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+stderr | server/models/__tests__/teacherModel.security.test.ts > role changes use the current target rank (M-1) > a demotion of a co-admin clears the legacy admin row, then the target is a plain teacher (M-11)
+{"event":"teacher_role_audit_failed","level":"error","timestamp":"2026-12-03T15:40:00.488Z","message":"Failed to record audit event: Failed query: insert into \"audit_events\" (\"id\", \"actor_user_id\", \"actor_role\", \"action\", \"target_type\", \"target_id\", \"ip_address\", \"user_agent\", \"metadata\", \"created_at\") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, default)\nparams: c790ba3c-469f-4737-933a-5e43dfb65914,caller,ADMIN,user:role_changed,user,co-admin,,,{\"from\":\"TEACHER\",\"to\":\"TEACHER\"}"}
+
+stderr | server/models/__tests__/teacherModel.security.test.ts > role changes use the current target rank (M-1) > still lets an admin change the role of a plain teacher
+{"event":"teacher_role_audit_failed","level":"error","timestamp":"2026-12-03T15:40:00.519Z","message":"Failed to record audit event: Failed query: insert into \"audit_events\" (\"id\", \"actor_user_id\", \"actor_role\", \"action\", \"target_type\", \"target_id\", \"ip_address\", \"user_agent\", \"metadata\", \"created_at\") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, default)\nparams: f777ddc9-c4ea-4482-83a3-ebf3dc3a67ce,caller,ADMIN,user:role_changed,user,teacher-a,,,{\"from\":\"TEACHER\",\"to\":\"ADMIN\"}"}
+
+ ✓ server/models/__tests__/teacherModel.security.test.ts (44 tests) 3184ms
+stderr | server/models/__tests__/teacherModel.role-change.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/teacherModel.role-change.test.ts (30 tests) 2366ms
+stderr | server/utils/__tests__/authorizeResetTarget.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/utils/__tests__/authorizeResetTarget.test.ts (13 tests) 1846ms
+stderr | server/models/__tests__/studentModel.security.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/studentModel.security.test.ts (19 tests) 1968ms
+stderr | server/models/__tests__/teacherModel.school-filter.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/teacherModel.school-filter.test.ts (6 tests) 1867ms
+stderr | server/utils/__tests__/role-sql.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/utils/__tests__/role-sql.test.ts (8 tests) 1656ms
+stderr | server/models/__tests__/siblingModels.behavior.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/siblingModels.behavior.test.ts (3 tests) 1508ms
+stderr | server/models/__tests__/classroomModel.system-students.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/classroomModel.system-students.test.ts (1 test) 1441ms
+stderr | server/models/__tests__/userModel.no-roles.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/userModel.no-roles.test.ts (3 tests) 1485ms
+ ✓ components/lesson/__tests__/lesson-shell.test.tsx (4 tests) 1848ms
+     ✓ shows an error with a retry when the next step cannot be saved, and the retry moves on  1178ms
+     ✓ moves on when the class has opened the next step  324ms
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's pause() method
+stderr | components/__tests__/structural-alignment-a11y.test.tsx > FR-4 game results expose aria-live > announces the cloze result
+IntlError: MISSING_MESSAGE: Could not resolve `SentencesPage.clozeTestGame.Select difficulty` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at SentenceClozeGame (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/lesson/games/lesson-sentence-cloze-test.tsx:1377:36)
+    at Object.react_stack_bottom_frame (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+    at renderWithHooks (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+    at updateFunctionComponent (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/react-dom/cjs/react-dom-client.development.js:10166:19)
+    at beginWork (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/react-dom/cjs/react-dom-client.development.js:11778:18)
+    at runWithFiberInDEV (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+    at performUnitOfWork (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22) {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `SentencesPage.clozeTestGame.Select difficulty` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `SentencesPage.clozeTestGame.Select difficulty` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at SentenceClozeGame (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/lesson/games/lesson-sentence-cloze-test.tsx:1377:36)
+    at Object.react_stack_bottom_frame (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+    at renderWithHooks (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+    at updateFunctionComponent (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/react-dom/cjs/react-dom-client.development.js:10166:19)
+    at beginWork (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/react-dom/cjs/react-dom-client.development.js:11778:18)
+    at runWithFiberInDEV (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+    at performUnitOfWork (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22) {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `SentencesPage.clozeTestGame.Select difficulty` in messages for locale `en`.'
+}
+
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+stderr | components/__tests__/structural-alignment-a11y.test.tsx > FR-4 clickable elements are keyboard-reachable > selects report students and role cards by keyboard
+Error fetching student data: [TypeError: Failed to parse URL from /api/users/s1/activity] {
+  [cause]: TypeError: Invalid URL
+      at new URL (node:internal/url:840:25)
+      at new URL (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/vitest/dist/chunks/index.DC7d2Pf8.js:557:2)
+      at new Request (node:internal/deps/undici/undici:12072:25)
+      at fetch (node:internal/deps/undici/undici:12997:25)
+      at fetch (node:internal/deps/undici/undici:17708:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)
+      at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/teacher/teacher-progress-reports.tsx:177:30
+      at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/teacher/teacher-progress-reports.tsx:191:12
+      at Object.react_stack_bottom_frame (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/react-dom/cjs/react-dom-client.development.js:25989:20)
+      at runWithFiberInDEV (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/react-dom/cjs/react-dom-client.development.js:874:13) {
+    code: 'ERR_INVALID_URL',
+    input: '/api/users/s1/activity'
+  }
+}
+
+ ✓ components/__tests__/structural-alignment-a11y.test.tsx (17 tests) 1815ms
+     ✓ announces the sentence-order result  1062ms
+stderr | server/models/__tests__/classroomModel.authorization.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+stderr | server/models/__tests__/classroomModel.authorization.test.ts > classroom model authorization > denies a foreign teacher and performs zero enrollment or code writes
+Error enrolling student: Error: Classroom not found or access denied
+    at Module.enrollStudentInClassroom (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/server/models/classroomModel.ts:208:27)
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/server/models/__tests__/classroomModel.authorization.test.ts:65:5
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+stderr | server/models/__tests__/classroomModel.authorization.test.ts > classroom model authorization > rejects a student from another school before enrollment
+Error enrolling student: Error: Student not found or invalid role
+    at Module.enrollStudentInClassroom (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/server/models/classroomModel.ts:238:13)
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/server/models/__tests__/classroomModel.authorization.test.ts:118:5
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+ ✓ server/models/__tests__/classroomModel.authorization.test.ts (5 tests) 1612ms
+stderr | server/models/__tests__/articleModel.logs-of-user.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/articleModel.logs-of-user.test.ts (2 tests) 1550ms
+stderr | server/models/__tests__/userModel.activity.behavior.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/userModel.activity.behavior.test.ts (2 tests) 1535ms
+stderr | server/models/__tests__/articleModel.level-band.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/articleModel.level-band.test.ts (5 tests) 1587ms
+stderr | server/models/__tests__/articleModel.questions.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/articleModel.questions.test.ts (4 tests) 1538ms
+stderr | server/models/__tests__/studentModel.pagination.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/studentModel.pagination.test.ts (5 tests) 1666ms
+stderr | server/models/__tests__/classroomModel.last-activity.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/classroomModel.last-activity.test.ts (5 tests) 1620ms
+stderr | server/models/__tests__/writerModels.behavior.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/writerModels.behavior.test.ts (2 tests) 1577ms
+stderr | server/models/__tests__/schoolModel.leaderboard-roles.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/schoolModel.leaderboard-roles.test.ts (4 tests) 1691ms
+stderr | server/utils/__tests__/school-admin-rows.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/utils/__tests__/school-admin-rows.test.ts (3 tests) 1570ms
+stderr | server/models/__tests__/helpers/testDb.smoke.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/helpers/testDb.smoke.test.ts (1 test) 1704ms
+stderr | server/models/__tests__/schoolModel.detail-admins.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/schoolModel.detail-admins.test.ts (2 tests) 1547ms
+stderr | app/[locale]/admin/__tests__/students-crud-live-calls.test.tsx > admin students toasts (FR-2) > shows an error toast with the server text after a failed add
+Failed to add student: 400
+
+stderr | app/[locale]/admin/__tests__/students-crud-live-calls.test.tsx > admin students toasts (FR-2) > shows an error toast with the server text after a failed edit
+Failed to update student: 400
+
+stderr | app/[locale]/admin/__tests__/students-crud-live-calls.test.tsx > admin students toasts (FR-2) > shows an error toast with the server text after a failed delete
+Failed to delete student: 400
+
+stderr | app/[locale]/admin/__tests__/students-crud-live-calls.test.tsx > admin students toasts (FR-2) > shows an error toast without a description when the answer has no error text
+Failed to add student: 500
+
+ ✓ app/[locale]/admin/__tests__/students-crud-live-calls.test.tsx (11 tests) 1157ms
+     ✓ POSTs to /api/students when adding a student  325ms
+ ✓ components/lesson/games/__tests__/merge-characterization.order-word.test.tsx (17 tests) 984ms
+stderr | app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as TEACHER > v1/apk/complete POST gives 403 PREVIEW_READ_ONLY and writes nothing
+DATABASE_URL is not set — database operations will fail at query time.
+
+stdout | app/api/__tests__/preview-write-guard.test.ts > student API write routes refuse staff in Preview mode > as TEACHER > flashcard cards review POST gives 403 PREVIEW_READ_ONLY and writes nothing
+[FSRS-6]auto fill w from 19 to 21 length
+
+ ✓ app/api/__tests__/preview-write-guard.test.ts (100 tests) 1208ms
+       ✓ v1/apk/complete POST gives 403 PREVIEW_READ_ONLY and writes nothing  979ms
+ ✓ components/lesson/games/__tests__/merge-characterization.order-cloze.test.tsx (12 tests) 1197ms
+stderr | components/teacher/__tests__/my-classes.test.tsx > My Classes > shows an error with a retry when the classes cannot load, and loads them on retry
+Error fetching classrooms: Error: HTTP error! status: 500
+    at fetchClassrooms (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/teacher/my-classes.tsx:112:15)
+
+stderr | components/teacher/__tests__/my-classes.test.tsx > class roster index > shows an error with a retry when the classes cannot load
+Error fetching classrooms: Error: Failed to fetch classrooms: 500
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/teacher/classroom-selector.tsx:43:31
+
+ ✓ components/teacher/__tests__/my-classes.test.tsx (14 tests) 686ms
+stderr | components/student/__tests__/history-list.test.tsx > HistoryList states > shows an error with a retry when loading fails, and the retry loads the list
+Error fetching article records: Error: HTTP 500
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/student/history-list.tsx:75:33
+
+ ✓ components/student/__tests__/history-list.test.tsx (10 tests) 1062ms
+     ✓ offers 'Show all' when a search finds nothing, and it clears the search  828ms
+stderr | components/games/__tests__/game-host.test.tsx > GameHost > gives the kit end card the saved XP, not the game's own number, and tells the header gem
+An update to GameHost inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ components/games/__tests__/game-host.test.tsx (19 tests) 843ms
+     ✓ keeps the answer hint off by default and turns it on with the helper prop  374ms
+ ✓ components/avatar/__tests__/avatar-picker.test.tsx (5 tests) 465ms
+ ✓ app/[locale]/teacher/manual/__tests__/page.test.tsx (12 tests) 802ms
+ ✓ components/__tests__/student-code-sign-in.test.tsx (18 tests) 827ms
+ ✓ components/teacher/__tests__/teacher-progress-reports.test.tsx (4 tests) 318ms
+Not implemented: Window's scrollTo() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+ ✓ components/articles/__tests__/article-content-highlight.behavior.test.tsx (11 tests) 567ms
+ ✓ components/lesson/games/__tests__/merge-characterization.matching.test.tsx (15 tests) 753ms
+stderr | components/admin/__tests__/teachers-table.school.test.tsx > TeachersTable school management > sends no move and keeps the dialog open when the PUT fails (M10)
+🔍 Update teacher error: { error: 'Update refused' }
+🔍 Error updating teacher: Error: Update refused
+    at handleEditTeacher (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/admin/teachers-table.tsx:338:15)
+
+ ✓ components/admin/__tests__/teachers-table.school.test.tsx (8 tests) 729ms
+ ✓ components/help/__tests__/help-panel.test.tsx (15 tests) 886ms
+stderr | components/teacher/__tests__/teacher-reports.test.tsx > teacher reports per-student view > shows an error with a retry when the activity cannot load, and loads it on retry
+Error fetching student data: Error: Failed to fetch activity: 500
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/teacher/teacher-progress-reports.tsx:178:31
+
+ ✓ components/teacher/__tests__/teacher-reports.test.tsx (6 tests) 533ms
+ ✓ components/teacher/__tests__/teacher-class-table.test.tsx (23 tests) 664ms
+stderr | components/__tests__/structural-alignment-i18n.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+stdout | components/__tests__/structural-alignment-i18n.test.tsx
+[FSRS-6]auto fill w from 19 to 21 length
+
+stderr | components/__tests__/structural-alignment-i18n.test.tsx > FR-5 footer, games, licence, and school strings > translates licence form labels
+Failed to fetch schools: TypeError: data.filter is not a function
+    at fetchSchools (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/system/edit-license-form.tsx:172:37)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+ ✓ components/__tests__/structural-alignment-i18n.test.tsx (11 tests) 695ms
+stderr | components/teacher/__tests__/class-page.test.tsx > teacher class page > shows an error with a retry when the class cannot load, and loads again on retry
+Error fetching classroom data: Error: Failed to fetch classroom data: 500
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/teacher/enhanced-class-roster.tsx:122:31
+
+ ✓ components/teacher/__tests__/class-page.test.tsx (10 tests) 652ms
+ ✓ app/[locale]/teacher/dashboard/__tests__/page.test.tsx (19 tests) 763ms
+ ✓ components/lesson/games/__tests__/preview-no-write.test.tsx (5 tests) 649ms
+     ✓ finishes the cloze round without reporting the activity  399ms
+ ✓ components/admin/__tests__/classrooms-table-edit.test.tsx (5 tests) 616ms
+ ✓ components/__tests__/live-roster.test.tsx (11 tests) 673ms
+ ✓ components/admin/__tests__/teachers-table.add-school.test.tsx (5 tests) 556ms
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: Window's scrollTo() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+ ✓ components/stories/__tests__/chapter-content.behavior.test.tsx (9 tests) 520ms
+ ✓ components/lesson/__tests__/preview-lesson.test.tsx (2 tests) 556ms
+     ✓ reads no progress row, writes no progress, and moves on locally  330ms
+ ✓ components/__tests__/user-account-nav-role-guard.test.tsx (10 tests) 423ms
+stderr | components/__tests__/authoritative-session-refresh.behavior.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+stderr | components/__tests__/authoritative-session-refresh.behavior.test.tsx > completion flows refresh the authoritative session > lesson multiple-choice finish calls refresh
+In HTML, <div> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  <MCQContent mode="lesson" article={{id:"article-1", ...}}>
+    <QuizContextProvider>
+      <LessonMCQContentView article={{id:"article-1", ...}}>
+        <div className="w-full spa...">
+          <div>
+          <Card className="lf-well sh...">
+            <div data-slot="card" className="bg-card te...">
+              <CardHeader>
+              <CardContent className="space-y-4">
+                <div data-slot="card-content" className="px-6 space...">
+                  <div className="space-y-3">
+                    <Button variant="outline" className="h-auto w-f..." onClick={function onClick}>
+                      <button data-slot="button" className={"inline-f..."} onClick={function onClick}>
+>                       <p className="flex w-full items-center space-x-3">
+                          <div className="flex items...">
+>                           <div
+>                             className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border-2 ..."
+>                           >
+                            ...
+                    ...
+
+<p> cannot contain a nested <div>.
+See this log for the ancestor stack trace.
+
+ ✓ components/__tests__/authoritative-session-refresh.behavior.test.tsx (7 tests) 464ms
+ ✓ components/system/__tests__/schools-table.test.tsx (21 tests) 533ms
+ ✓ components/avatar/__tests__/avatar-shop.test.tsx (6 tests) 417ms
+ ✓ components/__tests__/class-session-control.test.tsx (36 tests) 443ms
+ ✓ components/lesson/__tests__/lesson-progress-bar-resume.test.tsx (4 tests) 482ms
+ ✓ components/stories/__tests__/chapter-quiz.test.tsx (5 tests) 376ms
+stderr | app/[locale]/admin/dashboard/__tests__/page.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/[locale]/admin/dashboard/__tests__/page.test.tsx (17 tests) 448ms
+stderr | components/teacher/__tests__/teacher-assignments.test.tsx > teacher assignment list > shows an error with a retry when the assignments cannot load, and loads them on retry
+Error: Failed to fetch assignments
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/teacher/assignments.tsx:96:15
+
+stderr | components/teacher/__tests__/teacher-assignments.test.tsx > teacher assignment list > shows an error with a retry when the class list cannot load, not the no-classes state (review fix)
+Error: Failed to fetch classrooms: 500
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/teacher/assignments.tsx:142:26
+
+stderr | components/teacher/__tests__/teacher-assignments.test.tsx > teacher assignment page > shows an error with a retry when the assignment cannot load
+Error fetching assignment: Error: Failed to fetch assignment
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/teacher/assignment-dashboard.tsx:93:15
+
+ ✓ components/teacher/__tests__/teacher-assignments.test.tsx (11 tests) 449ms
+ ✓ components/lesson/games/__tests__/merge-characterization.flashcard.test.tsx (8 tests) 419ms
+stderr | app/[locale]/admin/import-data/__tests__/page.test.tsx > ImportDataPage upload routing > posts the students tab to /api/upload/csv with no trailing space and shows the summary counts
+An update to ImportDataPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | app/[locale]/admin/import-data/__tests__/page.test.tsx > ImportDataPage upload routing > posts the classes tab to /api/upload/classes with no trailing space
+An update to ImportDataPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | app/[locale]/admin/import-data/__tests__/page.test.tsx > ImportDataPage upload routing > shows no school selector to an ADMIN and sends no schoolId
+An update to ImportDataPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ app/[locale]/admin/import-data/__tests__/page.test.tsx (4 tests) 424ms
+ ✓ app/[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/__tests__/page.test.tsx (6 tests) 366ms
+ ✓ components/__tests__/staff-signin-form.test.tsx (13 tests) 469ms
+ ✓ components/__tests__/student-password-sign-in.test.tsx (9 tests) 398ms
+ ✓ app/[locale]/(student)/student/home/__tests__/page.test.tsx (21 tests) 407ms
+ ✓ components/lesson/task/__tests__/task-lesson-summary.test.tsx (9 tests) 377ms
+ ✓ components/lesson/task/__tests__/task-sentence-activities.test.tsx (11 tests) 364ms
+ ✓ app/[locale]/(index)/__tests__/public-pages.test.tsx (12 tests) 366ms
+stderr | components/shared/__tests__/app-layout-shell.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+stderr | components/shared/__tests__/app-layout-shell.test.tsx > signed-in page shell (FR-7) > leaves the leaderboard to the student home (no leaderboard in the shell)
+<StudentHud> is an async Client Component. Only Server Components can be async at the moment. This error is often caused by accidentally adding `'use client'` to a module that was originally written for the server.
+
+stderr | components/shared/__tests__/app-layout-shell.test.tsx > signed-in page shell (FR-7) > leaves the leaderboard to the student home (no leaderboard in the shell)
+A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+
+When testing, code that resolves suspended data should be wrapped into act(...):
+
+act(() => {
+  /* finish loading suspended data */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | components/shared/__tests__/app-layout-shell.test.tsx > signed-in page shell (FR-7) > leaves the leaderboard to the student home (no leaderboard in the shell)
+A component suspended inside an `act` scope, but the `act` call was not awaited. When testing React components that depend on asynchronous data, you must await the result:
+
+await act(() => ...)
+
+ ✓ components/shared/__tests__/app-layout-shell.test.tsx (7 tests) 306ms
+ ✓ components/teacher/__tests__/projector-game-panel.test.tsx (6 tests) 361ms
+ ✓ components/__tests__/axe-screens.test.tsx (10 tests) 303ms
+ ✓ components/__tests__/student-card-sign-in.test.tsx (11 tests) 323ms
+ ✓ components/articles/questions/__tests__/merge-characterization.written-question.test.tsx (8 tests) 309ms
+stderr | components/student/__tests__/assignment-list.test.tsx > StudentAssignmentList states > shows an error with a retry when loading fails, and the retry loads the list
+Error fetching assignments: Error: HTTP 500
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/student/assignment-list.tsx:122:33
+
+ ✓ components/student/__tests__/assignment-list.test.tsx (12 tests) 321ms
+ ✓ components/articles/questions/__tests__/preview-quiz.test.tsx (4 tests) 340ms
+ ✓ components/practice/__tests__/preview-no-write.test.tsx (1 test) 250ms
+ ✓ components/lesson/games/__tests__/audio-timeupdate-behavior.test.tsx (3 tests) 266ms
+ ✓ lib/__tests__/removed-surfaces.test.ts (15 tests) 280ms
+ ✓ components/__tests__/class-sheet.test.tsx (6 tests) 292ms
+ ✓ components/__tests__/class-session-control.adversarial.test.tsx (12 tests) 266ms
+ ✓ components/avatar/__tests__/avatar-home.test.tsx (4 tests) 297ms
+ ✓ components/help/__tests__/help-index.test.tsx (5 tests) 297ms
+ ✓ app/[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/__tests__/page.test.tsx (8 tests) 298ms
+ ✓ app/[locale]/(student)/student/read/stories/[storyId]/__tests__/story-page.test.tsx (10 tests) 264ms
+ ✓ components/__tests__/student-picture-grid.test.tsx (7 tests) 259ms
+ ✓ components/__tests__/qr-card-sheet.test.tsx (5 tests) 269ms
+Not implemented: HTMLMediaElement's load() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+ ✓ components/__tests__/loading-state-content.behavior.test.tsx (6 tests) 259ms
+stderr | components/teacher/__tests__/my-students.test.tsx > My Students > shows an error with a retry when the students cannot load, and loads them on retry
+Error fetching students: Error: Failed to fetch students: 500
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/teacher/my-students.tsx:81:15
+
+ ✓ components/teacher/__tests__/my-students.test.tsx (4 tests) 237ms
+ ✓ components/__tests__/class-login-panel.test.tsx (8 tests) 252ms
+stderr | app/[locale]/system/dashboard/__tests__/page.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/[locale]/system/dashboard/__tests__/page.test.tsx (11 tests) 275ms
+ ✓ app/[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/progress/__tests__/page.test.tsx (6 tests) 261ms
+ ✓ components/lesson/task/__tests__/task-reading-speed.test.tsx (3 tests) 269ms
+Not implemented: Window's scrollTo() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+ ✓ components/lesson/task/__tests__/task-reading-highlight.behavior.test.tsx (10 tests) 260ms
+ ✓ components/school/__tests__/school-detail.license.test.tsx (8 tests) 259ms
+ ✓ components/reedy/__tests__/reedy-session.test.tsx (5 tests) 261ms
+ ✓ components/lesson/task/__tests__/task-vocabulary-game.test.tsx (10 tests) 240ms
+ ✓ app/[locale]/(student)/student/read/stories/__tests__/stories-page.test.tsx (7 tests) 230ms
+ ✓ components/teacher/__tests__/assignment-due-date.test.tsx (6 tests) 235ms
+stderr | components/teacher/__tests__/assign-form-locale.test.tsx > AssignForm due date > shows Thai month and weekday names and a Thai date on /th
+An update to AssignForm inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | components/teacher/__tests__/assign-form-locale.test.tsx > AssignForm due date > keeps English on /en
+An update to AssignForm inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ components/teacher/__tests__/assign-form-locale.test.tsx (2 tests) 232ms
+stderr | server/utils/__tests__/credentials.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/utils/__tests__/credentials.test.ts (4 tests) 245ms
+ ✓ components/lesson/__tests__/lesson-progress-bar-restart.test.tsx (1 test) 272ms
+ ✓ app/[locale]/(student)/student/home/__tests__/preview-home.test.tsx (8 tests) 271ms
+ ✓ components/__tests__/class-book-pacing-controls.test.tsx (4 tests) 253ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ components/quest/__tests__/battle.test.tsx (9 tests) 253ms
+ ✓ components/__tests__/student-sign-in-layout.test.tsx (6 tests) 257ms
+ ✓ components/__tests__/broken-ux-behavior.test.tsx (5 tests) 263ms
+ ✓ components/story-games/__tests__/StoryGamesClient.test.tsx (7 tests) 255ms
+ ✓ components/__tests__/locale-switcher.test.tsx (2 tests) 225ms
+ ✓ components/lesson/games/__tests__/audio-unmount-cleanup.behavior.test.tsx (1 test) 241ms
+ ✓ components/help/__tests__/help-link.test.tsx (4 tests) 229ms
+ ✓ components/lesson/games/__tests__/cloze-deck-prefetch.behavior.test.tsx (1 test) 212ms
+ ✓ app/[locale]/teacher/class-roster/[classroomId]/__tests__/page.test.tsx (7 tests) 250ms
+ ✓ app/[locale]/__tests__/error-boundaries.test.tsx (12 tests) 232ms
+ ✓ components/__tests__/projector-view.test.tsx (3 tests) 233ms
+ ✓ components/dashboard/__tests__/report-charts-empty.test.tsx (5 tests) 225ms
+stderr | app/[locale]/system/help/__tests__/page.test.tsx > system help report page (FR-12) > gives a teacher no report (AC-8)
+{"event":"system_help_report_failed","level":"error","timestamp":"2026-12-03T15:44:04.718Z","error":{"name":"Error","message":"no","stack":"Error: no\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/app/[locale]/system/help/__tests__/page.test.tsx:85:59\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"},"userId":"u2"}
+
+ ✓ app/[locale]/system/help/__tests__/page.test.tsx (5 tests) 222ms
+ ✓ components/teacher/__tests__/class-book-slot.test.tsx (9 tests) 243ms
+ ✓ components/articles/questions/__tests__/question-card-states.test.tsx (6 tests) 139ms
+stderr | app/[locale]/(student)/student/read/__tests__/page.test.tsx > read list page > shows one level (CEFR) and the type choices as 48 px links
+Received `false` for a non-boolean attribute `scroll`.
+
+If you want to write it to the DOM, pass a string instead: scroll="false" or scroll={value.toString()}.
+
+If you used to conditionally omit it with scroll={condition && value}, pass scroll={condition ? value : undefined} instead.
+
+ ✓ app/[locale]/(student)/student/read/__tests__/page.test.tsx (4 tests) 195ms
+ ✓ components/dashboard/__tests__/report-copy.test.tsx (10 tests) 213ms
+ ✓ components/__tests__/aria-labels-i18n.test.tsx (5 tests) 212ms
+ ✓ components/lesson/practice/__tests__/lesson-task-saq-completed.test.tsx (3 tests) 195ms
+ ✓ components/read-along/__tests__/read-along-player.test.tsx (8 tests) 225ms
+ ✓ app/[locale]/teacher/student-progress/[id]/__tests__/page.test.tsx (7 tests) 195ms
+ ✓ components/help/__tests__/help-button.test.tsx (1 test) 175ms
+ ✓ app/[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/progress/[studentId]/__tests__/page.test.tsx (3 tests) 188ms
+ ✓ components/__tests__/change-display-name-form.test.tsx (3 tests) 165ms
+ ✓ components/teacher/__tests__/class-book-pacing-controls.test.tsx (5 tests) 213ms
+ ✓ components/teacher/__tests__/class-tool-pages.test.tsx (3 tests) 203ms
+stderr | components/teacher/__tests__/print-lesson-frame.test.tsx > PrintLessonFrame > puts the document in a sandboxed srcDoc frame with scripts and no same-origin
+An update to PrintLessonFrame inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | components/teacher/__tests__/print-lesson-frame.test.tsx > PrintLessonFrame > keeps Print disabled until the frame loads, then enables it
+An update to PrintLessonFrame inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | components/teacher/__tests__/print-lesson-frame.test.tsx > PrintLessonFrame > posts the workbook:print message to the frame on click
+An update to PrintLessonFrame inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | components/teacher/__tests__/print-lesson-frame.test.tsx > PrintLessonFrame > shows the hint and the back link
+An update to PrintLessonFrame inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ components/teacher/__tests__/print-lesson-frame.test.tsx (5 tests) 186ms
+ ✓ components/__tests__/picture-password-setting.test.tsx (5 tests) 204ms
+ ✓ components/__tests__/component-deduplication-datatable.test.tsx (5 tests) 188ms
+ ✓ components/rpg/__tests__/chrome.test.tsx (9 tests) 168ms
+ ✓ components/flashcards/__tests__/preview-no-write.test.tsx (1 test) 188ms
+stderr | app/[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/print/__tests__/page.test.tsx > print lesson page > renders the lesson into the sandboxed frame with a disabled Print button
+An update to PrintLessonFrame inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | app/[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/print/__tests__/page.test.tsx > print lesson page > shows the kit commit and the data commit in a small footer
+An update to PrintLessonFrame inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | app/[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/print/__tests__/page.test.tsx > print lesson page > shows a dash when the data has no commit
+An update to PrintLessonFrame inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ app/[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/print/__tests__/page.test.tsx (8 tests) 192ms
+ ✓ components/__tests__/guide-overlay.test.tsx (3 tests) 193ms
+ ✓ components/lesson/games/__tests__/sentence-order-unmount.behavior.test.tsx (1 test) 166ms
+ ✓ components/index/__tests__/footer.test.tsx (2 tests) 140ms
+ ✓ components/teacher/__tests__/guide-steps.test.tsx (6 tests) 170ms
+stderr | app/[locale]/(student)/student/read/[articleId]/__tests__/page.test.tsx > article view saved state (FR-11) > still shows the article when the save fails
+{"event":"article_cards_save_failed","level":"error","timestamp":"2026-12-03T15:44:36.213Z","error":{"name":"Error","message":"db down","stack":"Error: db down\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/app/[locale]/(student)/student/read/[articleId]/__tests__/page.test.tsx:95:55\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"},"articleId":"3b46fdbc-47ea-4e7f-ab9d-f8db4294081c"}
+
+ ✓ app/[locale]/(student)/student/read/[articleId]/__tests__/page.test.tsx (10 tests) 146ms
+ ✓ components/quest/__tests__/quest-cards.test.tsx (6 tests) 185ms
+ ✓ app/[locale]/(student)/student/books/[classBookId]/__tests__/page.test.tsx (5 tests) 192ms
+ ✓ components/admin/__tests__/classroom-teacher-picker.test.tsx (6 tests) 211ms
+ ✓ components/index/__tests__/contact-links.test.tsx (3 tests) 178ms
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+ ✓ components/lesson/task/__tests__/task-introduction-missing-fields.test.tsx (4 tests) 185ms
+ ✓ app/[locale]/teacher/quest/__tests__/page.test.tsx (8 tests) 153ms
+ ✓ app/[locale]/(student)/student/books/[classBookId]/__tests__/preview-book.test.tsx (5 tests) 180ms
+ ✓ app/[locale]/teacher/game-challenges/__tests__/page.test.tsx (13 tests) 175ms
+ ✓ components/articles/__tests__/article-select-states.test.tsx (3 tests) 178ms
+ ✓ components/articles/__tests__/article-showcase-card.test.tsx (5 tests) 162ms
+ ✓ components/dashboard/__tests__/user-recent-activity-attempt.test.tsx (1 test) 154ms
+ ✓ app/[locale]/(student)/__tests__/server-fetch.test.tsx (3 tests) 150ms
+ ✓ components/__tests__/structural-alignment.test.ts (4 tests) 183ms
+ ✓ app/[locale]/teacher/class-roster/[classroomId]/reedy/__tests__/page.test.tsx (2 tests) 156ms
+ ✓ app/[locale]/(student)/student/vocabulary/__tests__/page.test.tsx (3 tests) 165ms
+ ✓ components/school/__tests__/school-detail.admins.test.tsx (3 tests) 170ms
+ ✓ components/lesson/__tests__/lesson-step-rail.test.tsx (4 tests) 171ms
+ ✓ components/reedy/__tests__/reedy.test.tsx (4 tests) 169ms
+ ✓ components/__tests__/classroom-navigation-login.test.tsx (2 tests) 160ms
+ ✓ app/[locale]/(student)/student/games/(catalog)/__tests__/page.test.tsx (3 tests) 160ms
+Not implemented: HTMLMediaElement's pause() method
+ ✓ components/articles/__tests__/article-content-paragraphs.test.tsx (1 test) 163ms
+ ✓ components/flashcards/__tests__/flashcard-dashboard.test.tsx (5 tests) 148ms
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+ ✓ components/articles/__tests__/preview-article.test.tsx (2 tests) 175ms
+ ✓ app/[locale]/unauthorized/__tests__/page.test.tsx (2 tests) 113ms
+ ✓ components/switchers/__tests__/sound-toggle.test.tsx (3 tests) 137ms
+ ✓ app/[locale]/(student)/student/reedy/__tests__/page.test.tsx (3 tests) 137ms
+ ✓ app/[locale]/(student)/student/reports/__tests__/page.test.tsx (3 tests) 141ms
+ ✓ components/pwa/__tests__/install-notice.test.tsx (5 tests) 146ms
+ ✓ app/[locale]/(student)/student/__tests__/preview-pages.test.tsx (25 tests) 132ms
+ ✓ components/admin/dashboard/__tests__/layout.test.tsx (2 tests) 159ms
+ ✓ components/lesson/__tests__/lesson-card.test.tsx (3 tests) 124ms
+stderr | app/api/upload/csv/__tests__/session-school.test.ts > CSV upload session school scoping > stamps inserted users and classrooms with the session school when the stored row diverges
+Student login provisioning failed for one student: Error
+
+stderr | app/api/upload/csv/__tests__/session-school.test.ts > CSV upload session school scoping > stamps inserted users and classrooms with the session school when the stored row diverges
+{"event":"student_login_generation_failed","level":"error","timestamp":"2026-12-03T15:45:17.564Z","message":"Cannot read properties of undefined (reading 'from')"}
+
+stderr | app/api/upload/csv/__tests__/session-school.test.ts > CSV upload session school scoping > stamps school X on users and classes of a SYSTEM import and names X in the result
+Student login provisioning failed for one student: Error
+
+stderr | app/api/upload/csv/__tests__/session-school.test.ts > CSV upload session school scoping > stamps school X on users and classes of a SYSTEM import and names X in the result
+{"event":"student_login_generation_failed","level":"error","timestamp":"2026-12-03T15:45:17.594Z","message":"Cannot read properties of undefined (reading 'from')"}
+
+stderr | app/api/upload/csv/__tests__/session-school.test.ts > CSV upload session school scoping > ignores the schoolId form value of a school ADMIN and writes no audit event
+Student login provisioning failed for one student: Error
+
+stderr | app/api/upload/csv/__tests__/session-school.test.ts > CSV upload session school scoping > ignores the schoolId form value of a school ADMIN and writes no audit event
+{"event":"student_login_generation_failed","level":"error","timestamp":"2026-12-03T15:45:17.623Z","message":"Cannot read properties of undefined (reading 'from')"}
+
+ ✓ app/api/upload/csv/__tests__/session-school.test.ts (8 tests) 90ms
+ ✓ app/[locale]/teacher/reports/__tests__/page.test.tsx (2 tests) 123ms
+stderr | components/__tests__/loading-state-behavior.test.tsx > FR-2 matching game states > renders an error state when the deck fetch rejects
+Error loading matching data: Error: deck down
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/__tests__/loading-state-behavior.test.tsx:96:33
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64
+
+stderr | components/__tests__/loading-state-behavior.test.tsx > FR-2 matching game states > renders an error state when the deck fetch rejects
+Error loading matching data: Error: deck down
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/components/__tests__/loading-state-behavior.test.tsx:96:33
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64
+
+ ✓ components/__tests__/loading-state-behavior.test.tsx (7 tests) 108ms
+ ✓ components/admin/__tests__/school-select.test.tsx (2 tests) 121ms
+ ✓ app/[locale]/teacher/my-classes/__tests__/page.test.tsx (4 tests) 137ms
+ ✓ components/__tests__/intl-locale-components.test.tsx (10 tests) 123ms
+ ✓ components/__tests__/qr-card.test.tsx (4 tests) 142ms
+ ✓ app/[locale]/__tests__/time-zone.test.ts (2 tests) 234ms
+ ✓ app/[locale]/admin/reedy/__tests__/page.test.tsx (2 tests) 144ms
+ ✓ components/ui/__tests__/bucket-image.test.tsx (1 test) 99ms
+ ✓ components/__tests__/go-to-top.test.tsx (3 tests) 117ms
+ ✓ __tests__/storytime-removed.test.ts (9 tests) 95ms
+ ✓ components/__tests__/student-pictures.test.tsx (4 tests) 122ms
+ ✓ app/[locale]/(student)/student/read/__tests__/read-tabs.test.tsx (4 tests) 144ms
+ ✓ app/[locale]/(student)/settings/user-profile/__tests__/page.test.tsx (2 tests) 110ms
+ ✓ components/__tests__/forgot-password.test.tsx (1 test) 105ms
+ ✓ components/__tests__/shell-floating-layers.test.tsx (2 tests) 123ms
+ ✓ app/[locale]/(student)/student/avatar/__tests__/page.test.tsx (3 tests) 124ms
+ ✓ components/admin/dashboard/__tests__/school-picker.test.tsx (2 tests) 97ms
+ ✓ components/lesson/task/__tests__/task-vocabulary-collection.test.tsx (1 test) 139ms
+ ✓ components/student/__tests__/preview-banner.test.tsx (5 tests) 113ms
+ ✓ app/[locale]/[...not-found]/__tests__/layout.test.tsx (3 tests) 103ms
+ ✓ components/pwa/__tests__/offline-sign.test.tsx (4 tests) 100ms
+stderr | components/__tests__/audio-button-behavior.test.tsx > AudioButton uses no polling interval > plays and stops a segment without ever calling setInterval
+An update to AudioButton inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+Not implemented: HTMLMediaElement's pause() method
+ ✓ components/__tests__/audio-button-behavior.test.tsx (1 test) 90ms
+ ✓ components/student/__tests__/preview-notice.test.tsx (1 test) 91ms
+ ✓ lib/__tests__/storage-config.test.ts (12 tests) 8ms
+ ✓ components/teacher/__tests__/assign-book-form.test.tsx (2 tests) 96ms
+ ✓ components/admin/dashboard/__tests__/number-format.test.tsx (4 tests) 91ms
+ ✓ components/read-along/__tests__/read-along-passage.test.tsx (15 tests) 106ms
+stdout | __tests__/read-along-package-import.test.ts > task 7.2 the Primary player comes from the shared package > keeps the read-along test count and records the labeled count
+primary_read_along_tests=6
+read_along_test_files_distinct=12
+
+ ✓ __tests__/read-along-package-import.test.ts (6 tests) 56ms
+ ✓ lib/__tests__/client-bundle-safety.test.ts (2 tests) 59ms
+ ✓ server/utils/__tests__/assistant-feedback.test.ts (3 tests) 14ms
+ ✓ components/rpg/__tests__/live-gem.test.tsx (2 tests) 52ms
+ ✓ hooks/__tests__/use-follow-scroll.test.tsx (10 tests) 33ms
+stderr | app/api/upload/csv/__tests__/duplicates.test.ts > CSV upload duplicates (students have no email) > stores students with no email and keeps one row per name in a class
+Student login provisioning failed for one student: Error
+Student login provisioning failed for one student: Error
+
+stderr | app/api/upload/csv/__tests__/duplicates.test.ts > CSV upload duplicates (students have no email) > stores students with no email and keeps one row per name in a class
+{"event":"student_login_generation_failed","level":"error","timestamp":"2026-12-03T15:45:51.332Z","message":"Cannot read properties of undefined (reading 'from')"}
+
+ ✓ app/api/upload/csv/__tests__/duplicates.test.ts (5 tests) 42ms
+ ✓ app/[locale]/(student)/student/games/apk/[cartridgeId]/__tests__/page.test.tsx (12 tests) 41ms
+ ✓ app/[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/__tests__/projector-page.test.tsx (3 tests) 53ms
+stderr | components/ui/__tests__/chart.test.tsx > ChartContainer > gives the chart frame a fixed height
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+
+ ✓ components/ui/__tests__/chart.test.tsx (1 test) 33ms
+ ✓ app/[locale]/(student)/student/games/story/__tests__/page.test.tsx (4 tests) 48ms
+ ✓ components/articles/__tests__/article-card-saved-chip.test.tsx (3 tests) 39ms
+stderr | lib/__tests__/student-login-handlers.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+stderr | lib/__tests__/student-login-handlers.test.ts > roster handler > parses the roster with its contract before it returns it
+{"event":"student_login_error","level":"error","timestamp":"2026-12-03T15:45:57.068Z","errorName":"ZodError","code":""}
+
+stderr | lib/__tests__/student-login-handlers.test.ts > class password reset handler > parses the class sheet with its contract before it returns it
+{"event":"student_login_error","level":"error","timestamp":"2026-12-03T15:45:57.070Z","errorName":"ZodError","code":""}
+
+stderr | lib/__tests__/student-login-handlers.test.ts > one-student password reset handler > never returns a field outside its contract
+{"event":"student_login_error","level":"error","timestamp":"2026-12-03T15:45:57.073Z","errorName":"ZodError","code":""}
+
+ ✓ lib/__tests__/student-login-handlers.test.ts (42 tests) 32ms
+ ✓ app/[locale]/__tests__/layout-role-guards.test.tsx (13 tests) 38ms
+ ✓ components/admin/dashboard/__tests__/messages.test.ts (10 tests) 34ms
+ ✓ __tests__/storytime-removal-adversarial.test.ts (3 tests) 38ms
+stderr | lib/__tests__/student-login-lifetime-handlers.adversarial.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+stderr | lib/__tests__/student-login-lifetime-handlers.adversarial.test.ts > class session lifetime handler: the accepted bodies > answers 500 when the domain throws an error that is not a student login error
+{"event":"student_login_error","level":"error","timestamp":"2026-12-03T15:46:00.074Z","errorName":"Error","code":""}
+
+ ✓ lib/__tests__/student-login-lifetime-handlers.adversarial.test.ts (44 tests) 32ms
+ ✓ components/book-link/__tests__/book-link-case.test.tsx (4 tests) 24ms
+ ✓ hooks/__tests__/use-audio-segment.test.tsx (4 tests) 33ms
+ ✓ components/system/__tests__/system-dashboard-messages.test.ts (10 tests) 29ms
+ ✓ lib/__tests__/student-write-guard.test.ts (16 tests) 27ms
+ ✓ app/api/upload/classes/__tests__/session-school.test.ts (10 tests) 26ms
+ ✓ hooks/__tests__/use-install-prompt.test.tsx (10 tests) 29ms
+ ✓ hooks/__tests__/use-read-along.test.tsx (8 tests) 30ms
+stderr | app/api/assignments/__tests__/route.authorization.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+stderr | app/api/assignments/__tests__/route.authorization.test.ts > assignments routes authorization > GET one: 403 for a teacher of another class
+Model Error - getAssignmentById: AssignmentForbiddenError: Forbidden
+    at getAssignmentById (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/server/models/assignmentModel.ts:335:28)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at fetchAssignmentById (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/server/controllers/assignmentController.ts:373:24)
+    at Module.GET (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/app/api/assignments/[id]/route.ts:13:10)
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/app/api/assignments/__tests__/route.authorization.test.ts:163:13
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+ ✓ app/api/assignments/__tests__/route.authorization.test.ts (21 tests) 23ms
+ ✓ components/dashboard/__tests__/user-heatmap-chart.test.tsx (1 test) 25ms
+ ✓ lib/help/__tests__/videos.test.ts (7 tests) 25ms
+stderr | app/api/flashcard/decks/[deckId]/__tests__/game-submit.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+stdout | app/api/flashcard/decks/[deckId]/__tests__/game-submit.test.ts > words-for-ordering POST > keeps the staff preview guard first
+{"event":"preview_write_refused","level":"info","timestamp":"2026-12-03T15:46:10.105Z","operation":"flashcard_game_word_order","role":"TEACHER"}
+
+stdout | app/api/flashcard/decks/[deckId]/__tests__/game-submit.test.ts > sentences-for-matching POST > keeps the staff preview guard first
+{"event":"preview_write_refused","level":"info","timestamp":"2026-12-03T15:46:10.109Z","operation":"flashcard_game_matching","role":"TEACHER"}
+
+stdout | app/api/flashcard/decks/[deckId]/__tests__/game-submit.test.ts > sentences-for-ordering POST > keeps the staff preview guard first
+{"event":"preview_write_refused","level":"info","timestamp":"2026-12-03T15:46:10.112Z","operation":"flashcard_game_sentence_order","role":"TEACHER"}
+
+stdout | app/api/flashcard/decks/[deckId]/__tests__/game-submit.test.ts > sentences-for-cloze POST > keeps the staff preview guard first
+{"event":"preview_write_refused","level":"info","timestamp":"2026-12-03T15:46:10.115Z","operation":"flashcard_game_cloze","role":"TEACHER"}
+
+ ✓ app/api/flashcard/decks/[deckId]/__tests__/game-submit.test.ts (36 tests) 23ms
+stderr | app/api/v1/apk/__tests__/routes.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+stderr | app/api/v1/apk/__tests__/routes.test.ts > Primary APK routes > returns an internal error when the answer audio content cannot be built
+{"event":"apk_content_failed","level":"error","timestamp":"2026-12-03T15:46:10.796Z"}
+
+ ✓ app/api/v1/apk/__tests__/routes.test.ts (13 tests) 28ms
+stderr | actions/__tests__/preview-write-guard.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+stdout | actions/__tests__/preview-write-guard.test.ts
+[FSRS-6]auto fill w from 19 to 21 length
+
+stderr | actions/__tests__/preview-write-guard.test.ts > server actions refuse staff in Preview mode > reviewCard passes the guard for a student
+Error processing card review: Error: Card not found
+    at Module.reviewCard (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/actions/flashcard.ts:766:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/actions/__tests__/preview-write-guard.test.ts:90:20
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+ ✓ actions/__tests__/preview-write-guard.test.ts (50 tests) 23ms
+ ✓ actions/__tests__/classroom.authorization.test.ts (2 tests) 19ms
+stderr | actions/__tests__/flashcard-dashboard-data.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ actions/__tests__/flashcard-dashboard-data.test.ts (3 tests) 19ms
+ ✓ app/api/users/[id]/__tests__/users-id-route.rank-check.test.ts (17 tests) 21ms
+ ✓ lib/pwa/__tests__/service-worker.test.ts (17 tests) 17ms
+ ✓ app/api/v1/help/events/__tests__/route.test.ts (7 tests) 18ms
+ ✓ lib/read-along/__tests__/align.test.ts (42 tests) 22ms
+ ✓ components/pwa/__tests__/service-worker-register.test.tsx (3 tests) 17ms
+ ✓ app/[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/rehearsal/__tests__/page.test.tsx (1 test) 21ms
+ ✓ components/book-link/__tests__/book-landing.test.tsx (4 tests) 21ms
+ ✓ lib/__tests__/intl-locale.test.ts (4 tests) 21ms
+stderr | server/controllers/__tests__/classroomController.authorization.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+stderr | server/controllers/__tests__/classroomController.authorization.test.ts > classroom controller authorization > returns not found when a teacher does not own the classroom
+Error enrolling student: Error: Classroom not found or access denied
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/server/controllers/__tests__/classroomController.authorization.test.ts:209:7
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64
+
+ ✓ server/controllers/__tests__/classroomController.authorization.test.ts (8 tests) 19ms
+ ✓ server/controllers/__tests__/create-update-body.test.ts (19 tests) 16ms
+stderr | app/api/licenses/__tests__/license-scope.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/licenses/__tests__/license-scope.test.ts (9 tests) 16ms
+ ✓ components/avatar/__tests__/portrait-canvas.test.ts (2 tests) 15ms
+ ✓ lib/__tests__/student-view.test.ts (11 tests) 16ms
+stderr | server/models/__tests__/assignmentModel.due-filter.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/assignmentModel.due-filter.test.ts (3 tests) 18ms
+ ✓ app/api/upload/classes/__tests__/route.test.ts (5 tests) 18ms
+ ✓ app/api/assistant/lesson-chatbot/__tests__/route.test.ts (12 tests) 17ms
+ ✓ app/api/voice/sessions/__tests__/route.test.ts (3 tests) 17ms
+stderr | app/api/v1/apk/__tests__/practice.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/v1/apk/__tests__/practice.test.ts (9 tests) 17ms
+ ✓ app/api/users/__tests__/cross-tenant-reads.test.ts (10 tests) 16ms
+ ✓ lib/__tests__/default-locale.test.ts (8 tests) 16ms
+stderr | app/api/users/me/school/__tests__/route.authorization.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/users/me/school/__tests__/route.authorization.test.ts (8 tests) 14ms
+ ✓ app/api/articles/questions/[articleId]/__tests__/route.test.ts (11 tests) 15ms
+stderr | app/api/upload/csv/__tests__/student-login.test.ts > CSV upload student login generation (FR-6) > reports the students whose login could not be stored
+{"event":"student_login_generation_failed","level":"error","timestamp":"2026-12-03T15:46:29.307Z","count":1}
+
+stderr | app/api/upload/csv/__tests__/student-login.test.ts > CSV upload student login generation (FR-6) > still finishes the upload when login generation fails
+{"event":"student_login_generation_failed","level":"error","timestamp":"2026-12-03T15:46:29.309Z","message":"boom"}
+
+ ✓ app/api/upload/csv/__tests__/student-login.test.ts (3 tests) 14ms
+ ✓ app/api/v1/quest/__tests__/routes.test.ts (3 tests) 15ms
+ ✓ app/api/lessons/[articleId]/__tests__/route.test.ts (5 tests) 14ms
+ ✓ lib/__tests__/utils.test.ts (36 tests) 11ms
+stderr | app/api/upload/csv/__tests__/temp-file-cleanup.test.ts > CSV upload temp file cleanup > deletes the temp file when the import throws with 500
+{"event":"csv_upload_failed","level":"error","timestamp":"2026-12-03T15:46:30.982Z","error":{"name":"Error","message":"parse boom","stack":"Error: parse boom\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/app/api/upload/csv/__tests__/temp-file-cleanup.test.ts:115:13\n    at Mock (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/spy/dist/index.js:332:34)\n    at Module.POST (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/app/api/upload/csv/route.ts:174:21)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/app/api/upload/csv/__tests__/temp-file-cleanup.test.ts:117:22\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"}}
+
+ ✓ app/api/upload/csv/__tests__/temp-file-cleanup.test.ts (5 tests) 14ms
+ ✓ app/api/v1/avatar/__tests__/routes.test.ts (3 tests) 14ms
+stderr | app/api/v1/apk/__tests__/practice-preview.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/v1/apk/__tests__/practice-preview.test.ts (6 tests) 13ms
+stderr | app/api/upload/classes/__tests__/temp-file-cleanup.test.ts > classes upload temp file cleanup > deletes the temp file when parsing fails (400)
+{"event":"classes_upload_csv_parse_failed","level":"error","timestamp":"2026-12-03T15:46:32.951Z","error":{"name":"Error","message":"parse boom","stack":"Error: parse boom\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/app/api/upload/classes/__tests__/temp-file-cleanup.test.ts:102:13\n    at Mock (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/spy/dist/index.js:332:34)\n    at Module.POST (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/app/api/upload/classes/route.ts:285:17)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/app/api/upload/classes/__tests__/temp-file-cleanup.test.ts:104:22\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"}}
+
+ ✓ app/api/upload/classes/__tests__/temp-file-cleanup.test.ts (4 tests) 13ms
+ ✓ app/api/v1/apk/__tests__/challenge-routes.test.ts (4 tests) 13ms
+ ✓ app/api/class-books/[classBookId]/progress/__tests__/route.test.ts (3 tests) 12ms
+ ✓ components/__tests__/broken-ux-fixes.test.ts (2 tests) 9ms
+ ✓ configs/__tests__/sidebar-messages.test.ts (6 tests) 12ms
+stderr | app/api/users/me/school/__tests__/route.self-serve.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/users/me/school/__tests__/route.self-serve.test.ts (5 tests) 14ms
+ ✓ server/controllers/__tests__/teacherController.move.test.ts (7 tests) 13ms
+ ✓ app/api/articles/__tests__/article-by-id.test.ts (9 tests) 11ms
+stdout | actions/__tests__/story-question.test.ts > submitChapterMcq > saves nothing in staff preview
+{"event":"preview_write_refused","level":"info","timestamp":"2026-12-03T15:46:35.475Z","operation":"submit_chapter_mcq","role":"TEACHER"}
+
+stdout | actions/__tests__/story-question.test.ts > submitChapterWritten > saves nothing in staff preview
+{"event":"preview_write_refused","level":"info","timestamp":"2026-12-03T15:46:35.479Z","operation":"submit_chapter_written","role":"ADMIN"}
+
+ ✓ actions/__tests__/story-question.test.ts (12 tests) 12ms
+stderr | lib/games/__tests__/completion.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ lib/games/__tests__/completion.test.ts (18 tests) 10ms
+ ✓ server/controllers/__tests__/classroomController.grade.test.ts (7 tests) 11ms
+ ✓ app/api/voice/sessions/[sessionId]/end/__tests__/route.test.ts (3 tests) 12ms
+ ✓ server/controllers/__tests__/teacherController.update-body.test.ts (6 tests) 10ms
+stderr | components/__tests__/broken-ux-server-behavior.test.tsx
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ components/__tests__/broken-ux-server-behavior.test.tsx (3 tests) 11ms
+stderr | app/api/users/me/school/admins/__tests__/route.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/users/me/school/admins/__tests__/route.test.ts (3 tests) 11ms
+stderr | server/controllers/__tests__/password-validation.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/controllers/__tests__/password-validation.test.ts (7 tests) 11ms
+stderr | app/api/schools/ranking/__tests__/route.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/schools/ranking/__tests__/route.test.ts (8 tests) 11ms
+ ✓ app/api/users/me/school/seat-holders/__tests__/route.test.ts (6 tests) 11ms
+ ✓ actions/__tests__/lesson-games.test.ts (13 tests) 10ms
+ ✓ lib/ai/__tests__/models.test.ts (9 tests) 11ms
+stderr | actions/__tests__/staff-preview-reads.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+stdout | actions/__tests__/staff-preview-reads.test.ts
+[FSRS-6]auto fill w from 19 to 21 length
+
+ ✓ actions/__tests__/staff-preview-reads.test.ts (4 tests) 8ms
+stderr | server/utils/__tests__/passwordEvents.test.ts > afterPasswordWrite > keeps the audit best-effort when it fails
+{"event":"password_write_audit_failed","level":"error","timestamp":"2026-12-03T15:46:42.698Z","message":"y"}
+
+stderr | server/utils/__tests__/passwordEvents.test.ts > afterPasswordWrite > surfaces a failed revocation to the caller
+{"event":"password_write_session_revocation_failed","level":"error","timestamp":"2026-12-03T15:46:42.700Z","message":"x"}
+
+stderr | server/utils/__tests__/passwordEvents.test.ts > auditUserDeleted > records a user:deleted event and never throws
+{"event":"account_delete_audit_failed","level":"error","timestamp":"2026-12-03T15:46:42.701Z","message":"y"}
+
+ ✓ server/utils/__tests__/passwordEvents.test.ts (6 tests) 8ms
+stderr | server/controllers/__tests__/assignmentController.validation.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/controllers/__tests__/assignmentController.validation.test.ts (5 tests) 10ms
+ ✓ app/api/users/search/__tests__/route.test.ts (4 tests) 12ms
+ ✓ server/controllers/__tests__/classroomController.teachers.test.ts (4 tests) 11ms
+ ✓ app/api/users/[id]/__tests__/route.test.ts (6 tests) 11ms
+stderr | app/api/classrooms/__tests__/route.school-filter.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/classrooms/__tests__/route.school-filter.test.ts (3 tests) 9ms
+ ✓ lib/games/__tests__/catalog.test.ts (15 tests) 8ms
+ ✓ app/api/users/me/__tests__/route.test.ts (6 tests) 10ms
+stderr | app/api/users/me/school/admins/[adminId]/__tests__/route.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/users/me/school/admins/[adminId]/__tests__/route.test.ts (7 tests) 10ms
+stderr | app/api/licenses/__tests__/license-authorization.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/licenses/__tests__/license-authorization.test.ts (6 tests) 9ms
+ ✓ actions/__tests__/flashcard-chapter.test.ts (6 tests) 10ms
+ ✓ lib/book-link/__tests__/open-book-link.test.ts (15 tests) 10ms
+stderr | app/api/classrooms/__tests__/route.admin-session.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/classrooms/__tests__/route.admin-session.test.ts (3 tests) 12ms
+ ✓ app/api/upload/csv/cleanup/__tests__/route.test.ts (4 tests) 8ms
+stderr | app/api/flashcard/decks/[deckId]/__tests__/ordering-get.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/flashcard/decks/[deckId]/__tests__/ordering-get.test.ts (2 tests) 10ms
+ ✓ lib/__tests__/proxy-root-home.test.ts (7 tests) 8ms
+ ✓ styles/__tests__/globals-tokens.test.ts (15 tests) 7ms
+ ✓ app/[locale]/(student)/student/stories/__tests__/legacy-redirect.test.ts (7 tests) 8ms
+stderr | app/api/users/me/school/__tests__/route.delete-role.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/users/me/school/__tests__/route.delete-role.test.ts (6 tests) 9ms
+ ✓ server/utils/__tests__/middleware.dev-header.test.ts (1 test) 9ms
+ ✓ lib/__tests__/authorization.test.ts (27 tests) 9ms
+ ✓ server/controllers/__tests__/classBookController.test.ts (5 tests) 9ms
+stderr | app/api/upload/csv/__tests__/route.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/upload/csv/__tests__/route.test.ts (3 tests) 9ms
+ ✓ server/utils/__tests__/assistant-chapter.test.ts (6 tests) 7ms
+ ✓ lib/games/__tests__/answer-audio.test.ts (3 tests) 6ms
+ ✓ actions/__tests__/finish-quiz-existing-row.test.ts (5 tests) 8ms
+ ✓ lib/__tests__/proxy-callback.test.ts (6 tests) 8ms
+ ✓ lib/help/__tests__/match.test.ts (13 tests) 7ms
+ ✓ app/api/users/activitylog/[id]/__tests__/route.test.ts (3 tests) 8ms
+stderr | actions/__tests__/lesson-attempts.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ actions/__tests__/lesson-attempts.test.ts (5 tests) 7ms
+stderr | server/controllers/__tests__/assignmentController.forbidden.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+stderr | server/controllers/__tests__/assignmentController.forbidden.test.ts > fetchAssignmentById cross-tenant denial > still returns 500 for unexpected failures
+{"event":"assignment_fetch_failed","level":"error","timestamp":"2026-12-03T15:46:55.771Z","error":{"name":"Error","message":"db down","stack":"Error: db down\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/server/controllers/__tests__/assignmentController.forbidden.test.ts:35:47\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}}
+
+ ✓ server/controllers/__tests__/assignmentController.forbidden.test.ts (2 tests) 8ms
+ ✓ components/__tests__/component-deduplication.test.ts (29 tests) 7ms
+ ✓ server/models/__tests__/schoolLicenseView.test.ts (9 tests) 8ms
+stderr | app/api/flashcard/decks/[deckId]/__tests__/matching-get.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/flashcard/decks/[deckId]/__tests__/matching-get.test.ts (1 test) 8ms
+ ✓ components/lesson/task/__tests__/lesson-games-messages.test.ts (5 tests) 8ms
+ ✓ lib/read-along/__tests__/profile.test.ts (5 tests) 10ms
+stderr | server/models/__tests__/assignmentModel.school-scope.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+stderr | server/models/__tests__/assignmentModel.school-scope.test.ts > getAssignmentById school scope > denies a teacher reading another school's assignment
+Model Error - getAssignmentById: AssignmentForbiddenError: Forbidden
+    at Module.getAssignmentById (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/server/models/assignmentModel.ts:323:15)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/server/models/__tests__/assignmentModel.school-scope.test.ts:84:5
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+stderr | server/models/__tests__/assignmentModel.school-scope.test.ts > getAssignmentById school scope > denies an unenrolled student
+Model Error - getAssignmentById: AssignmentForbiddenError: Forbidden
+    at Module.getAssignmentById (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/server/models/assignmentModel.ts:326:15)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/server/models/__tests__/assignmentModel.school-scope.test.ts:95:5
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+stderr | server/models/__tests__/assignmentModel.school-scope.test.ts > getAssignmentById school scope > refuses a same-school teacher who does not teach the class
+Model Error - getAssignmentById: AssignmentForbiddenError: Forbidden
+    at Module.getAssignmentById (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/server/models/assignmentModel.ts:335:28)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage/server/models/__tests__/assignmentModel.school-scope.test.ts:119:5
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+ ✓ server/models/__tests__/assignmentModel.school-scope.test.ts (4 tests) 8ms
+stderr | server/models/__tests__/classroomModel.activity-chunks.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/classroomModel.activity-chunks.test.ts (3 tests) 9ms
+ ✓ lib/__tests__/paragraph-utils.test.ts (25 tests) 8ms
+stderr | app/api/classrooms/__tests__/route.system-school.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ app/api/classrooms/__tests__/route.system-school.test.ts (2 tests) 7ms
+ ✓ lib/story-games/__tests__/completion.test.ts (3 tests) 8ms
+ ✓ lib/observability/__tests__/logger.test.ts (2 tests) 7ms
+ ✓ lib/__tests__/sounds.test.ts (4 tests) 10ms
+stderr | app/api/flashcard/__tests__/flashcard-schema-contract.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+stdout | app/api/flashcard/__tests__/flashcard-schema-contract.test.ts
+[FSRS-6]auto fill w from 19 to 21 length
+
+ ✓ app/api/flashcard/__tests__/flashcard-schema-contract.test.ts (2 tests) 7ms
+stderr | server/controllers/__tests__/teacherController.school-filter.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/controllers/__tests__/teacherController.school-filter.test.ts (3 tests) 7ms
+ ✓ app/api/voice/entitlement/__tests__/route.test.ts (2 tests) 7ms
+ ✓ actions/__tests__/lesson-summary-game-xp.test.ts (3 tests) 6ms
+ ✓ actions/__tests__/finish-quiz-evidence.test.ts (2 tests) 6ms
+ ✓ app/[locale]/b/[book]/[n]/__tests__/page.test.tsx (3 tests) 6ms
+ ✓ app/[locale]/(student)/student/games/vocabulary/[gameId]/__tests__/page.test.tsx (5 tests) 7ms
+ ✓ app/__tests__/manifest.test.ts (5 tests) 6ms
+ ✓ lib/cutover/temporary-passwords.test.ts (5 tests) 7ms
+ ✓ app/[locale]/b/[book]/[n]/writing/__tests__/page.test.tsx (4 tests) 6ms
+ ✓ app/[locale]/__tests__/unknown-path.test.ts (1 test) 6ms
+ ✓ __tests__/avatar-pack.test.ts (2 tests) 5ms
+ ✓ app/api/articles/__tests__/route.test.ts (2 tests) 7ms
+ ✓ lib/__tests__/primary-evidence-sql.test.ts (2 tests) 8ms
+ ✓ components/book-link/__tests__/book-link-messages.test.ts (6 tests) 6ms
+ ✓ app/[locale]/(student)/student/games/sentences/[gameId]/__tests__/page.test.tsx (2 tests) 5ms
+ ✓ scripts/help/__tests__/stage-lib.test.ts (10 tests) 5ms
+ ✓ actions/__tests__/user-activity-xp.test.ts (4 tests) 7ms
+ ✓ server/controllers/__tests__/userController.school-scope.test.ts (3 tests) 5ms
+ ✓ lib/read-along/__tests__/position.test.ts (17 tests) 6ms
+ ✓ i18n/__tests__/public-fallback.test.ts (4 tests) 5ms
+ ✓ actions/__tests__/avatar.test.ts (2 tests) 5ms
+ ✓ components/teacher/__tests__/teacher-home-messages.test.ts (5 tests) 6ms
+ ✓ actions/__tests__/class-books-teach-again.test.ts (2 tests) 6ms
+ ✓ lib/__tests__/audio-highlight.test.ts (15 tests) 6ms
+stderr | server/models/__tests__/userModel.attempt-history.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/userModel.attempt-history.test.ts (4 tests) 10ms
+stderr | server/models/__tests__/userModel.article-records.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/userModel.article-records.test.ts (1 test) 7ms
+ ✓ actions/__tests__/flashcard-ordering-fields.behavior.test.ts (1 test) 6ms
+ ✓ configs/__tests__/admin-page-config.test.ts (11 tests) 6ms
+ ✓ app/[locale]/__tests__/layout-metadata.test.ts (5 tests) 5ms
+stderr | lib/__tests__/route-policies.contract.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ lib/__tests__/route-policies.contract.test.ts (4 tests) 6ms
+ ✓ lib/help/__tests__/areas.test.ts (4 tests) 5ms
+stderr | lib/__tests__/permissions.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ lib/__tests__/permissions.test.ts (9 tests) 5ms
+ ✓ components/teacher/__tests__/print-lesson-messages.test.ts (9 tests) 5ms
+ ✓ lib/__tests__/authorization.xp-award.test.ts (11 tests) 6ms
+stderr | server/utils/__tests__/auth.admin-permissions.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/utils/__tests__/auth.admin-permissions.test.ts (9 tests) 5ms
+ ✓ components/lesson/task/__tests__/lesson-restart-messages.test.ts (6 tests) 5ms
+stderr | lib/__tests__/route-policies.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ lib/__tests__/route-policies.test.ts (6 tests) 5ms
+ ✓ components/teacher/__tests__/class-book-messages.test.ts (4 tests) 9ms
+ ✓ components/teacher/__tests__/teacher-home-translations.test.ts (5 tests) 5ms
+ ✓ actions/__tests__/article-actions.authorization.test.ts (1 test) 4ms
+ ✓ lib/__tests__/primary-evidence-backfill.test.ts (5 tests) 3ms
+stderr | server/xp/__tests__/award-question-xp.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/xp/__tests__/award-question-xp.test.ts (2 tests) 6ms
+ ✓ app/[locale]/b/[book]/[n]/[...rest]/__tests__/page.test.tsx (2 tests) 4ms
+ ✓ lib/__tests__/safe-callback-path.test.ts (6 tests) 6ms
+ ✓ components/__tests__/signup-page-redirect.test.tsx (1 test) 3ms
+stderr | server/models/__tests__/lessonModel.word-rows.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/lessonModel.word-rows.test.ts (2 tests) 4ms
+ ✓ actions/__tests__/flashcard.authorization.test.ts (3 tests) 4ms
+ ✓ lib/book-link/__tests__/tutor-url.test.ts (7 tests) 4ms
+ ✓ app/[locale]/(student)/student/read/[articleId]/writing/__tests__/page.test.tsx (1 test) 4ms
+stderr | server/models/__tests__/assignmentModel.status-filter.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/assignmentModel.status-filter.test.ts (1 test) 4ms
+ ✓ actions/__tests__/signupAction.test.ts (1 test) 3ms
+stderr | lib/__tests__/route-policies-admin.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ lib/__tests__/route-policies-admin.test.ts (2 tests) 4ms
+stderr | server/models/__tests__/assignmentModel.activity.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/models/__tests__/assignmentModel.activity.test.ts (2 tests) 4ms
+ ✓ lib/rpg/__tests__/renderer.test.ts (5 tests) 3ms
+ ✓ lib/__tests__/lesson-progress.test.ts (5 tests) 3ms
+ ✓ server/utils/__tests__/school-access.test.ts (8 tests) 4ms
+ ✓ configs/__tests__/teacher-page-config.test.ts (8 tests) 3ms
+ ✓ lib/__tests__/host-proof-playwright-config.test.ts (3 tests) 3ms
+stderr | lib/__tests__/proxy-matcher.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ lib/__tests__/proxy-matcher.test.ts (9 tests) 4ms
+ ✓ lib/__tests__/auth-strength.test.ts (6 tests) 4ms
+ ✓ lib/__tests__/host-proof-test-config.test.ts (3 tests) 3ms
+ ✓ components/dashboard/__tests__/user-activity-chart-data.test.ts (2 tests) 4ms
+ ✓ lib/__tests__/cache-behavior.test.ts (2 tests) 3ms
+ ✓ lib/book-link/__tests__/signin-href.test.ts (1 test) 3ms
+stderr | server/controllers/__tests__/assignmentController.students.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ server/controllers/__tests__/assignmentController.students.test.ts (2 tests) 3ms
+ ✓ app/api/upload/__tests__/no-console-error.test.ts (4 tests) 3ms
+ ✓ lib/flashcard-snapshot.test.ts (1 test) 4ms
+ ✓ app/api/auth/reset-password/__tests__/route.test.ts (1 test) 3ms
+ ✓ lib/pwa/__tests__/next-config-headers.test.ts (2 tests) 3ms
+ ✓ lib/__tests__/permissions-client-safe.test.ts (1 test) 2ms
+ ✓ app/[locale]/__tests__/root-viewport.test.ts (1 test) 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  components/__tests__/component-deduplication-behavior.test.tsx [ components/__tests__/component-deduplication-behavior.test.tsx ]
+ FAIL  components/__tests__/loading-state-flow.behavior.test.tsx [ components/__tests__/loading-state-flow.behavior.test.tsx ]
+Error: ENOENT: no such file or directory, open '/@fs/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/packages/sales-knowledge/dist/data/evidence/release-candidate.json'
+ ❯ loadPackagedSalesEvidenceBytes ../../packages/sales-knowledge/dist/evidence.js:80:32
+     78| export function loadPackagedSalesEvidenceBytes() {
+     79|     return {
+     80|         releaseCandidateBytes: readFileSync(resolvePackagedEvidencePat…
+       |                                ^
+     81|         approvalBytes: readFileSync(resolvePackagedEvidencePath(new UR…
+     82|         seedBytes: readFileSync(resolvePackagedEvidencePath(new URL(".…
+ ❯ ../../packages/sales-knowledge/dist/data.js:10:8
+ ❯ ../../packages/sales-knowledge/dist/index.js:8:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/__tests__/api-no-direct-db.test.ts > AC-1: no direct @reading-advantage/db imports in app/api routes > fails a NEW direct @reading-advantage/db import in a route.ts
+AssertionError: Direct db-client import count: 1. Routes must reach the database through createTenantDB (see measure/archive/primary_structural_alignment_20260912 AC-1): app/api/v1/help/events/route.ts: expected [ 'app/api/v1/help/events/route.ts' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "app/api/v1/help/events/route.ts",[39m
+[31m+ ][39m
+
+ ❯ lib/__tests__/api-no-direct-db.test.ts:97:7
+     95|         `(see measure/archive/primary_structural_alignment_20260912 AC…
+     96|         `${offenders.join(", ")}`,
+     97|     ).toEqual([]);
+       |       ^
+     98|   });
+     99|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  lib/__tests__/preview-guard-coverage.test.ts > preview guard coverage > guards every non-GET handler under the student API folders
+AssertionError: expected [ 'articles/[articleId]/route.ts' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "articles/[articleId]/route.ts",[39m
+[31m+ ][39m
+
+ ❯ lib/__tests__/preview-guard-coverage.test.ts:82:49
+     80|
+     81|   it("guards every non-GET handler under the student API folders", () …
+     82|     expect(unguardedWriteRoutes(files, EXEMPT)).toEqual([]);
+       |                                                 ^
+     83|   });
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  components/nav/__tests__/app-nav.test.tsx > nav item lists per role > keeps the current admin and SYSTEM menu items
+AssertionError: expected [ 'systemdashboard', 'schools', …(2) ] to deeply equal [ 'systemdashboard', 'schools', …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "systemdashboard",[22m
+[2m    "schools",[22m
+[2m    "licenses",[22m
+[31m+   "helpreport",[39m
+[2m  ][22m
+
+ ❯ components/nav/__tests__/app-nav.test.tsx:74:70
+     72|       "schoollicense",
+     73|     ]);
+     74|     expect(areaConfigs.system.sidebarNav?.map((item) => item.title)).t…
+       |                                                                      ^
+     75|       "systemdashboard",
+     76|       "schools",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  app/[locale]/(student)/student/read/stories/[storyId]/[chapterNumber]/__tests__/chapter-page.test.tsx > chapter page > shows the chapter number, the title, the passage, and the player
+Error: [2mexpect([22m[31melement[39m[2m).toHaveAttribute([22m[32m[32m"src"[32m[39m[2m, [22m[32m[32mStringContaining "images/story/cl123.png"[32m[39m[2m) // element.getAttribute("src") === StringContaining "images/story/cl123.png"[22m
+
+Expected the element to have attribute:
+[32m  src=StringContaining "images/story/cl123.png"[39m
+Received:
+[31m  src="http://localhost:3000/_next/image?url=https%3A%2F%2Fstorage.googleapis.com%2Fprimary-app-storage%2Fimages%2Fstory%2Fcl123.png&w=2048&q=75"[39m
+ ❯ app/[locale]/(student)/student/read/stories/[storyId]/[chapterNumber]/__tests__/chapter-page.test.tsx:119:66
+    117|     expect(audio.getAttribute("src")).toContain("audios/story/chapter/…
+    118|     expect(screen.getByRole("button", { name: "Listen and read along" …
+    119|     expect(screen.getByRole("img", { name: "Chapter picture" })).toHav…
+       |                                                                  ^
+    120|       "src",
+    121|       expect.stringContaining("images/story/cl123.png"),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+
+ Test Files  6 failed | 396 passed (402)
+      Tests  4 failed | 2860 passed (2864)
+   Start at  22:39:27
+   Duration  474.61s (transform 12.64s, setup 0ms, import 221.13s, tests 112.17s, environment 91.92s)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/primary-closeout-final.json
+TESTS_EXIT=1
+SWAPFREE_KIB_END=7722272
+DISK_FREE_MB_END=463337
+EXIT=1
+ELAPSED_S=476

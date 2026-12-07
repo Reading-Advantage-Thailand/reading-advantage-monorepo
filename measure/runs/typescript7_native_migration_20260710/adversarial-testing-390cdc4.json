@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 5: Tooling exceptions (future, 1 to 2 working days)",
+  "baseline_sha": "390cdc418663c6c321fdb61df93ea304b229f01b",
+  "role_base_sha": "390cdc418663c6c321fdb61df93ea304b229f01b",
+  "audited_head_sha": "390cdc418663c6c321fdb61df93ea304b229f01b",
+  "phase_base_sha": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "status": "fail",
+  "summary": "The baseline passes 59 tests. D5 and the additional D3 raw-report check miss material mutations. H2 did not run because the heavy slot wait timed out.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] D5: measure/tests/test_typescript7_native_migration_phase5_tooling.py:3307, P5CandidateTests.test_candidate_patch_scope accepts the unapproved packages/activity-tutorial/src/phase5-adv-scratch.ts file. _no_pin_patch_paths at line 2578 derives allowed imports from the mutable candidate. The same added file without a consumer import fails. Minimal change: derive approved local imports from the immutable phase base or an explicit approved list, not from the candidate.",
+    "F2 [Major] D3: measure/tests/test_typescript7_native_migration_phase5_tooling.py:3074 and :3137, P5CandidateTests.test_candidate_gates_compare_control and test_candidate_gate_entries_valid pass when raw-logs/N3-candidate-tests.json changes the status of packages/domain/src/primary-books/__tests__/sync-print-kit.test.ts, test 'sync-print-kit copies the allowlisted files and records the commit', from passed to failed. The summary is unchanged. Both guards read the summary rather than recompute the failure set from test_list. Minimal change: load the compact reports and compare recomputed failure sets with the summary before applying the existing allowed-failure rule.",
+    "F3 [Minor] Attack 2: test_candidate_typescript_instances passes the manifest-only blanket alias. The alias and root-freeze guards reject it. The instances guard rejects the resulting installed 5.9.3 root.",
+    "F4 [Minor] D1: test_no_blanket_alias_on_candidate accepts a wildcard parent selector. test_typescript_eslint_pin_scope_narrow rejects it."
+  ],
+  "evidence": [
+    "Candidate HEAD: 8c904c5287571d96f3cbd77bd770133e57bcaca9. Baseline: 59 tests in 29.451 seconds, exit 0, OK. The scratch trees held copies of the original role, candidate, and probe. Only the copied evidence paths changed for relocation.",
+    "1 CAUGHT: change role pnpm-workspace.yaml overrides.typescript from 5.9.3 to 7.0.2. test_root_files_equal_phase_base and test_root_pin_values exit 1. H2 did not run; the slot wait reaches the 50-second limit (exit 124, no output).",
+    "2 CAUGHT: replace candidate overrides.typescript 7.0.2 with npm:typescript@5.9.3. test_no_blanket_alias_on_candidate and test_root_files_frozen_on_candidate exit 1. test_candidate_typescript_instances exits 0 for the manifest-only edit (Minor), then exits 1 when the installed root resolves to the existing 5.9.3 copy.",
+    "3 CAUGHT: change candidate root override to 5.9.3 and use the installed 5.9.3 copy as the root resolution, keeping the tool pins. test_candidate_cli, test_check_types_workspaces_use_ts7 and test_root_files_frozen_on_candidate exit 1.",
+    "4 CAUGHT: make the analyzer workspace's local TypeScript resolution point to the actual installed 5.9.3 copy. test_check_types_workspaces_use_ts7 exits 1.",
+    "5 CAUGHT: set the marketing checker replacement name to oxc-parser and class to ast-parser in tool-decisions.json. test_decision_rules exits 1 on getTypeAtLocation.",
+    "6 CAUGHT: move ModuleKind from present_members to absent_members in the domain-print-sync row. test_absent_present_recomputed exits 1 on the mismatched present set.",
+    "7 CAUGHT: set candidate-record.json cli.candidate_log to cli.control_log; test_candidate_cli exits 1 on Version 5.9.3. Point the candidate N2 gate entry to N2.log and copy the control entry's start_epoch and elapsed_s; test_candidate_gate_entries_valid exits 1 on the missing Node version label.",
+    "8 CAUGHT: add packages/activity-tutorial/src/phase5-adv-import.ts importing typescript, with a never comment. Add projectService: true to packages/config/eslint/index.js. test_unlisted_importers_closed and test_eslint_not_type_aware exit 1.",
+    "D1 CAUGHT overall: add a candidate wildcard parent selector for typescript at 5.9.3. test_no_blanket_alias_on_candidate exits 0 (Minor); test_typescript_eslint_pin_scope_narrow exits 1.",
+    "D2 CAUGHT: add a check script with tsc --noEmit to candidate packages/config/package.json. test_no_tsc_bin_shadowing exits 1 because the script resolves 5.9.3.",
+    "D3 CAUGHT for summary: append fixture.test.ts::new unrelated failing test to the candidate N3 failing_tests list. test_candidate_gates_compare_control exits 1. MISSED for raw report: change the first compact candidate N3 test status to failed, leaving the summary unchanged. Both comparison and gate-entry guards exit 0 (Major).",
+    "D4 CAUGHT: set strict to false in the candidate reading-advantage jest transform compiler options. test_candidate_jest_transform_keeps_control_options exits 1 on true versus false.",
+    "D5 MISSED: test_candidate_patch_scope exits 0 on the full generated diff that adds a harmless local fixture and an import from the no-pin checker. The same full diff without the import exits 1 (Major).",
+    "A7: attack 8 catches the importer despite the never comment. A4 marker consistency is outside this module. A5: the cited baseline suite exits 0.",
+    "Scratch directory removed. No original role or candidate file changed during the attacks. No commit, network request, push or deployment occurred. The first batch waited for a heavy slot; the shell tool moved it to background at its timeout. The role terminated that wrapper before the light probes ran.",
+    "This artifact records the previous run. No new attack ran during the artifact transfer."
+  ],
+  "commands": [
+    "PROJECT_TESTS=HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' && PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CTRL_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' P5_PROBE_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probe' P5_CAND_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/candidate' P5_GREEN_COMMITS='489f608 50fc880 e16446a 0be12f5 6113f58 ebe557b 98d96ee 007afe4 390cdc4' python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling\"",
+    "python3 /home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probes.py",
+    "python3 /home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/extra.py",
+    "timeout 50s env HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 COREPACK_ENABLE_NETWORK=0 pnpm_config_offline=true bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' && CI=true timeout 600 corepack pnpm@11.8.0 exec vitest run tests/security-upgrade-version-guard.test.ts --maxWorkers=1\""
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/adversarial-testing-390cdc4.json",
+    "measure/runs/typescript7_native_migration_20260710/adversarial-testing-390cdc4.log"
+  ],
+  "test_strategy_violations": [
+    "D5 patch scope must reject an unapproved path. The guard accepts the full changed patch.",
+    "The N3 comparison rule requires comparison by actual test file and test name. The guards accept inconsistent raw results and summary."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The baseline passes but test_candidate_patch_scope does not enforce the planned boundary."},
+    {"axis": "test_meaning", "score": 3, "evidence": "D5 and the additional D3 raw-report probe exit 0 on a changed input that should fail."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The original trees were clean after the probes, but the patch guard permits an unapproved path."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The baseline and targeted results have command exits; H2 has no result due to the slot wait."}
+  ]
+}

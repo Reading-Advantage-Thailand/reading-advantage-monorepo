@@ -1,0 +1,9 @@
+WORKFLOW=CI
+RUN_ID=47766287033
+ATTEMPT=1
+EVENT=pull_request
+HEAD_SHA=2ddae5ed86b757c249d18e9f516a696651074f0e
+CONCLUSION=failure
+JOB Select affected apps success
+JOB Build, Lint, and Test failure
+JOB Check ${{ matrix.id }} skipped

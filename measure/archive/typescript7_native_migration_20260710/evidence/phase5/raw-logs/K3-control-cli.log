@@ -1,0 +1,50 @@
+GATE=K3
+START_EPOCH=1796201007
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+TSC_VERSION=Version 5.9.3
+SHOW_CONFIG_EXIT=0
+SHOW_CONFIG_LINES=65
+{
+    "compilerOptions": {
+        "composite": false,
+        "declaration": true,
+        "declarationMap": true,
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "inlineSources": false,
+        "isolatedModules": true,
+        "moduleResolution": "bundler",
+        "noUnusedLocals": false,
+        "noUnusedParameters": false,
+        "preserveWatchOutput": true,
+        "skipLibCheck": true,
+        "strict": true,
+        "target": "es2022",
+        "module": "esnext",
+        "jsx": "react-jsx",
+        "lib": [
+            "dom",
+            "dom.iterable",
+            "es2022"
+        ],
+        "allowJs": true,
+        "resolveJsonModule": true,
+        "incremental": false,
+        "outDir": "./dist",
+        "rootDir": "./src",
+        "allowSyntheticDefaultImports": true,
+        "resolvePackageJsonExports": true,
+        "resolvePackageJsonImports": true,
+        "preserveConstEnums": true,
+        "useDefineForClassFields": true,
+        "noImplicitAny": true,
+        "noImplicitThis": true,
+        "strictNullChecks": true,
+        "strictFunctionTypes": true,
+        "strictBindCallApply": true,
+        "strictPropertyInitialization": true,
+        "strictBuiltinIteratorReturn": true,
+END_EPOCH=1796201008

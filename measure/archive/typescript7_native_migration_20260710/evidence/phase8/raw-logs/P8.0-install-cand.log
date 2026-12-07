@@ -1,0 +1,30 @@
+GATE=P8.0-install-cand
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/install.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+START_EPOCH=1796398833
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=1.31
+MEMAVAIL_MB_START=24938
+SWAPFREE_KIB_START=12582204
+DISK_FREE_MB=440688
+Scope: all 49 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Packages: +2132
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+[WARN] Failed to create bin at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/packages/api/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/packages/api/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+[WARN] Failed to create bin at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/packages/codecamp-knowledge/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/packages/codecamp-knowledge/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+[WARN] Failed to create bin at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/packages/domain/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/packages/domain/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+
+. prepare$ husky
+. prepare: Done
+Done in 2.8s using pnpm v11.8.0
+FROZEN_EXIT=0
+TSC_VERSION=Version 7.0.2
+LOCK_UNCHANGED=1
+SWAPFREE_KIB_END=12582204
+DISK_FREE_MB_END=440623
+EXIT=0
+ELAPSED_S=3

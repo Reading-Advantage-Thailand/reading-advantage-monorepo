@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+  "baseline_sha": "c862362cb24e474165d854ad07b00d7b9f014344",
+  "role_base_sha": "c862362cb24e474165d854ad07b00d7b9f014344",
+  "audited_head_sha": "c862362cb24e474165d854ad07b00d7b9f014344",
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "status": "fail",
+  "summary": "F2 is closed. F1 is only partially closed: the closeout class now runs, but its new checks accept a failed raw gate and a stale 100-test closeout record. All 113 tests pass on the actual evidence.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: The required closeout checks now exist, but F1's inconsistent-deliverable defense remains incomplete. At measure/tests/test_typescript7_native_migration_phase6_packages.py:3539-3577, _closeout_gate_log checks the recorded exit but does not parse or compare raw EXIT=. An in-memory fixture changing only the config C1 raw EXIT=0 to EXIT=1 still passes test_closeout_step1_types_tests at :6600. Also test_closeout_step7_phase6_module at :6967-6995 checks the current script for P6PhaseTests but does not check that the actual log contains those tests. Substituting the entire former 100-test C7 log and its matching record entry leaves this test green. This is a false pass of the F1 remediation guard, not a new scope. Validate the raw labeled exit against the record and require the recorded C7 run to contain the required class tests. Separate pre-run and post-run evidence validation if needed to avoid a circular gate."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "E1: The role HEAD equals c862362cb24e474165d854ad07b00d7b9f014344 and the candidate HEAD equals 30de2a8f26cac89312c3948f14fd9b03d6369755. Both candidate trees are clean. The exact phase diff contains 226 files, all under Measure; the remediation diff contains 37 files. The strategy and spec are unchanged.",
+    "E2: The exact Green command from green-4817ac0-p6ra.log ran through heavy-run: exit 0, Ran 113 tests in 43.429s, OK. All eight P6PhaseTests ran. Red records 113 tests with three failures and no errors.",
+    "E3: F1 partial closure: _load_closeout at :3512 and P6PhaseTests at :6583 now load the closeout record and check all seven steps. In-memory missing closeout.json and missing C1 config log each fail with one assertion and no error. The new guard accepts the raw EXIT mismatch and the former C7 log fixture (F1). The actual new C7 log shows 113 tests including the eight closeout tests, OK and EXIT=0.",
+    "E4: F2 closed: candidate package-boundaries.test.ts:47-69 scans whitespace and comments without treating a line break inside a trailing block comment as leading trivia. parity-activity-react.js:91-94 covers the original counterexample and three related cases. j10 reports OLD=forbidden=0@-;undoc=1@2 NEW=forbidden=0@-;undoc=1@2. j11 and j13 report clean; j12 reports one undocumented declaration. All 21 cases agree with 13 hits and seven clean cases.",
+    "E5: F2 parity wiring closed: guard-loader.js:21-46 reads the named tree's guard source, transforms it with that tree's esbuild, and passes a createRequire rooted at that guard file to the VM. Each call has its own module and test map. The only stub is vitest registration and toEqual. parity-config.js:29-30,43 calls each tree's findHits; parity-activity-react.js:45-49 invokes each tree's two actual test callbacks. Independent realpath checks confirm esbuild and TypeScript resolve inside the control; esbuild and oxc-parser resolve inside the candidate. There is no fallback to the other tree's guard. Common parity outcome/count guards now pass and reject the empty corpus. Config reports 17/17, nine hits, six clean, and no real-tree differences.",
+    "E6: The record task commits exactly equal the linear git rev-list from 37caa96df to 30de2a8f2. All eight format-patch files are byte-identical to git format-patch -1 --stdout. P6.5, P6.6 and P6.7 have byte-identical per-commit diffs before and after replay. P6-all.patch equals the complete cumulative git diff byte-for-byte. The old-to-new candidate diff changes only the activity-react guard. The lock diff is empty. Neither candidate head has a local remote-tracking ref, and no upstream is configured for the candidate branch; this agrees with the no-push record without a network query.",
+    "E7: Scoped closeout rerun is acceptable for the actual inputs. The one changed file is a package test, not a runtime source, manifest, lock, dist or compiler configuration. The N1/N2/N3/N5/N7 commands have no dependency on that guard; architecture inventory excludes __tests__. Other package inputs and the role product/root/CI inputs are unchanged. The closeout record explicitly identifies the former head and the retained runs. No full rerun of the unaffected jobs is necessary for this remediation.",
+    "E8: Independently compared all six actual control/candidate report multisets by file, full title and status. All agree: config 11, ai 267, domain 2365, activity-react 21, activity-tutorial 16, architecture-enforcement 415. The fresh activity-react type log reports zero diagnostics. The recorded closeout reruns are later than candidate HEAD's commit time; install exit 0, no added package key, PIN_ROWS_HOLD=1, H2 exit 1 under BE-1, Phase 5 81 OK and Phase 6 113 OK. The current evidence is honest; F1 concerns the acceptance guard.",
+    "E9: The role root, CI, and product diff remains empty. No exported production signature changed in the remediation. The stale main graph limitation from the first review remains; no graph rebuild is necessary for the test-only change."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 39af6fb5df..HEAD; git diff --stat c9af499..HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <exact command from green-4817ac0-p6ra.log>; exit 0, 113 tests OK",
+    "git diff 37caa96df..30de2a8f2 | cmp - evidence/phase6/patches/P6-all.patch; exit 0",
+    "Read-only Python comparison of record commit chain, all eight format patches and old/new P6.5-P6.7 per-commit diffs; all equal",
+    "git diff 209007ee2..30de2a8f2; git diff --quiet 209007ee2..30de2a8f2 -- pnpm-lock.yaml; git diff --quiet phase_base..HEAD -- packages apps services tests package.json pnpm-workspace.yaml pnpm-lock.yaml .github turbo.json; both quiet checks exit 0",
+    "In-memory unittest.mock _read_text fixtures: missing closeout and missing C1 log each fail; changed C1 raw EXIT and former 100-test C7 log/entry both pass",
+    "Node createRequire and fs.realpathSync checks on both trees for esbuild, typescript and oxc-parser; paths stay inside their own trees",
+    "Python Counter comparison of six package reports; all equal; read the closeout rerun logs, plan, candidate guard, parity loader, new tests and Red/Green evidence"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-a-c862362.json",
+    "measure/runs/typescript7_native_migration_20260710/review-a-c862362.log"
+  ],
+  "test_strategy_violations": [
+    "F1: 7b.6 and 7b.10 A4/A5: the new closeout guard accepts disagreement between a gate's recorded exit and raw exit, and accepts a stale command result without P6PhaseTests."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The actual JSDoc j10 fixture now agrees, and all six package report multisets match."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The 113 tests reject missing records, but the C1 raw exit mismatch and former C7 log both pass their closeout guards."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The former and new candidate trees differ in only one test file and all eight patch exports match."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The actual 113-test log, package report multisets and all replayed patches match the recorded evidence."}
+  ]
+}

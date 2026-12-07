@@ -1,0 +1,49 @@
+GATE=P8.2-P7.3-dryrun-cand
+CMD=node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/dryrun-www.js /home/daniebo/Desktop/rama-worktrees/ts7-control-p8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 candidate
+START_EPOCH=1796403150
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.80
+MEMAVAIL_MB_START=22970
+SWAPFREE_KIB_START=11642716
+DISK_FREE_MB=431798
+I18N_CASE=dry-run STATUS_OLD=0 STATUS_NEW=0 OUTPUT_EQUAL=1 FILES_EQUAL=1 CHANGED_FILES=0
+I18N_DRY_RUN_OUTPUT_BEGIN
+
+📝 i18n Update Tool
+
+==================================================
+
+🔑 Key: pages.services.hero.title
+⚠️  DRY RUN MODE - No files will be modified
+
+==================================================
+
+Results:
+
+  [en] ✅ Updated: "Services" → "Services "quoted" \ done"
+  [th] ✅ Updated: "บริการ" → "บริการ — ใหม่"
+  [zh] ✅ Updated: "服务" → "服务（新）"
+
+==================================================
+
+💡 Run without --dry-run to apply these changes
+
+I18N_DRY_RUN_OUTPUT_END
+I18N_CASE=real-run STATUS_OLD=0 STATUS_NEW=0 OUTPUT_EQUAL=1 FILES_EQUAL=1 CHANGED_FILES=1
+I18N_CASE=unchanged-value STATUS_OLD=0 STATUS_NEW=0 OUTPUT_EQUAL=1 FILES_EQUAL=1 CHANGED_FILES=0
+I18N_CASE=missing-key STATUS_OLD=1 STATUS_NEW=1 OUTPUT_EQUAL=1 FILES_EQUAL=1 CHANGED_FILES=0
+I18N_CASE=not-a-string STATUS_OLD=1 STATUS_NEW=1 OUTPUT_EQUAL=1 FILES_EQUAL=1 CHANGED_FILES=0
+I18N_DRY_RUN_TREE=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+I18N_DRY_RUN_EQUAL=1
+I18N_DRY_RUN_UNCHANGED=1
+I18N_REAL_RUN_EQUAL=1
+I18N_REAL_RUN_CHANGED_FILES=1
+I18N_CASES=5
+I18N_CASES_EQUAL=5
+SWAPFREE_KIB_END=11642716
+DISK_FREE_MB_END=431797
+EXIT=0
+ELAPSED_S=4

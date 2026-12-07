@@ -1,0 +1,124 @@
+# Measure Jr Green report: Phase 8, resumed, blocked on three Red guard assumptions
+
+- Role: Measure Jr Green. Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 8: Fresh current-code revalidation (future, 1 working day)` (strategy section 8c).
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`.
+- phase_base_sha: `533bee02285b0f95285621937c680039684b74cb`. role_base_sha: `078b3a398b037786c5c495fe1e8430e4c2717eef`.
+  `git rev-parse HEAD` was `078b3a398` at the start; `git status --short` showed nothing.
+- The Red correction `9ad22b465` narrows `test_no_cloud_or_deploy` to deploy commands and exempts
+  `.gcloudignore`. That guard now passes on the fresh storytime log, the JSON report, and the record.
+- No edit of the Red module or a frozen Phase 5, 6, or 7 module. No product, root, manifest, lock,
+  `tsconfig`, or CI edit. No network beyond the frozen installs: the local Postgres container
+  `reading-advantage-postgres` was started from the local image store for the science row, as
+  `docker-compose.yml` and `pnpm db:start` document. No Cloud Build, `gcloud`, push, deploy, Primary
+  build, background shell, `opencode`, or `openchamber`.
+
+## Work completed in this round
+
+- P8.2 measured: 8 app rows on both trees, 4 app builds per tree, 4 types rows per tree, 4 seeded
+  runs, and 7 carried app gates. Evidence commit `b66386c9d`.
+- P8.3 closed: 18 fixed rows green on both trees. `P8FixedRowTests` passes. Evidence commit `b66386c9d`.
+- P8.4 measured: 4 pre-existing rows on both trees, the four carry-over probes, and the consumer
+  probe. Evidence commit `b66386c9d`.
+- P8.5 record built: 40 rows, `verdict.status=findings`, `counted_total=37`. `P8RecordTests` passes
+  (10 tests). The final resolution gates ran after the last row gate of each tree.
+- Closeout step 4 ran: the Phase 5 and Phase 7 commands exit 0. The Phase 6 command exits 1.
+
+## Per-row results
+
+| Group | Rows | Counted | Note |
+| --- | --- | --- | --- |
+| R packages | 10 | 10 | 8 `fixed`; `ai#tests` and `architecture-enforcement#tests` `baseline-equal` under BE-P6-2 and BE-P6-1 |
+| R apps | 8 | 7 | accounts and marketing green on both trees; `www#tests` `baseline-equal` under BE-P7-2; `storytime#tests` `control-red-uncovered`; all four types rows `fixed` |
+| F | 18 | 18 | all green on both trees; one tests row passes 755 tests on each tree |
+| P | 4 | 2 | `packages/backend#tests` `baseline-equal` (5 identical failures); `apps/science-advantage#tests` `baseline-equal` (10 identical failures); `packages/codecamp-knowledge#tests` and `packages/mastery-runtime-compat#tests` are `fixed` (green on both trees) |
+
+Verdict: `findings`, `counted_total=37`. Carry-over: C1 `migration-caused` (owner `phase-9`),
+C2 `by-design-red` (owner `phase-9`), C3 `same`, C4 `same`. Consumers: 8 apps with
+`DIST_LOAD_OK=1` and an `oxc-parser` path inside the candidate.
+
+App build proof: `BUILD_TSC_PKG_VERSION` is 5.9.3 on the control and 7.0.2 on the candidate for all
+four apps; `BUILD_TSC_ARGV1` equals the guard's computed `bin/tsc` and `lib/tsc.js`;
+`TREE_CLEAN_BEFORE=1`, `TRACKED_DRIFT=0`, `NEXT_ENV_RESTORED=1`; marketing holds
+`BUILD_TSC_SPAWNS=0`, `PORT_FREE=1`, `PORT_LEFTOVER=0`.
+
+## The three guards that cannot pass on current master
+
+1. `P8AppRowTests.test_app_exceptions`. Failure: `False is not true : BE-P7-1 covers another test`.
+   `_exception_rule` requires the storytime control failing set to be a subset of the ten BE-P7-1
+   pairs. Master `a573d28ce` changed the root `.gcloudignore` after the test pin `3b757ea85`, so
+   `p6-r8-review-build-files.test.ts` row 4b fails on both trees as an 11th test
+   (`AssertionError: expected '.git\n...' to be '.git\n...'`). The row is recorded as
+   `control-red-uncovered` with BE-P7-1 attached, as the orchestrator decided. The guard has no
+   shape that admits the 11th test.
+2. `P8AppRowTests.test_app_types_order`. Failure: `'TS2307' not found in 'GATE=P8.2-www-reading-advantage-types-ctl-seeded...'`.
+   The guard requires a seeded run without `next-env.d.ts` to report TS2307 and exit non-zero for
+   `apps/www-reading-advantage`. www imports no static asset module (no `.webp`, `.svg`, or `.png`
+   module import in its tsc scope), so its seeded `tsc --noEmit` exits 0 with 0 diagnostics on both
+   trees. Storytime's seeded run does report TS2307 (4 errors) and exits 1.
+3. `P8PreexistingTests.test_p_exact_failure`. Failure: `set() is not true : a control failing set is empty: packages/codecamp-knowledge#tests`.
+   The guard requires a non-empty control failing set for each group P row. `codecamp-knowledge` and
+   `mastery-runtime-compat` are green on both trees at current master, so their control set is empty.
+   Q4 already says how to record such a row (class `fixed`, not counted, finding with an owner), but
+   the guard asserts a non-empty set first.
+
+Each is a Red guard assumption that master's current state invalidates. The Green role may not edit a
+committed Red test, and no product edit may change the trees (`P8_CODE_BASE` stays `56524526f`).
+
+## Closeout step 4 finding
+
+`evidence/phase6/scripts/closeout-p6-command.sh` exits 1 at `P6AiTests.test_ai_types_and_tests` and
+`test_p62_gates` with `BE-P6-2 tech-debt.md differs between the trees`. The Phase 7 commit
+`c106f2476` added a line to `measure/tech-debt.md` (56 lines) at 2026-12-04 01:55, after the Phase 6
+closeout ran at 2026-12-03 22:04 with 55 lines. `$CAND6` is frozen at 55 lines and must not move.
+Owner: `orchestrator`. The Phase 5 command (81 tests) and the Phase 7 command exit 0.
+
+## Gate
+
+GREEN_TEST_COMMAND (exit 1, `Ran 54 tests`, `FAILED (failures=3)`):
+
+```
+cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P8_PHASE_BASE=533bee02285b0f95285621937c680039684b74cb P8_CODE_BASE=56524526fe78145e84ca7e2fbd9f69252273ccd5 P8_ROLE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P8_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 P8_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 P8_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P8_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P8_P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P8_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P8_GREEN_COMMITS="011ac5beb 5eb74a291 a93975ec2 78a04e475 1a0dd3b27 63e23d4b3 e0e21a3bf b66386c9d dd4d7c898" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation.P8CommonTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8ScopeTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PackageRowTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8FixedRowTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PreexistingTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8RecordTests
+```
+
+`P8PhaseTests` was not run for step 5: step 5 needs the full module green except its own first-run
+failure, and three guards cannot pass, so no truthful `closeout.json` exists.
+
+## Trees and isolation
+
+`$CTRL8` HEAD `56524526f` and `$CAND8` HEAD `935f7089c`, both clean. `$CAND` `37caa96df`,
+`$CAND6` `30de2a8f2`, `$CAND7` `d03c52304`, clean. `$MAIN` root diff empty. The five isolation pairs
+are equal and empty. The trees did not move after their first gate. Removal point: Phase 9 closeout.
+
+## Findings
+
+- F1 (owner `pm`): master `a573d28ce` breaks the storytime row 4b pin `3b757ea85`. Default fix:
+  pin row 4b to `a573d28ce` in a one-off master change and push it with the PM's word. The row is
+  `control-red-uncovered` and does not count.
+- F2 (owner `pm`): `packages/codecamp-knowledge#tests` and `packages/mastery-runtime-compat#tests`
+  are green at current master. Decide whether to retire them from the pre-existing set.
+- F3 (owner `orchestrator`): `c106f2476` changed `measure/tech-debt.md` after the Phase 6 closeout,
+  so `closeout-p6-command.sh` is red at the Phase 8 base while `$CAND6` is frozen at 55 lines.
+- Guard corrections requested from Mid Red (no severity to change): the three items below.
+
+## Facts changed (company-facing)
+
+- None. This role changed Measure evidence, scripts, and plan lines only.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: typescript7_native_migration_20260710
+phase: Phase 8: Fresh current-code revalidation (future, 1 working day)
+baseline_sha: 533bee02285b0f95285621937c680039684b74cb
+resulting_head: dd4d7c898 (plan evidence); the run-log commit follows (measure/runs only)
+commits: b66386c9d (P8.2 to P8.4 evidence), dd4d7c898 (P8.2 to P8.4 plan)
+tasks_done: P8.0, P8.1, P8.3
+tasks_blocked: P8.2, P8.4, P8.5
+tests: 54 tests, 3 failures (test_app_exceptions, test_app_types_order, test_p_exact_failure); P8RecordTests passes 10 of 10; P8FixedRowTests passes 4 of 4
+files: measure/tracks/typescript7_native_migration_20260710/evidence/phase8/** (record, 171 raw-logs, scripts, closeout-logs); plan.md; this run log
+remaining_failures: apps/storytime#tests has an 11th control failure from master a573d28ce vs the ten BE-P7-1 pairs; apps/www-reading-advantage seeded tsc exits 0 (no asset module imports); packages/codecamp-knowledge#tests and packages/mastery-runtime-compat#tests are green group P rows
+handoff: Mid Red retry requested with three narrow changes. (1) test_app_exceptions and _exception_rule must allow one named control-only failure outside the ten BE-P7-1 pairs for apps/storytime#tests, required to carry a finding with an owner, and keep the ten-pair definition. (2) test_app_types_order must require the seeded TS2307 non-zero proof only for apps/storytime#types; for apps/www-reading-advantage#types require GENERATED_TYPES_PRESENT=1 after the build and accept a seeded run of any exit. (3) test_p_exact_failure must allow a group P row with an empty control set, classify it fixed, leave it uncounted, and require a finding with an owner; keep the three scratch variants for non-empty rows. Separately, the orchestrator must decide the closeout step 4 item: c106f2476 changed measure/tech-debt.md after the Phase 6 closeout while $CAND6 is frozen, so closeout-p6-command.sh is red at the Phase 8 base. All trees and the P8.0 to P8.4 evidence stay valid; after the retry only the module run, the record rebuild, and closeout step 5 remain.
+END_MEASURE_AGENT_RESULT
+
+RESULT: FAIL

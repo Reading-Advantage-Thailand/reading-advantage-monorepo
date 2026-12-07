@@ -1,0 +1,56 @@
+Measure Jr Green log, Stage A follow-up for P7.5, track typescript7_native_migration_20260710.
+Model: openai/gpt-6-luna. Red model: claude-agent/sonnet#high (run 7435). No coder was spawned.
+
+The immutable phase_base_sha is `6b1e1d158f5b9d328cef00b9ac2140f72bb70104`.
+The separate role_base_sha is `b8f7699ae344c16f9897443046885b405cc221f3`.
+Red commits `907b663e0`, `17e34c1e5`, `ef9a3b374`, and `b8f7699ae` are inside the phase range.
+
+I reran the Stage A Red command first. It exited 1: 80 tests ran and 3 record-update tests failed.
+The failures were `P7PrimaryTests.test_pr_config_edit`, `P7PrimaryCloudConfigTests.test_cloud_patch_exports`, and `P7PrimaryCloudConfigTests.test_cloud_tooling_commit_scope`.
+
+The candidate stayed clean at `9e70f680bfad18b525adcd65c9759e3a40891f36`.
+The app record now lists C1 `a0451623b17fadd11a979d372a241e0a7cb0d5f7` and the G7.4 commit.
+It lists evidence commits `be4d52e8910a5e7a7bc88cba2fef4e1f0e6bd4b8` and `4daa2707d405975fec3b7fcdcb514bbef137005a`.
+It records the failed build attempt with source `4daa2707d405975fec3b7fcdcb514bbef137005a` and the saved raw log.
+The upload listing remained unchanged: 7,733 files and 203,401,041 bytes.
+
+Evidence commit: `b8a39fdca21a12a157f9bf40c8e0051979d4d026`.
+Plan-evidence commit: `848e450475d6a7a268090915e51a0ea856a9edc3`.
+The Stage A command below includes both commits in `P7_GREEN_COMMITS`.
+It exited 0: 80 tests ran, 80 passed, `OK`.
+Per-class counts: Common 14, Scope 1, Setup 10, Accounts 7, Storytime 9, WWW 7, Marketing 8, Primary 8, Cloud Config 10, Native Externals 6.
+
+P75_CLOUD_BUILD_REQUEST
+C1: a0451623b17fadd11a979d372a241e0a7cb0d5f7
+Evidence commit 1: be4d52e8910a5e7a7bc88cba2fef4e1f0e6bd4b8
+Evidence commit 2: 4daa2707d405975fec3b7fcdcb514bbef137005a
+G7.4 commit and source: 9e70f680bfad18b525adcd65c9759e3a40891f36
+config: measure/runs/typescript7_native_migration_20260710/p75/cloudbuild-p75.yaml
+ignore_file: .gcloudignore-p75
+log: measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-build-candidate-cloudbuild.log
+upload_files: 7733
+upload_bytes: 203401041
+frozen_exit: 0
+command: gcloud builds submit --config measure/runs/typescript7_native_migration_20260710/p75/cloudbuild-p75.yaml --ignore-file .gcloudignore-p75 --substitutions=_SOURCE_COMMIT=9e70f680bfad18b525adcd65c9759e3a40891f36 .
+The PM adds the project and region flags. This role ran no `gcloud` command.
+END_P75_CLOUD_BUILD_REQUEST
+
+GREEN_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P7_PHASE_BASE=6b1e1d158f5b9d328cef00b9ac2140f72bb70104 P7_STRATEGY_COMMIT=99ee81a9b6ea11646e11243179c0ef648954f6ae P7_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P7_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P7_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P7_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P7_GREEN_COMMITS="f36a8c335a8c7b7ff9f104ffe6bdaabb7adf75d3 b3e23a7b4da319d9a51bb78702cf41b452dc923a 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a 8f0c25b2d353b7581de0b0da55ff0df2056392c4 b96105ff7582578d1f15cae3faae79724674677a 44062ae99627e7cdc41e629b2cebaa4f4fa20ad7 0dca6a4900953afbf1de7ae623f0c1755130a07a 4dd78aa0341cf58046caad5dfa1d73ead46b02d2 3e524838146c5a4ae3e0ccdf519f2acf185b1e64 243cf1682f1862571b57644b5fe1ad7ded117b25 3da27284e6e3dbd862af0116d71622ac91b305bb 9d1825a67e8342559cd8e14d010ce1e0738944ce bcb3a65661cde19aabd82866efb08cadfc55d079 7fbdd46588e32af46a6ec178e67bb6f9fd68cb23 03a2ed75f872d6d372dfa153f5dc50a67bba20e9 189a170ca312101d36318d1b9f0e6f900be15ef0 481210f176e443a56cf627e7adae8cc2080139d8 9fb65b84e8eb19a749e4ce99482c049d21a0e7e1 cbbf5c927927eebe5b9197a37c83ed86b74b44a1 e2699c3561e070bd50849f8b1a6d443f47a8ab2e 483a8e7c3e9b12baf46f74664a1d6fb68a0c5702 56c2061de481e61a333064d3e0b67a338db79428 5866be69d5fa90355457c61e72499b3a2859399c 455a223a2376cfac70f7d9a9cebaa6111ea87f9b f187a143b869a0c9dd72c6866f008fe34e340525 945cc20f668746a7ee96dc4a9d48b1b8a96d3479 0ef0b22885e58d44372b42a0e5d4ff8f55882fd1 029962543089f5853fdcb365c875655d45f151e3 8e59aba18969e166d9afd3b2750a393ecb44b4b7 b8a39fdca21a12a157f9bf40c8e0051979d4d026 848e450475d6a7a268090915e51a0ea856a9edc3" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7WwwTests measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryTests measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests measure.tests.test_typescript7_native_migration_phase7_apps.P7NativeExternalsTests
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Stage A, P7.5
+phase_base_sha: 6b1e1d158f5b9d328cef00b9ac2140f72bb70104
+role_base_sha: b8f7699ae344c16f9897443046885b405cc221f3
+evidence_commit: b8a39fdca21a12a157f9bf40c8e0051979d4d026
+plan_evidence_commit: 848e450475d6a7a268090915e51a0ea856a9edc3
+candidate_head: 9e70f680bfad18b525adcd65c9759e3a40891f36
+tasks_flipped_x: none; P7.5 remains [~] pending Stage B
+tasks_flipped_b: none
+stage_a_result: exit 0; 80 tests ran; 80 passed; OK
+stage_b: pending the PM Cloud Build log; no gcloud command ran
+new_files: measure/runs/typescript7_native_migration_20260710/green-b8f7699-p75a.log
+handoff: Submit the request for candidate HEAD 9e70f680b. Keep P7.5 [~] until the Stage B log gates pass.
+END_MEASURE_AGENT_RESULT

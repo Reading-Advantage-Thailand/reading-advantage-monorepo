@@ -1,0 +1,82 @@
+[
+ {
+  "file": "packages/activity-tutorial/src/__tests__/protocol.test.ts",
+  "name": "tutorial repository protocol scaffolds and checks a real Git repository without executing authored commands",
+  "status": "passed"
+ },
+ {
+  "file": "packages/activity-tutorial/src/__tests__/protocol.test.ts",
+  "name": "tutorial repository protocol emits deterministic secret-free evidence for allowlisted checks",
+  "status": "passed"
+ },
+ {
+  "file": "packages/activity-tutorial/src/__tests__/protocol.test.ts",
+  "name": "tutorial repository protocol rejects repository-authored executables and duplicate manifest identities",
+  "status": "passed"
+ },
+ {
+  "file": "packages/activity-tutorial/src/__tests__/protocol.test.ts",
+  "name": "tutorial repository protocol does not mistake an unstaged worktree change for a staged file",
+  "status": "passed"
+ },
+ {
+  "file": "packages/activity-tutorial/src/__tests__/protocol.test.ts",
+  "name": "tutorial repository protocol rejects comment-only TypeScript object-shape matches without executing repository code",
+  "status": "passed"
+ },
+ {
+  "file": "packages/activity-tutorial/src/__tests__/protocol.test.ts",
+  "name": "tutorial repository protocol validates literal number and boolean result fields without executing repository code",
+  "status": "passed"
+ },
+ {
+  "file": "packages/activity-tutorial/src/__tests__/protocol.test.ts",
+  "name": "tutorial repository protocol requires a deterministic function result derived from authored inputs",
+  "status": "passed"
+ },
+ {
+  "file": "packages/activity-tutorial/src/__tests__/protocol.test.ts",
+  "name": "tutorial repository protocol rejects traversal, undeclared files, commands, and unknown fields",
+  "status": "passed"
+ },
+ {
+  "file": "packages/activity-tutorial/src/__tests__/protocol.test.ts",
+  "name": "tutorial repository protocol binds short-lived credentials and rejects forgery, expiry, wrong steps, and replay",
+  "status": "passed"
+ },
+ {
+  "file": "packages/activity-tutorial/src/__tests__/protocol.test.ts",
+  "name": "tutorial repository protocol ignores forged local correctness, reruns server checks, and scopes identity",
+  "status": "passed"
+ },
+ {
+  "file": "packages/activity-tutorial/src/__tests__/protocol.test.ts",
+  "name": "tutorial repository protocol returns a cached result for an identical retry without rerunning checks",
+  "status": "passed"
+ },
+ {
+  "file": "packages/activity-tutorial/src/__tests__/protocol.test.ts",
+  "name": "tutorial repository protocol fences in-memory claims across busy, failure, retry, replay, and conflict paths",
+  "status": "passed"
+ },
+ {
+  "file": "packages/activity-tutorial/src/__tests__/protocol.test.ts",
+  "name": "tutorial repository protocol validates upload requests and server responses at the network boundary",
+  "status": "passed"
+ },
+ {
+  "file": "packages/activity-tutorial/src/__tests__/protocol.test.ts",
+  "name": "tutorial repository protocol durably queues an offline report and retries it without duplicating delivery",
+  "status": "passed"
+ },
+ {
+  "file": "packages/activity-tutorial/src/__tests__/protocol.test.ts",
+  "name": "tutorial repository protocol discards an expired queued credential or replaces it through an authenticated refresh",
+  "status": "passed"
+ },
+ {
+  "file": "packages/activity-tutorial/src/__tests__/protocol.test.ts",
+  "name": "tutorial repository protocol refreshes an expired queued credential without changing submission idempotency",
+  "status": "passed"
+ }
+]

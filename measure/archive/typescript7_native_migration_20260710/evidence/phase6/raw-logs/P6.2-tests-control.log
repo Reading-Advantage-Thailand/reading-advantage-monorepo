@@ -1,0 +1,104 @@
+GATE=P6.2-tests-control
+CMD=cd packages/ai && timeout 600 corepack pnpm@11.8.0 exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6/P6.2-tests-control.json
+START_EPOCH=1796211497
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.90
+MEMAVAIL_MB_START=16770
+SWAPFREE_KIB_START=2179988
+DISK_FREE_MB=453541
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/ai
+
+ ✓ src/__tests__/phase-12-closeout-artifacts.test.ts (13 tests) 9ms
+ ✓ src/__tests__/phase-11-sdk-v2-call-shape.test.ts (10 tests) 8ms
+ ✓ src/__tests__/phase-11-sdk-version-contract.test.ts (24 tests) 5835ms
+     ✓ lockfile resolves exactly one major of `ai` and it is the target major (5)  527ms
+     ✓ lockfile carries no v1 holdout for `ai`  540ms
+     ✓ lockfile resolves exactly one major of `@ai-sdk/google` and it is the target major (2)  442ms
+     ✓ lockfile carries no v1 holdout for `@ai-sdk/google`  449ms
+     ✓ lockfile resolves exactly one major of `@ai-sdk/google-vertex` and it is the target major (3)  414ms
+     ✓ lockfile carries no v1 holdout for `@ai-sdk/google-vertex`  421ms
+     ✓ lockfile resolves exactly one major of `@ai-sdk/openai` and it is the target major (2)  431ms
+     ✓ lockfile carries no v1 holdout for `@ai-sdk/openai`  429ms
+     ✓ lockfile resolves exactly one major of `@ai-sdk/provider-utils` and it is the target major (3)  409ms
+     ✓ lockfile carries no v1 holdout for `@ai-sdk/provider-utils`  424ms
+     ✓ lockfile resolves exactly one major of `@ai-sdk/react` and it is the target major (2)  451ms
+     ✓ lockfile carries no v1 holdout for `@ai-sdk/react`  450ms
+     ✓ packages/ai resolves zod on a major accepted by its SDK peers  440ms
+ ✓ src/__tests__/phase-4-google-provider.test.ts (18 tests | 1 skipped) 14ms
+ ✓ src/__tests__/phase-3-openai-provider.test.ts (17 tests | 1 skipped) 12ms
+ ❯ src/__tests__/phase-10-closeout.test.ts (11 tests | 1 failed) 17ms
+     ✓ tech-debt.md exists at the expected Measure path 2ms
+     ✓ the audit_20260603_housekeeping_batch row names both F-101 and F-202 as Resolved by ai_adapter_package_20260603 1ms
+     × tech-debt.md stays at or below the 50-line bounded-memory cap 3ms
+     ✓ lessons-learned.md exists at the expected Measure path 1ms
+     ✓ contains an entry tagged with the ai_adapter_package track and a date 0ms
+     ✓ the ai_adapter_package entry captures both halves of the lesson: mock=unit-test, real=integration-with-keys 0ms
+     ✓ lessons-learned.md stays at or below the 50-line bounded-memory cap 0ms
+     ✓ measure/tracks/ai_adapter_package_20260603/ source-of-truth dir is removed (track moved out) 0ms
+     ✓ measure/archive/ai_adapter_package_20260603/ contains the full track artefact set 5ms
+     ✓ the archived plan.md is the current in-flight version (contains Phase 9 Green-phase commit SHA 8075dad) 1ms
+     ✓ tracks.md flips the ai_adapter_package_20260603 entry to [x] with the archive link 2ms
+ ✓ src/__tests__/phase-5-provider-selector.test.ts (22 tests) 10ms
+ ✓ src/__tests__/wave2-provider-architecture-guard.test.ts (1 test) 697ms
+     ✓ flags unapproved provider SDK imports and Sentry capture calls in production code  696ms
+ ✓ src/__tests__/phase-stream-text-contract.test.ts (6 tests) 22ms
+ ✓ src/__tests__/phase-multimodal-openrouter.test.ts (20 tests) 30ms
+ ✓ src/__tests__/phase-13-adversarial-streamText-await.test.ts (8 tests) 46ms
+ ✓ src/__tests__/phase-13-adversarial-gate-result-scope.test.ts (3 tests) 2ms
+ ✓ src/__tests__/phase-13-adversarial-arch-guard-regex.test.ts (4 tests) 4ms
+ ✓ src/providers/openrouter.test.ts (8 tests) 9ms
+ ✓ src/__tests__/phase-2-mock-provider.test.ts (10 tests) 8ms
+ ✓ src/__tests__/vertex-adc.test.ts (6 tests) 6ms
+ ✓ src/__tests__/phase-9-docs.test.ts (5 tests) 5ms
+ ✓ src/__tests__/wave2-provider-guard-utility.test.ts (12 tests) 5ms
+ ✓ src/__tests__/phase-arch-no-direct-sdk.test.ts (1 test) 112ms
+ ✓ src/__tests__/phase-0-setup.test.ts (9 tests) 2235ms
+       ✓ `pnpm -F @reading-advantage/ai build` succeeds with no tsc errors  2118ms
+stderr | src/voice/__tests__/openai.test.ts > OpenAI voice provider > opens the sideband with the key in the auth header and queues events until open
+[voice] sideband call_1 open
+[voice] sideband call_1 closed undefined
+
+ ✓ src/voice/__tests__/openai.test.ts (4 tests) 18ms
+ ✓ src/__tests__/wave2-ai-barrel-no-raw-sdk.test.ts (1 test) 3ms
+ ✓ src/providers/openai.test.ts (5 tests) 5ms
+ ✓ src/client.test.ts (11 tests) 6ms
+ ✓ src/__tests__/phase-multimodal-google.test.ts (3 tests) 6ms
+ ✓ src/__tests__/phase-multimodal-contract.test.ts (6 tests) 6ms
+ ✓ src/providers/google.test.ts (4 tests) 5ms
+ ✓ src/providers/vertex.test.ts (5 tests) 8ms
+ ✓ src/providers/mock.test.ts (8 tests) 7ms
+ ✓ src/providers/openrouter-provenance.test.ts (2 tests) 5ms
+ ✓ src/voice/__tests__/usage.test.ts (3 tests) 3ms
+ ✓ src/voice/__tests__/safety.test.ts (4 tests) 4ms
+ ✓ src/__tests__/phase-multimodal-unsupported.test.ts (2 tests) 4ms
+ ↓ src/providers/openrouter-preflight.test.ts (1 test | 1 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/phase-10-closeout.test.ts > Phase 10 — Task 1: tech-debt.md marks F-101 + F-202 Resolved by this track > tech-debt.md stays at or below the 50-line bounded-memory cap
+AssertionError: tech-debt.md is 56 lines; the file's own header caps it at 50 (bounded working memory, not append-only). Phase 10 must not push it over the cap — if F-101 / F-202 closure surfaces additional rows, prune resolved items first.: expected 56 to be less than or equal to 51
+ ❯ src/__tests__/phase-10-closeout.test.ts:126:7
+    124|         "the cap — if F-101 / F-202 closure surfaces additional rows, …
+    125|         "items first.",
+    126|     ).toBeLessThanOrEqual(51);
+       |       ^
+    127|   });
+    128| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 32 passed | 1 skipped (34)
+      Tests  1 failed | 263 passed | 3 skipped (267)
+   Start at  18:38:18
+   Duration  13.97s (transform 281ms, setup 0ms, import 1.59s, tests 9.17s, environment 3ms)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6/P6.2-tests-control.json
+SWAPFREE_KIB_END=2180628
+DISK_FREE_MB_END=453843
+EXIT=1
+ELAPSED_S=15

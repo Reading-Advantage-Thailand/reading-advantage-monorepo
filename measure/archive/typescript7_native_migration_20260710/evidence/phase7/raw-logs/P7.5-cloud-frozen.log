@@ -1,0 +1,30 @@
+GATE=P7.5-cloud-frozen
+CMD=echo P7.5-cloud-upload-list.log; pnpm install --frozen-lockfile --ignore-scripts --offline --store-dir=/home/daniebo/.local/share/pnpm/store/v11 --config.supportedArchitectures.os=linux --config.supportedArchitectures.cpu=x64 --config.supportedArchitectures.libc=glibc; rc=$?; echo FROZEN_EXIT=$rc; exit $rc
+START_EPOCH=1796278582
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/p75-cloud-frozen-c3
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=1.90
+MEMAVAIL_MB_START=12665
+SWAPFREE_KIB_START=4651512
+DISK_FREE_MB=475874
+P7.5-cloud-upload-list.log
+Scope: all 44 workspace projects
+✓ Lockfile passes supply-chain policies (verified 6h ago)
+Lockfile is up to date, resolution step is skipped
+Packages: +2132
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 0, reused 1, downloaded 0, added 0
+Progress: resolved 0, reused 2020, downloaded 0, added 1631
+Progress: resolved 0, reused 2020, downloaded 0, added 2132, done
+[WARN] Failed to create bin at /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/p75-cloud-frozen-c3/packages/api/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/p75-cloud-frozen-c3/packages/api/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+[WARN] Failed to create bin at /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/p75-cloud-frozen-c3/packages/codecamp-knowledge/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/p75-cloud-frozen-c3/packages/codecamp-knowledge/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+[WARN] Failed to create bin at /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/p75-cloud-frozen-c3/packages/domain/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/p75-cloud-frozen-c3/packages/domain/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+
+Done in 2.7s using pnpm v11.8.0
+FROZEN_EXIT=0
+SWAPFREE_KIB_END=4651536
+DISK_FREE_MB_END=475661
+EXIT=0
+ELAPSED_S=4

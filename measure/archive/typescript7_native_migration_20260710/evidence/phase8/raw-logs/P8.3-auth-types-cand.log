@@ -1,0 +1,21 @@
+GATE=P8.3-auth-types-cand
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/types-job8.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 packages/auth
+START_EPOCH=1796403489
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.29
+MEMAVAIL_MB_START=24016
+SWAPFREE_KIB_START=11646212
+DISK_FREE_MB=432469
+
+SEG_0_CMD=tsc --noEmit
+SEG_0_EXIT=0
+SEG_0_DIAGNOSTICS=0
+DIAGNOSTICS=0
+TSC_VERSION=Version 7.0.2
+SWAPFREE_KIB_END=11646216
+DISK_FREE_MB_END=432469
+EXIT=0
+ELAPSED_S=1

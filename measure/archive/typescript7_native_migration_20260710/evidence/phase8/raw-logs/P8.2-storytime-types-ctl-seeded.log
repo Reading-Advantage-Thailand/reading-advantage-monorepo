@@ -1,0 +1,30 @@
+GATE=P8.2-storytime-types-ctl-seeded
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/storytime-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-control-p8 seeded
+START_EPOCH=1796402533
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.71
+MEMAVAIL_MB_START=25136
+SWAPFREE_KIB_START=11700364
+DISK_FREE_MB=431895
+COLD_REMOVED=1
+COLD_STATE=1
+app/[locale]/entry/entry-art.tsx(1,27): error TS2307: Cannot find module '../../look/places/path-p.webp' or its corresponding type declarations.
+app/[locale]/entry/entry-art.tsx(6,28): error TS2307: Cannot find module '../../look/places/path-d.webp' or its corresponding type declarations.
+app/[locale]/entry/entry-logo.tsx(1,23): error TS2307: Cannot find module '../../look/logo/storytime-advantage.svg' or its corresponding type declarations.
+app/[locale]/frame.tsx(1,23): error TS2307: Cannot find module '../look/logo/storytime-advantage.svg' or its corresponding type declarations.
+SEG_0_CMD=tsc --noEmit
+SEG_0_EXIT=2
+SEG_0_DIAGNOSTICS=4
+ERROR_LINE=app/[locale]/entry/entry-art.tsx(1,27): error TS2307: Cannot find module '../../look/places/path-p.webp' or its corresponding type declarations.
+ERROR_LINE=app/[locale]/entry/entry-art.tsx(6,28): error TS2307: Cannot find module '../../look/places/path-d.webp' or its corresponding type declarations.
+ERROR_LINE=app/[locale]/entry/entry-logo.tsx(1,23): error TS2307: Cannot find module '../../look/logo/storytime-advantage.svg' or its corresponding type declarations.
+ERROR_LINE=app/[locale]/frame.tsx(1,23): error TS2307: Cannot find module '../look/logo/storytime-advantage.svg' or its corresponding type declarations.
+DIAGNOSTICS=4
+TSC_VERSION=Version 5.9.3
+SWAPFREE_KIB_END=11700400
+DISK_FREE_MB_END=431894
+EXIT=1
+ELAPSED_S=7

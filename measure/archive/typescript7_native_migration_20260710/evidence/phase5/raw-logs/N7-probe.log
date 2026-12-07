@@ -1,0 +1,24 @@
+GATE=N7-probe
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n7-probe-job.sh
+START_EPOCH=1796191467
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=6.51
+MEMAVAIL_MB_START=17037
+SWAPFREE_KIB_START=2260300
+DISK_FREE_MB=483412
+TSC_VERSION=Version 7.0.2
+TSC7_EMIT_EXIT=2
+TSC7_DIAGNOSTICS=1
+TSC7_EMITTED_DTS_FILES=27
+src/__tests__/phaser-version.test.ts(1,30): error TS2591: Cannot find name 'node:fs'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.
+CONTROL_COMPILER=5.9.3
+DTS_EXPORTS_TSUP=257
+DTS_EXPORTS_TSC7=257
+DTS_ONLY_TSUP= (0)
+DTS_ONLY_TSC7= (0)
+DTS_EXPORT_SETS_EQUAL=true
+SWAPFREE_KIB_END=2260516
+DISK_FREE_MB_END=483410
+EXIT=0
+ELAPSED_S=5

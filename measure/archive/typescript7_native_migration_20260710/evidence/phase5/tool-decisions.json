@@ -1,0 +1,3467 @@
+{
+  "schema_version": "p5-tool-decisions-1",
+  "phase_base_sha": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "ts7_chosen": "7.0.2",
+  "probe": {
+    "root_exports": [
+      "version",
+      "versionMajorMinor"
+    ],
+    "unstable_files": 11,
+    "unstable_loaded": 11,
+    "unstable_failed": 0,
+    "unstable_exports": {
+      "./unstable/ast": [
+        "CharacterCodes",
+        "CommentDirectiveType",
+        "InternalSymbolName",
+        "LanguageVariant",
+        "ModifierFlags",
+        "NodeFlags",
+        "RegularExpressionFlags",
+        "ScriptKind",
+        "ScriptTarget",
+        "SyntaxKind",
+        "TokenFlags",
+        "cast",
+        "characterCodeToRegularExpressionFlag",
+        "cloneSourceFileData",
+        "computeLineStarts",
+        "couldStartTrivia",
+        "createScanner",
+        "escapeLeadingUnderscores",
+        "findNextToken",
+        "findPrecedingToken",
+        "forEachChildOfJSDocParameterTag",
+        "forEachChildOfJSDocPropertyTag",
+        "forEachLeadingCommentRange",
+        "forEachTrailingCommentRange",
+        "formatSyntaxKind",
+        "getAllJSDocTags",
+        "getAllJSDocTagsOfKind",
+        "getJSDocTags",
+        "getLeadingCommentRanges",
+        "getShebang",
+        "getSynthesizedDeepClone",
+        "getSynthesizedDeepClones",
+        "getTextOfJSDocComment",
+        "getTokenAtPosition",
+        "getTokenPosOfNode",
+        "getTouchingPropertyName",
+        "getTouchingToken",
+        "getTrailingCommentRanges",
+        "isAbstractKeyword",
+        "isAccessExpression",
+        "isAccessorDeclaration",
+        "isAccessorKeyword",
+        "isAdditiveOperator",
+        "isAdditiveOperatorOrHigher",
+        "isAnyImportSyntax",
+        "isArrayBindingElement",
+        "isArrayBindingPattern",
+        "isArrayDestructuringAssignment",
+        "isArrayLiteralExpression",
+        "isArrayTypeNode",
+        "isArrowFunction",
+        "isAsExpression",
+        "isAssertKeyword",
+        "isAssertionExpression",
+        "isAssertsKeyword",
+        "isAssignmentOperator",
+        "isAssignmentOperatorOrHigher",
+        "isAssignmentOperatorToken",
+        "isAsteriskToken",
+        "isAsyncKeyword",
+        "isAwaitExpression",
+        "isAwaitKeyword",
+        "isBigIntLiteral",
+        "isBinaryExpression",
+        "isBinaryOperator",
+        "isBinaryOperatorToken",
+        "isBindingElement",
+        "isBindingName",
+        "isBindingPattern",
+        "isBitwiseOperator",
+        "isBitwiseOperatorOrHigher",
+        "isBlock",
+        "isBlockOrExpression",
+        "isBooleanLiteral",
+        "isBreakOrContinueStatement",
+        "isBreakStatement",
+        "isCallExpression",
+        "isCallLikeExpression",
+        "isCallOrNewExpression",
+        "isCallSignatureDeclaration",
+        "isCaseBlock",
+        "isCaseClause",
+        "isCaseKeyword",
+        "isCatchClause",
+        "isClassDeclaration",
+        "isClassExpression",
+        "isClassLikeDeclaration",
+        "isClassStaticBlockDeclaration",
+        "isColonToken",
+        "isCompoundAssignmentOperator",
+        "isComputedPropertyName",
+        "isConciseBody",
+        "isConditionalExpression",
+        "isConditionalTypeNode",
+        "isConstKeyword",
+        "isConstructSignatureDeclaration",
+        "isConstructorDeclaration",
+        "isConstructorTypeNode",
+        "isContinueStatement",
+        "isDebuggerStatement",
+        "isDeclarationName",
+        "isDeclareKeyword",
+        "isDecorator",
+        "isDefaultClause",
+        "isDefaultKeyword",
+        "isDeleteExpression",
+        "isDestructuringAssignment",
+        "isDoStatement",
+        "isDotDotDotToken",
+        "isDotToken",
+        "isElementAccessExpression",
+        "isEmptyStatement",
+        "isEndOfFile",
+        "isEntityName",
+        "isEnumDeclaration",
+        "isEnumMember",
+        "isEqualityOperator",
+        "isEqualityOperatorOrHigher",
+        "isEqualsGreaterThanToken",
+        "isEqualsToken",
+        "isExclamationToken",
+        "isExponentiationOperator",
+        "isExportAssignment",
+        "isExportDeclaration",
+        "isExportKeyword",
+        "isExportSpecifier",
+        "isExpression",
+        "isExpressionStatement",
+        "isExpressionWithTypeArguments",
+        "isExternalModuleReference",
+        "isFalseLiteral",
+        "isForInStatement",
+        "isForInitializer",
+        "isForOfStatement",
+        "isForStatement",
+        "isFunctionBody",
+        "isFunctionDeclaration",
+        "isFunctionExpression",
+        "isFunctionLikeDeclaration",
+        "isFunctionTypeNode",
+        "isGetAccessorDeclaration",
+        "isHeritageClause",
+        "isIdentifier",
+        "isIdentifierOrJSDocNamespaceDeclaration",
+        "isIdentifierOrThisTypeNode",
+        "isIdentifierPart",
+        "isIdentifierStart",
+        "isIdentifierText",
+        "isIfStatement",
+        "isImportAttribute",
+        "isImportAttributeName",
+        "isImportAttributes",
+        "isImportClause",
+        "isImportClauseOrBindingPattern",
+        "isImportDeclaration",
+        "isImportEqualsDeclaration",
+        "isImportExpression",
+        "isImportPhaseModifierKind",
+        "isImportSpecifier",
+        "isImportTypeNode",
+        "isInKeyword",
+        "isIndexSignatureDeclaration",
+        "isIndexedAccessTypeNode",
+        "isInferTypeNode",
+        "isInterfaceDeclaration",
+        "isIntersectionTypeNode",
+        "isJSDoc",
+        "isJSDocAllType",
+        "isJSDocAugmentsTag",
+        "isJSDocCallbackTag",
+        "isJSDocComment",
+        "isJSDocDeprecatedTag",
+        "isJSDocFullName",
+        "isJSDocImplementsTag",
+        "isJSDocImportTag",
+        "isJSDocLink",
+        "isJSDocLinkCode",
+        "isJSDocLinkPlain",
+        "isJSDocNameReference",
+        "isJSDocNodeKind",
+        "isJSDocNonNullableType",
+        "isJSDocNullableType",
+        "isJSDocOptionalType",
+        "isJSDocOverloadTag",
+        "isJSDocOverrideTag",
+        "isJSDocParameterTag",
+        "isJSDocPrivateTag",
+        "isJSDocPropertyTag",
+        "isJSDocProtectedTag",
+        "isJSDocPublicTag",
+        "isJSDocReadonlyTag",
+        "isJSDocReturnTag",
+        "isJSDocSatisfiesTag",
+        "isJSDocSeeTag",
+        "isJSDocSignature",
+        "isJSDocTemplateTag",
+        "isJSDocText",
+        "isJSDocThisTag",
+        "isJSDocThrowsTag",
+        "isJSDocTypeExpression",
+        "isJSDocTypeExpressionOrJSDocTypeLiteral",
+        "isJSDocTypeLiteral",
+        "isJSDocTypeTag",
+        "isJSDocTypedefTag",
+        "isJSDocUnknownTag",
+        "isJSDocVariadicType",
+        "isJsxAttribute",
+        "isJsxAttributeLike",
+        "isJsxAttributeName",
+        "isJsxAttributeValue",
+        "isJsxAttributes",
+        "isJsxChild",
+        "isJsxClosingElement",
+        "isJsxClosingFragment",
+        "isJsxElement",
+        "isJsxExpression",
+        "isJsxFragment",
+        "isJsxNamespacedName",
+        "isJsxOpeningElement",
+        "isJsxOpeningFragment",
+        "isJsxOpeningLikeElement",
+        "isJsxSelfClosingElement",
+        "isJsxSpreadAttribute",
+        "isJsxTagNameExpression",
+        "isJsxText",
+        "isJsxTokenKind",
+        "isKeywordExpression",
+        "isKeywordExpressionKind",
+        "isKeywordKind",
+        "isKeywordTypeKind",
+        "isKeywordTypeNode",
+        "isLabeledStatement",
+        "isLeftHandSideExpression",
+        "isLineBreak",
+        "isLiteralExpression",
+        "isLiteralKind",
+        "isLiteralLikeNode",
+        "isLiteralToken",
+        "isLiteralTypeLiteral",
+        "isLiteralTypeNode",
+        "isLogicalOperator",
+        "isLogicalOperatorOrHigher",
+        "isLogicalOrCoalescingAssignmentOperator",
+        "isMappedTypeNode",
+        "isMemberName",
+        "isMetaProperty",
+        "isMethodDeclaration",
+        "isMethodSignatureDeclaration",
+        "isMinusToken",
+        "isMissingDeclaration",
+        "isModifier",
+        "isModifierKind",
+        "isModifierLike",
+        "isModuleBlock",
+        "isModuleBody",
+        "isModuleDeclaration",
+        "isModuleExportName",
+        "isModuleName",
+        "isModuleReference",
+        "isMultiplicativeOperator",
+        "isMultiplicativeOperatorOrHigher",
+        "isNamedExportBindings",
+        "isNamedExports",
+        "isNamedImportBindings",
+        "isNamedImports",
+        "isNamedImportsOrExports",
+        "isNamedTupleMember",
+        "isNamespaceExport",
+        "isNamespaceExportDeclaration",
+        "isNamespaceImport",
+        "isNewExpression",
+        "isNoSubstitutionTemplateLiteral",
+        "isNonNullExpression",
+        "isNotEmittedStatement",
+        "isNotEmittedTypeElement",
+        "isNullLiteral",
+        "isNumericLiteral",
+        "isNumericOrStringLikeLiteral",
+        "isObjectBindingPattern",
+        "isObjectDestructuringAssignment",
+        "isObjectLiteralElementLike",
+        "isObjectLiteralExpression",
+        "isObjectLiteralLikeNode",
+        "isObjectTypeDeclaration",
+        "isOmittedExpression",
+        "isOptionalTypeNode",
+        "isOutKeyword",
+        "isOuterExpression",
+        "isOverrideKeyword",
+        "isParameterDeclaration",
+        "isParenthesizedExpression",
+        "isParenthesizedTypeNode",
+        "isPartiallyEmittedExpression",
+        "isPlusToken",
+        "isPostfixUnaryExpression",
+        "isPostfixUnaryOperator",
+        "isPrefixUnaryExpression",
+        "isPrefixUnaryOperator",
+        "isPrivateIdentifier",
+        "isPrivateKeyword",
+        "isPropertyAccessExpression",
+        "isPropertyAssignment",
+        "isPropertyDeclaration",
+        "isPropertyName",
+        "isPropertyNameLiteral",
+        "isPropertySignatureDeclaration",
+        "isProtectedKeyword",
+        "isPseudoLiteralKind",
+        "isPseudoLiteralToken",
+        "isPublicKeyword",
+        "isPunctuationKind",
+        "isQualifiedName",
+        "isQuestionDotToken",
+        "isQuestionOrExclamationToken",
+        "isQuestionOrPlusOrMinusToken",
+        "isQuestionToken",
+        "isReadonlyKeyword",
+        "isReadonlyKeywordOrPlusOrMinusToken",
+        "isRegularExpressionLiteral",
+        "isRelationalOperator",
+        "isRelationalOperatorOrHigher",
+        "isRestTypeNode",
+        "isReturnStatement",
+        "isSatisfiesExpression",
+        "isSemicolonClassElement",
+        "isSetAccessorDeclaration",
+        "isShiftOperator",
+        "isShiftOperatorOrHigher",
+        "isShorthandPropertyAssignment",
+        "isSignatureDeclaration",
+        "isSourceFile",
+        "isSpreadAssignment",
+        "isSpreadElement",
+        "isStatement",
+        "isStaticKeyword",
+        "isStringLiteral",
+        "isStringLiteralLikeNode",
+        "isSuperExpression",
+        "isSwitchStatement",
+        "isSyntaxList",
+        "isSyntheticExpression",
+        "isSyntheticReferenceExpression",
+        "isTaggedTemplateExpression",
+        "isTemplateExpression",
+        "isTemplateHead",
+        "isTemplateLiteral",
+        "isTemplateLiteralLikeNode",
+        "isTemplateLiteralToken",
+        "isTemplateLiteralTypeNode",
+        "isTemplateLiteralTypeSpan",
+        "isTemplateMiddle",
+        "isTemplateMiddleOrTail",
+        "isTemplateMiddleOrTemplateTail",
+        "isTemplateSpan",
+        "isTemplateTail",
+        "isThisExpression",
+        "isThisTypeNode",
+        "isThrowStatement",
+        "isToken",
+        "isTokenKind",
+        "isTriviaKind",
+        "isTrueLiteral",
+        "isTryStatement",
+        "isTupleTypeNode",
+        "isTypeAliasDeclaration",
+        "isTypeAssertion",
+        "isTypeLiteralNode",
+        "isTypeNode",
+        "isTypeOfExpression",
+        "isTypeOperatorNode",
+        "isTypeParameterDeclaration",
+        "isTypePredicateNode",
+        "isTypePredicateParameterName",
+        "isTypeQueryNode",
+        "isTypeReferenceNode",
+        "isUnaryExpression",
+        "isUnicodeIdentifierStart",
+        "isUnionOrIntersectionTypeNode",
+        "isUnionTypeNode",
+        "isVariableDeclaration",
+        "isVariableDeclarationList",
+        "isVariableOrParameterDeclaration",
+        "isVariableOrPropertyDeclaration",
+        "isVariableStatement",
+        "isVoidExpression",
+        "isWhileStatement",
+        "isWhiteSpaceLike",
+        "isWhiteSpaceSingleLine",
+        "isWithStatement",
+        "isYieldExpression",
+        "reduceEachLeadingCommentRange",
+        "reduceEachTrailingCommentRange",
+        "skipOuterExpressions",
+        "skipPartiallyEmittedExpressions",
+        "skipTrivia",
+        "stringToToken",
+        "textToKeywordObj",
+        "tokenIsIdentifierOrKeyword",
+        "tokenIsIdentifierOrKeywordOrGreaterThan",
+        "tokenToString",
+        "tryCast",
+        "unescapeLeadingUnderscores",
+        "utf16EncodeAsString",
+        "visitEachChild",
+        "visitEachChildOfJSDocParameterTag",
+        "visitEachChildOfJSDocPropertyTag",
+        "visitNode",
+        "visitNodes",
+        "visitNodesArray"
+      ],
+      "./unstable/ast/clone": [
+        "getSynthesizedDeepClone",
+        "getSynthesizedDeepClones"
+      ],
+      "./unstable/ast/factory": [
+        "NodeObject",
+        "cloneNode",
+        "createArrayBindingPattern",
+        "createArrayLiteralExpression",
+        "createArrayTypeNode",
+        "createArrowFunction",
+        "createAsExpression",
+        "createAwaitExpression",
+        "createBigIntLiteral",
+        "createBinaryExpression",
+        "createBindingElement",
+        "createBlock",
+        "createBreakStatement",
+        "createCallExpression",
+        "createCallSignatureDeclaration",
+        "createCaseBlock",
+        "createCaseClause",
+        "createCatchClause",
+        "createClassDeclaration",
+        "createClassExpression",
+        "createClassStaticBlockDeclaration",
+        "createComputedPropertyName",
+        "createConditionalExpression",
+        "createConditionalTypeNode",
+        "createConstructSignatureDeclaration",
+        "createConstructorDeclaration",
+        "createConstructorTypeNode",
+        "createContinueStatement",
+        "createDebuggerStatement",
+        "createDecorator",
+        "createDefaultClause",
+        "createDeleteExpression",
+        "createDoStatement",
+        "createElementAccessExpression",
+        "createEmptyStatement",
+        "createEnumDeclaration",
+        "createEnumMember",
+        "createExportAssignment",
+        "createExportDeclaration",
+        "createExportSpecifier",
+        "createExpressionStatement",
+        "createExpressionWithTypeArguments",
+        "createExternalModuleReference",
+        "createForInStatement",
+        "createForOfStatement",
+        "createForStatement",
+        "createFunctionDeclaration",
+        "createFunctionExpression",
+        "createFunctionTypeNode",
+        "createGetAccessorDeclaration",
+        "createHeritageClause",
+        "createIdentifier",
+        "createIfStatement",
+        "createImportAttribute",
+        "createImportAttributes",
+        "createImportClause",
+        "createImportDeclaration",
+        "createImportEqualsDeclaration",
+        "createImportSpecifier",
+        "createImportTypeNode",
+        "createIndexSignatureDeclaration",
+        "createIndexedAccessTypeNode",
+        "createInferTypeNode",
+        "createInterfaceDeclaration",
+        "createIntersectionTypeNode",
+        "createJSDoc",
+        "createJSDocAllType",
+        "createJSDocAugmentsTag",
+        "createJSDocCallbackTag",
+        "createJSDocDeprecatedTag",
+        "createJSDocImplementsTag",
+        "createJSDocImportTag",
+        "createJSDocLink",
+        "createJSDocLinkCode",
+        "createJSDocLinkPlain",
+        "createJSDocNameReference",
+        "createJSDocNonNullableType",
+        "createJSDocNullableType",
+        "createJSDocOptionalType",
+        "createJSDocOverloadTag",
+        "createJSDocOverrideTag",
+        "createJSDocParameterTag",
+        "createJSDocPrivateTag",
+        "createJSDocPropertyTag",
+        "createJSDocProtectedTag",
+        "createJSDocPublicTag",
+        "createJSDocReadonlyTag",
+        "createJSDocReturnTag",
+        "createJSDocSatisfiesTag",
+        "createJSDocSeeTag",
+        "createJSDocSignature",
+        "createJSDocTemplateTag",
+        "createJSDocText",
+        "createJSDocThisTag",
+        "createJSDocThrowsTag",
+        "createJSDocTypeExpression",
+        "createJSDocTypeLiteral",
+        "createJSDocTypeTag",
+        "createJSDocTypedefTag",
+        "createJSDocUnknownTag",
+        "createJSDocVariadicType",
+        "createJsxAttribute",
+        "createJsxAttributes",
+        "createJsxClosingElement",
+        "createJsxClosingFragment",
+        "createJsxElement",
+        "createJsxExpression",
+        "createJsxFragment",
+        "createJsxNamespacedName",
+        "createJsxOpeningElement",
+        "createJsxOpeningFragment",
+        "createJsxSelfClosingElement",
+        "createJsxSpreadAttribute",
+        "createJsxText",
+        "createKeywordExpression",
+        "createKeywordTypeNode",
+        "createLabeledStatement",
+        "createLiteralTypeNode",
+        "createMappedTypeNode",
+        "createMetaProperty",
+        "createMethodDeclaration",
+        "createMethodSignatureDeclaration",
+        "createMissingDeclaration",
+        "createModuleBlock",
+        "createModuleDeclaration",
+        "createNamedExports",
+        "createNamedImports",
+        "createNamedTupleMember",
+        "createNamespaceExport",
+        "createNamespaceExportDeclaration",
+        "createNamespaceImport",
+        "createNewExpression",
+        "createNoSubstitutionTemplateLiteral",
+        "createNodeArray",
+        "createNonNullExpression",
+        "createNotEmittedStatement",
+        "createNotEmittedTypeElement",
+        "createNumericLiteral",
+        "createObjectBindingPattern",
+        "createObjectLiteralExpression",
+        "createOmittedExpression",
+        "createOptionalTypeNode",
+        "createParameterDeclaration",
+        "createParenthesizedExpression",
+        "createParenthesizedTypeNode",
+        "createPartiallyEmittedExpression",
+        "createPostfixUnaryExpression",
+        "createPrefixUnaryExpression",
+        "createPrivateIdentifier",
+        "createPropertyAccessExpression",
+        "createPropertyAssignment",
+        "createPropertyDeclaration",
+        "createPropertySignatureDeclaration",
+        "createQualifiedName",
+        "createRegularExpressionLiteral",
+        "createRestTypeNode",
+        "createReturnStatement",
+        "createSatisfiesExpression",
+        "createSemicolonClassElement",
+        "createSetAccessorDeclaration",
+        "createShorthandPropertyAssignment",
+        "createSourceFile",
+        "createSpreadAssignment",
+        "createSpreadElement",
+        "createStringLiteral",
+        "createSwitchStatement",
+        "createSyntaxList",
+        "createSyntheticExpression",
+        "createSyntheticReferenceExpression",
+        "createTaggedTemplateExpression",
+        "createTemplateExpression",
+        "createTemplateHead",
+        "createTemplateLiteralTypeNode",
+        "createTemplateLiteralTypeSpan",
+        "createTemplateMiddle",
+        "createTemplateSpan",
+        "createTemplateTail",
+        "createThisTypeNode",
+        "createThrowStatement",
+        "createToken",
+        "createTryStatement",
+        "createTupleTypeNode",
+        "createTypeAliasDeclaration",
+        "createTypeAssertion",
+        "createTypeLiteralNode",
+        "createTypeOfExpression",
+        "createTypeOperatorNode",
+        "createTypeParameterDeclaration",
+        "createTypePredicateNode",
+        "createTypeQueryNode",
+        "createTypeReferenceNode",
+        "createUnionTypeNode",
+        "createVariableDeclaration",
+        "createVariableDeclarationList",
+        "createVariableStatement",
+        "createVoidExpression",
+        "createWhileStatement",
+        "createWithStatement",
+        "createYieldExpression",
+        "updateArrayBindingPattern",
+        "updateArrayLiteralExpression",
+        "updateArrayTypeNode",
+        "updateArrowFunction",
+        "updateAsExpression",
+        "updateAwaitExpression",
+        "updateBinaryExpression",
+        "updateBindingElement",
+        "updateBlock",
+        "updateBreakStatement",
+        "updateCallExpression",
+        "updateCallSignatureDeclaration",
+        "updateCaseBlock",
+        "updateCaseClause",
+        "updateCatchClause",
+        "updateClassDeclaration",
+        "updateClassExpression",
+        "updateClassStaticBlockDeclaration",
+        "updateComputedPropertyName",
+        "updateConditionalExpression",
+        "updateConditionalTypeNode",
+        "updateConstructSignatureDeclaration",
+        "updateConstructorDeclaration",
+        "updateConstructorTypeNode",
+        "updateContinueStatement",
+        "updateDecorator",
+        "updateDefaultClause",
+        "updateDeleteExpression",
+        "updateDoStatement",
+        "updateElementAccessExpression",
+        "updateEnumDeclaration",
+        "updateEnumMember",
+        "updateExportAssignment",
+        "updateExportDeclaration",
+        "updateExportSpecifier",
+        "updateExpressionStatement",
+        "updateExpressionWithTypeArguments",
+        "updateExternalModuleReference",
+        "updateForInStatement",
+        "updateForOfStatement",
+        "updateForStatement",
+        "updateFunctionDeclaration",
+        "updateFunctionExpression",
+        "updateFunctionTypeNode",
+        "updateGetAccessorDeclaration",
+        "updateHeritageClause",
+        "updateIfStatement",
+        "updateImportAttribute",
+        "updateImportAttributes",
+        "updateImportClause",
+        "updateImportDeclaration",
+        "updateImportEqualsDeclaration",
+        "updateImportSpecifier",
+        "updateImportTypeNode",
+        "updateIndexSignatureDeclaration",
+        "updateIndexedAccessTypeNode",
+        "updateInferTypeNode",
+        "updateInterfaceDeclaration",
+        "updateIntersectionTypeNode",
+        "updateJSDoc",
+        "updateJSDocAugmentsTag",
+        "updateJSDocCallbackTag",
+        "updateJSDocDeprecatedTag",
+        "updateJSDocImplementsTag",
+        "updateJSDocImportTag",
+        "updateJSDocLink",
+        "updateJSDocLinkCode",
+        "updateJSDocLinkPlain",
+        "updateJSDocNameReference",
+        "updateJSDocNonNullableType",
+        "updateJSDocNullableType",
+        "updateJSDocOptionalType",
+        "updateJSDocOverloadTag",
+        "updateJSDocOverrideTag",
+        "updateJSDocParameterTag",
+        "updateJSDocPrivateTag",
+        "updateJSDocPropertyTag",
+        "updateJSDocProtectedTag",
+        "updateJSDocPublicTag",
+        "updateJSDocReadonlyTag",
+        "updateJSDocReturnTag",
+        "updateJSDocSatisfiesTag",
+        "updateJSDocSeeTag",
+        "updateJSDocSignature",
+        "updateJSDocTemplateTag",
+        "updateJSDocThisTag",
+        "updateJSDocThrowsTag",
+        "updateJSDocTypeExpression",
+        "updateJSDocTypeLiteral",
+        "updateJSDocTypeTag",
+        "updateJSDocTypedefTag",
+        "updateJSDocUnknownTag",
+        "updateJSDocVariadicType",
+        "updateJsxAttribute",
+        "updateJsxAttributes",
+        "updateJsxClosingElement",
+        "updateJsxElement",
+        "updateJsxExpression",
+        "updateJsxFragment",
+        "updateJsxNamespacedName",
+        "updateJsxOpeningElement",
+        "updateJsxSelfClosingElement",
+        "updateJsxSpreadAttribute",
+        "updateLabeledStatement",
+        "updateLiteralTypeNode",
+        "updateMappedTypeNode",
+        "updateMetaProperty",
+        "updateMethodDeclaration",
+        "updateMethodSignatureDeclaration",
+        "updateMissingDeclaration",
+        "updateModuleBlock",
+        "updateModuleDeclaration",
+        "updateNamedExports",
+        "updateNamedImports",
+        "updateNamedTupleMember",
+        "updateNamespaceExport",
+        "updateNamespaceExportDeclaration",
+        "updateNamespaceImport",
+        "updateNewExpression",
+        "updateNonNullExpression",
+        "updateObjectBindingPattern",
+        "updateObjectLiteralExpression",
+        "updateOptionalTypeNode",
+        "updateParameterDeclaration",
+        "updateParenthesizedExpression",
+        "updateParenthesizedTypeNode",
+        "updatePartiallyEmittedExpression",
+        "updatePostfixUnaryExpression",
+        "updatePrefixUnaryExpression",
+        "updatePropertyAccessExpression",
+        "updatePropertyAssignment",
+        "updatePropertyDeclaration",
+        "updatePropertySignatureDeclaration",
+        "updateQualifiedName",
+        "updateRestTypeNode",
+        "updateReturnStatement",
+        "updateSatisfiesExpression",
+        "updateSetAccessorDeclaration",
+        "updateShorthandPropertyAssignment",
+        "updateSourceFile",
+        "updateSpreadAssignment",
+        "updateSpreadElement",
+        "updateSwitchStatement",
+        "updateSyntaxList",
+        "updateSyntheticExpression",
+        "updateSyntheticReferenceExpression",
+        "updateTaggedTemplateExpression",
+        "updateTemplateExpression",
+        "updateTemplateLiteralTypeNode",
+        "updateTemplateLiteralTypeSpan",
+        "updateTemplateSpan",
+        "updateThrowStatement",
+        "updateTryStatement",
+        "updateTupleTypeNode",
+        "updateTypeAliasDeclaration",
+        "updateTypeAssertion",
+        "updateTypeLiteralNode",
+        "updateTypeOfExpression",
+        "updateTypeOperatorNode",
+        "updateTypeParameterDeclaration",
+        "updateTypePredicateNode",
+        "updateTypeQueryNode",
+        "updateTypeReferenceNode",
+        "updateUnionTypeNode",
+        "updateVariableDeclaration",
+        "updateVariableDeclarationList",
+        "updateVariableStatement",
+        "updateVoidExpression",
+        "updateWhileStatement",
+        "updateWithStatement",
+        "updateYieldExpression"
+      ],
+      "./unstable/ast/is": [
+        "isAbstractKeyword",
+        "isAccessExpression",
+        "isAccessorDeclaration",
+        "isAccessorKeyword",
+        "isAdditiveOperator",
+        "isAdditiveOperatorOrHigher",
+        "isAnyImportSyntax",
+        "isArrayBindingElement",
+        "isArrayBindingPattern",
+        "isArrayDestructuringAssignment",
+        "isArrayLiteralExpression",
+        "isArrayTypeNode",
+        "isArrowFunction",
+        "isAsExpression",
+        "isAssertKeyword",
+        "isAssertionExpression",
+        "isAssertsKeyword",
+        "isAssignmentOperator",
+        "isAssignmentOperatorOrHigher",
+        "isAssignmentOperatorToken",
+        "isAsteriskToken",
+        "isAsyncKeyword",
+        "isAwaitExpression",
+        "isAwaitKeyword",
+        "isBigIntLiteral",
+        "isBinaryExpression",
+        "isBinaryOperator",
+        "isBinaryOperatorToken",
+        "isBindingElement",
+        "isBindingName",
+        "isBindingPattern",
+        "isBitwiseOperator",
+        "isBitwiseOperatorOrHigher",
+        "isBlock",
+        "isBlockOrExpression",
+        "isBooleanLiteral",
+        "isBreakOrContinueStatement",
+        "isBreakStatement",
+        "isCallExpression",
+        "isCallLikeExpression",
+        "isCallOrNewExpression",
+        "isCallSignatureDeclaration",
+        "isCaseBlock",
+        "isCaseClause",
+        "isCaseKeyword",
+        "isCatchClause",
+        "isClassDeclaration",
+        "isClassExpression",
+        "isClassLikeDeclaration",
+        "isClassStaticBlockDeclaration",
+        "isColonToken",
+        "isCompoundAssignmentOperator",
+        "isComputedPropertyName",
+        "isConciseBody",
+        "isConditionalExpression",
+        "isConditionalTypeNode",
+        "isConstKeyword",
+        "isConstructSignatureDeclaration",
+        "isConstructorDeclaration",
+        "isConstructorTypeNode",
+        "isContinueStatement",
+        "isDebuggerStatement",
+        "isDeclarationName",
+        "isDeclareKeyword",
+        "isDecorator",
+        "isDefaultClause",
+        "isDefaultKeyword",
+        "isDeleteExpression",
+        "isDestructuringAssignment",
+        "isDoStatement",
+        "isDotDotDotToken",
+        "isDotToken",
+        "isElementAccessExpression",
+        "isEmptyStatement",
+        "isEndOfFile",
+        "isEntityName",
+        "isEnumDeclaration",
+        "isEnumMember",
+        "isEqualityOperator",
+        "isEqualityOperatorOrHigher",
+        "isEqualsGreaterThanToken",
+        "isEqualsToken",
+        "isExclamationToken",
+        "isExponentiationOperator",
+        "isExportAssignment",
+        "isExportDeclaration",
+        "isExportKeyword",
+        "isExportSpecifier",
+        "isExpression",
+        "isExpressionStatement",
+        "isExpressionWithTypeArguments",
+        "isExternalModuleReference",
+        "isFalseLiteral",
+        "isForInStatement",
+        "isForInitializer",
+        "isForOfStatement",
+        "isForStatement",
+        "isFunctionBody",
+        "isFunctionDeclaration",
+        "isFunctionExpression",
+        "isFunctionLikeDeclaration",
+        "isFunctionTypeNode",
+        "isGetAccessorDeclaration",
+        "isHeritageClause",
+        "isIdentifier",
+        "isIdentifierOrJSDocNamespaceDeclaration",
+        "isIdentifierOrThisTypeNode",
+        "isIfStatement",
+        "isImportAttribute",
+        "isImportAttributeName",
+        "isImportAttributes",
+        "isImportClause",
+        "isImportClauseOrBindingPattern",
+        "isImportDeclaration",
+        "isImportEqualsDeclaration",
+        "isImportExpression",
+        "isImportPhaseModifierKind",
+        "isImportSpecifier",
+        "isImportTypeNode",
+        "isInKeyword",
+        "isIndexSignatureDeclaration",
+        "isIndexedAccessTypeNode",
+        "isInferTypeNode",
+        "isInterfaceDeclaration",
+        "isIntersectionTypeNode",
+        "isJSDoc",
+        "isJSDocAllType",
+        "isJSDocAugmentsTag",
+        "isJSDocCallbackTag",
+        "isJSDocComment",
+        "isJSDocDeprecatedTag",
+        "isJSDocFullName",
+        "isJSDocImplementsTag",
+        "isJSDocImportTag",
+        "isJSDocLink",
+        "isJSDocLinkCode",
+        "isJSDocLinkPlain",
+        "isJSDocNameReference",
+        "isJSDocNodeKind",
+        "isJSDocNonNullableType",
+        "isJSDocNullableType",
+        "isJSDocOptionalType",
+        "isJSDocOverloadTag",
+        "isJSDocOverrideTag",
+        "isJSDocParameterTag",
+        "isJSDocPrivateTag",
+        "isJSDocPropertyTag",
+        "isJSDocProtectedTag",
+        "isJSDocPublicTag",
+        "isJSDocReadonlyTag",
+        "isJSDocReturnTag",
+        "isJSDocSatisfiesTag",
+        "isJSDocSeeTag",
+        "isJSDocSignature",
+        "isJSDocTemplateTag",
+        "isJSDocText",
+        "isJSDocThisTag",
+        "isJSDocThrowsTag",
+        "isJSDocTypeExpression",
+        "isJSDocTypeExpressionOrJSDocTypeLiteral",
+        "isJSDocTypeLiteral",
+        "isJSDocTypeTag",
+        "isJSDocTypedefTag",
+        "isJSDocUnknownTag",
+        "isJSDocVariadicType",
+        "isJsxAttribute",
+        "isJsxAttributeLike",
+        "isJsxAttributeName",
+        "isJsxAttributeValue",
+        "isJsxAttributes",
+        "isJsxChild",
+        "isJsxClosingElement",
+        "isJsxClosingFragment",
+        "isJsxElement",
+        "isJsxExpression",
+        "isJsxFragment",
+        "isJsxNamespacedName",
+        "isJsxOpeningElement",
+        "isJsxOpeningFragment",
+        "isJsxOpeningLikeElement",
+        "isJsxSelfClosingElement",
+        "isJsxSpreadAttribute",
+        "isJsxTagNameExpression",
+        "isJsxText",
+        "isJsxTokenKind",
+        "isKeywordExpression",
+        "isKeywordExpressionKind",
+        "isKeywordKind",
+        "isKeywordTypeKind",
+        "isKeywordTypeNode",
+        "isLabeledStatement",
+        "isLeftHandSideExpression",
+        "isLiteralExpression",
+        "isLiteralKind",
+        "isLiteralLikeNode",
+        "isLiteralToken",
+        "isLiteralTypeLiteral",
+        "isLiteralTypeNode",
+        "isLogicalOperator",
+        "isLogicalOperatorOrHigher",
+        "isLogicalOrCoalescingAssignmentOperator",
+        "isMappedTypeNode",
+        "isMemberName",
+        "isMetaProperty",
+        "isMethodDeclaration",
+        "isMethodSignatureDeclaration",
+        "isMinusToken",
+        "isMissingDeclaration",
+        "isModifier",
+        "isModifierKind",
+        "isModifierLike",
+        "isModuleBlock",
+        "isModuleBody",
+        "isModuleDeclaration",
+        "isModuleExportName",
+        "isModuleName",
+        "isModuleReference",
+        "isMultiplicativeOperator",
+        "isMultiplicativeOperatorOrHigher",
+        "isNamedExportBindings",
+        "isNamedExports",
+        "isNamedImportBindings",
+        "isNamedImports",
+        "isNamedImportsOrExports",
+        "isNamedTupleMember",
+        "isNamespaceExport",
+        "isNamespaceExportDeclaration",
+        "isNamespaceImport",
+        "isNewExpression",
+        "isNoSubstitutionTemplateLiteral",
+        "isNonNullExpression",
+        "isNotEmittedStatement",
+        "isNotEmittedTypeElement",
+        "isNullLiteral",
+        "isNumericLiteral",
+        "isNumericOrStringLikeLiteral",
+        "isObjectBindingPattern",
+        "isObjectDestructuringAssignment",
+        "isObjectLiteralElementLike",
+        "isObjectLiteralExpression",
+        "isObjectLiteralLikeNode",
+        "isObjectTypeDeclaration",
+        "isOmittedExpression",
+        "isOptionalTypeNode",
+        "isOutKeyword",
+        "isOuterExpression",
+        "isOverrideKeyword",
+        "isParameterDeclaration",
+        "isParenthesizedExpression",
+        "isParenthesizedTypeNode",
+        "isPartiallyEmittedExpression",
+        "isPlusToken",
+        "isPostfixUnaryExpression",
+        "isPostfixUnaryOperator",
+        "isPrefixUnaryExpression",
+        "isPrefixUnaryOperator",
+        "isPrivateIdentifier",
+        "isPrivateKeyword",
+        "isPropertyAccessExpression",
+        "isPropertyAssignment",
+        "isPropertyDeclaration",
+        "isPropertyName",
+        "isPropertyNameLiteral",
+        "isPropertySignatureDeclaration",
+        "isProtectedKeyword",
+        "isPseudoLiteralKind",
+        "isPseudoLiteralToken",
+        "isPublicKeyword",
+        "isPunctuationKind",
+        "isQualifiedName",
+        "isQuestionDotToken",
+        "isQuestionOrExclamationToken",
+        "isQuestionOrPlusOrMinusToken",
+        "isQuestionToken",
+        "isReadonlyKeyword",
+        "isReadonlyKeywordOrPlusOrMinusToken",
+        "isRegularExpressionLiteral",
+        "isRelationalOperator",
+        "isRelationalOperatorOrHigher",
+        "isRestTypeNode",
+        "isReturnStatement",
+        "isSatisfiesExpression",
+        "isSemicolonClassElement",
+        "isSetAccessorDeclaration",
+        "isShiftOperator",
+        "isShiftOperatorOrHigher",
+        "isShorthandPropertyAssignment",
+        "isSignatureDeclaration",
+        "isSourceFile",
+        "isSpreadAssignment",
+        "isSpreadElement",
+        "isStatement",
+        "isStaticKeyword",
+        "isStringLiteral",
+        "isStringLiteralLikeNode",
+        "isSuperExpression",
+        "isSwitchStatement",
+        "isSyntaxList",
+        "isSyntheticExpression",
+        "isSyntheticReferenceExpression",
+        "isTaggedTemplateExpression",
+        "isTemplateExpression",
+        "isTemplateHead",
+        "isTemplateLiteral",
+        "isTemplateLiteralLikeNode",
+        "isTemplateLiteralToken",
+        "isTemplateLiteralTypeNode",
+        "isTemplateLiteralTypeSpan",
+        "isTemplateMiddle",
+        "isTemplateMiddleOrTail",
+        "isTemplateMiddleOrTemplateTail",
+        "isTemplateSpan",
+        "isTemplateTail",
+        "isThisExpression",
+        "isThisTypeNode",
+        "isThrowStatement",
+        "isToken",
+        "isTokenKind",
+        "isTriviaKind",
+        "isTrueLiteral",
+        "isTryStatement",
+        "isTupleTypeNode",
+        "isTypeAliasDeclaration",
+        "isTypeAssertion",
+        "isTypeLiteralNode",
+        "isTypeNode",
+        "isTypeOfExpression",
+        "isTypeOperatorNode",
+        "isTypeParameterDeclaration",
+        "isTypePredicateNode",
+        "isTypePredicateParameterName",
+        "isTypeQueryNode",
+        "isTypeReferenceNode",
+        "isUnaryExpression",
+        "isUnionOrIntersectionTypeNode",
+        "isUnionTypeNode",
+        "isVariableDeclaration",
+        "isVariableDeclarationList",
+        "isVariableOrParameterDeclaration",
+        "isVariableOrPropertyDeclaration",
+        "isVariableStatement",
+        "isVoidExpression",
+        "isWhileStatement",
+        "isWithStatement",
+        "isYieldExpression",
+        "skipOuterExpressions",
+        "skipPartiallyEmittedExpressions"
+      ],
+      "./unstable/ast/scanner": [
+        "characterCodeToRegularExpressionFlag",
+        "computeLineStarts",
+        "couldStartTrivia",
+        "createScanner",
+        "forEachLeadingCommentRange",
+        "forEachTrailingCommentRange",
+        "getLeadingCommentRanges",
+        "getShebang",
+        "getTrailingCommentRanges",
+        "isIdentifierPart",
+        "isIdentifierStart",
+        "isIdentifierText",
+        "isLineBreak",
+        "isUnicodeIdentifierStart",
+        "isWhiteSpaceLike",
+        "isWhiteSpaceSingleLine",
+        "reduceEachLeadingCommentRange",
+        "reduceEachTrailingCommentRange",
+        "skipTrivia",
+        "stringToToken",
+        "textToKeywordObj",
+        "tokenIsIdentifierOrKeyword",
+        "tokenIsIdentifierOrKeywordOrGreaterThan",
+        "tokenToString",
+        "utf16EncodeAsString"
+      ],
+      "./unstable/ast/utils": [
+        "cast",
+        "cloneSourceFileData",
+        "escapeLeadingUnderscores",
+        "formatSyntaxKind",
+        "tryCast",
+        "unescapeLeadingUnderscores"
+      ],
+      "./unstable/ast/visitor": [
+        "forEachChildOfJSDocParameterTag",
+        "forEachChildOfJSDocPropertyTag",
+        "visitEachChild",
+        "visitEachChildOfJSDocParameterTag",
+        "visitEachChildOfJSDocPropertyTag",
+        "visitNode",
+        "visitNodes",
+        "visitNodesArray"
+      ],
+      "./unstable/async": [
+        "API",
+        "Checker",
+        "CompletionItemKind",
+        "DiagnosticCategory",
+        "ElementFlags",
+        "Emitter",
+        "InternalAPI",
+        "ModifierFlags",
+        "ModuleKind",
+        "NodeBuilderFlags",
+        "NodeHandle",
+        "ObjectFlags",
+        "Program",
+        "Project",
+        "Signature",
+        "SignatureFlags",
+        "SignatureKind",
+        "Snapshot",
+        "Symbol",
+        "SymbolFlags",
+        "TypeFlags",
+        "TypePredicateKind",
+        "documentURIToFileName",
+        "fileNameToDocumentURI",
+        "isBigIntLiteralType",
+        "isBooleanLiteralType",
+        "isClassOrInterfaceType",
+        "isConditionalType",
+        "isErrorType",
+        "isIndexType",
+        "isIndexedAccessType",
+        "isIntersectionType",
+        "isIntrinsicType",
+        "isLiteralType",
+        "isNumberLiteralType",
+        "isObjectType",
+        "isStringLiteralType",
+        "isStringMappingType",
+        "isSubstitutionType",
+        "isTemplateLiteralType",
+        "isTupleType",
+        "isTypeParameter",
+        "isTypeReference",
+        "isUnionType"
+      ],
+      "./unstable/fs": [
+        "createVirtualFileSystem",
+        "fsCallbackNames"
+      ],
+      "./unstable/proto": [
+        "resolveDocumentURI",
+        "resolveFileName",
+        "toUpdateSnapshotRequest"
+      ],
+      "./unstable/sync": [
+        "API",
+        "Checker",
+        "CompletionItemKind",
+        "DiagnosticCategory",
+        "ElementFlags",
+        "Emitter",
+        "InternalAPI",
+        "ModifierFlags",
+        "ModuleKind",
+        "NodeBuilderFlags",
+        "NodeHandle",
+        "ObjectFlags",
+        "Program",
+        "Project",
+        "Signature",
+        "SignatureFlags",
+        "SignatureKind",
+        "Snapshot",
+        "Symbol",
+        "SymbolFlags",
+        "TypeFlags",
+        "TypePredicateKind",
+        "documentURIToFileName",
+        "fileNameToDocumentURI",
+        "isBigIntLiteralType",
+        "isBooleanLiteralType",
+        "isClassOrInterfaceType",
+        "isConditionalType",
+        "isErrorType",
+        "isIndexType",
+        "isIndexedAccessType",
+        "isIntersectionType",
+        "isIntrinsicType",
+        "isLiteralType",
+        "isNumberLiteralType",
+        "isObjectType",
+        "isStringLiteralType",
+        "isStringMappingType",
+        "isSubstitutionType",
+        "isTemplateLiteralType",
+        "isTupleType",
+        "isTypeParameter",
+        "isTypeReference",
+        "isUnionType"
+      ]
+    },
+    "unstable_kinds": {
+      "./unstable/ast": "module",
+      "./unstable/ast/clone": "module",
+      "./unstable/ast/factory": "factory",
+      "./unstable/ast/is": "module",
+      "./unstable/ast/scanner": "module",
+      "./unstable/ast/utils": "module",
+      "./unstable/ast/visitor": "module",
+      "./unstable/async": "module",
+      "./unstable/fs": "module",
+      "./unstable/proto": "module",
+      "./unstable/sync": "module"
+    },
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/H1-probe.log"
+  },
+  "rows": [
+    {
+      "tool": "typescript-eslint",
+      "consumers": [
+        {
+          "file": "packages/config/eslint/index.js",
+          "lines": [
+            2,
+            16,
+            20
+          ],
+          "members": [
+            "createSourceFile",
+            "SyntaxKind",
+            "ScriptKind",
+            "ScriptTarget",
+            "sys"
+          ]
+        },
+        {
+          "file": "apps/advantage-games/eslint.config.mjs",
+          "lines": [
+            1
+          ],
+          "members": []
+        },
+        {
+          "file": "apps/science-advantage/lib/observability/__tests__/eslint-no-console.test.ts",
+          "lines": [
+            78
+          ],
+          "members": []
+        }
+      ],
+      "present_members": [
+        {
+          "member": "ScriptKind",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "ScriptTarget",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "SyntaxKind",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        }
+      ],
+      "absent_members": [
+        "createSourceFile",
+        "sys"
+      ],
+      "factory_only_members": [
+        "createSourceFile"
+      ],
+      "member_providers": {
+        "ScriptKind": [
+          "./unstable/ast"
+        ],
+        "ScriptTarget": [
+          "./unstable/ast"
+        ],
+        "SyntaxKind": [
+          "./unstable/ast"
+        ],
+        "createSourceFile": [
+          "./unstable/ast/factory"
+        ],
+        "sys": []
+      },
+      "control_gate": "N1",
+      "resolver_origin": "node_modules/@typescript-eslint/typescript-estree/dist/parseSettings/createParseSettings.js:45 runs a bare require of typescript from the typescript-estree install",
+      "feature_needed": "Parse path of typescript-estree: createSourceFile (text parse), SyntaxKind, ScriptKind, ScriptTarget, and sys. Four installed packages load typescript at runtime: typescript-estree, parser, eslint-plugin, and type-utils.",
+      "spec_feature_needed": "type-aware lint / Program API (spec.md named-tool table)",
+      "current_code_feature": "syntax-only parse: tseslint.configs.recommended with no project, no projectService, and no TypeChecked set",
+      "spec_alignment": "current-code",
+      "eslint_type_aware_configs": 0,
+      "eslint_type_aware_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N1-eslint-type-aware.log",
+      "tool_source_proof": {
+        "estree_bare_require": "node_modules/@typescript-eslint/typescript-estree/dist/parseSettings/createParseSettings.js:45",
+        "packages_requiring_typescript_files": {
+          "typescript-estree": 18,
+          "parser": 1,
+          "eslint-plugin": 55,
+          "type-utils": 11
+        },
+        "installed_versions": "typescript-eslint 8.61.1 (state A)"
+      },
+      "replacement": {
+        "name": "typescript-eslint newest release, then oxlint",
+        "class": "lint-engine",
+        "viable": false,
+        "unmet": [
+          "typescript-eslint 8.74.0 (newest, registry read 2026-12-02) declares typescript >=4.8.4 <6.1.0, so 7.0.2 is outside its range (TSE_PEER_ADMITS_7_0_2=false)",
+          "createSourceFile is held only by ./unstable/ast/factory (a node factory, not a text parser) and sys has no provider, so no typescript-eslint release can parse through typescript 7.0.2",
+          "oxlint is not in the lockfile and its install was not authorized, so no rule map was probed (not run)"
+        ],
+        "probe_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N1-peer-probe.log",
+        "covered_members": [],
+        "not_needed": {}
+      },
+      "decision": "pin",
+      "pin": {
+        "version": "5.9.3",
+        "mechanism": "override-selector",
+        "scope": "@reading-advantage/config",
+        "why_absent": [
+          "createSourceFile",
+          "sys"
+        ],
+        "selectors": [
+          "@reading-advantage/config>typescript: 5.9.3",
+          "@reading-advantage/config>typescript-eslint: 8.61.0"
+        ],
+        "reaches": [],
+        "mechanism_note": "Task 2 observed (candidate, nodeLinker hoisted): a selector override on the peer typescript of typescript-eslint, a packageExtensions dependency, and a selector on each @typescript-eslint package all had no effect, because a peer takes its version from the parent. A pin on the host package config moves the peer of its own typescript-eslint copy to 5.9.3, but the hoisted linker collapses two peer variants of one package version into one location and keeps the first. So the host also takes a different patch version (8.61.0) of typescript-eslint, and that copy sits in packages/config/node_modules with its own @typescript-eslint packages that resolve packages/config/node_modules/typescript 5.9.3. The root and the other apps keep typescript-eslint 8.61.1 on the root TypeScript 7.0.2.",
+        "fallback_mechanism": null
+      },
+      "phase_gate": "N1: cd apps/science-advantage && corepack pnpm@11.8.0 exec vitest run --config vitest.unit.config.ts lib/observability/__tests__/eslint-no-console.test.ts lib/observability/__tests__/eslint-no-console.exclusions.test.ts lib/observability/__tests__/eslint-no-console.adversarial.test.ts --maxWorkers=1",
+      "phase_gate_note": "The phase_gate command is what Phase 6 and Phase 7 rerun."
+    },
+    {
+      "tool": "architecture-enforcement-analyzer",
+      "consumers": [
+        {
+          "file": "packages/architecture-enforcement/src/analyzer.ts",
+          "lines": [
+            3
+          ],
+          "members": [
+            "CallExpression",
+            "Diagnostic",
+            "DiagnosticCategory",
+            "ExportDeclaration",
+            "Expression",
+            "Identifier",
+            "ImportDeclaration",
+            "NewExpression",
+            "Node",
+            "NodeFlags",
+            "ScriptKind",
+            "ScriptTarget",
+            "SourceFile",
+            "SyntaxKind",
+            "createSourceFile",
+            "forEachChild",
+            "getLineAndCharacterOfPosition",
+            "getStart",
+            "isAsExpression",
+            "isAwaitExpression",
+            "isBinaryExpression",
+            "isBlock",
+            "isCallExpression",
+            "isCatchClause",
+            "isClassDeclaration",
+            "isClassExpression",
+            "isClassLike",
+            "isElementAccessExpression",
+            "isExportDeclaration",
+            "isForInStatement",
+            "isForOfStatement",
+            "isForStatement",
+            "isFunctionDeclaration",
+            "isFunctionExpression",
+            "isFunctionLike",
+            "isIdentifier",
+            "isImportDeclaration",
+            "isNamedExports",
+            "isNamespaceImport",
+            "isNewExpression",
+            "isNonNullExpression",
+            "isParameter",
+            "isParenthesizedExpression",
+            "isPropertyAccessExpression",
+            "isStringLiteralLike",
+            "isVariableDeclaration",
+            "isVariableDeclarationList",
+            "isVariableStatement",
+            "parseConfigFileTextToJson",
+            "parseJsonConfigFileContent",
+            "sys"
+          ]
+        },
+        {
+          "file": "packages/architecture-enforcement/src/inventory.ts",
+          "lines": [
+            4
+          ],
+          "members": [
+            "CallExpression",
+            "Diagnostic",
+            "Expression",
+            "Node",
+            "ScriptKind",
+            "ScriptTarget",
+            "SourceFile",
+            "SyntaxKind",
+            "createSourceFile",
+            "forEachChild",
+            "getLineAndCharacterOfPosition",
+            "getStart",
+            "isCallExpression",
+            "isElementAccessExpression",
+            "isExportDeclaration",
+            "isIdentifier",
+            "isImportDeclaration",
+            "isNamespaceImport",
+            "isPropertyAccessExpression",
+            "isStringLiteralLike"
+          ]
+        },
+        {
+          "file": "packages/architecture-enforcement/src/counterexample-fixtures.ts",
+          "lines": [
+            3
+          ],
+          "members": [
+            "Diagnostic",
+            "ScriptKind",
+            "ScriptTarget",
+            "SourceFile",
+            "createSourceFile"
+          ]
+        },
+        {
+          "file": "packages/backend/src/jobs/__tests__/durable-job-architecture.red.test.ts",
+          "lines": [
+            22
+          ],
+          "members": []
+        }
+      ],
+      "present_members": [
+        {
+          "member": "DiagnosticCategory",
+          "export_path": "./unstable/async",
+          "kind": "module"
+        },
+        {
+          "member": "NodeFlags",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "ScriptKind",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "ScriptTarget",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "SyntaxKind",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isAsExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isAwaitExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isBinaryExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isBlock",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isCallExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isCatchClause",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isClassDeclaration",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isClassExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isElementAccessExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isExportDeclaration",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isForInStatement",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isForOfStatement",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isForStatement",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isFunctionDeclaration",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isFunctionExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isIdentifier",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isImportDeclaration",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isNamedExports",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isNamespaceImport",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isNewExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isNonNullExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isParenthesizedExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isPropertyAccessExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isVariableDeclaration",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isVariableDeclarationList",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isVariableStatement",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        }
+      ],
+      "absent_members": [
+        "CallExpression",
+        "Diagnostic",
+        "ExportDeclaration",
+        "Expression",
+        "Identifier",
+        "ImportDeclaration",
+        "NewExpression",
+        "Node",
+        "SourceFile",
+        "createSourceFile",
+        "forEachChild",
+        "getLineAndCharacterOfPosition",
+        "getStart",
+        "isClassLike",
+        "isFunctionLike",
+        "isParameter",
+        "isStringLiteralLike",
+        "parseConfigFileTextToJson",
+        "parseJsonConfigFileContent",
+        "sys"
+      ],
+      "factory_only_members": [
+        "createSourceFile"
+      ],
+      "member_providers": {
+        "CallExpression": [],
+        "Diagnostic": [],
+        "DiagnosticCategory": [
+          "./unstable/async",
+          "./unstable/sync"
+        ],
+        "ExportDeclaration": [],
+        "Expression": [],
+        "Identifier": [],
+        "ImportDeclaration": [],
+        "NewExpression": [],
+        "Node": [],
+        "NodeFlags": [
+          "./unstable/ast"
+        ],
+        "ScriptKind": [
+          "./unstable/ast"
+        ],
+        "ScriptTarget": [
+          "./unstable/ast"
+        ],
+        "SourceFile": [],
+        "SyntaxKind": [
+          "./unstable/ast"
+        ],
+        "createSourceFile": [
+          "./unstable/ast/factory"
+        ],
+        "forEachChild": [],
+        "getLineAndCharacterOfPosition": [],
+        "getStart": [],
+        "isAsExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isAwaitExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isBinaryExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isBlock": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isCallExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isCatchClause": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isClassDeclaration": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isClassExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isClassLike": [],
+        "isElementAccessExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isExportDeclaration": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isForInStatement": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isForOfStatement": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isForStatement": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isFunctionDeclaration": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isFunctionExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isFunctionLike": [],
+        "isIdentifier": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isImportDeclaration": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isNamedExports": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isNamespaceImport": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isNewExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isNonNullExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isParameter": [],
+        "isParenthesizedExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isPropertyAccessExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isStringLiteralLike": [],
+        "isVariableDeclaration": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isVariableDeclarationList": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isVariableStatement": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "parseConfigFileTextToJson": [],
+        "parseJsonConfigFileContent": [],
+        "sys": []
+      },
+      "control_gate": "N2",
+      "resolver_origin": "packages/architecture-enforcement/src/analyzer.ts:3 imports typescript from the workspace install (hoisted root under nodeLinker hoisted)",
+      "feature_needed": "Text parse (createSourceFile), AST guards, positions (getStart, getLineAndCharacterOfPosition), Diagnostic types, and config parse (parseConfigFileTextToJson, parseJsonConfigFileContent, sys)",
+      "resolve_module_name_called": false,
+      "replacement": {
+        "name": "typescript/unstable/* (class API: API, Program, Checker, Project)",
+        "class": "ts7-api",
+        "viable": false,
+        "unmet": [
+          "createSourceFile is factory-only: ./unstable/ast/factory builds nodes and does not parse source text",
+          "parseConfigFileTextToJson, parseJsonConfigFileContent, and sys have no provider in the root or in any ./unstable/* key",
+          "getStart, getLineAndCharacterOfPosition, and the Diagnostic type have no provider by name; the unstable API is class based and no analyzer port exists"
+        ],
+        "probe_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/H1-probe.log",
+        "covered_members": [],
+        "not_needed": {}
+      },
+      "decision": "pin",
+      "pin": {
+        "version": "5.9.3",
+        "mechanism": "alias-dependency",
+        "scope": "@reading-advantage/architecture-enforcement",
+        "why_absent": [
+          "createSourceFile",
+          "parseConfigFileTextToJson",
+          "parseJsonConfigFileContent",
+          "sys"
+        ],
+        "consumer_edit": "one-line import specifier edit in analyzer.ts, inventory.ts, and counterexample-fixtures.ts",
+        "alias": "typescript5 (npm:typescript@5.9.3)",
+        "task2_observed": "the alias hoists to node_modules/typescript5 (5.9.3); the root typescript and the root tsc bin stay on 7.0.2; the package has no node_modules/.bin/tsc"
+      },
+      "phase_gate": "N2: cd packages/architecture-enforcement && corepack pnpm@11.8.0 exec vitest run src/__tests__/analyzer-resolution.test.ts src/__tests__/inventory.test.ts src/__tests__/analyzer-hardening.test.ts src/__tests__/database-counterexamples.test.ts --maxWorkers=1",
+      "phase_gate_note": "The phase_gate command is what Phase 6 and Phase 7 rerun."
+    },
+    {
+      "tool": "domain-print-sync",
+      "consumers": [
+        {
+          "file": "packages/domain/src/primary-books/print/sync.ts",
+          "lines": [
+            5,
+            52
+          ],
+          "members": [
+            "ModuleKind",
+            "ScriptTarget",
+            "transpileModule"
+          ]
+        },
+        {
+          "file": "tests/security-upgrade-adversarial.test.ts",
+          "lines": [
+            820,
+            821
+          ],
+          "members": [
+            "ModuleKind",
+            "ScriptTarget",
+            "transpileModule"
+          ]
+        },
+        {
+          "file": "tests/security-upgrade-p2-adversarial.test.ts",
+          "lines": [
+            684,
+            685
+          ],
+          "members": [
+            "ModuleKind",
+            "ScriptTarget",
+            "transpileModule"
+          ]
+        }
+      ],
+      "present_members": [
+        {
+          "member": "ModuleKind",
+          "export_path": "./unstable/async",
+          "kind": "module"
+        },
+        {
+          "member": "ScriptTarget",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        }
+      ],
+      "absent_members": [
+        "transpileModule"
+      ],
+      "factory_only_members": [],
+      "member_providers": {
+        "ModuleKind": [
+          "./unstable/async",
+          "./unstable/sync"
+        ],
+        "ScriptTarget": [
+          "./unstable/ast"
+        ],
+        "transpileModule": []
+      },
+      "control_gate": "N3",
+      "resolver_origin": "packages/domain/src/primary-books/print/sync.ts:5 imports typescript from the domain workspace install",
+      "feature_needed": "An emitter: transpileModule with ModuleKind and ScriptTarget. It turns a TypeScript string into JavaScript. No type check. sync.ts runs the result with new Function and needs CommonJS output.",
+      "replacement": {
+        "name": "esbuild",
+        "class": "transform",
+        "viable": true,
+        "unmet": [],
+        "probe_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N3-probe.log",
+        "covered_members": [
+          "transpileModule"
+        ],
+        "not_needed": {},
+        "adaptation": "esbuild CJS output assigns module.exports, so the evaluator in sync.ts passes a third argument named module and reads module.exports. Task 2 made this edit on the candidate (the control sync.ts is unchanged; ESBUILD_TWO_ARG_EVALUATOR fails in the probe without it). esbuild is in the lockfile but not a direct dependency of packages/domain.",
+        "parity": "getPrintStyles output equal for 3 cases; four guard functions return equal results on the real lockfile and workspace file"
+      },
+      "decision": "no-pin",
+      "pin": null,
+      "phase_gate": "N3: cd packages/domain && corepack pnpm@11.8.0 exec vitest run src/primary-books/__tests__/sync-print-kit.test.ts --maxWorkers=1; then, at the tree root, CI=true corepack pnpm@11.8.0 exec vitest run tests/security-upgrade-adversarial.test.ts tests/security-upgrade-p2-adversarial.test.ts --maxWorkers=1",
+      "phase_gate_note": "The phase_gate command is what Phase 6 and Phase 7 rerun."
+    },
+    {
+      "tool": "marketing-phase-7-i18n-checker",
+      "consumers": [
+        {
+          "file": "apps/marketing/app/__tests__/helpers/phase-7-i18n-contract.ts",
+          "lines": [
+            4,
+            518,
+            531,
+            559
+          ],
+          "members": [
+            "BindingElement",
+            "BindingName",
+            "CallExpression",
+            "CompilerOptions",
+            "Declaration",
+            "Expression",
+            "FunctionLikeDeclaration",
+            "Identifier",
+            "JsxAttribute",
+            "JsxEmit",
+            "ModuleKind",
+            "ModuleResolutionKind",
+            "Node",
+            "NodeFlags",
+            "ObjectLiteralExpression",
+            "PropertyAccessExpression",
+            "PropertyAssignment",
+            "ScriptKind",
+            "ScriptTarget",
+            "SourceFile",
+            "StringLiteralLike",
+            "Symbol",
+            "SymbolFlags",
+            "SyntaxKind",
+            "TypeChecker",
+            "VariableDeclaration",
+            "createCompilerHost",
+            "createProgram",
+            "createSourceFile",
+            "forEachChild",
+            "getAliasedSymbol",
+            "getPropertyOfType",
+            "getResolvedSignature",
+            "getSymbolAtLocation",
+            "getTypeAtLocation",
+            "getTypeChecker",
+            "isArrayLiteralExpression",
+            "isArrowFunction",
+            "isAsExpression",
+            "isBinaryExpression",
+            "isBindingElement",
+            "isBlock",
+            "isCallExpression",
+            "isClassDeclaration",
+            "isClassExpression",
+            "isConditionalExpression",
+            "isElementAccessExpression",
+            "isExportAssignment",
+            "isExportDeclaration",
+            "isExpressionStatement",
+            "isFunctionDeclaration",
+            "isFunctionExpression",
+            "isIdentifier",
+            "isImportDeclaration",
+            "isJsxAttribute",
+            "isJsxElement",
+            "isJsxExpression",
+            "isJsxFragment",
+            "isJsxOpeningElement",
+            "isJsxSelfClosingElement",
+            "isJsxSpreadAttribute",
+            "isJsxText",
+            "isMethodDeclaration",
+            "isNamedExports",
+            "isNamedImports",
+            "isNamespaceImport",
+            "isNoSubstitutionTemplateLiteral",
+            "isNonNullExpression",
+            "isNumericLiteral",
+            "isObjectBindingPattern",
+            "isObjectLiteralExpression",
+            "isOmittedExpression",
+            "isParameter",
+            "isParenthesizedExpression",
+            "isPropertyAccessExpression",
+            "isPropertyAssignment",
+            "isReturnStatement",
+            "isSpreadAssignment",
+            "isSpreadElement",
+            "isStringLiteral",
+            "isStringLiteralLike",
+            "isTemplateExpression",
+            "isTypeAssertionExpression",
+            "isTypeNode",
+            "isTypeOfExpression",
+            "isVariableDeclaration",
+            "isVariableDeclarationList"
+          ]
+        }
+      ],
+      "present_members": [
+        {
+          "member": "ModuleKind",
+          "export_path": "./unstable/async",
+          "kind": "module"
+        },
+        {
+          "member": "NodeFlags",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "ScriptKind",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "ScriptTarget",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "Symbol",
+          "export_path": "./unstable/async",
+          "kind": "module"
+        },
+        {
+          "member": "SymbolFlags",
+          "export_path": "./unstable/async",
+          "kind": "module"
+        },
+        {
+          "member": "SyntaxKind",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isArrayLiteralExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isArrowFunction",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isAsExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isBinaryExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isBindingElement",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isBlock",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isCallExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isClassDeclaration",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isClassExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isConditionalExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isElementAccessExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isExportAssignment",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isExportDeclaration",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isExpressionStatement",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isFunctionDeclaration",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isFunctionExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isIdentifier",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isImportDeclaration",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isJsxAttribute",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isJsxElement",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isJsxExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isJsxFragment",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isJsxOpeningElement",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isJsxSelfClosingElement",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isJsxSpreadAttribute",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isJsxText",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isMethodDeclaration",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isNamedExports",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isNamedImports",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isNamespaceImport",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isNoSubstitutionTemplateLiteral",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isNonNullExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isNumericLiteral",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isObjectBindingPattern",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isObjectLiteralExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isOmittedExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isParenthesizedExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isPropertyAccessExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isPropertyAssignment",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isReturnStatement",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isSpreadAssignment",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isSpreadElement",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isStringLiteral",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isTemplateExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isTypeNode",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isTypeOfExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isVariableDeclaration",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isVariableDeclarationList",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        }
+      ],
+      "absent_members": [
+        "BindingElement",
+        "BindingName",
+        "CallExpression",
+        "CompilerOptions",
+        "Declaration",
+        "Expression",
+        "FunctionLikeDeclaration",
+        "Identifier",
+        "JsxAttribute",
+        "JsxEmit",
+        "ModuleResolutionKind",
+        "Node",
+        "ObjectLiteralExpression",
+        "PropertyAccessExpression",
+        "PropertyAssignment",
+        "SourceFile",
+        "StringLiteralLike",
+        "TypeChecker",
+        "VariableDeclaration",
+        "createCompilerHost",
+        "createProgram",
+        "createSourceFile",
+        "forEachChild",
+        "getAliasedSymbol",
+        "getPropertyOfType",
+        "getResolvedSignature",
+        "getSymbolAtLocation",
+        "getTypeAtLocation",
+        "getTypeChecker",
+        "isParameter",
+        "isStringLiteralLike",
+        "isTypeAssertionExpression"
+      ],
+      "factory_only_members": [
+        "createSourceFile"
+      ],
+      "member_providers": {
+        "BindingElement": [],
+        "BindingName": [],
+        "CallExpression": [],
+        "CompilerOptions": [],
+        "Declaration": [],
+        "Expression": [],
+        "FunctionLikeDeclaration": [],
+        "Identifier": [],
+        "JsxAttribute": [],
+        "JsxEmit": [],
+        "ModuleKind": [
+          "./unstable/async",
+          "./unstable/sync"
+        ],
+        "ModuleResolutionKind": [],
+        "Node": [],
+        "NodeFlags": [
+          "./unstable/ast"
+        ],
+        "ObjectLiteralExpression": [],
+        "PropertyAccessExpression": [],
+        "PropertyAssignment": [],
+        "ScriptKind": [
+          "./unstable/ast"
+        ],
+        "ScriptTarget": [
+          "./unstable/ast"
+        ],
+        "SourceFile": [],
+        "StringLiteralLike": [],
+        "Symbol": [
+          "./unstable/async",
+          "./unstable/sync"
+        ],
+        "SymbolFlags": [
+          "./unstable/async",
+          "./unstable/sync"
+        ],
+        "SyntaxKind": [
+          "./unstable/ast"
+        ],
+        "TypeChecker": [],
+        "VariableDeclaration": [],
+        "createCompilerHost": [],
+        "createProgram": [],
+        "createSourceFile": [
+          "./unstable/ast/factory"
+        ],
+        "forEachChild": [],
+        "getAliasedSymbol": [],
+        "getPropertyOfType": [],
+        "getResolvedSignature": [],
+        "getSymbolAtLocation": [],
+        "getTypeAtLocation": [],
+        "getTypeChecker": [],
+        "isArrayLiteralExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isArrowFunction": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isAsExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isBinaryExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isBindingElement": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isBlock": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isCallExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isClassDeclaration": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isClassExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isConditionalExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isElementAccessExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isExportAssignment": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isExportDeclaration": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isExpressionStatement": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isFunctionDeclaration": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isFunctionExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isIdentifier": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isImportDeclaration": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isJsxAttribute": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isJsxElement": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isJsxExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isJsxFragment": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isJsxOpeningElement": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isJsxSelfClosingElement": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isJsxSpreadAttribute": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isJsxText": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isMethodDeclaration": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isNamedExports": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isNamedImports": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isNamespaceImport": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isNoSubstitutionTemplateLiteral": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isNonNullExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isNumericLiteral": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isObjectBindingPattern": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isObjectLiteralExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isOmittedExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isParameter": [],
+        "isParenthesizedExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isPropertyAccessExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isPropertyAssignment": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isReturnStatement": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isSpreadAssignment": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isSpreadElement": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isStringLiteral": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isStringLiteralLike": [],
+        "isTemplateExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isTypeAssertionExpression": [],
+        "isTypeNode": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isTypeOfExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isVariableDeclaration": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isVariableDeclarationList": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ]
+      },
+      "control_gate": "N4",
+      "resolver_origin": "apps/marketing/app/__tests__/helpers/phase-7-i18n-contract.ts:4 imports typescript from the marketing workspace install",
+      "feature_needed": "Compiler host, program, and type checker: createCompilerHost, createProgram, getTypeChecker, getTypeAtLocation, getSymbolAtLocation, getAliasedSymbol, getPropertyOfType, getResolvedSignature, SymbolFlags, ModuleResolutionKind, JsxEmit",
+      "resolve_module_name_called": false,
+      "replacement": {
+        "name": "typescript/unstable/* (class API: API, Program, Checker, Project)",
+        "class": "ts7-api",
+        "viable": false,
+        "unmet": [
+          "createCompilerHost, createProgram, getTypeChecker, getTypeAtLocation, getSymbolAtLocation, getAliasedSymbol, getPropertyOfType, and getResolvedSignature have no provider by name in any key",
+          "ModuleResolutionKind and JsxEmit have no provider; the unstable sync API is class based, is marked unstable, and no checker port exists",
+          "an AST-only parser has no type information, so oxc-parser fails rule D5 for this row"
+        ],
+        "probe_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/H1-probe.log",
+        "covered_members": [],
+        "not_needed": {}
+      },
+      "decision": "pin",
+      "pin": {
+        "version": "5.9.3",
+        "mechanism": "alias-dependency",
+        "scope": "marketing",
+        "why_absent": [
+          "createCompilerHost",
+          "createProgram",
+          "createSourceFile",
+          "getAliasedSymbol",
+          "getPropertyOfType",
+          "getResolvedSignature",
+          "getSymbolAtLocation",
+          "getTypeAtLocation",
+          "getTypeChecker"
+        ],
+        "consumer_edit": "one-line import specifier edit in phase-7-i18n-contract.ts",
+        "alias": "typescript5 (npm:typescript@5.9.3)",
+        "task2_observed": "the alias hoists to node_modules/typescript5 (5.9.3); the root typescript and the root tsc bin stay on 7.0.2; the package has no node_modules/.bin/tsc"
+      },
+      "phase_gate": "N4: cd apps/marketing && corepack pnpm@11.8.0 exec vitest run app/__tests__/phase-7-i18n-lang.red.test.tsx --maxWorkers=1",
+      "phase_gate_note": "The phase_gate command is what Phase 6 and Phase 7 rerun."
+    },
+    {
+      "tool": "activity-tutorial-checker",
+      "consumers": [
+        {
+          "file": "packages/activity-tutorial/src/checker.ts",
+          "lines": [
+            6,
+            63,
+            97
+          ],
+          "members": [
+            "ConciseBody",
+            "Diagnostic",
+            "Expression",
+            "ObjectLiteralExpression",
+            "ParameterDeclaration",
+            "PropertyName",
+            "ScriptKind",
+            "ScriptTarget",
+            "SourceFile",
+            "SyntaxKind",
+            "createSourceFile",
+            "isArrayLiteralExpression",
+            "isArrowFunction",
+            "isAsExpression",
+            "isBinaryExpression",
+            "isBlock",
+            "isFunctionDeclaration",
+            "isFunctionExpression",
+            "isIdentifier",
+            "isNoSubstitutionTemplateLiteral",
+            "isNumericLiteral",
+            "isObjectLiteralExpression",
+            "isParenthesizedExpression",
+            "isPropertyAssignment",
+            "isReturnStatement",
+            "isSatisfiesExpression",
+            "isShorthandPropertyAssignment",
+            "isStringLiteral",
+            "isVariableStatement"
+          ]
+        }
+      ],
+      "present_members": [
+        {
+          "member": "ScriptKind",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "ScriptTarget",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "SyntaxKind",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isArrayLiteralExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isArrowFunction",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isAsExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isBinaryExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isBlock",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isFunctionDeclaration",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isFunctionExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isIdentifier",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isNoSubstitutionTemplateLiteral",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isNumericLiteral",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isObjectLiteralExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isParenthesizedExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isPropertyAssignment",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isReturnStatement",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isSatisfiesExpression",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isShorthandPropertyAssignment",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isStringLiteral",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        },
+        {
+          "member": "isVariableStatement",
+          "export_path": "./unstable/ast",
+          "kind": "module"
+        }
+      ],
+      "absent_members": [
+        "ConciseBody",
+        "Diagnostic",
+        "Expression",
+        "ObjectLiteralExpression",
+        "ParameterDeclaration",
+        "PropertyName",
+        "SourceFile",
+        "createSourceFile"
+      ],
+      "factory_only_members": [
+        "createSourceFile"
+      ],
+      "member_providers": {
+        "ConciseBody": [],
+        "Diagnostic": [],
+        "Expression": [],
+        "ObjectLiteralExpression": [],
+        "ParameterDeclaration": [],
+        "PropertyName": [],
+        "ScriptKind": [
+          "./unstable/ast"
+        ],
+        "ScriptTarget": [
+          "./unstable/ast"
+        ],
+        "SourceFile": [],
+        "SyntaxKind": [
+          "./unstable/ast"
+        ],
+        "createSourceFile": [
+          "./unstable/ast/factory"
+        ],
+        "isArrayLiteralExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isArrowFunction": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isAsExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isBinaryExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isBlock": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isFunctionDeclaration": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isFunctionExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isIdentifier": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isNoSubstitutionTemplateLiteral": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isNumericLiteral": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isObjectLiteralExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isParenthesizedExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isPropertyAssignment": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isReturnStatement": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isSatisfiesExpression": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isShorthandPropertyAssignment": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isStringLiteral": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ],
+        "isVariableStatement": [
+          "./unstable/ast",
+          "./unstable/ast/is"
+        ]
+      },
+      "control_gate": "N5",
+      "resolver_origin": "packages/activity-tutorial/src/checker.ts:6 imports typescript from the activity-tutorial workspace install",
+      "feature_needed": "Parse only: createSourceFile, SyntaxKind, ScriptKind, ScriptTarget, the node guards (isSatisfiesExpression, isShorthandPropertyAssignment and others), and the Diagnostic type. No NON_AST member.",
+      "diagnostic_usage": "Diagnostic is a type annotation and the checker also reads file.parseDiagnostics at runtime (checker.ts lines 64 and 98). oxc-parser reports parse errors in result.errors (OxcError).",
+      "member_map": {
+        "ConciseBody": "ArrowFunctionExpression",
+        "Diagnostic": "OxcError",
+        "Expression": "Expression",
+        "ObjectLiteralExpression": "ObjectExpression",
+        "ParameterDeclaration": "FormalParameter",
+        "PropertyName": "PropertyKey",
+        "ScriptKind": "ParserOptions",
+        "ScriptTarget": "ParserOptions",
+        "SourceFile": "Program",
+        "SyntaxKind": "Node",
+        "createSourceFile": "Program",
+        "isArrayLiteralExpression": "ArrayExpression",
+        "isArrowFunction": "ArrowFunctionExpression",
+        "isAsExpression": "TSAsExpression",
+        "isBinaryExpression": "BinaryExpression",
+        "isBlock": "BlockStatement",
+        "isFunctionDeclaration": "FunctionDeclaration",
+        "isFunctionExpression": "FunctionExpression",
+        "isIdentifier": "IdentifierName",
+        "isNoSubstitutionTemplateLiteral": "TemplateLiteral",
+        "isNumericLiteral": "NumericLiteral",
+        "isObjectLiteralExpression": "ObjectExpression",
+        "isParenthesizedExpression": "ParenthesizedExpression",
+        "isPropertyAssignment": "ObjectProperty",
+        "isReturnStatement": "ReturnStatement",
+        "isSatisfiesExpression": "TSSatisfiesExpression",
+        "isShorthandPropertyAssignment": "ObjectProperty",
+        "isStringLiteral": "StringLiteral",
+        "isVariableStatement": "VariableDeclaration"
+      },
+      "replacement": {
+        "name": "oxc-parser",
+        "class": "ast-parser",
+        "viable": true,
+        "unmet": [],
+        "probe_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N5-probe.log",
+        "covered_members": [
+          "ConciseBody",
+          "Diagnostic",
+          "Expression",
+          "ObjectLiteralExpression",
+          "ParameterDeclaration",
+          "PropertyName",
+          "SourceFile",
+          "createSourceFile"
+        ],
+        "not_needed": {},
+        "note": "ScriptTarget maps to ParserOptions because oxc parses the latest syntax and has no target option; the checker passes ScriptTarget.Latest. Sample parse and error detection ran against oxc-parser 0.148.0 in state A."
+      },
+      "decision": "no-pin",
+      "pin": null,
+      "phase_gate": "N5: cd packages/activity-tutorial && corepack pnpm@11.8.0 exec vitest run src/__tests__/protocol.test.ts --maxWorkers=1",
+      "phase_gate_note": "The phase_gate command is what Phase 6 and Phase 7 rerun."
+    },
+    {
+      "tool": "ts-node",
+      "consumers": [
+        {
+          "file": "apps/reading-advantage/package.json",
+          "lines": [
+            21,
+            22,
+            173
+          ],
+          "members": [
+            "createLanguageService",
+            "createDocumentRegistry",
+            "transpileModule",
+            "readConfigFile",
+            "parseJsonConfigFileContent",
+            "findConfigFile",
+            "sys",
+            "resolveModuleName"
+          ]
+        },
+        {
+          "file": "apps/primary-advantage/package.json",
+          "lines": [
+            128
+          ],
+          "members": []
+        },
+        {
+          "file": "apps/advantage-games/package.json",
+          "lines": [
+            76
+          ],
+          "members": []
+        },
+        {
+          "file": "apps/reading-advantage/jest.config.ts",
+          "lines": [
+            1
+          ],
+          "members": []
+        },
+        {
+          "file": "apps/advantage-games/jest.config.ts",
+          "lines": [
+            1
+          ],
+          "members": []
+        }
+      ],
+      "present_members": [],
+      "absent_members": [
+        "createDocumentRegistry",
+        "createLanguageService",
+        "findConfigFile",
+        "parseJsonConfigFileContent",
+        "readConfigFile",
+        "resolveModuleName",
+        "sys",
+        "transpileModule"
+      ],
+      "factory_only_members": [],
+      "member_providers": {
+        "createDocumentRegistry": [],
+        "createLanguageService": [],
+        "findConfigFile": [],
+        "parseJsonConfigFileContent": [],
+        "readConfigFile": [],
+        "resolveModuleName": [],
+        "sys": [],
+        "transpileModule": []
+      },
+      "control_gate": "N6",
+      "resolver_origin": "node_modules/ts-node/dist/index.js resolves its compiler from the project directory; jest-config loads ts-node from the config root only after native loading fails",
+      "feature_needed": "Language service and config API of ts-node: createLanguageService, createDocumentRegistry, transpileModule, readConfigFile, parseJsonConfigFileContent, findConfigFile, sys, resolveModuleName",
+      "replacement": {
+        "name": "tsx (scripts) and native Node TypeScript loading (jest configs)",
+        "class": "loader",
+        "viable": true,
+        "unmet": [],
+        "probe_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N6-probe.log",
+        "covered_members": [],
+        "not_needed": {
+          "createLanguageService": "ts-node used this API inside its own loader. The scripts and jest configs never call it, and the replacement loaders need no TypeScript compiler API",
+          "createDocumentRegistry": "ts-node used this API inside its own loader. The scripts and jest configs never call it, and the replacement loaders need no TypeScript compiler API",
+          "transpileModule": "ts-node used this API inside its own loader. The scripts and jest configs never call it, and the replacement loaders need no TypeScript compiler API",
+          "readConfigFile": "ts-node used this API inside its own loader. The scripts and jest configs never call it, and the replacement loaders need no TypeScript compiler API",
+          "parseJsonConfigFileContent": "ts-node used this API inside its own loader. The scripts and jest configs never call it, and the replacement loaders need no TypeScript compiler API",
+          "findConfigFile": "ts-node used this API inside its own loader. The scripts and jest configs never call it, and the replacement loaders need no TypeScript compiler API",
+          "sys": "ts-node used this API inside its own loader. The scripts and jest configs never call it, and the replacement loaders need no TypeScript compiler API",
+          "resolveModuleName": "ts-node used this API inside its own loader. The scripts and jest configs never call it, and the replacement loaders need no TypeScript compiler API"
+        },
+        "evidence": {
+          "scripts": "N6 control log holds LOADER_OK=1 from tsx on a temp file; backfill-schools.ts was not run because it writes to a database",
+          "jest_configs": "jest-config 30.4.2 loads jest.config.ts natively when process.features.typescript is set. With ts-node blocked, jest --showConfig exits 0 in both apps (448 and 363 lines, the same line counts as the control run) and ts-node is never requested",
+          "primary_advantage_declaration": "apps/primary-advantage/package.json:128 declares ts-node and no file uses it; Phase 6 or Phase 7 removes the declaration"
+        },
+        "caveat": "native loading needs Node 22.18 or newer. ci.yml pins node-version 22 (the major only)"
+      },
+      "decision": "no-pin",
+      "pin": null,
+      "phase_gate": "N6: cd apps/reading-advantage && corepack pnpm@11.8.0 exec jest --showConfig; the same in apps/advantage-games; then corepack pnpm@11.8.0 exec tsx <temp file outside the repository>",
+      "phase_gate_note": "The phase_gate command is what Phase 6 and Phase 7 rerun."
+    },
+    {
+      "tool": "tsup-dts",
+      "consumers": [
+        {
+          "file": "packages/utils/package.json",
+          "lines": [
+            35
+          ],
+          "members": [
+            "createProgram",
+            "createCompilerHost",
+            "getPreEmitDiagnostics",
+            "parseJsonConfigFileContent",
+            "sys"
+          ]
+        },
+        {
+          "file": "packages/ui/tsup.config.ts",
+          "lines": [
+            3
+          ],
+          "members": []
+        },
+        {
+          "file": "packages/avatar-kit/package.json",
+          "lines": [
+            17
+          ],
+          "members": []
+        },
+        {
+          "file": "packages/game-contracts/package.json",
+          "lines": [
+            17
+          ],
+          "members": []
+        },
+        {
+          "file": "packages/auth-client/package.json",
+          "lines": [
+            19
+          ],
+          "members": []
+        }
+      ],
+      "present_members": [],
+      "absent_members": [
+        "createCompilerHost",
+        "createProgram",
+        "getPreEmitDiagnostics",
+        "parseJsonConfigFileContent",
+        "sys"
+      ],
+      "factory_only_members": [],
+      "member_providers": {
+        "createCompilerHost": [],
+        "createProgram": [],
+        "getPreEmitDiagnostics": [],
+        "parseJsonConfigFileContent": [],
+        "sys": []
+      },
+      "control_gate": "N7",
+      "resolver_origin": "node_modules/tsup/dist/rollup.js:6468 and node_modules/tsup/dist/index.js:1027 require typescript from the tsup install",
+      "feature_needed": "Program-based declaration emit by tsup --dts: createProgram, createCompilerHost, getPreEmitDiagnostics, parseJsonConfigFileContent, sys",
+      "replacement": {
+        "name": "tsc --emitDeclarationOnly of the TypeScript 7 CLI",
+        "class": "cli",
+        "viable": true,
+        "unmet": [],
+        "probe_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N7-probe.log",
+        "covered_members": [],
+        "not_needed": {
+          "createProgram": "tsup called this API for --dts. After the replacement, tsup runs with dts off and tsc --emitDeclarationOnly emits the declarations, so no package code calls it",
+          "createCompilerHost": "tsup called this API for --dts. After the replacement, tsup runs with dts off and tsc --emitDeclarationOnly emits the declarations, so no package code calls it",
+          "getPreEmitDiagnostics": "tsup called this API for --dts. After the replacement, tsup runs with dts off and tsc --emitDeclarationOnly emits the declarations, so no package code calls it",
+          "parseJsonConfigFileContent": "tsup called this API for --dts. After the replacement, tsup runs with dts off and tsc --emitDeclarationOnly emits the declarations, so no package code calls it",
+          "sys": "tsup called this API for --dts. After the replacement, tsup runs with dts off and tsc --emitDeclarationOnly emits the declarations, so no package code calls it"
+        },
+        "evidence": "TypeScript 7.0.2 tsc emitted 27 declaration files for packages/game-contracts and the exported names equal the tsup output (257 each); Task 2 repeated the proof for the five --dts packages",
+        "limit": "proved on all five --dts packages in Task 2: control and candidate builds exit 0 and every types target of each exports map has equal export names (raw-logs/K4-probe-tsup-dts.log)"
+      },
+      "decision": "no-pin",
+      "pin": null,
+      "phase_gate": "N7: cd packages/game-contracts && corepack pnpm@11.8.0 run build, then test -f dist/index.d.ts",
+      "phase_gate_note": "The phase_gate command is what Phase 6 and Phase 7 rerun."
+    }
+  ],
+  "routed": [
+    {
+      "file": "apps/accounts/lib/server/company-identity-route-bindings.test.ts",
+      "owner": "phase-7",
+      "reason": "direct typescript importer with no decision row"
+    },
+    {
+      "file": "apps/marketing/app/__tests__/helpers/route-handler-inventory.ts",
+      "owner": "phase-7",
+      "reason": "direct typescript importer with no decision row"
+    },
+    {
+      "file": "apps/storytime/__tests__/look-2d-sound.test.ts",
+      "owner": "phase-7",
+      "reason": "direct typescript importer with no decision row"
+    },
+    {
+      "file": "apps/storytime/__tests__/look-brand-chrome.test.ts",
+      "owner": "phase-7",
+      "reason": "direct typescript importer with no decision row"
+    },
+    {
+      "file": "apps/storytime/__tests__/look-frame.test.tsx",
+      "owner": "phase-7",
+      "reason": "direct typescript importer with no decision row"
+    },
+    {
+      "file": "apps/storytime/__tests__/look-reduced-motion.test.ts",
+      "owner": "phase-7",
+      "reason": "direct typescript importer with no decision row"
+    },
+    {
+      "file": "apps/storytime/__tests__/phase1-boundary.test.ts",
+      "owner": "phase-7",
+      "reason": "direct typescript importer with no decision row"
+    },
+    {
+      "file": "apps/storytime/__tests__/phase2-program.test.ts",
+      "owner": "phase-7",
+      "reason": "direct typescript importer with no decision row"
+    },
+    {
+      "file": "apps/storytime/__tests__/phase2-shared-package.test.ts",
+      "owner": "phase-7",
+      "reason": "direct typescript importer with no decision row"
+    },
+    {
+      "file": "apps/www-reading-advantage/scripts/i18n-update.ts",
+      "owner": "unassigned",
+      "reason": "direct typescript importer; no phase owns the file (PM may assign)"
+    },
+    {
+      "file": "apps/www-reading-advantage/src/__tests__/phase-3-group-b-types.test.ts",
+      "owner": "phase-7",
+      "reason": "direct typescript importer with no decision row"
+    },
+    {
+      "file": "packages/__tests__/mastery-engine-import-contract.test.ts",
+      "owner": "unassigned",
+      "reason": "direct typescript importer; no phase owns the file (PM may assign)"
+    },
+    {
+      "file": "packages/activity-react/src/__tests__/package-boundaries.test.ts",
+      "owner": "phase-6",
+      "reason": "direct typescript importer with no decision row"
+    },
+    {
+      "file": "packages/architecture-enforcement/src/__tests__/architecture-analyzer-cost.test.ts",
+      "owner": "phase-6",
+      "reason": "direct typescript importer with no decision row"
+    },
+    {
+      "file": "packages/config/src/__tests__/wave2-observability-provider-guard.test.ts",
+      "owner": "phase-6",
+      "reason": "direct typescript importer with no decision row"
+    }
+  ],
+  "root_pin": {
+    "override": "5.9.3",
+    "manifest_spec": "^5.8.3",
+    "lock_versions": [
+      "5.9.3"
+    ]
+  },
+  "gates": [
+    {
+      "id": "N1",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N1 measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N1.log <control tree> 'bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N1'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N1.log",
+      "start_epoch": 1796191064,
+      "elapsed_s": 11,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 7.26,
+      "noisy": true,
+      "control_red": false,
+      "failing_tests": [],
+      "test_list": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N1-control-tests.json",
+      "note": "cd apps/science-advantage && corepack pnpm@11.8.0 exec vitest run --config vitest.unit.config.ts lib/observability/__tests__/eslint-no-console.test.ts lib/observability/__tests__/eslint-no-console.exclusions.test.ts lib/observability/__tests__/eslint-no-console.adversarial.test.ts --maxWorkers=1",
+      "deviation": "The strategy command has no --config flag. The default vitest config runs a Drizzle migration that needs Postgres on 127.0.0.1:5432, and loopback refused the connection in this role (first attempt: raw-logs/N1-attempt1-db.log, exit 1, no test file ran). The unit config is DB-free and names this contract test. Task 2 must use the same flag."
+    },
+    {
+      "id": "N2",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N2 measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N2.log <control tree> 'bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N2'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N2.log",
+      "start_epoch": 1796190977,
+      "elapsed_s": 3,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 5.45,
+      "noisy": false,
+      "control_red": false,
+      "failing_tests": [],
+      "test_list": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N2-control-tests.json",
+      "note": "cd packages/architecture-enforcement && corepack pnpm@11.8.0 exec vitest run src/__tests__/analyzer-resolution.test.ts src/__tests__/inventory.test.ts src/__tests__/analyzer-hardening.test.ts src/__tests__/database-counterexamples.test.ts --maxWorkers=1"
+    },
+    {
+      "id": "N3",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N3 measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N3.log <control tree> 'bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N3'\"",
+      "exit": 1,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N3.log",
+      "start_epoch": 1796191088,
+      "elapsed_s": 8,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 9.04,
+      "noisy": true,
+      "control_red": true,
+      "failing_tests": [
+        "tests/security-upgrade-adversarial.test.ts::the real guard implementation runs on a synthetic bad fixture fails a next copy of 16.2.9 with every required label",
+        "tests/security-upgrade-adversarial.test.ts::the real guard implementation runs on a synthetic bad fixture passes the real lockfile of the repository",
+        "tests/security-upgrade-adversarial.test.ts::the guard floors agree with the audit file passes the real audit file of the repository",
+        "tests/security-upgrade-p2-adversarial.test.ts::the predates-track verdict of the amendment passes every predates row of the real ledger",
+        "tests/security-upgrade-p2-adversarial.test.ts::the predates-track verdict of the amendment holds the master commit of every real predates row at the pre-upgrade versions",
+        "tests/security-upgrade-p2-adversarial.test.ts::a pass row cannot hide a failure behind an exit code of zero passes every pass row of the real ledger",
+        "tests/security-upgrade-p2-adversarial.test.ts::a pass row cannot hide a failure behind an exit code of zero holds one exit code label in every pass log of the real ledger",
+        "tests/security-upgrade-p2-adversarial.test.ts::the real guard code fails the false passes of the guard fails a lockfile that holds two copies of next and one sits below the floor",
+        "tests/security-upgrade-p2-adversarial.test.ts::the real guard code fails the false passes of the guard records that an npm alias copy hides below the floor when a good copy is present",
+        "tests/security-upgrade-p2-adversarial.test.ts::the real guard code fails the false passes of the guard passes the real lockfile of the repository"
+      ],
+      "test_list": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N3-control-tests.json",
+      "note": "cd packages/domain && corepack pnpm@11.8.0 exec vitest run src/primary-books/__tests__/sync-print-kit.test.ts --maxWorkers=1; then, at the tree root, CI=true corepack pnpm@11.8.0 exec vitest run tests/security-upgrade-adversarial.test.ts tests/security-upgrade-p2-adversarial.test.ts --maxWorkers=1",
+      "deviation": "Two commands ran in one heavy job (step 1 domain test, step 2 root tests). STEP_EXIT_1 and STEP_EXIT_2 are in the log. EXIT is the first non-zero step."
+    },
+    {
+      "id": "N4",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N4 measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N4.log <control tree> 'bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N4'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N4.log",
+      "start_epoch": 1796191108,
+      "elapsed_s": 5,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 12.37,
+      "noisy": true,
+      "control_red": false,
+      "failing_tests": [],
+      "test_list": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N4-control-tests.json",
+      "note": "cd apps/marketing && corepack pnpm@11.8.0 exec vitest run app/__tests__/phase-7-i18n-lang.red.test.tsx --maxWorkers=1"
+    },
+    {
+      "id": "N5",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N5 measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N5.log <control tree> 'bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N5'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N5.log",
+      "start_epoch": 1796191114,
+      "elapsed_s": 2,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 12.75,
+      "noisy": true,
+      "control_red": false,
+      "failing_tests": [],
+      "test_list": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N5-control-tests.json",
+      "note": "cd packages/activity-tutorial && corepack pnpm@11.8.0 exec vitest run src/__tests__/protocol.test.ts --maxWorkers=1"
+    },
+    {
+      "id": "N6",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N6 measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N6.log <control tree> 'bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N6'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N6.log",
+      "start_epoch": 1796191121,
+      "elapsed_s": 4,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 12.37,
+      "noisy": true,
+      "control_red": false,
+      "failing_tests": [],
+      "test_list": null,
+      "note": "cd apps/reading-advantage && corepack pnpm@11.8.0 exec jest --showConfig; the same in apps/advantage-games; then corepack pnpm@11.8.0 exec tsx <temp file outside the repository>",
+      "deviation": "Three commands ran in one heavy job (two jest --showConfig runs, then the tsx loader check). EXIT is the first non-zero step. The extra probe with ts-node blocked is raw-logs/N6-probe.log."
+    },
+    {
+      "id": "N7",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N7 measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N7.log <control tree> 'bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N7'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N7.log",
+      "start_epoch": 1796191126,
+      "elapsed_s": 5,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 12.98,
+      "noisy": true,
+      "control_red": false,
+      "failing_tests": [],
+      "test_list": null,
+      "note": "cd packages/game-contracts && corepack pnpm@11.8.0 run build, then test -f dist/index.d.ts"
+    }
+  ],
+  "task1_history": [
+    {
+      "tool": "domain-print-sync",
+      "field": "replacement.adaptation",
+      "status": "history",
+      "was": "esbuild CJS output assigns module.exports. The evaluator in sync.ts passes only exports and require, so Phase 6 adds a module argument (ESBUILD_TWO_ARG_EVALUATOR fails in the probe). esbuild is in the lockfile but not a direct dependency of packages/domain.",
+      "note": "Task 1 text. Task 2 added the module argument to sync.ts on the candidate, so the row text now states the done edit."
+    },
+    {
+      "tool": "tsup-dts",
+      "field": "replacement.limit",
+      "status": "history",
+      "was": "proved on packages/game-contracts only; the other four --dts packages are covered by the Task 2 closeout job",
+      "note": "Task 1 text. Task 2 proved all five --dts packages, so the row text now states the full proof."
+    }
+  ],
+  "watch_dts": [
+    {
+      "package": "packages/utils",
+      "status": "deferred",
+      "owner_phase": "phase-6",
+      "reason": "tsup --watch no longer emits declarations, because tsup dts needs the TypeScript compiler API that TypeScript 7 does not have.",
+      "interim": "pnpm run dev:dts (tsc -p tsconfig.build.json --emitDeclarationOnly --watch) runs beside pnpm run dev; probe raw-logs/K4-watch-dts.log"
+    },
+    {
+      "package": "packages/ui",
+      "status": "deferred",
+      "owner_phase": "phase-6",
+      "reason": "tsup --watch no longer emits declarations, because tsup dts needs the TypeScript compiler API that TypeScript 7 does not have.",
+      "interim": "pnpm run dev:dts (tsc -p tsconfig.build.json --emitDeclarationOnly --watch) runs beside pnpm run dev; probe raw-logs/K4-watch-dts.log"
+    }
+  ]
+}

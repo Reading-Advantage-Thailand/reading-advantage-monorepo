@@ -1,0 +1,665 @@
+# Measure Mid Red report: Phase 5, Task 1, retry R2 (the probe defect is fixed)
+
+- Role: Measure Mid Red. Model: minimax-cn-coding-plan/MiniMax-M3.1-Flash.
+- Track: `typescript7_native_migration_20260710`. Phase: `Phase 5: Tooling exceptions (future, 1 to 2
+  working days)` (id P5). Task 1 is `[~]`. Task 2 is `[ ]`.
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`.
+- Status: complete. The new Red tests fail for the intended reason. This is a standard failing-first
+  Red round, not a gap-closing round.
+- No push. No deploy. No network. No install. No heavy command ran.
+
+## SHAs
+
+- Supplied `phase_base_sha`: `b2ae75e27ba970f5619481c704c857cfa846a8c4` (resolves; never recomputed).
+- Supplied `role_base_sha`: `50fc880` (resolves; the pre-role HEAD). Full form:
+  `50fc88010bc822d0d247baa2a2d386426550cff5`.
+- `git merge-base --is-ancestor b2ae75e27ba970f5619481c704c857cfa846a8c4 50fc88010` exits 0.
+- Test fix commit: `f2f43a2`. The plan evidence block and this log land in the next commit.
+- The first Red round holds `d03879d` and `e9f69aa`. The Green commits `489f608` and `50fc880` sit
+  between them and this round.
+
+## Dirty paths at start
+
+`git status --short` was empty. The Green files under `evidence/phase5/` were left untouched. This
+role changed the test module, the Phase 5 block of `plan.md`, and this log.
+
+## The defect that Green found
+
+Green ran the Green command and blocked on two causes. The first is a test defect in this role.
+
+`PROBE_NODE_SCRIPT` took only the first `./unstable/*` key of the exports map. It listed the `.js`
+files of `dist/api/sync/` and required `typescript/unstable/api.js`, `client.js`, and `types.js`.
+Those specifiers are not in the exports map of `typescript@7.0.2`. The probe therefore reported
+`unstable_files=3`, `unstable_loaded=0`, and `unstable_failed=3`, and it missed every real export.
+
+The real package holds 11 `./unstable/*` keys. All 11 load. `./unstable/ast` holds 409 names
+(`SyntaxKind`, `ScriptKind`, `ScriptTarget`, `NodeFlags`, and the `is*` guards). `./unstable/sync`
+and `./unstable/async` hold `DiagnosticCategory`, `ModuleKind`, and `SymbolFlags`. `createSourceFile`
+exists only in `./unstable/ast/factory`, which is a node factory and not a text parser.
+
+## The fix
+
+- The probe reads the exports map of the package. It takes the `.` key and every `./unstable/*` key.
+  It resolves each key with `require.resolve` from the probe directory, loads it, and records the
+  loaded keys, the failed keys, and the export names of each key. A key that fails to load records
+  its error. The probe never trusts the record.
+- The member check searches the union across all keys. The row names the key that holds each member
+  in `member_providers`, and the present member names its `export_path` and its `kind`.
+- The parser and the factory difference is explicit. A member that only a factory key holds is not
+  a present member. The row lists every such member in `factory_only_members`. A pin row names the
+  member in `pin.why_absent`, and a no-pin row covers it in `replacement.covered_members` or in
+  `replacement.not_needed`.
+- The record gains `probe.unstable_kinds`. The rows gain `factory_only_members` and
+  `member_providers`. Every other guard stays as it was. The class `P5CandidateTests` still belongs
+  to Task 2.
+- The probe log count labels accept the strategy names `UNSTABLE_FILES=`, `UNSTABLE_LOADED=`, and
+  `UNSTABLE_FAILED=`, and the names `EXPORT_MAP_UNSTABLE_KEYS=`,
+  `EXPORT_MAP_UNSTABLE_LOADED=`, and `EXPORT_MAP_UNSTABLE_FAILED=` that the current H1 log holds.
+  The value must match the recompute either way. The requirement of the labeled line
+  `TS7_VERSIONS=<comma list>` stays.
+
+## Registry access now authorized for Green
+
+- Read-only registry metadata: `npm view typescript versions --json` and `npm view typescript-eslint
+  peerDependencies`.
+- `npm install --prefix /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe typescript@<latest
+  stable 7.0.x>` into the probe directory only.
+- The probe log must hold the labeled line `TS7_VERSIONS=<comma list>`. The test computes the
+  latest stable 7.0.x from that line with the helper `latest_stable_7_0`. A role never guesses a
+  version.
+
+## Red command and result
+
+Exact RED_TEST_COMMAND:
+
+    cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && \
+    PYTHONDONTWRITEBYTECODE=1 \
+    P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 \
+    P5_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 \
+    P5_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe \
+    P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate \
+    P5_GREEN_COMMITS="" python3 -m unittest -v \
+    measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests \
+    measure.tests.test_typescript7_native_migration_phase5_tooling.P5ScopeTests \
+    measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests \
+    measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests
+
+- Exit 1. `Ran 42 tests`. `FAILED (failures=25)`. No `errors=` part.
+- 17 tests pass at this HEAD: the 13 `P5HelperTests` cases, the 3 `P5RootFreezeTests` cases, and
+  `P5DecisionTests.test_no_deploy_or_push_in_logs`. The last one now passes because the
+  `evidence/phase5` folder exists and holds no deploy line. The first round had 16 passes and 26
+  failures.
+- 25 tests fail at this HEAD: `P5ScopeTests.test_green_commits_scope` (unset `P5_GREEN_COMMITS`)
+  and 24 `P5DecisionTests` cases.
+- Failure reasons: the decision record `evidence/phase5/tool-decisions.json` is missing (23 cases),
+  the control gate record `evidence/phase5/control-gates.json` is missing (1 case), and
+  `P5_GREEN_COMMITS` is unset (1 case). No test fails on an import error or a syntax error.
+- A run with `P5_GREEN_COMMITS="489f608 50fc880"` gives exit 1, `Ran 42 tests`, and
+  `FAILED (failures=24)`. Every failure then names a missing record.
+
+## Guard proof
+
+A complete synthetic decision record and control gate record make all 42 tests pass. The synthetic
+files were removed after the check. No file stayed in the worktree, and the Green evidence stayed
+untouched.
+
+27 mutation cases each break one guard. Each case fails the guard it targets.
+
+| Mutation | Guard that failed |
+| --- | --- |
+| A deleted consumer entry | `test_row_print_sync_consumers` |
+| A wrong line number | `test_row_marketing_consumers` |
+| A dropped member | `test_row_activity_tutorial_members` |
+| A member the code never uses | `test_row_activity_tutorial_members` |
+| A wrong type-aware count | `test_eslint_not_type_aware` |
+| A hidden spec mismatch | `test_eslint_not_type_aware` |
+| An AST-only replacement for a host consumer (D5) | `test_decision_rules` |
+| A blanket pin scope | `test_pin_scope_narrow` |
+| A Phase 3 log citation (D4) | `test_decision_rules` |
+| A Phase 3 mention as input text (stays allowed) | none, the guard passes |
+| A viable replacement on a pin row (D1) | `test_decision_rules` |
+| A wrong probe count | `test_probe_recomputed` |
+| A hard-coded TypeScript 7 version | `test_probe_recomputed` |
+| A wrong absent member list (D3) | `test_absent_present_recomputed` |
+| A member that only `./unstable/ast` holds, reported absent | `test_absent_present_recomputed` |
+| A factory-only member reported present | `test_absent_present_recomputed` |
+| A hidden factory-only member | `test_absent_present_recomputed` |
+| A pin row that hides a factory-only member (F2) | `test_decision_rules` |
+| A scratch importer that no row owns | `test_unlisted_importers_closed` |
+| A routed entry that is not an importer | `test_unlisted_importers_closed` |
+| A failing control gate without a control-red flag | `test_control_gate_entries_valid` |
+| A deploy line in a Phase 5 log | `test_no_deploy_or_push_in_logs` |
+| A made-up node type | `test_member_map_parse_only` |
+| A none map entry without a pin | `test_member_map_parse_only` |
+| A changed root override | `test_root_pin_values` |
+| A changed root file | `test_root_files_equal_phase_base` |
+
+## Handoff to Green
+
+- Green owns Task 1 and writes `evidence/phase5/tool-decisions.json` and
+  `evidence/phase5/control-gates.json` under the track folder, then runs the heavy gates H0 to H4
+  through `heavy-run.sh` at p2, one at a time.
+- The probe contract now matches the package. The record holds the export names of every key of the
+  exports map under `probe.unstable_exports`, the kind of every key under `probe.unstable_kinds`,
+  and the counts `unstable_files`, `unstable_loaded`, and `unstable_failed`.
+- Each row names the members that the TypeScript 7 API does not provide, the members that only a
+  factory provides, and the key that holds each member. A member that only `./unstable/ast/factory`
+  holds is not a present member.
+- The registry reads and the probe install are authorized. The probe log must hold
+  `TS7_VERSIONS=<comma list>`.
+- The root files, the manifests, the lockfile, and the CI files stay unchanged. The guards
+  `test_root_files_equal_phase_base` and `test_root_pin_values` hold them at the phase base.
+- Facts changed: none. Red only. No decision record and no pin exist yet.
+
+## Red run output
+
+```
+test_escape_added_finds_anchored_escapes (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_escape_added_finds_anchored_escapes)
+Added escape lines match and plain words do not. ... ok
+test_escape_added_ignores_context_lines (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_escape_added_ignores_context_lines)
+A removed line never counts as an added escape. ... ok
+test_expected_sets_cover_the_seven_tools (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_expected_sets_cover_the_seven_tools)
+Every tool id has a consumer set and a member set. ... ok
+test_js_api_members_ignores_other_packages (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_js_api_members_ignores_other_packages)
+A member of another package never enters the list. ... ok
+test_js_api_members_lists_import_forms (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_js_api_members_lists_import_forms)
+Default, namespace, and named imports give their members. ... ok
+test_js_api_members_reads_the_require_form (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_js_api_members_reads_the_require_form)
+The require form gives its members too. ... ok
+test_latest_stable_picks_numeric_max (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_latest_stable_picks_numeric_max)
+The helper picks 7.0.10 over 7.0.2 by numeric order. ... ok
+test_latest_stable_rejects_empty (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_latest_stable_rejects_empty)
+An empty stable list raises instead of passing by default. ... ok
+test_latest_stable_rejects_prerelease (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_latest_stable_rejects_prerelease)
+A pre-release never wins over a stable patch. ... ok
+test_non_ast_members_are_unique_identifiers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_non_ast_members_are_unique_identifiers)
+The list of non-AST members holds unique identifier names. ... ok
+test_typescript_resolutions_finds_a_synthetic_seven (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_typescript_resolutions_finds_a_synthetic_seven)
+A synthetic lock with a TypeScript 7 key gives the version 7. ... ok
+test_typescript_resolutions_reads_the_importer_form (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_typescript_resolutions_reads_the_importer_form)
+The importer form gives its version. ... ok
+test_typescript_resolutions_reads_the_key_form (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_typescript_resolutions_reads_the_key_form)
+The package key form gives its version. ... ok
+test_green_commits_scope (measure.tests.test_typescript7_native_migration_phase5_tooling.P5ScopeTests.test_green_commits_scope)
+Every Green commit touches only the Phase 5 paths. ... FAIL
+test_no_blanket_forms (measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests.test_no_blanket_forms)
+The overrides and the catalog hold no blanket TypeScript form. ... ok
+test_root_files_equal_phase_base (measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests.test_root_files_equal_phase_base)
+The five root files equal the phase base at the commit and in the tree. ... ok
+test_root_pin_values (measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests.test_root_pin_values)
+The root override and the lock hold TypeScript 5.9.3. ... ok
+test_absent_present_recomputed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_absent_present_recomputed)
+The absent and present members equal the probe exports. ... FAIL
+test_control_gate_entries_valid (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_control_gate_entries_valid)
+Every control gate entry holds a valid heavy-run log. ... FAIL
+test_decision_record_parses (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_decision_record_parses)
+The record holds its keys, its seven rows, and no hash field. ... FAIL
+test_decision_rules (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_decision_rules)
+The rules D1, D2, D4, and D5 hold for every row. ... FAIL
+test_eslint_not_type_aware (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_eslint_not_type_aware)
+The recorded type-aware count equals the recomputed count. ... FAIL
+test_member_map_parse_only (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_member_map_parse_only)
+A parse-only row maps every member to a real node type. ... FAIL
+test_no_deploy_or_push_in_logs (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_no_deploy_or_push_in_logs)
+No Phase 5 log names a deploy or a push command. ... ok
+test_non_ast_list_real (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_non_ast_list_real)
+Every non-AST member name exists in the TypeScript declaration file. ... FAIL
+test_pin_scope_narrow (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_pin_scope_narrow)
+No pin uses a blanket scope. ... FAIL
+test_probe_recomputed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_probe_recomputed)
+The probe facts equal a fresh node read of the probe tree. ... FAIL
+test_row_activity_tutorial_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_activity_tutorial_consumers)
+The tutorial checker row names its consumer files and lines. ... FAIL
+test_row_activity_tutorial_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_activity_tutorial_members)
+The tutorial checker row names its member list. ... FAIL
+test_row_analyzer_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_analyzer_consumers)
+The analyzer row names its consumer files and lines. ... FAIL
+test_row_analyzer_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_analyzer_members)
+The analyzer row names its member list. ... FAIL
+test_row_marketing_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_marketing_consumers)
+The marketing checker row names its consumer files and lines. ... FAIL
+test_row_marketing_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_marketing_members)
+The marketing checker row names its member list. ... FAIL
+test_row_print_sync_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_print_sync_consumers)
+The print sync row names its consumer files and lines. ... FAIL
+test_row_print_sync_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_print_sync_members)
+The print sync row names its member list. ... FAIL
+test_row_ts_node_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_ts_node_consumers)
+The ts-node row names its consumer files and lines. ... FAIL
+test_row_ts_node_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_ts_node_members)
+The ts-node row names its member list. ... FAIL
+test_row_tsup_dts_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_tsup_dts_consumers)
+The tsup declaration row names its consumer files and lines. ... FAIL
+test_row_tsup_dts_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_tsup_dts_members)
+The tsup declaration row names its member list. ... FAIL
+test_row_typescript_escape_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_typescript_escape_consumers)
+The typescript-eslint row names its consumer files and lines. ... FAIL
+test_row_typescript_escape_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_typescript_escape_members)
+The typescript-eslint row names its member list. ... FAIL
+test_unlisted_importers_closed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_unlisted_importers_closed)
+Every direct TypeScript importer belongs to a row or to `routed`. ... FAIL
+
+======================================================================
+FAIL: test_green_commits_scope (measure.tests.test_typescript7_native_migration_phase5_tooling.P5ScopeTests.test_green_commits_scope)
+Every Green commit touches only the Phase 5 paths.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1309, in test_green_commits_scope
+    self.fail("P5_GREEN_COMMITS is unset or empty")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: P5_GREEN_COMMITS is unset or empty
+
+======================================================================
+FAIL: test_absent_present_recomputed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_absent_present_recomputed)
+The absent and present members equal the probe exports.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1692, in test_absent_present_recomputed
+    record = self._decisions()
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_control_gate_entries_valid (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_control_gate_entries_valid)
+Every control gate entry holds a valid heavy-run log.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1911, in test_control_gate_entries_valid
+    record = _load_control_gates(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 877, in _load_control_gates
+    test.fail(f"Phase 5 control gate record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 control gate record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/control-gates.json
+
+======================================================================
+FAIL: test_decision_record_parses (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_decision_record_parses)
+The record holds its keys, its seven rows, and no hash field.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1347, in test_decision_record_parses
+    record = self._decisions()
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_decision_rules (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_decision_rules)
+The rules D1, D2, D4, and D5 hold for every row.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1760, in test_decision_rules
+    record = self._decisions()
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_eslint_not_type_aware (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_eslint_not_type_aware)
+The recorded type-aware count equals the recomputed count.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1516, in test_eslint_not_type_aware
+    record = self._decisions()
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_member_map_parse_only (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_member_map_parse_only)
+A parse-only row maps every member to a real node type.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1544, in test_member_map_parse_only
+    record = self._decisions()
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_non_ast_list_real (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_non_ast_list_real)
+Every non-AST member name exists in the TypeScript declaration file.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1888, in test_non_ast_list_real
+    self._decisions()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_pin_scope_narrow (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_pin_scope_narrow)
+No pin uses a blanket scope.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1876, in test_pin_scope_narrow
+    for row in self._rows():
+               ~~~~~~~~~~^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1339, in _rows
+    record = self._decisions()
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_probe_recomputed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_probe_recomputed)
+The probe facts equal a fresh node read of the probe tree.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1635, in test_probe_recomputed
+    record = self._decisions()
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_row_activity_tutorial_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_activity_tutorial_consumers)
+The tutorial checker row names its consumer files and lines.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1385, in test_row_activity_tutorial_consumers
+    self._check_consumers("activity-tutorial-checker")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1401, in _check_consumers
+    row = _row_by_tool(self._decisions(), tool)
+                       ~~~~~~~~~~~~~~~^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_row_activity_tutorial_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_activity_tutorial_members)
+The tutorial checker row names its member list.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1470, in test_row_activity_tutorial_members
+    self._check_members("activity-tutorial-checker")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1486, in _check_members
+    row = _row_by_tool(self._decisions(), tool)
+                       ~~~~~~~~~~~~~~~^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_row_analyzer_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_analyzer_consumers)
+The analyzer row names its consumer files and lines.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1373, in test_row_analyzer_consumers
+    self._check_consumers("architecture-enforcement-analyzer")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1401, in _check_consumers
+    row = _row_by_tool(self._decisions(), tool)
+                       ~~~~~~~~~~~~~~~^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_row_analyzer_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_analyzer_members)
+The analyzer row names its member list.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1458, in test_row_analyzer_members
+    self._check_members("architecture-enforcement-analyzer")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1486, in _check_members
+    row = _row_by_tool(self._decisions(), tool)
+                       ~~~~~~~~~~~~~~~^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_row_marketing_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_marketing_consumers)
+The marketing checker row names its consumer files and lines.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1381, in test_row_marketing_consumers
+    self._check_consumers("marketing-phase-7-i18n-checker")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1401, in _check_consumers
+    row = _row_by_tool(self._decisions(), tool)
+                       ~~~~~~~~~~~~~~~^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_row_marketing_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_marketing_members)
+The marketing checker row names its member list.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1466, in test_row_marketing_members
+    self._check_members("marketing-phase-7-i18n-checker")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1486, in _check_members
+    row = _row_by_tool(self._decisions(), tool)
+                       ~~~~~~~~~~~~~~~^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_row_print_sync_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_print_sync_consumers)
+The print sync row names its consumer files and lines.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1377, in test_row_print_sync_consumers
+    self._check_consumers("domain-print-sync")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1401, in _check_consumers
+    row = _row_by_tool(self._decisions(), tool)
+                       ~~~~~~~~~~~~~~~^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_row_print_sync_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_print_sync_members)
+The print sync row names its member list.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1462, in test_row_print_sync_members
+    self._check_members("domain-print-sync")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1486, in _check_members
+    row = _row_by_tool(self._decisions(), tool)
+                       ~~~~~~~~~~~~~~~^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_row_ts_node_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_ts_node_consumers)
+The ts-node row names its consumer files and lines.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1389, in test_row_ts_node_consumers
+    self._check_consumers("ts-node")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1401, in _check_consumers
+    row = _row_by_tool(self._decisions(), tool)
+                       ~~~~~~~~~~~~~~~^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_row_ts_node_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_ts_node_members)
+The ts-node row names its member list.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1474, in test_row_ts_node_members
+    self._check_members("ts-node")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1486, in _check_members
+    row = _row_by_tool(self._decisions(), tool)
+                       ~~~~~~~~~~~~~~~^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_row_tsup_dts_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_tsup_dts_consumers)
+The tsup declaration row names its consumer files and lines.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1393, in test_row_tsup_dts_consumers
+    self._check_consumers("tsup-dts")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1401, in _check_consumers
+    row = _row_by_tool(self._decisions(), tool)
+                       ~~~~~~~~~~~~~~~^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_row_tsup_dts_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_tsup_dts_members)
+The tsup declaration row names its member list.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1478, in test_row_tsup_dts_members
+    self._check_members("tsup-dts")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1486, in _check_members
+    row = _row_by_tool(self._decisions(), tool)
+                       ~~~~~~~~~~~~~~~^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_row_typescript_escape_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_typescript_escape_consumers)
+The typescript-eslint row names its consumer files and lines.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1369, in test_row_typescript_escape_consumers
+    self._check_consumers("typescript-eslint")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1401, in _check_consumers
+    row = _row_by_tool(self._decisions(), tool)
+                       ~~~~~~~~~~~~~~~^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_row_typescript_escape_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_typescript_escape_members)
+The typescript-eslint row names its member list.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1454, in test_row_typescript_escape_members
+    self._check_members("typescript-eslint")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1486, in _check_members
+    row = _row_by_tool(self._decisions(), tool)
+                       ~~~~~~~~~~~~~~~^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+======================================================================
+FAIL: test_unlisted_importers_closed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_unlisted_importers_closed)
+Every direct TypeScript importer belongs to a row or to `routed`.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1601, in test_unlisted_importers_closed
+    record = self._decisions()
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1335, in _decisions
+    return _load_decisions(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 856, in _load_decisions
+    test.fail(f"Phase 5 decision record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Phase 5 decision record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/tool-decisions.json
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.071s
+
+FAILED (failures=25)
+```
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 5: Tooling exceptions (future, 1 to 2 working days)
+baseline_sha: b2ae75e27ba970f5619481c704c857cfa846a8c4
+commits: f2f43a2 (the probe fix in the test module) on top of role_base 50fc880; the plan evidence commit follows and touches only plan.md and this log
+resulting_head: the plan evidence commit that follows f2f43a2
+tests_run: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P5_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P5_GREEN_COMMITS="" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5ScopeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests -> exit 1, Ran 42 tests, FAILED (failures=25), no errors part; 17 pass (13 P5HelperTests, 3 P5RootFreezeTests, 1 P5DecisionTests) and 25 fail (1 P5ScopeTests, 24 P5DecisionTests); a run with P5_GREEN_COMMITS="489f608 50fc880" gives exit 1, Ran 42 tests, FAILED (failures=24)
+files_changed: measure/tests/test_typescript7_native_migration_phase5_tooling.py (probe fix, commit f2f43a2), measure/tracks/typescript7_native_migration_20260710/plan.md (Task 1 Red evidence block, retry R2), measure/runs/typescript7_native_migration_20260710/red-50fc880.log (this log, added with git add -f)
+plan_updates: Task 1 keeps the marker [~]; the Task 1 Red evidence block retry R2 was added with the phase base, the role base, the defect, the fix, the Red command, the counts (Ran 42 tests, FAILED failures=25, and failures=24 with the Green commits), the passing and failing test names, the commit f2f43a2, the guard proof, and the registry authorization; the Green status block stays; no other marker changed
+known_failures: 25 intended Red failures at this HEAD. P5ScopeTests.test_green_commits_scope fails on the unset P5_GREEN_COMMITS. The 24 P5DecisionTests cases fail on the missing evidence/phase5/tool-decisions.json (23 cases) and the missing evidence/phase5/control-gates.json (1 case). No test fails on an import or syntax error. A complete synthetic record makes all 42 tests pass, and 27 mutation cases each break one guard. The count fell by one from the first round because the evidence folder now exists, so test_no_deploy_or_push_in_logs passes
+handoff: role_base_sha 50fc880 is the pre-role HEAD; f2f43a2 proves the new Red work. The probe defect is fixed: the probe reads the exports map of typescript@7.0.2, takes the dot key and every one of the 11 ./unstable/ keys, resolves each key with require.resolve from the probe directory, loads it, and records the loaded keys, the failed keys, and the export names. The member check searches the union across all keys, records the key that holds each member, and keeps the parser and factory difference explicit: a member that only a factory key holds is not a present member, and the row lists it in factory_only_members with its effect. Green writes evidence/phase5/tool-decisions.json with seven rows and evidence/phase5/control-gates.json with the narrow gates N1 to N7, then runs the heavy gates H0 to H4 through heavy-run.sh at p2 one at a time. Registry access is authorized: npm view typescript versions --json, npm view typescript-eslint peerDependencies, and npm install --prefix /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe typescript@<latest stable 7.0.x> into the probe directory only. The probe log must hold the labeled line TS7_VERSIONS=<comma list>. The pins stay on the candidate tree only, and the candidate does not reuse the Phase 3 fix patches G1 to G3. The root files, manifests, lockfile, and CI files stay unchanged. Task 2 stays [ ] until the orchestrator sets it to [~] before its Mid Red. Facts changed: none
+END_MEASURE_AGENT_RESULT

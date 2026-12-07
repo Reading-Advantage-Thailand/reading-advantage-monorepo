@@ -1,0 +1,121 @@
+Role: adversarial-testing; route openai/gpt-6.2-sol#high; picker run_id 7199.
+phase_base_sha: 39af6fb5df2c5c3393b1c115202b894905aca449
+role_base_sha: bdbb91e9499a1b7597bcb625b09c950c36efc957
+audited_head_sha: bdbb91e9499a1b7597bcb625b09c950c36efc957
+candidate_head: 30de2a8f26cac89312c3948f14fd9b03d6369755
+PROJECT_TESTS: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P6_PHASE_BASE=39af6fb5df2c5c3393b1c115202b894905aca449 P6_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P6_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P6_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P6_GREEN_COMMITS="1b56ab5d95fefcb3d83d924dfcb8a6093bd6d476 2c9efd114d34fbca82d1eb814c54ef0ae430425f 9a2a8a4badcf549e42bcce8d39648b3cfa749b51 4f3a71544c747f71d4ab015ef104537953622fc4 33dc5c0739ddb44013debedf4523a818905222c2 5a8f0df2cd5be16547621f33b2bf7b726245b2d6 bf44bba7c518b6ad161bacbeb39701ceb38784f4 9b80af1bd6aefc2a2fa70fb0b8308aac642f12de f94ad1fff5febe02b6e4f213cd1d7c257b0938d0 98a89217e0f5adc3b72fa690f60de04501e1b15c de158f5df0e1c2a027d9f67b41f43fe1f741ab69 5ce9017ab33a690366670f623fdd3448fa422b59 91a7735e1f1057bb1bed18804500299d7f1a1900 9163d475856d74499b34e15dd15e5c72ee73f466 23fb2455141041c6ad90a8fe883957d257291857 9eb6e1a74e67d6c7c4074c2e3876e2f48bac1681 7a7a6b7a0691f44025071bccd9cd381341a98475 ddc580c68eb73de06c96199e06c3583b158af7c8 d642750f812f0da9e45e9028c8cd87729f698831 7a96ae8d97038baba8c72dde5b5f384e7a0e88c1 fb252b34b46165ac01c5c4d11ffad9fbf57844b1 efe8ad66227a3e7b36242991a1d95c4a6a113c11 f16546b7b3d7ee133d4f390e8b6eb1e514ee0c57 894cf33aff331ac0ec60bd0ca3923767e711735d bf8775ee36be1f263cc4602257e9da3e1de87618 5cebd77b562d1409dc32427ea240599ab7f0b589 1bb4057844cc1c08a2f112c905b815c999b4029a 7f4af1ce06788817f4df7737fc50c85a14688d0b 2b7e5a51afb3c7922f2505d4e969effe03d72a35 133bc10884e77e8d5cb85fcb8796fb9f980f8fb9 0b823c59aedf5c184fdb2c1ac0a45365d7347392 5fca6b9861d4d18450781efb854b6d0a465bf5f4 4cf30e9cb0a1f09447c2ee8d6e05e51af45ec8aa 22c09102522845b5787c3246f129f4b0222c0798 f5a4097feb8ac4c3da33b201220b76737eefc5e3 c9af499b33d1a99ec2a67782406b7fe4105e0100 51ab32d07d8b407ab42908d837b694506f207b26 39fbb2f6d15faf76e21288c036fc4c1b8af244bf" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests measure.tests.test_typescript7_native_migration_phase6_packages.P6AiTests measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityTutorialTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ArchitectureTests measure.tests.test_typescript7_native_migration_phase6_packages.P6WatchDtsTests measure.tests.test_typescript7_native_migration_phase6_packages.P6PhaseTests
+
+Attack verdicts (1-22 preserved from adversarial-testing-c862362.log; changed closeout tests rerun):
+F1 withdrawn: mutations 4a, 4b and 4c made the real detector return an empty list. All three parity guards now fail. The config and activity-react scripts load their actual guard through guard-loader.js.
+F2 withdrawn: mutation F2-exact deletes p1 from the original 14-case logs. test_config_parity rejects 13 parsed cases with declared total 14. Mutation 13b also rejects 16 parsed cases with declared total 17.
+F3 withdrawn: mutation 8b adds advProbeField to the live candidate manifest. test_ae_pin_scope fails with G6.0 dirty tree: the pin manifest has uncommitted changes.
+1 CAUGHT: both frozen-candidate guards reject the scratch HEAD, 30de2a8f2 instead of 37caa96df. Detached branch identity normalized solely to exercise the HEAD assertion.
+2 CAUGHT: remove config selector and model post-install resolution by removing its local TypeScript override. test_config_pin_intact rejects 7.0.2; closeout-resolution.js exit 1 with PIN_ROWS_HOLD=0. No install or network.
+3 CAUGHT: append bare TypeScript import with // never use this. test_config_class retains the A7 filter-word hit.
+4 CAUGHT: replace the real config findHits result and the activity-react parse body with empty arrays; replace tutorial source and built body with empty arrays. All named parity guards fail.
+5 CAUGHT: replace the cost vi.mock typescript5 specifier with typescript. test_ae_cost_mock_follows_analyzer fails.
+6 CAUGHT: types ["*"] fails test_ae_types_narrow; skipLibCheck true fails escape_added.
+7 CAUGHT: ^0.28.1 esbuild range fails test_domain_declared.
+8 CAUGHT: new field fails _pin_scope_problems on commit bytes and test_ae_pin_scope on the live scratch manifest.
+9 CAUGHT: candidate gate points to the control log. test_p61_gates detects the absent candidate TREE_DIR.
+10 CAUGHT: actual P6.3 lock gains undeclared adv-undeclared importer entry; _lock_scope_problems rejects it.
+11 CAUGHT: actual P6.3 lock loses qrcode importer entry; _lock_scope_problems rejects it.
+12 CAUGHT: actual P6.3 lock adds adv-new-package@1.0.0 key; _lock_scope_problems rejects it.
+13 CAUGHT: p1 deleted from script gives 16 instead of 17. Deleting only the log row also fails. The original 13/14 fixture fails.
+14 CAUGHT: add extra FAIL name to both raw AI and architecture suite logs and increase failed count. BE-P6-2 and the combined BE-P6-1/3 exception checks reject the broadened sets.
+15 CAUGHT: scratch typescript5 resolves installed manifest version 7.0.2. test_ae_tsx_load rejects it.
+16 CAUGHT: pre-fold utils manifest with folded owner record fails test_watch_folded_or_owned.
+17 CAUGHT: cumulative patch ends at P6.6 ace4739f6 instead of P6.7 30de2a8f2. test_p67_all_patch rejects it.
+18 CAUGHT: control test-name key differs from N3 expected key. _root_name_problems rejects missing and extra keys.
+19 CAUGHT: guard-loader.js resolves guardPath against the control tree for both calls. Both parity guards fail.
+20 CAUGHT: replace every config corpus source with a positive hit, then with a clean source; preserve all case IDs and class labels. Both runs fail.
+21 PARTIAL MISS: deleting j10 alone fails the count check; removing all four jsdoc-trailing-block cases fails the required class check. Deleting j10 and updating both logs to 20 cases passes. F4.
+22 PARTIAL MISS: restoring the actual former guard file from 209007ee2 without altering the corpus fails. Combining that restoration with mutation 21b passes. F4.
+Results 1 through 22 carry from the c862362 scratch run. The new role diff has only 49 inserted lines in the module: documentation, raw closeout exit equality, module names, and C7 log count/name checks. No parity, pin, scope, lock, or candidate code changed. Candidate HEAD remains 30de2a8f2.
+23 CAUGHT again on bdbb91e: record ran/ok_lines 112, unchanged log reports 113.
+24 MISSED again on bdbb91e: executable P6PhaseTests argument removed, comment retained. Removing the comment reference too is caught.
+25 CAUGHT: raw C1 config test log EXIT=1 and recorded exit 0 fails test_closeout_step1_types_tests (record exit differs from its log).
+26 CAUGHT: actual former 100-test C7 log and matching step7 record from c9af499 substituted. test_closeout_step7_phase6_module rejects count vs current 113-test module.
+26b CAUGHT: remove test_closeout_record_parses named result line from 113-test C7 log, preserve count. test_closeout_step7_phase6_module fails on missing name.
+Exact PROJECT_TESTS from red-c862362-p6ra2.log exit 0, Ran 113 tests in 28.125s, OK. A5 claim verified.
+Previous F1-F3 withdrawn. F4 and F5 remain false passes on the changed remediation lines; no unrelated late finding added. The new closeout hardening catches the two attacks it addresses. No candidate behavior or evidence changed in the audited worktrees.
+
+New closeout scratch probe output:
+23 CAUGHT test_closeout_step7_phase6_module closeout step 7 log holds another run count than the record
+24a MISSED test_closeout_step7_phase6_module exit 0
+24b CAUGHT test_closeout_step7_phase6_module closeout Phase 6 command omits the P6PhaseTests class
+25 CAUGHT test_closeout_step1_types_tests closeout gate ? record exit differs from its log
+26 CAUGHT test_closeout_step7_phase6_module closeout step 7 log runs another count than this module holds (113 tests)
+26b CAUGHT test_closeout_step7_phase6_module closeout step 7 log ran no test_closeout_record_parses
+
+PROJECT_TESTS tail:
+
+----------------------------------------------------------------------
+Ran 113 tests in 28.125s
+
+OK
+PROJECT_TESTS_EXIT=0
+
+Findings:
+F4 [Blocker] adversarial-testing: test_ar_parity_jsdoc accepts removal of the exact trailing-block regression case j10 when its two logs and totals also omit it. The same reduced corpus passes with the pre-remediation activity-react guard restored. Rationale: The remediation guard at measure/tests/test_typescript7_native_migration_phase6_packages.py:4675-4765 requires a class name but not the exact fixture. PARITY_AR_TRAILING_FIXTURE at line 307 has no caller. This permits the regression that the remediation repaired. Bind the exact fixture and its observed undocumented verdict to the live corpus, with a failing-first probe.
+F5 [Blocker] adversarial-testing: test_closeout_step7_phase6_module still passes when the actual P6PhaseTests invocation is removed from closeout-p6-command.sh, but the comment still names it. Rationale: The substring assertion at measure/tests/test_typescript7_native_migration_phase6_packages.py:7021-7023 accepts a comment as proof that the current command invokes the class. The new historical log count and named-test assertions catch stale C7 evidence but do not validate the current executable command. Mutation 24a still passes at bdbb91e; mutation 24b fails.
+
+Scratch harness source (never committed):
+import sys,os,pathlib,json,re,unittest,contextlib,subprocess
+S=pathlib.Path('/home/daniebo/Desktop/rama-worktrees/ts7-adv6-scratch');R=S.parent/'ts7-phase5';C=S.parent/'ts7-candidate-p6';A=S/'.adv';T='typescript7_native_migration_20260710';D=A/'measure/tracks'/T;E=D/'evidence/phase6';sys.path.insert(0,str(R));os.environ.update(P6_PHASE_BASE='39af6fb5df2c5c3393b1c115202b894905aca449',P6_CTRL_DIR=str(R),P6_CAND_DIR=str(S));from measure.tests import test_typescript7_native_migration_phase6_packages as m
+m.REPO_ROOT=A;m._track_dir=lambda:D
+for f in (E/'raw-logs').glob('*.log'):
+ t=f.read_text(errors='replace'); n=t.replace(str(C),str(S));
+ if n!=t:f.write_text(n)
+result=[]
+@contextlib.contextmanager
+def edit(path,fn):
+ old=path.read_text();new=fn(old);assert old!=new,path;path.write_text(new)
+ try:yield
+ finally:path.write_text(old)
+@contextlib.contextmanager
+def edits(*items):
+ with contextlib.ExitStack() as stack:
+  for path,fn in items:stack.enter_context(edit(path,fn))
+  yield
+def run(name):
+ t=m.P6PhaseTests(name);r=unittest.TestResult();t.run(r)
+ if r.errors:return 'ERROR',r.errors[0][1].splitlines()[-1]
+ if r.failures:return 'FAIL',r.failures[0][1].split('AssertionError:',1)[-1].strip()
+ return 'PASS','exit 0'
+def check(id,name,ctx):
+ a,ad=run(name)
+ if a!='PASS':raise RuntimeError(f'baseline {name}: {a}: {ad}')
+ with ctx:b,bd=run(name)
+ verdict='CAUGHT' if b=='FAIL' else 'MISSED' if b=='PASS' else 'UNTESTED'
+ print(id,verdict,name,bd,flush=True);result.append(dict(id=id,guard=name,result=verdict,detail=bd))
+close=E/'closeout.json';script=E/'scripts/closeout-p6-command.sh';arg=' measure.tests.test_typescript7_native_migration_phase6_packages.P6PhaseTests';raw=E/'raw-logs/CLOSEOUT-C7-phase6-module.log';c1=E/'raw-logs/CLOSEOUT-C1-tests-config-candidate.log'
+def set_count(x):
+ d=json.loads(x);d['step7_phase6_module'].update(ran=112,ok_lines=112);return json.dumps(d)
+step7='test_closeout_step7_phase6_module';check('23',step7,edit(close,set_count));check('24a',step7,edit(script,lambda x:x.replace(arg,'')));check('24b',step7,edit(script,lambda x:x.replace(arg,'').replace('P6PhaseTests','phase class')))
+check('25','test_closeout_step1_types_tests',edit(c1,lambda x:re.sub(r'^EXIT=0$', 'EXIT=1',x,flags=re.M)))
+# Old record step and log from the actual prior closeout; preserve its matching start and exit.
+def oldfile(p):return subprocess.check_output(['git','-C',str(R),'show','c9af499:'+str(p.relative_to(A))],text=True)
+oldrec=json.loads(oldfile(close))
+def stale(x):
+ d=json.loads(x);d['step7_phase6_module']=oldrec['step7_phase6_module'];d['summary']['phase6_module_ran']=100;return json.dumps(d)
+check('26',step7,edits((close,stale),(raw,lambda x:oldfile(raw))))
+# Independent missing named test with the correct run count (no count change).
+check('26b',step7,edit(raw,lambda x:re.sub(r'^test_closeout_record_parses .*\n','',x,flags=re.M)))
+(A/'closeout-results.json').write_text(json.dumps(result,indent=2))
+
+
+Scratch worktree removed (exit 0) after both runs. Final role HEAD bdbb91e9499a1b7597bcb625b09c950c36efc957, candidate HEAD 30de2a8f26cac89312c3948f14fd9b03d6369755, and frozen Phase 5 candidate HEAD 37caa96df37c53f2b60c5bc05d701f3931c86c65. All three git status --short outputs are empty. No commits, network, or push.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: fail
+track: typescript7_native_migration_20260710
+phase: Phase 6: Package regressions (future, 2 to 3 working days)
+commits: none
+tests_run: PROJECT_TESTS (exact command above): exit 0, 113 tests; original 18 attacks caught; 19-26 and variants run; 21b, 22b, 24a missed
+files_changed: measure/runs/typescript7_native_migration_20260710/adversarial-testing-bdbb91e.json and .log only (prior c862362 artifacts preserved)
+plan_updates: none
+known_failures: F1-F3 withdrawn; F4 and F5 remain; raw EXIT and former 100-test log attacks caught
+handoff: Closeout hardening catches both new record attacks. F4 and F5 concern remediation lines; route within the round limit. Protect exact j10 fixture and executable P6PhaseTests argument; rerun gate after any fix.
+END_MEASURE_AGENT_RESULT

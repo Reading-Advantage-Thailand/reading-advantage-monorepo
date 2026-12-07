@@ -1,0 +1,18 @@
+GATE=C1-types-architecture-enforcement-candidate
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/types-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6/packages/architecture-enforcement
+START_EPOCH=1796228035
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=13.24
+MEMAVAIL_MB_START=17242
+SWAPFREE_KIB_START=1911612
+DISK_FREE_MB=471302
+$ tsc --noEmit
+TYPES_EXIT=0
+DIAGNOSTICS=0
+SWAPFREE_KIB_END=1911644
+DISK_FREE_MB_END=471302
+EXIT=0
+ELAPSED_S=1

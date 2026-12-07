@@ -1,0 +1,44 @@
+GATE=P8.2-P7.4-parity-cand
+CMD=node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/parity-marketing.js /home/daniebo/Desktop/rama-worktrees/ts7-control-p8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+START_EPOCH=1796403154
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.49
+MEMAVAIL_MB_START=23283
+SWAPFREE_KIB_START=11642716
+DISK_FREE_MB=431797
+PARITY_FILE=apps/marketing/app/__tests__/helpers/route-handler-inventory.ts
+PARITY_CASE=pos-function CLASS=positive OLD=hits=1@GET NEW=hits=1@GET
+PARITY_CASE=pos-async-function CLASS=positive OLD=hits=1@POST NEW=hits=1@POST
+PARITY_CASE=pos-const CLASS=positive OLD=hits=1@DELETE NEW=hits=1@DELETE
+PARITY_CASE=pos-named-list CLASS=positive OLD=hits=2@PATCH+PUT NEW=hits=2@PATCH+PUT
+PARITY_CASE=pos-reexport-from CLASS=positive OLD=hits=2@GET+HEAD NEW=hits=2@GET+HEAD
+PARITY_CASE=pos-default-function CLASS=positive OLD=hits=1@OPTIONS NEW=hits=1@OPTIONS
+PARITY_CASE=pos-overload CLASS=positive OLD=hits=1@GET NEW=hits=1@GET
+PARITY_CASE=type-only-export CLASS=clean OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=other-names CLASS=clean OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=not-exported CLASS=clean OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=export-default-value CLASS=default OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=no-initializer CLASS=clean OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=namespace-reexport CLASS=clean OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=wildcard-reexport CLASS=throws OLD=hits=0@throws-wildcard NEW=hits=0@throws-wildcard
+PARITY_CASE=comment CLASS=comment OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=string CLASS=string OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=template CLASS=template OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=syntax-error CLASS=syntax-error OLD=syntax-error NEW=syntax-error
+PARITY_CASES=18
+PARITY_AGREE=18
+REAL_FILES=14
+REAL_FILES_WITH_METHODS=14
+REAL_HANDLERS=19
+REAL_DIFFS=0
+MUTANT_REMOVED=GET /api/auth/callback
+MUTANT_UNMODIFIED_REPORTS=0
+MUTANT_OLD_KILLED=1
+MUTANT_KILLED=1
+SWAPFREE_KIB_END=11642724
+DISK_FREE_MB_END=431797
+EXIT=0
+ELAPSED_S=0

@@ -1,0 +1,134 @@
+# Measure Strategy report: Phase 8, fresh current-code revalidation (section 8c)
+
+- Role: Measure Strategy. Model: claude-agent/sonnet#xhigh (picker run 7700). Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 8: Fresh current-code revalidation (future, 1 working day)` (strategy section 8c).
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`. Role base: `197b68ece`
+  (verified at the start: `git rev-parse HEAD` printed `197b68ecec9ea59d55c3caf3edefb580d9adee49`, and `git status --short` was empty).
+- Status: complete. No push. No deploy. No network. No `gcloud` command. No install, no build, no type check, and no heavy command ran.
+- This role changed no product code, no test, no manifest, no lockfile, no evidence file, and no `plan.md` line. It changed `test-strategy.md` only,
+  and it wrote this log and its JSON.
+
+## Commits
+
+- `533bee02285b0f95285621937c680039684b74cb`: `docs(measure): ts7 phase 8 test strategy (track_id: typescript7_native_migration_20260710)`.
+  Parent: `197b68ece`. It adds section 8c (13 sub-sections), a header note, a contents entry, and section 8 rows 85 to 98. 473 lines added, none removed.
+- The commit of this log and its JSON is the next commit on the branch. It touches only the two `measure/runs` files (`git add -f`).
+
+## phase_base_sha capture point (after the strategy commit)
+
+- The orchestrator captures `P8_PHASE_BASE` after the strategy commit with
+  `git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md`.
+  It prints `533bee02285b0f95285621937c680039684b74cb` now. The run-log commit does not touch that file, so the command keeps printing it.
+- The orchestrator never recomputes it. The strategy file holds no value for it (the role base appears only as an excluded value).
+- Checked now, all pass: `git merge-base --is-ancestor 197b68ece <value>` exits 0; the role base holds 0 headings `## 8c.`; the value holds 1 heading
+  `## 8c. Phase 8`; the diff `197b68ece..<value>` touches only `test-strategy.md`.
+- A second value, `P8_CODE_BASE`, is the current code pin. The orchestrator captures it right after with `git -C <role tree> rev-parse origin/master`.
+  It prints `56524526fe78145e84ca7e2fbd9f69252273ccd5` now. The brief named `a573d28ce`. The two differ only in `measure/tracks.md` and `plan.md`.
+  So their product state is equal.
+
+## Row reconciliation: 18 + 18 + 4 = 40
+
+- `evidence/phase3/trial/regressions-after.json` holds 40 rows. Counted by the fields `class` and `fix_status`:
+  - Group R, 18 rows (class `regression`, `fix_status` `pm-decision`). Ten are package rows (Phase 6) and eight are app rows (Phase 7).
+  - Group F, 18 rows (`fix_status` `fixed`): 13 `types-default` (G1), 4 `baseurl-removed` (G2), and 1 `diagnostic-change` (G3).
+  - Group P, 4 rows (class `pre-existing`): `packages/backend`, `packages/codecamp-knowledge`, `packages/mastery-runtime-compat`, and `apps/science-advantage`, all tests.
+- The Phase 3 summary counts `fixed: 18` and `pm-decision: 22`, and 22 is 18 plus 4. The plan wording equals the split. There are 29 distinct workspaces.
+- Section 8c.5 names all 40 ids (`<workspace>#<kind>`) with their group, gate kind, and carried extra gates.
+
+## Decisions (each reversible by the orchestrator or the PM)
+
+1. **Fresh pair at current master (D8.1, row 85).** `$CTRL8` is TypeScript 5.9.3 on `P8_CODE_BASE` with no patch. `$CAND8` is the same code plus the Phase 5,
+   6, and 7 cumulative patches, with TypeScript 7.0.2. Reasons:
+   - Phase 9 lands on master. Master has 19 commits above the Phase 5 base that the Phase 7 candidate lacks. The product delta is `.gcloudignore` and six files
+     in `apps/reading-advantage` (no row, no workspace of the 40 rows).
+   - A temporary-index probe showed that the three patches apply to `origin/master` in order (`git apply --cached`, exit 0 three times, no tree changed).
+     A fresh tree proves this for Phase 9, and a frozen install of the lock proves that the lock is complete there.
+   - Phase 6 ran its rows on one tree and Phase 7 ran its rows on another. Phase 7 ran no package suite. Phase 8 is the first run of all 40 rows on one tree.
+   - The role tree is behind master by the same delta and must stay product-identical, so the Phase 5, 6, and 7 module commands stay valid. It is not the control.
+   - Cost: two frozen installs, two prebuilds, and four app builds on each tree. About two hours more. Reversal: reuse the Phase 7 candidate with the role tree as control.
+2. **Per-row pass rule (Q3, Q4).** Group R counts when `fixed`, or `baseline-equal` or `baseline-subset` under a named exception. Group F counts when `fixed` on both
+   trees. Group P counts only when the failing set equals the fresh control set by file, name, and first message line. A strict subset is recorded and not counted.
+3. **Failures against the real baseline (Q5).** The control is the fresh run of the same command on `$CTRL8`. No role reads a failing set of an earlier phase.
+   An uncovered control failure gets the class `control-red-uncovered`. Only the orchestrator names a new exception (BE-P8-n).
+4. **No historical proof (Q2).** Each gate entry names a Phase 8 tree, has a start epoch newer than that tree HEAD, and logs under `evidence/phase8/raw-logs/`.
+   A log path into Phases 1 to 7 fails. Earlier records are input text only.
+5. **Verdict (Q6, row 89).** `clean` or `findings`. A `findings` verdict is a valid result. Expect `findings` if the root importer test fails on the candidate (C1).
+6. **Report hashes (row 90).** Phase 8 refreshes none. It records the full `architecture:check` (C3). This differs from one sentence of 7b.7. Phase 9 changes manifests,
+   `tsconfig` files, and CI that can change the analyzer input, so one refresh at the end is cheaper.
+7. **App builds (row 91).** Yes for `accounts`, `storytime`, `www-reading-advantage`, and `marketing` on both trees. Storytime and www need a generated `next-env.d.ts`
+   for their type gates. No Primary build.
+
+## Cloud Build (Primary): not needed
+
+- No Phase 8 row is a Primary row. So no row needs a Primary build, and the tower rule (exit 65) stays in force.
+- The Phase 7 Cloud Build (`6b1874be-5e43-450e-9534-6a17bf676f1c`, source `d03c52304`, SUCCESS) is history. No Phase 8 record cites it as proof.
+- A Primary build proof on the fresh candidate belongs to Phase 9, last in its order. It waits for the PM's word. Phase 8 does not wait for it.
+  `test_no_cloud_or_deploy` fails on any `gcloud` or deploy word in a Phase 8 gate, script, or record.
+
+## Gates, record, and tests
+
+- Heavy form: `HR()` with `HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500` through `heavy-run.sh -c`, one job at a time, each under 1500 s, `--maxWorkers=1`.
+- Step catalog (8c.7): frozen installs on both trees; one union prebuild per tree; resolution gates from 29 workspace folders; tests and types gates for each row;
+  four app builds per tree with the cold-state prelude and the R11 build proof; carried Phase 6 and Phase 7 extra gates; carry-over probes C1 to C4; consumer probe.
+- Record: `evidence/phase8/revalidation-record.json` (schema `p8-revalidation-1`, 40 rows, closed class set, exceptions, meaning, carry-over, consumers, verdict).
+- Module: `measure/tests/test_typescript7_native_migration_phase8_revalidation.py`. Classes: `P8CommonTests`, `P8ScopeTests`, `P8TreeTests`, `P8PackageRowTests`,
+  `P8AppRowTests`, `P8FixedRowTests`, `P8PreexistingTests`, `P8RecordTests`, `P8PhaseTests`. Earlier modules stay frozen.
+- Risk: phase `high`; P8.1 and P8.2 `high`; P8.0, P8.3, P8.4, and P8.5 `medium`. Review A yes (one pass). Security B, UX/API C, and browser: not applicable, with reasons.
+  Adversarial: once after P8.5, 16 attacks.
+
+## ADV7 gaps that the Phase 8 module closes (section 8c.10)
+
+| Gap | Phase 8 guard |
+| --- | --- |
+| ADV7-F1 and ADV7-F5 | `test_app_config_probe`: an AST probe of each `next.config.ts`; a comment or a string is never a live key |
+| ADV7-F2 | `test_alias_closed_set`: whole-tree `rg -l` scan and manifests |
+| ADV7-F3 | `test_root_chain`: every commit of the fresh candidate |
+| ADV7-F4 | `test_cold_state_prelude`, `test_app_cold_logs`: live prelude run and command-boundary parse |
+| ADV7-F6 | `test_pkg_parity_executed`, `test_app_parity_executed`, byte-equal copies of the scripts |
+| ADV7-F7 | `test_app_exceptions`: the exact ten BE-P7-1 pairs as constants |
+| Review A F4 | `test_consumers_top_level` |
+| Review A F5 | not applicable: no Primary gate, no standalone probe |
+
+The Phase 7 module stays frozen. The seven gaps stay open there as tech-debt. Phase 8 may copy the shape of a Phase 7 guard that recomputes its claim.
+
+## Facts that I observed (read-only)
+
+- Master product delta since the Phase 5 base: `.gcloudignore` and six `apps/reading-advantage` files. No root, manifest, lock, `tsconfig`, or CI file. Patch paths: 78. Overlap: none.
+- Host: 12 CPUs, 31 GB memory, 14.7 GB available, 452 GB free disk. The Phase 1 record says 4 CPUs and 7.5 GB. The rules stay (row 95).
+- `heavy-run.sh` allows several sessions to hold a slot (default 3). Phase 8 starts one job of its own at a time.
+- The control run of the 40 row commands took 1,345 s at Phase 3. An estimate for the new run is about half an hour per tree for the rows.
+
+## Open questions with defaults (section 8, rows 85 to 98)
+
+1. Row 85: fresh pair, not the frozen Phase 7 candidate.
+2. Row 86: two new worktrees, A16 exception, removal at Phase 9 closeout.
+3. Rows 87 and 88: the 40 rows are 18 + 18 + 4. A `baseline-subset` pre-existing row does not count.
+4. Rows 89 and 90: a `findings` verdict does not stop Phase 8 closeout but stops Phase 9. No report-hash refresh in Phase 8.
+5. Rows 91 and 92: four app builds, no Primary build, no Cloud Build.
+6. Rows 93 and 94: the Phase 7 module stays frozen. Other workspaces and the aggregate gates belong to Phase 9.
+7. Rows 95 to 98: host rules stay; no row-gate rerun at closeout; drift is recorded; an unreachable registry is `blocked`.
+
+## Checks run
+
+- Structural checks of the new text: table column counts (0 problems), fence parity (true), sentences over 25 words in the added lines (0).
+- Git checks listed in the capture section (ancestor exit 0, heading counts 0 and 1, document-only diff).
+- A temporary-index probe: `git apply --cached` of the three cumulative patches onto `origin/master` (three exit 0). No tree changed.
+- Read-only recomputes: row counts by group (18, 18, 4), 29 distinct workspaces, patch path overlap with the master delta (none).
+- The earlier modules read the strategy file at fixed commits (`git show <base>:<file>`), so the new text cannot change them.
+
+## Facts changed (company-facing)
+
+- None. This role changed only an internal test strategy.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 8: Fresh current-code revalidation (future, 1 working day)
+commits: 533bee02285b0f95285621937c680039684b74cb (strategy: section 8c, header note, contents entry, section 8 rows 85 to 98); the run-log commit follows and touches only measure/runs files
+tests_run: none that change state; structural checks of the new text pass (tables, fences, sentence length); git ancestor, heading, and document-only diff checks pass; temporary-index patch-apply probe exits 0 three times; read-only row, workspace, and overlap recomputes; no install, no build, no heavy command, no gcloud, no network
+files_changed: measure/tracks/typescript7_native_migration_20260710/test-strategy.md (section 8c, header note, contents entry, section 8 rows 85 to 98); measure/runs/typescript7_native_migration_20260710/strategy-197b68e-p8.log and strategy-197b68e-p8.json
+plan_updates: none. This role did not edit plan.md. The orchestrator adds the sub-task lines P8.0 to P8.5 under the one Phase 8 task and sets P8.0 to [~] before Red.
+known_failures: none from this role. Expected at Red: the Phase 8 module does not exist yet, so Mid Red writes it. Expected at gate time (records, not defects): control failures under BE-P6-1, BE-P6-2, BE-P6-3, BE-P7-1, and BE-P7-2; the four group P rows fail on the control by design; C1 (root importer) and C2 (version guard) are likely red on the candidate. The Phase 8 done-when text is met by a classified record, not by all rows green.
+handoff: Capture P8_PHASE_BASE after the strategy commit with git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md (it prints 533bee02285b0f95285621937c680039684b74cb now; never recompute; do not use HEAD), and run the four checks of 8c.3 item 4. Capture P8_CODE_BASE right after with git -C <role tree> rev-parse origin/master (prints 56524526fe78145e84ca7e2fbd9f69252273ccd5 now) and run the overlap check of item 5; both pass now. Mid Red writes measure/tests/test_typescript7_native_migration_phase8_revalidation.py (all earlier modules frozen) and starts with P8.0 (P8TreeTests; Red command T8 $L8 $M8.P8TreeTests). Sub-tasks in order: P8.0 fresh trees (control ts7-control-p8 at 5.9.3, candidate ts7-candidate-p8 with the three patches at 7.0.2, frozen installs, union prebuild); P8.1 group R packages (rows 1 to 10); P8.2 group R apps (rows 11 to 18, four app builds); P8.3 group F (rows 19 to 36); P8.4 group P (rows 37 to 40) plus carry-over C1 to C4 and the consumer probe; P8.5 record and verdict; then the 5-step closeout (8c.7), one Review A pass, and the adversarial pass (16 attacks). Add the P8.0 to P8.5 lines to plan.md. CLOUD BUILD: none needed; no Phase 8 row is a Primary row; a Primary build proof is Phase 9 work and waits for the PM's word. OPEN QUESTIONS WITH DEFAULTS (section 8 rows 85 to 98; the orchestrator can reverse any): fresh pair at current master instead of the frozen Phase 7 candidate; two new worktrees with an A16 exception removed at Phase 9; a baseline-subset pre-existing row does not count; a findings verdict does not stop Phase 8 but stops Phase 9 until each item has an owner; no analyzer report-hash refresh in Phase 8 (record-only C3); four app builds and no Primary build; the Phase 7 module stays frozen and the Phase 8 module closes ADV7-F1 to F7 in its own guards; closeout reruns no row gate; drift is recorded. Facts changed: none company-facing.
+END_MEASURE_AGENT_RESULT

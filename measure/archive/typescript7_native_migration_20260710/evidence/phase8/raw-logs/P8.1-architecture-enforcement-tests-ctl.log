@@ -1,0 +1,71 @@
+GATE=P8.1-architecture-enforcement-tests-ctl
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/tests-job8.sh /home/daniebo/Desktop/rama-worktrees/ts7-control-p8 packages/architecture-enforcement /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json8/P8.1-architecture-enforcement-tests-ctl.json 1500
+START_EPOCH=1796399713
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.65
+MEMAVAIL_MB_START=24022
+SWAPFREE_KIB_START=12582204
+DISK_FREE_MB=439415
+architecture pin refresh: step=store elapsed_s=0
+architecture pin refresh: step=projection elapsed_s=0
+architecture pin refresh: step=prelude pass=1 elapsed_s=1
+architecture pin refresh: step=modules pass=1 modules_done=72 modules_total=72 elapsed_s=3
+architecture pin refresh: step=prelude pass=2 elapsed_s=4
+architecture pin refresh: step=modules pass=2 modules_done=72 modules_total=72 elapsed_s=6
+architecture pin refresh: step=combine elapsed_s=6
+architecture pin refresh: step=input_snapshot elapsed_s=6
+architecture pin refresh: step=trees elapsed_s=6
+architecture pin refresh: analyzerInputSnapshotSha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef -> 3a91f284e42a1fa0a6034c1b216802b1a69ac4ecb3c605069f3caaac02d62e57
+architecture pin refresh: analyzerImplementationTreeSha256: cb9c1431848cd13467d3e56aac09c958a31599eb186f8c0de6904113520fc91f -> cb9c1431848cd13467d3e56aac09c958a31599eb186f8c0de6904113520fc91f
+architecture pin refresh: implementationAndTestTreeSha256: cfec934043ca48886c5f7faa085baa1ffee5f0ac7d19951f80ec930484d499cb -> cfec934043ca48886c5f7faa085baa1ffee5f0ac7d19951f80ec930484d499cb
+architecture pin refresh: reportSha256s: ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"] -> ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"]
+architecture pin refresh: step=validate elapsed_s=6
+architecture pin refresh: written
+architecture pin refresh: step=store elapsed_s=0
+architecture pin refresh: step=projection elapsed_s=0
+architecture pin refresh: step=prelude pass=1 elapsed_s=1
+architecture pin refresh: step=modules pass=1 modules_done=72 modules_total=72 elapsed_s=3
+architecture pin refresh: step=prelude pass=2 elapsed_s=4
+architecture pin refresh: step=modules pass=2 modules_done=72 modules_total=72 elapsed_s=6
+architecture pin refresh: step=combine elapsed_s=6
+architecture pin refresh: step=input_snapshot elapsed_s=6
+architecture pin refresh: step=trees elapsed_s=6
+architecture pin refresh: analyzerInputSnapshotSha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef -> 3a91f284e42a1fa0a6034c1b216802b1a69ac4ecb3c605069f3caaac02d62e57
+architecture pin refresh: analyzerImplementationTreeSha256: cb9c1431848cd13467d3e56aac09c958a31599eb186f8c0de6904113520fc91f -> cb9c1431848cd13467d3e56aac09c958a31599eb186f8c0de6904113520fc91f
+architecture pin refresh: implementationAndTestTreeSha256: cfec934043ca48886c5f7faa085baa1ffee5f0ac7d19951f80ec930484d499cb -> cfec934043ca48886c5f7faa085baa1ffee5f0ac7d19951f80ec930484d499cb
+architecture pin refresh: reportSha256s: ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"] -> ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"]
+architecture pin refresh: preview only; rerun with --acknowledge to write
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json8/P8.1-architecture-enforcement-tests-ctl.json
+VITEST_OUTPUT_LINES=30
+architecture pin refresh: analyzerImplementationTreeSha256: cb9c1431848cd13467d3e56aac09c958a31599eb186f8c0de6904113520fc91f -> cb9c1431848cd13467d3e56aac09c958a31599eb186f8c0de6904113520fc91f
+architecture pin refresh: implementationAndTestTreeSha256: cfec934043ca48886c5f7faa085baa1ffee5f0ac7d19951f80ec930484d499cb -> cfec934043ca48886c5f7faa085baa1ffee5f0ac7d19951f80ec930484d499cb
+architecture pin refresh: reportSha256s: ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"] -> ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"]
+architecture pin refresh: step=validate elapsed_s=6
+architecture pin refresh: written
+architecture pin refresh: step=store elapsed_s=0
+architecture pin refresh: step=projection elapsed_s=0
+architecture pin refresh: step=prelude pass=1 elapsed_s=1
+architecture pin refresh: step=modules pass=1 modules_done=72 modules_total=72 elapsed_s=3
+architecture pin refresh: step=prelude pass=2 elapsed_s=4
+architecture pin refresh: step=modules pass=2 modules_done=72 modules_total=72 elapsed_s=6
+architecture pin refresh: step=combine elapsed_s=6
+architecture pin refresh: step=input_snapshot elapsed_s=6
+architecture pin refresh: step=trees elapsed_s=6
+architecture pin refresh: analyzerInputSnapshotSha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef -> 3a91f284e42a1fa0a6034c1b216802b1a69ac4ecb3c605069f3caaac02d62e57
+architecture pin refresh: analyzerImplementationTreeSha256: cb9c1431848cd13467d3e56aac09c958a31599eb186f8c0de6904113520fc91f -> cb9c1431848cd13467d3e56aac09c958a31599eb186f8c0de6904113520fc91f
+architecture pin refresh: implementationAndTestTreeSha256: cfec934043ca48886c5f7faa085baa1ffee5f0ac7d19951f80ec930484d499cb -> cfec934043ca48886c5f7faa085baa1ffee5f0ac7d19951f80ec930484d499cb
+architecture pin refresh: reportSha256s: ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"] -> ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"]
+architecture pin refresh: preview only; rerun with --acknowledge to write
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json8/P8.1-architecture-enforcement-tests-ctl.json
+TESTS_PASSED=414
+TESTS_FAILED=1
+FAIL src/__tests__/architecture-reconciliation-cli.test.ts :: architecture reconciliation CLI > exercises repository discovery and the production default boundaries :: AssertionError: expected '/home/daniebo/Desktop/rama-worktrees/…' to match /reading-advantage-monorepo$/
+Tests  1 failed | 414 passed (415)
+TESTS_EXIT=1
+SWAPFREE_KIB_END=12582204
+DISK_FREE_MB_END=439415
+EXIT=1
+ELAPSED_S=131

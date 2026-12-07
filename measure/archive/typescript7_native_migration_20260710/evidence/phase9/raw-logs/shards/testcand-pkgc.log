@@ -1,0 +1,1056 @@
+
+   • Packages in scope: @reading-advantage/api, @reading-advantage/codecamp-knowledge, @reading-advantage/config, @reading-advantage/knowledge-space-core, @reading-advantage/knowledge-space-practice, @reading-advantage/mastery-runtime-compat, @reading-advantage/practice-core, @reading-advantage/sales-knowledge, @reading-advantage/srs-engine, @reading-advantage/storage, @reading-advantage/types, @reading-advantage/ui, @reading-advantage/utils
+   • Running test in 13 packages
+   • Remote caching disabled, using shared worktree cache
+
+@reading-advantage/config:test: cache bypass, force executing 945bfa80192bfa5e
+@reading-advantage/config:test: $ vitest run
+@reading-advantage/config:test: 
+@reading-advantage/config:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/config[39m
+@reading-advantage/config:test: 
+@reading-advantage/config:test:  [32m✓[39m __tests__/config-drift.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/config:test:  [32m✓[39m src/__tests__/wave2-test-signal-inventory.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/config:test:  [32m✓[39m __tests__/config.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/config:test:  [32m✓[39m src/__tests__/wave2-observability-provider-guard.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 618[2mms[22m[39m
+@reading-advantage/config:test:      [33m[2m✓[22m[39m regression-protects against new console.error in production paths and forbids direct Sentry capture outside the observability adapter [33m 615[2mms[22m[39m
+@reading-advantage/config:test: 
+@reading-advantage/config:test: [2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+@reading-advantage/config:test: [2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+@reading-advantage/config:test: [2m   Start at [22m 02:52:04
+@reading-advantage/config:test: [2m   Duration [22m 758ms[2m (transform 54ms, setup 0ms, import 133ms, tests 641ms, environment 0ms)[22m
+@reading-advantage/config:test: 
+@reading-advantage/practice-core:build: cache bypass, force executing 2a8ba35f2145e0c4
+@reading-advantage/practice-core:build: $ tsc
+@reading-advantage/integrations-github:build: cache bypass, force executing 409aca7d6bb04611
+@reading-advantage/integrations-github:build: $ tsc
+@reading-advantage/game-contracts:build: cache bypass, force executing 66569241d6378daf
+@reading-advantage/game-contracts:build: $ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+@reading-advantage/game-contracts:build: [34mCLI[39m Building entry: src/index.ts
+@reading-advantage/game-contracts:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/game-contracts:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/game-contracts:build: [34mCLI[39m Target: es2022
+@reading-advantage/game-contracts:build: [34mESM[39m Build start
+@reading-advantage/game-contracts:build: [32mESM[39m [1mdist/index.js [22m[32m59.97 KB[39m
+@reading-advantage/game-contracts:build: [32mESM[39m ⚡️ Build success in 18ms
+@reading-advantage/activity-tutorial:build: cache bypass, force executing 004a30b8ba8ce53e
+@reading-advantage/activity-tutorial:build: $ tsc
+@reading-advantage/db:build: cache bypass, force executing 04d52287058169ce
+@reading-advantage/db:build: $ tsc --project tsconfig.build.json
+@reading-advantage/types:test: cache bypass, force executing 5c7d7e8257f7c822
+@reading-advantage/types:test: $ vitest run
+@reading-advantage/types:test: 
+@reading-advantage/types:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/types[39m
+@reading-advantage/types:test: 
+@reading-advantage/types:test:  [32m✓[39m src/__tests__/response-envelopes.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+@reading-advantage/types:test:  [32m✓[39m src/__tests__/program.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/types:test:  [32m✓[39m src/__tests__/auth-response-validation.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/types:test:  [32m✓[39m src/__tests__/shared-contracts.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+@reading-advantage/types:test:  [32m✓[39m src/__tests__/role-parity.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/types:test:  [32m✓[39m src/__tests__/wave2-types-regression-guard.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 451[2mms[22m[39m
+@reading-advantage/types:test:      [33m[2m✓[22m[39m remains test-bearing with at least 88 test cases [33m 448[2mms[22m[39m
+@reading-advantage/types:test: 
+@reading-advantage/types:test: [2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+@reading-advantage/types:test: [2m      Tests [22m [1m[32m92 passed[39m[22m[90m (92)[39m
+@reading-advantage/types:test: [2m   Start at [22m 02:52:09
+@reading-advantage/types:test: [2m   Duration [22m 592ms[2m (transform 264ms, setup 0ms, import 377ms, tests 585ms, environment 1ms)[22m
+@reading-advantage/types:test: 
+@reading-advantage/knowledge-space-core:build: cache bypass, force executing 1d92630658a3c11e
+@reading-advantage/knowledge-space-core:build: $ tsc
+@reading-advantage/avatar-kit:build: cache bypass, force executing c439a6546e1e6e21
+@reading-advantage/avatar-kit:build: $ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+@reading-advantage/avatar-kit:build: [34mCLI[39m Building entry: src/index.ts
+@reading-advantage/avatar-kit:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/avatar-kit:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/avatar-kit:build: [34mCLI[39m Target: es2022
+@reading-advantage/avatar-kit:build: [34mESM[39m Build start
+@reading-advantage/avatar-kit:build: [32mESM[39m [1mdist/index.js [22m[32m84.91 KB[39m
+@reading-advantage/avatar-kit:build: [32mESM[39m ⚡️ Build success in 16ms
+@reading-advantage/storage:test: cache bypass, force executing d1828f63c5a38308
+@reading-advantage/storage:test: $ vitest run
+@reading-advantage/storage:test: 
+@reading-advantage/storage:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/storage[39m
+@reading-advantage/storage:test: 
+@reading-advantage/storage:test:  [32m✓[39m src/__tests__/finance-task3-adversarial.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@reading-advantage/storage:test:  [32m✓[39m src/__tests__/urls.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/storage:test:  [32m✓[39m src/__tests__/factory.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/storage:test:  [32m✓[39m src/__tests__/finance-task3-review-b.red.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 137[2mms[22m[39m
+@reading-advantage/storage:test:  [32m✓[39m src/__tests__/finance-task3-security-review-v2.red.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 123[2mms[22m[39m
+@reading-advantage/storage:test:  [32m✓[39m src/__tests__/finance-private-evidence-read.red.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 142[2mms[22m[39m
+@reading-advantage/storage:test:  [32m✓[39m src/__tests__/wave2-storage-contract.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/storage:test:  [32m✓[39m src/__tests__/s3-driver.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+@reading-advantage/storage:test: 
+@reading-advantage/storage:test: [2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+@reading-advantage/storage:test: [2m      Tests [22m [1m[32m82 passed[39m[22m[90m (82)[39m
+@reading-advantage/storage:test: [2m   Start at [22m 02:52:11
+@reading-advantage/storage:test: [2m   Duration [22m 350ms[2m (transform 353ms, setup 0ms, import 913ms, tests 488ms, environment 1ms)[22m
+@reading-advantage/storage:test: 
+@reading-advantage/utils:build: cache bypass, force executing 451368bf7bbaa207
+@reading-advantage/utils:build: $ tsup src/index.ts src/cn.ts src/ffmpeg-process.ts src/hooks/index.ts src/structured-error.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+@reading-advantage/utils:build: [34mCLI[39m Building entry: src/cn.ts, src/ffmpeg-process.ts, src/index.ts, src/structured-error.ts, src/hooks/index.ts
+@reading-advantage/utils:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/utils:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/utils:build: [34mCLI[39m Target: es2022
+@reading-advantage/utils:build: [34mESM[39m Build start
+@reading-advantage/utils:build: [32mESM[39m [1mdist/cn.js               [22m[32m61.00 B[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/index.js            [22m[32m143.00 B[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/ffmpeg-process.js   [22m[32m1.92 KB[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/hooks/index.js      [22m[32m2.75 KB[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/structured-error.js [22m[32m93.00 B[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/chunk-XLMR5Y6E.js   [22m[32m161.00 B[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/chunk-EXLYIKGK.js   [22m[32m433.00 B[39m
+@reading-advantage/utils:build: [32mESM[39m ⚡️ Build success in 17ms
+@reading-advantage/utils:test: cache bypass, force executing 804da35fbbe965f7
+@reading-advantage/utils:test: $ vitest run
+@reading-advantage/utils:test: 
+@reading-advantage/utils:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/utils[39m
+@reading-advantage/utils:test: 
+@reading-advantage/utils:test:  [32m✓[39m src/__tests__/ffmpeg-process.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/utils:test:  [32m✓[39m src/__tests__/structured-error.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/utils:test:  [32m✓[39m src/__tests__/cn.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/utils:test:  [32m✓[39m src/__tests__/useLocalStorage.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+@reading-advantage/utils:test: 
+@reading-advantage/utils:test: [2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+@reading-advantage/utils:test: [2m      Tests [22m [1m[32m30 passed[39m[22m[90m (30)[39m
+@reading-advantage/utils:test: [2m   Start at [22m 02:52:13
+@reading-advantage/utils:test: [2m   Duration [22m 659ms[2m (transform 65ms, setup 0ms, import 180ms, tests 47ms, environment 1.36s)[22m
+@reading-advantage/utils:test: 
+@reading-advantage/ai:build: cache bypass, force executing b877bcd2eda49b90
+@reading-advantage/ai:build: $ tsc
+@reading-advantage/types:build: cache bypass, force executing 37763be541033190
+@reading-advantage/types:build: $ tsc
+@reading-advantage/activity-runtime:build: cache bypass, force executing 0c681cddfe0b001d
+@reading-advantage/activity-runtime:build: $ node scripts/clean-dist.mjs && tsc
+@reading-advantage/practice-core:test: cache bypass, force executing f86a58ee528bf3d0
+@reading-advantage/practice-core:test: $ vitest run
+@reading-advantage/practice-core:test: 
+@reading-advantage/practice-core:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/practice-core[39m
+@reading-advantage/practice-core:test: 
+@reading-advantage/practice-core:test:  [32m✓[39m src/__tests__/srs-rating-cap.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/__tests__/timing-baseline.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/__tests__/timing.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/__tests__/srs-rating.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/generator-qa/__tests__/verify-generator.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/__tests__/practice-item.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/generator-qa/__tests__/ci-gate.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/generator-qa/__tests__/invariants.property.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/generator-qa/__tests__/distractor-validity.property.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/__tests__/fixtures.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/__tests__/contract.test.ts [2m([22m[2m36 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/generator-qa/__tests__/readme.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/generator-qa/__tests__/unique-answer.property.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/generator-qa/__tests__/bad-generators.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/generator-qa/__tests__/determinism.property.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/generator-qa/__tests__/gate-wiring.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/__tests__/v31-rating-mapper.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/generator-qa/__tests__/contract-types.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/__tests__/branded-id.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/practice-core:test:  [32m✓[39m src/__tests__/v31-rating-flow-remediation.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/practice-core:test: 
+@reading-advantage/practice-core:test: [2m Test Files [22m [1m[32m20 passed[39m[22m[90m (20)[39m
+@reading-advantage/practice-core:test: [2m      Tests [22m [1m[32m202 passed[39m[22m[90m (202)[39m
+@reading-advantage/practice-core:test: [2m   Start at [22m 02:52:16
+@reading-advantage/practice-core:test: [2m   Duration [22m 494ms[2m (transform 726ms, setup 0ms, import 1.38s, tests 207ms, environment 2ms)[22m
+@reading-advantage/practice-core:test: 
+@reading-advantage/advantage-play-kit:build: cache bypass, force executing acb3edbec1261f3c
+@reading-advantage/advantage-play-kit:build: $ tsc
+@reading-advantage/auth:build: cache bypass, force executing dfbe486c9b572a3e
+@reading-advantage/auth:build: $ tsc
+@reading-advantage/sales-knowledge:build: cache bypass, force executing ca2ac14e854fd9e5
+@reading-advantage/sales-knowledge:build: $ tsc && node scripts/copy-data.mjs
+@reading-advantage/srs-engine:build: cache bypass, force executing be40477e579bff56
+@reading-advantage/srs-engine:build: $ tsc
+@reading-advantage/knowledge-space-core:test: cache bypass, force executing 44c25f231a0b50d0
+@reading-advantage/knowledge-space-core:test: $ vitest run
+@reading-advantage/knowledge-space-core:test: 
+@reading-advantage/knowledge-space-core:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/knowledge-space-core[39m
+@reading-advantage/knowledge-space-core:test: 
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/cross-course-equivalence.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/edge-suggestions.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/weighted-readiness.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 150[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/transfer-skip.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/srs-bridge-pipeline.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 179[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/srs-bridge-implementation.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 178[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/contract.test.ts [2m([22m[2m50 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/placement-engine.test.ts [2m([22m[2m45 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/phase-5-adversarial.test.ts [2m([22m[2m14 tests[22m[2m | [22m[33m7 skipped[39m[2m)[22m[32m 246[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/phase-2-adversarial.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/transfer-skip-adversarial.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/v32-placement-boundary-remediation.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/boundary.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/transfer-eligibility.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/transfer-eligibility-adversarial.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/placement-engine-extra.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/v32-public-placement-api.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 527[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:      [33m[2m✓[22m[39m exports runtime functions and placement types through supported specifiers [33m 525[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/phase-1-adversarial.test.ts [2m([22m[2m32 tests[22m[2m | [22m[33m5 skipped[39m[2m)[22m[32m 21[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/stale-red-comments.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 24[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/edge-type-remediated-by.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/placement-contract.test.ts [2m([22m[2m44 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/transfer-policy.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/placement-knowledge-state-seed.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/placement-engine-extra-2.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/level-projection-and-progress-trend-contract.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/mastery-state-contract.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/edge-type-transfers-to.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/transfer-credit-resolution.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/outer-fringe-behavior.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/transfer-credit-adversarial.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/transfer-teacher-audit.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/phase-3-adversarial.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/v3-placement-seeding.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/knowledge-state-engine-hysteresis.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/v31-placement-walk.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/transfer-eligibility-path.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/level-projection.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/boundary-phase1.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/transfer-teacher-audit-adversarial.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/v3-readiness-state.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/compute-node-state.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/transfer-credit-signature.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/public-api-contract.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/edge-endpoint-rules.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/v3-progress-trend.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [2m[90m↓[39m[22m src/__tests__/phase4-doctor-generate-scripts.test.ts [2m([22m[2m6 tests[22m[2m | [22m[33m6 skipped[39m[2m)[22m
+@reading-advantage/knowledge-space-core:test:  [2m[90m↓[39m[22m src/__tests__/docs-reconciliation.test.ts [2m([22m[2m3 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m
+@reading-advantage/knowledge-space-core:test:  [2m[90m↓[39m[22m src/__tests__/phase4-final-verification.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/srs-bridge-contract.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/knowledge-state-engine-signature.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [2m[90m↓[39m[22m src/__tests__/phase4-spec-section-6-implementation.test.ts [2m([22m[2m9 tests[22m[2m | [22m[33m9 skipped[39m[2m)[22m
+@reading-advantage/knowledge-space-core:test:  [2m[90m↓[39m[22m src/__tests__/phase5-spec-section-3-2-3-7-8-4-13-3-implementation.test.ts [2m([22m[2m9 tests[22m[2m | [22m[33m9 skipped[39m[2m)[22m
+@reading-advantage/knowledge-space-core:test:  [2m[90m↓[39m[22m src/__tests__/spec-markers.test.ts [2m([22m[2m6 tests[22m[2m | [22m[33m6 skipped[39m[2m)[22m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/level-projection-public-api.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test:  [32m✓[39m src/__tests__/outer-fringe-signature.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/knowledge-space-core:test: 
+@reading-advantage/knowledge-space-core:test: [2m Test Files [22m [1m[32m49 passed[39m[22m[2m | [22m[33m6 skipped[39m[90m (55)[39m
+@reading-advantage/knowledge-space-core:test: [2m      Tests [22m [1m[32m648 passed[39m[22m[2m | [22m[33m47 skipped[39m[90m (695)[39m
+@reading-advantage/knowledge-space-core:test: [2m   Start at [22m 02:52:19
+@reading-advantage/knowledge-space-core:test: [2m   Duration [22m 1.52s[2m (transform 2.28s, setup 0ms, import 5.88s, tests 1.97s, environment 8ms)[22m
+@reading-advantage/knowledge-space-core:test: 
+@reading-advantage/knowledge-space-practice:build: cache bypass, force executing cbc027ae2f11c198
+@reading-advantage/knowledge-space-practice:build: $ tsc
+@reading-advantage/sales-knowledge:test: cache bypass, force executing 399d5cc151129ced
+@reading-advantage/sales-knowledge:test: $ vitest run
+@reading-advantage/sales-knowledge:test: 
+@reading-advantage/sales-knowledge:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/sales-knowledge[39m
+@reading-advantage/sales-knowledge:test: 
+@reading-advantage/sales-knowledge:test:  [32m✓[39m src/__tests__/sales-knowledge-graph.red.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 277[2mms[22m[39m
+@reading-advantage/sales-knowledge:test: [90mstderr[2m | src/__tests__/sales-release-adversarial.red.test.ts
+@reading-advantage/sales-knowledge:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/sales-knowledge:test: 
+@reading-advantage/sales-knowledge:test: [90mstderr[2m | src/__tests__/sales-curriculum-bindings.red.test.ts
+@reading-advantage/sales-knowledge:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/sales-knowledge:test: 
+@reading-advantage/sales-knowledge:test:  [32m✓[39m src/__tests__/sales-release-adversarial.red.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 130[2mms[22m[39m
+@reading-advantage/sales-knowledge:test:  [32m✓[39m src/__tests__/sales-curriculum-bindings.red.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 158[2mms[22m[39m
+@reading-advantage/sales-knowledge:test: 
+@reading-advantage/sales-knowledge:test: [2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+@reading-advantage/sales-knowledge:test: [2m      Tests [22m [1m[32m11 passed[39m[22m[2m | [22m[36m8 expected fail[39m[90m (19)[39m
+@reading-advantage/sales-knowledge:test: [2m   Start at [22m 02:52:22
+@reading-advantage/sales-knowledge:test: [2m   Duration [22m 817ms[2m (transform 509ms, setup 0ms, import 1.16s, tests 565ms, environment 0ms)[22m
+@reading-advantage/sales-knowledge:test: 
+@reading-advantage/ui:test: cache bypass, force executing 2da14aa6fc756d60
+@reading-advantage/ui:test: $ vitest run
+@reading-advantage/ui:test: 
+@reading-advantage/ui:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/ui[39m
+@reading-advantage/ui:test: 
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/entries.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/Input.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/Card.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 42[2mms[22m[39m
+@reading-advantage/ui:test: [90mstderr[2m | src/__tests__/Progress.test.tsx[2m > [22m[2mProgress[2m > [22m[2muses the Radix default when the maximum is invalid
+@reading-advantage/ui:test: [22m[39mInvalid prop `max` of value `0` supplied to `Progress`. Only numbers greater than 0 are valid max values. Defaulting to `100`.
+@reading-advantage/ui:test: 
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/Progress.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 136[2mms[22m[39m
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/Dialog.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 163[2mms[22m[39m
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/Button.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 144[2mms[22m[39m
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/Tabs.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 134[2mms[22m[39m
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/StatePanel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 132[2mms[22m[39m
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/Motion.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[32m 137[2mms[22m[39m
+@reading-advantage/ui:test: 
+@reading-advantage/ui:test: [2m Test Files [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+@reading-advantage/ui:test: [2m      Tests [22m [1m[32m30 passed[39m[22m[90m (30)[39m
+@reading-advantage/ui:test: [2m   Start at [22m 02:52:23
+@reading-advantage/ui:test: [2m   Duration [22m 1.22s[2m (transform 406ms, setup 494ms, import 1.54s, tests 933ms, environment 5.38s)[22m
+@reading-advantage/ui:test: 
+@reading-advantage/codecamp-knowledge:build: cache bypass, force executing 4110ac601cc50cdd
+@reading-advantage/codecamp-knowledge:build: $ tsc && node scripts/copy-data.mjs
+@reading-advantage/codecamp-knowledge:test: cache bypass, force executing ce8afee914c7f422
+@reading-advantage/codecamp-knowledge:test: $ vitest run
+@reading-advantage/codecamp-knowledge:test: 
+@reading-advantage/codecamp-knowledge:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/codecamp-knowledge[39m
+@reading-advantage/codecamp-knowledge:test: 
+@reading-advantage/codecamp-knowledge:test:  [32m✓[39m src/__tests__/boundary-and-release.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/codecamp-knowledge:test:  [32m✓[39m src/__tests__/apk-unit.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+@reading-advantage/codecamp-knowledge:test:  [32m✓[39m src/__tests__/authored-graph.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+@reading-advantage/codecamp-knowledge:test:  [32m✓[39m src/__tests__/curriculum-inventory.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+@reading-advantage/codecamp-knowledge:test:  [32m✓[39m src/__tests__/authored-bindings.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+@reading-advantage/codecamp-knowledge:test:  [32m✓[39m src/__tests__/source-sync-and-cli.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+@reading-advantage/codecamp-knowledge:test:  [32m✓[39m src/__tests__/binding-contract.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+@reading-advantage/codecamp-knowledge:test:  [32m✓[39m src/__tests__/apk-blueprint.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+@reading-advantage/codecamp-knowledge:test:  [32m✓[39m src/__tests__/graph-contract.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+@reading-advantage/codecamp-knowledge:test:  [32m✓[39m src/__tests__/release-artifact.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1402[2mms[22m[39m
+@reading-advantage/codecamp-knowledge:test: 
+@reading-advantage/codecamp-knowledge:test: [2m Test Files [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+@reading-advantage/codecamp-knowledge:test: [2m      Tests [22m [1m[32m90 passed[39m[22m[90m (90)[39m
+@reading-advantage/codecamp-knowledge:test: [2m   Start at [22m 02:52:25
+@reading-advantage/codecamp-knowledge:test: [2m   Duration [22m 1.57s[2m (transform 1.72s, setup 0ms, import 3.70s, tests 1.68s, environment 1ms)[22m
+@reading-advantage/codecamp-knowledge:test: 
+@reading-advantage/srs-engine:test: cache bypass, force executing 0b00843b82090b76
+@reading-advantage/srs-engine:test: $ vitest run
+@reading-advantage/srs-engine:test: 
+@reading-advantage/srs-engine:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/srs-engine[39m
+@reading-advantage/srs-engine:test: 
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/srs-proficiency.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/edge-calibration-extract.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/objective-proficiency.test.ts [2m([22m[2m32 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/v3-daily-queue.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/fixtures.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/objective-policy.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/scheduler.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/v31-fsrs-evaluation.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 129[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/variant-rename.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/transition-validator.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/adapters.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/edge-calibration-review-queue.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/edge-calibration-posterior.test.ts [2m([22m[2m29 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/edge-calibration-contingency.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/edge-calibration-status-shape.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/v3-edge-calibration.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/edge-calibration-status-distinct.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/edge-calibration-guardrail.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/phase-s2-srs-correctness-remediation.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 211[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/edge-calibration-contract.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/v32-session-composition.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/v31-proficiency-evidence.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/v31-ability-stratification.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/v3-retention-aggregation.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/v31-priority-retention.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/phase-s2-srs-remediation.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 365[2mms[22m[39m
+@reading-advantage/srs-engine:test:  [32m✓[39m src/__tests__/phase-s2-srs-public-api.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/srs-engine:test: 
+@reading-advantage/srs-engine:test: [2m Test Files [22m [1m[32m27 passed[39m[22m[90m (27)[39m
+@reading-advantage/srs-engine:test: [2m      Tests [22m [1m[32m303 passed[39m[22m[90m (303)[39m
+@reading-advantage/srs-engine:test: [2m   Start at [22m 02:52:28
+@reading-advantage/srs-engine:test: [2m   Duration [22m 716ms[2m (transform 890ms, setup 0ms, import 1.93s, tests 936ms, environment 3ms)[22m
+@reading-advantage/srs-engine:test: 
+@reading-advantage/knowledge-space-practice:test: cache bypass, force executing 871f8a1f40cc804f
+@reading-advantage/knowledge-space-practice:test: $ vitest run
+@reading-advantage/knowledge-space-practice:test: 
+@reading-advantage/knowledge-space-practice:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/knowledge-space-practice[39m
+@reading-advantage/knowledge-space-practice:test: 
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/misconception-lifecycle-types.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/blueprints.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/planner-contract-adversarial.test.ts [2m([22m[2m126 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/v32-planner-integration.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/recommended-next.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/unlock-value.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/misconception-lifecycle.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/goal-proximity.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/projections-variant-rename.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/priority.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/weakness-fit.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/planner-contract.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/projection-active-misconception-count.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/progress-trend.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/planner-phase3-adversarial.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/kst-srs-v2-planner-parity.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/projections.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/planner-remediation-injection.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/v32-sparse-review-load.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/v32-priority-diversity.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/v32-domain-utility.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/misconception-loop-public-api.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test:  [32m✓[39m src/__tests__/v32-public-api.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/knowledge-space-practice:test: 
+@reading-advantage/knowledge-space-practice:test: [2m Test Files [22m [1m[32m23 passed[39m[22m[90m (23)[39m
+@reading-advantage/knowledge-space-practice:test: [2m      Tests [22m [1m[32m422 passed[39m[22m[90m (422)[39m
+@reading-advantage/knowledge-space-practice:test: [2m   Start at [22m 02:52:29
+@reading-advantage/knowledge-space-practice:test: [2m   Duration [22m 899ms[2m (transform 1.86s, setup 0ms, import 4.30s, tests 361ms, environment 2ms)[22m
+@reading-advantage/knowledge-space-practice:test: 
+@reading-advantage/domain:build: cache bypass, force executing ca7823bca396c8e9
+@reading-advantage/domain:build: $ tsc
+@reading-advantage/api:test: cache bypass, force executing bd6f85c2dfb620eb
+@reading-advantage/api:test: $ vitest run
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api[39m
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/wave0-phase3-contract-adoption.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 102[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/auth-security-phase1-route-contracts.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 166[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/auth-security-phase3-signup-removal.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 253[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/temporary-password.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mauth route handlers[2m > [22m[2mlooks up credential accounts deterministically during login
+@reading-advantage/api:test: [22m[39mAudit event auth:login failed: Failed to record audit event: [vitest] No "auditEvents" export is defined on the "@reading-advantage/db/schema" mock. Did you forget to return it from "vi.mock"?
+@reading-advantage/api:test: If you need to partially mock a module, you can use "importOriginal" helper inside:
+@reading-advantage/api:test: 
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/reset-password.test.ts[2m > [22m[2mauthorizeTarget path: atomic reset and no existence oracle[2m > [22m[2mkeeps the password unchanged when session revocation fails (L-1)
+@reading-advantage/api:test: [22m[39mReset password error: boom
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mauth route handlers[2m > [22m[2msucceeds with credential login even when user has multiple provider accounts
+@reading-advantage/api:test: [22m[39mAudit event auth:login failed: Failed to record audit event: [vitest] No "auditEvents" export is defined on the "@reading-advantage/db/schema" mock. Did you forget to return it from "vi.mock"?
+@reading-advantage/api:test: If you need to partially mock a module, you can use "importOriginal" helper inside:
+@reading-advantage/api:test: 
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mauth route handlers[2m > [22m[2mreturns 503 when user lookup throws a DB error (FR-5)
+@reading-advantage/api:test: [22m[39mLogin DB error (user lookup): connection refused
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mauth route handlers[2m > [22m[2mreturns 503 when account lookup throws a DB error (FR-5)
+@reading-advantage/api:test: [22m[39mLogin DB error (account lookup): connection timeout
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mauth route handlers[2m > [22m[2mreturns 401 when verifyPassword throws (not 500)
+@reading-advantage/api:test: [22m[39mLogin verify error: hash parse error
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mauth route handlers[2m > [22m[2mreturns 401 and does not create a session when password verification fails
+@reading-advantage/api:test: [22m[39mAudit event auth:login_failed failed: Failed to record audit event: [vitest] No "auditEvents" export is defined on the "@reading-advantage/db/schema" mock. Did you forget to return it from "vi.mock"?
+@reading-advantage/api:test: If you need to partially mock a module, you can use "importOriginal" helper inside:
+@reading-advantage/api:test: 
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mPhase 2 — Task 14: FR-4/FR-5/FR-6/FR-11 in the auth route handlers[2m > [22m[2mFR-5: DB infrastructure failures return 503, do not touch the rate limiter[2m > [22m[2mreturns 503 (not 401) and does not call recordFailure when user lookup throws
+@reading-advantage/api:test: [22m[39mLogin DB error (user lookup): connection refused
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mPhase 2 — Task 14: FR-4/FR-5/FR-6/FR-11 in the auth route handlers[2m > [22m[2mFR-5: DB infrastructure failures return 503, do not touch the rate limiter[2m > [22m[2mreturns 503 (not 401) when account lookup throws
+@reading-advantage/api:test: [22m[39mLogin DB error (account lookup): connection timeout
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mPhase 2 — Task 35: FR-12 handleLogin returns the full AuthUser shape[2m > [22m[2mthe response body's user includes xp, level, cefrLevel, email, image
+@reading-advantage/api:test: [22m[39mAudit event auth:login failed: Failed to record audit event: [vitest] No "auditEvents" export is defined on the "@reading-advantage/db/schema" mock. Did you forget to return it from "vi.mock"?
+@reading-advantage/api:test: If you need to partially mock a module, you can use "importOriginal" helper inside:
+@reading-advantage/api:test: 
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/reset-password.test.ts[2m > [22m[2mauthorizeTarget path: atomic reset and no existence oracle[2m > [22m[2mstill resets and logs the session role when auditActorRole throws
+@reading-advantage/api:test: [22m[39mAudit actor role failed: rank lookup failed
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/reset-password.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/auth-routes.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/dashboard-cache.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/login-student-session-policy.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-audit.test.ts[2m > [22m[2mPhase 2 — Task 16: FR-9 audit events in handleLogin and handleResetPassword[2m > [22m[2mdoes NOT emit 'auth:login_failed' on a DB infrastructure error
+@reading-advantage/api:test: [22m[39mLogin DB error (user lookup): connection refused
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/auth-audit.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/login-real-password.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 464[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/routes/auth/__tests__/client-ip-adversarial.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/trpc.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/login-legacy-password.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/routes/auth/__tests__/client-ip.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/sales-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/adversarial-admin-jobs.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/wave0-phase3-typed-errors.test.ts[2m > [22m[2mWave 0 Phase 3 — Typed error mapping[2m > [22m[2mdomain exports typed error classes that routers should use
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/users.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mmodules[2m > [22m[2mreturns modules with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.modules","type":"query","latencyMs":2,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlessons[2m > [22m[2mreturns lessons for a module
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.lessons","type":"query","latencyMs":1,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlessons[2m > [22m[2mmaps 'Module not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.lessons","type":"query","latencyMs":3,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlessons[2m > [22m[2mmaps 'Module not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Module not found","stack":"Error: Module not found\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:159:56\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlesson[2m > [22m[2mreturns lesson with safe fields
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlesson[2m > [22m[2mmaps 'Lesson not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.lesson","type":"query","latencyMs":1,"status":"ok","input":{"lessonId":"550e8400-e29b-41d4-a716-446655440002"}}
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Lesson not found","stack":"Error: Lesson not found\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:196:57\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlesson[2m > [22m[2mmaps 'Lesson not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.lesson","type":"query","latencyMs":1,"status":"ok","input":{"lessonId":"550e8400-e29b-41d4-a716-446655440002"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msubmitExercise[2m > [22m[2mreturns exercise result
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.submitExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"exerciseId":"550e8400-e29b-41d4-a716-446655440003","code":"print('hello')"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msubmitExercise[2m > [22m[2mmaps 'Exercise not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Exercise not found","stack":"Error: Exercise not found\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:225:58\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msubmitExercise[2m > [22m[2mmaps 'Exercise not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.submitExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"exerciseId":"550e8400-e29b-41d4-a716-446655440003","code":""}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msubmitQuiz[2m > [22m[2mreturns quiz result
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.submitQuiz","type":"mutation","latencyMs":0,"status":"ok","input":{"lessonId":"550e8400-e29b-41d4-a716-446655440002","answers":[{"questionId":"550e8400-e29b-41d4-a716-446655440004","answer":"A"}]}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msubmitQuiz[2m > [22m[2mmaps 'No quiz questions found' to BAD_REQUEST
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"No quiz questions found for this lesson","stack":"Error: No quiz questions found for this lesson\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:264:54\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msubmitQuiz[2m > [22m[2mmaps 'No quiz questions found' to BAD_REQUEST
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.submitQuiz","type":"mutation","latencyMs":0,"status":"ok","input":{"lessonId":"550e8400-e29b-41d4-a716-446655440002","answers":[]}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msaveChatMessage[2m > [22m[2mreturns conversation and message
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.saveChatMessage","type":"mutation","latencyMs":0,"status":"ok","input":{"message":"Hello"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msaveChatMessage[2m > [22m[2mmaps 'Conversation not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.saveChatMessage","type":"mutation","latencyMs":0,"status":"ok","input":{"message":"Hi","conversationId":"550e8400-e29b-41d4-a716-446655440005"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msaveChatMessage[2m > [22m[2mmaps 'Conversation not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Conversation not found","stack":"Error: Conversation not found\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:293:52\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mchatHistory[2m > [22m[2mreturns conversation with messages
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.chatHistory","type":"query","latencyMs":0,"status":"ok","input":{"conversationId":"550e8400-e29b-41d4-a716-446655440005"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mconversations[2m > [22m[2mreturns user's conversations
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.conversations","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mupdateProgress[2m > [22m[2mreturns updated progress
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.updateProgress","type":"mutation","latencyMs":0,"status":"ok","input":{"lessonId":"550e8400-e29b-41d4-a716-446655440002","status":"completed","score":100}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mdashboard[2m > [22m[2mreturns dashboard data with phase grouping
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.dashboard","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mexerciseRepos[2m > [22m[2mreturns exercise repos for a module
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.exerciseRepos","type":"query","latencyMs":0,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlinkExerciseRepo[2m > [22m[2mlinks a repo to a module
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.linkExerciseRepo","type":"mutation","latencyMs":0,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440001","repoUrl":"https://github.com/org/repo1","description":"Exercise repo 1","order":1}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlinkExerciseRepo[2m > [22m[2mmaps AuthError to FORBIDDEN for non-admin
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.linkExerciseRepo","type":"mutation","latencyMs":0,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440001","repoUrl":"https://github.com/org/repo1","description":"Exercise repo 1","order":1}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlinkExerciseRepo[2m > [22m[2mmaps 'A repo with this URL already exists' to BAD_REQUEST
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"A repo with this URL already exists","stack":"Error: A repo with this URL already exists\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:463:53\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlinkExerciseRepo[2m > [22m[2mmaps 'A repo with this URL already exists' to BAD_REQUEST
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.linkExerciseRepo","type":"mutation","latencyMs":0,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440001","repoUrl":"https://github.com/org/repo1","description":"Exercise repo 1","order":1}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mprReviews[2m > [22m[2mreturns PR reviews for the current user
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.prReviews","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcreatePrReview[2m > [22m[2mcreates a pending PR review
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.createPrReview","type":"mutation","latencyMs":0,"status":"ok","input":{"exerciseRepoId":"550e8400-e29b-41d4-a716-446655440010","prUrl":"https://github.com/org/repo1/pull/1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcreatePrReview[2m > [22m[2mmaps 'A review for this PR URL already exists' to BAD_REQUEST
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"A review for this PR URL already exists","stack":"Error: A review for this PR URL already exists\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:530:51\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcreatePrReview[2m > [22m[2mmaps 'A review for this PR URL already exists' to BAD_REQUEST
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.createPrReview","type":"mutation","latencyMs":0,"status":"ok","input":{"exerciseRepoId":"550e8400-e29b-41d4-a716-446655440010","prUrl":"https://github.com/org/repo1/pull/1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcreatePrReview[2m > [22m[2mmaps 'Exercise repo not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.createPrReview","type":"mutation","latencyMs":0,"status":"ok","input":{"exerciseRepoId":"550e8400-e29b-41d4-a716-446655440010","prUrl":"https://github.com/org/repo1/pull/1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mupdatePrReview[2m > [22m[2mupdates review status and summary
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcreatePrReview[2m > [22m[2mmaps 'Exercise repo not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.updatePrReview","type":"mutation","latencyMs":0,"status":"ok","input":{"reviewId":"550e8400-e29b-41d4-a716-446655440011","reviewStatus":"approved","llmReviewSummary":"Great work!"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Exercise repo not found","stack":"Error: Exercise repo not found\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:542:51\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mupdatePrReview[2m > [22m[2mmaps 'Review not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Review not found","stack":"Error: Review not found\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:580:51\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mupdatePrReview[2m > [22m[2mmaps 'Review not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.updatePrReview","type":"mutation","latencyMs":0,"status":"ok","input":{"reviewId":"550e8400-e29b-41d4-a716-446655440011","reviewStatus":"approved"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mupdatePrReview[2m > [22m[2mmaps AuthError to FORBIDDEN for non-admin
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.updatePrReview","type":"mutation","latencyMs":0,"status":"ok","input":{"reviewId":"550e8400-e29b-41d4-a716-446655440011","reviewStatus":"approved"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mprReviewByPrUrl[2m > [22m[2mreturns review by PR URL
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.prReviewByPrUrl","type":"query","latencyMs":0,"status":"ok","input":{"prUrl":"https://github.com/org/repo1/pull/1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mprReviewByPrUrl[2m > [22m[2mreturns null when no review found
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.prReviewByPrUrl","type":"query","latencyMs":0,"status":"ok","input":{"prUrl":"https://github.com/org/repo1/pull/99"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mmodulesByPhase[2m > [22m[2mreturns modules for a given phase
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.modulesByPhase","type":"query","latencyMs":0,"status":"ok","input":{"phase":"A"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mmoduleWithExercises[2m > [22m[2mreturns module with exercise repos
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.moduleWithExercises","type":"query","latencyMs":0,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mmoduleWithExercises[2m > [22m[2mmaps 'Module not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.moduleWithExercises","type":"query","latencyMs":0,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mmoduleWithExercises[2m > [22m[2mmaps 'Module not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Module not found","stack":"Error: Module not found\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:701:59\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcheckPrerequisite[2m > [22m[2mreturns canStart status
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.checkPrerequisite","type":"query","latencyMs":0,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440002"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcreateIntern[2m > [22m[2mreturns the centralized Accounts onboarding handoff for admins
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.createIntern","type":"mutation","latencyMs":0,"status":"ok","input":{}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcreateIntern[2m > [22m[2mdenies the Accounts handoff to non-admin users
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.createIntern","type":"mutation","latencyMs":0,"status":"ok","input":{}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcreateIntern[2m > [22m[2mrejects legacy credential payloads before they enter the domain
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.createIntern","type":"mutation","latencyMs":1,"status":"ok","input":{"username":"intern1","name":"Intern One","password":"[REDACTED]"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlistInterns[2m > [22m[2mreturns cohort overview
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listInterns","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlistInterns[2m > [22m[2mmaps AuthError to FORBIDDEN for non-admin
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listInterns","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mgetInternProgress[2m > [22m[2mreturns detailed progress for an intern
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.getInternProgress","type":"query","latencyMs":0,"status":"ok","input":{"userId":"u1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mgetInternProgress[2m > [22m[2mmaps 'Intern not found' to NOT_FOUND
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mgetInternProgress[2m > [22m[2mmaps 'Intern not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.getInternProgress","type":"query","latencyMs":0,"status":"ok","input":{"userId":"u1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mgetInternProgress[2m > [22m[2mmaps AuthError to FORBIDDEN for non-admin
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.getInternProgress","type":"query","latencyMs":0,"status":"ok","input":{"userId":"u1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Intern not found","stack":"Error: Intern not found\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:843:54\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mrecordPrReviewOverride[2m > [22m[2mrecords an append-only correction for an admin
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.recordPrReviewOverride","type":"mutation","latencyMs":0,"status":"ok","input":{"attemptId":"27bc82f7-27bb-4815-9855-3e20d7f5a513","correctedDisposition":"revise","reason":"The deterministic CI artifact shows the required accessibility failure.","correctedObjectives":[]}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mreviewExercise[2m > [22m[2mreturns review result for admin
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;","moduleId":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mreviewExercise[2m > [22m[2mreturns review result for SYSTEM user
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mreviewExercise[2m > [22m[2mrejects non-admin with FORBIDDEN
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2merror mapping[2m > [22m[2mmaps AuthError to FORBIDDEN
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.modules","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2merror mapping[2m > [22m[2mmaps unknown errors to INTERNAL_SERVER_ERROR
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Something broke","stack":"Error: Something broke\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:930:59\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2merror mapping[2m > [22m[2mmaps unknown errors to INTERNAL_SERVER_ERROR
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.modules","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/codecamp-router.test.ts [2m([22m[2m46 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-review-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/activity-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/sales-auth-context.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/assignments-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/articles-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/progress-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/wave0-phase3-typed-errors.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 1952[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2mderives learner and tenant identity from authenticated context
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"start","type":"mutation","latencyMs":1,"status":"ok","input":{"activityId":"activity-1","activityVersion":"1.0.0"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2muses the server-owned Codecamp tenant and rejects caller identity fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"start","type":"mutation","latencyMs":0,"status":"ok","input":{"activityId":"activity-1","activityVersion":"1.0.0"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2muses the server-owned Codecamp tenant and rejects caller identity fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"start","type":"mutation","latencyMs":0,"status":"ok","input":{"activityId":"activity-1","activityVersion":"1.0.0","learnerId":"attacker"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2mexposes teacher summaries only to school-scoped educators
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"teacherGet","type":"query","latencyMs":0,"status":"ok","input":{"learnerId":"learner-1","sessionId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2mexposes teacher summaries only to school-scoped educators
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"teacherGet","type":"query","latencyMs":0,"status":"ok","input":{"learnerId":"learner-1","sessionId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2mexposes Codecamp learner evidence to platform administrators
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"teacherGet","type":"query","latencyMs":0,"status":"ok","input":{"learnerId":"learner-1","sessionId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2mderives tutorial report ownership from the authenticated context
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"reportTutorial","type":"mutation","latencyMs":1,"status":"ok","input":{"submissionId":"submission-1","credential":"credential","repositoryStateId":"snapshot-1","localResult":{"schemaVersion":"activity-tutorial-result.v1","repositoryId":"repo-1","activityId":"activity-1","stepId":"step-1","passed":true,"checkedAt":"2026-07-10T00:00:00Z","evidenceDigest":"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","checks":[]}}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2mderives repository-capture ownership before issuing a tutorial credential
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"prepareTutorial","type":"mutation","latencyMs":0,"status":"ok","input":{"sessionId":"00000000-0000-4000-8000-000000000001","submissionId":"submission-1","repositoryId":"repo.apk.guided","stepId":"wedo.apk.manifest"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2mreissues an expired credential against the same authenticated snapshot
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"reissueTutorialCredential","type":"mutation","latencyMs":0,"status":"ok","input":{"sessionId":"00000000-0000-4000-8000-000000000001","submissionId":"submission-1","repositoryStateId":"snapshot-1","stepId":"wedo.apk.manifest"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/phase-4-admin-list-dead-review-jobs.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/activity-router.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/phase-4-admin-requeue-review-job.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/sales-router-audio-contract.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/progress-router.test.ts[2m > [22m[2mprogress router[2m > [22m[2mrecordActivity[2m > [22m[2mreturns activity with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"progress.recordActivity","type":"mutation","latencyMs":1,"status":"ok","input":{"activityType":"read","xpEarned":10}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/assignments-router.test.ts[2m > [22m[2massignments router[2m > [22m[2mcreate[2m > [22m[2mreturns created assignment with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"assignments.create","type":"mutation","latencyMs":1,"status":"ok","input":{"title":"HW1","classroomId":"550e8400-e29b-41d4-a716-446655440002","type":"article"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/articles-router.test.ts[2m > [22m[2marticles router[2m > [22m[2mlist[2m > [22m[2mreturns articles with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"articles.list","type":"query","latencyMs":1,"status":"ok","input":{}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mme[2m > [22m[2mreturns current user with safe columns
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.me","type":"query","latencyMs":2,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/progress-router.test.ts[2m > [22m[2mprogress router[2m > [22m[2mgetStudentProgress[2m > [22m[2mreturns progress report with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"progress.getStudentProgress","type":"query","latencyMs":1,"status":"ok","input":{"studentId":"st1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/assignments-router.test.ts[2m > [22m[2massignments router[2m > [22m[2mlist[2m > [22m[2mreturns assignments with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"assignments.list","type":"query","latencyMs":0,"status":"ok","input":{"classroomId":"550e8400-e29b-41d4-a716-446655440002"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/progress-router.test.ts[2m > [22m[2mprogress router[2m > [22m[2mgetLessonProgress[2m > [22m[2mreturns lesson progress with branded lessonId
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"progress.getLessonProgress","type":"query","latencyMs":1,"status":"ok","input":{"lessonId":"lesson-1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/articles-router.test.ts[2m > [22m[2marticles router[2m > [22m[2mget[2m > [22m[2mreturns article by id with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"articles.get","type":"query","latencyMs":0,"status":"ok","input":{"id":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/progress-router.test.ts[2m > [22m[2mprogress router[2m > [22m[2mupdateLessonProgress[2m > [22m[2mreturns updated lesson progress
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"progress.updateLessonProgress","type":"mutation","latencyMs":0,"status":"ok","input":{"lessonId":"lesson-1","status":"completed","progress":100}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/assignments-router.test.ts[2m > [22m[2massignments router[2m > [22m[2mget[2m > [22m[2mreturns assignment with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"assignments.get","type":"query","latencyMs":0,"status":"ok","input":{"id":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/assignments-router.test.ts[2m > [22m[2massignments router[2m > [22m[2mupdate[2m > [22m[2mreturns updated assignment with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"assignments.update","type":"mutation","latencyMs":0,"status":"ok","input":{"id":"550e8400-e29b-41d4-a716-446655440001","title":"Updated HW"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mget[2m > [22m[2mreturns user by id with safe columns
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.get","type":"query","latencyMs":1,"status":"ok","input":{"id":"u2"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-review-router.test.ts[2m > [22m[2mcodecamp router — reviewExercise uses the AIClient abstraction[2m > [22m[2minvokes the injected AIClient (not the inline OpenRouter call) to generate the review
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":4,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/articles-router.test.ts[2m > [22m[2marticles router[2m > [22m[2mcreate[2m > [22m[2mreturns created article with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"articles.create","type":"mutation","latencyMs":1,"status":"ok","input":{"title":"New Article","content":"Content"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/progress-router.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/assignments-router.test.ts[2m > [22m[2massignments router[2m > [22m[2mdelete[2m > [22m[2mreturns success shape
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"assignments.delete","type":"mutation","latencyMs":0,"status":"ok","input":{"id":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/articles-router.test.ts[2m > [22m[2marticles router[2m > [22m[2mupdate[2m > [22m[2mreturns updated article with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"articles.update","type":"mutation","latencyMs":1,"status":"ok","input":{"id":"550e8400-e29b-41d4-a716-446655440001","title":"Updated Article"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/assignments-router.test.ts[2m > [22m[2massignments router[2m > [22m[2msubmit[2m > [22m[2mreturns submission with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"assignments.submit","type":"mutation","latencyMs":0,"status":"ok","input":{"assignmentId":"550e8400-e29b-41d4-a716-446655440001","score":85}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-auth-context.test.ts[2m > [22m[2mSales auth context integration[2m > [22m[2madmin procedures reject a SALES_REP caller
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.cohortOverview","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-auth-context.test.ts[2m > [22m[2mSales auth context integration[2m > [22m[2mlegacy shared Sales roles cannot enter the Sales API root
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.cohortOverview","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mget[2m > [22m[2mscopes lookup to caller tenant
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.get","type":"query","latencyMs":1,"status":"ok","input":{"id":"u2"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mlist[2m > [22m[2mscopes results to caller's school when no schoolId provided
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.list","type":"query","latencyMs":0,"status":"ok","input":{}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mlist[2m > [22m[2mrejects non-system query for another school
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.list","type":"query","latencyMs":0,"status":"ok","input":{"schoolId":"550e8400-e29b-41d4-a716-446655440002"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mlist[2m > [22m[2mallows system to query a specific school
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.list","type":"query","latencyMs":0,"status":"ok","input":{"schoolId":"550e8400-e29b-41d4-a716-446655440002"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-review-router.test.ts[2m > [22m[2mcodecamp router — reviewExercise uses the AIClient abstraction[2m > [22m[2mpasses the reviewResultSchema to the AIClient.generateObject call
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-review-router.test.ts[2m > [22m[2mcodecamp router — reviewExercise uses the AIClient abstraction[2m > [22m[2mreturns the AIClient's review output through the procedure (proves the callback wired through the AIClient seam)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-review-router.test.ts[2m > [22m[2mcodecamp router — reviewExercise uses the AIClient abstraction[2m > [22m[2mreturns the AIClient's review output for SYSTEM user (adminProcedure allows SYSTEM)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-review-router.test.ts[2m > [22m[2mcodecamp router — reviewExercise uses the AIClient abstraction[2m > [22m[2mrejects non-admin (STUDENT) callers with FORBIDDEN before reaching the AIClient
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/assignments-router.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mlist[2m > [22m[2mfilters by role when specified
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.list","type":"query","latencyMs":0,"status":"ok","input":{"role":"STUDENT"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/articles-router.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/sales-auth-context.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mupdate[2m > [22m[2mallows user to update their own profile
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.update","type":"mutation","latencyMs":1,"status":"ok","input":{"id":"u1","name":"New Name"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mupdate[2m > [22m[2mallows system to update any profile
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.update","type":"mutation","latencyMs":0,"status":"ok","input":{"id":"u2","name":"Admin Updated"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mupdate[2m > [22m[2mthrows FORBIDDEN when user tries to update another user's profile
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.update","type":"mutation","latencyMs":2,"status":"ok","input":{"id":"u2","name":"Hacked"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-review-router.test.ts[2m > [22m[2mcodecamp router — reviewExercise uses the AIClient abstraction[2m > [22m[2msurfaces an AIClient error as INTERNAL_SERVER_ERROR via mapDomainError
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"[MockFixture] model timed out","stack":"Error: [MockFixture] model timed out\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-review-router.test.ts:208:41\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-review-router.test.ts[2m > [22m[2mcodecamp router — reviewExercise uses the AIClient abstraction[2m > [22m[2msurfaces an AIClient error as INTERNAL_SERVER_ERROR via mapDomainError
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":2,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/users.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/codecamp-review-router.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2mrejects an anonymous Sales caller with UNAUTHORIZED
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.modules","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2mmodules calls getModules domain function
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.modules","type":"query","latencyMs":1,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2mmoduleBySlug passes slug through
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.moduleBySlug","type":"query","latencyMs":1,"status":"ok","input":{"slug":"onboarding"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2mmoduleBySlug maps unmet learning prerequisites to BAD_REQUEST
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"sales_operation_failed","errorName":"Error","detail":"advanced"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2mmoduleBySlug maps unmet learning prerequisites to BAD_REQUEST
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.moduleBySlug","type":"query","latencyMs":1,"status":"ok","input":{"slug":"advanced"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2msubmitQuiz returns the quiz result
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.submitQuiz","type":"mutation","latencyMs":0,"status":"ok","input":{"lessonId":"l1","answers":{}}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2mmarkTheoryLessonComplete uses the protected domain mutation
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.markTheoryLessonComplete","type":"mutation","latencyMs":0,"status":"ok","input":{"lessonId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2msaveChatMessage returns message + conversationId
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.saveChatMessage","type":"mutation","latencyMs":0,"status":"ok","input":{"role":"user","content":"hi"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2madmin.cohortOverview requires SALES_ADMIN
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.cohortOverview","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2madmin.cohortOverview requires SALES_ADMIN
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.cohortOverview","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2mallows explicit legacy-school admins and rejects mismatched schools
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.cohortOverview","type":"query","latencyMs":1,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2mallows explicit legacy-school admins and rejects mismatched schools
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.cohortOverview","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2madmin.repDetail returns the exact typed reporting contract
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.repDetail","type":"query","latencyMs":0,"status":"ok","input":{"repId":"rep-1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2madmin.curriculum exposes the full review model only to SALES_ADMIN
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.curriculum","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2madmin.curriculum exposes the full review model only to SALES_ADMIN
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.curriculum","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/sales-router.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/auth-security-phase2-role-casts.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/wave0-phase4-router-test-quality.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/wave2-api-contract-kit.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mlimit=0 is rejected by Zod (min 1)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":1,"status":"ok","input":{"status":"dead","limit":0}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mlimit=-1 is rejected by Zod (min 1)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","limit":-1}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mlimit=10000 is rejected by Zod (max 100)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","limit":10000}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mlimit=100 is accepted (boundary)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","limit":100}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mlimit=101 is rejected (just above the cap)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","limit":101}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mlimit=1 is accepted (lower boundary)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","limit":1}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mfractional limit is rejected (Zod int() guard)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","limit":1.5}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2moffset=-1 is rejected (min 0)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","offset":-1}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2moffset=0 is accepted (lower boundary)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","offset":0}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mstring limit is rejected (Zod number() guard)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","limit":"10"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/auth.test.ts[2m > [22m[2mauth router[2m > [22m[2msession[2m > [22m[2mreturns user and tenant when authenticated
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"session","type":"query","latencyMs":2,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2minvalid status enum value is rejected
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"not_a_status"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mextra unknown fields are tolerated (Zod default behavior)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","cursor":"abc"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/auth.test.ts[2m > [22m[2mauth router[2m > [22m[2msession[2m > [22m[2mthrows UNAUTHORIZED when not authenticated
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"session","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mSTUDENT → FORBIDDEN on listDeadReviewJobs
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mSTUDENT → FORBIDDEN on requeueReviewJob
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mTEACHER → FORBIDDEN on listDeadReviewJobs
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/auth.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mTEACHER → FORBIDDEN on requeueReviewJob
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mINTERN → FORBIDDEN on listDeadReviewJobs
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mINTERN → FORBIDDEN on requeueReviewJob
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mGUARDIAN → FORBIDDEN on listDeadReviewJobs
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mGUARDIAN → FORBIDDEN on requeueReviewJob
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mINTERN role is explicitly FORBIDDEN (not just STUDENT/TEACHER)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mSYSTEM role is allowed (worker identity bypass)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2munauthenticated → UNAUTHORIZED[2m > [22m[2munauthenticated caller is rejected on listDeadReviewJobs
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2munauthenticated → UNAUTHORIZED[2m > [22m[2munauthenticated caller is rejected on requeueReviewJob
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrequeueReviewJob input validation[2m > [22m[2mmalformed UUID is rejected by Zod
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"not-a-uuid"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrequeueReviewJob input validation[2m > [22m[2mUUID with extra characters is rejected
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"00000000-0000-4000-8000-000000000001-extra"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrequeueReviewJob input validation[2m > [22m[2muppercase UUID is accepted (Zod accepts uppercase)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"AAAAAAAA-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrequeueReviewJob input validation[2m > [22m[2mempty jobId is rejected
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":""}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrequeueReviewJob input validation[2m > [22m[2mnumeric jobId is rejected (not a UUID format)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"12345"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2merror-code discrimination (UNAUTHORIZED vs FORBIDDEN vs BAD_REQUEST)[2m > [22m[2mUNAUTHORIZED (no auth) precedes FORBIDDEN (wrong role)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2merror-code discrimination (UNAUTHORIZED vs FORBIDDEN vs BAD_REQUEST)[2m > [22m[2mnon-admin auth → FORBIDDEN (with auth context present)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2merror-code discrimination (UNAUTHORIZED vs FORBIDDEN vs BAD_REQUEST)[2m > [22m[2madmin with bad input → Zod error (BAD_REQUEST, not UNAUTHORIZED/FORBIDDEN)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","limit":0}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/auth-security-phase3-app-routes.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/adversarial-admin-jobs.test.ts [2m([22m[2m32 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/phase-4-admin-list-dead-review-jobs.test.ts[2m > [22m[2mPhase 4 — admin list dead review jobs[2m > [22m[2mlistDeadReviewJobs exists and is wired to adminProcedure
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":1,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/phase-4-admin-list-dead-review-jobs.test.ts[2m > [22m[2mPhase 4 — admin list dead review jobs[2m > [22m[2mrejects non-admin callers
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/phase-4-admin-list-dead-review-jobs.test.ts[2m > [22m[2mPhase 4 — admin list dead review jobs[2m > [22m[2mvalidates the status input
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"not_a_status"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/phase-4-admin-list-dead-review-jobs.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/wave0-phase4-reports-delegation.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/api-architecture-boundary.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/phase-4-admin-requeue-review-job.test.ts[2m > [22m[2mPhase 4 — admin requeue dead review job[2m > [22m[2mrequeueReviewJob resets a dead job to pending with attempts=0
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":1,"status":"ok","input":{"jobId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/phase-4-admin-requeue-review-job.test.ts[2m > [22m[2mPhase 4 — admin requeue dead review job[2m > [22m[2mrejects non-admin callers
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/phase-4-admin-requeue-review-job.test.ts[2m > [22m[2mPhase 4 — admin requeue dead review job[2m > [22m[2mvalidates the jobId input
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"not-a-uuid"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/phase-4-admin-requeue-review-job.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router-audio-contract.test.ts[2m > [22m[2mSales router audio contract[2m > [22m[2mattemptHistory returns attempts with null audioStorageKey
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.attemptHistory","type":"query","latencyMs":3,"status":"ok","input":{"scenarioId":"d7f0fc0c-1111-1111-1111-111111111111"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/sales-router-audio-contract.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/wave0-phase2-context-role-acceptance.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/reports.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/wave0-phase2-context-role-acceptance.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/students-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/classes-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/context.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/context.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-root.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/reports.test.ts[2m > [22m[2mreports router[2m > [22m[2mteacherDashboard[2m > [22m[2mdelegates to reports.getTeacherDashboard domain function
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"reports.teacherDashboard","type":"query","latencyMs":1,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/reports.test.ts[2m > [22m[2mreports router[2m > [22m[2mteacherDashboard[2m > [22m[2mreturns empty dashboard when domain function returns no classes
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"reports.teacherDashboard","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/reports.test.ts[2m > [22m[2mreports router[2m > [22m[2mteacherDashboard[2m > [22m[2mpropagates domain FORBIDDEN errors as TRPC FORBIDDEN
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"reports.teacherDashboard","type":"query","latencyMs":2,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/reports.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/codecamp-root.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/students-router.test.ts[2m > [22m[2mstudents router[2m > [22m[2mlist[2m > [22m[2mreturns students with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"students.list","type":"query","latencyMs":1,"status":"ok","input":{"classroomId":"550e8400-e29b-41d4-a716-446655440000"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/students-router.test.ts[2m > [22m[2mstudents router[2m > [22m[2mimportRoster[2m > [22m[2mreturns import results
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"students.importRoster","type":"mutation","latencyMs":0,"status":"ok","input":{"classroomId":"550e8400-e29b-41d4-a716-446655440000","students":[{"name":"Alice","username":"alice"}]}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/students-router.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/auth-router.test.ts[2m > [22m[2mauth router[2m > [22m[2msession[2m > [22m[2mreturns user and tenant
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"auth.session","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/auth-router.test.ts[2m > [22m[2mauth router[2m > [22m[2msession[2m > [22m[2mstrips extraneous fields from user
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"auth.session","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/auth-router.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/classes-router.test.ts[2m > [22m[2mclasses router[2m > [22m[2mcreate[2m > [22m[2mreturns created classroom with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"classes.create","type":"mutation","latencyMs":1,"status":"ok","input":{"name":"Math"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/classes-router.test.ts[2m > [22m[2mclasses router[2m > [22m[2mlist[2m > [22m[2mreturns classrooms scoped to tenant
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"classes.list","type":"query","latencyMs":0,"status":"ok","input":{}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/classes-router.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [2m Test Files [22m [1m[32m42 passed[39m[22m[90m (42)[39m
+@reading-advantage/api:test: [2m      Tests [22m [1m[32m355 passed[39m[22m[90m (355)[39m
+@reading-advantage/api:test: [2m   Start at [22m 02:52:32
+@reading-advantage/api:test: [2m   Duration [22m 5.01s[2m (transform 10.23s, setup 0ms, import 39.42s, tests 3.54s, environment 7ms)[22m
+@reading-advantage/api:test: 
+@reading-advantage/mastery-runtime-compat:test: cache bypass, force executing e4c394e566590c0f
+@reading-advantage/mastery-runtime-compat:test: $ vitest run --maxWorkers=1
+@reading-advantage/mastery-runtime-compat:test: 
+@reading-advantage/mastery-runtime-compat:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/mastery-runtime-compat[39m
+@reading-advantage/mastery-runtime-compat:test: 
+@reading-advantage/mastery-runtime-compat:test:  [32m✓[39m src/__tests__/release-artifact.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 83770[2mms[22m[39m
+@reading-advantage/mastery-runtime-compat:test:      [33m[2m✓[22m[39m keeps an isolated stale live-owner lease byte-identical until release [33m 406[2mms[22m[39m
+@reading-advantage/mastery-runtime-compat:test:      [33m[2m✓[22m[39m [digest contract] binds every clean-consumer fixture byte to release provenance [33m 4419[2mms[22m[39m
+@reading-advantage/mastery-runtime-compat:test:      [33m[2m✓[22m[39m [digest contract] rejects replacement of copied fixtures after snapshot [33m 33420[2mms[22m[39m
+@reading-advantage/mastery-runtime-compat:test:      [33m[2m✓[22m[39m forces lease overlap while one process consumes a private dist snapshot [33m 36112[2mms[22m[39m
+@reading-advantage/mastery-runtime-compat:test:      [33m[2m✓[22m[39m reclaims a stale truncated lease owner without touching a live lease [33m 9088[2mms[22m[39m
+@reading-advantage/mastery-runtime-compat:test:  [32m✓[39m src/__tests__/sales-runtime-admission.red.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 15357[2mms[22m[39m
+@reading-advantage/mastery-runtime-compat:test:      [33m[2m✓[22m[39m creates an absent repository-local root and removes its unique successful child [33m 4370[2mms[22m[39m
+@reading-advantage/mastery-runtime-compat:test:      [33m[2m✓[22m[39m uses distinct successful children concurrently and preserves the caller root sentinel [33m 6865[2mms[22m[39m
+@reading-advantage/mastery-runtime-compat:test:      [33m[2m✓[22m[39m cleans its failed child without removing caller-owned root files [33m 3781[2mms[22m[39m
+@reading-advantage/mastery-runtime-compat:test:  [32m✓[39m src/__tests__/runtime-manifest.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+@reading-advantage/mastery-runtime-compat:test:  [32m✓[39m src/__tests__/phase0-adversarial.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 34057[2mms[22m[39m
+@reading-advantage/mastery-runtime-compat:test:      [33m[2m✓[22m[39m rejects a valid archive substituted before clean-consumer use [33m 34048[2mms[22m[39m
+@reading-advantage/mastery-runtime-compat:test:  [32m✓[39m src/__tests__/phase0-security-remediation.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+@reading-advantage/mastery-runtime-compat:test:  [32m✓[39m src/__tests__/codecamp-proof.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 445[2mms[22m[39m
+@reading-advantage/mastery-runtime-compat:test: 
+@reading-advantage/mastery-runtime-compat:test: [2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+@reading-advantage/mastery-runtime-compat:test: [2m      Tests [22m [1m[32m63 passed[39m[22m[90m (63)[39m
+@reading-advantage/mastery-runtime-compat:test: [2m   Start at [22m 02:52:38
+@reading-advantage/mastery-runtime-compat:test: [2m   Duration [22m 134.41s[2m (transform 573ms, setup 0ms, import 196ms, tests 133.71s, environment 0ms)[22m
+@reading-advantage/mastery-runtime-compat:test: 
+
+ Tasks:    31 successful, 31 total
+Cached:    0 cached, 31 total
+  Time:    2m51.072s 
+

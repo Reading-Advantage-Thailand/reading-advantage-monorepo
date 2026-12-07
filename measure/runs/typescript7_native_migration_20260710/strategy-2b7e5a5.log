@@ -1,0 +1,92 @@
+# Measure Strategy report: Phase 6 amendment, G6.0 decision, BE-P6-3, carried dependencies (record-only)
+
+- Role: Measure Strategy. Model: claude-code/claude-sonnet-5-5. Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 6: Package regressions (future, 2 to 3 working days)` (strategy section 7b, task P6.6).
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`. Role base: `2b7e5a51a`
+  (verified: `git rev-parse HEAD` printed `2b7e5a51afb3c7922f2505d4e969effe03d72a35`).
+- Authority: orchestrator decisions of 2026-12-02, record-only. The PM can reverse them.
+- Status: complete. No push. No deploy. No network. No install. No heavy command ran.
+- This role changed no product code, no test, no manifest, no lockfile, no plan marker, and no evidence file.
+
+## Commits
+
+- `aeeb008a39b9e432269a64f4f331a2d9b32b540f`: `test-strategy.md` only (110 insertions, 18 deletions in the diff stat). It rewrites G6.0 in 7b.5, adds BE-P6-3 and its
+  detail block in 7b.7, adds the carried-dependency clarification to R4 and R10 in 7b.4, adds the empty-failing-list rule to 7b.6, updates three
+  P6.6 guard rows, adds handoff text for Phase 8 and Phase 9, and adds a header amendment note, an update to 7b.3 item 6, and section 8 rows 55 to 58.
+- The commit of this log and its JSON is the next commit on the branch. It touches only the two `measure/runs` files (`git add -f`).
+
+## P6_PHASE_BASE is unchanged (confirmed)
+
+- The fixed value is `39af6fb5df2c5c3393b1c115202b894905aca449`. The file still holds no value for it (7b.3 item 3). 7b.3 item 6 now covers both
+  amendments of 2026-12-02 and says the value stays in force.
+- The tests read the environment variable `P6_PHASE_BASE` and read the strategy file at that value (`test_phase_base_capture`). No test runs `git log`
+  on the strategy file. `P6CommonTests.test_phase_base_capture` with the fixed value gives `OK` (run again now, light).
+- The capture command of 7b.3 item 2 now returns `aeeb008a3`. Do not run it again for the phase base.
+
+## (1) G6.0 decision (7b.5, P6.6)
+
+- It replaces the earlier default where the two conflict. The repository command `pin:refresh` writes four pins together (implementation tree,
+  implementation-and-test tree, input snapshot, report hashes). The preview log of the evidence shows that it cannot refresh only the tree pins.
+- P6.6 writes only `analyzerImplementationTreeSha256` and `implementationAndTestTreeSha256`, with the repository `V2Sync` tree functions, values equal to
+  the command preview. It recomputes `reviewSubjectSha256` with `computeAnalyzerReconciliationReviewSubjectSha256`. No `--acknowledge`. No new field,
+  no wider path list, no new hash field. The input snapshot pin stays for Phase 9. The report hashes stay for Phase 8.
+- Verified against the candidate commit `c932f44ce` of `$CAND6`: the manifest diff of `analyzer-reconciliation.v2.json` is exactly three scalar lines
+  (3 removed, 3 added; the three fields above), and the lockfile diff is empty. The record already holds `pin.deviation` with the same account.
+- `P6.6-pin.log` shows `PIN_IMPL_TREE_MATCH=1`, `PIN_IMPL_AND_TEST_MATCH=1`, `PIN_INPUT_SNAPSHOT_MATCH=0`, and one pin error (the input snapshot).
+  The text accepts exactly that mismatch and fails any other pin error. Five falsification rows are in 7b.5. The hash values are not quoted in the text.
+
+## (2) BE-P6-3 (7b.7)
+
+- Test: `src/__tests__/architecture-v2-route-14d.test.ts > v2 four-file reconcile route (41e320d9d) > preview_stages_current_delta_and_rebinds_four_files`.
+- Identifier: `Error: Architecture reconciliation preview found analyzer errors`, with the same test name on both trees.
+- Observed (from the committed logs, not rerun): `P6.6-tests-control.log` and `P6.6-tests-candidate.log` each show `Tests  2 failed | 413 passed (415)` and exit 1. The
+  two failures are the BE-P6-1 test and this test. The two failure blocks of this test are identical (name, message line, frames; `diff` prints nothing).
+- Cause: stated as the orchestrator's reading (stale input snapshot pin and report hashes), not as a proved fact. The control tree fails the same test, so
+  the failure exists before any TypeScript 7 edit.
+- Pass rule: the failing set of each tree holds only the BE-P6-1 test and the BE-P6-3 test, equal on both trees; the BE-P6-3 test fails on both trees or on
+  neither, with an identical failure line; the cost test file and the G6.0 pin test file are in the passed set of the candidate (both pass in the logs); the
+  compare rule for every other test. Six falsification rows are in 7b.7. Owner: the analyzer report-hash and input pin refresh (Phase 8 and Phase 9).
+
+## (3) R4 clarification: carried dependencies (7b.4)
+
+- A dependency that a task record declares and that the manifest already holds at the previous task commit (for example `typescript5` in
+  `architecture-enforcement`, carried from Phase 5) needs no manifest diff and no lock diff. If every declared dependency is carried, R10 applies.
+- Mismatch that the amendment records and does not fix: the guard `test_cand6_lock_scope` still requires each declared dependency line in the manifest diff.
+  I ran it now (light, with the fixed environment). It fails with `the manifest diff adds no typescript5 npm:typescript@5.9.3 for architecture-enforcement`.
+  A Red or Green round must change it. This role edits no test.
+- R10 text refreshed: my earlier R10 note said the guard fails any task with an empty `declared` map. Commit `ef392a8ee` already changed that. The guard now admits
+  an empty `declared` map when the lock diff is empty, for any task. The text now says so, and keeps P6.2 and P6.7 as the intended cases.
+
+## (4) Empty failing lists (7b.6)
+
+- A gate whose suite passes on both trees records empty failing lists. That is valid with exit 0 and a labeled `Tests  <p> passed` line with `p` of at least 1.
+  An empty list with a non-zero exit fails as an aborted run.
+
+## Not changed, noted for the orchestrator
+
+- R10 still says a task changes the lockfile "in two ways only". The guard also admits declared removals (the P6.5 `typescript` removal, commit `45764f2b8`).
+  I did not edit R10 for that. Say so if you want it recorded.
+
+## Checks run
+
+- Structural checks of the amended file: table columns (0 issues), sentences over 25 words in the new text (0), paragraphs and list items over six
+  sentences (0), fence parity (true), trailing newline kept, section 8 rows 1 to 58 contiguous. Rows 55 to 58 were first inserted above row 54 by mistake and
+  were reordered before the commit.
+- `git diff --quiet` and `git diff` checks of the P6.6 candidate commit: manifest diff of three lines, lock diff empty.
+
+## Facts changed (company-facing)
+
+- None. This role changed only an internal test strategy.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 6: Package regressions (future, 2 to 3 working days)
+commits: aeeb008a3 (strategy amendment); the run-log commit follows and touches only measure/runs files
+tests_run: P6CommonTests.test_phase_base_capture with P6_PHASE_BASE=39af6fb5d (OK, light); test_cand6_lock_scope run with the fixed environment (fails as recorded, light, expected mismatch); git diff checks of candidate commit c932f44ce (manifest diff three lines, lock diff empty); diff of the two BE-P6-3 failure blocks (identical); structural checks of the amended file pass; no install and no heavy command ran
+files_changed: measure/tracks/typescript7_native_migration_20260710/test-strategy.md (G6.0 rewrite, BE-P6-3 row and detail, R4 and R10 clarification, empty-failing-list rule, three P6.6 guard rows, Phase 8 and Phase 9 handoffs, 7b.3 item 6, header note, section 8 rows 55 to 58); measure/runs/typescript7_native_migration_20260710/strategy-2b7e5a5.log and strategy-2b7e5a5.json
+plan_updates: none (no plan.md change; no marker change)
+known_failures: none from this role; test_cand6_lock_scope fails the carried typescript5 declaration of P6.6 until a Red or Green round changes it; the architecture-enforcement suite fails the BE-P6-1 test and the BE-P6-3 test on both trees
+handoff: P6_PHASE_BASE stays 39af6fb5df2c5c3393b1c115202b894905aca449 (fixed env value; tests read the env value and check the 7b heading at that value; do not recompute; the capture command now returns the amendment commit). G6.0: P6.6 writes only analyzerImplementationTreeSha256 and implementationAndTestTreeSha256 with the repository V2Sync tree functions (values equal to the command preview) and recomputes reviewSubjectSha256 with computeAnalyzerReconciliationReviewSubjectSha256; no --acknowledge; no new field, wider path list, or hash; input snapshot pin for Phase 9, report hashes for Phase 8; the only manifest diff is three scalar lines (verified on candidate commit c932f44ce, lock diff empty). BE-P6-3: the architecture-enforcement suite may fail architecture-v2-route-14d.test.ts preview_stages_current_delta_and_rebinds_four_files on both trees with the identical line Error: Architecture reconciliation preview found analyzer errors, besides BE-P6-1; any other failure or tree difference fails; cost test file and pin test file must pass on the candidate; owner the analyzer report-hash and input pin refresh (Phase 8 and Phase 9). R4: a carried dependency needs no manifest or lock diff and R10 applies. Empty failing lists with exit 0 are valid. NEEDED NEXT: a Red or Green round must change test_cand6_lock_scope to admit carried dependencies (it fails today with the manifest diff adds no typescript5 message); this amendment edits no test. OPTIONAL: R10 says two lock changes only but the guard admits declared removals (P6.5); not edited. Facts changed: none company-facing.
+END_MEASURE_AGENT_RESULT

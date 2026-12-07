@@ -1,0 +1,410 @@
+GATE=C2-N3-control
+CMD=P5_JSON_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6c P5_TREE_TAG=control bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N3 /home/daniebo/Desktop/rama-worktrees/ts7-phase5
+START_EPOCH=1796228299
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=15.42
+MEMAVAIL_MB_START=16814
+SWAPFREE_KIB_START=1976908
+DISK_FREE_MB=470754
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/domain
+
+stdout | src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > copies the allowlisted files and records the commit
+print kit written at d83adacae785bea376b6080fbdcfae7100810fef (2026-12-02T23:18:20+07:00); 2 font files
+
+stdout | src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > --check passes for the same commit and exits 1 for a newer kit commit
+print kit written at cef70ede5bed2eb1fb8ef1034298e8bf5a1fa391 (2026-12-02T23:18:21+07:00); 2 font files
+
+stdout | src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > --check passes for the same commit and exits 1 for a newer kit commit
+print kit is current (cef70ede5bed2eb1fb8ef1034298e8bf5a1fa391)
+
+stdout | src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > --check passes for the same commit and exits 1 for a newer kit commit
+print kit is current (cef70ede5bed2eb1fb8ef1034298e8bf5a1fa391)
+
+stdout | src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > --check passes for the same commit and exits 1 for a newer kit commit
+print kit is stale: kit cef70ede5bed2eb1fb8ef1034298e8bf5a1fa391, newest 56e9b27d1508cb4f480170d8c67bb61272e971c5
+
+stdout | src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > stops when a kit path is dirty
+print kit written at cef70ede5bed2eb1fb8ef1034298e8bf5a1fa391 (2026-12-02T23:18:21+07:00); 2 font files
+
+stderr | src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > stops when a kit path is dirty
+kit path has local changes; commit or restore it first:
+M apps/primary-advantage/public/print-fonts/OFL-open-sans.txt
+
+stderr | src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > stops when a kit path of the Workbooks checkout is dirty
+Workbooks kit path has local changes; commit or restore it first:
+M dashboard/templates/primary_template.html
+
+stdout | src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > --fixture copies the print data and the golden body from a Workbooks commit
+fixture written: /tmp/kit-74ek6O/app/packages/domain/src/primary-books/print/__fixtures__/b1-5@f7b466f.json
+fixture written: /tmp/kit-74ek6O/app/packages/domain/src/primary-books/print/__fixtures__/b1-5-no-key-body@f7b466f.html
+
+stderr | src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > --fixture copies the print data and the golden body from a Workbooks commit
+no print data for b1/9 at f7b466f
+
+stderr | src/primary-books/__tests__/sync-print-kit.test.ts > sync-print-kit > --fixture copies the print data and the golden body from a Workbooks commit
+--fixture needs --commit <Workbooks export commit>
+
+ ✓ src/primary-books/__tests__/sync-print-kit.test.ts (5 tests) 687ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  23:18:20
+   Duration  1.42s (transform 287ms, setup 34ms, import 532ms, tests 687ms, environment 0ms)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6c/N3-control-1.json
+STEP_EXIT_1=0
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-phase5
+
+ ❯ tests/security-upgrade-adversarial.test.ts (51 tests | 3 failed) 3285ms
+     ✓ loads the guard code from the source file of the guard test 2ms
+     ✓ fails a sharp copy of 0.34.5 that sits under next 1ms
+     × fails a next copy of 16.2.9 with every required label 17ms
+     ✓ fails a scoped package that sits below its floor 0ms
+     ✓ fails an empty packages section 0ms
+     ✓ fails an empty guard list 0ms
+     × passes the real lockfile of the repository 7ms
+     ✓ fails an override that sits below a floor 0ms
+     ✓ fails an override that names a package without a patched release 0ms
+     ✓ passes the real override block of the repository 1ms
+     ✓ keeps the required pins of the source equal to the strategy pins 0ms
+     ✓ fails a synthetic lockfile that holds a bad sharp copy 1ms
+     ✓ fails a synthetic lockfile that holds a bad copy in the snapshots section 0ms
+     ✓ fails a synthetic lockfile that holds a prerelease of the floor version 0ms
+     ✓ passes the real lockfile of the repository 13ms
+     ✓ finds at least one resolved copy of every core package 15ms
+     ✓ finds a peer suffixed copy in the snapshots section 12ms
+     ✓ fails a synthetic lockfile that resolves next below its floor 1ms
+     ✓ passes the real lockfile of the repository 6ms
+     ✓ resolves a version for every core package 5ms
+     ✓ fails a synthetic override that sits below a floor 0ms
+     ✓ fails a synthetic override that names a package without a patched release 0ms
+     ✓ fails a synthetic override that names an open major 0ms
+     ✓ fails a synthetic override that holds a range 0ms
+     ✓ passes the real override block of the repository 0ms
+     ✓ fails a synthetic override block that holds no key 0ms
+     ✓ fails a synthetic catalog that admits a sharp version below the floor 0ms
+     ✓ passes the real catalog of the repository 0ms
+     ✓ holds one override for each required pin 0ms
+     ✓ fails a synthetic guard list that floors a package without a patched release 0ms
+     ✓ fails a synthetic guard list that floors an open major 0ms
+     ✓ fails a synthetic pin that differs from the floor of the guard list 0ms
+     ✓ passes the real guard list of the repository 0ms
+     ✓ names no package of the no fix list and of the open major list 0ms
+     ✓ fails a synthetic list of changed files 0ms
+     ✓ fails a synthetic list that holds a Cloud Build file 0ms
+     ✓ changes no protected file between the phase base and the reviewed head 66ms
+     ✓ changes no protected file between the Green gate base and the reviewed head 14ms
+     ✓ keeps the reviewed head inside the branch of the phase base 63ms
+     ✓ fails a synthetic manifest entry that differs from the override 1ms
+     ✓ fails a synthetic manifest entry that states a sharp range outside the catalog 0ms
+     ✓ passes the real manifests of the repository  951ms
+     ✓ finds at least one direct entry for next, react, and react-dom  880ms
+     ✓ holds the peer range that admits a version below a floor in one package only  900ms
+     ✓ finds a synthetic peer range that admits a version below a floor 0ms
+     ✓ fails a synthetic pair that holds other overrides 2ms
+     ✓ passes the real lockfile and the real workspace file 2ms
+     ✓ fails a synthetic audit row that holds another fixed version 2ms
+     ✓ fails a synthetic audit row that holds another advisory id 1ms
+     × passes the real audit file of the repository 2ms
+     ✓ holds at least one audited package in the guard list 0ms
+ ❯ tests/security-upgrade-p2-adversarial.test.ts (40 tests | 7 failed) 368ms
+     ✓ holds the real ledger and the real tech-debt file 2ms
+     ✓ fails a synthetic row whose master log is missing 1ms
+     ✓ fails a synthetic row whose master log holds no master_sha label 1ms
+     ✓ fails a synthetic row whose master commit holds post-upgrade versions 1ms
+     ✓ fails a synthetic row whose master log shows another failure 0ms
+     ✓ fails a synthetic row whose master log shows another error count 0ms
+     ✓ fails a synthetic row whose error count holds no label 0ms
+     ✓ fails a synthetic row that has no owner in the tech-debt file 0ms
+     ✓ fails a synthetic row whose source sits outside the run path 1ms
+     ✓ fails a synthetic row whose exit code is zero 0ms
+     ✓ fails a synthetic row whose recheck log is missing 0ms
+     ✓ passes a synthetic row that holds every condition 1ms
+     × passes every predates row of the real ledger 8ms
+     × holds the master commit of every real predates row at the pre-upgrade versions 1ms
+     ✓ fails a synthetic ledger that holds two rows for one pair 1ms
+     ✓ fails a synthetic ledger that holds a row outside the matrix 1ms
+     ✓ fails a synthetic ledger without the row of a matrix pair 1ms
+     ✓ passes a synthetic ledger that holds one row for every pair 1ms
+     ✓ passes the real ledger 0ms
+     ✓ holds one row for each of the 73 matrix pairs of the real ledger 1ms
+     ✓ fails a synthetic log that holds a vitest test file failure 1ms
+     ✓ fails a synthetic log that holds a jest test suite failure 0ms
+     ✓ fails a synthetic log that holds a FAIL marker 0ms
+     ✓ fails a synthetic log that holds two exit code labels 0ms
+     ✓ fails a synthetic log that holds no exit code label 0ms
+     ✓ passes a synthetic log that holds one exit code and no failure 0ms
+     × passes every pass row of the real ledger 2ms
+     × holds one exit code label in every pass log of the real ledger 3ms
+     ✓ fails a synthetic plan that claims that all checks pass 0ms
+     ✓ fails a synthetic plan that does not name the class counts 0ms
+     ✓ passes the real plan of the track 1ms
+     × fails a lockfile that holds two copies of next and one sits below the floor 6ms
+     ✓ fails a lockfile that holds two copies of sharp and one sits below the floor 0ms
+     ✓ fails a lockfile that holds a peer suffixed key below the floor 0ms
+     ✓ fails closed on a lockfile that holds an npm alias key below the floor 0ms
+     × records that an npm alias copy hides below the floor when a good copy is present 2ms
+     ✓ fails a workspace file that lost the next pin 1ms
+     ✓ fails a workspace file that lost the react-dom pin 0ms
+     ✓ passes the real workspace file of the repository 0ms
+     × passes the real lockfile of the repository 17ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/security-upgrade-adversarial.test.ts > the real guard implementation runs on a synthetic bad fixture > fails a next copy of 16.2.9 with every required label
+AssertionError: expected 'advisory=GHSA-2464-fhr4-w9xw GHSA-2xp…' to contain 'fixed=16.4.1'
+
+Expected: [32m"fixed=16.4.[7m1[27m"[39m
+Received: [31m"[7madvisory=GHSA-2464-fhr4-w9xw GHSA-2xp9-vwfh-vxw4 GHSA-673q-mjm6-r5xr GHSA-6gpp-xcg3-4w24 GHSA-89xv-2m56-2m9x GHSA-cjq9-62q9-8jv4 GHSA-m99w-x7hq-7vfj GHSA-p293-qw3h-jr36 GHSA-p3m5-59mp-jv5r GHSA-p9j2-gv94-2wf4 GHSA-vcvr-r3jv-pc5j package=next locked=16.2.9 [27mfixed=16.4.[7m6[27m"[39m
+
+ ❯ tests/security-upgrade-adversarial.test.ts:908:21
+    906|     expect(message).toContain("package=next");
+    907|     expect(message).toContain("locked=16.2.9");
+    908|     expect(message).toContain("fixed=16.4.1");
+       |                     ^
+    909|   });
+    910|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/security-upgrade-adversarial.test.ts > the real guard implementation runs on a synthetic bad fixture > passes the real lockfile of the repository
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "advisory=GHSA-5p2g-fcmc-qvqq GHSA-w3rx-r6r6-pgpr missing_line=image-size 2.",[39m
+[31m+ ][39m
+
+ ❯ tests/security-upgrade-adversarial.test.ts:938:22
+    936|     const locked = guard.parseLockedVersions(section);
+    937|     const failures = guard.evaluateGuard(locked, GUARD_ENTRIES);
+    938|     expect(failures).toEqual([]);
+       |                      ^
+    939|   });
+    940|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/security-upgrade-adversarial.test.ts > the guard floors agree with the audit file > passes the real audit file of the repository
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "package=next floor=16.4.6 audit_fixed=16.4.1",[39m
+[31m+ ][39m
+
+ ❯ tests/security-upgrade-adversarial.test.ts:1257:48
+    1255|
+    1256|   it("passes the real audit file of the repository", () => {
+    1257|     expect(checkAuditAgainstGuard(AUDIT_TEXT)).toEqual([]);
+       |                                                ^
+    1258|   });
+    1259|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/security-upgrade-p2-adversarial.test.ts > the predates-track verdict of the amendment > passes every predates row of the real ledger
+Error: predates verdict failures count=13:
+row=55 package=codecamp-advantage check=test source=measure/runs/security_upgrade_20261026/p2/codecamp-advantage-test-master.log reason=predates_master_log_missing
+row=56 package=@reading-advantage/db check=test source=measure/runs/security_upgrade_20261026/p2/db-test-master.log reason=predates_master_log_missing
+row=59 package=@reading-advantage/backend check=check-types source=measure/runs/security_upgrade_20261026/p2/backend-check-types-master.log reason=predates_master_log_missing
+row=60 package=@reading-advantage/backend check=test source=measure/runs/security_upgrade_20261026/p2/backend-test-master.log reason=predates_master_log_missing
+row=61 package=@reading-advantage/api check=test source=measure/runs/security_upgrade_20261026/p2/api-test-master.log reason=predates_master_log_missing
+row=62 package=sales-advantage check=test source=measure/runs/security_upgrade_20261026/p2/sales-advantage-test-master.log reason=predates_master_log_missing
+row=63 package=workbooks check=test source=measure/runs/security_upgrade_20261026/p2/workbooks-test-master.log reason=predates_master_log_missing
+row=64 package=primary-advantage check=lint source=measure/runs/security_upgrade_20261026/p2/primary-advantage-lint-master.log reason=predates_master_log_missing
+row=65 package=primary-advantage check=test source=measure/runs/security_upgrade_20261026/p2/primary-advantage-test-master.log reason=predates_master_log_missing
+row=68 package=www-reading-advantage check=lint source=measure/runs/security_upgrade_20261026/p2/www-reading-advantage-lint-master.log reason=predates_master_log_missing
+row=69 package=reading-advantage check=check-types source=measure/runs/security_upgrade_20261026/p2/reading-advantage-check-types-master.log reason=predates_master_log_missing
+row=70 package=reading-advantage check=lint source=measure/runs/security_upgrade_20261026/p2/reading-advantage-lint-master.log reason=predates_master_log_missing
+row=71 package=reading-advantage check=test source=measure/runs/security_upgrade_20261026/p2/reading-advantage-test-master.log reason=predates_master_log_missing
+ ❯ tests/security-upgrade-p2-adversarial.test.ts:958:13
+    956|     }
+    957|     if (failures.length > 0) {
+    958|       throw new Error(`predates verdict failures count=${failures.leng…
+       |             ^
+    959|     }
+    960|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/security-upgrade-p2-adversarial.test.ts > the predates-track verdict of the amendment > holds the master commit of every real predates row at the pre-upgrade versions
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/security-upgrade-p2-adversarial.test.ts:973:23
+    971|       if (sha !== null) shas.add(sha);
+    972|     }
+    973|     expect(shas.size).toBeGreaterThan(0);
+       |                       ^
+    974|     for (const sha of shas) {
+    975|       const versions = readCommitVersions(sha);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/security-upgrade-p2-adversarial.test.ts > a pass row cannot hide a failure behind an exit code of zero > passes every pass row of the real ledger
+Error: pass log failures count=58:
+row=0 package=accounting check=check-types reason=pass_log_missing
+row=1 package=accounting check=lint reason=pass_log_missing
+row=2 package=accounting check=test reason=pass_log_missing
+row=3 package=accounting check=build reason=pass_log_missing
+row=4 package=accounts check=check-types reason=pass_log_missing
+row=5 package=accounts check=lint reason=pass_log_missing
+row=6 package=accounts check=test reason=pass_log_missing
+row=7 package=accounts check=build reason=pass_log_missing
+row=8 package=workbooks check=check-types reason=pass_log_missing
+row=9 package=workbooks check=lint reason=pass_log_missing
+row=10 package=workbooks check=build reason=pass_log_missing
+row=11 package=sales-advantage check=check-types reason=pass_log_missing
+row=12 package=sales-advantage check=lint reason=pass_log_missing
+row=13 package=sales-advantage check=build reason=pass_log_missing
+row=14 package=storytime check=check-types reason=pass_log_missing
+row=15 package=storytime check=lint reason=pass_log_missing
+row=16 package=storytime check=test reason=pass_log_missing
+row=17 package=storytime check=build reason=pass_log_missing
+row=18 package=marketing check=check-types reason=pass_log_missing
+row=19 package=marketing check=lint reason=pass_log_missing
+row=20 package=marketing check=test reason=pass_log_missing
+row=21 package=marketing check=build reason=pass_log_missing
+row=22 package=codecamp-advantage check=check-types reason=pass_log_missing
+row=23 package=codecamp-advantage check=lint reason=pass_log_missing
+row=24 package=codecamp-advantage check=build reason=pass_log_missing
+row=25 package=www-reading-advantage check=check-types reason=pass_log_missing
+row=26 package=www-reading-advantage check=test reason=pass_log_missing
+row=27 package=www-reading-advantage check=build reason=pass_log_missing
+row=28 package=@reading-advantage/api check=check-types reason=pass_log_missing
+row=29 package=@reading-advantage/api check=lint reason=pass_log_missing
+row=30 package=@reading-advantage/api check=build reason=pass_log_missing
+row=31 package=@reading-advantage/domain check=check-types reason=pass_log_missing
+row=32 package=@reading-advantage/domain check=lint reason=pass_log_missing
+row=33 package=@reading-advantage/db check=check-types reason=pass_log_missing
+row=34 package=@reading-advantage/db check=lint reason=pass_log_missing
+row=35 package=@reading-advantage/db check=build reason=pass_log_missing
+row=36 package=@reading-advantage/auth check=check-types reason=pass_log_missing
+row=37 package=@reading-advantage/auth check=lint reason=pass_log_missing
+row=38 package=@reading-advantage/auth check=test reason=pass_log_missing
+row=39 package=@reading-advantage/auth check=build reason=pass_log_missing
+row=40 package=@reading-advantage/backend check=lint reason=pass_log_missing
+row=41 package=@reading-advantage/backend check=build reason=pass_log_missing
+row=43 package=@reading-advantage/ui check=lint reason=pass_log_missing
+row=44 package=@reading-advantage/ui check=test reason=pass_log_missing
+row=45 package=@reading-advantage/ui check=build reason=pass_log_missing
+row=47 package=@reading-advantage/utils check=lint reason=pass_log_missing
+row=48 package=@reading-advantage/utils check=test reason=pass_log_missing
+row=49 package=@reading-advantage/utils check=build reason=pass_log_missing
+row=50 package=@reading-advantage/activity-runtime check=check-types reason=pass_log_missing
+row=51 package=@reading-advantage/advantage-play-kit check=check-types reason=pass_log_missing
+row=52 package=@reading-advantage/advantage-play-kit-3d check=check-types reason=pass_log_missing
+row=53 package=@reading-advantage/activity-react check=check-types reason=pass_log_missing
+row=54 package=@reading-advantage/auth-client check=check-types reason=pass_log_missing
+row=57 package=@reading-advantage/domain check=build reason=pass_log_missing
+row=58 package=@reading-advantage/domain check=test reason=pass_log_missing
+row=66 package=primary-advantage check=check-types reason=pass_log_missing
+row=67 package=primary-advantage check=build reason=pass_log_missing
+row=72 package=reading-advantage check=build reason=pass_log_missing
+ ❯ tests/security-upgrade-p2-adversarial.test.ts:1071:13
+    1069|     const failures = checkPassLogs(LEDGER_JSON, readRunLog);
+    1070|     if (failures.length > 0) {
+    1071|       throw new Error(`pass log failures count=${failures.length}:\n${…
+       |             ^
+    1072|     }
+    1073|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/security-upgrade-p2-adversarial.test.ts > a pass row cannot hide a failure behind an exit code of zero > holds one exit code label in every pass log of the real ledger
+AssertionError: row=0 package=accounting: expected null not to be null
+ ❯ tests/security-upgrade-p2-adversarial.test.ts:1080:65
+    1078|     for (const item of rows) {
+    1079|       const text = item.log === null ? null : readRunLog(resolveLogPat…
+    1080|       expect(text, `row=${item.index} package=${item.pkg}`).not.toBeNu…
+       |                                                                 ^
+    1081|       const labels = text?.match(/(?:^|\s)exit_code=(\S+)/g) ?? [];
+    1082|       expect(labels.length, `row=${item.index} package=${item.pkg} log…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/security-upgrade-p2-adversarial.test.ts > the real guard code fails the false passes of the guard > fails a lockfile that holds two copies of next and one sits below the floor
+AssertionError: expected 'advisory=GHSA-2464-fhr4-w9xw GHSA-2xp…' to contain 'fixed=16.4.1'
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- fixed=16.4.1[39m
+[31m+ advisory=GHSA-2464-fhr4-w9xw GHSA-2xp9-vwfh-vxw4 GHSA-673q-mjm6-r5xr GHSA-6gpp-xcg3-4w24 GHSA-89xv-2m56-2m9x GHSA-cjq9-62q9-8jv4 GHSA-m99w-x7hq-7vfj GHSA-p293-qw3h-jr36 GHSA-p3m5-59mp-jv5r GHSA-p9j2-gv94-2wf4 GHSA-vcvr-r3jv-pc5j package=next locked=16.4.1 fixed=16.4.6[39m
+[31m+ advisory=GHSA-2464-fhr4-w9xw GHSA-2xp9-vwfh-vxw4 GHSA-673q-mjm6-r5xr GHSA-6gpp-xcg3-4w24 GHSA-89xv-2m56-2m9x GHSA-cjq9-62q9-8jv4 GHSA-m99w-x7hq-7vfj GHSA-p293-qw3h-jr36 GHSA-p3m5-59mp-jv5r GHSA-p9j2-gv94-2wf4 GHSA-vcvr-r3jv-pc5j package=next locked=16.2.9 fixed=16.4.6[39m
+
+ ❯ tests/security-upgrade-p2-adversarial.test.ts:1133:21
+    1131|     const message = guard.evaluateGuard(locked, entries).join("\n");
+    1132|     expect(message).toContain("locked=16.2.9");
+    1133|     expect(message).toContain("fixed=16.4.1");
+       |                     ^
+    1134|   });
+    1135|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/security-upgrade-p2-adversarial.test.ts > the real guard code fails the false passes of the guard > records that an npm alias copy hides below the floor when a good copy is present
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "advisory=GHSA-2464-fhr4-w9xw GHSA-2xp9-vwfh-vxw4 GHSA-673q-mjm6-r5xr GHSA-6gpp-xcg3-4w24 GHSA-89xv-2m56-2m9x GHSA-cjq9-62q9-8jv4 GHSA-m99w-x7hq-7vfj GHSA-p293-qw3h-jr36 GHSA-p3m5-59mp-jv5r GHSA-p9j2-gv94-2wf4 GHSA-vcvr-r3jv-pc5j package=next locked=16.4.1 fixed=16.4.6",[39m
+[31m+ ][39m
+
+ ❯ tests/security-upgrade-p2-adversarial.test.ts:1202:22
+    1200|     const entries = GUARD_ENTRIES.filter((entry) => entry.packageName …
+    1201|     const failures = guard.evaluateGuard(locked, entries);
+    1202|     expect(failures).toEqual([]);
+       |                      ^
+    1203|     expect(locked.get("next")).toEqual(["16.4.1"]);
+    1204|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/security-upgrade-p2-adversarial.test.ts > the real guard code fails the false passes of the guard > passes the real lockfile of the repository
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "advisory=GHSA-5p2g-fcmc-qvqq GHSA-w3rx-r6r6-pgpr missing_line=image-size 2.",[39m
+[31m+ ][39m
+
+ ❯ tests/security-upgrade-p2-adversarial.test.ts:1240:56
+    1238|     const text = readFileSync(LOCKFILE_PATH, "utf8");
+    1239|     const locked = guard.parseLockedVersions(guard.extractPackagesSect…
+    1240|     expect(guard.evaluateGuard(locked, GUARD_ENTRIES)).toEqual([]);
+       |                                                        ^
+    1241|   });
+    1242| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  10 failed | 81 passed (91)
+   Start at  23:18:23
+   Duration  4.15s (transform 156ms, setup 0ms, import 199ms, tests 3.65s, environment 0ms)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6c/N3-control-2.json
+STEP_EXIT_2=1
+COMBINED_EXIT=1
+SWAPFREE_KIB_END=1977140
+DISK_FREE_MB_END=470754
+EXIT=1
+ELAPSED_S=8

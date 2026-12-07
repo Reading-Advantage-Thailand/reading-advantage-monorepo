@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+  "baseline_sha": "488521cf9a34635e0fc775b9307aba6d50de34b6",
+  "role_base_sha": "488521cf9a34635e0fc775b9307aba6d50de34b6",
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "audited_head_sha": "488521cf9a34635e0fc775b9307aba6d50de34b6",
+  "status": "fail",
+  "summary": "The exact 113-test command passed. The direct F4 and F5 mutations were caught, but six variants still pass the two routed guards. No new finding.",
+  "blocking_findings": [
+    "F4 [Blocker] adversarial-testing (kept-routed): The exact j10 row is still matched as raw script text at measure/tests/test_typescript7_native_migration_phase6_packages.py:4821-4827. A copied script with the exact row in a JavaScript comment and a different executed j10 fixture passes the parity guard. Restoring the former incorrect candidate guard also passes that reduced regression proof. Rationale: The original F4 requires the exact fixture in the live corpus, not a comment. The direct removal, rename, one-character edit and bad verdict mutations now fail, but the same routed defect remains.",
+    "F5 [Blocker] adversarial-testing (kept-routed): _unittest_arg_problems at measure/tests/test_typescript7_native_migration_phase6_packages.py:3631-3653 searches every later shell word, without a command boundary or command-position check. Removing the actual P6PhaseTests argument and placing that token in a later echo or printf passes the complete step7 guard. A script with only echo python3 -m unittest plus the named class also passes. Rationale: F5 requires a real argument to the actual unittest invocation. The comment-only and whole quoted-command mutations now fail, but the same routed defect remains."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Role HEAD 488521cf9a34635e0fc775b9307aba6d50de34b6 and candidate HEAD 30de2a8f26cac89312c3948f14fd9b03d6369755 verified.",
+    "F1 withdrawn: mutations 4a, 4b and 4c made the real detector return an empty list. All three parity guards now fail. The config and activity-react scripts load their actual guard through guard-loader.js.",
+    "F2 withdrawn: mutation F2-exact deletes p1 from the original 14-case logs. test_config_parity rejects 13 parsed cases with declared total 14. Mutation 13b also rejects 16 parsed cases with declared total 17.",
+    "F3 withdrawn: mutation 8b adds advProbeField to the live candidate manifest. test_ae_pin_scope fails with G6.0 dirty tree: the pin manifest has uncommitted changes.",
+    "1 CAUGHT: both frozen-candidate guards reject the scratch HEAD, 30de2a8f2 instead of 37caa96df. Detached branch identity normalized solely to exercise the HEAD assertion. (carried; relevant code unchanged)",
+    "2 CAUGHT: remove config selector and model post-install resolution by removing its local TypeScript override. test_config_pin_intact rejects 7.0.2; closeout-resolution.js exit 1 with PIN_ROWS_HOLD=0. No install or network. (carried; relevant code unchanged)",
+    "3 CAUGHT: append bare TypeScript import with // never use this. test_config_class retains the A7 filter-word hit. (carried; relevant code unchanged)",
+    "5 CAUGHT: replace the cost vi.mock typescript5 specifier with typescript. test_ae_cost_mock_follows_analyzer fails. (carried; relevant code unchanged)",
+    "6 CAUGHT: types [\"*\"] fails test_ae_types_narrow; skipLibCheck true fails escape_added. (carried; relevant code unchanged)",
+    "7 CAUGHT: ^0.28.1 esbuild range fails test_domain_declared. (carried; relevant code unchanged)",
+    "8 CAUGHT: new field fails _pin_scope_problems on commit bytes and test_ae_pin_scope on the live scratch manifest. (carried; relevant code unchanged)",
+    "9 CAUGHT: candidate gate points to the control log. test_p61_gates detects the absent candidate TREE_DIR. (carried; relevant code unchanged)",
+    "10 CAUGHT: actual P6.3 lock gains undeclared adv-undeclared importer entry; _lock_scope_problems rejects it. (carried; relevant code unchanged)",
+    "11 CAUGHT: actual P6.3 lock loses qrcode importer entry; _lock_scope_problems rejects it. (carried; relevant code unchanged)",
+    "12 CAUGHT: actual P6.3 lock adds adv-new-package@1.0.0 key; _lock_scope_problems rejects it. (carried; relevant code unchanged)",
+    "13 CAUGHT: p1 deleted from script gives 16 instead of 17. Deleting only the log row also fails. The original 13/14 fixture fails. (carried; relevant code unchanged)",
+    "14 CAUGHT: add extra FAIL name to both raw AI and architecture suite logs and increase failed count. BE-P6-2 and the combined BE-P6-1/3 exception checks reject the broadened sets. (carried; relevant code unchanged)",
+    "15 CAUGHT: scratch typescript5 resolves installed manifest version 7.0.2. test_ae_tsx_load rejects it. (carried; relevant code unchanged)",
+    "16 CAUGHT: pre-fold utils manifest with folded owner record fails test_watch_folded_or_owned. (carried; relevant code unchanged)",
+    "17 CAUGHT: cumulative patch ends at P6.6 ace4739f6 instead of P6.7 30de2a8f2. test_p67_all_patch rejects it. (carried; relevant code unchanged)",
+    "18 CAUGHT: control test-name key differs from N3 expected key. _root_name_problems rejects missing and extra keys. (carried; relevant code unchanged)",
+    "20 CAUGHT: replace every config corpus source with a positive hit, then with a clean source; preserve all case IDs and class labels. Both runs fail. (carried; relevant code unchanged)",
+    "4 CAUGHT: config and tutorial empty-detector results carried; activity-react empty body rerun caught.",
+    "19 CAUGHT: config control-for-both result carried; activity-react control-for-both loader rerun caught.",
+    "Targeted replay at 488521c: 24 variants ran; 18 caught and 6 missed. All six misses are kept-routed F4/F5 variants. No new finding.",
+    "21a, 21b, 21c: CAUGHT, removing j10 or the whole class, including matching reduced logs.",
+    "22a, 22b: CAUGHT, restoring former guard with original corpus or dropping j10 with corresponding records.",
+    "F4-renamed: CAUGHT, j10 changed to j10-renamed in script and logs.",
+    "F4-one-char: CAUGHT, x changed to y in fixture.",
+    "F4-log-verdict: CAUGHT, recorded j10 old/new verdict changed to clean.",
+    "F4-log-row-absent: CAUGHT, deleted j10 from both logs and adjusted totals.",
+    "F4-comment-row: MISSED (kept-routed F4), exact j10 literal in comment but actual row has different fixture without the JSDoc. Both detectors agree on the alternate fixture.",
+    "F4-comment-row-old-guard: MISSED (kept-routed F4), same altered corpus plus former candidate guard restores regression while parity remains green.",
+    "23 CAUGHT: record ran/ok_lines changed to 112.",
+    "24a and 24b CAUGHT: invocation token removed with or without the comment.",
+    "F5-quoted-whole-command CAUGHT: actual invocation replaced by an echo with one quoted command string.",
+    "F5-echo-after MISSED (kept-routed F5): required token occurs only in later echo after &&.",
+    "F5-echo-next-line MISSED (kept-routed F5): token only in echo on a separate line.",
+    "F5-echo-only MISSED (kept-routed F5): script has no actual unittest invocation.",
+    "F5-unrelated-quoted-token MISSED (kept-routed F5): token in a separate quoted printf argument.",
+    "25 CAUGHT: raw EXIT=1 versus recorded 0.",
+    "26 CAUGHT: historical 100-test C7 log and matching record.",
+    "26b CAUGHT: missing P6PhaseTests result name with 113 count preserved.",
+    "The actual candidate and executed corpus are unchanged and valid. The new role diff is test, plan, metadata and log only. Carried results are from bdbb91e/c862362; the changed guards and affected variants were rerun.",
+    "Exact PROJECT_TESTS from red-bdbb91e-p6ra3.log reran through heavy-run: exit 0, 113 tests in 26.720s, OK.",
+    "Third-round limit: no further remediation round authorized. F4 and F5 are kept-routed findings, not new findings. Escalate the remaining risks to the orchestrator for human disposition; no new tech-debt item arose.",
+    "Scratch worktree removed (exit 0). Final audited role HEAD 488521cf9a34635e0fc775b9307aba6d50de34b6, candidate HEAD 30de2a8f26cac89312c3948f14fd9b03d6369755, and frozen Phase 5 candidate HEAD 37caa96df37c53f2b60c5bc05d701f3931c86c65. All three git status --short outputs are empty. No commits, network, or push."
+  ],
+  "commands": [
+    "cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P6_PHASE_BASE=39af6fb5df2c5c3393b1c115202b894905aca449 P6_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P6_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P6_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P6_GREEN_COMMITS=\"1b56ab5d95fefcb3d83d924dfcb8a6093bd6d476 2c9efd114d34fbca82d1eb814c54ef0ae430425f 9a2a8a4badcf549e42bcce8d39648b3cfa749b51 4f3a71544c747f71d4ab015ef104537953622fc4 33dc5c0739ddb44013debedf4523a818905222c2 5a8f0df2cd5be16547621f33b2bf7b726245b2d6 bf44bba7c518b6ad161bacbeb39701ceb38784f4 9b80af1bd6aefc2a2fa70fb0b8308aac642f12de f94ad1fff5febe02b6e4f213cd1d7c257b0938d0 98a89217e0f5adc3b72fa690f60de04501e1b15c de158f5df0e1c2a027d9f67b41f43fe1f741ab69 5ce9017ab33a690366670f623fdd3448fa422b59 91a7735e1f1057bb1bed18804500299d7f1a1900 9163d475856d74499b34e15dd15e5c72ee73f466 23fb2455141041c6ad90a8fe883957d257291857 9eb6e1a74e67d6c7c4074c2e3876e2f48bac1681 7a7a6b7a0691f44025071bccd9cd381341a98475 ddc580c68eb73de06c96199e06c3583b158af7c8 d642750f812f0da9e45e9028c8cd87729f698831 7a96ae8d97038baba8c72dde5b5f384e7a0e88c1 fb252b34b46165ac01c5c4d11ffad9fbf57844b1 efe8ad66227a3e7b36242991a1d95c4a6a113c11 f16546b7b3d7ee133d4f390e8b6eb1e514ee0c57 894cf33aff331ac0ec60bd0ca3923767e711735d bf8775ee36be1f263cc4602257e9da3e1de87618 5cebd77b562d1409dc32427ea240599ab7f0b589 1bb4057844cc1c08a2f112c905b815c999b4029a 7f4af1ce06788817f4df7737fc50c85a14688d0b 2b7e5a51afb3c7922f2505d4e969effe03d72a35 133bc10884e77e8d5cb85fcb8796fb9f980f8fb9 0b823c59aedf5c184fdb2c1ac0a45365d7347392 5fca6b9861d4d18450781efb854b6d0a465bf5f4 4cf30e9cb0a1f09447c2ee8d6e05e51af45ec8aa 22c09102522845b5787c3246f129f4b0222c0798 f5a4097feb8ac4c3da33b201220b76737eefc5e3 c9af499b33d1a99ec2a67782406b7fe4105e0100 51ab32d07d8b407ab42908d837b694506f207b26 39fbb2f6d15faf76e21288c036fc4c1b8af244bf\" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests measure.tests.test_typescript7_native_migration_phase6_packages.P6AiTests measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityTutorialTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ArchitectureTests measure.tests.test_typescript7_native_migration_phase6_packages.P6WatchDtsTests measure.tests.test_typescript7_native_migration_phase6_packages.P6PhaseTests",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-adv6-scratch/.adv && PYTHONDONTWRITEBYTECODE=1 python3 -u final-attacks.py\""
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [
+    "F4 kept-routed: the exact fixture can exist only in a comment, allowing reversion of the prior corrected guard.",
+    "F5 kept-routed: a separate shell command or non-invocation may supply the class token without running it."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The actual candidate and complete 113-test command pass; the routed test defenses still admit false evidence."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "Direct F4/F5 mutations fail, but six variants return exit 0."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff bdbb91e..488521c changes only test, plan, metadata and role log."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every affected variant is executed on copied evidence and the exact full test command exits 0."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+GATE=P6.4-tests-control
+CMD=cd packages/activity-react && timeout 600 corepack pnpm@11.8.0 exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6/P6.4-tests-control.json
+START_EPOCH=1796215898
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.04
+MEMAVAIL_MB_START=17310
+SWAPFREE_KIB_START=2279608
+DISK_FREE_MB=462858
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/activity-react
+
+ ✓ src/__tests__/interactive-player.test.tsx (10 tests) 294ms
+ ✓ src/__tests__/controller-adapters.test.ts (2 tests) 8ms
+ ✓ src/__tests__/tutorial-activity-panel.test.tsx (3 tests) 141ms
+ ❯ src/__tests__/package-boundaries.test.ts (3 tests | 1 failed) 71ms
+     ✓ keeps recursive production imports framework, server, database, and provider neutral 45ms
+     ✓ documents every exported declaration at the package boundary 14ms
+     × cold-imports every built public entry point 11ms
+ ✓ src/__tests__/player-policy.test.ts (3 tests) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/package-boundaries.test.ts > activity React package boundaries > cold-imports every built public entry point
+AssertionError: promise rejected "Error: Cannot find module 'file:///home/d… { …(2) }" instead of resolving
+ ❯ src/__tests__/package-boundaries.test.ts:57:87
+     55|     const distRoot = join(sourceRoot, "..", "dist");
+     56|     for (const file of ["index.js", "controllers.js", "testing.js"]) {
+     57|       await expect(import(`${pathToFileURL(join(distRoot, file)).href}…
+       |                                                                                       ^
+     58|     }
+     59|   });
+
+Caused by: Error: Cannot find module 'file:///home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/activity-react/dist/index.js?cold=index.js' imported from /home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/activity-react/src/__tests__/package-boundaries.test.ts
+ ❯ src/__tests__/package-boundaries.test.ts:57:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 20 passed (21)
+   Start at  19:51:38
+   Duration  3.88s (transform 193ms, setup 541ms, import 392ms, tests 516ms, environment 1.95s)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6/P6.4-tests-control.json
+SWAPFREE_KIB_END=2279676
+DISK_FREE_MB_END=462841
+EXIT=1
+ELAPSED_S=4

@@ -1,0 +1,22 @@
+GATE=P8.3-advantage-play-kit-tests-ctl
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/tests-job8.sh /home/daniebo/Desktop/rama-worktrees/ts7-control-p8 packages/advantage-play-kit /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/raw-logs/P8.3-advantage-play-kit-tests-ctl.json 900
+START_EPOCH=1796404697
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.19
+MEMAVAIL_MB_START=24332
+SWAPFREE_KIB_START=11663780
+DISK_FREE_MB=430028
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/raw-logs/P8.3-advantage-play-kit-tests-ctl.json
+VITEST_OUTPUT_LINES=1
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/raw-logs/P8.3-advantage-play-kit-tests-ctl.json
+TESTS_PASSED=755
+TESTS_FAILED=0
+Tests  755 passed (755)
+TESTS_EXIT=0
+SWAPFREE_KIB_END=11666428
+DISK_FREE_MB_END=428838
+EXIT=0
+ELAPSED_S=79

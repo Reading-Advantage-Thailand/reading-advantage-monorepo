@@ -1,0 +1,484 @@
+{
+  "schema_version": "p5-candidate-record-1",
+  "phase_base_sha": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "ts7_chosen": "7.0.2",
+  "candidate": {
+    "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate",
+    "branch": "ts7/candidate-p5",
+    "commit": "37caa96df37c53f2b60c5bc05d701f3931c86c65"
+  },
+  "install": {
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K1-install.log",
+    "first_exit": 0,
+    "frozen_exit": 0
+  },
+  "cli": {
+    "candidate_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K3-candidate-cli.log",
+    "control_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K3-control-cli.log",
+    "show_config_exit": 0
+  },
+  "lock_scan": {
+    "replay_exit": 0,
+    "added_keys": [
+      "'@typescript-eslint/eslint-plugin@8.61.0'",
+      "'@typescript-eslint/parser@8.61.0'",
+      "'@typescript-eslint/project-service@8.61.0'",
+      "'@typescript-eslint/scope-manager@8.61.0'",
+      "'@typescript-eslint/tsconfig-utils@8.61.0'",
+      "'@typescript-eslint/type-utils@8.61.0'",
+      "'@typescript-eslint/types@8.61.0'",
+      "'@typescript-eslint/typescript-estree@8.61.0'",
+      "'@typescript-eslint/utils@8.61.0'",
+      "'@typescript-eslint/visitor-keys@8.61.0'",
+      "'@typescript/typescript-aix-ppc64@7.0.2'",
+      "'@typescript/typescript-darwin-arm64@7.0.2'",
+      "'@typescript/typescript-darwin-x64@7.0.2'",
+      "'@typescript/typescript-freebsd-arm64@7.0.2'",
+      "'@typescript/typescript-freebsd-x64@7.0.2'",
+      "'@typescript/typescript-linux-arm64@7.0.2'",
+      "'@typescript/typescript-linux-arm@7.0.2'",
+      "'@typescript/typescript-linux-loong64@7.0.2'",
+      "'@typescript/typescript-linux-mips64el@7.0.2'",
+      "'@typescript/typescript-linux-ppc64@7.0.2'",
+      "'@typescript/typescript-linux-riscv64@7.0.2'",
+      "'@typescript/typescript-linux-s390x@7.0.2'",
+      "'@typescript/typescript-linux-x64@7.0.2'",
+      "'@typescript/typescript-netbsd-arm64@7.0.2'",
+      "'@typescript/typescript-netbsd-x64@7.0.2'",
+      "'@typescript/typescript-openbsd-arm64@7.0.2'",
+      "'@typescript/typescript-openbsd-x64@7.0.2'",
+      "'@typescript/typescript-sunos-x64@7.0.2'",
+      "'@typescript/typescript-win32-arm64@7.0.2'",
+      "'@typescript/typescript-win32-x64@7.0.2'",
+      "typescript-eslint@8.61.0",
+      "typescript@7.0.2"
+    ],
+    "removed_keys": [],
+    "flagged": [
+      {
+        "key": "'@typescript-eslint/eslint-plugin@8.61.0'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript-eslint/parser@8.61.0'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript-eslint/project-service@8.61.0'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript-eslint/scope-manager@8.61.0'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript-eslint/tsconfig-utils@8.61.0'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript-eslint/type-utils@8.61.0'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript-eslint/types@8.61.0'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript-eslint/typescript-estree@8.61.0'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript-eslint/utils@8.61.0'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript-eslint/visitor-keys@8.61.0'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-aix-ppc64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-darwin-arm64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-darwin-x64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-freebsd-arm64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-freebsd-x64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-linux-arm64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-linux-arm@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-linux-loong64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-linux-mips64el@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-linux-ppc64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-linux-riscv64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-linux-s390x@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-linux-x64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-netbsd-arm64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-netbsd-x64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-openbsd-arm64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-openbsd-x64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-sunos-x64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-win32-arm64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "'@typescript/typescript-win32-x64@7.0.2'",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "typescript-eslint@8.61.0",
+        "install_script": false,
+        "binary": false
+      },
+      {
+        "key": "typescript@7.0.2",
+        "install_script": false,
+        "binary": true
+      }
+    ],
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K1-lock-scan.log"
+  },
+  "resolution": [
+    {
+      "tool": "typescript-eslint",
+      "scope": "@reading-advantage/config",
+      "mechanism": "override-selector",
+      "package_dir": "packages/config",
+      "specifier": "typescript",
+      "resolved_version": "5.9.3",
+      "probe_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K2-resolution.log"
+    },
+    {
+      "tool": "architecture-enforcement-analyzer",
+      "scope": "@reading-advantage/architecture-enforcement",
+      "mechanism": "alias-dependency",
+      "package_dir": "packages/architecture-enforcement",
+      "specifier": "typescript5",
+      "resolved_version": "5.9.3",
+      "probe_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K2-resolution.log"
+    },
+    {
+      "tool": "marketing-phase-7-i18n-checker",
+      "scope": "marketing",
+      "mechanism": "alias-dependency",
+      "package_dir": "apps/marketing",
+      "specifier": "typescript5",
+      "resolved_version": "5.9.3",
+      "probe_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K2-resolution.log"
+    }
+  ],
+  "bin_check": [
+    {
+      "dir": ".",
+      "resolved_version": "7.0.2"
+    },
+    {
+      "dir": "apps/accounting",
+      "resolved_version": null
+    },
+    {
+      "dir": "apps/accounts",
+      "resolved_version": null
+    },
+    {
+      "dir": "apps/activity-vinext-fixture",
+      "resolved_version": null
+    },
+    {
+      "dir": "apps/advantage-games",
+      "resolved_version": null
+    },
+    {
+      "dir": "apps/codecamp-advantage",
+      "resolved_version": null
+    },
+    {
+      "dir": "apps/marketing",
+      "resolved_version": null
+    },
+    {
+      "dir": "apps/primary-advantage",
+      "resolved_version": null
+    },
+    {
+      "dir": "apps/reading-advantage",
+      "resolved_version": null
+    },
+    {
+      "dir": "apps/sales-advantage",
+      "resolved_version": null
+    },
+    {
+      "dir": "apps/science-advantage",
+      "resolved_version": null
+    },
+    {
+      "dir": "apps/storytime",
+      "resolved_version": null
+    },
+    {
+      "dir": "apps/workbooks",
+      "resolved_version": null
+    },
+    {
+      "dir": "apps/www-reading-advantage",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/activity-react",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/activity-runtime",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/activity-tutorial",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/advantage-play-kit",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/advantage-play-kit-3d",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/ai",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/api",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/architecture-enforcement",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/auth",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/auth-client",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/avatar-kit",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/backend",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/codecamp-knowledge",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/config",
+      "resolved_version": "5.9.3"
+    },
+    {
+      "dir": "packages/db",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/domain",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/game-cartridges",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/game-cartridges-3d",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/game-contracts",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/knowledge-space-core",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/knowledge-space-practice",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/mastery-runtime-compat",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/practice-core",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/sales-knowledge",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/srs-engine",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/storage",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/types",
+      "resolved_version": null
+    },
+    {
+      "dir": "packages/webhooks",
+      "resolved_version": null
+    },
+    {
+      "dir": "services/session-service",
+      "resolved_version": null
+    },
+    {
+      "dir": "services/worker",
+      "resolved_version": null
+    }
+  ],
+  "node_note": {
+    "node_version": "24.19.0",
+    "native_jest_config_loading": true,
+    "min_native": "22.18"
+  },
+  "gates_record": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/candidate-gates.json",
+  "no_pin_edits": [
+    {
+      "tool": "domain-print-sync",
+      "replacement": "esbuild transformSync (loader ts, format cjs, target es2022) and a module argument in the evaluator",
+      "files": [
+        "packages/domain/src/primary-books/print/sync.ts",
+        "tests/security-upgrade-adversarial.test.ts",
+        "tests/security-upgrade-p2-adversarial.test.ts"
+      ]
+    },
+    {
+      "tool": "activity-tutorial-checker",
+      "replacement": "oxc-parser parseSync (lang ts, preserveParens) over ESTree nodes; parameter names follow the TypeScript parser (default value and rest marker keep the identifier)",
+      "files": [
+        "packages/activity-tutorial/src/checker.ts"
+      ]
+    },
+    {
+      "tool": "ts-node",
+      "replacement": "tsx for the two backfill scripts of apps/reading-advantage/package.json; native Node TypeScript loading of the jest configs; jest.config.ts keeps the control tsconfig options",
+      "files": [
+        "apps/reading-advantage/package.json",
+        "apps/reading-advantage/jest.config.ts",
+        "apps/advantage-games/jest.config.ts"
+      ]
+    },
+    {
+      "tool": "tsup-dts",
+      "replacement": "tsup without dts, then tsc -p tsconfig.build.json --emitDeclarationOnly (the pattern of packages/game-cartridges); packages/utils and packages/ui add dev:dts (tsc --emitDeclarationOnly --watch) beside dev",
+      "files": [
+        "packages/utils/package.json",
+        "packages/utils/tsconfig.build.json",
+        "packages/ui/package.json",
+        "packages/ui/tsconfig.build.json",
+        "packages/avatar-kit/package.json",
+        "packages/avatar-kit/tsconfig.build.json",
+        "packages/game-contracts/package.json",
+        "packages/game-contracts/tsconfig.build.json",
+        "packages/auth-client/package.json",
+        "packages/auth-client/tsconfig.build.json",
+        "packages/ui/tsup.config.ts",
+        "packages/auth-client/tsup.config.ts"
+      ]
+    }
+  ],
+  "jest_transform": {
+    "app": "apps/reading-advantage",
+    "cause": "next/jest runs the root tsc --showConfig; TypeScript 7 prints only the options that the files set, the TypeScript 5.9.3 CLI also prints the derived options and plugins",
+    "fix": "jest.config.ts runs tsc --showConfig of the typescript5 copy for that read only and passes the result as the jsConfig compilerOptions of the swc transform"
+  }
+}

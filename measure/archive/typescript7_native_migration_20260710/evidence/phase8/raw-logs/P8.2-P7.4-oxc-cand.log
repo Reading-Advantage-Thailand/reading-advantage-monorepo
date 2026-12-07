@@ -1,0 +1,17 @@
+GATE=P8.2-P7.4-oxc-cand
+CMD=cd apps/marketing && node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/dist-probe.js /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+START_EPOCH=1796403155
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.49
+MEMAVAIL_MB_START=23331
+SWAPFREE_KIB_START=11642724
+DISK_FREE_MB=431797
+DIST_CHECKER_IMPORT=oxc-parser
+DIST_LOAD_OK=1
+SWAPFREE_KIB_END=11642724
+DISK_FREE_MB_END=431797
+EXIT=0
+ELAPSED_S=0

@@ -1,0 +1,5 @@
+CMD=npm view typescript-eslint peerDependencies version --json
+NPM_VIEW_EXIT=0
+TSE_LATEST_VERSION=8.74.0
+TSE_PEER_TYPESCRIPT=>=4.8.4 <6.1.0
+TSE_PEER_ADMITS_7_0_2=false

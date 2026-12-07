@@ -1,0 +1,29 @@
+GATE=P7-closeout-N4
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N4 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+START_EPOCH=1796310189
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.75
+MEMAVAIL_MB_START=14390
+SWAPFREE_KIB_START=7644408
+DISK_FREE_MB=464251
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/marketing
+
+ ✓ app/__tests__/phase-7-i18n-lang.red.test.tsx (145 tests) 1332ms
+     ✓ matches html lang to the explicit locale or current visible-language witness  1010ms
+
+ Test Files  1 passed (1)
+      Tests  145 passed (145)
+   Start at  22:03:09
+   Duration  1.81s (transform 172ms, setup 0ms, import 385ms, tests 1.33s, environment 0ms)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json/N4-candidate-1.json
+STEP_EXIT_1=0
+COMBINED_EXIT=0
+SWAPFREE_KIB_END=7644420
+DISK_FREE_MB_END=464249
+EXIT=0
+ELAPSED_S=2

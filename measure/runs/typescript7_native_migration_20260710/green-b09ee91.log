@@ -1,0 +1,47 @@
+Measure Jr Green log (evidence-only step for Phase 5 acceptance), Phase 5, track typescript7_native_migration_20260710.
+Model: claude-agent/sonnet#high (picker run_id 6970). No coder was spawned.
+
+Checks at start: HEAD was b09ee9168b80861ec6719b0c66c0b663fe46490a (strategy amendment 7a.13 at 68b35e0b1). The role worktree was clean.
+The candidate tree stayed at 37caa96df37c53f2b60c5bc05d701f3931c86c65 and was not touched. No product file, no test, and no plan marker changed.
+
+(1) P2B, the Phase 2 baseline observation (7a.13). Command exactly as in 7a.13, from the role worktree, at HEAD b09ee9168:
+  output: evidence/phase5/raw-logs/P2-baseline-post-H0.log
+  result: EXIT=1. Ran 36 tests. FAILED (failures=5). No errors= part.
+  failing tests (5): P2T1PeerNoteTests.test_repo_values_are_cited; P2T2ScopeTests.test_green_commits_in_scope; P2T2ScopeTests.test_lock_diff_in_scope;
+                     P2T3ResolvedNoteTests.test_gate_results_complete; P2T3ResolvedNoteTests.test_probe_logs_hold_status.
+  extra_failures: none. missing_known: none. The observed set equals the known_red_set of 7a.8.
+  record: evidence/phase5/phase2-baseline.json (keys of 7a.13; written by scripts/build_phase2_baseline.py from the labeled lines of the log).
+
+(2) Fresh H2 on the control (the role branch), the closeout run. Under heavy-run.sh at p2 with the wrapper scripts/gate.sh, command as 7a.7 H2 plus the JSON reporter:
+  CI=true timeout 600 corepack pnpm@11.8.0 exec vitest run tests/security-upgrade-version-guard.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=<probe json folder>/H2-closeout.json
+  log: evidence/phase5/raw-logs/H2-closeout.log. HEAVY_RUN_ACTIVE=1, HEAVY_PRIORITY=p2, NODE_VERSION=24.19.0, START_EPOCH=1796204362, ELAPSED_S=3.
+  result: EXIT=1. "Test Files  1 failed (1)". "Tests  1 failed | 29 passed (30)".
+  failing set (1): tests/security-upgrade-version-guard.test.ts::live version guard fails while any locked version sits below the fixed version of a critical or high advisory.
+  failure message: "version-guard failures (1):" and "advisory=GHSA-5p2g-fcmc-qvqq GHSA-w3rx-r6r6-pgpr missing_line=image-size 2." and no other advisory= line.
+  pin test: "workspace contract keeps the ten override pins exact and allows only a same-line floor pin" is in the passed set.
+  git diff --quiet P5_PHASE_BASE HEAD -- <guard test, pnpm-lock.yaml, pnpm-workspace.yaml, **/package.json>: exit 0.
+  git diff --quiet HEAD -- <the same paths>: exit 0.
+  control record (control-gates.json, h2_version_guard): control_red true, same failing test, same cause line.
+  BE-1 verdict: all six conditions hold. The record says "H2 passed under baseline exception BE-1". It does not say "H2 passed".
+  record: evidence/phase5/h2-closeout.json (conditions recomputed from the fresh log and the JSON report by scripts/build_h2_closeout.py).
+
+Evidence commit: b320fb13e. It adds only files under evidence/phase5 (two records, two raw logs, two scripts).
+Green command rerun once after the commit, with P5_GREEN_COMMITS extended by b320fb1: exit 0, Ran 81 tests, 81 ok, OK, no errors= part.
+
+GREEN_TEST_COMMAND:
+cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P5_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P5_GREEN_COMMITS="489f608 50fc880 e16446a 0be12f5 6113f58 ebe557b 98d96ee 007afe4 390cdc4 6691b29 b357cc9 b320fb1" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5ScopeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GuardProofTests
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 5: Tooling exceptions (future, 1 to 2 working days)
+baseline_sha: b2ae75e27ba970f5619481c704c857cfa846a8c4
+commits: b320fb13e (P2B record, fresh H2 closeout record, raw logs, two scripts); the log commit follows b320fb13e. Candidate commit 37caa96df unchanged (never pushed).
+resulting_head: the log commit that follows b320fb13e (role_base b09ee9168)
+tests_run: GREEN_TEST_COMMAND above, exit 0, Ran 81, 81 ok, OK; P2B exit 1 (Ran 36, failures=5, equal to the known red set); H2 closeout exit 1 (1 failed, 29 passed of 30; BE-1 verdict pass under exception)
+files_changed: measure/tracks/typescript7_native_migration_20260710/evidence/phase5/{h2-closeout.json,phase2-baseline.json,raw-logs/H2-closeout.log,raw-logs/P2-baseline-post-H0.log,scripts/build_h2_closeout.py,scripts/build_phase2_baseline.py}; measure/runs/typescript7_native_migration_20260710/green-b09ee91.log
+plan_updates: none (no marker changed)
+known_failures: P2B: the five known-red Phase 2 tests. H2: the image-size advisory row under BE-1. Both are baseline facts and not about TypeScript 7.
+handoff: Phase acceptance can read evidence/phase5/phase2-baseline.json for F3 and evidence/phase5/h2-closeout.json for F1. The candidate tree stays clean and is never pushed. Facts changed: none.
+END_MEASURE_AGENT_RESULT

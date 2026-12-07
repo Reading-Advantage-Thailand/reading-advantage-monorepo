@@ -1,0 +1,241 @@
+steps:
+  - name: node:22-alpine
+    id: metadata
+    entrypoint: sh
+    args:
+      - -ceu
+      - |
+        echo "CB_BUILD_ID=$BUILD_ID"
+        echo "CB_SOURCE_COMMIT=${_SOURCE_COMMIT}"
+        echo "CB_IMAGE=node:22-alpine"
+        echo "CB_NODE_VERSION=$(node --version)"
+        corepack enable
+        corepack prepare pnpm@11.8.0 --activate
+        echo "CB_PNPM_VERSION=$(pnpm --version)"
+        echo "CB_NPROC=$(node -p 'require("node:os").availableParallelism()')"
+        echo "CB_MEMTOTAL_KB=$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
+
+  - name: node:22-alpine
+    id: install
+    entrypoint: sh
+    args:
+      - -ceu
+      - |
+        corepack enable
+        corepack prepare pnpm@11.8.0 --activate
+        set +e
+        pnpm install --frozen-lockfile > /workspace/.p9-install.log 2>&1
+        FROZEN_RC=$?
+        set -e
+        cat /workspace/.p9-install.log
+        echo "FROZEN_EXIT=$$FROZEN_RC"
+        test "$$FROZEN_RC" -eq 0
+        cd /workspace/apps/primary-advantage
+        echo "TSC_VERSION=$(corepack pnpm@11.8.0 exec tsc --version 2>&1 | tail -1)"
+        echo "RESOLVED_typescript_primary-advantage=$(node -p 'require(require.resolve("typescript/package.json")).version')"
+        echo "RESOLVED_oxc-parser_primary-advantage=$(node -p 'require(require.resolve("oxc-parser/package.json")).version')"
+
+  - name: node:22-alpine
+    id: prebuild
+    entrypoint: sh
+    args:
+      - -ceu
+      - |
+        cd /workspace
+        corepack enable
+        corepack prepare pnpm@11.8.0 --activate
+        FILTER='primary-advantage^...'
+        DIRS="$(corepack pnpm@11.8.0 --filter "$$FILTER" exec pwd 2>/dev/null | grep '^/workspace/' | sort -u)"
+        echo "BUILD_PACKAGE_COUNT=$(printf '%s\n' "$$DIRS" | grep -c .)"
+        for dir in $$DIRS; do rm -rf "$$dir/dist"; done
+        set +e
+        timeout 1700 corepack pnpm@11.8.0 --workspace-concurrency=1 \
+          --filter "$$FILTER" run --if-present build \
+          > /workspace/.p9-prebuild.log 2>&1
+        PREBUILD_RC=$?
+        set -e
+        cat /workspace/.p9-prebuild.log
+        echo "PREBUILD_EXIT=$$PREBUILD_RC"
+        echo "PREBUILD_TSC_VERSION=$(corepack pnpm@11.8.0 exec tsc --version 2>&1 | tail -1)"
+        CHECKER=/workspace/packages/activity-tutorial/dist/checker.js
+        if [ -f "$$CHECKER" ]; then
+          CHECKER_IMPORT="$(grep -oE "from ['\"](typescript|oxc-parser)['\"]" "$$CHECKER" | head -1 | sed -E "s/from ['\"]//; s/['\"]$//")"
+          echo "DIST_CHECKER_IMPORT=$${CHECKER_IMPORT:-none}"
+        else
+          echo 'DIST_CHECKER_IMPORT=missing'
+        fi
+        cd /workspace/apps/primary-advantage
+        echo 'PREBUILD_SCRIPT_RAN=1'
+        set +e
+        timeout 300 corepack pnpm@11.8.0 run sync:3d-assets \
+          > /workspace/.p9-sync-assets.log 2>&1
+        SYNC_RC=$?
+        set -e
+        cat /workspace/.p9-sync-assets.log
+        echo "SYNC_ASSETS_EXIT=$$SYNC_RC"
+        test "$$PREBUILD_RC" -eq 0
+        test "$$SYNC_RC" -eq 0
+
+  - name: node:22-alpine
+    id: build
+    entrypoint: sh
+    args:
+      - -ceu
+      - |
+        cd /workspace/apps/primary-advantage
+        corepack enable
+        corepack prepare pnpm@11.8.0 --activate
+        echo "TSC_VERSION=$(corepack pnpm@11.8.0 exec tsc --version 2>&1 | tail -1)"
+        echo "RESOLVED_typescript_primary-advantage=$(node -p 'require(require.resolve("typescript/package.json")).version')"
+        cp tsconfig.json /workspace/.p9-tsconfig-before
+        rm -rf .next tsconfig.tsbuildinfo
+        if [ ! -e .next ] && [ ! -e tsconfig.tsbuildinfo ]; then
+          echo 'COLD_STATE=1'
+        else
+          echo 'COLD_STATE=0'
+        fi
+        export NODE_ENV=production
+        export NEXT_TELEMETRY_DISABLED=1
+        export NEXT_PUBLIC_STORAGE_BUCKET_NAME=${_NEXT_PUBLIC_STORAGE_BUCKET_NAME}
+        export P9_PROBE_OUT=/workspace/.p9-probe.jsonl
+        export P9_PROBE_ROOT_VERSION="$(node -p 'require("/workspace/node_modules/typescript/package.json").version')"
+        rm -f "$$P9_PROBE_OUT"
+        echo 'BUILD_ENV_NAMES=NODE_ENV,NEXT_TELEMETRY_DISABLED,NEXT_PUBLIC_STORAGE_BUCKET_NAME'
+        echo "BUILD_ENV_VALUE_NEXT_PUBLIC_STORAGE_BUCKET_NAME=$$NEXT_PUBLIC_STORAGE_BUCKET_NAME"
+        BUILD_SCRIPT="$(node -p 'require("./package.json").scripts.build')"
+        INLINE_OPTIONS="$(printf '%s' "$$BUILD_SCRIPT" | sed -nE 's/^NODE_OPTIONS=([^ ]+) next build.*/\1/p')"
+        echo "BUILD_SCRIPT=$$BUILD_SCRIPT"
+        echo "BUILD_NODE_OPTIONS=$$INLINE_OPTIONS --require /workspace/measure/runs/typescript7_native_migration_20260710/p9/build-probe.js"
+        START_SECONDS="$(date +%s)"
+        set +e
+        NODE_OPTIONS="$$INLINE_OPTIONS --require /workspace/measure/runs/typescript7_native_migration_20260710/p9/build-probe.js" \
+          timeout 1700 corepack pnpm@11.8.0 exec next build \
+          > /workspace/.p9-build.log 2>&1
+        BUILD_RC=$?
+        set -e
+        cat /workspace/.p9-build.log
+        echo "BUILD_SECONDS=$(( $(date +%s) - START_SECONDS ))"
+        echo 'BUILD_MAX_RSS_KB=not available'
+        if cmp -s /workspace/.p9-tsconfig-before tsconfig.json; then
+          echo 'TSCONFIG_UNCHANGED=1'
+        else
+          echo 'TSCONFIG_UNCHANGED=0'
+        fi
+        if [ -f next-env.d.ts ]; then
+          echo 'NEXT_ENV_PRESENT=1'
+        else
+          echo 'NEXT_ENV_PRESENT=0'
+        fi
+        echo "BUILD_EXIT=$$BUILD_RC"
+        printf '%s\n' "$$BUILD_RC" > /workspace/.p9-build-exit
+        test "$$BUILD_RC" -eq 0
+
+  - name: node:22-alpine
+    id: build-summary
+    entrypoint: sh
+    args:
+      - -ceu
+      - |
+        # BUILD_TSC_SPAWNS, BUILD_TSC_ARGV1, BUILD_TSC_PKG_VERSION, BUILD_TS_API_REQUESTS, BUILD_BUILDINFO_VERSION
+        node measure/runs/typescript7_native_migration_20260710/p9/build-summary.js \
+          /workspace/.p9-probe.jsonl /workspace apps/primary-advantage
+
+  - name: node:22-alpine
+    id: standalone-probe
+    entrypoint: sh
+    args:
+      - -ceu
+      - |
+        STANDALONE=/workspace/apps/primary-advantage/.next/standalone
+        SERVER="$$STANDALONE/apps/primary-advantage/.next/server"
+        if [ -f "$$STANDALONE/apps/primary-advantage/server.js" ]; then
+          echo 'STANDALONE_SERVER_JS=1'
+        else
+          echo 'STANDALONE_SERVER_JS=0'
+        fi
+        set +e
+        grep -RIl 'oxc-parser' "$$SERVER" > /workspace/.p9-oxc-refs 2>/dev/null
+        GREP_RC=$?
+        set -e
+        if [ "$$GREP_RC" -gt 1 ]; then exit "$$GREP_RC"; fi
+        echo "STANDALONE_SERVER_REFS_OXC=$(wc -l < /workspace/.p9-oxc-refs | tr -d ' ')"
+        STANDALONE_APP="$$STANDALONE/apps/primary-advantage" STANDALONE_ROOT="$$STANDALONE" node - <<'NODE'
+        const fs = require("node:fs");
+        const path = require("node:path");
+        const { createRequire } = require("node:module");
+        const root = process.env.STANDALONE_ROOT;
+        const app = process.env.STANDALONE_APP;
+        const req = createRequire(path.join(app, "server.js"));
+        const inside = (file) => Boolean(file && path.resolve(file).startsWith(path.resolve(root) + path.sep));
+        const expectedBindingName = process.env.P9_EXPECT_BINDING_NAME || "binding-linux-x64-musl";
+        let parserPath = "";
+        let bindingPath = "";
+        let bindingName = "none";
+        let loaded = false;
+        try { parserPath = req.resolve("oxc-parser"); loaded = Boolean(req("oxc-parser")); } catch {}
+        try {
+          const base = path.join(root, "node_modules", "@oxc-parser");
+          bindingName = fs.readdirSync(base).find((name) => name.startsWith("binding-")) || "none";
+          if (bindingName !== "none") bindingPath = path.join(base, bindingName);
+        } catch {}
+        console.log("STANDALONE_OXC_PKG=" + (inside(parserPath) ? 1 : 0));
+        console.log("STANDALONE_OXC_BINDING=" + (inside(bindingPath) ? 1 : 0));
+        console.log("STANDALONE_OXC_LOAD_OK=" + (loaded && bindingName === expectedBindingName && inside(parserPath) && inside(bindingPath) ? 1 : 0));
+        console.log("STANDALONE_OXC_BINDING_NAME=" + bindingName);
+        console.log("STANDALONE_OXC_PATH=" + (parserPath || "none"));
+        NODE
+        SCRATCH="$(mktemp -d /tmp/p9-scratch.XXXXXX)"
+        OUTSIDE="$(mktemp -d /tmp/p9-outside.XXXXXX)"
+        mkdir -p "$$SCRATCH/node_modules/@oxc-parser" "$$SCRATCH/apps/primary-advantage" "$$OUTSIDE/apps/primary-advantage"
+        cp -a "$$STANDALONE/node_modules/oxc-parser" "$$SCRATCH/node_modules/"
+        cp -a "$$STANDALONE/node_modules/@oxc-parser/." "$$SCRATCH/node_modules/@oxc-parser/"
+        touch "$$SCRATCH/apps/primary-advantage/server.js" "$$OUTSIDE/apps/primary-advantage/server.js"
+        rm -rf "$$SCRATCH"/node_modules/@oxc-parser/binding-*
+        set +e
+        STANDALONE_APP="$$SCRATCH/apps/primary-advantage" STANDALONE_ROOT="$$SCRATCH" OUTSIDE_APP="$$OUTSIDE/apps/primary-advantage" node - <<'NODE'
+        const path = require("node:path");
+        const { createRequire } = require("node:module");
+        const root = process.env.STANDALONE_ROOT;
+        const req = createRequire(path.join(process.env.STANDALONE_APP, "server.js"));
+        let resolved = "not-found";
+        try { resolved = req.resolve("oxc-parser"); } catch {}
+        const isolated = resolved !== "not-found" && path.resolve(resolved).startsWith(path.resolve(root) + path.sep);
+        let loaded = false;
+        try { loaded = Boolean(req("oxc-parser")); } catch {}
+        const outside = createRequire(path.join(process.env.OUTSIDE_APP, "server.js"));
+        let outsideResolution = "not-found";
+        try { outsideResolution = outside.resolve("oxc-parser"); } catch {}
+        let outsideLoaded = false;
+        try { outsideLoaded = Boolean(outside("oxc-parser")); } catch {}
+        console.log("STANDALONE_SCRATCH_OXC_RESOLUTION=" + resolved);
+        console.log("STANDALONE_SCRATCH_EXTERNAL_RESOLUTION=" + outsideResolution);
+        console.log("STANDALONE_SCRATCH_OXC_LOAD_OK=" + (!loaded && isolated && outsideResolution === "not-found" && !outsideLoaded ? 0 : 1));
+        if (loaded || !isolated || outsideResolution !== "not-found" || outsideLoaded) process.exitCode = 1;
+        NODE
+        SCRATCH_RC=$?
+        set -e
+        rm -rf "$$SCRATCH" "$$OUTSIDE"
+        test "$$SCRATCH_RC" -eq 0
+
+  - name: node:22-alpine
+    id: listing-and-done
+    entrypoint: sh
+    args:
+      - -ceu
+      - |
+        STANDALONE=/workspace/apps/primary-advantage/.next/standalone
+        echo 'STANDALONE_LISTING_BEGIN'
+        find "$$STANDALONE" -maxdepth 4 -print | sort > /workspace/.p9-standalone-listing
+        sed "s#^$$STANDALONE/##" /workspace/.p9-standalone-listing
+        echo 'STANDALONE_LISTING_END'
+        echo "STANDALONE_LISTING_ENTRIES=$(wc -l < /workspace/.p9-standalone-listing | tr -d ' ')"
+        echo 'CB_DONE=1'
+        test "$(cat /workspace/.p9-build-exit)" -eq 0
+
+options:
+  machineType: E2_HIGHCPU_8
+  logging: CLOUD_LOGGING_ONLY
+substitutions:
+  _SOURCE_COMMIT: unset
+  _NEXT_PUBLIC_STORAGE_BUCKET_NAME: placeholder-bucket
+timeout: 2400s

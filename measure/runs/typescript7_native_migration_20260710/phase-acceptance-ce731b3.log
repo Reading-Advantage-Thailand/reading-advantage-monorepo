@@ -1,0 +1,19 @@
+Audit HEAD: ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19.
+Green: Ran 81 tests in 7.267s; OK; exit 0.
+Fresh H2: Test Files 1 failed (1); Tests 1 failed | 29 passed (30); exit 1.
+Same image-size 2. diagnostic as the original log.
+Extra K3 replay: tool timeout, stopped (exit 143); final candidate K3 evidence remains present.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: typescript7_native_migration_20260710
+phase: Phase 5: Tooling exceptions (future, 1 to 2 working days)
+commits: none
+tests_run: exact green-5019a57.log command, 81 tests OK exit 0; fresh H2 29 passed 1 failed exit 1; extra K3 replay stopped exit 143
+files_changed: measure/runs/typescript7_native_migration_20260710/phase-acceptance-ce731b3.json and .log only
+plan_updates: none
+known_failures: H2 image-size advisory guard fails; adversarial receipt targets b357cc906 and two intervening commits touch plan.md; post-H0 Phase 2 failure-name observation absent
+handoff: Orchestrator: rerun adversarial on ce731b34d and record the required post-H0 baseline. Question: How should the mandatory H2 pass condition be resolved? A) Keep Phase 5 blocked until H2 passes; B) approve the exact existing image-size failure as a control baseline exception, record the strategy change, and rerun applicable gates on the resulting HEAD. No acceptance yet.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

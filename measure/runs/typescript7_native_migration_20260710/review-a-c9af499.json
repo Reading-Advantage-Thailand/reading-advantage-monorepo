@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+  "baseline_sha": "c9af499b33d1a99ec2a67782406b7fe4105e0100",
+  "role_base_sha": "c9af499b33d1a99ec2a67782406b7fe4105e0100",
+  "audited_head_sha": "c9af499b33d1a99ec2a67782406b7fe4105e0100",
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "status": "fail",
+  "summary": "The recorded package results agree with the actual control and candidate reports. All 100 tests in the supplied Green command pass. The required closeout class is absent, and the migrated JSDoc guard can accept an undocumented export.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: test-strategy.md:3016,3067 requires P6PhaseTests in the closeout command. The module has no such class and never reads closeout.json. The Green command consequently omits the required closeout checks while plan.md:2521 claims all seven steps ran. A missing closeout.json fixture leaves the existing record check green; the module has no reference to that deliverable. Implement the specified closeout checks against the fresh logs and records. Require missing or inconsistent deliverables to fail. Run the complete specified command and update the plan evidence."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] review-a: Candidate packages/activity-react/src/__tests__/package-boundaries.test.ts:45-51,74 accepts an undocumented export after a trailing multiline comment. An independent in-memory run of the actual helper on `const a=1; /* x\\n */ /** doc */ export function f() {}` returns documented, whereas TypeScript 5.9.3 returns no JSDoc. The parity scripts for config and activity-react copy the detectors instead of running the guard functions (parity-config.js:38,62; parity-activity-react.js:37,61). The Python parity rule at :1884 also accepts an all-zero synthetic detector corpus. This leaves R5/R6 and the specified empty-detector falsification incomplete. Preserve the old JSDoc attachment behavior, exercise the actual guard implementations, and require positive and negative outcomes."
+  ],
+  "evidence": [
+    "E1: The role HEAD equals c9af499b33d1a99ec2a67782406b7fe4105e0100. The exact phase diff contains 219 files, all under Measure. The candidate HEAD equals 209007ee2269c3ae4635b8908ace64c1c9da6e08. The frozen candidate HEAD equals 37caa96df37c53f2b60c5bc05d701f3931c86c65. Both candidate trees are clean.",
+    "E2: git diff 37caa96df..209007ee2 | cmp - evidence/phase6/patches/P6-all.patch exits 0. The role product, package, root and CI diff from 39af6fb5 is empty. The cumulative candidate patch contains the approved package hunks and lock changes. There are no changed exported TypeScript signatures in the Phase 6 candidate diff.",
+    "E3: All 10 owned rows in package-record.json are fixed. Independently compared the six control Vitest JSON reports with the fresh closeout candidate reports by multiset of file, full title and status. All six multisets agree exactly: config 11, ai 267, domain 2365, activity-react 21, activity-tutorial 16, architecture-enforcement 415. No new failure or lost test title.",
+    "E4: BE-P6-2 names the one cap test on both trees with the same 56-line message. BE-P6-1 and BE-P6-3 name the same two tests and identifier lines. The closeout N3 logs show 10 versus 14 failures and the four extra names match the recorded allowance. BE-1 H2 log shows exit 1, 29 passed, the one image-size 2. identifier and the pin test passed.",
+    "E5: CLOSEOUT-C3-lock-scan.log shows no added or removed package/snapshot key, binary or install script. The three app importers are unchanged. The owner map differs only by the declared activity-tutorial TypeScript removal. CLOSEOUT-C4-resolution.log shows PIN_ROWS_HOLD=1. All labeled closeout start times are at or after the final candidate commit.",
+    "E6: The exact command from green-22c0910-p6close.log ran under heavy-run, exit 0, Ran 100 tests in 40.519s, OK. The recorded Red and Green logs distinguish failed remediation rounds from final Green results. The labeled counts in the final plan agree with the observed outputs. The command omits the required closeout class (F1).",
+    "E7: The independent G6.0 read-only preview recomputes all three scalar values from repository functions; each old/new value matches. TWO_TREE_WRITTEN=0. The patch changes exactly those three values. The input snapshot and report hashes stay unchanged. The v2 subject helper is appropriate for this v2 manifest.",
+    "E8: P6.7-probe.log records initial emit, declaration mtime advance, zero leftover processes, restored source and WATCH_FOLD_OK=1 for both packages. The build script stays unchanged. The P6.7 lock diff is empty. No new dependency.",
+    "E9: The parity logs contain real positive and negative cases. The tutorial script invokes the real built checker on each tree; the 16 cases agree. Its TSX case records a parse error because the fixture uses a .ts path. Config and activity-react parity scripts run real parsers but duplicate the detectors, which permits the false pass in F2.",
+    "E10: In-memory missing package-record.json makes test_p60_record_parses fail with one assertion and no error. Missing closeout.json leaves it green, and the module has no closeout reference or P6PhaseTests class (F1). The all-zero synthetic parity input produces no problems (F2).",
+    "E11: The main graph is from 2026-11-19; the role has no graph.db. The read-only build-graph caller and dependency queries returned no results. No export signature changed in the phase diff. Domain integration and the 12-app consumer list provide the current caller evidence. No graph tool defect observed: no-report-warranted."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 39af6fb5df2c5c3393b1c115202b894905aca449..HEAD; git log --oneline phase_base..HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <exact GREEN_TEST_COMMAND from green-22c0910-p6close.log>; exit 0, 100 tests OK",
+    "git diff 37caa96df..209007ee2 | cmp - evidence/phase6/patches/P6-all.patch; exit 0",
+    "git diff --quiet 39af6fb5df..HEAD -- packages apps services tests package.json pnpm-workspace.yaml pnpm-lock.yaml .github turbo.json; exit 0",
+    "Python read-only Counter comparison of json6 control package reports and json6c C1 candidate reports; all six equal",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <node --import tsx pin-two-tree-refresh.mts candidate preview>; all three values equal, exit 0",
+    "In-memory Python unittest.mock missing-record fixture and parity test helper; missing package record fails, missing closeout record not checked, all-zero parity accepted",
+    "Node in-memory TypeScript transpile and vm evaluation of the actual candidate JSDoc helper; oldUndoc=true, newUndoc=false",
+    "Read phase plan, strategy, spec, patches, record, Red/Green logs, closeout raw logs and candidate sources; read-only graph queries"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-a-c9af499.json",
+    "measure/runs/typescript7_native_migration_20260710/review-a-c9af499.log"
+  ],
+  "test_strategy_violations": [
+    "F1: 7b.6 requires P6PhaseTests and closeout coverage; the class and required command argument are absent.",
+    "F2: R5/R6, 7b.9 attack 4 and 7b.10 A4: the copied detector corpus does not test the actual guard and the positive labels do not require a positive result."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "All six control and candidate report multisets agree, but the actual JSDoc helper accepts the undocumented export fixture."},
+    {"axis": "test_meaning", "score": 2, "evidence": "The 100 tests pass but P6PhaseTests is absent and _parity_problems accepts the all-zero fixture."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "P6-all.patch is byte-identical to the cumulative candidate diff and the role product/root/CI diff is empty."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The live pin recompute and all six report multisets agree with the closeout records, but the required module checks are absent."}
+  ]
+}

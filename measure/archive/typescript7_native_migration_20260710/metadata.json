@@ -1,0 +1,46 @@
+{
+ "track_id": "typescript7_native_migration_20260710",
+ "type": "chore",
+ "status": "done",
+ "created_at": "2026-07-10T07:46:30Z",
+ "updated_at": "2026-12-08T00:00:00Z",
+ "description": "Shipped to master by PR #11 and PR #12; closed with a recorded acceptance lineage exception (owner PM, 2026-12-08), not a passing final acceptance",
+ "estimated_tasks": 27,
+ "actual_tasks": null,
+ "escalation": {
+  "approved_by": "orchestrator default (PM may reverse)",
+  "date": "2026-12-03",
+  "scope": "Phase 6 third remediation round: test-only guard binding",
+  "reason": "adversarial run 7199 at bdbb91e found defects in the remediation's changed guard lines (F4 fixture not bound, F5 comment accepted); cause class: an input class found one form at a time",
+  "limit": "1 round, then the adversarial rerun only; further findings go to tech-debt",
+  "disposition": "Disposition ADV3-F4, ADV3-F5: risk accepted for Phase 6 without a fourth round. Orchestrator decision 2026-12-03 under the PM board rule (\"Never write deferred:pm. Decide and continue.\"); the PM may reverse. Reason: both need deliberate tampering with the evidence; the real corpus and the real closeout command are correct; 113 tests pass; no delivered file changes. Fixes are in followups.md."
+ },
+ "deviation_notes": "Amended 2026-11-05 (Daniel via the PM; Author model: claude-code/claude-sonnet-5-5). Daniel's point 2 replaced the dual-compiler design: the TypeScript 6 bridge and FR-2 are removed, and the end state has one compiler. Phase 1 stays as history; dual-compiler-contract.json and diagnostic-parity-ledger.json are superseded. Old Phase 2 to 4 tasks had no implementation and were replaced by vinext upgrade (PM step 0), TypeScript 7 trial (PM step 1), Cloudflare preparation (PM step 2), and a rollout phase deferred:daniel. Supersedes the deferred typescript6_major_migration stub.",
+ "escalation_history": [
+  {
+   "approved_by": "PM",
+   "date": "2026-11-30",
+   "scope": "TR7 one bounded report+test correction round",
+   "reason": "Review A run 6534: two wrong delivered facts (F1 peer names 19, not 88; F2 JA-1 covers 17 of 20 workspace-kind pairs)",
+   "limit": "1 round, then one review; TR5 stays closed"
+  },
+  {
+   "approved_by": "orchestrator default (PM may reverse)",
+   "date": "2026-12-07",
+   "scope": "Phase 9 one remediation round: Review A r3 F1, F2, F4, F5, F6",
+   "reason": "defects in the changed lines of the Phase 9 remediation; cause class: an input class found one form at a time",
+   "limit": "1 round (Red, Green), then Review A r4 and the adversarial rerun only; further findings go to tech-debt"
+  }
+ ],
+ "completed": "2026-12-08",
+ "exception": {
+  "owner": "PM",
+  "date": "2026-12-08",
+  "findings": [
+   "F1",
+   "F2"
+  ],
+  "record": "measure/archive/typescript7_native_migration_20260710/plan.md, section \"Phase 10: Closeout exception (PM 2026-12-08)\"",
+  "final_acceptance": "measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.json"
+ }
+}

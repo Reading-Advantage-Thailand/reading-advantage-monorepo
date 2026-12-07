@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 5: Tooling exceptions (future, 1 to 2 working days)",
+  "baseline_sha": "93bfd165a370ddbfc7b8152b572ff057b86aa71f",
+  "role_base_sha": "93bfd165a370ddbfc7b8152b572ff057b86aa71f",
+  "audited_head_sha": "93bfd165a370ddbfc7b8152b572ff057b86aa71f",
+  "phase_base_sha": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "status": "pass",
+  "summary": "The final HEAD passes 81 baseline tests. Every requested mutation is rejected by the complete guard suite. Both prior Major findings remain withdrawn. Fresh H2 passes under BE-1.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F3 [Minor] Previously reported redundant guard gap: the manifest-only alias passes the instances guard, but the alias and root-freeze guards reject it. The resulting installed alias also fails the instances guard.",
+    "F4 [Minor] Previously reported redundant guard gap: the broad alias guard accepts the wildcard parent selector, but the scoped pin guard rejects it."
+  ],
+  "evidence": [
+    "Baseline: verified role HEAD 93bfd165a370ddbfc7b8152b572ff057b86aa71f and candidate HEAD 37caa96df37c53f2b60c5bc05d701f3931c86c65. PROJECT_TESTS ran 81 tests in 13.795 seconds, exit 0, OK. The scratch copies reproduce the committed source and installed dependencies. Only copied evidence paths and the BE-1 builder report path changed for relocation.",
+    "Attack 1 CAUGHT: role overrides.typescript changes from 5.9.3 to 7.0.2. P5RootFreezeTests.test_root_files_equal_phase_base and test_root_pin_values exit 1. The live H2 mutation adds the override pin failure to the known baseline failure.",
+    "Attack 2 CAUGHT overall: candidate overrides.typescript becomes npm:typescript@5.9.3. P5CandidateTests.test_no_blanket_alias_on_candidate and test_root_files_frozen_on_candidate exit 1. test_candidate_typescript_instances exits 0 for the manifest-only edit and 1 for the resulting installed 5.9.3 root.",
+    "Attack 3 CAUGHT: candidate root override and actual installed root resolution change to 5.9.3; tool pins stay. P5CandidateTests.test_candidate_cli, test_check_types_workspaces_use_ts7, and test_root_files_frozen_on_candidate exit 1.",
+    "Attack 4 CAUGHT: the analyzer workspace resolves the real installed 5.9.3 copy locally. P5CandidateTests.test_check_types_workspaces_use_ts7 exits 1.",
+    "Attack 5 CAUGHT: marketing replacement name becomes oxc-parser and class ast-parser in tool-decisions.json. P5DecisionTests.test_decision_rules exits 1 on createCompilerHost.",
+    "Attack 6 CAUGHT: move ModuleKind from present_members to absent_members in the domain-print-sync row. P5DecisionTests.test_absent_present_recomputed exits 1.",
+    "Attack 7 CAUGHT: point cli.candidate_log to cli.control_log; P5CandidateTests.test_candidate_cli exits 1. Point candidate N2 gate to the control log and copy the control timing fields; test_candidate_gate_entries_valid exits 1 on the missing Node version.",
+    "Attack 8 CAUGHT: add packages/activity-tutorial/src/phase5-adv-import.ts with a TypeScript import and a never comment. Add projectService: true to packages/config/eslint/index.js. P5DecisionTests.test_unlisted_importers_closed and test_eslint_not_type_aware exit 1.",
+    "D1 CAUGHT overall: add a wildcard parent selector for the 5.9.3 pin. P5CandidateTests.test_no_blanket_alias_on_candidate exits 0; test_typescript_eslint_pin_scope_narrow exits 1.",
+    "D2 CAUGHT: add a check script that runs tsc --noEmit to candidate packages/config/package.json. P5CandidateTests.test_no_tsc_bin_shadowing exits 1.",
+    "D3 summary CAUGHT: add fixture.test.ts::new unrelated failing test to the candidate N3 failing_tests list. P5CandidateTests.test_candidate_gates_compare_control exits 1.",
+    "D4 CAUGHT: set strict: false in the candidate reading-advantage Jest transform. P5R3GapTests.test_candidate_jest_transform_matches_the_control_in_both_apps exits 1 and names strict.",
+    "D5 CAUGHT: add a harmless unapproved fixture packages/activity-tutorial/src/phase5-adv-scratch.ts and a local import in the no-pin checker, then regenerate the complete candidate patch. P5CandidateTests.test_candidate_patch_scope exits 1 on the unapproved path. The control diff without the import also exits 1.",
+    "F1 withdrawn: the prior D5 mutation fails test_candidate_patch_scope at line 3335 on 93bfd165.",
+    "D3 raw report CAUGHT: change only the first N3 compact report status from passed to failed. The test is packages/domain/src/primary-books/__tests__/sync-print-kit.test.ts::sync-print-kit copies the allowlisted files and records the commit. Leave the summary unchanged. The old summary and log checks exit 0, but P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports exits 1 and names the omitted test.",
+    "F2 withdrawn: the prior D3 mutation fails test_candidate_gate_failures_match_the_raw_reports at line 4523 on 93bfd165.",
+    "R3 tutorial parameter shape CAUGHT: revert the candidate parameter name mapping to the identifier-only behavior. P5R3GapTests.test_activity_tutorial_checker_parity exits 1 on default and rest.",
+    "R3 ts-node route CAUGHT: revert candidate backfill:schools from tsx to ts-node. P5R3GapTests.test_candidate_ts_node_scripts_use_the_configured_loader and test_candidate_loader_dry_start_exits_zero exit 1. The database script never runs.",
+    "R3 legacy declaration script CAUGHT: add build:legacy-dts = tsup --dts to packages/utils/package.json. P5R3GapTests.test_candidate_has_no_legacy_dts_script exits 1.",
+    "R3 watch row CAUGHT: remove the packages/utils watch_dts row from tool-decisions.json. P5R3GapTests.test_candidate_watch_declaration_contract exits 1.",
+    "R4 missing report CAUGHT: temporarily remove N3-candidate-tests.json with N3 exit 1 unchanged. test_candidate_gate_failures_match_the_raw_reports exits 1 on no parsable raw report.",
+    "R4 empty summary CAUGHT: set candidate N3 failing_tests to an empty list with exit 1 and raw report unchanged. The same guard exits 1 on empty failure summary.",
+    "R4 unparsable report CAUGHT: replace N3-candidate-tests.json with invalid JSON. The same guard exits 1 on no parsable raw report.",
+    "R4 exit 0 with failures CAUGHT: set candidate N3 exit to 0, keeping its failure list and raw report. The same guard exits 1 on non-empty raw failure set.",
+    "BE-1 clean control: the actual copied build_h2_closeout.py computes all six conditions true and records H2 passed under baseline exception BE-1. The copied report path is relocated; guard logic is unchanged.",
+    "BE-1 second advisory line CAUGHT: append a synthetic second advisory label to the closeout log. The builder records H2 failed; identifier_lines_and_no_other_advisory is false.",
+    "BE-1 different identifier CAUGHT: replace the advisory identifier line in the copied closeout log with a synthetic different identifier. The builder records H2 failed; identifier_lines_and_no_other_advisory is false.",
+    "BE-1 pin test failing CAUGHT: mark the pin test failed in the copied JSON report and include its failure and updated totals in the copied log. The builder records H2 failed; pin_test_in_passed_set, one_failing_test_equals_be1 and tests_line_shape are false.",
+    "BE-1 changed guard inputs CAUGHT: add a harmless comment to the scratch pnpm-workspace.yaml. The builder records H2 failed; same_inputs_diff_quiet is false.",
+    "BE-1 closeout differs from control record CAUGHT: replace the control h2_version_guard failing_tests entry with a synthetic different test. The builder records H2 failed; control_record_matches is false.",
+    "BE-1 verdict is a record value, not the process exit. All five negative cases returned the H2 failed verdict. The actual script prints the conditions and exits 0 after writing each verdict.",
+    "Fresh H2 on restored scratch at the final HEAD: the gate harness exits 0; the test command exits 1 with only the documented 1 failure and 29 passes. build_h2_closeout.py recomputes all six conditions true and records H2 passed under baseline exception BE-1.",
+    "A7: attack 8 catches the importer despite the never comment. A4 marker consistency is outside this module; the H2 exception rejects invalid test shapes. A5: PROJECT_TESTS exits 0.",
+    "Role and candidate HEAD values are unchanged at the end. Both original Git status outputs are empty. No commit, production file change, network request, push or deployment occurred."
+  ],
+  "commands": [
+    "PROJECT_TESTS=HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' && PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CTRL_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' P5_PROBE_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probe' P5_CAND_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/candidate' P5_GREEN_COMMITS='489f608 50fc880 e16446a 0be12f5 6113f58 ebe557b 98d96ee 007afe4 390cdc4 6691b29 b357cc9 ce731b3 b320fb1 93bfd16' python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling\"",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"python3 '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probes.py'\"",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 COREPACK_ENABLE_NETWORK=0 pnpm_config_offline=true bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh' H2 '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/H2-closeout.log' '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' 'CI=true timeout 600 corepack pnpm@11.8.0 exec vitest run tests/security-upgrade-version-guard.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probe/json/H2-closeout.json'\"",
+    "P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 PYTHONDONTWRITEBYTECODE=1 python3 '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/build_h2_closeout.py'"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/adversarial-testing-93bfd16.json",
+    "measure/runs/typescript7_native_migration_20260710/adversarial-testing-93bfd16.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "All requested mutation cases fail their designated guard or the complementary guard in the same gate."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "81 baseline tests pass, and the real R4 and BE-1 guards reject the copied invalid evidence."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "Both original worktrees have unchanged HEAD and clean status."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The log records the actual baseline, targeted assertions, closeout verdicts, and fresh H2 output."
+    }
+  ]
+}

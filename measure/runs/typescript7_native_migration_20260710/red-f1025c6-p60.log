@@ -1,0 +1,150 @@
+Measure Mid Red log, Phase 6 task P6.0, track typescript7_native_migration_20260710.
+date: 2026-12-02
+worktree: /home/daniebo/Desktop/rama-worktrees/ts7-phase5 branch ts7/phase5-20261202
+phase_base_sha: 39af6fb5df2c5c3393b1c115202b894905aca449
+role_base_sha: f1025c68af0fdecee63c5027db9cef89cc3861bd
+
+RED_TEST_COMMAND:
+cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P6_PHASE_BASE=39af6fb5df2c5c3393b1c115202b894905aca449 P6_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P6_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P6_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P6_GREEN_COMMITS="" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests
+
+=== run output ===
+test_helpers_imported_not_copied (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_helpers_imported_not_copied)
+The shared helpers resolve to the Phase 5 module. ... ok
+test_negative_variants (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_negative_variants)
+Each mutated input breaks exactly one pure rule. ... ok
+test_p5_candidate_unmoved (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_p5_candidate_unmoved)
+The frozen Phase 5 candidate keeps its commit and a clean tree. ... ok
+test_phase_base_capture (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_phase_base_capture)
+P6_PHASE_BASE is the strategy commit, not a recomputed HEAD. ... ok
+test_positive_control (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_positive_control)
+A synthetic patch and record pass every pure rule. ... ok
+test_role_branch_root_files_equal_phase5_base (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_role_branch_root_files_equal_phase5_base)
+The role branch root files equal the Phase 5 base commit. ... ok
+test_green_commits_scope (measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests.test_green_commits_scope)
+Every Green commit touches only the Phase 6 paths. ... FAIL
+test_cand6_compilers (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_compilers)
+The TypeScript owners match the Phase 5 map and the root is 7.0.2. ... FAIL
+test_cand6_root_files (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_root_files)
+The candidate root files equal the frozen Phase 5 candidate. ... FAIL
+test_cand6_worktree (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_worktree)
+The P6.0 tree is a worktree on ts7/candidate-p6 from the Phase 5 commit. ... FAIL
+test_g_hunks_exact (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_g_hunks_exact)
+The first P6.0 commit equals the packages/ hunks of G1 to G3. ... FAIL
+test_no_escape (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_no_escape)
+The P6.0 hunks add no type-safety escape. ... FAIL
+test_p60_record_parses (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_p60_record_parses)
+The P6.0 record holds the candidate, the phase base, and no hash key. ... FAIL
+test_patches_match_tree (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_patches_match_tree)
+The P6.0 patch export matches the first candidate commit. ... FAIL
+
+======================================================================
+FAIL: test_green_commits_scope (measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests.test_green_commits_scope)
+Every Green commit touches only the Phase 6 paths.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 662, in test_green_commits_scope
+    self.fail("P6_GREEN_COMMITS is unset or empty")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: P6_GREEN_COMMITS is unset or empty
+
+======================================================================
+FAIL: test_cand6_compilers (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_compilers)
+The TypeScript owners match the Phase 5 map and the root is 7.0.2.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 767, in test_cand6_compilers
+    cand = _require_dir(self, "P6_CAND_DIR", "the Phase 6 candidate")
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 122, in _require_dir
+    test.fail(f"P6.0 candidate tree is missing: {directory}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: P6.0 candidate tree is missing: /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+
+======================================================================
+FAIL: test_cand6_root_files (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_root_files)
+The candidate root files equal the frozen Phase 5 candidate.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 755, in test_cand6_root_files
+    cand = _require_dir(self, "P6_CAND_DIR", "the Phase 6 candidate")
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 122, in _require_dir
+    test.fail(f"P6.0 candidate tree is missing: {directory}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: P6.0 candidate tree is missing: /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+
+======================================================================
+FAIL: test_cand6_worktree (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_worktree)
+The P6.0 tree is a worktree on ts7/candidate-p6 from the Phase 5 commit.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 688, in test_cand6_worktree
+    cand = _require_dir(self, "P6_CAND_DIR", "the Phase 6 candidate")
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 122, in _require_dir
+    test.fail(f"P6.0 candidate tree is missing: {directory}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: P6.0 candidate tree is missing: /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+
+======================================================================
+FAIL: test_g_hunks_exact (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_g_hunks_exact)
+The first P6.0 commit equals the packages/ hunks of G1 to G3.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 715, in test_g_hunks_exact
+    cand = _require_dir(self, "P6_CAND_DIR", "the Phase 6 candidate")
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 122, in _require_dir
+    test.fail(f"P6.0 candidate tree is missing: {directory}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: P6.0 candidate tree is missing: /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+
+======================================================================
+FAIL: test_no_escape (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_no_escape)
+The P6.0 hunks add no type-safety escape.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 810, in test_no_escape
+    cand = _require_dir(self, "P6_CAND_DIR", "the Phase 6 candidate")
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 122, in _require_dir
+    test.fail(f"P6.0 candidate tree is missing: {directory}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: P6.0 candidate tree is missing: /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+
+======================================================================
+FAIL: test_p60_record_parses (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_p60_record_parses)
+The P6.0 record holds the candidate, the phase base, and no hash key.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 701, in test_p60_record_parses
+    record = _load_record(self)
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 408, in _load_record
+    test.fail(f"P6.0 package record is missing: {path}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: P6.0 package record is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/package-record.json
+
+======================================================================
+FAIL: test_patches_match_tree (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_patches_match_tree)
+The P6.0 patch export matches the first candidate commit.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase6_packages.py", line 792, in test_patches_match_tree
+    self.fail(f"P6.0 patch export is missing: {patches_dir}/P6-0-*.patch")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: P6.0 patch export is missing: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/patches/P6-0-*.patch
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.219s
+
+FAILED (failures=8)
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 6: Package regressions (future, 2 to 3 working days)
+baseline_sha: 39af6fb5df2c5c3393b1c115202b894905aca449
+commits: e69c8caba (the test module and the plan P6.0 Red evidence) on top of role_base f1025c68a; this log follows in a second commit
+resulting_head: e69c8caba at log write time (test module plus plan evidence; the log itself is force-added next)
+tests_run: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P6_PHASE_BASE=39af6fb5df2c5c3393b1c115202b894905aca449 P6_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P6_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P6_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P6_GREEN_COMMITS="" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests -> exit 1, Ran 14 tests, FAILED (failures=8), no errors part; 6 pass (all P6CommonTests) and 8 fail (1 P6ScopeTests, 7 P6SetupTests)
+files_changed: measure/tests/test_typescript7_native_migration_phase6_packages.py (new module, commit e69c8caba), measure/tracks/typescript7_native_migration_20260710/plan.md (P6.0 Red evidence block, commit e69c8caba), measure/runs/typescript7_native_migration_20260710/red-f1025c6-p60.log (this log, added with git add -f)
+plan_updates: P6.0 keeps the marker [~]; the P6.0 Red evidence block was added with the phase base, the role base, the Red command, the counts (Ran 14 tests, FAILED failures=8), the passing and failing test names, the commit e69c8caba, and the guard and breakage proofs; no other marker changed
+known_failures: 8 intended Red failures at the phase base. P6ScopeTests.test_green_commits_scope fails on the unset P6_GREEN_COMMITS. Five P6SetupTests cases fail on the missing ts7-candidate-p6 tree (test_cand6_worktree, test_g_hunks_exact, test_cand6_root_files, test_cand6_compilers, test_no_escape). test_p60_record_parses fails on the missing evidence/phase6/package-record.json. test_patches_match_tree fails on the missing evidence/phase6/patches/P6-0-*.patch export. No test fails on an import or syntax error. A synthetic patch and record pass all pure rules, and each mutation breaks exactly its rule; a pointed P6_CAND_DIR at the frozen candidate fails the branch check and a synthetic record with a wrong phase base fails the shape check (both scratch inputs removed afterwards)
+handoff: role_base_sha f1025c68af0fdecee63c5027db9cef89cc3861bd is the pre-role HEAD; commit e69c8caba proves the new Red work (its parent is the role base). Green cuts ts7/candidate-p6 from the Phase 5 candidate commit 37caa96df, applies the packages/ hunks of G1 to G3 as the first commit, and writes evidence/phase6/package-record.json, evidence/phase6/patches/P6-0-*.patch, and the P6.0-install and P6.0-ctl gate logs. The root files, manifests, lockfile, CI files, and ts7-candidate stay untouched. Later Phase 6 tasks get their own Red rounds. Facts changed: none
+END_MEASURE_AGENT_RESULT

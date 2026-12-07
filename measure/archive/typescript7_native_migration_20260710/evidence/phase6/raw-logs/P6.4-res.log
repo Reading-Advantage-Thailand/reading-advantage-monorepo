@@ -1,0 +1,17 @@
+GATE=P6.4-res
+CMD=node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/res-activity-react.js /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+START_EPOCH=1796215912
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=2.89
+MEMAVAIL_MB_START=16668
+SWAPFREE_KIB_START=2279780
+DISK_FREE_MB=462841
+RESOLVED_oxc-parser_activity-react=0.148.0
+RESOLVED_typescript_activity-react=7.0.2
+SWAPFREE_KIB_END=2279780
+DISK_FREE_MB_END=462841
+EXIT=0
+ELAPSED_S=0

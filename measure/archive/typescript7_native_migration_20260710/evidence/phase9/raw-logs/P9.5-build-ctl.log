@@ -1,0 +1,2114 @@
+GATE=P9.5-build-ctl
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/aggregate.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 prod BUILD_EXIT "!primary-advantage"
+START_EPOCH=1796503056
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=0.21
+MEMAVAIL_MB_START=23047
+DISK_FREE_MB=392915
+NODE_OPTIONS_MAX_OLD_SPACE=6144
+
+   • Packages in scope: @reading-advantage/activity-react, @reading-advantage/activity-runtime, @reading-advantage/activity-tutorial, @reading-advantage/advantage-play-kit, @reading-advantage/advantage-play-kit-3d, @reading-advantage/ai, @reading-advantage/api, @reading-advantage/architecture-enforcement, @reading-advantage/auth, @reading-advantage/auth-client, @reading-advantage/avatar-kit, @reading-advantage/backend, @reading-advantage/codecamp-knowledge, @reading-advantage/config, @reading-advantage/db, @reading-advantage/domain, @reading-advantage/game-cartridges, @reading-advantage/game-cartridges-3d, @reading-advantage/game-contracts, @reading-advantage/integrations-github, @reading-advantage/knowledge-space-core, @reading-advantage/knowledge-space-practice, @reading-advantage/mastery-runtime-compat, @reading-advantage/practice-core, @reading-advantage/read-along, @reading-advantage/sales-knowledge, @reading-advantage/scripts, @reading-advantage/session-service, @reading-advantage/srs-engine, @reading-advantage/storage, @reading-advantage/types, @reading-advantage/ui, @reading-advantage/utils, @reading-advantage/webhooks, @reading-advantage/worker, accounting, accounts, activity-vinext-fixture, codecamp-advantage, marketing, reading-advantage, sales-advantage, science-advantage, storytime, vocabulary-games, workbooks, www-reading-advantage
+   • Running build in 47 packages
+   • Remote caching disabled, using shared worktree cache
+
+@reading-advantage/avatar-kit:build: cache hit, replaying logs db42935f548b63b6
+@reading-advantage/avatar-kit:build: $ tsup src/index.ts --format esm --dts
+@reading-advantage/avatar-kit:build: [34mCLI[39m Building entry: src/index.ts
+@reading-advantage/avatar-kit:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/avatar-kit:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/avatar-kit:build: [34mCLI[39m Target: es2022
+@reading-advantage/avatar-kit:build: [34mESM[39m Build start
+@reading-advantage/avatar-kit:build: [32mESM[39m [1mdist/index.js [22m[32m84.91 KB[39m
+@reading-advantage/avatar-kit:build: [32mESM[39m ⚡️ Build success in 17ms
+@reading-advantage/avatar-kit:build: [34mDTS[39m Build start
+@reading-advantage/avatar-kit:build: [32mDTS[39m ⚡️ Build success in 1228ms
+@reading-advantage/avatar-kit:build: [32mDTS[39m [1mdist/index.d.ts [22m[32m13.26 KB[39m
+@reading-advantage/db:build: cache hit, replaying logs 6934a47b9c10a0b4
+@reading-advantage/db:build: $ tsc --project tsconfig.build.json
+@reading-advantage/practice-core:build: cache hit, replaying logs 4d789a63d86e8ac4
+@reading-advantage/practice-core:build: $ tsc
+@reading-advantage/architecture-enforcement:build: cache hit, replaying logs 14f0c3b1cc188dae
+@reading-advantage/architecture-enforcement:build: $ tsc --project tsconfig.build.json
+@reading-advantage/integrations-github:build: cache hit, replaying logs fee1500b595a184b
+@reading-advantage/integrations-github:build: $ tsc
+@reading-advantage/ai:build: cache hit, replaying logs 166127b1a55932fb
+@reading-advantage/ai:build: $ tsc
+@reading-advantage/knowledge-space-core:build: cache hit, replaying logs a148982a0c21ae39
+@reading-advantage/knowledge-space-core:build: $ tsc
+@reading-advantage/types:build: cache hit, replaying logs d8dad27f26722134
+@reading-advantage/types:build: $ tsc
+@reading-advantage/activity-tutorial:build: cache hit, replaying logs 9e215f1ae6b2f69a
+@reading-advantage/activity-tutorial:build: $ tsc
+@reading-advantage/game-contracts:build: cache hit, replaying logs 8c7e9d61f86bf7c6
+@reading-advantage/game-contracts:build: $ tsup src/index.ts --format esm --dts
+@reading-advantage/game-contracts:build: [34mCLI[39m Building entry: src/index.ts
+@reading-advantage/game-contracts:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/game-contracts:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/game-contracts:build: [34mCLI[39m Target: es2022
+@reading-advantage/game-contracts:build: [34mESM[39m Build start
+@reading-advantage/game-contracts:build: [32mESM[39m [1mdist/index.js [22m[32m59.97 KB[39m
+@reading-advantage/game-contracts:build: [32mESM[39m ⚡️ Build success in 21ms
+@reading-advantage/game-contracts:build: [34mDTS[39m Build start
+@reading-advantage/game-contracts:build: [32mDTS[39m ⚡️ Build success in 2004ms
+@reading-advantage/game-contracts:build: [32mDTS[39m [1mdist/index.d.ts [22m[32m248.77 KB[39m
+@reading-advantage/utils:build: cache hit, replaying logs 62a8f503da51331a
+@reading-advantage/utils:build: $ tsup src/index.ts src/cn.ts src/ffmpeg-process.ts src/hooks/index.ts src/structured-error.ts --format esm --dts
+@reading-advantage/utils:build: [34mCLI[39m Building entry: src/cn.ts, src/ffmpeg-process.ts, src/index.ts, src/structured-error.ts, src/hooks/index.ts
+@reading-advantage/utils:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/utils:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/utils:build: [34mCLI[39m Target: es2022
+@reading-advantage/utils:build: [34mESM[39m Build start
+@reading-advantage/utils:build: [32mESM[39m [1mdist/cn.js               [22m[32m61.00 B[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/index.js            [22m[32m143.00 B[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/ffmpeg-process.js   [22m[32m1.92 KB[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/structured-error.js [22m[32m93.00 B[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/chunk-XLMR5Y6E.js   [22m[32m161.00 B[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/chunk-EXLYIKGK.js   [22m[32m433.00 B[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/hooks/index.js      [22m[32m2.75 KB[39m
+@reading-advantage/utils:build: [32mESM[39m ⚡️ Build success in 32ms
+@reading-advantage/utils:build: [34mDTS[39m Build start
+@reading-advantage/utils:build: [32mDTS[39m ⚡️ Build success in 2805ms
+@reading-advantage/utils:build: [32mDTS[39m [1mdist/index.d.ts            [22m[32m173.00 B[39m
+@reading-advantage/utils:build: [32mDTS[39m [1mdist/ffmpeg-process.d.ts   [22m[32m942.00 B[39m
+@reading-advantage/utils:build: [32mDTS[39m [1mdist/cn.d.ts               [22m[32m292.00 B[39m
+@reading-advantage/utils:build: [32mDTS[39m [1mdist/structured-error.d.ts [22m[32m1.05 KB[39m
+@reading-advantage/utils:build: [32mDTS[39m [1mdist/hooks/index.d.ts      [22m[32m781.00 B[39m
+@reading-advantage/storage:build: cache hit, replaying logs dabd43ed2506ae96
+@reading-advantage/storage:build: $ tsc
+@reading-advantage/auth:build: cache hit, replaying logs 3d1a3a12ebcd5fcb
+@reading-advantage/auth:build: $ tsc
+@reading-advantage/activity-runtime:build: cache hit, replaying logs 18db70704bacb03c
+@reading-advantage/activity-runtime:build: $ node scripts/clean-dist.mjs && tsc
+@reading-advantage/srs-engine:build: cache hit, replaying logs 39267272488feea3
+@reading-advantage/srs-engine:build: $ tsc
+@reading-advantage/knowledge-space-practice:build: cache hit, replaying logs 9e239eafeb75bce6
+@reading-advantage/knowledge-space-practice:build: $ tsc
+@reading-advantage/sales-knowledge:build: cache hit, replaying logs f1be54c19b389a2f
+@reading-advantage/sales-knowledge:build: $ tsc && node scripts/copy-data.mjs
+@reading-advantage/auth-client:build: cache hit, replaying logs 85a26de710a836ca
+@reading-advantage/auth-client:build: $ tsup src/index.ts --format esm --dts
+@reading-advantage/auth-client:build: CLI Building entry: src/index.ts
+@reading-advantage/auth-client:build: CLI Using tsconfig: tsconfig.json
+@reading-advantage/auth-client:build: CLI tsup v8.5.1
+@reading-advantage/auth-client:build: CLI Using tsup config: /home/daniebo/Desktop/rama-worktrees/sales-seed-1c531677/packages/auth-client/tsup.config.ts
+@reading-advantage/auth-client:build: CLI Target: es2022
+@reading-advantage/auth-client:build: ESM Build start
+@reading-advantage/auth-client:build: ESM dist/index.js 4.73 KB
+@reading-advantage/auth-client:build: ESM ⚡️ Build success in 16ms
+@reading-advantage/auth-client:build: DTS Build start
+@reading-advantage/auth-client:build: DTS ⚡️ Build success in 1548ms
+@reading-advantage/auth-client:build: DTS dist/index.d.ts 2.49 KB
+@reading-advantage/advantage-play-kit:build: cache hit, replaying logs 63593b3b82aba0d5
+@reading-advantage/advantage-play-kit:build: $ tsc
+@reading-advantage/session-service:build: cache hit, replaying logs a6269f2477077d27
+@reading-advantage/session-service:build: $ tsc --project tsconfig.build.json
+@reading-advantage/ui:build: cache hit, replaying logs 53a9677f0b53116a
+@reading-advantage/ui:build: $ tsup
+@reading-advantage/ui:build: CLI Building entry: {"index":"src/index.ts"}
+@reading-advantage/ui:build: CLI Using tsconfig: tsconfig.json
+@reading-advantage/ui:build: CLI Building entry: {"client":"src/client.ts"}
+@reading-advantage/ui:build: CLI Using tsconfig: tsconfig.json
+@reading-advantage/ui:build: CLI tsup v8.5.1
+@reading-advantage/ui:build: CLI Using tsup config: /home/daniebo/Desktop/rama-worktrees/sales-seed-1c531677/packages/ui/tsup.config.ts
+@reading-advantage/ui:build: CLI tsup v8.5.1
+@reading-advantage/ui:build: CLI Using tsup config: /home/daniebo/Desktop/rama-worktrees/sales-seed-1c531677/packages/ui/tsup.config.ts
+@reading-advantage/ui:build: CLI Target: es2022
+@reading-advantage/ui:build: ESM Build start
+@reading-advantage/ui:build: CLI Target: es2022
+@reading-advantage/ui:build: ESM Build start
+@reading-advantage/ui:build: ESM dist/client.js 1.52 KB
+@reading-advantage/ui:build: ESM ⚡️ Build success in 9ms
+@reading-advantage/ui:build: ESM dist/index.js 25.73 KB
+@reading-advantage/ui:build: ESM ⚡️ Build success in 24ms
+@reading-advantage/ui:build: DTS Build start
+@reading-advantage/ui:build: DTS Build start
+@reading-advantage/ui:build: DTS ⚡️ Build success in 1370ms
+@reading-advantage/ui:build: DTS dist/client.d.ts 923.00 B
+@reading-advantage/ui:build: DTS ⚡️ Build success in 1846ms
+@reading-advantage/ui:build: DTS dist/index.d.ts 15.13 KB
+@reading-advantage/activity-react:build: cache hit, replaying logs 3ef1191e82ab77b8
+@reading-advantage/activity-react:build: $ node scripts/clean-dist.mjs && tsc
+@reading-advantage/codecamp-knowledge:build: cache hit, replaying logs 204c9d3f16d0891b
+@reading-advantage/codecamp-knowledge:build: $ tsc && node scripts/copy-data.mjs
+@reading-advantage/game-cartridges:build: cache hit, replaying logs 03377d8a0ccca0ad
+@reading-advantage/game-cartridges:build: $ tsup src/index.ts src/catalog.ts src/labyrinth-goblin-king.ts src/shadow-gate-dungeon.ts src/spellweavers-run.ts src/dragon-flight.ts src/astral-mage.ts src/sorcerer-ziggurat.ts src/legacy-traversal-cartridges.ts src/castle-defense.ts src/magic-defense.ts src/rpg-battle.ts src/wizard-vs-zombie.ts src/enchanted-library.ts src/rune-match.ts src/alchemists-synthesis.ts src/potion-rush.ts src/dungeon-liberator.ts src/rune-forge-chamber.ts src/village-guardian.ts src/abyssal-well.ts src/archers-revenge.ts src/storm-castle-tower.ts src/griffin-sky-joust.ts src/realm-carver.ts src/paladins-twin-soul.ts src/devourer-slime.ts src/haunted-library.ts src/gryphon-patrol.ts src/existing-core-cutover-semantic-candidates.ts src/existing-core-cutover-qc.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+@reading-advantage/game-cartridges:build: [34mCLI[39m Building entry: src/abyssal-well.ts, src/alchemists-synthesis.ts, src/archers-revenge.ts, src/astral-mage.ts, src/castle-defense.ts, src/catalog.ts, src/devourer-slime.ts, src/dragon-flight.ts, src/dungeon-liberator.ts, src/enchanted-library.ts, src/existing-core-cutover-qc.ts, src/existing-core-cutover-semantic-candidates.ts, src/griffin-sky-joust.ts, src/gryphon-patrol.ts, src/haunted-library.ts, src/index.ts, src/labyrinth-goblin-king.ts, src/legacy-traversal-cartridges.ts, src/magic-defense.ts, src/paladins-twin-soul.ts, src/potion-rush.ts, src/realm-carver.ts, src/rpg-battle.ts, src/rune-forge-chamber.ts, src/rune-match.ts, src/shadow-gate-dungeon.ts, src/sorcerer-ziggurat.ts, src/spellweavers-run.ts, src/storm-castle-tower.ts, src/village-guardian.ts, src/wizard-vs-zombie.ts
+@reading-advantage/game-cartridges:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/game-cartridges:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/game-cartridges:build: [34mCLI[39m Target: es2022
+@reading-advantage/game-cartridges:build: [34mESM[39m Build start
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/rune-match.js                                [22m[32m52.86 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/storm-castle-tower.js                        [22m[32m40.42 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/shadow-gate-dungeon.js                       [22m[32m17.79 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/village-guardian.js                          [22m[32m47.01 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/labyrinth-goblin-king.js                     [22m[32m24.33 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/wizard-vs-zombie.js                          [22m[32m83.97 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/sorcerer-ziggurat.js                         [22m[32m18.97 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/legacy-traversal-cartridges.js               [22m[32m21.04 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/magic-defense.js                             [22m[32m46.36 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/paladins-twin-soul.js                        [22m[32m44.46 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/spellweavers-run.js                          [22m[32m15.10 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/realm-carver.js                              [22m[32m52.73 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/potion-rush.js                               [22m[32m54.92 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/rpg-battle.js                                [22m[32m43.11 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/rune-forge-chamber.js                        [22m[32m35.75 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/enchanted-library.js                         [22m[32m46.26 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/dungeon-liberator.js                         [22m[32m51.88 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/existing-core-cutover-semantic-candidates.js [22m[32m1001.00 B[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/existing-core-cutover-qc.js                  [22m[32m14.41 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/gryphon-patrol.js                            [22m[32m43.30 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/griffin-sky-joust.js                         [22m[32m41.44 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/index.js                                     [22m[32m37.68 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/chunk-AJGAH4B2.js                            [22m[32m25.81 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/haunted-library.js                           [22m[32m45.88 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/abyssal-well.js                              [22m[32m42.33 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/alchemists-synthesis.js                      [22m[32m27.06 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/astral-mage.js                               [22m[32m20.04 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/archers-revenge.js                           [22m[32m45.22 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/chunk-P5EAPACH.js                            [22m[32m22.42 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/catalog.js                                   [22m[32m233.00 B[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/castle-defense.js                            [22m[32m49.10 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/devourer-slime.js                            [22m[32m50.04 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/chunk-Z476VFVW.js                            [22m[32m2.08 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/dragon-flight.js                             [22m[32m35.32 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m [1mdist/chunk-M4SYIWOG.js                            [22m[32m3.91 KB[39m
+@reading-advantage/game-cartridges:build: [32mESM[39m ⚡️ Build success in 81ms
+@reading-advantage/advantage-play-kit-3d:build: cache hit, replaying logs ac8569343bf07493
+@reading-advantage/advantage-play-kit-3d:build: $ tsc -p tsconfig.build.json
+@reading-advantage/backend:build: cache hit, replaying logs 9821965fc4257d74
+@reading-advantage/backend:build: $ tsc
+www-reading-advantage:build: cache hit, replaying logs f7031a94e1767686
+www-reading-advantage:build: $ next build
+www-reading-advantage:build: ▲ Next.js 16.4.6 (Turbopack)
+www-reading-advantage:build: ✓ Running next.config.ts took 34ms
+www-reading-advantage:build: ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+www-reading-advantage:build: Attention: Next.js now collects completely anonymous telemetry regarding usage.
+www-reading-advantage:build: This information is used to shape Next.js' roadmap and prioritize features.
+www-reading-advantage:build: You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+www-reading-advantage:build: https://nextjs.org/telemetry
+www-reading-advantage:build: 
+www-reading-advantage:build: 
+www-reading-advantage:build:   Creating an optimized production build ...
+www-reading-advantage:build: ✓ Compiled successfully in 3.7s
+www-reading-advantage:build:   Running TypeScript ...
+www-reading-advantage:build:   Finished TypeScript in 6.0s ...
+www-reading-advantage:build:   Collecting page data using 11 workers ...
+www-reading-advantage:build:   Generating static pages using 11 workers (0/20) ...
+www-reading-advantage:build:   Generating static pages using 11 workers (5/20) 
+www-reading-advantage:build:   Generating static pages using 11 workers (10/20) 
+www-reading-advantage:build:   Generating static pages using 11 workers (15/20) 
+www-reading-advantage:build: ✓ Generating static pages using 11 workers (20/20) in 803ms
+www-reading-advantage:build: Turbopack build encountered 3 warnings:
+www-reading-advantage:build: ./apps/www-reading-advantage/src/lib/blog-blocks.ts:145:8
+www-reading-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+www-reading-advantage:build:   [90m143 |[0m   [36mif[0m (!pattern.test(value)) fail(name, [32m`the [0m${key[32m} "[0m${value[32m}" is not a valid /blog/ file ...[0m
+www-reading-advantage:build:   [90m144 |[0m   [36mconst[0m file = path.join(options.publicRoot ?? path.join(process.cwd(), [32m"public"[0m), value);
+www-reading-advantage:build: [33m[1m>[0m [90m145 |[0m   [36mif[0m (!fs.existsSync(file)) fail(name, [32m`the [0m${key[32m} file "[0m${value[32m}" does not exist in publ...[0m
+www-reading-advantage:build:   [90m    |[0m        [33m[1m^^^^^^^^^^^^^^^^^^^[0m
+www-reading-advantage:build:   [90m146 |[0m   [36mif[0m (fs.statSync(file).size > maxMb * [33mMB[0m) fail(name, [32m`the [0m${key[32m} file "[0m${value[32m}" is larg...[0m
+www-reading-advantage:build:   [90m147 |[0m   [36mreturn[0m value;
+www-reading-advantage:build:   [90m148 |[0m }
+www-reading-advantage:build: 
+www-reading-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+www-reading-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+www-reading-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+www-reading-advantage:build: To resolve this, you can
+www-reading-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+www-reading-advantage:build: - only use them in development, or
+www-reading-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.existsSync(/*turbopackIgnore: true*/ ...), or
+www-reading-advantage:build: - remove them.
+www-reading-advantage:build: 
+www-reading-advantage:build: Import trace:
+www-reading-advantage:build:   Server Component:
+www-reading-advantage:build:     ./apps/www-reading-advantage/src/lib/blog-blocks.ts
+www-reading-advantage:build:     ./apps/www-reading-advantage/src/lib/blog.ts
+www-reading-advantage:build:     ./apps/www-reading-advantage/src/app/[locale]/(marketing)/blog/page/[page]/page.tsx
+www-reading-advantage:build: 
+www-reading-advantage:build: 
+www-reading-advantage:build: ./apps/www-reading-advantage/src/lib/blog-blocks.ts:146:7
+www-reading-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+www-reading-advantage:build:   [90m144 |[0m   [36mconst[0m file = path.join(options.publicRoot ?? path.join(process.cwd(), [32m"public"[0m), value);
+www-reading-advantage:build:   [90m145 |[0m   [36mif[0m (!fs.existsSync(file)) fail(name, [32m`the [0m${key[32m} file "[0m${value[32m}" does not exist in publ...[0m
+www-reading-advantage:build: [33m[1m>[0m [90m146 |[0m   [36mif[0m (fs.statSync(file).size > maxMb * [33mMB[0m) fail(name, [32m`the [0m${key[32m} file "[0m${value[32m}" is larg...[0m
+www-reading-advantage:build:   [90m    |[0m       [33m[1m^^^^^^^^^^^^^^^^^[0m
+www-reading-advantage:build:   [90m147 |[0m   [36mreturn[0m value;
+www-reading-advantage:build:   [90m148 |[0m }
+www-reading-advantage:build:   [90m149 |[0m
+www-reading-advantage:build: 
+www-reading-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+www-reading-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+www-reading-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+www-reading-advantage:build: To resolve this, you can
+www-reading-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+www-reading-advantage:build: - only use them in development, or
+www-reading-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.statSync(/*turbopackIgnore: true*/ ...), or
+www-reading-advantage:build: - remove them.
+www-reading-advantage:build: 
+www-reading-advantage:build: Import trace:
+www-reading-advantage:build:   Server Component:
+www-reading-advantage:build:     ./apps/www-reading-advantage/src/lib/blog-blocks.ts
+www-reading-advantage:build:     ./apps/www-reading-advantage/src/lib/blog.ts
+www-reading-advantage:build:     ./apps/www-reading-advantage/src/app/[locale]/(marketing)/blog/page/[page]/page.tsx
+www-reading-advantage:build: 
+www-reading-advantage:build: 
+www-reading-advantage:build: ./apps/www-reading-advantage/src/lib/blog-blocks.ts:144:16
+www-reading-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+www-reading-advantage:build:   [90m142 |[0m ... {
+www-reading-advantage:build:   [90m143 |[0m ...ttern.test(value)) fail(name, [32m`the [0m${key[32m} "[0m${value[32m}" is not a valid /blog/ file path`[0m);
+www-reading-advantage:build: [33m[1m>[0m [90m144 |[0m ...ile = path.join(options.publicRoot ?? path.join(process.cwd(), [32m"public"[0m), value);
+www-reading-advantage:build:   [90m    |[0m          [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+www-reading-advantage:build:   [90m145 |[0m ....existsSync(file)) fail(name, [32m`the [0m${key[32m} file "[0m${value[32m}" does not exist in public/`[0m);
+www-reading-advantage:build:   [90m146 |[0m ...statSync(file).size > maxMb * [33mMB[0m) fail(name, [32m`the [0m${key[32m} file "[0m${value[32m}" is larger tha..[0m.
+www-reading-advantage:build:   [90m147 |[0m ...value;
+www-reading-advantage:build: 
+www-reading-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+www-reading-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+www-reading-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+www-reading-advantage:build: To resolve this, you can
+www-reading-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+www-reading-advantage:build: - only use them in development, or
+www-reading-advantage:build: - opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+www-reading-advantage:build: - remove them.
+www-reading-advantage:build: 
+www-reading-advantage:build: Import trace:
+www-reading-advantage:build:   Server Component:
+www-reading-advantage:build:     ./apps/www-reading-advantage/src/lib/blog-blocks.ts
+www-reading-advantage:build:     ./apps/www-reading-advantage/src/lib/blog.ts
+www-reading-advantage:build:     ./apps/www-reading-advantage/src/app/[locale]/(marketing)/blog/page/[page]/page.tsx
+www-reading-advantage:build: 
+www-reading-advantage:build: 
+www-reading-advantage:build:   Finalizing page optimization ...
+www-reading-advantage:build: 
+www-reading-advantage:build: Route (app)
+www-reading-advantage:build: ┌ ○ /_not-found
+www-reading-advantage:build: ├ ƒ /[locale]
+www-reading-advantage:build: ├ ƒ /[locale]/about
+www-reading-advantage:build: ├ ƒ /[locale]/blog
+www-reading-advantage:build: ├ ƒ /[locale]/blog/[slug]
+www-reading-advantage:build: ├ ƒ /[locale]/blog/page/[page]
+www-reading-advantage:build: ├ ƒ /[locale]/case-studies
+www-reading-advantage:build: ├ ƒ /[locale]/contact
+www-reading-advantage:build: ├ ƒ /[locale]/features
+www-reading-advantage:build: ├ ƒ /[locale]/mastery-advantage
+www-reading-advantage:build: ├ ƒ /[locale]/pricing
+www-reading-advantage:build: ├ ƒ /[locale]/products
+www-reading-advantage:build: ├ ƒ /[locale]/products/codecamp-advantage
+www-reading-advantage:build: ├ ƒ /[locale]/products/math-advantage
+www-reading-advantage:build: ├ ƒ /[locale]/products/primary-advantage
+www-reading-advantage:build: ├ ƒ /[locale]/products/reading-advantage
+www-reading-advantage:build: ├ ƒ /[locale]/products/science-advantage
+www-reading-advantage:build: ├ ƒ /[locale]/products/stem-advantage
+www-reading-advantage:build: ├ ƒ /[locale]/products/storytime-advantage
+www-reading-advantage:build: ├ ƒ /[locale]/products/tutor-advantage
+www-reading-advantage:build: ├ ƒ /[locale]/products/zhongwen-advantage
+www-reading-advantage:build: ├ ƒ /[locale]/services
+www-reading-advantage:build: ├ ƒ /[locale]/services/blended-learning
+www-reading-advantage:build: └ ƒ /[locale]/services/managed-service
+www-reading-advantage:build: 
+www-reading-advantage:build: 
+www-reading-advantage:build: ƒ Proxy (Middleware)
+www-reading-advantage:build: 
+www-reading-advantage:build: ○  (Static)   prerendered as static content
+www-reading-advantage:build: ƒ  (Dynamic)  server-rendered on demand
+www-reading-advantage:build: 
+activity-vinext-fixture:build: cache miss, executing e8fb5a1d038b7de4
+activity-vinext-fixture:build: $ vinext build
+activity-vinext-fixture:build: [vinext] Tip: migrate from `vinext build` to `vite build`.
+activity-vinext-fixture:build: [34m[1/5] analyze client references...[39m
+activity-vinext-fixture:build: [36mvite v8.1.6 [32mbuilding rsc environment for production...[36m[39m
+activity-vinext-fixture:build: [2Kactivity-vinext-fixture:build: transforming...✓ 283 modules transformed.
+activity-vinext-fixture:build: rendering chunks...
+activity-vinext-fixture:build: [32m✓ built in 289ms[39m
+activity-vinext-fixture:build: [34m[2/5] analyze server references...[39m
+activity-vinext-fixture:build: [36mvite v8.1.6 [32mbuilding ssr environment for production...[36m[39m
+activity-vinext-fixture:build: [2Kactivity-vinext-fixture:build: transforming...✓ 143 modules transformed.
+activity-vinext-fixture:build: rendering chunks...
+activity-vinext-fixture:build: [32m✓ built in 130ms[39m
+activity-vinext-fixture:build: [34m[3/5] build rsc environment...[39m
+activity-vinext-fixture:build: [36mvite v8.1.6 [32mbuilding rsc environment for production...[36m[39m
+activity-vinext-fixture:build: [2Kactivity-vinext-fixture:build: transforming...✓ 268 modules transformed.
+activity-vinext-fixture:build: rendering chunks...
+activity-vinext-fixture:build: computing gzip size...
+activity-vinext-fixture:build: dist/server/__vinext_cacheability_manifest.js                                                                                                0.02 kB
+activity-vinext-fixture:build: dist/server/__vinext_cacheability_request_projection.js                                                                                      0.02 kB
+activity-vinext-fixture:build: dist/server/__vinext_pregenerated_concrete_paths.js                                                                                          0.05 kB
+activity-vinext-fixture:build: dist/server/_next/static/cacheability-limits-CyGLOr9i.js                                                                                     0.04 kB │ gzip:  0.06 kB
+activity-vinext-fixture:build: dist/server/_next/static/work-unit-async-storage-CUXiW6W2.js                                                                                 0.12 kB │ gzip:  0.12 kB
+activity-vinext-fixture:build: dist/server/_next/static/page-Cm-vKE8y.js                                                                                                    0.18 kB │ gzip:  0.16 kB
+activity-vinext-fixture:build: dist/server/_next/static/app-prerender-static-params-CmEGU_9S.js                                                                             0.23 kB │ gzip:  0.18 kB
+activity-vinext-fixture:build: dist/server/_next/static/layout-DnsYz7AS.js                                                                                                  0.32 kB │ gzip:  0.24 kB
+activity-vinext-fixture:build: dist/server/_next/static/client-trace-metadata-DUR2PiYt.js                                                                                   0.34 kB │ gzip:  0.21 kB
+activity-vinext-fixture:build: dist/server/_next/static/request-context-CaCngqOd.js                                                                                         0.45 kB │ gzip:  0.32 kB
+activity-vinext-fixture:build: dist/server/_next/static/rolldown-runtime-QTnfLwEv.js                                                                                        0.69 kB │ gzip:  0.42 kB
+activity-vinext-fixture:build: dist/server/_next/static/isr-decision-CBIj9sEn.js                                                                                            0.77 kB │ gzip:  0.37 kB
+activity-vinext-fixture:build: dist/server/_next/static/framework~index~layout~seed-cache~app-route-handler-dispatch~app-page-cache~app-page-cache-render-BDmBriR8.js       0.82 kB │ gzip:  0.56 kB
+activity-vinext-fixture:build: dist/server/_next/static/app-static-generation-BX8cz43B.js                                                                                   0.91 kB │ gzip:  0.51 kB
+activity-vinext-fixture:build: dist/server/_next/static/pregenerated-concrete-paths-DMpCk3Po.js                                                                             1.54 kB │ gzip:  0.69 kB
+activity-vinext-fixture:build: dist/server/_next/static/root-params-KF4WS-nC.js                                                                                             1.67 kB │ gzip:  0.77 kB
+activity-vinext-fixture:build: dist/server/_next/static/cacheability-request-DUgEYYN7.js                                                                                    1.82 kB │ gzip:  0.88 kB
+activity-vinext-fixture:build: dist/server/_next/static/app-prerender-endpoints-DHorWk8z.js                                                                                 2.51 kB │ gzip:  1.00 kB
+activity-vinext-fixture:build: dist/server/_next/static/app-page-cache-render-DMi4n_Mw.js                                                                                   2.59 kB │ gzip:  1.19 kB
+activity-vinext-fixture:build: dist/server/_next/static/framework~index~page~app-route-handler-dispatch-D94er1eZ.js                                                         2.66 kB │ gzip:  0.99 kB
+activity-vinext-fixture:build: dist/server/_next/static/seed-cache-C-CG5xJZ.js                                                                                              3.62 kB │ gzip:  1.54 kB
+activity-vinext-fixture:build: dist/server/_next/static/isr-cache-Ckq3s_XM.js                                                                                               3.76 kB │ gzip:  1.86 kB
+activity-vinext-fixture:build: dist/server/_next/static/app-page-tracing-DD1Eq4eW.js                                                                                        3.93 kB │ gzip:  1.92 kB
+activity-vinext-fixture:build: dist/server/_next/static/cache-handler-CNO8_mGg.js                                                                                           4.06 kB │ gzip:  1.51 kB
+activity-vinext-fixture:build: dist/server/_next/static/request-pipeline-1SqJqsM9.js                                                                                        4.69 kB │ gzip:  1.89 kB
+activity-vinext-fixture:build: dist/server/_next/static/middleware-response-headers-0z0w2tys.js                                                                             5.46 kB │ gzip:  2.23 kB
+activity-vinext-fixture:build: dist/server/_next/static/framework~index~layout~page~seed-cache~app-rsc-response-stage~app-route-handler-dispatch~ap~b2idxmzx-BudGOy_r.js    5.49 kB │ gzip:  2.28 kB
+activity-vinext-fixture:build: dist/server/_next/static/headers-LDm_-am9.js                                                                                                 5.90 kB │ gzip:  2.35 kB
+activity-vinext-fixture:build: dist/server/_next/static/response-stage-policy-Bk2GeLwL.js                                                                                   6.87 kB │ gzip:  2.36 kB
+activity-vinext-fixture:build: dist/server/_next/static/app-page-cache-finalizer-CDMAhk7V.js                                                                                7.01 kB │ gzip:  2.47 kB
+activity-vinext-fixture:build: dist/server/_next/static/app-rsc-response-stage-BFkF-Vwk.js                                                                                  7.50 kB │ gzip:  2.57 kB
+activity-vinext-fixture:build: dist/server/_next/static/app-page-cache-XkREP_8J.js                                                                                          8.00 kB │ gzip:  2.78 kB
+activity-vinext-fixture:build: dist/server/_next/static/artifact-compatibility-BxvlVib4.js                                                                                 11.16 kB │ gzip:  3.83 kB
+activity-vinext-fixture:build: dist/server/_next/static/app-elements-BRP5YbKl.js                                                                                           11.29 kB │ gzip:  3.85 kB
+activity-vinext-fixture:build: dist/server/_next/static/prerender-work-unit-setup-RJ_nzOni.js                                                                              11.30 kB │ gzip:  4.33 kB
+activity-vinext-fixture:build: dist/server/_next/static/app-page-execution-DMbujxZj.js                                                                                     11.69 kB │ gzip:  4.23 kB
+activity-vinext-fixture:build: dist/server/_next/static/rsc-completion-metadata-D-PopYFZ.js                                                                                13.44 kB │ gzip:  4.82 kB
+activity-vinext-fixture:build: dist/server/_next/static/config-headers-C3p_uluZ.js                                                                                         15.34 kB │ gzip:  4.87 kB
+activity-vinext-fixture:build: dist/server/_next/static/text-stream-CrCQ0wUs.js                                                                                            19.50 kB │ gzip:  5.95 kB
+activity-vinext-fixture:build: dist/server/_next/static/fetch-cache-ByJXev_4.js                                                                                            33.63 kB │ gzip: 11.14 kB
+activity-vinext-fixture:build: dist/server/_next/static/app-route-handler-dispatch-Cjj7AdMY.js                                                                             54.10 kB │ gzip: 19.11 kB
+activity-vinext-fixture:build: dist/server/_next/static/server-Cv_U14RS.js                                                                                                 54.40 kB │ gzip: 16.90 kB
+activity-vinext-fixture:build: dist/server/index.js                                                                                                                       235.01 kB │ gzip: 68.26 kB
+activity-vinext-fixture:build: 
+activity-vinext-fixture:build: [32m✓ built in 451ms[39m
+activity-vinext-fixture:build: [34m[4/5] build client environment...[39m
+activity-vinext-fixture:build: [36mvite v8.1.6 [32mbuilding client environment for production...[36m[39m
+activity-vinext-fixture:build: [2Kactivity-vinext-fixture:build: transforming...✓ 154 modules transformed.
+activity-vinext-fixture:build: rendering chunks...
+activity-vinext-fixture:build: computing gzip size...
+activity-vinext-fixture:build: dist/client/vinext-client-entry-manifest.json                         0.06 kB │ gzip:  0.08 kB
+activity-vinext-fixture:build: dist/client/.vite/manifest.json                                       1.69 kB │ gzip:  0.39 kB
+activity-vinext-fixture:build: dist/client/_next/static/chunks/layout-segment-context-DzKJjihi.js    0.49 kB │ gzip:  0.34 kB
+activity-vinext-fixture:build: dist/client/_next/static/chunks/rolldown-runtime-QTnfLwEv.js          0.69 kB │ gzip:  0.42 kB
+activity-vinext-fixture:build: dist/client/_next/static/chunks/page-CY9wumfb.js                     71.60 kB │ gzip: 17.36 kB
+activity-vinext-fixture:build: dist/client/_next/static/chunks/index-NzqNJ8tr.js                   111.79 kB │ gzip: 33.35 kB
+activity-vinext-fixture:build: dist/client/_next/static/chunks/vinext-BGCcq3Ey.js                  117.28 kB │ gzip: 35.13 kB
+activity-vinext-fixture:build: dist/client/_next/static/chunks/framework-rtnueQ_9.js               190.15 kB │ gzip: 59.78 kB
+activity-vinext-fixture:build: 
+activity-vinext-fixture:build: [32m✓ built in 177ms[39m
+activity-vinext-fixture:build: [34m[5/5] build ssr environment...[39m
+activity-vinext-fixture:build: [36mvite v8.1.6 [32mbuilding ssr environment for production...[36m[39m
+activity-vinext-fixture:build: [2Kactivity-vinext-fixture:build: transforming...✓ 142 modules transformed.
+activity-vinext-fixture:build: rendering chunks...
+activity-vinext-fixture:build: computing gzip size...
+activity-vinext-fixture:build: dist/server/ssr/_next/static/app-prefetch-fetch-queue-BY_baMTo.js   0.05 kB │ gzip:  0.07 kB
+activity-vinext-fixture:build: dist/server/ssr/_next/static/layout-segment-context-Btqu-BEh.js     0.37 kB │ gzip:  0.27 kB
+activity-vinext-fixture:build: dist/server/ssr/_next/static/streamed-icons-D2p1hUS_.js             0.65 kB │ gzip:  0.42 kB
+activity-vinext-fixture:build: dist/server/ssr/_next/static/client-page-root-BvzOiEXk.js           1.61 kB │ gzip:  0.91 kB
+activity-vinext-fixture:build: dist/server/ssr/_next/static/app-router-scroll-mpWnWLf2.js          2.76 kB │ gzip:  1.21 kB
+activity-vinext-fixture:build: dist/server/ssr/_next/static/error-boundary-DH_DRwBg.js             5.75 kB │ gzip:  1.76 kB
+activity-vinext-fixture:build: dist/server/ssr/_next/static/page-C-Oz3Ujh.js                      71.30 kB │ gzip: 17.31 kB
+activity-vinext-fixture:build: dist/server/ssr/index.js                                           88.52 kB │ gzip: 29.66 kB
+activity-vinext-fixture:build: 
+activity-vinext-fixture:build: [33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0m../../node_modules/vinext/dist/shims/default-global-error.js is dynamically imported by \0virtual:vite-rsc/client-references but also statically imported by ../../node_modules/vinext/dist/server/app-ssr-entry.js, ../../node_modules/vinext/dist/shims/error-boundary.js, dynamic import will not move module into another chunk.
+activity-vinext-fixture:build: [39m
+activity-vinext-fixture:build: [33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0m../../node_modules/vinext/dist/shims/slot.js is dynamically imported by \0virtual:vite-rsc/client-references but also statically imported by ../../node_modules/vinext/dist/server/app-ssr-entry.js, ../../node_modules/vinext/dist/shims/client-page-root.js, dynamic import will not move module into another chunk.
+activity-vinext-fixture:build: [39m
+activity-vinext-fixture:build: [32m✓ built in 179ms[39m
+activity-vinext-fixture:build: 
+activity-vinext-fixture:build:   Route (app)
+activity-vinext-fixture:build:   ─ ? /
+activity-vinext-fixture:build: 
+activity-vinext-fixture:build:   ? Unknown
+activity-vinext-fixture:build: 
+activity-vinext-fixture:build:   ? Some routes could not be classified. vinext currently uses static analysis
+activity-vinext-fixture:build:     and cannot detect dynamic API usage (headers(), cookies(), etc.) at build time.
+activity-vinext-fixture:build:     Automatic classification will be improved in a future release.
+activity-vinext-fixture:build: 
+activity-vinext-fixture:build:   Build complete.
+activity-vinext-fixture:build: 
+@reading-advantage/domain:build: cache hit, replaying logs 5f8940568fa248b8
+@reading-advantage/domain:build: $ tsc
+@reading-advantage/game-cartridges-3d:build: cache hit, replaying logs b82bac0882906f30
+@reading-advantage/game-cartridges-3d:build: $ tsc -p tsconfig.build.json
+storytime:build: cache hit, replaying logs 0979e8bd5f82d692
+storytime:build: $ next build
+storytime:build: ▲ Next.js 16.4.6 (Turbopack)
+storytime:build: ✓ Running next.config.ts took 30ms
+storytime:build: ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+storytime:build: Attention: Next.js now collects completely anonymous telemetry regarding usage.
+storytime:build: This information is used to shape Next.js' roadmap and prioritize features.
+storytime:build: You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+storytime:build: https://nextjs.org/telemetry
+storytime:build: 
+storytime:build: 
+storytime:build:   Creating an optimized production build ...
+storytime:build: ✓ Compiled successfully in 5.1s
+storytime:build:   Running TypeScript ...
+storytime:build:   Finished TypeScript in 5.5s ...
+storytime:build:   Collecting page data using 11 workers ...
+storytime:build:   Generating static pages using 11 workers (0/5) ...
+storytime:build:   Generating static pages using 11 workers (1/5) 
+storytime:build:   Generating static pages using 11 workers (2/5) 
+storytime:build:   Generating static pages using 11 workers (3/5) 
+storytime:build: ✓ Generating static pages using 11 workers (5/5) in 153ms
+storytime:build:   Finalizing page optimization ...
+storytime:build: 
+storytime:build: Route (app)
+storytime:build: ┌ ○ /_not-found
+storytime:build: ├ ƒ /[locale]
+storytime:build: ├ ƒ /[locale]/join
+storytime:build: ├ ƒ /[locale]/sign-in
+storytime:build: ├ ƒ /[locale]/st
+storytime:build: ├ ƒ /[locale]/st/[level]/[week]
+storytime:build: ├ ƒ /[locale]/teacher/[level]/[week]
+storytime:build: ├ ƒ /[locale]/teacher/[level]/[week]/[day]
+storytime:build: ├ ƒ /api/auth/sign-in
+storytime:build: ├ ƒ /api/auth/sign-out
+storytime:build: └ ○ /icon.png
+storytime:build: 
+storytime:build: 
+storytime:build: ƒ Proxy (Middleware)
+storytime:build: 
+storytime:build: ○  (Static)   prerendered as static content
+storytime:build: ƒ  (Dynamic)  server-rendered on demand
+storytime:build: 
+accounts:build: cache miss, executing ba6a0b7ceaef5a47
+accounts:build: $ next build
+accounts:build: ▲ Next.js 16.4.6 (Turbopack)
+accounts:build: ✓ Running next.config.ts took 22ms
+accounts:build: ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+accounts:build: Attention: Next.js now collects completely anonymous telemetry regarding usage.
+accounts:build: This information is used to shape Next.js' roadmap and prioritize features.
+accounts:build: You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+accounts:build: https://nextjs.org/telemetry
+accounts:build: 
+accounts:build: 
+accounts:build:   Creating an optimized production build ...
+accounts:build: ✓ Compiled successfully in 4.8s
+accounts:build:   Running TypeScript ...
+accounts:build:   Finished TypeScript in 2.5s ...
+accounts:build:   Collecting page data using 11 workers ...
+accounts:build:   Generating static pages using 11 workers (0/14) ...
+accounts:build:   Generating static pages using 11 workers (3/14) 
+accounts:build:   Generating static pages using 11 workers (6/14) 
+accounts:build:   Generating static pages using 11 workers (10/14) 
+accounts:build: ✓ Generating static pages using 11 workers (14/14) in 230ms
+accounts:build:   Finalizing page optimization ...
+accounts:build: 
+accounts:build: Route (app)
+accounts:build: ┌ ƒ /
+accounts:build: ├ ○ /_not-found
+accounts:build: ├ ƒ /.well-known/openid-configuration
+accounts:build: ├ ƒ /api/admin/employees
+accounts:build: ├ ƒ /api/admin/employees/[accountId]/company-roles
+accounts:build: ├ ƒ /api/admin/employees/[accountId]/credential
+accounts:build: ├ ƒ /api/admin/employees/[accountId]/roles
+accounts:build: ├ ƒ /api/admin/employees/[accountId]/sessions
+accounts:build: ├ ƒ /api/admin/employees/[accountId]/status
+accounts:build: ├ ƒ /api/health
+accounts:build: ├ ƒ /api/oidc/authorize
+accounts:build: ├ ƒ /api/oidc/introspect
+accounts:build: ├ ƒ /api/oidc/jwks
+accounts:build: ├ ƒ /api/oidc/logout
+accounts:build: ├ ƒ /api/oidc/token
+accounts:build: ├ ƒ /api/ready
+accounts:build: ├ ƒ /api/session/login
+accounts:build: └ ƒ /api/session/logout
+accounts:build: 
+accounts:build: 
+accounts:build: ○  (Static)   prerendered as static content
+accounts:build: ƒ  (Dynamic)  server-rendered on demand
+accounts:build: 
+accounting:build: cache miss, executing 752ed501d79bf190
+accounting:build: $ next build
+accounting:build: ▲ Next.js 16.4.6 (Turbopack)
+accounting:build: ✓ Running next.config.ts took 18ms
+accounting:build: ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+accounting:build: Attention: Next.js now collects completely anonymous telemetry regarding usage.
+accounting:build: This information is used to shape Next.js' roadmap and prioritize features.
+accounting:build: You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+accounting:build: https://nextjs.org/telemetry
+accounting:build: 
+accounting:build: 
+accounting:build:   Creating an optimized production build ...
+accounting:build: ✓ Compiled successfully in 2.4s
+accounting:build:   Running TypeScript ...
+accounting:build:   Finished TypeScript in 6.6s ...
+accounting:build:   Collecting page data using 11 workers ...
+accounting:build:   Generating static pages using 11 workers (0/12) ...
+accounting:build:   Generating static pages using 11 workers (3/12) 
+accounting:build:   Generating static pages using 11 workers (6/12) 
+accounting:build:   Generating static pages using 11 workers (9/12) 
+accounting:build: ✓ Generating static pages using 11 workers (12/12) in 310ms
+accounting:build:   Finalizing page optimization ...
+accounting:build: 
+accounting:build: Route (app)
+accounting:build: ┌ ƒ /
+accounting:build: ├ ○ /_not-found
+accounting:build: ├ ƒ /api/auth/callback
+accounting:build: ├ ƒ /api/auth/company/start
+accounting:build: ├ ƒ /api/auth/logout
+accounting:build: ├ ƒ /api/auth/session
+accounting:build: ├ ƒ /api/monthly-close
+accounting:build: ├ ƒ /api/monthly-close/[id]/sign
+accounting:build: ├ ƒ /api/submissions
+accounting:build: ├ ƒ /api/submissions/[id]/approve
+accounting:build: ├ ƒ /api/submissions/[id]/reject
+accounting:build: ├ ƒ /api/submissions/export
+accounting:build: ├ ƒ /filings
+accounting:build: └ ○ /login
+accounting:build: 
+accounting:build: 
+accounting:build: ƒ Proxy (Middleware)
+accounting:build: 
+accounting:build: ○  (Static)   prerendered as static content
+accounting:build: ƒ  (Dynamic)  server-rendered on demand
+accounting:build: 
+@reading-advantage/worker:build: cache hit, replaying logs 8e18e4080279a2b3
+@reading-advantage/worker:build: $ tsc --project tsconfig.build.json
+@reading-advantage/webhooks:build: cache hit, replaying logs 20147e2b7251926b
+@reading-advantage/webhooks:build: $ tsc
+@reading-advantage/api:build: cache hit, replaying logs daa5c67003a3a586
+@reading-advantage/api:build: $ tsc
+@reading-advantage/mastery-runtime-compat:build: cache hit, replaying logs d6a29c82cd2acda6
+@reading-advantage/mastery-runtime-compat:build: $ tsc
+workbooks:build: cache miss, executing bae07b9e99364975
+workbooks:build: $ next build
+workbooks:build: ▲ Next.js 16.4.6 (Turbopack)
+workbooks:build: ✓ Running next.config.ts took 18ms
+workbooks:build: ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+workbooks:build: Attention: Next.js now collects completely anonymous telemetry regarding usage.
+workbooks:build: This information is used to shape Next.js' roadmap and prioritize features.
+workbooks:build: You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+workbooks:build: https://nextjs.org/telemetry
+workbooks:build: 
+workbooks:build: 
+workbooks:build:   Creating an optimized production build ...
+workbooks:build: ✓ Compiled successfully in 7.5s
+workbooks:build:   Running TypeScript ...
+workbooks:build:   Finished TypeScript in 3.0s ...
+workbooks:build:   Collecting page data using 11 workers ...
+workbooks:build:   Generating static pages using 11 workers (0/9) ...
+workbooks:build:   Generating static pages using 11 workers (2/9) 
+workbooks:build:   Generating static pages using 11 workers (4/9) 
+workbooks:build:   Generating static pages using 11 workers (6/9) 
+workbooks:build: ✓ Generating static pages using 11 workers (9/9) in 983ms
+workbooks:build: Turbopack build encountered 4 warnings:
+workbooks:build: ./packages/codecamp-knowledge/dist/cli.js:48:35
+workbooks:build: Warning: Dynamic filesystem access causes tracing of the whole project
+workbooks:build:   [90m46 |[0m ...
+workbooks:build:   [90m47 |[0m ...dFileSync(resolve(repoRoot, curriculumSourceProvenance.sourcePath));
+workbooks:build: [33m[1m>[0m [90m48 |[0m ...eadFileSync(resolve(currentDirectory, [32m"../"[0m, curriculumSourceProvenance.sourceArtifact));
+workbooks:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+workbooks:build:   [90m49 |[0m ...ileSync([32m"git"[0m, [
+workbooks:build:   [90m50 |[0m ...
+workbooks:build:   [90m51 |[0m ...Provenance.originBaseRevision[32m}:[0m${curriculumSourceProvenance.sourcePath[32m}`[0m,
+workbooks:build: 
+workbooks:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+workbooks:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+workbooks:build: This can slow down deployments or lead to failures when size limits are exceeded.
+workbooks:build: To resolve this, you can
+workbooks:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+workbooks:build: - only use them in development, or
+workbooks:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+workbooks:build: - remove them.
+workbooks:build: 
+workbooks:build: Import traces:
+workbooks:build:   App Route:
+workbooks:build:     ./packages/codecamp-knowledge/dist/cli.js
+workbooks:build:     ./packages/codecamp-knowledge/dist/index.js
+workbooks:build:     ./packages/domain/dist/activity/codecamp-activity-service.js
+workbooks:build:     ./packages/domain/dist/activity/index.js
+workbooks:build:     ./packages/domain/dist/index.js
+workbooks:build:     ./apps/workbooks/lib/repository.ts
+workbooks:build:     ./apps/workbooks/app/api/editions/route.ts
+workbooks:build: 
+workbooks:build:   Server Component:
+workbooks:build:     ./packages/codecamp-knowledge/dist/cli.js
+workbooks:build:     ./packages/codecamp-knowledge/dist/index.js
+workbooks:build:     ./packages/domain/dist/activity/codecamp-activity-service.js
+workbooks:build:     ./packages/domain/dist/activity/index.js
+workbooks:build:     ./packages/domain/dist/index.js
+workbooks:build:     ./apps/workbooks/lib/repository.ts
+workbooks:build:     ./apps/workbooks/app/drafts/[draftId]/page.tsx
+workbooks:build: 
+workbooks:build: 
+workbooks:build: ./packages/sales-knowledge/dist/evidence.js:80:32
+workbooks:build: Warning: Dynamic filesystem access causes tracing of the whole project
+workbooks:build:   [90m78 |[0m ...ytes() {
+workbooks:build:   [90m79 |[0m ...
+workbooks:build: [33m[1m>[0m [90m80 |[0m ...c(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m, [36mimport[0m....
+workbooks:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+workbooks:build:   [90m81 |[0m ...ePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.meta.url))),
+workbooks:build:   [90m82 |[0m ...kagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.url))),
+workbooks:build:   [90m83 |[0m ...
+workbooks:build: 
+workbooks:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+workbooks:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+workbooks:build: This can slow down deployments or lead to failures when size limits are exceeded.
+workbooks:build: To resolve this, you can
+workbooks:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+workbooks:build: - only use them in development, or
+workbooks:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+workbooks:build: - remove them.
+workbooks:build: 
+workbooks:build: Import traces:
+workbooks:build:   #1 [App Route]:
+workbooks:build:     ./packages/sales-knowledge/dist/evidence.js
+workbooks:build:     ./packages/sales-knowledge/dist/binding-data.js
+workbooks:build:     ./packages/domain/dist/sales-mastery.js
+workbooks:build:     ./packages/domain/dist/index.js
+workbooks:build:     ./apps/workbooks/lib/repository.ts
+workbooks:build:     ./apps/workbooks/app/api/editions/route.ts
+workbooks:build: 
+workbooks:build:   #2 [Server Component]:
+workbooks:build:     ./packages/sales-knowledge/dist/evidence.js
+workbooks:build:     ./packages/sales-knowledge/dist/binding-data.js
+workbooks:build:     ./packages/domain/dist/sales-mastery.js
+workbooks:build:     ./packages/domain/dist/index.js
+workbooks:build:     ./apps/workbooks/lib/repository.ts
+workbooks:build:     ./apps/workbooks/app/drafts/[draftId]/page.tsx
+workbooks:build: 
+workbooks:build:   #3 [App Route]:
+workbooks:build:     ./packages/sales-knowledge/dist/evidence.js
+workbooks:build:     ./packages/sales-knowledge/dist/evidence.js
+workbooks:build:     ./packages/sales-knowledge/dist/index.js
+workbooks:build:     ./packages/domain/dist/sales-mastery.js
+workbooks:build:     ./packages/domain/dist/index.js
+workbooks:build:     ./apps/workbooks/lib/repository.ts
+workbooks:build:     ./apps/workbooks/app/api/editions/route.ts
+workbooks:build: 
+workbooks:build: 
+workbooks:build: ./packages/sales-knowledge/dist/evidence.js:81:24
+workbooks:build: Warning: Dynamic filesystem access causes tracing of the whole project
+workbooks:build:   [90m79 |[0m ...
+workbooks:build:   [90m80 |[0m ...adFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m..[36m.[0m
+workbooks:build: [33m[1m>[0m [90m81 |[0m ...nc(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.me...
+workbooks:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+workbooks:build:   [90m82 |[0m ...esolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.ur...
+workbooks:build:   [90m83 |[0m ...
+workbooks:build:   [90m84 |[0m ...
+workbooks:build: 
+workbooks:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+workbooks:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+workbooks:build: This can slow down deployments or lead to failures when size limits are exceeded.
+workbooks:build: To resolve this, you can
+workbooks:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+workbooks:build: - only use them in development, or
+workbooks:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+workbooks:build: - remove them.
+workbooks:build: 
+workbooks:build: Import traces:
+workbooks:build:   #1 [App Route]:
+workbooks:build:     ./packages/sales-knowledge/dist/evidence.js
+workbooks:build:     ./packages/sales-knowledge/dist/binding-data.js
+workbooks:build:     ./packages/domain/dist/sales-mastery.js
+workbooks:build:     ./packages/domain/dist/index.js
+workbooks:build:     ./apps/workbooks/lib/repository.ts
+workbooks:build:     ./apps/workbooks/app/api/editions/route.ts
+workbooks:build: 
+workbooks:build:   #2 [Server Component]:
+workbooks:build:     ./packages/sales-knowledge/dist/evidence.js
+workbooks:build:     ./packages/sales-knowledge/dist/binding-data.js
+workbooks:build:     ./packages/domain/dist/sales-mastery.js
+workbooks:build:     ./packages/domain/dist/index.js
+workbooks:build:     ./apps/workbooks/lib/repository.ts
+workbooks:build:     ./apps/workbooks/app/drafts/[draftId]/page.tsx
+workbooks:build: 
+workbooks:build:   #3 [App Route]:
+workbooks:build:     ./packages/sales-knowledge/dist/evidence.js
+workbooks:build:     ./packages/sales-knowledge/dist/evidence.js
+workbooks:build:     ./packages/sales-knowledge/dist/index.js
+workbooks:build:     ./packages/domain/dist/sales-mastery.js
+workbooks:build:     ./packages/domain/dist/index.js
+workbooks:build:     ./apps/workbooks/lib/repository.ts
+workbooks:build:     ./apps/workbooks/app/api/editions/route.ts
+workbooks:build: 
+workbooks:build: 
+workbooks:build: ./packages/sales-knowledge/dist/evidence.js:82:20
+workbooks:build: Warning: Dynamic filesystem access causes tracing of the whole project
+workbooks:build:   [90m80 |[0m ...s: readFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate....[0m
+workbooks:build:   [90m81 |[0m ...ileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimpo..[0m.
+workbooks:build: [33m[1m>[0m [90m82 |[0m ...ync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.me...
+workbooks:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+workbooks:build:   [90m83 |[0m ...
+workbooks:build:   [90m84 |[0m ...
+workbooks:build:   [90m85 |[0m ...
+workbooks:build: 
+workbooks:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+workbooks:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+workbooks:build: This can slow down deployments or lead to failures when size limits are exceeded.
+workbooks:build: To resolve this, you can
+workbooks:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+workbooks:build: - only use them in development, or
+workbooks:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+workbooks:build: - remove them.
+workbooks:build: 
+workbooks:build: Import traces:
+workbooks:build:   #1 [App Route]:
+workbooks:build:     ./packages/sales-knowledge/dist/evidence.js
+workbooks:build:     ./packages/sales-knowledge/dist/binding-data.js
+workbooks:build:     ./packages/domain/dist/sales-mastery.js
+workbooks:build:     ./packages/domain/dist/index.js
+workbooks:build:     ./apps/workbooks/lib/repository.ts
+workbooks:build:     ./apps/workbooks/app/api/editions/route.ts
+workbooks:build: 
+workbooks:build:   #2 [Server Component]:
+workbooks:build:     ./packages/sales-knowledge/dist/evidence.js
+workbooks:build:     ./packages/sales-knowledge/dist/binding-data.js
+workbooks:build:     ./packages/domain/dist/sales-mastery.js
+workbooks:build:     ./packages/domain/dist/index.js
+workbooks:build:     ./apps/workbooks/lib/repository.ts
+workbooks:build:     ./apps/workbooks/app/drafts/[draftId]/page.tsx
+workbooks:build: 
+workbooks:build:   #3 [App Route]:
+workbooks:build:     ./packages/sales-knowledge/dist/evidence.js
+workbooks:build:     ./packages/sales-knowledge/dist/evidence.js
+workbooks:build:     ./packages/sales-knowledge/dist/index.js
+workbooks:build:     ./packages/domain/dist/sales-mastery.js
+workbooks:build:     ./packages/domain/dist/index.js
+workbooks:build:     ./apps/workbooks/lib/repository.ts
+workbooks:build:     ./apps/workbooks/app/api/editions/route.ts
+workbooks:build: 
+workbooks:build: 
+workbooks:build:   Finalizing page optimization ...
+workbooks:build: 
+workbooks:build: Route (app)
+workbooks:build: ┌ ƒ /
+workbooks:build: ├ ○ /_not-found
+workbooks:build: ├ ƒ /api/auth/callback
+workbooks:build: ├ ƒ /api/auth/company/start
+workbooks:build: ├ ƒ /api/auth/logout
+workbooks:build: ├ ƒ /api/editions
+workbooks:build: ├ ƒ /drafts
+workbooks:build: ├ ƒ /drafts/[draftId]
+workbooks:build: └ ○ /drafts/new
+workbooks:build: 
+workbooks:build: 
+workbooks:build: ƒ Proxy (Middleware)
+workbooks:build: 
+workbooks:build: ○  (Static)   prerendered as static content
+workbooks:build: ƒ  (Dynamic)  server-rendered on demand
+workbooks:build: 
+codecamp-advantage:build: cache hit, replaying logs b98956b185b98239
+codecamp-advantage:build: $ next build && node scripts/strip-nomodule-polyfill.mjs
+codecamp-advantage:build: ▲ Next.js 16.4.6 (Turbopack)
+codecamp-advantage:build: ✓ Running next.config.ts took 34ms
+codecamp-advantage:build: ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+codecamp-advantage:build: Attention: Next.js now collects completely anonymous telemetry regarding usage.
+codecamp-advantage:build: This information is used to shape Next.js' roadmap and prioritize features.
+codecamp-advantage:build: You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+codecamp-advantage:build: https://nextjs.org/telemetry
+codecamp-advantage:build: 
+codecamp-advantage:build: 
+codecamp-advantage:build:   Creating an optimized production build ...
+codecamp-advantage:build: ✓ Compiled successfully in 8.0s
+codecamp-advantage:build:   Running TypeScript ...
+codecamp-advantage:build:   Finished TypeScript in 5.0s ...
+codecamp-advantage:build:   Collecting page data using 11 workers ...
+codecamp-advantage:build:   Generating static pages using 11 workers (0/13) ...
+codecamp-advantage:build:   Generating static pages using 11 workers (3/13) 
+codecamp-advantage:build:   Generating static pages using 11 workers (6/13) 
+codecamp-advantage:build:   Generating static pages using 11 workers (9/13) 
+codecamp-advantage:build: ✓ Generating static pages using 11 workers (13/13) in 246ms
+codecamp-advantage:build: Turbopack build encountered 4 warnings:
+codecamp-advantage:build: ./packages/codecamp-knowledge/dist/cli.js:48:35
+codecamp-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+codecamp-advantage:build:   [90m46 |[0m ...
+codecamp-advantage:build:   [90m47 |[0m ...dFileSync(resolve(repoRoot, curriculumSourceProvenance.sourcePath));
+codecamp-advantage:build: [33m[1m>[0m [90m48 |[0m ...eadFileSync(resolve(currentDirectory, [32m"../"[0m, curriculumSourceProvenance.sourceArtifact));
+codecamp-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+codecamp-advantage:build:   [90m49 |[0m ...ileSync([32m"git"[0m, [
+codecamp-advantage:build:   [90m50 |[0m ...
+codecamp-advantage:build:   [90m51 |[0m ...Provenance.originBaseRevision[32m}:[0m${curriculumSourceProvenance.sourcePath[32m}`[0m,
+codecamp-advantage:build: 
+codecamp-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+codecamp-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+codecamp-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+codecamp-advantage:build: To resolve this, you can
+codecamp-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+codecamp-advantage:build: - only use them in development, or
+codecamp-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+codecamp-advantage:build: - remove them.
+codecamp-advantage:build: 
+codecamp-advantage:build: Import traces:
+codecamp-advantage:build:   App Route:
+codecamp-advantage:build:     ./packages/codecamp-knowledge/dist/cli.js
+codecamp-advantage:build:     ./packages/codecamp-knowledge/dist/index.js
+codecamp-advantage:build:     ./packages/domain/dist/codecamp/tutor.js
+codecamp-advantage:build:     ./apps/codecamp-advantage/app/api/tutor/intervention/route.ts
+codecamp-advantage:build: 
+codecamp-advantage:build:   Middleware:
+codecamp-advantage:build:     ./packages/codecamp-knowledge/dist/cli.js
+codecamp-advantage:build:     ./packages/codecamp-knowledge/dist/index.js
+codecamp-advantage:build:     ./packages/domain/dist/activity/codecamp-activity-service.js
+codecamp-advantage:build:     ./packages/domain/dist/activity/index.js
+codecamp-advantage:build:     ./packages/domain/dist/index.js
+codecamp-advantage:build:     ./apps/codecamp-advantage/lib/company-oidc.ts
+codecamp-advantage:build:     ./apps/codecamp-advantage/proxy.ts
+codecamp-advantage:build: 
+codecamp-advantage:build: 
+codecamp-advantage:build: ./packages/sales-knowledge/dist/evidence.js:80:32
+codecamp-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+codecamp-advantage:build:   [90m78 |[0m ...ytes() {
+codecamp-advantage:build:   [90m79 |[0m ...
+codecamp-advantage:build: [33m[1m>[0m [90m80 |[0m ...c(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m, [36mimport[0m....
+codecamp-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+codecamp-advantage:build:   [90m81 |[0m ...ePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.meta.url))),
+codecamp-advantage:build:   [90m82 |[0m ...kagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.url))),
+codecamp-advantage:build:   [90m83 |[0m ...
+codecamp-advantage:build: 
+codecamp-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+codecamp-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+codecamp-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+codecamp-advantage:build: To resolve this, you can
+codecamp-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+codecamp-advantage:build: - only use them in development, or
+codecamp-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+codecamp-advantage:build: - remove them.
+codecamp-advantage:build: 
+codecamp-advantage:build: Import traces:
+codecamp-advantage:build:   #1 [App Route]:
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+codecamp-advantage:build:     ./packages/domain/dist/sales-mastery.js
+codecamp-advantage:build:     ./packages/domain/dist/index.js
+codecamp-advantage:build:     ./apps/codecamp-advantage/app/api/chat/route.ts
+codecamp-advantage:build: 
+codecamp-advantage:build:   #2 [App Route]:
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/index.js
+codecamp-advantage:build:     ./packages/domain/dist/sales-mastery.js
+codecamp-advantage:build:     ./packages/domain/dist/index.js
+codecamp-advantage:build:     ./apps/codecamp-advantage/app/api/chat/route.ts
+codecamp-advantage:build: 
+codecamp-advantage:build:   #3 [Middleware]:
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+codecamp-advantage:build:     ./packages/domain/dist/sales-mastery.js
+codecamp-advantage:build:     ./packages/domain/dist/index.js
+codecamp-advantage:build:     ./apps/codecamp-advantage/lib/company-oidc.ts
+codecamp-advantage:build:     ./apps/codecamp-advantage/proxy.ts
+codecamp-advantage:build: 
+codecamp-advantage:build: 
+codecamp-advantage:build: ./packages/sales-knowledge/dist/evidence.js:81:24
+codecamp-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+codecamp-advantage:build:   [90m79 |[0m ...
+codecamp-advantage:build:   [90m80 |[0m ...adFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m..[36m.[0m
+codecamp-advantage:build: [33m[1m>[0m [90m81 |[0m ...nc(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.me...
+codecamp-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+codecamp-advantage:build:   [90m82 |[0m ...esolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.ur...
+codecamp-advantage:build:   [90m83 |[0m ...
+codecamp-advantage:build:   [90m84 |[0m ...
+codecamp-advantage:build: 
+codecamp-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+codecamp-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+codecamp-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+codecamp-advantage:build: To resolve this, you can
+codecamp-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+codecamp-advantage:build: - only use them in development, or
+codecamp-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+codecamp-advantage:build: - remove them.
+codecamp-advantage:build: 
+codecamp-advantage:build: Import traces:
+codecamp-advantage:build:   #1 [App Route]:
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+codecamp-advantage:build:     ./packages/domain/dist/sales-mastery.js
+codecamp-advantage:build:     ./packages/domain/dist/index.js
+codecamp-advantage:build:     ./apps/codecamp-advantage/app/api/chat/route.ts
+codecamp-advantage:build: 
+codecamp-advantage:build:   #2 [App Route]:
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/index.js
+codecamp-advantage:build:     ./packages/domain/dist/sales-mastery.js
+codecamp-advantage:build:     ./packages/domain/dist/index.js
+codecamp-advantage:build:     ./apps/codecamp-advantage/app/api/chat/route.ts
+codecamp-advantage:build: 
+codecamp-advantage:build:   #3 [Middleware]:
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+codecamp-advantage:build:     ./packages/domain/dist/sales-mastery.js
+codecamp-advantage:build:     ./packages/domain/dist/index.js
+codecamp-advantage:build:     ./apps/codecamp-advantage/lib/company-oidc.ts
+codecamp-advantage:build:     ./apps/codecamp-advantage/proxy.ts
+codecamp-advantage:build: 
+codecamp-advantage:build: 
+codecamp-advantage:build: ./packages/sales-knowledge/dist/evidence.js:82:20
+codecamp-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+codecamp-advantage:build:   [90m80 |[0m ...s: readFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate....[0m
+codecamp-advantage:build:   [90m81 |[0m ...ileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimpo..[0m.
+codecamp-advantage:build: [33m[1m>[0m [90m82 |[0m ...ync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.me...
+codecamp-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+codecamp-advantage:build:   [90m83 |[0m ...
+codecamp-advantage:build:   [90m84 |[0m ...
+codecamp-advantage:build:   [90m85 |[0m ...
+codecamp-advantage:build: 
+codecamp-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+codecamp-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+codecamp-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+codecamp-advantage:build: To resolve this, you can
+codecamp-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+codecamp-advantage:build: - only use them in development, or
+codecamp-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+codecamp-advantage:build: - remove them.
+codecamp-advantage:build: 
+codecamp-advantage:build: Import traces:
+codecamp-advantage:build:   #1 [App Route]:
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+codecamp-advantage:build:     ./packages/domain/dist/sales-mastery.js
+codecamp-advantage:build:     ./packages/domain/dist/index.js
+codecamp-advantage:build:     ./apps/codecamp-advantage/app/api/chat/route.ts
+codecamp-advantage:build: 
+codecamp-advantage:build:   #2 [App Route]:
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/index.js
+codecamp-advantage:build:     ./packages/domain/dist/sales-mastery.js
+codecamp-advantage:build:     ./packages/domain/dist/index.js
+codecamp-advantage:build:     ./apps/codecamp-advantage/app/api/chat/route.ts
+codecamp-advantage:build: 
+codecamp-advantage:build:   #3 [Middleware]:
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+codecamp-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+codecamp-advantage:build:     ./packages/domain/dist/sales-mastery.js
+codecamp-advantage:build:     ./packages/domain/dist/index.js
+codecamp-advantage:build:     ./apps/codecamp-advantage/lib/company-oidc.ts
+codecamp-advantage:build:     ./apps/codecamp-advantage/proxy.ts
+codecamp-advantage:build: 
+codecamp-advantage:build: 
+codecamp-advantage:build:   Finalizing page optimization ...
+codecamp-advantage:build: 
+codecamp-advantage:build: Route (app)
+codecamp-advantage:build: ┌ ○ /_not-found
+codecamp-advantage:build: ├ ƒ /[locale]
+codecamp-advantage:build: ├ ƒ /[locale]/activity-runtime-demo
+codecamp-advantage:build: ├ ƒ /[locale]/admin
+codecamp-advantage:build: ├ ƒ /[locale]/admin/[userId]
+codecamp-advantage:build: ├ ƒ /[locale]/admin/new-intern
+codecamp-advantage:build: ├ ƒ /[locale]/apk-unit/[stage]
+codecamp-advantage:build: ├ ƒ /[locale]/chat
+codecamp-advantage:build: ├ ƒ /[locale]/lesson/[id]
+codecamp-advantage:build: ├ ƒ /[locale]/module/[slug]
+codecamp-advantage:build: ├ ƒ /api/auth/callback
+codecamp-advantage:build: ├ ƒ /api/auth/company/start
+codecamp-advantage:build: ├ ƒ /api/auth/login
+codecamp-advantage:build: ├ ƒ /api/auth/logout
+codecamp-advantage:build: ├ ƒ /api/auth/mode
+codecamp-advantage:build: ├ ƒ /api/auth/reset-password
+codecamp-advantage:build: ├ ƒ /api/auth/session
+codecamp-advantage:build: ├ ƒ /api/chat
+codecamp-advantage:build: ├ ƒ /api/internal/review-worker-tick
+codecamp-advantage:build: ├ ƒ /api/internal/tutorial-repository-capture
+codecamp-advantage:build: ├ ƒ /api/trpc/[trpc]
+codecamp-advantage:build: ├ ƒ /api/tutor/intervention
+codecamp-advantage:build: └ ƒ /webhooks/github/pr
+codecamp-advantage:build: 
+codecamp-advantage:build: 
+codecamp-advantage:build: ƒ Proxy (Middleware)
+codecamp-advantage:build: 
+codecamp-advantage:build: ○  (Static)   prerendered as static content
+codecamp-advantage:build: ƒ  (Dynamic)  server-rendered on demand
+codecamp-advantage:build: 
+codecamp-advantage:build: [strip-nomodule-polyfill] patched 24 of 50 build-manifest.json files in .next/ — removed polyfills: static/chunks/0cz1d0mv5g_q7.js
+marketing:build: cache miss, executing 2fa14659c034424d
+marketing:build: $ vinext build && node scripts/verify-vinext-runtime.mjs
+marketing:build: [vinext] Tip: migrate from `vinext build` to `vite build`.
+marketing:build: [34m[1/5] analyze client references...[39m
+marketing:build: [36mvite v8.1.6 [32mbuilding rsc environment for production...[36m[39m
+marketing:build: [2Kmarketing:build: transforming...✓ 666 modules transformed.
+marketing:build: rendering chunks...
+marketing:build: [32m✓ built in 730ms[39m
+marketing:build: [34m[2/5] analyze server references...[39m
+marketing:build: [36mvite v8.1.6 [32mbuilding ssr environment for production...[36m[39m
+marketing:build: [2Kmarketing:build: transforming...✓ 182 modules transformed.
+marketing:build: rendering chunks...
+marketing:build: [32m✓ built in 172ms[39m
+marketing:build: [34m[3/5] build rsc environment...[39m
+marketing:build: [36mvite v8.1.6 [32mbuilding rsc environment for production...[36m[39m
+marketing:build: [2Kmarketing:build: transforming...✓ 769 modules transformed.
+marketing:build: rendering chunks...
+marketing:build: computing gzip size...
+marketing:build: dist/server/__vinext_cacheability_manifest.js                                                                                                0.02 kB
+marketing:build: dist/server/__vinext_cacheability_request_projection.js                                                                                      0.02 kB
+marketing:build: dist/server/__vinext_pregenerated_concrete_paths.js                                                                                          0.05 kB
+marketing:build: dist/server/_next/static/db-DtRMl10A.js                                                                                                      0.03 kB │ gzip:   0.05 kB
+marketing:build: dist/server/_next/static/cacheability-limits-CyGLOr9i.js                                                                                     0.04 kB │ gzip:   0.06 kB
+marketing:build: dist/server/_next/static/record-BGze3w87.js                                                                                                  0.07 kB │ gzip:   0.09 kB
+marketing:build: dist/server/_next/static/work-unit-async-storage-3ld3pEKj.js                                                                                 0.12 kB │ gzip:   0.12 kB
+marketing:build: dist/server/_next/static/layout-CGGDqjk_.js                                                                                                  0.14 kB │ gzip:   0.14 kB
+marketing:build: dist/server/_next/static/layout-DY_vBRj5.js                                                                                                  0.14 kB │ gzip:   0.14 kB
+marketing:build: dist/server/_next/static/layout-75UTeNFU.js                                                                                                  0.15 kB │ gzip:   0.14 kB
+marketing:build: dist/server/_next/static/layout-B3Zu75sW.js                                                                                                  0.15 kB │ gzip:   0.14 kB
+marketing:build: dist/server/_next/static/layout-ahqkeZ5S.js                                                                                                  0.15 kB │ gzip:   0.15 kB
+marketing:build: dist/server/_next/static/error-RpOo1pij.js                                                                                                   0.18 kB │ gzip:   0.16 kB
+marketing:build: dist/server/_next/static/page-8vVVMBAY.js                                                                                                    0.18 kB │ gzip:   0.16 kB
+marketing:build: dist/server/_next/static/page-BCe5RBF3.js                                                                                                    0.18 kB │ gzip:   0.16 kB
+marketing:build: dist/server/_next/static/page-CA6eVZO-.js                                                                                                    0.18 kB │ gzip:   0.16 kB
+marketing:build: dist/server/_next/static/page-CE2ftDk1.js                                                                                                    0.18 kB │ gzip:   0.16 kB
+marketing:build: dist/server/_next/static/page-CtikHO18.js                                                                                                    0.18 kB │ gzip:   0.16 kB
+marketing:build: dist/server/_next/static/page-DpqxDI0R.js                                                                                                    0.18 kB │ gzip:   0.16 kB
+marketing:build: dist/server/_next/static/route-C4xhfoVq.js                                                                                                   0.27 kB │ gzip:   0.21 kB
+marketing:build: dist/server/_next/static/base-path-Cmiu3HvG.js                                                                                               0.31 kB │ gzip:   0.22 kB
+marketing:build: dist/server/_next/static/route-CXd_ayeb.js                                                                                                   0.32 kB │ gzip:   0.25 kB
+marketing:build: dist/server/_next/static/client-trace-metadata-DUR2PiYt.js                                                                                   0.34 kB │ gzip:   0.21 kB
+marketing:build: dist/server/_next/static/campaign-schema-BnVVYLA2.js                                                                                         0.40 kB │ gzip:   0.25 kB
+marketing:build: dist/server/_next/static/protocol-headers-ITf_E3IA.js                                                                                        0.41 kB │ gzip:   0.20 kB
+marketing:build: dist/server/_next/static/settings-schema-CedkSCHL.js                                                                                         0.42 kB │ gzip:   0.28 kB
+marketing:build: dist/server/_next/static/request-context-CY4thPpQ.js                                                                                         0.45 kB │ gzip:   0.31 kB
+marketing:build: dist/server/_next/static/route-DS5gQy5L.js                                                                                                   0.48 kB │ gzip:   0.35 kB
+marketing:build: dist/server/_next/static/script-schema-CQrDm-Nx.js                                                                                           0.49 kB │ gzip:   0.33 kB
+marketing:build: dist/server/_next/static/topic-schema-BREKklgg.js                                                                                            0.56 kB │ gzip:   0.34 kB
+marketing:build: dist/server/_next/static/isr-decision-178PJLmW.js                                                                                            0.76 kB │ gzip:   0.36 kB
+marketing:build: dist/server/_next/static/route-Fj1ywq-I.js                                                                                                   0.76 kB │ gzip:   0.50 kB
+marketing:build: dist/server/_next/static/route-DvcldHtk.js                                                                                                   0.77 kB │ gzip:   0.44 kB
+marketing:build: dist/server/_next/static/token-error-DnX_oC2X.js                                                                                             0.77 kB │ gzip:   0.44 kB
+marketing:build: dist/server/_next/static/layout-DkYR2uRI.js                                                                                                  0.80 kB │ gzip:   0.44 kB
+marketing:build: dist/server/_next/static/framework~index~layout~seed-cache~app-route-handler-dispatch~app-page-cache~app-page-cache-render-qJ382EEX.js       0.82 kB │ gzip:   0.55 kB
+marketing:build: dist/server/_next/static/encryption-BItdWENA.js                                                                                              0.83 kB │ gzip:   0.47 kB
+marketing:build: dist/server/_next/static/ai-credentials-BUUUERIo.js                                                                                          0.84 kB │ gzip:   0.50 kB
+marketing:build: dist/server/_next/static/route-qeTn5PvT.js                                                                                                   0.85 kB │ gzip:   0.50 kB
+marketing:build: dist/server/_next/static/app-static-generation-BX8cz43B.js                                                                                   0.91 kB │ gzip:   0.51 kB
+marketing:build: dist/server/_next/static/route-BsG-RsMC.js                                                                                                   0.93 kB │ gzip:   0.47 kB
+marketing:build: dist/server/_next/static/rolldown-runtime-DaDcL9Zw.js                                                                                        0.95 kB │ gzip:   0.54 kB
+marketing:build: dist/server/_next/static/route-jM-jHh5F.js                                                                                                   1.00 kB │ gzip:   0.55 kB
+marketing:build: dist/server/_next/static/response-B4XouCvG.js                                                                                                1.21 kB │ gzip:   0.47 kB
+marketing:build: dist/server/_next/static/token-T6MI2J4K.js                                                                                                   1.26 kB │ gzip:   0.66 kB
+marketing:build: dist/server/_next/static/pregenerated-concrete-paths-4xI1ic3Y.js                                                                             1.54 kB │ gzip:   0.69 kB
+marketing:build: dist/server/_next/static/app-prerender-static-params-C7Nzx67x.js                                                                             1.62 kB │ gzip:   0.70 kB
+marketing:build: dist/server/_next/static/root-params-KwUWiZsq.js                                                                                             1.66 kB │ gzip:   0.76 kB
+marketing:build: dist/server/_next/static/route-Dhd-DINF.js                                                                                                   1.68 kB │ gzip:   0.70 kB
+marketing:build: dist/server/_next/static/company-oidc-CJVyOb2B.js                                                                                            1.71 kB │ gzip:   0.71 kB
+marketing:build: dist/server/_next/static/config-headers-C-cheKDl.js                                                                                          1.73 kB │ gzip:   0.84 kB
+marketing:build: dist/server/_next/static/public-url-BrE-RLSG.js                                                                                              1.78 kB │ gzip:   0.81 kB
+marketing:build: dist/server/_next/static/parse-cookie-DSZ_-mbB.js                                                                                            1.79 kB │ gzip:   0.83 kB
+marketing:build: dist/server/_next/static/cacheability-request-CZX2Y9WN.js                                                                                    1.80 kB │ gzip:   0.88 kB
+marketing:build: dist/server/_next/static/route-C4lJnwqn.js                                                                                                   1.88 kB │ gzip:   0.89 kB
+marketing:build: dist/server/_next/static/route-DBeJy3ha.js                                                                                                   2.03 kB │ gzip:   0.84 kB
+marketing:build: dist/server/_next/static/route-B8EARwOm.js                                                                                                   2.04 kB │ gzip:   1.15 kB
+marketing:build: dist/server/_next/static/route-Cn185JIv.js                                                                                                   2.27 kB │ gzip:   0.98 kB
+marketing:build: dist/server/_next/static/app-prerender-endpoints-DseNl4jr.js                                                                                 2.51 kB │ gzip:   1.00 kB
+marketing:build: dist/server/_next/static/app-page-cache-render-MQ8Z_pWz.js                                                                                   2.59 kB │ gzip:   1.19 kB
+marketing:build: dist/server/_next/static/framework~index~page~page~page~error~layout~page~page~page~app-route-handler-dispatch-BKDYB7Nj.js                   2.66 kB │ gzip:   0.98 kB
+marketing:build: dist/server/_next/static/route-DZwHcw6s.js                                                                                                   2.77 kB │ gzip:   1.40 kB
+marketing:build: dist/server/_next/static/seed-cache-CB2Gh6KB.js                                                                                              3.62 kB │ gzip:   1.54 kB
+marketing:build: dist/server/_next/static/isr-cache-HsZS8s_r.js                                                                                               3.74 kB │ gzip:   1.85 kB
+marketing:build: dist/server/_next/static/request-pipeline-CX5ZOAk9.js                                                                                        3.76 kB │ gzip:   1.53 kB
+marketing:build: dist/server/_next/static/app-page-tracing-Ba-MJmvQ.js                                                                                        3.93 kB │ gzip:   1.92 kB
+marketing:build: dist/server/_next/static/cache-handler-I3wCjaLx.js                                                                                           4.02 kB │ gzip:   1.51 kB
+marketing:build: dist/server/_next/static/multipart-parser-BQiiZaV0.js                                                                                        4.43 kB │ gzip:   1.89 kB
+marketing:build: dist/server/_next/static/framework~index~page~page~page~error~layout~page~page~page~seed-cache~app-rsc-response-stag~g3dxmimc-CUKK7nGp.js    5.49 kB │ gzip:   2.28 kB
+marketing:build: dist/server/_next/static/headers-CjGsdgid.js                                                                                                 5.66 kB │ gzip:   2.29 kB
+marketing:build: dist/server/_next/static/cache-control-DuW8xsNP.js                                                                                           5.73 kB │ gzip:   2.33 kB
+marketing:build: dist/server/_next/static/response-stage-policy-DLJIShwe.js                                                                                   6.86 kB │ gzip:   2.36 kB
+marketing:build: dist/server/_next/static/app-page-cache-finalizer-DQutySly.js                                                                                7.00 kB │ gzip:   2.46 kB
+marketing:build: dist/server/_next/static/app-rsc-response-stage-BniWR4_j.js                                                                                  7.54 kB │ gzip:   2.59 kB
+marketing:build: dist/server/_next/static/app-page-cache-DW_MHD2K.js                                                                                          7.98 kB │ gzip:   2.78 kB
+marketing:build: dist/server/_next/static/token-util-SIT-tvgM.js                                                                                              8.39 kB │ gzip:   2.89 kB
+marketing:build: dist/server/_next/static/i18n-CKFfZA7z.js                                                                                                    8.96 kB │ gzip:   2.58 kB
+marketing:build: dist/server/_next/static/artifact-compatibility-6fuKMCa-.js                                                                                 10.87 kB │ gzip:   3.73 kB
+marketing:build: dist/server/_next/static/app-elements-DsAS-zuz.js                                                                                           11.28 kB │ gzip:   3.86 kB
+marketing:build: dist/server/_next/static/prerender-work-unit-setup-DXaWmP7N.js                                                                              11.36 kB │ gzip:   4.36 kB
+marketing:build: dist/server/_next/static/app-page-execution-QvZ7AlA8.js                                                                                     11.71 kB │ gzip:   4.23 kB
+marketing:build: dist/server/_next/static/rsc-completion-metadata-CedMCo5l.js                                                                                14.10 kB │ gzip:   5.01 kB
+marketing:build: dist/server/_next/static/config-matchers-CMgorqmC.js                                                                                        17.22 kB │ gzip:   5.68 kB
+marketing:build: dist/server/_next/static/dist-BrR34rSm.js                                                                                                   17.34 kB │ gzip:   6.59 kB
+marketing:build: dist/server/_next/static/text-stream-PKrc7By1.js                                                                                            19.49 kB │ gzip:   5.95 kB
+marketing:build: dist/server/_next/static/src-HY8_2_nZ.js                                                                                                    19.83 kB │ gzip:   7.36 kB
+marketing:build: dist/server/_next/static/app-route-handler-dispatch-DoVs9REK.js                                                                             27.25 kB │ gzip:   8.45 kB
+marketing:build: dist/server/_next/static/server-Cvn48F3p.js                                                                                                 31.66 kB │ gzip:  12.55 kB
+marketing:build: dist/server/_next/static/fetch-cache-DOh5zh0Q.js                                                                                            34.02 kB │ gzip:  11.25 kB
+marketing:build: dist/server/_next/static/server-Dy0YBtaa.js                                                                                                 54.44 kB │ gzip:  16.90 kB
+marketing:build: dist/server/_next/static/types-C_6GctDy.js                                                                                                  56.50 kB │ gzip:  12.94 kB
+marketing:build: dist/server/_next/static/from-sVgKMimD.js                                                                                                   65.30 kB │ gzip:  16.17 kB
+marketing:build: dist/server/_next/static/dist-J5TXmEYW.js                                                                                                  280.76 kB │ gzip:  64.29 kB
+marketing:build: dist/server/index.js                                                                                                                       283.64 kB │ gzip:  77.73 kB
+marketing:build: dist/server/_next/static/redact-Bxpt7NAp.js                                                                                                531.26 kB │ gzip: 143.79 kB
+marketing:build: 
+marketing:build: [32m✓ built in 900ms[39m
+marketing:build: [34m[4/5] build client environment...[39m
+marketing:build: [36mvite v8.1.6 [32mbuilding client environment for production...[36m[39m
+marketing:build: [2Kmarketing:build: transforming...✓ 185 modules transformed.
+marketing:build: rendering chunks...
+marketing:build: computing gzip size...
+marketing:build: dist/client/vinext-client-entry-manifest.json                            0.06 kB │ gzip:  0.08 kB
+marketing:build: dist/client/.vite/manifest.json                                          6.35 kB │ gzip:  0.90 kB
+marketing:build: dist/client/_next/static/chunks/page-CFdDWFJq.js                         0.25 kB │ gzip:  0.18 kB
+marketing:build: dist/client/_next/static/chunks/campaign-status-DaOHpZo-.js              0.26 kB │ gzip:  0.18 kB
+marketing:build: dist/client/_next/static/chunks/apps-C-ZLMJz-.js                         0.39 kB │ gzip:  0.21 kB
+marketing:build: dist/client/_next/static/chunks/error-wdp7O7An.js                        0.48 kB │ gzip:  0.33 kB
+marketing:build: dist/client/_next/static/chunks/layout-segment-context-ehi4QG9K.js       0.49 kB │ gzip:  0.33 kB
+marketing:build: dist/client/_next/static/chunks/global-error-D-jRJvrs.js                 0.65 kB │ gzip:  0.38 kB
+marketing:build: dist/client/_next/static/chunks/login-redirect-Cx_ubWic.js               0.68 kB │ gzip:  0.43 kB
+marketing:build: dist/client/_next/static/chunks/rolldown-runtime-QTnfLwEv.js             0.69 kB │ gzip:  0.42 kB
+marketing:build: dist/client/_next/static/chunks/page-C9GkhN85.js                         1.24 kB │ gzip:  0.62 kB
+marketing:build: dist/client/_next/static/chunks/marketing-app-shell-C118V82l.js          1.75 kB │ gzip:  0.73 kB
+marketing:build: dist/client/_next/static/chunks/dist-BXZI7lEf.js                         2.58 kB │ gzip:  1.02 kB
+marketing:build: dist/client/_next/static/chunks/page-DhGUkadt.js                         3.36 kB │ gzip:  1.34 kB
+marketing:build: dist/client/_next/static/chunks/page-DrN0zGn3.js                         5.38 kB │ gzip:  1.74 kB
+marketing:build: dist/client/_next/static/chunks/page-B-uxOa8B.js                         7.29 kB │ gzip:  2.22 kB
+marketing:build: dist/client/_next/static/chunks/i18n-FawVlSgy.js                         9.05 kB │ gzip:  2.61 kB
+marketing:build: dist/client/_next/static/chunks/link-DvY2FdBD.js                        11.74 kB │ gzip:  4.47 kB
+marketing:build: dist/client/_next/static/chunks/hybrid-client-route-owner-B0gSTu3J.js   20.99 kB │ gzip:  6.72 kB
+marketing:build: dist/client/_next/static/chunks/page-8Xe3SWdU.js                        72.77 kB │ gzip: 17.12 kB
+marketing:build: dist/client/_next/static/chunks/index-B20ma0eP.js                      124.99 kB │ gzip: 35.00 kB
+marketing:build: dist/client/_next/static/chunks/vinext-DP1-AINu.js                     139.49 kB │ gzip: 42.23 kB
+marketing:build: dist/client/_next/static/chunks/framework-rtnueQ_9.js                  190.15 kB │ gzip: 59.78 kB
+marketing:build: 
+marketing:build: [32m✓ built in 225ms[39m
+marketing:build: [34m[5/5] build ssr environment...[39m
+marketing:build: [36mvite v8.1.6 [32mbuilding ssr environment for production...[36m[39m
+marketing:build: [2Kmarketing:build: transforming...✓ 174 modules transformed.
+marketing:build: rendering chunks...
+marketing:build: computing gzip size...
+marketing:build: dist/server/ssr/_next/static/route-matching-DJf4hNaF.js                     0.04 kB │ gzip:  0.06 kB
+marketing:build: dist/server/ssr/_next/static/navigation-server-BoqK24v8.js                  0.05 kB │ gzip:  0.07 kB
+marketing:build: dist/server/ssr/_next/static/hybrid-client-route-owner-direct-CD5mdUDz.js   0.06 kB │ gzip:  0.08 kB
+marketing:build: dist/server/ssr/_next/static/app-nav-failure-handler-BW2-CIfV.js            0.07 kB │ gzip:  0.07 kB
+marketing:build: dist/server/ssr/_next/static/record-BGze3w87.js                             0.07 kB │ gzip:  0.09 kB
+marketing:build: dist/server/ssr/_next/static/marketing-constants-BWeLaW5B.js                0.16 kB │ gzip:  0.11 kB
+marketing:build: dist/server/ssr/_next/static/hybrid-client-route-owner-DyLCQg4B.js          0.19 kB │ gzip:  0.14 kB
+marketing:build: dist/server/ssr/_next/static/base-path-2YZiaZaf.js                          0.19 kB │ gzip:  0.15 kB
+marketing:build: dist/server/ssr/_next/static/page-B9dFWwvw.js                               0.22 kB │ gzip:  0.18 kB
+marketing:build: dist/server/ssr/_next/static/campaign-status-DaOHpZo-.js                    0.26 kB │ gzip:  0.18 kB
+marketing:build: dist/server/ssr/_next/static/layout-segment-context-DDsUudJR.js             0.44 kB │ gzip:  0.31 kB
+marketing:build: dist/server/ssr/_next/static/error-COno9yto.js                              0.44 kB │ gzip:  0.31 kB
+marketing:build: dist/server/ssr/_next/static/query-DttC-y2y.js                              0.44 kB │ gzip:  0.29 kB
+marketing:build: dist/server/ssr/_next/static/url-safety-DAmsyVMH.js                         0.47 kB │ gzip:  0.34 kB
+marketing:build: dist/server/ssr/_next/static/global-error-BXux_wty.js                       0.59 kB │ gzip:  0.36 kB
+marketing:build: dist/server/ssr/_next/static/login-redirect-BXzzPCkd.js                     0.59 kB │ gzip:  0.38 kB
+marketing:build: dist/server/ssr/_next/static/app-bfcache-id-DVouo2qB.js                     0.62 kB │ gzip:  0.38 kB
+marketing:build: dist/server/ssr/_next/static/streamed-icons-D2p1hUS_.js                     0.65 kB │ gzip:  0.42 kB
+marketing:build: dist/server/ssr/_next/static/client-page-root-DS9BF8SD.js                   0.91 kB │ gzip:  0.53 kB
+marketing:build: dist/server/ssr/_next/static/app-router-scroll-state-DUBEP4Pc.js            1.08 kB │ gzip:  0.55 kB
+marketing:build: dist/server/ssr/_next/static/page-CVIjheH9.js                               1.19 kB │ gzip:  0.61 kB
+marketing:build: dist/server/ssr/_next/static/app-prefetch-fetch-queue-CWKS4Qln.js           1.19 kB │ gzip:  0.66 kB
+marketing:build: dist/server/ssr/_next/static/navigation-context-state-BAQGExBK.js           1.53 kB │ gzip:  0.59 kB
+marketing:build: dist/server/ssr/_next/static/marketing-app-shell-B02CXQgj.js                1.65 kB │ gzip:  0.72 kB
+marketing:build: dist/server/ssr/_next/static/dist-mRpuHOpD.js                               2.18 kB │ gzip:  0.91 kB
+marketing:build: dist/server/ssr/_next/static/navigation-errors-CQYdyXv1.js                  2.23 kB │ gzip:  0.99 kB
+marketing:build: dist/server/ssr/_next/static/app-router-scroll-m0C5nCJA.js                  2.35 kB │ gzip:  1.06 kB
+marketing:build: dist/server/ssr/_next/static/page-BZFSwvap.js                               3.12 kB │ gzip:  1.30 kB
+marketing:build: dist/server/ssr/_next/static/app-router-context-BEYwbI-Z.js                 3.18 kB │ gzip:  1.33 kB
+marketing:build: dist/server/ssr/_next/static/page-DmTXd1xL.js                               5.21 kB │ gzip:  1.81 kB
+marketing:build: dist/server/ssr/_next/static/navigation-runtime-Q9aN6F4K.js                 5.28 kB │ gzip:  2.03 kB
+marketing:build: dist/server/ssr/_next/static/error-boundary-CIBj4QfO.js                     6.00 kB │ gzip:  1.88 kB
+marketing:build: dist/server/ssr/_next/static/page-ZAiw5JVN.js                               6.79 kB │ gzip:  2.17 kB
+marketing:build: dist/server/ssr/_next/static/link-BOdkb76_.js                               7.98 kB │ gzip:  3.46 kB
+marketing:build: dist/server/ssr/_next/static/i18n-FawVlSgy.js                               9.05 kB │ gzip:  2.61 kB
+marketing:build: dist/server/ssr/_next/static/app-elements-YA-JuteV.js                      11.31 kB │ gzip:  3.58 kB
+marketing:build: dist/server/ssr/_next/static/navigation-BtLXEp34.js                        55.64 kB │ gzip: 16.73 kB
+marketing:build: dist/server/ssr/index.js                                                   71.53 kB │ gzip: 24.58 kB
+marketing:build: dist/server/ssr/_next/static/page-CzTmWeJ0.js                              71.85 kB │ gzip: 17.09 kB
+marketing:build: 
+marketing:build: [33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0m../../node_modules/vinext/dist/shims/default-global-error.js is dynamically imported by \0virtual:vite-rsc/client-references but also statically imported by ../../node_modules/vinext/dist/server/app-ssr-entry.js, ../../node_modules/vinext/dist/shims/error-boundary.js, dynamic import will not move module into another chunk.
+marketing:build: [39m
+marketing:build: [33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0m../../node_modules/vinext/dist/shims/slot.js is dynamically imported by \0virtual:vite-rsc/client-references but also statically imported by ../../node_modules/vinext/dist/server/app-ssr-entry.js, ../../node_modules/vinext/dist/shims/client-page-root.js, dynamic import will not move module into another chunk.
+marketing:build: [39m
+marketing:build: [32m✓ built in 212ms[39m
+marketing:build: 
+marketing:build:   Route (app)
+marketing:build:   ┌ ? /                            
+marketing:build:   ├ λ /api/auth/callback           
+marketing:build:   ├ λ /api/auth/company/start      
+marketing:build:   ├ λ /api/auth/logout             
+marketing:build:   ├ λ /api/auth/session            
+marketing:build:   ├ λ /api/campaigns               
+marketing:build:   ├ λ /api/campaigns/:id           
+marketing:build:   ├ λ /api/health                  
+marketing:build:   ├ λ /api/ready                   
+marketing:build:   ├ λ /api/settings                
+marketing:build:   ├ λ /api/settings/test-connection
+marketing:build:   ├ λ /api/video/generate-script   
+marketing:build:   ├ λ /api/video/projects          
+marketing:build:   ├ λ /api/video/research-topics   
+marketing:build:   ├ λ /api/video/save-topics       
+marketing:build:   ├ ? /campaigns                   
+marketing:build:   ├ ƒ /campaigns/:id               
+marketing:build:   ├ ƒ /campaigns/:id/video         
+marketing:build:   ├ ? /login                       
+marketing:build:   └ ? /settings                    
+marketing:build: 
+marketing:build:   λ API  ƒ Dynamic  ? Unknown
+marketing:build: 
+marketing:build:   ? Some routes could not be classified. vinext currently uses static analysis
+marketing:build:     and cannot detect dynamic API usage (headers(), cookies(), etc.) at build time.
+marketing:build:     Automatic classification will be improved in a future release.
+marketing:build: 
+marketing:build:   Build complete.
+marketing:build: 
+science-advantage:build: cache miss, executing 61c9ebf5737961a6
+science-advantage:build: $ next build
+science-advantage:build: ▲ Next.js 16.4.6 (Turbopack)
+science-advantage:build: [@sentry/nextjs] Importing `withSentryConfig` from `@sentry/nextjs` is deprecated and will stop working in v11. Import it from `@sentry/nextjs/config` instead:
+science-advantage:build:   import { withSentryConfig } from '@sentry/nextjs/config';
+science-advantage:build: ✓ Running next.config.ts took 291ms
+science-advantage:build: ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+science-advantage:build: Attention: Next.js now collects completely anonymous telemetry regarding usage.
+science-advantage:build: This information is used to shape Next.js' roadmap and prioritize features.
+science-advantage:build: You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+science-advantage:build: https://nextjs.org/telemetry
+science-advantage:build: 
+science-advantage:build: - Experiments (use with caution):
+science-advantage:build:   · clientTraceMetadata
+science-advantage:build: 
+science-advantage:build:   Creating an optimized production build ...
+science-advantage:build: ✓ Compiled successfully in 7.2s
+science-advantage:build:   Running next.config.js provided runAfterProductionCompile ...
+science-advantage:build: ✓ Completed runAfterProductionCompile in 1580ms
+science-advantage:build:   Running TypeScript ...
+science-advantage:build:   Finished TypeScript in 7.5s ...
+science-advantage:build:   Collecting page data using 11 workers ...
+science-advantage:build:   Generating static pages using 11 workers (0/28) ...
+science-advantage:build:   Generating static pages using 11 workers (7/28) 
+science-advantage:build:   Generating static pages using 11 workers (14/28) 
+science-advantage:build:   Generating static pages using 11 workers (21/28) 
+science-advantage:build: ✓ Generating static pages using 11 workers (28/28) in 228ms
+science-advantage:build:   Finalizing page optimization ...
+science-advantage:build: 
+science-advantage:build: Route (app)
+science-advantage:build: ┌ ƒ /
+science-advantage:build: ├ ○ /_not-found
+science-advantage:build: ├ ƒ /admin
+science-advantage:build: ├ ƒ /api/admin/dsar/export
+science-advantage:build: ├ ƒ /api/ai/recommendations
+science-advantage:build: ├ ƒ /api/ai/update-mastery
+science-advantage:build: ├ ƒ /api/auth/impersonate
+science-advantage:build: ├ ƒ /api/auth/login
+science-advantage:build: ├ ƒ /api/auth/logout
+science-advantage:build: ├ ƒ /api/auth/reset-password
+science-advantage:build: ├ ƒ /api/auth/session
+science-advantage:build: ├ ƒ /api/classes
+science-advantage:build: ├ ƒ /api/classes/[classId]
+science-advantage:build: ├ ƒ /api/classes/[classId]/analytics/overview
+science-advantage:build: ├ ƒ /api/classes/[classId]/assignments
+science-advantage:build: ├ ƒ /api/classes/[classId]/curriculum
+science-advantage:build: ├ ƒ /api/classes/[classId]/lessons/[lessonId]/analytics
+science-advantage:build: ├ ƒ /api/classes/[classId]/roster
+science-advantage:build: ├ ƒ /api/classes/join
+science-advantage:build: ├ ƒ /api/lessons/[lessonSlug]
+science-advantage:build: ├ ƒ /api/lessons/[lessonSlug]/quiz
+science-advantage:build: ├ ƒ /api/student/classes
+science-advantage:build: ├ ƒ /api/students/[studentId]/achievements
+science-advantage:build: ├ ƒ /api/students/[studentId]/assignments
+science-advantage:build: ├ ƒ /api/students/[studentId]/classes/[classId]/analytics
+science-advantage:build: ├ ƒ /api/students/[studentId]/gamification-profile
+science-advantage:build: ├ ƒ /api/students/[studentId]/lessons/[lessonId]/analytics
+science-advantage:build: ├ ƒ /api/students/[studentId]/lessons/[lessonId]/progress
+science-advantage:build: ├ ƒ /api/students/[studentId]/mastery-profile
+science-advantage:build: ├ ƒ /api/students/me/gamification
+science-advantage:build: ├ ƒ /api/teachers/classes/[classId]/intervention-alerts
+science-advantage:build: ├ ƒ /api/teachers/dashboard
+science-advantage:build: ├ ƒ /assignments
+science-advantage:build: ├ ƒ /schools
+science-advantage:build: ├ ƒ /settings
+science-advantage:build: ├ ƒ /signin
+science-advantage:build: ├ ƒ /student
+science-advantage:build: ├ ƒ /student/classes/[classId]
+science-advantage:build: ├ ƒ /student/classes/[classId]/lessons/[lessonSlug]
+science-advantage:build: ├ ƒ /student/profile
+science-advantage:build: ├ ƒ /students
+science-advantage:build: ├ ƒ /system
+science-advantage:build: ├ ƒ /teacher
+science-advantage:build: ├ ƒ /teacher/classes
+science-advantage:build: ├ ƒ /teacher/classes/[classId]
+science-advantage:build: ├ ƒ /teacher/classes/[classId]/analytics
+science-advantage:build: ├ ƒ /teacher/classes/[classId]/analytics/lessons/[lessonId]
+science-advantage:build: ├ ƒ /teacher/classes/[classId]/lessons/[slug]
+science-advantage:build: ├ ƒ /teacher/classes/[classId]/roster
+science-advantage:build: ├ ƒ /teacher/classes/[classId]/students/[studentId]
+science-advantage:build: ├ ƒ /teacher/classes/[classId]/students/[studentId]/lessons/[lessonId]
+science-advantage:build: └ ƒ /teachers
+science-advantage:build: 
+science-advantage:build: 
+science-advantage:build: ƒ Proxy (Middleware)
+science-advantage:build: 
+science-advantage:build: ○  (Static)   prerendered as static content
+science-advantage:build: ƒ  (Dynamic)  server-rendered on demand
+science-advantage:build: 
+sales-advantage:build: cache miss, executing c773895f8f83bd00
+sales-advantage:build: $ next build
+sales-advantage:build: ▲ Next.js 16.4.6 (Turbopack)
+sales-advantage:build: ✓ Running next.config.ts took 32ms
+sales-advantage:build: ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+sales-advantage:build: Attention: Next.js now collects completely anonymous telemetry regarding usage.
+sales-advantage:build: This information is used to shape Next.js' roadmap and prioritize features.
+sales-advantage:build: You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+sales-advantage:build: https://nextjs.org/telemetry
+sales-advantage:build: 
+sales-advantage:build: - Experiments (use with caution):
+sales-advantage:build:   · serverActions
+sales-advantage:build: 
+sales-advantage:build:   Creating an optimized production build ...
+sales-advantage:build: ✓ Compiled successfully in 9.5s
+sales-advantage:build:   Running TypeScript ...
+sales-advantage:build:   Finished TypeScript in 4.9s ...
+sales-advantage:build:   Collecting page data using 11 workers ...
+sales-advantage:build:   Generating static pages using 11 workers (0/12) ...
+sales-advantage:build:   Generating static pages using 11 workers (3/12) 
+sales-advantage:build:   Generating static pages using 11 workers (6/12) 
+sales-advantage:build:   Generating static pages using 11 workers (9/12) 
+sales-advantage:build: ✓ Generating static pages using 11 workers (12/12) in 469ms
+sales-advantage:build: Turbopack build encountered 4 warnings:
+sales-advantage:build: ./packages/codecamp-knowledge/dist/cli.js:48:35
+sales-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+sales-advantage:build:   [90m46 |[0m ...
+sales-advantage:build:   [90m47 |[0m ...dFileSync(resolve(repoRoot, curriculumSourceProvenance.sourcePath));
+sales-advantage:build: [33m[1m>[0m [90m48 |[0m ...eadFileSync(resolve(currentDirectory, [32m"../"[0m, curriculumSourceProvenance.sourceArtifact));
+sales-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+sales-advantage:build:   [90m49 |[0m ...ileSync([32m"git"[0m, [
+sales-advantage:build:   [90m50 |[0m ...
+sales-advantage:build:   [90m51 |[0m ...Provenance.originBaseRevision[32m}:[0m${curriculumSourceProvenance.sourcePath[32m}`[0m,
+sales-advantage:build: 
+sales-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+sales-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+sales-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+sales-advantage:build: To resolve this, you can
+sales-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+sales-advantage:build: - only use them in development, or
+sales-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+sales-advantage:build: - remove them.
+sales-advantage:build: 
+sales-advantage:build: Import traces:
+sales-advantage:build:   App Route:
+sales-advantage:build:     ./packages/codecamp-knowledge/dist/cli.js
+sales-advantage:build:     ./packages/codecamp-knowledge/dist/index.js
+sales-advantage:build:     ./packages/domain/dist/activity/codecamp-activity-service.js
+sales-advantage:build:     ./packages/domain/dist/activity/index.js
+sales-advantage:build:     ./packages/domain/dist/index.js
+sales-advantage:build:     ./apps/sales-advantage/lib/company-oidc.ts
+sales-advantage:build:     ./apps/sales-advantage/app/api/trpc/[trpc]/route.ts
+sales-advantage:build: 
+sales-advantage:build:   Middleware:
+sales-advantage:build:     ./packages/codecamp-knowledge/dist/cli.js
+sales-advantage:build:     ./packages/codecamp-knowledge/dist/index.js
+sales-advantage:build:     ./packages/domain/dist/activity/codecamp-activity-service.js
+sales-advantage:build:     ./packages/domain/dist/activity/index.js
+sales-advantage:build:     ./packages/domain/dist/index.js
+sales-advantage:build:     ./apps/sales-advantage/lib/company-oidc.ts
+sales-advantage:build:     ./apps/sales-advantage/proxy.ts
+sales-advantage:build: 
+sales-advantage:build:   Server Component:
+sales-advantage:build:     ./packages/codecamp-knowledge/dist/cli.js
+sales-advantage:build:     ./packages/codecamp-knowledge/dist/index.js
+sales-advantage:build:     ./packages/domain/dist/activity/codecamp-activity-service.js
+sales-advantage:build:     ./packages/domain/dist/activity/index.js
+sales-advantage:build:     ./packages/domain/dist/index.js
+sales-advantage:build:     ./apps/sales-advantage/lib/company-oidc.ts
+sales-advantage:build:     ./apps/sales-advantage/app/[locale]/admin/layout.tsx
+sales-advantage:build: 
+sales-advantage:build: 
+sales-advantage:build: ./packages/sales-knowledge/dist/evidence.js:80:32
+sales-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+sales-advantage:build:   [90m78 |[0m ...ytes() {
+sales-advantage:build:   [90m79 |[0m ...
+sales-advantage:build: [33m[1m>[0m [90m80 |[0m ...c(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m, [36mimport[0m....
+sales-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+sales-advantage:build:   [90m81 |[0m ...ePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.meta.url))),
+sales-advantage:build:   [90m82 |[0m ...kagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.url))),
+sales-advantage:build:   [90m83 |[0m ...
+sales-advantage:build: 
+sales-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+sales-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+sales-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+sales-advantage:build: To resolve this, you can
+sales-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+sales-advantage:build: - only use them in development, or
+sales-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+sales-advantage:build: - remove them.
+sales-advantage:build: 
+sales-advantage:build: Import traces:
+sales-advantage:build:   App Route:
+sales-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+sales-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+sales-advantage:build:     ./packages/domain/dist/sales-mastery.js
+sales-advantage:build:     ./packages/domain/dist/sales/index.js
+sales-advantage:build:     ./apps/sales-advantage/app/api/roleplay-attempts/route.ts
+sales-advantage:build: 
+sales-advantage:build:   Middleware:
+sales-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+sales-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+sales-advantage:build:     ./packages/domain/dist/sales-mastery.js
+sales-advantage:build:     ./packages/domain/dist/index.js
+sales-advantage:build:     ./apps/sales-advantage/lib/company-oidc.ts
+sales-advantage:build:     ./apps/sales-advantage/proxy.ts
+sales-advantage:build: 
+sales-advantage:build:   Server Component:
+sales-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+sales-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+sales-advantage:build:     ./packages/domain/dist/sales-mastery.js
+sales-advantage:build:     ./packages/domain/dist/index.js
+sales-advantage:build:     ./apps/sales-advantage/lib/company-oidc.ts
+sales-advantage:build:     ./apps/sales-advantage/app/[locale]/admin/layout.tsx
+sales-advantage:build: 
+sales-advantage:build: 
+sales-advantage:build: ./packages/sales-knowledge/dist/evidence.js:81:24
+sales-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+sales-advantage:build:   [90m79 |[0m ...
+sales-advantage:build:   [90m80 |[0m ...adFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m..[36m.[0m
+sales-advantage:build: [33m[1m>[0m [90m81 |[0m ...nc(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.me...
+sales-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+sales-advantage:build:   [90m82 |[0m ...esolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.ur...
+sales-advantage:build:   [90m83 |[0m ...
+sales-advantage:build:   [90m84 |[0m ...
+sales-advantage:build: 
+sales-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+sales-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+sales-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+sales-advantage:build: To resolve this, you can
+sales-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+sales-advantage:build: - only use them in development, or
+sales-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+sales-advantage:build: - remove them.
+sales-advantage:build: 
+sales-advantage:build: Import traces:
+sales-advantage:build:   App Route:
+sales-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+sales-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+sales-advantage:build:     ./packages/domain/dist/sales-mastery.js
+sales-advantage:build:     ./packages/domain/dist/sales/index.js
+sales-advantage:build:     ./apps/sales-advantage/app/api/roleplay-attempts/route.ts
+sales-advantage:build: 
+sales-advantage:build:   Middleware:
+sales-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+sales-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+sales-advantage:build:     ./packages/domain/dist/sales-mastery.js
+sales-advantage:build:     ./packages/domain/dist/index.js
+sales-advantage:build:     ./apps/sales-advantage/lib/company-oidc.ts
+sales-advantage:build:     ./apps/sales-advantage/proxy.ts
+sales-advantage:build: 
+sales-advantage:build:   Server Component:
+sales-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+sales-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+sales-advantage:build:     ./packages/domain/dist/sales-mastery.js
+sales-advantage:build:     ./packages/domain/dist/index.js
+sales-advantage:build:     ./apps/sales-advantage/lib/company-oidc.ts
+sales-advantage:build:     ./apps/sales-advantage/app/[locale]/admin/layout.tsx
+sales-advantage:build: 
+sales-advantage:build: 
+sales-advantage:build: ./packages/sales-knowledge/dist/evidence.js:82:20
+sales-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+sales-advantage:build:   [90m80 |[0m ...s: readFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate....[0m
+sales-advantage:build:   [90m81 |[0m ...ileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimpo..[0m.
+sales-advantage:build: [33m[1m>[0m [90m82 |[0m ...ync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.me...
+sales-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+sales-advantage:build:   [90m83 |[0m ...
+sales-advantage:build:   [90m84 |[0m ...
+sales-advantage:build:   [90m85 |[0m ...
+sales-advantage:build: 
+sales-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+sales-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+sales-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+sales-advantage:build: To resolve this, you can
+sales-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+sales-advantage:build: - only use them in development, or
+sales-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+sales-advantage:build: - remove them.
+sales-advantage:build: 
+sales-advantage:build: Import traces:
+sales-advantage:build:   App Route:
+sales-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+sales-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+sales-advantage:build:     ./packages/domain/dist/sales-mastery.js
+sales-advantage:build:     ./packages/domain/dist/sales/index.js
+sales-advantage:build:     ./apps/sales-advantage/app/api/roleplay-attempts/route.ts
+sales-advantage:build: 
+sales-advantage:build:   Middleware:
+sales-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+sales-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+sales-advantage:build:     ./packages/domain/dist/sales-mastery.js
+sales-advantage:build:     ./packages/domain/dist/index.js
+sales-advantage:build:     ./apps/sales-advantage/lib/company-oidc.ts
+sales-advantage:build:     ./apps/sales-advantage/proxy.ts
+sales-advantage:build: 
+sales-advantage:build:   Server Component:
+sales-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+sales-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+sales-advantage:build:     ./packages/domain/dist/sales-mastery.js
+sales-advantage:build:     ./packages/domain/dist/index.js
+sales-advantage:build:     ./apps/sales-advantage/lib/company-oidc.ts
+sales-advantage:build:     ./apps/sales-advantage/app/[locale]/admin/layout.tsx
+sales-advantage:build: 
+sales-advantage:build: 
+sales-advantage:build:   Finalizing page optimization ...
+sales-advantage:build: 
+sales-advantage:build: Route (app)
+sales-advantage:build: ┌ ○ /_not-found
+sales-advantage:build: ├ ƒ /[locale]
+sales-advantage:build: ├ ƒ /[locale]/admin
+sales-advantage:build: ├ ƒ /[locale]/admin/[repId]
+sales-advantage:build: ├ ƒ /[locale]/admin/create-rep
+sales-advantage:build: ├ ƒ /[locale]/admin/curriculum
+sales-advantage:build: ├ ƒ /[locale]/lesson/[id]
+sales-advantage:build: ├ ƒ /[locale]/module/[slug]
+sales-advantage:build: ├ ƒ /api/auth/callback
+sales-advantage:build: ├ ƒ /api/auth/company/start
+sales-advantage:build: ├ ƒ /api/auth/login
+sales-advantage:build: ├ ƒ /api/auth/logout
+sales-advantage:build: ├ ƒ /api/auth/mode
+sales-advantage:build: ├ ƒ /api/auth/session
+sales-advantage:build: ├ ƒ /api/chat
+sales-advantage:build: ├ ƒ /api/health
+sales-advantage:build: ├ ƒ /api/ready
+sales-advantage:build: ├ ƒ /api/roleplay-attempts
+sales-advantage:build: └ ƒ /api/trpc/[trpc]
+sales-advantage:build: 
+sales-advantage:build: 
+sales-advantage:build: ƒ Proxy (Middleware)
+sales-advantage:build: 
+sales-advantage:build: ○  (Static)   prerendered as static content
+sales-advantage:build: ƒ  (Dynamic)  server-rendered on demand
+sales-advantage:build: 
+vocabulary-games:build: cache hit, replaying logs ca586a616b82258d
+vocabulary-games:build: $ next build
+vocabulary-games:build: ▲ Next.js 16.4.6 (Turbopack)
+vocabulary-games:build: ✓ Running next.config.ts took 19ms
+vocabulary-games:build: ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+vocabulary-games:build: Attention: Next.js now collects completely anonymous telemetry regarding usage.
+vocabulary-games:build: This information is used to shape Next.js' roadmap and prioritize features.
+vocabulary-games:build: You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+vocabulary-games:build: https://nextjs.org/telemetry
+vocabulary-games:build: 
+vocabulary-games:build: 
+vocabulary-games:build:   Creating an optimized production build ...
+vocabulary-games:build: ✓ Compiled successfully in 5.0s
+vocabulary-games:build:   Running TypeScript ...
+vocabulary-games:build:   Finished TypeScript in 7.2s ...
+vocabulary-games:build:   Collecting page data using 11 workers ...
+vocabulary-games:build:   Generating static pages using 11 workers (0/77) ...
+vocabulary-games:build:   Generating static pages using 11 workers (19/77) 
+vocabulary-games:build:   Generating static pages using 11 workers (38/77) 
+vocabulary-games:build:   Generating static pages using 11 workers (57/77) 
+vocabulary-games:build: ✓ Generating static pages using 11 workers (77/77) in 309ms
+vocabulary-games:build:   Finalizing page optimization ...
+vocabulary-games:build: 
+vocabulary-games:build: Route (app)
+vocabulary-games:build: ┌ ○ /
+vocabulary-games:build: ├ ○ /_not-found
+vocabulary-games:build: ├ ƒ /[locale]/student/arcade/[cartridgeId]
+vocabulary-games:build: ├ ƒ /[locale]/student/games
+vocabulary-games:build: ├ ƒ /[locale]/student/games/apk/[cartridgeId]
+vocabulary-games:build: ├ ƒ /[locale]/student/games/sentence/[gameId]
+vocabulary-games:build: ├ ƒ /[locale]/student/games/vocabulary/[gameId]
+vocabulary-games:build: ├   /[locale]/student/leaderboard
+vocabulary-games:build: │ ├ ● /en/student/leaderboard
+vocabulary-games:build: │ ├ ● /th/student/leaderboard
+vocabulary-games:build: │ └ ● /zh/student/leaderboard
+vocabulary-games:build: ├ ƒ /[locale]/teacher/game-challenges
+vocabulary-games:build: ├ ƒ /api/auth/login
+vocabulary-games:build: ├ ƒ /api/auth/logout
+vocabulary-games:build: ├ ƒ /api/auth/session
+vocabulary-games:build: ├ ƒ /api/v1/apk/challenges
+vocabulary-games:build: ├ ƒ /api/v1/apk/challenges/classes
+vocabulary-games:build: ├ ƒ /api/v1/apk/challenges/runs
+vocabulary-games:build: ├ ƒ /api/v1/apk/challenges/teacher-classes
+vocabulary-games:build: ├ ƒ /api/v1/apk/complete
+vocabulary-games:build: ├ ƒ /api/v1/apk/content
+vocabulary-games:build: ├ ƒ /api/v1/apk/rpg
+vocabulary-games:build: ├ ƒ /api/v1/games/abyssal-well/complete
+vocabulary-games:build: ├ ○ /api/v1/games/abyssal-well/sentences
+vocabulary-games:build: ├ ƒ /api/v1/games/alchemists-synthesis/complete
+vocabulary-games:build: ├ ○ /api/v1/games/alchemists-synthesis/vocabulary
+vocabulary-games:build: ├ ƒ /api/v1/games/archers-revenge/complete
+vocabulary-games:build: ├ ○ /api/v1/games/archers-revenge/vocabulary
+vocabulary-games:build: ├ ƒ /api/v1/games/castle-defense/complete
+vocabulary-games:build: ├ ○ /api/v1/games/castle-defense/sentences
+vocabulary-games:build: ├ ƒ /api/v1/games/devourer-slime/complete
+vocabulary-games:build: ├ ○ /api/v1/games/devourer-slime/sentences
+vocabulary-games:build: ├ ƒ /api/v1/games/dragon-flight/complete
+vocabulary-games:build: ├ ○ /api/v1/games/dragon-flight/ranking
+vocabulary-games:build: ├ ○ /api/v1/games/dragon-flight/vocabulary
+vocabulary-games:build: ├ ƒ /api/v1/games/dragon-rider/complete
+vocabulary-games:build: ├ ○ /api/v1/games/dragon-rider/vocabulary
+vocabulary-games:build: ├ ƒ /api/v1/games/dungeon-liberator/complete
+vocabulary-games:build: ├ ○ /api/v1/games/dungeon-liberator/ranking
+vocabulary-games:build: ├ ○ /api/v1/games/dungeon-liberator/sentences
+vocabulary-games:build: ├ ƒ /api/v1/games/enchanted-library/complete
+vocabulary-games:build: ├ ○ /api/v1/games/enchanted-library/vocabulary
+vocabulary-games:build: ├ ƒ /api/v1/games/griffin-riders-escape/complete
+vocabulary-games:build: ├ ○ /api/v1/games/griffin-riders-escape/sentences
+vocabulary-games:build: ├ ƒ /api/v1/games/griffin-sky-joust/complete
+vocabulary-games:build: ├ ○ /api/v1/games/griffin-sky-joust/sentences
+vocabulary-games:build: ├ ƒ /api/v1/games/gryphon-patrol/complete
+vocabulary-games:build: ├ ○ /api/v1/games/gryphon-patrol/ranking
+vocabulary-games:build: ├ ○ /api/v1/games/gryphon-patrol/sentences
+vocabulary-games:build: ├ ƒ /api/v1/games/haunted-library/complete
+vocabulary-games:build: ├ ○ /api/v1/games/haunted-library/sentences
+vocabulary-games:build: ├ ƒ /api/v1/games/labyrinth-goblin-king/complete
+vocabulary-games:build: ├ ○ /api/v1/games/labyrinth-goblin-king/sentences
+vocabulary-games:build: ├ ƒ /api/v1/games/magic-defense/complete
+vocabulary-games:build: ├ ○ /api/v1/games/magic-defense/vocabulary
+vocabulary-games:build: ├ ƒ /api/v1/games/paladins-twin-soul/complete
+vocabulary-games:build: ├ ○ /api/v1/games/paladins-twin-soul/vocabulary
+vocabulary-games:build: ├ ƒ /api/v1/games/potion-rush/complete
+vocabulary-games:build: ├ ○ /api/v1/games/potion-rush/ranking
+vocabulary-games:build: ├ ○ /api/v1/games/potion-rush/sentences
+vocabulary-games:build: ├ ƒ /api/v1/games/realm-carver/complete
+vocabulary-games:build: ├ ○ /api/v1/games/realm-carver/sentences
+vocabulary-games:build: ├ ƒ /api/v1/games/rpg-battle/complete
+vocabulary-games:build: ├ ○ /api/v1/games/rpg-battle/vocabulary
+vocabulary-games:build: ├ ƒ /api/v1/games/rune-forge-chamber/complete
+vocabulary-games:build: ├ ○ /api/v1/games/rune-forge-chamber/sentences
+vocabulary-games:build: ├ ƒ /api/v1/games/rune-match/complete
+vocabulary-games:build: ├ ○ /api/v1/games/rune-match/vocabulary
+vocabulary-games:build: ├ ƒ /api/v1/games/shadow-gate-dungeon/complete
+vocabulary-games:build: ├ ○ /api/v1/games/shadow-gate-dungeon/sentences
+vocabulary-games:build: ├ ƒ /api/v1/games/spellweavers-run/complete
+vocabulary-games:build: ├ ○ /api/v1/games/spellweavers-run/sentences
+vocabulary-games:build: ├ ƒ /api/v1/games/storm-castle-tower/complete
+vocabulary-games:build: ├ ○ /api/v1/games/storm-castle-tower/sentences
+vocabulary-games:build: ├ ƒ /api/v1/games/village-guardian/complete
+vocabulary-games:build: ├ ○ /api/v1/games/village-guardian/sentences
+vocabulary-games:build: ├ ƒ /api/v1/games/wizard-vs-zombie/complete
+vocabulary-games:build: ├ ○ /api/v1/games/wizard-vs-zombie/vocabulary
+vocabulary-games:build: ├ ○ /dev/game-screens
+vocabulary-games:build: ├ ƒ /login
+vocabulary-games:build: └ ○ /qc
+vocabulary-games:build: 
+vocabulary-games:build: 
+vocabulary-games:build: ○  (Static)   prerendered as static content
+vocabulary-games:build: ●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+vocabulary-games:build: ƒ  (Dynamic)  server-rendered on demand
+vocabulary-games:build: 
+reading-advantage:build: cache hit, replaying logs 4a1426737e8c163c
+reading-advantage:build: $ cross-env NODE_OPTIONS=--max-old-space-size=8192 next build
+reading-advantage:build: ▲ Next.js 16.4.6 (Turbopack)
+reading-advantage:build: ✓ Running next.config.ts took 39ms
+reading-advantage:build: ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+reading-advantage:build: Attention: Next.js now collects completely anonymous telemetry regarding usage.
+reading-advantage:build: This information is used to shape Next.js' roadmap and prioritize features.
+reading-advantage:build: You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+reading-advantage:build: https://nextjs.org/telemetry
+reading-advantage:build: 
+reading-advantage:build: 
+reading-advantage:build: ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+reading-advantage:build: 
+reading-advantage:build:   To migrate automatically, run:
+reading-advantage:build:   npx @next/codemod@canary middleware-to-proxy .
+reading-advantage:build: 
+reading-advantage:build:   Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+reading-advantage:build:   Creating an optimized production build ...
+reading-advantage:build: ✓ Compiled successfully in 20.9s
+reading-advantage:build:   Skipping validation of types
+reading-advantage:build:   Finished TypeScript config validation in 5ms ...
+reading-advantage:build:   Collecting page data using 11 workers ...
+reading-advantage:build:   Generating static pages using 11 workers (0/130) ...
+reading-advantage:build:   Generating static pages using 11 workers (32/130) 
+reading-advantage:build:   Generating static pages using 11 workers (64/130) 
+reading-advantage:build:   Generating static pages using 11 workers (97/130) 
+reading-advantage:build: ✓ Generating static pages using 11 workers (130/130) in 652ms
+reading-advantage:build: Turbopack build encountered 4 warnings:
+reading-advantage:build: ./packages/codecamp-knowledge/dist/cli.js:48:35
+reading-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+reading-advantage:build:   [90m46 |[0m ...
+reading-advantage:build:   [90m47 |[0m ...dFileSync(resolve(repoRoot, curriculumSourceProvenance.sourcePath));
+reading-advantage:build: [33m[1m>[0m [90m48 |[0m ...eadFileSync(resolve(currentDirectory, [32m"../"[0m, curriculumSourceProvenance.sourceArtifact));
+reading-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+reading-advantage:build:   [90m49 |[0m ...ileSync([32m"git"[0m, [
+reading-advantage:build:   [90m50 |[0m ...
+reading-advantage:build:   [90m51 |[0m ...Provenance.originBaseRevision[32m}:[0m${curriculumSourceProvenance.sourcePath[32m}`[0m,
+reading-advantage:build: 
+reading-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+reading-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+reading-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+reading-advantage:build: To resolve this, you can
+reading-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+reading-advantage:build: - only use them in development, or
+reading-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+reading-advantage:build: - remove them.
+reading-advantage:build: 
+reading-advantage:build: Import trace:
+reading-advantage:build:   App Route:
+reading-advantage:build:     ./packages/codecamp-knowledge/dist/cli.js
+reading-advantage:build:     ./packages/codecamp-knowledge/dist/index.js
+reading-advantage:build:     ./packages/domain/dist/activity/codecamp-activity-service.js
+reading-advantage:build:     ./packages/api/dist/root.js
+reading-advantage:build:     ./apps/reading-advantage/app/api/trpc/[trpc]/route.ts
+reading-advantage:build: 
+reading-advantage:build: 
+reading-advantage:build: ./packages/sales-knowledge/dist/evidence.js:80:32
+reading-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+reading-advantage:build:   [90m78 |[0m ...ytes() {
+reading-advantage:build:   [90m79 |[0m ...
+reading-advantage:build: [33m[1m>[0m [90m80 |[0m ...c(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m, [36mimport[0m....
+reading-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+reading-advantage:build:   [90m81 |[0m ...ePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.meta.url))),
+reading-advantage:build:   [90m82 |[0m ...kagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.url))),
+reading-advantage:build:   [90m83 |[0m ...
+reading-advantage:build: 
+reading-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+reading-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+reading-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+reading-advantage:build: To resolve this, you can
+reading-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+reading-advantage:build: - only use them in development, or
+reading-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+reading-advantage:build: - remove them.
+reading-advantage:build: 
+reading-advantage:build: Import trace:
+reading-advantage:build:   App Route:
+reading-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+reading-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+reading-advantage:build:     ./packages/domain/dist/sales-mastery.js
+reading-advantage:build:     ./packages/domain/dist/index.js
+reading-advantage:build:     ./apps/reading-advantage/app/api/v1/apk/content/route.ts
+reading-advantage:build: 
+reading-advantage:build: 
+reading-advantage:build: ./packages/sales-knowledge/dist/evidence.js:81:24
+reading-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+reading-advantage:build:   [90m79 |[0m ...
+reading-advantage:build:   [90m80 |[0m ...adFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m..[36m.[0m
+reading-advantage:build: [33m[1m>[0m [90m81 |[0m ...nc(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.me...
+reading-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+reading-advantage:build:   [90m82 |[0m ...esolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.ur...
+reading-advantage:build:   [90m83 |[0m ...
+reading-advantage:build:   [90m84 |[0m ...
+reading-advantage:build: 
+reading-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+reading-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+reading-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+reading-advantage:build: To resolve this, you can
+reading-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+reading-advantage:build: - only use them in development, or
+reading-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+reading-advantage:build: - remove them.
+reading-advantage:build: 
+reading-advantage:build: Import trace:
+reading-advantage:build:   App Route:
+reading-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+reading-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+reading-advantage:build:     ./packages/domain/dist/sales-mastery.js
+reading-advantage:build:     ./packages/domain/dist/index.js
+reading-advantage:build:     ./apps/reading-advantage/app/api/v1/apk/content/route.ts
+reading-advantage:build: 
+reading-advantage:build: 
+reading-advantage:build: ./packages/sales-knowledge/dist/evidence.js:82:20
+reading-advantage:build: Warning: Dynamic filesystem access causes tracing of the whole project
+reading-advantage:build:   [90m80 |[0m ...s: readFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate....[0m
+reading-advantage:build:   [90m81 |[0m ...ileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimpo..[0m.
+reading-advantage:build: [33m[1m>[0m [90m82 |[0m ...ync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.me...
+reading-advantage:build:   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+reading-advantage:build:   [90m83 |[0m ...
+reading-advantage:build:   [90m84 |[0m ...
+reading-advantage:build:   [90m85 |[0m ...
+reading-advantage:build: 
+reading-advantage:build: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+reading-advantage:build: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+reading-advantage:build: This can slow down deployments or lead to failures when size limits are exceeded.
+reading-advantage:build: To resolve this, you can
+reading-advantage:build: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+reading-advantage:build: - only use them in development, or
+reading-advantage:build: - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+reading-advantage:build: - remove them.
+reading-advantage:build: 
+reading-advantage:build: Import trace:
+reading-advantage:build:   App Route:
+reading-advantage:build:     ./packages/sales-knowledge/dist/evidence.js
+reading-advantage:build:     ./packages/sales-knowledge/dist/binding-data.js
+reading-advantage:build:     ./packages/domain/dist/sales-mastery.js
+reading-advantage:build:     ./packages/domain/dist/index.js
+reading-advantage:build:     ./apps/reading-advantage/app/api/v1/apk/content/route.ts
+reading-advantage:build: 
+reading-advantage:build: 
+reading-advantage:build:   Finalizing page optimization ...
+reading-advantage:build: 
+reading-advantage:build: Route (app)
+reading-advantage:build: ┌ ○ /_not-found
+reading-advantage:build: ├ ƒ /[locale]
+reading-advantage:build: ├ ƒ /[locale]/[...not-found]
+reading-advantage:build: ├ ƒ /[locale]/about
+reading-advantage:build: ├ ƒ /[locale]/admin/article-creation
+reading-advantage:build: ├ ƒ /[locale]/admin/dashboard
+reading-advantage:build: ├ ƒ /[locale]/admin/management
+reading-advantage:build: ├ ƒ /[locale]/admin/reports
+reading-advantage:build: ├ ƒ /[locale]/admin/reports/[classroomId]
+reading-advantage:build: ├ ƒ /[locale]/admin/teacher-assignments
+reading-advantage:build: ├ ƒ /[locale]/auth/forgot-password
+reading-advantage:build: ├ ƒ /[locale]/auth/signin
+reading-advantage:build: ├ ƒ /[locale]/auth/signup
+reading-advantage:build: ├ ƒ /[locale]/authors
+reading-advantage:build: ├ ƒ /[locale]/contact
+reading-advantage:build: ├ ƒ /[locale]/level
+reading-advantage:build: ├ ƒ /[locale]/privacy-policy
+reading-advantage:build: ├ ƒ /[locale]/role-selection
+reading-advantage:build: ├ ƒ /[locale]/settings/user-profile
+reading-advantage:build: ├ ƒ /[locale]/student/assignments
+reading-advantage:build: ├ ƒ /[locale]/student/dashboard
+reading-advantage:build: ├ ƒ /[locale]/student/games
+reading-advantage:build: ├ ƒ /[locale]/student/games/apk/[cartridgeId]
+reading-advantage:build: ├ ƒ /[locale]/student/games/sentence/[gameId]
+reading-advantage:build: ├ ƒ /[locale]/student/games/vocabulary/[gameId]
+reading-advantage:build: ├ ƒ /[locale]/student/goals
+reading-advantage:build: ├ ƒ /[locale]/student/history
+reading-advantage:build: ├ ƒ /[locale]/student/host-proof/games
+reading-advantage:build: ├ ƒ /[locale]/student/lesson/[articleId]
+reading-advantage:build: ├ ƒ /[locale]/student/read
+reading-advantage:build: ├ ƒ /[locale]/student/read/[articleId]
+reading-advantage:build: ├ ƒ /[locale]/student/reports
+reading-advantage:build: ├ ƒ /[locale]/student/sentences
+reading-advantage:build: ├ ƒ /[locale]/student/stories
+reading-advantage:build: ├ ƒ /[locale]/student/stories/[storyId]
+reading-advantage:build: ├ ƒ /[locale]/student/stories/[storyId]/[chapterNumber]
+reading-advantage:build: ├ ƒ /[locale]/student/vocabulary
+reading-advantage:build: ├ ƒ /[locale]/system/dashboard
+reading-advantage:build: ├ ƒ /[locale]/system/handle-passages
+reading-advantage:build: ├ ƒ /[locale]/system/license
+reading-advantage:build: ├ ƒ /[locale]/system/reports
+reading-advantage:build: ├ ƒ /[locale]/system/reports/[licenseId]
+reading-advantage:build: ├ ƒ /[locale]/system/schooldashboard
+reading-advantage:build: ├ ƒ /[locale]/teacher/assignments
+reading-advantage:build: ├ ƒ /[locale]/teacher/assignments/[classroomId]/[articleId]
+reading-advantage:build: ├ ƒ /[locale]/teacher/class-roster
+reading-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]
+reading-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]/create-new-student
+reading-advantage:build: ├ ƒ /[locale]/teacher/class-roster/[classroomId]/history/[studentId]
+reading-advantage:build: ├ ƒ /[locale]/teacher/dashboard
+reading-advantage:build: ├ ƒ /[locale]/teacher/enroll-classes/[studentId]
+reading-advantage:build: ├ ƒ /[locale]/teacher/game-challenges
+reading-advantage:build: ├ ƒ /[locale]/teacher/my-classes
+reading-advantage:build: ├ ƒ /[locale]/teacher/my-students
+reading-advantage:build: ├ ƒ /[locale]/teacher/passages
+reading-advantage:build: ├ ƒ /[locale]/teacher/reports
+reading-advantage:build: ├ ƒ /[locale]/teacher/reports/[classroomId]
+reading-advantage:build: ├ ƒ /[locale]/teacher/student-progress/[studentId]
+reading-advantage:build: ├ ƒ /[locale]/teacher/unenroll-classes/[studentId]
+reading-advantage:build: ├ ƒ /[locale]/teacher/workbook-generator
+reading-advantage:build: ├ ƒ /[locale]/terms
+reading-advantage:build: ├ ƒ /api/auth/check-password-set
+reading-advantage:build: ├ ƒ /api/auth/impersonate
+reading-advantage:build: ├ ƒ /api/auth/login
+reading-advantage:build: ├ ƒ /api/auth/logout
+reading-advantage:build: ├ ƒ /api/auth/register
+reading-advantage:build: ├ ƒ /api/auth/reset-password
+reading-advantage:build: ├ ƒ /api/auth/session
+reading-advantage:build: ├ ƒ /api/auth/signup
+reading-advantage:build: ├ ƒ /api/host-proof/games/completions
+reading-advantage:build: ├ ƒ /api/trpc/[trpc]
+reading-advantage:build: ├ ƒ /api/v1/activity
+reading-advantage:build: ├ ƒ /api/v1/activity/active-users
+reading-advantage:build: ├ ƒ /api/v1/activity/all
+reading-advantage:build: ├ ƒ /api/v1/activity/daily-active-users
+reading-advantage:build: ├ ƒ /api/v1/activity/update-all-activity
+reading-advantage:build: ├ ƒ /api/v1/admin/alerts
+reading-advantage:build: ├ ƒ /api/v1/admin/dashboard
+reading-advantage:build: ├ ƒ /api/v1/admin/overview
+reading-advantage:build: ├ ƒ /api/v1/admin/segments
+reading-advantage:build: ├ ƒ /api/v1/admin/teacher-assignments
+reading-advantage:build: ├ ƒ /api/v1/admin/teacher-effectiveness
+reading-advantage:build: ├ ƒ /api/v1/ai/insights/action
+reading-advantage:build: ├ ƒ /api/v1/ai/insights/cache
+reading-advantage:build: ├ ƒ /api/v1/ai/insights/dismiss
+reading-advantage:build: ├ ƒ /api/v1/ai/insights/refresh
+reading-advantage:build: ├ ƒ /api/v1/ai/summary
+reading-advantage:build: ├ ƒ /api/v1/apk/challenges
+reading-advantage:build: ├ ƒ /api/v1/apk/challenges/classes
+reading-advantage:build: ├ ƒ /api/v1/apk/challenges/runs
+reading-advantage:build: ├ ƒ /api/v1/apk/challenges/teacher-classes
+reading-advantage:build: ├ ƒ /api/v1/apk/complete
+reading-advantage:build: ├ ƒ /api/v1/apk/content
+reading-advantage:build: ├ ƒ /api/v1/apk/rpg
+reading-advantage:build: ├ ƒ /api/v1/articles
+reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]
+reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/export-workbook
+reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/laq
+reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/laq/[question_id]
+reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/laq/[question_id]/feedback
+reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/laq/[question_id]/getxp
+reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/mcq
+reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/mcq/[question_id]
+reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/sa
+reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/sa/[question_id]
+reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/questions/sa/[question_id]/rate
+reading-advantage:build: ├ ƒ /api/v1/articles/[article_id]/translate
+reading-advantage:build: ├ ƒ /api/v1/articles/generate
+reading-advantage:build: ├ ƒ /api/v1/articles/generate/custom-generate
+reading-advantage:build: ├ ƒ /api/v1/articles/generate/custom-generate/user-generated
+reading-advantage:build: ├ ƒ /api/v1/articles/generate/custom-generate/user-generated/[articleId]
+reading-advantage:build: ├ ƒ /api/v1/articles/genres
+reading-advantage:build: ├ ƒ /api/v1/articles/validate
+reading-advantage:build: ├ ƒ /api/v1/assignment-notifications
+reading-advantage:build: ├ ƒ /api/v1/assignments
+reading-advantage:build: ├ ƒ /api/v1/assistant/chatbot
+reading-advantage:build: ├ ƒ /api/v1/assistant/chatbot-question
+reading-advantage:build: ├ ƒ /api/v1/assistant/stories-translate/[storyId]
+reading-advantage:build: ├ ƒ /api/v1/assistant/stories-translate/[storyId]/[chapterNumber]
+reading-advantage:build: ├ ƒ /api/v1/assistant/stories-wordlist
+reading-advantage:build: ├ ƒ /api/v1/assistant/stories-wordlist/[storyId]/[chapterNumber]
+reading-advantage:build: ├ ƒ /api/v1/assistant/translate
+reading-advantage:build: ├ ƒ /api/v1/assistant/translate/[article_id]
+reading-advantage:build: ├ ƒ /api/v1/assistant/ts-fsrs-test/flash-card/[id]
+reading-advantage:build: ├ ƒ /api/v1/assistant/wordlist
+reading-advantage:build: ├ ƒ /api/v1/classroom
+reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]
+reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/achived
+reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/assignment-notifications/history
+reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/assignment-notifications/send
+reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/assignments
+reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/assignments/[assignmentId]/students
+reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/enroll
+reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/overview
+reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/students
+reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/teachers
+reading-advantage:build: ├ ƒ /api/v1/classroom/[classroomId]/unenroll
+reading-advantage:build: ├ ƒ /api/v1/classroom/all-students
+reading-advantage:build: ├ ƒ /api/v1/classroom/oauth2/callback
+reading-advantage:build: ├ ƒ /api/v1/classroom/oauth2/classroom/courses
+reading-advantage:build: ├ ƒ /api/v1/classroom/oauth2/classroom/courses/[courseId]
+reading-advantage:build: ├ ƒ /api/v1/classroom/oauth2/link
+reading-advantage:build: ├ ƒ /api/v1/classroom/oauth2/unlink
+reading-advantage:build: ├ ƒ /api/v1/classroom/students
+reading-advantage:build: ├ ƒ /api/v1/classroom/students/[studentId]
+reading-advantage:build: ├ ƒ /api/v1/classroom/students/[studentId]/assignment-notifications/[notificationId]/acknowledge
+reading-advantage:build: ├ ƒ /api/v1/classroom/students/[studentId]/assignment-notifications/check/[assignmentId]
+reading-advantage:build: ├ ƒ /api/v1/classroom/students/[studentId]/assignment-notifications/unread
+reading-advantage:build: ├ ƒ /api/v1/classroom/students/enroll
+reading-advantage:build: ├ ƒ /api/v1/classroom/students/unenroll
+reading-advantage:build: ├ ƒ /api/v1/classroom/teachers
+reading-advantage:build: ├ ƒ /api/v1/classroom/xp-chart
+reading-advantage:build: ├ ƒ /api/v1/classroom/xp-custom-range
+reading-advantage:build: ├ ƒ /api/v1/classroom/xp-per-students/[classroomId]
+reading-advantage:build: ├ ƒ /api/v1/demo/accounts
+reading-advantage:build: ├ ƒ /api/v1/demo/refresh
+reading-advantage:build: ├ ƒ /api/v1/demo/status
+reading-advantage:build: ├ ƒ /api/v1/flashcard/cloze-test/results
+reading-advantage:build: ├ ƒ /api/v1/flashcard/deck-id
+reading-advantage:build: ├ ƒ /api/v1/flashcard/deck-info
+reading-advantage:build: ├ ƒ /api/v1/flashcard/decks/[deckId]/sentences-for-cloze
+reading-advantage:build: ├ ƒ /api/v1/flashcard/decks/[deckId]/sentences-for-ordering
+reading-advantage:build: ├ ƒ /api/v1/flashcard/decks/[deckId]/words-for-ordering
+reading-advantage:build: ├ ƒ /api/v1/flashcard/progress/[id]
+reading-advantage:build: ├ ƒ /api/v1/flashcard/progress/client
+reading-advantage:build: ├ ƒ /api/v1/flashcard/progress/update
+reading-advantage:build: ├ ƒ /api/v1/flashcard/sentence-ordering
+reading-advantage:build: ├ ƒ /api/v1/flashcard/sentences/[id]
+reading-advantage:build: ├ ƒ /api/v1/flashcard/stats/[id]
+reading-advantage:build: ├ ƒ /api/v1/flashcard/vocabularies/[id]
+reading-advantage:build: ├ ƒ /api/v1/flashcard/word-ordering
+reading-advantage:build: ├ ƒ /api/v1/games/castle-defense/complete
+reading-advantage:build: ├ ƒ /api/v1/games/castle-defense/ranking
+reading-advantage:build: ├ ƒ /api/v1/games/castle-defense/sentences
+reading-advantage:build: ├ ƒ /api/v1/games/dragon-flight/complete
+reading-advantage:build: ├ ƒ /api/v1/games/dragon-flight/ranking
+reading-advantage:build: ├ ƒ /api/v1/games/dragon-flight/vocabulary
+reading-advantage:build: ├ ƒ /api/v1/games/dragon-rider/complete
+reading-advantage:build: ├ ƒ /api/v1/games/dragon-rider/ranking
+reading-advantage:build: ├ ƒ /api/v1/games/dragon-rider/vocabulary
+reading-advantage:build: ├ ƒ /api/v1/games/enchanted-library/complete
+reading-advantage:build: ├ ƒ /api/v1/games/enchanted-library/ranking
+reading-advantage:build: ├ ƒ /api/v1/games/enchanted-library/vocabulary
+reading-advantage:build: ├ ƒ /api/v1/games/magic-defense/complete
+reading-advantage:build: ├ ƒ /api/v1/games/magic-defense/ranking
+reading-advantage:build: ├ ƒ /api/v1/games/magic-defense/vocabulary
+reading-advantage:build: ├ ƒ /api/v1/games/potion-rush/complete
+reading-advantage:build: ├ ƒ /api/v1/games/potion-rush/ranking
+reading-advantage:build: ├ ƒ /api/v1/games/potion-rush/sentences
+reading-advantage:build: ├ ƒ /api/v1/games/rpg-battle/complete
+reading-advantage:build: ├ ƒ /api/v1/games/rpg-battle/ranking
+reading-advantage:build: ├ ƒ /api/v1/games/rpg-battle/vocabulary
+reading-advantage:build: ├ ƒ /api/v1/games/rune-match/complete
+reading-advantage:build: ├ ƒ /api/v1/games/rune-match/ranking
+reading-advantage:build: ├ ƒ /api/v1/games/rune-match/vocabulary
+reading-advantage:build: ├ ƒ /api/v1/games/wizard-vs-zombie/complete
+reading-advantage:build: ├ ƒ /api/v1/games/wizard-vs-zombie/ranking
+reading-advantage:build: ├ ƒ /api/v1/games/wizard-vs-zombie/vocabulary
+reading-advantage:build: ├ ƒ /api/v1/goals
+reading-advantage:build: ├ ƒ /api/v1/goals/[id]
+reading-advantage:build: ├ ƒ /api/v1/goals/[id]/progress
+reading-advantage:build: ├ ƒ /api/v1/goals/recommendations
+reading-advantage:build: ├ ƒ /api/v1/goals/summary
+reading-advantage:build: ├ ƒ /api/v1/health/database
+reading-advantage:build: ├ ƒ /api/v1/lesson/[userId]
+reading-advantage:build: ├ ƒ /api/v1/lesson/[userId]/quize-performance
+reading-advantage:build: ├ ƒ /api/v1/lesson/sentences/[articleId]
+reading-advantage:build: ├ ƒ /api/v1/lesson/sentences/update/[sentenceId]
+reading-advantage:build: ├ ƒ /api/v1/lesson/words/[articleId]
+reading-advantage:build: ├ ƒ /api/v1/lesson/words/update/[wordId]
+reading-advantage:build: ├ ƒ /api/v1/level-test
+reading-advantage:build: ├ ƒ /api/v1/level-test/chat
+reading-advantage:build: ├ ƒ /api/v1/level-test/placement
+reading-advantage:build: ├ ƒ /api/v1/licenses
+reading-advantage:build: ├ ƒ /api/v1/licenses/[id]
+reading-advantage:build: ├ ƒ /api/v1/metrics
+reading-advantage:build: ├ ƒ /api/v1/metrics/activity
+reading-advantage:build: ├ ƒ /api/v1/metrics/alignment
+reading-advantage:build: ├ ƒ /api/v1/metrics/assignments
+reading-advantage:build: ├ ƒ /api/v1/metrics/assignments/funnel
+reading-advantage:build: ├ ƒ /api/v1/metrics/cache
+reading-advantage:build: ├ ƒ /api/v1/metrics/dashboard-summary
+reading-advantage:build: ├ ƒ /api/v1/metrics/genres
+reading-advantage:build: ├ ƒ /api/v1/metrics/health
+reading-advantage:build: ├ ƒ /api/v1/metrics/srs
+reading-advantage:build: ├ ƒ /api/v1/metrics/srs/actions
+reading-advantage:build: ├ ƒ /api/v1/metrics/srs/refresh
+reading-advantage:build: ├ ƒ /api/v1/metrics/stream
+reading-advantage:build: ├ ƒ /api/v1/metrics/system
+reading-advantage:build: ├ ƒ /api/v1/metrics/velocity
+reading-advantage:build: ├ ƒ /api/v1/passage
+reading-advantage:build: ├ ƒ /api/v1/passage/[articleId]
+reading-advantage:build: ├ ƒ /api/v1/stories
+reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]
+reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]
+reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/laq
+reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/laq/[questionNumber]
+reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/laq/[questionNumber]/feedback
+reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/laq/[questionNumber]/getxp
+reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/mcq
+reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/mcq/[questionNumber]
+reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/sa
+reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/sa/[questionNumber]
+reading-advantage:build: ├ ƒ /api/v1/stories/[storyId]/[chapterNumber]/question/sa/[questionNumber]/rate
+reading-advantage:build: ├ ƒ /api/v1/stories/generate
+reading-advantage:build: ├ ƒ /api/v1/student/me
+reading-advantage:build: ├ ƒ /api/v1/system/dashboard
+reading-advantage:build: ├ ƒ /api/v1/system/dashboard/getArticleByTypeGenre
+reading-advantage:build: ├ ƒ /api/v1/system/dashboard/xpBySchools
+reading-advantage:build: ├ ƒ /api/v1/system/licenses
+reading-advantage:build: ├ ƒ /api/v1/system/lowest-rated-articles
+reading-advantage:build: ├ ƒ /api/v1/system/refresh-views
+reading-advantage:build: ├ ƒ /api/v1/system/refresh-views/manual
+reading-advantage:build: ├ ƒ /api/v1/system/school-classrooms
+reading-advantage:build: ├ ƒ /api/v1/system/school-xp
+reading-advantage:build: ├ ƒ /api/v1/teacher/class/[classroomId]/accuracy
+reading-advantage:build: ├ ƒ /api/v1/teacher/class/[classroomId]/export
+reading-advantage:build: ├ ƒ /api/v1/teacher/class/[classroomId]/overview
+reading-advantage:build: ├ ƒ /api/v1/teacher/classes
+reading-advantage:build: ├ ƒ /api/v1/teacher/classroom/[classroomId]/goals
+reading-advantage:build: ├ ƒ /api/v1/teacher/classroom/[classroomId]/goals/[goalId]
+reading-advantage:build: ├ ƒ /api/v1/teacher/overview
+reading-advantage:build: ├ ƒ /api/v1/telemetry/dashboard
+reading-advantage:build: ├ ƒ /api/v1/users
+reading-advantage:build: ├ ƒ /api/v1/users/[id]
+reading-advantage:build: ├ ƒ /api/v1/users/[id]/activity-data
+reading-advantage:build: ├ ƒ /api/v1/users/[id]/activitylog
+reading-advantage:build: ├ ƒ /api/v1/users/[id]/reset-all-progress
+reading-advantage:build: ├ ƒ /api/v1/users/[id]/student-data
+reading-advantage:build: ├ ƒ /api/v1/users/[id]/xp-logs
+reading-advantage:build: ├ ƒ /api/v1/users/assignments
+reading-advantage:build: ├ ƒ /api/v1/users/ranking
+reading-advantage:build: ├ ƒ /api/v1/users/ranking/[id]
+reading-advantage:build: ├ ƒ /api/v1/users/records/[id]
+reading-advantage:build: ├ ƒ /api/v1/users/sentences/[id]
+reading-advantage:build: ├ ƒ /api/v1/users/vocabularies/[id]
+reading-advantage:build: ├ ƒ /api/v1/users/wordlist/[id]
+reading-advantage:build: ├ ƒ /api/v1/xp
+reading-advantage:build: └ ƒ /api/v1/xp/[userId]
+reading-advantage:build: 
+reading-advantage:build: 
+reading-advantage:build: ƒ Proxy (Middleware)
+reading-advantage:build: 
+reading-advantage:build: ○  (Static)   prerendered as static content
+reading-advantage:build: ƒ  (Dynamic)  server-rendered on demand
+reading-advantage:build: 
+
+ Tasks:    44 successful, 44 total
+Cached:    37 cached, 44 total
+  Time:    1m29.498s 
+
+BUILD_FILTER=!primary-advantage
+TSC_VERSION=Version 5.9.3
+DIAGNOSTICS=0
+TASKS=44
+BUILD_EXIT=0
+MEMAVAIL_MB_END=22475
+EXIT=0
+ELAPSED_S=93

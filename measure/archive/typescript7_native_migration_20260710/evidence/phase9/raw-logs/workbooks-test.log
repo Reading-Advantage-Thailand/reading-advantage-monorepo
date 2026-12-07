@@ -1,0 +1,28 @@
+GATE=workbooks-test
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/test-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 workbooks none
+START_EPOCH=1796503493
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=1.38
+MEMAVAIL_MB_START=23278
+DISK_FREE_MB=385460
+TEST_SCRIPT=vitest run
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/apps/workbooks
+
+
+ Test Files  31 passed (31)
+      Tests  268 passed (268)
+   Start at  03:44:54
+   Duration  24.36s (transform 2.61s, setup 0ms, import 12.48s, tests 2.41s, environment 6.55s)
+
+Tests  268 passed
+TESTS_BASELINE=none
+TESTS_FAILURE_COUNT=0
+TESTS_RAW_EXIT=0
+TESTS_EXIT=0
+MEMAVAIL_MB_END=22971
+EXIT=0
+ELAPSED_S=25

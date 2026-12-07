@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: typescript7_native_migration_20260710
+phase: 9
+gaps: P9-GREEN-BLOCK-B1 P9-GREEN-BLOCK-B2
+breakage_proof: B1-allow: a scratch commit that edits measure/tech-stack.md passes P9ScopeTests.test_green_commits_scope
+breakage_proof: B1-deny: a scratch commit that edits README.md fails P9ScopeTests.test_green_commits_scope with 'out-of-scope path: README.md'
+breakage_proof: B2-full: a rollback log with the ordered sequence passes P9AggregateTests.test_rollback
+breakage_proof: B2-no-restore: a rollback log without PIN_RESTORE_TS fails P9AggregateTests.test_rollback
+breakage_proof: B2-order: a rollback log with LOCK_REGENERATE_EXIT after FROZEN_EXIT fails P9AggregateTests.test_rollback with 'out of order'
+commits: d94c7638e (scope and rollback guards, strategy correction); the run-log commit follows
+tests_run: full module before: Ran 56, FAILED (failures=51), 5 ok; after: Ran 56, FAILED (failures=51), 5 ok; AST 0 of 56 trailing unconditional self.fail; scratch proofs 2 of 2 B1 cases and 4 of 4 B2 cases as expected
+files_changed: measure/tests/test_typescript7_native_migration_phase9_ci.py; measure/tracks/typescript7_native_migration_20260710/test-strategy.md; measure/tracks/typescript7_native_migration_20260710/plan.md; measure/runs/typescript7_native_migration_20260710/red-d94c7638e-p9r2.log
+plan_updates: one Phase 9 Red correction line
+known_failures: 50 task guards and P9ScopeTests.test_green_commits_scope stay red at base. Both corrected guards need a Green artifact: a Green commit list and the P9.5-rollback log. The full module count stays 51.
+handoff: Green runs the full Red command. It commits measure/tech-stack.md in P9.4 under the corrected scope list. It runs the rollback sequence of 9c.12 and records the ordered labels. P9_PHASE_BASE stays 99b8e6b73a40e06bd4b0e1ba3946784923d666bc.
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P9_PHASE_BASE=99b8e6b73a40e06bd4b0e1ba3946784923d666bc P9_CODE_BASE=d01ba7227ae69fee6b690dfc4a967c04c52f53b7 P9_ROLE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P9_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 P9_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P9_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P9_P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P9_CTRL8_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 P9_CAND8_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 P9_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase9_ci.P9CommonTests measure.tests.test_typescript7_native_migration_phase9_ci.P9ScopeTests measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests measure.tests.test_typescript7_native_migration_phase9_ci.P9DocsTests measure.tests.test_typescript7_native_migration_phase9_ci.P9AggregateTests measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests

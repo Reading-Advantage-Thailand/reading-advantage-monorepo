@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 7: App regressions (future, 1 to 2 working days) - carry-forward at the new HEAD",
+  "baseline_sha": "54985607e96401fcd4f1b31392484a652a875f3c",
+  "phase_base_sha": "6b1e1d158f5b9d328cef00b9ac2140f72bb70104",
+  "role_base_sha": "41fd9a63a2e75bb9b21a197ee25dd34e9a98eb27",
+  "audited_head_sha": "54985607e96401fcd4f1b31392484a652a875f3c",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "The carry-forward range holds records and three gate copies only. All 13 changed paths sit under measure/. No lock, root, CI, ignore, or candidate path moved, and nothing was pushed. The three gate bodies are byte-identical to the bodies that produced the recorded logs, and no secret or network call sits in them. The two notes from the previous review are recorded as decisions in plan.md and followups.md, so neither stays open. No blocking finding remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "The role worktree /home/daniebo/Desktop/rama-worktrees/ts7-phase5 sits at 54985607e96401fcd4f1b31392484a652a875f3c on branch ts7/phase5-20261202, and git status --porcelain is empty. The audited HEAD is the current branch tip.",
+    "The carry-forward range 41fd9a63a..54985607e holds three commits: 2271c5825 docs(measure) owner items and gate bodies, 2fc4c6d0c docs(measure) review evidence, and 54985607e chore(measure) review A green log.",
+    "git diff --name-only 41fd9a63a..54985607e lists 13 paths, and every path starts with measure/. The count of non-measure paths is 0.",
+    "git diff 41fd9a63a..54985607e -- pnpm-lock.yaml package.json pnpm-workspace.yaml .github .gcloudignore is empty. No lock, root, CI, or ignore file moved in this range.",
+    "The candidate worktree stays clean at d03c52304d0a907ce3abcc7fe9402d8a6fef3905, and git ls-remote --heads origin holds no ts7 ref. No product commit and no push entered this range.",
+    "The three new gate bodies in evidence/phase7/scripts/ are p7-closeout-lock-scan.py, p75-consumers.sh, and p75-control-standalone.sh. The sha256 of each copy equals the sha256 of the file that ran at /tmp/opencode, so each copy is byte for byte the body that produced the recorded log.",
+    "A secret scan over the three new scripts holds no api key, secret key, access token, private key, password, token, or credential value.",
+    "The lock scan script reads two lockfiles with git show and writes no file. The consumers script runs a local node probe for eight apps. The control standalone script reads the local standalone tree. None of the three opens a network connection or reads a secret.",
+    "The three modified raw logs gained two header lines each, REPRODUCIBLE_SCRIPT and REPRODUCIBLE_COMMAND. The original CMD= lines stay unchanged, so the execution history remains.",
+    "The closeout record names the repository copy and the command for each of the three gates, and no result value moved. step4_install_scan still holds ADDED_PACKAGES_KEYS 0, ADDED_WITH_INSTALL_SCRIPT 0, ADDED_WITH_BINARY 0, and result no new key.",
+    "The app-record owner_items block names the two routed items with their control state and candidate state. The mastery-engine contract test keeps its Phase 9 owner because it needs a root manifest edit, and the root files stay frozen.",
+    "F1 withdrawn: the plan records the decision to keep oxc-parser undeclared in Primary and to declare it in Phase 9, and followups.md holds the same decision. I checked plan.md:4167, followups.md:33, and that no manifest changed in this range.",
+    "F2 withdrawn: the plan and followups record the upload listing over-count with the same numbers my review reported, 7,733 files and 203,401,041 bytes against 7,571 files and 193.0 MiB, and they state that the ignore rules do not explain the gap. I checked plan.md:4168, followups.md:39, and that no upload listing or build log changed in this range.",
+    "The command P7_CLOSEOUT_RERUN=1 bash measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/closeout-p7-command.sh ran 99 tests at the audited HEAD and ended OK.",
+    "The scope guard P7ScopeTests.test_green_commits_scope passes with the three new commit ids, so each new commit touches only Phase 7 evidence and docs.",
+    "A2 does not apply to this range. The diff holds no draft, published, consent, or anonymization change.",
+    "A6 does not apply to this range. measure/tracks.md did not change, and the plan and followups record the open note as a decision rather than a resolved security state."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 rev-parse HEAD -> 54985607e96401fcd4f1b31392484a652a875f3c",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 status --porcelain -> empty",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 diff --name-only 41fd9a63a2e75bb9b21a197ee25dd34e9a98eb27..HEAD -> 13 paths, 0 outside measure/",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 diff 41fd9a63a..HEAD -- pnpm-lock.yaml package.json pnpm-workspace.yaml .github .gcloudignore -> empty",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 rev-parse HEAD -> d03c52304d0a907ce3abcc7fe9402d8a6fef3905, status empty",
+    "git ls-remote --heads origin | grep -c ts7 -> 0",
+    "sha256sum on the three evidence copies and on the three files in /tmp/opencode -> equal for each pair",
+    "grep -niE over the three new scripts for api key, secret key, access token, private key, password, token, credential -> no match",
+    "P7_CLOSEOUT_RERUN=1 bash measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/closeout-p7-command.sh -> Ran 99 tests, OK",
+    "python3 -m unittest measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests with P7_GREEN_COMMITS holding the three new ids -> Ran 1 test, OK"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-b-5498560.json",
+    "measure/runs/typescript7_native_migration_20260710/review-b-5498560.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3#high, picker run_id 7613",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The carry-forward range changes records and gate copies only, the sha256 of each of the three copies matches the body that ran, and the plan and followups record both of my notes with the same numbers, 7,733 files and 203,401,041 bytes against 7,571 files and 193.0 MiB."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "closeout-p7-command.sh ran 99 tests at the audited HEAD and ended OK, and P7ScopeTests passes with the three new commit ids, while no test explains the 162 file gap between the upload listing and the Cloud Build archive."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only 41fd9a63a..54985607e lists 13 paths and 0 of them sit outside measure/, and the lock, root, CI, ignore, and candidate paths did not move."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every claim rests on a command result or a file:line, the three raw logs name their repository copies, and the followups record states that the ignore rules do not explain the upload listing gap."
+    }
+  ]
+}

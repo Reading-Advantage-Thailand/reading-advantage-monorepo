@@ -1,0 +1,21 @@
+GATE=P9.3-primary-types
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/primary-types.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+START_EPOCH=1796495898
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=1.77
+MEMAVAIL_MB_START=23671
+DISK_FREE_MB=401400
+GENERATED_TYPES_PRESENT=0
+CHECK_TYPES_SCRIPT=NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit
+$ NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit
+SEG_1_CMD=NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit
+SEG_1_EXIT=0
+DIAGNOSTICS=0
+TS2307_COUNT=0
+TSC_VERSION=Version 7.0.2
+MEMAVAIL_MB_END=23502
+EXIT=0
+ELAPSED_S=4

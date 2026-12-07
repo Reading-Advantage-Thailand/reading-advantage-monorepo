@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 7: App regressions (future, 1 to 2 working days)",
+  "phase_base_sha": "6b1e1d158f5b9d328cef00b9ac2140f72bb70104",
+  "role_base_sha": "03ddf5e438a58573e1fd276d7fcdff1d4d517a97",
+  "audited_head_sha": "03ddf5e438a58573e1fd276d7fcdff1d4d517a97",
+  "verdict": "pass",
+  "status": "pass",
+  "summary": "Phase 7 passes at 03ddf5e43. HEAD binding and tree cleanliness verified; the phase diff 6b1e1d1..03ddf5e43 has 0 non-measure paths, and the 4 commits after 54985607e are measure/ records only, so every prerequisite result at 54985607e still applies. P7.0 to P7.5 are [x] with candidate commits, patches, gate logs, and green results; the parent task stays [~] and may be marked [x] after this acceptance. BE-P7-1/2/3 are narrow and hold by exact failing-set equality with control. The closeout record is complete; step 9 follows 7c.14 (first log fails only the self-referential test; marked rerun 99 OK; my live run reproduces 99 OK). The adversarial pass is round 3 under contracts.md lines 162-172 (worked example (a)); its 7 findings are test-tooling gaps, so the tech-debt routing with DECLINE dispositions and the exact plan lines is correct. Review C and browser review are not applicable per 7c with the A4 reason recorded. No open Blocker or Major.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD binding: git rev-parse HEAD = 03ddf5e438a58573e1fd276d7fcdff1d4d517a97 on branch ts7/phase5-20261202; git status --porcelain is empty; audited_head_sha = role_base_sha as briefed.",
+    "Record-only range: git diff --name-status 54985607e..03ddf5e43 lists 10 paths, all under measure/ (6 added runs artifacts, tech-debt.md, followups.md, plan.md, 3 green-log artifacts in runs). The 4 commits are c106f2476, 69744ea3c, fd0343636, 03ddf5e43; none touches measure/tests/ or any product path.",
+    "Phase diff scope: git diff --name-only 6b1e1d1..03ddf5e43 has 0 paths outside measure/, so A6 (tracks.md unchanged) and A7 (no filter files) do not trigger; A3 holds by scan (no digit-only count assertion in test_typescript7_native_migration_phase7_apps.py; only labeled fullmatch/match parses); A4 holds (7 real [x] tasks, not a 0-marker phase).",
+    "Plan tasks: plan.md lines 2682-2746 hold the [~] parent with P7.0-P7.5 all [x], each with candidate commit ids (f36a8c335, 44062ae99, 3e5248381, bcb3a6566, cbbf5c927, 0d7498907), patch paths, gate log names, and green-command results; per contracts the parent may be marked [x] after this acceptance.",
+    "Late-finding lines: plan.md lines 4171-4177 hold all seven in the exact form '- Late finding ADV7-F<n>: tech-debt (test tooling; the delivered candidate is correct on this point)'.",
+    "Tech-debt routing: measure/tech-debt.md line 56 records the ADV7-F1..F7 row with owner; measure/tracks/.../followups.md section 'Adversarial late findings (Phase 7)' holds the seven details. The one aggregate row follows the documented line-cap rule of followups.md (Phase 6 precedent ADV3-F4/F5).",
+    "Late-finding calls: adversarial-testing-5498560.json line 23 records round 3 (round 1 = Reviews A and B at 41fd9a63a, round 2 = re-reviews at 54985607e, round 3 = adversarial), which matches the contracts.md worked example (a). All 7 findings name test-tooling gaps (guard recomputes, scan scope, commit-index read, log-trust, substring checks, text fixtures, unpinned test sets), and each names the delivered state as correct, so the wrong-result exception of lines 170-172 does not apply. The strategy's original 'the adversarial pass is the second round' statement (7c.2) predates the remediation rounds; contracts.md line 164 'each re-review after a remediation commit adds one round' governs, and the routing follows it.",
+    "Dispositions: green-5498560-p7late.log line 40 holds ADV7-F1=DECLINE through ADV7-F7=DECLINE, one disposition per routed id.",
+    "BE narrowness: test-strategy.md lines 3579-3581 define BE-P7-1 (10 named Storytime tests, exact failure-line forms, cause untracked media file, owner outside TS7), BE-P7-2 (1 named www test, exact failure line, content drift, owner outside TS7), BE-P7-3 (6 named Primary entries, exact failure forms, owner outside TS7), each control-only, per-app, with the 7c.7 pass rule (5 conditions) and defense A6 ('passed under baseline exception', never 'passed'). closeout.json holds the exact failing sets equal to control for all three, and test_st_rows/test_ww_rows/test_pr_rows enforce subset equality.",
+    "Closeout: evidence/phase7/closeout.json records steps 1-9 with gate ids, logs, exits, start epochs, and reproducible scripts for the three copied gates. Step 1 names Cloud Build 6b1874be SUCCESS at source d03c52304 (the live candidate head). Step 9 is the self-referential case of 7c.14: first log exit 1, 99 ran, 98 ok, failing exactly P7PhaseTests.test_closeout_step9_phase7_module with 'FAILED (failures=1)' and note 'self-referential step 9: first run'; final_evidence binds P7-closeout-phase7-module-rerun.log, exit 0, 99/99, started after the first log (1796313183 > 1796313143). I read the rerun log on disk: 'Ran 99 tests', OK, EXIT=0.",
+    "Reviews: review-a-5498560.json and review-b-5498560.json are PASS with empty blocking_findings at audited_head 54985607e; F4/F5 (Minors) are recorded as Phase 9 follow-ups in followups.md and plan.md:4164-4166; Review B r1 F1/F2 are decided and recorded (plan.md:4167-4168, followups.md:29-46). Round-1 results review-a-41fd9a6.json and review-b-41fd9a6.json are PASS; F1-F3 were Minor, fixed in 2271c5825/2fc4c6d0c, and withdrawn in r2. No open Blocker or Major anywhere in the chain.",
+    "Review C and browser: test-strategy.md 7c.2 records 'UX/API (C) is not applicable. No route, exported type, or UI file changes on master... The orchestrator records the skip and this reason (A4)' and 'Browser review is not applicable. No page changes.'; plan.md:1458 quotes the matrix (C no; browser no). The skip is per strategy, so their absence is not a gap.",
+    "Strategy commit: P7_STRATEGY_COMMIT 99ee81a9b is the original strategy commit (458 lines added to test-strategy.md); the four later strategy-file commits (7a6126370, 907b663e0, ef9a3b374, de40d481d) are the record-only amendments whose plan text says P7_PHASE_BASE and P7_STRATEGY_COMMIT are unchanged, per 7c.3 item 5. 6b1e1d1 is an ancestor of 99ee81a9b. test_phase_base_capture passes in the live run.",
+    "Candidate: ts7-candidate-p7 is clean at d03c52304d0a907ce3abcc7fe9402d8a6fef3905, equal to closeout.json candidate.head and the Cloud Build source commit; brief says never pushed, and Review B r2 verified no ts7 ref on origin.",
+    "A5 spot-checks: plan.md claims 'passes 38 of 38 tests at 5d9d1183e' matches green-5d9d118-p72.log ('Ran 38 tests', OK); green-3c62ea9-p7close.log records the step-9 first-run/rerun pair per 7c.14; green-41fd9a6-p7ra.log records 'full Phase 7 module via heavy-run, exit 0; 99 tests; OK'.",
+    "Live gate: the GREEN_TEST_COMMAND of green-5498560-p7late.log ran once under heavy-run.sh as briefed and printed 'Ran 99 tests in 17.582s' with OK and no failure line."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 rev-parse HEAD; git branch --show-current; git status --porcelain=v1 (03ddf5e43, ts7/phase5-20261202, empty)",
+    "git log --oneline 54985607e..03ddf5e43 (4 commits); git diff --name-status 54985607e..03ddf5e43 (10 paths, all measure/)",
+    "git diff --name-only 6b1e1d158f5b9d328cef00b9ac2140f72bb70104 03ddf5e438a58573e1fd276d7fcdff1d4d517a97 | grep -vc '^measure/' (0)",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 rev-parse HEAD; git -C ... status --porcelain (d03c52304, empty)",
+    "git log -1 --format=%H -- measure/tracks/.../test-strategy.md (de40d481d, amendment); git merge-base --is-ancestor 6b1e1d1 99ee81a9b (ANCESTOR_OK)",
+    "grep 'Late finding ADV7-F' plan.md (7 exact lines at 4171-4177); grep 'ADV7-F' measure/tech-debt.md (row at line 56)",
+    "reads of review-a-5498560.json, review-b-5498560.json, adversarial-testing-5498560.json, green-5498560-p7late.log, closeout.json, P7-closeout-phase7-module-rerun.log, followups.md, test-strategy.md 7c.2/7c.7/7c.14, spec.md, plan.md Phase 7 section",
+    "grep '0-9' measure/tests/test_typescript7_native_migration_phase7_apps.py (labeled parses only; no rg -q '[0-9]+' count assertion)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/closeout-p7-command.sh' (Ran 99 tests in 17.582s, OK, exit 0)"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/phase-acceptance-03ddf5e.json",
+    "measure/runs/typescript7_native_migration_20260710/phase-acceptance-03ddf5e.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.3-flash, picker run_id 7696",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "Every Phase 7 acceptance criterion holds at the audited HEAD: P7.0-P7.5 [x] with gate logs, the closeout steps 1-9 record real exits with BE sets by exact name, and my own heavy-run reproduction passed 99 of 99."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The 99-test module recomputes most facts and my run is green, but the adversarial round proved 7 of 35 mutations pass by trusting records, log labels, or text matches (ADV7-F1..F7, routed to tech-debt as test-tooling debt)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The role-tree phase diff 6b1e1d1..03ddf5e43 has 0 non-measure paths, the candidate changes only the planned app guards, manifests, tsconfig hunks, lock importer entries and p75 tooling (adversarial scope note), and the 4 post-review commits are measure/ records only."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim resolves to a named gate log with labeled values, three gates ship as byte-equal reproducible scripts, the closeout record carries gate ids, exits, and start epochs, and I reproduced the module run live at 99/99 OK."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Its r2 pass at 54985607e withdraws F1-F3 with recomputed proofs (app-record owner_items, three byte-equal committed gate bodies, parity drift cause), and its F4/F5 are honest Minor records; I re-checked the head binding and measure-only scope."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3#high, picker run_id 7613",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Its r2 pass verifies the 13-path measure-only range, sha256-equal gate copies, a secret-free scan, and the candidate/push state; its F1/F2 notes are decided and recorded with the same numbers in plan.md:4167-4168 and followups.md:29-46."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Its round-3 call matches the contracts.md worked example (a); all 7 misses are test-tooling gaps with the delivered state rechecked as correct, and the tech-debt routing, plan lines, and DECLINE dispositions are all present."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Its r1 pass at 41fd9a63a raised exactly three Minors with file:line evidence; all three are fixed and withdrawn in r2, which I audited."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3#high, picker run_id 7613",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Its r1 pass holds the two notes that later became recorded decisions; I verified status, blocking_findings emptiness, and the recorded dispositions, but read this result in part rather than in full."
+    }
+  ],
+  "parent_task_note": "The Phase 7 parent task may be marked [x] after this acceptance. This role does not flip it."
+}

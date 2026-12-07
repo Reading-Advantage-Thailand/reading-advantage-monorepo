@@ -1,0 +1,1769 @@
+diff --git a/apps/accounts/lib/server/company-identity-route-bindings.test.ts b/apps/accounts/lib/server/company-identity-route-bindings.test.ts
+index cbc7d3a54..60ba55e7d 100644
+--- a/apps/accounts/lib/server/company-identity-route-bindings.test.ts
++++ b/apps/accounts/lib/server/company-identity-route-bindings.test.ts
+@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
+ import { dirname, join, resolve } from "node:path";
+ import { fileURLToPath } from "node:url";
+ 
+-import * as ts from "typescript";
++import { parseSync } from "oxc-parser";
+ import { describe, expect, it } from "vitest";
+ 
+ import { httpMethodSchema } from "@reading-advantage/backend";
+@@ -85,49 +85,91 @@ const CAPABILITY_BY_OPERATION: Readonly<Record<string, string>> = {
+   login: "login",
+   sessionLogout: "sessionLogout",
+ };
++/** The ESTree node shape that `oxc-parser` returns. Only the fields that the checks read are named. */
++type AstNode = { type: string; start: number; end: number; [key: string]: unknown };
++
++function isAstNode(value: unknown): value is AstNode {
++  return typeof value === "object" && value !== null && typeof (value as AstNode).type === "string";
++}
++
++/** Parses one route source. A syntax error fails loudly: the parser returns an empty program for it. */
++function parseRoute(source: string, filePath: string): AstNode[] {
++  const result = parseSync(filePath, source, { lang: "ts", sourceType: "module" });
++  if (result.errors.length > 0) {
++    throw new Error(`syntax error in ${filePath}: ${result.errors[0]?.message ?? "unknown"}`);
++  }
++  return (result.program as unknown as { body: AstNode[] }).body;
++}
++
++/** Reads the declaration of a top-level statement with its export wrapper removed. */
++function unwrapExport(statement: AstNode): { node: AstNode; exported: boolean } {
++  const wrapped =
++    statement.type === "ExportNamedDeclaration" || statement.type === "ExportDefaultDeclaration";
++  if (wrapped && statement.declaration) {
++    return { node: statement.declaration as AstNode, exported: true };
++  }
++  return { node: statement, exported: false };
++}
++
++function isFunctionNode(node: AstNode): boolean {
++  return node.type === "FunctionDeclaration" || node.type === "TSDeclareFunction";
++}
++
++/** Tells whether a top-level declaration is a function or a variable with the given name. */
++function declaresName(node: AstNode, name: string): boolean {
++  if (isFunctionNode(node)) return (node.id as AstNode | null)?.name === name;
++  if (node.type === "VariableDeclaration") {
++    return (node.declarations as AstNode[]).some((declaration) => {
++      const id = declaration.id as AstNode;
++      return id.type === "Identifier" && id.name === name;
++    });
++  }
++  return false;
++}
++
+ function routeProvenance(
+   source: string,
+   filePath: string,
+   method: HttpMethod,
+ ): RouteProvenance[] {
+-  const sourceFile = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+   const results: RouteProvenance[] = [];
+-  const root = sourceFile.statements.find((statement) => {
+-    if (ts.isFunctionDeclaration(statement)) return statement.name?.text === method;
+-    if (ts.isVariableStatement(statement)) return statement.declarationList.declarations.some((declaration) => ts.isIdentifier(declaration.name) && declaration.name.text === method);
+-    return false;
+-  });
++  const root = parseRoute(source, filePath).find((statement) =>
++    declaresName(unwrapExport(statement).node, method),
++  );
+   if (!root) return results;
+-  const visit = (node: ts.Node): void => {
+-    if (ts.isPropertyAccessExpression(node) &&
+-        ts.isIdentifier(node.expression) &&
+-        node.expression.text === "companyIdentityRouteHandlers") {
+-      const operation = node.name.text;
+-      let capabilityId = "";
+-      let parent: ts.Node = node;
+-      while (parent.parent && parent.parent !== sourceFile) parent = parent.parent;
+-      const text = parent.getText(sourceFile);
+-      const capabilityMatch = text.match(/companyIdentityCapabilityIds\.([A-Za-z0-9_]+)/);
+-      if (capabilityMatch) capabilityId = capabilityMatch[1];
+-      if (!capabilityId) capabilityId = CAPABILITY_BY_OPERATION[operation.replace(/(Head|Options)$/, "")] ?? "";
+-      results.push({ operation, capabilityId });
++  const found: Array<{ start: number; operation: string }> = [];
++  const visit = (value: unknown): void => {
++    if (Array.isArray(value)) {
++      for (const item of value) visit(item);
++      return;
+     }
+-    ts.forEachChild(node, visit);
++    if (!isAstNode(value)) return;
++    if (value.type === "MemberExpression" && value.computed !== true) {
++      const object = value.object as AstNode;
++      const property = value.property as AstNode;
++      if (
++        object.type === "Identifier" &&
++        object.name === "companyIdentityRouteHandlers" &&
++        property.type === "Identifier"
++      ) {
++        found.push({ start: value.start, operation: property.name as string });
++      }
++    }
++    for (const child of Object.values(value)) visit(child);
+   };
+   visit(root);
++  found.sort((left, right) => left.start - right.start);
++  const text = source.slice(root.start, root.end);
++  for (const { operation } of found) {
++    let capabilityId = "";
++    const capabilityMatch = text.match(/companyIdentityCapabilityIds\.([A-Za-z0-9_]+)/);
++    if (capabilityMatch) capabilityId = capabilityMatch[1];
++    if (!capabilityId) capabilityId = CAPABILITY_BY_OPERATION[operation.replace(/(Head|Options)$/, "")] ?? "";
++    results.push({ operation, capabilityId });
++  }
+   return results;
+ }
+ 
+-function isExported(statement: ts.Statement): boolean {
+-  const modifiers: readonly ts.Modifier[] = ts.canHaveModifiers(statement)
+-    ? (ts.getModifiers(statement) ?? [])
+-    : [];
+-  return modifiers.some(
+-    (modifier: ts.Modifier): boolean =>
+-      modifier.kind === ts.SyntaxKind.ExportKeyword,
+-  );
+-}
+-
+ function methodFromName(name: string | undefined): HttpMethod | undefined {
+   return name !== undefined && HTTP_METHODS.has(name as HttpMethod)
+     ? (name as HttpMethod)
+@@ -136,25 +178,20 @@ function methodFromName(name: string | undefined): HttpMethod | undefined {
+ 
+ /** Parses function and const Next handler exports from one route source file. */
+ function explicitRouteMethods(source: string, filePath: string): HttpMethod[] {
+-  const sourceFile = ts.createSourceFile(
+-    filePath,
+-    source,
+-    ts.ScriptTarget.Latest,
+-    true,
+-    ts.ScriptKind.TS,
+-  );
+   const methods: HttpMethod[] = [];
+-  for (const statement of sourceFile.statements) {
+-    if (!isExported(statement)) continue;
+-    if (ts.isFunctionDeclaration(statement)) {
+-      const method = methodFromName(statement.name?.text);
++  for (const statement of parseRoute(source, filePath)) {
++    const { node, exported } = unwrapExport(statement);
++    if (!exported) continue;
++    if (isFunctionNode(node)) {
++      const method = methodFromName((node.id as AstNode | null)?.name as string | undefined);
+       if (method !== undefined) methods.push(method);
+       continue;
+     }
+-    if (ts.isVariableStatement(statement)) {
+-      for (const declaration of statement.declarationList.declarations) {
+-        if (!ts.isIdentifier(declaration.name)) continue;
+-        const method = methodFromName(declaration.name.text);
++    if (node.type === "VariableDeclaration") {
++      for (const declaration of node.declarations as AstNode[]) {
++        const id = declaration.id as AstNode;
++        if (id.type !== "Identifier") continue;
++        const method = methodFromName(id.name as string);
+         if (method !== undefined) methods.push(method);
+       }
+     }
+@@ -162,7 +199,7 @@ function explicitRouteMethods(source: string, filePath: string): HttpMethod[] {
+   return methods;
+ }
+ 
+-/** Finds route files and their explicit exported methods using the TypeScript AST. */
++/** Finds route files and their explicit exported methods using the parser AST. */
+ function routeSources(
+   directory: string,
+   segments: readonly string[] = [],
+@@ -210,22 +247,14 @@ function sortedRouteMethods(routes: readonly RouteSource[]) {
+ }
+ 
+ function hasRouteHandlerIdentifier(source: string, filePath: string): boolean {
+-  const sourceFile = ts.createSourceFile(
+-    filePath,
+-    source,
+-    ts.ScriptTarget.Latest,
+-    true,
+-    ts.ScriptKind.TS,
+-  );
+-  let found = false;
+-  const visit = (node: ts.Node): void => {
+-    if (ts.isIdentifier(node) && node.text === "companyIdentityRouteHandlers") {
+-      found = true;
+-    }
+-    if (!found) ts.forEachChild(node, visit);
++  const program = parseRoute(source, filePath);
++  const visit = (value: unknown): boolean => {
++    if (Array.isArray(value)) return value.some(visit);
++    if (!isAstNode(value)) return false;
++    if (value.type === "Identifier" && value.name === "companyIdentityRouteHandlers") return true;
++    return Object.values(value).some(visit);
+   };
+-  visit(sourceFile);
+-  return found;
++  return visit(program);
+ }
+ 
+ describe("Accounts company-identity route registry", () => {
+diff --git a/apps/accounts/package.json b/apps/accounts/package.json
+index ab4834669..61eb4a72f 100644
+--- a/apps/accounts/package.json
++++ b/apps/accounts/package.json
+@@ -34,6 +34,7 @@
+     "@types/react-dom": "19.2.2",
+     "@vitest/coverage-v8": "catalog:",
+     "jsdom": "catalog:",
++    "oxc-parser": "0.148.0",
+     "tsx": "catalog:",
+     "typescript": "5.9.3",
+     "vitest": "4.1.8"
+diff --git a/apps/accounts/tsconfig.json b/apps/accounts/tsconfig.json
+index 4ed5f9ec4..0c8628414 100644
+--- a/apps/accounts/tsconfig.json
++++ b/apps/accounts/tsconfig.json
+@@ -4,7 +4,6 @@
+     "noEmit": true,
+     "incremental": true,
+     "plugins": [{ "name": "next" }],
+-    "baseUrl": ".",
+     "paths": { "@/*": ["./*"] }
+   },
+   "include": ["next-env.d.ts", ".next/types/**/*.ts", "**/*.ts", "**/*.tsx"],
+diff --git a/apps/activity-vinext-fixture/tsconfig.json b/apps/activity-vinext-fixture/tsconfig.json
+index db99b870c..5e4259bb2 100644
+--- a/apps/activity-vinext-fixture/tsconfig.json
++++ b/apps/activity-vinext-fixture/tsconfig.json
+@@ -1,5 +1,5 @@
+ {
+   "extends": "../../packages/config/tsconfig/base.json",
+-  "compilerOptions": { "jsx": "react-jsx", "baseUrl": "." },
++  "compilerOptions": { "jsx": "react-jsx" },
+   "include": ["app/**/*.ts", "app/**/*.tsx", "next-env.d.ts"]
+ }
+diff --git a/apps/advantage-games/package.json b/apps/advantage-games/package.json
+index 659a5068c..9e00101ed 100644
+--- a/apps/advantage-games/package.json
++++ b/apps/advantage-games/package.json
+@@ -75,6 +75,7 @@
+     "tailwindcss": "catalog:",
+     "ts-node": "catalog:",
+     "tw-animate-css": "catalog:",
+-    "typescript": "5.9.3"
++    "typescript": "5.9.3",
++    "typescript5": "npm:typescript@5.9.3"
+   }
+ }
+diff --git a/apps/marketing/app/__tests__/helpers/route-handler-inventory.ts b/apps/marketing/app/__tests__/helpers/route-handler-inventory.ts
+index 7d058b186..dad76a262 100644
+--- a/apps/marketing/app/__tests__/helpers/route-handler-inventory.ts
++++ b/apps/marketing/app/__tests__/helpers/route-handler-inventory.ts
+@@ -1,7 +1,7 @@
+ import { readFileSync, readdirSync } from "node:fs";
+ import { relative, resolve, sep } from "node:path";
+ 
+-import ts from "typescript";
++import { parseSync } from "oxc-parser";
+ 
+ /** HTTP methods supported by Next and vinext route modules. */
+ export type RouteHandlerMethod =
+@@ -26,18 +26,94 @@ const ROUTE_HANDLER_METHODS = new Set<RouteHandlerMethod>([
+   "OPTIONS",
+ ]);
+ 
++/** One ESTree node from `oxc-parser`, with `start` and `end` offsets. */
++interface AstNode {
++  type: string;
++  start: number;
++  end: number;
++  [key: string]: unknown;
++}
++
++function isAstNode(value: unknown): value is AstNode {
++  return typeof value === "object" && value !== null && typeof (value as AstNode).type === "string";
++}
++
+ /**
+- * Determines whether a declaration has an export modifier.
+- * @param node The TypeScript declaration to inspect.
+- * @returns Whether the declaration is exported directly from its module.
++ * The syntax-tree members that this helper calls. The names follow the compiler API that the helper used before, so a call site
++ * keeps its shape; `oxc-parser` backs every member. Each member reads an ESTree node.
+  */
+-function isExported(node: ts.Node): boolean {
+-  return ts.canHaveModifiers(node)
+-    ? (ts.getModifiers(node)?.some(
+-        (modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword,
+-      ) ?? false)
+-    : false;
+-}
++const ts = {
++  /** The language targets of the compiler API. The parser needs only the script kind. */
++  ScriptTarget: { Latest: 99 },
++  /** The script kinds of the compiler API. */
++  ScriptKind: { TS: 3, TSX: 4 },
++
++  /** Parses one source text and returns its top-level statements. A syntax error throws, because the parser returns an empty program for one. */
++  createSourceFile(
++    fileName: string,
++    text: string,
++    _target: number,
++    _setParentNodes: boolean,
++    kind: number,
++  ): { statements: AstNode[] } {
++    const result = parseSync(fileName, text, { sourceType: "module", lang: kind === 4 ? "tsx" : "ts" });
++    if (result.errors.length > 0) {
++      throw new Error(`syntax error in ${fileName}: ${result.errors[0]?.message ?? "unknown"}`);
++    }
++    return { statements: (result.program as unknown as { body: AstNode[] }).body };
++  },
++
++  /** Tells whether a statement is `export { ... }`, `export { ... } from`, or `export * from`: an export without a declaration of its own. */
++  isExportDeclaration(node: AstNode): boolean {
++    return node.type === "ExportAllDeclaration" || (node.type === "ExportNamedDeclaration" && !isAstNode(node.declaration));
++  },
++
++  /** Tells whether an export declaration or an export specifier is type-only (`export type { X }`, `export { type X }`). */
++  isTypeOnly(node: AstNode): boolean {
++    return node.exportKind === "type";
++  },
++
++  /** Tells whether an export declaration is a plain wildcard re-export. `export * as ns from "x"` has an export clause and is not one. */
++  isWildcardExport(node: AstNode): boolean {
++    return node.type === "ExportAllDeclaration" && !isAstNode(node.exported);
++  },
++
++  /** Lists the specifiers of an export declaration. Each has an `exported` name. */
++  getNamedExports(node: AstNode): AstNode[] {
++    return node.type === "ExportNamedDeclaration" ? (node.specifiers as AstNode[]) : [];
++  },
++
++  /** Reads the declaration that `export ...` or `export default ...` carries, or null for any other statement. */
++  getExportedDeclaration(node: AstNode): AstNode | null {
++    if (node.type !== "ExportNamedDeclaration" && node.type !== "ExportDefaultDeclaration") return null;
++    return isAstNode(node.declaration) ? node.declaration : null;
++  },
++
++  /** Tells whether a node is a function declaration, with or without a body (an overload signature has none). */
++  isFunctionDeclaration(node: AstNode): boolean {
++    return node.type === "FunctionDeclaration" || node.type === "TSDeclareFunction";
++  },
++
++  /** Tells whether a node is a variable statement (`const x = ...`). */
++  isVariableStatement(node: AstNode): boolean {
++    return node.type === "VariableDeclaration";
++  },
++
++  /** Lists the declarators of a variable statement (`id` and `init`). */
++  getDeclarations(node: AstNode): AstNode[] {
++    return node.declarations as AstNode[];
++  },
++
++  /** Tells whether a node is an identifier. */
++  isIdentifier(node: AstNode): boolean {
++    return node.type === "Identifier";
++  },
++
++  /** Reads the text of an identifier or of a string-literal export name. */
++  getTextValue(node: AstNode): string {
++    return node.type === "Identifier" ? (node.name as string) : String(node.value);
++  },
++};
+ 
+ /**
+  * Narrows a declaration name to a supported route-handler method.
+@@ -68,40 +144,38 @@ export function extractExportedRouteMethods(
+ 
+   for (const statement of sourceFile.statements) {
+     if (ts.isExportDeclaration(statement)) {
+-      if (statement.isTypeOnly) continue;
+-      if (!statement.exportClause) {
++      if (ts.isTypeOnly(statement)) continue;
++      if (ts.isWildcardExport(statement)) {
+         throw new Error(
+           "Wildcard route re-exports are not inventory-safe; use named HTTP method exports.",
+         );
+       }
+-      if (ts.isNamedExports(statement.exportClause)) {
+-        for (const element of statement.exportClause.elements) {
+-          if (!element.isTypeOnly && isRouteHandlerMethod(element.name.text)) {
+-            methods.add(element.name.text);
+-          }
++      for (const element of ts.getNamedExports(statement)) {
++        const name = ts.getTextValue(element.exported as AstNode);
++        if (!ts.isTypeOnly(element) && isRouteHandlerMethod(name)) {
++          methods.add(name);
+         }
+       }
+       continue;
+     }
+ 
+-    if (
+-      ts.isFunctionDeclaration(statement) &&
+-      isExported(statement) &&
+-      statement.name &&
+-      isRouteHandlerMethod(statement.name.text)
+-    ) {
+-      methods.add(statement.name.text);
++    const exported = ts.getExportedDeclaration(statement);
++    if (exported === null) continue;
++
++    if (ts.isFunctionDeclaration(exported) && exported.id && isRouteHandlerMethod(ts.getTextValue(exported.id as AstNode))) {
++      methods.add(ts.getTextValue(exported.id as AstNode) as RouteHandlerMethod);
+       continue;
+     }
+ 
+-    if (!ts.isVariableStatement(statement) || !isExported(statement)) continue;
+-    for (const declaration of statement.declarationList.declarations) {
++    if (!ts.isVariableStatement(exported)) continue;
++    for (const declaration of ts.getDeclarations(exported)) {
++      const name = declaration.id as AstNode;
+       if (
+-        declaration.initializer &&
+-        ts.isIdentifier(declaration.name) &&
+-        isRouteHandlerMethod(declaration.name.text)
++        declaration.init &&
++        ts.isIdentifier(name) &&
++        isRouteHandlerMethod(ts.getTextValue(name))
+       ) {
+-        methods.add(declaration.name.text);
++        methods.add(ts.getTextValue(name) as RouteHandlerMethod);
+       }
+     }
+   }
+diff --git a/apps/marketing/app/__tests__/phase-1-boot.test.ts b/apps/marketing/app/__tests__/phase-1-boot.test.ts
+index 6d2d01d17..ea45adef7 100644
+--- a/apps/marketing/app/__tests__/phase-1-boot.test.ts
++++ b/apps/marketing/app/__tests__/phase-1-boot.test.ts
+@@ -64,7 +64,7 @@ describe("Phase 1: Vinext Scaffold + Monorepo Integration boot smoke", () => {
+       expect(plugins.some((p) => p.name === "vinext")).toBe(true);
+       const paths = (tsconfig.compilerOptions as Record<string, unknown>)
+         .paths as Record<string, string[]>;
+-      expect(paths["@/*"]).toEqual(["app/*"]);
++      expect(paths["@/*"]).toEqual(["./app/*"]);
+     });
+   });
+ 
+diff --git a/apps/marketing/package.json b/apps/marketing/package.json
+index 4d715ac7d..5b614d203 100644
+--- a/apps/marketing/package.json
++++ b/apps/marketing/package.json
+@@ -35,6 +35,7 @@
+     "@vitejs/plugin-react": "6.0.3",
+     "@vitejs/plugin-rsc": "^0.5.27",
+     "jsdom": "catalog:",
++    "oxc-parser": "0.148.0",
+     "typescript": "5.9.3",
+     "typescript5": "npm:typescript@5.9.3",
+     "vite": "8.1.0",
+diff --git a/apps/marketing/tsconfig.json b/apps/marketing/tsconfig.json
+index d2cb12fa1..444c6d5fd 100644
+--- a/apps/marketing/tsconfig.json
++++ b/apps/marketing/tsconfig.json
+@@ -4,9 +4,9 @@
+     "noEmit": true,
+     "incremental": true,
+     "plugins": [{ "name": "vinext" }],
+-    "baseUrl": ".",
++    "types": ["vitest/globals"],
+     "paths": {
+-      "@/*": ["app/*"]
++      "@/*": ["./app/*"]
+     }
+   },
+   "include": ["**/*.ts", "**/*.tsx"],
+diff --git a/apps/primary-advantage/next.config.ts b/apps/primary-advantage/next.config.ts
+index ac9bed45f..ead91e06e 100644
+--- a/apps/primary-advantage/next.config.ts
++++ b/apps/primary-advantage/next.config.ts
+@@ -8,7 +8,7 @@ const appDir = path.dirname(fileURLToPath(import.meta.url));
+ const nextConfig: NextConfig = {
+   output: "standalone",
+   outputFileTracingRoot: path.join(appDir, "../.."),
+-  serverExternalPackages: ["postgres", "@node-rs/argon2"],
++  serverExternalPackages: ["postgres", "@node-rs/argon2", "oxc-parser"],
+   devIndicators: false,
+   allowedDevOrigins: ["127.0.0.1"],
+   reactStrictMode: false,
+diff --git a/apps/primary-advantage/package.json b/apps/primary-advantage/package.json
+index 4bab824c1..ba3da9eb0 100644
+--- a/apps/primary-advantage/package.json
++++ b/apps/primary-advantage/package.json
+@@ -125,7 +125,6 @@
+     "prettier": "catalog:",
+     "prettier-plugin-tailwindcss": "catalog:",
+     "tailwindcss": "catalog:",
+-    "ts-node": "catalog:",
+     "tsx": "catalog:",
+     "typescript": "5.9.3",
+     "vitest": "4.1.8"
+diff --git a/apps/reading-advantage/package.json b/apps/reading-advantage/package.json
+index aa32e7f56..1dae6dde1 100644
+--- a/apps/reading-advantage/package.json
++++ b/apps/reading-advantage/package.json
+@@ -172,6 +172,7 @@
+     "tailwindcss": "catalog:",
+     "ts-node": "catalog:",
+     "tsx": "catalog:",
+-    "typescript": "5.9.3"
++    "typescript": "5.9.3",
++    "typescript5": "npm:typescript@5.9.3"
+   }
+ }
+diff --git a/apps/sales-advantage/tsconfig.json b/apps/sales-advantage/tsconfig.json
+index 7505bf404..ef1164f82 100644
+--- a/apps/sales-advantage/tsconfig.json
++++ b/apps/sales-advantage/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["vitest/globals"],
+     "noEmit": true,
+     "incremental": true,
+     "plugins": [{ "name": "next" }],
+diff --git a/apps/science-advantage/tsconfig.json b/apps/science-advantage/tsconfig.json
+index b3d1433e4..651a2e42c 100644
+--- a/apps/science-advantage/tsconfig.json
++++ b/apps/science-advantage/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["vitest/globals"],
+     "noEmit": true,
+     "incremental": true,
+     "plugins": [{ "name": "next" }],
+diff --git a/apps/storytime/__tests__/helpers/oxc-ast.ts b/apps/storytime/__tests__/helpers/oxc-ast.ts
+new file mode 100644
+index 000000000..af11e3963
+--- /dev/null
++++ b/apps/storytime/__tests__/helpers/oxc-ast.ts
+@@ -0,0 +1,256 @@
++/**
++ * A small syntax-tree helper for the Storytime guard tests. It wraps `oxc-parser` and exposes the node
++ * questions that the guards ask: module references, string text, identifiers, calls, JSX elements, and
++ * template parts. Each guard parses with `parseSource` and walks with `forEachChild`, so a guard keeps the
++ * shape of a compiler-API walk. The parser returns an ESTree with `start` and `end` offsets.
++ */
++import { parseSync } from "oxc-parser";
++
++/** One ESTree node. `parent` is set by `forEachChild` before it visits the child. */
++export interface AstNode {
++  type: string;
++  start: number;
++  end: number;
++  parent?: AstNode | null;
++  [key: string]: unknown;
++}
++
++/** The part of a call that the guards read. `callee` is null for a dynamic `import()`. */
++export interface CallParts {
++  callee: AstNode | null;
++  args: AstNode[];
++}
++
++const SKIPPED_KEYS = new Set(["parent", "type", "start", "end"]);
++const IDENTIFIER_TYPES = new Set(["Identifier", "JSXIdentifier"]);
++
++function isNode(value: unknown): value is AstNode {
++  return typeof value === "object" && value !== null && typeof (value as AstNode).type === "string";
++}
++
++/**
++ * Parses one source text. A syntax error throws, because the parser returns an empty program for one.
++ * @param file The file name. Its extension picks the language.
++ * @param source The source text.
++ * @param lang The language, when the extension is not enough.
++ * @returns The program node.
++ * @throws When the source has a syntax error.
++ */
++export function parseSource(file: string, source: string, lang?: "ts" | "tsx" | "js" | "jsx"): AstNode {
++  const result = parseSync(file, source, { sourceType: "module", ...(lang ? { lang } : {}) });
++  if (result.errors.length > 0) {
++    throw new Error(`syntax error in ${file}: ${result.errors[0]?.message ?? "unknown"}`);
++  }
++  const program = result.program as unknown as AstNode;
++  program.parent = null;
++  return program;
++}
++
++/**
++ * Visits the direct children of a node in source order and sets their `parent`.
++ * A repeated identifier range (a shorthand property, a one-name import specifier) counts once.
++ * @param node The parent node.
++ * @param visit The callback for each child.
++ */
++export function forEachChild(node: AstNode, visit: (child: AstNode) => void): void {
++  const children: AstNode[] = [];
++  for (const [key, value] of Object.entries(node)) {
++    if (SKIPPED_KEYS.has(key)) continue;
++    if (Array.isArray(value)) children.push(...value.filter(isNode));
++    else if (isNode(value)) children.push(value);
++  }
++  children.sort((left, right) => left.start - right.start);
++  const seen = new Set<string>();
++  for (const child of children) {
++    if (IDENTIFIER_TYPES.has(child.type)) {
++      const key = `${child.type}:${child.start}:${child.end}`;
++      if (seen.has(key)) continue;
++      seen.add(key);
++    }
++    child.parent = node;
++    visit(child);
++  }
++}
++
++/**
++ * Reads the source text of a node.
++ * @param node The node.
++ * @param source The source text that the node came from.
++ * @returns The text between the node start and end.
++ */
++export function textOf(node: AstNode, source: string): string {
++  return source.slice(node.start, node.end);
++}
++
++/**
++ * Tells whether a node is a plain string literal.
++ * @param node The node.
++ * @returns True for a quoted string.
++ */
++export function isStringLiteral(node: AstNode): boolean {
++  return node.type === "Literal" && typeof node.value === "string";
++}
++
++/**
++ * Tells whether a node is a quoted string or a template without substitutions.
++ * @param node The node.
++ * @returns True for a string-like literal.
++ */
++export function isStringLiteralLike(node: AstNode): boolean {
++  if (isStringLiteral(node)) return true;
++  return node.type === "TemplateLiteral" && (node.expressions as unknown[]).length === 0;
++}
++
++/**
++ * Reads the text of a string-like literal.
++ * @param node A node for which `isStringLiteralLike` holds.
++ * @returns The cooked string value.
++ */
++export function stringValue(node: AstNode): string {
++  if (node.type === "TemplateLiteral") {
++    const quasi = (node.quasis as Array<{ value: { cooked: string | null } }>)[0];
++    return quasi?.value.cooked ?? "";
++  }
++  return node.value as string;
++}
++
++/**
++ * Tells whether a node is an identifier, including a JSX name part.
++ * @param node The node.
++ * @returns True for an identifier.
++ */
++export function isIdentifier(node: AstNode): boolean {
++  return IDENTIFIER_TYPES.has(node.type);
++}
++
++/**
++ * Reads the name of an identifier.
++ * @param node A node for which `isIdentifier` holds.
++ * @returns The identifier name.
++ */
++export function identifierName(node: AstNode): string {
++  return node.name as string;
++}
++
++/**
++ * Tells whether a node is an import declaration.
++ * @param node The node, or null.
++ * @returns True for `import ... from "x"`.
++ */
++export function isImportDeclaration(node: AstNode | null | undefined): boolean {
++  return node?.type === "ImportDeclaration";
++}
++
++/**
++ * Reads the module specifier of an import declaration or of an export with a source.
++ * @param node The node.
++ * @returns The specifier node, or null when the node holds none.
++ */
++export function moduleSpecifier(node: AstNode): AstNode | null {
++  const isModuleNode =
++    node.type === "ImportDeclaration" || node.type === "ExportAllDeclaration" || node.type === "ExportNamedDeclaration";
++  return isModuleNode && isNode(node.source) ? node.source : null;
++}
++
++/**
++ * Reads the module expression of an import-equals declaration (`import x = require("m")`).
++ * @param node The node.
++ * @returns The expression node, or null.
++ */
++export function externalModuleExpression(node: AstNode): AstNode | null {
++  if (node.type !== "TSImportEqualsDeclaration") return null;
++  const reference = node.moduleReference as AstNode | null;
++  return reference?.type === "TSExternalModuleReference" && isNode(reference.expression) ? reference.expression : null;
++}
++
++/**
++ * Reads the callee and the arguments of a call or a dynamic import.
++ * @param node The node.
++ * @returns The call parts, or null when the node is no call.
++ */
++export function callParts(node: AstNode): CallParts | null {
++  if (node.type === "CallExpression") {
++    return { callee: node.callee as AstNode, args: (node.arguments as unknown[]).filter(isNode) };
++  }
++  if (node.type === "ImportExpression") return { callee: null, args: [node.source as AstNode] };
++  return null;
++}
++
++/**
++ * Reads a dotted member access that is not computed (`object.name`).
++ * @param node The node.
++ * @returns The object node and the member name, or null.
++ */
++export function memberAccess(node: AstNode): { object: AstNode; name: string } | null {
++  if (node.type !== "MemberExpression" || node.computed === true) return null;
++  const property = node.property as AstNode;
++  return property.type === "Identifier" ? { object: node.object as AstNode, name: property.name as string } : null;
++}
++
++/**
++ * Tells whether a node is an opening JSX tag, self-closing or not.
++ * @param node The node.
++ * @returns True for a JSX opening element.
++ */
++export function isJsxTag(node: AstNode): boolean {
++  return node.type === "JSXOpeningElement";
++}
++
++/**
++ * Lists the attributes of a JSX tag, without spread attributes.
++ * @param node A node for which `isJsxTag` holds.
++ * @returns The attribute nodes.
++ */
++export function jsxAttributes(node: AstNode): AstNode[] {
++  return (node.attributes as AstNode[]).filter((attribute) => attribute.type === "JSXAttribute");
++}
++
++/**
++ * Reads the value of a JSX attribute.
++ * @param attribute A JSX attribute node.
++ * @returns The string literal, the expression inside braces, or null.
++ */
++export function jsxAttributeValue(attribute: AstNode): { literal: AstNode | null; expression: AstNode | null } {
++  const value = attribute.value as AstNode | null;
++  if (value === null || !isNode(value)) return { literal: null, expression: null };
++  if (value.type === "JSXExpressionContainer") {
++    const expression = value.expression as AstNode;
++    return { literal: null, expression: expression.type === "JSXEmptyExpression" ? null : expression };
++  }
++  return { literal: value, expression: null };
++}
++
++/**
++ * Reads the text of a JSX text node, a template head, or a template middle.
++ * @param node The node.
++ * @returns The text, or null when the node is none of the three.
++ */
++export function stringPartText(node: AstNode): string | null {
++  if (node.type === "JSXText") return (node.raw as string | undefined) ?? (node.value as string);
++  if (node.type !== "TemplateElement") return null;
++  const owner = node.parent;
++  if (!owner || owner.type !== "TemplateLiteral") return null;
++  const quasis = owner.quasis as AstNode[];
++  const hasSubstitution = (owner.expressions as unknown[]).length > 0;
++  if (!hasSubstitution || quasis[quasis.length - 1] === node) return null;
++  return (node.value as { cooked: string | null }).cooked ?? "";
++}
++
++/**
++ * Tells whether a node is a variable declaration with one binding.
++ * @param node The node.
++ * @returns The binding node and its initializer, or null.
++ */
++export function variableDeclaration(node: AstNode): { id: AstNode; init: AstNode | null } | null {
++  if (node.type !== "VariableDeclarator") return null;
++  return { id: node.id as AstNode, init: isNode(node.init) ? node.init : null };
++}
++
++/**
++ * Reads the elements of an array literal.
++ * @param node The node.
++ * @returns The element nodes, or null when the node is no array literal.
++ */
++export function arrayElements(node: AstNode): AstNode[] | null {
++  return node.type === "ArrayExpression" ? (node.elements as unknown[]).filter(isNode) : null;
++}
+diff --git a/apps/storytime/__tests__/look-2d-sound.test.ts b/apps/storytime/__tests__/look-2d-sound.test.ts
+index 73f45e871..e28d2dbd5 100644
+--- a/apps/storytime/__tests__/look-2d-sound.test.ts
++++ b/apps/storytime/__tests__/look-2d-sound.test.ts
+@@ -12,7 +12,7 @@
+  */
+ import { existsSync, readFileSync, readdirSync } from "node:fs";
+ import { join, resolve } from "node:path";
+-import ts from "typescript";
++import * as oxc from "./helpers/oxc-ast";
+ import { describe, expect, it } from "vitest";
+ import { parseCss } from "./helpers/css-rules";
+ 
+@@ -43,39 +43,32 @@ const WEBGL_CONTEXTS = new Set(["webgl", "webgl2", "experimental-webgl"]);
+  * @returns The violations, each with the kind of the hit.
+  */
+ function scanSource(fileName: string, text: string): string[] {
+-  const kind = fileName.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
+-  const source = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true, kind);
++  const source = oxc.parseSource(fileName, text, fileName.endsWith(".tsx") ? "tsx" : "ts");
+   const hits: string[] = [];
+-  const visit = (node: ts.Node): void => {
++  const visit = (node: oxc.AstNode): void => {
++    const specifier = oxc.moduleSpecifier(node);
+     if (
+-      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+-      node.moduleSpecifier &&
+-      ts.isStringLiteralLike(node.moduleSpecifier) &&
+-      BANNED_MODULES.some((pattern) => pattern.test((node.moduleSpecifier as ts.StringLiteralLike).text))
++      specifier &&
++      oxc.isStringLiteralLike(specifier) &&
++      BANNED_MODULES.some((pattern) => pattern.test(oxc.stringValue(specifier)))
+     ) {
+-      hits.push(`import ${(node.moduleSpecifier as ts.StringLiteralLike).text}`);
++      hits.push(`import ${oxc.stringValue(specifier)}`);
+     }
+-    if (ts.isIdentifier(node) && BANNED_IDENTIFIERS.has(node.text)) hits.push(`identifier ${node.text}`);
+-    if (ts.isCallExpression(node)) {
+-      const callee = node.expression;
+-      const name = ts.isPropertyAccessExpression(callee)
+-        ? callee.name.text
+-        : ts.isIdentifier(callee)
+-          ? callee.text
+-          : "";
+-      const first = node.arguments[0];
+-      if (name === "getContext" && first && ts.isStringLiteralLike(first) && WEBGL_CONTEXTS.has(first.text)) {
+-        hits.push(`getContext ${first.text}`);
++    if (oxc.isIdentifier(node) && BANNED_IDENTIFIERS.has(oxc.identifierName(node))) hits.push(`identifier ${oxc.identifierName(node)}`);
++    const call = oxc.callParts(node);
++    if (call) {
++      const callee = call.callee;
++      const member = callee ? oxc.memberAccess(callee) : null;
++      const name = member ? member.name : callee && oxc.isIdentifier(callee) ? oxc.identifierName(callee) : "";
++      const first = call.args[0];
++      if (name === "getContext" && first && oxc.isStringLiteralLike(first) && WEBGL_CONTEXTS.has(oxc.stringValue(first))) {
++        hits.push(`getContext ${oxc.stringValue(first)}`);
+       }
+     }
+-    if (
+-      (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) &&
+-      ts.isIdentifier(node.tagName) &&
+-      node.tagName.text === "canvas"
+-    ) {
++    if (oxc.isJsxTag(node) && (node.name as oxc.AstNode).type === "JSXIdentifier" && oxc.identifierName(node.name as oxc.AstNode) === "canvas") {
+       hits.push("jsx canvas");
+     }
+-    ts.forEachChild(node, visit);
++    oxc.forEachChild(node, visit);
+   };
+   visit(source);
+   return hits;
+diff --git a/apps/storytime/__tests__/look-brand-chrome.test.ts b/apps/storytime/__tests__/look-brand-chrome.test.ts
+index dcfe57f2b..322c91ecd 100644
+--- a/apps/storytime/__tests__/look-brand-chrome.test.ts
++++ b/apps/storytime/__tests__/look-brand-chrome.test.ts
+@@ -14,7 +14,7 @@ import { spawnSync } from "node:child_process";
+ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+ import { resolve } from "node:path";
+ import { describe, expect, it } from "vitest";
+-import ts from "typescript";
++import * as oxc from "./helpers/oxc-ast";
+ import { lastCompound, lengthPx, parseCss, selectorParts, type CssRule } from "./helpers/css-rules";
+ 
+ const app = resolve(import.meta.dirname, "..");
+@@ -97,42 +97,42 @@ function readLookCss(): string {
+  * @returns The class lists of the elements.
+  */
+ function classSitesOf(file: string, source: string): ClassSite[] {
+-  const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
++  const tree = oxc.parseSource(file, source, "tsx");
+   const constants = new Map<string, string>();
+-  const collect = (node: ts.Node): void => {
++  const collect = (node: oxc.AstNode): void => {
++    const declaration = oxc.variableDeclaration(node);
+     if (
+-      ts.isVariableDeclaration(node) &&
+-      ts.isIdentifier(node.name) &&
+-      node.initializer &&
+-      ts.isStringLiteral(node.initializer)
++      declaration &&
++      oxc.isIdentifier(declaration.id) &&
++      declaration.init &&
++      oxc.isStringLiteral(declaration.init)
+     ) {
+-      constants.set(node.name.text, node.initializer.text);
++      constants.set(oxc.identifierName(declaration.id), oxc.stringValue(declaration.init));
+     }
+-    ts.forEachChild(node, collect);
++    oxc.forEachChild(node, collect);
+   };
+   collect(tree);
+   const sites: ClassSite[] = [];
+   const counted = new Set<string>();
+-  const visit = (node: ts.Node): void => {
+-    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+-      const tag = node.tagName.getText(tree);
+-      for (const attribute of node.attributes.properties) {
+-        if (!ts.isJsxAttribute(attribute) || attribute.name.getText(tree) !== "className") continue;
+-        const initializer = attribute.initializer;
+-        if (!initializer) continue;
++  const visit = (node: oxc.AstNode): void => {
++    if (oxc.isJsxTag(node)) {
++      const tag = oxc.textOf(node.name as oxc.AstNode, source);
++      for (const attribute of oxc.jsxAttributes(node)) {
++        if (oxc.textOf(attribute.name as oxc.AstNode, source) !== "className") continue;
++        const { literal, expression } = oxc.jsxAttributeValue(attribute);
++        if (!literal && !expression) continue;
+         let text = "";
+         let key = "";
+-        if (ts.isStringLiteral(initializer)) {
+-          text = initializer.text;
++        if (literal && oxc.isStringLiteral(literal)) {
++          text = oxc.stringValue(literal);
+           key = `literal:${sites.length}`;
+-        } else if (ts.isJsxExpression(initializer) && initializer.expression) {
+-          const expression = initializer.expression;
+-          if (ts.isStringLiteral(expression)) {
+-            text = expression.text;
++        } else if (expression) {
++          if (oxc.isStringLiteral(expression)) {
++            text = oxc.stringValue(expression);
+             key = `literal:${sites.length}`;
+-          } else if (ts.isIdentifier(expression)) {
+-            text = constants.get(expression.text) ?? "";
+-            key = `constant:${expression.text}`;
++          } else if (oxc.isIdentifier(expression)) {
++            text = constants.get(oxc.identifierName(expression)) ?? "";
++            key = `constant:${oxc.identifierName(expression)}`;
+           }
+         }
+         if (text === "" || counted.has(key)) continue;
+@@ -140,7 +140,7 @@ function classSitesOf(file: string, source: string): ClassSite[] {
+         sites.push({ file, tag, className: text, input: tag.toLowerCase() === "input" });
+       }
+     }
+-    ts.forEachChild(node, visit);
++    oxc.forEachChild(node, visit);
+   };
+   visit(tree);
+   return sites;
+diff --git a/apps/storytime/__tests__/look-frame.test.tsx b/apps/storytime/__tests__/look-frame.test.tsx
+index 190e179ea..d9788834d 100644
+--- a/apps/storytime/__tests__/look-frame.test.tsx
++++ b/apps/storytime/__tests__/look-frame.test.tsx
+@@ -16,7 +16,7 @@ import { cleanup, render } from "@testing-library/react";
+ import { existsSync, readFileSync } from "node:fs";
+ import { resolve } from "node:path";
+ import type { ComponentType, ReactElement } from "react";
+-import ts from "typescript";
++import * as oxc from "./helpers/oxc-ast";
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ 
+ const app = resolve(import.meta.dirname, "..");
+@@ -205,25 +205,25 @@ describe("the frame of the look (AC-2.2)", () => {
+   it("F5 page.tsx renders Frame with both variants and sets data-place from placeFor", () => {
+     expect(existsSync(pagePath), "Missing the week page.tsx").toBe(true);
+     const text = readFileSync(pagePath, "utf8");
+-    const file = ts.createSourceFile("page.tsx", text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
++    const file = oxc.parseSource("page.tsx", text, "tsx");
+     let frameUses = 0;
+     let withVariant = 0;
+     let mainWithPlace = 0;
+     const literals = new Set<string>();
+     const identifiers = new Set<string>();
+-    const visit = (node: ts.Node): void => {
+-      if (ts.isStringLiteralLike(node)) literals.add(node.text);
+-      if (ts.isIdentifier(node)) identifiers.add(node.text);
+-      if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+-        const name = node.tagName.getText(file);
+-        const attributes = node.attributes.properties.filter(ts.isJsxAttribute).map((entry) => entry.name.getText(file));
++    const visit = (node: oxc.AstNode): void => {
++      if (oxc.isStringLiteralLike(node)) literals.add(oxc.stringValue(node));
++      if (oxc.isIdentifier(node)) identifiers.add(oxc.identifierName(node));
++      if (oxc.isJsxTag(node)) {
++        const name = oxc.textOf(node.name as oxc.AstNode, text);
++        const attributes = oxc.jsxAttributes(node).map((entry) => oxc.textOf(entry.name as oxc.AstNode, text));
+         if (name === "Frame") {
+           frameUses += 1;
+           if (attributes.includes("variant")) withVariant += 1;
+         }
+         if (name === "main" && attributes.includes("data-place")) mainWithPlace += 1;
+       }
+-      ts.forEachChild(node, visit);
++      oxc.forEachChild(node, visit);
+     };
+     visit(file);
+     expect(`frame_uses=${frameUses}`, "page.tsx must render Frame").toMatch(/^frame_uses=[1-9][0-9]*$/);
+diff --git a/apps/storytime/__tests__/look-reduced-motion.test.ts b/apps/storytime/__tests__/look-reduced-motion.test.ts
+index 849db3ed6..0f5d73ff3 100644
+--- a/apps/storytime/__tests__/look-reduced-motion.test.ts
++++ b/apps/storytime/__tests__/look-reduced-motion.test.ts
+@@ -14,7 +14,7 @@
+  */
+ import { existsSync, readFileSync } from "node:fs";
+ import { resolve } from "node:path";
+-import ts from "typescript";
++import * as oxc from "./helpers/oxc-ast";
+ import { describe, expect, it } from "vitest";
+ import { parseCss } from "./helpers/css-rules";
+ 
+@@ -60,17 +60,15 @@ function checkMotion(css: string): { motionRules: number; violations: string[] }
+  */
+ function checkSourceMotion(source: string): string[] {
+   const violations: string[] = [];
+-  const file = ts.createSourceFile("source.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+-  const visit = (node: ts.Node): void => {
+-    if (ts.isImportDeclaration(node) && ts.isStringLiteralLike(node.moduleSpecifier)) {
+-      if (/^(framer-motion|motion(\/react)?)$/.test(node.moduleSpecifier.text)) violations.push("motion import");
++  const file = oxc.parseSource("source.tsx", source, "tsx");
++  const visit = (node: oxc.AstNode): void => {
++    const specifier = oxc.isImportDeclaration(node) ? oxc.moduleSpecifier(node) : null;
++    if (specifier && oxc.isStringLiteralLike(specifier)) {
++      if (/^(framer-motion|motion(\/react)?)$/.test(oxc.stringValue(specifier))) violations.push("motion import");
+     }
+     // Only string text counts: a comment that names a class is not a class (A1, A7).
+-    const text =
+-      ts.isStringLiteralLike(node) || ts.isJsxText(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node)
+-        ? node.text
+-        : null;
+-    if (text !== null && !ts.isImportDeclaration(node.parent)) {
++    const text = oxc.isStringLiteralLike(node) ? oxc.stringValue(node) : oxc.stringPartText(node);
++    if (text !== null && !oxc.isImportDeclaration(node.parent)) {
+       for (const token of text.split(/\s+/)) {
+         const parts = token.split(":");
+         const base = parts.at(-1) ?? "";
+@@ -79,7 +77,7 @@ function checkSourceMotion(source: string): string[] {
+         }
+       }
+     }
+-    ts.forEachChild(node, visit);
++    oxc.forEachChild(node, visit);
+   };
+   visit(file);
+   return violations;
+diff --git a/apps/storytime/__tests__/phase1-boundary.test.ts b/apps/storytime/__tests__/phase1-boundary.test.ts
+index 6d89e2109..68efc76ca 100644
+--- a/apps/storytime/__tests__/phase1-boundary.test.ts
++++ b/apps/storytime/__tests__/phase1-boundary.test.ts
+@@ -3,8 +3,9 @@ import { execFileSync } from "node:child_process";
+ import { existsSync, readFileSync } from "node:fs";
+ import { dirname, isAbsolute, relative, resolve } from "node:path";
+ import { fileURLToPath } from "node:url";
+-import ts from "typescript";
++import { ResolverFactory } from "unrs-resolver";
+ import { describe, expect, it } from "vitest";
++import * as oxc from "./helpers/oxc-ast";
+ 
+ const app = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+ const root = resolve(app, "../..");
+@@ -20,26 +21,86 @@ function inside(path: string, directory: string): boolean {
+   return suffix === "" || (!suffix.startsWith("..") && !isAbsolute(suffix));
+ }
+ 
++/** The resolver settings that `crossesBoundary` reads. `tsconfigPath` names the importing app tsconfig. */
++interface ResolveOptions {
++  tsconfigPath?: string;
++}
++
++const resolvers = new Map<string, ResolverFactory>();
++
++/**
++ * Returns one resolver for a tsconfig path. The settings follow the bundler resolution of the apps:
++ * the `types` and `import` conditions, TypeScript extensions first, and `.js` specifiers that name `.ts` files.
++ * @param tsconfigPath The tsconfig of the importing app, or undefined.
++ * @returns The cached resolver.
++ */
++function resolverFor(tsconfigPath: string | undefined): ResolverFactory {
++  const key = tsconfigPath ?? "";
++  let resolver = resolvers.get(key);
++  if (!resolver) {
++    resolver = new ResolverFactory({
++      ...(tsconfigPath ? { tsconfig: { configFile: tsconfigPath } } : {}),
++      extensions: [".ts", ".tsx", ".d.ts", ".js", ".jsx", ".mjs", ".cjs", ".json"],
++      extensionAlias: { ".js": [".ts", ".tsx", ".js"], ".jsx": [".tsx", ".jsx"], ".mjs": [".mts", ".mjs"], ".cjs": [".cts", ".cjs"] },
++      conditionNames: ["types", "import", "node", "default"],
++      mainFields: ["types", "module", "main"],
++    });
++    resolvers.set(key, resolver);
++  }
++  return resolver;
++}
++
++/**
++ * The four compiler members that this scan used, backed by `unrs-resolver` and `node:fs`. The names follow the
++ * former compiler API, so the scan below keeps its shape. `readConfigFile` reads a plain JSON tsconfig;
++ * the resolver itself follows `extends` and `paths` of that file.
++ */
++const ts = {
++  sys: {
++    readFile: (path: string): string | undefined => (existsSync(path) ? readFileSync(path, "utf8") : undefined),
++  },
++  readConfigFile(path: string, readFile: (path: string) => string | undefined): { config: { path: string }; error?: Error } {
++    const text = readFile(path);
++    if (text === undefined) return { config: { path }, error: new Error(`Cannot read ${path}`) };
++    try {
++      JSON.parse(text);
++    } catch (error) {
++      return { config: { path }, error: error as Error };
++    }
++    return { config: { path } };
++  },
++  parseJsonConfigFileContent(config: { path: string }, _host: unknown, _directory: string): { options: ResolveOptions } {
++    return { options: { tsconfigPath: config.path } };
++  },
++  resolveModuleName(
++    specifier: string,
++    containingFile: string,
++    options: ResolveOptions,
++    _host: unknown,
++  ): { resolvedModule: { resolvedFileName: string } | undefined } {
++    const result = resolverFor(options.tsconfigPath).sync(dirname(containingFile), specifier);
++    return { resolvedModule: result.path ? { resolvedFileName: result.path } : undefined };
++  },
++};
++
+ /**
+- * Extract the module references with the TypeScript parser.
++ * Extract the module references with the `oxc-parser` parser.
+  * @param source The source text.
+  * @param file The source path.
+  * @returns The literal module references.
+  */
+ function imports(source: string, file = "source.ts"): string[] {
+   const result: string[] = [];
+-  const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
+-  const visit = (node: ts.Node): void => {
+-    if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier
+-      && ts.isStringLiteralLike(node.moduleSpecifier)) result.push(node.moduleSpecifier.text);
+-    if (ts.isImportEqualsDeclaration(node) && ts.isExternalModuleReference(node.moduleReference)
+-      && node.moduleReference.expression && ts.isStringLiteralLike(node.moduleReference.expression)) {
+-      result.push(node.moduleReference.expression.text);
+-    }
+-    if (ts.isCallExpression(node) && (node.expression.kind === ts.SyntaxKind.ImportKeyword
+-      || (ts.isIdentifier(node.expression) && node.expression.text === "require"))
+-      && node.arguments[0] && ts.isStringLiteralLike(node.arguments[0])) result.push(node.arguments[0].text);
+-    ts.forEachChild(node, visit);
++  const ast = oxc.parseSource(file, source);
++  const visit = (node: oxc.AstNode): void => {
++    const specifier = oxc.moduleSpecifier(node);
++    if (specifier && oxc.isStringLiteralLike(specifier)) result.push(oxc.stringValue(specifier));
++    const reference = oxc.externalModuleExpression(node);
++    if (reference && oxc.isStringLiteralLike(reference)) result.push(oxc.stringValue(reference));
++    const call = oxc.callParts(node);
++    if (call && (call.callee === null || (oxc.isIdentifier(call.callee) && oxc.identifierName(call.callee) === "require"))
++      && call.args[0] && oxc.isStringLiteralLike(call.args[0])) result.push(oxc.stringValue(call.args[0]));
++    oxc.forEachChild(node, visit);
+   };
+   visit(ast);
+   return result;
+@@ -60,7 +121,7 @@ function imports(source: string, file = "source.ts"): string[] {
+ function crossesBoundary(
+   specifier: string,
+   fromFile: string,
+-  options: ts.CompilerOptions,
++  options: ResolveOptions,
+   root: string,
+   other: string,
+   packageName: string,
+diff --git a/apps/storytime/__tests__/phase2-program.test.ts b/apps/storytime/__tests__/phase2-program.test.ts
+index 3788c66fb..ba3050ef8 100644
+--- a/apps/storytime/__tests__/phase2-program.test.ts
++++ b/apps/storytime/__tests__/phase2-program.test.ts
+@@ -4,7 +4,7 @@
+ import { existsSync, readFileSync } from "node:fs";
+ import { dirname, relative, resolve } from "node:path";
+ import { fileURLToPath } from "node:url";
+-import ts from "typescript";
++import * as oxc from "./helpers/oxc-ast";
+ import { describe, expect, it } from "vitest";
+ 
+ const app = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+@@ -17,22 +17,19 @@ const root = resolve(app, "../..");
+ function programNames(): string[] {
+   const path = resolve(root, "packages/types/src/index.ts");
+   expect(existsSync(path), `Missing program schema source: ${relative(root, path)}`).toBe(true);
+-  const source = ts.createSourceFile(path, readFileSync(path, "utf8"), ts.ScriptTarget.Latest, true);
++  const text = readFileSync(path, "utf8");
++  const source = oxc.parseSource(path, text);
+   const names: string[] = [];
+-  const visit = (node: ts.Node): void => {
+-    if (
+-      ts.isVariableDeclaration(node) &&
+-      node.name.getText(source) === "programSchema" &&
+-      node.initializer &&
+-      ts.isCallExpression(node.initializer) &&
+-      node.initializer.arguments.length === 1 &&
+-      ts.isArrayLiteralExpression(node.initializer.arguments[0])
+-    ) {
+-      for (const element of node.initializer.arguments[0].elements) {
+-        if (ts.isStringLiteral(element)) names.push(element.text);
++  const visit = (node: oxc.AstNode): void => {
++    const declaration = oxc.variableDeclaration(node);
++    const call = declaration?.init ? oxc.callParts(declaration.init) : null;
++    const elements = call?.args.length === 1 ? oxc.arrayElements(call.args[0]) : null;
++    if (declaration && oxc.textOf(declaration.id, text) === "programSchema" && elements) {
++      for (const element of elements) {
++        if (oxc.isStringLiteral(element)) names.push(oxc.stringValue(element));
+       }
+     }
+-    ts.forEachChild(node, visit);
++    oxc.forEachChild(node, visit);
+   };
+   visit(source);
+   return names;
+diff --git a/apps/storytime/__tests__/phase2-shared-package.test.ts b/apps/storytime/__tests__/phase2-shared-package.test.ts
+index fd2a1d800..7424992ad 100644
+--- a/apps/storytime/__tests__/phase2-shared-package.test.ts
++++ b/apps/storytime/__tests__/phase2-shared-package.test.ts
+@@ -5,7 +5,7 @@
+ import { existsSync, readFileSync, readdirSync } from "node:fs";
+ import { dirname, isAbsolute, relative, resolve } from "node:path";
+ import { fileURLToPath } from "node:url";
+-import ts from "typescript";
++import * as oxc from "./helpers/oxc-ast";
+ import { describe, expect, it } from "vitest";
+ 
+ const app = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+@@ -90,33 +90,26 @@ function sourceFiles(directory: string): string[] {
+  */
+ function imports(source: string, file = "source.ts"): string[] {
+   const result: string[] = [];
+-  const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
+-  const visit = (node: ts.Node): void => {
+-    if (
+-      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+-      node.moduleSpecifier &&
+-      ts.isStringLiteralLike(node.moduleSpecifier)
+-    ) {
+-      result.push(node.moduleSpecifier.text);
++  const ast = oxc.parseSource(file, source);
++  const visit = (node: oxc.AstNode): void => {
++    const specifier = oxc.moduleSpecifier(node);
++    if (specifier && oxc.isStringLiteralLike(specifier)) {
++      result.push(oxc.stringValue(specifier));
+     }
+-    if (
+-      ts.isImportEqualsDeclaration(node) &&
+-      ts.isExternalModuleReference(node.moduleReference) &&
+-      node.moduleReference.expression &&
+-      ts.isStringLiteralLike(node.moduleReference.expression)
+-    ) {
+-      result.push(node.moduleReference.expression.text);
++    const reference = oxc.externalModuleExpression(node);
++    if (reference && oxc.isStringLiteralLike(reference)) {
++      result.push(oxc.stringValue(reference));
+     }
++    const call = oxc.callParts(node);
+     if (
+-      ts.isCallExpression(node) &&
+-      (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
+-        (ts.isIdentifier(node.expression) && node.expression.text === "require")) &&
+-      node.arguments[0] &&
+-      ts.isStringLiteralLike(node.arguments[0])
++      call &&
++      (call.callee === null || (oxc.isIdentifier(call.callee) && oxc.identifierName(call.callee) === "require")) &&
++      call.args[0] &&
++      oxc.isStringLiteralLike(call.args[0])
+     ) {
+-      result.push(node.arguments[0].text);
++      result.push(oxc.stringValue(call.args[0]));
+     }
+-    ts.forEachChild(node, visit);
++    oxc.forEachChild(node, visit);
+   };
+   visit(ast);
+   return result;
+diff --git a/apps/storytime/package.json b/apps/storytime/package.json
+index ad07df63f..a80a8217e 100644
+--- a/apps/storytime/package.json
++++ b/apps/storytime/package.json
+@@ -36,9 +36,11 @@
+     "eslint": "catalog:",
+     "ignore": "5.3.2",
+     "jsdom": "catalog:",
++    "oxc-parser": "0.148.0",
+     "tailwindcss": "catalog:",
+     "tsx": "catalog:",
+     "typescript": "5.9.3",
++    "unrs-resolver": "1.12.2",
+     "vitest": "4.1.8"
+   }
+ }
+diff --git a/apps/workbooks/tsconfig.json b/apps/workbooks/tsconfig.json
+index 4ed5f9ec4..0c8628414 100644
+--- a/apps/workbooks/tsconfig.json
++++ b/apps/workbooks/tsconfig.json
+@@ -4,7 +4,6 @@
+     "noEmit": true,
+     "incremental": true,
+     "plugins": [{ "name": "next" }],
+-    "baseUrl": ".",
+     "paths": { "@/*": ["./*"] }
+   },
+   "include": ["next-env.d.ts", ".next/types/**/*.ts", "**/*.ts", "**/*.tsx"],
+diff --git a/apps/www-reading-advantage/package.json b/apps/www-reading-advantage/package.json
+index ebe3728e6..32906954a 100644
+--- a/apps/www-reading-advantage/package.json
++++ b/apps/www-reading-advantage/package.json
+@@ -71,6 +71,7 @@
+     "eslint": "catalog:",
+     "eslint-config-next": "catalog:",
+     "jsdom": "catalog:",
++    "oxc-parser": "0.148.0",
+     "postcss": "catalog:",
+     "tailwindcss": "catalog:",
+     "tsx": "catalog:",
+diff --git a/apps/www-reading-advantage/scripts/i18n-update.ts b/apps/www-reading-advantage/scripts/i18n-update.ts
+index f755e2589..1912f5e8a 100644
+--- a/apps/www-reading-advantage/scripts/i18n-update.ts
++++ b/apps/www-reading-advantage/scripts/i18n-update.ts
+@@ -12,7 +12,7 @@
+ 
+ import { readFileSync, writeFileSync, existsSync } from 'fs';
+ import { resolve, relative, sep } from 'path';
+-import ts from 'typescript';
++import * as ts from './oxc-ts';
+ 
+ interface UpdateOptions {
+   key: string;
+@@ -147,13 +147,17 @@ function getLocalKeyParts(key: string, filePath: string): string[] {
+   return keyParts.slice(sliceCount);
+ }
+ 
+-function isMatchingPropertyName(name: ts.PropertyName, segment: string): boolean {
++function isMatchingPropertyName(name: ts.PropertyName, segment: string, computed: boolean): boolean {
++  if (computed) {
++    return false;
++  }
++
+   if (ts.isIdentifier(name) || ts.isStringLiteral(name)) {
+-    return name.text === segment;
++    return ts.getTextValue(name) === segment;
+   }
+ 
+   if (ts.isNumericLiteral(name)) {
+-    return name.text === segment;
++    return ts.getTextValue(name) === segment;
+   }
+ 
+   return false;
+@@ -165,19 +169,20 @@ function findLocaleObjectLiteral(sourceFile: ts.SourceFile, locale: string): ts.
+       continue;
+     }
+ 
+-    const isExported = statement.modifiers?.some(mod => mod.kind === ts.SyntaxKind.ExportKeyword);
+-    if (!isExported) {
++    if (!ts.isExported(statement)) {
+       continue;
+     }
+ 
+-    for (const decl of statement.declarationList.declarations) {
++    for (const decl of ts.getDeclarations(statement)) {
++      const name = decl.id as ts.Node;
++      const initializer = decl.init as ts.Node | null;
+       if (
+-        ts.isIdentifier(decl.name) &&
+-        decl.name.text === locale &&
+-        decl.initializer &&
+-        ts.isObjectLiteralExpression(decl.initializer)
++        ts.isIdentifier(name) &&
++        ts.getTextValue(name) === locale &&
++        initializer &&
++        ts.isObjectLiteralExpression(initializer)
+       ) {
+-        return decl.initializer;
++        return initializer;
+       }
+     }
+   }
+@@ -198,7 +203,7 @@ function findNestedProperty(
+         return false;
+       }
+ 
+-      return prop.name ? isMatchingPropertyName(prop.name, segment) : false;
++      return prop.key ? isMatchingPropertyName(prop.key, segment, prop.computed === true) : false;
+     });
+ 
+     if (!property || !ts.isPropertyAssignment(property)) {
+@@ -209,11 +214,11 @@ function findNestedProperty(
+       return property;
+     }
+ 
+-    if (!ts.isObjectLiteralExpression(property.initializer)) {
++    if (!ts.isObjectLiteralExpression(property.value)) {
+       return null;
+     }
+ 
+-    currentObject = property.initializer;
++    currentObject = property.value;
+   }
+ 
+   return null;
+@@ -245,15 +250,15 @@ function updateTypeScriptFile(
+       return { success: false, error: `Key "${localKeyParts.join('.')}" not found in ${filePath}` };
+     }
+ 
+-    if (!ts.isStringLiteralLike(property.initializer)) {
++    if (!ts.isStringLiteralLike(property.value)) {
+       return { success: false, error: `Key "${localKeyParts.join('.')}" is not a string literal` };
+     }
+ 
+-    const oldValue = property.initializer.text;
++    const oldValue = ts.getTextValue(property.value);
+     const newLiteral = JSON.stringify(newValue);
+ 
+-    const start = property.initializer.getStart(sourceFile);
+-    const end = property.initializer.getEnd();
++    const start = property.value.start;
++    const end = property.value.end;
+ 
+     if (!dryRun) {
+       const updatedContent = content.slice(0, start) + newLiteral + content.slice(end);
+diff --git a/apps/www-reading-advantage/scripts/oxc-ts.ts b/apps/www-reading-advantage/scripts/oxc-ts.ts
+new file mode 100644
+index 000000000..ffeb49a91
+--- /dev/null
++++ b/apps/www-reading-advantage/scripts/oxc-ts.ts
+@@ -0,0 +1,201 @@
++/**
++ * A syntax-tree adapter for the TypeScript-aware scripts and guard tests of this app. It is backed by `oxc-parser` and keeps the
++ * names of the compiler API that those files used (`createSourceFile`, `forEachChild`, `isIdentifier`, ...), so a call site keeps its
++ * shape. The nodes are ESTree nodes with `start` and `end` offsets. The adapter covers only the members that the two files call.
++ */
++import { parseSync } from "oxc-parser";
++
++/** One ESTree node. `parent` is set by `forEachChild` before it visits the child. */
++export interface Node {
++  type: string;
++  start: number;
++  end: number;
++  parent?: Node | null;
++  [key: string]: unknown;
++}
++
++/** A parsed file: the program node, its statements, and the source text. */
++export interface SourceFile extends Node {
++  text: string;
++  statements: Node[];
++}
++
++/** A property key of an object literal. */
++export type PropertyName = Node;
++/** An object literal node. */
++export interface ObjectLiteralExpression extends Node {
++  properties: Node[];
++}
++/** A `key: value` property node. */
++export interface PropertyAssignment extends Node {
++  key: PropertyName;
++  value: Node;
++}
++
++/** The language targets of the compiler API. The parser needs only the script kind. */
++export const ScriptTarget = { Latest: 99 } as const;
++/** The script kinds of the compiler API. */
++export const ScriptKind = { TS: 3, TSX: 4 } as const;
++
++const SKIPPED_KEYS = new Set(["parent", "type", "start", "end"]);
++const IDENTIFIER_TYPES = new Set(["Identifier", "JSXIdentifier"]);
++
++function isNode(value: unknown): value is Node {
++  return typeof value === "object" && value !== null && typeof (value as Node).type === "string";
++}
++
++/**
++ * Parses one source text. A syntax error throws, because the parser returns an empty program for one.
++ * @param fileName The file name, used in the error message.
++ * @param text The source text.
++ * @param _target Ignored. The parser has one language target.
++ * @param _setParentNodes Ignored. `forEachChild` sets the parents.
++ * @param kind The script kind (`ScriptKind.TS` or `ScriptKind.TSX`).
++ * @returns The source file node.
++ * @throws When the source has a syntax error.
++ */
++export function createSourceFile(
++  fileName: string,
++  text: string,
++  _target: number,
++  _setParentNodes: boolean,
++  kind: number = ScriptKind.TS,
++): SourceFile {
++  const result = parseSync(fileName, text, { sourceType: "module", lang: kind === ScriptKind.TSX ? "tsx" : "ts" });
++  if (result.errors.length > 0) {
++    throw new Error(`syntax error in ${fileName}: ${result.errors[0]?.message ?? "unknown"}`);
++  }
++  const program = result.program as unknown as Node;
++  program.parent = null;
++  return Object.assign(program, { text, statements: program.body as Node[] }) as SourceFile;
++}
++
++/**
++ * Visits the direct children of a node in source order and sets their `parent`.
++ * A repeated identifier range (a shorthand property) counts once.
++ * @param node The parent node.
++ * @param visit The callback for each child.
++ */
++export function forEachChild(node: Node, visit: (child: Node) => void): void {
++  const children: Node[] = [];
++  for (const [key, value] of Object.entries(node)) {
++    if (SKIPPED_KEYS.has(key) || key === "text" || key === "statements") continue;
++    if (Array.isArray(value)) children.push(...value.filter(isNode));
++    else if (isNode(value)) children.push(value);
++  }
++  children.sort((left, right) => left.start - right.start);
++  const seen = new Set<string>();
++  for (const child of children) {
++    if (IDENTIFIER_TYPES.has(child.type)) {
++      const key = `${child.type}:${child.start}:${child.end}`;
++      if (seen.has(key)) continue;
++      seen.add(key);
++    }
++    child.parent = node;
++    visit(child);
++  }
++}
++
++/**
++ * Reads the source text of a node.
++ * @param node The node.
++ * @param sourceFile The file that the node came from.
++ * @returns The text between the node start and end.
++ */
++export function getText(node: Node, sourceFile: SourceFile): string {
++  return sourceFile.text.slice(node.start, node.end);
++}
++
++/** Tells whether a node is an `x as T` expression. */
++export function isAsExpression(node: Node): boolean {
++  return node.type === "TSAsExpression";
++}
++
++/** Tells whether a node is an angle-bracket assertion `<T>x`. */
++export function isTypeAssertionExpression(node: Node): boolean {
++  return node.type === "TSTypeAssertion";
++}
++
++/** Tells whether a node is a non-null assertion `x!`. */
++export function isNonNullExpression(node: Node): boolean {
++  return node.type === "TSNonNullExpression";
++}
++
++/** Tells whether a node is an `x satisfies T` expression. */
++export function isSatisfiesExpression(node: Node): boolean {
++  return node.type === "TSSatisfiesExpression";
++}
++
++/** Tells whether a node is an identifier. */
++export function isIdentifier(node: Node): boolean {
++  return node.type === "Identifier";
++}
++
++/** Tells whether a node is a quoted string literal. */
++export function isStringLiteral(node: Node): boolean {
++  return node.type === "Literal" && typeof node.value === "string";
++}
++
++/** Tells whether a node is a number literal. */
++export function isNumericLiteral(node: Node): boolean {
++  return node.type === "Literal" && typeof node.value === "number";
++}
++
++/** Tells whether a node is a quoted string or a template without substitutions. */
++export function isStringLiteralLike(node: Node): boolean {
++  return isStringLiteral(node) || (node.type === "TemplateLiteral" && (node.expressions as unknown[]).length === 0);
++}
++
++/** Tells whether a node is an object literal. */
++export function isObjectLiteralExpression(node: Node): node is ObjectLiteralExpression {
++  return node.type === "ObjectExpression";
++}
++
++/**
++ * Tells whether a node is a plain `key: value` property. A shorthand, a method, a getter, and a spread are not.
++ * @param node The node.
++ * @returns True for a property assignment.
++ */
++export function isPropertyAssignment(node: Node): node is PropertyAssignment {
++  return node.type === "Property" && node.kind === "init" && node.method === false && node.shorthand === false;
++}
++
++/**
++ * Tells whether a node is a variable statement: `const x = ...`, with or without `export`.
++ * @param node A top-level statement.
++ * @returns True for a variable statement.
++ */
++export function isVariableStatement(node: Node): boolean {
++  if (node.type === "VariableDeclaration") return true;
++  return node.type === "ExportNamedDeclaration" && isNode(node.declaration) && node.declaration.type === "VariableDeclaration";
++}
++
++/**
++ * Tells whether a statement carries the `export` keyword.
++ * @param node A top-level statement.
++ * @returns True for `export ...`.
++ */
++export function isExported(node: Node): boolean {
++  return node.type === "ExportNamedDeclaration" || node.type === "ExportDefaultDeclaration";
++}
++
++/**
++ * Lists the declarators of a variable statement.
++ * @param node A node for which `isVariableStatement` holds.
++ * @returns The declarator nodes (`id` and `init`).
++ */
++export function getDeclarations(node: Node): Node[] {
++  const declaration = node.type === "VariableDeclaration" ? node : (node.declaration as Node);
++  return declaration.declarations as Node[];
++}
++
++/**
++ * Reads the text of a string literal, a template literal, a name, or a number key.
++ * @param node A node for which `isStringLiteralLike`, `isIdentifier`, or `isNumericLiteral` holds.
++ * @returns The cooked string value, the identifier name, or the number as text.
++ */
++export function getTextValue(node: Node): string {
++  if (node.type === "Identifier") return node.name as string;
++  if (node.type === "TemplateLiteral") return (node.quasis as Array<{ value: { cooked: string | null } }>)[0]?.value.cooked ?? "";
++  return String(node.value);
++}
+diff --git a/apps/www-reading-advantage/src/__tests__/phase-3-group-b-types.test.ts b/apps/www-reading-advantage/src/__tests__/phase-3-group-b-types.test.ts
+index 40ae7fd1b..66d57f58e 100644
+--- a/apps/www-reading-advantage/src/__tests__/phase-3-group-b-types.test.ts
++++ b/apps/www-reading-advantage/src/__tests__/phase-3-group-b-types.test.ts
+@@ -8,7 +8,7 @@ import B2BSolutions from "@/components/products/b2b-solutions";
+ import type { AppConfig } from "next-intl";
+ import { isValidElement } from "react";
+ import { describe, expect, it, vi } from "vitest";
+-import * as ts from "typescript";
++import * as ts from "../../scripts/oxc-ts";
+ 
+ const wiring = vi.hoisted(() => {
+   const scopeCalls: string[] = [];
+@@ -130,15 +130,15 @@ function findUnsafeAssertions(
+ 
+   function visit(node: ts.Node): void {
+     if (ts.isAsExpression(node)) {
+-      if (node.type.getText(sourceFile) !== "const") {
+-        issues.push({ kind: "as", text: node.getText(sourceFile) });
++      if (ts.getText(node.typeAnnotation as ts.Node, sourceFile) !== "const") {
++        issues.push({ kind: "as", text: ts.getText(node, sourceFile) });
+       }
+     } else if (ts.isTypeAssertionExpression(node)) {
+-      issues.push({ kind: "angle", text: node.getText(sourceFile) });
++      issues.push({ kind: "angle", text: ts.getText(node, sourceFile) });
+     } else if (ts.isNonNullExpression(node)) {
+-      issues.push({ kind: "non-null", text: node.getText(sourceFile) });
++      issues.push({ kind: "non-null", text: ts.getText(node, sourceFile) });
+     } else if (ts.isSatisfiesExpression(node)) {
+-      issues.push({ kind: "satisfies", text: node.getText(sourceFile) });
++      issues.push({ kind: "satisfies", text: ts.getText(node, sourceFile) });
+     }
+ 
+     ts.forEachChild(node, visit);
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index ae79bd1cd..049ee7533 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -500,6 +500,9 @@ importers:
+       jsdom:
+         specifier: 'catalog:'
+         version: 29.1.1(@noble/hashes@1.8.0)
++      oxc-parser:
++        specifier: 0.148.0
++        version: 0.148.0
+       tsx:
+         specifier: 'catalog:'
+         version: 4.22.4
+@@ -721,6 +724,9 @@ importers:
+       typescript-eslint:
+         specifier: 'catalog:'
+         version: 8.61.1(eslint@9.39.4(jiti@2.7.0))(typescript@7.0.2)
++      typescript5:
++        specifier: npm:typescript@5.9.3
++        version: typescript@5.9.3
+ 
+   apps/codecamp-advantage:
+     dependencies:
+@@ -951,6 +957,9 @@ importers:
+       jsdom:
+         specifier: 'catalog:'
+         version: 29.1.1(@noble/hashes@1.8.0)
++      oxc-parser:
++        specifier: 0.148.0
++        version: 0.148.0
+       typescript:
+         specifier: 7.0.2
+         version: 7.0.2
+@@ -1273,9 +1282,6 @@ importers:
+       tailwindcss:
+         specifier: 'catalog:'
+         version: 4.1.18
+-      ts-node:
+-        specifier: 'catalog:'
+-        version: 10.9.2(@swc/core@1.15.41(@swc/helpers@0.5.23))(@types/node@20.19.43)(typescript@7.0.2)
+       tsx:
+         specifier: 'catalog:'
+         version: 4.22.4
+@@ -1715,6 +1721,9 @@ importers:
+       typescript:
+         specifier: 7.0.2
+         version: 7.0.2
++      typescript5:
++        specifier: npm:typescript@5.9.3
++        version: typescript@5.9.3
+ 
+   apps/sales-advantage:
+     dependencies:
+@@ -2153,6 +2162,9 @@ importers:
+       jsdom:
+         specifier: 'catalog:'
+         version: 29.1.1(@noble/hashes@1.8.0)
++      oxc-parser:
++        specifier: 0.148.0
++        version: 0.148.0
+       tailwindcss:
+         specifier: 'catalog:'
+         version: 4.1.18
+@@ -2162,6 +2174,9 @@ importers:
+       typescript:
+         specifier: 7.0.2
+         version: 7.0.2
++      unrs-resolver:
++        specifier: 1.12.2
++        version: 1.12.2
+       vitest:
+         specifier: 4.1.8
+         version: 4.1.8(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(@vitest/coverage-v8@4.1.8)(@vitest/ui@4.1.9)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@8.1.6(@types/node@20.19.43)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.0))
+@@ -2359,6 +2374,9 @@ importers:
+       jsdom:
+         specifier: 'catalog:'
+         version: 29.1.1(@noble/hashes@1.8.0)
++      oxc-parser:
++        specifier: 0.148.0
++        version: 0.148.0
+       postcss:
+         specifier: 'catalog:'
+         version: 8.5.31
+diff --git a/services/worker/tsconfig.json b/services/worker/tsconfig.json
+index a2f15d988..b917618de 100644
+--- a/services/worker/tsconfig.json
++++ b/services/worker/tsconfig.json
+@@ -1,7 +1,6 @@
+ {
+   "extends": "../../packages/config/tsconfig/base.json",
+   "compilerOptions": {
+-    "baseUrl": ".",
+     "noEmit": true,
+     "paths": {
+       "@reading-advantage/backend/jobs": [

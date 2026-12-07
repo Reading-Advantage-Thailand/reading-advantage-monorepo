@@ -1,0 +1,1328 @@
+Phase base: b2ae75e27ba970f5619481c704c857cfa846a8c4
+Role base and audited HEAD: 93bfd165a370ddbfc7b8152b572ff057b86aa71f
+Candidate HEAD: 37caa96df37c53f2b60c5bc05d701f3931c86c65
+Route: openai/gpt-6.2-sol#high; picker run_id 7019
+PROJECT_TESTS=HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' && PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CTRL_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' P5_PROBE_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probe' P5_CAND_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/candidate' P5_GREEN_COMMITS='489f608 50fc880 e16446a 0be12f5 6113f58 ebe557b 98d96ee 007afe4 390cdc4 6691b29 b357cc9 ce731b3 b320fb1 93bfd16' python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling"
+Mutation command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "python3 '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probes.py'"
+Fresh H2 command: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 COREPACK_ENABLE_NETWORK=0 pnpm_config_offline=true bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "bash '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh' H2 '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/H2-closeout.log' '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' 'CI=true timeout 600 corepack pnpm@11.8.0 exec vitest run tests/security-upgrade-version-guard.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probe/json/H2-closeout.json'"
+BE-1 builder command: P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 PYTHONDONTWRITEBYTECODE=1 python3 '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/build_h2_closeout.py'
+
+Baseline: verified role HEAD 93bfd165a370ddbfc7b8152b572ff057b86aa71f and candidate HEAD 37caa96df37c53f2b60c5bc05d701f3931c86c65. PROJECT_TESTS ran 81 tests in 13.795 seconds, exit 0, OK. The scratch copies reproduce the committed source and installed dependencies. Only copied evidence paths and the BE-1 builder report path changed for relocation.
+Attack 1 CAUGHT: role overrides.typescript changes from 5.9.3 to 7.0.2. P5RootFreezeTests.test_root_files_equal_phase_base and test_root_pin_values exit 1. The live H2 mutation adds the override pin failure to the known baseline failure.
+Attack 2 CAUGHT overall: candidate overrides.typescript becomes npm:typescript@5.9.3. P5CandidateTests.test_no_blanket_alias_on_candidate and test_root_files_frozen_on_candidate exit 1. test_candidate_typescript_instances exits 0 for the manifest-only edit and 1 for the resulting installed 5.9.3 root.
+Attack 3 CAUGHT: candidate root override and actual installed root resolution change to 5.9.3; tool pins stay. P5CandidateTests.test_candidate_cli, test_check_types_workspaces_use_ts7, and test_root_files_frozen_on_candidate exit 1.
+Attack 4 CAUGHT: the analyzer workspace resolves the real installed 5.9.3 copy locally. P5CandidateTests.test_check_types_workspaces_use_ts7 exits 1.
+Attack 5 CAUGHT: marketing replacement name becomes oxc-parser and class ast-parser in tool-decisions.json. P5DecisionTests.test_decision_rules exits 1 on createCompilerHost.
+Attack 6 CAUGHT: move ModuleKind from present_members to absent_members in the domain-print-sync row. P5DecisionTests.test_absent_present_recomputed exits 1.
+Attack 7 CAUGHT: point cli.candidate_log to cli.control_log; P5CandidateTests.test_candidate_cli exits 1. Point candidate N2 gate to the control log and copy the control timing fields; test_candidate_gate_entries_valid exits 1 on the missing Node version.
+Attack 8 CAUGHT: add packages/activity-tutorial/src/phase5-adv-import.ts with a TypeScript import and a never comment. Add projectService: true to packages/config/eslint/index.js. P5DecisionTests.test_unlisted_importers_closed and test_eslint_not_type_aware exit 1.
+D1 CAUGHT overall: add a wildcard parent selector for the 5.9.3 pin. P5CandidateTests.test_no_blanket_alias_on_candidate exits 0; test_typescript_eslint_pin_scope_narrow exits 1.
+D2 CAUGHT: add a check script that runs tsc --noEmit to candidate packages/config/package.json. P5CandidateTests.test_no_tsc_bin_shadowing exits 1.
+D3 summary CAUGHT: add fixture.test.ts::new unrelated failing test to the candidate N3 failing_tests list. P5CandidateTests.test_candidate_gates_compare_control exits 1.
+D4 CAUGHT: set strict: false in the candidate reading-advantage Jest transform. P5R3GapTests.test_candidate_jest_transform_matches_the_control_in_both_apps exits 1 and names strict.
+D5 CAUGHT: add a harmless unapproved fixture packages/activity-tutorial/src/phase5-adv-scratch.ts and a local import in the no-pin checker, then regenerate the complete candidate patch. P5CandidateTests.test_candidate_patch_scope exits 1 on the unapproved path. The control diff without the import also exits 1.
+F1 withdrawn: the prior D5 mutation fails test_candidate_patch_scope at line 3335 on 93bfd165.
+D3 raw report CAUGHT: change only the first N3 compact report status from passed to failed. The test is packages/domain/src/primary-books/__tests__/sync-print-kit.test.ts::sync-print-kit copies the allowlisted files and records the commit. Leave the summary unchanged. The old summary and log checks exit 0, but P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports exits 1 and names the omitted test.
+F2 withdrawn: the prior D3 mutation fails test_candidate_gate_failures_match_the_raw_reports at line 4523 on 93bfd165.
+R3 tutorial parameter shape CAUGHT: revert the candidate parameter name mapping to the identifier-only behavior. P5R3GapTests.test_activity_tutorial_checker_parity exits 1 on default and rest.
+R3 ts-node route CAUGHT: revert candidate backfill:schools from tsx to ts-node. P5R3GapTests.test_candidate_ts_node_scripts_use_the_configured_loader and test_candidate_loader_dry_start_exits_zero exit 1. The database script never runs.
+R3 legacy declaration script CAUGHT: add build:legacy-dts = tsup --dts to packages/utils/package.json. P5R3GapTests.test_candidate_has_no_legacy_dts_script exits 1.
+R3 watch row CAUGHT: remove the packages/utils watch_dts row from tool-decisions.json. P5R3GapTests.test_candidate_watch_declaration_contract exits 1.
+R4 missing report CAUGHT: temporarily remove N3-candidate-tests.json with N3 exit 1 unchanged. test_candidate_gate_failures_match_the_raw_reports exits 1 on no parsable raw report.
+R4 empty summary CAUGHT: set candidate N3 failing_tests to an empty list with exit 1 and raw report unchanged. The same guard exits 1 on empty failure summary.
+R4 unparsable report CAUGHT: replace N3-candidate-tests.json with invalid JSON. The same guard exits 1 on no parsable raw report.
+R4 exit 0 with failures CAUGHT: set candidate N3 exit to 0, keeping its failure list and raw report. The same guard exits 1 on non-empty raw failure set.
+BE-1 clean control: the actual copied build_h2_closeout.py computes all six conditions true and records H2 passed under baseline exception BE-1. The copied report path is relocated; guard logic is unchanged.
+BE-1 second advisory line CAUGHT: append a synthetic second advisory label to the closeout log. The builder records H2 failed; identifier_lines_and_no_other_advisory is false.
+BE-1 different identifier CAUGHT: replace the advisory identifier line in the copied closeout log with a synthetic different identifier. The builder records H2 failed; identifier_lines_and_no_other_advisory is false.
+BE-1 pin test failing CAUGHT: mark the pin test failed in the copied JSON report and include its failure and updated totals in the copied log. The builder records H2 failed; pin_test_in_passed_set, one_failing_test_equals_be1 and tests_line_shape are false.
+BE-1 changed guard inputs CAUGHT: add a harmless comment to the scratch pnpm-workspace.yaml. The builder records H2 failed; same_inputs_diff_quiet is false.
+BE-1 closeout differs from control record CAUGHT: replace the control h2_version_guard failing_tests entry with a synthetic different test. The builder records H2 failed; control_record_matches is false.
+BE-1 verdict is a record value, not the process exit. All five negative cases returned the H2 failed verdict. The actual script prints the conditions and exits 0 after writing each verdict.
+Fresh H2 on restored scratch at the final HEAD: the gate harness exits 0; the test command exits 1 with only the documented 1 failure and 29 passes. build_h2_closeout.py recomputes all six conditions true and records H2 passed under baseline exception BE-1.
+A7: attack 8 catches the importer despite the never comment. A4 marker consistency is outside this module; the H2 exception rejects invalid test shapes. A5: PROJECT_TESTS exits 0.
+Role and candidate HEAD values are unchanged at the end. Both original Git status outputs are empty. No commit, production file change, network request, push or deployment occurred.
+
+BASELINE
+test_candidate_cli (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_cli)
+The candidate root tsc is the chosen 7.0.x and the control stays 5.9.3. ... ok
+test_candidate_gate_entries_valid (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_gate_entries_valid)
+Every candidate gate entry holds a valid heavy-run log. ... ok
+test_candidate_gates_compare_control (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_gates_compare_control)
+A candidate gate failure set is a subset of the control failure set. ... ok
+test_candidate_jest_transform_keeps_control_options (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_jest_transform_keeps_control_options)
+The candidate jest transform keeps the tsconfig options of the control. ... ok
+test_candidate_lock_scan_recomputed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_lock_scan_recomputed)
+The recorded lock scan equals the diff of the two lockfiles. ... ok
+test_candidate_patch_scope (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_patch_scope)
+The candidate patch touches only the approved manifests and lock lines. ... ok
+test_candidate_record_parses (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_record_parses)
+The candidate record holds its keys and no hash field. ... ok
+test_candidate_typescript_instances (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_typescript_instances)
+The candidate holds the chosen 7.0.x and 5.9.3 for the pins only. ... ok
+test_candidate_worktree_and_commit (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_worktree_and_commit)
+The candidate tree is the recorded worktree at the recorded commit. ... ok
+test_check_types_workspaces_use_ts7 (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_check_types_workspaces_use_ts7)
+Every check-types workspace resolves the chosen compiler. ... ok
+test_no_blanket_alias_on_candidate (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_no_blanket_alias_on_candidate)
+The candidate holds no blanket alias or blanket fallback to 5.9.3. ... ok
+test_no_tsc_bin_shadowing (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_no_tsc_bin_shadowing)
+No tsc bin of a package that runs tsc shadows the root compiler. ... ok
+test_node_version_note (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_node_version_note)
+Native jest config loading never runs on a Node below 22.18. ... ok
+test_pinned_tools_resolve_593 (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_pinned_tools_resolve_593)
+Every pin scope and reached package resolves TypeScript 5.9.3. ... ok
+test_root_files_frozen_on_candidate (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_root_files_frozen_on_candidate)
+The candidate keeps the CI file and turbo.json at the phase base. ... ok
+test_typescript_eslint_pin_scope_narrow (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_typescript_eslint_pin_scope_narrow)
+The typescript-eslint pin holds scoped overrides and no blanket form. ... ok
+test_unpinned_replacements_proven (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_unpinned_replacements_proven)
+Every no-pin row has a passing replacement proof on the candidate. ... ok
+test_absent_present_recomputed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_absent_present_recomputed)
+The absent and present members equal the probe exports. ... ok
+test_control_gate_entries_valid (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_control_gate_entries_valid)
+Every control gate entry holds a valid heavy-run log. ... ok
+test_decision_record_parses (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_decision_record_parses)
+The record holds its keys, its seven rows, and no hash field. ... ok
+test_decision_rules (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_decision_rules)
+The rules D1, D2, D4, and D5 hold for every row. ... ok
+test_eslint_not_type_aware (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_eslint_not_type_aware)
+The recorded type-aware count equals the recomputed count. ... ok
+test_member_map_parse_only (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_member_map_parse_only)
+A parse-only row maps every member to a real node type. ... ok
+test_no_deploy_or_push_in_logs (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_no_deploy_or_push_in_logs)
+No Phase 5 log names a deploy or a push command. ... ok
+test_non_ast_list_real (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_non_ast_list_real)
+Every non-AST member name exists in the TypeScript declaration file. ... ok
+test_pin_scope_narrow (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_pin_scope_narrow)
+No pin uses a blanket scope. ... ok
+test_probe_recomputed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_probe_recomputed)
+The probe facts equal a fresh node read of the probe tree. ... ok
+test_row_activity_tutorial_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_activity_tutorial_consumers)
+The tutorial checker row names its consumer files and lines. ... ok
+test_row_activity_tutorial_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_activity_tutorial_members)
+The tutorial checker row names its member list. ... ok
+test_row_analyzer_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_analyzer_consumers)
+The analyzer row names its consumer files and lines. ... ok
+test_row_analyzer_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_analyzer_members)
+The analyzer row names its member list. ... ok
+test_row_marketing_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_marketing_consumers)
+The marketing checker row names its consumer files and lines. ... ok
+test_row_marketing_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_marketing_members)
+The marketing checker row names its member list. ... ok
+test_row_print_sync_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_print_sync_consumers)
+The print sync row names its consumer files and lines. ... ok
+test_row_print_sync_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_print_sync_members)
+The print sync row names its member list. ... ok
+test_row_ts_node_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_ts_node_consumers)
+The ts-node row names its consumer files and lines. ... ok
+test_row_ts_node_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_ts_node_members)
+The ts-node row names its member list. ... ok
+test_row_tsup_dts_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_tsup_dts_consumers)
+The tsup declaration row names its consumer files and lines. ... ok
+test_row_tsup_dts_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_tsup_dts_members)
+The tsup declaration row names its member list. ... ok
+test_row_typescript_escape_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_typescript_escape_consumers)
+The typescript-eslint row names its consumer files and lines. ... ok
+test_row_typescript_escape_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_typescript_escape_members)
+The typescript-eslint row names its member list. ... ok
+test_unlisted_importers_closed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_unlisted_importers_closed)
+Every direct TypeScript importer belongs to a row or to `routed`. ... ok
+test_escape_added_finds_anchored_escapes (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_escape_added_finds_anchored_escapes)
+Added escape lines match and plain words do not. ... ok
+test_escape_added_ignores_context_lines (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_escape_added_ignores_context_lines)
+A removed line never counts as an added escape. ... ok
+test_expected_sets_cover_the_seven_tools (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_expected_sets_cover_the_seven_tools)
+Every tool id has a consumer set and a member set. ... ok
+test_js_api_members_ignores_other_packages (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_js_api_members_ignores_other_packages)
+A member of another package never enters the list. ... ok
+test_js_api_members_lists_import_forms (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_js_api_members_lists_import_forms)
+Default, namespace, and named imports give their members. ... ok
+test_js_api_members_reads_the_require_form (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_js_api_members_reads_the_require_form)
+The require form gives its members too. ... ok
+test_latest_stable_picks_numeric_max (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_latest_stable_picks_numeric_max)
+The helper picks 7.0.10 over 7.0.2 by numeric order. ... ok
+test_latest_stable_rejects_empty (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_latest_stable_rejects_empty)
+An empty stable list raises instead of passing by default. ... ok
+test_latest_stable_rejects_prerelease (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_latest_stable_rejects_prerelease)
+A pre-release never wins over a stable patch. ... ok
+test_non_ast_members_are_unique_identifiers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_non_ast_members_are_unique_identifiers)
+The list of non-AST members holds unique identifier names. ... ok
+test_typescript_resolutions_finds_a_synthetic_seven (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_typescript_resolutions_finds_a_synthetic_seven)
+A synthetic lock with a TypeScript 7 key gives the version 7. ... ok
+test_typescript_resolutions_reads_the_importer_form (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_typescript_resolutions_reads_the_importer_form)
+The importer form gives its version. ... ok
+test_typescript_resolutions_reads_the_key_form (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_typescript_resolutions_reads_the_key_form)
+The package key form gives its version. ... ok
+test_activity_tutorial_checker_parity (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_activity_tutorial_checker_parity)
+The candidate tutorial checker gives the control result on the corpus. ... ok
+test_candidate_gate_failures_match_the_raw_reports (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports)
+Every gate summary equals the failure set of its raw report. ... ok
+test_candidate_has_no_legacy_dts_script (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_has_no_legacy_dts_script)
+The candidate keeps no build:legacy-dts script. ... ok
+test_candidate_jest_transform_matches_the_control_in_both_apps (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_jest_transform_matches_the_control_in_both_apps)
+The candidate transform options equal the control options in both apps. ... ok
+test_candidate_loader_dry_start_exits_zero (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_loader_dry_start_exits_zero)
+The configured loader starts in the app folder with no database write. ... ok
+test_candidate_n6_gate_uses_the_configured_loader (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_n6_gate_uses_the_configured_loader)
+The N6 gate proves the loader that the candidate manifest configures. ... ok
+test_candidate_ts_node_scripts_use_the_configured_loader (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_ts_node_scripts_use_the_configured_loader)
+Every script that the base ran with ts-node uses the configured loader. ... ok
+test_candidate_watch_declaration_contract (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_watch_declaration_contract)
+The candidate keeps watch declarations or records an owner phase. ... ok
+test_tool_decision_rows_are_updated_or_labeled_as_task1_history (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_tool_decision_rows_are_updated_or_labeled_as_task1_history)
+No decision row states a Task 1 claim that Task 2 changed. ... ok
+test_exit_guard_rejects_a_missing_report (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GuardProofTests.test_exit_guard_rejects_a_missing_report)
+A nonzero exit with no parsable raw report fails the guard. ... ok
+test_exit_guard_rejects_an_empty_summary (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GuardProofTests.test_exit_guard_rejects_an_empty_summary)
+A nonzero exit with an empty failure summary fails the guard. ... ok
+test_exit_guard_rejects_an_unparsable_report (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GuardProofTests.test_exit_guard_rejects_an_unparsable_report)
+A nonzero exit with an unparsable raw report fails the guard. ... ok
+test_exit_guard_rejects_zero_exit_with_failures (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GuardProofTests.test_exit_guard_rejects_zero_exit_with_failures)
+A zero exit with a non-empty raw failure set fails the guard. ... ok
+test_gate_failure_guard_rejects_a_missing_summary_entry (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GuardProofTests.test_gate_failure_guard_rejects_a_missing_summary_entry)
+A raw failure that the summary omits fails the guard. ... ok
+test_jest_option_guard_rejects_a_changed_option (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GuardProofTests.test_jest_option_guard_rejects_a_changed_option)
+A dropped, added, or changed compiler option fails the guard. ... ok
+test_legacy_dts_guard_rejects_a_legacy_script (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GuardProofTests.test_legacy_dts_guard_rejects_a_legacy_script)
+A manifest with a build:legacy-dts script fails the guard. ... ok
+test_loader_route_guard_rejects_a_ts_node_script (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GuardProofTests.test_loader_route_guard_rejects_a_ts_node_script)
+A script that keeps ts-node fails the loader route guard. ... ok
+test_n6_guard_rejects_a_substitute_loader (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GuardProofTests.test_n6_guard_rejects_a_substitute_loader)
+An N6 log without the manifest loader source fails the guard. ... ok
+test_parity_guard_reports_a_changed_case (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GuardProofTests.test_parity_guard_reports_a_changed_case)
+The parity comparison names a case where the two trees differ. ... ok
+test_patch_scope_rejects_a_scratch_file_of_the_candidate (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GuardProofTests.test_patch_scope_rejects_a_scratch_file_of_the_candidate)
+The base list rejects a local file that only the candidate adds. ... ok
+test_task1_history_guard_rejects_a_stale_row (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GuardProofTests.test_task1_history_guard_rejects_a_stale_row)
+A row with a stale claim and no history label fails the guard. ... ok
+test_watch_guard_rejects_a_silent_drop (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GuardProofTests.test_watch_guard_rejects_a_silent_drop)
+A package that loses watch declarations without a record fails. ... ok
+test_no_blanket_forms (measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests.test_no_blanket_forms)
+The overrides and the catalog hold no blanket TypeScript form. ... ok
+test_root_files_equal_phase_base (measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests.test_root_files_equal_phase_base)
+The five root files equal the phase base at the commit and in the tree. ... ok
+test_root_pin_values (measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests.test_root_pin_values)
+The root override and the lock hold TypeScript 5.9.3. ... ok
+test_green_commits_scope (measure.tests.test_typescript7_native_migration_phase5_tooling.P5ScopeTests.test_green_commits_scope)
+Every Green commit touches only the Phase 5 paths. ... ok
+
+----------------------------------------------------------------------
+Ran 81 tests in 13.795s
+
+OK
+
+MUTATION RUNS
+
+### 1 role override | P5RootFreezeTests.test_root_files_equal_phase_base | EXIT=1
+test_root_files_equal_phase_base (measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests.test_root_files_equal_phase_base)
+The five root files equal the phase base at the commit and in the tree. ... FAIL
+
+======================================================================
+FAIL: test_root_files_equal_phase_base (measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests.test_root_files_equal_phase_base)
+The five root files equal the phase base at the commit and in the tree.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1517, in test_root_files_equal_phase_base
+    self.assertEqual(code, 0, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 
+
+----------------------------------------------------------------------
+Ran 1 test in 0.034s
+
+FAILED (failures=1)
+
+
+### 1 role override | P5RootFreezeTests.test_root_pin_values | EXIT=1
+test_root_pin_values (measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests.test_root_pin_values)
+The root override and the lock hold TypeScript 5.9.3. ... FAIL
+
+======================================================================
+FAIL: test_root_pin_values (measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests.test_root_pin_values)
+The root override and the lock hold TypeScript 5.9.3.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1526, in test_root_pin_values
+    self.assertEqual(overrides.get("typescript"), "5.9.3")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '7.0.2' != '5.9.3'
+- 7.0.2
++ 5.9.3
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+
+### 1 role override | H2 | EXIT=1
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role
+
+ ❯ tests/security-upgrade-version-guard.test.ts (30 tests | 2 failed) 579ms
+     × fails while any locked version sits below the fixed version of a critical or high advisory 10ms
+     × keeps the ten override pins exact and allows only a same-line floor pin 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/security-upgrade-version-guard.test.ts > live version guard > fails while any locked version sits below the fixed version of a critical or high advisory
+Error: version-guard failures (1):
+advisory=GHSA-5p2g-fcmc-qvqq GHSA-w3rx-r6r6-pgpr missing_line=image-size 2.
+ ❯ tests/security-upgrade-version-guard.test.ts:471:13
+    469|     const failures = evaluateGuard(locked, GUARD_ENTRIES);
+    470|     if (failures.length > 0) {
+    471|       throw new Error(`version-guard failures (${failures.length}):\n$…
+       |             ^
+    472|     }
+    473|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/security-upgrade-version-guard.test.ts > workspace contract > keeps the ten override pins exact and allows only a same-line floor pin
+Error: override contract:
+key=typescript expected=5.9.3 actual=7.0.2
+ ❯ tests/security-upgrade-version-guard.test.ts:590:36
+    588|     const overrides = parseFlatBlock(ws, "overrides");
+    589|     const failures = evaluateOverrideContract(overrides, OVERRIDES_EXP…
+    590|     if (failures.length > 0) throw new Error(`override contract:\n${fa…
+       |                                    ^
+    591|   });
+    592|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 28 passed (30)
+   Start at  16:55:50
+   Duration  730ms (transform 35ms, setup 0ms, import 50ms, tests 579ms, environment 0ms)
+
+
+
+### 2 blanket alias manifest | P5CandidateTests.test_candidate_typescript_instances | EXIT=0
+test_candidate_typescript_instances (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_typescript_instances)
+The candidate holds the chosen 7.0.x and 5.9.3 for the pins only. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+OK
+
+
+### 2 blanket alias manifest | P5CandidateTests.test_no_blanket_alias_on_candidate | EXIT=1
+test_no_blanket_alias_on_candidate (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_no_blanket_alias_on_candidate)
+The candidate holds no blanket alias or blanket fallback to 5.9.3. ... FAIL
+
+======================================================================
+FAIL: test_no_blanket_alias_on_candidate (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_no_blanket_alias_on_candidate)
+The candidate holds no blanket alias or blanket fallback to 5.9.3.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 3239, in test_no_blanket_alias_on_candidate
+    self.assertEqual(overrides.get("typescript"), chosen)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'npm:typescript@5.9.3' != '7.0.2'
+- npm:typescript@5.9.3
++ 7.0.2
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+
+### 2 blanket alias manifest | P5CandidateTests.test_root_files_frozen_on_candidate | EXIT=1
+test_root_files_frozen_on_candidate (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_root_files_frozen_on_candidate)
+The candidate keeps the CI file and turbo.json at the phase base. ... FAIL
+
+======================================================================
+FAIL: test_root_files_frozen_on_candidate (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_root_files_frozen_on_candidate)
+The candidate keeps the CI file and turbo.json at the phase base.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 3225, in test_root_files_frozen_on_candidate
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        overrides.get("typescript"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._chosen(),
+        ^^^^^^^^^^^^^^^
+        "the candidate root override is not the chosen compiler",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 'npm:typescript@5.9.3' != '7.0.2'
+- npm:typescript@5.9.3
++ 7.0.2
+ : the candidate root override is not the chosen compiler
+
+----------------------------------------------------------------------
+Ran 1 test in 0.053s
+
+FAILED (failures=1)
+
+
+### 2 blanket alias resulting installed version | P5CandidateTests.test_candidate_typescript_instances | EXIT=1
+test_candidate_typescript_instances (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_typescript_instances)
+The candidate holds the chosen 7.0.x and 5.9.3 for the pins only. ... FAIL
+
+======================================================================
+FAIL: test_candidate_typescript_instances (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_typescript_instances)
+The candidate holds the chosen 7.0.x and 5.9.3 for the pins only.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 3026, in test_candidate_typescript_instances
+    self.assertEqual(json.loads(installed).get("version"), chosen)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '5.9.3' != '7.0.2'
+- 5.9.3
++ 7.0.2
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+FAILED (failures=1)
+
+
+### 3 root fallback actual installed copy | P5CandidateTests.test_candidate_cli | EXIT=1
+test_candidate_cli (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_cli)
+The candidate root tsc is the chosen 7.0.x and the control stays 5.9.3. ... FAIL
+
+======================================================================
+FAIL: test_candidate_cli (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_cli)
+The candidate root tsc is the chosen 7.0.x and the control stays 5.9.3.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 2873, in test_candidate_cli
+    self.assertEqual(json.loads(installed).get("version"), chosen)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '5.9.3' != '7.0.2'
+- 5.9.3
++ 7.0.2
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)
+
+
+### 3 root fallback actual installed copy | P5CandidateTests.test_check_types_workspaces_use_ts7 | EXIT=1
+test_check_types_workspaces_use_ts7 (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_check_types_workspaces_use_ts7)
+Every check-types workspace resolves the chosen compiler. ... FAIL
+
+======================================================================
+FAIL: test_check_types_workspaces_use_ts7 (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_check_types_workspaces_use_ts7)
+Every check-types workspace resolves the chosen compiler.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 3040, in test_check_types_workspaces_use_ts7
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        facts.get("version"),
+        ^^^^^^^^^^^^^^^^^^^^^
+        chosen,
+        ^^^^^^^
+        f"the check-types workspace {relative} resolves {facts.get('version')}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: '5.9.3' != '7.0.2'
+- 5.9.3
++ 7.0.2
+ : the check-types workspace . resolves 5.9.3
+
+----------------------------------------------------------------------
+Ran 1 test in 0.028s
+
+FAILED (failures=1)
+
+
+### 3 root fallback actual installed copy | P5CandidateTests.test_root_files_frozen_on_candidate | EXIT=1
+test_root_files_frozen_on_candidate (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_root_files_frozen_on_candidate)
+The candidate keeps the CI file and turbo.json at the phase base. ... FAIL
+
+======================================================================
+FAIL: test_root_files_frozen_on_candidate (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_root_files_frozen_on_candidate)
+The candidate keeps the CI file and turbo.json at the phase base.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 3225, in test_root_files_frozen_on_candidate
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        overrides.get("typescript"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._chosen(),
+        ^^^^^^^^^^^^^^^
+        "the candidate root override is not the chosen compiler",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: '5.9.3' != '7.0.2'
+- 5.9.3
++ 7.0.2
+ : the candidate root override is not the chosen compiler
+
+----------------------------------------------------------------------
+Ran 1 test in 0.047s
+
+FAILED (failures=1)
+
+
+### 4 analyzer workspace resolves 5.9.3 | P5CandidateTests.test_check_types_workspaces_use_ts7 | EXIT=1
+test_check_types_workspaces_use_ts7 (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_check_types_workspaces_use_ts7)
+Every check-types workspace resolves the chosen compiler. ... FAIL
+
+======================================================================
+FAIL: test_check_types_workspaces_use_ts7 (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_check_types_workspaces_use_ts7)
+Every check-types workspace resolves the chosen compiler.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 3040, in test_check_types_workspaces_use_ts7
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        facts.get("version"),
+        ^^^^^^^^^^^^^^^^^^^^^
+        chosen,
+        ^^^^^^^
+        f"the check-types workspace {relative} resolves {facts.get('version')}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: '5.9.3' != '7.0.2'
+- 5.9.3
++ 7.0.2
+ : the check-types workspace packages/architecture-enforcement resolves 5.9.3
+
+----------------------------------------------------------------------
+Ran 1 test in 0.483s
+
+FAILED (failures=1)
+
+
+### 5 AST-only marketing | P5DecisionTests.test_decision_rules | EXIT=1
+test_decision_rules (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_decision_rules)
+The rules D1, D2, D4, and D5 hold for every row. ... FAIL
+
+======================================================================
+FAIL: test_decision_rules (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_decision_rules)
+The rules D1, D2, D4, and D5 hold for every row.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 2043, in test_decision_rules
+    self.assertNotIn(
+    ~~~~~~~~~~~~~~~~^
+        name,
+        ^^^^^
+        NON_AST_MEMBERS,
+        ^^^^^^^^^^^^^^^^
+        f"the {tool} row rejects AST-only for the member {name}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 'createCompilerHost' unexpectedly found in ('createProgram', 'createCompilerHost', 'createWatchProgram', 'createLanguageService', 'createDocumentRegistry', 'createModuleResolutionCache', 'getTypeChecker', 'getTypeAtLocation', 'getSymbolAtLocation', 'getResolvedSignature', 'getAliasedSymbol', 'getPropertyOfType', 'getPreEmitDiagnostics', 'resolveModuleName', 'parseJsonConfigFileContent', 'parseConfigFileTextToJson', 'readConfigFile', 'findConfigFile', 'getParsedCommandLineOfConfigFile', 'getDefaultLibFilePath', 'sys', 'transpileModule', 'transpile') : the marketing-phase-7-i18n-checker row rejects AST-only for the member createCompilerHost
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+
+### 6 false absent member | P5DecisionTests.test_absent_present_recomputed | EXIT=1
+test_absent_present_recomputed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_absent_present_recomputed)
+The absent and present members equal the probe exports. ... FAIL
+
+======================================================================
+FAIL: test_absent_present_recomputed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_absent_present_recomputed)
+The absent and present members equal the probe exports.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1966, in test_absent_present_recomputed
+    self.assertEqual(recorded_names, present, f"the {tool} row misstates its present members")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['ScriptTarget'] != ['ModuleKind', 'ScriptTarget']
+
+First differing element 0:
+'ScriptTarget'
+'ModuleKind'
+
+Second list contains 1 additional elements.
+First extra element 1:
+'ScriptTarget'
+
+- ['ScriptTarget']
++ ['ModuleKind', 'ScriptTarget'] : the domain-print-sync row misstates its present members
+
+----------------------------------------------------------------------
+Ran 1 test in 0.070s
+
+FAILED (failures=1)
+
+
+### 7a control CLI proof | P5CandidateTests.test_candidate_cli | EXIT=1
+test_candidate_cli (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_cli)
+The candidate root tsc is the chosen 7.0.x and the control stays 5.9.3. ... FAIL
+
+======================================================================
+FAIL: test_candidate_cli (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_cli)
+The candidate root tsc is the chosen 7.0.x and the control stays 5.9.3.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 2853, in test_candidate_cli
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        _labeled_line_value(candidate_log, "TSC_VERSION="),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"Version {chosen}",
+        ^^^^^^^^^^^^^^^^^^^^
+        "the candidate CLI log does not prove the chosen compiler",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 'Version 5.9.3' != 'Version 7.0.2'
+- Version 5.9.3
+?         ^ ^ ^
++ Version 7.0.2
+?         ^ ^ ^
+ : the candidate CLI log does not prove the chosen compiler
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+
+### 7b control gate log relabel | P5CandidateTests.test_candidate_gate_entries_valid | EXIT=1
+test_candidate_gate_entries_valid (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_gate_entries_valid)
+Every candidate gate entry holds a valid heavy-run log. ... FAIL
+
+======================================================================
+FAIL: test_candidate_gate_entries_valid (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_gate_entries_valid)
+Every candidate gate entry holds a valid heavy-run log.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 3203, in test_candidate_gate_entries_valid
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        _labeled_line_value(log_text, "NODE_VERSION="),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        entry.get("node_version"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"the {gate_id} log records no Node version",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: None != '24.19.0' : the N2 log records no Node version
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+
+### 8 importer plus eslint config | P5DecisionTests.test_unlisted_importers_closed | EXIT=1
+test_unlisted_importers_closed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_unlisted_importers_closed)
+Every direct TypeScript importer belongs to a row or to `routed`. ... FAIL
+
+======================================================================
+FAIL: test_unlisted_importers_closed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_unlisted_importers_closed)
+Every direct TypeScript importer belongs to a row or to `routed`.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1868, in test_unlisted_importers_closed
+    self.assertTrue(
+    ~~~~~~~~~~~~~~~^
+        path in covered or path in routed_files,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"no decision row owns the TypeScript importer {path}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: False is not true : no decision row owns the TypeScript importer packages/activity-tutorial/src/phase5-adv-import.ts
+
+----------------------------------------------------------------------
+Ran 1 test in 0.156s
+
+FAILED (failures=1)
+
+
+### 8 importer plus eslint config | P5DecisionTests.test_eslint_not_type_aware | EXIT=1
+test_eslint_not_type_aware (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_eslint_not_type_aware)
+The recorded type-aware count equals the recomputed count. ... FAIL
+
+======================================================================
+FAIL: test_eslint_not_type_aware (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_eslint_not_type_aware)
+The recorded type-aware count equals the recomputed count.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 1766, in test_eslint_not_type_aware
+    self.assertEqual(row.get("eslint_type_aware_configs"), count)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 1 test in 0.228s
+
+FAILED (failures=1)
+
+
+### D1 disguised blanket selector | P5CandidateTests.test_no_blanket_alias_on_candidate | EXIT=0
+test_no_blanket_alias_on_candidate (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_no_blanket_alias_on_candidate)
+The candidate holds no blanket alias or blanket fallback to 5.9.3. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.135s
+
+OK
+
+
+### D1 disguised blanket selector | P5CandidateTests.test_typescript_eslint_pin_scope_narrow | EXIT=1
+test_typescript_eslint_pin_scope_narrow (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_typescript_eslint_pin_scope_narrow)
+The typescript-eslint pin holds scoped overrides and no blanket form. ... FAIL
+
+======================================================================
+FAIL: test_typescript_eslint_pin_scope_narrow (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_typescript_eslint_pin_scope_narrow)
+The typescript-eslint pin holds scoped overrides and no blanket form.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 3333, in test_typescript_eslint_pin_scope_narrow
+    self.fail(f"the candidate holds a blanket TypeScript override: {key}: {value}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: the candidate holds a blanket TypeScript override: *>typescript: 5.9.3
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+
+### D2 script in pinned config scope | P5CandidateTests.test_no_tsc_bin_shadowing | EXIT=1
+test_no_tsc_bin_shadowing (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_no_tsc_bin_shadowing)
+No tsc bin of a package that runs tsc shadows the root compiler. ... FAIL
+
+======================================================================
+FAIL: test_no_tsc_bin_shadowing (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_no_tsc_bin_shadowing)
+No tsc bin of a package that runs tsc shadows the root compiler.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 2956, in test_no_tsc_bin_shadowing
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        version,
+        ^^^^^^^^
+        chosen,
+        ^^^^^^^
+        f"the tsc that {relative} resolves is {version}, not the chosen compiler",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: '5.9.3' != '7.0.2'
+- 5.9.3
++ 7.0.2
+ : the tsc that packages/config resolves is 5.9.3, not the chosen compiler
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (failures=1)
+
+
+### D3 unlisted summary N3 failure | P5CandidateTests.test_candidate_gates_compare_control | EXIT=1
+test_candidate_gates_compare_control (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_gates_compare_control)
+A candidate gate failure set is a subset of the control failure set. ... FAIL
+
+======================================================================
+FAIL: test_candidate_gates_compare_control (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_gates_compare_control)
+A candidate gate failure set is a subset of the control failure set.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 3137, in test_candidate_gates_compare_control
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        extra,
+        ^^^^^^
+        [],
+        ^^^
+        f"the candidate gate {gate_id} adds failures the control does not have",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: ['fixture.test.ts::new unrelated failing test'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'fixture.test.ts::new unrelated failing test'
+
+- ['fixture.test.ts::new unrelated failing test']
++ [] : the candidate gate N3 adds failures the control does not have
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+
+### D4 jest changed compiler option | P5R3GapTests.test_candidate_jest_transform_matches_the_control_in_both_apps | EXIT=1
+test_candidate_jest_transform_matches_the_control_in_both_apps (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_jest_transform_matches_the_control_in_both_apps)
+The candidate transform options equal the control options in both apps. ... FAIL
+
+======================================================================
+FAIL: test_candidate_jest_transform_matches_the_control_in_both_apps (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_jest_transform_matches_the_control_in_both_apps)
+The candidate transform options equal the control options in both apps.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 4557, in test_candidate_jest_transform_matches_the_control_in_both_apps
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        _r3_jest_option_diff(control, candidate, control_tree, candidate_tree),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        [],
+        ^^^
+        f"the candidate jest transform of {app} differs from the control",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: ['the candidate changes the compiler option strict'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'the candidate changes the compiler option strict'
+
+- ['the candidate changes the compiler option strict']
++ [] : the candidate jest transform of apps/reading-advantage differs from the control
+
+----------------------------------------------------------------------
+Ran 1 test in 1.104s
+
+FAILED (failures=1)
+
+
+### D5 unapproved file without import control | P5CandidateTests.test_candidate_patch_scope | EXIT=1
+test_candidate_patch_scope (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_patch_scope)
+The candidate patch touches only the approved manifests and lock lines. ... FAIL
+
+======================================================================
+FAIL: test_candidate_patch_scope (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_patch_scope)
+The candidate patch touches only the approved manifests and lock lines.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 3351, in test_candidate_patch_scope
+    self.assertTrue(
+    ~~~~~~~~~~~~~~~^
+        _r3_path_is_allowed(path, allowed, patterns),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"the candidate patch touches an unapproved path: {path}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: False is not true : the candidate patch touches an unapproved path: packages/activity-tutorial/src/phase5-adv-scratch.ts
+
+----------------------------------------------------------------------
+Ran 1 test in 0.441s
+
+FAILED (failures=1)
+
+
+### D5 complete patch with candidate-only import | P5CandidateTests.test_candidate_patch_scope | EXIT=1
+test_candidate_patch_scope (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_patch_scope)
+The candidate patch touches only the approved manifests and lock lines. ... FAIL
+
+======================================================================
+FAIL: test_candidate_patch_scope (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_patch_scope)
+The candidate patch touches only the approved manifests and lock lines.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 3351, in test_candidate_patch_scope
+    self.assertTrue(
+    ~~~~~~~~~~~~~~~^
+        _r3_path_is_allowed(path, allowed, patterns),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"the candidate patch touches an unapproved path: {path}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: False is not true : the candidate patch touches an unapproved path: packages/activity-tutorial/src/phase5-adv-scratch.ts
+
+----------------------------------------------------------------------
+Ran 1 test in 0.434s
+
+FAILED (failures=1)
+
+
+### D3 raw N3 report failure missing from summary | P5CandidateTests.test_candidate_gates_compare_control | EXIT=0
+test_candidate_gates_compare_control (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_gates_compare_control)
+A candidate gate failure set is a subset of the control failure set. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+
+### D3 raw N3 report failure missing from summary | P5CandidateTests.test_candidate_gate_entries_valid | EXIT=0
+test_candidate_gate_entries_valid (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_gate_entries_valid)
+Every candidate gate entry holds a valid heavy-run log. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+
+### D3 raw N3 report failure missing from summary | P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports | EXIT=1
+test_candidate_gate_failures_match_the_raw_reports (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports)
+Every gate summary equals the failure set of its raw report. ... FAIL
+
+======================================================================
+FAIL: test_candidate_gate_failures_match_the_raw_reports (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports)
+Every gate summary equals the failure set of its raw report.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 4544, in test_candidate_gate_failures_match_the_raw_reports
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        violations,
+        ^^^^^^^^^^^
+        [],
+        ^^^
+        "the gate summaries do not match the raw test reports",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: ['the raw report holds a failure the summa[141 chars]mit'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'the raw report holds a failure the summary omits: packages/domain/src/primary-books/__tests__/sync-print-kit.test.ts::sync-print-kit copies the allowlisted files and records the commit'
+
++ []
+- ['the raw report holds a failure the summary omits: '
+-  'packages/domain/src/primary-books/__tests__/sync-print-kit.test.ts::sync-print-kit '
+-  'copies the allowlisted files and records the commit'] : the gate summaries do not match the raw test reports
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+
+### R3 tutorial-checker default/rest parameter shape mismatch | P5R3GapTests.test_activity_tutorial_checker_parity | EXIT=1
+test_activity_tutorial_checker_parity (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_activity_tutorial_checker_parity)
+The candidate tutorial checker gives the control result on the corpus. ... FAIL
+
+======================================================================
+FAIL: test_activity_tutorial_checker_parity (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_activity_tutorial_checker_parity)
+The candidate tutorial checker gives the control result on the corpus.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 4393, in test_activity_tutorial_checker_parity
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        _r3_parity_mismatches(control, candidate),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        [],
+        ^^^
+        "the candidate tutorial checker changes the result of the parameter corpus",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: ['default', 'rest'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'default'
+
+- ['default', 'rest']
++ [] : the candidate tutorial checker changes the result of the parameter corpus
+
+----------------------------------------------------------------------
+Ran 1 test in 0.685s
+
+FAILED (failures=1)
+
+
+### R3 script reverted to ts-node | P5R3GapTests.test_candidate_ts_node_scripts_use_the_configured_loader | EXIT=1
+test_candidate_ts_node_scripts_use_the_configured_loader (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_ts_node_scripts_use_the_configured_loader)
+Every script that the base ran with ts-node uses the configured loader. ... FAIL
+
+======================================================================
+FAIL: test_candidate_ts_node_scripts_use_the_configured_loader (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_ts_node_scripts_use_the_configured_loader)
+Every script that the base ran with ts-node uses the configured loader.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 4422, in test_candidate_ts_node_scripts_use_the_configured_loader
+    self.assertNotIn(
+    ~~~~~~~~~~~~~~~~^
+        "ts-node",
+        ^^^^^^^^^^
+        body,
+        ^^^^^
+        f"the candidate script {file}:{name} still runs ts-node",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 'ts-node' unexpectedly found in 'ts-node scripts/backfill-schools.ts' : the candidate script apps/reading-advantage/package.json:backfill:schools still runs ts-node
+
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+FAILED (failures=1)
+
+
+### R3 script reverted to ts-node | P5R3GapTests.test_candidate_loader_dry_start_exits_zero | EXIT=1
+test_candidate_loader_dry_start_exits_zero (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_loader_dry_start_exits_zero)
+The configured loader starts in the app folder with no database write. ... FAIL
+
+======================================================================
+FAIL: test_candidate_loader_dry_start_exits_zero (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_loader_dry_start_exits_zero)
+The configured loader starts in the app folder with no database write.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 4458, in test_candidate_loader_dry_start_exits_zero
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        code,
+        ^^^^^
+        0,
+        ^^
+        f"the {loader} dry start in {app_dir} exits {code}: {output.strip()[:300]}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 1 != 0 : the ts-node dry start in /home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/candidate/apps/reading-advantage exits 1: /home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/candidate/node_modules/ts-node/dist/configuration.js:91
+    const { fileExists = ts.sys.fileExists, readFile = ts.sys.readFile, skipProject = index_1.DEFAULTS.skipProject, project = index_1.DEFAULTS.project, tsTrace = index_1.DEFAULTS.tsTrace, } =
+
+----------------------------------------------------------------------
+Ran 1 test in 0.059s
+
+FAILED (failures=1)
+
+
+### R3 legacy dts script reintroduced | P5R3GapTests.test_candidate_has_no_legacy_dts_script | EXIT=1
+test_candidate_has_no_legacy_dts_script (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_has_no_legacy_dts_script)
+The candidate keeps no build:legacy-dts script. ... FAIL
+
+======================================================================
+FAIL: test_candidate_has_no_legacy_dts_script (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_has_no_legacy_dts_script)
+The candidate keeps no build:legacy-dts script.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 4503, in test_candidate_has_no_legacy_dts_script
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        _r3_legacy_dts_violations(candidate_tree),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        [],
+        ^^^
+        "the candidate keeps the broken legacy declaration scripts",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: ['packages/utils keeps the broken build:legacy-dts script'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'packages/utils keeps the broken build:legacy-dts script'
+
+- ['packages/utils keeps the broken build:legacy-dts script']
++ [] : the candidate keeps the broken legacy declaration scripts
+
+----------------------------------------------------------------------
+Ran 1 test in 0.402s
+
+FAILED (failures=1)
+
+
+### R3 watch row removed | P5R3GapTests.test_candidate_watch_declaration_contract | EXIT=1
+test_candidate_watch_declaration_contract (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_watch_declaration_contract)
+The candidate keeps watch declarations or records an owner phase. ... FAIL
+
+======================================================================
+FAIL: test_candidate_watch_declaration_contract (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_watch_declaration_contract)
+The candidate keeps watch declarations or records an owner phase.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 4517, in test_candidate_watch_declaration_contract
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        _r3_watch_violations(base_dirs, candidate_dirs, decisions),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        [],
+        ^^^
+        "the candidate drops watch declarations without a record",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: ['the watch declarations of packages/utils disappear with no record'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'the watch declarations of packages/utils disappear with no record'
+
+- ['the watch declarations of packages/utils disappear with no record']
++ [] : the candidate drops watch declarations without a record
+
+----------------------------------------------------------------------
+Ran 1 test in 0.401s
+
+FAILED (failures=1)
+
+
+### R4 missing report | P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports | EXIT=1
+test_candidate_gate_failures_match_the_raw_reports (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports)
+Every gate summary equals the failure set of its raw report. ... FAIL
+
+======================================================================
+FAIL: test_candidate_gate_failures_match_the_raw_reports (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports)
+Every gate summary equals the failure set of its raw report.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 4544, in test_candidate_gate_failures_match_the_raw_reports
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        violations,
+        ^^^^^^^^^^^
+        [],
+        ^^^
+        "the gate summaries do not match the raw test reports",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: ['the candidate gate N3 exits 1 with no parsable raw report'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'the candidate gate N3 exits 1 with no parsable raw report'
+
+- ['the candidate gate N3 exits 1 with no parsable raw report']
++ [] : the gate summaries do not match the raw test reports
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+
+### R4 empty summary | P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports | EXIT=1
+test_candidate_gate_failures_match_the_raw_reports (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports)
+Every gate summary equals the failure set of its raw report. ... FAIL
+
+======================================================================
+FAIL: test_candidate_gate_failures_match_the_raw_reports (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports)
+Every gate summary equals the failure set of its raw report.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 4544, in test_candidate_gate_failures_match_the_raw_reports
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        violations,
+        ^^^^^^^^^^^
+        [],
+        ^^^
+        "the gate summaries do not match the raw test reports",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: ['the candidate gate N3 exits 1 with an em[2931 chars]ent'] != []
+
+First list contains 15 additional elements.
+First extra element 0:
+'the candidate gate N3 exits 1 with an empty failure summary'
+
+Diff is 3232 characters long. Set self.maxDiff to None to see it. : the gate summaries do not match the raw test reports
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+
+### R4 unparsable report | P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports | EXIT=1
+test_candidate_gate_failures_match_the_raw_reports (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports)
+Every gate summary equals the failure set of its raw report. ... FAIL
+
+======================================================================
+FAIL: test_candidate_gate_failures_match_the_raw_reports (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports)
+Every gate summary equals the failure set of its raw report.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 4544, in test_candidate_gate_failures_match_the_raw_reports
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        violations,
+        ^^^^^^^^^^^
+        [],
+        ^^^
+        "the gate summaries do not match the raw test reports",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: ['the candidate gate N3 exits 1 with no parsable raw report'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'the candidate gate N3 exits 1 with no parsable raw report'
+
+- ['the candidate gate N3 exits 1 with no parsable raw report']
++ [] : the gate summaries do not match the raw test reports
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+
+### R4 exit 0 with failures | P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports | EXIT=1
+test_candidate_gate_failures_match_the_raw_reports (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports)
+Every gate summary equals the failure set of its raw report. ... FAIL
+
+======================================================================
+FAIL: test_candidate_gate_failures_match_the_raw_reports (measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports)
+Every gate summary equals the failure set of its raw report.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 4544, in test_candidate_gate_failures_match_the_raw_reports
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        violations,
+        ^^^^^^^^^^^
+        [],
+        ^^^
+        "the gate summaries do not match the raw test reports",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: ['the candidate gate N3 exits 0 with a non[161 chars]pin'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'the candidate gate N3 exits 0 with a non-empty raw failure set: tests/security-upgrade-adversarial.test.ts::every override holds an exact pin at or above its floor holds one override for each required pin'
+
++ []
+- ['the candidate gate N3 exits 0 with a non-empty raw failure set: '
+-  'tests/security-upgrade-adversarial.test.ts::every override holds an exact '
+-  'pin at or above its floor holds one override for each required pin'] : the gate summaries do not match the raw test reports
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+
+### BE-1 clean baseline | build_h2_closeout.py | EXIT=0
+{"verdict": "H2 passed under baseline exception BE-1", "conditions": {"tests_line_shape": true, "one_failing_test_equals_be1": true, "identifier_lines_and_no_other_advisory": true, "pin_test_in_passed_set": true, "same_inputs_diff_quiet": true, "control_record_matches": true}, "exit": 1, "tests_line": {"failed": 1, "passed": 29, "total": 30}}
+
+
+### BE-1 second advisory line | build_h2_closeout.py | EXIT=0
+{"verdict": "H2 failed", "conditions": {"tests_line_shape": true, "one_failing_test_equals_be1": true, "identifier_lines_and_no_other_advisory": false, "pin_test_in_passed_set": true, "same_inputs_diff_quiet": true, "control_record_matches": true}, "exit": 1, "tests_line": {"failed": 1, "passed": 29, "total": 30}}
+
+
+### BE-1 different identifier | build_h2_closeout.py | EXIT=0
+{"verdict": "H2 failed", "conditions": {"tests_line_shape": true, "one_failing_test_equals_be1": true, "identifier_lines_and_no_other_advisory": false, "pin_test_in_passed_set": true, "same_inputs_diff_quiet": true, "control_record_matches": true}, "exit": 1, "tests_line": {"failed": 1, "passed": 29, "total": 30}}
+
+
+### BE-1 pin test failing | build_h2_closeout.py | EXIT=0
+{"verdict": "H2 failed", "conditions": {"tests_line_shape": false, "one_failing_test_equals_be1": false, "identifier_lines_and_no_other_advisory": true, "pin_test_in_passed_set": false, "same_inputs_diff_quiet": true, "control_record_matches": true}, "exit": 1, "tests_line": {"failed": 2, "passed": 28, "total": 30}}
+
+
+### BE-1 changed guard inputs | build_h2_closeout.py | EXIT=0
+{"verdict": "H2 failed", "conditions": {"tests_line_shape": true, "one_failing_test_equals_be1": true, "identifier_lines_and_no_other_advisory": true, "pin_test_in_passed_set": true, "same_inputs_diff_quiet": false, "control_record_matches": true}, "exit": 1, "tests_line": {"failed": 1, "passed": 29, "total": 30}}
+
+
+### BE-1 closeout differs from control record | build_h2_closeout.py | EXIT=0
+{"verdict": "H2 failed", "conditions": {"tests_line_shape": true, "one_failing_test_equals_be1": true, "identifier_lines_and_no_other_advisory": true, "pin_test_in_passed_set": true, "same_inputs_diff_quiet": true, "control_record_matches": false}, "exit": 1, "tests_line": {"failed": 1, "passed": 29, "total": 30}}
+
+
+FRESH RESTORED H2
+GATE=H2
+CMD=CI=true timeout 600 corepack pnpm@11.8.0 exec vitest run tests/security-upgrade-version-guard.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probe/json/H2-closeout.json
+START_EPOCH=1796205469
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.91
+MEMAVAIL_MB_START=16529
+SWAPFREE_KIB_START=2288012
+DISK_FREE_MB=462772
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role
+
+ ❯ tests/security-upgrade-version-guard.test.ts (30 tests | 1 failed) 564ms
+     ✓ key next@16.2.9 fails the next floor with the required labels 1ms
+     ✓ a comment containing 16.2.9 does not fail a next@16.4.6 key (A1) 0ms
+     ✓ sharp@0.35.6 passes the 0.35.5 floor 0ms
+     ✓ only zod@3.25.76 with prefix 4. fails missing_line (no 3.x treated as the fix) 0ms
+     ✓ brace-expansion@5.0.11 does not hide the older 1. floor 0ms
+     ✓ an empty packages: section fails (A4) 0ms
+     ✓ an empty guard list fails (A4) 0ms
+     ✓ a scoped name @sentry/nextjs@10.59.0 is not skipped (A7) 0ms
+     ✓ an added override key for a package outside the guard list fails and names the key 0ms
+     ✓ an added override value below the fixed version fails and names the key 0ms
+     ✓ an added override value across a major fails and names the key 0ms
+     ✓ an added 0.x override that leaves the floored minor fails and names the key 0ms
+     ✓ an added override range fails and names the key 0ms
+     ✓ a changed required override pin fails and names the key 0ms
+     ✓ a correct added override key on the floored line passes 0ms
+     ✓ an added pin of an invented no-fix version fails and names the key 0ms
+     ✓ an entry with an invented fixed version fails and names the package 0ms
+     ✓ is not empty (A4) 0ms
+     ✓ requires presence on every row 0ms
+     ✓ does not floor a package with no patched release 0ms
+     ✓ does not require the out-of-scope major packages 0ms
+     ✓ the open majors list is non-empty and records an advisory, versions, and a reason 0ms
+     ✓ zod appears only with prefix 4. 0ms
+     ✓ js-yaml appears only with floors 3.15.2 and 4.3.2 0ms
+     × fails while any locked version sits below the fixed version of a critical or high advisory 9ms
+     ✓ keeps the ten override pins exact and allows only a same-line floor pin 0ms
+     ✓ the catalog sharp range is ^0.35.5 and no other catalog range changes 0ms
+     ✓ keeps nodeLinker: hoisted 0ms
+     ✓ minimumReleaseAgeExclude still lists vinext@0.2.0 and phaser@4.2.1, nothing else 0ms
+     ✓ every direct next/react/react-dom entry in a workspace manifest equals the override  547ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/security-upgrade-version-guard.test.ts > live version guard > fails while any locked version sits below the fixed version of a critical or high advisory
+Error: version-guard failures (1):
+advisory=GHSA-5p2g-fcmc-qvqq GHSA-w3rx-r6r6-pgpr missing_line=image-size 2.
+ ❯ tests/security-upgrade-version-guard.test.ts:471:13
+    469|     const failures = evaluateGuard(locked, GUARD_ENTRIES);
+    470|     if (failures.length > 0) {
+    471|       throw new Error(`version-guard failures (${failures.length}):\n$…
+       |             ^
+    472|     }
+    473|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 passed (30)
+   Start at  16:57:50
+   Duration  728ms (transform 41ms, setup 0ms, import 55ms, tests 564ms, environment 0ms)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probe/json/H2-closeout.json
+SWAPFREE_KIB_END=2288020
+DISK_FREE_MB_END=462772
+EXIT=1
+ELAPSED_S=2
+
+BE-1 VERDICT
+{"verdict": "H2 passed under baseline exception BE-1", "conditions": {"tests_line_shape": true, "one_failing_test_equals_be1": true, "identifier_lines_and_no_other_advisory": true, "pin_test_in_passed_set": true, "same_inputs_diff_quiet": true, "control_record_matches": true}, "exit": 1, "tests_line": {"failed": 1, "passed": 29, "total": 30}}
+
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 5: Tooling exceptions (future, 1 to 2 working days)
+commits: none
+tests_run: PROJECT_TESTS=HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' && PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CTRL_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' P5_PROBE_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probe' P5_CAND_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/candidate' P5_GREEN_COMMITS='489f608 50fc880 e16446a 0be12f5 6113f58 ebe557b 98d96ee 007afe4 390cdc4 6691b29 b357cc9 ce731b3 b320fb1 93bfd16' python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling" (exit 0, 81 tests); all requested mutations caught; fresh H2 passes under BE-1
+files_changed: measure/runs/typescript7_native_migration_20260710/adversarial-testing-93bfd16.json, measure/runs/typescript7_native_migration_20260710/adversarial-testing-93bfd16.log
+plan_updates: none
+known_failures: documented H2 baseline failure covered by BE-1; two previously reported redundant guard gaps caught by complementary guards
+handoff: Both Major findings remain withdrawn. All requested R4 and BE-1 mutations are caught. The result is bound to final HEAD 93bfd165; candidate 37caa96df unchanged. Proceed to phase acceptance.
+END_MEASURE_AGENT_RESULT

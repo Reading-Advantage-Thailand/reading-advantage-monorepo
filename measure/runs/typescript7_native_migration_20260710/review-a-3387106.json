@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 8: Fresh current-code revalidation (future, 1 working day)",
+  "baseline_sha": "3387106227fd72b8b1956d8961ce450536b15d57",
+  "role_base_sha": "3387106227fd72b8b1956d8961ce450536b15d57",
+  "audited_head_sha": "3387106227fd72b8b1956d8961ce450536b15d57",
+  "phase_base_sha": "533bee02285b0f95285621937c680039684b74cb",
+  "status": "fail",
+  "summary": "Provisional. The 40 rows, the classifications, the counts (37 of 40 counted), the tree chains and the root freeze all recompute and hold. The full Phase 8 module, run once at the audited HEAD under heavy-run, fails one guard: P8RecordTests.test_drift_recorded. The record stores code_base.drift_paths=[] while the recompute against the current origin/master returns apps/storytime/__tests__/p6-r8-review-build-files.test.ts, because the PM one-off master fix 7e31c9b2e landed after the closeout logs were written. Under 8c.3 item 7 that path sits inside a workspace of the 40 rows, so the status is drifted and the orchestrator decides on a re-pin. Two further concerns are recorded: the deploy-word guard named by Red correction 9ad22b465 misses real gcloud command groups, and the step-5 self-reference guard accepts a stub rerun log.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: The full Phase 8 module fails at the audited HEAD, so the phase cannot be accepted on this HEAD. Run once under heavy-run with the exact GREEN_TEST_COMMAND of green-e242cb6-p8close.log: `Ran 55 tests`, `FAILED (failures=1)`, exit 1. The only failure is P8RecordTests.test_drift_recorded: `AssertionError: Lists differ: [] != ['apps/storytime/__tests__/p6-r8-review-build-files.test.ts']`. The record at evidence/phase8/revalidation-record.json stores code_base.drift_paths=[], and the guard recomputes `git diff --name-only 56524526f origin/master -- apps packages services tests scripts package.json pnpm-workspace.yaml pnpm-lock.yaml turbo.json .github .gcloudignore`, which now returns the one path above because origin/master moved to 7e31c9b2e at 2026-12-05 01:31. The recorded value was true at closeout time and is stale now. Under test-strategy.md 8c.3 item 7 a drift path inside a workspace of the 40 rows makes the status `drifted` and the orchestrator decides whether to re-pin before Phase 9. Either the record is refreshed with the current drift list and the module rerun, or the orchestrator records the drift as accepted and the closeout is rerun. Green cannot ship a phase whose own module exits 1."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] review-a: The deploy-word guard from Red correction 9ad22b465 does not implement the strategy rule it claims. test-strategy.md 8c.6 says the guard fails on `gcloud` with a gcloud command group or a gcloud flag after it, and 8c.11 attack 16 says a `gcloud` command such as `gcloud builds submit` must fail the guard. The module keeps a closed list of 23 command groups (measure/tests/test_typescript7_native_migration_phase8_revalidation.py:137-166) and a regex that needs one of those groups or a `--` flag. The probe measure/runs/typescript7_native_migration_20260710/review-a-probe-deploy-guard.py shows that `gcloud workflows deploy --location=us`, `gcloud composer environments create e1`, `gcloud source deploy app`, `gcloud scheduler jobs deploy j`, `gcloud tasks deploy t`, `gcloud logging read gce`, `gcloud service-account list`, `gcloud regions list`, `gcloud dataproc clusters create c1`, `gcloud deploy` and `gcloud deploy app` all return no hit and pass the guard. The eight commands named in the Red breakage proof still fail, so the guard is not vacuous, but the closed group list is narrower than the strategy rule it states. The Red report claimed the rule was `gcloud` with a command group or a flag, so this is a rule-text mismatch, not a Red choice the strategy names.",
+    "F3 [Major] review-a: The step-5 self-reference guard accepts a stub rerun log, so the closeout proof of step 5 is weaker than the rule of 7c.14 that 8c.7 step 5 names. The guard (measure/tests/test_typescript7_native_migration_phase8_revalidation.py:3398-3403) requires only that the rerun log holds the text `OK` and no `FAILED`. The probe measure/runs/typescript7_native_migration_20260710/review-a-probe-step5-rerun.py replaces the rerun log with the one-line text `OK` and the guard still exits 0. The same probe shows a first log with `Ran 54 tests` and a skipped test passes, because the guard counts `FAIL:` lines and checks the `FAILED (failures=1)` and `EXIT=1` labels only. The recorded rerun log is a real 55-test run, so the delivered evidence is honest, but the guard would accept a fabricated log and would not reject a first log whose other 54 tests were not all `ok`.",
+    "F4 [Nit] review-a: The plan text under P8.2 states `the four types rows pass` and under P8.3 states `17 type rows show DIAGNOSTICS=0`, while the strategy lists 18 group F rows of which 17 are types rows and the record shows 18 group F rows all `fixed`. The counts hold in the record; the plan wording is loose but not false."
+  ],
+  "evidence": [],
+  "commands": [],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "medium",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": []
+}

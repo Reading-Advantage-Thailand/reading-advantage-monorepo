@@ -1,0 +1,46 @@
+GATE=P6.4-parity-control
+CMD=node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/parity-activity-react.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+START_EPOCH=1796230201
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=11.96
+MEMAVAIL_MB_START=15889
+SWAPFREE_KIB_START=2189308
+DISK_FREE_MB=470202
+PARITY_OLD_COMPILER=5.9.3
+PARITY_CASE=p1 CLASS=positive OLD=forbidden=1@next/server;undoc=0@- NEW=forbidden=1@next/server;undoc=0@-
+PARITY_CASE=p2 CLASS=positive OLD=forbidden=0@-;undoc=1@1 NEW=forbidden=0@-;undoc=1@1
+PARITY_CASE=p3 CLASS=positive OLD=forbidden=1@drizzle-orm;undoc=2@5,6 NEW=forbidden=1@drizzle-orm;undoc=2@5,6
+PARITY_CASE=c1 CLASS=comment OLD=forbidden=0@-;undoc=0@- NEW=forbidden=0@-;undoc=0@-
+PARITY_CASE=s1 CLASS=string OLD=forbidden=0@-;undoc=0@- NEW=forbidden=0@-;undoc=0@-
+PARITY_CASE=t1 CLASS=template OLD=forbidden=0@-;undoc=0@- NEW=forbidden=0@-;undoc=0@-
+PARITY_CASE=x1 CLASS=tsx OLD=forbidden=0@-;undoc=1@2 NEW=forbidden=0@-;undoc=1@2
+PARITY_CASE=e1 CLASS=syntax-error OLD=syntax-error NEW=syntax-error
+PARITY_CASE=j1 CLASS=jsdoc-documented OLD=forbidden=0@-;undoc=0@- NEW=forbidden=0@-;undoc=0@-
+PARITY_CASE=j2 CLASS=jsdoc-undocumented OLD=forbidden=0@-;undoc=4@1,2,3,4 NEW=forbidden=0@-;undoc=4@1,2,3,4
+PARITY_CASE=j3 CLASS=jsdoc-plain-block OLD=forbidden=0@-;undoc=2@2,4 NEW=forbidden=0@-;undoc=2@2,4
+PARITY_CASE=j4 CLASS=jsdoc-line OLD=forbidden=0@-;undoc=2@2,4 NEW=forbidden=0@-;undoc=2@2,4
+PARITY_CASE=j5 CLASS=jsdoc-separated OLD=forbidden=0@-;undoc=1@3 NEW=forbidden=0@-;undoc=1@3
+PARITY_CASE=j6 CLASS=jsdoc-default OLD=forbidden=0@-;undoc=0@- NEW=forbidden=0@-;undoc=0@-
+PARITY_CASE=j7 CLASS=jsdoc-default OLD=forbidden=0@-;undoc=1@1 NEW=forbidden=0@-;undoc=1@1
+PARITY_CASE=j8 CLASS=jsdoc-documented OLD=forbidden=0@-;undoc=1@1 NEW=forbidden=0@-;undoc=1@1
+PARITY_CASE=j9 CLASS=jsdoc-documented OLD=forbidden=0@-;undoc=2@6,7 NEW=forbidden=0@-;undoc=2@6,7
+PARITY_CASE=j10 CLASS=jsdoc-trailing-block OLD=forbidden=0@-;undoc=1@2 NEW=forbidden=0@-;undoc=1@2
+PARITY_CASE=j11 CLASS=jsdoc-trailing-block OLD=forbidden=0@-;undoc=0@- NEW=forbidden=0@-;undoc=0@-
+PARITY_CASE=j12 CLASS=jsdoc-trailing-block OLD=forbidden=0@-;undoc=1@1 NEW=forbidden=0@-;undoc=1@1
+PARITY_CASE=j13 CLASS=jsdoc-trailing-block OLD=forbidden=0@-;undoc=0@- NEW=forbidden=0@-;undoc=0@-
+PARITY_CASES=21
+PARITY_AGREE=21
+PARITY_HITS=13
+PARITY_CLEAN=7
+REAL_TREE_OLD=forbidden=0@-;undoc=0@-
+REAL_TREE_NEW=forbidden=0@-;undoc=0@-
+REAL_TREE_FILES_OLD=5
+REAL_TREE_FILES_NEW=5
+REAL_TREE_DIFFS=0
+SWAPFREE_KIB_END=2189308
+DISK_FREE_MB_END=470202
+EXIT=0
+ELAPSED_S=1

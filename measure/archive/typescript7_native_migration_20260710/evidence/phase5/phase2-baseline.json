@@ -1,0 +1,25 @@
+{
+  "schema_version": "p5-phase2-baseline-1",
+  "command": "cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && \\\n  { PYTHONDONTWRITEBYTECODE=1 timeout 300 python3 -m unittest -v \\\n      measure.tests.test_typescript7_native_migration_phase2 2>&1; echo \"EXIT=$?\"; } \\\n  > measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/P2-baseline-post-H0.log",
+  "head_sha": "b09ee9168b80861ec6719b0c66c0b663fe46490a",
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/P2-baseline-post-H0.log",
+  "exit": 1,
+  "ran": 36,
+  "failures": 5,
+  "failing_tests": [
+    "P2T1PeerNoteTests.test_repo_values_are_cited",
+    "P2T2ScopeTests.test_green_commits_in_scope",
+    "P2T2ScopeTests.test_lock_diff_in_scope",
+    "P2T3ResolvedNoteTests.test_gate_results_complete",
+    "P2T3ResolvedNoteTests.test_probe_logs_hold_status"
+  ],
+  "known_red_set": [
+    "P2T1PeerNoteTests.test_repo_values_are_cited",
+    "P2T2ScopeTests.test_green_commits_in_scope",
+    "P2T2ScopeTests.test_lock_diff_in_scope",
+    "P2T3ResolvedNoteTests.test_gate_results_complete",
+    "P2T3ResolvedNoteTests.test_probe_logs_hold_status"
+  ],
+  "extra_failures": [],
+  "missing_known": []
+}

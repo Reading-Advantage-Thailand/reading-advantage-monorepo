@@ -1,0 +1,64 @@
+GATE=P7-closeout-P7.2-build-candidate
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/build-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/storytime 1200
+START_EPOCH=1796308659
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=2.23
+MEMAVAIL_MB_START=14952
+SWAPFREE_KIB_START=7708648
+DISK_FREE_MB=465051
+COLD_STATE=1
+TREE_CLEAN_BEFORE=1
+BUILD_ENV_NAMES=NODE_ENV,NEXT_TELEMETRY_DISABLED
+BUILD_SCRIPT=next build
+$ next build
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 31ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 13.0s
+  Running TypeScript ...
+  Finished TypeScript in 1093ms ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/5) ...
+  Generating static pages using 11 workers (1/5) 
+  Generating static pages using 11 workers (2/5) 
+  Generating static pages using 11 workers (3/5) 
+✓ Generating static pages using 11 workers (5/5) in 152ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├ ƒ /[locale]
+├ ƒ /[locale]/join
+├ ƒ /[locale]/sign-in
+├ ƒ /[locale]/st
+├ ƒ /[locale]/st/[level]/[week]
+├ ƒ /[locale]/teacher/[level]/[week]
+├ ƒ /[locale]/teacher/[level]/[week]/[day]
+├ ƒ /api/auth/sign-in
+├ ƒ /api/auth/sign-out
+└ ○ /icon.png
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+BUILD_EXIT=0
+BUILD_TSC_SPAWNS=2
+BUILD_TSC_ARGV1=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/typescript/lib/tsc.js
+BUILD_TSC_PKG_VERSION=7.0.2
+BUILD_TS_API_REQUESTS=0
+BUILD_TS_REQUESTS_TOTAL=3
+BUILD_BUILDINFO_VERSION=7.0.2
+NEXT_ENV_RESTORED=0
+TRACKED_DRIFT=0
+SWAPFREE_KIB_END=7708676
+DISK_FREE_MB_END=464926
+EXIT=0
+ELAPSED_S=17

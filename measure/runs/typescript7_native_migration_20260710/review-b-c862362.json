@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+  "baseline_sha": "c862362cb24e474165d854ad07b00d7b9f014344",
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "role_base_sha": "c862362cb24e474165d854ad07b00d7b9f014344",
+  "audited_head_sha": "c862362cb24e474165d854ad07b00d7b9f014344",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "No new key. The rewritten candidate preserves the previous security result. The new guard loader executes trusted local test files only in the reviewed workflow.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Initial and final role HEAD equal c862362cb24e474165d854ad07b00d7b9f014344. Candidate HEAD equals 30de2a8f26cac89312c3948f14fd9b03d6369755 and the phase base remains an ancestor.",
+    "Test-strategy.md:2690-2709 requires narrow dependency and pin review. The phase-base delta contains 226 paths under measure/runs, measure/tests and measure/tracks only. Security review remains applicable.",
+    "The old-to-new candidate diff contains one path: packages/activity-react/src/__tests__/package-boundaries.test.ts. No manifest, lockfile, analyzer pin, root configuration or CI file changed.",
+    "Independent byte comparison of the lockfile at each of the eight old and new task commits passes. The final YAML objects also match. All previous findings about exact dependency versions, integrity, aliases and package metadata remain valid.",
+    "CLOSEOUT-C3-lock-scan.log and an independent scan both report 2350 package keys and zero added or removed package or snapshot keys. The added install script and binary counts are zero. The TypeScript owner map loses only activity-tutorial.",
+    "guard-loader.js:21-46 reads a local guard file, resolves local esbuild, transforms TypeScript to CommonJS and executes the transformed guard with a Vitest stub. The VM is not a security sandbox.",
+    "parity-config.js:23-31 passes a fixed repository path and a fixed exported name, findHits. parity-activity-react.js:30-45 passes a fixed guard path and a local URL. Both callers get their tree paths from the recorded local commands.",
+    "The guard imports in both trees resolve to local Node modules, TypeScript or OXC, and the Vitest stub. No network request, package installation or external source evaluation occurs in this workflow. Fixture text enters the parsers as data.",
+    "parity-activity-react.js:60-70 writes fixed fixture names under a new temporary directory and removes that directory in finally. The loader does not write repository files. The local tree arguments must remain trusted.",
+    "The regenerated P6-4 through P6-7 patches exactly match git format-patch output for the corresponding recorded candidate commits. P6-all.patch and the remediation patch exactly match their respective committed diffs.",
+    "The candidate record lists the actual eight commits in order. The scope tests verify the approved paths of P6-4 through P6-7 and the cumulative patch. The remediation patch changes only the activity-react guard.",
+    "The phase-base-to-role-HEAD root and product input comparison exits 0. The candidate root and CI comparison against the frozen Phase 5 candidate also exits 0. P6.RA-isolation-after.log reports zero diff bytes for the three protected trees.",
+    "Origin advertises no candidate branch or branch at the new candidate HEAD. No remote-tracking ref contains the new commit. This review made no push. Remote history is not independently established.",
+    "A credential pattern scan of all 18 changed raw log files found no recognized private keys, provider tokens, credential URLs, credential assignments or bearer values. No credential values were emitted.",
+    "The new config and activity-react parity logs record exit 0, agreement for every fixture, positive and clean cases, and zero real-tree differences.",
+    "The H2 log retains the single image-size 2. advisory and exit 1 under the existing BE-1 rule. The analyzer input and report pins remain held. No security resolution is claimed in the registry.",
+    "Eighteen focused tests passed, including the previous 12 security guards, both parity guards and four patch scope guards. A2 and A6 have no new applicable publish transition or registry claim."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git -C ../ts7-candidate-p6 rev-parse HEAD; git merge-base --is-ancestor 39af6fb5df2c5c3393b1c115202b894905aca449 HEAD; git diff --name-status c9af499b HEAD",
+    "git -C ../ts7-candidate-p6 diff --stat 209007ee2 HEAD; git -C ../ts7-candidate-p6 diff --exit-code 209007ee2 HEAD -- pnpm-lock.yaml ':(glob)**/package.json' pnpm-workspace.yaml turbo.json .github .npmrc .husky packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json",
+    "git diff --exit-code 39af6fb5df2c5c3393b1c115202b894905aca449 HEAD -- packages apps services tests package.json pnpm-workspace.yaml pnpm-lock.yaml .github turbo.json .npmrc .husky measure/tracks.md; git -C ../ts7-candidate-p6 diff --exit-code 37caa96df HEAD -- package.json pnpm-workspace.yaml turbo.json .github .npmrc .husky",
+    "python3 -I measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/closeout-lock-scan.py ../ts7-candidate ../ts7-candidate-p6",
+    "Python read-only comparison of old and new per-task lockfiles, YAML lock objects, recorded commit order, regenerated patch bytes, and credential patterns in changed raw logs",
+    "Read guard-loader.js, parity-config.js, parity-activity-react.js and the guard imports in both committed trees; inspect closeout builder and patch regeneration script changes",
+    "git branch -r --contains 30de2a8f; git -C ../ts7-candidate-p6 ls-remote --heads origin refs/heads/ts7/candidate-p6; git -C ../ts7-candidate-p6 ls-remote --heads origin",
+    "PYTHONDONTWRITEBYTECODE=1 P6_PHASE_BASE=39af6fb5df2c5c3393b1c115202b894905aca449 P6_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P6_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P6_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_phase_base_capture measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_p5_candidate_unmoved measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_role_branch_root_files_equal_phase5_base measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_root_files measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_lock_scope measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_declared measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_pin_intact measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests.test_domain_declared measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests.test_ar_declared measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityTutorialTests.test_at_declared measure.tests.test_typescript7_native_migration_phase6_packages.P6ArchitectureTests.test_ae_alias_declared measure.tests.test_typescript7_native_migration_phase6_packages.P6ArchitectureTests.test_ae_pin_scope measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_parity measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests.test_ar_parity_jsdoc measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests.test_p64_patch_scope measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityTutorialTests.test_p65_patch_scope measure.tests.test_typescript7_native_migration_phase6_packages.P6ArchitectureTests.test_p66_patch_scope measure.tests.test_typescript7_native_migration_phase6_packages.P6WatchDtsTests.test_p67_all_patch (18 passed)"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-b-c862362.json",
+    "measure/runs/typescript7_native_migration_20260710/review-b-c862362.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Independent per-task lock comparisons and test_ae_pin_scope confirm the previous security state."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Eighteen focused guards passed; the review inspected the live parity logs and did not rerun the entire suite."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The git candidate diff names only the activity-react guard and all regenerated patch comparisons pass."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The independent lock scan matches CLOSEOUT-C3-lock-scan.log and the provenance-bound patch comparisons."}
+  ]
+}

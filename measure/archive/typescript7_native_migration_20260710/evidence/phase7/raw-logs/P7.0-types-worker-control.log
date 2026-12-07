@@ -1,0 +1,20 @@
+GATE=P7.0-types-worker-control
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/residual-types.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 services/worker
+START_EPOCH=1796243410
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.65
+MEMAVAIL_MB_START=17046
+SWAPFREE_KIB_START=3571128
+DISK_FREE_MB=484236
+COLD_STATE=1
+$ tsc --noEmit
+TYPES_EXIT=0
+DIAGNOSTICS=0
+TSC_VERSION=Version 5.9.3
+SWAPFREE_KIB_END=3571340
+DISK_FREE_MB_END=484236
+EXIT=0
+ELAPSED_S=2

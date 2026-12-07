@@ -1,0 +1,221 @@
+
+   • Packages in scope: @reading-advantage/api, @reading-advantage/auth, @reading-advantage/db, @reading-advantage/domain, @reading-advantage/webhooks
+   • Running test in 5 packages
+   • Remote caching disabled, using shared worktree cache
+
+@reading-advantage/types:build: cache bypass, force executing d8dad27f26722134
+@reading-advantage/types:build: $ tsc
+@reading-advantage/db:build: cache bypass, force executing 6934a47b9c10a0b4
+@reading-advantage/db:build: $ tsc --project tsconfig.build.json
+@reading-advantage/ai:build: cache bypass, force executing 166127b1a55932fb
+@reading-advantage/ai:build: $ tsc
+@reading-advantage/activity-tutorial:build: cache bypass, force executing 9e215f1ae6b2f69a
+@reading-advantage/activity-tutorial:build: $ tsc
+@reading-advantage/game-contracts:build: cache bypass, force executing 8c7e9d61f86bf7c6
+@reading-advantage/game-contracts:build: $ tsup src/index.ts --format esm --dts
+@reading-advantage/game-contracts:build: [34mCLI[39m Building entry: src/index.ts
+@reading-advantage/game-contracts:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/game-contracts:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/game-contracts:build: [34mCLI[39m Target: es2022
+@reading-advantage/game-contracts:build: [34mESM[39m Build start
+@reading-advantage/game-contracts:build: [32mESM[39m [1mdist/index.js [22m[32m59.97 KB[39m
+@reading-advantage/game-contracts:build: [32mESM[39m ⚡️ Build success in 20ms
+@reading-advantage/game-contracts:build: [34mDTS[39m Build start
+@reading-advantage/game-contracts:build: [32mDTS[39m ⚡️ Build success in 2006ms
+@reading-advantage/game-contracts:build: [32mDTS[39m [1mdist/index.d.ts [22m[32m248.77 KB[39m
+@reading-advantage/integrations-github:build: cache bypass, force executing fee1500b595a184b
+@reading-advantage/integrations-github:build: $ tsc
+@reading-advantage/practice-core:build: cache bypass, force executing 4d789a63d86e8ac4
+@reading-advantage/practice-core:build: $ tsc
+@reading-advantage/knowledge-space-core:build: cache bypass, force executing a148982a0c21ae39
+@reading-advantage/knowledge-space-core:build: $ tsc
+@reading-advantage/avatar-kit:build: cache bypass, force executing db42935f548b63b6
+@reading-advantage/avatar-kit:build: $ tsup src/index.ts --format esm --dts
+@reading-advantage/avatar-kit:build: [34mCLI[39m Building entry: src/index.ts
+@reading-advantage/avatar-kit:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/avatar-kit:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/avatar-kit:build: [34mCLI[39m Target: es2022
+@reading-advantage/avatar-kit:build: [34mESM[39m Build start
+@reading-advantage/avatar-kit:build: [32mESM[39m [1mdist/index.js [22m[32m84.91 KB[39m
+@reading-advantage/avatar-kit:build: [32mESM[39m ⚡️ Build success in 19ms
+@reading-advantage/avatar-kit:build: [34mDTS[39m Build start
+@reading-advantage/avatar-kit:build: [32mDTS[39m ⚡️ Build success in 1217ms
+@reading-advantage/avatar-kit:build: [32mDTS[39m [1mdist/index.d.ts [22m[32m13.26 KB[39m
+@reading-advantage/auth:test: cache bypass, force executing efcea5b318761f13
+@reading-advantage/auth:test: $ vitest run
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/auth[39m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/public-url.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/company-identity/__tests__/cookies.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/session.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/session-student-policy.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/company-identity/__tests__/environment-contracts.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 111[2mms[22m[39m
+@reading-advantage/auth:test:  [31m❯[39m src/__tests__/phase-7-closeout.test.ts [2m([22m[2m13 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 272[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m tech-debt.md exists at the expected path[32m 2[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the recorded closeout revision contains the resolved registry row[32m 7[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the recorded closeout row records a closed status[32m 5[2mms[22m[39m
+@reading-advantage/auth:test: [31m     [31m×[31m tech-debt.md stays within the 50-line working-memory cap after the new row is added[39m[32m 4[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m lessons-learned.md exists at the expected path[32m 0[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m lessons-learned.md contains a 2026-06-06 entry tagged with this track id[32m 0[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m lessons-learned.md entry mentions at least one of the two flagged non-obvious topics[32m 1[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m lessons-learned.md stays within the 50-line working-memory cap after the new entry is added[32m 0[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the track dir is moved to measure/archive/[32m 0[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the track dir is no longer at measure/tracks/[32m 0[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m measure/tracks.md no longer has a pending [ ] entry for this track[32m 1[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the most recent commit that touched the track dir has a git notes note[32m 121[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the git notes note mentions this track id by name[32m 127[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/audit.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/audit-retention-config.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/server.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/session-auth-strength.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/company-identity/__tests__/client.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 464[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/phase-2-intern-role-widening.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-store.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/wave0-phase2-rate-limit-architecture.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/permissions.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/tenant.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/password-schema.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/phase-6-quality-gates.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/product-scope.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/assert.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/roles.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/credential-account.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/rate-limit-cleanup-adversarial.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-adversarial.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/rate-limit-cleanup.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-fastpath-adversarial.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/audit-retention-job.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/phase-1-docs.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/credential-account.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/audit-retention-job.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-cleanup.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/rate-limit-cleanup-adversarial.test.ts[2m > [22m[2mrate-limit cleanup — adversarial boundary probes[2m > [22m[2mrunCleanupWithLock returns a { deleted: number } shape on lock-miss
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-cleanup-adversarial.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/auth-security-phase4-readme.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-readme.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-captcha.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/audit-retention.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/audit-retention.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/audit-retention-boundary.integration.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/audit-retention-job.integration.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/auth-security-phase1-session-contracts.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [2m[90m↓[39m[22m src/__tests__/audit-retention-job.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+@reading-advantage/auth:test:  [2m[90m↓[39m[22m src/__tests__/audit-retention-boundary.integration.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m4 skipped[39m[2m)[22m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/auth-security-phase1-session-contracts.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/audit-retention.integration.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [2m[90m↓[39m[22m src/__tests__/audit-retention.integration.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m4 skipped[39m[2m)[22m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/password.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 1709[2mms[22m[39m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [41m[1m FAIL [22m[49m src/__tests__/phase-7-closeout.test.ts[2m > [22mPhase 7 — Task 1: measure/tech-debt.md records retention/DSAR delivery[2m > [22mtech-debt.md stays within the 50-line working-memory cap after the new row is added
+@reading-advantage/auth:test: [31m[1mAssertionError[22m: tech-debt.md is the working-memory registry and must stay ≤ 50 lines per AGENTS.md. Current line count is 57; the closeout work adds a new row for "audit_log_retention_dsar_20260605", so the file must be pruned to fit.: expected 57 to be less than or equal to 50[39m
+@reading-advantage/auth:test: [36m [2m❯[22m src/__tests__/phase-7-closeout.test.ts:[2m188:7[22m[39m
+@reading-advantage/auth:test:     [90m186|[39m         [32m`[39m[36m${[39mlineCount[36m}[39m[32m; the closeout work adds a new row for `[39m [33m+[39m
+@reading-advantage/auth:test:     [90m187|[39m         [32m`"[39m[36m${[39m[33mTRACK_ID[39m[36m}[39m[32m", so the file must be pruned to fit.`[39m[33m,[39m
+@reading-advantage/auth:test:     [90m188|[39m     )[33m.[39m[34mtoBeLessThanOrEqual[39m([34m50[39m)[33m;[39m
+@reading-advantage/auth:test:     [90m   |[39m       [31m^[39m
+@reading-advantage/auth:test:     [90m189|[39m   })[33m;[39m
+@reading-advantage/auth:test:     [90m190|[39m })[33m;[39m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m34 passed[39m[22m[2m | [22m[33m3 skipped[39m[90m (38)[39m
+@reading-advantage/auth:test: [2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m353 passed[39m[22m[2m | [22m[33m9 skipped[39m[90m (363)[39m
+@reading-advantage/auth:test: [2m   Start at [22m 02:45:42
+@reading-advantage/auth:test: [2m   Duration [22m 2.91s[2m (transform 2.73s, setup 0ms, import 11.66s, tests 2.96s, environment 4ms)[22m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [ELIFECYCLE] Test failed. See above for more details.
+@reading-advantage/auth#test:  WARNING  command finished with error, but continuing...
+@reading-advantage/db:test: cache bypass, force executing 33157455aa5ee6df
+@reading-advantage/db:test: $ vitest run
+@reading-advantage/db:test: 
+@reading-advantage/db:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/db[39m
+@reading-advantage/db:test: 
+@reading-advantage/db:test:  [31m❯[39m src/company-identity/__tests__/secret-persistence.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m persists only fixed hashes and never stores raw session/code sentinels[39m[32m 8[2mms[22m[39m
+@reading-advantage/db:test:  [31m❯[39m src/company-identity/__tests__/bootstrap.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m replays stable organization and application records without duplicate grants or evidence[39m[32m 8[2mms[22m[39m
+@reading-advantage/db:test:  [31m❯[39m src/company-identity/__tests__/connection-topology.integration.test.ts [2m([22m[2m6 tests[22m[2m | [22m[31m6 failed[39m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m exposes transaction-mode PgBouncer on 6432 instead of skipping topology[39m[32m 9[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m proves direct PostgreSQL and pooled runtime URLs reach one cluster[39m[32m 1[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m uses the runtime factory through 6432 for allowed DML and denied DDL[39m[32m 0[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m uses the configured direct PostgreSQL port for migration DDL[39m[32m 1[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m rejects a direct-role URL passed to the runtime factory[39m[32m 0[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m rejects runtime credentials when the factory targets a product database[39m[32m 0[2mms[22m[39m
+@reading-advantage/db:test:  [31m❯[39m src/company-identity/__tests__/privileges-audit.integration.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m7 failed[39m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m permits required account DML but denies runtime DDL[39m[32m 10[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m removes pre-existing runtime CREATE, TRUNCATE, REFERENCES, and TRIGGER grants[39m[32m 1[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m fails closed when a runtime role can inherit or SET ROLE into a parent[39m[32m 1[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m allows runtime audit insert/select while UPDATE and DELETE return 42501[39m[32m 1[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m allows direct DDL and migration-ledger/catalog inspection[39m[32m 0[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m denies direct-role audit UPDATE, DELETE, and TRUNCATE through the immutable trigger[39m[32m 0[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m runs the production identity doctor through direct credentials and reports clean[39m[32m 0[2mms[22m[39m
+@reading-advantage/db:test:  [31m❯[39m src/company-identity/__tests__/migration-fresh.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m migrates an empty PostgreSQL 16 database once without product tables[39m[32m 4[2mms[22m[39m
+@reading-advantage/db:test:  [31m❯[39m src/company-identity/__tests__/constraints.integration.test.ts [2m([22m[2m11 tests[22m[2m | [22m[31m11 failed[39m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m rejects normalized username collisions by reviewed unique name[39m[32m 6[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m rejects cross-organization memberships and cross-application roles[39m[32m 1[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m rejects duplicate membership/application/role grants[39m[32m 0[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m rejects non-future grant expiry and inconsistent membership end state[39m[32m 0[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m rejects unknown PostgreSQL status enum values with SQLSTATE 22P02[39m[32m 0[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m allows one company role and rejects orphan or duplicate membership roles[39m[32m 0[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m allows membership-anchored sessions and rejects orphan SSO or application sessions[39m[32m 0[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m allows one exact-client OIDC code and rejects orphan or cross-client codes[39m[32m 0[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m rejects invalid SSO, application-session, and authorization-code expiry ordering[39m[32m 0[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m enforces ACCOUNT, SERVICE, and SYSTEM audit actor rules[39m[32m 0[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m allows one terminal idempotency result and rejects duplicate, invalid-state, and invalid-expiry rows[39m[32m 0[2mms[22m[39m
+@reading-advantage/db:test:  [31m❯[39m src/company-identity/__tests__/sentinel-table-absence.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m fails before relocation and passes after the migration drops both old tables[39m[32m 7[2mms[22m[39m
+@reading-advantage/db:test:  [31m❯[39m src/company-identity/__tests__/rollback.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m restores a real prior-prefix backup after applying the current upgrade[39m[32m 12[2mms[22m[39m
+@reading-advantage/db:test:  [31m❯[39m src/company-identity/__tests__/migration-upgrade.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m applies a checked-in prior prefix, preserves sentinel data, and upgrades exactly once[39m[32m 9[2mms[22m[39m
+@reading-advantage/db:test:  [31m❯[39m src/company-identity/__tests__/product-isolation.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m runs real migrators against disjoint databases, catalogs, and ledgers[39m[32m 10[2mms[22m[39m
+@reading-advantage/db:test: [90mstderr[2m | src/__tests__/storytime-schema.test.ts[2m > [22m[2mstorytime schema (red)[2m > [22m[2mregisters the four tables as EXEMPT in the tenant registry
+@reading-advantage/db:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/db:test: 
+@reading-advantage/db:test:  [31m❯[39m src/__tests__/env-guards.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 22248[2mms[22m[39m
+@reading-advantage/db:test:        [33m[2m✓[22m[39m throws on missing DATABASE_URL when NODE_ENV=production and NEXT_PHASE is unset [33m 986[2mms[22m[39m
+@reading-advantage/db:test:        [33m[2m✓[22m[39m does NOT throw on missing DATABASE_URL when NEXT_PHASE=phase-production-build [33m 1139[2mms[22m[39m
+@reading-advantage/db:test: [31m       [31m×[31m warns on missing DATABASE_URL in development runtime[39m[33m 10087[2mms[22m[39m
+@reading-advantage/db:test: [31m     [31m×[31m warns when DIRECT_DATABASE_URL is unset and DATABASE_URL is used[39m[33m 10031[2mms[22m[39m
+Shutting down Turborepo tasks...
+@reading-advantage/db:test: [ELIFECYCLE] Test failed. See above for more details.
+@reading-advantage/auth:build: cache bypass, force executing 3d1a3a12ebcd5fcb
+@reading-advantage/advantage-play-kit:build: cache bypass, force executing 63593b3b82aba0d5
+@reading-advantage/activity-runtime:build: cache bypass, force executing 18db70704bacb03c
+@reading-advantage/srs-engine:build: cache bypass, force executing 39267272488feea3
+@reading-advantage/sales-knowledge:build: cache bypass, force executing f1be54c19b389a2f
+ ERROR  @reading-advantage/auth#test: command (/home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/auth) /tmp/p9bin/pnpm run test exited (1)
+
+ Tasks:    9 successful, 16 total
+Cached:    0 cached, 16 total
+  Time:    52.765s 
+Failed:    @reading-advantage/auth#test
+
+ ERROR  run failed: command  exited (1)

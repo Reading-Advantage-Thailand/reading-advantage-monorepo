@@ -1,0 +1,17 @@
+F1-F5 and D5 closed. Final Green gate: 77 tests pass.
+Independent checker parity: all 12 cases equal. All ten actual raw reports equal their summaries.
+F6: D3 remediation permits the missing N3 report and empty summary combination despite the nonzero N3 exit. Three guards pass in the in-memory fixture. See JSON for file and line evidence.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: blocked
+track: typescript7_native_migration_20260710
+phase: Phase 5: Tooling exceptions (future, 1 to 2 working days)
+commits: none
+tests_run: Green command exit 0 (77 OK); independent 12-case parity passed; missing N3 report and empty summary fixture incorrectly passed all three guards
+files_changed: review-a-b357cc9.json and review-a-b357cc9.log only
+plan_updates: none
+known_failures: F6 D3 missing-report failure-concealment gap; documented D4/H2 exceptions
+handoff: F1-F5 and D5 closed. Current raw evidence is accurate. Route F6 under the remediation and late-finding rules.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

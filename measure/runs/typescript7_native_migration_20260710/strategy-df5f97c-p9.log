@@ -1,0 +1,82 @@
+# Measure Strategy run log — TypeScript 7 track, Phase 9
+
+- Role: Measure Strategy. Model: deepseek-v4.1-flash#high (approved paid route).
+- Track: `typescript7_native_migration_20260710`. Phase: `Phase 9: Switch to TypeScript 7 native CLI and CI (future, 2 working days)`.
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`. Branch: `ts7/phase5-20261202`.
+- Role base: `df5f97cfa43d3d5884c522911ca77acb10725990` (history only; not the phase base).
+- Strategy commit: `99b8e6b73a40e06bd4b0e1ba3946784923d666bc`.
+- Strategy section: `## 9c.` in `measure/tracks/typescript7_native_migration_20260710/test-strategy.md`.
+- `P9_PHASE_BASE`: null in this record. The orchestrator captures it after the strategy commit (see the canonical block).
+- `P9_CODE_BASE`: null in this record. The orchestrator captures it with `git rev-parse origin/master` right after.
+- Status: complete. No product edit, no install, no build, no heavy job, no push, no deploy, no network.
+
+## What this role wrote
+
+- Section 9c: the full Phase 9 strategy. It holds 16 subsections.
+- The revision note at the top and the contents entry.
+- Section 8 rows 99 to 116.
+- This run record (`strategy-df5f97c-p9.json` and this log).
+
+## Facts used (read-only at strategy time)
+
+- Phase 8 accepted at `bc58348f5`: 40 rows, 37 counted, verdict `findings`. C1 `migration-caused`, C2 `by-design-red`, both owner `phase-9`.
+- F2: `packages/codecamp-knowledge#tests` and `packages/mastery-runtime-compat#tests` are fixed at master and uncounted. Their finding says "drop from the row list".
+- `origin/master` is `d01ba7227` now. The brief named `7e31c9b2e`. The range is 3 commits and measure-only. The product delta since `56524526f` is one storytime test file.
+- Root `package.json` declares `typescript: ^5.8.3`. `pnpm-workspace.yaml` overrides `typescript: 5.9.3`. 47 workspace manifests declare `5.9.3`; 43 have `check-types`.
+- `.github/workflows/ci.yml` has one type gate: `pnpm turbo run check-types` at line 233. The affected job runs the per-app command at line 358.
+- The security guard pins `typescript: 5.9.3` at line 168.
+- The root importer uses the TypeScript compiler API with `createSourceFile` and `ScriptTarget.Latest`.
+- `apps/primary-advantage/package.json` does not declare `oxc-parser`.
+- `measure/tech-stack.md:48` says TypeScript 5.x.
+- `heavy-run.sh` refuses a local Primary Next build with exit 65.
+
+## Decisions with defaults (the orchestrator or the PM can reverse)
+
+1. A fresh candidate branch `ts7/phase9-20261205` from `P9_CODE_BASE`, with the three cumulative patches and the switch. It never pushes. It merges locally only on an explicit PM word.
+2. The role tree is the control at 5.9.3. No new control tree.
+3. The resolution gate is exact per-scope resolution. `pnpm why typescript` is observation only.
+4. Five named 5.9.3 exceptions: the `packages/config` host and four `typescript5` alias owners.
+5. The root importer uses `oxc-parser`, with a parity proof. It does not use `typescript5`, because it only parses.
+6. The security guard raises the `typescript` pin to 7.0.2 and adds the two scoped keys with exact floors.
+7. Primary Advantage declares `oxc-parser` 0.148.0 and builds in Cloud Build after the PM word.
+8. The local aggregate build excludes Primary (`--filter='!primary-advantage'`).
+9. Known-red aggregate suites use the fresh role-tree baseline and the subset rule.
+10. The CI proof is local. The three real runs are PM-gated. The record says `ci_observed_runs=0` until then.
+11. One analyzer pin refresh at the end. BE-P6-3 must pass plain.
+12. F4: no move of the Phase 7 consumer list. F5: record `CONTROL_INPUT_AVAILABLE=0`.
+13. `measure/tech-debt.md` gets no new row. New items go to `followups.md`.
+14. The five frozen trees and `$CAND9` are removed at closeout.
+
+## Structural checks run
+
+- One `## 9c.` heading, 16 `###` subsections, 531 section lines.
+- Code fence parity: even.
+- Sentences over 25 words in the added prose: 0.
+- Contents anchor matches the heading slug.
+- Section 8 rows 99 to 116 exist.
+- No `P9_PHASE_BASE = <sha>` assignment exists.
+- Read-only git checks: the role base is an ancestor of `origin/master`; the brief-to-now range is measure-only; the product delta since `56524526f` is one test file.
+- No install, build, type check, heavy job, gcloud, network call, push, or deploy ran.
+
+## Open questions with defaults
+
+- Section 8 rows 99 to 116. The defaults are in force. The orchestrator can reverse any.
+
+## Facts changed (company-facing)
+
+- None. This role changed only an internal test strategy and its run log.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9: Switch to TypeScript 7 native CLI and CI (future, 2 working days)
+commits: 99b8e6b73a40e06bd4b0e1ba3946784923d666bc (strategy: section 9c, header revision note, contents entry, section 8 rows 99 to 116). The run-log commit follows and touches only measure/runs files.
+tests_run: none that change state. Structural checks of the new text pass (16 subsections, fence parity, 0 long sentences, contents anchor, rows 99 to 116, no phase-base assignment). Read-only git checks pass (role base ancestor, brief-to-now range measure-only, product delta one test file). No install, no build, no heavy command, no gcloud, no network, no push, no deploy.
+files_changed: measure/tracks/typescript7_native_migration_20260710/test-strategy.md (section 9c, revision note, contents entry, section 8 rows 99 to 116); measure/runs/typescript7_native_migration_20260710/strategy-df5f97c-p9.json and strategy-df5f97c-p9.log
+plan_updates: none. This role did not edit plan.md. The orchestrator adds the P9.0 to P9.6 sub-task lines under the two Phase 9 tasks and sets Task 1 to [~] before Red.
+phase_base_sha: null. Capture P9_PHASE_BASE after the strategy commit with: git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md. It prints 99b8e6b73a40e06bd4b0e1ba3946784923d666bc now. Never recompute it. Do not use HEAD. The run-log commit touches only measure/runs, so the command keeps printing the strategy commit. Then capture P9_CODE_BASE with: git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 rev-parse origin/master. It prints d01ba7227ae69fee6b690dfc4a967c04c52f53b7 now. The brief named 7e31c9b2e; the range is measure-only.
+known_failures: none from this role. Expected at Red: the Phase 9 module does not exist yet, so Mid Red writes it. Expected at gate time (records, not defects): the known aggregate sets of 9c.11; the one BE-1 advisory in the security guard; the five master-caused failures of the root importer; the two green-at-master group P rows leave the Phase 9 row list. The Primary Cloud Build and the three real CI runs need an explicit PM word. No push and no deploy.
+handoff: Mid Red writes measure/tests/test_typescript7_native_migration_phase9_ci.py (all earlier modules frozen) and starts with P9.0 (P9RootTests; Red command T9 $L9 $M9.P9RootTests). Green creates $CAND9 at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 on branch ts7/phase9-20261205, applies the three cumulative patches, and lands the switch. App order: accounts, storytime, www-reading-advantage, marketing, advantage-games, codecamp-advantage, reading-advantage, sales-advantage, science-advantage, workbooks, accounting, activity-vinext-fixture, primary-advantage last. The Primary build is a Cloud Build after an explicit PM word; no role runs gcloud. No push and no deploy. The switch merges locally to master only on an explicit PM word. Open questions with defaults: section 8 rows 99 to 116.
+facts_changed: none company-facing.
+END_MEASURE_AGENT_RESULT

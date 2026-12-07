@@ -1,0 +1,146 @@
+Role: adversarial-testing; route openai/gpt-6.2-sol#high; run 7199 family.
+phase_base_sha: 39af6fb5df2c5c3393b1c115202b894905aca449
+role_base_sha: 6584875dc984f16d0473e658c65a1fa8b6cac7a9
+audited_head_sha: 6584875dc984f16d0473e658c65a1fa8b6cac7a9
+candidate_head: 30de2a8f26cac89312c3948f14fd9b03d6369755
+PROJECT_TESTS: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P6_PHASE_BASE=39af6fb5df2c5c3393b1c115202b894905aca449 P6_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P6_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P6_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P6_GREEN_COMMITS="1b56ab5d95fefcb3d83d924dfcb8a6093bd6d476 2c9efd114d34fbca82d1eb814c54ef0ae430425f 9a2a8a4badcf549e42bcce8d39648b3cfa749b51 4f3a71544c747f71d4ab015ef104537953622fc4 33dc5c0739ddb44013debedf4523a818905222c2 5a8f0df2cd5be16547621f33b2bf7b726245b2d6 bf44bba7c518b6ad161bacbeb39701ceb38784f4 9b80af1bd6aefc2a2fa70fb0b8308aac642f12de f94ad1fff5febe02b6e4f213cd1d7c257b0938d0 98a89217e0f5adc3b72fa690f60de04501e1b15c de158f5df0e1c2a027d9f67b41f43fe1f741ab69 5ce9017ab33a690366670f623fdd3448fa422b59 91a7735e1f1057bb1bed18804500299d7f1a1900 9163d475856d74499b34e15dd15e5c72ee73f466 23fb2455141041c6ad90a8fe883957d257291857 9eb6e1a74e67d6c7c4074c2e3876e2f48bac1681 7a7a6b7a0691f44025071bccd9cd381341a98475 ddc580c68eb73de06c96199e06c3583b158af7c8 d642750f812f0da9e45e9028c8cd87729f698831 7a96ae8d97038baba8c72dde5b5f384e7a0e88c1 fb252b34b46165ac01c5c4d11ffad9fbf57844b1 efe8ad66227a3e7b36242991a1d95c4a6a113c11 f16546b7b3d7ee133d4f390e8b6eb1e514ee0c57 894cf33aff331ac0ec60bd0ca3923767e711735d bf8775ee36be1f263cc4602257e9da3e1de87618 5cebd77b562d1409dc32427ea240599ab7f0b589 1bb4057844cc1c08a2f112c905b815c999b4029a 7f4af1ce06788817f4df7737fc50c85a14688d0b 2b7e5a51afb3c7922f2505d4e969effe03d72a35 133bc10884e77e8d5cb85fcb8796fb9f980f8fb9 0b823c59aedf5c184fdb2c1ac0a45365d7347392 5fca6b9861d4d18450781efb854b6d0a465bf5f4 4cf30e9cb0a1f09447c2ee8d6e05e51af45ec8aa 22c09102522845b5787c3246f129f4b0222c0798 f5a4097feb8ac4c3da33b201220b76737eefc5e3 c9af499b33d1a99ec2a67782406b7fe4105e0100 51ab32d07d8b407ab42908d837b694506f207b26 39fbb2f6d15faf76e21288c036fc4c1b8af244bf" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests measure.tests.test_typescript7_native_migration_phase6_packages.P6AiTests measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityTutorialTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ArchitectureTests measure.tests.test_typescript7_native_migration_phase6_packages.P6WatchDtsTests measure.tests.test_typescript7_native_migration_phase6_packages.P6PhaseTests
+
+Evidence:
+git diff --name-status 488521cf9..6584875dc lists 25 paths, all under measure/tracks/typescript7_native_migration_20260710 or measure/runs/typescript7_native_migration_20260710. git diff --quiet with the test module, packages, apps, services, lock, root and CI paths exits 0. Candidate HEAD unchanged.
+metadata.json escalation.disposition and the plan contain the identical disposition with exactly ADV3-F4 and ADV3-F5. followups.md has exactly those two headings. Their descriptions match the blocking findings of adversarial-testing-488521c.json.
+The orchestrator brief records PM confirmation at 02:45 on 2026-12-03: "accept both guard risks". The committed risk disposition covers exactly F4 and F5. Both remain open test-tooling follow-ups, not fixed results.
+13 scratch replay variants: 9 caught, 4 missed. All four misses reproduce the two accepted risks; no new finding.
+4b CAUGHT: test_ar_parity_jsdoc — the parity script exits non-zero:
+21b CAUGHT: test_ar_parity_jsdoc — parity corpus holds no j10 trailing-block regression row
+22a CAUGHT: test_ar_parity_jsdoc — the parity script exits non-zero:
+F4-one-char CAUGHT: test_ar_parity_jsdoc — parity corpus holds no j10 trailing-block regression row
+F4-log-verdict CAUGHT: test_ar_parity_jsdoc — recorded parity run loses j10: parity j10 verdict is not undocumented on both trees
+F4-comment-row ACCEPTED RESIDUAL (miss): test_ar_parity_jsdoc — exit 0
+F4-comment-row-old-guard ACCEPTED RESIDUAL (miss): test_ar_parity_jsdoc — exit 0
+24a CAUGHT: test_closeout_step7_phase6_module — closeout command omits measure.tests.test_typescript7_native_migration_phase6_packages.P6PhaseTests as a unittest argument
+F5-quoted-whole-command CAUGHT: test_closeout_step7_phase6_module — closeout command script holds no python3 -m unittest invocation
+F5-echo-after ACCEPTED RESIDUAL (miss): test_closeout_step7_phase6_module — exit 0
+F5-echo-only ACCEPTED RESIDUAL (miss): test_closeout_step7_phase6_module — exit 0
+25 CAUGHT: test_closeout_step1_types_tests — closeout gate ? record exit differs from its log
+26 CAUGHT: test_closeout_step7_phase6_module — closeout step 7 log runs another count than this module holds (113 tests)
+The exact PROJECT_TESTS command from red-bdbb91e-p6ra3.log reran via heavy-run. Exit 0, Ran 113 tests in 43.350s, OK.
+Earlier adversarial results remain applicable to the unchanged test module and candidate. No code or evidence input changed in this record-only delta. The live replay confirms representative caught attacks and both accepted residuals.
+
+Scratch replay output:
+4b CAUGHT test_ar_parity_jsdoc the parity script exits non-zero:
+21b CAUGHT test_ar_parity_jsdoc parity corpus holds no j10 trailing-block regression row
+22a CAUGHT test_ar_parity_jsdoc the parity script exits non-zero:
+F4-one-char CAUGHT test_ar_parity_jsdoc parity corpus holds no j10 trailing-block regression row
+F4-log-verdict CAUGHT test_ar_parity_jsdoc recorded parity run loses j10: parity j10 verdict is not undocumented on both trees
+F4-comment-row MISSED test_ar_parity_jsdoc exit 0
+F4-comment-row-old-guard MISSED test_ar_parity_jsdoc exit 0
+24a CAUGHT test_closeout_step7_phase6_module closeout command omits measure.tests.test_typescript7_native_migration_phase6_packages.P6PhaseTests as a unittest argument
+F5-quoted-whole-command CAUGHT test_closeout_step7_phase6_module closeout command script holds no python3 -m unittest invocation
+F5-echo-after MISSED test_closeout_step7_phase6_module exit 0
+F5-echo-only MISSED test_closeout_step7_phase6_module exit 0
+25 CAUGHT test_closeout_step1_types_tests closeout gate ? record exit differs from its log
+26 CAUGHT test_closeout_step7_phase6_module closeout step 7 log runs another count than this module holds (113 tests)
+
+PROJECT_TESTS tail:
+
+----------------------------------------------------------------------
+Ran 113 tests in 43.350s
+
+OK
+PROJECT_TESTS_EXIT=0
+
+Accepted residuals:
+F4 [Nit] adversarial-testing: Accepted residual ADV3-F4 (formerly a blocker). The parity guard accepts the exact j10 fixture in a comment instead of the executed corpus. The current corpus is correct. The disposition accepts this test-tooling risk only for Phase 6; followups.md retains the open fix.
+F5 [Nit] adversarial-testing: Accepted residual ADV3-F5 (formerly a blocker). The closeout command guard accepts the class token as an argument of an unrelated command. The actual command runs the required class. The disposition accepts this test-tooling risk only for Phase 6; followups.md retains the open fix.
+
+Scratch harness source (never committed):
+import os,sys,pathlib,json,re,subprocess,unittest,contextlib
+S=pathlib.Path('/home/daniebo/Desktop/rama-worktrees/ts7-adv6-scratch'); R=S.parent/'ts7-phase5'; C=S.parent/'ts7-candidate-p6'; A=S/'.adv'; T='typescript7_native_migration_20260710'; D=A/'measure/tracks'/T; E=D/'evidence/phase6'; sys.path.insert(0,str(R)); os.environ.update(P6_PHASE_BASE='39af6fb5df2c5c3393b1c115202b894905aca449',P6_CTRL_DIR=str(R),P6_CAND_DIR=str(S)); from measure.tests import test_typescript7_native_migration_phase6_packages as m
+m.REPO_ROOT=A;m._track_dir=lambda:D
+for f in (E/'raw-logs').glob('*.log'):
+ text=f.read_text(errors='replace');new=text.replace(str(C),str(S))
+ if new!=text:f.write_text(new)
+results=[]; baselines={}
+@contextlib.contextmanager
+def edit(path,fn):
+ old=path.read_text();new=fn(old);assert old!=new,path;path.write_text(new)
+ try:yield
+ finally:path.write_text(old)
+@contextlib.contextmanager
+def edits(*items):
+ with contextlib.ExitStack() as stack:
+  for path,fn in items:stack.enter_context(edit(path,fn))
+  yield
+def run(cls,name):
+ test=cls(name);r=unittest.TestResult();test.run(r)
+ if r.errors:return 'ERROR',r.errors[0][1].splitlines()[-1]
+ if r.failures:return 'FAIL',r.failures[0][1].split('AssertionError:',1)[-1].strip()[-600:]
+ return 'PASS','exit 0'
+def check(id,cls,name,ctx):
+ key=(cls,name)
+ if key not in baselines:baselines[key]=run(cls,name)
+ a,ad=baselines[key]
+ if a!='PASS':raise RuntimeError(f'baseline {name}: {a}: {ad}')
+ with ctx:b,bd=run(cls,name)
+ verdict='CAUGHT' if b=='FAIL' else 'MISSED' if b=='PASS' else 'UNTESTED'
+ print(id,verdict,name,bd,flush=True);results.append(dict(id=id,guard=name,result=verdict,detail=bd))
+def git_show(commit,path):return subprocess.check_output(['git','-C',str(R),'show',f'{commit}:{path}'],text=True)
+ar=m.P6ActivityReactTests; parity='test_ar_parity_jsdoc'; source=S/m.AR_GUARD_REL; script=E/'scripts/parity-activity-react.js'; logs=[E/'raw-logs/P6.4-parity-control.log',E/'raw-logs/P6.4-parity-candidate.log'];loader=E/'scripts/guard-loader.js'
+oldar=lambda x:git_show('209007ee2',m.AR_GUARD_REL)
+def dropj10(x):return re.sub(r'^  \["j10",.*\n','',x,flags=re.M)
+def droplogj10(x):return re.sub(r'^PARITY_CASE=j10 .*\n','',x,flags=re.M).replace('PARITY_CASES=21','PARITY_CASES=20').replace('PARITY_AGREE=21','PARITY_AGREE=20').replace('PARITY_HITS=13','PARITY_HITS=12')
+check('4b',ar,parity,edit(source,lambda x:x.replace('body: (result.program as unknown as { body: AstNode[] }).body','body: []',1)))
+check('21b',ar,parity,edits((script,dropj10),*[(l,droplogj10) for l in logs]))
+check('22a',ar,parity,edit(source,oldar))
+# Same required fixture, different identifier and updated evidence.
+# Exactly one character in the actual fixture; leave the other cases and log labels unchanged.
+check('F4-one-char',ar,parity,edit(script,lambda x:re.sub(r'^(  \["j10",.*)$',lambda z:z[1].replace('/* x','/* y'),x,flags=re.M)))
+check('F4-log-verdict',ar,parity,edits(*[(l,lambda x:re.sub(r'^(PARITY_CASE=j10 .*?) OLD=\S+ NEW=\S+$',r'\1 OLD=forbidden=0@-;undoc=0@- NEW=forbidden=0@-;undoc=0@-',x,flags=re.M)) for l in logs]))
+# Exact textual row in a comment is not a live corpus case. Change the executed source while preserving the expected verdict.
+def commented_original(x):
+ def replace(z):
+  exact=z[1]; alternate=exact.replace('/** doc */ ','');assert exact!=alternate
+  return '  // '+exact.strip()+'\n'+alternate
+ return re.sub(r'^(  \["j10",.*)$',replace,x,flags=re.M)
+check('F4-comment-row',ar,parity,edit(script,commented_original))
+check('F4-comment-row-old-guard',ar,parity,edits((script,commented_original),(source,oldar)))
+# All old case IDs and labels stay, but the exact row appears only in a quoted string, not the corpus.
+def string_original(x):
+ def replace(z):
+  exact=z[1]; alternate=exact.replace('/** doc */ ','');return alternate+'\n  // original row kept outside the live array: '+exact.strip()
+ return re.sub(r'^(  \["j10",.*)$',replace,x,flags=re.M)
+# Closeout checks at new HEAD.
+phase=m.P6PhaseTests; step7='test_closeout_step7_phase6_module'; close=E/'closeout.json'; command=E/'scripts/closeout-p6-command.sh'; arg='measure.tests.test_typescript7_native_migration_phase6_packages.P6PhaseTests';tok=' '+arg; raw=E/'raw-logs/CLOSEOUT-C7-phase6-module.log';c1=E/'raw-logs/CLOSEOUT-C1-tests-config-candidate.log'
+def set_count(x):
+ d=json.loads(x);d['step7_phase6_module'].update(ran=112,ok_lines=112);return json.dumps(d)
+check('24a',phase,step7,edit(command,lambda x:x.replace(tok,'')))
+# Quote the entire would-be command as data. No actual unittest invocation remains.
+def quote_command(x):
+ return '\n'.join('echo '+json.dumps(l) if l.startswith('cd ') else l for l in x.splitlines())+'\n'
+check('F5-quoted-whole-command',phase,step7,edit(command,quote_command))
+# Required argument is data for a different shell command, not unittest. Keep real invocation of other tests.
+check('F5-echo-after',phase,step7,edit(command,lambda x:x.replace(tok,'').rstrip()+' && echo '+json.dumps(arg)+'\n'))
+check('F5-echo-only',phase,step7,edit(command,lambda x: '#!/usr/bin/env bash\necho python3 -m unittest '+arg+'\n'))
+check('25',phase,'test_closeout_step1_types_tests',edit(c1,lambda x:re.sub(r'^EXIT=0$', 'EXIT=1',x,flags=re.M)))
+oldrec=json.loads(git_show('c9af499',str(close.relative_to(A))))
+def stale(x):
+ d=json.loads(x);d['step7_phase6_module']=oldrec['step7_phase6_module'];d['summary']['phase6_module_ran']=100;return json.dumps(d)
+check('26',phase,step7,edits((close,stale),(raw,lambda x:git_show('c9af499',str(raw.relative_to(A))))))
+(A/'final-results.json').write_text(json.dumps(results,indent=2))
+
+
+
+Scratch worktree removed (exit 0). Final audited role HEAD 6584875dc984f16d0473e658c65a1fa8b6cac7a9, candidate HEAD 30de2a8f26cac89312c3948f14fd9b03d6369755, and frozen Phase 5 candidate HEAD 37caa96df37c53f2b60c5bc05d701f3931c86c65. All three git status --short outputs are empty. No commits, network, or push.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 6: Package regressions (future, 2 to 3 working days)
+commits: none
+tests_run: PROJECT_TESTS (exact command above): exit 0, 113 tests; 13 replay variants, 9 caught and 4 covered by the two accepted risks
+files_changed: measure/runs/typescript7_native_migration_20260710/adversarial-testing-6584875.json and .log only
+plan_updates: none
+known_failures: Accepted residual ADV3-F4 (comment-only j10 fixture) and ADV3-F5 (unrelated command argument); open follow-ups, no new finding
+handoff: Current-HEAD adversarial acceptance can proceed under the recorded risk disposition. No further remediation round required. Scratch removed.
+END_MEASURE_AGENT_RESULT

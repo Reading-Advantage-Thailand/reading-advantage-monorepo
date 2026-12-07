@@ -1,0 +1,68 @@
+GATE=accounts-build
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/build-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 accounts 1200
+START_EPOCH=1796493896
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=1.32
+MEMAVAIL_MB_START=24162
+DISK_FREE_MB=406893
+COLD_STATE=1
+TREE_CLEAN_BEFORE=1
+BUILD_SCRIPT=next build
+$ next build
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 119ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.9s
+  Running TypeScript ...
+  Finished TypeScript in 565ms ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/14) ...
+  Generating static pages using 11 workers (3/14) 
+  Generating static pages using 11 workers (6/14) 
+  Generating static pages using 11 workers (10/14) 
+✓ Generating static pages using 11 workers (14/14) in 232ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /.well-known/openid-configuration
+├ ƒ /api/admin/employees
+├ ƒ /api/admin/employees/[accountId]/company-roles
+├ ƒ /api/admin/employees/[accountId]/credential
+├ ƒ /api/admin/employees/[accountId]/roles
+├ ƒ /api/admin/employees/[accountId]/sessions
+├ ƒ /api/admin/employees/[accountId]/status
+├ ƒ /api/health
+├ ƒ /api/oidc/authorize
+├ ƒ /api/oidc/introspect
+├ ƒ /api/oidc/jwks
+├ ƒ /api/oidc/logout
+├ ƒ /api/oidc/token
+├ ƒ /api/ready
+├ ƒ /api/session/login
+└ ƒ /api/session/logout
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+BUILD_TSC_SPAWNS=2
+BUILD_TSC_ARGV1=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/typescript/lib/tsc.js
+BUILD_TS_API_REQUESTS=0
+BUILD_TS_REQUESTS_TOTAL=3
+BUILD_BUILDINFO_VERSION=7.0.2
+BUILD_TSC_SPAWN_VERSION=7.0.2
+BUILD_TSC_PKG_VERSION=7.0.2
+RESOLVED_typescript_apps/accounts=7.0.2
+NEXT_ENV_RESTORED=1
+TRACKED_DRIFT=0
+BUILD_EXIT=0
+MEMAVAIL_MB_END=23132
+EXIT=0
+ELAPSED_S=9

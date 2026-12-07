@@ -1,0 +1,59 @@
+# Measure Mid Red report: Phase 8, fresh current-code revalidation
+
+- Role: Measure Mid Red. Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 8: Fresh current-code revalidation (future, 1 working day)` (strategy section 8c).
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`.
+- phase_base_sha: `533bee02285b0f95285621937c680039684b74cb` (the 8c strategy commit; resolves by `git rev-parse`).
+- role_base_sha: `8c5bd2f77448aecf7c8da88bd550f8081a26b052` (resolves; HEAD equaled it and the tree was clean before this role edited).
+- Status: complete. No product edit. No push. No deploy. No `gcloud` command. No network. No install, build, type check, or heavy job ran. No background shell. No `opencode` or `openchamber` call.
+- Dirty-tree check at start: `git status --short` showed nothing. At Red time the role base and the working HEAD matched. The only dirty paths before the Red commit were this role's test module and the plan edit. No unrelated user work exists in the tree.
+
+## Commits
+
+- `92ea2cf5fd25b9118451e7f4ad87cf82b55f6dd7`: `test(measure): ts7 phase 8 red (track_id: typescript7_native_migration_20260710)`. It adds `measure/tests/test_typescript7_native_migration_phase8_revalidation.py` (55 tests, 9 classes) and the P8.0 to P8.5 sub-task lines with the P8.0 Red evidence in `plan.md`.
+- The run-log commit follows and touches only the `measure/runs` file (`git add -f`).
+
+## Plan changes
+
+- The parent Phase 8 task line now reads `[~]`. The six sub-task lines P8.0 to P8.5 under it are all `[ ]`, as section 8c defines them. P8.0 is the current sub-task.
+- Deviation note: section 8c.12 says the orchestrator edits `plan.md` and this role does not. The orchestrator prompt for this round ordered this role to add the lines and mark the parent `[~]`. The orchestrator order wins for this round; the lines match 8c.2 and 8c.6 by name.
+- No `$CTRL8` or `$CAND8` tree was created. No install ran. That is Green's work.
+
+## Red tests
+
+- New module: `measure/tests/test_typescript7_native_migration_phase8_revalidation.py`. The Phase 1, 2, 3, 5, 6, and 7 modules stay frozen (`test_earlier_modules_frozen` proves it). The file uses the Python standard library only. It reuses only the pure `track_dir_resolve` helper.
+- Classes: `P8CommonTests` (5 tests, green at base), `P8ScopeTests` (1 test), `P8TreeTests` (12 tests), `P8PackageRowTests` (7 tests), `P8AppRowTests` (10 tests), `P8FixedRowTests` (4 tests), `P8PreexistingTests` (5 tests), `P8RecordTests` (10 tests), `P8PhaseTests` (1 test). Total: 55 tests.
+- Guards from 8c.10 close each gap by recompute from delivered source: `test_app_config_probe` (ADV7-F1, F5, AST probe that ignores comments and strings), `test_alias_closed_set` (ADV7-F2, whole-tree scan), `test_root_chain` (ADV7-F3, every candidate commit), `test_cold_state_prelude` and `test_app_cold_logs` (ADV7-F4, live prelude run and command-boundary parse), `test_pkg_parity_executed` and `test_app_parity_executed` (ADV7-F6, executed `PARITY_CASE` lines), `test_app_exceptions` (ADV7-F7, the exact ten BE-P7-1 pairs as constants), and `test_consumers_top_level` (Review A F4, top-level `consumers` key).
+- Every task and phase guard fails now for the right reason: the `$CTRL8` and `$CAND8` trees and the Phase 8 record do not exist yet. Each failure cites either `Phase 8 tree is missing` or `Phase 8 record is missing` (or a missing gate log under `evidence/phase8/raw-logs/`).
+
+RED_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P8_PHASE_BASE=533bee02285b0f95285621937c680039684b74cb P8_CODE_BASE=56524526fe78145e84ca7e2fbd9f69252273ccd5 P8_ROLE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P8_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 P8_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 P8_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P8_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P8_P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P8_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation
+
+## Red result
+
+- `Ran 55 tests`, `FAILED (failures=50)`, no `errors=` part, exit 1.
+- Tests that pass at base (guards): all 5 `P8CommonTests` cases (helpers, frozen modules, role root freeze, frozen candidates, the 40-row recompute of 18 R, 18 F, and 4 P).
+- Tests that fail at base: `P8ScopeTests.test_green_commits_scope` (P8_GREEN_COMMITS unset, A4), all 12 `P8TreeTests` cases, all 7 `P8PackageRowTests` cases, all 10 `P8AppRowTests` cases, all 4 `P8FixedRowTests` cases, all 5 `P8PreexistingTests` cases, all 10 `P8RecordTests` cases, and `P8PhaseTests.test_closeout_step5_phase8_module` (missing closeout). No test fails on an import or syntax error.
+- The frozen Phase 5, 6, and 7 module commands were not rerun here; the root-freeze guard proves the role tree still matches their bases.
+
+## ADV7 scratch mutation proof
+
+- Each ADV7 guard was proved with a scratch mutation on temp copies only, removed after. No scratch file was committed. Result: 14 of 14 mutations caught.
+- Breakage proof lines: live `useTypeScriptCli: false` flagged; the same text in a comment and in a string read as `absent`; a fifth `typescript5` owner found outside the four-owner set; a root file edit in a later candidate commit flagged; a comment and an `echo` rejected as prelude calls; a stale `tsconfig.tsbuildinfo` surviving the prelude flagged; a commented-out parity case with an edited total flagged by count mismatch; an extra and a renamed BE-P7-1 test rejected by the subset rule; a nested `consumers` key rejected by the top-level rule.
+
+## Facts changed (company-facing)
+
+- None. This role changed only a Measure test module, plan lines, and this run log.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 8: Fresh current-code revalidation (future, 1 working day)
+baseline_sha: 533bee02285b0f95285621937c680039684b74cb
+resulting_head: 92ea2cf5fd25b9118451e7f4ad87cf82b55f6dd7
+commits: 92ea2cf5fd25b9118451e7f4ad87cf82b55f6dd7 (test + plan); the run-log commit follows (measure/runs only)
+tests: measure/tests/test_typescript7_native_migration_phase8_revalidation.py (55 tests, 9 classes; Ran 55 tests, FAILED (failures=50), no errors part; 5 P8CommonTests pass, 50 fail for the right reason)
+files: measure/tests/test_typescript7_native_migration_phase8_revalidation.py; measure/tracks/typescript7_native_migration_20260710/plan.md (P8.0-P8.5 lines, parent [~], P8.0 Red evidence); measure/runs/typescript7_native_migration_20260710/red-92ea2cf5f-p8.log
+remaining_failures: all 50 failing tests (P8ScopeTests on unset P8_GREEN_COMMITS; 49 task and phase tests on the missing $CTRL8/$CAND8 trees, the missing Phase 8 record, and the missing fresh gate logs); Green owns P8.0 trees, P8.1-P8.4 gates, and the P8.5 record
+handoff: Green implements exactly the P8.0 to P8.5 contract of test-strategy.md section 8c: cut $CTRL8 at P8_CODE_BASE 56524526fe78145e84ca7e2fbd9f69252273ccd5 with a frozen 5.9.3 install, cut $CAND8 at the same pin with the three cumulative Phase 5, 6, and 7 patches and a frozen 7.0.2 install, then run the row gates of 8c.5 in order (packages, apps with four builds, fixed, pre-existing plus C1-C4 and consumers), and close the record with the Q1-Q13 decision rules; defaults taken and the orchestrator can reverse them: fresh pair at current master (D8.1, no reuse of $CAND7), a findings verdict is a valid record but stops Phase 9 until each item has an owner, no analyzer pin refresh and no Cloud Build in Phase 8. No user question needed.
+END_MEASURE_AGENT_RESULT

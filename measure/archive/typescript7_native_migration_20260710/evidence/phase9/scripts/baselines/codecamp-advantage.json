@@ -1,0 +1,6 @@
+[
+ "lib/__tests__/cold-start-optimization.test.ts :: Cold-start optimization artifact contract (Phase 2) > (c) cloudbuild.yaml deploy step includes --min-instances=1 (chosen lever)",
+ "lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts :: Phase 10 \u2014 Deployment during use (production) > Cloud Run deploy artifact source contract (zero-downtime, in-flight) > cloudbuild.yaml deploy step sets --min-instances=1 \u2014 preserves zero-downtime on rollout (regression detector for the cold-start fix at commit afbd038)",
+ "lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts :: Phase 10 \u2014 Long-running sessions (production) > Session-cookie attributes & expiry source contract > auth session schema pins the DB session lifetime to 7 days \u2014 source-contract detector for server-side expiry parity",
+ "lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts :: Phase 10 \u2014 P2 launch gate (single hard assertion) > all Phase 10 P2 acceptance criteria are met (launch gate)"
+]

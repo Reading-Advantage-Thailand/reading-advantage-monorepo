@@ -1,0 +1,202 @@
+From 688fdec11d9bc0ff086abe64042ac3885b88602e Mon Sep 17 00:00:00 2001
+From: Daniel Bo <bodangren@gmail.com>
+Date: Wed, 2 Dec 2026 17:59:31 +0700
+Subject: [PATCH] chore(ts7): p6.0 package-scope g1-g3 hunks (track_id:
+ typescript7_native_migration_20260710)
+
+---
+ packages/advantage-play-kit-3d/tsconfig.json                 | 1 +
+ .../__tests__/scaffold-runtime.integration.test.ts           | 5 ++---
+ packages/auth-client/tsconfig.json                           | 1 +
+ packages/auth/tsconfig.json                                  | 1 +
+ packages/codecamp-knowledge/tsconfig.json                    | 1 +
+ packages/db/tsconfig.build.json                              | 1 +
+ packages/db/tsconfig.json                                    | 1 +
+ packages/game-cartridges/tsconfig.json                       | 1 +
+ packages/game-contracts/tsconfig.json                        | 1 +
+ packages/integrations/github/tsconfig.json                   | 1 +
+ packages/mastery-runtime-compat/tsconfig.json                | 1 +
+ packages/sales-knowledge/tsconfig.json                       | 2 +-
+ packages/types/tsconfig.json                                 | 1 +
+ packages/webhooks/tsconfig.json                              | 1 +
+ 14 files changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/packages/advantage-play-kit-3d/tsconfig.json b/packages/advantage-play-kit-3d/tsconfig.json
+index a98518f7c..98ddbb37f 100644
+--- a/packages/advantage-play-kit-3d/tsconfig.json
++++ b/packages/advantage-play-kit-3d/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src",
+     "target": "ES2023",
+diff --git a/packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts b/packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts
+index ac3a5919c..e1ed57b2c 100644
+--- a/packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts
++++ b/packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts
+@@ -34,13 +34,12 @@ describe("generated cartridge runtime", () => {
+       }
+       writeFileSync(join(outputDirectory, "tsconfig.json"), JSON.stringify({
+         compilerOptions: {
+-          baseUrl: REPO_ROOT,
+           jsx: "react-jsx",
+           module: "ESNext",
+           moduleResolution: "Bundler",
+           paths: {
+-            "@reading-advantage/advantage-play-kit/*": ["packages/advantage-play-kit/src/*/index.ts"],
+-            "@reading-advantage/game-contracts": ["packages/game-contracts/src/index.ts"],
++            "@reading-advantage/advantage-play-kit/*": ["../packages/advantage-play-kit/src/*/index.ts"],
++            "@reading-advantage/game-contracts": ["../packages/game-contracts/src/index.ts"],
+           },
+           skipLibCheck: true,
+           strict: true,
+diff --git a/packages/auth-client/tsconfig.json b/packages/auth-client/tsconfig.json
+index 5c9a4860d..d13f106a5 100644
+--- a/packages/auth-client/tsconfig.json
++++ b/packages/auth-client/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src",
+     "jsx": "react-jsx"
+diff --git a/packages/auth/tsconfig.json b/packages/auth/tsconfig.json
+index c17da14a9..abf5b3840 100644
+--- a/packages/auth/tsconfig.json
++++ b/packages/auth/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/codecamp-knowledge/tsconfig.json b/packages/codecamp-knowledge/tsconfig.json
+index 200580bf8..0a567769e 100644
+--- a/packages/codecamp-knowledge/tsconfig.json
++++ b/packages/codecamp-knowledge/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "../config/tsconfig/base.json",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/db/tsconfig.build.json b/packages/db/tsconfig.build.json
+index d073119dd..07586853d 100644
+--- a/packages/db/tsconfig.build.json
++++ b/packages/db/tsconfig.build.json
+@@ -1,5 +1,6 @@
+ {
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src",
+     "target": "ES2022",
+diff --git a/packages/db/tsconfig.json b/packages/db/tsconfig.json
+index d4e78a4c6..18ad5fa82 100644
+--- a/packages/db/tsconfig.json
++++ b/packages/db/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/game-cartridges/tsconfig.json b/packages/game-cartridges/tsconfig.json
+index d2e0d930b..27424490b 100644
+--- a/packages/game-cartridges/tsconfig.json
++++ b/packages/game-cartridges/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/game-contracts/tsconfig.json b/packages/game-contracts/tsconfig.json
+index a12a27a90..fe33012fd 100644
+--- a/packages/game-contracts/tsconfig.json
++++ b/packages/game-contracts/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "../config/tsconfig/base.json",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/integrations/github/tsconfig.json b/packages/integrations/github/tsconfig.json
+index c17da14a9..abf5b3840 100644
+--- a/packages/integrations/github/tsconfig.json
++++ b/packages/integrations/github/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/mastery-runtime-compat/tsconfig.json b/packages/mastery-runtime-compat/tsconfig.json
+index a34530faf..f5d5a8f0f 100644
+--- a/packages/mastery-runtime-compat/tsconfig.json
++++ b/packages/mastery-runtime-compat/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "../config/tsconfig/base.json",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/sales-knowledge/tsconfig.json b/packages/sales-knowledge/tsconfig.json
+index baa49e30e..3c4bb59a2 100644
+--- a/packages/sales-knowledge/tsconfig.json
++++ b/packages/sales-knowledge/tsconfig.json
+@@ -4,7 +4,7 @@
+     "outDir": "./dist",
+     "rootDir": "./src",
+     "resolveJsonModule": true,
+-    "baseUrl": ".",
++    "types": ["node"],
+     "paths": {
+       "@reading-advantage/knowledge-space-core": [
+         "../knowledge-space-core/dist/index.d.ts"
+diff --git a/packages/types/tsconfig.json b/packages/types/tsconfig.json
+index c17da14a9..abf5b3840 100644
+--- a/packages/types/tsconfig.json
++++ b/packages/types/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/webhooks/tsconfig.json b/packages/webhooks/tsconfig.json
+index c17da14a9..abf5b3840 100644
+--- a/packages/webhooks/tsconfig.json
++++ b/packages/webhooks/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+-- 
+2.53.0
+

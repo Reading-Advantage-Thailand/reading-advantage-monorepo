@@ -1,0 +1,28 @@
+GATE=P7.1-types-candidate
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-accounts.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+START_EPOCH=1796245571
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=4.90
+MEMAVAIL_MB_START=17485
+SWAPFREE_KIB_START=3386300
+DISK_FREE_MB=484219
+COLD_STATE=1
+GENERATED_TYPES_PRESENT=1
+CHECK_TYPES_SCRIPT=tsc --noEmit && tsc --noEmit -p tsconfig.test.json
+
+SEG_1_CMD=tsc --noEmit
+SEG_1_EXIT=0
+SEG_1_DIAGNOSTICS=0
+
+SEG_2_CMD=tsc --noEmit -p tsconfig.test.json
+SEG_2_EXIT=0
+SEG_2_DIAGNOSTICS=0
+DIAGNOSTICS=0
+TSC_VERSION=Version 7.0.2
+SWAPFREE_KIB_END=3386500
+DISK_FREE_MB_END=484325
+EXIT=0
+ELAPSED_S=2

@@ -1,0 +1,28 @@
+GATE=P8.2-accounts-types-cand
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/accounts-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 types
+START_EPOCH=1796403088
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=6.35
+MEMAVAIL_MB_START=22970
+SWAPFREE_KIB_START=11650968
+DISK_FREE_MB=430931
+COLD_REMOVED=1
+COLD_STATE=1
+GENERATED_TYPES_PRESENT=1
+
+SEG_0_CMD=tsc --noEmit
+SEG_0_EXIT=0
+SEG_0_DIAGNOSTICS=0
+
+SEG_1_CMD=tsc --noEmit -p tsconfig.test.json
+SEG_1_EXIT=0
+SEG_1_DIAGNOSTICS=0
+DIAGNOSTICS=0
+TSC_VERSION=Version 7.0.2
+SWAPFREE_KIB_END=11644408
+DISK_FREE_MB_END=431036
+EXIT=0
+ELAPSED_S=2

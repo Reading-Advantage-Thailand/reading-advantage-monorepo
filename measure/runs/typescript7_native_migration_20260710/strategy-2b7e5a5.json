@@ -1,0 +1,55 @@
+{
+  "role": "strategy",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+  "status": "complete",
+  "kind": "amendment, record-only (orchestrator decisions 2026-12-02)",
+  "baseline_sha": "2b7e5a51afb3c7922f2505d4e969effe03d72a35",
+  "strategy_commit": "aeeb008a39b9e432269a64f4f331a2d9b32b540f",
+  "branch": "ts7/phase5-20261202",
+  "worktree": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+  "strategy_file": "measure/tracks/typescript7_native_migration_20260710/test-strategy.md",
+  "strategy_sections": ["header note", "7b.3 item 6", "7b.4 R4 and R10", "7b.5 P6.6 guard rows and G6.0", "7b.6 empty failing lists", "7b.7 BE-P6-3", "7b.11 Phase 8 and Phase 9 handoffs", "8 rows 55 to 58"],
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "phase_base_sha_changed": false,
+  "phase_base_capture_note": "tests read P6_PHASE_BASE from the environment and read the strategy file at that value; none runs git log on the strategy file; the capture command now returns the amendment commit and must not be re-run",
+  "decision_g6_0": {
+    "replaces": "the earlier default text of G6.0 where they conflict",
+    "reason": "the repository pin:refresh command writes four pins together and cannot refresh only the tree pins",
+    "written_fields": ["analyzerImplementationTreeSha256", "implementationAndTestTreeSha256"],
+    "recomputed_field": "reviewSubjectSha256 (computeAnalyzerReconciliationReviewSubjectSha256)",
+    "not_written": ["analyzerInputSnapshotSha256 (Phase 9)", "reportSha256s (Phase 8)"],
+    "forbidden": ["--acknowledge", "a new field", "a wider path list", "a new hash field"],
+    "manifest_diff": "three scalar lines only",
+    "verified_on_candidate_commit": "c932f44ce3540461bae2b9e547fa4254bde601cf (manifest diff three lines removed and three added; lock diff empty)",
+    "accepted_probe_state": "PIN_IMPL_TREE_MATCH=1, PIN_IMPL_AND_TEST_MATCH=1, PIN_INPUT_SNAPSHOT_MATCH=0 with the single input snapshot pin error"
+  },
+  "baseline_exception": {
+    "id": "BE-P6-3",
+    "gate": "P6.6-tests (the architecture-enforcement package suite) and later runs of it",
+    "test_file": "packages/architecture-enforcement/src/__tests__/architecture-v2-route-14d.test.ts",
+    "failing_test": "v2 four-file reconcile route (41e320d9d) > preview_stages_current_delta_and_rebinds_four_files",
+    "identifier": "Error: Architecture reconciliation preview found analyzer errors (same on both trees)",
+    "also_allowed_failure": "BE-P6-1 (architecture-reconciliation-cli path test), with its own identifier",
+    "must_pass": ["architecture-analyzer-cost.test.ts", "architecture-ci-input-pin.test.ts"],
+    "observation_logs": [
+      "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/P6.6-tests-control.log",
+      "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/P6.6-tests-candidate.log"
+    ],
+    "observed": "each tree: exit 1, two failed tests (BE-P6-1 and BE-P6-3), failure blocks of the BE-P6-3 test identical",
+    "owner_of_fix": "the analyzer report-hash and input pin refresh (Phase 8 and Phase 9)",
+    "pass_rule": "failing set of each tree holds only the BE-P6-1 and BE-P6-3 tests and is equal on both trees; identical failure line; cost and pin test files pass on the candidate; every other control-passing test passes on the candidate; any other failure or a tree difference fails"
+  },
+  "r4_clarification": {
+    "text": "a dependency declared in a task record that the manifest already holds at the previous task commit (carried, for example typescript5 in architecture-enforcement) needs no manifest diff and no lock diff; if every declared dependency is carried, R10 applies",
+    "guard_mismatch": "test_cand6_lock_scope requires each declared dependency line in the manifest diff and fails with: the manifest diff adds no typescript5 npm:typescript@5.9.3 for architecture-enforcement; a Red or Green round must change it; this amendment edits no test"
+  },
+  "r10_text_refreshed": "the guard was already changed by commit ef392a8ee and admits an empty declared map when the lock diff is empty, for any task; the strategy text now says so",
+  "empty_failing_lists": "valid with exit 0 and a labeled Tests <p> passed line with p of at least 1; an empty list with a non-zero exit is an aborted run and fails",
+  "not_changed_noted": "R10 says two lock changes only, but the guard also admits declared removals (P6.5)",
+  "heavy_commands_run": 0,
+  "installs_run": 0,
+  "plan_markers_changed": false,
+  "evidence_files_changed": false,
+  "tests_changed": false
+}

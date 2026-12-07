@@ -1,0 +1,565 @@
+
+   • Packages in scope: @reading-advantage/activity-react, @reading-advantage/activity-runtime, @reading-advantage/activity-tutorial, @reading-advantage/advantage-play-kit, @reading-advantage/advantage-play-kit-3d, @reading-advantage/avatar-kit, @reading-advantage/game-cartridges, @reading-advantage/game-cartridges-3d, @reading-advantage/game-contracts, @reading-advantage/integrations-github, @reading-advantage/read-along, @reading-advantage/scripts
+   • Running test in 12 packages
+   • Remote caching disabled, using shared worktree cache
+
+@reading-advantage/scripts:test: cache bypass, force executing 0764f4ee0d10e6d6
+@reading-advantage/scripts:test: $ node --test generateArticle.test.js
+@reading-advantage/scripts:test: ◇ injected env (0) from config.env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+@reading-advantage/scripts:test: prompt: Please write non-fiction article of about 920 words. Try to make the average sentence length 11 words and try to make the text somewhat predictable in the genre of Science and subgenre of Biology. The topic of the article is Cells Write it to a 4th grade reading level.
+@reading-advantage/scripts:test: is fiction: false
+@reading-advantage/scripts:test: modified: {
+@reading-advantage/scripts:test:   title: 'A Test Article',
+@reading-advantage/scripts:test:   content: 'First line. Second line.',
+@reading-advantage/scripts:test:   grade: 4
+@reading-advantage/scripts:test: }
+@reading-advantage/scripts:test: Error generating article: provider unavailable
+@reading-advantage/scripts:test: Error generating article: provider unavailable
+@reading-advantage/scripts:test: Error generating article: provider unavailable
+@reading-advantage/scripts:test: prompt: Please write non-fiction article of about 920 words. Try to make the average sentence length 11 words and try to make the text somewhat predictable in the genre of Science and subgenre of Biology. The topic of the article is Cells Write it to a 4th grade reading level.
+@reading-advantage/scripts:test: is fiction: false
+@reading-advantage/scripts:test: ✔ loads and returns one structured article through the installed client interface (1.441639ms)
+@reading-advantage/scripts:test: ✔ bounds retries and surfaces provider failure (0.596245ms)
+@reading-advantage/scripts:test: ✔ rejects a malformed structured response (0.231828ms)
+@reading-advantage/scripts:test: ℹ tests 3
+@reading-advantage/scripts:test: ℹ suites 0
+@reading-advantage/scripts:test: ℹ pass 3
+@reading-advantage/scripts:test: ℹ fail 0
+@reading-advantage/scripts:test: ℹ cancelled 0
+@reading-advantage/scripts:test: ℹ skipped 0
+@reading-advantage/scripts:test: ℹ todo 0
+@reading-advantage/scripts:test: ℹ duration_ms 114.359584
+@reading-advantage/read-along:test: cache bypass, force executing 1270f977c1d39ef9
+@reading-advantage/read-along:test: $ vitest run
+@reading-advantage/read-along:test: 
+@reading-advantage/read-along:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/read-along[39m
+@reading-advantage/read-along:test: 
+@reading-advantage/read-along:test:  [32m✓[39m __tests__/phase2-package-copy.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/read-along:test:  [32m✓[39m lib/__tests__/position.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/read-along:test:  [32m✓[39m lib/__tests__/highlight-contrast.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/read-along:test:  [32m✓[39m __tests__/phase2-timing.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 71[2mms[22m[39m
+@reading-advantage/read-along:test:  [32m✓[39m lib/__tests__/profile.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/read-along:test:  [32m✓[39m lib/__tests__/align.test.ts [2m([22m[2m42 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+@reading-advantage/read-along:test:  [32m✓[39m __tests__/phase7-mark-after-stop.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+@reading-advantage/read-along:test: [90mstdout[2m | __tests__/phase7-adversarial.test.tsx[2m > [22m[2mlabels[2m > [22m[2mthe rows ran and the fixture marks a word before each stop (A4)
+@reading-advantage/read-along:test: [22m[39mrows=4
+@reading-advantage/read-along:test: mutants_killed=4
+@reading-advantage/read-along:test: 
+@reading-advantage/read-along:test: [90mstdout[2m | __tests__/phase7-adversarial.test.tsx
+@reading-advantage/read-along:test: [22m[39mrows=4
+@reading-advantage/read-along:test: mutants_killed=4
+@reading-advantage/read-along:test: 
+@reading-advantage/read-along:test:  [32m✓[39m __tests__/phase7-adversarial.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+@reading-advantage/read-along:test:  [32m✓[39m components/read-along/__tests__/phase3-a11y.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+@reading-advantage/read-along:test: [90mstderr[2m | components/read-along/__tests__/read-along-passage.test.tsx[2m > [22m[2mReadAlongPassage[2m > [22m[2mrenders the sentence menu of the host and calls its callback
+@reading-advantage/read-along:test: [22m[39mIn HTML, <div> cannot be a descendant of <p>.
+@reading-advantage/read-along:test: This will cause a hydration error.
+@reading-advantage/read-along:test: 
+@reading-advantage/read-along:test:   <ReadAlongPassage sentences={[...]} passage="" position={{...}} active={false} onTranslate={function Mock} ...>
+@reading-advantage/read-along:test:     <div className="flex flex-...">
+@reading-advantage/read-along:test: >     <p className="mb-4 indent-8 whitespace-pre-wrap">
+@reading-advantage/read-along:test:         <span>
+@reading-advantage/read-along:test: >         <div data-menu={0}>
+@reading-advantage/read-along:test:           ...
+@reading-advantage/read-along:test: 
+@reading-advantage/read-along:test: <p> cannot contain a nested <div>.
+@reading-advantage/read-along:test: See this log for the ancestor stack trace.
+@reading-advantage/read-along:test: 
+@reading-advantage/read-along:test:  [32m✓[39m components/read-along/__tests__/read-along-passage.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[32m 141[2mms[22m[39m
+@reading-advantage/read-along:test:  [32m✓[39m components/read-along/__tests__/read-along-player.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 186[2mms[22m[39m
+@reading-advantage/read-along:test: 
+@reading-advantage/read-along:test: [2m Test Files [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+@reading-advantage/read-along:test: [2m      Tests [22m [1m[32m122 passed[39m[22m[90m (122)[39m
+@reading-advantage/read-along:test: [2m   Start at [22m 02:55:39
+@reading-advantage/read-along:test: [2m   Duration [22m 1.04s[2m (transform 388ms, setup 0ms, import 1.16s, tests 608ms, environment 2.66s)[22m
+@reading-advantage/read-along:test: 
+@reading-advantage/practice-core:build: cache bypass, force executing 2a8ba35f2145e0c4
+@reading-advantage/practice-core:build: $ tsc
+@reading-advantage/integrations-github:test: cache bypass, force executing bcef94d75f71eaa8
+@reading-advantage/integrations-github:test: $ vitest run
+@reading-advantage/integrations-github:test: 
+@reading-advantage/integrations-github:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/integrations/github[39m
+@reading-advantage/integrations-github:test: 
+@reading-advantage/integrations-github:test:  [32m✓[39m src/__tests__/factory.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/integrations-github:test:  [32m✓[39m src/__tests__/client.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/integrations-github:test: 
+@reading-advantage/integrations-github:test: [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+@reading-advantage/integrations-github:test: [2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+@reading-advantage/integrations-github:test: [2m   Start at [22m 02:55:41
+@reading-advantage/integrations-github:test: [2m   Duration [22m 146ms[2m (transform 33ms, setup 0ms, import 81ms, tests 18ms, environment 0ms)[22m
+@reading-advantage/integrations-github:test: 
+@reading-advantage/game-contracts:build: cache bypass, force executing 66569241d6378daf
+@reading-advantage/game-contracts:build: $ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+@reading-advantage/game-contracts:build: [34mCLI[39m Building entry: src/index.ts
+@reading-advantage/game-contracts:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/game-contracts:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/game-contracts:build: [34mCLI[39m Target: es2022
+@reading-advantage/game-contracts:build: [34mESM[39m Build start
+@reading-advantage/game-contracts:build: [32mESM[39m [1mdist/index.js [22m[32m59.97 KB[39m
+@reading-advantage/game-contracts:build: [32mESM[39m ⚡️ Build success in 19ms
+@reading-advantage/activity-tutorial:test: cache bypass, force executing 89ebddf877302cc0
+@reading-advantage/activity-tutorial:test: $ vitest run --maxWorkers=1
+@reading-advantage/activity-tutorial:test: 
+@reading-advantage/activity-tutorial:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/activity-tutorial[39m
+@reading-advantage/activity-tutorial:test: 
+@reading-advantage/activity-tutorial:test:  [32m✓[39m src/__tests__/protocol.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+@reading-advantage/activity-tutorial:test: 
+@reading-advantage/activity-tutorial:test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+@reading-advantage/activity-tutorial:test: [2m      Tests [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+@reading-advantage/activity-tutorial:test: [2m   Start at [22m 02:55:42
+@reading-advantage/activity-tutorial:test: [2m   Duration [22m 237ms[2m (transform 66ms, setup 0ms, import 100ms, tests 45ms, environment 0ms)[22m
+@reading-advantage/activity-tutorial:test: 
+@reading-advantage/avatar-kit:test: cache bypass, force executing c013c14ae7ad1550
+@reading-advantage/avatar-kit:test: $ vitest run
+@reading-advantage/avatar-kit:test: 
+@reading-advantage/avatar-kit:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/avatar-kit[39m
+@reading-advantage/avatar-kit:test: 
+@reading-advantage/avatar-kit:test:  [32m✓[39m src/__tests__/starters.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/avatar-kit:test:  [32m✓[39m src/__tests__/portrait.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/avatar-kit:test:  [32m✓[39m src/__tests__/loadout.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/avatar-kit:test: 
+@reading-advantage/avatar-kit:test: [2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+@reading-advantage/avatar-kit:test: [2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+@reading-advantage/avatar-kit:test: [2m   Start at [22m 02:55:43
+@reading-advantage/avatar-kit:test: [2m   Duration [22m 175ms[2m (transform 130ms, setup 0ms, import 191ms, tests 25ms, environment 0ms)[22m
+@reading-advantage/avatar-kit:test: 
+@reading-advantage/game-contracts:test: cache bypass, force executing 132f07ad400b29a3
+@reading-advantage/game-contracts:test: $ vitest run
+@reading-advantage/game-contracts:test: 
+@reading-advantage/game-contracts:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/game-contracts[39m
+@reading-advantage/game-contracts:test: 
+@reading-advantage/game-contracts:test:  [32m✓[39m src/__tests__/avatar.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/game-contracts:test:  [32m✓[39m src/__tests__/class-quest.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/game-contracts:test:  [32m✓[39m src/__tests__/host-proof-bindings.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/game-contracts:test:  [32m✓[39m src/__tests__/challenges.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/game-contracts:test:  [32m✓[39m src/__tests__/barrel.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/game-contracts:test:  [32m✓[39m src/__tests__/architecture-policy.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/game-contracts:test:  [32m✓[39m src/__tests__/educational-io.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/game-contracts:test:  [32m✓[39m src/__tests__/story-input.test.ts [2m([22m[2m32 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+@reading-advantage/game-contracts:test:  [32m✓[39m src/__tests__/evidence.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+@reading-advantage/game-contracts:test:  [32m✓[39m src/__tests__/listening.test.ts [2m([22m[2m45 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+@reading-advantage/game-contracts:test:  [32m✓[39m src/__tests__/multiplayer.test.ts [2m([22m[2m115 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+@reading-advantage/game-contracts:test:  [32m✓[39m src/__tests__/contracts.types.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+@reading-advantage/game-contracts:test:  [32m✓[39m src/__tests__/rpg.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/game-contracts:test:  [32m✓[39m src/__tests__/phaser-version.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+@reading-advantage/game-contracts:test: 
+@reading-advantage/game-contracts:test: [2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+@reading-advantage/game-contracts:test: [2m      Tests [22m [1m[32m290 passed[39m[22m[90m (290)[39m
+@reading-advantage/game-contracts:test: [2m   Start at [22m 02:55:44
+@reading-advantage/game-contracts:test: [2m   Duration [22m 394ms[2m (transform 751ms, setup 0ms, import 1.44s, tests 194ms, environment 2ms)[22m
+@reading-advantage/game-contracts:test: 
+@reading-advantage/activity-runtime:build: cache bypass, force executing 0c681cddfe0b001d
+@reading-advantage/activity-runtime:build: $ node scripts/clean-dist.mjs && tsc
+@reading-advantage/advantage-play-kit:build: cache bypass, force executing acb3edbec1261f3c
+@reading-advantage/advantage-play-kit:build: $ tsc
+@reading-advantage/advantage-play-kit:test: cache bypass, force executing 918a19041551a2c6
+@reading-advantage/advantage-play-kit:test: $ vitest run
+@reading-advantage/advantage-play-kit:test: 
+@reading-advantage/advantage-play-kit:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/advantage-play-kit[39m
+@reading-advantage/advantage-play-kit:test: 
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/standard-pack-acceptance.integration.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 750[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m pins the exact catalog artifact and enforceable downstream rules [33m 748[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/standard-pack-release.integration.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 867[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m binds the generated catalog to its exact catalog and source-receipt SHA-256 digests [33m 865[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/presentation/__tests__/game-tutorial-screen.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 760[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m renders a semantic step card with complete title, explanation, progress, target, action, and consequence feedback [33m 329[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/semantic-product-bindings-v2.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 781[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m returns deterministic descriptor-parity registrations with release, source, and attribution integrity [33m 430[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m rejects direct paths and never expands repeated requirements into full-pack output [33m 342[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/standard-asset-library.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1130[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m contains a valid first curated batch spanning the initial asset families [33m 1125[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/standard-pack-suitability.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 973[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m searches and technically compares only accepted resolver entries without social verdicts [33m 830[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/react/teacher-challenge-panel.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 1156[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/presentation/__tests__/game-tutorial-controller.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 1011[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m gates one tutorial canvas behind briefing Start and wires the cartridge action driver [33m 513[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/scaffolding/__tests__/scaffold-runtime.integration.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2038[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m compiles, registers, launches, handles pointer and keyboard input, completes once, and cleans up [33m 2036[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/presentation/__tests__/game-briefing-screen.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 505[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/audio/__tests__/playback-controller.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 543[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m scripts/check-standard-asset-boundaries.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 465[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m has a finite default scope and current host/cartridge sources satisfy it [33m 442[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/presentation/__tests__/game-presentation.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 654[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/presentation/__tests__/rpg-reward-panel.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 407[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/existing-core-suitability.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 507[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/react/student-challenge-catalog-panel.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 451[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/react/use-student-rpg.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 451[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/asset-contract-v2.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 458[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m selects semantic states into descriptor-owned image, clip, tileset, UI, and audio behavior [33m 393[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/presentation/__tests__/rpg-reward-disclosure.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 266[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m scripts/materialize-standard-pack.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 358[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/asset-contract-v2-adversarial.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 472[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m rejects two descriptor identities that alias the same physical catalog source [33m 446[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/react/use-student-challenge-run.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 258[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/presentation/__tests__/rpg-unlock-notice.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 273[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/audio/__tests__/answer-choice-controller.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 192[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/react/student-rpg-catalog-panel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 261[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/presentation/__tests__/game-tutorial-qc-fixtures.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 246[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/semantic-product-bindings.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 193[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/guards/__tests__/accepted-inputs-checker-paths.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 191[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/runtime/runtime.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 176[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/presentation/__tests__/game-tutorial-runtime.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 97[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/qc/__tests__/standard-pack-suitability-qc.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/react/standard-asset-gallery.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 193[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/guards/__tests__/architecture-guards.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/runtime/input.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/qc/__tests__/qc-kit.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/responsive/browser-safe-area.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/standard-pack-suitability-ingestion-negative.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/presentation/__tests__/game-tutorial-contract.test.ts [2m([22m[2m46 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/editions/required-pack.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/editions/editions.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/responsive/__tests__/responsive-composition.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m scripts/verify-standard-pack-parity.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/runtime/phaser-factory.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/scaffolding/__tests__/scaffold.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/standard-pack-release.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/systems/__tests__/result-accounting.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/presentation/__tests__/game-tutorial-leak.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/standard-pack-legacy-source-packet.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/systems/__tests__/multiplayer-session.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/guards/__tests__/accepted-inputs.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/presentation/__tests__/game-briefing-contract.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/scaffolding/__tests__/cartridge-manifest.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/scaffolding/__tests__/exemplar.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/react/apk-game-host.test.tsx [2m([22m[2m106 tests[22m[2m)[22m[33m 7575[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m tracks the live reduced-motion preference for Practice and removes its listener [33m 472[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/runtime/actor-sprites.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/audio/__tests__/browser-playback.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/systems/__tests__/grid-navigation.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/testing/test-kit.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/systems/__tests__/language-target-progression.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/standard-pack-additive-release.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/standard-asset-contract.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/systems/__tests__/nonempty-content.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/standard-pack-suitability-comparison-fixtures.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/systems/__tests__/gameplay-primitives.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/systems/__tests__/capability-manifest.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/presentation/__tests__/standard-game-experience.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/systems/__tests__/single-completion.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/systems/__tests__/input-actions.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/systems/__tests__/time-threshold.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/guards/__tests__/blocked-scopes.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/testing/__tests__/deterministic-fixtures.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/systems/__tests__/bounded-frame-loop.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/testing/__tests__/assertions.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/presentation/__tests__/game-tutorial-documentation.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/assets-public-api.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/diagnostics/__tests__/structured-error.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/responsive/__tests__/renderer.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/guards/__tests__/legacy-edition-policy.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:  [32m✓[39m src/assets/standard-pack-ingestion-ledger.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 19416[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m accepts only hash-bound ingest evidence with root predecessor, distinct successor, and no authority [33m 1665[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m rejects a distinct successor batch fork from a fresh index after restart [33m 4022[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m issues a real B1 successor catalog and carries its accepted identities into the next index [33m 4815[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m rehydrates persisted B1 evidence without granting production authority [33m 4177[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m rejects a successor catalog that smuggles an unreviewed asset beside a validated ingestion [33m 1801[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test:      [33m[2m✓[22m[39m accepts B2 only when its receipt pins B1 and preserves B1 history [33m 2845[2mms[22m[39m
+@reading-advantage/advantage-play-kit:test: 
+@reading-advantage/advantage-play-kit:test: [2m Test Files [22m [1m[32m79 passed[39m[22m[90m (79)[39m
+@reading-advantage/advantage-play-kit:test: [2m      Tests [22m [1m[32m755 passed[39m[22m[90m (755)[39m
+@reading-advantage/advantage-play-kit:test: [2m   Start at [22m 02:55:46
+@reading-advantage/advantage-play-kit:test: [2m   Duration [22m 20.81s[2m (transform 3.65s, setup 0ms, import 10.80s, tests 44.91s, environment 63.31s)[22m
+@reading-advantage/advantage-play-kit:test: 
+@reading-advantage/activity-react:build: cache bypass, force executing b4bba9cb42b1aaa8
+@reading-advantage/activity-react:build: $ node scripts/clean-dist.mjs && tsc
+@reading-advantage/activity-runtime:test: cache bypass, force executing b8a0285ff580b6a9
+@reading-advantage/activity-runtime:test: $ vitest run --maxWorkers=1
+@reading-advantage/activity-runtime:test: 
+@reading-advantage/activity-runtime:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/activity-runtime[39m
+@reading-advantage/activity-runtime:test: 
+@reading-advantage/activity-runtime:test:  [32m✓[39m src/__tests__/edge-cases.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+@reading-advantage/activity-runtime:test:  [32m✓[39m src/__tests__/integrity.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/activity-runtime:test:  [32m✓[39m src/__tests__/activity-contract.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/activity-runtime:test:  [32m✓[39m src/__tests__/evidence-sink.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/activity-runtime:test:  [32m✓[39m src/__tests__/practice-mapping.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/activity-runtime:test:  [32m✓[39m src/__tests__/persistence.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/activity-runtime:test:  [32m✓[39m src/__tests__/authoring-validator.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/activity-runtime:test:  [32m✓[39m src/__tests__/high-contracts.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/activity-runtime:test:  [32m✓[39m src/__tests__/transport.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/activity-runtime:test:  [32m✓[39m src/__tests__/state-machine.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/activity-runtime:test:  [32m✓[39m src/__tests__/boundary.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/activity-runtime:test:  [32m✓[39m src/__tests__/public-surface.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/activity-runtime:test: 
+@reading-advantage/activity-runtime:test: [2m Test Files [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+@reading-advantage/activity-runtime:test: [2m      Tests [22m [1m[32m66 passed[39m[22m[90m (66)[39m
+@reading-advantage/activity-runtime:test: [2m   Start at [22m 02:56:08
+@reading-advantage/activity-runtime:test: [2m   Duration [22m 1.94s[2m (transform 144ms, setup 0ms, import 755ms, tests 148ms, environment 1ms)[22m
+@reading-advantage/activity-runtime:test: 
+@reading-advantage/game-cartridges:test: cache bypass, force executing 8983f75651ded8f0
+@reading-advantage/game-cartridges:test: $ vitest run
+@reading-advantage/game-cartridges:test: 
+@reading-advantage/game-cartridges:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/game-cartridges[39m
+@reading-advantage/game-cartridges:test: 
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/maps/dungeon-liberator-map.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/maps/labyrinth-goblin-king-map.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 134[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-spellweavers-run.mechanics.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 76[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-griffin-riders-escape.responsive.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 86[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/realm-carver.test.ts [2m([22m[2m34 tests[22m[2m)[22m[32m 87[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/potion-rush.test.ts [2m([22m[2m29 tests[22m[2m)[22m[32m 99[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/paladins-twin-soul.test.ts [2m([22m[2m33 tests[22m[2m)[22m[32m 111[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/abyssal-well.test.ts [2m([22m[2m33 tests[22m[2m)[22m[32m 118[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/gryphon-patrol.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 91[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/rune-match.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 199[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/castle-defense.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 99[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/wizard-graveyard-map.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 73[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/maps/enchanted-library-map.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/catalog.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1020[2mms[22m[39m
+@reading-advantage/game-cartridges:test:      [33m[2m✓[22m[39m exposes the 28 immutable entries and matching lazy loaders [33m 346[2mms[22m[39m
+@reading-advantage/game-cartridges:test:      [33m[2m✓[22m[39m keeps catalog metadata aligned with every loaded manifest [33m 664[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/maps/realm-carver-map.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/rpg-battle.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 69[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/magic-defense.test.ts [2m([22m[2m29 tests[22m[2m)[22m[32m 72[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/griffin-sky-joust.test.ts [2m([22m[2m32 tests[22m[2m)[22m[32m 78[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/rune-forge-chamber.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/archers-revenge.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/dungeon-liberator.test.ts [2m([22m[2m33 tests[22m[2m)[22m[32m 81[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/wizard-vs-zombie.test.ts [2m([22m[2m64 tests[22m[2m)[22m[33m 605[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/dragon-flight.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 73[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/storm-castle-tower.test.ts [2m([22m[2m29 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/maps/shadow-gate-dungeon-map.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/maps/astral-mage-map.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 71[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/maps/devourer-slime-map.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 64[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/maps/village-guardian-map.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/devourer-slime.test.ts [2m([22m[2m33 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/haunted-library.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/existing-core-cutover.red.test.ts [2m([22m[2m38 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/enchanted-library.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/village-guardian.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-dragon-rider.responsive.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 31[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/alchemists-synthesis.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-dragon-rider.mechanics.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 39[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-griffin-riders-escape.mechanics.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-dragon-rider.learning.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 28[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-shadow-gate-dungeon.responsive.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/maps/standard-play-map.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-shadow-gate-dungeon.learning.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/shadow-gate-dungeon.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-labyrinth-goblin-king.responsive.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/labyrinth-goblin-king.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/astral-mage.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/sorcerer-ziggurat.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-completion.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/existing-core-host-proof-parity.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-shadow-gate-dungeon.mechanics.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 24[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-phase3-adversarial.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/standard-experience.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/catalog-standard-art.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/spellweavers-run.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/wizard-zombie-behavior.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-scene-labels.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-labyrinth-goblin-king.mechanics.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-labyrinth-goblin-king.learning.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-griffin-riders-escape.learning.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-spellweavers-run.learning.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/legacy-traversal-spellweavers-run.responsive.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/flight-parallax.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/game-cartridges:test:  [32m✓[39m src/existing-core-cutover.semantic-candidates.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+@reading-advantage/game-cartridges:test: 
+@reading-advantage/game-cartridges:test: [2m Test Files [22m [1m[32m62 passed[39m[22m[90m (62)[39m
+@reading-advantage/game-cartridges:test: [2m      Tests [22m [1m[32m800 passed[39m[22m[90m (800)[39m
+@reading-advantage/game-cartridges:test: [2m   Start at [22m 02:56:11
+@reading-advantage/game-cartridges:test: [2m   Duration [22m 12.00s[2m (transform 11.62s, setup 0ms, import 27.69s, tests 4.65s, environment 7ms)[22m
+@reading-advantage/game-cartridges:test: 
+@reading-advantage/advantage-play-kit-3d:test: cache bypass, force executing 5d59421796fe18f1
+@reading-advantage/advantage-play-kit-3d:test: $ vitest run
+@reading-advantage/advantage-play-kit-3d:test: 
+@reading-advantage/advantage-play-kit-3d:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/advantage-play-kit-3d[39m
+@reading-advantage/advantage-play-kit-3d:test: 
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/i18n.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/model-pack.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/sprite-asset.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/rng.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/sim.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/contracts.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/device.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/spread.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/avatar-price.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/avatar-portrait.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/view2d.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/factory.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/arena.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 233[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/renderer-setting.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/results.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test: Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/story-game-answer-audio.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 97[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test: Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+@reading-advantage/advantage-play-kit-3d:test:  [32m✓[39m src/__tests__/story-game.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 163[2mms[22m[39m
+@reading-advantage/advantage-play-kit-3d:test: 
+@reading-advantage/advantage-play-kit-3d:test: [2m Test Files [22m [1m[32m17 passed[39m[22m[90m (17)[39m
+@reading-advantage/advantage-play-kit-3d:test: [2m      Tests [22m [1m[32m175 passed[39m[22m[90m (175)[39m
+@reading-advantage/advantage-play-kit-3d:test: [2m   Start at [22m 02:56:24
+@reading-advantage/advantage-play-kit-3d:test: [2m   Duration [22m 1.47s[2m (transform 2.11s, setup 0ms, import 3.79s, tests 727ms, environment 1.77s)[22m
+@reading-advantage/advantage-play-kit-3d:test: 
+@reading-advantage/advantage-play-kit-3d:build: cache bypass, force executing 252ec95af0620bfa
+@reading-advantage/advantage-play-kit-3d:build: $ tsc -p tsconfig.build.json
+@reading-advantage/activity-react:test: cache bypass, force executing ae0e011c65db39d8
+@reading-advantage/activity-react:test: $ vitest run --maxWorkers=1
+@reading-advantage/activity-react:test: 
+@reading-advantage/activity-react:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/activity-react[39m
+@reading-advantage/activity-react:test: 
+@reading-advantage/activity-react:test:  [32m✓[39m src/__tests__/interactive-player.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[32m 287[2mms[22m[39m
+@reading-advantage/activity-react:test:  [32m✓[39m src/__tests__/tutorial-activity-panel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 137[2mms[22m[39m
+@reading-advantage/activity-react:test:  [32m✓[39m src/__tests__/package-boundaries.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+@reading-advantage/activity-react:test:  [32m✓[39m src/__tests__/controller-adapters.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/activity-react:test:  [32m✓[39m src/__tests__/player-policy.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/activity-react:test: 
+@reading-advantage/activity-react:test: [2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+@reading-advantage/activity-react:test: [2m      Tests [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+@reading-advantage/activity-react:test: [2m   Start at [22m 02:56:26
+@reading-advantage/activity-react:test: [2m   Duration [22m 3.21s[2m (transform 113ms, setup 474ms, import 129ms, tests 471ms, environment 1.69s)[22m
+@reading-advantage/activity-react:test: 
+@reading-advantage/game-cartridges-3d:test: cache bypass, force executing cebea640f0457aab
+@reading-advantage/game-cartridges-3d:test: $ vitest run
+@reading-advantage/game-cartridges-3d:test: 
+@reading-advantage/game-cartridges-3d:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/game-cartridges-3d[39m
+@reading-advantage/game-cartridges-3d:test: 
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/hero-vs-zombie/rules.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 510[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:      [33m[2m✓[22m[39m only known events; every body inside the yard; charges 0 to 3; the round word has an orb [33m 315[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/rune-match/rules.test.ts [2m([22m[2m108 tests[22m[2m)[22m[33m 561[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/village-guardian/bot.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 597[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/shadow-gate-dungeon/bot.test.ts [2m([22m[2m81 tests[22m[2m)[22m[33m 681[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/dungeon-liberator/bot.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 693[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/dungeon-liberator/rules.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 1078[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:      [33m[2m✓[22m[39m skeletons patrol and bounce off the walls [33m 324[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:      [33m[2m✓[22m[39m the Knight, the villagers, and the skeletons stay in the room under random steering (property) [33m 643[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/packs/sync-assets.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 356[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:      [33m[2m✓[22m[39m replaces each 3D pack folder and keeps the app avatar pack [33m 354[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/devourer-slime/rules.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 1125[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:      [33m[2m✓[22m[39m the slime, the bubbles, and the guards stay in the clearing under random steering (property) [33m 782[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/potion-rush/rules.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 253[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/griffin-sky-joust/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 367[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:      [33m[2m✓[22m[39m same seed + same commands at the same steps -> same events and snapshot [33m 363[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/village-guardian/rules.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 246[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/griffin-sky-joust/rules.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 1401[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:      [33m[2m✓[22m[39m one sentence item per sentence; attempts = wrong strikes + 1; valid against the schema [33m 318[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:      [33m[2m✓[22m[39m speed never changes the evidence or the XP of a clean game [33m 409[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/labyrinth/bot.test.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 1394[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/realm-carver/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 167[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/labyrinth/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 110[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/potion-rush/bot.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 114[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/griffin-riders-escape/bot.test.ts [2m([22m[2m61 tests[22m[2m)[22m[32m 149[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/castle-defense/driver.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 203[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/gryphon-patrol/rules.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 118[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/i18n-scan.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 237[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/devourer-slime/bot.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 161[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/enchanted-library/rules.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 131[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/rune-match/bot.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 139[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/realm-carver/bot.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 2021[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/dragon-flight/rules.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 101[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/dungeon-liberator/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 94[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/village-guardian/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 95[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/labyrinth/rules.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 83[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/storm-castle-tower/bot.test.ts [2m([22m[2m50 tests[22m[2m)[22m[32m 190[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/castle-defense/bot.test.ts [2m([22m[2m34 tests[22m[2m)[22m[32m 102[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/realm-carver/rules.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 99[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/rune-forge-chamber/bot.test.ts [2m([22m[2m49 tests[22m[2m)[22m[32m 76[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/haunted-library/bot.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 73[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/hero-vs-zombie/bot.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 69[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/paladins-twin-soul/bot.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 64[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/enchanted-library/bot.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 68[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/sorcerer-ziggurat/bot.test.ts [2m([22m[2m49 tests[22m[2m)[22m[32m 106[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/magic-defense/bot.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 76[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/griffin-sky-joust/bot.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 2638[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:      [33m[2m✓[22m[39m seed 1 helper false plays the-school-garden to the end [33m 406[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:      [33m[2m✓[22m[39m seed 5 helper false plays the-school-garden to the end [33m 314[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/rpg-battle/bot.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/hero-vs-zombie/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/shadow-gate-dungeon/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/gryphon-patrol/bot.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 59[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/shadow-gate-dungeon/rules.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/astral-mage/rules.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 59[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/griffin-riders-escape/rules.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/rpg-battle/rules.test.ts [2m([22m[2m52 tests[22m[2m)[22m[32m 79[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/haunted-library/rules.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/dragon-rider/bot.test.ts [2m([22m[2m50 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/archers-revenge/bot.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/rune-forge-chamber/rules.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/astral-mage/bot.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/archers-revenge/rules.test.ts [2m([22m[2m46 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/dragon-rider/rules.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/sorcerer-ziggurat/rules.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/packs/pack-loader.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 50[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/spellweavers-run/bot.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/rpg-battle/driver.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 50[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/abyssal-well/rules.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/magic-defense/rules.test.ts [2m([22m[2m49 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/storm-castle-tower/rules.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/spellweavers-run/rules.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/paladins-twin-soul/rules.test.ts [2m([22m[2m54 tests[22m[2m)[22m[32m 50[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/griffin-riders-escape/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/abyssal-well/bot.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/castle-defense/rules.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/haunted-library/replay.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/dragon-flight/bot.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/dragon-flight/answer-audio.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/packs/budget.test.ts [2m([22m[2m40 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/hero-vs-zombie/answer-audio.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 68[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/devourer-slime/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/rune-match/replay.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/magic-defense/driver.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/dragon-rider/answer-audio.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/alchemists-synthesis/bot.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/alchemists-synthesis/rules.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/packs/sprite-parity.test.ts [2m([22m[2m94 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/astral-mage/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/paladins-twin-soul/replay.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/packs/pack-bindings.test.ts [2m([22m[2m57 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/archers-revenge/driver.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/rune-forge-chamber/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/shared/challenge.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/shared/xp-display.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/gryphon-patrol/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/rpg-battle/replay.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/castle-defense/replay.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/storm-castle-tower/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/enchanted-library/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/magic-defense/manifest.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/archers-revenge/manifest.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/labyrinth/view.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/labyrinth/mazes.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/shared/answer-audio.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/rune-match/driver.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/rpg-battle/manifest.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/spellweavers-run/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/abyssal-well/manifest.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/potion-rush/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/rune-forge-chamber/manifest.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/archers-revenge/replay.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/haunted-library/manifest.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/castle-defense/manifest.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/dragon-flight/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/abyssal-well/replay.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/realm-carver/manifest.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/alchemists-synthesis/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/sorcerer-ziggurat/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/hero-vs-zombie/input.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/sorcerer-ziggurat/manifest.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/spellweavers-run/manifest.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/alchemists-synthesis/manifest.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/magic-defense/replay.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/shadow-gate-dungeon/manifest.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/enchanted-library/manifest.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/village-guardian/manifest.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/labyrinth/turns.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/dragon-rider/manifest.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/gryphon-patrol/manifest.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/paladins-twin-soul/driver.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/griffin-riders-escape/manifest.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/griffin-sky-joust/manifest.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/storm-castle-tower/manifest.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/dragon-rider/replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/astral-mage/manifest.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/paladins-twin-soul/manifest.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test:  [32m✓[39m tests/shared/battle.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/game-cartridges-3d:test: 
+@reading-advantage/game-cartridges-3d:test: [2m Test Files [22m [1m[32m128 passed[39m[22m[90m (128)[39m
+@reading-advantage/game-cartridges-3d:test: [2m      Tests [22m [1m[32m2011 passed[39m[22m[90m (2011)[39m
+@reading-advantage/game-cartridges-3d:test: [2m   Start at [22m 02:56:30
+@reading-advantage/game-cartridges-3d:test: [2m   Duration [22m 6.02s[2m (transform 9.55s, setup 0ms, import 26.29s, tests 19.31s, environment 15ms)[22m
+@reading-advantage/game-cartridges-3d:test: 
+
+ Tasks:    18 successful, 18 total
+Cached:    0 cached, 18 total
+  Time:    59.223s 
+

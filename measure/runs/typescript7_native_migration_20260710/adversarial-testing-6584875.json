@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+  "baseline_sha": "6584875dc984f16d0473e658c65a1fa8b6cac7a9",
+  "role_base_sha": "6584875dc984f16d0473e658c65a1fa8b6cac7a9",
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "audited_head_sha": "6584875dc984f16d0473e658c65a1fa8b6cac7a9",
+  "status": "pass",
+  "summary": "The current-HEAD full gate passes. The record-only change accepts exactly F4 and F5, and the scratch replay confirms the same residuals. No new finding or unaccepted miss.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F4 [Nit] adversarial-testing: Accepted residual ADV3-F4 (formerly a blocker). The parity guard accepts the exact j10 fixture in a comment instead of the executed corpus. The current corpus is correct. The disposition accepts this test-tooling risk only for Phase 6; followups.md retains the open fix.",
+    "F5 [Nit] adversarial-testing: Accepted residual ADV3-F5 (formerly a blocker). The closeout command guard accepts the class token as an argument of an unrelated command. The actual command runs the required class. The disposition accepts this test-tooling risk only for Phase 6; followups.md retains the open fix."
+  ],
+  "evidence": [
+    "Role HEAD 6584875dc984f16d0473e658c65a1fa8b6cac7a9 and candidate HEAD 30de2a8f26cac89312c3948f14fd9b03d6369755 verified.",
+    "git diff --name-status 488521cf9..6584875dc lists 25 paths, all under measure/tracks/typescript7_native_migration_20260710 or measure/runs/typescript7_native_migration_20260710. git diff --quiet with the test module, packages, apps, services, lock, root and CI paths exits 0. Candidate HEAD unchanged.",
+    "metadata.json escalation.disposition and the plan contain the identical disposition with exactly ADV3-F4 and ADV3-F5. followups.md has exactly those two headings. Their descriptions match the blocking findings of adversarial-testing-488521c.json.",
+    "The orchestrator brief records PM confirmation at 02:45 on 2026-12-03: \"accept both guard risks\". The committed risk disposition covers exactly F4 and F5. Both remain open test-tooling follow-ups, not fixed results.",
+    "13 scratch replay variants: 9 caught, 4 missed. All four misses reproduce the two accepted risks; no new finding.",
+    "4b CAUGHT: test_ar_parity_jsdoc \u2014 the parity script exits non-zero:",
+    "21b CAUGHT: test_ar_parity_jsdoc \u2014 parity corpus holds no j10 trailing-block regression row",
+    "22a CAUGHT: test_ar_parity_jsdoc \u2014 the parity script exits non-zero:",
+    "F4-one-char CAUGHT: test_ar_parity_jsdoc \u2014 parity corpus holds no j10 trailing-block regression row",
+    "F4-log-verdict CAUGHT: test_ar_parity_jsdoc \u2014 recorded parity run loses j10: parity j10 verdict is not undocumented on both trees",
+    "F4-comment-row ACCEPTED RESIDUAL (miss): test_ar_parity_jsdoc \u2014 exit 0",
+    "F4-comment-row-old-guard ACCEPTED RESIDUAL (miss): test_ar_parity_jsdoc \u2014 exit 0",
+    "24a CAUGHT: test_closeout_step7_phase6_module \u2014 closeout command omits measure.tests.test_typescript7_native_migration_phase6_packages.P6PhaseTests as a unittest argument",
+    "F5-quoted-whole-command CAUGHT: test_closeout_step7_phase6_module \u2014 closeout command script holds no python3 -m unittest invocation",
+    "F5-echo-after ACCEPTED RESIDUAL (miss): test_closeout_step7_phase6_module \u2014 exit 0",
+    "F5-echo-only ACCEPTED RESIDUAL (miss): test_closeout_step7_phase6_module \u2014 exit 0",
+    "25 CAUGHT: test_closeout_step1_types_tests \u2014 closeout gate ? record exit differs from its log",
+    "26 CAUGHT: test_closeout_step7_phase6_module \u2014 closeout step 7 log runs another count than this module holds (113 tests)",
+    "The exact PROJECT_TESTS command from red-bdbb91e-p6ra3.log reran via heavy-run. Exit 0, Ran 113 tests in 43.350s, OK.",
+    "Earlier adversarial results remain applicable to the unchanged test module and candidate. No code or evidence input changed in this record-only delta. The live replay confirms representative caught attacks and both accepted residuals.",
+    "Scratch worktree removed (exit 0). Final audited role HEAD 6584875dc984f16d0473e658c65a1fa8b6cac7a9, candidate HEAD 30de2a8f26cac89312c3948f14fd9b03d6369755, and frozen Phase 5 candidate HEAD 37caa96df37c53f2b60c5bc05d701f3931c86c65. All three git status --short outputs are empty. No commits, network, or push."
+  ],
+  "commands": [
+    "cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P6_PHASE_BASE=39af6fb5df2c5c3393b1c115202b894905aca449 P6_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P6_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P6_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P6_GREEN_COMMITS=\"1b56ab5d95fefcb3d83d924dfcb8a6093bd6d476 2c9efd114d34fbca82d1eb814c54ef0ae430425f 9a2a8a4badcf549e42bcce8d39648b3cfa749b51 4f3a71544c747f71d4ab015ef104537953622fc4 33dc5c0739ddb44013debedf4523a818905222c2 5a8f0df2cd5be16547621f33b2bf7b726245b2d6 bf44bba7c518b6ad161bacbeb39701ceb38784f4 9b80af1bd6aefc2a2fa70fb0b8308aac642f12de f94ad1fff5febe02b6e4f213cd1d7c257b0938d0 98a89217e0f5adc3b72fa690f60de04501e1b15c de158f5df0e1c2a027d9f67b41f43fe1f741ab69 5ce9017ab33a690366670f623fdd3448fa422b59 91a7735e1f1057bb1bed18804500299d7f1a1900 9163d475856d74499b34e15dd15e5c72ee73f466 23fb2455141041c6ad90a8fe883957d257291857 9eb6e1a74e67d6c7c4074c2e3876e2f48bac1681 7a7a6b7a0691f44025071bccd9cd381341a98475 ddc580c68eb73de06c96199e06c3583b158af7c8 d642750f812f0da9e45e9028c8cd87729f698831 7a96ae8d97038baba8c72dde5b5f384e7a0e88c1 fb252b34b46165ac01c5c4d11ffad9fbf57844b1 efe8ad66227a3e7b36242991a1d95c4a6a113c11 f16546b7b3d7ee133d4f390e8b6eb1e514ee0c57 894cf33aff331ac0ec60bd0ca3923767e711735d bf8775ee36be1f263cc4602257e9da3e1de87618 5cebd77b562d1409dc32427ea240599ab7f0b589 1bb4057844cc1c08a2f112c905b815c999b4029a 7f4af1ce06788817f4df7737fc50c85a14688d0b 2b7e5a51afb3c7922f2505d4e969effe03d72a35 133bc10884e77e8d5cb85fcb8796fb9f980f8fb9 0b823c59aedf5c184fdb2c1ac0a45365d7347392 5fca6b9861d4d18450781efb854b6d0a465bf5f4 4cf30e9cb0a1f09447c2ee8d6e05e51af45ec8aa 22c09102522845b5787c3246f129f4b0222c0798 f5a4097feb8ac4c3da33b201220b76737eefc5e3 c9af499b33d1a99ec2a67782406b7fe4105e0100 51ab32d07d8b407ab42908d837b694506f207b26 39fbb2f6d15faf76e21288c036fc4c1b8af244bf\" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests measure.tests.test_typescript7_native_migration_phase6_packages.P6AiTests measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityTutorialTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ArchitectureTests measure.tests.test_typescript7_native_migration_phase6_packages.P6WatchDtsTests measure.tests.test_typescript7_native_migration_phase6_packages.P6PhaseTests",
+    "git diff --name-status 488521cf9..6584875dc",
+    "git diff --quiet 488521cf9..6584875dc -- measure/tests packages apps services pnpm-lock.yaml package.json pnpm-workspace.yaml .github turbo.json",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-adv6-scratch/.adv && PYTHONDONTWRITEBYTECODE=1 python3 -u current-attacks.py\""
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The actual candidate and full project gate pass 113 tests; two test-tooling risks are accepted."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "Nine replay variants fail as required; four reproduce the two accepted guard gaps."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-status 488521cf9..6584875dc lists 25 Measure record paths only."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The exact disposition, prior findings, scratch outcomes and full current gate match."
+    }
+  ]
+}

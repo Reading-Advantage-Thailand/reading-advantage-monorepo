@@ -1,0 +1,22 @@
+GATE=K4-watch-dts
+START_EPOCH=1796201108
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate
+WATCH_DTS_PACKAGE=utils FIRST_EMIT=1
+--- utils output (tail)
+03:45:08 PM - Starting compilation in watch mode...
+
+03:45:08 PM - Found 0 errors. Watching for file changes.
+
+[ELIFECYCLE] Command failed.
+WATCH_DTS_PACKAGE=ui FIRST_EMIT=1
+--- ui output (tail)
+03:45:33 PM - Starting compilation in watch mode...
+
+03:45:34 PM - Found 0 errors. Watching for file changes.
+
+[ELIFECYCLE] Command failed.
+WATCH_DTS_OK=1
+END_EPOCH=1796201158

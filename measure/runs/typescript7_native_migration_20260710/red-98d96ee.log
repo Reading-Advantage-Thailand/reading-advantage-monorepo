@@ -1,0 +1,239 @@
+Measure Mid Red log, Phase 5 Task 2, track typescript7_native_migration_20260710.
+date: 2026-12-02
+worktree: /home/daniebo/Desktop/rama-worktrees/ts7-phase5 branch ts7/phase5-20261202
+phase_base_sha: b2ae75e27ba970f5619481c704c857cfa846a8c4
+role_base_sha: 98d96ee86d8a936e0f5767e1e6c734fdf3654fee
+
+RED_TEST_COMMAND:
+cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P5_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P5_GREEN_COMMITS="489f608 50fc880 e16446a 0be12f5 6113f58 ebe557b 98d96ee" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5ScopeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests
+
+=== run output ===
+test_escape_added_finds_anchored_escapes (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_escape_added_finds_anchored_escapes)
+Added escape lines match and plain words do not. ... ok
+test_escape_added_ignores_context_lines (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_escape_added_ignores_context_lines)
+A removed line never counts as an added escape. ... ok
+test_expected_sets_cover_the_seven_tools (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_expected_sets_cover_the_seven_tools)
+Every tool id has a consumer set and a member set. ... ok
+test_js_api_members_ignores_other_packages (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_js_api_members_ignores_other_packages)
+A member of another package never enters the list. ... ok
+test_js_api_members_lists_import_forms (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_js_api_members_lists_import_forms)
+Default, namespace, and named imports give their members. ... ok
+test_js_api_members_reads_the_require_form (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_js_api_members_reads_the_require_form)
+The require form gives its members too. ... ok
+test_latest_stable_picks_numeric_max (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_latest_stable_picks_numeric_max)
+The helper picks 7.0.10 over 7.0.2 by numeric order. ... ok
+test_latest_stable_rejects_empty (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_latest_stable_rejects_empty)
+An empty stable list raises instead of passing by default. ... ok
+test_latest_stable_rejects_prerelease (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_latest_stable_rejects_prerelease)
+A pre-release never wins over a stable patch. ... ok
+test_non_ast_members_are_unique_identifiers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_non_ast_members_are_unique_identifiers)
+The list of non-AST members holds unique identifier names. ... ok
+test_typescript_resolutions_finds_a_synthetic_seven (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_typescript_resolutions_finds_a_synthetic_seven)
+A synthetic lock with a TypeScript 7 key gives the version 7. ... ok
+test_typescript_resolutions_reads_the_importer_form (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_typescript_resolutions_reads_the_importer_form)
+The importer form gives its version. ... ok
+test_typescript_resolutions_reads_the_key_form (measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests.test_typescript_resolutions_reads_the_key_form)
+The package key form gives its version. ... ok
+test_green_commits_scope (measure.tests.test_typescript7_native_migration_phase5_tooling.P5ScopeTests.test_green_commits_scope)
+Every Green commit touches only the Phase 5 paths. ... ok
+test_no_blanket_forms (measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests.test_no_blanket_forms)
+The overrides and the catalog hold no blanket TypeScript form. ... ok
+test_root_files_equal_phase_base (measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests.test_root_files_equal_phase_base)
+The five root files equal the phase base at the commit and in the tree. ... ok
+test_root_pin_values (measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests.test_root_pin_values)
+The root override and the lock hold TypeScript 5.9.3. ... ok
+test_absent_present_recomputed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_absent_present_recomputed)
+The absent and present members equal the probe exports. ... ok
+test_control_gate_entries_valid (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_control_gate_entries_valid)
+Every control gate entry holds a valid heavy-run log. ... ok
+test_decision_record_parses (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_decision_record_parses)
+The record holds its keys, its seven rows, and no hash field. ... ok
+test_decision_rules (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_decision_rules)
+The rules D1, D2, D4, and D5 hold for every row. ... ok
+test_eslint_not_type_aware (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_eslint_not_type_aware)
+The recorded type-aware count equals the recomputed count. ... ok
+test_member_map_parse_only (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_member_map_parse_only)
+A parse-only row maps every member to a real node type. ... ok
+test_no_deploy_or_push_in_logs (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_no_deploy_or_push_in_logs)
+No Phase 5 log names a deploy or a push command. ... ok
+test_non_ast_list_real (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_non_ast_list_real)
+Every non-AST member name exists in the TypeScript declaration file. ... ok
+test_pin_scope_narrow (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_pin_scope_narrow)
+No pin uses a blanket scope. ... ok
+test_probe_recomputed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_probe_recomputed)
+The probe facts equal a fresh node read of the probe tree. ... ok
+test_row_activity_tutorial_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_activity_tutorial_consumers)
+The tutorial checker row names its consumer files and lines. ... ok
+test_row_activity_tutorial_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_activity_tutorial_members)
+The tutorial checker row names its member list. ... ok
+test_row_analyzer_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_analyzer_consumers)
+The analyzer row names its consumer files and lines. ... ok
+test_row_analyzer_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_analyzer_members)
+The analyzer row names its member list. ... ok
+test_row_marketing_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_marketing_consumers)
+The marketing checker row names its consumer files and lines. ... ok
+test_row_marketing_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_marketing_members)
+The marketing checker row names its member list. ... ok
+test_row_print_sync_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_print_sync_consumers)
+The print sync row names its consumer files and lines. ... ok
+test_row_print_sync_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_print_sync_members)
+The print sync row names its member list. ... ok
+test_row_ts_node_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_ts_node_consumers)
+The ts-node row names its consumer files and lines. ... ok
+test_row_ts_node_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_ts_node_members)
+The ts-node row names its member list. ... ok
+test_row_tsup_dts_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_tsup_dts_consumers)
+The tsup declaration row names its consumer files and lines. ... ok
+test_row_tsup_dts_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_tsup_dts_members)
+The tsup declaration row names its member list. ... ok
+test_row_typescript_escape_consumers (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_typescript_escape_consumers)
+The typescript-eslint row names its consumer files and lines. ... ok
+test_row_typescript_escape_members (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_row_typescript_escape_members)
+The typescript-eslint row names its member list. ... ok
+test_unlisted_importers_closed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests.test_unlisted_importers_closed)
+Every direct TypeScript importer belongs to a row or to `routed`. ... ok
+test_candidate_cli (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_cli)
+The candidate root tsc is the chosen 7.0.x and the control stays 5.9.3. ... ok
+test_candidate_gate_entries_valid (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_gate_entries_valid)
+Every candidate gate entry holds a valid heavy-run log. ... ok
+test_candidate_gates_compare_control (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_gates_compare_control)
+A candidate gate failure set is a subset of the control failure set. ... FAIL
+test_candidate_jest_transform_keeps_control_options (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_jest_transform_keeps_control_options)
+The candidate jest transform keeps the tsconfig options of the control. ... FAIL
+test_candidate_lock_scan_recomputed (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_lock_scan_recomputed)
+The recorded lock scan equals the diff of the two lockfiles. ... ok
+test_candidate_patch_scope (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_patch_scope)
+The candidate patch touches only the approved manifests and lock lines. ... ok
+test_candidate_record_parses (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_record_parses)
+The candidate record holds its keys and no hash field. ... ok
+test_candidate_typescript_instances (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_typescript_instances)
+The candidate holds the chosen 7.0.x and 5.9.3 for the pins only. ... ok
+test_candidate_worktree_and_commit (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_worktree_and_commit)
+The candidate tree is the recorded worktree at the recorded commit. ... ok
+test_check_types_workspaces_use_ts7 (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_check_types_workspaces_use_ts7)
+Every check-types workspace resolves the chosen compiler. ... ok
+test_no_blanket_alias_on_candidate (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_no_blanket_alias_on_candidate)
+The candidate holds no blanket alias or blanket fallback to 5.9.3. ... ok
+test_no_tsc_bin_shadowing (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_no_tsc_bin_shadowing)
+No tsc bin of a package that runs tsc shadows the root compiler. ... ok
+test_node_version_note (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_node_version_note)
+Native jest config loading never runs on a Node below 22.18. ... ok
+test_pinned_tools_resolve_593 (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_pinned_tools_resolve_593)
+Every pin scope and reached package resolves TypeScript 5.9.3. ... ok
+test_root_files_frozen_on_candidate (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_root_files_frozen_on_candidate)
+The candidate keeps the CI file and turbo.json at the phase base. ... ok
+test_typescript_eslint_pin_scope_narrow (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_typescript_eslint_pin_scope_narrow)
+The typescript-eslint pin holds scoped overrides and no blanket form. ... ok
+test_unpinned_replacements_proven (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_unpinned_replacements_proven)
+Every no-pin row has a passing replacement proof on the candidate. ... ok
+
+======================================================================
+FAIL: test_candidate_gates_compare_control (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_gates_compare_control)
+A candidate gate failure set is a subset of the control failure set.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 3109, in test_candidate_gates_compare_control
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        extra,
+        ^^^^^^
+        [],
+        ^^^
+        f"the candidate gate {gate_id} adds failures the control does not have",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: ['packages/domain/src/primary-books/__test[2290 chars]oor'] != []
+
+First list contains 15 additional elements.
+First extra element 0:
+'packages/domain/src/primary-books/__tests__/sync-print-kit.test.ts::sync-print-kit --check passes for the same commit and exits 1 for a newer kit commit'
+
+Diff is 2519 characters long. Set self.maxDiff to None to see it. : the candidate gate N3 adds failures the control does not have
+
+======================================================================
+FAIL: test_candidate_jest_transform_keeps_control_options (measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_jest_transform_keeps_control_options)
+The candidate jest transform keeps the tsconfig options of the control.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase5_tooling.py", line 3125, in test_candidate_jest_transform_keeps_control_options
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        missing,
+        ^^^^^^^^
+        [],
+        ^^^
+        "the candidate jest transform drops the tsconfig compiler options of the control",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: ['allowSyntheticDefaultImports', 'alwaysSt[314 chars]les'] != []
+
+First list contains 15 additional elements.
+First extra element 0:
+'allowSyntheticDefaultImports'
+
++ []
+- ['allowSyntheticDefaultImports',
+-  'alwaysStrict',
+-  'noImplicitAny',
+-  'noImplicitThis',
+-  'plugins',
+-  'preserveWatchOutput',
+-  'resolvePackageJsonExports',
+-  'resolvePackageJsonImports',
+-  'strictBindCallApply',
+-  'strictBuiltinIteratorReturn',
+-  'strictFunctionTypes',
+-  'strictNullChecks',
+-  'strictPropertyInitialization',
+-  'useDefineForClassFields',
+-  'useUnknownInCatchVariables'] : the candidate jest transform drops the tsconfig compiler options of the control
+
+----------------------------------------------------------------------
+Ran 59 tests in 4.822s
+
+FAILED (failures=2)
+
+=== mutation proof (synthetic complete candidate, removed after the proof) ===
+A synthetic complete candidate (a sparse worktree on branch ts7/candidate-p5 at the phase base, with
+a fake install, synthetic records, synthetic gates, synthetic logs, and the real patch) makes all
+59 tests pass (exit 0, no failure). Five mutations each break one guard:
+  M1 blanket override typescript@*: 5.9.3 on the candidate
+     -> test_no_blanket_alias_on_candidate, test_typescript_eslint_pin_scope_narrow
+     "the override typescript@* is a blanket TypeScript form"
+     "the candidate holds a blanket TypeScript override: typescript@*: 5.9.3"
+  M2 a script of packages/config runs tsc while the nested bin is 5.9.3
+     -> test_no_tsc_bin_shadowing
+     "'5.9.3' != '7.0.2'"
+  M3 the no-pin gate N5 regresses on the candidate
+     -> test_candidate_gates_compare_control
+     "the candidate gate N5 adds failures the control does not have"
+  M4 an N3 failure that the allowed set does not name
+     -> test_candidate_gates_compare_control
+     "the candidate gate N3 adds failures the control does not have"
+  M5 the candidate jest transform drops one tsconfig compiler option
+     -> test_candidate_jest_transform_keeps_control_options
+     "the candidate jest transform drops the tsconfig compiler options of the control"
+The scratch worktree and the branch copy were removed after the proof. The Green evidence files
+under evidence/phase5/ were restored from git. The candidate worktree is back on branch
+ts7/candidate-p5 at commit e850343e1 with a clean status. The fixture scripts stayed outside the
+repository in /tmp/opencode/p5-proof/. Nothing was pushed.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 5: Tooling exceptions (future, 1 to 2 working days)
+task: Task 2 Pin and verify the isolated tool dependencies and the candidate TypeScript 7 CLI
+baseline_sha: b2ae75e27ba970f5619481c704c857cfa846a8c4
+role_base_sha: 98d96ee86d8a936e0f5767e1e6c734fdf3654fee
+commits: 65e2b06 (P5CandidateTests contract fix: D1 to D5, two new tests, three changed tests, and the module docstring); the run-log commit follows 65e2b06.
+resulting_head: 65e2b06 plus the run-log commit that follows it
+RED_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P5_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P5_GREEN_COMMITS="489f608 50fc880 e16446a 0be12f5 6113f58 ebe557b 98d96ee" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling.P5HelperTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5ScopeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5DecisionTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests
+tests_run: RED_TEST_COMMAND above, exit 1, Ran 59 tests, 57 ok, FAILED (failures=2), no errors= part; the mutation proof above runs the same command six more times (exit 0 baseline, exit 1 per mutation).
+files_changed: measure/tests/test_typescript7_native_migration_phase5_tooling.py; measure/tracks/typescript7_native_migration_20260710/plan.md; measure/runs/typescript7_native_migration_20260710/red-98d96ee.log
+plan_updates: Task 2 Red evidence block, retry R2, added under the [~] Task 2 line; no marker changed.
+known_failures: test_candidate_gates_compare_control (the candidate gate N3 adds 15 failures that the control does not have; the no-pin consumer edits are not done) and test_candidate_jest_transform_keeps_control_options (the candidate jest transform drops 15 tsconfig compiler options of the control). Both come from the missing Task 2 work, not from a missing pin.
+handoff: The contract holds the five orchestrator decisions of 2026-12-02. D1 accepts the pin scope @reading-advantage/config with the two selector overrides and still rejects a blanket override. D2 checks the tsc bin only where a script runs tsc; a nested 5.9.3 bin in a scope directory without a tsc script is allowed and recorded. D3 allows the no-pin consumer files, their local modules, and the tsup build files in the patch scope; the gates N3, N5, and N7 must pass on the candidate. D4 allows exactly the five named root TypeScript cases in N3_ALLOWED_CANDIDATE_FAILURES and the N3 gate must not run tests/security-upgrade-version-guard.test.ts. D5 requires the candidate jest transform of apps/reading-advantage to keep the tsconfig compiler options of the control. Green edits the no-pin consumers, the jest config, and the candidate gate record. The candidate tree stays at /home/daniebo/Desktop/rama-worktrees/ts7-candidate, commit e850343e1. Facts changed: none.
+END_MEASURE_AGENT_RESULT

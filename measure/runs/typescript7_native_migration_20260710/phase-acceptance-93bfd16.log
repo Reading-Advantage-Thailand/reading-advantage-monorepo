@@ -1,0 +1,24 @@
+Audited HEAD: 93bfd165a370ddbfc7b8152b572ff057b86aa71f.
+Green: Ran 81 tests in 10.176s; OK; exit 0.
+K3: fresh candidate 37caa96df Version 7.0.2; control 93bfd165a Version 5.9.3; both showConfig commands exit 0.
+H2: exit 1, all six BE-1 conditions hold from the committed raw output, control record and independent Git input checks.
+Supplemental fresh H2: 29 passed, 1 failed, exit 1; same single image-size advisory failure, override pin test passes. The verbose reporter repeats the same message. Guard input diffs exit 0.
+P2B: exit 1, 36 tests, five exact known-red test names, no extras.
+Adversarial receipt: PASS at 93bfd165a.
+Review A and B receipts: PASS at 93bfd165a. No prerequisite exception required.
+Narrow gates: six plain passes in each tree; N3 has only the exact allowed failure set.
+Role and candidate HEAD values remain unchanged. Both trees are clean.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 5: Tooling exceptions (future, 1 to 2 working days)
+commits: none
+tests_run: Green 81 tests OK exit 0; K3 CLI and showConfig exit 0; fresh H2 raw exit 1 with verified BE-1 pass; P2B exact known-red set verified
+files_changed: measure/runs/typescript7_native_migration_20260710/phase-acceptance-93bfd16.json and .log only
+plan_updates: none
+known_failures: only recorded baseline H2 under BE-1, P2B known-red set, N3 control failures and four authorized root-version cases; no acceptance blocker
+handoff: Accept Phase 5 at 93bfd165a370ddbfc7b8152b572ff057b86aa71f. Preserve candidate 37caa96df and the root/default 5.9.3 pin. Phase 6 owns deferred dependency declarations and watch flow; Phase 9 owns the default switch and root-version cases.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

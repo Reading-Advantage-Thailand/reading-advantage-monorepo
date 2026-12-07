@@ -1,0 +1,132 @@
+GATE=advantage-games-build
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/build-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 advantage-games 1200
+START_EPOCH=1796494322
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.49
+MEMAVAIL_MB_START=19597
+DISK_FREE_MB=405961
+COLD_STATE=1
+TREE_CLEAN_BEFORE=1
+BUILD_SCRIPT=next build
+$ next build
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 18ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.4s
+  Running TypeScript ...
+  Finished TypeScript in 1945ms ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/77) ...
+  Generating static pages using 11 workers (19/77) 
+  Generating static pages using 11 workers (38/77) 
+  Generating static pages using 11 workers (57/77) 
+✓ Generating static pages using 11 workers (77/77) in 319ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /[locale]/student/arcade/[cartridgeId]
+├ ƒ /[locale]/student/games
+├ ƒ /[locale]/student/games/apk/[cartridgeId]
+├ ƒ /[locale]/student/games/sentence/[gameId]
+├ ƒ /[locale]/student/games/vocabulary/[gameId]
+├   /[locale]/student/leaderboard
+│ ├ ● /en/student/leaderboard
+│ ├ ● /th/student/leaderboard
+│ └ ● /zh/student/leaderboard
+├ ƒ /[locale]/teacher/game-challenges
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/session
+├ ƒ /api/v1/apk/challenges
+├ ƒ /api/v1/apk/challenges/classes
+├ ƒ /api/v1/apk/challenges/runs
+├ ƒ /api/v1/apk/challenges/teacher-classes
+├ ƒ /api/v1/apk/complete
+├ ƒ /api/v1/apk/content
+├ ƒ /api/v1/apk/rpg
+├ ƒ /api/v1/games/abyssal-well/complete
+├ ○ /api/v1/games/abyssal-well/sentences
+├ ƒ /api/v1/games/alchemists-synthesis/complete
+├ ○ /api/v1/games/alchemists-synthesis/vocabulary
+├ ƒ /api/v1/games/archers-revenge/complete
+├ ○ /api/v1/games/archers-revenge/vocabulary
+├ ƒ /api/v1/games/castle-defense/complete
+├ ○ /api/v1/games/castle-defense/sentences
+├ ƒ /api/v1/games/devourer-slime/complete
+├ ○ /api/v1/games/devourer-slime/sentences
+├ ƒ /api/v1/games/dragon-flight/complete
+├ ○ /api/v1/games/dragon-flight/ranking
+├ ○ /api/v1/games/dragon-flight/vocabulary
+├ ƒ /api/v1/games/dragon-rider/complete
+├ ○ /api/v1/games/dragon-rider/vocabulary
+├ ƒ /api/v1/games/dungeon-liberator/complete
+├ ○ /api/v1/games/dungeon-liberator/ranking
+├ ○ /api/v1/games/dungeon-liberator/sentences
+├ ƒ /api/v1/games/enchanted-library/complete
+├ ○ /api/v1/games/enchanted-library/vocabulary
+├ ƒ /api/v1/games/griffin-riders-escape/complete
+├ ○ /api/v1/games/griffin-riders-escape/sentences
+├ ƒ /api/v1/games/griffin-sky-joust/complete
+├ ○ /api/v1/games/griffin-sky-joust/sentences
+├ ƒ /api/v1/games/gryphon-patrol/complete
+├ ○ /api/v1/games/gryphon-patrol/ranking
+├ ○ /api/v1/games/gryphon-patrol/sentences
+├ ƒ /api/v1/games/haunted-library/complete
+├ ○ /api/v1/games/haunted-library/sentences
+├ ƒ /api/v1/games/labyrinth-goblin-king/complete
+├ ○ /api/v1/games/labyrinth-goblin-king/sentences
+├ ƒ /api/v1/games/magic-defense/complete
+├ ○ /api/v1/games/magic-defense/vocabulary
+├ ƒ /api/v1/games/paladins-twin-soul/complete
+├ ○ /api/v1/games/paladins-twin-soul/vocabulary
+├ ƒ /api/v1/games/potion-rush/complete
+├ ○ /api/v1/games/potion-rush/ranking
+├ ○ /api/v1/games/potion-rush/sentences
+├ ƒ /api/v1/games/realm-carver/complete
+├ ○ /api/v1/games/realm-carver/sentences
+├ ƒ /api/v1/games/rpg-battle/complete
+├ ○ /api/v1/games/rpg-battle/vocabulary
+├ ƒ /api/v1/games/rune-forge-chamber/complete
+├ ○ /api/v1/games/rune-forge-chamber/sentences
+├ ƒ /api/v1/games/rune-match/complete
+├ ○ /api/v1/games/rune-match/vocabulary
+├ ƒ /api/v1/games/shadow-gate-dungeon/complete
+├ ○ /api/v1/games/shadow-gate-dungeon/sentences
+├ ƒ /api/v1/games/spellweavers-run/complete
+├ ○ /api/v1/games/spellweavers-run/sentences
+├ ƒ /api/v1/games/storm-castle-tower/complete
+├ ○ /api/v1/games/storm-castle-tower/sentences
+├ ƒ /api/v1/games/village-guardian/complete
+├ ○ /api/v1/games/village-guardian/sentences
+├ ƒ /api/v1/games/wizard-vs-zombie/complete
+├ ○ /api/v1/games/wizard-vs-zombie/vocabulary
+├ ○ /dev/game-screens
+├ ƒ /login
+└ ○ /qc
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+BUILD_TSC_SPAWNS=2
+BUILD_TSC_ARGV1=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/typescript/lib/tsc.js
+BUILD_TS_API_REQUESTS=0
+BUILD_TS_REQUESTS_TOTAL=3
+BUILD_BUILDINFO_VERSION=7.0.2
+BUILD_TSC_SPAWN_VERSION=7.0.2
+BUILD_TSC_PKG_VERSION=7.0.2
+RESOLVED_typescript_apps/advantage-games=7.0.2
+NEXT_ENV_RESTORED=1
+TRACKED_DRIFT=0
+BUILD_EXIT=0
+MEMAVAIL_MB_END=21146
+EXIT=0
+ELAPSED_S=11

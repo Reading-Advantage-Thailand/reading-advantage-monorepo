@@ -1,0 +1,46 @@
+GATE=accounts-test
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/test-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 accounts none
+START_EPOCH=1796493880
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=1.41
+MEMAVAIL_MB_START=23949
+DISK_FREE_MB=406893
+TEST_SCRIPT=vitest run
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/apps/accounts
+
+Demo identity verified: demo-sales-rep
+Demo identity verified: demo-marketing-user
+Demo identity verified: demo-no-role
+Demo identity verified: demo-sales-rep
+Demo identity verified: demo-marketing-user
+Demo identity ready: demo-sales-rep
+Demo identity ready: demo-marketing-user
+Demo identity ready: demo-no-role
+Demo identity ready: demo-sales-rep
+Demo identity ready: demo-marketing-user
+Demo identity ready: demo-no-role
+Demo identity verified: demo-no-role
+Demo identity verified: demo-sales-rep
+Demo identity verified: demo-marketing-user
+Demo identity verified: demo-no-role
+Demo identity ready: demo-sales-rep
+Demo identity ready: demo-marketing-user
+Demo identity ready: demo-no-role
+
+ Test Files  25 passed | 1 skipped (26)
+      Tests  161 passed | 1 skipped (162)
+   Start at  01:04:41
+   Duration  15.33s (transform 3.11s, setup 0ms, import 11.13s, tests 1.15s, environment 862ms)
+
+Tests  161 passed
+TESTS_BASELINE=none
+TESTS_FAILURE_COUNT=0
+TESTS_RAW_EXIT=0
+TESTS_EXIT=0
+MEMAVAIL_MB_END=24162
+EXIT=0
+ELAPSED_S=16

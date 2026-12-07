@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 8: Fresh current-code revalidation (future, 1 working day)",
+  "baseline_sha": "b899ef6194ce485c9cbdbd94df2c140c6d2203c7",
+  "role_base_sha": "b899ef6194ce485c9cbdbd94df2c140c6d2203c7",
+  "audited_head_sha": "b899ef6194ce485c9cbdbd94df2c140c6d2203c7",
+  "phase_base_sha": "533bee02285b0f95285621937c680039684b74cb",
+  "status": "pass",
+  "summary": "Round 2 passes with no Blocker and no Major. F1 to F4 are fixed and withdrawn with evidence. The drift recompute returns one path and the record matches it. The record holds 40 rows and 37 counted rows. The strict step-5 logs hold 55 tests. The GREEN_TEST_COMMAND run once at this HEAD returns Ran 55 tests, OK, exit 0. Three new Nit findings cover guard residuals and two wrong plan counts. The audited range is measure-only.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F5 [Nit] review-a: The deploy-word guard still uses a closed set of 81 gcloud command groups, so strategy rule 8c.6, which fails on any gcloud command group, stays wider than the code. A planted `gcloud firebase deploy` in `evidence/phase8/raw-logs/P8.1-ai-tests-ctl.log` leaves `P8RecordTests.test_no_cloud_or_deploy` green with exit 0. This is the residual of F2 at Nit weight. Rationale: every command F2 named and every example in 8c.6 and 8c.11 attack 16 now fails the guard, the delivered evidence holds no gcloud command at all, and the literal generic rule flags the prose tokens `gcloud works`, `gcloud still`, `gcloud makes`, `gcloud call` and `gcloud builder` in the real storytime logs.",
+    "F6 [Nit] review-a: The step-5 guard checks only that the rerun `CMD=` line contains `P8_CLOSEOUT_RERUN=1`, so a rerun log with `CMD=P8_CLOSEOUT_RERUN=1 bogus-script.sh` passes, while 7c.14 binds the full `CMD=<env>=1 bash <closeout command script>` form as the Phase 7 guard does at `measure/tests/test_typescript7_native_migration_phase7_apps.py:8517`. The plan claim at `plan.md:4323` that the guard `matches 7c.14 exactly` therefore overstates. Rationale: the rerun log content is checked in full, the delivered rerun log holds the correct CMD line, and no delivered result changes.",
+    "F7 [Nit] review-a: `plan.md:4323` and `measure/runs/typescript7_native_migration_20260710/red-159e283-p8r5.log:23` say the group list widens `from 23 to 77 groups`, while an AST count of `GCLOUD_COMMAND_GROUPS` at this HEAD returns 81 and the count before the fix returns 23. Rationale: no test pins the count and the claim understates coverage, so the plan text is wrong but harmless."
+  ],
+  "evidence": [
+    "Provenance: `git rev-parse HEAD` returned b899ef6194ce485c9cbdbd94df2c140c6d2203c7, equal to audited_head_sha and role_base_sha, and `git status --porcelain` returned 0 lines, so the tree is clean. `533bee02285b0f95285621937c680039684b74cb` resolves.",
+    "Scope: `git diff --name-only 533bee02285b0f95285621937c680039684b74cb..b899ef6194ce485c9cbdbd94df2c140c6d2203c7` lists only paths under `measure/`, and the same holds for the remediation range `3387106227fd72b8b1956d8961ce450536b15d57..b899ef6194ce485c9cbdbd94df2c140c6d2203c7` (12 files).",
+    "F1 withdrawn: the drift recompute `git diff --name-only 56524526fe78145e84ca7e2fbd9f69252273ccd5 origin/master -- apps packages services tests scripts package.json pnpm-workspace.yaml pnpm-lock.yaml turbo.json .github .gcloudignore` returns exactly `apps/storytime/__tests__/p6-r8-review-build-files.test.ts`, equal to `code_base.drift_paths` in `evidence/phase8/revalidation-record.json:87-95`, with `origin/master` at `7e31c9b2e0e1f6fc4853355516d8f0ab6fd0557b`; `P8RecordTests.test_drift_recorded` passes in the GREEN_TEST_COMMAND run; scratch fixtures that drop `drift_paths`, set it to `[]`, and set it to a wrong path each exit 1.",
+    "F1 withdrawn (master fix): `git show origin/master:apps/storytime/__tests__/p6-r8-review-build-files.test.ts` line 49 holds `const ROOT_IGNORE_COMMIT = \"a573d28ce\";` and the same file at `56524526f` holds no such string, so the drift path is the master fix itself.",
+    "F2 withdrawn: `python3 measure/runs/typescript7_native_migration_20260710/review-a-probe-deploy-guard.py` returns a hit for all 20 commands and `[]` for `.gcloudignore` and `review.gcloudignore`; a planted `gcloud builds submit` in `raw-logs/P8.1-ai-tests-ctl.log` and a planted `gcloud workflows deploy` in `scripts/tests-job.sh` each make `P8RecordTests.test_no_cloud_or_deploy` exit 1; the strategy row `test-strategy.md:4143` names the added groups; the residual uncovered groups are re-raised as F5.",
+    "F2 withdrawn (prose reason): `grep -oh 'gcloud [a-z-]*'` over `evidence/phase8` returns only `gcloud works`, `gcloud still`, `gcloud makes`, `gcloud call`, `gcloud builder` and `gcloud `, 4 hits each, so the literal generic rule would fail the real evidence.",
+    "F3 withdrawn: the rerun stubs `OK` only, `Ran 54`, and `Ran 55` with no `EXIT=` each make `P8PhaseTests.test_closeout_step5_phase8_module` exit 1; the first-log stubs `Ran 54`, no `EXIT=`, one skipped test, and two `FAIL:` lines each exit 1; a missing rerun log exits 1 unmarked and 0 only in the marked live run, which 7c.14 allows.",
+    "F4 withdrawn: `plan.md:4220` names rows 12, 14, 16 and 18, the four app types rows at `test-strategy.md:4006-4013`, and `plan.md:4228` names 17 types rows in rows 20 to 36 with row 19 the tests row, equal to the 18 group F rows of the record, all `fixed`.",
+    "Counts: `revalidation-record.json` holds 40 rows, groups 18 R, 18 F and 4 P, 37 counted rows, `verdict.counted_total=37`, `verdict.status=findings`, and classifications 34 `fixed`, 5 `baseline-equal`, 1 `control-red-uncovered`. `P8CommonTests.test_row_set_recompute` passes with `The 40 row ids split into 18 R, 18 F, and 4 P rows.`",
+    "Test counts: the module holds 55 tests over 9 classes (5, 1, 12, 7, 10, 4, 5, 10, 1), so the plan counts 17, 25, 10, 4, 5 and 10 are the sums of the classes each names.",
+    "Strict step-5 logs: the first log holds `START_EPOCH=1796422208`, `Ran 55 tests`, 54 `ok`, one `FAIL:` on `P8PhaseTests.test_closeout_step5_phase8_module`, `FAILED (failures=1)` and `EXIT=1`; the rerun log holds `START_EPOCH=1796422227`, `Ran 55 tests`, 55 `ok`, `OK`, `EXIT=0` and `CMD=P8_CLOSEOUT_RERUN=1 bash .../closeout-phase8-module.sh`; `closeout-logs/final-module-unmarked.log` and `final-module-complete.log` each hold `Ran 55 tests` and `OK`.",
+    "No guard weakened: the module diff touches only the group list, the pattern constants, the `_p8_*` helpers and the step-5 body; `FORBIDDEN_DEPLOY_COMMANDS` still holds 4 entries; `test_drift_recorded`, `test_row_set_recompute`, `test_record_complete` and `test_plan_claims` are unchanged; `P8CommonTests.test_earlier_modules_frozen` passes.",
+    "A4: the drift guard fails on a missing, empty and wrong `drift_paths`, the step-5 guard fails on a missing rerun log when unmarked, and the deploy guard asserts a non-empty raw-logs folder.",
+    "A3: counts are read with `_labeled_int`, `_labeled_line_value` and the labeled `Ran (\\d+) tests? in ` pattern; no bare-digit assertion exists in the module.",
+    "A5: `plan.md` holds no `PASS=`, `FAIL=0` or `all checks pass` claim; its Phase 8 counts match the record and the logs, except the two counts in F7."
+  ],
+  "commands": [
+    "git rev-parse HEAD && git status --porcelain | wc -l  -> b899ef6194ce485c9cbdbd94df2c140c6d2203c7, 0",
+    "git diff --name-only 56524526fe78145e84ca7e2fbd9f69252273ccd5 origin/master -- apps packages services tests scripts package.json pnpm-workspace.yaml pnpm-lock.yaml turbo.json .github .gcloudignore  -> apps/storytime/__tests__/p6-r8-review-build-files.test.ts",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<GREEN_TEST_COMMAND of green-b9fd4ac-p8ra.log>'  -> Ran 55 tests in 10.241s, OK, exit 0",
+    "python3 measure/runs/typescript7_native_migration_20260710/review-a-probe-deploy-guard.py  -> 20 hits, 2 clean file names",
+    "python3 measure/runs/typescript7_native_migration_20260710/review-a-probe-step5-rerun.py /tmp/opencode/p8r2-step5-rerun  -> 3 stubs, each exit 1",
+    "python3 measure/runs/typescript7_native_migration_20260710/review-a-probe-step5-first.py /tmp/opencode/p8r2-step5-first  -> 3 stubs, each exit 1",
+    "python3 measure/runs/typescript7_native_migration_20260710/review-a-probe-step5-missing.py /tmp/opencode/p8r2-step5-missing  -> marked exit 0, unmarked exit 1",
+    "python3 -c '<scratch probes>'  -> two-fail first log exit 1; missing, empty and wrong drift_paths each exit 1; planted gcloud builds submit and gcloud workflows deploy exit 1; planted gcloud firebase deploy exit 0; planted .gcloudignore name exit 0"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/mimo-v2.6-flash-free",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The record, the drift list, the row sets, the classifications and the step-5 logs all recompute at `revalidation-record.json:87-95` and pass the 55-test run; the deploy guard still misses `gcloud firebase deploy` (F5)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Each round-1 claim now has a failing-first fixture, for example the 3 stub rerun logs, the 3 weak first logs and the 2-failure first log each exit 1, but no test pins the group set or the rerun CMD script (F5, F6)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "`git diff --name-only 533bee02..b899ef619` and `338710622..b899ef619` list only `measure/` paths, so no product, manifest, lock, tsconfig, CI or turbo.json file changed."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "Every claim in this result carries a command result or a file:line, but `plan.md:4323` and `red-159e283-p8r5.log:23` state `23 to 77 groups` against an actual 81 (F7)."
+    }
+  ]
+}

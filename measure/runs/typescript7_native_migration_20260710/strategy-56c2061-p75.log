@@ -1,0 +1,128 @@
+# Measure Strategy report: Phase 7 amendment, P7.5 build evidence from Cloud Build (section 7c.12)
+
+- Role: Measure Strategy. Model: claude-agent/sonnet#xhigh (picker run 7371). Track: `typescript7_native_migration_20260710`.
+- Phase and task: `Phase 7: App regressions`, sub-task P7.5 Primary Advantage.
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`. Role base: `56c2061de`
+  (verified at the start: `git rev-parse HEAD` printed `56c2061de481e61a333064d3e0b67a338db79428`, and `git status --short` was empty).
+- Authority: PM decision of 2026-12-03 09:35, relayed by the orchestrator: "TS7 P7.5 decision. This is a PM decision, not one for Daniel.
+  Option A. The tower rule stays." The PM can reverse it.
+- Status: complete. No push. No deploy. No network. No `gcloud` command. No install, no build, no type check, and no heavy command ran.
+- This role changed no product code, no test, no manifest, no lockfile, and no evidence file. It changed `test-strategy.md` and `plan.md` only.
+
+## Commits
+
+- `7a61263702397b14ac7489b9cdd2953422dcfd0c`: `docs(measure): ts7 p7.5 cloud build evidence (track_id: typescript7_native_migration_20260710)`.
+  Parent: `56c2061de`. It adds section 7c.12, a header note, pointer or content edits in 7c.4 (the `P7-all.patch` row, a tooling patch row, rules R11, R14,
+  R16, R18), 7c.5 (the P7.5 table rows and gate line), 7c.6 (the build and standalone catalog rows, closeout step 1), 7c.9, and 7c.11, and rows 80 to 84
+  in section 8. It edits `plan.md` (P7.5 What, Done when, and an evidence note with both stage lists, plus one line in the strategy evidence block).
+  207 lines added, 20 changed.
+- The commit of this log is the next commit on the branch. It touches only this file (`git add -f`).
+
+## Instruction history
+
+- The orchestrator first ordered the Primary build gates to move to Phase 9. A second message replaced that order (PM decision 09:35, option A: a
+  one-off Cloud Build). No move-to-Phase-9 amendment was committed. This commit holds the Cloud Build amendment only, so no reversal is needed.
+
+## P7_PHASE_BASE and P7_STRATEGY_COMMIT are unchanged
+
+- `P7_PHASE_BASE` stays `6b1e1d158f5b9d328cef00b9ac2140f72bb70104`. `P7_STRATEGY_COMMIT` stays `99ee81a9b6ea11646e11243179c0ef648954f6ae`. Section 7c.12 says so
+  (7c.3 item 5). The strategy file holds no value for the phase base. The capture command of 7c.3 now prints the amendment commit, so the orchestrator
+  does not run it again.
+- Checked now: `P7CommonTests` passes (13 tests, `OK`) with the old values, and `git show 99ee81a9b:<file>` still holds `## 7c. Phase 7`.
+
+## What section 7c.12 defines
+
+- **Two stages.** Stage A is local (no Primary `next build`): green gates, then the fix commit C1 and the evidence-tooling commit C2, then the request block
+  `P75_CLOUD_BUILD_REQUEST`. Stage B starts when the orchestrator passes the build id, the status, and the log. P7.5 stays `[~]` until Stage B passes. The wait
+  for the PM build is planned. It is not a block, and no marker says `deferred:pm`.
+- **Commits.** C1 is the last entry of `candidate.task_commits` (the `ts-node` removal, and at most one G7.4 change). C2 is in the new key
+  `candidate.evidence_commits` and touches exactly four paths under `measure/runs/typescript7_native_migration_20260710/p75/`: `cloudbuild-p75.yaml`,
+  `.gcloudignore`, and byte-equal copies of `build-probe.js` and `build-summary.js`. `P7-all.patch` is the diff to C1 and excludes C2. The tooling has its own
+  patch (`patches/P7-5-cloudbuild-tooling.patch`) and never reaches Phase 9. Guards that read the lock or root files at `HEAD` stay valid, because C2 changes neither.
+- **Config contract.** One image, `node:22-alpine` (the Dockerfile builder base; the root manifest has no `engines` key and `ci.yml` pins the major 22). pnpm 11.8.0
+  through corepack. Seven ordered steps. Only the substitutions `_SOURCE_COMMIT` and `_NEXT_PUBLIC_STORAGE_BUCKET_NAME` (`placeholder-bucket`, the control value).
+  `E2_HIGHCPU_8`, `CLOUD_LOGGING_ONLY`, `timeout: 2400s`. Forbidden: docker or gcloud builders, `images`, `artifacts`, `availableSecrets`, `secretEnv`, `serviceAccount`,
+  `logsBucket`, `docker push`, `gcloud run`, any secret.
+- **Ignore file.** `p75/.gcloudignore`, used with `--ignore-file`. The root `.gcloudignore` stays unchanged: it drops `measure/` and `scripts/ci/__tests__/gcloudignore-apps.test.mjs`
+  reads it. The P7.5 file keeps the app allowlist, holds six exact lines (`.git`, `**/node_modules`, `**/.next`, `**/dist`, `**/tsconfig.tsbuildinfo`, `measure/runs/**/*.log`), and
+  must not drop the `p75` folder.
+- **Submit form** (the PM runs it; project and region flags are the PM's): `gcloud builds submit --config <p75 yaml> --ignore-file <p75 ignore> --substitutions _SOURCE_COMMIT=<C2> .`
+  from the root of `$CAND7` at C2.
+- **Log file.** `evidence/phase7/raw-logs/P7.5-build-candidate-cloudbuild.log`, saved without edits. Record entries `P7.5-build-candidate` and `P7.5-standalone-candidate`
+  have `kind: cloud-build`, `build_id`, `status`, `source_commit`, and `log`. The `HEAVY_*` and `TREE_DIR` checks do not apply. The parser strips one `Step #<n>` prefix.
+
+## Label list that the Red tests check in the Cloud Build log
+
+- Identity: `CB_BUILD_ID` (uuid, equals the record), `CB_SOURCE_COMMIT` (40 hex, equals C2 and the HEAD of `$CAND7`, never `unset`), `CB_IMAGE`, `CB_NODE_VERSION` (major 22),
+  `CB_PNPM_VERSION` (`11.8.0`), `CB_NPROC`, `CB_MEMTOTAL_KB`, `CB_DONE=1`.
+- Install and compiler: `FROZEN_EXIT=0`, `TSC_VERSION=Version 7.0.2`, `RESOLVED_typescript_primary-advantage=7.0.2`, `RESOLVED_oxc-parser_primary-advantage=0.148.0`.
+- Prebuild: `PREBUILD_EXIT=0`, `PREBUILD_TSC_VERSION=Version 7.0.2`, `PREBUILD_SCRIPT_RAN=1`, `SYNC_ASSETS_EXIT=0`.
+- Build: `COLD_STATE=1`, `BUILD_ENV_NAMES` (equals the control line), `BUILD_ENV_VALUE_NEXT_PUBLIC_STORAGE_BUCKET_NAME=placeholder-bucket`, `BUILD_SCRIPT`, `BUILD_NODE_OPTIONS`
+  (the part before ` --require ` equals the control), `BUILD_EXIT=0`, `BUILD_SECONDS` (below 2400), `BUILD_TSC_SPAWNS` (1 or more), `BUILD_TSC_ARGV1` (the path that the test computes with the
+  Next rule, root replaced by `/workspace`), `BUILD_TSC_PKG_VERSION=7.0.2`, `BUILD_TS_API_REQUESTS=0`, `BUILD_BUILDINFO_VERSION` (`7.0.2` or `none`), `TSCONFIG_UNCHANGED=1`,
+  `NEXT_ENV_PRESENT=1`. Log lines: `Finished TypeScript` present, `Skipping validation of types` absent, `Next.js 16.4.6` present.
+- Standalone (R18): `STANDALONE_SERVER_JS=1`, `STANDALONE_SERVER_REFS_OXC` (graph membership), `STANDALONE_OXC_PKG`, `STANDALONE_OXC_BINDING`, `STANDALONE_OXC_BINDING_NAME`,
+  `STANDALONE_OXC_LOAD_OK`, `STANDALONE_OXC_PATH` (inside the standalone folder), `STANDALONE_SCRATCH_OXC_LOAD_OK=0`, `STANDALONE_LISTING_ENTRIES` (1 or more, between
+  `STANDALONE_LISTING_BEGIN` and `STANDALONE_LISTING_END`).
+- Control probe (`P7.5-standalone-control`, read-only on the existing control output): `CONTROL_STANDALONE_SERVER_JS`, `CONTROL_STANDALONE_TYPESCRIPT_PKG`,
+  `CONTROL_STANDALONE_TYPESCRIPT_VERSION`, `CONTROL_STANDALONE_SERVER_REFS_TYPESCRIPT`, `CONTROL_STANDALONE_OXC_PKG`.
+- Comparison (control log against cloud log). Equal: env names and the placeholder value, `BUILD_SCRIPT`, the inline `NODE_OPTIONS` part, the Next version line, the set of route-table
+  lines, the static-page total, `Finished TypeScript` present and `Skipping validation of types` absent on both, `BUILD_TS_API_REQUESTS=0` on both, spawns of 1 or more on both, and
+  candidate warning files a subset of control warning files. May differ: paths, `BUILD_TSC_ARGV1`, compiler and buildinfo versions (each equals its own tree), libc and binding folder,
+  Node (24.19.0 and 22), machine, seconds, memory, worker counts, and warning line numbers.
+
+## Gate lists kept and moved
+
+- **Stage A (kept, local, no Primary `next build`):** `P7.5-install`; `P7.5-prebuild-control`, `P7.5-prebuild-candidate`; `P7.5-tests-control`, `P7.5-tests-candidate` (BE-P7-3);
+  `P7.5-standalone-control` (new, read-only, before `P7.5-types-control`); `P7.5-types-control`, `P7.5-types-candidate` (aside form); `P7.5-oxc-candidate`; `P7.5-res-control`,
+  `P7.5-res-candidate`; `P7.5-consumers`; `P7.5-lint`; `P7.5-cloud-config` (new, light).
+- **Kept as the control:** `P7.5-build-control` (the existing log; no rerun).
+- **Stage B (read the Cloud Build log):** `P7.5-build-candidate`, `P7.5-standalone-candidate`; the G7.4 decision; the record rows and patches.
+- **Not run:** a local `P7.5-build-candidate`; a local `P7.5-standalone-candidate`; any control rebuild; `next typegen`.
+
+## Decisions that the amendment makes by default (the orchestrator can reverse each; section 8 rows 80 to 84)
+
+1. **Types without a local build.** The aside form on both trees: no generated `next-env.d.ts`, `TS2307_COUNT=0`, `DIAGNOSTICS=0`, and the inline `NODE_OPTIONS` of the script (`--max-old-space-size=6144`).
+   Reason: Phase 3 ran no build and Primary gave 0 diagnostics on both compilers without a generated file. A `TS2307` means `blocked`. `next typegen` runs only with the PM's word.
+2. **Graph membership for the standalone proof.** The old rule (`STANDALONE_TUTORIAL_PKG`) is not valid: the control standalone folder holds no `activity-tutorial` package folder (a workspace package
+   may be bundled; read from `ls`, not proven), but it holds `node_modules/typescript`. The new rule is the count of server-output files that name `oxc-parser` (`STANDALONE_SERVER_REFS_OXC`).
+3. **G7.4 edit form.** `apps/primary-advantage/next.config.ts` already holds `serverExternalPackages`, so the fix is one string added to that array (a one-line change). The existing guard
+   `test_pr_config_edit` demands exactly one changed line and would fail it. The Red round must change it.
+4. **Tooling commit scope.** C2 is outside `task_commits` and outside `P7-all.patch`. Existing guards read `task_commits`, the lock, and root files, so they are unaffected.
+5. **Residual risk.** The control ran on Node 24 and glibc. The candidate runs on Node 22 and Alpine. A failed cloud build is `blocked`, and no role starts a control or a second build.
+
+## Existing guards that the Red round must change (record only; this role edits no test)
+
+- `test_pr_rows` (types state: `GENERATED_TYPES_PRESENT=0`, `TS2307_COUNT=0`; no build-first rule).
+- `test_pr_build` (candidate side moves to the log class; drop the two-ports check).
+- `test_pr_standalone` (moves to the log class; new labels).
+- `test_pr_config_edit` (reads C1 only; admits the one-line array change).
+- The generic gate-entry guard (accepts `kind: cloud-build` entries).
+- New classes: `P7PrimaryCloudConfigTests` (Stage A) and `P7PrimaryCloudLogTests` (Stage B). The Stage A command includes the first and not the second.
+- Attacks 15 to 18 are added in 7c.12 (log relabel, forbidden config key, flipped scratch label, fifth path in C2). Attack 11 of 7c.9 runs on a scratch copy of the saved log.
+
+## Checks run
+
+- Structural checks of the amended file: table column counts in section 7c (0 problems); fence parity (true); sentences over 25 words in the added lines (0, in both files); the phase base value is
+  absent from `test-strategy.md`; rows 79 to 84 are in order.
+- `bash tests/orchestrator_marker_vocabulary.sh` prints `PASS ... (74 plans checked)`.
+- `P7CommonTests` (13 tests) passes with the fixed environment values. `git merge-base --is-ancestor` of the base and the strategy commit exits 0.
+- Read-only probes behind the facts: `sed` and `rg` on `node_modules/next/dist`, the control build log, the evidence scripts, `apps/primary-advantage/cloudbuild.yaml` and `Dockerfile`, the root
+  `.gcloudignore`, and the control `.next/standalone` folder.
+
+## Facts changed (company-facing)
+
+- None. This role changed only an internal test strategy and plan.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 7: App regressions (future, 1 to 2 working days)
+commits: 7a61263702397b14ac7489b9cdd2953422dcfd0c (amendment 7c.12, section 7c pointers, section 8 rows 80 to 84, plan P7.5 note); the log commit follows and touches only this file
+tests_run: P7CommonTests passes (13 tests, OK) with the fixed P7_PHASE_BASE and P7_STRATEGY_COMMIT; tests/orchestrator_marker_vocabulary.sh PASS; structural checks of the new text pass; no install, no build, no gcloud command, no heavy command
+files_changed: measure/tracks/typescript7_native_migration_20260710/test-strategy.md; measure/tracks/typescript7_native_migration_20260710/plan.md; measure/runs/typescript7_native_migration_20260710/strategy-56c2061-p75.log
+plan_updates: P7.5 stays [~]; What and Done when reworded for the Cloud Build; evidence note with the Stage A and Stage B lists; strategy evidence block gets one amendment line
+known_failures: none from this role. The Phase 7 module still has the old P7.5 guards (test_pr_rows, test_pr_build, test_pr_standalone, test_pr_config_edit) and lacks the two Cloud Build classes, so a Red round must change and add them before Green continues
+handoff: P7_PHASE_BASE 6b1e1d158f5b9d328cef00b9ac2140f72bb70104 and P7_STRATEGY_COMMIT 99ee81a9b6ea11646e11243179c0ef648954f6ae stay unchanged. Next: a Mid Red round for P7.5 (change the four guards, accept kind cloud-build gate entries, add P7PrimaryCloudConfigTests and P7PrimaryCloudLogTests per 7c.12). Then Green Stage A: the local gates, fix commit C1 (ts-node removal), tooling commit C2 (four files under measure/runs/typescript7_native_migration_20260710/p75/ in ts7-candidate-p7), and the request block P75_CLOUD_BUILD_REQUEST (C1, C2, config path, log name, submit form). The PM submits the Cloud Build from the root of ts7-candidate-p7 at C2 and returns the build id, status, and full log; Green Stage B saves it as evidence/phase7/raw-logs/P7.5-build-candidate-cloudbuild.log and runs P7.5-build-candidate and P7.5-standalone-candidate. Label list, comparison rule, gate lists (Stage A kept, Stage B, not run), and defaults are in 7c.12 and section 8 rows 80 to 84. If the PM approves a local exception later, the local gates of 7c.5 and 7c.6 return with a new Red round. Facts changed: none company-facing.
+END_MEASURE_AGENT_RESULT

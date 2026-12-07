@@ -1,0 +1,49 @@
+review-b-4957782.log — Measure Review B (security and data handling), Phase 9, track typescript7_native_migration_20260710
+Route: opencode-go/glm-5.3#high, picker run_id 8386
+Role worktree: /home/daniebo/Desktop/rama-worktrees/ts7-phase5 (4957782ea4cc3459cbe5cf3c174cb0321b2adab0)
+Candidate: /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 (ts7/phase9-20261205 at 3aa160765ab66ec6cfd2e4ce8b1f5156b3258984)
+Phase base 99b8e6b73a40e06bd4b0e1ba3946784923d666bc; P9_CODE_BASE d01ba7227ae69fee6b690dfc4a967c04c52f53b7
+Final verdict: PASS (status "pass", no blocking findings, three nonblocking findings N1-N3)
+Provisional verdict was written to disk first (status "provisional"), then refined to this final form.
+Form fix round: schema_version 1, summary, commands, changed_files, the four empty violations arrays, confidence high added to the JSON; this log now ends with the canonical MEASURE_AGENT_RESULT block. No verdict or finding changed.
+
+Provenance
+- git rev-parse in both trees confirms the supplied SHAs; switch-record.json code_base.commit equals P9_CODE_BASE.
+- Role branch diff 99b8e6b73..HEAD touches only measure/ paths (git diff --name-only 99b8e6b73..HEAD | grep -v '^measure/' count 0).
+- Nothing pushed: origin/master = d01ba7227 (read-only ls-remote ref query — one network read, no state change, noted here for transparency); git branch -r --contains 3aa160765 (candidate) and --contains HEAD (role) both empty; no ts7 remote-tracking ref.
+
+Checks against the brief
+1. Lockfile (d01ba7227..3aa160765, pnpm-lock.yaml): adds typescript@7.0.2 with integrity, 20 @typescript/typescript-* optional platform packages each with integrity + cpu/os; oxc-parser@0.148.0 with @oxc-parser/binding-* platform packages with integrity; importer specifiers added are only 7.0.2 (47), 0.148.0 (9), npm:typescript@5.9.3 (4 alias owners, record EX-2..EX-5), 8.61.0 (config host typescript-eslint), 1.12.2 unrs-resolver (storytime), 0.28.1 esbuild (accounting, domain). Zero added lines hold git+, github:, http, tarball, file:, link:, hasInstallScript, requiresBuild, postinstall. hasInstallScript count is 0 at base and at head. esbuild@0.28.1 and unrs-resolver@1.12.2 already sit in the base lock (lines 10079 and 14000) with integrity; @esbuild/* platform entries: 300 at base, none added or removed. No new install script; no binary download outside the declared platform packages. See nonblocking N2 for the record's new_keys under-declaration.
+2. CI workflow (.github/workflows on the candidate): only ci.yml changed, 6 added lines, two "TypeScript resolution gate" steps; no uses:, permissions:, secrets., deploy or push line touched; the pre-existing action refs and permissions block stay byte-identical.
+3. Security guard pins: tests/security-upgrade-version-guard.test.ts REQUIRED_OVERRIDE_PINS holds typescript "7.0.2" plus "@reading-advantage/config>typescript": "5.9.3" and "@reading-advantage/config>typescript-eslint": "8.61.0", exact; pnpm-workspace.yaml overrides match; scripts/ci/typescript-resolution.mjs ROOT_PIN/SCOPED_KEYS match; no blanket npm:/catalog typescript override exists and the gate fails on any.
+4. scripts/ci/typescript-resolution.mjs: imports node:module, node:fs, node:path, node:url only; reads manifests, pnpm-workspace.yaml and node_modules trees; no network, no write, no child_process. Reads only local files.
+5. Cloud Build tooling measure/runs/typescript7_native_migration_20260710/p9: cloudbuild-p9.yaml has no push, no deploy, no secret, no Artifact Registry write; logging CLOUD_LOGGING_ONLY; substitution _NEXT_PUBLIC_STORAGE_BUCKET_NAME defaults to placeholder-bucket. .gcloudignore expands the .gitignore rules and excludes .env* per app; the source archive is git archive of tracked files only, and the only tracked .env-named files are .env.example templates with placeholder values. build-probe.js and build-summary.js do local file I/O only.
+6. Primary Cloud Build step log (P9.3-primary-cloudbuild.log) and submit record (P9.3-primary-cloudbuild-submit.log): secret-pattern grep hits only route names (forgot-password, card-token) and file paths; submit record holds a GCS source bucket name, build id, region, SUCCESS; BUILD_ENV_VALUE_NEXT_PUBLIC_STORAGE_BUCKET_NAME=placeholder-bucket; no secret value.
+7. TSC proof in the log: TSC_VERSION=Version 7.0.2 (lines 105, 190, 200), BUILD_BUILDINFO_VERSION=7.0.2 (line 607), Finished TypeScript in 11.3s (line 213), CB_DONE=1 (line 2161).
+
+Role-specific checks
+- A2 consent-blind publish gate: not applicable; no draft->published flip exists in the diff.
+- A6 registry overstatement: measure/tracks.md keeps the track Active with no resolved-security claim; switch-record.json records ci.observed_runs 0 with owner pm; the one live-advisory guard failure is disclosed as baseline exception BE-1 in plan.md (line 1410), present identically on the control tree. No copy outruns the implementation.
+
+Nonblocking findings
+- N1: live security version guard red on both control and candidate (image-size advisory, BE-1); pre-existing, phase-neutral; no regression from Phase 9.
+- N2: switch-record lock.new_keys names only oxc-parser; esbuild 0.28.1 and unrs-resolver 1.12.2 direct devDependency promotions (already locked at base, closing plan.md lines 1680/1824 residual risk) are undeclared in the record.
+- N3: build-probe.js reads P7_PROBE_OUT while cloudbuild-p9.yaml exports P9_PROBE_OUT, so the spawn probe writes nothing (BUILD_TSC_SPAWNS=0); the record and guard test disclose the fallback proof honestly, so no overstatement.
+
+Ratings: correctness 4, test_meaning 4, scope_discipline 4, evidence_quality 5.
+retry_recommendation: none. confidence: high.
+No builds were run. No repo-graph or build-graph was run. Read-only except measure/runs/** result artifacts.
+Artifacts: measure/runs/typescript7_native_migration_20260710/review-b-4957782.json and review-b-4957782.log.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9: Switch to TypeScript 7 native CLI and CI (future, 2 working days)
+commits: none
+tests_run: none (read-only record and diff review; no build, no repo-graph, no build-graph per the review constraints)
+files_changed: measure/runs/typescript7_native_migration_20260710/review-b-4957782.json, measure/runs/typescript7_native_migration_20260710/review-b-4957782.log
+plan_updates: none
+known_failures: nonblocking N1 (pre-existing BE-1 image-size advisory keeps the live version guard red on both control and candidate trees), N2 (switch-record lock.new_keys omits the esbuild 0.28.1 and unrs-resolver 1.12.2 direct devDependency promotions, both already locked at base), N3 (build-probe.js reads P7_PROBE_OUT while cloudbuild-p9.yaml exports P9_PROBE_OUT, so the spawn probe records nothing; the record discloses the BUILD_BUILDINFO_VERSION=7.0.2 fallback honestly)
+handoff: verdict PASS for the Phase 9 security review; route N1 to the PM backlog as an existing advisory item, N2 to the next record revision, N3 to a later phase record if spawn-level proof is wanted; no blocking finding, nothing pushed, no deploy step anywhere
+END_MEASURE_AGENT_RESULT

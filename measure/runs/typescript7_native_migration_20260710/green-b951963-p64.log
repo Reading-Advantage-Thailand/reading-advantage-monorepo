@@ -1,0 +1,180 @@
+Measure Jr Green log, Phase 6 task P6.4, track typescript7_native_migration_20260710.
+date: 2026-12-02
+role: jr-green (claude-agent/sonnet#high, picker run 7085); Red model muse-spark-1.3-contributor (run 7118); no coder delegate; no question tool
+worktree: /home/daniebo/Desktop/rama-worktrees/ts7-phase5 branch ts7/phase5-20261202
+phase_base_sha: 39af6fb5df2c5c3393b1c115202b894905aca449
+role_base_sha: b9519630ceeefad6bf756b9189d79b9b054286d4
+Immutable Red commits (inside phase_base_sha..HEAD): f0592b76f, b9519630ceeefad6bf756b9189d79b9b054286d4
+Role-branch Green commits: evidence d642750f812f0da9e45e9028c8cd87729f698831; plan evidence 7a96ae8d97038baba8c72dde5b5f384e7a0e88c1; this log commit follows
+Candidate: commit 00e738215696e9138dc2e1d11a3a420a18d95534 on ts7/candidate-p6 (on 14db86dc7; never pushed)
+Every SHA of P6_GREEN_COMMITS below (19) resolved with git rev-parse before the run.
+
+## What changed on the candidate (one commit)
+- packages/activity-react/src/__tests__/package-boundaries.test.ts: import ts from "typescript" became import { parseSync } from "oxc-parser".
+  The import check reads ImportDeclaration nodes. The JSDoc check reads result.comments (a Block comment that starts with "*" in the leading comments of the statement:
+  after the previous statement and its line end, before the statement). The three test titles are unchanged. A syntax error throws.
+- packages/activity-react/package.json: oxc-parser 0.148.0 in devDependencies (exact; only the test file imports it).
+- pnpm-lock.yaml: one importer entry for packages/activity-react. No other lock line, no new package key.
+- Class parser-swap; no alias and no typescript5 declaration needed (the parity corpus agrees on every JSDoc case, so the refutation route does not apply).
+
+## Gates (under heavy-run.sh at p2; control first)
+- P6.4-install: FIRST_EXIT=0, FROZEN_EXIT=0, TSC_VERSION=Version 7.0.2; exit 0
+- P6.4-prebuild-control / -candidate: PREBUILD_EXIT=0, 4 packages per tree (config, practice-core, activity-runtime, and activity-react); dist deleted first; exit 0
+  Deviation: the first run used the filter '@reading-advantage/activity-react^...' (3 packages) and the test run failed on both trees:
+  the cold-import test needs the dist of activity-react itself (raw-logs/P6.4-attempt1-tests-control.log and -candidate.log, 1 failed | 20 passed on both trees).
+  The kept run uses '@reading-advantage/activity-react...' (the package plus its dependencies).
+- P6.4-types-control / -candidate: TYPES_EXIT=0, DIAGNOSTICS=0; exit 0
+- P6.4-tests-control / -candidate: Test Files 5 passed (5); Tests 21 passed (21) on both trees; exit 0
+- P6.4-parity-control / -candidate: PARITY_CASES=17, PARITY_AGREE=17 (8 base cases plus 9 JSDoc cases over the 6 JSDoc classes), REAL_TREE_FILES_OLD=5, REAL_TREE_FILES_NEW=5, REAL_TREE_DIFFS=0; exit 0
+- P6.4-lint-control / -candidate: ESLINT_EXIT=0, LINT_ERRORS=0 on both trees (no finding); exit 0
+- P6.4-res (candidate): RESOLVED_oxc-parser_activity-react=0.148.0, RESOLVED_typescript_activity-react=7.0.2; exit 0
+- Isolation before and after: DIFF_BYTES=0 for MAIN, ROLE, and the frozen CAND
+
+## GREEN_TEST_COMMAND (exact)
+cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P6_PHASE_BASE=39af6fb5df2c5c3393b1c115202b894905aca449 P6_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P6_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P6_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P6_GREEN_COMMITS="1b56ab5d95fefcb3d83d924dfcb8a6093bd6d476 2c9efd114d34fbca82d1eb814c54ef0ae430425f 9a2a8a4badcf549e42bcce8d39648b3cfa749b51 4f3a71544c747f71d4ab015ef104537953622fc4 33dc5c0739ddb44013debedf4523a818905222c2 5a8f0df2cd5be16547621f33b2bf7b726245b2d6 bf44bba7c518b6ad161bacbeb39701ceb38784f4 9b80af1bd6aefc2a2fa70fb0b8308aac642f12de f94ad1fff5febe02b6e4f213cd1d7c257b0938d0 98a89217e0f5adc3b72fa690f60de04501e1b15c de158f5df0e1c2a027d9f67b41f43fe1f741ab69 5ce9017ab33a690366670f623fdd3448fa422b59 91a7735e1f1057bb1bed18804500299d7f1a1900 9163d475856d74499b34e15dd15e5c72ee73f466 23fb2455141041c6ad90a8fe883957d257291857 9eb6e1a74e67d6c7c4074c2e3876e2f48bac1681 7a7a6b7a0691f44025071bccd9cd381341a98475 ddc580c68eb73de06c96199e06c3583b158af7c8 d642750f812f0da9e45e9028c8cd87729f698831" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests measure.tests.test_typescript7_native_migration_phase6_packages.P6AiTests measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests
+
+## Green result
+Result: exit 0, Ran 60 tests, OK. 60 tests pass (11 P6CommonTests, 1 P6ScopeTests, 8 P6SetupTests, 10 P6ConfigTests, 8 P6AiTests, 10 P6DomainTests, 12 P6ActivityReactTests; counts from the run output). No failure, no error, no skip.
+
+=== run output ===
+test_ar_parity_guards (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_ar_parity_guards)
+The JSDoc parity helper admits full coverage and rejects three violations. ... ok
+test_be_p62_guards (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_be_p62_guards)
+The BE-P6-2 helper admits the identical cap failure and rejects four violations. ... ok
+test_domain_declared_guards (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_domain_declared_guards)
+The kind helper follows the closure and the lock helper rejects ranges. ... ok
+test_helpers_imported_not_copied (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_helpers_imported_not_copied)
+The shared helpers resolve to the Phase 5 module. ... ok
+test_lock_scope_guards (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_lock_scope_guards)
+The lock scope helper admits the P6.1 diff and rejects three violations. ... ok
+test_negative_variants (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_negative_variants)
+Each mutated input breaks exactly one pure rule. ... ok
+test_p5_candidate_unmoved (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_p5_candidate_unmoved)
+The frozen Phase 5 candidate keeps its commit and a clean tree. ... ok
+test_phase_base_capture (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_phase_base_capture)
+P6_PHASE_BASE is the strategy commit, not a recomputed HEAD. ... ok
+test_positive_control (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_positive_control)
+A synthetic patch and record pass every pure rule. ... ok
+test_role_branch_root_files_equal_phase5_base (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_role_branch_root_files_equal_phase5_base)
+The role branch root files equal the Phase 5 base commit. ... ok
+test_root_name_keys_guards (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_root_name_keys_guards)
+Name keys match across forms and the N3 set rule rejects three violations. ... ok
+test_green_commits_scope (measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests.test_green_commits_scope)
+Every Green commit touches only the Phase 6 paths. ... ok
+test_cand6_compilers (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_compilers)
+The TypeScript owners match the Phase 5 map and the root is 7.0.2. ... ok
+test_cand6_lock_scope (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_lock_scope)
+Each task lock diff holds only its declared importer entries and flag changes. ... ok
+test_cand6_root_files (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_root_files)
+The frozen root files equal the P6.0 candidate commit and the Phase 5 base. ... ok
+test_cand6_worktree (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_worktree)
+The P6.0 tree is a worktree on ts7/candidate-p6 from the Phase 5 commit. ... ok
+test_g_hunks_exact (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_g_hunks_exact)
+The first P6.0 commit equals the packages/ hunks of G1 to G3. ... ok
+test_no_escape (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_no_escape)
+The P6.0 hunks add no type-safety escape. ... ok
+test_p60_record_parses (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_p60_record_parses)
+The P6.0 record holds the candidate, the phase base, and no hash key. ... ok
+test_patches_match_tree (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_patches_match_tree)
+The P6.0 patch export matches the first candidate commit. ... ok
+test_config_class (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_class)
+The guard class is parser-swap and no first-party file leaks the pin. ... ok
+test_config_declared (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_declared)
+oxc-parser 0.148.0 is an exact devDependency of the config package. ... ok
+test_config_members_mapped (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_members_mapped)
+Every guard member maps to a parser node type found in the type file. ... ok
+test_config_no_types_script (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_no_types_script)
+The config package keeps no check-types script and the record says so. ... ok
+test_config_parity (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_parity)
+The parity corpus agrees on the control and on the candidate. ... ok
+test_config_pin_intact (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_pin_intact)
+The host pin stays 5.9.3 while the app resolves the candidate 7.0.2. ... ok
+test_config_row_fixed (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_row_fixed)
+The config-tests row is fixed with equal titles and a failing subset. ... ok
+test_p61_gates (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_p61_gates)
+The P6.1 gates cover tests, resolution, parity, and N1 on both trees. ... ok
+test_p61_no_escape (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_p61_no_escape)
+The P6-1 patch adds no type-safety escape. ... ok
+test_p61_patch_scope (measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_p61_patch_scope)
+The P6-1 patch touches only packages/config and its lock entry. ... ok
+test_ai_compiler_is_tree_root (measure.tests.test_typescript7_native_migration_phase6_packages.P6AiTests.test_ai_compiler_is_tree_root)
+The package-map lookup resolves to the root compiler of each tree. ... ok
+test_ai_lookup (measure.tests.test_typescript7_native_migration_phase6_packages.P6AiTests.test_ai_lookup)
+The Task 4 lookup reads bin.tsc from typescript/package.json. ... ok
+test_ai_row_fixed (measure.tests.test_typescript7_native_migration_phase6_packages.P6AiTests.test_ai_row_fixed)
+The ai-tests row is fixed with the lookup class and exit 0 both trees. ... ok
+test_ai_seeded_error (measure.tests.test_typescript7_native_migration_phase6_packages.P6AiTests.test_ai_seeded_error)
+A seeded type error exits non-zero through the same lookup on both trees. ... ok
+test_ai_types_and_tests (measure.tests.test_typescript7_native_migration_phase6_packages.P6AiTests.test_ai_types_and_tests)
+Types are clean and the candidate failures stay inside the control set. ... ok
+test_p62_gates (measure.tests.test_typescript7_native_migration_phase6_packages.P6AiTests.test_p62_gates)
+The P6.2 gates cover types, tests, and the seeded error on both trees. ... ok
+test_p62_no_escape (measure.tests.test_typescript7_native_migration_phase6_packages.P6AiTests.test_p62_no_escape)
+The P6-2 patch adds no type-safety escape. ... ok
+test_p62_patch_scope (measure.tests.test_typescript7_native_migration_phase6_packages.P6AiTests.test_p62_patch_scope)
+The P6-2 patch touches only packages/ai and adds no lock line. ... ok
+test_domain_declared (measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests.test_domain_declared)
+esbuild 0.28.1 is declared in the kind the exports closure requires. ... ok
+test_domain_integration_row (measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests.test_domain_integration_row)
+The drizzle integration row passes, or it is held by P6.5. ... ok
+test_domain_no_second_compiler (measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests.test_domain_no_second_compiler)
+Domain resolves the root compiler and esbuild 0.28.1 on each tree. ... ok
+test_domain_prebuild (measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests.test_domain_prebuild)
+Each tree builds the domain closure with its own compiler. ... ok
+test_domain_root_files (measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests.test_domain_root_files)
+The root adversarial failures equal the N3 control set plus allowance. ... ok
+test_domain_row_fixed (measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests.test_domain_row_fixed)
+The domain rows are fixed, or the tests row is held by P6.5. ... ok
+test_domain_rows (measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests.test_domain_rows)
+The candidate failures stay inside the control set with equal titles. ... ok
+test_p63_gates (measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests.test_p63_gates)
+The P6.3 gates cover prebuild, types, tests, root tests, and resolution. ... ok
+test_p63_no_escape (measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests.test_p63_no_escape)
+The P6-3 patch adds no type-safety escape. ... ok
+test_p63_patch_scope (measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests.test_p63_patch_scope)
+The P6-3 patch touches only packages/domain plus the declared lock lines. ... ok
+test_ar_class (measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests.test_ar_class)
+The guard class is parser-swap, or alias with a refutation log. ... ok
+test_ar_declared (measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests.test_ar_declared)
+The chosen parser dependency is exact in the manifest and the lock. ... ok
+test_ar_lint (measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests.test_ar_lint)
+The candidate eslint findings stay inside the control set. ... ok
+test_ar_members_mapped (measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests.test_ar_members_mapped)
+Every guard member maps to a parser node type found in the type file. ... ok
+test_ar_parity_jsdoc (measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests.test_ar_parity_jsdoc)
+The JSDoc parity corpus agrees on the control and on the candidate. ... ok
+test_ar_prebuild (measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests.test_ar_prebuild)
+Each tree rebuilds the activity-react dependency dists from its own source. ... ok
+test_ar_res (measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests.test_ar_res)
+oxc-parser resolves exact on the candidate from the package directory. ... ok
+test_ar_row_fixed (measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests.test_ar_row_fixed)
+Both activity-react rows are fixed by P6.4. ... ok
+test_ar_rows (measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests.test_ar_rows)
+Types are clean and the candidate failures stay inside the control set. ... ok
+test_p64_gates (measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests.test_p64_gates)
+The P6.4 gates cover prebuild, types, tests, parity, resolution, and lint. ... ok
+test_p64_no_escape (measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests.test_p64_no_escape)
+The P6-4 patch adds no type-safety escape. ... ok
+test_p64_patch_scope (measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests.test_p64_patch_scope)
+The P6-4 patch touches only packages/activity-react plus the declared lock lines. ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 18.425s
+
+OK
+
+P6.4 flipped to [x] with [commit: d642750f8] in plan commit 7a96ae8d97038baba8c72dde5b5f384e7a0e88c1; P6.5 set to [~].
+No push, no deploy, no gcloud, and no opencode or openchamber command ran. No committed Red test changed. No escape was added.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 6: Package regressions (future, 2 to 3 working days)
+commits: role branch: evidence d642750f812f0da9e45e9028c8cd87729f698831, plan evidence 7a96ae8d97038baba8c72dde5b5f384e7a0e88c1, this log commit; candidate commit 00e738215696e9138dc2e1d11a3a420a18d95534 on ts7/candidate-p6
+tests_run: Green command exit 0 (Ran 60, OK); P6.4 gates install, prebuild, types, tests (21 passed on both trees), parity (17 of 17), lint (no finding), res: all exit 0
+files_changed: candidate: packages/activity-react/package.json, packages/activity-react/src/__tests__/package-boundaries.test.ts, pnpm-lock.yaml; role branch: evidence/phase6 {package-record.json, patches/P6-4-react-oxc-parser.patch, raw-logs/P6.4-*, scripts/{parity-activity-react.js,res-activity-react.js,lint-job.sh,build_record_p64.py}}; plan.md; measure/runs/typescript7_native_migration_20260710/green-b951963-p64.log
+plan_updates: P6.4 flipped to [x] with [commit: d642750f8] and an Evidence line; P6.5 set to [~]; no [b] task
+known_failures: none in the P6.4 gates
+handoff: phase_base_sha 39af6fb5df2c5c3393b1c115202b894905aca449. P6.5 starts from candidate commit 00e738215 and the patches in evidence/phase6/patches. P6.4 added one lock importer entry (oxc-parser 0.148.0, activity-react) and no package key. P6.5 needs the activity-tutorial prebuild, the dist probe in plain Node, and the domain integration rerun; the prebuild filter for a package whose own dist a test needs must include the package itself (this task's deviation). The migrated guard throws on a syntax error where the old compiler recovered. Final Green HEAD is the log commit on ts7/phase5-20261202.
+END_MEASURE_AGENT_RESULT

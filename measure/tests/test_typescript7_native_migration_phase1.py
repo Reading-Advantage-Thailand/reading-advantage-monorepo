@@ -40,7 +40,7 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TRACK = "typescript7_native_migration_20260710"
-TRACK_DIR = REPO_ROOT / "measure" / "tracks" / TRACK
+TRACK_DIR = REPO_ROOT / "measure" / "archive" / TRACK
 
 COMPILER_BASELINE_PATH = TRACK_DIR / "compiler-baseline.json"
 SURFACE_INVENTORY_PATH = TRACK_DIR / "surface-inventory.json"

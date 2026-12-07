@@ -1,0 +1,76 @@
+# Measure Jr Green report: Phase 8 late findings to tech debt
+
+- Role: Measure Jr Green. Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 8: Fresh current-code revalidation (future, 1 working day)`.
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`.
+- role_base_sha: `b899ef6194ce485c9cbdbd94df2c140c6d2203c7`. `git rev-parse HEAD` was the same, and
+  the tree was clean. Records only: no test-module change, no tree change, no row gate rerun.
+- Review A r2 passed at `b899ef6` (Nits F5 to F7). The adversarial pass passed at `b899ef6` and
+  routed its four late findings ADV8-F1 to ADV8-F4 to tech-debt with no fix round.
+- No network, Cloud Build, `gcloud`, push, deploy, Primary build, graph run, background shell,
+  `opencode`, or `openchamber`.
+
+## Records changed
+
+- `measure/tech-debt.md`: one pointer line (the file is over its line cap; no other entry curated):
+  the TS7 Phase 8 test module holds four guard gaps ADV8-F1 to ADV8-F4 and Review A Nits F5 to F7,
+  with details in `followups.md` and owner the next phase that edits that module.
+- `measure/tracks/typescript7_native_migration_20260710/followups.md`: heading
+  `## Adversarial late findings (Phase 8)` with ADV8-F1 to ADV8-F4 (guard, attack, why it missed)
+  and Review A r2 F5 to F7.
+- `plan.md` under Phase 8: four lines, `Late finding ADV8-F1: tech-debt (test tooling; the delivered
+  record is correct on this point)` and the same for ADV8-F2 to ADV8-F4. The Red-correction line now
+  says the group list widens `from 23 to 81 groups` (F7).
+- Committed review records: `review-a-3387106.json`, `review-b-3387106.json` and `.log`,
+  `review-a-b899ef6.json` and `.log`, `adversarial-testing-b899ef6.json` and `.log`, and the two
+  Review A probes `review-a-probe-deploy-guard.py` and `review-a-probe-step5-rerun.py`.
+
+## Dispositions
+
+- ADV8-F1 `DECLINE`: test tooling; the delivered record is correct on this point. The deploy guard
+  does not read `closeout-logs/` or `closeout.json`, and the delivered evidence holds no deploy
+  command. Routed to tech-debt by the orchestrator.
+- ADV8-F2 `DECLINE`: test tooling; the delivered record is correct. The gcloud group list holds 81
+  groups and misses `clouddeploy`, `sourcerepo`, and other real groups; the delivered logs hold no
+  gcloud command. Routed to tech-debt.
+- ADV8-F3 `DECLINE`: test tooling; the delivered record is correct. The row 4b identity is a title
+  prefix match; the delivered row 4b test holds the exact title. Routed to tech-debt.
+- ADV8-F4 `DECLINE`: test tooling; the delivered record is correct. The row 4b finding reason check
+  is a substring check; the delivered reason names the real cause. Routed to tech-debt.
+- F5 `DECLINE`: deploy-guard residual (`gcloud firebase deploy`); the delivered evidence holds no
+  gcloud command, and the literal generic rule would flag prose in the real storytime logs. Tech-debt.
+- F6 `DECLINE`: the step-5 rerun `CMD=` is not bound to the closeout script; the delivered rerun log
+  holds the correct full `CMD=<env>=1 bash <script>` line. Tech-debt.
+- F7 `FIX`: the plan line now says 81 groups, the tuple count.
+
+Counts: 40 rows, `verdict.status=findings`, `counted_total=37`. No record value changed.
+
+## Gate
+
+The full Phase 8 module ran once under `heavy-run.sh` at the new head with `P8_GREEN_COMMITS`
+including `1cf478315`: `Ran 55 tests`, `OK`, exit 0.
+
+## Facts changed (company-facing)
+
+- None. This role changed Measure records only.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 8: Fresh current-code revalidation (future, 1 working day)
+baseline_sha: 533bee02285b0f95285621937c680039684b74cb
+role_base_sha: b899ef6194ce485c9cbdbd94df2c140c6d2203c7
+resulting_head: 1cf478315 (late findings to tech debt); the run-log commit follows (measure/runs only)
+commits: 1cf478315 (tech-debt pointer, followups, plan late findings, review records)
+tasks_done: P8.0, P8.1, P8.2, P8.3, P8.4, P8.5
+verdict: findings, 37 of 40 counted
+findings: ADV8-F1 to ADV8-F4 (test tooling, routed to tech-debt, DECLINE); Review A r2 F5 and F6 (test tooling, DECLINE); F7 fixed in the plan (81 groups)
+dispositions: ADV8-F1=DECLINE; ADV8-F2=DECLINE; ADV8-F3=DECLINE; ADV8-F4=DECLINE; F5=DECLINE; F6=DECLINE; F7=FIX
+GREEN_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P8_PHASE_BASE=533bee02285b0f95285621937c680039684b74cb P8_CODE_BASE=56524526fe78145e84ca7e2fbd9f69252273ccd5 P8_ROLE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P8_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 P8_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 P8_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P8_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P8_P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P8_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P8_GREEN_COMMITS="011ac5beb 5eb74a291 a93975ec2 78a04e475 1a0dd3b27 63e23d4b3 e0e21a3bf b66386c9d dd4d7c898 7b7d0856c 968a343ca efb351ed0 e242cb6c8 338710622 b9fd4ac09 1cf478315" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation.P8CommonTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8ScopeTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PackageRowTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8FixedRowTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PreexistingTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8RecordTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PhaseTests
+tests: full Phase 8 module via heavy-run.sh, Ran 55 tests, OK, exit 0
+files: measure/tech-debt.md; measure/tracks/typescript7_native_migration_20260710/followups.md; plan.md; measure/runs/typescript7_native_migration_20260710/{review-a-3387106.json, review-b-3387106.json, review-b-3387106.log, review-a-b899ef6.json, review-a-b899ef6.log, adversarial-testing-b899ef6.json, adversarial-testing-b899ef6.log, review-a-probe-deploy-guard.py, review-a-probe-step5-rerun.py}; this run log
+handoff: Phase 8 records are complete for phase acceptance. The six open items are recorded in followups.md and one tech-debt pointer line, owned by the next phase that edits the Phase 8 test module. No delivered record value changed; the full module passes at this head.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS

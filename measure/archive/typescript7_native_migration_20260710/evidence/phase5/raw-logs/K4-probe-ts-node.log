@@ -1,0 +1,22 @@
+GATE=K4-probe-ts-node
+START_EPOCH=1796201035
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+TOOL=ts-node
+TREE=candidate
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate
+TSC_VERSION_ROOT=Version 7.0.2
+REPLACEMENT=tsx (scripts) and native Node TypeScript loading (jest configs)
+SHOWCONFIG_EXIT_reading-advantage=0
+SHOWCONFIG_LINES_reading-advantage=448
+TSNODE_BLOCK_HITS_reading-advantage=0
+SHOWCONFIG_EXIT_advantage-games=0
+SHOWCONFIG_LINES_advantage-games=363
+TSNODE_BLOCK_HITS_advantage-games=0
+LOADER_OK=1
+PROBE_EXIT=0
+--- probe output
+LOADER_OK=1
+EXIT=0
+ELAPSED_S=2

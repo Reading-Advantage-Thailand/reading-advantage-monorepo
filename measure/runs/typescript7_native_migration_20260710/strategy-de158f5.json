@@ -1,0 +1,42 @@
+{
+  "role": "strategy",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+  "status": "complete",
+  "kind": "amendment, record-only (orchestrator decision 2026-12-02)",
+  "baseline_sha": "de158f5df0e1c2a027d9f67b41f43fe1f741ab69",
+  "strategy_commit": "9d5b5444ba1d03eecfb36e88f0aaa8b2c365cb8e",
+  "branch": "ts7/phase5-20261202",
+  "worktree": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+  "strategy_file": "measure/tracks/typescript7_native_migration_20260710/test-strategy.md",
+  "strategy_sections": ["header note", "7b.3 item 6", "7b.4 R1 sentence and R10", "7b.5 P6.2 and P6.7 pointers", "7b.7 BE-P6-2", "8 rows 53 and 54"],
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "phase_base_sha_changed": false,
+  "phase_base_capture_note": "tests read P6_PHASE_BASE from the environment and read the strategy file at that value; none runs git log on the strategy file; the capture command now returns the amendment commit and must not be re-run",
+  "baseline_exception": {
+    "id": "BE-P6-2",
+    "gate": "P6.2-tests (the ai package suite) and later runs of it",
+    "test_file": "packages/ai/src/__tests__/phase-10-closeout.test.ts",
+    "failing_test": "Phase 10 — Task 1: tech-debt.md marks F-101 + F-202 Resolved by this track > tech-debt.md stays at or below the 50-line bounded-memory cap",
+    "identifier": "AssertionError: tech-debt.md is <n> lines; the file's own header caps it at 50 (same <n> on both trees)",
+    "must_pass_test": "packages/ai/src/__tests__/phase-0-setup.test.ts, Task 4 build smoke: pnpm -F @reading-advantage/ai build succeeds with no tsc errors",
+    "observation_logs": [
+      "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/P6.2-tests-control.log",
+      "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/P6.2-tests-candidate.log"
+    ],
+    "observed": "each tree: exit 1, 1 failed, assertion lines byte-identical, n equals 56 (split count; wc -l gives 55), measure/tech-debt.md identical in all trees",
+    "owner_of_fix": "tech-debt registry maintenance, outside TS7",
+    "pass_rule": "one failing test per tree equal by file and name, same message and same n, Task 4 test in the candidate passed set, every other control-passing test passes on the candidate; any other failure or a difference between the trees fails"
+  },
+  "lock_scope_rule": {
+    "id": "R10",
+    "text": "a task commit with no declared dependency has an empty lock diff; valid for P6.2 and P6.7 only; any other task still needs a declared dependency; P6.0 keeps its own rule",
+    "guard_mismatch": "test_cand6_lock_scope fails a task with an empty declared map (phase6_packages.py lines 981 to 982); a Red or Green round must change it; this amendment edits no test"
+  },
+  "heads_up": "architecture-enforcement already declares typescript5 in the Phase 5 candidate and the P6 candidate base, so P6.6 may have declared empty; R10 does not cover it; the orchestrator decides before P6.6",
+  "heavy_commands_run": 0,
+  "installs_run": 0,
+  "plan_markers_changed": false,
+  "evidence_files_changed": false,
+  "tests_changed": false
+}

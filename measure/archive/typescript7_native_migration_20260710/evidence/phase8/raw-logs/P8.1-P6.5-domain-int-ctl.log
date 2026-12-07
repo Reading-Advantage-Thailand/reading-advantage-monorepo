@@ -1,0 +1,17 @@
+GATE=P8.1-P6.5-domain-int-ctl
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/vitest-run.sh /home/daniebo/Desktop/rama-worktrees/ts7-control-p8 packages/domain /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json8/P8.1-P6.5-domain-int-ctl.json 600 src/activity/__tests__/activity-drizzle-integration.test.ts
+START_EPOCH=1796400222
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=2.66
+MEMAVAIL_MB_START=24347
+SWAPFREE_KIB_START=12582204
+DISK_FREE_MB=439408
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json8/P8.1-P6.5-domain-int-ctl.json
+TESTS_EXIT=0
+SWAPFREE_KIB_END=12582204
+DISK_FREE_MB_END=439408
+EXIT=0
+ELAPSED_S=4

@@ -1,0 +1,42 @@
+GATE=P6.1-parity-control
+CMD=node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/parity-config.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+START_EPOCH=1796230204
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=11.96
+MEMAVAIL_MB_START=16111
+SWAPFREE_KIB_START=2189320
+DISK_FREE_MB=470202
+PARITY_OLD_COMPILER=5.9.3
+PARITY_CASE=p1 CLASS=positive OLD=console=1@1|sentry=0@- NEW=console=1@1|sentry=0@-
+PARITY_CASE=p2 CLASS=positive OLD=console=1@2|sentry=0@- NEW=console=1@2|sentry=0@-
+PARITY_CASE=p3 CLASS=positive OLD=console=1@2|sentry=2@3,4 NEW=console=1@2|sentry=2@3,4
+PARITY_CASE=p4 CLASS=positive OLD=console=1@2|sentry=0@- NEW=console=1@2|sentry=0@-
+PARITY_CASE=p5 CLASS=positive OLD=console=1@1|sentry=0@- NEW=console=1@1|sentry=0@-
+PARITY_CASE=p6 CLASS=positive OLD=console=1@7|sentry=0@- NEW=console=1@7|sentry=0@-
+PARITY_CASE=p7 CLASS=positive OLD=console=1@2|sentry=0@- NEW=console=1@2|sentry=0@-
+PARITY_CASE=p8 CLASS=positive OLD=console=0@-|sentry=1@3 NEW=console=0@-|sentry=1@3
+PARITY_CASE=c1 CLASS=comment OLD=console=0@-|sentry=0@- NEW=console=0@-|sentry=0@-
+PARITY_CASE=c2 CLASS=comment OLD=console=0@-|sentry=0@- NEW=console=0@-|sentry=0@-
+PARITY_CASE=c3 CLASS=comment OLD=console=0@-|sentry=0@- NEW=console=0@-|sentry=0@-
+PARITY_CASE=s1 CLASS=string OLD=console=0@-|sentry=0@- NEW=console=0@-|sentry=0@-
+PARITY_CASE=t1 CLASS=template OLD=console=0@-|sentry=0@- NEW=console=0@-|sentry=0@-
+PARITY_CASE=x1 CLASS=tsx OLD=console=1@1|sentry=0@- NEW=console=1@1|sentry=0@-
+PARITY_CASE=x2 CLASS=tsx OLD=console=0@-|sentry=0@- NEW=console=0@-|sentry=0@-
+PARITY_CASE=e1 CLASS=syntax-error OLD=syntax-error NEW=syntax-error
+PARITY_CASE=e2 CLASS=syntax-error OLD=syntax-error NEW=syntax-error
+PARITY_CASES=17
+PARITY_AGREE=17
+PARITY_HITS=9
+PARITY_CLEAN=6
+REAL_TREE_FILES_OLD=1239
+REAL_TREE_FILES_NEW=1239
+REAL_TREE_PREFILTERED=218
+REAL_TREE_SYNTAX_ERRORS_NEW=0
+REAL_TREE_DIFFS=0
+SWAPFREE_KIB_END=2189336
+DISK_FREE_MB_END=470196
+EXIT=0
+ELAPSED_S=3

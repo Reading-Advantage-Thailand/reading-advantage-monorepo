@@ -1,0 +1,3196 @@
+{
+  "exceptions": {
+    "BE-P6-2": {
+      "rows": [
+        "packages/ai#tests"
+      ],
+      "pairs": [
+        {
+          "file": "phase-10-closeout.test.ts",
+          "name": "Phase 10 \u2014 Task 1: tech-debt.md marks F-101 + F-202 Resolved by this track tech-debt.md stays at or below the 50-line bounded-memory cap"
+        }
+      ],
+      "identifier": "lines; the file's own header caps it at 50"
+    },
+    "BE-P6-1": {
+      "rows": [
+        "packages/architecture-enforcement#tests"
+      ],
+      "pairs": [
+        {
+          "file": "architecture-reconciliation-cli.test.ts",
+          "name": "architecture reconciliation CLI exercises repository discovery and the production default boundaries"
+        }
+      ]
+    },
+    "BE-P7-1": {
+      "rows": [
+        "apps/storytime#tests"
+      ],
+      "pairs": [
+        {
+          "file": "phase5-adversarial.test.ts",
+          "name": "Phase 5 adversarial media list and week contract holds no duplicated file row in the media list"
+        },
+        {
+          "file": "phase5-adversarial.test.ts",
+          "name": "Phase 5 adversarial media list and week contract kills a media list that duplicates a file row (mutant document)"
+        },
+        {
+          "file": "phase5-adversarial.test.ts",
+          "name": "Phase 5 adversarial preconditions (A4) names the hand-off package, the week file, and the media list document"
+        },
+        {
+          "file": "phase5-media-list.test.ts",
+          "name": "Phase 5 media list of the milestone week (task 5.1) counts every media file of the receiver output once"
+        },
+        {
+          "file": "phase5-media-list.test.ts",
+          "name": "Phase 5 media list of the milestone week (task 5.1) counts the audio, the picture, and the video files of the list"
+        },
+        {
+          "file": "phase5-media-list.test.ts",
+          "name": "Phase 5 media list of the milestone week (task 5.1) gives every media row its kind, its rule, its size, and its type"
+        },
+        {
+          "file": "phase5-media-list.test.ts",
+          "name": "Phase 5 media list of the milestone week (task 5.1) holds every media file that sits under 192 kbps"
+        },
+        {
+          "file": "phase5-media-list.test.ts",
+          "name": "Phase 5 media list of the milestone week (task 5.1) holds the media list document"
+        },
+        {
+          "file": "phase5-media-list.test.ts",
+          "name": "Phase 5 media list of the milestone week (task 5.1) names the six label items that hold no file"
+        },
+        {
+          "file": "phase5-media-list.test.ts",
+          "name": "Phase 5 media list of the milestone week (task 5.1) shows the bitrate deviation of the received phoneme bank"
+        }
+      ],
+      "identifier": "media-list-w01.md"
+    },
+    "BE-P7-2": {
+      "rows": [
+        "apps/www-reading-advantage#tests"
+      ],
+      "pair": {
+        "file": "primary-page-images.test.ts",
+        "name": "drift guard finds every fixture string in the brief and the image list"
+      }
+    }
+  },
+  "schema_version": "p8-revalidation-1",
+  "phase_base_sha": "533bee02285b0f95285621937c680039684b74cb",
+  "code_base": {
+    "commit": "56524526fe78145e84ca7e2fbd9f69252273ccd5",
+    "drift_paths": [
+      "apps/storytime/__tests__/p6-r8-review-build-files.test.ts"
+    ],
+    "drift_status": "drifted",
+    "drift_note": "the F1 master fix itself (row 4b pinned to a573d28ce); test-only, no runtime code; it affects only storytime row 4b, which passes on current master; Phase 9 starts from current master",
+    "drift_decision": "accepted by the orchestrator, no re-pin"
+  },
+  "trees": {
+    "control": {
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "branch": "ts7/control-p8",
+      "head": "56524526fe78145e84ca7e2fbd9f69252273ccd5",
+      "commits": [],
+      "install": {
+        "log": "P8.0-install-ctl.log",
+        "tsc_version": "5.9.3",
+        "frozen_exit": 0
+      }
+    },
+    "candidate": {
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "branch": "ts7/candidate-p8",
+      "head": "935f7089c23e81735b6e3f079aae36c2f1c3157f",
+      "commits": [
+        "ca5be01bf3d6483c94241cd36c710f246ae1ddc2",
+        "08ed77fa205d0a0a0a184e1c88b0db47b6561813",
+        "935f7089c23e81735b6e3f079aae36c2f1c3157f"
+      ],
+      "install": {
+        "log": "P8.0-install-cand.log",
+        "tsc_version": "7.0.2",
+        "frozen_exit": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "apps/accounts#tests",
+      "workspace": "apps/accounts",
+      "kind": "tests",
+      "group": "R",
+      "owner_phase": "phase-7",
+      "ctl": {
+        "log": "P8.2-accounts-tests-ctl.log",
+        "compiler": "5.9.3",
+        "report": "P8.2-accounts-tests-ctl.json",
+        "exit": 0,
+        "passed": 161,
+        "failing": []
+      },
+      "cand": {
+        "log": "P8.2-accounts-tests-cand.log",
+        "compiler": "7.0.2",
+        "report": "P8.2-accounts-tests-cand.json",
+        "exit": 0,
+        "passed": 161,
+        "failing": []
+      },
+      "extra_gates": [
+        {
+          "gate": "P7.1-parity",
+          "log": "P8.2-P7.1-parity-cand.log"
+        }
+      ],
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.2-accounts-tests-ctl",
+        "P8.2-accounts-tests-cand",
+        "P8.2-P7.1-parity-cand"
+      ]
+    },
+    {
+      "id": "apps/accounts#types",
+      "workspace": "apps/accounts",
+      "kind": "types",
+      "group": "R",
+      "owner_phase": "phase-7",
+      "ctl": {
+        "log": "P8.2-accounts-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          },
+          {
+            "cmd": "tsc --noEmit -p tsconfig.test.json",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.2-accounts-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          },
+          {
+            "cmd": "tsc --noEmit -p tsconfig.test.json",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.2-accounts-types-ctl",
+        "P8.2-accounts-types-cand"
+      ]
+    },
+    {
+      "id": "apps/activity-vinext-fixture#types",
+      "workspace": "apps/activity-vinext-fixture",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-activity-vinext-fixture-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-activity-vinext-fixture-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-activity-vinext-fixture-types-ctl",
+        "P8.3-activity-vinext-fixture-types-cand"
+      ]
+    },
+    {
+      "id": "apps/marketing#tests",
+      "workspace": "apps/marketing",
+      "kind": "tests",
+      "group": "R",
+      "owner_phase": "phase-7",
+      "ctl": {
+        "log": "P8.2-marketing-tests-ctl.log",
+        "compiler": "5.9.3",
+        "report": "P8.2-marketing-tests-ctl.json",
+        "exit": 0,
+        "passed": 573,
+        "failing": []
+      },
+      "cand": {
+        "log": "P8.2-marketing-tests-cand.log",
+        "compiler": "7.0.2",
+        "report": "P8.2-marketing-tests-cand.json",
+        "exit": 0,
+        "passed": 573,
+        "failing": []
+      },
+      "extra_gates": [
+        {
+          "gate": "P7.4-parity",
+          "log": "P8.2-P7.4-parity-cand.log"
+        },
+        {
+          "gate": "P7.4-oxc",
+          "log": "P8.2-P7.4-oxc-cand.log"
+        }
+      ],
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.2-marketing-tests-ctl",
+        "P8.2-marketing-tests-cand",
+        "P8.2-P7.4-parity-cand",
+        "P8.2-P7.4-oxc-cand"
+      ]
+    },
+    {
+      "id": "apps/marketing#types",
+      "workspace": "apps/marketing",
+      "kind": "types",
+      "group": "R",
+      "owner_phase": "phase-7",
+      "ctl": {
+        "log": "P8.2-marketing-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.2-marketing-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.2-marketing-types-ctl",
+        "P8.2-marketing-types-cand"
+      ]
+    },
+    {
+      "id": "apps/sales-advantage#types",
+      "workspace": "apps/sales-advantage",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-sales-advantage-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-sales-advantage-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-sales-advantage-types-ctl",
+        "P8.3-sales-advantage-types-cand"
+      ]
+    },
+    {
+      "id": "apps/science-advantage#tests",
+      "workspace": "apps/science-advantage",
+      "kind": "tests",
+      "group": "P",
+      "owner_phase": "pre-existing",
+      "ctl": {
+        "log": "P8.4-science-advantage-tests-ctl.log",
+        "compiler": "5.9.3",
+        "report": "P8.4-science-advantage-tests-ctl.json",
+        "exit": 1,
+        "passed": 1578,
+        "failing": [
+          {
+            "file": "lib/__tests__/audit-phase0-setup.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 0: Setup) > Protocol \u00a714.1 \u2014 graph.db is populated > build-graph stats reports Total files > 0",
+            "line": "Error: Command failed: build-graph stats /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/graph.db"
+          },
+          {
+            "file": "lib/__tests__/audit-phase1-discovery.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 1: Discovery) > Phase 1 Integration \u2014 build-graph coverage of apps/science-advantage/ > build-graph indexes at least one science-advantage file",
+            "line": "Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/graph.db SELECT COUNT(*) FROM nodes WHERE file_path LIKE '%science-advantage%' AND type = 'file'"
+          },
+          {
+            "file": "lib/__tests__/audit-phase1-discovery.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 1: Discovery) > Phase 1 Integration \u2014 build-graph coverage of apps/science-advantage/ > build-graph route count for science-advantage matches find (RED: known coverage gap, 0 of 27 routes indexed)",
+            "line": "Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/graph.db SELECT COUNT(DISTINCT file_path) FROM nodes WHERE type = 'route' AND file_path LIKE '%apps/science-advantage/app/api/%/route.ts'"
+          },
+          {
+            "file": "lib/__tests__/audit-phase1-discovery.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 1: Discovery) > Phase 1 Integration \u2014 build-graph file coverage (extended) > build-graph indexes every app/**/route.ts file for science-advantage (GREEN today, pins contract)",
+            "line": "Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/graph.db SELECT DISTINCT file_path FROM nodes WHERE type = 'file' AND file_path LIKE '%science-advantage%' AND file_path LIKE '%/route.ts' ORDER BY file_path"
+          },
+          {
+            "file": "lib/__tests__/audit-phase1-discovery.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 1: Discovery) > Phase 1 Integration \u2014 build-graph file coverage (extended) > build-graph indexes current auth, AI, and instrumentation files",
+            "line": "Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/graph.db SELECT DISTINCT file_path FROM nodes WHERE type = 'file' AND file_path LIKE '%science-advantage%' AND file_path NOT LIKE '%/route.ts' ORDER BY file_path"
+          },
+          {
+            "file": "lib/__tests__/audit-phase2-static-analysis.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 2: Static Analysis) > Section 4: Auth (cross-validated with build-graph) > \u00a74 cross-validation \u2014 rg finds bcrypt in apps/science-advantage/; build-graph indexes 2 password.ts functions",
+            "line": "Error: Command failed (4): build-graph search /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/graph.db bcrypt"
+          },
+          {
+            "file": "lib/__tests__/audit-phase2-static-analysis.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 2: Static Analysis) > Section 11: Documentation > \u00a711.6 \u2014 graph.db is non-empty and fresh (PASS per Phase 0 \u00a714.1 + \u00a714.2)",
+            "line": "AssertionError: graph.db should be > 100 KB: expected 0 to be greater than 100000"
+          },
+          {
+            "file": "lib/__tests__/audit-phase2-static-analysis.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 2: Static Analysis) > Section 13: Workflow & Tooling > \u00a713.2 \u2014 measure/tech-debt.md has \u2264 50 lines (PASS per audit: 39 lines)",
+            "line": "AssertionError: tech-debt.md should be \u2264 50 lines: expected 55 to be less than or equal to 50"
+          },
+          {
+            "file": "lib/__tests__/audit-phase4-classify-findings.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 4: Classify Findings) > Phase 4.4 \u2014 tech-debt.md line count > measure/tech-debt.md has \u2264 50 lines (per protocol \u00a713.2)",
+            "line": "AssertionError: tech-debt.md should be \u2264 50 lines per protocol \u00a713.2 / AGENTS.md \u00a7Tech Debt Registry: expected 55 to be less than or equal to 50"
+          },
+          {
+            "file": "lib/__tests__/housekeeping-phase12-closeout.test.ts",
+            "name": "\u00a71 measure/tech-debt.md closeout (F-205/F-503/F-705/F-1102/F-1201/F-1202/F-1207/F-1301/F-1305) > \u00a71.3 \u2014 file length stays at or below the 50-line curated-memory cap",
+            "line": "AssertionError: expected 55 to be less than or equal to 50"
+          }
+        ]
+      },
+      "cand": {
+        "log": "P8.4-science-advantage-tests-cand.log",
+        "compiler": "7.0.2",
+        "report": "P8.4-science-advantage-tests-cand.json",
+        "exit": 1,
+        "passed": 1578,
+        "failing": [
+          {
+            "file": "lib/__tests__/audit-phase0-setup.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 0: Setup) > Protocol \u00a714.1 \u2014 graph.db is populated > build-graph stats reports Total files > 0",
+            "line": "Error: Command failed: build-graph stats /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/graph.db"
+          },
+          {
+            "file": "lib/__tests__/audit-phase1-discovery.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 1: Discovery) > Phase 1 Integration \u2014 build-graph coverage of apps/science-advantage/ > build-graph indexes at least one science-advantage file",
+            "line": "Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/graph.db SELECT COUNT(*) FROM nodes WHERE file_path LIKE '%science-advantage%' AND type = 'file'"
+          },
+          {
+            "file": "lib/__tests__/audit-phase1-discovery.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 1: Discovery) > Phase 1 Integration \u2014 build-graph coverage of apps/science-advantage/ > build-graph route count for science-advantage matches find (RED: known coverage gap, 0 of 27 routes indexed)",
+            "line": "Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/graph.db SELECT COUNT(DISTINCT file_path) FROM nodes WHERE type = 'route' AND file_path LIKE '%apps/science-advantage/app/api/%/route.ts'"
+          },
+          {
+            "file": "lib/__tests__/audit-phase1-discovery.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 1: Discovery) > Phase 1 Integration \u2014 build-graph file coverage (extended) > build-graph indexes every app/**/route.ts file for science-advantage (GREEN today, pins contract)",
+            "line": "Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/graph.db SELECT DISTINCT file_path FROM nodes WHERE type = 'file' AND file_path LIKE '%science-advantage%' AND file_path LIKE '%/route.ts' ORDER BY file_path"
+          },
+          {
+            "file": "lib/__tests__/audit-phase1-discovery.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 1: Discovery) > Phase 1 Integration \u2014 build-graph file coverage (extended) > build-graph indexes current auth, AI, and instrumentation files",
+            "line": "Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/graph.db SELECT DISTINCT file_path FROM nodes WHERE type = 'file' AND file_path LIKE '%science-advantage%' AND file_path NOT LIKE '%/route.ts' ORDER BY file_path"
+          },
+          {
+            "file": "lib/__tests__/audit-phase2-static-analysis.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 2: Static Analysis) > Section 4: Auth (cross-validated with build-graph) > \u00a74 cross-validation \u2014 rg finds bcrypt in apps/science-advantage/; build-graph indexes 2 password.ts functions",
+            "line": "Error: Command failed (4): build-graph search /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/graph.db bcrypt"
+          },
+          {
+            "file": "lib/__tests__/audit-phase2-static-analysis.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 2: Static Analysis) > Section 11: Documentation > \u00a711.6 \u2014 graph.db is non-empty and fresh (PASS per Phase 0 \u00a714.1 + \u00a714.2)",
+            "line": "AssertionError: graph.db should be > 100 KB: expected 0 to be greater than 100000"
+          },
+          {
+            "file": "lib/__tests__/audit-phase2-static-analysis.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 2: Static Analysis) > Section 13: Workflow & Tooling > \u00a713.2 \u2014 measure/tech-debt.md has \u2264 50 lines (PASS per audit: 39 lines)",
+            "line": "AssertionError: tech-debt.md should be \u2264 50 lines: expected 55 to be less than or equal to 50"
+          },
+          {
+            "file": "lib/__tests__/audit-phase4-classify-findings.test.ts",
+            "name": "AGENTS.md Compliance Audit \u2014 science-advantage (Phase 4: Classify Findings) > Phase 4.4 \u2014 tech-debt.md line count > measure/tech-debt.md has \u2264 50 lines (per protocol \u00a713.2)",
+            "line": "AssertionError: tech-debt.md should be \u2264 50 lines per protocol \u00a713.2 / AGENTS.md \u00a7Tech Debt Registry: expected 55 to be less than or equal to 50"
+          },
+          {
+            "file": "lib/__tests__/housekeeping-phase12-closeout.test.ts",
+            "name": "\u00a71 measure/tech-debt.md closeout (F-205/F-503/F-705/F-1102/F-1201/F-1202/F-1207/F-1301/F-1305) > \u00a71.3 \u2014 file length stays at or below the 50-line curated-memory cap",
+            "line": "AssertionError: expected 55 to be less than or equal to 50"
+          }
+        ]
+      },
+      "exceptions": [],
+      "classification": "baseline-equal",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.4-science-advantage-tests-ctl",
+        "P8.4-science-advantage-tests-cand"
+      ]
+    },
+    {
+      "id": "apps/science-advantage#types",
+      "workspace": "apps/science-advantage",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-science-advantage-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-science-advantage-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-science-advantage-types-ctl",
+        "P8.3-science-advantage-types-cand"
+      ]
+    },
+    {
+      "id": "apps/storytime#tests",
+      "workspace": "apps/storytime",
+      "kind": "tests",
+      "group": "R",
+      "owner_phase": "phase-7",
+      "ctl": {
+        "log": "P8.2-storytime-tests-ctl.log",
+        "compiler": "5.9.3",
+        "report": "P8.2-storytime-tests-ctl.json",
+        "exit": 1,
+        "passed": 2021,
+        "failing": [
+          {
+            "file": "__tests__/p6-r8-review-build-files.test.ts",
+            "name": "row 4: the CD build files stay as they are > 4b the repo root .gcloudignore equals its text at the base commit",
+            "line": "AssertionError: expected '.git\\n.gitignore\\napps/*\\n!apps/accou\u2026' to be '.git\\n.gitignore\\napps/*\\n!apps/accou\u2026' // Object.is equality"
+          },
+          {
+            "file": "__tests__/phase5-adversarial.test.ts",
+            "name": "Phase 5 adversarial preconditions (A4) > names the hand-off package, the week file, and the media list document",
+            "line": "AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality"
+          },
+          {
+            "file": "__tests__/phase5-adversarial.test.ts",
+            "name": "Phase 5 adversarial media list and week contract > holds no duplicated file row in the media list",
+            "line": "Error: ENOENT: no such file or directory, open '/home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md'"
+          },
+          {
+            "file": "__tests__/phase5-adversarial.test.ts",
+            "name": "Phase 5 adversarial media list and week contract > kills a media list that duplicates a file row (mutant document)",
+            "line": "Error: ENOENT: no such file or directory, open '/home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md'"
+          },
+          {
+            "file": "__tests__/phase5-media-list.test.ts",
+            "name": "Phase 5 media list of the milestone week (task 5.1) > holds the media list document",
+            "line": "AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality"
+          },
+          {
+            "file": "__tests__/phase5-media-list.test.ts",
+            "name": "Phase 5 media list of the milestone week (task 5.1) > counts every media file of the receiver output once",
+            "line": "AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality"
+          },
+          {
+            "file": "__tests__/phase5-media-list.test.ts",
+            "name": "Phase 5 media list of the milestone week (task 5.1) > counts the audio, the picture, and the video files of the list",
+            "line": "AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality"
+          },
+          {
+            "file": "__tests__/phase5-media-list.test.ts",
+            "name": "Phase 5 media list of the milestone week (task 5.1) > gives every media row its kind, its rule, its size, and its type",
+            "line": "AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality"
+          },
+          {
+            "file": "__tests__/phase5-media-list.test.ts",
+            "name": "Phase 5 media list of the milestone week (task 5.1) > names the six label items that hold no file",
+            "line": "AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality"
+          },
+          {
+            "file": "__tests__/phase5-media-list.test.ts",
+            "name": "Phase 5 media list of the milestone week (task 5.1) > shows the bitrate deviation of the received phoneme bank",
+            "line": "AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality"
+          },
+          {
+            "file": "__tests__/phase5-media-list.test.ts",
+            "name": "Phase 5 media list of the milestone week (task 5.1) > holds every media file that sits under 192 kbps",
+            "line": "AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality"
+          }
+        ]
+      },
+      "cand": {
+        "log": "P8.2-storytime-tests-cand.log",
+        "compiler": "7.0.2",
+        "report": "P8.2-storytime-tests-cand.json",
+        "exit": 1,
+        "passed": 2021,
+        "failing": [
+          {
+            "file": "__tests__/p6-r8-review-build-files.test.ts",
+            "name": "row 4: the CD build files stay as they are > 4b the repo root .gcloudignore equals its text at the base commit",
+            "line": "AssertionError: expected '.git\\n.gitignore\\napps/*\\n!apps/accou\u2026' to be '.git\\n.gitignore\\napps/*\\n!apps/accou\u2026' // Object.is equality"
+          },
+          {
+            "file": "__tests__/phase5-adversarial.test.ts",
+            "name": "Phase 5 adversarial preconditions (A4) > names the hand-off package, the week file, and the media list document",
+            "line": "AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality"
+          },
+          {
+            "file": "__tests__/phase5-adversarial.test.ts",
+            "name": "Phase 5 adversarial media list and week contract > holds no duplicated file row in the media list",
+            "line": "Error: ENOENT: no such file or directory, open '/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md'"
+          },
+          {
+            "file": "__tests__/phase5-adversarial.test.ts",
+            "name": "Phase 5 adversarial media list and week contract > kills a media list that duplicates a file row (mutant document)",
+            "line": "Error: ENOENT: no such file or directory, open '/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md'"
+          },
+          {
+            "file": "__tests__/phase5-media-list.test.ts",
+            "name": "Phase 5 media list of the milestone week (task 5.1) > holds the media list document",
+            "line": "AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality"
+          },
+          {
+            "file": "__tests__/phase5-media-list.test.ts",
+            "name": "Phase 5 media list of the milestone week (task 5.1) > counts every media file of the receiver output once",
+            "line": "AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality"
+          },
+          {
+            "file": "__tests__/phase5-media-list.test.ts",
+            "name": "Phase 5 media list of the milestone week (task 5.1) > counts the audio, the picture, and the video files of the list",
+            "line": "AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality"
+          },
+          {
+            "file": "__tests__/phase5-media-list.test.ts",
+            "name": "Phase 5 media list of the milestone week (task 5.1) > gives every media row its kind, its rule, its size, and its type",
+            "line": "AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality"
+          },
+          {
+            "file": "__tests__/phase5-media-list.test.ts",
+            "name": "Phase 5 media list of the milestone week (task 5.1) > names the six label items that hold no file",
+            "line": "AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality"
+          },
+          {
+            "file": "__tests__/phase5-media-list.test.ts",
+            "name": "Phase 5 media list of the milestone week (task 5.1) > shows the bitrate deviation of the received phoneme bank",
+            "line": "AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality"
+          },
+          {
+            "file": "__tests__/phase5-media-list.test.ts",
+            "name": "Phase 5 media list of the milestone week (task 5.1) > holds every media file that sits under 192 kbps",
+            "line": "AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality"
+          }
+        ]
+      },
+      "extra_gates": [
+        {
+          "gate": "P7.2-parity",
+          "log": "P8.2-P7.2-parity-cand.log"
+        },
+        {
+          "gate": "P7.2-resolve",
+          "log": "P8.2-P7.2-resolve-cand.log"
+        }
+      ],
+      "exceptions": [
+        "BE-P7-1"
+      ],
+      "classification": "control-red-uncovered",
+      "counted": false,
+      "rerun": null,
+      "finding": {
+        "owner": "pm",
+        "reason": "resolved on master 7e31c9b2e (pushed): the one-off master fix pinned row 4b to a573d28ce in p6-r8-review-build-files.test.ts; test-only, no runtime code. At the Phase 8 code base the row still fails on both trees, so the row stays control-red-uncovered here."
+      },
+      "gates": [
+        "P8.2-storytime-tests-ctl",
+        "P8.2-storytime-tests-cand",
+        "P8.2-P7.2-parity-cand",
+        "P8.2-P7.2-resolve-cand"
+      ]
+    },
+    {
+      "id": "apps/storytime#types",
+      "workspace": "apps/storytime",
+      "kind": "types",
+      "group": "R",
+      "owner_phase": "phase-7",
+      "ctl": {
+        "log": "P8.2-storytime-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0,
+        "seeded_log": "P8.2-storytime-types-ctl-seeded.log"
+      },
+      "cand": {
+        "log": "P8.2-storytime-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0,
+        "seeded_log": "P8.2-storytime-types-cand-seeded.log"
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.2-storytime-types-ctl",
+        "P8.2-storytime-types-cand",
+        "P8.2-storytime-types-ctl-seeded",
+        "P8.2-storytime-types-cand-seeded"
+      ]
+    },
+    {
+      "id": "apps/workbooks#types",
+      "workspace": "apps/workbooks",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-workbooks-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-workbooks-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-workbooks-types-ctl",
+        "P8.3-workbooks-types-cand"
+      ]
+    },
+    {
+      "id": "apps/www-reading-advantage#tests",
+      "workspace": "apps/www-reading-advantage",
+      "kind": "tests",
+      "group": "R",
+      "owner_phase": "phase-7",
+      "ctl": {
+        "log": "P8.2-www-reading-advantage-tests-ctl.log",
+        "compiler": "5.9.3",
+        "report": "P8.2-www-reading-advantage-tests-ctl.json",
+        "exit": 1,
+        "passed": 1516,
+        "failing": [
+          {
+            "file": "src/lib/__tests__/primary-page-images.test.ts",
+            "name": "drift guard > finds every fixture string in the brief and the image list",
+            "line": "AssertionError: fixture strings that are not a cell of the brief: expected [ \u2026(2) ] to deeply equal []"
+          }
+        ]
+      },
+      "cand": {
+        "log": "P8.2-www-reading-advantage-tests-cand.log",
+        "compiler": "7.0.2",
+        "report": "P8.2-www-reading-advantage-tests-cand.json",
+        "exit": 1,
+        "passed": 1516,
+        "failing": [
+          {
+            "file": "src/lib/__tests__/primary-page-images.test.ts",
+            "name": "drift guard > finds every fixture string in the brief and the image list",
+            "line": "AssertionError: fixture strings that are not a cell of the brief: expected [ \u2026(2) ] to deeply equal []"
+          }
+        ]
+      },
+      "extra_gates": [
+        {
+          "gate": "P7.3-parity",
+          "log": "P8.2-P7.3-parity-cand.log"
+        },
+        {
+          "gate": "P7.3-dryrun",
+          "log": "P8.2-P7.3-dryrun-cand.log"
+        }
+      ],
+      "exceptions": [
+        "BE-P7-2"
+      ],
+      "classification": "baseline-equal",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.2-www-reading-advantage-tests-ctl",
+        "P8.2-www-reading-advantage-tests-cand",
+        "P8.2-P7.3-parity-cand",
+        "P8.2-P7.3-dryrun-cand"
+      ]
+    },
+    {
+      "id": "apps/www-reading-advantage#types",
+      "workspace": "apps/www-reading-advantage",
+      "kind": "types",
+      "group": "R",
+      "owner_phase": "phase-7",
+      "ctl": {
+        "log": "P8.2-www-reading-advantage-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0,
+        "seeded_log": "P8.2-www-reading-advantage-types-ctl-seeded.log"
+      },
+      "cand": {
+        "log": "P8.2-www-reading-advantage-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0,
+        "seeded_log": "P8.2-www-reading-advantage-types-cand-seeded.log"
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.2-www-reading-advantage-types-ctl",
+        "P8.2-www-reading-advantage-types-cand",
+        "P8.2-www-reading-advantage-types-ctl-seeded",
+        "P8.2-www-reading-advantage-types-cand-seeded"
+      ]
+    },
+    {
+      "id": "packages/activity-react#tests",
+      "workspace": "packages/activity-react",
+      "kind": "tests",
+      "group": "R",
+      "owner_phase": "phase-6",
+      "ctl": {
+        "log": "P8.1-activity-react-tests-ctl.log",
+        "compiler": "5.9.3",
+        "report": "P8.1-activity-react-tests-ctl.json",
+        "exit": 0,
+        "passed": 21,
+        "failing": []
+      },
+      "cand": {
+        "log": "P8.1-activity-react-tests-cand.log",
+        "compiler": "7.0.2",
+        "report": "P8.1-activity-react-tests-cand.json",
+        "exit": 0,
+        "passed": 21,
+        "failing": []
+      },
+      "extra_gates": [
+        {
+          "gate": "P6.4-parity",
+          "log": "P8.1-P6.4-parity-cand.log"
+        }
+      ],
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.1-activity-react-tests-ctl",
+        "P8.1-activity-react-tests-cand",
+        "P8.1-P6.4-parity-cand"
+      ]
+    },
+    {
+      "id": "packages/activity-react#types",
+      "workspace": "packages/activity-react",
+      "kind": "types",
+      "group": "R",
+      "owner_phase": "phase-6",
+      "ctl": {
+        "log": "P8.1-activity-react-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit -p tsconfig.test.json",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.1-activity-react-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit -p tsconfig.test.json",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.1-activity-react-types-ctl",
+        "P8.1-activity-react-types-cand"
+      ]
+    },
+    {
+      "id": "packages/activity-tutorial#tests",
+      "workspace": "packages/activity-tutorial",
+      "kind": "tests",
+      "group": "R",
+      "owner_phase": "phase-6",
+      "ctl": {
+        "log": "P8.1-activity-tutorial-tests-ctl.log",
+        "compiler": "5.9.3",
+        "report": "P8.1-activity-tutorial-tests-ctl.json",
+        "exit": 0,
+        "passed": 16,
+        "failing": []
+      },
+      "cand": {
+        "log": "P8.1-activity-tutorial-tests-cand.log",
+        "compiler": "7.0.2",
+        "report": "P8.1-activity-tutorial-tests-cand.json",
+        "exit": 0,
+        "passed": 16,
+        "failing": []
+      },
+      "extra_gates": [
+        {
+          "gate": "P6.5-dist-probe",
+          "log": "P8.1-P6.5-dist-probe-cand.log"
+        },
+        {
+          "gate": "P6.5-parity",
+          "log": "P8.1-P6.5-parity-cand.log"
+        },
+        {
+          "gate": "P6.5-domain-int",
+          "log": "P8.1-P6.5-domain-int-cand.log"
+        },
+        {
+          "gate": "P6.5-dts",
+          "log": "P8.1-P6.5-dts-cand.log"
+        }
+      ],
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.1-activity-tutorial-tests-ctl",
+        "P8.1-activity-tutorial-tests-cand",
+        "P8.1-P6.5-dist-probe-cand",
+        "P8.1-P6.5-parity-cand",
+        "P8.1-P6.5-domain-int-cand",
+        "P8.1-P6.5-dts-cand"
+      ]
+    },
+    {
+      "id": "packages/activity-tutorial#types",
+      "workspace": "packages/activity-tutorial",
+      "kind": "types",
+      "group": "R",
+      "owner_phase": "phase-6",
+      "ctl": {
+        "log": "P8.1-activity-tutorial-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit -p tsconfig.test.json",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.1-activity-tutorial-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit -p tsconfig.test.json",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.1-activity-tutorial-types-ctl",
+        "P8.1-activity-tutorial-types-cand"
+      ]
+    },
+    {
+      "id": "packages/advantage-play-kit#tests",
+      "workspace": "packages/advantage-play-kit",
+      "kind": "tests",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-advantage-play-kit-tests-ctl.log",
+        "compiler": "5.9.3",
+        "report": "P8.3-advantage-play-kit-tests-ctl.json",
+        "exit": 0,
+        "passed": 755,
+        "failing": []
+      },
+      "cand": {
+        "log": "P8.3-advantage-play-kit-tests-cand.log",
+        "compiler": "7.0.2",
+        "report": "P8.3-advantage-play-kit-tests-cand.json",
+        "exit": 0,
+        "passed": 755,
+        "failing": []
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-advantage-play-kit-tests-ctl",
+        "P8.3-advantage-play-kit-tests-cand"
+      ]
+    },
+    {
+      "id": "packages/advantage-play-kit-3d#types",
+      "workspace": "packages/advantage-play-kit-3d",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-advantage-play-kit-3d-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-advantage-play-kit-3d-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-advantage-play-kit-3d-types-ctl",
+        "P8.3-advantage-play-kit-3d-types-cand"
+      ]
+    },
+    {
+      "id": "packages/ai#tests",
+      "workspace": "packages/ai",
+      "kind": "tests",
+      "group": "R",
+      "owner_phase": "phase-6",
+      "ctl": {
+        "log": "P8.1-ai-tests-ctl.log",
+        "compiler": "5.9.3",
+        "report": "P8.1-ai-tests-ctl.json",
+        "exit": 1,
+        "passed": 263,
+        "failing": [
+          {
+            "file": "src/__tests__/phase-10-closeout.test.ts",
+            "name": "Phase 10 \u2014 Task 1: tech-debt.md marks F-101 + F-202 Resolved by this track > tech-debt.md stays at or below the 50-line bounded-memory cap",
+            "line": "AssertionError: tech-debt.md is 56 lines; the file's own header caps it at 50 (bounded working memory, not append-only). Phase 10 must not push it over the cap \u2014 if F-101 / F-202 closure surfaces additional rows, prune resolved items first.: expected 56 to be less than or equal to 51"
+          }
+        ]
+      },
+      "cand": {
+        "log": "P8.1-ai-tests-cand.log",
+        "compiler": "7.0.2",
+        "report": "P8.1-ai-tests-cand.json",
+        "exit": 1,
+        "passed": 263,
+        "failing": [
+          {
+            "file": "src/__tests__/phase-10-closeout.test.ts",
+            "name": "Phase 10 \u2014 Task 1: tech-debt.md marks F-101 + F-202 Resolved by this track > tech-debt.md stays at or below the 50-line bounded-memory cap",
+            "line": "AssertionError: tech-debt.md is 56 lines; the file's own header caps it at 50 (bounded working memory, not append-only). Phase 10 must not push it over the cap \u2014 if F-101 / F-202 closure surfaces additional rows, prune resolved items first.: expected 56 to be less than or equal to 51"
+          }
+        ]
+      },
+      "extra_gates": [
+        {
+          "gate": "P6.2-seeded",
+          "log": "P8.1-P6.2-seeded-cand.log"
+        }
+      ],
+      "exceptions": [
+        "BE-P6-2"
+      ],
+      "classification": "baseline-equal",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.1-ai-tests-ctl",
+        "P8.1-ai-tests-cand",
+        "P8.1-P6.2-seeded-cand"
+      ]
+    },
+    {
+      "id": "packages/architecture-enforcement#tests",
+      "workspace": "packages/architecture-enforcement",
+      "kind": "tests",
+      "group": "R",
+      "owner_phase": "phase-6",
+      "ctl": {
+        "log": "P8.1-architecture-enforcement-tests-ctl.log",
+        "compiler": "5.9.3",
+        "report": "P8.1-architecture-enforcement-tests-ctl.json",
+        "exit": 1,
+        "passed": 414,
+        "failing": [
+          {
+            "file": "src/__tests__/architecture-reconciliation-cli.test.ts",
+            "name": "architecture reconciliation CLI > exercises repository discovery and the production default boundaries",
+            "line": "AssertionError: expected '/home/daniebo/Desktop/rama-worktrees/\u2026' to match /reading-advantage-monorepo$/"
+          }
+        ]
+      },
+      "cand": {
+        "log": "P8.1-architecture-enforcement-tests-cand.log",
+        "compiler": "7.0.2",
+        "report": "P8.1-architecture-enforcement-tests-cand.json",
+        "exit": 1,
+        "passed": 414,
+        "failing": [
+          {
+            "file": "src/__tests__/architecture-reconciliation-cli.test.ts",
+            "name": "architecture reconciliation CLI > exercises repository discovery and the production default boundaries",
+            "line": "AssertionError: expected '/home/daniebo/Desktop/rama-worktrees/\u2026' to match /reading-advantage-monorepo$/"
+          }
+        ]
+      },
+      "extra_gates": [
+        {
+          "gate": "P6.6-pin",
+          "log": "P8.1-P6.6-pin-cand.log"
+        },
+        {
+          "gate": "P6.6-tsx-load",
+          "log": "P8.1-P6.6-tsx-load-cand.log"
+        },
+        {
+          "gate": "P6.6-backend-consumer",
+          "log": "P8.1-P6.6-backend-consumer-cand.log"
+        }
+      ],
+      "exceptions": [
+        "BE-P6-1"
+      ],
+      "classification": "baseline-equal",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.1-architecture-enforcement-tests-ctl",
+        "P8.1-architecture-enforcement-tests-cand",
+        "P8.1-P6.6-pin-cand",
+        "P8.1-P6.6-tsx-load-cand",
+        "P8.1-P6.6-backend-consumer-cand"
+      ]
+    },
+    {
+      "id": "packages/architecture-enforcement#types",
+      "workspace": "packages/architecture-enforcement",
+      "kind": "types",
+      "group": "R",
+      "owner_phase": "phase-6",
+      "ctl": {
+        "log": "P8.1-architecture-enforcement-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.1-architecture-enforcement-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.1-architecture-enforcement-types-ctl",
+        "P8.1-architecture-enforcement-types-cand"
+      ]
+    },
+    {
+      "id": "packages/auth#types",
+      "workspace": "packages/auth",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-auth-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-auth-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-auth-types-ctl",
+        "P8.3-auth-types-cand"
+      ]
+    },
+    {
+      "id": "packages/auth-client#types",
+      "workspace": "packages/auth-client",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-auth-client-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-auth-client-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-auth-client-types-ctl",
+        "P8.3-auth-client-types-cand"
+      ]
+    },
+    {
+      "id": "packages/backend#tests",
+      "workspace": "packages/backend",
+      "kind": "tests",
+      "group": "P",
+      "owner_phase": "pre-existing",
+      "ctl": {
+        "log": "P8.4-backend-tests-ctl.log",
+        "compiler": "5.9.3",
+        "report": "P8.4-backend-tests-ctl.json",
+        "exit": 1,
+        "passed": 1152,
+        "failing": [
+          {
+            "file": "src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts",
+            "name": "company-identity last-administrator and revocation safety > allows exactly one of two concurrent last-admin role removals",
+            "line": "Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests."
+          },
+          {
+            "file": "src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts",
+            "name": "company-identity last-administrator and revocation safety > allows exactly one of two concurrent last-admin suspensions",
+            "line": "Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests."
+          },
+          {
+            "file": "src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts",
+            "name": "company-identity last-administrator and revocation safety > increments auth versions and revokes central and child sessions for reset and suspension",
+            "line": "Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests."
+          },
+          {
+            "file": "src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts",
+            "name": "company-identity organization safety > denies list and mutation operations across organization boundaries",
+            "line": "Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests."
+          },
+          {
+            "file": "src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts",
+            "name": "company-identity organization safety > rejects a second active internal-company organization",
+            "line": "Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests."
+          }
+        ]
+      },
+      "cand": {
+        "log": "P8.4-backend-tests-cand.log",
+        "compiler": "7.0.2",
+        "report": "P8.4-backend-tests-cand.json",
+        "exit": 1,
+        "passed": 1152,
+        "failing": [
+          {
+            "file": "src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts",
+            "name": "company-identity last-administrator and revocation safety > allows exactly one of two concurrent last-admin role removals",
+            "line": "Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests."
+          },
+          {
+            "file": "src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts",
+            "name": "company-identity last-administrator and revocation safety > allows exactly one of two concurrent last-admin suspensions",
+            "line": "Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests."
+          },
+          {
+            "file": "src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts",
+            "name": "company-identity last-administrator and revocation safety > increments auth versions and revokes central and child sessions for reset and suspension",
+            "line": "Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests."
+          },
+          {
+            "file": "src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts",
+            "name": "company-identity organization safety > denies list and mutation operations across organization boundaries",
+            "line": "Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests."
+          },
+          {
+            "file": "src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts",
+            "name": "company-identity organization safety > rejects a second active internal-company organization",
+            "line": "Error: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests."
+          }
+        ]
+      },
+      "exceptions": [],
+      "classification": "baseline-equal",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.4-backend-tests-ctl",
+        "P8.4-backend-tests-cand"
+      ]
+    },
+    {
+      "id": "packages/codecamp-knowledge#tests",
+      "workspace": "packages/codecamp-knowledge",
+      "kind": "tests",
+      "group": "P",
+      "owner_phase": "pre-existing",
+      "ctl": {
+        "log": "P8.4-codecamp-knowledge-tests-ctl.log",
+        "compiler": "5.9.3",
+        "report": "P8.4-codecamp-knowledge-tests-ctl.json",
+        "exit": 0,
+        "passed": 90,
+        "failing": []
+      },
+      "cand": {
+        "log": "P8.4-codecamp-knowledge-tests-cand.log",
+        "compiler": "7.0.2",
+        "report": "P8.4-codecamp-knowledge-tests-cand.json",
+        "exit": 0,
+        "passed": 90,
+        "failing": []
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": false,
+      "rerun": null,
+      "finding": {
+        "owner": "phase-9",
+        "reason": "drop from the row list: the pre-existing row is green on the fresh control and candidate at current master."
+      },
+      "gates": [
+        "P8.4-codecamp-knowledge-tests-ctl",
+        "P8.4-codecamp-knowledge-tests-cand"
+      ]
+    },
+    {
+      "id": "packages/codecamp-knowledge#types",
+      "workspace": "packages/codecamp-knowledge",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-codecamp-knowledge-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          },
+          {
+            "cmd": "tsc -p tsconfig.test.json",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-codecamp-knowledge-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          },
+          {
+            "cmd": "tsc -p tsconfig.test.json",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-codecamp-knowledge-types-ctl",
+        "P8.3-codecamp-knowledge-types-cand"
+      ]
+    },
+    {
+      "id": "packages/config#tests",
+      "workspace": "packages/config",
+      "kind": "tests",
+      "group": "R",
+      "owner_phase": "phase-6",
+      "ctl": {
+        "log": "P8.1-config-tests-ctl.log",
+        "compiler": "5.9.3",
+        "report": "P8.1-config-tests-ctl.json",
+        "exit": 0,
+        "passed": 11,
+        "failing": []
+      },
+      "cand": {
+        "log": "P8.1-config-tests-cand.log",
+        "compiler": "7.0.2",
+        "report": "P8.1-config-tests-cand.json",
+        "exit": 0,
+        "passed": 11,
+        "failing": []
+      },
+      "extra_gates": [
+        {
+          "gate": "P6.1-res",
+          "log": "P8.1-P6.1-res-cand.log"
+        },
+        {
+          "gate": "P6.1-parity",
+          "log": "P8.1-P6.1-parity-cand.log"
+        }
+      ],
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.1-config-tests-ctl",
+        "P8.1-config-tests-cand",
+        "P8.1-P6.1-res-cand",
+        "P8.1-P6.1-parity-cand"
+      ]
+    },
+    {
+      "id": "packages/db#types",
+      "workspace": "packages/db",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-db-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-db-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-db-types-ctl",
+        "P8.3-db-types-cand"
+      ]
+    },
+    {
+      "id": "packages/domain#tests",
+      "workspace": "packages/domain",
+      "kind": "tests",
+      "group": "R",
+      "owner_phase": "phase-6",
+      "ctl": {
+        "log": "P8.1-domain-tests-ctl.log",
+        "compiler": "5.9.3",
+        "report": "P8.1-domain-tests-ctl.json",
+        "exit": 0,
+        "passed": 2346,
+        "failing": []
+      },
+      "cand": {
+        "log": "P8.1-domain-tests-cand.log",
+        "compiler": "7.0.2",
+        "report": "P8.1-domain-tests-cand.json",
+        "exit": 0,
+        "passed": 2346,
+        "failing": []
+      },
+      "extra_gates": [
+        {
+          "gate": "P6.3-root-tests",
+          "log": "P8.1-P6.3-root-tests-cand.log"
+        }
+      ],
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.1-domain-tests-ctl",
+        "P8.1-domain-tests-cand",
+        "P8.1-P6.3-root-tests-cand"
+      ]
+    },
+    {
+      "id": "packages/domain#types",
+      "workspace": "packages/domain",
+      "kind": "types",
+      "group": "R",
+      "owner_phase": "phase-6",
+      "ctl": {
+        "log": "P8.1-domain-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.1-domain-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.1-domain-types-ctl",
+        "P8.1-domain-types-cand"
+      ]
+    },
+    {
+      "id": "packages/game-cartridges#types",
+      "workspace": "packages/game-cartridges",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-game-cartridges-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-game-cartridges-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-game-cartridges-types-ctl",
+        "P8.3-game-cartridges-types-cand"
+      ]
+    },
+    {
+      "id": "packages/game-contracts#types",
+      "workspace": "packages/game-contracts",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-game-contracts-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-game-contracts-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-game-contracts-types-ctl",
+        "P8.3-game-contracts-types-cand"
+      ]
+    },
+    {
+      "id": "packages/integrations/github#types",
+      "workspace": "packages/integrations/github",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-github-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-github-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-github-types-ctl",
+        "P8.3-github-types-cand"
+      ]
+    },
+    {
+      "id": "packages/mastery-runtime-compat#tests",
+      "workspace": "packages/mastery-runtime-compat",
+      "kind": "tests",
+      "group": "P",
+      "owner_phase": "pre-existing",
+      "ctl": {
+        "log": "P8.4-mastery-runtime-compat-tests-ctl.log",
+        "compiler": "5.9.3",
+        "report": "P8.4-mastery-runtime-compat-tests-ctl.json",
+        "exit": 0,
+        "passed": 63,
+        "failing": []
+      },
+      "cand": {
+        "log": "P8.4-mastery-runtime-compat-tests-cand.log",
+        "compiler": "7.0.2",
+        "report": "P8.4-mastery-runtime-compat-tests-cand.json",
+        "exit": 0,
+        "passed": 63,
+        "failing": []
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": false,
+      "rerun": null,
+      "finding": {
+        "owner": "phase-9",
+        "reason": "drop from the row list: the pre-existing row is green on the fresh control and candidate at current master."
+      },
+      "gates": [
+        "P8.4-mastery-runtime-compat-tests-ctl",
+        "P8.4-mastery-runtime-compat-tests-cand"
+      ]
+    },
+    {
+      "id": "packages/mastery-runtime-compat#types",
+      "workspace": "packages/mastery-runtime-compat",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-mastery-runtime-compat-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-mastery-runtime-compat-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-mastery-runtime-compat-types-ctl",
+        "P8.3-mastery-runtime-compat-types-cand"
+      ]
+    },
+    {
+      "id": "packages/sales-knowledge#types",
+      "workspace": "packages/sales-knowledge",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-sales-knowledge-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-sales-knowledge-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-sales-knowledge-types-ctl",
+        "P8.3-sales-knowledge-types-cand"
+      ]
+    },
+    {
+      "id": "packages/types#types",
+      "workspace": "packages/types",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-types-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-types-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-types-types-ctl",
+        "P8.3-types-types-cand"
+      ]
+    },
+    {
+      "id": "packages/webhooks#types",
+      "workspace": "packages/webhooks",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-webhooks-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-webhooks-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-webhooks-types-ctl",
+        "P8.3-webhooks-types-cand"
+      ]
+    },
+    {
+      "id": "services/worker#types",
+      "workspace": "services/worker",
+      "kind": "types",
+      "group": "F",
+      "owner_phase": "phase-3",
+      "ctl": {
+        "log": "P8.3-worker-types-ctl.log",
+        "compiler": "5.9.3",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "cand": {
+        "log": "P8.3-worker-types-cand.log",
+        "compiler": "7.0.2",
+        "report": null,
+        "segments": [
+          {
+            "cmd": "tsc --noEmit",
+            "exit": 0,
+            "diagnostics": 0
+          }
+        ],
+        "diagnostics": 0,
+        "exit": 0
+      },
+      "exceptions": [],
+      "classification": "fixed",
+      "counted": true,
+      "rerun": null,
+      "gates": [
+        "P8.3-worker-types-ctl",
+        "P8.3-worker-types-cand"
+      ]
+    }
+  ],
+  "meaning": "Fresh control and candidate results at P8_CODE_BASE. A row counts only as 8c.4 Q4 says. No Phase 1 to 7 result is proof. Every failure has a class and an owner.",
+  "carry_over": {
+    "C1": {
+      "ctl_log": "P8.4-C1-ctl.log",
+      "ctl_exit": 1,
+      "ctl_failing": [
+        "mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract > records frozen source provenance and normalized mechanical transformations :: AssertionError: Required contract artifact is missing: measure/tracks/mastery_engine_v32_import_20260710/import-provenance.json: expected false to be true // Object.is equality",
+        "mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract > builds '@reading-advantage/knowledge-space-co\u2026' and loads each declared runtime target :: Error: Command failed: pnpm --filter @reading-advantage/knowledge-space-core build",
+        "mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract > builds '@reading-advantage/knowledge-space-pr\u2026' and loads each declared runtime target :: Error: Command failed: pnpm --filter @reading-advantage/knowledge-space-practice build",
+        "mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract > builds '@reading-advantage/srs-engine' and loads each declared runtime target :: Error: Command failed: pnpm --filter @reading-advantage/srs-engine build",
+        "mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract > builds '@reading-advantage/practice-core' and loads each declared runtime target :: Error: Command failed: pnpm --filter @reading-advantage/practice-core build"
+      ],
+      "cand_log": "P8.4-C1-cand.log",
+      "cand_exit": 1,
+      "cand_failing": [
+        "mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract > records frozen source provenance and normalized mechanical transformations :: AssertionError: Required contract artifact is missing: measure/tracks/mastery_engine_v32_import_20260710/import-provenance.json: expected false to be true // Object.is equality",
+        "mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract > builds '@reading-advantage/knowledge-space-co\u2026' and loads each declared runtime target :: Error: Command failed: pnpm --filter @reading-advantage/knowledge-space-core build",
+        "mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract > builds '@reading-advantage/knowledge-space-pr\u2026' and loads each declared runtime target :: Error: Command failed: pnpm --filter @reading-advantage/knowledge-space-practice build",
+        "mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract > builds '@reading-advantage/srs-engine' and loads each declared runtime target :: Error: Command failed: pnpm --filter @reading-advantage/srs-engine build",
+        "mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract > builds '@reading-advantage/practice-core' and loads each declared runtime target :: Error: Command failed: pnpm --filter @reading-advantage/practice-core build",
+        "mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract > keeps '@reading-advantage/knowledge-space-co\u2026' production imports framework and provider neutral :: TypeError: Cannot read properties of undefined (reading 'Latest')",
+        "mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract > keeps '@reading-advantage/knowledge-space-pr\u2026' production imports framework and provider neutral :: TypeError: Cannot read properties of undefined (reading 'Latest')",
+        "mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract > keeps '@reading-advantage/srs-engine' production imports framework and provider neutral :: TypeError: Cannot read properties of undefined (reading 'Latest')",
+        "mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract > keeps '@reading-advantage/practice-core' production imports framework and provider neutral :: TypeError: Cannot read properties of undefined (reading 'Latest')"
+      ],
+      "class": "migration-caused",
+      "owner": "phase-9"
+    },
+    "C2": {
+      "ctl_log": "P8.4-C2-ctl.log",
+      "ctl_exit": 1,
+      "ctl_failing": [
+        "security-upgrade-version-guard.test.ts :: live version guard > fails while any locked version sits below the fixed version of a critical or high advisory :: Error: version-guard failures (1):"
+      ],
+      "cand_log": "P8.4-C2-cand.log",
+      "cand_exit": 1,
+      "cand_failing": [
+        "security-upgrade-version-guard.test.ts :: live version guard > fails while any locked version sits below the fixed version of a critical or high advisory :: Error: version-guard failures (1):",
+        "security-upgrade-version-guard.test.ts :: workspace contract > keeps the ten override pins exact and allows only a same-line floor pin :: Error: override contract:"
+      ],
+      "class": "by-design-red",
+      "owner": "phase-9"
+    },
+    "C3": {
+      "ctl_log": "P8.4-C3-ctl.log",
+      "ctl_exit": 1,
+      "ctl_failing": [
+        "C3 :: [ERROR] This project is configured to use 11.8.0 of pnpm. Your current pnpm is v11.28.12"
+      ],
+      "cand_log": "P8.4-C3-cand.log",
+      "cand_exit": 1,
+      "cand_failing": [
+        "C3 :: [ERROR] This project is configured to use 11.8.0 of pnpm. Your current pnpm is v11.28.12"
+      ],
+      "class": "same",
+      "owner": "none"
+    },
+    "C4": {
+      "ctl_log": "P8.4-C4-ctl.log",
+      "ctl_exit": 0,
+      "ctl_failing": [],
+      "cand_log": "P8.4-C4-cand.log",
+      "cand_exit": 0,
+      "cand_failing": [],
+      "class": "same",
+      "owner": "none"
+    }
+  },
+  "consumers": {
+    "apps": [
+      "apps/advantage-games",
+      "apps/codecamp-advantage",
+      "apps/marketing",
+      "apps/primary-advantage",
+      "apps/reading-advantage",
+      "apps/sales-advantage",
+      "apps/science-advantage",
+      "apps/workbooks"
+    ],
+    "probe_log": "P8.4-consumers.log"
+  },
+  "verdict": {
+    "status": "findings",
+    "counted_total": 37
+  },
+  "isolation": {
+    "pairs": [
+      {
+        "name": "main",
+        "before": "",
+        "after": ""
+      },
+      {
+        "name": "role",
+        "before": "",
+        "after": ""
+      },
+      {
+        "name": "cand",
+        "before": "",
+        "after": ""
+      },
+      {
+        "name": "cand6",
+        "before": "",
+        "after": ""
+      },
+      {
+        "name": "cand7",
+        "before": "",
+        "after": ""
+      }
+    ],
+    "heads": {
+      "cand": "37caa96df37c53f2b60c5bc05d701f3931c86c65",
+      "cand6": "30de2a8f26cac89312c3948f14fd9b03d6369755",
+      "cand7": "d03c52304d0a907ce3abcc7fe9402d8a6fef3905"
+    }
+  },
+  "gates": [
+    {
+      "id": "P8.0-install-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.0-install-cand.log",
+      "start_epoch": 1796398833
+    },
+    {
+      "id": "P8.0-install-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.0-install-ctl.log",
+      "start_epoch": 1796398820
+    },
+    {
+      "id": "P8.0-prebuild-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.0-prebuild-cand.log",
+      "start_epoch": 1796398956
+    },
+    {
+      "id": "P8.0-prebuild-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.0-prebuild-ctl.log",
+      "start_epoch": 1796398888
+    },
+    {
+      "id": "P8.0-res-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.0-res-cand.log",
+      "start_epoch": 1796398986
+    },
+    {
+      "id": "P8.0-res-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.0-res-ctl.log",
+      "start_epoch": 1796398985
+    },
+    {
+      "id": "P8.1-P6.1-parity-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-P6.1-parity-cand.log",
+      "start_epoch": 1796400241
+    },
+    {
+      "id": "P8.1-P6.1-res-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-P6.1-res-cand.log",
+      "start_epoch": 1796400229
+    },
+    {
+      "id": "P8.1-P6.1-res-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.1-P6.1-res-ctl.log",
+      "start_epoch": 1796400216
+    },
+    {
+      "id": "P8.1-P6.2-seeded-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-P6.2-seeded-cand.log",
+      "start_epoch": 1796400230
+    },
+    {
+      "id": "P8.1-P6.2-seeded-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.1-P6.2-seeded-ctl.log",
+      "start_epoch": 1796400216
+    },
+    {
+      "id": "P8.1-P6.3-root-tests-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-P6.3-root-tests-cand.log",
+      "start_epoch": 1796400230
+    },
+    {
+      "id": "P8.1-P6.3-root-tests-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.1-P6.3-root-tests-ctl.log",
+      "start_epoch": 1796400217
+    },
+    {
+      "id": "P8.1-P6.4-parity-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-P6.4-parity-cand.log",
+      "start_epoch": 1796400243
+    },
+    {
+      "id": "P8.1-P6.5-dist-probe-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-P6.5-dist-probe-cand.log",
+      "start_epoch": 1796400234
+    },
+    {
+      "id": "P8.1-P6.5-dist-probe-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.1-P6.5-dist-probe-ctl.log",
+      "start_epoch": 1796400221
+    },
+    {
+      "id": "P8.1-P6.5-domain-int-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-P6.5-domain-int-cand.log",
+      "start_epoch": 1796400234
+    },
+    {
+      "id": "P8.1-P6.5-domain-int-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.1-P6.5-domain-int-ctl.log",
+      "start_epoch": 1796400222
+    },
+    {
+      "id": "P8.1-P6.5-dts-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-P6.5-dts-cand.log",
+      "start_epoch": 1796400245
+    },
+    {
+      "id": "P8.1-P6.5-parity-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-P6.5-parity-cand.log",
+      "start_epoch": 1796400244
+    },
+    {
+      "id": "P8.1-P6.6-backend-consumer-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-P6.6-backend-consumer-cand.log",
+      "start_epoch": 1796400239
+    },
+    {
+      "id": "P8.1-P6.6-backend-consumer-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.1-P6.6-backend-consumer-ctl.log",
+      "start_epoch": 1796400227
+    },
+    {
+      "id": "P8.1-P6.6-pin-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-P6.6-pin-cand.log",
+      "start_epoch": 1796400245
+    },
+    {
+      "id": "P8.1-P6.6-tsx-load-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-P6.6-tsx-load-cand.log",
+      "start_epoch": 1796400249
+    },
+    {
+      "id": "P8.1-activity-react-tests-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-activity-react-tests-cand.log",
+      "start_epoch": 1796400038
+    },
+    {
+      "id": "P8.1-activity-react-tests-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.1-activity-react-tests-ctl.log",
+      "start_epoch": 1796399700
+    },
+    {
+      "id": "P8.1-activity-react-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-activity-react-types-cand.log",
+      "start_epoch": 1796400328
+    },
+    {
+      "id": "P8.1-activity-react-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.1-activity-react-types-ctl.log",
+      "start_epoch": 1796400316
+    },
+    {
+      "id": "P8.1-activity-tutorial-tests-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-activity-tutorial-tests-cand.log",
+      "start_epoch": 1796400045
+    },
+    {
+      "id": "P8.1-activity-tutorial-tests-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.1-activity-tutorial-tests-ctl.log",
+      "start_epoch": 1796399708
+    },
+    {
+      "id": "P8.1-activity-tutorial-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-activity-tutorial-types-cand.log",
+      "start_epoch": 1796400330
+    },
+    {
+      "id": "P8.1-activity-tutorial-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.1-activity-tutorial-types-ctl.log",
+      "start_epoch": 1796400319
+    },
+    {
+      "id": "P8.1-ai-tests-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-ai-tests-cand.log",
+      "start_epoch": 1796399870
+    },
+    {
+      "id": "P8.1-ai-tests-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.1-ai-tests-ctl.log",
+      "start_epoch": 1796399519
+    },
+    {
+      "id": "P8.1-architecture-enforcement-tests-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-architecture-enforcement-tests-cand.log",
+      "start_epoch": 1796400047
+    },
+    {
+      "id": "P8.1-architecture-enforcement-tests-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.1-architecture-enforcement-tests-ctl.log",
+      "start_epoch": 1796399713
+    },
+    {
+      "id": "P8.1-architecture-enforcement-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-architecture-enforcement-types-cand.log",
+      "start_epoch": 1796400331
+    },
+    {
+      "id": "P8.1-architecture-enforcement-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.1-architecture-enforcement-types-ctl.log",
+      "start_epoch": 1796400321
+    },
+    {
+      "id": "P8.1-config-tests-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-config-tests-cand.log",
+      "start_epoch": 1796399868
+    },
+    {
+      "id": "P8.1-config-tests-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.1-config-tests-ctl.log",
+      "start_epoch": 1796399517
+    },
+    {
+      "id": "P8.1-domain-tests-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-domain-tests-cand.log",
+      "start_epoch": 1796399882
+    },
+    {
+      "id": "P8.1-domain-tests-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.1-domain-tests-ctl.log",
+      "start_epoch": 1796399533
+    },
+    {
+      "id": "P8.1-domain-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.1-domain-types-cand.log",
+      "start_epoch": 1796400325
+    },
+    {
+      "id": "P8.1-domain-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.1-domain-types-ctl.log",
+      "start_epoch": 1796400307
+    },
+    {
+      "id": "P8.2-P7.1-parity-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-P7.1-parity-cand.log",
+      "start_epoch": 1796403118
+    },
+    {
+      "id": "P8.2-P7.2-parity-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-P7.2-parity-cand.log",
+      "start_epoch": 1796403118
+    },
+    {
+      "id": "P8.2-P7.2-resolve-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-P7.2-resolve-cand.log",
+      "start_epoch": 1796403134
+    },
+    {
+      "id": "P8.2-P7.2-resolve-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.2-P7.2-resolve-ctl.log",
+      "start_epoch": 1796403129
+    },
+    {
+      "id": "P8.2-P7.3-dryrun-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-P7.3-dryrun-cand.log",
+      "start_epoch": 1796403150
+    },
+    {
+      "id": "P8.2-P7.3-parity-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-P7.3-parity-cand.log",
+      "start_epoch": 1796403144
+    },
+    {
+      "id": "P8.2-P7.4-oxc-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-P7.4-oxc-cand.log",
+      "start_epoch": 1796403155
+    },
+    {
+      "id": "P8.2-P7.4-parity-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-P7.4-parity-cand.log",
+      "start_epoch": 1796403154
+    },
+    {
+      "id": "P8.2-accounts-build-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-accounts-build-cand.log",
+      "start_epoch": 1796403040
+    },
+    {
+      "id": "P8.2-accounts-build-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.2-accounts-build-ctl.log",
+      "start_epoch": 1796401988
+    },
+    {
+      "id": "P8.2-accounts-tests-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-accounts-tests-cand.log",
+      "start_epoch": 1796402655
+    },
+    {
+      "id": "P8.2-accounts-tests-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.2-accounts-tests-ctl.log",
+      "start_epoch": 1796400458
+    },
+    {
+      "id": "P8.2-accounts-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-accounts-types-cand.log",
+      "start_epoch": 1796403088
+    },
+    {
+      "id": "P8.2-accounts-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.2-accounts-types-ctl.log",
+      "start_epoch": 1796402172
+    },
+    {
+      "id": "P8.2-marketing-build-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-marketing-build-cand.log",
+      "start_epoch": 1796403071
+    },
+    {
+      "id": "P8.2-marketing-build-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.2-marketing-build-ctl.log",
+      "start_epoch": 1796402151
+    },
+    {
+      "id": "P8.2-marketing-tests-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-marketing-tests-cand.log",
+      "start_epoch": 1796402973
+    },
+    {
+      "id": "P8.2-marketing-tests-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.2-marketing-tests-ctl.log",
+      "start_epoch": 1796400836
+    },
+    {
+      "id": "P8.2-marketing-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-marketing-types-cand.log",
+      "start_epoch": 1796403096
+    },
+    {
+      "id": "P8.2-marketing-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.2-marketing-types-ctl.log",
+      "start_epoch": 1796402194
+    },
+    {
+      "id": "P8.2-storytime-build-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-storytime-build-cand.log",
+      "start_epoch": 1796403050
+    },
+    {
+      "id": "P8.2-storytime-build-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.2-storytime-build-ctl.log",
+      "start_epoch": 1796402257
+    },
+    {
+      "id": "P8.2-storytime-tests-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-storytime-tests-cand.log",
+      "start_epoch": 1796402672
+    },
+    {
+      "id": "P8.2-storytime-tests-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.2-storytime-tests-ctl.log",
+      "start_epoch": 1796400475
+    },
+    {
+      "id": "P8.2-storytime-types-cand-seeded",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-storytime-types-cand-seeded.log",
+      "start_epoch": 1796403098
+    },
+    {
+      "id": "P8.2-storytime-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-storytime-types-cand.log",
+      "start_epoch": 1796403091
+    },
+    {
+      "id": "P8.2-storytime-types-ctl-seeded",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.2-storytime-types-ctl-seeded.log",
+      "start_epoch": 1796402533
+    },
+    {
+      "id": "P8.2-storytime-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.2-storytime-types-ctl.log",
+      "start_epoch": 1796402367
+    },
+    {
+      "id": "P8.2-www-reading-advantage-build-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-www-reading-advantage-build-cand.log",
+      "start_epoch": 1796403060
+    },
+    {
+      "id": "P8.2-www-reading-advantage-build-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.2-www-reading-advantage-build-ctl.log",
+      "start_epoch": 1796402342
+    },
+    {
+      "id": "P8.2-www-reading-advantage-tests-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-www-reading-advantage-tests-cand.log",
+      "start_epoch": 1796402851
+    },
+    {
+      "id": "P8.2-www-reading-advantage-tests-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.2-www-reading-advantage-tests-ctl.log",
+      "start_epoch": 1796400728
+    },
+    {
+      "id": "P8.2-www-reading-advantage-types-cand-seeded",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-www-reading-advantage-types-cand-seeded.log",
+      "start_epoch": 1796403101
+    },
+    {
+      "id": "P8.2-www-reading-advantage-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.2-www-reading-advantage-types-cand.log",
+      "start_epoch": 1796403093
+    },
+    {
+      "id": "P8.2-www-reading-advantage-types-ctl-seeded",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.2-www-reading-advantage-types-ctl-seeded.log",
+      "start_epoch": 1796402565
+    },
+    {
+      "id": "P8.2-www-reading-advantage-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.2-www-reading-advantage-types-ctl.log",
+      "start_epoch": 1796402514
+    },
+    {
+      "id": "P8.3-activity-vinext-fixture-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-activity-vinext-fixture-types-cand.log",
+      "start_epoch": 1796403513
+    },
+    {
+      "id": "P8.3-activity-vinext-fixture-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-activity-vinext-fixture-types-ctl.log",
+      "start_epoch": 1796403342
+    },
+    {
+      "id": "P8.3-advantage-play-kit-3d-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-advantage-play-kit-3d-types-cand.log",
+      "start_epoch": 1796403485
+    },
+    {
+      "id": "P8.3-advantage-play-kit-3d-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-advantage-play-kit-3d-types-ctl.log",
+      "start_epoch": 1796403284
+    },
+    {
+      "id": "P8.3-advantage-play-kit-tests-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-advantage-play-kit-tests-cand.log",
+      "start_epoch": 1796404780
+    },
+    {
+      "id": "P8.3-advantage-play-kit-tests-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-advantage-play-kit-tests-ctl.log",
+      "start_epoch": 1796404697
+    },
+    {
+      "id": "P8.3-auth-client-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-auth-client-types-cand.log",
+      "start_epoch": 1796403491
+    },
+    {
+      "id": "P8.3-auth-client-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-auth-client-types-ctl.log",
+      "start_epoch": 1796403294
+    },
+    {
+      "id": "P8.3-auth-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-auth-types-cand.log",
+      "start_epoch": 1796403489
+    },
+    {
+      "id": "P8.3-auth-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-auth-types-ctl.log",
+      "start_epoch": 1796403290
+    },
+    {
+      "id": "P8.3-codecamp-knowledge-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-codecamp-knowledge-types-cand.log",
+      "start_epoch": 1796403492
+    },
+    {
+      "id": "P8.3-codecamp-knowledge-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-codecamp-knowledge-types-ctl.log",
+      "start_epoch": 1796403296
+    },
+    {
+      "id": "P8.3-db-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-db-types-cand.log",
+      "start_epoch": 1796403494
+    },
+    {
+      "id": "P8.3-db-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-db-types-ctl.log",
+      "start_epoch": 1796403302
+    },
+    {
+      "id": "P8.3-game-cartridges-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-game-cartridges-types-cand.log",
+      "start_epoch": 1796403498
+    },
+    {
+      "id": "P8.3-game-cartridges-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-game-cartridges-types-ctl.log",
+      "start_epoch": 1796403309
+    },
+    {
+      "id": "P8.3-game-contracts-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-game-contracts-types-cand.log",
+      "start_epoch": 1796403502
+    },
+    {
+      "id": "P8.3-game-contracts-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-game-contracts-types-ctl.log",
+      "start_epoch": 1796403320
+    },
+    {
+      "id": "P8.3-github-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-github-types-cand.log",
+      "start_epoch": 1796403504
+    },
+    {
+      "id": "P8.3-github-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-github-types-ctl.log",
+      "start_epoch": 1796403324
+    },
+    {
+      "id": "P8.3-mastery-runtime-compat-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-mastery-runtime-compat-types-cand.log",
+      "start_epoch": 1796403505
+    },
+    {
+      "id": "P8.3-mastery-runtime-compat-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-mastery-runtime-compat-types-ctl.log",
+      "start_epoch": 1796403326
+    },
+    {
+      "id": "P8.3-sales-advantage-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-sales-advantage-types-cand.log",
+      "start_epoch": 1796403515
+    },
+    {
+      "id": "P8.3-sales-advantage-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-sales-advantage-types-ctl.log",
+      "start_epoch": 1796403345
+    },
+    {
+      "id": "P8.3-sales-knowledge-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-sales-knowledge-types-cand.log",
+      "start_epoch": 1796403507
+    },
+    {
+      "id": "P8.3-sales-knowledge-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-sales-knowledge-types-ctl.log",
+      "start_epoch": 1796403329
+    },
+    {
+      "id": "P8.3-science-advantage-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-science-advantage-types-cand.log",
+      "start_epoch": 1796403517
+    },
+    {
+      "id": "P8.3-science-advantage-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-science-advantage-types-ctl.log",
+      "start_epoch": 1796403351
+    },
+    {
+      "id": "P8.3-types-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-types-types-cand.log",
+      "start_epoch": 1796403508
+    },
+    {
+      "id": "P8.3-types-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-types-types-ctl.log",
+      "start_epoch": 1796403332
+    },
+    {
+      "id": "P8.3-webhooks-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-webhooks-types-cand.log",
+      "start_epoch": 1796403510
+    },
+    {
+      "id": "P8.3-webhooks-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-webhooks-types-ctl.log",
+      "start_epoch": 1796403336
+    },
+    {
+      "id": "P8.3-workbooks-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-workbooks-types-cand.log",
+      "start_epoch": 1796403520
+    },
+    {
+      "id": "P8.3-workbooks-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-workbooks-types-ctl.log",
+      "start_epoch": 1796403360
+    },
+    {
+      "id": "P8.3-worker-types-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.3-worker-types-cand.log",
+      "start_epoch": 1796403511
+    },
+    {
+      "id": "P8.3-worker-types-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.3-worker-types-ctl.log",
+      "start_epoch": 1796403340
+    },
+    {
+      "id": "P8.4-C1-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.4-C1-cand.log",
+      "start_epoch": 1796404499
+    },
+    {
+      "id": "P8.4-C1-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.4-C1-ctl.log",
+      "start_epoch": 1796404493
+    },
+    {
+      "id": "P8.4-C2-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.4-C2-cand.log",
+      "start_epoch": 1796404503
+    },
+    {
+      "id": "P8.4-C2-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.4-C2-ctl.log",
+      "start_epoch": 1796404497
+    },
+    {
+      "id": "P8.4-C3-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.4-C3-cand.log",
+      "start_epoch": 1796404536
+    },
+    {
+      "id": "P8.4-C3-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.4-C3-ctl.log",
+      "start_epoch": 1796404517
+    },
+    {
+      "id": "P8.4-C4-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.4-C4-cand.log",
+      "start_epoch": 1796404559
+    },
+    {
+      "id": "P8.4-C4-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.4-C4-ctl.log",
+      "start_epoch": 1796404556
+    },
+    {
+      "id": "P8.4-backend-tests-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.4-backend-tests-cand.log",
+      "start_epoch": 1796403817
+    },
+    {
+      "id": "P8.4-backend-tests-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.4-backend-tests-ctl.log",
+      "start_epoch": 1796403578
+    },
+    {
+      "id": "P8.4-codecamp-knowledge-tests-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.4-codecamp-knowledge-tests-cand.log",
+      "start_epoch": 1796403841
+    },
+    {
+      "id": "P8.4-codecamp-knowledge-tests-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.4-codecamp-knowledge-tests-ctl.log",
+      "start_epoch": 1796403602
+    },
+    {
+      "id": "P8.4-consumers",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.4-consumers.log",
+      "start_epoch": 1796404435
+    },
+    {
+      "id": "P8.4-mastery-runtime-compat-tests-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.4-mastery-runtime-compat-tests-cand.log",
+      "start_epoch": 1796403847
+    },
+    {
+      "id": "P8.4-mastery-runtime-compat-tests-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.4-mastery-runtime-compat-tests-ctl.log",
+      "start_epoch": 1796403611
+    },
+    {
+      "id": "P8.4-science-advantage-tests-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.4-science-advantage-tests-cand.log",
+      "start_epoch": 1796404254
+    },
+    {
+      "id": "P8.4-science-advantage-tests-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.4-science-advantage-tests-ctl.log",
+      "start_epoch": 1796404109
+    },
+    {
+      "id": "P8.5-res-cand",
+      "tree": "cand",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8",
+      "log": "P8.5-res-cand.log",
+      "start_epoch": 1796404905
+    },
+    {
+      "id": "P8.5-res-ctl",
+      "tree": "ctl",
+      "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8",
+      "log": "P8.5-res-ctl.log",
+      "start_epoch": 1796404904
+    }
+  ]
+}

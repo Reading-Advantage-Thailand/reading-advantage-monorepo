@@ -1,0 +1,151 @@
+GATE=P7.5-install
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/manifest-install-importer-only.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/primary-advantage ts-node=-
+START_EPOCH=1796255432
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=8.26
+MEMAVAIL_MB_START=15718
+SWAPFREE_KIB_START=4958720
+DISK_FREE_MB=481094
+Scope: all 49 workspace projects
+✓ Lockfile passes supply-chain policies (verified 54m ago)
+[WARN] The metadata of turbo is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of vite is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of react is missing the "time" field; skipping the minimumReleaseAge check for this package.
+apps/advantage-games                     | [WARN] deprecated eslint@9.39.4
+[WARN] The metadata of lucide-react is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of react-dom is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of eslint-plugin-react-hooks is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @playwright/test is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of eslint-config-next is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @trpc/client is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @trpc/react-query is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of tailwind-merge is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @vitejs/plugin-react is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @testing-library/user-event is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @trpc/server is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of typescript is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of openai is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of axe-core is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of axios is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @next/env is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of lodash is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of nodemailer is missing the "time" field; skipping the minimumReleaseAge check for this package.
+apps/reading-advantage                   | [WARN] deprecated react-tailwindcss-datepicker@1.7.4
+apps/reading-advantage                   | [WARN] deprecated uuid@10.0.0
+[WARN] The metadata of @opentelemetry/context-async-hooks is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/exporter-trace-otlp-http is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of next is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/resources is missing the "time" field; skipping the minimumReleaseAge check for this package.
+apps/science-advantage                   | [WARN] deprecated @opentelemetry/sdk-trace-base@2.8.0
+[WARN] The metadata of @opentelemetry/sdk-node is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @sentry/nextjs is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @next/mdx is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of playwright is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @aws-sdk/s3-request-presigner is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @aws-sdk/client-s3 is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of ioredis is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of undici-types is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/runtime is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of undici is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of rolldown is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/code-frame is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of scheduler is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @mediapipe/tasks-vision is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @next/eslint-plugin-next is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of use-sync-external-store is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of react-reconciler is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of hls.js is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @fastify/busboy is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of react-is is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/core is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/otlp-transformer is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/otlp-exporter-base is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/sdk-logs is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/sdk-metrics is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/instrumentation is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/exporter-logs-otlp-grpc is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/exporter-zipkin is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/exporter-prometheus is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/exporter-logs-otlp-http is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/exporter-logs-otlp-proto is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/exporter-trace-otlp-grpc is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/exporter-trace-otlp-proto is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/exporter-metrics-otlp-grpc is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/exporter-metrics-otlp-http is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/exporter-metrics-otlp-proto is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @sentry/core is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @sentry/vercel-edge is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @sentry/server-utils is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @sentry/browser-utils is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @sentry/bundler-plugins is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @sentry/webpack-plugin is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @sentry/opentelemetry is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @sentry/node is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @sentry/react is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of rollup is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @rive-app/canvas-advanced is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of puppeteer is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of playwright-core is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @puppeteer/browsers is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of puppeteer-core is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of chromium-bidi is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of devtools-protocol is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/core is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/propagator-b3 is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @sentry/browser is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/otlp-grpc-exporter-base is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/helper-module-imports is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/parser is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/helper-validator-identifier is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/types is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/helper-string-parser is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/generator is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/plugin-syntax-jsx is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/plugin-syntax-typescript is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/helpers is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/template is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/traverse is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/helper-compilation-targets is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/helper-module-transforms is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @aws-sdk/token-providers is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @sentry/replay is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @sentry/feedback is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @sentry/replay-canvas is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @opentelemetry/sdk-trace is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of posthog-node is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/helper-globals is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/helper-validator-option is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/compat-data is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/helper-plugin-utils is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of @babel/plugin-syntax-import-attributes is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of bare-url is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] The metadata of electron-to-chromium is missing the "time" field; skipping the minimumReleaseAge check for this package.
+[WARN] 18 deprecated subdependencies found: @esbuild-kit/core-utils@3.3.2, @esbuild-kit/esm-loader@2.6.5, @opentelemetry/propagator-jaeger@1.30.1, @opentelemetry/sdk-trace-base@1.30.1, @opentelemetry/sdk-trace-base@2.12.0, @opentelemetry/sdk-trace-node@1.30.1, @smithy/core@3.25.1, debug@4.1.0, fluent-ffmpeg@2.1.3, git-raw-commits@4.0.0, glob@10.5.0, glob@7.2.3, inflight@1.0.6, mathjax-full@3.2.2, node-domexception@1.0.0, puppeteer@23.11.1, uuid@9.0.1, whatwg-encoding@3.1.1
+[WARN] Issues with peer dependencies found. Run "pnpm peers check" to list them.
+
+Packages: +6 -358
++-------------------------------------------------------------------------------
+. prepare$ husky
+. prepare: Done
+Done in 21.2s using pnpm v11.8.0
+FIRST_EXIT=0
+FIRST_LOCK_DIFF_LINES=0+3
+LOCK_DIFF_LINES=0+3
+Scope: all 49 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4s ago)
+Lockfile is up to date, resolution step is skipped
+Packages: +6 -355
++-------------------------------------------------------------------------------
+
+. prepare$ husky
+. prepare: Done
+Done in 4.4s using pnpm v11.8.0
+FROZEN_EXIT=0
+TSC_VERSION=Version 7.0.2
+SWAPFREE_KIB_END=4958744
+DISK_FREE_MB_END=481246
+EXIT=0
+ELAPSED_S=27

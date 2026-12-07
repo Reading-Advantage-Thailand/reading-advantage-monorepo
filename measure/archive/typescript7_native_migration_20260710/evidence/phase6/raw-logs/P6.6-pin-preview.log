@@ -1,0 +1,90 @@
+GATE=P6.6-pin-preview
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/pin-refresh-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 preview
+START_EPOCH=1796220922
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=4.91
+MEMAVAIL_MB_START=17588
+SWAPFREE_KIB_START=2138696
+DISK_FREE_MB=461464
+$ tsx src/architecture-pin-refresh-cli.ts
+architecture pin refresh: checkpoint=off reason=candidate_overlay
+architecture pin refresh: step=store elapsed_s=0
+architecture pin refresh: step=projection elapsed_s=1
+architecture pin refresh: step=prelude pass=1 elapsed_s=12
+architecture pin refresh: step=modules pass=1 modules_done=250 modules_total=7061 elapsed_s=12
+architecture pin refresh: step=modules pass=1 modules_done=500 modules_total=7061 elapsed_s=13
+architecture pin refresh: step=modules pass=1 modules_done=750 modules_total=7061 elapsed_s=13
+architecture pin refresh: step=modules pass=1 modules_done=1000 modules_total=7061 elapsed_s=13
+architecture pin refresh: step=modules pass=1 modules_done=1250 modules_total=7061 elapsed_s=13
+architecture pin refresh: step=modules pass=1 modules_done=1500 modules_total=7061 elapsed_s=13
+architecture pin refresh: step=modules pass=1 modules_done=1750 modules_total=7061 elapsed_s=13
+architecture pin refresh: step=modules pass=1 modules_done=2000 modules_total=7061 elapsed_s=13
+architecture pin refresh: step=modules pass=1 modules_done=2250 modules_total=7061 elapsed_s=14
+architecture pin refresh: step=modules pass=1 modules_done=2500 modules_total=7061 elapsed_s=14
+architecture pin refresh: step=modules pass=1 modules_done=2750 modules_total=7061 elapsed_s=14
+architecture pin refresh: step=modules pass=1 modules_done=3000 modules_total=7061 elapsed_s=14
+architecture pin refresh: step=modules pass=1 modules_done=3250 modules_total=7061 elapsed_s=14
+architecture pin refresh: step=modules pass=1 modules_done=3500 modules_total=7061 elapsed_s=15
+architecture pin refresh: step=modules pass=1 modules_done=3750 modules_total=7061 elapsed_s=15
+architecture pin refresh: step=modules pass=1 modules_done=4000 modules_total=7061 elapsed_s=15
+architecture pin refresh: step=modules pass=1 modules_done=4250 modules_total=7061 elapsed_s=15
+architecture pin refresh: step=modules pass=1 modules_done=4500 modules_total=7061 elapsed_s=15
+architecture pin refresh: step=modules pass=1 modules_done=4750 modules_total=7061 elapsed_s=15
+architecture pin refresh: step=modules pass=1 modules_done=5000 modules_total=7061 elapsed_s=16
+architecture pin refresh: step=modules pass=1 modules_done=5250 modules_total=7061 elapsed_s=16
+architecture pin refresh: step=modules pass=1 modules_done=5500 modules_total=7061 elapsed_s=17
+architecture pin refresh: step=modules pass=1 modules_done=5750 modules_total=7061 elapsed_s=17
+architecture pin refresh: step=modules pass=1 modules_done=6000 modules_total=7061 elapsed_s=17
+architecture pin refresh: step=modules pass=1 modules_done=6250 modules_total=7061 elapsed_s=18
+architecture pin refresh: step=modules pass=1 modules_done=6500 modules_total=7061 elapsed_s=18
+architecture pin refresh: step=modules pass=1 modules_done=6750 modules_total=7061 elapsed_s=18
+architecture pin refresh: step=modules pass=1 modules_done=7000 modules_total=7061 elapsed_s=18
+architecture pin refresh: step=modules pass=1 modules_done=7061 modules_total=7061 elapsed_s=18
+architecture pin refresh: step=prelude pass=2 elapsed_s=29
+architecture pin refresh: step=modules pass=2 modules_done=250 modules_total=7061 elapsed_s=29
+architecture pin refresh: step=modules pass=2 modules_done=500 modules_total=7061 elapsed_s=29
+architecture pin refresh: step=modules pass=2 modules_done=750 modules_total=7061 elapsed_s=29
+architecture pin refresh: step=modules pass=2 modules_done=1000 modules_total=7061 elapsed_s=30
+architecture pin refresh: step=modules pass=2 modules_done=1250 modules_total=7061 elapsed_s=30
+architecture pin refresh: step=modules pass=2 modules_done=1500 modules_total=7061 elapsed_s=30
+architecture pin refresh: step=modules pass=2 modules_done=1750 modules_total=7061 elapsed_s=30
+architecture pin refresh: step=modules pass=2 modules_done=2000 modules_total=7061 elapsed_s=30
+architecture pin refresh: step=modules pass=2 modules_done=2250 modules_total=7061 elapsed_s=30
+architecture pin refresh: step=modules pass=2 modules_done=2500 modules_total=7061 elapsed_s=30
+architecture pin refresh: step=modules pass=2 modules_done=2750 modules_total=7061 elapsed_s=31
+architecture pin refresh: step=modules pass=2 modules_done=3000 modules_total=7061 elapsed_s=31
+architecture pin refresh: step=modules pass=2 modules_done=3250 modules_total=7061 elapsed_s=31
+architecture pin refresh: step=modules pass=2 modules_done=3500 modules_total=7061 elapsed_s=31
+architecture pin refresh: step=modules pass=2 modules_done=3750 modules_total=7061 elapsed_s=32
+architecture pin refresh: step=modules pass=2 modules_done=4000 modules_total=7061 elapsed_s=32
+architecture pin refresh: step=modules pass=2 modules_done=4250 modules_total=7061 elapsed_s=32
+architecture pin refresh: step=modules pass=2 modules_done=4500 modules_total=7061 elapsed_s=32
+architecture pin refresh: step=modules pass=2 modules_done=4750 modules_total=7061 elapsed_s=32
+architecture pin refresh: step=modules pass=2 modules_done=5000 modules_total=7061 elapsed_s=33
+architecture pin refresh: step=modules pass=2 modules_done=5250 modules_total=7061 elapsed_s=33
+architecture pin refresh: step=modules pass=2 modules_done=5500 modules_total=7061 elapsed_s=34
+architecture pin refresh: step=modules pass=2 modules_done=5750 modules_total=7061 elapsed_s=34
+architecture pin refresh: step=modules pass=2 modules_done=6000 modules_total=7061 elapsed_s=34
+architecture pin refresh: step=modules pass=2 modules_done=6250 modules_total=7061 elapsed_s=34
+architecture pin refresh: step=modules pass=2 modules_done=6500 modules_total=7061 elapsed_s=35
+architecture pin refresh: step=modules pass=2 modules_done=6750 modules_total=7061 elapsed_s=35
+architecture pin refresh: step=modules pass=2 modules_done=7000 modules_total=7061 elapsed_s=35
+architecture pin refresh: step=modules pass=2 modules_done=7061 modules_total=7061 elapsed_s=35
+architecture pin refresh: step=combine elapsed_s=35
+architecture pin refresh: step=input_snapshot elapsed_s=35
+architecture pin refresh: step=trees elapsed_s=35
+architecture pin refresh: analyzerInputSnapshotSha256: 3508deaa34907d9e3d9b4835c1508571f8f22aadd1b7ba0dcf4b40f8d68ae6f7 -> 5a561d26ed78b62a79e24082f2f09e254615820b50e2b15ded723a0f80b87df0
+architecture pin refresh: analyzerImplementationTreeSha256: cb9c1431848cd13467d3e56aac09c958a31599eb186f8c0de6904113520fc91f -> 1e079a8cd7f71d92f44da28898a46f148e45358245a1014d14bfe6148575808f
+architecture pin refresh: implementationAndTestTreeSha256: cfec934043ca48886c5f7faa085baa1ffee5f0ac7d19951f80ec930484d499cb -> efe7d821827abd37f8078d982a60faa7fafdee26fedef84faf7f9ff86f3cd26f
+architecture pin refresh: reportSha256s: ["ef67f547b56dbcd5e4c9b03f657b0535a951645fe73fd2ecfafb621015fcf68c","ef67f547b56dbcd5e4c9b03f657b0535a951645fe73fd2ecfafb621015fcf68c"] -> ["89256e918cdd66b9fdb980db9ed591273d7044f97631fb451086403a7c2ff94c","89256e918cdd66b9fdb980db9ed591273d7044f97631fb451086403a7c2ff94c"]
+architecture pin refresh: preview only; rerun with --acknowledge to write
+[ELIFECYCLE] Command failed with exit code 1.
+PIN_REFRESH_COMMAND_EXIT=1
+PREVIEW_OK=1
+SWAPFREE_KIB_END=2141716
+DISK_FREE_MB_END=461408
+EXIT=0
+ELAPSED_S=38

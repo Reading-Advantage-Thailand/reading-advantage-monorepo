@@ -1,0 +1,17 @@
+GATE=P6.5-dist-probe-candidate
+CMD=node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/dist-probe.js /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+START_EPOCH=1796217259
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.80
+MEMAVAIL_MB_START=17444
+SWAPFREE_KIB_START=2311296
+DISK_FREE_MB=463185
+DIST_CHECKER_IMPORT=oxc-parser
+DIST_LOAD_OK=1
+SWAPFREE_KIB_END=2311296
+DISK_FREE_MB_END=463185
+EXIT=0
+ELAPSED_S=0

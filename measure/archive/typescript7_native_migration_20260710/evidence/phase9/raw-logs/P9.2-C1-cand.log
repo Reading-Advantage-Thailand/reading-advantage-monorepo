@@ -1,0 +1,21 @@
+GATE=P9.2-C1-cand
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/root-test-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 packages/__tests__/mastery-engine-import-contract.test.ts
+START_EPOCH=1796605651
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=4.23
+MEMAVAIL_MB_START=20316
+DISK_FREE_MB=380828
+JSON report written to /tmp/tmp.ibzjGO8CQa
+FAIL packages/__tests__/mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract records frozen source provenance and normalized mechanical transformations :: AssertionError: Required contract artifact is missing: measure/tracks/mastery_engine_v32_import_20260710/import-provenance.json: expected false to be true // Object.is equality
+FAIL packages/__tests__/mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract builds '@reading-advantage/knowledge-space-co…' and loads each declared runtime target :: Error: Command failed: pnpm --filter @reading-advantage/knowledge-space-core build
+FAIL packages/__tests__/mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract builds '@reading-advantage/knowledge-space-pr…' and loads each declared runtime target :: Error: Command failed: pnpm --filter @reading-advantage/knowledge-space-practice build
+FAIL packages/__tests__/mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract builds '@reading-advantage/srs-engine' and loads each declared runtime target :: Error: Command failed: pnpm --filter @reading-advantage/srs-engine build
+FAIL packages/__tests__/mastery-engine-import-contract.test.ts :: Mastery engine v2 mechanical import contract builds '@reading-advantage/practice-core' and loads each declared runtime target :: Error: Command failed: pnpm --filter @reading-advantage/practice-core build
+Tests  8 passed
+TESTS_EXIT=1
+MEMAVAIL_MB_END=19978
+EXIT=1
+ELAPSED_S=4

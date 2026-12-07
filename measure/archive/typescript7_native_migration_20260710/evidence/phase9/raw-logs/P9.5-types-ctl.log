@@ -1,0 +1,139 @@
+GATE=P9.5-types-ctl
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/aggregate.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 types TYPES_EXIT
+START_EPOCH=1796496748
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=2.51
+MEMAVAIL_MB_START=23592
+DISK_FREE_MB=401282
+NODE_OPTIONS_MAX_OLD_SPACE=6144
+NEXT_ENV_WRITTEN=apps/reading-advantage
+
+   • Packages in scope: @reading-advantage/activity-react, @reading-advantage/activity-runtime, @reading-advantage/activity-tutorial, @reading-advantage/advantage-play-kit, @reading-advantage/advantage-play-kit-3d, @reading-advantage/ai, @reading-advantage/api, @reading-advantage/architecture-enforcement, @reading-advantage/auth, @reading-advantage/auth-client, @reading-advantage/avatar-kit, @reading-advantage/backend, @reading-advantage/codecamp-knowledge, @reading-advantage/config, @reading-advantage/db, @reading-advantage/domain, @reading-advantage/game-cartridges, @reading-advantage/game-cartridges-3d, @reading-advantage/game-contracts, @reading-advantage/integrations-github, @reading-advantage/knowledge-space-core, @reading-advantage/knowledge-space-practice, @reading-advantage/mastery-runtime-compat, @reading-advantage/practice-core, @reading-advantage/read-along, @reading-advantage/sales-knowledge, @reading-advantage/scripts, @reading-advantage/session-service, @reading-advantage/srs-engine, @reading-advantage/storage, @reading-advantage/types, @reading-advantage/ui, @reading-advantage/utils, @reading-advantage/webhooks, @reading-advantage/worker, accounting, accounts, activity-vinext-fixture, codecamp-advantage, marketing, primary-advantage, reading-advantage, sales-advantage, science-advantage, storytime, vocabulary-games, workbooks, www-reading-advantage
+   • Running check-types in 48 packages
+   • Remote caching disabled, using shared worktree cache
+
+@reading-advantage/avatar-kit:check-types: cache hit, replaying logs d451d744876c010f
+@reading-advantage/avatar-kit:check-types: $ tsc --noEmit
+@reading-advantage/storage:check-types: cache hit, replaying logs 979e08eedb36126e
+@reading-advantage/storage:check-types: $ tsc --noEmit
+@reading-advantage/db:check-types: cache hit, replaying logs 3b0d5d81e4ef38a8
+@reading-advantage/db:check-types: $ tsc --noEmit
+@reading-advantage/ai:check-types: cache hit, replaying logs f015351d005b1c9d
+@reading-advantage/ai:check-types: $ tsc --noEmit
+@reading-advantage/game-contracts:check-types: cache hit, replaying logs e0d42451e734ef46
+@reading-advantage/game-contracts:check-types: $ tsc --noEmit
+@reading-advantage/activity-tutorial:check-types: cache hit, replaying logs 26beeefed8cc2693
+@reading-advantage/activity-tutorial:check-types: $ tsc --noEmit -p tsconfig.test.json
+@reading-advantage/architecture-enforcement:check-types: cache hit, replaying logs 21857e966b18e8e2
+@reading-advantage/architecture-enforcement:check-types: $ tsc --noEmit
+@reading-advantage/types:check-types: cache hit, replaying logs b4efad81e2b4976b
+@reading-advantage/types:check-types: $ tsc --noEmit
+@reading-advantage/practice-core:check-types: cache hit, replaying logs d4678a146e5a5c19
+@reading-advantage/practice-core:check-types: $ tsc --noEmit
+@reading-advantage/knowledge-space-core:check-types: cache hit, replaying logs 1e76ab6f4a913747
+@reading-advantage/knowledge-space-core:check-types: $ tsc --noEmit
+@reading-advantage/integrations-github:check-types: cache hit, replaying logs 7a1ad2c27006fb5f
+@reading-advantage/integrations-github:check-types: $ tsc --noEmit
+@reading-advantage/game-contracts:build: cache hit, replaying logs 8c7e9d61f86bf7c6
+@reading-advantage/game-contracts:build: $ tsup src/index.ts --format esm --dts
+@reading-advantage/game-contracts:build: [34mCLI[39m Building entry: src/index.ts
+@reading-advantage/game-contracts:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/game-contracts:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/game-contracts:build: [34mCLI[39m Target: es2022
+@reading-advantage/game-contracts:build: [34mESM[39m Build start
+@reading-advantage/game-contracts:build: [32mESM[39m [1mdist/index.js [22m[32m59.97 KB[39m
+@reading-advantage/game-contracts:build: [32mESM[39m ⚡️ Build success in 26ms
+@reading-advantage/game-contracts:build: [34mDTS[39m Build start
+@reading-advantage/game-contracts:build: [32mDTS[39m ⚡️ Build success in 2371ms
+@reading-advantage/game-contracts:build: [32mDTS[39m [1mdist/index.d.ts [22m[32m248.77 KB[39m
+@reading-advantage/activity-tutorial:build: cache hit, replaying logs 9e215f1ae6b2f69a
+@reading-advantage/activity-tutorial:build: $ tsc
+@reading-advantage/knowledge-space-core:build: cache hit, replaying logs a148982a0c21ae39
+@reading-advantage/knowledge-space-core:build: $ tsc
+@reading-advantage/practice-core:build: cache hit, replaying logs 4d789a63d86e8ac4
+@reading-advantage/practice-core:build: $ tsc
+@reading-advantage/auth:check-types: cache hit, replaying logs dc66daa435451fca
+@reading-advantage/auth:check-types: $ tsc --noEmit
+@reading-advantage/session-service:check-types: cache hit, replaying logs 2b30a2af208b0ebc
+@reading-advantage/session-service:check-types: $ tsc --noEmit
+@reading-advantage/auth-client:check-types: cache hit, replaying logs c04cfb6fda2ca6bd
+@reading-advantage/auth-client:check-types: $ tsc --noEmit
+@reading-advantage/sales-knowledge:check-types: cache hit, replaying logs cd9868b3ca268527
+@reading-advantage/sales-knowledge:check-types: $ tsc --noEmit
+@reading-advantage/knowledge-space-practice:check-types: cache hit, replaying logs d11467f382496d03
+@reading-advantage/knowledge-space-practice:check-types: $ tsc --noEmit
+@reading-advantage/advantage-play-kit:check-types: cache hit, replaying logs 60f5102a2de6f575
+@reading-advantage/advantage-play-kit:check-types: $ tsc --noEmit
+@reading-advantage/advantage-play-kit:build: cache hit, replaying logs 63593b3b82aba0d5
+@reading-advantage/advantage-play-kit:build: $ tsc
+@reading-advantage/srs-engine:check-types: cache hit, replaying logs 250fd2287a1774e7
+@reading-advantage/srs-engine:check-types: $ tsc --noEmit
+@reading-advantage/activity-runtime:build: cache hit, replaying logs 18db70704bacb03c
+@reading-advantage/activity-runtime:build: $ node scripts/clean-dist.mjs && tsc
+www-reading-advantage:check-types: cache hit, replaying logs 89f81ee5fbbd73d9
+www-reading-advantage:check-types: $ tsc --noEmit
+@reading-advantage/advantage-play-kit-3d:check-types: cache hit, replaying logs 17832585aadba6a5
+@reading-advantage/advantage-play-kit-3d:check-types: $ tsc --noEmit
+@reading-advantage/backend:check-types: cache hit, replaying logs bd3f2f4a08e62c7f
+@reading-advantage/backend:check-types: $ tsc --noEmit && tsc --noEmit -p tsconfig.test.json
+@reading-advantage/game-cartridges:check-types: cache hit, replaying logs 4763b549f6589f7b
+@reading-advantage/game-cartridges:check-types: $ tsc --noEmit
+@reading-advantage/activity-react:build: cache hit, replaying logs 3ef1191e82ab77b8
+@reading-advantage/activity-react:build: $ node scripts/clean-dist.mjs && tsc
+@reading-advantage/activity-runtime:check-types: cache hit, replaying logs df18eb242123225a
+@reading-advantage/activity-runtime:check-types: $ tsc --noEmit -p tsconfig.test.json
+@reading-advantage/game-cartridges-3d:check-types: cache hit, replaying logs 4703d811d380809c
+@reading-advantage/game-cartridges-3d:check-types: $ tsc --noEmit
+accounts:check-types: cache hit, replaying logs 88fa205df3f64d62
+accounts:check-types: $ tsc --noEmit && tsc --noEmit -p tsconfig.test.json
+storytime:check-types: cache hit, replaying logs fd989c2202b48629
+storytime:check-types: $ tsc --noEmit
+@reading-advantage/worker:check-types: cache hit, replaying logs 6df2c88c75ee31a7
+@reading-advantage/worker:check-types: $ tsc --noEmit
+accounting:check-types: cache hit, replaying logs f363b5820a07cd24
+accounting:check-types: $ tsc --noEmit
+@reading-advantage/codecamp-knowledge:check-types: cache hit, replaying logs 22ad2c2d4286a727
+@reading-advantage/codecamp-knowledge:check-types: $ tsc --noEmit && tsc -p tsconfig.test.json
+@reading-advantage/activity-react:check-types: cache hit, replaying logs 49876c3186edf037
+@reading-advantage/activity-react:check-types: $ tsc --noEmit -p tsconfig.test.json
+@reading-advantage/domain:check-types: cache hit, replaying logs 5c594769b7952ef7
+@reading-advantage/domain:check-types: $ tsc --noEmit
+activity-vinext-fixture:check-types: cache hit, replaying logs ce5802880946cf8e
+activity-vinext-fixture:check-types: $ tsc --noEmit
+workbooks:check-types: cache hit, replaying logs ad89011e58cfeeab
+workbooks:check-types: $ tsc --noEmit
+@reading-advantage/api:check-types: cache hit, replaying logs 85ce08bdcf71b8b0
+@reading-advantage/api:check-types: $ tsc --noEmit
+@reading-advantage/mastery-runtime-compat:check-types: cache hit, replaying logs bf825f9d6271c5c4
+@reading-advantage/mastery-runtime-compat:check-types: $ tsc --noEmit
+@reading-advantage/webhooks:check-types: cache hit, replaying logs 4aaead99646e2756
+@reading-advantage/webhooks:check-types: $ tsc --noEmit
+primary-advantage:check-types: cache hit, replaying logs 1583e51c40f10b86
+primary-advantage:check-types: $ NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit
+sales-advantage:check-types: cache hit, replaying logs c1ffed8833166ee3
+sales-advantage:check-types: $ tsc --noEmit
+marketing:check-types: cache miss, executing a1bac5e3990c7ccf
+marketing:check-types: $ tsc --noEmit
+reading-advantage:check-types: cache miss, executing 28419ef869b07c17
+reading-advantage:check-types: $ tsc --noEmit
+science-advantage:check-types: cache hit, replaying logs 7af500c20ac5e442
+science-advantage:check-types: $ tsc --noEmit
+vocabulary-games:check-types: cache hit, replaying logs 231185d894838a03
+vocabulary-games:check-types: $ tsc --noEmit
+codecamp-advantage:check-types: cache hit, replaying logs da1dbb4cc7a4c902
+codecamp-advantage:check-types: $ tsc --noEmit
+
+ Tasks:    50 successful, 50 total
+Cached:    48 cached, 50 total
+  Time:    25.375s 
+
+TSC_VERSION=Version 5.9.3
+DIAGNOSTICS=0
+TASKS=50
+TYPES_EXIT=0
+MEMAVAIL_MB_END=23457
+EXIT=0
+ELAPSED_S=26

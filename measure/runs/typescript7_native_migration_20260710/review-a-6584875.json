@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+  "baseline_sha": "6584875dc984f16d0473e658c65a1fa8b6cac7a9",
+  "role_base_sha": "6584875dc984f16d0473e658c65a1fa8b6cac7a9",
+  "audited_head_sha": "6584875dc984f16d0473e658c65a1fa8b6cac7a9",
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "status": "pass",
+  "summary": "The Phase 6 Review A pass carries forward to the acceptance HEAD. All 113 tests pass. The later test changes add checks without weakening prior checks. The accepted ADV3-F4 and ADV3-F5 residuals remain recorded.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "E1: Role HEAD equals 6584875dc984f16d0473e658c65a1fa8b6cac7a9. Candidate HEAD remains 30de2a8f26cac89312c3948f14fd9b03d6369755, clean. The exact phase diff contains 252 Measure paths. The carry-forward diff bdbb91e94..6584875dc contains 27 paths, all in measure/tests, the track folder, or measure/runs.",
+    "E2: The AST comparison finds the same 113 test method names before and after. Only P6ActivityReactTests.test_ar_parity_jsdoc and P6PhaseTests.test_closeout_step7_phase6_module change. At module lines 4821-4827, 4854-4855 and 4880-4881, the F4 changes add the exact j10 row check and the recorded/live verdict checks. The earlier parity counts, case identities and live guard execution remain. At :7120-7124, F5 replaces the old substring check with the argument helper. The raw EXIT and C7 count/name checks from F1 remain unchanged.",
+    "E3: The exact RED_TEST_COMMAND from red-bdbb91e-p6ra3.log ran once through heavy-run. Ran 113 tests in 28.637s, OK. All eight P6PhaseTests pass. The Red plan and log claims match the observed result. The accepted residuals do not change this result.",
+    "E4: The eight completed Phase 6 task commit IDs and all 38 P6_GREEN_COMMITS in the Red command resolve. The plan's new round limit and disposition lines are present at :2646-2648,2667. The historical review, adversarial and phase-acceptance artifact HEADs each resolve to their recorded commit. Their original status remains intact.",
+    "E5: metadata.json parses as valid JSON. The prior escalation object is preserved exactly in escalation_history; all non-escalation fields remain equal. The new reason, scope and limit are nonempty. The disposition text matches the plan exactly. It records the orchestrator default, the PM's right to reverse, the accepted risk and the followups location. It does not assert that the PM approved the decision.",
+    "E6: Known accepted residual ADV3-F4: followups.md records that the raw script text check can accept the j10 fixture in a comment rather than the executed corpus. The unchanged real parity script and log contain the correct fixture and verdict; P6.4 parity reports 21 of 21 agree. The user-routed risk disposition keeps the residual open as tech debt, not as a new Review A finding.",
+    "E7: Known accepted residual ADV3-F5: followups.md records that the argument helper does not bind the required class token to a single command. The unchanged real closeout script invokes unittest with all eleven classes. The actual C7 log contains eight P6PhaseTests names, 113 tests, OK and EXIT=0. The user-routed risk disposition keeps the residual open as tech debt, not as a new Review A finding.",
+    "E8: adversarial-testing-488521c.log lines 56-79 and 189 substantiate 24 targeted variants, 18 caught and six missed. The six misses map to the two accepted residuals. The followups record matches those counts and the source artifact. The older phase-acceptance result remains historical evidence of its own failed gate; this carry-forward is Review A, not phase acceptance.",
+    "E9: The Phase 6 evidence folder is byte-unchanged from bdbb91e94. The cumulative patch still matches git diff 37caa96df..30de2a8f2, and the product, root and CI diff from phase base is empty. F1 and F2 remain closed. No candidate source or exported signature changed since the earlier review."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 39af6fb5df..HEAD; git diff --name-only bdbb91e94..HEAD; git log -6 --oneline",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <exact RED_TEST_COMMAND from red-bdbb91e-p6ra3.log>; 113 tests, OK",
+    "Python read-only AST comparison of test method names and implementations, metadata history and disposition comparison, commit resolution and path scope; all checks pass",
+    "git diff --quiet bdbb91e94..HEAD -- measure/tracks/typescript7_native_migration_20260710/evidence/phase6; exit 0",
+    "git diff 37caa96df..30de2a8f2 | cmp - evidence/phase6/patches/P6-all.patch; exit 0",
+    "git diff --quiet 39af6fb5df..HEAD -- packages apps services tests package.json pnpm-workspace.yaml pnpm-lock.yaml .github turbo.json; exit 0",
+    "Read exact test changes, plan, metadata, followups, previous Review A pass, Red log, adversarial and phase-acceptance artifacts, and real corpus and C7 log."
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-a-6584875.json",
+    "measure/runs/typescript7_native_migration_20260710/review-a-6584875.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The actual candidate and all 113 tests pass, with the two expressly accepted guard residuals unchanged."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 113 test methods remain and the two changed tests add bindings, though the six recorded variants remain missed."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "All 27 intervening paths are within the permitted Measure paths and the candidate diff is unchanged."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "All 38 Green SHAs resolve, the recorded risk disposition matches the plan and the 113-test result is independently verified."}
+  ]
+}

@@ -1,0 +1,26 @@
+GATE=P7.4-types-candidate
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-app.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 marketing
+START_EPOCH=1796254036
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=16.73
+MEMAVAIL_MB_START=18377
+SWAPFREE_KIB_START=5126868
+DISK_FREE_MB=483565
+COLD_STATE=1
+SEEDED=0
+GENERATED_TYPES_PRESENT=1
+CHECK_TYPES_SCRIPT=tsc --noEmit
+
+SEG_1_CMD=tsc --noEmit
+SEG_1_EXIT=0
+SEG_1_DIAGNOSTICS=0
+TS2307_COUNT=0
+DIAGNOSTICS=0
+TSC_VERSION=Version 7.0.2
+SWAPFREE_KIB_END=5126872
+DISK_FREE_MB_END=483564
+EXIT=0
+ELAPSED_S=3

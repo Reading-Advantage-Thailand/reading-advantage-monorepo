@@ -1,0 +1,59 @@
+{
+  "role": "strategy",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 5: Tooling exceptions (future, 1 to 2 working days)",
+  "status": "complete",
+  "baseline_sha": "db16b58208c2ff63ebb7983fe9cb077e1bc76f76",
+  "strategy_commit": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "branch": "ts7/phase5-20261202",
+  "worktree": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+  "strategy_file": "measure/tracks/typescript7_native_migration_20260710/test-strategy.md",
+  "strategy_section": "7a",
+  "phase_base_sha_capture": "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md",
+  "phase_base_sha_rule": "capture once after the strategy commit; never recompute; not git rev-parse HEAD; not the pre-strategy base",
+  "tasks": [
+    {
+      "task": "Confirm each named tool against current code and decide pin or no pin.",
+      "marker": "[~]",
+      "risk": "medium",
+      "red_command": "T $L $M.P5DecisionTests",
+      "green_gate": "T $L $M.P5DecisionTests, then heavy gates H0 to H4"
+    },
+    {
+      "task": "Pin and verify the isolated tool dependencies and the candidate TypeScript 7 CLI.",
+      "marker": "[ ]",
+      "risk": "high",
+      "red_command": "T $L $M.P5DecisionTests $M.P5CandidateTests",
+      "green_gate": "T $L $M.P5DecisionTests $M.P5CandidateTests, then heavy gates K1 to K5"
+    }
+  ],
+  "test_module": "measure/tests/test_typescript7_native_migration_phase5_tooling.py (written by Red)",
+  "phase_risk": "high",
+  "applicability": {
+    "review_a": "yes",
+    "security_b": "yes, narrow: candidate lock diff and pin scope",
+    "ux_api_c": "no: no route, exported type, or UI file changes",
+    "adversarial": "yes, once after Task 2 (8 attacks in 7a.10)",
+    "browser": "no: no page changes and no app server in any gate"
+  },
+  "named_tools": [
+    "typescript-eslint",
+    "architecture-enforcement-analyzer",
+    "domain-print-sync",
+    "marketing-phase-7-i18n-checker",
+    "activity-tutorial-checker",
+    "ts-node",
+    "tsup-dts"
+  ],
+  "anti_patterns_covered": ["A3", "A4", "A5", "A6", "A7", "A8", "A9", "A14", "A16"],
+  "defaults_in_force": [
+    "A16 exception for the role worktree and the candidate worktree",
+    "current code binds the typescript-eslint row (syntax-only, not type-aware)",
+    "four importers outside JA-1: two join the print sync row, two go to routed with owner unassigned",
+    "pins stay on the candidate tree only and ship as a patch",
+    "no reuse of the Phase 3 fix patches G1 to G3"
+  ],
+  "heavy_commands_run": 0,
+  "installs_run": 0,
+  "plan_markers_changed": false
+}

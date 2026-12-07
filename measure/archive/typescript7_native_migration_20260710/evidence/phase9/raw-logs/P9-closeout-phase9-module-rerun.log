@@ -1,0 +1,74 @@
+GATE=P9-closeout-phase9-module-rerun
+CMD=P9_CLOSEOUT_RERUN=1 bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/closeout-phase9-module.sh
+START_EPOCH=1796605733
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=4.32
+MEMAVAIL_MB_START=20532
+DISK_FREE_MB=380829
+test_app_set_recompute (measure.tests.test_typescript7_native_migration_phase9_ci.P9CommonTests.test_app_set_recompute) ... ok
+test_common_helpers (measure.tests.test_typescript7_native_migration_phase9_ci.P9CommonTests.test_common_helpers) ... ok
+test_earlier_modules_frozen (measure.tests.test_typescript7_native_migration_phase9_ci.P9CommonTests.test_earlier_modules_frozen) ... ok
+test_frozen_trees_unmoved (measure.tests.test_typescript7_native_migration_phase9_ci.P9CommonTests.test_frozen_trees_unmoved) ... ok
+test_role_tree_product_frozen (measure.tests.test_typescript7_native_migration_phase9_ci.P9CommonTests.test_role_tree_product_frozen) ... ok
+test_green_commits_scope (measure.tests.test_typescript7_native_migration_phase9_ci.P9ScopeTests.test_green_commits_scope) ... ok
+test_c1_closed (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_c1_closed) ... ok
+test_c2_closed (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_c2_closed) ... ok
+test_cand9_chain (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_cand9_chain) ... ok
+test_cand9_clean (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_cand9_clean) ... ok
+test_candidate_typescript_instances (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_candidate_typescript_instances) ... ok
+test_capture_values (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_capture_values) ... ok
+test_ci_contract (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_ci_contract) ... ok
+test_escape_free_install (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_escape_free_install) ... ok
+test_guard_updated (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_guard_updated) ... ok
+test_importer_parity (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_importer_parity) ... ok
+test_importer_parser (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_importer_parser) ... ok
+test_install_frozen (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_install_frozen) ... ok
+test_isolation_pairs (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_isolation_pairs) ... ok
+test_manifest_scope (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_manifest_scope) ... ok
+test_no_blanket_forms (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_no_blanket_forms) ... ok
+test_no_escape (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_no_escape) ... ok
+test_no_new_history (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_no_new_history) ... ok
+test_primary_declaration_proof (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_primary_declaration_proof) ... ok
+test_primary_declared (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_primary_declared) ... ok
+test_res_cand (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_res_cand) ... ok
+test_resolution_gate (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_resolution_gate) ... ok
+test_root_pin (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_root_pin) ... ok
+test_workspace_pins (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_workspace_pins) ... ok
+test_app_build_proof (measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests.test_app_build_proof) ... ok
+test_app_order (measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests.test_app_order) ... ok
+test_app_test_pass (measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests.test_app_test_pass) ... ok
+test_app_type_pass (measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests.test_app_type_pass) ... ok
+test_no_cloud_before_pm (measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests.test_no_cloud_before_pm) ... ok
+test_primary_cloud_log (measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests.test_primary_cloud_log) ... ok
+test_primary_types_aside (measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests.test_primary_types_aside) ... ok
+test_architecture_pin (measure.tests.test_typescript7_native_migration_phase9_ci.P9DocsTests.test_architecture_pin) ... ok
+test_docs_claims (measure.tests.test_typescript7_native_migration_phase9_ci.P9DocsTests.test_docs_claims) ... ok
+test_doctor_green (measure.tests.test_typescript7_native_migration_phase9_ci.P9DocsTests.test_doctor_green) ... ok
+test_generate_clean (measure.tests.test_typescript7_native_migration_phase9_ci.P9DocsTests.test_generate_clean) ... ok
+test_operator_notes (measure.tests.test_typescript7_native_migration_phase9_ci.P9DocsTests.test_operator_notes) ... ok
+test_tech_stack (measure.tests.test_typescript7_native_migration_phase9_ci.P9DocsTests.test_tech_stack) ... ok
+test_aggregate_compare (measure.tests.test_typescript7_native_migration_phase9_ci.P9AggregateTests.test_aggregate_compare) ... ok
+test_aggregate_labels (measure.tests.test_typescript7_native_migration_phase9_ci.P9AggregateTests.test_aggregate_labels) ... ok
+test_aggregate_sets (measure.tests.test_typescript7_native_migration_phase9_ci.P9AggregateTests.test_aggregate_sets) ... ok
+test_closeout_earlier_commands (measure.tests.test_typescript7_native_migration_phase9_ci.P9AggregateTests.test_closeout_earlier_commands) ... ok
+test_no_primary_build (measure.tests.test_typescript7_native_migration_phase9_ci.P9AggregateTests.test_no_primary_build) ... ok
+test_rollback (measure.tests.test_typescript7_native_migration_phase9_ci.P9AggregateTests.test_rollback) ... ok
+test_cleanup_plan (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_cleanup_plan) ... ok
+test_closeout_module (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_closeout_module) ... ok
+test_closeout_steps (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_closeout_steps) ... ok
+test_final_record (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_final_record) ... ok
+test_findings_closed (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_findings_closed) ... ok
+test_hash_free (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_hash_free) ... ok
+test_merge_not_done (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_merge_not_done) ... ok
+test_no_open_high (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_no_open_high) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 2.203s
+
+OK
+MEMAVAIL_MB_END=20440
+EXIT=0
+ELAPSED_S=3

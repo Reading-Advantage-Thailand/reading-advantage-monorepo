@@ -1,0 +1,38 @@
+GATE=P7-closeout-N1
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N1 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+START_EPOCH=1796310179
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=4.07
+MEMAVAIL_MB_START=14855
+SWAPFREE_KIB_START=7632028
+DISK_FREE_MB=464257
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/science-advantage
+
+ ✓ lib/observability/__tests__/eslint-no-console.adversarial.test.ts (4 tests) 3663ms
+     ✓ flags a known production-code `console.info` site (proves the main rule is active, not just the fixture override)  1447ms
+     ✓ reports severity=error (not warning) on the production-code site  725ms
+     ✓ does NOT flag the legitimate logger sink (`lib/observability/logger.ts`)  745ms
+     ✓ flags `console.log`, `console.info`, AND `console.debug` on a per-fixture variant (boundary coverage for spec FR-7)  745ms
+ ✓ lib/observability/__tests__/eslint-no-console.test.ts (2 tests) 1277ms
+     ✓ exits non-zero on bad.ts (raw `console.log` must be flagged by the rule)  643ms
+     ✓ exits zero on good.ts (`logger.info` must NOT be flagged by the rule)  633ms
+ ✓ lib/observability/__tests__/eslint-no-console.exclusions.test.ts (2 tests) 1304ms
+     ✓ scripts/** files are excluded from no-console (CLI tools use console.log)  651ms
+     ✓ vitest.integration.global-setup.ts is excluded from no-console (test infrastructure)  652ms
+
+ Test Files  3 passed (3)
+      Tests  8 passed (8)
+   Start at  22:03:00
+   Duration  8.07s (transform 45ms, setup 124ms, import 68ms, tests 6.24s, environment 1.36s)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json/N1-candidate-1.json
+STEP_EXIT_1=0
+COMBINED_EXIT=0
+SWAPFREE_KIB_END=7644408
+DISK_FREE_MB_END=464251
+EXIT=0
+ELAPSED_S=9

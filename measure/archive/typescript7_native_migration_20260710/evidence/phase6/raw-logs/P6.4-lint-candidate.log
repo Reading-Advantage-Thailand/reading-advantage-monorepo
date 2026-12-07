@@ -1,0 +1,17 @@
+GATE=P6.4-lint-candidate
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/lint-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6/packages/activity-react /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/P6.4-lint-candidate.eslint.json src/__tests__/package-boundaries.test.ts
+START_EPOCH=1796230189
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=10.31
+MEMAVAIL_MB_START=16018
+SWAPFREE_KIB_START=2189120
+DISK_FREE_MB=470200
+ESLINT_EXIT=0
+LINT_ERRORS=0
+SWAPFREE_KIB_END=2189132
+DISK_FREE_MB_END=470200
+EXIT=0
+ELAPSED_S=2

@@ -1,0 +1,30 @@
+From d94bd47ebdea9fdb05dee29c58fb182eabeb592b Mon Sep 17 00:00:00 2001
+From: Daniel Bo <bodangren@gmail.com>
+Date: Wed, 2 Dec 2026 18:38:03 +0700
+Subject: [PATCH] chore(ts7): p6.2 ai tsc lookup via bin.tsc (track_id:
+ typescript7_native_migration_20260710)
+
+---
+ packages/ai/src/__tests__/phase-0-setup.test.ts | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/packages/ai/src/__tests__/phase-0-setup.test.ts b/packages/ai/src/__tests__/phase-0-setup.test.ts
+index 6371a6a1f..c4d04e914 100644
+--- a/packages/ai/src/__tests__/phase-0-setup.test.ts
++++ b/packages/ai/src/__tests__/phase-0-setup.test.ts
+@@ -99,7 +99,11 @@ describe("Phase 0: Setup invariants for @reading-advantage/ai", () => {
+       let exitCode = 0;
+       let stderr = "";
+       try {
+-        const compiler = packageRequire.resolve("typescript/bin/tsc");
++        // `typescript/bin/tsc` is not an exported subpath of TypeScript 7. Read the compiler
++        // entry from the exported package manifest (`bin.tsc`) instead.
++        const manifestPath = packageRequire.resolve("typescript/package.json");
++        const manifest = readJson(manifestPath) as { bin: { tsc: string } };
++        const compiler = resolve(dirname(manifestPath), manifest.bin.tsc);
+         const result = await execFile(process.execPath, [compiler, "--noEmit"], {
+           cwd: PKG_ROOT,
+           encoding: "utf8",
+-- 
+2.53.0
+

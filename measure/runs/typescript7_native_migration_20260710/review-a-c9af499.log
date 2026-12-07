@@ -1,0 +1,23 @@
+Measure Review A; Route openai/gpt-6.2-sol#high; picker run_id 7182.
+phase_base_sha: 39af6fb5df2c5c3393b1c115202b894905aca449
+role_base_sha: c9af499b33d1a99ec2a67782406b7fe4105e0100
+audited_head_sha: c9af499b33d1a99ec2a67782406b7fe4105e0100 (verified)
+Candidate 209007ee2269c3ae4635b8908ace64c1c9da6e08; frozen P5 37caa96df37c53f2b60c5bc05d701f3931c86c65.
+Red Muse and Green Claude differ from this review family.
+Exact Green module command from green-22c0910-p6close.log: exit 0, Ran 100 tests in 40.519s, OK.
+Independent pin preview: all three values equal, no write. Six package control and candidate report multisets match.
+P6-all.patch byte comparison and role root/CI diff: exit 0.
+F1 [Blocker]: P6PhaseTests required by strategy 7b.6 is absent. No module check reads closeout.json.
+F2 [Major]: Actual candidate JSDoc helper accepts an export that the control marks undocumented. Copied parity detectors and the all-zero fixture expose a test gap.
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 6: Package regressions (future, 2 to 3 working days)
+commits: none
+tests_run: exact Phase 6 Green command exit 0, 100 tests OK; independent G6.0 preview matches all three values; six report multisets equal; missing record and JSDoc fixtures expose F1 and F2
+files_changed: review-a-c9af499.json and .log
+plan_updates: none
+known_failures: F1 required closeout checks absent; F2 JSDoc guard false pass and incomplete parity wiring
+handoff: Audit fails. Route F1 and F2 to Green as specified in the JSON. No candidate or role product file changed.
+END_MEASURE_AGENT_RESULT

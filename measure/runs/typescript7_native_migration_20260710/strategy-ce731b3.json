@@ -1,0 +1,48 @@
+{
+  "role": "strategy",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 5: Tooling exceptions (future, 1 to 2 working days)",
+  "status": "complete",
+  "kind": "amendment, record-only (orchestrator decision 2026-12-02, Option B)",
+  "baseline_sha": "ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19",
+  "strategy_commit": "68b35e0b16b723fad5fef4d6cce57ebd624b9473",
+  "branch": "ts7/phase5-20261202",
+  "worktree": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+  "strategy_file": "measure/tracks/typescript7_native_migration_20260710/test-strategy.md",
+  "strategy_sections": ["7a.3 item 6", "7a.7 H2 row", "7a.8", "7a.11", "7a.12", "7a.13", "8 rows 38 and 39"],
+  "phase_base_sha": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "phase_base_sha_changed": false,
+  "baseline_exception": {
+    "id": "BE-1",
+    "gate": "H2",
+    "test_file": "tests/security-upgrade-version-guard.test.ts",
+    "failing_test": "live version guard > fails while any locked version sits below the fixed version of a critical or high advisory",
+    "identifier_lines": [
+      "version-guard failures (1):",
+      "advisory=GHSA-5p2g-fcmc-qvqq GHSA-w3rx-r6r6-pgpr missing_line=image-size 2."
+    ],
+    "must_pass_test": "workspace contract > keeps the ten override pins exact and allows only a same-line floor pin",
+    "observation_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/H2-version-guard.log",
+    "control_record": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/control-gates.json (h2_version_guard)",
+    "other_record": "measure/archive/nextjs_security_upgrade_20261127/plan.md:62",
+    "owner_of_fix": "security guard maintenance, outside TS7",
+    "pass_rule": "plain pass (exit 0, Test Files  1 passed) or exactly this one failure with the exact identifier lines, the pin test passed, and guard inputs equal to the phase base; any other failure or identifier fails H2"
+  },
+  "phase2_baseline_observation": {
+    "id": "P2B",
+    "kind": "record, not a gate; light Python step",
+    "producer": "Green (the orchestrator may produce it instead)",
+    "working_directory": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+    "command": "cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && { PYTHONDONTWRITEBYTECODE=1 timeout 300 python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase2 2>&1; echo \"EXIT=$?\"; } > measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/P2-baseline-post-H0.log",
+    "record_paths": [
+      "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/P2-baseline-post-H0.log",
+      "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/phase2-baseline.json"
+    ],
+    "record_keys": ["schema_version", "command", "head_sha", "log", "exit", "ran", "failures", "failing_tests", "known_red_set", "extra_failures", "missing_known"],
+    "observed_at_amendment_time": "exit 1, FAILED (failures=5), the five Phase 3 known-red names, extra and missing empty; dry run to /tmp, no evidence file written"
+  },
+  "heavy_commands_run": 0,
+  "installs_run": 0,
+  "plan_markers_changed": false,
+  "evidence_files_changed": false
+}

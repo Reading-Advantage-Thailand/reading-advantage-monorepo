@@ -1,0 +1,42 @@
+GATE=P6.6-pin-tests
+CMD=cd packages/architecture-enforcement && timeout 900 corepack pnpm@11.8.0 exec vitest run src/__tests__/architecture-ci-input-pin.test.ts src/__tests__/architecture-pin-refresh-budget.test.ts src/__tests__/architecture-pin-refresh-resume.test.ts --maxWorkers=1 --reporter=default
+START_EPOCH=1796221382
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.70
+MEMAVAIL_MB_START=17438
+SWAPFREE_KIB_START=2187132
+DISK_FREE_MB=461459
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6/packages/architecture-enforcement
+
+ ✓ src/__tests__/architecture-ci-input-pin.test.ts (20 tests) 19037ms
+     ✓ fixture_positive_control  1619ms
+     ✓ ac1_pin_error_absent_with_option  1313ms
+     ✓ ac2_new_analyzed_file_fails_with_report_hash  1371ms
+     ✓ ac2_ci_mode_cli_exits_non_zero  1438ms
+     ✓ ac5_preview_prints_old_and_new_and_writes_nothing  1604ms
+     ✓ ac5_acknowledged_run_writes_the_five_fields  4408ms
+     ✓ ac5_acknowledged_run_writes_canonical_bytes  1600ms
+     ✓ ac5_analysis_error_exits_two_and_writes_nothing  1100ms
+     ✓ ac5_validation_failure_restores_the_old_bytes  1615ms
+ ✓ src/__tests__/architecture-pin-refresh-resume.test.ts (30 tests) 11559ms
+     ✓ ac11_store_from_another_head_is_discarded  986ms
+     ✓ ac11_unusable_stores_are_discarded: 'unreadable'  1001ms
+     ✓ ac11_unusable_stores_are_discarded: 'version'  979ms
+     ✓ ac11_unusable_stores_are_discarded: 'source_paths'  938ms
+     ✓ ac11_unusable_stores_are_discarded: 'candidate_overlay'  958ms
+     ✓ ac12_zero_progress_run_exits_2  312ms
+ ✓ src/__tests__/architecture-pin-refresh-budget.test.ts (4 tests) 3ms
+
+ Test Files  3 passed (3)
+      Tests  54 passed (54)
+   Start at  21:23:03
+   Duration  31.89s (transform 319ms, setup 0ms, import 1.01s, tests 30.60s, environment 0ms)
+
+SWAPFREE_KIB_END=2188448
+DISK_FREE_MB_END=461525
+EXIT=0
+ELAPSED_S=33

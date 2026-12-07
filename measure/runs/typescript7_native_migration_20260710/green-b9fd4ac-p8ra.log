@@ -1,0 +1,77 @@
+# Measure Jr Green report: Phase 8 Review A round 1 remediation
+
+- Role: Measure Jr Green. Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 8: Fresh current-code revalidation (future, 1 working day)`.
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`.
+- phase_base_sha: `533bee02285b0f95285621937c680039684b74cb`. role_base_sha: `078b87c4bc34cee01c8ba2c3ed450194e0476e64`.
+  `git rev-parse HEAD` was `078b87c4b` at the start; `git status --short` showed only the review probe
+  files under `measure/runs/`, which are not mine.
+- Red correction `159e28392` fixed F2 (the deploy-command detector now covers the full gcloud
+  command-group set) and F3 (the step-5 guard now requires every test ok by name, `Ran <n>` equal to
+  the module count, no skips, `FAILED (failures=1)` on the first log, and a marked, newer, all-ok
+  rerun). No edit of the Red module or a frozen phase module. No product, root, manifest, lock,
+  `tsconfig`, or CI edit. No row gate reran. No network, Cloud Build, `gcloud`, push, deploy,
+  Primary build, graph run, background shell, `opencode`, or `openchamber`.
+
+## Dispositions
+
+- F1 `FIX`: record refreshed. `origin/master` is `7e31c9b2e` (the one-off master fix that pins
+  storytime row 4b to `a573d28ce`). `P8_CODE_BASE` stays `56524526f`; no re-pin.
+  `code_base.drift_paths` holds the one path
+  `apps/storytime/__tests__/p6-r8-review-build-files.test.ts`, `drift_status=drifted`, the drift
+  note, and the decision `accepted by the orchestrator, no re-pin`. Finding F1 is marked resolved on
+  master `7e31c9b2e` (pushed): test-only, no runtime code, and it affects only storytime row 4b.
+- F2 `FIX`: fixed by Red `159e28392`; the deploy detector passes the module and no Phase 8 log,
+  script, or record field holds a deploy command.
+- F3 `FIX`: fixed by Red `159e28392`; step 5 reran under the strict guard and the three logs hold
+  the required properties.
+- F4 `FIX`: plan wording under P8.2 and P8.3 now states the counts as the record holds them: 18
+  group F rows, 17 of them types rows, one tests row; and the four app types rows are named.
+
+## Closeout step 5 rerun under the corrected guard
+
+1. `P8-closeout-phase8-module-first.log`: `Ran 55 tests`, exactly one `FAIL:` line
+   (`P8PhaseTests.test_closeout_step5_phase8_module`), all other 54 ok by name, no skip,
+   `FAILED (failures=1)`, `EXIT=1`.
+2. `P8-closeout-phase8-module-rerun.log`: the marked run (`P8_CLOSEOUT_RERUN=1` in the `CMD=` line),
+   `START_EPOCH=1796422227` newer than the first log's `1796422208`, `Ran 55 tests`, every test ok,
+   no skip, `OK`, `EXIT=0`.
+3. Final unmarked run: `Ran 55 tests`, `OK`, `EXIT=0`, reading `closeout.json`, the first log, and
+   the rerun log.
+4. Full module with all 15 Green commits through `b9fd4ac09`: `Ran 55 tests`, `OK`, `EXIT=0`
+   (`closeout-logs/final-module-complete.log`).
+
+Counts: 40 rows, `verdict.status=findings`, `counted_total=37`. Groups: R packages 10/10, R apps
+7/8, F 18/18, P 2/4. Trees unmoved and clean; the drift list is the one test path; isolation pairs
+equal and empty.
+
+## Commit message note
+
+The requested header `docs(measure): ts7 p8 drift record and closeout rerun (track_id:
+typescript7_native_migration_20260710)` is 105 characters, over the 100-character commitlint limit.
+The commit uses `docs(measure): ts7 p8 drift and closeout rerun (track_id:
+typescript7_native_migration_20260710)` (98 characters) with the same meaning.
+
+## Facts changed (company-facing)
+
+- None. This role changed Measure evidence and plan lines only.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 8: Fresh current-code revalidation (future, 1 working day)
+baseline_sha: 533bee02285b0f95285621937c680039684b74cb
+resulting_head: b9fd4ac09 (drift record and closeout rerun); the run-log commit follows (measure/runs only)
+commits: b9fd4ac09 (record, plan, closeout.json, step-5 logs)
+tasks_done: P8.0, P8.1, P8.2, P8.3, P8.4, P8.5
+verdict: findings, 37 of 40 counted
+findings: F1 resolved on master 7e31c9b2e (one-off fix pins storytime row 4b to a573d28ce); F2 and F3 fixed by Red 159e28392; F4 fixed in the plan; F2 remains owned by phase-9 for the two green pre-existing rows; F3 closeout step 4 drift accepted by the orchestrator (c106f2476)
+dispositions: F1=FIX; F2=FIX; F3=FIX; F4=FIX
+GREEN_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P8_PHASE_BASE=533bee02285b0f95285621937c680039684b74cb P8_CODE_BASE=56524526fe78145e84ca7e2fbd9f69252273ccd5 P8_ROLE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P8_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 P8_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 P8_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P8_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P8_P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P8_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P8_GREEN_COMMITS="011ac5beb 5eb74a291 a93975ec2 78a04e475 1a0dd3b27 63e23d4b3 e0e21a3bf b66386c9d dd4d7c898 7b7d0856c 968a343ca efb351ed0 e242cb6c8 338710622 b9fd4ac09" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation.P8CommonTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8ScopeTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PackageRowTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8FixedRowTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PreexistingTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8RecordTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PhaseTests
+tests: full module 55 tests, OK, exit 0; first step-5 log 55 tests with one failure (the step-5 test), FAILED (failures=1), exit 1; marked rerun 55 tests OK exit 0; final unmarked run 55 tests OK exit 0
+files: measure/tracks/typescript7_native_migration_20260710/evidence/phase8/revalidation-record.json; closeout.json; raw-logs/P8-closeout-phase8-module-first.log and -rerun.log; closeout-logs/final-module-unmarked.log and final-module-complete.log; plan.md; this run log
+handoff: Phase 8 is refreshed for Review A round 2 on this HEAD. The drift is recorded and accepted with no re-pin. F1 is resolved on master; the row stays control-red-uncovered at the code base as the fresh evidence shows. Review A can recompute the drift list, the 40 classes, the 37 counted rows, and the strict step-5 logs. Phase 9 starts from current master 7e31c9b2e and owns F2 (drop the two green pre-existing rows) and the closeout step-4 drift record.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS

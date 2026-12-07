@@ -1,0 +1,99 @@
+# Measure Mid Red report: Phase 8, retry round 2
+
+- Role: Measure Mid Red. Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 8: Fresh current-code revalidation (future, 1 working day)` (strategy section 8c).
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`.
+- phase_base_sha: `533bee02285b0f95285621937c680039684b74cb`. role_base_sha: `7174adba5b2c89e7b690c0ef45b15d97076b00d8`. Both resolve by `git rev-parse`.
+- P8_CODE_BASE: `56524526fe78145e84ca7e2fbd9f69252273ccd5` (equals `origin/master`).
+- HEAD at the start: `7ed82cf68726ad4ebdb0fde4a794aa47800961d6`. `git status --short` showed nothing. No uncommitted work of a later session existed.
+- No tree cut in the real `$CTRL8` or `$CAND8` location. No install, no product edit, no push, no `gcloud`, no network, no background shell, no `opencode` or `openchamber` call. No heavy job ran: every proof ran in Python, Git, and Node on small inputs.
+
+## Review of 7ed82cf68 against 8c.6
+
+The commit had no test method with an unconditional `self.fail`. It had guard faults. A guard that fails for the right reason at base but cannot pass later is the same defect Green found. The fixture of proof (c) exposed or confirmed each fault below. New commits fix each one.
+
+- `test_capture_values`: the overlap check passed any root or patch path that a patch edits, and it skipped three checks of 8c.3 item 4. It now checks the ancestor, the strategy heading at each base, the `measure`-only diff, and the overlap with the patch set and the root files.
+- `test_isolation_pairs` and `test_trees_unmoved_after_gates`: the pairs compared tree heads. A role tree and `$MAIN` move during a phase. The pairs now hold the text of `git diff -- pnpm-lock.yaml package.json pnpm-workspace.yaml`, as 8c.3 says. The frozen candidate heads sit under `isolation.heads`.
+- BE-P6-2, BE-P6-3, BE-P7-1: the pairs held invented names (a wrong BE-P6-2 file, leaf titles without the describe titles). They now hold the real names of the Phase 6 and 7 records. A name key folds `>` and runs of space, so the log form does not decide the match. BE-P7-1 migrated files are recomputed from the Phase 7 Storytime patch (7 test files).
+- Exception rules apply only to a row that lists the exception. A green control no longer fails the guard.
+- `test_pkg_extra_gates` looped over an empty list. It now requires the carried gate set of 8c.5 for each row.
+- `test_p_exact_failure` built the three scratch variants and never classified them. It now runs the classifier on each variant and requires a non-equal class.
+- `test_cand8_instances` walked `node_modules` with `rglob`. It now compares the lock importer pairs of the two trees with `typescript_resolutions`.
+- `test_alias_closed_set` and `test_ctrl8_real_5_9_3` scanned two manifests. They now read every tracked manifest.
+- Labels now follow the Phase 6 and 7 scripts: `TS_COPY_BELOW_WS=`, `RESOLVED_typescript_<tag>=`, `RESOLVED_typescript5_<tag>=`. The preload selftest now runs the carried `preload-selftest.sh`. A zero `COLD_REMOVED` is valid on a fresh tree.
+- The Marketing build no longer needs `BUILD_TSC_ARGV1`, because Marketing is not a Next app.
+- `rg` read a piped stdin and not the tree, so the alias guard failed under a non-TTY harness. `stdin` is now `/dev/null` for each helper process.
+- Helpers `_require_env`, `_require_text`, `_require_patch_paths`, and `_run_tool` name the missing input in each failure. A process that cannot start fails the test and does not raise.
+
+## Commits
+
+- `08e9cea8b` `test(measure): ts7 p8 red guards recompute (track_id: typescript7_native_migration_20260710)`
+- `2961a2b0c` `test(measure): ts7 p8 red p exact failure variants (track_id: ...)`
+- `1784289a0` `test(measure): ts7 p8 red helpers ignore stdin (track_id: ...)`
+- `a9de49ed8` `docs(measure): ts7 p8 red retry evidence (track_id: ...)` (plan.md evidence block)
+- The run-log commit follows and touches only `measure/runs`.
+
+## Proof (a): inputs missing, the Red command
+
+```
+RED_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P8_PHASE_BASE=533bee02285b0f95285621937c680039684b74cb P8_CODE_BASE=56524526fe78145e84ca7e2fbd9f69252273ccd5 P8_ROLE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P8_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 P8_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 P8_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P8_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P8_P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P8_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation
+```
+
+- Result at `1784289a0`: `Ran 55 tests`, `FAILED (failures=50)`, no `errors=` part, exit 1. `ERROR` count: 0.
+- Failures by class: P8ScopeTests 1, P8TreeTests 12, P8PackageRowTests 7, P8AppRowTests 10, P8FixedRowTests 4, P8PreexistingTests 5, P8RecordTests 10, P8PhaseTests 1.
+- Each failure message names one missing input: `Phase 8 record is missing` (34), `Phase 8 tree is missing` for `$CTRL8` (6) and `$CAND8` (6), `Phase 8 script is missing` (2), `Phase 8 closeout is missing` (1), and `P8_GREEN_COMMITS is unset` (1).
+- The 5 `P8CommonTests` cases pass by name. With `P8_GREEN_COMMITS` set to a role-branch commit the scope guard also passes: `Ran 55 tests`, `FAILED (failures=49)`, 6 guards pass.
+
+## Proof (b): AST check
+
+- An AST scan of the module lists `test methods: 55` and `Unconditional self.fail endings: 0`.
+
+## Proof (c): scratch fixture (under /tmp, removed after)
+
+- The fixture held a shared clone of the real repository for each tree, with no checkout and the index flagged `skip-worktree`. `$CAND8` held three commits made from the real P5, P6, and P7 patches. It held a synthetic record with 40 rows, 125 gate logs, 40 or more Vitest reports, synthetic parity scripts, the carried preload selftest, and a closeout.
+- The good fixture: `Ran 55 tests`, `OK`. The run used a piped stdin. So the real patches apply to the code base, the three patch commits equal the frozen Phase 7 blobs, the master delta does not overlap a patch path, and the consumer closure is 8 apps.
+- Mutation results (21 runs, 21 match the expected failing set):
+
+- PASS: F1 live useTypeScriptCli:false in candidate www config. Failing guards: P8AppRowTests.test_app_config_probe. Ran 55.
+- PASS: F1 negative control: same text in a comment and a string (must pass). Failing guards: none (negative control). Ran 55.
+- PASS: F1 live ignoreBuildErrors:true in candidate marketing config. Failing guards: P8AppRowTests.test_app_config_probe. Ran 55.
+- PASS: F5 www ignoreBuildErrors:false moved into a comment (candidate). Failing guards: P8AppRowTests.test_app_config_probe. Ran 55.
+- PASS: F2 fifth typescript5 owner (accounts manifest declares the alias). Failing guards: P8TreeTests.test_alias_closed_set. Ran 55.
+- PASS: F2 importer outside the four owner folders. Failing guards: P8TreeTests.test_alias_closed_set. Ran 55.
+- PASS: F3 worktree root file differs from the frozen blob (turbo.json). Failing guards: P8TreeTests.test_root_chain. Ran 55.
+- PASS: F3 later commit (C8-7) edits turbo.json; record updated to the new head. Failing guards: P8TreeTests.test_cand8_chain, P8TreeTests.test_root_chain. Ran 55.
+- PASS: F4 prelude leaves a stale tsconfig.tsbuildinfo yet prints COLD_STATE=1. Failing guards: P8TreeTests.test_cold_state_prelude. Ran 55.
+- PASS: F4 prelude call sits in a comment. Failing guards: P8AppRowTests.test_app_cold_logs. Ran 55.
+- PASS: F4 prelude call sits in an echo. Failing guards: P8AppRowTests.test_app_cold_logs. Ran 55.
+- PASS: F4 build log without COLD_STATE=1. Failing guards: P8AppRowTests.test_app_cold_logs. Ran 55.
+- PASS: F6 package parity: one PARITY_CASE line removed, totals kept. Failing guards: P8PackageRowTests.test_pkg_parity_executed. Ran 55.
+- PASS: F6 app parity: one PARITY_CASE line removed, totals kept. Failing guards: P8AppRowTests.test_app_parity_executed. Ran 55.
+- PASS: F6 app parity: no mutant killed. Failing guards: P8AppRowTests.test_app_parity_executed. Ran 55.
+- PASS: F6 package parity: copy differs from the Phase 6 original. Failing guards: P8PackageRowTests.test_pkg_parity_executed. Ran 55.
+- PASS: Review A F4 consumers key nested under carry_over. Failing guards: P8PreexistingTests.test_consumers_top_level. Ran 55.
+- PASS: Review A F4 consumers list short (7 apps). Failing guards: P8PreexistingTests.test_consumers_top_level. Ran 55.
+- PASS: Review A F4 consumer OXC_RESOLVED outside the candidate tree. Failing guards: P8PreexistingTests.test_consumers_top_level. Ran 55.
+- PASS: F7 storytime gains an extra failing test outside the ten (both trees). Failing guards: P8AppRowTests.test_app_exceptions. Ran 55.
+- PASS: F7 one BE-P7-1 test renamed (both trees). Failing guards: P8AppRowTests.test_app_exceptions. Ran 55.
+
+- The commit-level root edit (ADV7-F3 as a commit) fails two guards. A root file that changes in `C8-7` also changes the path set of that commit against its patch, so `test_cand8_chain` fails as well. The worktree-level root edit fails `test_root_chain` alone.
+- The F1 negative control (the same text in a comment, a string, and a block comment) passes: the probe reads no comment or string as a live key.
+- Scratch files removed: `/tmp/p8fx`, `/tmp/p8fx-f7a`, `/tmp/p8fx-f7b`, `/tmp/p8r2`.
+
+## Facts changed (company-facing)
+
+- None. This role changed only a Measure test module, plan lines, and this run log.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 8: Fresh current-code revalidation (future, 1 working day)
+baseline_sha: 533bee02285b0f95285621937c680039684b74cb
+resulting_head: 1784289a049ad4ead258f8f971105003496b7a9d (test module); a9de49ed8 adds the plan evidence; the run-log commit follows (measure/runs only)
+commits: 08e9cea8b, 2961a2b0c, 1784289a0 (test module); a9de49ed8 (plan.md evidence); run-log commit
+tests: measure/tests/test_typescript7_native_migration_phase8_revalidation.py (55 tests, 9 classes; Ran 55 tests, FAILED (failures=50), no errors part; 5 P8CommonTests pass; 0 methods end in an unconditional self.fail; the good scratch fixture passes 55 of 55; 21 of 21 mutations fail the expected guard set)
+files: measure/tests/test_typescript7_native_migration_phase8_revalidation.py; measure/tracks/typescript7_native_migration_20260710/plan.md; measure/runs/typescript7_native_migration_20260710/red-1784289-p8r2.log
+remaining_failures: 50 tests fail because inputs are missing: P8ScopeTests.test_green_commits_scope (P8_GREEN_COMMITS unset), 12 P8TreeTests, 7 P8PackageRowTests, 10 P8AppRowTests, 4 P8FixedRowTests, 5 P8PreexistingTests, 10 P8RecordTests, P8PhaseTests.test_closeout_step5_phase8_module. Missing inputs: the $CTRL8 and $CAND8 trees, evidence/phase8/revalidation-record.json, the gate logs and JSON reports, scripts (cold-state.sh, preload-selftest.sh, build-probe.js, build-summary.js, the parity and app gate scripts), and closeout.json.
+handoff: Green implements 8c.6 for P8.0 to P8.5 and writes the inputs the guards read. Label contract: gate logs print GATE, CMD, START_EPOCH, HEAVY_RUN_ACTIVE=1, HEAVY_PRIORITY=p2, TREE_DIR, EXIT, ELAPSED_S. Test rows print TESTS_EXIT, TESTS_PASSED, TESTS_FAILED, one `FAIL <file> :: <name> :: <first line>` for each failing test (file relative to the workspace, ancestors joined by ` > `), and a labeled `Tests` line. Type rows print SEG_<i>_CMD/EXIT/DIAGNOSTICS, DIAGNOSTICS, TSC_VERSION. Resolution logs print TS_COPY_BELOW_WS, RESOLVED_typescript_<tag>, RESOLVED_INSIDE_TREE_<tag>, RESOLVED_typescript5_<tag> (tag = path with non-alphanumerics as underscore). Record keys: schema_version, phase_base_sha, code_base, trees, rows (sides under ctl and cand), exceptions (rows, pairs, pair), carry_over, consumers (top level, apps, probe_log), verdict, isolation (pairs of root-diff text, heads of cand, cand6, cand7), gates (id, tree, dir, log, start_epoch). Parity scripts must be committed copies of the Phase 6 and 7 originals. Defaults taken that the orchestrator can reverse: a zero COLD_REMOVED is valid, the carried exceptions apply only to rows that list them, and the isolation pairs hold root-diff text. No user question needed.
+END_MEASURE_AGENT_RESULT

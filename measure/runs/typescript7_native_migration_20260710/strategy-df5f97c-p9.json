@@ -1,0 +1,177 @@
+{
+  "role": "strategy",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 9: Switch to TypeScript 7 native CLI and CI (future, 2 working days)",
+  "status": "complete",
+  "baseline_sha": "df5f97cfa43d3d5884c522911ca77acb10725990",
+  "strategy_commit": "99b8e6b73a40e06bd4b0e1ba3946784923d666bc",
+  "branch": "ts7/phase5-20261202",
+  "worktree": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+  "strategy_file": "measure/tracks/typescript7_native_migration_20260710/test-strategy.md",
+  "strategy_section": "9c",
+  "phase_base_sha": null,
+  "phase_base_sha_value_now": "99b8e6b73a40e06bd4b0e1ba3946784923d666bc",
+  "phase_base_sha_capture": "P9_PHASE_BASE is captured by the orchestrator after the strategy commit: git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md. It prints 99b8e6b73a40e06bd4b0e1ba3946784923d666bc now. The run-log commit of this role touches only measure/runs files, so the command keeps printing the strategy commit. The orchestrator never recomputes it. The strategy file holds no value for it.",
+  "phase_base_sha_rule": "Five checks: the value is not the role base df5f97cfa and the role base is an ancestor of it; the role base holds no '## 9c.' heading and the value holds '## 9c. Phase 9'; the diff role base..value touches only files under measure/; P9_CODE_BASE has 56524526f as an ancestor; the product diff 56524526f..P9_CODE_BASE holds no root file, manifest, lock, tsconfig, or CI path.",
+  "code_base_capture": "P9_CODE_BASE is captured by the orchestrator right after P9_PHASE_BASE: git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 rev-parse origin/master. It prints d01ba7227ae69fee6b690dfc4a967c04c52f53b7 now. The brief named 7e31c9b2e0e1f6fc4853355516d8f0ab6fd0557b. The range 7e31c9b2e..d01ba7227 holds 3 commits and touches only measure/. The product delta since the Phase 8 code base 56524526f is one test file: apps/storytime/__tests__/p6-r8-review-build-files.test.ts.",
+  "code_base_value_now": "d01ba7227ae69fee6b690dfc4a967c04c52f53b7",
+  "earlier_phase_bases_changed": false,
+  "candidate_trees": {
+    "control_role": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5 (product equal to master; TypeScript 5.9.3)",
+    "candidate_new": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 (branch ts7/phase9-20261205, cut from P9_CODE_BASE, three cumulative patches plus the Phase 9 switch, TypeScript 7.0.2, never pushed)",
+    "p5_candidate_frozen": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate (37caa96df37c53f2b60c5bc05d701f3931c86c65)",
+    "p6_candidate_frozen": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 (30de2a8f26cac89312c3948f14fd9b03d6369755)",
+    "p7_candidate_frozen": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 (d03c52304d0a907ce3abcc7fe9402d8a6fef3905)",
+    "p8_control_frozen": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 (56524526fe78145e84ca7e2fbd9f69252273ccd5)",
+    "p8_candidate_frozen": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 (935f7089c23e81735b6e3f079aae36c2f1c3157f)"
+  },
+  "test_module": "measure/tests/test_typescript7_native_migration_phase9_ci.py",
+  "frozen_modules": [
+    "measure/tests/test_typescript7_native_migration_phase1.py",
+    "measure/tests/test_typescript7_native_migration_phase2.py",
+    "measure/tests/test_typescript7_native_migration_phase3_trial.py",
+    "measure/tests/test_typescript7_native_migration_phase3_vinext.py",
+    "measure/tests/test_typescript7_native_migration_phase5_tooling.py",
+    "measure/tests/test_typescript7_native_migration_phase6_packages.py",
+    "measure/tests/test_typescript7_native_migration_phase7_apps.py",
+    "measure/tests/test_typescript7_native_migration_phase8_revalidation.py"
+  ],
+  "facts": {
+    "phase8_acceptance": "bc58348f5; 40 rows; counted_total 37; verdict findings; C1 migration-caused owner phase-9; C2 by-design-red owner phase-9.",
+    "phase8_row_list_finding": "packages/codecamp-knowledge#tests and packages/mastery-runtime-compat#tests are fixed at master and uncounted; owner phase-9; drop from the row list.",
+    "root_manifest": "package.json devDependencies.typescript is ^5.8.3 (floating). pnpm-workspace.yaml overrides.typescript is 5.9.3.",
+    "workspace_pins": "47 workspace manifests declare typescript, all exactly 5.9.3; 43 have check-types; 4 without it are packages/config, packages/read-along, packages/ui, packages/utils.",
+    "config_host": "packages/config has no check-types; its devDependencies hold typescript 5.9.3 and typescript-eslint catalog; packages/config/eslint/index.js loads typescript-eslint.",
+    "alias_owners_on_candidate": "packages/architecture-enforcement (dependencies), apps/marketing, apps/reading-advantage, apps/advantage-games (devDependencies); typescript5 is npm:typescript@5.9.3.",
+    "ci_type_gate": ".github/workflows/ci.yml:233 runs pnpm turbo run check-types once in the packages job; the affected job at line 358 runs pnpm turbo run build lint check-types test --filter=<id>...; install lines 152 and 329.",
+    "security_guard": "tests/security-upgrade-version-guard.test.ts holds OVERRIDES_EXPECTED.typescript=5.9.3 at line 168 and rejects an added key outside GUARD_ENTRIES.",
+    "root_importer": "packages/__tests__/mastery-engine-import-contract.test.ts imports typescript and calls createSourceFile with ScriptTarget.Latest; TypeScript 7 exports no compiler API; the candidate adds 4 TypeError ... Latest failures.",
+    "primary_parser": "apps/primary-advantage/package.json does not declare oxc-parser; Review B F1 asks Phase 9 to declare it.",
+    "tower_rule": "heavy-run.sh refuses a local Primary next build with exit 65.",
+    "operator_document": "measure/tech-stack.md:48 says Language | TypeScript 5.x.",
+    "doctor": "measure/doctor.sh runs three guard scripts and pnpm architecture:check; it accepts a boundary verdict or the known drift line.",
+    "host": "12 CPUs, 31 GB memory, 452 GB free disk; one heavy job at a time; --maxWorkers=1; HEAVY_PRIORITY=p2; 1500 s per job; 1800 s p2 cap."
+  },
+  "decisions": {
+    "D9.1_landing": "A fresh candidate branch ts7/phase9-20261205 cut from P9_CODE_BASE, with the three cumulative patches and the Phase 9 switch. It is never pushed. It merges locally to master only on an explicit PM word. Reasons: master is the landing target; the role tree must stay product-frozen for the earlier modules; one revert makes rollback simple; the branch proves the patches and the switch apply to current master. Reversal: apply directly to master, which the orchestrator must record as a different risk class.",
+    "resolution_gate": "The gate is exact per-scope resolution, not a global one-major assertion. node scripts/ci/typescript-resolution.mjs --mode gate reads the root pin, the override, the lock importers, and each check-types manifest. It resolves typescript/package.json from every check-types workspace and requires 7.0.2. It accepts only the config host and the four typescript5 aliases at 5.9.3. pnpm why typescript is observation text only.",
+    "exceptions": "Exactly five: the packages/config host (typescript 5.9.3 under @reading-advantage/config) and four typescript5 alias owners (architecture-enforcement, marketing, reading-advantage, advantage-games). No alias named typescript. No fifth owner. No root effect.",
+    "root_importer": "Use the supported oxc-parser at the root, with a parity proof over the four package source trees. Do not use typescript5 for an AST-only consumer (FR-6).",
+    "primary": "Declare oxc-parser 0.148.0 in dependencies. The Primary build runs in Cloud Build after the PM word. No local Primary next build.",
+    "aggregates": "Run the control first on the role tree. The candidate set must be a subset of the control set by the named key. Known baseline sets are named. The local build excludes Primary with --filter='!primary-advantage'.",
+    "ci_proof": "Static CI contract test plus the exact local job commands plus the scripts/ci selector tests. The three real CI runs need a push and a PM word; the record says ci_observed_runs=0 until then.",
+    "analyzer_pins": "One refresh at the end with the G6.0 repository command. pnpm architecture:check --policy v2 runs without --skip-input-snapshot-pin; BE-P6-3 must pass plain. A new field, path, or hash is blocked.",
+    "findings_f4_f5": "F4: no move; the frozen Phase 7 module reads consumers under the Primary app entry, and the Phase 8 record holds the top-level list. F5: record CONTROL_INPUT_AVAILABLE=0."
+  },
+  "app_order": [
+    "accounts",
+    "storytime",
+    "www-reading-advantage",
+    "marketing",
+    "advantage-games",
+    "codecamp-advantage",
+    "reading-advantage",
+    "sales-advantage",
+    "science-advantage",
+    "workbooks",
+    "accounting",
+    "activity-vinext-fixture",
+    "primary-advantage"
+  ],
+  "tasks": [
+    {
+      "task": "P9.0 Candidate branch and switch plan",
+      "parent": "Task 1",
+      "risk": "medium",
+      "class": "P9RootTests",
+      "red_command": "T9 $L9 $M9.P9RootTests",
+      "green_gate": "Red command again, then P9.0-isolation-before, P9.0-patch-apply, P9.0-install-cand, and P9.0-res-cand"
+    },
+    {
+      "task": "P9.1 Root, manifests, CI, guard, importer, Primary declaration",
+      "parent": "Task 1",
+      "risk": "critical",
+      "class": "P9RootTests",
+      "red_command": "T9 $L9 $M9.P9RootTests",
+      "green_gate": "Red command again, then P9.1-switch, P9.1-res, P9.1-ci-contract, P9.1-guard, P9.1-importer, P9.1-primary-decl, and P9.1-install"
+    },
+    {
+      "task": "P9.2 Version guard, root importer, Primary declaration evidence",
+      "parent": "Task 1",
+      "risk": "high",
+      "class": "P9RootTests",
+      "red_command": "T9 $L9 $M9.P9RootTests",
+      "green_gate": "Red command again, then P9.2-C1, P9.2-C2, and P9.2-primary"
+    },
+    {
+      "task": "P9.3 App gates, Primary last",
+      "parent": "Task 1",
+      "risk": "high",
+      "class": "P9AppTests",
+      "red_command": "T9 $L9 $M9.P9RootTests $M9.P9AppTests",
+      "green_gate": "Red command again, then the 13 app sequences and the Primary Cloud Build log"
+    },
+    {
+      "task": "P9.4 Operator documents, generated facts, doctor",
+      "parent": "Task 2",
+      "risk": "low",
+      "class": "P9DocsTests",
+      "red_command": "T9 $L9 $M9.P9RootTests $M9.P9AppTests $M9.P9DocsTests",
+      "green_gate": "Red command again, then P9.4-generate, P9.4-doctor, and P9.4-docs"
+    },
+    {
+      "task": "P9.5 Aggregate gates and rollback",
+      "parent": "Task 2",
+      "risk": "high",
+      "class": "P9AggregateTests",
+      "red_command": "T9 $L9 $M9.P9RootTests $M9.P9AppTests $M9.P9DocsTests $M9.P9AggregateTests",
+      "green_gate": "Red command again, then the lint, types, test, and build control and candidate gates and the rollback"
+    },
+    {
+      "task": "P9.6 Closeout and final acceptance prerequisites",
+      "parent": "Task 2",
+      "risk": "medium",
+      "class": "P9PhaseTests",
+      "red_command": "T9 $L9 $M9.P9RootTests $M9.P9AppTests $M9.P9DocsTests $M9.P9AggregateTests $M9.P9PhaseTests",
+      "green_gate": "The closeout list of 9c.7"
+    }
+  ],
+  "phase8_findings_closed": {
+    "F2": "Drop packages/codecamp-knowledge#tests and packages/mastery-runtime-compat#tests from the Phase 9 row list; they stay in the aggregate test set.",
+    "C1": "Root importer uses oxc-parser and the root manifest declares it; the 4 TypeError Latest failures leave; the candidate set equals the control set. Residual 5 control failures stay with the mastery track.",
+    "C2": "Version guard pins typescript 7.0.2 and the two scoped keys; the override contract failure leaves; the candidate set equals the control set. Residual BE-1 advisory stays with security guard maintenance.",
+    "closeout_step4_drift": "The Phase 5 and Phase 7 closeout commands exit 0; the Phase 6 command exits 1 on exactly the two BE-P6-2 checks, with the recorded line counts.",
+    "review_b_f1": "apps/primary-advantage/package.json declares oxc-parser 0.148.0 in dependencies; the Cloud Build standalone probe proves the load.",
+    "review_a_f4": "No move; the frozen Phase 7 module reads consumers under the Primary app entry; the Phase 8 record holds the top-level list.",
+    "review_a_f5": "CONTROL_INPUT_AVAILABLE=0 is recorded; the old standalone labels stay history."
+  },
+  "review_applicability": {
+    "P9.1": {"security": "yes narrow", "ux_api": "skip", "adversarial": "yes", "browser": "skip"},
+    "P9.2": {"security": "yes narrow", "ux_api": "skip", "adversarial": "yes", "browser": "skip"},
+    "P9.3": {"security": "skip", "ux_api": "skip", "adversarial": "yes", "browser": "skip"},
+    "P9.4": {"security": "skip", "ux_api": "skip", "adversarial": "skip", "browser": "skip"},
+    "P9.5": {"security": "skip", "ux_api": "skip", "adversarial": "yes", "browser": "skip"},
+    "P9.6": {"security": "skip", "ux_api": "skip", "adversarial": "one pass", "browser": "skip"}
+  },
+  "anti_patterns": {
+    "A3": "Labeled values only: TSC_VERSION=Version 7.0.2, TS_DEFAULT_MATCH=, RESOLVED_*, SEG_<i>_EXIT=, DIAGNOSTICS=, Tests <p> passed.",
+    "A4": "Non-zero minimums: 3 patch commits, 43 check-types workspaces, 4 alias owners, 13 apps, 1 passed test per suite, 1 compiler spawn per Next build.",
+    "A5": "Recompute pins, app commands, failing sets, aggregate task sets, and docs claims from source and fresh logs.",
+    "A6": "No switched, all-green, three-CI-runs, or merged claim before its gate and record.",
+    "A7": "Compare by exact path, file, name, and first message line; rg -l with a fixed exclude list.",
+    "A8": "The orchestrator sets [~] before each task Red; this role edits no marker.",
+    "A9": "The tests use track_dir_resolve.",
+    "A10": "test_generate_clean runs generate.sh after the structural change and requires no stale diff.",
+    "A11": "The review and adversarial passes carry an executed verdict, not a blocked marker.",
+    "A14": "Use rg -n and rg -l; rg -nE is forbidden; exit 2 fails the detector.",
+    "A16": "CAND9 is a new worktree with an orchestrator-recorded exception and a closeout removal point.",
+    "not_applicable": "A1, A2, A12, A13, A15."
+  },
+  "known_failures": {
+    "at_red": "The Phase 9 module does not exist yet; Mid Red writes it.",
+    "aggregate_baseline": "packages/backend#tests 5; apps/science-advantage#tests 10; apps/www-reading-advantage#tests 1; apps/storytime#tests the ten BE-P7-1 pairs if the media file is absent; packages/ai#tests 1 (BE-P6-2); packages/architecture-enforcement#tests BE-P6-1 only, BE-P6-3 must pass plain after the refresh; root security guard 1 (BE-1); root mastery importer 5 (master-caused).",
+    "pm_gated": "The Primary Cloud Build and the three real CI runs need an explicit PM word. No push and no deploy without it."
+  },
+  "handoff": "Capture P9_PHASE_BASE after the strategy commit with git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md (it prints 99b8e6b73a40e06bd4b0e1ba3946784923d666bc now; never recompute; do not use HEAD), and run the five checks of 9c.3 item 4. Capture P9_CODE_BASE right after with git -C <role tree> rev-parse origin/master (prints d01ba7227ae69fee6b690dfc4a967c04c52f53b7 now; the brief named 7e31c9b2e; the delta is measure-only). Add the P9.0 to P9.6 sub-task lines to plan.md and set Task 1 to [~] before Red. Mid Red writes measure/tests/test_typescript7_native_migration_phase9_ci.py (all earlier modules frozen) and starts with P9.0 (P9RootTests; Red command T9 $L9 $M9.P9RootTests). Green creates $CAND9 at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 on branch ts7/phase9-20261205, applies the three cumulative patches, and lands the switch. Order of apps: accounts, storytime, www-reading-advantage, marketing, advantage-games, codecamp-advantage, reading-advantage, sales-advantage, science-advantage, workbooks, accounting, activity-vinext-fixture, primary-advantage last. The Primary build is a Cloud Build after an explicit PM word; no role runs gcloud. No push and no deploy. The switch merges locally to master only on an explicit PM word. OPEN QUESTIONS WITH DEFAULTS (section 8 rows 99 to 116; the orchestrator can reverse any): fresh candidate branch at current master; the role tree is the control; exact per-scope resolution is the gate; five named 5.9.3 exceptions; oxc-parser for the root importer; the version guard changes; Primary declares oxc-parser; the local aggregate build excludes Primary; known-red suites use the baseline rule; CI proof is local and the three runs are PM-gated; one analyzer pin refresh; F4 and F5 are dispositions; tech-debt.md gets no row; the frozen trees are removed at closeout.",
+  "facts_changed": "None company-facing. This role changed only an internal test strategy and its run log."
+}

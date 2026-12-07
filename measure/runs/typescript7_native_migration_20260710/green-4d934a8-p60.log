@@ -1,0 +1,81 @@
+Measure Jr Green log, Phase 6 task P6.0, track typescript7_native_migration_20260710.
+date: 2026-12-02
+role: jr-green (claude-agent/sonnet#high, picker run 7085); Red model muse-spark-1.3-contributor#high (run 7082); no coder delegate; no question tool
+worktree: /home/daniebo/Desktop/rama-worktrees/ts7-phase5 branch ts7/phase5-20261202
+phase_base_sha: 39af6fb5df2c5c3393b1c115202b894905aca449
+role_base_sha: 4d934a8134aa748c4abb695a99caeebd8ef94458
+Immutable Red commits (inside phase_base_sha..HEAD): e69c8caba4f6f8e25ee25ae02652b51d2d5cce58, 4d934a8134aa748c4abb695a99caeebd8ef94458
+Implementation (evidence) commit: 1b56ab5d95fefcb3d83d924dfcb8a6093bd6d476
+Plan-evidence commit: 2c9efd114d34fbca82d1eb814c54ef0ae430425f
+Candidate: /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 branch ts7/candidate-p6, commit 688fdec11d9bc0ff086abe64042ac3885b88602e on 37caa96df37c53f2b60c5bc05d701f3931c86c65
+
+## What ran
+- git worktree add ts7-candidate-p6 -b ts7/candidate-p6 37caa96df (ts7-candidate was not edited and kept its HEAD).
+- git apply --include='packages/**' G1.patch G2.patch G3.patch: 14 files, 15 insertions, 4 deletions; no apps/ or services/ hunk.
+- Candidate commit 688fdec11. No manifest, lockfile, workspace file, CI file, or turbo.json changed.
+- P6.0-install under heavy-run.sh (p2): frozen install, FROZEN_EXIT=0, TSC_VERSION=Version 7.0.2, EXIT=0.
+  The install log shows three WARN lines about the missing activity-tutorial dist/cli.js bin. The dist does not exist before a build. P6.3 and P6.5 build it.
+- P6.0-ctl under heavy-run.sh (p2): TSC_VERSION=Version 5.9.3, EXIT=0.
+- Isolation snapshots before and after the install: DIFF_BYTES=0 for MAIN, ROLE, and CAND; the two snapshots are equal.
+- Patch export: evidence/phase6/patches/P6-0-package-hunks.patch (git format-patch -1 688fdec11).
+
+## Targeted Red command rerun before any edit
+Result of the committed Red log (red-f1025c6-p60.log): exit 1, Ran 14 tests, FAILED (failures=8), no errors= part.
+The candidate tree, the record, and the patch export were absent at the start of this role.
+
+## GREEN_TEST_COMMAND (exact)
+cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P6_PHASE_BASE=39af6fb5df2c5c3393b1c115202b894905aca449 P6_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P6_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P6_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P6_GREEN_COMMITS="1b56ab5d95fefcb3d83d924dfcb8a6093bd6d476 2c9efd114d34fbca82d1eb814c54ef0ae430425f" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests
+
+## Green result
+Result: exit 0, Ran 14 tests, OK. All 14 tests pass. No failure, no error, no skip.
+
+=== run output ===
+test_helpers_imported_not_copied (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_helpers_imported_not_copied)
+The shared helpers resolve to the Phase 5 module. ... ok
+test_negative_variants (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_negative_variants)
+Each mutated input breaks exactly one pure rule. ... ok
+test_p5_candidate_unmoved (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_p5_candidate_unmoved)
+The frozen Phase 5 candidate keeps its commit and a clean tree. ... ok
+test_phase_base_capture (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_phase_base_capture)
+P6_PHASE_BASE is the strategy commit, not a recomputed HEAD. ... ok
+test_positive_control (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_positive_control)
+A synthetic patch and record pass every pure rule. ... ok
+test_role_branch_root_files_equal_phase5_base (measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_role_branch_root_files_equal_phase5_base)
+The role branch root files equal the Phase 5 base commit. ... ok
+test_green_commits_scope (measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests.test_green_commits_scope)
+Every Green commit touches only the Phase 6 paths. ... ok
+test_cand6_compilers (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_compilers)
+The TypeScript owners match the Phase 5 map and the root is 7.0.2. ... ok
+test_cand6_root_files (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_root_files)
+The candidate root files equal the frozen Phase 5 candidate. ... ok
+test_cand6_worktree (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_worktree)
+The P6.0 tree is a worktree on ts7/candidate-p6 from the Phase 5 commit. ... ok
+test_g_hunks_exact (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_g_hunks_exact)
+The first P6.0 commit equals the packages/ hunks of G1 to G3. ... ok
+test_no_escape (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_no_escape)
+The P6.0 hunks add no type-safety escape. ... ok
+test_p60_record_parses (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_p60_record_parses)
+The P6.0 record holds the candidate, the phase base, and no hash key. ... ok
+test_patches_match_tree (measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_patches_match_tree)
+The P6.0 patch export matches the first candidate commit. ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.304s
+
+OK
+
+No push, no deploy, no gcloud, and no opencode or openchamber command ran. No committed Red test changed.
+No escape was added. The root stays on TypeScript 5.9.3 on master and on the role worktree.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 6: Package regressions (future, 2 to 3 working days)
+commits: implementation commit 1b56ab5d95fefcb3d83d924dfcb8a6093bd6d476 (evidence, record, patch export, gate logs, scripts); plan-evidence commit 2c9efd114d34fbca82d1eb814c54ef0ae430425f; this log commit follows; candidate commit 688fdec11d9bc0ff086abe64042ac3885b88602e on ts7/candidate-p6
+tests_run: targeted Green command exit 0 (Ran 14, OK); P6.0-install gate EXIT=0 (FROZEN_EXIT=0, TSC_VERSION=Version 7.0.2); P6.0-ctl gate EXIT=0 (TSC_VERSION=Version 5.9.3)
+files_changed: measure/tracks/typescript7_native_migration_20260710/evidence/phase6/{package-record.json,patches/P6-0-package-hunks.patch,raw-logs/P6.0-install.log,raw-logs/P6.0-ctl.log,raw-logs/P6.0-isolation-before.log,raw-logs/P6.0-isolation-after.log,scripts/gate.sh,scripts/isolation.sh,scripts/p60-install.sh,scripts/p60-ctl.sh,scripts/build_record.py}; measure/tracks/typescript7_native_migration_20260710/plan.md; measure/runs/typescript7_native_migration_20260710/green-4d934a8-p60.log
+plan_updates: P6.0 flipped to [x] with [commit: 1b56ab5d9]; P6.1 set to [~]; no [b] task
+known_failures: none in the P6.0 gates
+handoff: phase_base_sha 39af6fb5df2c5c3393b1c115202b894905aca449; P6.1 starts from candidate commit 688fdec11 and the patch evidence/phase6/patches/P6-0-package-hunks.patch. The install logged three WARN lines for the unbuilt activity-tutorial dist/cli.js bin; later tasks build it. New files are all under evidence/phase6 plus this log. Final Green HEAD is the log commit on ts7/phase5-20261202.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,18 @@
+GATE=P6.2-types-candidate
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/types-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6/packages/ai
+START_EPOCH=1796211496
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=6.06
+MEMAVAIL_MB_START=16800
+SWAPFREE_KIB_START=2179988
+DISK_FREE_MB=453570
+$ tsc --noEmit
+TYPES_EXIT=0
+DIAGNOSTICS=0
+SWAPFREE_KIB_END=2179988
+DISK_FREE_MB_END=453569
+EXIT=0
+ELAPSED_S=1

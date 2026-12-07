@@ -1,0 +1,18 @@
+WORKFLOW=CI
+RUN_ID=47766588133
+ATTEMPT=1
+EVENT=pull_request
+HEAD_SHA=2ddae5ed86b757c249d18e9f516a696651074f0e
+CONCLUSION=failure
+JOB Select affected apps success
+JOB Build, Lint, and Test failure
+JOB Check accounts failure
+JOB Check marketing failure
+JOB Check reading-advantage failure
+JOB Check primary-advantage failure
+JOB Check accounting failure
+JOB Check sales-advantage failure
+JOB Check www-reading-advantage success
+JOB Check codecamp-advantage failure
+JOB Check storytime failure
+JOB Check workbooks failure

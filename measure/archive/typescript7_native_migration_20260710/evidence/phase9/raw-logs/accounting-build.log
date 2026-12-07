@@ -1,0 +1,66 @@
+GATE=accounting-build
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/build-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 accounting 1200
+START_EPOCH=1796495855
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.26
+MEMAVAIL_MB_START=23623
+DISK_FREE_MB=401401
+COLD_STATE=1
+TREE_CLEAN_BEFORE=1
+BUILD_SCRIPT=next build
+$ next build
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 20ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.4s
+  Running TypeScript ...
+  Finished TypeScript in 984ms ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/12) ...
+  Generating static pages using 11 workers (3/12) 
+  Generating static pages using 11 workers (6/12) 
+  Generating static pages using 11 workers (9/12) 
+✓ Generating static pages using 11 workers (12/12) in 320ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /api/auth/callback
+├ ƒ /api/auth/company/start
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/session
+├ ƒ /api/monthly-close
+├ ƒ /api/monthly-close/[id]/sign
+├ ƒ /api/submissions
+├ ƒ /api/submissions/[id]/approve
+├ ƒ /api/submissions/[id]/reject
+├ ƒ /api/submissions/export
+├ ƒ /filings
+└ ○ /login
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+BUILD_TSC_SPAWNS=2
+BUILD_TSC_ARGV1=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/typescript/lib/tsc.js
+BUILD_TS_API_REQUESTS=0
+BUILD_TS_REQUESTS_TOTAL=3
+BUILD_BUILDINFO_VERSION=7.0.2
+BUILD_TSC_SPAWN_VERSION=7.0.2
+BUILD_TSC_PKG_VERSION=7.0.2
+RESOLVED_typescript_apps/accounting=7.0.2
+NEXT_ENV_RESTORED=1
+TRACKED_DRIFT=0
+BUILD_EXIT=0
+MEMAVAIL_MB_END=22380
+EXIT=0
+ELAPSED_S=6

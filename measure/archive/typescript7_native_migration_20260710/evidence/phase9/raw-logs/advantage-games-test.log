@@ -1,0 +1,26 @@
+GATE=advantage-games-test
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/test-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 advantage-games none
+START_EPOCH=1796494314
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.61
+MEMAVAIL_MB_START=22904
+DISK_FREE_MB=405961
+TEST_SCRIPT=jest
+$ jest
+
+Test Suites: 193 passed, 193 total
+Tests:       1868 passed, 1868 total
+Snapshots:   0 total
+Time:        6.743 s
+Ran all test suites.
+Tests  1868 passed
+TESTS_BASELINE=none
+TESTS_FAILURE_COUNT=0
+TESTS_RAW_EXIT=0
+TESTS_EXIT=0
+MEMAVAIL_MB_END=19596
+EXIT=0
+ELAPSED_S=8
