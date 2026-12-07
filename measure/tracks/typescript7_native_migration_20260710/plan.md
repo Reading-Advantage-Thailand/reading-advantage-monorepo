@@ -1412,3 +1412,17 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
   `scripts/ci` 244 passed and 1 skipped; resolution gate 43/43 with second
   default 0. No report-pin refresh ran: findings bytes are unchanged. No
   source file changed. No Red test changed. No push ran.
+
+## Phase 9 follow-up 4 (real CI): db cross-package reach and auth barrel timeouts
+
+- Green evidence (Junior Green, follow-up 4): implementation commit `2e582dd68`
+  (two files only) plus run log `green-2e582dd-ci4.log`.
+  - `packages/db/scripts/legacy-reading-transform.ts` holds the
+    `../../auth/src/password.js` specifier in a `const` variable typed `string`.
+    The module and the call are unchanged.
+  - `packages/auth/src/__tests__/no-google-signin.test.ts` gives each
+    barrel-loading test an explicit timeout of `30000`. No other text changed.
+  - Red command exits 0 (db guard 2 passed, auth guard 2 passed). Legacy CLI
+    tests give 27 passed. No-dist db check-types exits 0. Auth tests give
+    5 passed. Auth check-types exits 0. The `dist/` folders are restored.
+    No Red test changed. No push ran.
