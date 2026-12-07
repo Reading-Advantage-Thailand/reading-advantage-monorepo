@@ -45,7 +45,7 @@
 
 | Layer | Technology | Rationale |
 |-------|-----------|-----------|
-| Language | TypeScript 5.x | All apps already use TS; unified `tsconfig.json` in shared config package |
+| Language | TypeScript 7.0.2 (native CLI) | One default compiler; unified `tsconfig.json` in shared config package |
 | Frontend Framework | React 19.2.7 | Consolidated target — aligned via pnpm.overrides (Batch A) |
 | Meta-Framework | Next.js 16.2.9 | All apps are Next.js; aligned via pnpm.overrides (Batch A) |
 | Styling | Tailwind CSS 3–4 | All apps use Tailwind; unified config in shared package |
@@ -241,3 +241,17 @@ A scripted concurrency check (12 simulated instances × `max:3` clients driving
 `default_pool_size=20`, peaking at 8 — versus an estimated 36 unpooled. See the
 `connection_pooling_20260522` track's Phase 4 git note for the exact
 measurement.
+
+### One compiler (TypeScript 7.0.2 native CLI)
+
+The native CLI is the single default. The root `package.json` declares
+`typescript: 7.0.2`, and `pnpm-workspace.yaml` holds `overrides.typescript: 7.0.2`.
+The CI type gate is `pnpm turbo run check-types`. The step
+`node scripts/ci/typescript-resolution.mjs --mode gate` runs before it and fails on a
+second default compiler in a `check-types` workspace.
+
+Five exact TypeScript 5.9.3 copies stay in named tool scopes: `packages/config`
+(the host) and the `typescript5` alias owners `packages/architecture-enforcement`,
+`apps/marketing`, `apps/reading-advantage`, and `apps/advantage-games`.
+
+Rollback: `git revert --no-edit <P9_SWITCH_COMMIT> && <restore overrides.typescript to 5.9.3 and root typescript to ^5.8.3> && corepack pnpm@11.8.0 install && corepack pnpm@11.8.0 install --frozen-lockfile`
