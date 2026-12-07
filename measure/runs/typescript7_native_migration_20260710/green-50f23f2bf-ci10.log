@@ -1,0 +1,41 @@
+# Measure Junior Green report: Phase 9 follow-up 10 (post-merge), docker prune lockfile completeness
+
+- Role: Measure Junior Green. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up 10 (post-merge). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-prune-fix`.
+- Branch: `ts7/prune-fix-20261207`. No push ran. No production edit beyond the fix. No Next build ran. No repo-graph or build-graph ran.
+- `phase_base_sha`: `d54faad0871f9a8a95c52366e10e4bd840075873` (resolves).
+- `role_base_sha`: `607c488d2693f1951328369a7750c674ac6ae10a` (resolves; the pre-role HEAD).
+- The committed Red change (`c0de54a87`, test; `607c488d2`, log) is inside `phase_base_sha..HEAD`.
+- The tree was clean at `role_base_sha` before editing. Only `packages/config/package.json` changed for the fix.
+
+## Fix
+
+- Commit `50f23f2bf`: one line in `packages/config/package.json` (`typescript-eslint` `catalog:` to exact `8.61.0`).
+- No lockfile, override, catalog, alias, Dockerfile, or Red test line changed.
+
+## Gates
+
+- Red rerun: `Tests 5 passed (5)`, exit 0.
+- Real pruned installs under `/var/tmp`: storytime exit 0, reading-advantage exit 0.
+- Worktree `pnpm install --frozen-lockfile --offline`: exit 0, lockfile byte-identical.
+- Shadcn ratchet file: 7 passed, exit 0.
+- `pnpm vitest run scripts/ci`: 21 files, 263 passed and 1 skipped, exit 0.
+- Resolution gate: 43/43 with second default 0, 0 failures, exit 0.
+- Scoped build (`backend`, `knowledge-space-core`): 6/6, exit 0; dists restored to the absent state.
+- Architecture check: clean first try (files=7219, findings=881, parseErrors=0), debt clean (0/0/0); no pin refresh.
+- Config `check-types`: turbo dry exit 0; no `check-types` script in the package by design.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up 10 (post-merge)
+baseline_sha: d54faad0871f9a8a95c52366e10e4bd840075873
+commits: 50f23f2bf70d206d8601654ff3b472048ff275fe (fix)
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-prune-fix && pnpm vitest run scripts/ci/__tests__/docker-prune-frozen-install.test.mjs' -> exit 0; Tests 5 passed (5)
+files_changed: packages/config/package.json, measure/tracks/typescript7_native_migration_20260710/plan.md, measure/runs/typescript7_native_migration_20260710/green-50f23f2bf-ci10.log
+plan_updates: Phase 9 follow-up 10 Green evidence section with commit 50f23f2bf and the gate counts above
+known_failures: none; the real per-package config check-types command is not applicable (no script by design, asserted by the resolution gate)
+handoff: Green flipped no plan task marker (follow-up 10 owns no [ ] task line; the evidence section records the fix with SHA 50f23f2bf); the one-line manifest pin makes turbo prune keep the config typescript-eslint snapshot for storytime and reading-advantage with identical resolution; all gates exit 0; facts changed: pruned Docker installs for storytime and reading-advantage now complete their lockfiles
+END_MEASURE_AGENT_RESULT
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-prune-fix && pnpm vitest run scripts/ci/__tests__/docker-prune-frozen-install.test.mjs'
