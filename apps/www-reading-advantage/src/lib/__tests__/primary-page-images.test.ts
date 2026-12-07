@@ -387,7 +387,7 @@ function resolveDiffRange(): DiffBase {
  * @returns The diff text.
  */
 function appsDiff(cwd: string, range: string): string {
-  return execFileSync("git", ["diff", range, "--", "apps/"], {
+  return execFileSync("git", ["diff", range, "--", ":(top)apps/"], {
     cwd,
     encoding: "utf8",
     maxBuffer: 256 * 1024 * 1024,
