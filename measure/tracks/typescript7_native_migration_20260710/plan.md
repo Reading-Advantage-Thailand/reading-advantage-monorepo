@@ -1381,3 +1381,17 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
     that fails identically at the base commit. The www `repository` scan and
     the 5 new base-resolution cases pass. No override and no alias owner added.
     No Red test changed. No push ran.
+
+## Phase 9 follow-up 2 (real CI): db self-import hygiene
+
+- Green evidence (Junior Green, follow-up 2): implementation commit `fe101c4e0`
+  (sales test line 4 uses `../schema/sales-mastery.js`), manifest pins
+  `ef26abf21` (4 lines in `analyzer-reconciliation.v2.json` only), run log
+  `green-ef26abf21-ci2.log` in commit `b8da160e0`. Red guard rerun: 3 passed,
+  exit 0. `scripts/ci`: 244 passed and 1 skipped, exit 0. Resolution gate:
+  43/43 with second default 0, exit 0. No-dist db `check-types` exits 1 on
+  `packages/auth/src/password.ts` only; zero errors name a db source. The
+  architecture check exits 1 on pre-existing reading-app debt (81 additions
+  and 1 rename, all under `apps/reading-advantage`, unchanged since
+  `phase_base_sha`); remediation needs a reading-track reconcile with review
+  evidence. No Red test changed. No push ran.
