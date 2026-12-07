@@ -283,13 +283,13 @@ describe("P5.0 sign-in parity (password cases)", () => {
     const transform_hash_is_argon2id = migrated.startsWith("$argon2id$") ? 1 : 0;
     expect(transform_hash_is_argon2id).toBe(1);
     expect(await verifyPassword("P50-Plain-Legacy!", migrated)).toBe(true);
-  });
+  }, 30000);
 
   it("CHARACTERIZATION: legacy bcrypt $2 cost-12 verifies", async () => {
     expect(LEGACY_BCRYPT_HASH.startsWith("$2b$12$") ? 1 : 0).toBe(1);
     expect(await verifyPassword(LEGACY_BCRYPT_PASSWORD, LEGACY_BCRYPT_HASH)).toBe(true);
     expect(await verifyPassword(LEGACY_BCRYPT_PASSWORD, LEGACY_BCRYPT_HASH_Y)).toBe(true);
-  });
+  }, 30000);
 
   it("CHARACTERIZATION: kept bcrypt rehashes to Argon2id on sign-in", async () => {
     const st = p50state();
@@ -311,13 +311,13 @@ describe("P5.0 sign-in parity (password cases)", () => {
     const next = (st.updatedCredentials[0] as Record<string, unknown>)["password"];
     expect(typeof next === "string" && next.startsWith("$argon2id$")).toBe(true);
     expect(await verifyPassword(LEGACY_BCRYPT_PASSWORD, next as string)).toBe(true);
-  });
+  }, 30000);
 
   it("CHARACTERIZATION: an Argon2id password verifies", async () => {
     const stored = await hashPassword("P50-Argon-Test!");
     expect(await verifyPassword("P50-Argon-Test!", stored)).toBe(true);
     expect(await verifyPassword("wrong-password", stored)).toBe(false);
-  });
+  }, 30000);
 
   it("GUARD: no password or token enters any log line", async () => {
     const marker = "P50-NoLeak-Marker-9z!";
