@@ -65,5 +65,7 @@ Rules:
 - [ ] Task 1.13: turbo. `check-types` now depends on `[^check-types, ^build]` (TS7 follow-ups 7 and 8). Confirm CI wall-time and cache behaviour on master after two runs.
   - Owner: typescript7_native_migration_20260710.
   - Evidence:
-- [ ] Task 1.14: Verify master CI after 1.2 to 1.12. A full-matrix run has no assertion failure.
+- [ ] Task 1.14: Pin turbo in `apps/reading-advantage/Dockerfile:22` to `turbo@2.9.18` (as `apps/storytime/Dockerfile` does), then run `scripts/ci/__tests__/docker-prune-frozen-install.test.mjs`. Light gate: the guard covers it.
+  - Evidence:
+- [ ] Task 1.15: Verify master CI after 1.2 to 1.12 and 1.14. A full-matrix run has no assertion failure.
   - Evidence:
