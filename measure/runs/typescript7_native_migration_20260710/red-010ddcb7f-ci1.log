@@ -1,0 +1,57 @@
+# Measure Mid Red report: Phase 9 follow-up (real CI), shadcn ratchet
+
+- Role: Mid Red. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up (real CI). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-merge-p9`.
+- Branch: `ts7/merge-20261207`. No push ran. No production edit ran.
+- `phase_base_sha`: `f81a6f5cc5813eb71394cc20c05b01fcb63ecc68` (resolves).
+- `role_base_sha`: `f81a6f5cc5813eb71394cc20c05b01fcb63ecc68` (resolves).
+- The tree was clean at `f81a6f5cc5813eb71394cc20c05b01fcb63ecc68` before editing.
+
+## Reproduction at the base
+
+- The root `typescript` resolves to 7.0.2 in this worktree.
+- The command `SHADCN_LINT_DIR=/tmp/opencode/shadcn-lint-merge node scripts/ci/shadcn-ratchet.mjs` exits 2.
+- The output reads: `shadcn-ratchet: the module @typescript-eslint/parser did not load from .: Cannot read properties of undefined (reading 'Cjs'). Run pnpm install.`
+- A `createRequire` probe from `packages/config/package.json` loads the parser. It resolves `typescript` 5.9.3 there.
+- The probe also loads `eslint` and reads `ts.Extension.Cjs` as `.cjs` from the host copy.
+
+## Proposed Green seam
+
+- Green exports `loadModule(name, root)` from `scripts/ci/shadcn-ratchet.mjs`.
+- The loader resolves `name` from `packages/config/package.json` under `root`.
+- The loader keeps the `did not load` error text for a failed load.
+- Green adds no workspace override. Green adds no `typescript5` alias owner.
+- The rejected override key is `@typescript-eslint/typescript-estree>typescript`.
+
+## Red result
+
+- The final heavy run holds 7 tests. Three tests fail. Four tests pass.
+- No test fails on a setup error in the final run.
+- Two authoring runs before the final run exposed test setup defects. The fixes raised a git buffer limit. The fixes also removed one false comma claim. The final run is clean.
+- Failing: `loads @typescript-eslint/parser through loadModule without throwing`.
+  The reason is the missing export. The message names `loadModule(name, root)`.
+- Failing: `loads eslint and typescript 5.9.3 through the same loader`.
+  The reason is the same missing export.
+- Failing: `reports 241 lint messages in 54 files and 36 local copies and exits 0`.
+  The subprocess exits 2 with the `Cjs` did-not-load message.
+- Passing guard: the root `typescript` version is 7.0.2.
+- Passing guard: a fixture with no loadable parser exits 2 with `did not load`.
+- Passing guard: the workspace overrides block equals the base text.
+- Passing guard: exactly four `typescript5` owners exist, with unchanged lines.
+- The measured-count case skips when `SHADCN_LINT_DIR` is unset. The CI selector step runs before the plugin install. The skip is a stated skip, not a pass.
+- Commit header note: the brief text holds 119 characters. This role used a 95-character header with the same meaning and track reference. The PM may reverse the wording.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up (real CI)
+baseline_sha: f81a6f5cc5813eb71394cc20c05b01fcb63ecc68
+commits: 010ddcb7fead31a219c0de340ed04bf68bfd6db3 (tests and plan); plus the log commit that adds this file
+tests_run: heavy-run vitest on scripts/ci/__tests__/shadcn-ratchet-typescript7.test.mjs with SHADCN_LINT_DIR=/tmp/opencode/shadcn-lint-merge -> 7 tests, 3 failed, 4 passed, no setup error in the final run
+files_changed: scripts/ci/__tests__/shadcn-ratchet-typescript7.test.mjs, measure/tracks/typescript7_native_migration_20260710/plan.md, measure/runs/typescript7_native_migration_20260710/red-010ddcb7f-ci1.log
+plan_updates: Phase 9 follow-up task set to [~] with the Red command, the counts, and the Green seam
+known_failures: loadModule is not exported yet (2 loader cases fail); measured-count subprocess exits 2 with the Cjs did-not-load message (1 case fails); 4 guard cases pass
+handoff: Green exports loadModule(name, root) in scripts/ci/shadcn-ratchet.mjs and resolves names from packages/config/package.json under root so typescript resolves to 5.9.3; add no override and no typescript5 owner; facts changed: none
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && SHADCN_LINT_DIR=/tmp/opencode/shadcn-lint-merge pnpm vitest run scripts/ci/__tests__/shadcn-ratchet-typescript7.test.mjs'
+END_MEASURE_AGENT_RESULT
