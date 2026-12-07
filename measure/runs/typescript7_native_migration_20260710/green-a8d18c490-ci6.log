@@ -1,0 +1,38 @@
+# Measure Junior Green log: Phase 9 follow-up 6 (records-and-pins round after Review A finding F1)
+
+- Role: Junior Green. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up 6 (records-and-pins round after Review A finding F1). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-merge-p9`.
+- Branch: `ts7/merge-20261207`. No push ran. No Next build ran. No repo-graph or build-graph ran except inside heavy-run.sh.
+- `phase_base_sha`: `6945f476cacd1d409b95f3bba6fe6e0ad156e1aa` (resolves; ancestor of HEAD).
+- `role_base_sha`: `f2585e366618625b90a08d4ea56a5a6a51f2ff65` (resolves; pre-role HEAD).
+- Problem: CI's exact sequence exits 1 at the base with `Architecture check failed: V2 reconciliation manifest is invalid: Analyzer report hashes do not match current byte-identical reports`. The earlier round (700ace715) reconciled the database baseline but did not refresh the pinned reportSha256s. Content freeze holds: the last content change was 6278f9959.
+- Failure confirmed before the fix from a clean dist state (both `packages/backend/dist` and `packages/knowledge-space-core/dist` moved aside to `/tmp/opencode`, rebuilt via turbo, then the check): same `Analyzer report hashes do not match current byte-identical reports` message, with and without the build step as routed.
+- Pin refresh ran ONCE with the repo's own command, the same way as ef26abf21: `pnpm architecture:pin:refresh --acknowledge --budget-s 1500` inside heavy-run.sh.
+- The refresh changed exactly one committed file: `packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json` (4 insertions, 4 deletions; `git diff --stat` lists no other path; no other hash anywhere).
+- What the refresh did by itself: `reportSha256s` `18e4f59a...` -> `4ee34c62...` (both entries); `analyzerInputSnapshotSha256` `4839d834...` -> `409c12d4...`; `reviewSubjectSha256` `88f1fe90...` -> `95312e11...`; `analyzerImplementationTreeSha256` and `implementationAndTestTreeSha256` unchanged. The input-snapshot pin was not touched beyond what the refresh command does by itself (the check runs with `--skip-input-snapshot-pin`).
+- Re-ran the CI sequence from a clean dist state after the refresh: exit 0 with `architecture check: clean (files=7217, findings=881, parseErrors=0)` and `architecture debt: clean (additions=0, removals=0, renames=0)`. Only one refresh was needed.
+- Dist backups restored afterwards and verified (`packages/backend/dist`, `packages/knowledge-space-core/dist` present; tree shows only the manifest modification).
+- Implementation commit: `a8d18c490477d0796078676e4f4f35b33a1c4e72` (manifest only). Commit header shortened to 91 chars to keep the 100-char limit (the brief's literal header is 112 chars).
+
+## Gates
+
+- CI build: `pnpm turbo run build --filter=@reading-advantage/backend --filter=@reading-advantage/knowledge-space-core` inside heavy-run.sh -> 6 successful, 6 total (from clean dist state, turbo cache replay restores outputs).
+- Architecture check after refresh: `clean (files=7217, findings=881, parseErrors=0)`, `debt: clean (additions=0, removals=0, renames=0)`. Exit 0.
+- `pnpm vitest run scripts/ci` inside heavy-run.sh -> Test Files 15 passed (15); Tests 244 passed | 1 skipped (245). Exit 0.
+- Tenant and provider guards inside heavy-run.sh (`tenant-coverage`, `wave2-provider-architecture-guard`, `wave2-observability-provider-guard`, `api-architecture-boundary`) -> Test Files 4 passed (4); Tests 18 passed (18). Exit 0.
+- Resolution gate `node scripts/ci/typescript-resolution.mjs --mode gate` -> TS_CHECK_TYPES_WORKSPACES=43, TS_DEFAULT_MATCH=43, TS_SECOND_DEFAULT=0, TS_COPY_BELOW_WS=0. 43/43 with second default 0.
+
+MEASURE_AGENT_RESULT
+role: junior-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up 6 (records-and-pins round after Review A finding F1)
+baseline_sha: 6945f476cacd1d409b95f3bba6fe6e0ad156e1aa
+commits: a8d18c490477d0796078676e4f4f35b33a1c4e72 (implementation); plus the log commit that adds this file; plus the plan-evidence commit
+tests_run: architecture check clean (files=7217, findings=881, parseErrors=0), debt clean (additions=0); scripts/ci 15 files 244 passed 1 skipped; tenant/provider guards 4 files 18 passed; resolution gate 43/43 second default 0
+files_changed: packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json, measure/runs/typescript7_native_migration_20260710/green-a8d18c490-ci6.log
+plan_updates: plan.md Phase 9 follow-up 6 Green evidence cites a8d18c490
+known_failures: none
+handoff: Green done. Implementation a8d18c490 refreshes only the analyzer reconciliation manifest pins (reportSha256s 18e4f59a to 4ee34c62; input-snapshot and review-subject pins move only as the refresh command writes them); the CI architecture sequence now exits 0 with clean debt; review scope is the 4-line manifest diff; facts changed: none
+END_MEASURE_AGENT_RESULT
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm architecture:check --skip-input-snapshot-pin --policy v2'
