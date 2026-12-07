@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: credential_rotation_20261206
+phase: Phase 1, task 1.2a
+phase_base_sha: af36685d87804736e44a3159c1b6fdfe8086e6ae
+role_base_sha: 57a6224230410eebb4e2819dcafc2edf665b06de
+commits: 4a793d0c2 (implementation); 10d0be583 (plan evidence); this log commit
+tests_run: targeted Red command through heavy-run exits 0 with 7 passed / 0 failed (7 total) at 4a793d0c2 and at 10d0be583; callers' tests (translate-stored, questions-empty, content-quality-gate, sensitive-auth-boundaries, question-article-association, article-completion-red) through heavy-run exit 0 with 23 passed / 0 failed (6 suites); the full reading-advantage suite through heavy-run exits 0 with 1583 passed / 0 failed and 14 skipped (219 of 233 suites); check-types through heavy-run exits 0 with 0 errors; eslint on utils/google.ts through heavy-run exits 0 with 0 errors and 1 pre-existing warning; build-graph update through heavy-run exits 0 with "Updated 1 files (0 -> 1 nodes, 0 -> 2 edges)"; measure/doctor.sh exits 1 on the architecture step only
+files_changed: apps/reading-advantage/utils/google.ts (implementation, committed at 4a793d0c2); measure/tracks/credential_rotation_20261206/plan.md (plan evidence, committed at 10d0be583); measure/runs/credential_rotation_20261206/green-10d0be583-v.log (this log)
+plan_updates: task 1.2a flipped from [~] to [x] with the Green evidence and the implementation commit 4a793d0c2; task 1.2 stays [~] because the PM still owns the cloud steps
+known_failures: measure/doctor.sh exits 1 because the architecture step reports "V2 reconciliation manifest is invalid: Analyzer input snapshot hash does not match current bytes" and prints no verdict line, so the doctor treats it as a tool failure. The same failure appears with the change stashed at 57a622423 and in the untouched main checkout at af36685d8, so the drift predates this task. The architecture inventory reports 801 candidates before and after the change, with 0 added and 0 removed. The drift belongs to the track architecture_ci_input_pin_20261110.
+handoff: The vertex client in apps/reading-advantage/utils/google.ts passes googleAuthOptions only when VERTEX_CLIENT_EMAIL and VERTEX_PRIVATE_KEY both hold a value; otherwise it passes no credentials object and the Google client uses Application Default Credentials. project stays FIREBASE_PROJECT_ID and location stays us-central1, and the private key keeps the same escaped-newline conversion. No secret value reaches a log. The Red test file apps/reading-advantage/__tests__/utils/google-vertex-adc.test.ts was not edited. The only new file is this log; graph.db stays ignored by .gitignore:48. Worktree /home/daniebo/Desktop/rama-worktrees/reading-vertex-adc on branch reading/vertex-adc, never pushed, no deploy, no gcloud. The PM runs every cloud step for task 1.2.
+END_MEASURE_AGENT_RESULT
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p1 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="google-vertex-adc"'
