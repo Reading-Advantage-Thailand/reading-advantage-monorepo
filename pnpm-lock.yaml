@@ -482,6 +482,9 @@ importers:
       '@reading-advantage/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@reading-advantage/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
       '@testing-library/jest-dom':
         specifier: 'catalog:'
         version: 6.9.1
