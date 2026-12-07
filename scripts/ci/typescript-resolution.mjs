@@ -5,13 +5,16 @@
  *
  * It reads the root manifest, `pnpm-workspace.yaml`, and each workspace
  * manifest. It resolves `typescript/package.json` from the folder of every
- * `check-types` workspace and from the five named exception scopes. It has no
+ * `check-types` workspace and from the five named exception scopes. The
+ * `typescript5` alias owner set must equal the four named owners. Each
+ * `check-types` script must select the default compiler. The physical scan
+ * follows symbolic links and finds no copy outside the allowed set. It has no
  * network call, no install, and no write.
  *
  * Usage: node scripts/ci/typescript-resolution.mjs [--mode gate] [--workspace <dir>]
  */
 import { createRequire } from "node:module";
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -21,6 +24,7 @@ const CONTROL_PIN = "5.9.3";
 const CONFIG_HOST = "packages/config";
 const CONFIG_HOST_SCRIPT = "@reading-advantage/config";
 const ALIAS_NAME = "typescript5";
+const DEFAULT_COMPILER = "tsc";
 const ALIAS_OWNERS = [
   "packages/architecture-enforcement",
   "apps/marketing",
@@ -31,6 +35,12 @@ const SCOPED_KEYS = {
   [`${CONFIG_HOST_SCRIPT}>typescript`]: CONTROL_PIN,
   [`${CONFIG_HOST_SCRIPT}>typescript-eslint`]: "8.61.0",
 };
+const DEPENDENCY_SECTIONS = [
+  "dependencies",
+  "devDependencies",
+  "optionalDependencies",
+  "peerDependencies",
+];
 
 /** Prints one labeled line. */
 function label(name, value) {
@@ -44,6 +54,24 @@ function readJson(path) {
     return value && typeof value === "object" ? value : {};
   } catch {
     return {};
+  }
+}
+
+/** Returns the real path of a path, or the path itself when it is missing. */
+function realPath(path) {
+  try {
+    return realpathSync(path);
+  } catch {
+    return path;
+  }
+}
+
+/** Returns true when a path is a folder, following a symbolic link. */
+function isDirectory(path) {
+  try {
+    return statSync(path).isDirectory();
+  } catch {
+    return false;
   }
 }
 
@@ -111,32 +139,108 @@ function resolveVersion(folder, packageName) {
   }
 }
 
-/** Lists the `typescript` package folders below a workspace node_modules tree. */
-function nestedTypescriptVersions(workspace) {
-  const start = join(ROOT, workspace, "node_modules");
-  const found = [];
-  if (!existsSync(start)) return found;
-  const walk = (directory, depth) => {
-    if (depth > 4) return;
-    let entries;
+/** Resolves the real folder of a package from a folder, or null. */
+function resolveFolder(folder, packageName) {
+  try {
+    const require = createRequire(join(ROOT, folder, "package.json"));
+    return realPath(dirname(require.resolve(`${packageName}/package.json`)));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Lists the physical TypeScript copies below the workspace node_modules trees.
+ *
+ * The scan follows every symbolic link to its real path. One copy that many
+ * links reach counts once, and a copy that only a link reaches still counts.
+ * The result holds one row per physical copy.
+ */
+function physicalTypescriptCopies(workspaces) {
+  const found = new Map();
+  const seen = new Set();
+
+  const record = (folder, name) => {
+    const target = realPath(folder);
+    if (found.has(target)) return;
+    const manifest = readJson(join(target, "package.json"));
+    if (typeof manifest.version !== "string") return;
+    found.set(target, { path: target, version: manifest.version, name });
+  };
+
+  const handlePackage = (folder) => {
+    const target = realPath(folder);
+    if (seen.has(target)) return;
+    seen.add(target);
+    let names;
     try {
-      entries = readdirSync(directory, { withFileTypes: true });
+      names = readdirSync(folder);
     } catch {
       return;
     }
-    for (const entry of entries) {
-      if (!entry.isDirectory() || entry.name === ".pnpm") continue;
-      const child = join(directory, entry.name);
-      if (entry.name === "typescript") {
-        const manifest = readJson(join(child, "package.json"));
-        if (typeof manifest.version === "string") found.push(manifest.version);
+    for (const name of names) {
+      if (name === "typescript" || name === ALIAS_NAME) record(join(folder, name), name);
+    }
+    const nested = join(folder, "node_modules");
+    if (isDirectory(nested)) walkPackages(nested);
+  };
+
+  const walkPackages = (nodeModules) => {
+    let names;
+    try {
+      names = readdirSync(nodeModules);
+    } catch {
+      return;
+    }
+    for (const name of names) {
+      const child = join(nodeModules, name);
+      if (name === "typescript" || name === ALIAS_NAME) {
+        record(child, name);
         continue;
       }
-      walk(child, depth + 1);
+      if (!isDirectory(child)) continue;
+      if (!name.startsWith("@")) {
+        handlePackage(child);
+        continue;
+      }
+      let scopedNames;
+      try {
+        scopedNames = readdirSync(child);
+      } catch {
+        continue;
+      }
+      for (const scopedName of scopedNames) {
+        const scoped = join(child, scopedName);
+        if (isDirectory(scoped)) handlePackage(scoped);
+      }
     }
   };
-  walk(start, 0);
-  return found;
+
+  for (const manifestPath of workspaces) {
+    const workspace = dirname(manifestPath).split(sep).join("/");
+    const nodeModules = join(ROOT, workspace, "node_modules");
+    if (isDirectory(nodeModules)) walkPackages(nodeModules);
+  }
+  return [...found.values()];
+}
+
+/**
+ * Returns the compiler names that a command selects.
+ *
+ * A name counts when it is a whole token or a whole path segment. A path
+ * such as `node_modules/typescript5/bin/tsc` selects the alias name.
+ */
+function selectedCompilers(command) {
+  const names = new Set();
+  for (const token of command.split(/\s+/)) {
+    const cleaned = token.replace(/^["']|["']$/g, "");
+    if (!cleaned) continue;
+    for (const segment of cleaned.split("/")) {
+      const base = segment.replace(/\.(cmd|exe|ps1)$/i, "");
+      if (base) names.add(base);
+    }
+  }
+  return names;
 }
 
 const failures = [];
@@ -148,6 +252,7 @@ const rootDev = rootManifest.devDependencies || {};
 const workspaces = manifestPaths();
 const checkTypes = [];
 const declared = [];
+const aliasOwners = new Set();
 
 for (const relativePath of workspaces) {
   const manifest = readJson(join(ROOT, relativePath));
@@ -156,6 +261,12 @@ for (const relativePath of workspaces) {
   if (spec !== null) declared.push(workspace);
   const scripts = manifest.scripts && typeof manifest.scripts === "object" ? manifest.scripts : {};
   if (Object.prototype.hasOwnProperty.call(scripts, "check-types")) checkTypes.push(workspace);
+  for (const section of DEPENDENCY_SECTIONS) {
+    const block = manifest[section];
+    if (block && typeof block === "object" && typeof block[ALIAS_NAME] === "string") {
+      aliasOwners.add(workspace);
+    }
+  }
 }
 
 // Rule one: the root override and devDependency are exactly the root pin.
@@ -198,7 +309,17 @@ for (const workspace of declared) {
   }
 }
 
-// Rule four: the config host and the four alias owners.
+// Rule four: every check-types script selects the default compiler.
+for (const workspace of checkTypes) {
+  const manifest = readJson(join(ROOT, workspace, "package.json"));
+  const scripts = manifest.scripts && typeof manifest.scripts === "object" ? manifest.scripts : {};
+  const command = String(scripts["check-types"] ?? "");
+  const compilers = selectedCompilers(command);
+  if (compilers.has(ALIAS_NAME)) fail(`${workspace} check-types selects ${ALIAS_NAME}`);
+  if (!compilers.has(DEFAULT_COMPILER)) fail(`${workspace} check-types selects no ${DEFAULT_COMPILER}`);
+}
+
+// Rule five: the config host and the four alias owners.
 label(`RESOLVED_typescript_${CONFIG_HOST}`, resolveVersion(CONFIG_HOST, "typescript") ?? "missing");
 const configManifest = readJson(join(ROOT, CONFIG_HOST, "package.json"));
 const configScripts = configManifest.scripts && typeof configManifest.scripts === "object" ? configManifest.scripts : {};
@@ -218,12 +339,28 @@ for (const owner of ALIAS_OWNERS) {
   if (resolveVersion(owner, "typescript") !== ROOT_PIN) fail(`${owner} typescript resolves another version`);
 }
 
-// Rule five: no typescript 5.x copy sits below a check-types workspace.
+// Rule five: the alias owners are exactly the four named owners.
+for (const owner of aliasOwners) {
+  if (!ALIAS_OWNERS.includes(owner)) fail(`${owner} is another ${ALIAS_NAME} alias owner`);
+}
+label("TS_ALIAS_OWNERS", aliasOwners.size);
+
+// Rule six: no other physical TypeScript copy sits below a workspace.
+const allowed = new Set();
+const rootCopy = resolveFolder("", "typescript");
+if (rootCopy) allowed.add(rootCopy);
+const configCopy = resolveFolder(CONFIG_HOST, "typescript");
+if (configCopy) allowed.add(configCopy);
+for (const owner of ALIAS_OWNERS) {
+  const aliasCopy = resolveFolder(owner, ALIAS_NAME);
+  if (aliasCopy) allowed.add(aliasCopy);
+}
+const copies = physicalTypescriptCopies(workspaces);
 let copiesBelow = 0;
-for (const workspace of checkTypes) {
-  for (const version of nestedTypescriptVersions(workspace)) {
-    if (version.startsWith("5.")) copiesBelow += 1;
-  }
+for (const copy of copies) {
+  if (allowed.has(copy.path)) continue;
+  copiesBelow += 1;
+  fail(`a physical ${copy.name} ${copy.version} copy sits at ${copy.path}`);
 }
 
 // The alias owners are a scoped tool context, so their 5.9.3 copies are allowed.
@@ -234,7 +371,6 @@ label("TS_DEFAULT_MATCH", defaultMatch);
 label("TS_SECOND_DEFAULT", checkTypes.length - defaultMatch);
 label("TS_COPY_BELOW_WS", copiesBelow);
 
-if (copiesBelow !== 0) fail(`a 5.x copy sits below a check-types workspace`);
 if (checkTypes.length === 0) fail(`no check-types workspace found`);
 if (exceptions.size !== 5) fail(`the exception set holds ${exceptions.size} rows`);
 
