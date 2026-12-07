@@ -1,0 +1,42 @@
+# Measure Junior Green report: Phase 9 follow-up 8 (real CI), turbo order, sales db dep, reading p50 timeout
+
+- Role: Junior Green. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up 8 (real CI). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-merge-p9`.
+- Branch: `ts7/merge-20261207`. No push ran. No Next build ran. No full suite ran.
+- `phase_base_sha`: `a6d2cf339b944ffdb8288500267795730700ee41` (resolves; in HEAD history).
+- `role_base_sha`: `ef21c1c9a5fe39c8d3b43e05a353e476aa534b43` (resolves; pre-role HEAD).
+- Committed Red change is inside `phase_base_sha..HEAD` (acb9a5e61). No committed Red test changed.
+- Pre-edit rerun of the Red command failed on every guard: A 2 failed and 1 passed (turbo dependsOn is `["^build","^check-types"]`, science gate regex does not match); B 2 failed and 1 passed (package file and lockfile importer omit `@reading-advantage/db`); C 1 failed and 1 passed (`bcrypt_or_argon2id_tests_without_timeout_count=4` at `p50-signin-parity.test.ts:279`, `:288`, `:294`, `:316`). All negative controls passed.
+
+## Implementation (one commit each)
+
+- Commit `dd6e52156`: `turbo.json` `check-types` `dependsOn` is now `["^check-types","^build"]`. No other task edge changed.
+- Commit `c7a78b94e`: `packages/sales-knowledge/package.json` gains `"@reading-advantage/db": "workspace:*"` in devDependencies. The lockfile was edited by hand: only the `packages/sales-knowledge` importer devDependencies entry was added (`specifier: workspace:*`, `version: link:../db`, in the exact form of the neighbouring importers). No lockfile refresh ran, so no unrelated line was pruned (`git diff` is 4 insertions only). `pnpm install --frozen-lockfile --offline` exits 0. `packages/db` does not depend on sales-knowledge, so there is no cycle; the turbo dry run for `@reading-advantage/sales-knowledge` test lists no cycle error.
+- Commit `8c3b469d8`: `apps/reading-advantage/__tests__/signin-parity/p50-signin-parity.test.ts` gives each of the 4 bcrypt/Argon2id `it` calls (lines 279, 288, 294, 316) a third argument `30000`. No other text changed.
+
+## Green result
+
+- Red command (guards A, B, C): exit 0. A 3 passed; B 3 passed; C 2 passed (8 tests total).
+- Science gate regression (run from the science package dir with the root vitest config so `process.cwd()` resolves the worktree): the `turbo.json declares the check-types task` case passes (1 passed, 8 skipped). The other 8 cases are the unrelated Phase 10 red-phase assertions for a different track.
+- `pnpm vitest run scripts/ci/__tests__/turbo-check-types-build-edge.test.mjs`: 4 passed, exit 0.
+- Reading p50 file (`pnpm --filter reading-advantage test --runInBand --testPathPatterns="p50-signin-parity"`): 1 suite passed, 9 tests passed, exit 0.
+- `pnpm vitest run scripts/ci`: 20 files passed, 258 passed and 1 skipped (259), exit 0.
+- Resolution gate `node scripts/ci/typescript-resolution.mjs --mode gate`: `TS_CHECK_TYPES_WORKSPACES=43`, `TS_DEFAULT_MATCH=43`, `TS_SECOND_DEFAULT=0`, exit 0.
+- Scoped build from clean dist state of `packages/backend` and `packages/knowledge-space-core` (dists moved to the OS temp dir via python3 inside heavy-run): `turbo run build --filter=@reading-advantage/backend --filter=@reading-advantage/knowledge-space-core` gives 6 successful, 6 total (all cached; sources unchanged). The original dists were restored from the backup and the backup directory removed; `git status` is clean apart from the three implementation commits.
+- Architecture sequence: first `architecture:check --skip-input-snapshot-pin --policy v2` is `clean (files=7218, findings=881, parseErrors=0)` with `debt: clean (additions=0, removals=0, renames=0)`, exit 0. No pin refresh ran, so `packages/architecture-enforcement` vitest was not needed and did not run.
+- No Red test changed. No push ran. No `report.implementationAndTestTreeSha256` change.
+
+MEASURE_AGENT_RESULT
+role: green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up 8 (real CI)
+baseline_sha: a6d2cf339b944ffdb8288500267795730700ee41
+commits: dd6e52156 (turbo order); c7a78b94e (sales dep); 8c3b469d8 (p50 timeout); plus the log commit that adds this file
+tests_run: Red command -> exit 0 (A 3 passed, B 3 passed, C 2 passed); science gate turbo case -> 1 passed 8 skipped; build-edge -> 4 passed; p50 file -> 9 passed; pnpm vitest run scripts/ci -> 20 files 258 passed 1 skipped exit 0; resolution gate -> 43/43 second default 0 exit 0; clean-dist scoped build -> 6/6; architecture:check -> clean (files=7218, findings=881, parseErrors=0) debt clean exit 0 with no pin refresh
+files_changed: turbo.json, packages/sales-knowledge/package.json, pnpm-lock.yaml (sales-knowledge importer only), apps/reading-advantage/__tests__/signin-parity/p50-signin-parity.test.ts, measure/runs/typescript7_native_migration_20260710/green-8c3b469d8-ci8.log
+plan_updates: pending (plan evidence entry follows in a separate commit)
+known_failures: none; every gate exits 0
+handoff: Green is complete. Three ordered fixes, no consequence commit: the architecture check passed on the first run so no pin refresh ran. Request review of the turbo reorder, the hand-edited sales lockfile importer entry, and the p50 timeouts. Facts changed: turbo check-types dependsOn is ["^check-types","^build"]; sales-knowledge devDepends on @reading-advantage/db in its package file and lockfile importer; the 4 p50 bcrypt/Argon2id tests carry a 30000 ms timeout.
+END_MEASURE_AGENT_RESULT
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm vitest run scripts/ci/__tests__/turbo-check-types-order.test.mjs; RA=$?; pnpm vitest run scripts/ci/__tests__/sales-knowledge-db-dependency.test.mjs; RB=$?; pnpm vitest run scripts/ci/__tests__/reading-p50-timeout.test.mjs; RC=$?; test "$RA$RB$RC" = 000'
