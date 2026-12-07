@@ -12,7 +12,6 @@ bash tests/orchestrator_review_execution_truthfulness.sh
 # integration wiring check finds it. The caller captures the output and the
 # exit code. The root script holds two pnpm layers, so a CLI exit 2 arrives
 # as exit 1. The output lines separate a boundary verdict from a tool failure.
-known_drift_line='Architecture check failed: V2 reconciliation manifest is invalid: Analyzer report hashes do not match current byte-identical reports'
 architecture_check_step() {
 pnpm architecture:check
 }
@@ -27,13 +26,7 @@ printf '%s\n' "$architecture_output"
 verdict_line_pattern='architecture check: [^ ]+ \(files=[0-9]+, findings=[0-9]+, parseErrors=[0-9]+\)'
 
 if [ "$architecture_status" -eq 0 ] || { [ "$architecture_status" -eq 1 ] && grep -qxE -- "$verdict_line_pattern" <<<"$architecture_output"; }; then
-  printf 'ARCHITECTURE: step 4 exits %d; the owner of the remaining drift is architecture_ci_input_pin_20261110\n' "$architecture_status"
-  printf 'DOCTOR: the three structural guard steps gate this exit code\n'
-  exit 0
-fi
-
-if { [ "$architecture_status" -eq 1 ] || [ "$architecture_status" -eq 2 ]; } && grep -qxF -- "$known_drift_line" <<<"$architecture_output"; then
-  printf 'ARCHITECTURE: step 4 exits %d; the known manifest drift is owned by architecture_ci_input_pin_20261110\n' "$architecture_status"
+  printf 'ARCHITECTURE: step 4 exits %d; this is a boundary verdict (files, findings, parse errors); the step does not gate this exit code\n' "$architecture_status"
   printf 'DOCTOR: the three structural guard steps gate this exit code\n'
   exit 0
 fi
