@@ -1453,6 +1453,30 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
     parseErrors=0) with debt clean (0/0/0).
   - No committed Red test changed. No push ran. No Next build ran.
 
+## Phase 9 follow-up 8 (real CI): turbo order, sales db dep, reading p50 timeout
+
+- Green evidence (Junior Green, follow-up 8): implementation commits `dd6e52156`
+  (turbo `check-types` `dependsOn` is `["^check-types","^build"]`),
+  `c7a78b94e` (sales-knowledge devDepends on `@reading-advantage/db`,
+  lockfile sales-knowledge importer only, hand-edited, 4 insertions),
+  `8c3b469d8` (4 p50 bcrypt/Argon2id tests pass `30000`), and run log
+  `green-8c3b469d8-ci8.log` in commit `3d3e43e45`.
+  - Red command rerun: exit 0 (A 3 passed, B 3 passed, C 2 passed).
+  - Science gate turbo case: 1 passed, 8 skipped (run from the science
+    package dir; the other 8 are the unrelated Phase 10 red-phase cases).
+  - Build-edge guard: 4 passed, exit 0.
+  - Reading p50 file: 1 suite passed, 9 tests passed, exit 0.
+  - `pnpm vitest run scripts/ci`: 20 files, 258 passed and 1 skipped, exit 0.
+  - Resolution gate: 43/43 with second default 0, exit 0.
+  - Offline frozen install: exit 0; turbo dry for sales-knowledge shows no
+    cycle (db does not depend on sales-knowledge).
+  - Scoped build from clean dist state (`backend`,
+    `knowledge-space-core`): 6/6; original dists restored, backup removed.
+  - Architecture sequence: first check clean (files=7218, findings=881,
+    parseErrors=0) with debt clean (0/0/0); no pin refresh ran, so no
+    architecture-enforcement vitest ran.
+  - No committed Red test changed. No push ran. No Next build ran.
+
 ## Phase 9 follow-up 5 (real CI): www drift guard diff scope
 
 - Green evidence (Junior Green, follow-up 5): implementation commit `6278f9959`
