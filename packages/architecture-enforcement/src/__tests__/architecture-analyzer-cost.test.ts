@@ -5,7 +5,7 @@ import { dirname, join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import ts from "typescript";
+import ts from "typescript5";
 import { analyzeArchitectureSources } from "../analyzer.js";
 import { mainArchitectureCheckCli } from "../architecture-check-cli.js";
 import { runArchitecturePinRefreshCli } from "../architecture-pin-refresh-cli.js";
@@ -58,13 +58,13 @@ const seams = vi.hoisted(() => ({
 /** Source paths whose whole-file walks the TypeScript wrapper counts. */
 const walkTargets = vi.hoisted(() => new Set<string>());
 
-vi.mock("typescript", async (importOriginal) => {
+vi.mock("typescript5", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("typescript")>();
+    await importOriginal<typeof import("typescript5")>();
   const realTs =
     (
-      actual as { default?: typeof import("typescript") }
-    ).default ?? (actual as typeof import("typescript"));
+      actual as { default?: typeof import("typescript5") }
+    ).default ?? (actual as typeof import("typescript5"));
   const realForEachChild = realTs.forEachChild;
   function wrappedForEachChild(...args: unknown[]): unknown {
     const node = args[0] as
@@ -99,7 +99,7 @@ vi.mock("typescript", async (importOriginal) => {
       if (property === "forEachChild") return wrappedForEachChild;
       return Reflect.get(object, property, receiver);
     },
-  }) as typeof import("typescript");
+  }) as typeof import("typescript5");
 });
 
 vi.mock("node:child_process", async (importOriginal) => {

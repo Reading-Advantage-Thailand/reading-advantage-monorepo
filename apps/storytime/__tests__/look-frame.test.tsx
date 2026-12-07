@@ -16,7 +16,7 @@ import { cleanup, render } from "@testing-library/react";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { ComponentType, ReactElement } from "react";
-import ts from "typescript";
+import * as oxc from "./helpers/oxc-ast";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const app = resolve(import.meta.dirname, "..");
@@ -205,25 +205,25 @@ describe("the frame of the look (AC-2.2)", () => {
   it("F5 page.tsx renders Frame with both variants and sets data-place from placeFor", () => {
     expect(existsSync(pagePath), "Missing the week page.tsx").toBe(true);
     const text = readFileSync(pagePath, "utf8");
-    const file = ts.createSourceFile("page.tsx", text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    const file = oxc.parseSource("page.tsx", text, "tsx");
     let frameUses = 0;
     let withVariant = 0;
     let mainWithPlace = 0;
     const literals = new Set<string>();
     const identifiers = new Set<string>();
-    const visit = (node: ts.Node): void => {
-      if (ts.isStringLiteralLike(node)) literals.add(node.text);
-      if (ts.isIdentifier(node)) identifiers.add(node.text);
-      if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
-        const name = node.tagName.getText(file);
-        const attributes = node.attributes.properties.filter(ts.isJsxAttribute).map((entry) => entry.name.getText(file));
+    const visit = (node: oxc.AstNode): void => {
+      if (oxc.isStringLiteralLike(node)) literals.add(oxc.stringValue(node));
+      if (oxc.isIdentifier(node)) identifiers.add(oxc.identifierName(node));
+      if (oxc.isJsxTag(node)) {
+        const name = oxc.textOf(node.name as oxc.AstNode, text);
+        const attributes = oxc.jsxAttributes(node).map((entry) => oxc.textOf(entry.name as oxc.AstNode, text));
         if (name === "Frame") {
           frameUses += 1;
           if (attributes.includes("variant")) withVariant += 1;
         }
         if (name === "main" && attributes.includes("data-place")) mainWithPlace += 1;
       }
-      ts.forEachChild(node, visit);
+      oxc.forEachChild(node, visit);
     };
     visit(file);
     expect(`frame_uses=${frameUses}`, "page.tsx must render Frame").toMatch(/^frame_uses=[1-9][0-9]*$/);

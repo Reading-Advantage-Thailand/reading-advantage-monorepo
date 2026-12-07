@@ -3,7 +3,7 @@ import { execFile } from "node:child_process";
 import { readFile, realpath } from "node:fs/promises";
 import { resolve, sep } from "node:path";
 import { promisify } from "node:util";
-import ts from "typescript";
+import { parseSync } from "oxc-parser";
 import { tutorialCheckResultSchema, tutorialManifestSchema, type TutorialCheckResult, type TutorialManifest } from "./contracts.js";
 
 /** Injected filesystem and command ports for deterministic tutorial checks. */
@@ -20,25 +20,45 @@ function digest(value: string): string {
   return `sha256:${createHash("sha256").update(value).digest("hex")}`;
 }
 
-function unwrapExpression(expression: ts.Expression): ts.Expression {
-  if (ts.isAsExpression(expression) || ts.isSatisfiesExpression(expression) || ts.isParenthesizedExpression(expression)) return unwrapExpression(expression.expression);
+/** The ESTree node shape that `oxc-parser` returns. Only the fields that the checks read are named. */
+type Node = { type: string; [key: string]: unknown };
+
+/** Parses TypeScript source and returns the program body, or undefined when the parser reports a syntax error. */
+function parseProgramBody(source: string): Node[] | undefined {
+  const result = parseSync("tutorial.ts", source, { lang: "ts", sourceType: "module", preserveParens: true });
+  if (result.errors.length > 0) return undefined;
+  return (result.program as unknown as { body: Node[] }).body;
+}
+
+function unwrapExpression(expression: Node): Node {
+  if (expression.type === "TSAsExpression" || expression.type === "TSSatisfiesExpression" || expression.type === "ParenthesizedExpression") return unwrapExpression(expression.expression as Node);
   return expression;
 }
 
-function propertyName(node: ts.PropertyName): string | undefined {
-  if (ts.isIdentifier(node) || ts.isStringLiteral(node) || ts.isNumericLiteral(node)) return node.text;
+/** Reads the name of a plain property key. A computed key has no name. */
+function propertyName(property: Node): string | undefined {
+  if (property.computed === true) return undefined;
+  const key = property.key as Node;
+  if (key.type === "Identifier") return key.name as string;
+  if (key.type === "Literal" && (typeof key.value === "string" || typeof key.value === "number")) return String(key.value);
   return undefined;
 }
 
 type TypescriptPropertyContract = Extract<TutorialManifest["steps"][number]["checks"][number], { kind: "typescript_object_shape" }>["propertyContracts"][number];
 type TypescriptFunctionCheck = Extract<TutorialManifest["steps"][number]["checks"][number], { kind: "typescript_function_contract" }>;
 
-function stringLiteralValue(expression: ts.Expression): string | undefined {
+function stringLiteralValue(expression: Node | null): string | undefined {
+  if (!expression) return undefined;
   const value = unwrapExpression(expression);
-  return ts.isStringLiteral(value) || ts.isNoSubstitutionTemplateLiteral(value) ? value.text : undefined;
+  if (value.type === "Literal" && typeof value.value === "string") return value.value;
+  if (value.type === "TemplateLiteral" && (value.expressions as Node[]).length === 0) {
+    const cooked = ((value.quasis as Node[])[0]?.value as { cooked?: string | null } | undefined)?.cooked;
+    return typeof cooked === "string" ? cooked : undefined;
+  }
+  return undefined;
 }
 
-function verifiesPropertyContract(expression: ts.Expression, contract: TypescriptPropertyContract): boolean {
+function verifiesPropertyContract(expression: Node, contract: TypescriptPropertyContract): boolean {
   if (contract.kind === "string") {
     const value = stringLiteralValue(expression);
     if (!value?.trim()) return false;
@@ -47,33 +67,41 @@ function verifiesPropertyContract(expression: ts.Expression, contract: Typescrip
   }
   const value = unwrapExpression(expression);
   if (contract.kind === "number") {
-    if (!ts.isNumericLiteral(value)) return false;
-    const number = Number(value.text);
+    if (value.type !== "Literal" || typeof value.value !== "number") return false;
+    const number = value.value;
     return Number.isFinite(number) && (!contract.integer || Number.isInteger(number)) && (contract.min === undefined || number >= contract.min);
   }
-  if (contract.kind === "boolean") return value.kind === ts.SyntaxKind.TrueKeyword || value.kind === ts.SyntaxKind.FalseKeyword;
-  if (!ts.isArrayLiteralExpression(value) || value.elements.length < contract.minItems) return false;
-  return value.elements.every((element) => {
-    const item = stringLiteralValue(element as ts.Expression);
+  if (contract.kind === "boolean") return value.type === "Literal" && typeof value.value === "boolean";
+  const elements = value.elements as (Node | null)[] | undefined;
+  if (value.type !== "ArrayExpression" || !elements || elements.length < contract.minItems) return false;
+  return elements.every((element) => {
+    const item = stringLiteralValue(element);
     return item !== undefined && item.trim().length > 0;
   });
 }
 
+/** Unwraps `export` and `export default` so that the checks see the declaration of an exported statement. */
+function exportedDeclaration(statement: Node): Node | undefined {
+  if (statement.type !== "ExportNamedDeclaration" && statement.type !== "ExportDefaultDeclaration") return undefined;
+  return (statement.declaration as Node | null) ?? undefined;
+}
+
 function verifiesTypescriptObjectShape(source: string, exportName: string, contracts: TypescriptPropertyContract[]): boolean {
-  const file = ts.createSourceFile("tutorial.ts", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
-  const parseDiagnostics = (file as ts.SourceFile & { parseDiagnostics?: readonly ts.Diagnostic[] }).parseDiagnostics ?? [];
-  if (parseDiagnostics.length > 0) return false;
-  for (const statement of file.statements) {
-    if (!ts.isVariableStatement(statement) || !statement.modifiers?.some(({ kind }) => kind === ts.SyntaxKind.ExportKeyword)) continue;
-    for (const declaration of statement.declarationList.declarations) {
-      if (!ts.isIdentifier(declaration.name) || declaration.name.text !== exportName || !declaration.initializer) continue;
-      const initializer = unwrapExpression(declaration.initializer);
-      if (!ts.isObjectLiteralExpression(initializer)) return false;
-      const properties = new Map<string, ts.Expression>();
-      for (const property of initializer.properties) {
-        if (!ts.isPropertyAssignment(property)) continue;
-        const name = propertyName(property.name);
-        if (name) properties.set(name, property.initializer);
+  const body = parseProgramBody(source);
+  if (!body) return false;
+  for (const statement of body) {
+    const declaration = statement.type === "ExportNamedDeclaration" ? exportedDeclaration(statement) : undefined;
+    if (!declaration || declaration.type !== "VariableDeclaration") continue;
+    for (const declarator of declaration.declarations as Node[]) {
+      const id = declarator.id as Node;
+      if (id.type !== "Identifier" || id.name !== exportName || !declarator.init) continue;
+      const initializer = unwrapExpression(declarator.init as Node);
+      if (initializer.type !== "ObjectExpression") return false;
+      const properties = new Map<string, Node>();
+      for (const property of initializer.properties as Node[]) {
+        if (property.type !== "Property" || property.kind !== "init" || property.method === true || property.shorthand === true) continue;
+        const name = propertyName(property);
+        if (name) properties.set(name, property.value as Node);
       }
       return contracts.every((contract) => {
         const value = properties.get(contract.property);
@@ -84,52 +112,69 @@ function verifiesTypescriptObjectShape(source: string, exportName: string, contr
   return false;
 }
 
-function returnedObject(expression: ts.ConciseBody): ts.ObjectLiteralExpression | undefined {
-  if (ts.isObjectLiteralExpression(unwrapExpression(expression as ts.Expression))) return unwrapExpression(expression as ts.Expression) as ts.ObjectLiteralExpression;
-  if (!ts.isBlock(expression)) return undefined;
-  const returned = expression.statements.find(ts.isReturnStatement)?.expression;
+function returnedObject(body: Node): Node | undefined {
+  if (body.type !== "BlockStatement") {
+    const value = unwrapExpression(body);
+    return value.type === "ObjectExpression" ? value : undefined;
+  }
+  const returned = (body.body as Node[]).find((statement) => statement.type === "ReturnStatement")?.argument as Node | null | undefined;
   if (!returned) return undefined;
   const value = unwrapExpression(returned);
-  return ts.isObjectLiteralExpression(value) ? value : undefined;
+  return value.type === "ObjectExpression" ? value : undefined;
+}
+
+/**
+ * Reads the name of a function parameter. A default value (`a = 1`) and a rest marker (`...a`) keep the
+ * name of the identifier under them, as the TypeScript parser did. A destructuring pattern has no name.
+ */
+function parameterName(parameter: Node): string {
+  if (parameter.type === "Identifier") return parameter.name as string;
+  if (parameter.type === "AssignmentPattern") return parameterName(parameter.left as Node);
+  if (parameter.type === "RestElement") return parameterName(parameter.argument as Node);
+  if (parameter.type === "TSParameterProperty") return parameterName(parameter.parameter as Node);
+  return "";
 }
 
 function verifiesTypescriptFunctionContract(source: string, check: TypescriptFunctionCheck): boolean {
-  const file = ts.createSourceFile("tutorial.ts", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
-  const parseDiagnostics = (file as ts.SourceFile & { parseDiagnostics?: readonly ts.Diagnostic[] }).parseDiagnostics ?? [];
-  if (parseDiagnostics.length > 0) return false;
-  let parameters: readonly ts.ParameterDeclaration[] | undefined;
-  let body: ts.ConciseBody | undefined;
-  for (const statement of file.statements) {
-    if (ts.isFunctionDeclaration(statement) && statement.name?.text === check.exportName && statement.modifiers?.some(({ kind }) => kind === ts.SyntaxKind.ExportKeyword) && statement.body) {
-      parameters = statement.parameters;
-      body = statement.body;
+  const program = parseProgramBody(source);
+  if (!program) return false;
+  let parameters: Node[] | undefined;
+  let body: Node | undefined;
+  for (const statement of program) {
+    const declaration = exportedDeclaration(statement);
+    if (!declaration) continue;
+    if (declaration.type === "FunctionDeclaration" && (declaration.id as Node | null)?.name === check.exportName && declaration.body) {
+      parameters = declaration.params as Node[];
+      body = declaration.body as Node;
     }
-    if (ts.isVariableStatement(statement) && statement.modifiers?.some(({ kind }) => kind === ts.SyntaxKind.ExportKeyword)) {
-      const declaration = statement.declarationList.declarations.find((candidate) => ts.isIdentifier(candidate.name) && candidate.name.text === check.exportName);
-      const initializer = declaration?.initializer && unwrapExpression(declaration.initializer);
-      if (initializer && (ts.isArrowFunction(initializer) || ts.isFunctionExpression(initializer))) {
-        parameters = initializer.parameters;
-        body = initializer.body;
+    if (statement.type === "ExportNamedDeclaration" && declaration.type === "VariableDeclaration") {
+      const declarator = (declaration.declarations as Node[]).find((candidate) => (candidate.id as Node).type === "Identifier" && (candidate.id as Node).name === check.exportName);
+      const initializer = declarator?.init ? unwrapExpression(declarator.init as Node) : undefined;
+      if (initializer && (initializer.type === "ArrowFunctionExpression" || initializer.type === "FunctionExpression")) {
+        parameters = initializer.params as Node[];
+        body = initializer.body as Node;
       }
     }
   }
   if (!parameters || !body || parameters.length !== check.parameters.length) return false;
-  const names = parameters.map(({ name }) => ts.isIdentifier(name) ? name.text : "");
+  const names = parameters.map(parameterName);
   if (!check.parameters.every((parameter, index) => names[index] === parameter)) return false;
   const returned = returnedObject(body);
   if (!returned) return false;
-  const properties = new Map<string, ts.Expression>();
-  for (const property of returned.properties) {
-    if (ts.isPropertyAssignment(property)) {
-      const name = propertyName(property.name);
-      if (name) properties.set(name, unwrapExpression(property.initializer));
-    } else if (ts.isShorthandPropertyAssignment(property)) properties.set(property.name.text, property.name);
+  const properties = new Map<string, Node>();
+  for (const property of returned.properties as Node[]) {
+    if (property.type !== "Property" || property.kind !== "init" || property.method === true) continue;
+    const name = propertyName(property);
+    if (!name) continue;
+    properties.set(name, property.shorthand === true ? property.key as Node : unwrapExpression(property.value as Node));
   }
   return check.returnContracts.every((contract) => {
     const value = properties.get(contract.property);
     if (!value) return false;
-    if (contract.kind === "parameter") return ts.isIdentifier(value) && value.text === contract.parameter;
-    return ts.isBinaryExpression(value) && value.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken && ts.isIdentifier(value.left) && value.left.text === contract.leftParameter && ts.isIdentifier(value.right) && value.right.text === contract.rightParameter;
+    if (contract.kind === "parameter") return value.type === "Identifier" && value.name === contract.parameter;
+    const left = value.left as Node | undefined;
+    const right = value.right as Node | undefined;
+    return value.type === "BinaryExpression" && value.operator === "===" && left?.type === "Identifier" && left.name === contract.leftParameter && right?.type === "Identifier" && right.name === contract.rightParameter;
   });
 }
 

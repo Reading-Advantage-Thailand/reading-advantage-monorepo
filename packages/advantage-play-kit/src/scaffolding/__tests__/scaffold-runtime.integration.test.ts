@@ -34,13 +34,12 @@ describe("generated cartridge runtime", () => {
       }
       writeFileSync(join(outputDirectory, "tsconfig.json"), JSON.stringify({
         compilerOptions: {
-          baseUrl: REPO_ROOT,
           jsx: "react-jsx",
           module: "ESNext",
           moduleResolution: "Bundler",
           paths: {
-            "@reading-advantage/advantage-play-kit/*": ["packages/advantage-play-kit/src/*/index.ts"],
-            "@reading-advantage/game-contracts": ["packages/game-contracts/src/index.ts"],
+            "@reading-advantage/advantage-play-kit/*": ["../packages/advantage-play-kit/src/*/index.ts"],
+            "@reading-advantage/game-contracts": ["../packages/game-contracts/src/index.ts"],
           },
           skipLibCheck: true,
           strict: true,

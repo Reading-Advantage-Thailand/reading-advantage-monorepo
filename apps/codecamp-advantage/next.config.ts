@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
   // serialization when minified into a chunk (Date params reach the socket
   // writer raw), and @node-rs/argon2 is a native addon (same setting as
   // sales-advantage).
-  serverExternalPackages: ["postgres", "@node-rs/argon2"],
+  serverExternalPackages: ["postgres", "@node-rs/argon2", "oxc-parser"],
   transpilePackages: [
     "@reading-advantage/api",
     "@reading-advantage/auth",

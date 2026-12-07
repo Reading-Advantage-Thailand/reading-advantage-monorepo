@@ -65,7 +65,7 @@
     "@reading-advantage/config": "workspace:*",
     "@types/node": "catalog:",
     "next": "16.4.6",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "tsx": "catalog:",
     "vitest": "4.1.8"
   },

@@ -41,7 +41,7 @@
     "esbuild": "0.28.1",
     "jsdom": "catalog:",
     "tailwindcss": "catalog:",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "vitest": "4.1.8"
   }
 }

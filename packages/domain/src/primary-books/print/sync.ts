@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
-import ts from "typescript";
+import { transformSync } from "esbuild";
 import { PRINT_FONT_FILE, PRINT_KIT_PATHS, PRINT_THEME_TOKENS, printKitSchema, type PrintKit } from "./contracts.js";
 import { assertPrintKitSafe } from "./kit-guard.js";
 
@@ -49,10 +49,11 @@ export function latestKitCommit(workbooks: string): string {
  * @throws When the source has no `getPrintStyles` function.
  */
 export function renderKitCss(stylesSource: string): string {
-  const js = ts.transpileModule(stylesSource, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
-  const exports: Record<string, unknown> = {};
-  new Function("exports", "require", js)(exports, () => ({}));
-  const fn = exports.getPrintStyles as ((theme: object, opts: object) => string) | undefined;
+  const js = transformSync(stylesSource, { loader: "ts", format: "cjs", target: "es2022" }).code;
+  // esbuild assigns `module.exports`, so the evaluator passes a `module` argument as well.
+  const mod: { exports: Record<string, unknown> } = { exports: {} };
+  new Function("exports", "require", "module", js)(mod.exports, () => ({}), mod);
+  const fn = mod.exports.getPrintStyles as ((theme: object, opts: object) => string) | undefined;
   if (!fn) throw new Error("styles.ts has no getPrintStyles");
   const theme = { primary: PRINT_THEME_TOKENS.primary, secondary: PRINT_THEME_TOKENS.secondary, gradient: PRINT_THEME_TOKENS.gradient };
   return fn(theme, { pageSize: "210mm 297mm", cover: false });

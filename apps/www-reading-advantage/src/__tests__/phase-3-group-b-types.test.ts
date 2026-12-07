@@ -8,7 +8,7 @@ import B2BSolutions from "@/components/products/b2b-solutions";
 import type { AppConfig } from "next-intl";
 import { isValidElement } from "react";
 import { describe, expect, it, vi } from "vitest";
-import * as ts from "typescript";
+import * as ts from "../../scripts/oxc-ts";
 
 const wiring = vi.hoisted(() => {
   const scopeCalls: string[] = [];
@@ -130,15 +130,15 @@ function findUnsafeAssertions(
 
   function visit(node: ts.Node): void {
     if (ts.isAsExpression(node)) {
-      if (node.type.getText(sourceFile) !== "const") {
-        issues.push({ kind: "as", text: node.getText(sourceFile) });
+      if (ts.getText(node.typeAnnotation as ts.Node, sourceFile) !== "const") {
+        issues.push({ kind: "as", text: ts.getText(node, sourceFile) });
       }
     } else if (ts.isTypeAssertionExpression(node)) {
-      issues.push({ kind: "angle", text: node.getText(sourceFile) });
+      issues.push({ kind: "angle", text: ts.getText(node, sourceFile) });
     } else if (ts.isNonNullExpression(node)) {
-      issues.push({ kind: "non-null", text: node.getText(sourceFile) });
+      issues.push({ kind: "non-null", text: ts.getText(node, sourceFile) });
     } else if (ts.isSatisfiesExpression(node)) {
-      issues.push({ kind: "satisfies", text: node.getText(sourceFile) });
+      issues.push({ kind: "satisfies", text: ts.getText(node, sourceFile) });
     }
 
     ts.forEachChild(node, visit);

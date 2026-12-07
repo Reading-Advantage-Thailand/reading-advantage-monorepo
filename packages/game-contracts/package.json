@@ -14,7 +14,7 @@
   },
   "files": ["dist"],
   "scripts": {
-    "build": "tsup src/index.ts --format esm --dts",
+    "build": "tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly",
     "check:architecture": "pnpm build && node scripts/check-architecture.mjs",
     "check-types": "tsc --noEmit",
     "lint": "eslint src/",
@@ -28,7 +28,7 @@
     "@reading-advantage/config": "workspace:*",
     "@vitest/coverage-v8": "catalog:",
     "tsup": "catalog:",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "vitest": "4.1.8"
   }
 }

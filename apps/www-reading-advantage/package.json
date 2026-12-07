@@ -71,10 +71,11 @@
     "eslint": "catalog:",
     "eslint-config-next": "catalog:",
     "jsdom": "catalog:",
+    "oxc-parser": "0.148.0",
     "postcss": "catalog:",
     "tailwindcss": "catalog:",
     "tsx": "catalog:",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "vitest": "4.1.8"
   }
 }

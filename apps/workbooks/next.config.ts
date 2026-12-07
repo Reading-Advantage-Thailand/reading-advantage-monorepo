@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
     "@reading-advantage/domain",
     "@reading-advantage/storage",
   ],
-  serverExternalPackages: ["postgres"],
+  serverExternalPackages: ["postgres", "oxc-parser"],
 };
 
 export default nextConfig;
