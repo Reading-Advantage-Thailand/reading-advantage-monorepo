@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: accounting_drive_intake_20261109
+phase: Phase 7 task 7.2 on the TS7 merge branch
+baseline_sha: 477c210e1e13e85e7b5a3183055a0617fadf3148
+commits: e46e2c7c4baa284cee93878642fa87303ad0a2f5 (test); plus the log commit that adds this file
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter accounting exec vitest run app/_components/intake-documents-list.test.tsx' -> exit 1; Failed Suites 1; Error: Failed to resolve import "./intake-documents-list" from "app/_components/intake-documents-list.test.tsx". Does the file exist?; Test Files 1 failed (1), Tests no tests, Duration 718ms
+files_changed: apps/accounting/app/_components/intake-documents-list.test.tsx, measure/runs/typescript7_native_migration_20260710/red-e46e2c7c4-t72.log
+plan_updates: none
+known_failures: expected Red failure only — collection fails naming the missing ./intake-documents-list at intake-documents-list.test.tsx:28; the untracked Green component was moved out for the run; the component was restored byte-identical by cmp; the component stays untracked and uncommitted
+handoff: Green commits apps/accounting/app/_components/intake-documents-list.tsx (present untracked in the worktree; proved by the scratch static-import replay of run 8873) and reruns RED_TEST_COMMAND; the unchanged assertions must then pass; facts changed: none
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter accounting exec vitest run app/_components/intake-documents-list.test.tsx'
