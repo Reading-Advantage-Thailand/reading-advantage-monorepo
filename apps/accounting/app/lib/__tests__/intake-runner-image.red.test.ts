@@ -309,9 +309,7 @@ function renderStepScript(
  * @returns The path of the new folder.
  */
 function makeScratch(prefix: string): string {
-  return mkdtempSync(
-    existsSync("/tmp/opencode") ? `/tmp/opencode/${prefix}` : join(tmpdir(), prefix),
-  );
+  return mkdtempSync(join(tmpdir(), prefix));
 }
 
 /**
@@ -509,9 +507,7 @@ describe("the accounting image", () => {
     const entry = bundleTokens.find((token) => !token.startsWith("--"));
     expect(entry).toBe("app/lib/intake-runner.ts");
     const flags = bundleTokens.filter((token) => token.startsWith("--"));
-    const scratch = mkdtempSync(
-      existsSync("/tmp/opencode") ? "/tmp/opencode/intake-bundle-" : join(tmpdir(), "intake-bundle-"),
-    );
+    const scratch = mkdtempSync(join(tmpdir(), "intake-bundle-"));
     try {
       const outfile = join(scratch, "dist", "intake-runner.mjs");
       const esbuild = new URL(

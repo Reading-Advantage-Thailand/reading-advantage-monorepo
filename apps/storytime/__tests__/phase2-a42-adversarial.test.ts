@@ -68,8 +68,7 @@ afterEach(() => {
  * @returns The absolute path of the folder.
  */
 function tempFolder(label: string): string {
-  const root = existsSync("/tmp/opencode") ? "/tmp/opencode" : tmpdir();
-  const folder = mkdtempSync(join(root, `storytime-a42-${label}-`));
+  const folder = mkdtempSync(join(tmpdir(), `storytime-a42-${label}-`));
   tempFolders.push(folder);
   return folder;
 }

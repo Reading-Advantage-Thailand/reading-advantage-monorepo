@@ -1060,11 +1060,7 @@ function renderStepScript(
  * @returns The path of the new folder.
  */
 function makeScratch(prefix: string): string {
-  return mkdtempSync(
-    existsSync("/tmp/opencode")
-      ? `/tmp/opencode/${prefix}`
-      : join(tmpdir(), prefix),
-  );
+  return mkdtempSync(join(tmpdir(), prefix));
 }
 
 const intakeJobFile = readAppFile("../../../cloudbuild-intake-job.yaml");

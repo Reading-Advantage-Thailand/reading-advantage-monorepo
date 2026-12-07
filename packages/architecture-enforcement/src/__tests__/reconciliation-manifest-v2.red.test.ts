@@ -7,11 +7,12 @@ import {
   rm,
   writeFile,
 } from "node:fs/promises";
-import { resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
 const repositoryRoot = resolve(import.meta.dirname, "../../../..");
-const ARCHITECTURE_TEST_ROOT = "/tmp/opencode/architecture-v2-red";
+const ARCHITECTURE_TEST_ROOT = join(tmpdir(), "architecture-v2-red");
 const V1_MANIFEST_SHA256 =
   "4c95113cfff50d9e92f0770e1f18ef7d195dd50b5201f108e90990771ca46ec0";
 const V2_MANIFEST_PATH =

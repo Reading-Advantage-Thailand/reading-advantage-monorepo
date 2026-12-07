@@ -10,7 +10,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { homedir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -425,7 +425,7 @@ interface ScratchRepo {
  * @returns The scratch paths and the diff range.
  */
 function buildScratchRepo(withHash: boolean): ScratchRepo {
-  const root = mkdtempSync(join("/tmp/opencode", "primary-page-diff-scope-"));
+  const root = mkdtempSync(join(tmpdir(), "primary-page-diff-scope-"));
   const addedPath = "apps/www-reading-advantage/drift-probe.txt";
   /**
    * Runs one git command in the scratch repository.

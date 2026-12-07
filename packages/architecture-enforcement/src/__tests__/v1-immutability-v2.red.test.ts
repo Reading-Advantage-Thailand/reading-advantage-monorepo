@@ -8,11 +8,12 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
-import { dirname, resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
 const repositoryRoot = resolve(import.meta.dirname, "../../../..");
-const ARCHITECTURE_TEST_ROOT = "/tmp/opencode/architecture-v2-red";
+const ARCHITECTURE_TEST_ROOT = join(tmpdir(), "architecture-v2-red");
 const GATE_1_COMMIT = "4ff2caecf8d38622fa727bddb3e1c763f02a7451";
 
 interface V1Artifact {
