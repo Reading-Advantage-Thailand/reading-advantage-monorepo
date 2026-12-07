@@ -4,9 +4,9 @@
  *
  * The component `apps/accounting/app/_components/intake-documents-list.tsx`
  * does not exist at this base (fact Y6; plan task 7.2 creates it). The row
- * loads the component through a soft loader, so the failure is the assertion
- * that names the missing component file, never a bare load error. When the
- * component exists, the row pins the year-file exception of spec section 9b:
+ * imports the component statically. A missing component fails collection
+ * and names `./intake-documents-list`. When the component exists, the row
+ * pins the year-file exception of spec section 9b:
  *
  *   A year-file duplicate row holds no submission id and only
  *   `duplicate_of_intake_document_id`. The list shows the label `duplicate`,
@@ -25,6 +25,7 @@
 import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { describe, expect, it } from "vitest";
+import * as intakeDocumentsListModule from "./intake-documents-list";
 
 /** Fake company id of every fixture row. */
 const COMPANY_ID = "33333333-3333-4333-8333-333333333333";
@@ -94,19 +95,13 @@ const DUPLICATE_ROW: IntakeListRow = {
 };
 
 /**
- * Loads the intake list component without a static import, so a missing
- * component fails an assertion instead of the whole file load. The specifier
- * is a runtime URL with `@vite-ignore`, so the bundler keeps no static edge
- * to the missing file.
- * @returns The module, or null when the component is missing.
+ * Returns the statically imported intake list component. The static import
+ * fails at collection time when the component is missing. The failure names
+ * `./intake-documents-list`.
+ * @returns The statically imported module.
  */
 async function loadIntakeDocumentsList(): Promise<Record<string, unknown> | null> {
-  const href = new URL("./intake-documents-list.tsx", import.meta.url).href;
-  try {
-    return (await import(/* @vite-ignore */ href)) as Record<string, unknown>;
-  } catch {
-    return null;
-  }
+  return intakeDocumentsListModule as unknown as Record<string, unknown>;
 }
 
 describe("the year-file duplicate display in the intake list", () => {
