@@ -1,0 +1,42 @@
+# Measure Mid Red report: Phase 9 follow-up 10 (post-merge), docker prune lockfile completeness
+
+- Role: Mid Red. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up 10 (post-merge). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-prune-fix`.
+- Branch: `ts7/prune-fix-20261207`. No push ran. No production edit ran. No Next build ran.
+- `phase_base_sha`: `d54faad0871f9a8a95c52366e10e4bd840075873` (resolves).
+- `role_base_sha`: `d54faad0871f9a8a95c52366e10e4bd840075873` (resolves).
+- The tree was clean at `d54faad08` before editing. The main checkout held unrelated dirty files. This role did not touch them.
+- `pnpm install --frozen-lockfile --offline` passed in the worktree. It reused 2020 packages and downloaded 0.
+
+## Cause verification
+
+- CD run `47836370766` failed on the storytime matrix row. The docker build step exited 1.
+- `apps/storytime/Dockerfile:37` runs `pnpm dlx turbo@2.9.18 prune storytime --docker`. Line 44 runs `pnpm install --frozen-lockfile`.
+- `apps/reading-advantage/Dockerfile:22` runs `pnpm dlx turbo prune reading-advantage --docker` with no version pin. Line 27 runs `pnpm install --frozen-lockfile`. No other app Dockerfile runs `turbo prune`.
+- `pnpm-workspace.yaml:124-125` holds the selector overrides `@reading-advantage/config>typescript: 5.9.3` and `@reading-advantage/config>typescript-eslint: 8.61.0`.
+- A local probe pruned both apps with the repo-local turbo 2.9.18. Each pruned lockfile lists `typescript-eslint@8.61.0(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3)` in the `packages/config` importer. Neither pruned lockfile holds that snapshots entry. The full lockfile holds it.
+- A manual probe ran the real frozen install in each pruned copy. Both installs exited 1 with `[ERR_PNPM_LOCKFILE_MISSING_DEPENDENCY] Broken lockfile: no entry for 'typescript-eslint@8.61.0(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3)'`. Reading-advantage fails the same way as storytime.
+- The guard parses the pruned lockfile. It does not run a real install. The real install read network attestation data and took 85 s for reading-advantage. The parse check needs no network and no store.
+
+## Red result
+
+- Guard: `scripts/ci/__tests__/docker-prune-frozen-install.test.mjs` holds 5 tests. It ran once through `heavy-run.sh` at `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2`. The result is 2 failed and 3 passed tests, with no setup error.
+- The storytime case fails. The failure names `packages/config: typescript-eslint@8.61.0(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3)`.
+- The reading-advantage case fails with the same missing entry. The guard covers reading-advantage. It does not pass.
+- The two negative controls pass. The complete fixture gives no missing entry. The broken fixture gives exactly the missing typescript-eslint entry.
+- The discovery case passes. It finds the storytime and reading-advantage Dockerfiles.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up 10 (post-merge)
+baseline_sha: d54faad0871f9a8a95c52366e10e4bd840075873
+commits: c0de54a87d3888f018258dca6a926b0466d58849 (test); plus the log commit that adds this file
+tests_run: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-prune-fix && pnpm vitest run scripts/ci/__tests__/docker-prune-frozen-install.test.mjs' -> exit 1; Tests 2 failed, 3 passed (5); storytime and reading-advantage cases fail on missing snapshots entry packages/config: typescript-eslint@8.61.0(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3); negative controls and discovery pass; no setup error
+files_changed: scripts/ci/__tests__/docker-prune-frozen-install.test.mjs, measure/runs/typescript7_native_migration_20260710/red-c0de54a87-ci10.log
+plan_updates: none
+known_failures: expected Red failures only — storytime prune misses snapshots entry typescript-eslint@8.61.0(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3) for the packages/config importer; reading-advantage prune misses the same entry; a manual real frozen install in each pruned copy exits 1 with ERR_PNPM_LOCKFILE_MISSING_DEPENDENCY for the same entry; all negative controls pass
+handoff: Green makes each pruned lockfile complete (root manifests, lockfile, or Dockerfiles) so the packages/config typescript-eslint snapshot survives turbo prune for storytime and reading-advantage, then reruns RED_TEST_COMMAND and confirms all 5 tests pass; facts changed: none
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-prune-fix && pnpm vitest run scripts/ci/__tests__/docker-prune-frozen-install.test.mjs'
