@@ -1,0 +1,20 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+track: credential_rotation_20261206
+phase: 1
+task: 1.2a
+baseline_sha: af36685d87804736e44a3159c1b6fdfe8086e6ae
+role_base_sha: af36685d87804736e44a3159c1b6fdfe8086e6ae
+head_sha: 3a9e43df0e25f9fca12dc1f8003bf6dcbed4094b
+branch: reading/vertex-adc
+worktree: /home/daniebo/Desktop/rama-worktrees/reading-vertex-adc
+status: red-failing-first
+commits: 3a9e43df0 test(reading): vertex client uses adc when the key is unset (track_id: credential_rotation_20261206)
+tests: apps/reading-advantage/__tests__/utils/google-vertex-adc.test.ts (7 checks)
+files: apps/reading-advantage/__tests__/utils/google-vertex-adc.test.ts, measure/tracks/credential_rotation_20261206/plan.md
+production_change: none
+result: Tests: 4 failed, 3 passed, 7 total
+failures: both-unset ADC row (received {client_email: undefined, private_key: ""}); both-empty ADC row (received {client_email: "", private_key: ""}); email-only row (received half credentials with private_key: ""); key-only row (received half credentials with the key)
+passes: both-set explicit credentials with newline conversion; project/location from FIREBASE_PROJECT_ID and us-central1; no private key in logs or thrown errors
+evidence: key-pair, project/location, and no-leak rows pass as characterization; the 4 ADC rows fail on the always-present credentials object, not on setup
+RED_TEST_COMMAND: CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="google-vertex-adc"
