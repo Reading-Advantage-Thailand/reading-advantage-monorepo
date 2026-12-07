@@ -1336,8 +1336,8 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
     Primary last; no escape added; rollback evidence recorded. `pnpm why typescript` may list both
     majors in scoped tool contexts, so a global one-major assertion is not the gate. No deploy
     without an explicit PM word.
-- [~] Task: Update operator documents and run Measure doctor and final acceptance.
-  - Progress: operator documents and doctor done in Phase 9 (P9.4); the track final acceptance runs after the PM decides the merge.
+- [x] Task: Update operator documents and run Measure doctor. [commit: fb7fa24a9]
+  - Progress: operator documents and doctor done in Phase 9 (P9.4); the original authoring commit was 0909098ea on ts7/phase5-20261202, and fb7fa24a9 applies its measure/tech-stack.md change to this branch. The track final acceptance is a separate role run recorded under measure/runs; it ran after the PM decided and merged PR #11 and PR #12 (merge d54faad08, 778c1d5eb).
   - What: update `measure/tech-stack.md` and operator notes for the one-compiler setup, named
     exceptions, and rollback. Run `measure/generate.sh`, `measure/doctor.sh`, aggregate lint, test,
     check-types and build gates, and one final review pass.
