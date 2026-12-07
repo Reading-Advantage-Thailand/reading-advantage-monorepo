@@ -24,7 +24,7 @@
     "tailwindcss": "catalog:",
     "tailwindcss-animate": "catalog:",
     "typescript": "5.9.3",
-    "typescript-eslint": "catalog:",
+    "typescript-eslint": "8.61.0",
     "vitest": "4.1.8"
   },
   "scripts": {

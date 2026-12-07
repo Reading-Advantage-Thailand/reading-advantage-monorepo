@@ -1520,3 +1520,40 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
     guard > finds every fixture string in the brief and the image list`): the
     same 2 fixture strings outside the external brief cells. It fails
     identically with the fix stashed. No Red test changed. No push ran.
+
+## Phase 9 follow-up 10 (post-merge): docker prune keeps the config typescript-eslint snapshot
+
+- Green evidence (Junior Green, follow-up 10): implementation commit `50f23f2bf`
+  (one line in `packages/config/package.json` only: `typescript-eslint`
+  `catalog:` to exact `8.61.0`) plus run log `green-50f23f2bf-ci10.log` in the
+  log commit.
+  - Cause: `turbo prune` 2.9.18 drops the `packages/config` importer
+    snapshot `typescript-eslint@8.61.0(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3)`
+    because the lockfile importer specifier (`8.61.0`, rewritten by the frozen
+    `@reading-advantage/config>typescript-eslint` selector override) disagrees
+    with the manifest declaration (`catalog:`). Two scratch probes confirm the
+    switch: a lockfile-only specifier flip to `catalog:` keeps the entry, and
+    the shipped manifest exact pin `8.61.0` (agreeing with the lockfile, matching
+    the repo convention for override-pinned deps) keeps it. The version,
+    peers, and installed bits are identical either way because the frozen
+    override forces 8.61.0. No override, catalog, alias, Dockerfile, or Red
+    test changed. No lockfile line changed.
+  - Red command rerun: `Tests 5 passed (5)`, exit 0.
+  - Real pruned installs (`out/json` plus `.pnpmfile.cjs` under `/var/tmp`,
+    `pnpm install --frozen-lockfile --offline --ignore-scripts`): storytime
+    exit 0, reading-advantage exit 0.
+  - Worktree `pnpm install --frozen-lockfile --offline`: exit 0 with the
+    lockfile byte-identical.
+  - Shadcn ratchet file: 7 passed, exit 0.
+  - `pnpm vitest run scripts/ci`: 21 files, 263 passed and 1 skipped, exit 0.
+  - Resolution gate: 43/43 with second default 0, 0 failures, exit 0.
+  - Scoped build from absent dist state (`backend`,
+    `knowledge-space-core`): 6/6, exit 0; the built dists were removed after
+    the check and the empty backup removed, restoring the absent state.
+  - Architecture sequence: first check clean (files=7219, findings=881,
+    parseErrors=0) with debt clean (0/0/0); no pin refresh ran.
+  - Config `check-types`: turbo dry exit 0; the package holds no
+    `check-types` script by TS7 design (the resolution gate fails if it gains
+    one), so the real per-package command is not applicable.
+  - No committed Red test changed. No push ran. No Next build ran. No
+    repo-graph or build-graph ran.
