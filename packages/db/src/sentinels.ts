@@ -687,4 +687,16 @@ export const sentinelProbes: Record<string, SentinelProbe> = {
     kind: "table",
     target: "primary_help_events",
   },
+  "0075_xp_game_rankings_created_at": {
+    tag: "0075_xp_game_rankings_created_at",
+    kind: "column",
+    target: "game_rankings.created_at",
+  },
+  "0076_xp_ledger_activity_type_key": {
+    tag: "0076_xp_ledger_activity_type_key",
+    kind: "unique_constraint",
+    target: "xp_logs_user_activity_unique",
+    table: "xp_logs",
+    columns: ["user_id", "activity_id", "activity_type"],
+  },
 };

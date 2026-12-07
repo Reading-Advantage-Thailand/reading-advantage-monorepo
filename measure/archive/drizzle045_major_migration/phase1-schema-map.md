@@ -118,6 +118,8 @@ the filename, filesystem byte size, and matching journal `when` value.
 | 49 | 0049 | `0049_codecamp_exercise_quiz_repair.sql` | 12,215 B | 1785758864000 |
 | 50 | 0050 | `0050_finance_operations_records.sql` | 7,232 B | 1785758865000 |
 | 51 | 0051 | `0051_marketing_phase7_audit_and_script.sql` | 1,451 B | 1786537947030 |
+| 75 | 0075 | `0075_xp_game_rankings_created_at.sql` | 100 B | 1792800000000 |
+| 76 | 0076 | `0076_xp_ledger_activity_type_key.sql` | 896 B | 1795780276529 |
 
 **Total SQL bytes:** **211,226** across the 52 current migration files.
 

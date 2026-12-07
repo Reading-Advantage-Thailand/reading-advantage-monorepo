@@ -360,6 +360,8 @@ const EXPECTED_JOURNAL_TAGS = [
   "0072_primary_stories",
   "0073_primary_lesson_attempts",
   "0074_primary_help_events",
+  "0075_xp_game_rankings_created_at",
+  "0076_xp_ledger_activity_type_key",
 ] as const;
 
 describe("drizzle045-phase3-integration-gates — Journal entries for full migration apply (Task 5)", () => {

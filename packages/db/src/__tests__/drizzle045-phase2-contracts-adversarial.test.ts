@@ -172,6 +172,8 @@ const EXPECTED_MIGRATION_FILES = [
   "0072_primary_stories.sql",
   "0073_primary_lesson_attempts.sql",
   "0074_primary_help_events.sql",
+  "0075_xp_game_rankings_created_at.sql",
+  "0076_xp_ledger_activity_type_key.sql",
 ] as const;
 
 const BARREL_EXPORT_EXCLUDED_FILES: ReadonlySet<string> = new Set([
