@@ -71,7 +71,8 @@ async function loadAuthHasher(): Promise<{
   verifyPassword: (plain: string, hash: string) => Promise<boolean>;
 }> {
   try {
-    return (await import("../../auth/src/password.js")) as {
+    const specifier: string = "../../auth/src/password.js";
+    return (await import(specifier)) as {
       hashPassword: PasswordHasher;
       verifyPassword: (plain: string, hash: string) => Promise<boolean>;
     };
