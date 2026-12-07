@@ -1,0 +1,41 @@
+# Measure Junior Green report: Phase 9 follow-up 2 (real CI), db self-import fix
+
+- Role: Junior Green. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up 2 (real CI). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-merge-p9`.
+- Branch: `ts7/merge-20261207`. No push ran. No production edit ran.
+- `phase_base_sha`: `26c6b07b72ef0675bb5c0c6731e8bfbc0e0d6ebb` (resolves).
+- `role_base_sha`: `bfecbb0c2917bb02ed854747ef0ea853bcf41377` (resolves).
+- The tree was clean at `bfecbb0c2` before editing.
+- The committed Red change is inside `phase_base_sha..HEAD` (`1c17ea20b`, `bfecbb0c2`).
+- No committed Red test changed.
+
+## Implementation
+
+- Commit `fe101c4e0`: `packages/db/src/__tests__/sales-phase2-transaction-atomicity.red.test.ts` line 4 now imports `salesMasteryProjectionReceipts` from `../schema/sales-mastery.js`. Nothing else in the file changed. The extension matches neighbouring tests.
+- Commit `ef26abf21`: refreshed v2 analyzer manifest pins at the fix HEAD (refresh exit 0, written, validated). Only `packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json` changed (4 lines: `analyzerInputSnapshotSha256`, two `reportSha256s` entries, `reviewSubjectSha256`). No other hash changed.
+- The sales atomicity test needs a live PostgreSQL harness and the domain package, which resolves `@reading-advantage/db` to dist. This worktree holds no dist, so the file cannot run standalone here. Its import is covered by the Red guard rerun and by the db type check below.
+
+## Green result
+
+- Red guard rerun: 3 passed, 0 failed, exit 0. Zero self-import hits remain.
+- No-dist `db check-types` (this worktree holds no dist, so no scratch copy was needed; `node_modules` resolve): exit 1. All 4 errors sit in `packages/auth/src/password.ts` (cross-package `@reading-advantage/db` resolution without dist). Zero errors name any `packages/db/src` file. Real CI runs `pnpm build` before `pnpm turbo run check-types`, so this artifact does not occur there.
+- Pin refresh: `pnpm architecture:pin:refresh --acknowledge --budget-s 1500` exit 0. `modules_total=7215`, all batches done, `step=validate`, written.
+- CI architecture step `pnpm architecture:check --skip-input-snapshot-pin --policy v2`: exit 1, `debt-change (files=7215, findings=881, parseErrors=0)`. Additions are 81, removals 0, renames 1. Every addition and the rename sit in `apps/reading-advantage` (XP-authority and related files). `git diff 26c6b07b7..HEAD -- apps/reading-advantage` is empty, so this debt predates this round. Remediation needs a reconcile or baseline update with review evidence, owned by the reading track. Green did not touch baselines.
+- `pnpm vitest run scripts/ci`: 15 files passed, 244 passed and 1 skipped, exit 0.
+- Resolution gate `node scripts/ci/typescript-resolution.mjs --mode gate`: `TS_CHECK_TYPES_WORKSPACES=43`, `TS_DEFAULT_MATCH=43`, `TS_SECOND_DEFAULT=0`, exit 0.
+- Scoped build note: this worktree had no dist, so the architecture analyzer could not resolve workspace imports at first (6 `MODULE_RESOLUTION_ERROR` parse errors). Green built only `@reading-advantage/knowledge-space-core...` and `@reading-advantage/backend...` through heavy-run (6 tasks, exit 0). No app build ran. Dist files are gitignored and uncommitted.
+
+MEASURE_AGENT_RESULT
+role: green
+status: blocked
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up 2 (real CI)
+baseline_sha: 26c6b07b72ef0675bb5c0c6731e8bfbc0e0d6ebb
+commits: fe101c4e0 (fix); ef26abf21 (manifest pins); plus the log commit that adds this file
+tests_run: pnpm --filter @reading-advantage/db exec vitest run src/__tests__/self-import-hygiene.test.ts -> 3 passed, exit 0; pnpm vitest run scripts/ci -> 244 passed 1 skipped, exit 0; node scripts/ci/typescript-resolution.mjs --mode gate -> 43/43 second default 0, exit 0; db check-types without dist -> exit 1 (auth-only artifact); architecture:check --skip-input-snapshot-pin --policy v2 -> exit 1 debt-change (pre-existing reading debt)
+files_changed: packages/db/src/__tests__/sales-phase2-transaction-atomicity.red.test.ts, packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json, measure/runs/typescript7_native_migration_20260710/green-ef26abf21-ci2.log
+plan_updates: pending (plan evidence entry follows in a separate commit)
+known_failures: architecture check debt-change is pre-existing merge-branch debt in apps/reading-advantage (81 additions, 1 rename at xp-live-story-laq-sum.test.ts:15); no file changed by this round appears in it
+handoff: Request a remediation track for the reading-app architecture debt (81 DATABASE_BOUNDARY additions plus 1 rename, all under apps/reading-advantage, identical at phase_base_sha). The reconciler needs an owner id, a rationale, and review evidence before any baseline update. Green changed one db test import, refreshed the v2 pins, and proved the Red guard, scripts/ci suite, and resolution gate green. Facts changed: db sales test uses a relative schema import; v2 manifest pins ef26abf21; architecture check still reports pre-existing reading debt.
+END_MEASURE_AGENT_RESULT
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter @reading-advantage/db exec vitest run src/__tests__/self-import-hygiene.test.ts'
