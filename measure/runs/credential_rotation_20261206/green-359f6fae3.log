@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: credential_rotation_20261206
+phase: Phase 1
+task: 1.2b
+baseline_sha: e78375bd60a725812b38b0743dcbdf2be76c8dc2
+phase_base_sha: e78375bd60a725812b38b0743dcbdf2be76c8dc2
+role_base_sha: 4981fd937fb3fb082927d5666abb8f1c4743a8de
+final_head: 359f6fae3989e4ba1b1ca9c42926f4a6b6e14c01
+commits: ddc96587a22e7d7adda7284618defdd4018ccbec (implementation); 359f6fae3989e4ba1b1ca9c42926f4a6b6e14c01 (plan evidence); this log commit
+tests_run: storage-adc-only exit 0, 4 passed / 4 total; build-chain-keyless exit 0, 5 passed / 5 total; google-vertex-adc exit 0, 7 passed / 7 total; firebase-storage-removal-red, image-handling, demo-media-adapter, demo-wiring exit 0, 24 passed / 24 total (4 suites); vitest scripts/ci/__tests__/cloudbuild-files.test.mjs exit 0, 23 passed / 23 total; every command through heavy-run, one per call
+files_changed: apps/reading-advantage/utils/storage.ts, apps/reading-advantage/cloudbuild.legacy.yaml, measure/tracks/credential_rotation_20261206/plan.md, measure/runs/credential_rotation_20261206/green-359f6fae3.log
+new_files: measure/runs/credential_rotation_20261206/green-359f6fae3.log only; no new source file
+plan_updates: 1.2b stays [~] with Green evidence, Implementation commit ddc96587a, and [commit: ddc96587a]; 1.2 stays [~]; no task flipped to [x]; no task flipped to [b]
+known_failures: pnpm --filter reading-advantage check-types (tsc --noEmit, no Next build) exits 1 with 1463 error TS lines at the app and workspace packages; none in utils/storage.ts or cloudbuild.legacy.yaml; 3 TS2451 errors (FAKE_CLIENT_EMAIL, FAKE_PRIVATE_KEY, FAKE_PROJECT redeclared in script scope) are in the committed Red test storage-adc-only.test.ts (lines 38, 40, 47), same pattern as google-vertex-adc.test.ts; Green did not edit the Red test
+handoff: Review A/B check (1) storage.ts builds new Storage({ projectId: 'reading-advantage' }) only and keeps its default export; (2) cloudbuild.legacy.yaml lost the SERVICE_ACCOUNT_KEY, FIREBASE_CLIENT_EMAIL and FIREBASE_PRIVATE_KEY build-arg pairs (each with its --build-arg line) and the two deploy env entries; Vertex, TTS, Classroom and FIREBASE_PROJECT_ID entries stay; the file has no substitutions block and parses with python3 yaml (keys: steps, images, options). The task brief gave lines 29 and 36-39; the line 28 `--build-arg` flag before each name was removed as well, since a lone flag would swallow the next argument. No edit to lib/env.ts, the Dockerfile, cloudbuild-web.yaml, cloudbuild-review.yaml, or cloudbuild-files.test.mjs. Optional Review note: the TS2451 errors in the Red test could get a `export {}` in a Mid Red retry; not blocking. The PR and the cloud steps remain with the PM; no push, no gcloud, no deploy.
+END_MEASURE_AGENT_RESULT
+GREEN_TEST_COMMAND: CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="storage-adc-only" && CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="build-chain-keyless"

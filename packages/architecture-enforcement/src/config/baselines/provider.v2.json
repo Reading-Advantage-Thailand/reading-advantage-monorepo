@@ -410,6 +410,21 @@
     },
     {
       "schemaVersion": 1,
+      "ruleId": "STORAGE_PROVIDER_BOUNDARY",
+      "domain": "provider",
+      "sourcePath": "apps/reading-advantage/utils/storage.ts",
+      "line": 8,
+      "column": 17,
+      "evidenceKind": "client-construction",
+      "importSpecifier": "@google-cloud/storage",
+      "resolvedTarget": "external:@google-cloud/storage",
+      "semanticKey": "46ac8a7edc2ffb4f75ba1fc946daf99af9e6c6f09ec84de9601ecb973d18e3f9",
+      "instanceKey": "475f9f38990508b01a1283f6feebf1af14e3265b3382ff4613fe9a3e9211d43a",
+      "owner": "reading-advantage-platform",
+      "rationale": "Immutable-base analyzer evidence confirms legacy storage provider access; reading-advantage-platform owns migration behind the internal storage adapter."
+    },
+    {
+      "schemaVersion": 1,
       "ruleId": "AI_PROVIDER_BOUNDARY",
       "domain": "provider",
       "sourcePath": "apps/science-advantage/lib/ai/image-generator.ts",
@@ -452,21 +467,6 @@
       "instanceKey": "4d8ebda757fbef483489c24f4d04fc83e6c7968cacd113982c3ee7eeb561a5b2",
       "owner": "reading-advantage-platform",
       "rationale": "Immutable-base analyzer evidence confirms legacy direct AI provider access; reading-advantage-platform owns migration behind the internal AI adapter."
-    },
-    {
-      "schemaVersion": 1,
-      "ruleId": "STORAGE_PROVIDER_BOUNDARY",
-      "domain": "provider",
-      "sourcePath": "apps/reading-advantage/utils/storage.ts",
-      "line": 10,
-      "column": 17,
-      "evidenceKind": "client-construction",
-      "importSpecifier": "@google-cloud/storage",
-      "resolvedTarget": "external:@google-cloud/storage",
-      "semanticKey": "46ac8a7edc2ffb4f75ba1fc946daf99af9e6c6f09ec84de9601ecb973d18e3f9",
-      "instanceKey": "5063e9a3c0ca991eb9123816c00d179eae08b76ec77fa0217bb956e6fcb98f1b",
-      "owner": "reading-advantage-platform",
-      "rationale": "Immutable-base analyzer evidence confirms legacy storage provider access; reading-advantage-platform owns migration behind the internal storage adapter."
     },
     {
       "schemaVersion": 1,
@@ -1070,21 +1070,6 @@
     },
     {
       "schemaVersion": 1,
-      "ruleId": "STORAGE_PROVIDER_BOUNDARY",
-      "domain": "provider",
-      "sourcePath": "apps/reading-advantage/utils/storage.ts",
-      "line": 21,
-      "column": 13,
-      "evidenceKind": "client-construction",
-      "importSpecifier": "@google-cloud/storage",
-      "resolvedTarget": "external:@google-cloud/storage",
-      "semanticKey": "46ac8a7edc2ffb4f75ba1fc946daf99af9e6c6f09ec84de9601ecb973d18e3f9",
-      "instanceKey": "c96a9684997d9fcfedd12544056583a0b835636d01a79039ef70e66e33e87dfc",
-      "owner": "reading-advantage-platform",
-      "rationale": "Immutable-base analyzer evidence confirms legacy storage provider access; reading-advantage-platform owns migration behind the internal storage adapter."
-    },
-    {
-      "schemaVersion": 1,
       "ruleId": "AI_PROVIDER_BOUNDARY",
       "domain": "provider",
       "sourcePath": "packages/ai/src/client.ts",
@@ -1172,21 +1157,6 @@
       "instanceKey": "d7ac905d51ec06f7bf784ab4c8d770320c88971839e703eb7f6d3ac4b226b42a",
       "owner": "ai-platform",
       "rationale": "Reviewed direct provider match selected by AI_PROVIDER_BOUNDARY; migrate it into an approved ownership root."
-    },
-    {
-      "schemaVersion": 1,
-      "ruleId": "STORAGE_PROVIDER_BOUNDARY",
-      "domain": "provider",
-      "sourcePath": "apps/reading-advantage/utils/storage.ts",
-      "line": 18,
-      "column": 15,
-      "evidenceKind": "client-construction",
-      "importSpecifier": "@google-cloud/storage",
-      "resolvedTarget": "external:@google-cloud/storage",
-      "semanticKey": "46ac8a7edc2ffb4f75ba1fc946daf99af9e6c6f09ec84de9601ecb973d18e3f9",
-      "instanceKey": "d93a5ae47005978a28622961220a6bd8f6a3cd5f4f2820f4208bc78c08bba489",
-      "owner": "reading-advantage-platform",
-      "rationale": "Immutable-base analyzer evidence confirms legacy storage provider access; reading-advantage-platform owns migration behind the internal storage adapter."
     },
     {
       "schemaVersion": 1,
@@ -1307,21 +1277,6 @@
       "instanceKey": "ef3addb58fc3874a39f26cd4bc6be4476000068d3c7d8595b1722dc2122051d8",
       "owner": "ai-platform",
       "rationale": "Reviewed direct provider match selected by AI_PROVIDER_BOUNDARY; migrate it into an approved ownership root."
-    },
-    {
-      "schemaVersion": 1,
-      "ruleId": "STORAGE_PROVIDER_BOUNDARY",
-      "domain": "provider",
-      "sourcePath": "apps/reading-advantage/utils/storage.ts",
-      "line": 15,
-      "column": 17,
-      "evidenceKind": "client-construction",
-      "importSpecifier": "@google-cloud/storage",
-      "resolvedTarget": "external:@google-cloud/storage",
-      "semanticKey": "46ac8a7edc2ffb4f75ba1fc946daf99af9e6c6f09ec84de9601ecb973d18e3f9",
-      "instanceKey": "efa42431bbc35a6cd34c4e1388961958b5c7e8668a22930500fa11084832de56",
-      "owner": "reading-advantage-platform",
-      "rationale": "Immutable-base analyzer evidence confirms legacy storage provider access; reading-advantage-platform owns migration behind the internal storage adapter."
     },
     {
       "schemaVersion": 1,

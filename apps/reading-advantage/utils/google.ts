@@ -5,15 +5,31 @@ import { createVertex } from "@reading-advantage/ai/internal-sdk";
 //   apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
 // });
 
+const vertexClientEmail = process.env.VERTEX_CLIENT_EMAIL;
+const vertexPrivateKey = process.env.VERTEX_PRIVATE_KEY;
+
+/**
+ * The Vertex AI client of the reading app.
+ *
+ * It passes explicit service-account credentials only when both
+ * `VERTEX_CLIENT_EMAIL` and `VERTEX_PRIVATE_KEY` hold a value. Otherwise it
+ * omits the credentials object, so the Google client falls back to
+ * Application Default Credentials on the runtime service account. No secret
+ * value reaches a log.
+ */
 const google = createVertex({
   project: process.env.FIREBASE_PROJECT_ID,
   location: "us-central1",
-  googleAuthOptions: {
-    credentials: {
-      client_email: process.env.VERTEX_CLIENT_EMAIL,
-      private_key: process.env.VERTEX_PRIVATE_KEY?.replace(/\\n/g, "\n") || "",
-    },
-  },
+  ...(vertexClientEmail && vertexPrivateKey
+    ? {
+        googleAuthOptions: {
+          credentials: {
+            client_email: vertexClientEmail,
+            private_key: vertexPrivateKey.replace(/\\n/g, "\n"),
+          },
+        },
+      }
+    : {}),
 });
 
 const googleModelAudio = "gemini-2.0-flash-lite";

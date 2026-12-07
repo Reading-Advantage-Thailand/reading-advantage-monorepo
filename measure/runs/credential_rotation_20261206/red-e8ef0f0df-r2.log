@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: credential_rotation_20261206
+phase: Phase 1
+baseline_sha: e78375bd60a725812b38b0743dcbdf2be76c8dc2
+phase_base_sha: e78375bd60a725812b38b0743dcbdf2be76c8dc2
+role_base_sha: 32d3a543d7f08d8a873053ab4f49b2d641c5a489
+commits: e8ef0f0dfeb1558dc066a688c951dc8b27d34e49 (test fix); this log commit
+tests_run: pnpm --filter reading-advantage check-types (tsc --noEmit) through heavy-run before the edit exits 1 with 1463 error TS lines (storage-adc-only.test.ts 3, google-vertex-adc.test.ts 3, build-chain-keyless.test.ts 0); after the edit and clearing the incremental tsbuildinfo it exits 1 with 1457 error TS lines (storage-adc-only.test.ts 0, google-vertex-adc.test.ts 0, build-chain-keyless.test.ts 0); CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="storage-adc-only" through heavy-run exits 0 with 4 passed
+files_changed: apps/reading-advantage/__tests__/utils/storage-adc-only.test.ts, measure/tracks/credential_rotation_20261206/plan.md, measure/runs/credential_rotation_20261206/red-e8ef0f0df-r2.log
+plan_updates: none
+known_failures: none
+red_kind: gap_closing
+gaps: TS2451 redeclaration of FAKE_CLIENT_EMAIL, FAKE_PRIVATE_KEY and FAKE_PROJECT between storage-adc-only.test.ts and google-vertex-adc.test.ts (Review A F1)
+breakage_proof: before the edit check-types counted 1463 error TS lines with 3 TS2451 in storage-adc-only.test.ts and 3 TS2451 in google-vertex-adc.test.ts; after adding export {} the count was 1460 with the stale incremental tsbuildinfo and 1457 with 0 lines in either ADC test after clearing that generated cache; the scratch copy in /var/tmp/cred-r2-ts2451 without export {} reproduces 6 TS2451 lines and with export {} gives 0 TS2451 lines
+handoff: Re-run Review A on the new HEAD for task 1.2b. Only storage-adc-only.test.ts changed in production-test scope (`export {};` added, every assertion unchanged); google-vertex-adc.test.ts is untouched and build-chain-keyless.test.ts is untouched (0 TS2451; it already imports). Tasks 1.2 and 1.2b stay [~]. No push, no gcloud, no network.
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="storage-adc-only"

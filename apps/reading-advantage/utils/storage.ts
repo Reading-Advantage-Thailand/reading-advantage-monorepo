@@ -1,24 +1,10 @@
 import { Storage } from '@google-cloud/storage';
 
-const serviceAccountKeyRaw = process.env.SERVICE_ACCOUNT_KEY;
-let storage: Storage;
-
-if (serviceAccountKeyRaw) {
-  try {
-    const serviceAccountKeyJSON = JSON.parse(serviceAccountKeyRaw);
-    if (serviceAccountKeyJSON.project_id) {
-      storage = new Storage({
-        projectId: 'reading-advantage',
-        credentials: serviceAccountKeyJSON,
-      });
-    } else {
-      storage = new Storage({ projectId: 'reading-advantage' });
-    }
-  } catch {
-    storage = new Storage({ projectId: 'reading-advantage' });
-  }
-} else {
-  storage = new Storage({ projectId: 'reading-advantage' });
-}
+/**
+ * Shared Cloud Storage client for the `reading-advantage` project.
+ * It authenticates with Application Default Credentials, which resolve to
+ * the Cloud Run runtime service account. No key document is read or parsed.
+ */
+const storage = new Storage({ projectId: 'reading-advantage' });
 
 export default storage;

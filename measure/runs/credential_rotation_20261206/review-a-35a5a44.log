@@ -1,0 +1,22 @@
+Review A: task 1.2a, Phase 1 (light gates)
+phase_base_sha: af36685d87804736e44a3159c1b6fdfe8086e6ae
+role_base_sha: 35a5a44c9a29d46bb2c93531c108fa4c395584c0
+audited_head_sha: 35a5a44c9a29d46bb2c93531c108fa4c395584c0
+HEAD verified; clean tracked tree. No remote-tracking branch contains the audited commit.
+Red command on corrected source: exit 0, 7 passed.
+Caller tests: exit 0, 6 suites, 23 passed.
+Base source overlay: exit 1, 4 failed, 3 passed. Empty-credentials overlay: exit 1, 4 failed, 3 passed. No tracked source changed.
+Doctor at base and head: exit 1, same analyzer input snapshot mismatch. The base checkout has unrelated dirty files.
+Ten direct importers use the same client contract. Both architecture import pins remain at the same positions. No Blocker or Major finding.
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: credential_rotation_20261206
+phase: Phase 1
+commits: none
+tests_run: Red command 7 passed; caller command 23 passed (6 suites); base and empty-credentials falsifications each failed 4 ADC rows as expected; doctor exit 1 at base and head
+files_changed: measure/runs/credential_rotation_20261206/review-a-35a5a44.json and .log only
+plan_updates: none
+known_failures: doctor exits 1 at base and head with Analyzer input snapshot hash does not match current bytes; no new blocking failure
+handoff: PASS for task 1.2a; no Blocker or Major. PM retains the cloud steps in task 1.2. No commit, push, deployment, or live cloud call occurred.
+END_MEASURE_AGENT_RESULT

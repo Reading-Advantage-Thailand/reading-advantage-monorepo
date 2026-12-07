@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "credential_rotation_20261206",
+  "phase": "Phase 1",
+  "phase_base_sha": "e78375bd60a725812b38b0743dcbdf2be76c8dc2",
+  "role_base_sha": "efec53fc4535251bddd98fec24d4ed30c2bc76cd",
+  "audited_head_sha": "efec53fc4535251bddd98fec24d4ed30c2bc76cd",
+  "status": "fail",
+  "summary": "The production changes match task 1.2b. All five requested positive test commands pass, and both Red tests fail on their independent negative fixtures. The new storage test adds six TS2451 diagnostics to the Reading CI type check. One Major remains; route it to Red round 2. The artifact binds the requested efec53fc4, not the new branch HEAD.",
+  "blocking_findings": [
+    "F1 [Major] CI type check: apps/reading-advantage/__tests__/utils/storage-adc-only.test.ts:38,40,47 declares three global constants also declared by google-vertex-adc.test.ts:36,38,42. The full cold scratch base has 1457 error TS diagnostics; the audited HEAD has 1463. The six new TS2451 diagnostics include three in each test. CI runs check-types for Reading despite the excluded deploy mode. Add export {} to storage-adc-only.test.ts in Red round 2. The scratch fix restores 1457 and the storage Jest suite still passes all four tests."
+  ],
+  "nonblocking_findings": [
+    "N1 [Nit] build-chain-keyless.test.ts:8,45-50 describes all cloudbuild YAML files but enumerates four fixed paths. These cover all present files; a future new build file needs a list update."
+  ],
+  "evidence": [
+    "Provenance: initial HEAD and role base equal efec53fc4535251bddd98fec24d4ed30c2bc76cd; tracked tree clean. Red handoff resolves to 4981fd937fb3fb082927d5666abb8f1c4743a8de. Audited exact phase range e78375bd60a725812b38b0743dcbdf2be76c8dc2..efec53fc4535251bddd98fec24d4ed30c2bc76cd; git diff --check passes.",
+    "Range paths (seven): A apps/reading-advantage/__tests__/utils/build-chain-keyless.test.ts; A apps/reading-advantage/__tests__/utils/storage-adc-only.test.ts; M apps/reading-advantage/cloudbuild.legacy.yaml; M apps/reading-advantage/utils/storage.ts; A measure/runs/credential_rotation_20261206/green-359f6fae3.log; A measure/runs/credential_rotation_20261206/red-5e43aa966.log; M measure/tracks/credential_rotation_20261206/plan.md. No unrelated paths in the audited range.",
+    "Storage: storage.ts:1,8,10 preserves the sole default export of a Storage instance and the exact project ID. Four production importers: utils/uploadToBucket.ts:1,12-21 uses upload and makePublic; utils/deleteStories.ts:1,9-29,37-77 lists and deletes; server/controllers/assistant-controller.ts:12,166-169 and stories-assistant-controller.ts:6,151-154 check file existence. None reads the removed credential selection, authClient, getCredentials, or getSignedUrl. The app-wide grep for getSignedUrl, authClient, and getCredentials has no hits. Only the new test requires the module; the Firebase removal test scans references. The default export contract remains unchanged.",
+    "Graph: no graph.db in this worktree. The shared graph is dated November 19 and its heavy-run inspect on apps/reading-advantage/utils/storage.ts returns no matches. No fresh graph evidence is claimed. The exact source grep covers the four direct importers. No graph defect report warranted.",
+    "YAML: read the entire args array. cloudbuild.legacy.yaml:5-64 keeps every remaining build flag/value pair. PyYAML parses both base and audited file. Removing exactly the three build pairs and two deploy env entries from the parsed base produces exact structural equality with the parsed HEAD. SERVICE_ACCOUNT_KEY had no deploy env entry. The push and deploy flags stay unchanged. Lines 88-89 hold 18 nonempty comma-separated assignments with no trailing or double comma. No --set-secrets flag exists in this legacy file. The other Reading build files have no such strings.",
+    "Name inventory: git grep of SERVICE_ACCOUNT_KEY, FIREBASE_PRIVATE_KEY, FIREBASE_CLIENT_EMAIL across apps/reading-advantage, scripts, docs/deployment, Dockerfile, cloudbuild-web.yaml, cloudbuild-review.yaml, .github and packages finds only the two new tests. A whole tracked-repo grep excluding measure and pnpm-lock.yaml confirms the same. No remaining runtime or build reader. The measure inventory and rotation steps are historical documentation; cloud configuration remains PM scope.",
+    "HEAD positive tests through heavy-run: storage-adc-only 4/4, build-chain-keyless 5/5, google-vertex-adc 7/7; each exits 0. Neighbor command firebase-storage-removal-red|image-handling|demo-media-adapter|demo-wiring passes 24/24 across four suites; cloudbuild-files.test.mjs passes 23/23. The Green log and Phase 1 plan pass counts match the results.",
+    "Independent scratch negative controls in /var/tmp/credential-review-a-aizo0e5o: base storage.ts with HEAD tests exits 1, 1 failed and 3 passed. The valid-key row fails at storage-adc-only.test.ts:84 on unexpected credentials. Adding only SERVICE_ACCOUNT_KEY to the HEAD legacy YAML as a comment fails build-chain-keyless.test.ts:91, 1 failed and 4 passed. Removing the legacy YAML fails the existence assertion at line 86, 1 failed and 4 passed. No vacuous missing-file pass.",
+    "Type gate: actual audited HEAD command pnpm --filter reading-advantage check-types exits 1 with 1463 error TS lines. TS2451 at storage-adc-only.test.ts:38,40,47 and google-vertex-adc.test.ts:36,38,42. Neither storage.ts nor build-chain-keyless has diagnostics. The plan and Green log correctly report the total but omit the three induced errors in the earlier test.",
+    "Base control: scratch Git archive of Reading app plus local workspace topology, packages, other apps, scripts, services, and dependencies mirrored with read-only hardlinks. The scratch Reading source files are independent copies. The full mirrored HEAD with no incremental cache yields 1463 error TS lines. Restore the base storage and YAML bytes, remove both added tests and clear the scratch cache; the same command exits 1 with 1457 lines and zero diagnostics in either ADC test. This is a six-line regression, not part of the 1457 pre-existing diagnostics. An initial incomplete scratch layout gave 1173/1179, but the full mirror reproduces the real 1463 count. No Git refs were modified.",
+    "Fix control: restore the four audited file bytes in scratch, append export {} only to storage-adc-only.test.ts, clear the scratch cache, and rerun the same type command. Exit 1, 1457 lines, no ADC-test diagnostics. Storage Jest passes 4/4. Scratch removed after verification.",
+    "CI: .github/workflows/ci.yml:235-236 runs pnpm turbo run check-types globally. Lines 260-268,361-364 run build lint check-types test for selected apps and dependencies. turbo.json:33-35 supplies the task. scripts/ci/apps.json:107-115 has Reading mode excluded only for CI-gated deploy. The actual affected-apps.mjs command for the audited range prints [\"reading-advantage\"]. Reading package.json:9 invokes tsc --noEmit and tsconfig.json:12-17 includes the test TS files. CI counts the added diagnostics even with the existing baseline failure.",
+    "PM residual risk: inventory.md:379-381 requires roles/storage.objectAdmin on artifacts.reading-advantage.appspot.com for the Cloud Run runtime service account before deployment. A revision with SERVICE_ACCOUNT_KEY still set now uses ADC. Without sufficient effective permission, uploadToBucket.ts:12-21 upload or makePublic fails, deleteStories.ts:26-77 list or delete fails, and both controller existence checks can fail. The upload helper rethrows at 29-31; deleteStories logs at 82-84. No signed-URL signing grant is required for this app. The PM owns IAM grants and cloud smoke checks, secret replacement and disable. No cloud action was taken.",
+    "Read measure/index.md, workflow.md, anti-patterns.md, registry row, track plan, inventory and Red/Green logs. The track has a light plan only, no separate spec.md or test-strategy.md. Phase 1 task 1.2b remains in progress. No orchestration script, framework contract test or registry changed in the audited range; framework-wide checks are out of scope. The actual test results support the current task plan except the incomplete description of induced TS2451 diagnostics.",
+    "Final check: another process advanced the checked-out branch to 0085b2b4c4e523d07ba2c6ec471b1a4c06d5165f after the test runs. The rewritten commits retain the Reading changes; the diff from efec53fc4 to the new HEAD is empty for the Reading app, credential track and named CI files. Other Measure closeout and architecture config changes exist. Tracked tree is clean. This result is bound only to efec53fc4; do not use it as acceptance of the new HEAD. I did not modify any Git refs, commit, push, deploy, or call the network."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git diff --name-status e78375bd6..efec53fc4; git diff --check e78375bd6..efec53fc4",
+    "git diff e78375bd6..efec53fc4 -- apps/reading-advantage; git grep across Reading importers, methods and banned names; nl -ba source, CI, inventory and plan",
+    "python3 PyYAML exact parsed base-versus-head structural comparison and flag/value validation (pass)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <each following test command> (one command per call)",
+    "CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"storage-adc-only\" (0, 4/4); same for build-chain-keyless (0, 5/5) and google-vertex-adc (0, 7/7)",
+    "CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"firebase-storage-removal-red|image-handling|demo-media-adapter|demo-wiring\" (0, 24/24)",
+    "pnpm vitest run scripts/ci/__tests__/cloudbuild-files.test.mjs (0, 23/23)",
+    "Scratch git archive and local workspace mirror; same Jest commands with base storage (1, 1/4 failed), banned-name YAML (1, 1/5 failed), absent YAML (1, 1/5 failed)",
+    "pnpm --filter reading-advantage check-types through heavy-run with Python subprocess capture and regex error TS digits; actual HEAD 1463, full cold mirrored HEAD 1463, full cold base 1457, scratch module-scoped fix 1457; all exit 1",
+    "CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"storage-adc-only\" (scratch module-scoped fix, 0, 4/4)",
+    "build-graph inspect /home/daniebo/Desktop/reading-advantage-monorepo/graph.db apps/reading-advantage/utils/storage.ts (no matches, stale DB)",
+    "node scripts/ci/affected-apps.mjs --base e78375bd60a725812b38b0743dcbdf2be76c8dc2 --head efec53fc4535251bddd98fec24d4ed30c2bc76cd (0, [\"reading-advantage\"])",
+    "python3 shutil.rmtree scratch; final git status, HEAD and exact diff; compare new HEAD to audited SHA for Reading and CI paths"
+  ],
+  "changed_files": [
+    "measure/runs/credential_rotation_20261206/review-a-efec53f.json",
+    "measure/runs/credential_rotation_20261206/review-a-efec53f.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high, picker run_id 9044 (new session).",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "storage.ts:8 and the parsed YAML comparison prove the intended ADC and build changes, but the new test breaks the CI type contract."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Both Red tests reject independent wrong-input fixtures; the new test adds six TS2451 diagnostics."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The exact audited range changes only the seven expected paths."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Full cold scratch HEAD reproduces the actual 1463 diagnostics, versus 1457 at the base and with the scratch fix."
+    }
+  ]
+}

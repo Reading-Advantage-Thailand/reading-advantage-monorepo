@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: credential_rotation_20261206
+phase: Phase 1
+commits: 3a9e43df0
+tests_run: Tests: 4 failed, 3 passed, 7 total
+files_changed: apps/reading-advantage/__tests__/utils/google-vertex-adc.test.ts, measure/tracks/credential_rotation_20261206/plan.md, measure/runs/credential_rotation_20261206/red-3a9e43d-v1.log
+plan_updates: 1.2a added as [~]
+known_failures: the four ADC rows fail on the always-present credentials object
+handoff: Green edits only apps/reading-advantage/utils/google.ts to omit googleAuthOptions unless both VERTEX_CLIENT_EMAIL and VERTEX_PRIVATE_KEY are set, keeping project from FIREBASE_PROJECT_ID and location us-central1
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="google-vertex-adc"

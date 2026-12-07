@@ -1,0 +1,74 @@
+# Plan — master CI green (light card)
+
+Created 2026-12-07 by PM order (20:35). Base: local master 8e4678e37 on top of origin/master d54faad08 (the TS7 merge, PR #11).
+
+Purpose: master's CI has been red since before TS7. Real CI runs hid failures behind earlier failures. This card owns every row below, so a red master stops hiding the next regression. The credential rotation and the next Reading release ship from master.
+
+Gates: light. No spec, no review. Each task has a light gate: the test or CI job named on the row passes.
+
+Rules:
+
+- (a) A test that needs dev-machine files or a clone of another repo becomes an explicit local-only test. Use a named tag or a script that CI does not run, and give the reason in the test. It still runs on a dev machine, so no gate is lost. Do not skip a test and do not weaken an assertion.
+- (b) An unbuilt `dist` gets a CI build-order fix.
+- (c) Real drift goes to its owning track as a light-gate task. When that track is closed, the drift stays on this card.
+- (d) Do not change a timeout and do not add a retry unless the owner decides it.
+
+## Phase 1
+
+- [ ] Task 1.1: CI Build job, "Codecamp cold-start tests". The TS7 merge fixed this on master. Verify green on master CI, then close.
+  - Owner: typescript7_native_migration_20260710.
+  - Evidence:
+- [ ] Task 1.2: `storytime#test`. 64 tests in 10 files need `~/Desktop/handoff` packages, `~/Desktop/Workbooks` content, and the gitignored `measure/runs/storytime_app_rebuild_20261025/media-list-w01.md`. Make them explicit local-only tests (rule a).
+  - Files: p6-r8-review-build-files, phase2-a42-adversarial, phase3-sentence-clips-contract, phase3-sentence-clips-media, phase5-adversarial, phase5-measure-audio, phase5-measure-file, phase5-measure-word-edges, phase5-media-list, phase5-rubrics.
+  - Owners: storytime_app_rebuild_20261025, storytime_at_home_release_20261106 (both archived).
+  - Real drift: p6-r8-review-build-files test 4b. `.gcloudignore` gained `!apps/reading-advantage` and `!apps/reading-advantage/**` in merge 8ba799214 (reading_standard_base_20261126). Rule c applies.
+  - Evidence:
+- [ ] Task 1.3: sales-advantage `curriculum-repin-adversarial.test.ts:280` reads a clone at `~/Desktop/advantage-pr`. `git show` fails on a runner. Make it local-only (rule a). The sibling tests already use `skipIf(!pinReadable())`.
+  - Owner: sales_training_2027_20261015 (archived).
+  - Evidence:
+- [ ] Task 1.4: sales-advantage real drift. Rule c applies: no assertion edit. The owner approves the new graph, then the pin update follows.
+  - `production-readiness.test.ts:441`: the approval is `awaiting_human_review`.
+  - `sales-curriculum-production.test.ts:16`: 7 modules and 44 lessons, not 6 and 27.
+  - `sales-curriculum-reconciliation.test.ts:106`: digest 547e70e1, pinned ccba5498.
+  - Owners: sales_training_2027_20261015, sales_advantage_golive_20260701 (closed).
+  - Evidence:
+- [ ] Task 1.5: sales-advantage `app/api/auth/logout/route.red.test.ts:95`. `toHaveBeenCalledWith` fails on Node 22 (CI) and passes on Node 24. The sales-advantage row is mode `excluded` in `scripts/ci/apps.json`, yet its tests ran in "Check sales-advantage".
+  - Owner: sales_marketing_sso_parity_20260829.
+  - Evidence:
+- [ ] Task 1.6: sales-advantage `scripts/sales-continuation.test.ts:195` times out at the 5000 ms default on CI. It passed in 3.4 to 4.6 s on master on 2026-11-27 and 2026-11-29, and timed out on 2026-11-27. It took 7.5 s on PR #11. Decide the timeout route with the owner (rule d). Same class as 1.12.
+  - Evidence:
+- [ ] Task 1.7: primary-advantage `components/__tests__/component-deduplication-behavior.test.tsx` and `loading-state-flow.behavior.test.tsx` fail with ENOENT `/@fs/<abs>/packages/sales-knowledge/dist/data/evidence/release-candidate.json`. Fix `resolvePackagedEvidencePath` to accept the `/@fs/` pathname.
+  - Owner: sales_advantage_golive_20260701 (closed). `evidence.ts` last changed in 03934b457.
+  - Evidence:
+- [ ] Task 1.8: primary-advantage real drift (rule c).
+  - `lib/__tests__/api-no-direct-db.test.ts:97`: `app/api/v1/help/events/route.ts` imports `db` directly. Owner: primary_in_app_help_20261023.
+  - `preview-guard-coverage.test.ts:82`: `articles/[articleId]/route.ts`. Owner: primary_parity_quick_fixes_20261011.
+  - `components/nav/__tests__/app-nav.test.tsx:74`: 4 items, not 3 (`helpreport`). Owner: primary_in_app_help_20261023.
+  - `chapter-page.test.tsx:119`: the image `src` is a `/_next/image` URL. Owner: primary_parity_stories_20261011.
+  - Evidence:
+- [ ] Task 1.9: Build job. `packages/advantage-play-kit` `src/assets/standard-pack-ingestion-ledger.test.ts:740` times out (30000 ms) on CI. It passes in about 15 s locally. Neighbour tests use 180000. Round-18 note of ci_green_master_20261115 (shelved). Timeout route needs the owner (rule d).
+  - Evidence:
+- [ ] Task 1.10: Build job. `vocabulary-games` `src/lib/adaptive-difficulty/performance-benchmark.test.ts:49` has a hard 5 ms bound. CI measured 11.27 ms once.
+  - Evidence:
+- [ ] Task 1.11: `storytime#lint`. ESLint fails with ENOENT on `apps/storytime/.adv-scratch`. `apps/storytime/__tests__/phase7-adversarial.test.ts:72` and `phase5-adversarial.test.ts:57` write it in the app directory and remove it in `afterAll` while lint scans. Move both scratch roots to `os.tmpdir()`.
+  - Evidence:
+- [ ] Task 1.12: Flake rows. Add one `tech-debt.md` row for each test when 3 runs prove it. Rule d applies.
+  - `packages/api` `auth-security-phase3-signup-removal.test.ts` (5000 ms scan of `apps/**`).
+  - `apps/reading-advantage` `__tests__/xp-authority/xp-game-clients.test.tsx` (5000 ms).
+  - primary `components/games/__tests__/game-host.test.tsx` (5000 ms).
+  - science-advantage `lib/__tests__/audit-phase1-discovery.test.ts` (5000 ms).
+  - `game-cartridges` `legacy-traversal-phase3-adversarial.test.ts` (worker start timeout).
+  - `game-cartridges-3d` `tests/griffin-sky-joust/replay.test.ts` and `rules.test.ts` (5000 ms).
+  - `activity-react` `interactive-player.test.tsx` ("Review staging").
+  - `db` `storytime-schema.test.ts` (PGlite 30000 ms).
+  - Evidence:
+- [ ] Task 1.13: turbo. `check-types` now depends on `[^check-types, ^build]` (TS7 follow-ups 7 and 8). Confirm CI wall-time and cache behaviour on master after two runs.
+  - Owner: typescript7_native_migration_20260710.
+  - Evidence:
+- [ ] Task 1.14: Pin turbo in `apps/reading-advantage/Dockerfile:22` to `turbo@2.9.18` (as `apps/storytime/Dockerfile` does), then run `scripts/ci/__tests__/docker-prune-frozen-install.test.mjs`. Light gate: the guard covers it.
+  - Evidence:
+- [ ] Task 1.15: apply the input snapshot pin refresh (cherry-pick e32b4f1fb from branch ts7/closeout-20261208; one file packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json, 2 lines) so measure/doctor.sh exits 0; it matches the www CD path filter: the PM sets the www deploy window
+  - Note 2026-12-08: PR #14 (credential keyless) carries a pin refresh of the same file; apply 1.15 after PR #14 merges only if measure/doctor.sh still exits 1
+  - Evidence:
+- [ ] Task 1.16: Verify master CI after 1.2 to 1.12 and 1.14. A full-matrix run has no assertion failure.
+  - Evidence:

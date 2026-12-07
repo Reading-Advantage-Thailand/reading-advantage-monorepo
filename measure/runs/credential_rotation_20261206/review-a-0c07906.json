@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "credential_rotation_20261206",
+  "phase": "Phase 1",
+  "phase_base_sha": "e78375bd60a725812b38b0743dcbdf2be76c8dc2",
+  "role_base_sha": "0c0790684512e58fc9806dba73953ef83c912aa1",
+  "audited_head_sha": "0c0790684512e58fc9806dba73953ef83c912aa1",
+  "status": "pass",
+  "summary": "F1 is closed. The production files and prior assertions survive the rebase. All three Jest suites pass. The cold type check has 1457 existing diagnostics and none in the three test files. No Blocker or Major remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] build-chain-keyless.test.ts:8,45-50 describes all cloudbuild YAML files but enumerates four fixed paths. These cover all present files; a future new build file needs a list update."
+  ],
+  "evidence": [
+    "Provenance: initial and final HEAD equal 0c0790684512e58fc9806dba73953ef83c912aa1. The tracked tree is clean at both checks. Role base equals the audited HEAD. The original phase base is e78375bd60a725812b38b0743dcbdf2be76c8dc2, as named in the Red round 2 log. The rebase changed the phase parent to b909ebfe5fd7a7276a991f652f62f773dcd054fd (60bb1bf529^); the original base is no longer an ancestor. The merge base is 778c1d5eb76b265bc8dc735e518f61a96692961e.",
+    "The original phase-base..audited-head diff has 2807 paths, including other-track Measure archive and closeout changes from the rebase. Outside measure, only the four Reading task files and packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json differ. The rebase-only delta has no Reading or named CI file change. The scoped rebased parent..HEAD diff has eight paths: two added tests, modified storage.ts and cloudbuild.legacy.yaml, three added role logs, and modified credential plan. Git diff --check on the scoped range passes. No framework-wide orchestration change belongs to this phase.",
+    "git diff --exit-code efec53fc4 32d3a543d -- apps/reading-advantage exits 0, with empty output. Both commit objects exist. The Reading production and test bytes match exactly before remediation. Git diff efec53fc4..0c0790684 -- apps/reading-advantage names only storage-adc-only.test.ts. The explicit production, build guard and Vertex file diff from 32d3a543d to HEAD also exits 0.",
+    "F1 withdrawn: e8ef0f0dfeb1558dc066a688c951dc8b27d34e49 changes only storage-adc-only.test.ts:137-138 (blank line and export {};). Every assertion and fake value remains identical to round 1. The next commit changes only the plan and red-e8ef0f0df-r2.log. No production change.",
+    "Independent cold type check: git ls-files confirms tsconfig.tsbuildinfo is not tracked; git check-ignore confirms it is ignored. It was already absent. The guarded removal leaves it absent before the command. pnpm --filter reading-advantage check-types through heavy-run exits 1 with 1457 error TS lines. storage-adc-only.test.ts: 0; google-vertex-adc.test.ts: 0; build-chain-keyless.test.ts: 0. Round 1 full cold scratch baseline measured 1457 and pre-fix HEAD measured 1463. The current count equals the established base and has zero affected test errors. Red round 2 reports the same cold result. No new type regression remains.",
+    "Independent Jest runs through heavy-run: storage-adc-only exits 0 with 4/4 tests, build-chain-keyless exits 0 with 5/5, google-vertex-adc exits 0 with 7/7. All 16 tests pass. Round 1 neighbor and Cloud Build guards passed 24/24 and 23/23. Their source and production files remain unchanged by this remediation. The round 1 scratch negative controls demonstrated failure with base storage, a banned YAML name and an absent deliverable. The assertions are byte-identical. No new negative fixture run was necessary for the module-scope fix.",
+    "Round 1 production conclusions stay valid. storage.ts:8,10 still exports the Storage instance without key selection. Its four direct importers have unchanged contracts, no signed URL or credential reads. cloudbuild.legacy.yaml is byte-identical to the parsed round 1 SHA. Only the three build pairs and two deploy variables were removed. No new runtime reader or build carrier was introduced. No new exported production symbol was modified.",
+    "N1 remains: build-chain-keyless.test.ts:45-50 still names four fixed build file paths, all present files at this HEAD. A future file needs the list update. This is the same nonblocking finding as round 1.",
+    "Read current index, registry row, Phase 1 plan, inventory and Red round 2 log. The track still has no separate spec or test-strategy. The plan retains historical Green results, including 1463 type errors, and records the Red fix on the next line. Its fix claim matches the current cold type run. The current result does not claim that all type checks pass. The historical original SHAs remain in the plan. The empty Reading diff proves rebase parity.",
+    "PM residual risk remains unchanged: inventory.md:379-381 requires the runtime service account to have roles/storage.objectAdmin on the artifacts bucket before deployment. ADC takes effect even if SERVICE_ACCOUNT_KEY is still set. Without the required permissions, uploadToBucket.ts:12-21 upload and makePublic, deleteStories.ts:26-77 list and delete, and controller file existence checks can fail. No deployment or cloud action occurred.",
+    "No commit, ref change, network or push by this role. Only the two result artifacts were written. The requested type command can create an ignored generated cache."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --untracked-files=no; git log -8; git merge-base e78375bd6 b909ebfe5; git merge-base --is-ancestor e78375bd6 0c0790684",
+    "git diff --exit-code efec53fc4 32d3a543d -- apps/reading-advantage (0, empty); git diff --name-status efec53fc4..0c0790684 -- apps/reading-advantage (only storage test)",
+    "git diff --stat e78375bd6..0c0790684; git diff --name-only e78375bd6..0c0790684 -- :!measure; git diff --name-status b909ebfe5..0c0790684; git diff --check b909ebfe5..0c0790684 (0)",
+    "git show e8ef0f0df -- apps/reading-advantage/__tests__/utils/storage-adc-only.test.ts; git diff --name-status e8ef0f0df..0c0790684 (plan, log only)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <each following command> (one heavy command per call)",
+    "CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns=\"storage-adc-only\" (0, 4/4); same for build-chain-keyless (0, 5/5); google-vertex-adc (0, 7/7)",
+    "git ls-files and git check-ignore verify tsconfig.tsbuildinfo is untracked and ignored; Python unlink(missing_ok=True) confirms it is absent before the cold run",
+    "pnpm --filter reading-advantage check-types (Python subprocess capture, labeled error TS counts; exit 1, 1457 total, three named tests each 0)",
+    "git diff --exit-code 32d3a543d 0c0790684 -- apps/reading-advantage/cloudbuild.legacy.yaml apps/reading-advantage/utils/storage.ts apps/reading-advantage/__tests__/utils/build-chain-keyless.test.ts apps/reading-advantage/__tests__/utils/google-vertex-adc.test.ts (0, empty); final HEAD/status"
+  ],
+  "changed_files": [
+    "measure/runs/credential_rotation_20261206/review-a-0c07906.json",
+    "measure/runs/credential_rotation_20261206/review-a-0c07906.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high, picker run_id 9051 (same route as your first round; this is round 2).",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The cold type check restores the 1457 base count, and the production diff is empty after the rebase."},
+    {"axis": "test_meaning", "score": 4, "evidence": "All 16 tests pass with the unchanged assertions; the fixed path list remains a Nit."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The e8ef0f0df diff adds only the module marker, followed by the plan and role log."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The independent cold run reports 1457 total and zero in each of the three named test files."}
+  ]
+}
